@@ -1,0 +1,89 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b GATED_AT=108121a019
+/dev/vda        252G   62G  7.4G  90% /
+[step 0] 13:52:44 +0s
+[step 0b] 13:52:53 +9s
+[step 0e] 13:53:01 +17s
+header snapshot: 29 staged sources / tests (0 new); HDR_AS_HEAD 6 rows
+[step 1] 13:53:01 +17s
+include_gate: 29 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 11 src/compiled include(s) checked in 52 file(s)
+[step 1e] 13:53:04 +20s
+header policy: 29 staged sources / tests, 0 gained warnings, 11 notes (HDR_GATE.txt)
+[step 1b] 13:53:05 +21s
+catalog edits 0
+oracle edits 9
+rows: 0; owners: 26
+[step 2] 13:53:05 +21s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 13:53:06 +22s
+table lines 11 to apply; 0 adds already in the table
+{'delete': 11} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1026, now 1026; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 13:53:06 +22s
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16351 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 5 landed candidate objects
+orphan check: symbol cache 5 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?SHOT_CREATION_DUMMY@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?SHOT_CREATION_POINT@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bacb4@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bacb8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bace4@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013d27e8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharString_013bace4@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharString_013bace8@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 13:53:15 +31s
+# residual binders: 0
+[step 4] 13:53:22 +38s
+regrade 29 / 29 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 13:53:48 +64s
+[step 4w] 13:53:48 +64s
+datum witnesses: 10 added, 1 refreshed, 0 already present (measured: thin row + hash, _$E2 relocation to the datum, table name)
+[step 5] 13:53:49 +65s
+012288b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+01219e90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01228930 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 1)
+01219f00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+012297f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0121e940 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0122a460 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 1)
+01221d20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0122a4c0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+01223d00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0122a790 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+01224100 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01229860 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0121ea20 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01229870 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0121ea40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01229920 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0121eba0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+01229930 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0121ebc0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0122aa70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+012242f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007bf000 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00753ba0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a39010 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00a38670 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 29 NOADDR 81 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 3; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 4 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 13:54:45 +121s
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 13:54:52 +128s
+strong-definition pre-check: 26 row objects, 20 self hits compiled, 1 clashes, 4 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 0 new selves (0 homes define no copy, 0 anonymous-namespace), 0 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+01228930 (pickany) v 0x00413200 (strong): ??0CGame@@QAE@XZ [tools02f, S2_SUBDEF-4: the home 0x00413200 emits it NODUPLICATES (selection 1 or a plain section), so a new pick-any copy is an LNK2005 even when the link already lists the symbol; identical, but the home is not in HOME_FIX_NEXT.txt]
+[step stop] 13:54:58 +134s
+CHAIN_STOP strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)

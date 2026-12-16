@@ -1,0 +1,19 @@
+address	head_leaf	new_leaf	map_old	map_new
+012288b0	_$E2	_$E2		?gIME@@3VCIME@NUISystem@@A
+012288b0	_$E2	_$E2	?Shutdown@CIME@NUISystem@@QAEXXZ	?Shutdown@CIME@NUISystem@@QAEXXZ
+012297f0	?GlobalMethodTailThunk_012297f0@@YIXXZ	_$E2		?BUILDING_BOUNDRY@@3VCCharString@@B
+012297f0	?GlobalMethodTailThunk_012297f0@@YIXXZ	_$E2	??1CCharString@@QAE@XZ	??1CCharString@@QAE@XZ
+0122a4c0	?GlobalMethodTailThunk_0122a4c0@@YIXXZ	_$E2		?SingletonInstance@CShaderRenderManager@@0V1@A
+0122a4c0	?GlobalMethodTailThunk_0122a4c0@@YIXXZ	_$E2	??1CShaderRenderManager@@UAE@XZ	??1CShaderRenderManager@@UAE@XZ
+0122a790	_$E2	_$E2		?LogFile@NProfileTimer@@3VCDiskFileWin32@@A
+0122a790	_$E2	_$E2	??1CBaseClassNonCopyable@@MAE@XZ	??1CBaseClassNonCopyable@@MAE@XZ
+01229860	?GlobalMethodTailThunk_01229860@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013bacb4@@3UAutoTinyThunkTarget@@A	?SHOT_CREATION_DUMMY@@3VCCharString@@B
+01229860	?GlobalMethodTailThunk_01229860@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01229870	?GlobalMethodTailThunk_01229870@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013bacb8@@3UAutoTinyThunkTarget@@A	?SHOT_CREATION_POINT@@3VCCharString@@B
+01229870	?GlobalMethodTailThunk_01229870@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01229920	?GlobalMethodTailThunk_01229920@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013bace4@@3UAutoTinyThunkTarget@@A	?ST_HEAD_TURN_H@@3VCCharString@@B
+01229920	?GlobalMethodTailThunk_01229920@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+01229930	?GlobalMethodTailThunk_01229930@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A	?ST_HEAD_TURN_V@@3VCCharString@@B
+01229930	?GlobalMethodTailThunk_01229930@@YIXXZ	_$E2	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
+0122aa70	?GlobalMethodTailThunk_0122aa70@@YIXXZ	_$E2	?g_AutoTinyThunkObject_013d27e8@@3UAutoTinyThunkTarget@@A	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A
+0122aa70	?GlobalMethodTailThunk_0122aa70@@YIXXZ	_$E2	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ	??1CWideString@@QAE@XZ

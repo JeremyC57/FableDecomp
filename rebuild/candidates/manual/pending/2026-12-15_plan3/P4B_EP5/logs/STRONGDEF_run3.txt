@@ -1,0 +1,5 @@
+CLASH	01228930 (pickany) v 0x00413200 (strong): ??0CGame@@QAE@XZ [tools02f, S2_SUBDEF-4: the home 0x00413200 emits it NODUPLICATES (selection 1 or a plain section), so a new pick-any copy is an LNK2005 even when the link already lists the symbol; identical, but the home is not in HOME_FIX_NEXT.txt]
+HEAD	01219f00 (pickany) v 0x00413200 (strong): ??0CGame@@QAE@XZ
+HEAD	0122a790 (pickany) v 0x00415C10 (strong): ??0CAFile@@QAE@XZ
+HEAD	01224100 (pickany) v 0x00415C10 (strong): ??0CAFile@@QAE@XZ
+HEAD	00a39010 (strong) v 0x00A38550 (strong): ?Clear@CCRCSymbolMap@@QAEXXZ

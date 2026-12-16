@@ -1,0 +1,9 @@
+01219e90.obj : error LNK2005: "class NUISystem::CIME gIME" (?gIME@@3VCIME@NUISystem@@A) already defined in 012288b0.obj
+0121e940.obj : error LNK2005: "class CCharString const BUILDING_BOUNDRY" (?BUILDING_BOUNDRY@@3VCCharString@@B) already defined in 012297f0.obj
+01223d00.obj : error LNK2005: "private: static class CShaderRenderManager CShaderRenderManager::SingletonInstance" (?SingletonInstance@CShaderRenderManager@@0V1@A) already defined in 0122a4c0.obj
+01224100.obj : error LNK2005: "class CDiskFileWin32 NProfileTimer::LogFile" (?LogFile@NProfileTimer@@3VCDiskFileWin32@@A) already defined in 0122a790.obj
+0121ea20.obj : error LNK2005: "class CCharString const SHOT_CREATION_DUMMY" (?SHOT_CREATION_DUMMY@@3VCCharString@@B) already defined in 01229860.obj
+0121ea40.obj : error LNK2005: "class CCharString const SHOT_CREATION_POINT" (?SHOT_CREATION_POINT@@3VCCharString@@B) already defined in 01229870.obj
+0121eba0.obj : error LNK2005: "class CCharString const ST_HEAD_TURN_H" (?ST_HEAD_TURN_H@@3VCCharString@@B) already defined in 01229920.obj
+0121ebc0.obj : error LNK2005: "class CCharString const ST_HEAD_TURN_V" (?ST_HEAD_TURN_V@@3VCCharString@@B) already defined in 01229930.obj
+012242f0.obj : error LNK2005: "protected: static class CWideString CCRCSymbolMap::CurrentFilename" (?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A) already defined in 0122aa70.obj

@@ -1,0 +1,97 @@
+diff --git a/rebuild/src/compiled/00/75/CTCLook_ImplementHeadSettings_00753ba0.cpp b/rebuild/src/compiled/00/75/CTCLook_ImplementHeadSettings_00753ba0.cpp
+index 78d8b0328c..24e641cfb3 100644
+--- a/rebuild/src/compiled/00/75/CTCLook_ImplementHeadSettings_00753ba0.cpp
++++ b/rebuild/src/compiled/00/75/CTCLook_ImplementHeadSettings_00753ba0.cpp
+@@ -41,8 +41,8 @@ public:
+ enum { HEAD_ANIM_HORIZONTAL = 11, HEAD_ANIM_VERTICAL = 12 };
+ class CCharString;
+ enum ECreatureAnim;                                  // MS forward enum (Ego_r.pdb)
+-extern CCharString g_CCharString_013bace4;           // 0x013BACE4 Ego_r.pdb initializer order: ST_HEAD_TURN_H (spelling of the landed definition row 0x0121EBA0)
+-extern CCharString g_CCharString_013bace8;           // 0x013BACE8 Ego_r.pdb initializer order: ST_HEAD_TURN_V (spelling of the landed definition row 0x0121EBC0)
++extern const CCharString ST_HEAD_TURN_H;             // 0x013BACE4 Ego_r / FableWin `dynamic initializer for 'ST_HEAD_TURN_H'`; the spelling of the landed definition row 0x0121EBA0 (?ST_HEAD_TURN_H@@3VCCharString@@B; kit P4B_EP5)
++extern const CCharString ST_HEAD_TURN_V;             // 0x013BACE8 Ego_r / FableWin `dynamic initializer for 'ST_HEAD_TURN_V'`; the spelling of the landed definition row 0x0121EBC0 (?ST_HEAD_TURN_V@@3VCCharString@@B; kit P4B_EP5)
+ 
+ class CTCLook { public:
+     unsigned char _pad00[0x04];
+@@ -78,7 +78,7 @@ void CTCLook::ImplementHeadSettings()
+         animation.RemoveCombinationAnimsOfType(HEAD_ANIM_VERTICAL);
+         animation.RemoveCombinationAnimsOfType(HEAD_ANIM_HORIZONTAL);
+     } else {
+-        UpdateHeadCreatureAnim(g_CCharString_013bace8, (ECreatureAnim)HEAD_ANIM_VERTICAL, &animation);
+-        UpdateHeadCreatureAnim(g_CCharString_013bace4, (ECreatureAnim)HEAD_ANIM_HORIZONTAL, &animation);
++        UpdateHeadCreatureAnim(ST_HEAD_TURN_V, (ECreatureAnim)HEAD_ANIM_VERTICAL, &animation);
++        UpdateHeadCreatureAnim(ST_HEAD_TURN_H, (ECreatureAnim)HEAD_ANIM_HORIZONTAL, &animation);
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/7b/NThingShot_GetCreatureFirePosAndOrientation_007bf000.cpp b/rebuild/src/compiled/00/7b/NThingShot_GetCreatureFirePosAndOrientation_007bf000.cpp
+index bc20221e59..e8a4f5e8f3 100644
+--- a/rebuild/src/compiled/00/7b/NThingShot_GetCreatureFirePosAndOrientation_007bf000.cpp
++++ b/rebuild/src/compiled/00/7b/NThingShot_GetCreatureFirePosAndOrientation_007bf000.cpp
+@@ -47,8 +47,8 @@
+ #include "engine/CTCWeapon.h"
+ #include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+ 
+-extern CCharString SHOT_CREATION_DUMMY;                       // 0x013BACB4
+-extern CCharString SHOT_CREATION_POINT;                       // 0x013BACB8
++extern const CCharString SHOT_CREATION_DUMMY;                 // 0x013BACB4 (const: the definition row 0x0121EA20 and both PDBs, ?SHOT_CREATION_DUMMY@@3VCCharString@@B; kit P4B_EP5)
++extern const CCharString SHOT_CREATION_POINT;                 // 0x013BACB8 (const: the definition row 0x0121EA40, ?SHOT_CREATION_POINT@@3VCCharString@@B; kit P4B_EP5)
+ 
+ namespace NThingShot {
+ void __fastcall GetCreatureFirePosAndOrientation(const CThing& creature, C3DVector& pos, CRightHandedSet& orientation)
+diff --git a/rebuild/src/compiled/00/a3/CCRCSymbolMap_LoadFromFile_00a39010.cpp b/rebuild/src/compiled/00/a3/CCRCSymbolMap_LoadFromFile_00a39010.cpp
+index ec407facc3..de50de668a 100644
+--- a/rebuild/src/compiled/00/a3/CCRCSymbolMap_LoadFromFile_00a39010.cpp
++++ b/rebuild/src/compiled/00/a3/CCRCSymbolMap_LoadFromFile_00a39010.cpp
+@@ -19,7 +19,7 @@
+ //   generated engine/CDiskFileWin32.h is a flat pack(1) layout without the vtable; NOTES.md header debt).
+ // Shape: Clear and UpdateDirty are plain members defined earlier in the file (retail keeps both out of line and inlines
+ //   them here); the result flag is a stack bool set only on success; the buffer is the real STLport vector<char>.
+-//   CurrentFilename's access is unproven (no PDB data-symbol dump): written public.
++//   CurrentFilename is protected, as its definition row 0x012242F0 (the Ego_r dynamic initializer) spells it (kit P4B_EP5).
+ extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+ extern "C" void* __cdecl memset(void*, int, unsigned int);
+@@ -163,11 +163,11 @@ class CCRCSymbolMap : public CBaseClassNonCopyable { public:      // vtable 0x01
+     mutable CVectorMap<unsigned long, long> SLONGMap;   // +0x04
+     std::set<unsigned long>                 NamesUsed;  // +0x14
+     bool                                    CheckForDuplicateSymbols;   // +0x20
+-    static CWideString CurrentFilename;                 // 0x013D27E8
+     void Clear();
+     void UpdateDirty() const;
+     bool LoadFromFile(const CWideString& filename, const CCharString& enumName);
+ protected:
++    static CWideString CurrentFilename;                 // 0x013D27E8 (protected: the definition row 0x012242F0 spells ?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A; kit P4B_EP5)
+     bool ParseBuffer(const char* buffer, const CCharString& enumName);   // 0x00A38E50
+ };
+ 
+diff --git a/rebuild/src/compiled/00/a3/CCRCSymbolMap_ParseEnum_00a38670.cpp b/rebuild/src/compiled/00/a3/CCRCSymbolMap_ParseEnum_00a38670.cpp
+index 13e76522d3..f6319fd572 100644
+--- a/rebuild/src/compiled/00/a3/CCRCSymbolMap_ParseEnum_00a38670.cpp
++++ b/rebuild/src/compiled/00/a3/CCRCSymbolMap_ParseEnum_00a38670.cpp
+@@ -95,9 +95,9 @@ class CPersistContext { public:                               // 0x2c bytes
+ #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+ #include "engine/CPersistTraits.h"
+ class CCRCSymbolMap { public:
+-    static CWideString CurrentFilename;                                             // 0x013D27E8
+     void AddSymbolDirty(const CCharString& name, long value);                       // 0x00A385A0
+ protected:
++    static CWideString CurrentFilename;                                             // 0x013D27E8 (protected, as the definition row 0x012242F0 spells it; kit P4B_EP5)
+     void Error(const CWideString& file, long line, const char* format, ...);        // 0x00A381D0
+     bool ParseEnum(CStringParser& parser, const CCharString& wantedName);
+ };
+diff --git a/rebuild/tests/00/75/CTCLook_ImplementHeadSettings_00753ba0_test.cpp b/rebuild/tests/00/75/CTCLook_ImplementHeadSettings_00753ba0_test.cpp
+index a747d5392b..99e1e40b50 100644
+--- a/rebuild/tests/00/75/CTCLook_ImplementHeadSettings_00753ba0_test.cpp
++++ b/rebuild/tests/00/75/CTCLook_ImplementHeadSettings_00753ba0_test.cpp
+@@ -23,8 +23,8 @@ extern "C" void __fastcall NF420_Row(void* self, int edx);
+ #pragma comment(linker, "/alternatename:@NF420_Row@8=?ImplementHeadSettings@CTCLook@@AAEXXZ")   // the row function, called through the shim
+ // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
+ // symbol reads a zeroed buffer.
+-#pragma comment(linker, "/alternatename:?g_CCharString_013bace4@@3VCCharString@@A=_NF420TrapData")
+-#pragma comment(linker, "/alternatename:?g_CCharString_013bace8@@3VCCharString@@A=_NF420TrapData")
++#pragma comment(linker, "/alternatename:?ST_HEAD_TURN_H@@3VCCharString@@B=_NF420TrapData")
++#pragma comment(linker, "/alternatename:?ST_HEAD_TURN_V@@3VCCharString@@B=_NF420TrapData")
+ int main()
+ {
+     static unsigned char parent[0x50]; static unsigned char look[0xd0]; *(void**)(look + 4) = parent; look[0xcc] = 1;

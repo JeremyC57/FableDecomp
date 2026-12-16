@@ -1,0 +1,2 @@
+symbol	reason
+?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A	access-letter respell (public 2 -> protected 1): the three outside files name the identifier only (comments in 0x012242D0 / 0x01224170, and the definition row 0x012242F0, which already defines the protected @@1 spelling); after the kit no source declares the public static (0x00A39010 / 0x00A38670 were its only binders)

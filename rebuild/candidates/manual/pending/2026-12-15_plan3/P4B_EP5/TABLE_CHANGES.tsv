@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?g_AutoTinyThunkObject_013bacb4@@3UAutoTinyThunkTarget@@A	013bacb4	01229860	P4B_EP5: the stand-in thunk row 0x01229860 was the last binder; it now compiles the initializer 0x0121EA20's TU and binds ?SHOT_CREATION_DUMMY@@3VCCharString@@B
+delete	?g_AutoTinyThunkObject_013bacb8@@3UAutoTinyThunkTarget@@A	013bacb8	01229870	P4B_EP5: the stand-in thunk row 0x01229870 was the last binder; it now compiles the initializer 0x0121EA40's TU and binds ?SHOT_CREATION_POINT@@3VCCharString@@B
+delete	?g_AutoTinyThunkObject_013bace4@@3UAutoTinyThunkTarget@@A	013bace4	01229920	P4B_EP5: the stand-in thunk row 0x01229920 was the last binder; it now compiles the initializer 0x0121EBA0's TU and binds ?ST_HEAD_TURN_H@@3VCCharString@@B
+delete	?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A	013bace8	01229930	P4B_EP5: the stand-in thunk row 0x01229930 was the last binder; it now compiles the initializer 0x0121EBC0's TU and binds ?ST_HEAD_TURN_V@@3VCCharString@@B
+delete	?g_AutoTinyThunkObject_013d27e8@@3UAutoTinyThunkTarget@@A	013d27e8	0122aa70	P4B_EP5: the stand-in thunk row 0x0122AA70 was the last binder; it now compiles the initializer 0x012242F0's TU and binds ?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A
+delete	?SHOT_CREATION_DUMMY@@3VCCharString@@A	013bacb4	007bf000	P4B_EP5: the only binder 0x007BF000 was respelt onto the definition row's PDB spelling
+delete	?SHOT_CREATION_POINT@@3VCCharString@@A	013bacb8	007bf000	P4B_EP5: the only binder 0x007BF000 was respelt onto the definition row's PDB spelling
+delete	?g_CCharString_013bace4@@3VCCharString@@A	013bace4	00753ba0	P4B_EP5: the only binder 0x00753BA0 was respelt onto the definition row's PDB spelling
+delete	?g_CCharString_013bace8@@3VCCharString@@A	013bace8	00753ba0	P4B_EP5: the only binder 0x00753BA0 was respelt onto the definition row's PDB spelling
+delete	?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A	013d27e8	00a39010	P4B_EP5: the only binder 0x00A39010 was respelt onto the definition row's PDB spelling

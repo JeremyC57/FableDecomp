@@ -1,0 +1,282 @@
+thunk	init	verdict	class	aligned16	datum	datum_symbol	sym_class	other_spellings(binders excl thunk)	dtor
+012288b0	01219e90	EQ	P1_closes	y	013b7cd8	?gIME@@3VCIME@NUISystem@@A	pdb:egod	-	?Shutdown@CIME@NUISystem@@QAEXXZ
+012288d0	01219eb0	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+01228930	01219f00	EQ	P1_closes	y	013b83d0	?GGame@@3VCGame@@A	pdb:egod	-	??1CInitBaseClass@@UAE@XZ
+012289b0	0121a040	NEQ	NEQ:length 10 v retail 54	y	-	-	-	-	-
+012289f0	0121a050	EQ	P3_init_symbol_descriptive	y	013b86f4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc1c53824@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228a50	0121a110	NEQ	NEQ:length 10 v retail 1	y	-	-	-	-	-
+01228a51	0121a11c	EQ	P3_init_symbol_descriptive	n	013b8720	?DEMO_WORLD_NAME@?A0xd04c17f8@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a5b	0121a137	EQ	P3_init_symbol_descriptive	n	013b8724	?DEMO_COMBAT_STRENGTH_HOLY_SITE@?A0x24fda957@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a65	0121a152	EQ	P3_init_symbol_descriptive	n	013b8728	?DEMO_COMBAT_SKILL_HOLY_SITE@?A0xc9603223@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a6f	0121a16d	EQ	P3_init_symbol_descriptive	n	013b872c	?DEMO_COMBAT_WILL_HOLY_SITE@?A0xb2f07a52@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a79	0121a188	EQ	P3_init_symbol_descriptive	n	013b8730	?DEMO_TOWNLIFE_SHOPPING_HOLY_SITE@?A0xc9a4406c@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a83	0121a1a3	EQ	P3_init_symbol_descriptive	n	013b8734	?DEMO_TOWNLIFE_GUILD_HOLY_SITE@?A0xa791e461@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a8d	0121a1be	EQ	P3_init_symbol_descriptive	n	013b8738	?DEMO_TOWNLIFE_GOOD_ARRIVAL_HOLY_SITE@?A0x3ac531d1@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228a97	0121a1d9	EQ	P3_init_symbol_descriptive	n	013b873c	?DEMO_TOWNLIFE_EVIL_ARRIVAL_HOLY_SITE@?A0x5e0dde71@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01228aa1	0121a1f4	EQ	P3_init_symbol_descriptive	n	013b8740	?DEMO_COMBAT_STRENGTH_QUEST@?A0xc029b8ef@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228aab	0121a211	EQ	P3_init_symbol_descriptive	n	013b8744	?DEMO_COMBAT_SKILL_QUEST@?A0x5aa940b0@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228ab5	0121a22e	EQ	P3_init_symbol_descriptive	n	013b8748	?DEMO_COMBAT_WILL_QUEST@?A0xa07737c1@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228abf	0121a24b	EQ	P3_init_symbol_descriptive	n	013b874c	?DEMO_TOWNLIFE_SHOPPING_QUEST@?A0x1456e75d@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228ac9	0121a268	EQ	P3_init_symbol_descriptive	n	013b8750	?DEMO_TOWNLIFE_GUILD_QUEST@?A0x5bfabde2@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228ad3	0121a285	EQ	P3_init_symbol_descriptive	n	013b8754	?DEMO_TOWNLIFE_GOOD_ARRIVAL_QUEST@?A0xb10b71c9@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228add	0121a2a2	EQ	P3_init_symbol_descriptive	n	013b8758	?DEMO_TOWNLIFE_EVIL_ARRIVAL_QUEST@?A0xeeaf6242@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228ae7	0121a2bf	EQ	P3_init_symbol_unverified	n	013b875c	?DEFAULT_FRONT_END_FONT@?A0x00c18a70@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228af1	0121a2dc	EQ	P1_closes	n	013b8760	?PClass@CStartupDefinitionManager@@1V?$CCountedPointer@VCStartupDefinitionManager@@@@A	pdb:egod	-	?ReleaseData@?$CCountedPointer@VCStartupDefinitionManager@@@@QAEXXZ
+01228b00	0121a2f0	EQ	P3_init_symbol_descriptive	y	013b8778	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x91ddcc73@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228b20	0121a330	EQ	P3_init_symbol_unverified	y	013b8788	?GUI_FONT_NAME@?A0xfcc559bc@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228b70	0121a360	NEQ	NEQ:length 10 v retail 40	y	-	-	-	-	-
+01228b98	0121a36c	EQ	P3_init_symbol_descriptive	n	013b8798	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf4b85f03@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228bf0	0121a3b0	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+01228c30	0121a3c0	EQ	P3_init_symbol_descriptive	y	013b89d4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0f4fe34a@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228c60	0121a420	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+01228ca0	0121a430	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+01228ce0	0121a440	EQ	P3_init_symbol_compiler_std	y	013b8a24	?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@A	compiler_std	-	_free
+01228d00	0121a460	EQ	P3_init_symbol_compiler_std	y	013b8a2c	?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	compiler_std	?g_AttitudeAnimNames@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A[compiler_std]:004cd670	_free
+01228d40	0121a4f0	EQ	P3_init_symbol_compiler_std	y	013b8a38	?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	compiler_std	-	_free
+01228d80	0121a580	EQ	P3_init_symbol_compiler_std	y	013b8a44	?ConversationAttitudeToAnimGroupName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	compiler_std	-	_free
+01228dd0	0121a630	EQ	P3_init_symbol_placeholder	y	013b8a54	?g_CStatic_00a38500_013b8a54@@3UCStatic_00a38500@@A	placeholder	?AttitudeSymbols@?A0xd0e14255@@3VCCRCSymbolMap@@A[unverified]:004cdc40 | ?g_MiscDefTypesSymbolMap@@3VCCRCSymbolMap@@A[unverified]:004cdb10,004ce1b0,004ce550	??1CStatic_00a38500@@QAE@XZ
+01228de0	0121a650	EQ	P3_init_symbol_descriptive	y	013b8a7c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x07aa31a3@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228df0	0121a670	EQ	P3_init_symbol_compiler_std	y	013b8a8c	?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@std@@V?$allocator@U?$pair@$$CB_K_K@std@@@2@@std@@A	compiler_std	-	_free
+01228e44	0121a6ac	EQ	P3_init_symbol_compiler_std	n	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	compiler_std	?g_BoastList@@3PAUSListNode@@A[unverified]:0056be00 | ?g_QuickAccessList@@3UCNodeList@@A[unverified]:00625ed0 | ?g_UIList@@3UCGlobalList@@A[unverified]:0047d78b | ?g_frontEndNodeList@@3UCNodeList@@A[unverified]:0047e07f	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
+01228e50	0121a6d0	EQ	P3_init_symbol_placeholder	y	013b8ad4	?g_list_013b8ad4@@3UCRetailList_node0xc@@A	placeholder	?GAlreadyHovered@CHoverable@NUISystem@@2V?$CRetailList@PAVCHoverable@NUISystem@@@2@A[unverified]:0055bb40 | ?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A[compiler_std]:0055bbf0 | ?HoveredComponents_013b8ad4@NUISystem@@3UCHoveredList@1@A[placeholder]:0053d970 | ?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A[unverified]:0055bf10 | ?g_hoverables@NUISystem@@3UCHoverableList@1@A[unverified]:0055bc30	??1CRetailList_node0xc@@QAE@XZ
+01228eb0	0121a790	EQ	P3_init_symbol_descriptive	y	013b8af8	?EASY_KEY@?A0x7d7ebb60@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228eba	0121a7ad	EQ	P3_init_symbol_unverified	n	013b8b0c	?DEFAULT_DEATH_RECOVERY_MARKER_NAME@?A0xc664f1a7@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228ec4	0121a87b	EQ	P3_init_symbol_unverified	n	013b8b38	?CrimeTotalText@?A0xf0c8871e@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228ece	0121a898	EQ	P3_init_symbol_unverified	n	013b8b3c	?CrimeTimeLeftText@?A0x8362631f@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228ed8	0121a7ca	EQ	P3_init_symbol_unverified	n	013b8b10	?CrimeText@?A0xc83685f6@@3PAVCCharString@@A	unverified	?CrimeText@?A0x6587d635@@3QBVCCharString@@B[unverified]:0057dc22	??_I@YGXPAXIHP6EX0@Z@Z
+01228eec	0121a8c1	EQ	P3_init_symbol_unverified	n	013b8b4c	?TITLE_NAME@?A0xe0063b66@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228ef6	0121a8de	EQ	P3_init_symbol_descriptive	n	013b8b50	?ITEM_DESCRIPTION_STRING@?A0x53502aad@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228f00	0121a8fb	EQ	P3_init_symbol_descriptive	y	013b8b54	?ITEM_NAME_TABLE_STRING@?A0x45eff878@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228f0a	0121a918	EQ	P3_init_symbol_descriptive	n	013b8b58	?ITEM_ICON_STRING@?A0x32b34606@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228f14	0121a8b5	NEQ	NEQ:length 10 v retail 17	n	-	-	-	-	-
+01228f25	0121a935	EQ	P3_init_symbol_unverified	n	013b8b60	?SPEC_SUBTITLE@?A0x70ef8569@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f2f	0121a952	EQ	P3_init_symbol_unverified	n	013b8b64	?BUY_SUBTITLE@?A0x0b7af975@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f39	0121a96f	EQ	P3_init_symbol_unverified	n	013b8b68	?SELL_SUBTITLE@?A0x8bc4af1d@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f43	0121a98c	EQ	P3_init_symbol_unverified	n	013b8b6c	?WANTED_SUBTITLE@?A0x1dcdbeaa@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f4d	0121a9a9	EQ	P3_init_symbol_unverified	n	013b8b70	?WEAPONS_SUBTITLE@?A0xe69ef92b@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f57	0121a9c6	EQ	P3_init_symbol_unverified	n	013b8b74	?CLOTHES_SUBTITLE@?A0x4de7d45b@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f61	0121a9e3	EQ	P3_init_symbol_unverified	n	013b8b78	?ITEMS_SUBTITLE@?A0x2e208b24@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f6b	0121aa00	EQ	P3_init_symbol_unverified	n	013b8b7c	?SELL_ITEM_DESC_STRING@?A0xa032e8e0@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f75	0121aa1d	EQ	P3_init_symbol_unverified	n	013b8b80	?BUY_ITEM_DESC_STRING@?A0x5c81317d@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228f7f	0121aa3a	EQ	P3_init_symbol_descriptive	n	013b8b84	?WANTED_ITEM_DESC_STRING@?A0xea9444b8@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228f89	0121aa57	EQ	P3_init_symbol_descriptive	n	013b8b88	?SELL_ITEM_ICON_STRING@?A0xdc2f3351@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228f93	0121aa74	EQ	P3_init_symbol_descriptive	n	013b8b8c	?BUY_ITEM_ICON_STRING@?A0x00ffc81e@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228f9d	0121aa91	EQ	P3_init_symbol_descriptive	n	013b8b90	?WANTED_ITEM_ICON_STRING@?A0x714ad7af@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228fa7	0121aaae	EQ	P3_init_symbol_unverified	n	013b8b94	?CATEGORY_CHILD_SELL_LIST_STRING@?A0x86fb2eda@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228fb1	0121aacb	EQ	P3_init_symbol_descriptive	n	013b8b98	?CLOTHING_TITLE_STRING@?A0xb85c05c4@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228fbb	0121aae8	EQ	P3_init_symbol_descriptive	n	013b8b9c	?CLOTHING_DESC_STRING@?A0xbc2584fa@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228fc5	0121ab05	EQ	P3_init_symbol_descriptive	n	013b8ba0	?CLOTHING_ICON_STRING@?A0xccf99279@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01228fcf	0121ab22	EQ	P3_init_symbol_unverified	n	013b8ba4	?BANK_HANDLE@?A0xe2e90f19@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01228ff7	0121ab94	EQ	P3_init_symbol_descriptive	n	013b8bb4	?WEAPON_TITLE_STRING@?A0x03204e1d@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122901f	0121ac08	EQ	P3_init_symbol_descriptive	n	013b8bc4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xa19f0267@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229030	0121ae20	NEQ	NEQ:length 10 v retail 40	y	-	-	-	-	-
+01229060	0121ae30	NEQ	NEQ:length 10 v retail 40	y	-	-	-	-	-
+01229090	0121ae90	EQ	P3_init_symbol_unverified	y	013b8c38	?RegisteredComponentDefaults@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	unverified	-	_free
+012290c0	0121ae40	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+01229120	0121ae80	NEQ	NEQ:length 10 v retail 43	y	-	-	-	-	-
+01229150	005eb180	EQ	P6_no_data_reloc	y	-	?no_text_entry@?5??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A ??1CWideString@@QAE@XZ	-	-	-
+01229160	005e9e70	EQ	P6_no_data_reloc	y	-	?no_text_entry@?1??GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z@4V3@A ??1CWideString@@QAE@XZ	-	-	-
+01229170	005eb3a0	EQ	P6_no_data_reloc	y	-	?no_text_entry@?1??GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z@4V3@A ??1CWideString@@QAE@XZ	-	-	-
+0122917a	0121ae9c	EQ	P3_init_symbol_unverified	n	013b8c60	?TITLE_NAME@?A0xe3c407d2@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+012291d0	0121df30	EQ	P3_init_symbol_descriptive	y	013ba878	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7bcbb210@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+012291e0	0121df50	EQ	P3_init_symbol_descriptive	y	013ba87c	?MISSING_ANIM_SHOW_IF_STARTS_WITH@?A0xe7ab6ec9@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+012291f0	0121df70	EQ	P3_init_symbol_descriptive	y	013ba880	?MISSING_ANIM_EMOTE_TEXT@?A0xccc5c60d@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01229200	0121df90	EQ	P3_init_symbol_descriptive	y	013ba884	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xdfbbed5e@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229210	0121dfb0	NEQ	NEQ:length 10 v retail 43	y	-	-	-	-	-
+01229240	0121dfc0	EQ	P3_init_symbol_descriptive	y	013ba894	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x581e5ba7@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229250	0121dfe0	EQ	P3_init_symbol_unverified	y	013ba898	?UNKNOWN_THREAT_OPINION_SOURCE@?A0x7b36d4b5@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229260	0121e010	EQ	P3_init_symbol_compiler_std	y	013ba8ac	?GlobalUpdateTCs@CTCBase@@1V?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@A	compiler_std	-	??1?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAE@XZ
+01229270	0121e000	EQ	P3_init_symbol_not_in_census	y	013ba89c	?g_CStatic_00687180_013ba89c@@3UCStatic_00687180@@A	not_in_census	?RegisteredTCs@CTCBase@@0V?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@A[unverified]:004ee23f,00686f10,00686f60,00686fa0	??1CStatic_00687180@@QAE@XZ
+01229280	0121e030	EQ	P3_init_symbol_compiler_std	y	013ba8bc	?RegisteredActionEvents@CCreatureActionBase@@0V?$map@VCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@std@@@4@@std@@A	compiler_std	-	_free
+012292e0	0121e070	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+01229340	0121e0b0	NEQ	NEQ:length 10 v retail 40	y	-	-	-	-	-
+01229370	006b3e60	EQ	P3_init_symbol_compiler_std	y	013ba8ec	?ThemeWeights@?9??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	compiler_std	-	_free
+01229390	006b42f0	EQ	P6_no_data_reloc	y	-	?interpolated_theme@?4??RenderUpdate@CEnvironment@@QAEXM@Z@4VCBlendedEnvironmentTheme@NEnvironmentInternal@@A ??1CBlendedEnvironmentTheme@NEnvironmentInternal@@QAE@XZ	-	-	-
+012293f0	0121e160	EQ	P2_other_binders	y	013bab0c	?GlobalSectionName@CLevelLoader@@2VCCharString@@A	pdb:egod	?g_DefaultSerialisationSectionName@@3VCCharString@@A[unverified]:004ca390,004caa00	??1CCharString@@QAE@XZ
+01229400	0121e180	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+01229440	0121e190	EQ	P3_init_symbol_descriptive	y	013bab18	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x972303c2@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229450	0121e1b0	EQ	P3_init_symbol_descriptive	y	013bab1c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xb6f1be8f@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229460	0121e1d0	EQ	P3_init_symbol_descriptive	y	013bab28	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xd5218bb5@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229480	0121e260	EQ	P3_init_symbol_unverified	y	013bab40	?WifeAppearanceDialogueGroupStemNames@CTCWife@@2PAVCCharString@@A	unverified	?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A[unverified]:00985f40	??1CCharString@@QAE@XZ
+012294c0	0121e380	EQ	P3_init_symbol_descriptive	y	013bab80	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x73710f0b@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+012294d0	0121e3a0	EQ	P3_init_symbol_unverified	y	013bab84	?InstructionsText@CTCTrophy@@2PAVCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+012294f0	0121e3e0	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+01229510	0121e3f0	NEQ	NEQ:length 10 v retail 27	y	-	-	-	-	-
+01229530	0121e410	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+01229550	0121e420	EQ	P3_init_symbol_unverified	y	013babb0	?DEFAULT_ATTACK_PATTERN_DEF_NAME@?A0x68b09e19@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229560	0121e440	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+012295a0	0121e450	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+012295e0	0121e460	EQ	P3_init_symbol_unverified	y	013babc8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x298b7d4f@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+012295f0	0121e480	EQ	P3_init_symbol_unverified	y	013babd0	?AttitudeStrings@COpinionReactionManager@@2PAVCCharString@@A	unverified	?AttitudeStrings@COpinionReactionManager@@0QBVCCharString@@B[pdb:egod]:00683c10,006d0410,007018b0,00890970,00982eb0,00982f10,00982f70,00985f40	??1CCharString@@QAE@XZ
+01229630	0070d940	EQ	P3_init_symbol_compiler_std	y	013bac20	?sorted_combination_anims@?BH@??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	compiler_std	-	_free
+012297f0	0121e940	EQ	P1_closes	y	013bac98	?BUILDING_BOUNDRY@@3VCCharString@@B	pdb:egod	-	??1CCharString@@QAE@XZ
+01229860	0121ea20	EQ	P2_other_binders	y	013bacb4	?SHOT_CREATION_DUMMY@@3VCCharString@@B	pdb:egod	?SHOT_CREATION_DUMMY@@3VCCharString@@A[unverified]:007bf000	??1CCharString@@QAE@XZ
+01229870	0121ea40	EQ	P2_other_binders	y	013bacb8	?SHOT_CREATION_POINT@@3VCCharString@@B	pdb:egod	?SHOT_CREATION_POINT@@3VCCharString@@A[unverified]:007bf000	??1CCharString@@QAE@XZ
+01229920	0121eba0	EQ	P2_other_binders	y	013bace4	?ST_HEAD_TURN_H@@3VCCharString@@B	pdb:egod	?g_CCharString_013bace4@@3VCCharString@@A[placeholder]:00753ba0	??1CCharString@@QAE@XZ
+01229930	0121ebc0	EQ	P2_other_binders	y	013bace8	?ST_HEAD_TURN_V@@3VCCharString@@B	pdb:egod	?g_CCharString_013bace8@@3VCCharString@@A[placeholder]:00753ba0	??1CCharString@@QAE@XZ
+01229990	0121ec80	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+012299b0	0121eca0	EQ	P3_init_symbol_placeholder	y	013bad28	?g_CCharString_013bad28@@3VCCharString@@A	placeholder	-	??1CCharString@@QAE@XZ
+012299c0	0121ecc0	EQ	P3_init_symbol_descriptive	y	013bad2c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x07854180@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+012299d0	0121ece0	EQ	P3_init_symbol_unverified	y	013bad30	?SHEATH_ACTION_NAME@?A0x8156a6af@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229a00	0121ed40	EQ	P3_init_symbol_unverified	y	013bad3c	?SClockTurnAnim@?A0xe64557f5@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229a10	0121ed80	NEQ	NEQ:length 10 v retail 11	y	-	-	-	-	-
+01229a20	0121ed70	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+01229a40	0121ed90	EQ	P3_init_symbol_descriptive	y	013bad5c	?CLOCKWISE_90@?A0x0a9bc7fd@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229a50	0121edb0	EQ	P3_init_symbol_descriptive	y	013bad60	?ANTI_CLOCKWISE_90@?A0x409dcdfe@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229a60	0121edd0	EQ	P3_init_symbol_descriptive	y	013bad64	?CLOCKWISE_180@?A0xe3017234@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229a70	0121edf0	EQ	P3_init_symbol_descriptive	y	013bad68	?ANTI_CLOCKWISE_180@?A0xe591db3d@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229a80	0121ee30	EQ	P3_init_symbol_unverified	y	013bad8c	?CLOSED_STRING_NAME@?A0x2fa1d71b@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229a90	0121ee50	EQ	P3_init_symbol_unverified	y	013bad90	?LINE_STRING_NAME@?A0xe82df3cf@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229aa0	0121ee70	EQ	P3_init_symbol_unverified	y	013bad94	?LEGACY_SHAPE_TYPE@?A0xb00ad5fa@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229ab0	0121ee20	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+01229ad0	0121ee90	EQ	P3_init_symbol_unverified	y	013bad98	?MISSING_AUGMENTATION_TEXT@?A0x1cbef08e@@3VCWideString@@A	unverified	-	??1CWideString@@QAE@XZ
+01229ae0	0121eeb0	EQ	P3_init_symbol_descriptive	y	013bad9c	?MISSING_EMPTY_TEXT@?A0xea416117@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+01229af0	0121eed0	EQ	P3_init_symbol_descriptive	y	013bada4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x044d7689@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b00	0121eef0	EQ	P3_init_symbol_descriptive	y	013bada8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x93d267a0@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b10	0121ef10	EQ	P3_init_symbol_descriptive	y	013badac	?QUEST_CARD_POS_MARKER_NAME_PREFIX@?A0x68598555@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b20	0121ef30	EQ	P3_init_symbol_placeholder	y	013badb4	?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	placeholder	?g_DoorTypeSymbolMap@@3VCSymbolMap@@A[unverified]:0077f510	??1CStatic_009e5200@@QAE@XZ
+01229b30	0121ef50	EQ	P3_init_symbol_descriptive	y	013baddc	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0f609369@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b50	0121efa0	EQ	P3_init_symbol_descriptive	y	013bade4	?BOASTING_CROWD_HOOK_QUEST_NAME@?A0xbe48c9b3@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b60	0121efc0	EQ	P3_init_symbol_unverified	y	013bade8	?BOASTING_CROWD_MEMBER_SCRIPT_NAME@?A0x8ca511b7@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229b70	0121efe0	EQ	P3_init_symbol_unverified	y	013badec	?BOASTING_CROWD_MARKER_SCRIPT_NAME@?A0x06ec41fc@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229b80	0121f000	EQ	P3_init_symbol_descriptive	y	013badf0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf79c7a4a@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b8a	0121f01d	EQ	P3_init_symbol_descriptive	n	013badf4	?STrapUntriggeredAnimName@?A0xd2177068@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229b94	0121f03a	EQ	P3_init_symbol_unverified	n	013badf8	?STrapTrigger@?A0xf9750807@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229b9e	0121f057	EQ	P3_init_symbol_unverified	n	013badfc	?STrapReset@?A0xca2e0518@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229ba8	0121f074	EQ	P3_init_symbol_descriptive	n	013bae00	?STrapCycle@?A0x25d22fc3@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229bc0	0121f0a0	EQ	P3_init_symbol_descriptive	y	013bae08	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x723e9849@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229bd0	0121f0c0	EQ	P3_init_symbol_descriptive	y	013bae0c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xe5a18960@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229be0	0121f0e0	EQ	P3_init_symbol_compiler_std	y	013bae2c	?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A	compiler_std	-	_free
+01229c40	0121f120	EQ	P3_init_symbol_compiler_std	y	013bae38	?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A	compiler_std	-	_free
+01229ca0	0121f160	EQ	P3_init_symbol_compiler_std	y	013bae44	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	compiler_std	-	_free
+01229d00	0121f1a0	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+01229d60	0121f1e0	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+01229dc0	0121f240	EQ	P3_init_symbol_descriptive	y	013bae6c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x41f65924@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229dd0	007e4d70	EQ	P6_no_data_reloc	y	-	?no_text_entry@?1??GetText@CTCBetting@@QAE?AVCWideString@@K@Z@4V3@A ??1CWideString@@QAE@XZ	-	-	-
+01229de0	007e5ff0	EQ	P6_no_data_reloc	y	-	?no_text_entry@?1??GetTextWithNarrator@CTCOracleMinigame@@QAE?AVCWideString@@K@Z@4V3@A ??1CWideString@@QAE@XZ	-	-	-
+01229e10	007e7580	EQ	P6_no_data_reloc	y	-	?no_text_entry@?1??GetText@CTCFireheartMinigame@@QAE?AVCWideString@@K@Z@4V3@A ??1CWideString@@QAE@XZ	-	-	-
+01229e20	0121f2d0	EQ	P3_init_symbol_unverified	y	013baeb0	?BlockNames@CTCFireheartMinigame@@2PAY03VCCharString@@A	unverified	?g_FireheartMarkerNames@@3PAY03VCCharString@@A[unverified]:007e78e0	??1CCharString@@QAE@XZ
+01229e40	0121f3f0	NEQ	NEQ:length 10 v retail 27	y	-	-	-	-	-
+01229e60	0121f410	NEQ	NEQ:length 10 v retail 27	y	-	-	-	-	-
+01229e80	0121f430	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+01229ee0	0121f470	EQ	P3_init_symbol_descriptive	y	013baf0c	?DECAPITATION_DUMMY_OBJECT_NAME@?A0x8d17440a@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+01229ef0	0121f490	NEQ	NEQ:length 10 v retail 27	y	-	-	-	-	-
+01229f10	0121f4b0	EQ	P3_init_symbol_unverified	y	013baf24	?BOASTING_POSITION_NAME_PREFIX@?A0x73ed68c4@@3VCCharString@@A	unverified	?BOASTING_POSITION_NAME_PREFIX@?A0xa774ebe1@@3VCCharString@@B[unverified]:00814260	??1CCharString@@QAE@XZ
+01229f20	0121f4d0	EQ	P3_init_symbol_unverified	y	013baf28	?BOASTING_DRUM_DEF_NAME@?A0xc939891a@@3VCCharString@@A	unverified	?BOASTING_DRUM_DEF_NAME@?A0xa774ebe1@@3VCCharString@@B[unverified]:00814260	??1CCharString@@QAE@XZ
+01229f30	0121f4f0	EQ	P3_init_symbol_compiler_std	y	013baf2c	?RegisteredHitLocationCodelets@CHitLocation@NHitLocations@@0V?$map@W4EHitLocationCodelet@@P6IXAAVCThing@@ABVCHitParameters@@@ZU?$less@W4EHitLocationCodelet@@@std@@V?$allocator@U?$pair@$$CBW4EHitLocationCodelet@@P6IXAAVCThing@@ABVCHitParameters@@@Z@std@@@5@@std@@A	compiler_std	-	_free
+01229f90	0121f530	EQ	P6_no_data_reloc	y	-	_minimapFilePathArtist ??1CWideString@@QAE@XZ	-	-	-
+01229fa0	0121f550	EQ	P6_no_data_reloc	y	-	_minimapFilePathProgmr ??1CWideString@@QAE@XZ	-	-	-
+01229fb0	0121f570	EQ	P3_init_symbol_unverified	y	013baf40	?DEAD_ANIM_NAME@?A0x4dc95a68@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+01229fc0	0121f590	EQ	P3_init_symbol_unverified	y	013baf44	?hit_pos@?A0xeaad8156@@3VCEnginePrimitiveHandle@@A	unverified	-	??1CBaseClass@@UAE@XZ
+0122a010	0121f5c0	EQ	P3_init_symbol_unverified	y	013baf4c	?hit_dir@?A0x6d0837af@@3VCEnginePrimitiveHandle@@A	unverified	-	??1CBaseClass@@UAE@XZ
+0122a060	0121f5f0	EQ	P3_init_symbol_descriptive	y	013baf58	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xff79a8a3@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a080	0121f640	EQ	P3_init_symbol_descriptive	y	013bafa0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc5bc57de@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a090	0121f660	EQ	P3_init_symbol_descriptive	y	013bafa4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x522346f7@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a0a0	0121f680	EQ	P3_init_symbol_compiler_std	y	013bafa8	?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceIsValidType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@4@@std@@A	compiler_std	-	_free
+0122a100	0121f6c0	EQ	P3_init_symbol_compiler_std	y	013bafb4	?OnStartModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStartModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStartModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A	compiler_std	-	_free
+0122a160	0121f700	EQ	P3_init_symbol_compiler_std	y	013bafc0	?OnStopModules@CCombatSequenceBase@@1V?$map@W4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceOnStopModuleType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceOnStopModuleType@@P6IXAAVCThingCreatureBase@@0@Z@std@@@4@@std@@A	compiler_std	-	_free
+0122a1c0	0121f740	EQ	P3_init_symbol_placeholder	y	013bafcc	?g_CCharString_013bafcc@@3VCCharString@@A	placeholder	-	??1CCharString@@QAE@XZ
+0122a1d0	0121f760	EQ	P3_init_symbol_unverified	y	013bafd4	?DEFAULT_SLEEP_ANIM_NAME@?A0xbb2e8c57@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a1e0	0121f810	EQ	P6_no_data_reloc	y	-	_WeaponPosLeftFootHelperName ??1CCharString@@QAE@XZ	-	-	-
+0122a1f0	0121f830	EQ	P6_no_data_reloc	y	-	_WeaponPosRightFootHelperName ??1CCharString@@QAE@XZ	-	-	-
+0122a200	0121f850	EQ	P3_init_symbol_compiler_std	y	013bb000	?GlobalList@LSocket@LHNetworkLib@@2V?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@A	compiler_std	?g_Sockets@@3UCSocketList@@A[unverified]:008f9780	??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ
+0122a20a	0121f86f	EQ	P1_closes	n	013bb008	?StateGroupInfo@CAIBrain@@0QBVCAIStateGroupInfo@@B	pdb:egod	-	??_I@YGXPAXIHP6EX0@Z@Z
+0122a230	01221840	EQ	P3_init_symbol_placeholder	y	013bb664	?g_list_013bb664@@3UCRetailList_node0xc@@A	placeholder	?ListOfSocketContainers@LSocketServer@@2V?$list@PAVLSocketServer@@@@A[unverified]:0090aec0 | ?ListOfSocketContainers@LSocketServer@LHNetworkLib@@2V?$list@PAVLSocketServer@LHNetworkLib@@V?$allocator@PAVLSocketServer@LHNetworkLib@@@std@@@std@@A[compiler_std]:0090aa40,0090b160	??1CRetailList_node0xc@@QAE@XZ
+0122a240	01221860	EQ	P3_init_symbol_descriptive	y	013bb668	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xbbf0e5a8@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a250	01221880	EQ	P3_init_symbol_unverified	y	013bb66c	?SIT_ON_FLOOR_ANIM_NAME@?A0x8667e11e@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a260	012218a0	EQ	P3_init_symbol_unverified	y	013bb670	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x3d68f0b9@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a270	012218c0	EQ	P3_init_symbol_unverified	y	013bb674	?LOG_DEF_NAME@?A0xe6f504ad@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a280	012218e0	EQ	P3_init_symbol_unverified	y	013bb678	?PICK_UP_ANIM_NAME@?A0x3814e061@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a290	01221900	EQ	P3_init_symbol_unverified	y	013bb67c	?HOLDING_LOG_ANIM_NAME@?A0xe52b9d0b@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a2a0	01221920	EQ	P3_init_symbol_unverified	y	013bb680	?PUT_LOG_IN_BONFIRE_ANIM_NAME@?A0xec0cf86a@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a2b0	01221940	EQ	P3_init_symbol_unverified	y	013bb684	?SUCCESS_STRING@?A0x574e5e8e@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a2c0	01221960	EQ	P3_init_symbol_unverified	y	013bb688	?FAILURE_STRING@?A0xe55512d5@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a2d0	01221980	EQ	P3_init_symbol_unverified	y	013bb690	?TEXT_TO_SAY@?A0xda79f0ab@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a2e0	012219a0	EQ	P3_init_symbol_descriptive	y	013bb694	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x9128320f@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a300	012219c0	EQ	P3_init_symbol_descriptive	y	013bb6c0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x06b72326@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a310	012219e0	EQ	P3_init_symbol_descriptive	y	013bb6c4	?HEED_STRING@?A0xb5e192fd@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a320	01221a00	EQ	P3_init_symbol_descriptive	y	013bb6c8	?IGNORE_STRING@?A0x0ba7f650@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a330	01221a20	EQ	P3_init_symbol_descriptive	y	013bb6cc	?RUN_AWAY_STRING@?A0xdda2c3a4@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a340	01221a40	EQ	P3_init_symbol_descriptive	y	013bb6d0	?SEEN_MINOR_CRIME_STRING@?A0xca6b87f2@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a350	01221a60	EQ	P3_init_symbol_descriptive	y	013bb6d4	?SEEN_MODERATE_CRIME_STRING@?A0x4993dd80@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a360	01221a80	EQ	P3_init_symbol_descriptive	y	013bb6d8	?SEEN_SERIOUS_CRIME_STRING@?A0x0430045d@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a370	01221aa0	EQ	P3_init_symbol_unverified	y	013bb6dc	?SIT_ON_CHAIR_ANIM_NAME@?A0xa8f7ee0c@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a380	01221ac0	EQ	P3_init_symbol_unverified	y	013bb6e0	?GET_UP_FROM_CHAIR_ANIM_NAME@?A0x322a42e6@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a390	01221ae0	EQ	P3_init_symbol_unverified	y	013bb6e4	?SIT_ON_BENCH_ANIM_NAME@?A0xafa44586@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a3a0	01221b00	EQ	P3_init_symbol_unverified	y	013bb6e8	?GET_UP_FROM_BENCH_ANIM_NAME@?A0x5d8439b6@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a3b0	01221b20	EQ	P3_init_symbol_unverified	y	013bb6ec	?SIT_ON_FLOOR_ANIM_NAME@?A0xe6f1515e@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a3c0	01221b40	EQ	P3_init_symbol_descriptive	y	013bb6f0	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x8863d9a7@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a3d0	01221bb0	EQ	P3_init_symbol_unverified	y	013bb704	?SIT_ON_FLOOR_ANIM_NAME@?A0xc524b8e9@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a3e0	01221bd0	EQ	P3_init_symbol_unverified	y	013bb708	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0xabb63010@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a3f0	01221c20	EQ	P3_init_symbol_descriptive	y	013bb71c	?PICK_UP_ANIM_NAME_LEVEL1@?A0x4a0c5b5f@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a400	01221c40	EQ	P3_init_symbol_descriptive	y	013bb720	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL1@?A0x535c3e81@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a410	01221c60	EQ	P3_init_symbol_descriptive	y	013bb724	?PICK_UP_ANIM_NAME_LEVEL2@?A0xaf3e1535@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a420	01221c80	EQ	P3_init_symbol_descriptive	y	013bb728	?PUT_CRATE_IN_PILE_ANIM_NAME_LEVEL2@?A0x85813e8c@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a430	01221ca0	EQ	P3_init_symbol_descriptive	y	013bb72c	?NAME_OF_BITCHIN_BOWL@?A0x87836f99@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a440	01221cd0	EQ	P3_init_symbol_descriptive	y	013bb734	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x07f6f2a6@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a450	01221d00	EQ	P3_init_symbol_descriptive	y	013bb740	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xdaa9361b@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a460	01221d20	EQ	P1_closes	y	013bb748	?Behaviours@CAIStateGroup_OpinionReactionRoot@@0QBVCOpinionReactionBehaviour@@B	pdb:egod	-	??1CCharString@@QAE@XZ
+0122a480	01223c60	EQ	P3_init_symbol_descriptive	y	013bc3a0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x9d4a22be@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a490	01223c90	EQ	P3_init_symbol_descriptive	y	013bc3a8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x6b025257@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a4a0	01223cc0	EQ	P3_init_symbol_unverified	y	013bc440	?NoneStr@CShaderStats@?A0xfb87d251@@2VCCharString@@A	unverified	?NoneStr@CShaderStats@?A0x12593912@@2VCCharString@@B[unverified]:0098dd10	??1CCharString@@QAE@XZ
+0122a4b0	01223ce0	EQ	P3_init_symbol_placeholder	y	013bc444	?g_CStatic_0098dd10_013bc444@@3UCStatic_0098dd10@@A	placeholder	-	??1CStatic_0098dd10@@QAE@XZ
+0122a4c0	01223d00	EQ	P1_closes	y	013bc470	?SingletonInstance@CShaderRenderManager@@0V1@A	pdb:egod	-	??1CShaderRenderManager@@UAE@XZ
+0122a4d0	01223d20	EQ	P3_init_symbol_placeholder	y	013bc870	?g_CThreadedFileManager_013bc870@@3VCThreadedFileManager@@A	placeholder	?Manager@CThreadedFile@@0VCThreadedFileManager@@A[pdb:egod]:0098f090 | ?g_AutoTinyThunkObject_013bc870@@3UAutoTinyThunkTarget@@A[placeholder]:0098f0e0,0098f370 | ?g_ThreadedFileManager@@3VCThreadedFileManager@@A[unverified]:00401b80,0098ec40,0098ec70,0098ec90,0098f350,00991450	??1CThreadedFileManager@@QAE@XZ
+0122a4f0	01223d40	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+0122a550	01223da0	NEQ	NEQ:length 10 v retail 78	y	-	-	-	-	-
+0122a5a0	01223dc0	EQ	P2_other_binders	y	013bca28	?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B	pdb:egod	?g_RegistryKeyLocation@@3VCWideString@@A[unverified]:00401fe0	??1CWideString@@QAE@XZ
+0122a5e0	01223ec0	EQ	P2_other_binders	y	013bd804	?NullString@CCharString@@2V1@A	pdb:egod	?g_EmptyName@@3VCCharString@@A[unverified]:007791f0,00779260,007792d0 | ?g_EmptyQuestName@@3VCCharString@@A[unverified]:004af3c0 | ?g_defaultQuestName@@3VCCharString@@A[unverified]:004b0540	?UnassignString@CCharString@@IAEXXZ
+0122a600	01223ee0	EQ	P3_init_symbol_not_in_census	y	013c5a80	?g_CStatic_009f9f70_013c5a80@@3UCStatic_009f9f70@@A	not_in_census	?GFontTextureCache@?A0x837960d0@@3VCTexture@@A[unverified]:009a23e0,009a25d0,009a3640	??1CStatic_009f9f70@@QAE@XZ
+0122a610	01223fc0	EQ	P3_init_symbol_unverified	y	013c82f8	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A	unverified	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A[pdb:egod]:009a2000	??3@YAXPAX@Z
+0122a660	01223ef0	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+0122a680	01223ff0	EQ	P3_init_symbol_descriptive	y	013ca618	?GSystemManager@@3VCSystemManager@@A	descriptive	-	??1CSystemManager@@UAE@XZ
+0122a690	01224030	EQ	P3_init_symbol_descriptive	y	013ca7d4	?SymbolHeaderDir@NBankFileManager@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+0122a6a0	01224010	EQ	P3_init_symbol_placeholder	y	013ca79c	?g_CStatic_009a7ac0_013ca79c@@3UCStatic_009a7ac0@@A	placeholder	?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A[pdb:egod]:00402510,00415070,0042ec7c,009cf3a0,009d56c0,00b3cb30 | ?g_BankFileManager@@3UCBankFileManager@@A[unverified]:00401b80 | ?g_BankFileManager@@3VCBankFileManager@@A[unverified]:009d06f0,00b3b8e0 | ?g_bankFileManager@@3UCBankFileManager@@A[unverified]:009cb960,009d9a30	??1CStatic_009a7ac0@@QAE@XZ
+0122a6c0	01224070	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+0122a780	012240a0	EQ	P2_other_binders	y	013ca828	?GDefStringTable@@3VCDefStringTable@@A	pdb:egod	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A[unverified]:005dcf70	??1CDefStringTable@@QAE@XZ
+0122a790	01224100	EQ	P1_closes	y	013ca878	?LogFile@NProfileTimer@@3VCDiskFileWin32@@A	pdb:egod	-	??1CBaseClassNonCopyable@@MAE@XZ
+0122a7c0	012240c0	NEQ	NEQ:length 10 v retail 84	y	-	-	-	-	-
+0122a820	01224140	EQ	P3_init_symbol_placeholder	y	013ca8a8	?CUnprovenGlobal_013CA8A8@@3VCVertexShaderConstantLayoutEmpty@@A	placeholder	_GVertexShaderConstantLayoutEmpty[unverified]:009d8cf0,009d9c80,009da9f0	??1CVertexShaderConstantLayout@@UAE@XZ
+0122a870	01224170	EQ	P6_no_data_reloc	y	-	_GNullName ??1CCharString@@QAE@XZ	-	-	-
+0122a890	012241b0	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+0122a8d0	012241d0	EQ	P3_init_symbol_unverified	y	013caa48	?OPEN_BRACKET@?A0x42e2ffa8@@3VCCharString@@A	unverified	-	??1CCharString@@QAE@XZ
+0122a8e0	012241f0	EQ	P3_init_symbol_descriptive	y	013caa4c	?CLOSE_BRACKET@?A0x7a4b05a7@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a8f0	01224210	EQ	P3_init_symbol_descriptive	y	013caa50	?SEPARATOR@?A0x9a0e3307@@3VCCharString@@A	descriptive	-	??1CCharString@@QAE@XZ
+0122a940	009f0240	EQ	P6_no_data_reloc	y	-	?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A ??1CCharString@@QAE@XZ ?desc@?4??GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@2@K@Z@4U32@A ??1CCharString@@QAE@XZ	-	-	-
+0122a9a0	01224240	NEQ	NEQ:length 10 v retail 61	y	-	-	-	-	-
+0122a9e0	01224250	EQ	P1_closes	y	013cb2f8	?GInkeyBuffer@@3VCInkeyBuffer@@A	pdb:egod	-	??1CInitBaseClass@@UAE@XZ
+0122a9f0	01224270	EQ	P3_init_symbol_placeholder	y	013cb498	?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A	placeholder	?GScratchBuffer@@3VCScratchBuffer@@A[pdb:egod]:00bf3b60 | ?g_ScratchBuffer@@3VCScratchBuffer@@A[unverified]:00416148,004161a7,009a60d0,009a6610,00a50c20,00a99510,00a9b740,00bde860,00be8920	??1CInitBaseClass@@UAE@XZ
+0122aa00	01224290	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+0122aa40	012242a0	EQ	P3_init_symbol_compiler_std	y	013d2770	?LoadingCallbacks@CAsyncLoadingMemoryPool@@2V?$vector@PAVCAsyncLoadingProcessCallback@@V?$allocator@PAVCAsyncLoadingProcessCallback@@@std@@@std@@A	compiler_std	-	_free
+0122aa60	012242d0	EQ	P6_no_data_reloc	y	-	_GNullName ??1CCharString@@QAE@XZ	-	-	-
+0122aa70	012242f0	EQ	P2_other_binders	y	013d27e8	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A	pdb:egod	?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A[unverified]:00a38670,00a39010	??1CWideString@@QAE@XZ
+0122aa80	01224310	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+0122aaa0	01224320	EQ	P3_init_symbol_placeholder	y	013d2834	?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	placeholder	?AgentLists@CNavigatorExternalInterface@@2V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A[compiler_std]:00a47d10,00a47d80 | ?g_registeredObstacles@@3UCObstaclesList@@A[unverified]:006cd890,006cdd50	??1CAgentLists_Retail@@QAE@XZ
+0122aab0	012243c0	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+0122aaf0	01224420	NEQ	NEQ:length 10 v retail 17	y	-	-	-	-	-
+0122ab10	01224450	EQ	P3_init_symbol_descriptive	y	013d2db0	?MatrixBufferPool@@3VCSimpleMemoryPool@@A	descriptive	-	??1CBaseClassNonCopyable@@MAE@XZ
+0122ab30	01224470	EQ	P3_init_symbol_descriptive	y	013d2dcc	?VectorBufferPool@@3VCSimpleMemoryPool@@A	descriptive	-	??1CBaseClassNonCopyable@@MAE@XZ
+0122ab50	01224490	EQ	P3_init_symbol_descriptive	y	013d2de8	?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A	descriptive	-	??1CBaseClassNonCopyable@@MAE@XZ
+0122ac30	012244e0	NEQ	NEQ:length 10 v retail 57	y	-	-	-	-	-
+0122ac70	012244f0	EQ	P3_init_symbol_placeholder	y	013d2e38	?g_UnprovenDynamicHeap_013D2E38@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	placeholder	?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A[unverified]:00af8620,00af8680	??1CDynamicObjectHeapBase@@UAE@XZ
+0122ac90	01224540	EQ	P3_init_symbol_unverified	y	013d7e50	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	unverified	?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A[unverified]:00af8650,00af86c0	??1CDynamicObjectHeapBase@@UAE@XZ
+0122acb0	01224590	EQ	P3_init_symbol_placeholder	y	01427e20	?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	placeholder	?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A[unverified]:00af8ad0,00af8b00	??1CDynamicObjectHeapBase@@UAE@XZ
+0122ad00	012246e0	NEQ	NEQ:length 10 v retail 30	y	-	-	-	-	-
+0122ad20	01224730	NEQ	NEQ:length 10 v retail 30	y	-	-	-	-	-
+0122ad40	01224780	NEQ	NEQ:length 10 v retail 30	y	-	-	-	-	-
+0122ad60	00b4ac10	EQ	P6_no_data_reloc	y	-	?empty_scene@?1???0CEnginePrimitiveRenderer2D@@QAE@XZ@4V?$CArray@PAVCEngineScene@@@@A _free	-	-	-
+0122ad80	012248d0	NEQ	NEQ:length 10 v retail 43	y	-	-	-	-	-
+0122adb0	00bdf100	EQ	P6_no_data_reloc	y	-	?sphere_list@?1??CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ@4V?$vector@VC3DBoundingSphere@@V?$allocator@VC3DBoundingSphere@@@std@@@std@@A _free	-	-	-
+0122add0	01224b00	EQ	P3_init_symbol_descriptive	y	0143bafc	?g_soundLock@@3VPKCCriticalSection@@A	descriptive	-	??1PKCCriticalSection@@QAE@XZ
+0122ade0	01224b20	EQ	P3_init_symbol_placeholder	y	0143bb14	?g_lock_0143bb14@@3VPKCCriticalSection@@A	placeholder	?g_AtmosProfileSection_0143bb14@@3PAEA[placeholder]:00c14820,00c14930,00c1e570 | ?g_AudioProfileSection_0143bb14@@3PAEA[placeholder]:00c0aa10,00c0ac00,00c11150,00c15f10,00c1e4d0 | ?g_lock_0143bb14@@3UCGlobalLockTarget@@A[placeholder]:00c12300 | ?g_settingsLock@@3VPKCCriticalSection@@A[unverified]:00c0af90,00c0b060,00c10a90,00c10d40,00c12e50,00c14b50,00c14bc0	??1PKCCriticalSection@@QAE@XZ
+0122adf0	01224b40	EQ	P3_init_symbol_placeholder	y	0143bb34	?g_DefaultAllocator_0143bb34@@3VCDefaultAllocator_00c166f0@@A	placeholder	-	??1CDefaultAllocator_00c166f0@@QAE@XZ
+0122ae00	01224b60	EQ	P3_init_symbol_descriptive	y	0143bb3c	?g_EmptyCString@@3VCString@@A	descriptive	-	??1CString@@QAE@XZ
+0122ae10	01224b80	EQ	P3_init_symbol_placeholder	y	0143bc00	?g_CStatic_00c3c8a0_0143bc00@@3UCStatic_00c3c8a0@@A	placeholder	?g_nodePool_0143bc00@@3UCNodePool_00c3cde0@@A[placeholder]:00c3cde0 | ?g_objectPool_0143bc00@@3UCObjectPool_0143bc00@@A[placeholder]:00c3cd00 | ?g_slot_0143bc00@@3UCSlot_00c3cb30@@A[placeholder]:00c3d160	??1CStatic_00c3c8a0@@QAE@XZ
+0122ae20	01224ba0	EQ	P3_init_symbol_placeholder	y	0143bb58	?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A	placeholder	?CODA@@3VCCodaContext@@A[unverified]:00c335c0,00c33690,00c35dd0,00c35e30,00c3da00,00c3da60,00c3db80,00c3dfd0,00c41060,00c41990,00c41a20,00c41fb0,00c44090,00c44100,00c54c10,00c597e0,00c5b7c0 | ?gErrorState@@3UCErrorState@@A[unverified]:00c43ec0 | ?g_AutoTinyThunkObject@@3UAutoTinyThunkTarget@@A[unverified]:00c336a0,00c33810,00c35980 | ?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A[placeholder]:00c33600,00c33820,00c33990 | ?g_ErrorState@@3UCErrorState@@A[unverified]:00c44360 | ?g_allocInstance@@3UAlloc@@A[unverified]:00c33670 | ?g_audioSystem@@3UCAudioSystem@@A[unverified]:00c334d0,00c33590,00c336f0,00c33dc0,00c35990,00c35a10,00c35ec0 | ?g_audioSystem@@3VCAudioSystem@@A[unverified]:00c3dde0,00c42dd0,00c43390,00c43d30,00c43e20,00c43f80,00c44460,00c449c0 | ?g_errSink@@3UErrSink@@A[unverified]:00c3c5d0 | ?g_listenerStateFactory@@3UCListenerStateFactory@@A[unverified]:00c52980 | ?g_resultLog_0143bb58@@3UCResultLog_0143bb58@@A[placeholder]:00c3cd00	??1CStatic_00c3d7d0@@QAE@XZ
+0122ae30	01224bc0	EQ	P3_init_symbol_unverified	y	0143bdb0	?g_AudioContext@@3UCAudioContext@@A	unverified	?g_OpenAL@@3VCSalOpenAL@@A[unverified]:00c4dc40,00c4de00,00c4e1b0,00c57800,00c579c0,00c57af0,00c57b60,00c57c90,00c57d80,00c71820,00c71870,00c71cf0,00c71e10,00c71e90,00c72620,00c727b0,00c72800,00c72930,00c72a40,00c72af0,00c72c40,00c72d00,00c72e00,00c73050,00c733d0,00c880a0	??1CAudioContext@@QAE@XZ
+0122ae40	01224be0	EQ	P3_init_symbol_descriptive	y	0143bf88	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	descriptive	-	??1CSalSwBuffer@@UAE@XZ
+0122ae60	01224c50	EQ	P3_init_symbol_unverified	y	0143e8ec	?NullString@CScriptThing@@2VCCharString@@A	unverified	?NullString@CScriptThing@@1VCCharString@@A[pdb:egod]:004aa8b0,004aa8d0,004aa900,004aa9e0,004aaa10,008d0c50,008d0e00,00d71b30,00d73c70,00d75060,00d767f0,00da8970,00df6010,00e01900,00e2b090,00e2e520,00e2ec30,00e39140,00e5e5a0,00e5ebd0,00e6a0b0,00e9cb20,00edbd80,00eec410,00f08590,00f1eed0	??1CCharString@@QAE@XZ
+0122ae6a	01224c83	EQ	P3_init_symbol_descriptive	n	0143e908	?g_ScriptFormattedText@@3VCWideString@@A	descriptive	-	??1CWideString@@QAE@XZ
+0122ae74	01224ca5	EQ	P1_closes	n	0143e91c	?GlobalConsoleCutsceneName@@3VCCharString@@A	pdb:egod	-	??1CCharString@@QAE@XZ
+0122ae7e	01224c99	EQ	P1_closes	n	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	pdb:egod	-	-
+0122aeb0	01224cd0	EQ	P2_other_binders	y	0143e920	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	pdb:egod	?g_value_0143e920@@3HA[placeholder]:00cd3ef0	??3@YAXPAX@Z

@@ -1,0 +1,50 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b GATED_AT=253ee34521
+/dev/vda        252G   62G  7.4G  90% /
+[step 0] 13:47:14 +0s
+[step 0b] 13:47:23 +9s
+[step 0e] 13:47:31 +17s
+header snapshot: 27 staged sources / tests (0 new); HDR_AS_HEAD 3 rows
+[step 1] 13:47:32 +18s
+include_gate: 27 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 11 src/compiled include(s) checked in 52 file(s)
+[step 1e] 13:47:34 +20s
+header policy: 27 staged sources / tests, 0 gained warnings, 11 notes (HDR_GATE.txt)
+[step 1b] 13:47:35 +21s
+catalog edits 0
+oracle edits 9
+rows: 0; owners: 26
+[step 2] 13:47:36 +22s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 13:47:37 +23s
+table lines 11 to apply; 0 adds already in the table
+{'delete': 11} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1026, now 1026; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+[step 3d] 13:47:38 +24s
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16369 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 5 landed candidate objects
+orphan check: symbol cache 5 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?SHOT_CREATION_DUMMY@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?SHOT_CREATION_POINT@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyReverseLoopObjects_013bb768@@3PAUAutoTinyReverseLoopTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bacb4@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bacb8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bace4@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013bace8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyThunkObject_013d27e8@@3UAutoTinyThunkTarget@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharString_013bace4@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_CCharString_013bace8@@3VCCharString@@A: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 13:47:49 +35s
+# residual binders: 0
+[step 4] 13:47:57 +43s
+regrade 21 / 26 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step stop] 13:48:24 +70s
+CHAIN_STOP regrade 21/26

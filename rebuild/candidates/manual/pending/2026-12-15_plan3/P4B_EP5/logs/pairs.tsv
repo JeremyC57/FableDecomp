@@ -1,0 +1,10 @@
+datum	initializer	thunk	datum_symbol	destructor	name	X
+013b7cd8	01219e90	012288b0	?gIME@@3VCIME@NUISystem@@A	?Shutdown@CIME@NUISystem@@QAEXXZ	pdb	gIME
+013bac98	0121e940	012297f0	?BUILDING_BOUNDRY@@3VCCharString@@B	??1CCharString@@QAE@XZ	pdb	BUILDING_BOUNDRY
+013bc470	01223d00	0122a4c0	?SingletonInstance@CShaderRenderManager@@0V1@A	??1CShaderRenderManager@@UAE@XZ	pdb	CShaderRenderManager::SingletonInstance
+013ca878	01224100	0122a790	?LogFile@NProfileTimer@@3VCDiskFileWin32@@A	??1CBaseClassNonCopyable@@MAE@XZ	pdb	NProfileTimer::LogFile
+013bacb4	0121ea20	01229860	?SHOT_CREATION_DUMMY@@3VCCharString@@B	??1CCharString@@QAE@XZ	pdb	SHOT_CREATION_DUMMY
+013bacb8	0121ea40	01229870	?SHOT_CREATION_POINT@@3VCCharString@@B	??1CCharString@@QAE@XZ	pdb	SHOT_CREATION_POINT
+013bace4	0121eba0	01229920	?ST_HEAD_TURN_H@@3VCCharString@@B	??1CCharString@@QAE@XZ	pdb	ST_HEAD_TURN_H
+013bace8	0121ebc0	01229930	?ST_HEAD_TURN_V@@3VCCharString@@B	??1CCharString@@QAE@XZ	pdb	ST_HEAD_TURN_V
+013d27e8	012242f0	0122aa70	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A	??1CWideString@@QAE@XZ	pdb	CCRCSymbolMap::CurrentFilename

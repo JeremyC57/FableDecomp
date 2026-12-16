@@ -1,0 +1,57 @@
+moves 17
+MOVE	0121ea40	standin	->	agree_std	1	_$E1
+MOVE	012242f0	standin	->	agree_std	1	_$E1
+MOVE	01228930	split_unknown	->	agree_std	1	_$E2
+MOVE	012297f0	split_unknown	->	agree_std	1	_$E2
+MOVE	01229860	split_unknown	->	agree_std	1	_$E2
+MOVE	01229870	split_unknown	->	agree_std	1	_$E2
+MOVE	01229920	split_unknown	->	agree_std	1	_$E2
+MOVE	01229930	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a460	split_unknown	->	agree_std	1	_$E2
+MOVE	0122a4c0	split_unknown	->	agree_std	1	_$E2
+MOVE	0122aa70	split_unknown	->	agree_std	1	_$E2
+MOVE	013bacb4	split_fixable	->	agree_pdb	1	
+MOVE	013bacb8	split_fixable	->	agree_pdb	1	
+MOVE	013bace4	split_fixable	->	agree_pdb	1	
+MOVE	013bace8	split_fixable	->	agree_pdb	1	
+MOVE	013bb768	split_unknown	->	agree_unverified	1	
+MOVE	013d27e8	split_fixable	->	agree_pdb	1	
+REC	013b7cd8	agree_pdb	1	->	agree_pdb	1	?gIME@@3VCIME@NUISystem@@A (012288b0)
+REC	01219e90	standin	1	->	standin	1	_$E1 (self)
+REC	012288b0	agree_std	1	->	agree_std	1	_$E2 (01219e90,self)
+REC	013b83d0	agree_pdb	1	->	agree_pdb	1	?GGame@@3VCGame@@A (00401b80)
+REC	01219f00	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	01228930	split_unknown	2	->	agree_std	1	_$E2 (01219f00,self)
+REC	013bac98	agree_pdb	1	->	agree_pdb	1	?BUILDING_BOUNDRY@@3VCCharString@@B (00666ef0)
+REC	0121e940	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	012297f0	split_unknown	2	->	agree_std	1	_$E2 (0121e940,self)
+REC	013bb748	agree_pdb	1	->	agree_pdb	1	?Behaviours@CAIStateGroup_OpinionReactionRoot@@0QBVCOpinionReactionBehaviour@@B (01221d20)
+REC	01221d20	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	0122a460	split_unknown	2	->	agree_std	1	_$E2 (01221d20,self)
+REC	013bc470	agree_pdb	1	->	agree_pdb	1	?SingletonInstance@CShaderRenderManager@@0V1@A (009da9f0)
+REC	01223d00	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	0122a4c0	split_unknown	2	->	agree_std	1	_$E2 (01223d00,self)
+REC	013ca878	agree_pdb	1	->	agree_pdb	1	?LogFile@NProfileTimer@@3VCDiskFileWin32@@A (01224100)
+REC	01224100	agree_std	1	->	agree_std	1	_$E1 (self)
+REC	0122a790	agree_std	1	->	agree_std	1	_$E2 (01224100,self)
+REC	013bacb4	split_fixable	3	->	agree_pdb	1	?SHOT_CREATION_DUMMY@@3VCCharString@@B (007c25a0)
+REC	0121ea20	standin	1	->	standin	1	_$E1 (self)
+REC	01229860	split_unknown	2	->	agree_std	1	_$E2 (0121ea20,self)
+REC	013bacb8	split_fixable	3	->	agree_pdb	1	?SHOT_CREATION_POINT@@3VCCharString@@B (0121ea40)
+REC	0121ea40	standin	1	->	agree_std	1	_$E1 (self)
+REC	01229870	split_unknown	2	->	agree_std	1	_$E2 (0121ea40,self)
+REC	013bace4	split_fixable	3	->	agree_pdb	1	?ST_HEAD_TURN_H@@3VCCharString@@B (00752640)
+REC	0121eba0	standin	1	->	standin	1	_$E1 (self)
+REC	01229920	split_unknown	2	->	agree_std	1	_$E2 (0121eba0,self)
+REC	013bace8	split_fixable	3	->	agree_pdb	1	?ST_HEAD_TURN_V@@3VCCharString@@B (00752640)
+REC	0121ebc0	standin	1	->	standin	1	_$E1 (self)
+REC	01229930	split_unknown	2	->	agree_std	1	_$E2 (0121ebc0,self)
+REC	013d27e8	split_fixable	3	->	agree_pdb	1	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A (012242f0)
+REC	012242f0	standin	1	->	agree_std	1	_$E1 (self)
+REC	0122aa70	split_unknown	2	->	agree_std	1	_$E2 (012242f0,self)
+REC	013bb768	split_unknown	2	->	agree_unverified	1	?g_dbgtable@@3PAUElem40@@A (0095ede0)
+REC	007bf000	agree_pdb	1	->	agree_pdb	1	?GetCreatureFirePosAndOrientation@NThingShot@@YIXABVCThing@@AAVC3DVector@@AAVCRightHandedSet@@@Z (008444a0,self)
+REC	00753ba0	agree_pdb	1	->	agree_pdb	1	?ImplementHeadSettings@CTCLook@@AAEXXZ (00753c70,self)
+REC	00a39010	agree_pdb	1	->	agree_pdb	1	?LoadFromFile@CCRCSymbolMap@@QAE_NABVCWideString@@ABVCCharString@@@Z (004cdb10,self)
+REC	00a38670	agree_pdb	1	->	agree_pdb	1	?ParseEnum@CCRCSymbolMap@@IAE_NAAVCStringParser@@ABVCCharString@@@Z (00a38e50,self)
+DRY_DONE

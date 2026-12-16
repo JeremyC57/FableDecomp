@@ -1,0 +1,7 @@
+old	new	address	note
+?SHOT_CREATION_DUMMY@@3VCCharString@@A	?SHOT_CREATION_DUMMY@@3VCCharString@@B	007bf000	P4B_EP5: binder respell onto the definition row's spelling
+?SHOT_CREATION_POINT@@3VCCharString@@A	?SHOT_CREATION_POINT@@3VCCharString@@B	007bf000	P4B_EP5: binder respell onto the definition row's spelling
+?g_CCharString_013bace4@@3VCCharString@@A	?ST_HEAD_TURN_H@@3VCCharString@@B	00753ba0	P4B_EP5: binder respell onto the definition row's spelling
+?g_CCharString_013bace8@@3VCCharString@@A	?ST_HEAD_TURN_V@@3VCCharString@@B	00753ba0	P4B_EP5: binder respell onto the definition row's spelling
+?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A	00a39010	P4B_EP5: binder respell onto the definition row's spelling
+?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A	00a38670	P4B_EP5: binder respell onto the definition row's spelling

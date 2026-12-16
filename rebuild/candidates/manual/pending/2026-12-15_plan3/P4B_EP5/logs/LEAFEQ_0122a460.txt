@@ -1,0 +1,2 @@
+section size / characteristics / bytes differ
+LEAFEQ FAIL (32 bytes, 2 relocations, map 3 lines)

@@ -1,0 +1,8 @@
+address	field	old	new
+012297f0	name	_global::AtexitDtor_CCharString_at_013bac98_012297f0	`dynamic atexit destructor for 'BUILDING_BOUNDRY''
+0122a790	name	NProfileTimer::`dynamic atexit destructor for 'LogFile'' (TU-local _$E2 of the 0x01224100 TU)	NProfileTimer::`dynamic atexit destructor for 'LogFile''
+01229860	name	_global::AtexitDtor_CCharString_at_013bacb4_01229860	`dynamic atexit destructor for 'SHOT_CREATION_DUMMY''
+01229870	name	_global::AtexitDtor_CCharString_at_013bacb8_01229870	`dynamic atexit destructor for 'SHOT_CREATION_POINT''
+01229920	name	_global::AtexitDtor_CCharString_at_013bace4_01229920	`dynamic atexit destructor for 'ST_HEAD_TURN_H''
+01229930	name	_global::AtexitDtor_CCharString_at_013bace8_01229930	`dynamic atexit destructor for 'ST_HEAD_TURN_V''
+0122aa70	name	_global::AtexitDtor_CCharString_at_013d27e8_0122aa70	`dynamic atexit destructor for 'CCRCSymbolMap::CurrentFilename''
