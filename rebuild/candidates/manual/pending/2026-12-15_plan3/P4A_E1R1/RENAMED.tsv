@@ -1,0 +1,8 @@
+old_symbol	target
+?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z	004c2130
+?CCombatActionBase_scalar_deleting_destructor@@YIPAXPAVCCombatActionBase@@HI@Z	0062f6f0
+?CCreatureAction_UnsheatheItemFromInventory_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventory@@HI@Z	006a08b0
+?CCreatureAction_PlayAnimation_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PlayAnimation@@HI@Z	0084aac0
+?ScalarDeletingDestructor@CBankFileAsync@@QAEPAXI@Z	009d81a0
+?CTemporaryBuffer_scalar_deleting_destructor@@YIPAXPAUCTemporaryBuffer@@HI@Z	00a98980
+?CEngineScenePrimitiveStatsEnumerator_scalar_deleting_destructor@@YIPAXPAUCEngineScenePrimitiveStatsEnumerator@@HI@Z	00bacb80

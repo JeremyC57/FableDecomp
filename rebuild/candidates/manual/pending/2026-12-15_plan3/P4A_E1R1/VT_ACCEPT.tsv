@@ -1,0 +1,5 @@
+address	verdict
+0062f6f0	GATE2 BAD (the parent unit 0x0062f3b0's own verdict: the thin row is that translation unit; its own slot 0 reads OK, bytes EQ)
+0084aac0	GATE2 BAD (the parent unit 0x00843a80's own verdict: the thin row is that translation unit; its own slot 0 reads OK, bytes EQ)
+009d81a0	GATE2 BAD (the parent unit 0x009d6490's own verdict: the thin row is that translation unit; its own slot 0 reads OK, bytes EQ)
+00433d19	GATE2 BAD (the parent unit 0x00433693's own verdict, unchanged from HEAD's: the thin row is that translation unit; its own slot 0 reads OK, bytes EQ)

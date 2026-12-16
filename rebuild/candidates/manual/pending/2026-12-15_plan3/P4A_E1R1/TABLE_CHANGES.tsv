@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?Dtor@C3DOrientationInterpolator@@QAEXXZ	0099a2e0	004c2130	P4A_E1R1: 0x004C2130 becomes a thin row of 0x004BE4E0; no other landed row binds ?Dtor@C3DOrientationInterpolator@@QAEXXZ at 0x0099A2E0
+add	??_GC3DOrientationInterpolator@@UAEPAXI@Z	004c2130	004be4e0	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x004BE4E0
+add	??_GCCombatActionBase@@UAEPAXI@Z	0062f6f0	0062f3b0	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x0062F3B0
+delete	?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z	005cc091	006a08b0	P4A_E1R1: 0x006A08B0 becomes a thin row of 0x0069F0F0; no other landed row binds ?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z at 0x005CC091
+add	??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z	006a08b0	0069f0f0	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x0069F0F0
+add	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z	0084aac0	00843a80	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x00843A80
+delete	?Dtor@CBankFileAsync@@QAEXXZ	009d6490	009d81a0	P4A_E1R1: 0x009D81A0 becomes a thin row of 0x009D6490; no other landed row binds ?Dtor@CBankFileAsync@@QAEXXZ at 0x009D6490
+add	??_GCBankFileAsync@@UAEPAXI@Z	009d81a0	009d6490	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x009D6490
+delete	?CTemporaryBuffer_dtor@@YIXPAUCTemporaryBuffer@@@Z	00a98910	00a98980	P4A_E1R1: 0x00A98980 becomes a thin row of 0x00A98910; no other landed row binds ?CTemporaryBuffer_dtor@@YIXPAUCTemporaryBuffer@@@Z at 0x00A98910
+add	??_GCTemporaryBuffer@@UAEPAXI@Z	00a98980	00a98910	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x00A98910
+delete	?CEngineScenePrimitiveStatsEnumerator_dtor@@YIXPAUCEngineScenePrimitiveStatsEnumerator@@@Z	0099a300	00bacb80	P4A_E1R1: 0x00BACB80 becomes a thin row of 0x00BACA20; no other landed row binds ?CEngineScenePrimitiveStatsEnumerator_dtor@@YIXPAUCEngineScenePrimitiveStatsEnumerator@@@Z at 0x0099A300
+add	??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z	00bacb80	00baca20	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x00BACA20
+delete	?Dtor@CStartupDefinitionManager@@QAEXXZ	009b02e0	00433d19	P4A_E1R1: 0x00433D19 becomes a thin row of 0x00433693, whose implicit ~CStartupDefinitionManager inlines into the deleting destructor and calls ??1CDefinitionManager@@UAE@XZ (already bound at 0x009B02E0, witness 0x00CD4330); no other landed row binds the stand-in
+add	??_GCStartupDefinitionManager@@UAEPAXI@Z	00433d19	00433693	P4A_E1R1: the RTTI deleting destructor, bound by the vftable store of 0x00433693

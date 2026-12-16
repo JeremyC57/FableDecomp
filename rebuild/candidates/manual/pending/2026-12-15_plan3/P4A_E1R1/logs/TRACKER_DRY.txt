@@ -1,0 +1,28 @@
+moves 9
+MOVE	00433d19	rtti_identified	->	agree_pdb	1	??_GCStartupDefinitionManager@@UAEPAXI@Z
+MOVE	004c2130	rtti_identified	->	agree_pdb	1	??_GC3DOrientationInterpolator@@UAEPAXI@Z
+MOVE	0062f6f0	rtti_identified	->	agree_pdb	1	??_GCCombatActionBase@@UAEPAXI@Z
+MOVE	006a08b0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z
+MOVE	0084aac0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z
+MOVE	009d81a0	rtti_identified	->	agree_pdb	1	??_GCBankFileAsync@@UAEPAXI@Z
+MOVE	00a98910	split_fixable	->	agree_pdb	1	??1CTemporaryBuffer@@UAE@XZ
+MOVE	00a98980	rtti_identified	->	agree_pdb	1	??_GCTemporaryBuffer@@UAEPAXI@Z
+MOVE	00bacb80	rtti_identified	->	agree_pdb	1	??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z
+gain_spelling 0
+REC	004c2130	rtti_identified	1	->	agree_pdb	1	??_GC3DOrientationInterpolator@@UAEPAXI@Z (004be4e0,self)
+REC	0062f6f0	rtti_identified	1	->	agree_pdb	1	??_GCCombatActionBase@@UAEPAXI@Z (0062f3b0,self)
+REC	006a08b0	rtti_identified	1	->	agree_pdb	1	??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z (0069f0f0,self)
+REC	0084aac0	rtti_identified	1	->	agree_pdb	1	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z (00843a80,self)
+REC	009d81a0	rtti_identified	1	->	agree_pdb	1	??_GCBankFileAsync@@UAEPAXI@Z (009d6490,self)
+REC	00a98980	rtti_identified	1	->	agree_pdb	1	??_GCTemporaryBuffer@@UAEPAXI@Z (00a98910,self)
+REC	00bacb80	rtti_identified	1	->	agree_pdb	1	??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z (00baca20,self)
+REC	00433d19	rtti_identified	1	->	agree_pdb	1	??_GCStartupDefinitionManager@@UAEPAXI@Z (00433693,self)
+REC	00433693	agree_pdb	1	->	agree_pdb	1	??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z (0042f5a9,self)
+REC	009b02e0	split_fixable	3	->	split_fixable	2	??1CDefinitionManager@@QAE@XZ (00450bff,self) || ??1CDefinitionManager@@UAE@XZ (00cd4330)
+REC	0099a2e0	split_fixable	18	->	split_fixable	17	??1CBase@@UAE@XZ (00904540) || ??1CBase@NParticleEngine@@QAE@XZ (00af5900) || ??1CBaseClass@@UAE@XZ (00a69590,self) || ??1CBase_0099a2e0@@QAE@XZ (00a006e0) || ?Dtor@CASoundEmitter@@QAEXXZ (00aab9a0) |
+REC	0062f3b0	split_fixable	2	->	split_fixable	2	??0CBase_0062f3b0@@QAE@ABU0@@Z (006f8560) || ??0CCombatActionBase@@QAE@ABV0@@Z (008f57f0,self)
+REC	005cc091	split_fixable	4	->	split_fixable	3	??1CBase_005cc091@@QAE@XZ (006df970) || ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ (008ba140,self) || ?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor@@YIXPAVCCreatureAction_
+REC	00843a80	split_fixable	2	->	split_fixable	2	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z (009574d0,self) || ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@MABVCSoundPair
+REC	009d6490	split_fixable	4	->	split_fixable	3	??1CBankFile@N_009d6490@@UAE@XZ (00af1600) || ??1CBankFileAsync@@UAE@XZ (009febc0,self) || ?Dtor@CStaticMapBankFile@@QAEXXZ (00b43320)
+REC	00a98910	split_fixable	2	->	agree_pdb	1	??1CTemporaryBuffer@@UAE@XZ (00a99510,self)
+REC	0099a300	split_fixable	53	->	split_fixable	52	??1CBaseClassNonCopyable@@MAE@XZ (0049dd50,00561980,00719120,self) || ??1CBaseClassNonCopyable@@QAE@XZ (00a8e040) || ??1CBaseClassNonCopyable@@UAE@XZ (009e5c90) || ?BaseDtor_0099a300@@YIXPAX@Z (004016

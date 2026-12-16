@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+004c2130	?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z	??_GC3DOrientationInterpolator@@UAEPAXI@Z	?Dtor@C3DOrientationInterpolator@@QAEXXZ	??1CBaseClass@@UAE@XZ
+0062f6f0	?CCombatActionBase_scalar_deleting_destructor@@YIPAXPAVCCombatActionBase@@HI@Z	??_GCCombatActionBase@@UAEPAXI@Z
+006a08b0	?CCreatureAction_UnsheatheItemFromInventory_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventory@@HI@Z	??_GCCreatureAction_UnsheatheItemFromInventory@@UAEPAXI@Z	?CCreatureAction_UnsheatheItemFromInventory_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventory@@@Z	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ
+0084aac0	?CCreatureAction_PlayAnimation_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PlayAnimation@@HI@Z	??_GCCreatureAction_PlayAnimation@@UAEPAXI@Z
+009d81a0	?ScalarDeletingDestructor@CBankFileAsync@@QAEPAXI@Z	??_GCBankFileAsync@@UAEPAXI@Z	?Dtor@CBankFileAsync@@QAEXXZ	??1CBankFileAsync@@UAE@XZ
+00a98980	?CTemporaryBuffer_scalar_deleting_destructor@@YIPAXPAUCTemporaryBuffer@@HI@Z	??_GCTemporaryBuffer@@UAEPAXI@Z	?CTemporaryBuffer_dtor@@YIXPAUCTemporaryBuffer@@@Z	??1CTemporaryBuffer@@UAE@XZ
+00bacb80	?CEngineScenePrimitiveStatsEnumerator_scalar_deleting_destructor@@YIPAXPAUCEngineScenePrimitiveStatsEnumerator@@HI@Z	??_GCEngineScenePrimitiveStatsEnumerator@@UAEPAXI@Z	?CEngineScenePrimitiveStatsEnumerator_dtor@@YIXPAUCEngineScenePrimitiveStatsEnumerator@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+00433d19	?ScalarDeletingDestructor@CStartupDefinitionManager@@QAEPAXI@Z	??_GCStartupDefinitionManager@@UAEPAXI@Z	?Dtor@CStartupDefinitionManager@@QAEXXZ	??1CDefinitionManager@@UAE@XZ
+00433693	??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z	??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z

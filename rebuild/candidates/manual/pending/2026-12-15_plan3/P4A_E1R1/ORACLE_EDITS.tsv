@@ -1,0 +1,9 @@
+address	field	old	new
+004c2130	name	C3DOrientationInterpolator::`scalar_deleting_destructor'	C3DOrientationInterpolator::`scalar deleting destructor'
+0062f6f0	name	CCombatActionBase::`scalar_deleting_destructor'	CCombatActionBase::`scalar deleting destructor'
+006a08b0	name	CCreatureAction_UnsheatheItemFromInventory::`scalar_deleting_destructor'	CCreatureAction_UnsheatheItemFromInventory::`scalar deleting destructor'
+0084aac0	name	CCreatureAction_PlayAnimation::`scalar_deleting_destructor'	CCreatureAction_PlayAnimation::`scalar deleting destructor'
+009d81a0	name	CBankFileAsync::`scalar_deleting_destructor'	CBankFileAsync::`scalar deleting destructor'
+00a98980	name	CTemporaryBuffer::`scalar_deleting_destructor'	CTemporaryBuffer::`scalar deleting destructor'
+00bacb80	name	CEngineScenePrimitiveStatsEnumerator::`scalar_deleting_destructor'	CEngineScenePrimitiveStatsEnumerator::`scalar deleting destructor'
+00433d19	name	CStartupDefinitionManager::`scalar_deleting_destructor'	CStartupDefinitionManager::`scalar deleting destructor'

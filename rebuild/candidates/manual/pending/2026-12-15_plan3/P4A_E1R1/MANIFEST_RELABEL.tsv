@@ -1,0 +1,9 @@
+address	module	name	manifest_name_now	manifest_module_now
+004c2130	C3DOrientationInterpolator	`scalar deleting destructor'	`scalar_deleting_destructor'	C3DOrientationInterpolator
+0062f6f0	CCombatActionBase	`scalar deleting destructor'	`scalar_deleting_destructor'	CCombatActionBase
+006a08b0	CCreatureAction_UnsheatheItemFromInventory	`scalar deleting destructor'	`scalar_deleting_destructor'	CCreatureAction_UnsheatheItemFromInventory
+0084aac0	CCreatureAction_PlayAnimation	`scalar deleting destructor'	`scalar_deleting_destructor'	CCreatureAction_PlayAnimation
+009d81a0	CBankFileAsync	`scalar deleting destructor'	`scalar_deleting_destructor'	CBankFileAsync
+00a98980	CTemporaryBuffer	`scalar deleting destructor'	`scalar_deleting_destructor'	CTemporaryBuffer
+00bacb80	CEngineScenePrimitiveStatsEnumerator	`scalar deleting destructor'	`scalar_deleting_destructor'	CEngineScenePrimitiveStatsEnumerator
+00433d19	CStartupDefinitionManager	`scalar deleting destructor'	`scalar_deleting_destructor'	CStartupDefinitionManager
