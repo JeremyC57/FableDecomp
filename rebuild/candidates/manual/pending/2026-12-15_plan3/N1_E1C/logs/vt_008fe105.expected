@@ -1,0 +1,11 @@
+008fe105.obj ??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@ retail 0125c29c slots 1 OK notes 1
+  0 OK 0069baf0 ??_E?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+008fe105.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 1 BAD notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+  RETAIL_LONGER next dword 0091d820 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+008fe105.obj ??_7CAIStateGroup_HoverWanderAroundThing@@6B@ retail 0128d1bc slots 1 BAD notes 0
+  0 OK 0090292e ??_ECAIStateGroup_HoverWanderAroundThing@@UAEPAXI@Z ??_G bytes EQ (44)
+  RETAIL_LONGER next dword 0091d820 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

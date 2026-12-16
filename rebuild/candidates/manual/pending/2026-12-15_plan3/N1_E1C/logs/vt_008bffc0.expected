@@ -1,0 +1,4 @@
+008bffc0.obj ??_7CCreatureAction_GenericAimProjectileWeapon@@6B@ retail 0127f614 slots 81 BAD notes 0
+  0 OK 008bffc0 ??_ECCreatureAction_GenericAimProjectileWeapon@@UAEPAXI@Z ??_G bytes EQ (30)
+  68 BAD 008bedc0 ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ want ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon_Methods@@QAEXXZ
+GATE2 BAD

@@ -1,0 +1,87 @@
+action	symbol	target	witness	note
+add	??_GCCreatureAction_GenericAimProjectileWeapon@@UAEPAXI@Z	008bffc0	008c0120	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008C0120
+add	??_GCCreatureAction_GenericLoadProjectileWeapon@@UAEPAXI@Z	008bffe0	008c0150	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008C0150
+add	??_GCCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z	008c0000	008c0180	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008C0180
+add	??_GCCreatureAction_DiagonalStrafeBR@@UAEPAXI@Z	008c0080	008c0240	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008C0240
+add	??_GCCreatureAction_StrafeForward@@UAEPAXI@Z	008c00a0	006f8330	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x006F8330
+add	??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z	008c00c0	006f8360	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x006F8360
+add	??_GCCreatureAction_BodgeSideStrike@@UAEPAXI@Z	008c0100	008c0340	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008C0340
+add	??_GCCreatureAction_HobbeLungeAttack@@UAEPAXI@Z	008c9d70	008c9d90	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008C9D90
+add	??_GCCreatureAction_NymphSummonInto@@UAEPAXI@Z	008ca980	008caa40	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CAA40
+add	??_GCCreatureAction_SheatheWeapons@@UAEPAXI@Z	008cc3f0	008cc500	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CC500
+add	??_GCCreatureAction_SummonerSummonOutOf@@UAEPAXI@Z	008cc430	008cc570	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CC570
+add	??_GCCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEPAXI@Z	008cc4a0	008cbea0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CBEA0
+add	??_GCCreatureAction_BalverineBreakOffFromCombat@@UAEPAXI@Z	008cd2c0	008cd3a0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CD3A0
+add	??_GCCreatureAction_BalverineBreakOffFromCombatLong@@UAEPAXI@Z	008cd2e0	008ccd30	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CCD30
+add	??_GCCreatureAction_ReleaseTimeSpell@@UAEPAXI@Z	008ced00	008ceee0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CEEE0
+add	??_GCCreatureAction_TentacleStrikeGetHit@@UAEPAXI@Z	008cfb20	008cfc00	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008CFC00
+add	??_GCCombatAction_RecoverFromDazed@@UAEPAXI@Z	008e4be0	008e4e00	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E4E00
+add	??_GCCreatureAction_TrollVulnerableInto@@UAEPAXI@Z	008e4c00	008e4e30	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E4E30
+add	??_GCCreatureAction_TrollVulnerableOutOf@@UAEPAXI@Z	008e4c20	008e4e60	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E4E60
+add	??_GCCreatureAction_IceTrollIcicleAssaultOutOf@@UAEPAXI@Z	008e4c60	008e4ec0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E4EC0
+add	??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z	008e4cc0	008e4fd0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E4FD0
+add	??_GCCreatureAction_ScorpionRecover@@UAEPAXI@Z	008e4ce0	008e5000	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E5000
+add	??_GCCreatureAction_CastStrengthMultiStrike@@UAEPAXI@Z	008e6e70	008e6f10	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E6F10
+add	??_GCCreatureAction_CastStrengthMultiStrikeProper@@UAEPAXI@Z	008e6e90	008e6f50	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008E6F50
+add	??_GCCreatureAction_UndeadReturnToEarth@@UAEPAXI@Z	008ec790	008ec7b0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008EC7B0
+add	??_GCCombatAction_FallStunned@@UAEPAXI@Z	008edbb0	008edc10	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008EDC10
+delete	?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA	0128a1dc	008fe105	N1_E1C: 0x008FE105 becomes a thin row of 0x0090292E; no other landed row binds ?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA at 0x0128A1DC
+add	??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z	008fe105	0090292e	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x0090292E
+add	??_GCAIStateGroup_MinionWander@@UAEPAXI@Z	008feb4f	00901ed3	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901ED3
+add	??_GCAIStateGroup_MinionWorkInInn@@UAEPAXI@Z	008fec05	008febe1	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008FEBE1
+add	??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z	008fee6d	008fee49	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008FEE49
+add	??_GCAIStateGroup_MinionKidGroupTag@@UAEPAXI@Z	008fef2f	00901ffd	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901FFD
+add	??_GCAIStateGroup_MinionGuardReactToBodyFoundMessage@@UAEPAXI@Z	008ff486	008ff462	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008FF462
+add	??_GCAIStateGroup_ButterflyWander@@UAEPAXI@Z	008ff7f2	00902318	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00902318
+add	??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z	008ff8b2	008ff88e	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008FF88E
+add	??_GCAIStateGroup_WorkAtSchool@@UAEPAXI@Z	008ffcd4	00902466	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00902466
+add	??_GCAIStateGroup_TellStory@@UAEPAXI@Z	008ffd02	0090248a	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x0090248A
+add	??_GCAIStateGroup_StayNearSchool@@UAEPAXI@Z	008ffe3c	008ffe18	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008FFE18
+add	??_GCAIStateGroup_IdleAtHome@@UAEPAXI@Z	008ffebc	008ffe98	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x008FFE98
+rewitness	??1CAIStateGroup_WanderAroundShops@@UAE@XZ	0090010e	0090010e	N1_E1C: 0x009000F2 becomes a thin row of 0x009000BC and no longer binds this; 0x0090010E still does
+add	??_GCAIStateGroup_WanderAroundShops@@UAEPAXI@Z	009000f2	009000bc	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009000BC
+rewitness	??1CAIStateGroup_GoToPub@@UAE@XZ	008fdcca	008fdcca	N1_E1C: 0x009001D6 becomes a thin row of 0x00900173 and no longer binds this; 0x008FDCCA still does
+add	??_GCAIStateGroup_GoToPub@@UAEPAXI@Z	009001d6	00900173	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00900173
+add	??_GCAIStateGroup_HandyMan@@UAEPAXI@Z	00900313	009002ef	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009002EF
+rewitness	??1CAIStateGroup_BalverineCornered@@UAE@XZ	00900533	00900533	N1_E1C: 0x00900517 becomes a thin row of 0x009004E0 and no longer binds this; 0x00900533 still does
+add	??_GCAIStateGroup_BalverineCornered@@UAEPAXI@Z	00900517	009004e0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009004E0
+add	??_GCAIStateGroup_NymphAttack@@UAEPAXI@Z	0090062b	00900607	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00900607
+add	??_GCAIStateGroup_MinionReactToNoise@@UAEPAXI@Z	00900b25	00900b01	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00900B01
+add	??_GCAIStateGroup_CreatureGoUnderground@@UAEPAXI@Z	0090101e	00900ffa	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00900FFA
+add	??_GCAIStateGroup_BeetleToggleHover@@UAEPAXI@Z	0090120a	009011e6	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009011E6
+add	??_GCAIStateGroup_ServeFoodAtHome@@UAEPAXI@Z	00901a2d	00902cb8	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00902CB8
+add	??_GCAIStateGroup_ServeFoodAtTavern@@UAEPAXI@Z	00901a6d	00901a49	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901A49
+add	??_GCAIStateGroup_SetupWares@@UAEPAXI@Z	00901c77	00901c53	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901C53
+add	??_GCAIStateGroup_BanditPlot@@UAEPAXI@Z	00901cf7	00901cd3	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901CD3
+add	??_GCAIStateGroup_OnHeroPush@@UAEPAXI@Z	00901e29	00901e05	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901E05
+add	??_GCAIStateGroup_AvoidRegionExit@@UAEPAXI@Z	00901e69	00901e45	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00901E45
+delete	?CAIStateGroup_CreatureFindCover_Destruct@@YIXPAX@Z	00902f71	009031fa	N1_E1C: 0x009031FA becomes a thin row of 0x009034B5; no other landed row binds ?CAIStateGroup_CreatureFindCover_Destruct@@YIXPAX@Z at 0x00902F71
+add	??_GCAIStateGroup_CreatureFindCover@@UAEPAXI@Z	009031fa	009034b5	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009034B5
+add	??_GCAIStateGroup_JackOfBladesStage3@@UAEPAXI@Z	009032e0	009032bc	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009032BC
+delete	?CAIStateGroup_CreatureAdvanceInCover_Destruct@@YIXPAX@Z	00902f71	009033c8	N1_E1C: 0x009033C8 becomes a thin row of 0x009033A4; no other landed row binds ?CAIStateGroup_CreatureAdvanceInCover_Destruct@@YIXPAX@Z at 0x00902F71
+add	??_GCAIStateGroup_CreatureAdvanceInCover@@UAEPAXI@Z	009033c8	009033a4	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009033A4
+delete	?CAIStateGroup_CreatureTakeCover_Destruct@@YIXPAX@Z	00902f71	00903408	N1_E1C: 0x00903408 becomes a thin row of 0x009033E4; no other landed row binds ?CAIStateGroup_CreatureTakeCover_Destruct@@YIXPAX@Z at 0x00902F71
+add	??_GCAIStateGroup_CreatureTakeCover@@UAEPAXI@Z	00903408	009033e4	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009033E4
+add	??_GCCreatureAction_SnapDragon@@UAEPAXI@Z	009538e0	00953ad0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00953AD0
+add	??_GCCreatureAction_SnapDragonFast@@UAEPAXI@Z	00953900	00953b00	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00953B00
+add	??_GCCreatureAction_DragonRoar@@UAEPAXI@Z	00953920	00953b30	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00953B30
+add	??_GCCreatureAction_DragonLand@@UAEPAXI@Z	00953940	00953b60	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00953B60
+add	??_GCCombatAction_WillShieldInto@@UAEPAXI@Z	00956900	00956990	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00956990
+add	??_GCCombatAction_WillEnflameInto@@UAEPAXI@Z	00956920	009569e0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x009569E0
+add	??_GCCreatureAction_WaspQueenPrimaryAttack@@UAEPAXI@Z	0095cc40	0095cca0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x0095CCA0
+add	??_GCCreatureAction_QueenHornetShootBabies@@UAEPAXI@Z	0095cc80	0095cd00	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x0095CD00
+add	??_GCCreatureAction_JackFlash@@UAEPAXI@Z	009773c0	00977500	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00977500
+add	??_GCCreatureAction_JackShotFloat@@UAEPAXI@Z	009773e0	00977530	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00977530
+add	??_GCCreatureAction_JackShotNear@@UAEPAXI@Z	00977400	00976fc0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00976FC0
+add	??_GCCreatureAction_JackShotFar@@UAEPAXI@Z	00977420	00977060	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00977060
+add	??_GCCreatureAction_ScorpionUnblockableLeftTurnAttack@@UAEPAXI@Z	0097c9c0	0097ca20	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x0097CA20
+add	??_GCCreatureAction_ScorpionUnblockableRightTurnAttack@@UAEPAXI@Z	0097c9e0	0097ca50	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x0097CA50
+add	??_GCCreatureAction_BeetleTakeOff@@UAEPAXI@Z	00982cd0	00982d10	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00982D10
+add	??_GCCreatureAction_BeetleLand@@UAEPAXI@Z	00982cf0	00982d40	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00982D40
+delete	?Dtor@C3DMeshFileXBoundingBoxChunk@@QAEXXZ	00aa75c0	00aa7160	N1_E1C: 0x00AA7160 becomes a thin row of 0x00AA5C80; no other landed row binds ?Dtor@C3DMeshFileXBoundingBoxChunk@@QAEXXZ at 0x00AA75C0
+add	??_GC3DMeshFileXBoundingBoxChunk@@UAEPAXI@Z	00aa7160	00aa5c80	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00AA5C80
+add	??_GCEnginePrimitiveOcclusionManager@@UAEPAXI@Z	00b2faf0	00b2f760	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00B2F760
+delete	?CEnginePrimitiveManagerOcclusionBase_dtor@@YIXPAUCEnginePrimitiveManagerOcclusionBase@@@Z	00b38590	00b91460	N1_E1C: 0x00B91460 becomes a thin row of 0x00B90270; no other landed row binds ?CEnginePrimitiveManagerOcclusionBase_dtor@@YIXPAUCEnginePrimitiveManagerOcclusionBase@@@Z at 0x00B38590
+add	??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z	00b91460	00b90270	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00B90270
+delete	?Dtor@CEnginePrimitiveManager@@QAEXXZ	0099a300	00bacde0	N1_E1C: 0x00BACDE0 becomes a thin row of 0x00BACDB0; no other landed row binds ?Dtor@CEnginePrimitiveManager@@QAEXXZ at 0x0099A300
+add	??_GCEnginePrimitiveManager@@UAEPAXI@Z	00bacde0	00bacdb0	N1_E1C: the RTTI deleting destructor, bound by the vftable store of 0x00BACDB0

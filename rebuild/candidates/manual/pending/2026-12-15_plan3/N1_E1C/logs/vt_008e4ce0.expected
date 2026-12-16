@@ -1,0 +1,4 @@
+008e4ce0.obj ??_7CCreatureAction_ScorpionRecover@@6B@ retail 01286724 slots 81 BAD notes 0
+  0 OK 008e4ce0 ??_ECCreatureAction_ScorpionRecover@@UAEPAXI@Z ??_G bytes EQ (30)
+  12 BAD 008c3ee0 ?Initialise@CCreatureAction_ScorpionRecover@@UAEXXZ want ?Initialise@CCreatureAction_ScorpionRecover_Methods@@UAEXXZ
+GATE2 BAD

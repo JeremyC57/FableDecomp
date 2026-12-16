@@ -1,0 +1,450 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_names11
+[step 0] 07:12:51 +1s
+[step 0b] 07:12:57 +7s
+[step 0e] 07:13:09 +19s
+header snapshot: rebuild/src/compiled/00/8b/CCreatureActionGenericAimProjectileWeapon_ScalarDeletingDestructor_008bffc0.cpp takes the HEAD text of rebuild/src/compiled/00/8b/CCreatureActionGenericAimProjectileWeapon_scalardeletingdestructor_008bffc0.cpp (same address)
+header snapshot: rebuild/tests/00/8b/CCreatureActionGenericAimProjectileWeapon_ScalarDeletingDestructor_008bffc0_test.cpp takes the HEAD text of rebuild/tests/00/8b/CCreatureActionGenericAimProjectileWeapon_scalardeletingdestructor_008bffc0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8b/CCreatureActionGenericLoadProjectileWeapon_ScalarDeletingDestructor_008bffe0.cpp takes the HEAD text of rebuild/src/compiled/00/8b/CCreatureActionGenericLoadProjectileWeapon_scalardeletingdestructor_008bffe0.cpp (same address)
+header snapshot: rebuild/tests/00/8b/CCreatureActionGenericLoadProjectileWeapon_ScalarDeletingDestructor_008bffe0_test.cpp takes the HEAD text of rebuild/tests/00/8b/CCreatureActionGenericLoadProjectileWeapon_scalardeletingdestructor_008bffe0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionGenericFireProjectileWeapon_ScalarDeletingDestructor_008c0000.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionGenericFireProjectileWeapon_scalardeletingdestructor_008c0000.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionGenericFireProjectileWeapon_ScalarDeletingDestructor_008c0000_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionGenericFireProjectileWeapon_scalardeletingdestructor_008c0000_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionDiagonalStrafeBR_ScalarDeletingDestructor_008c0080.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionDiagonalStrafeBR_scalardeletingdestructor_008c0080.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionDiagonalStrafeBR_ScalarDeletingDestructor_008c0080_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionDiagonalStrafeBR_scalardeletingdestructor_008c0080_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionStrafeForward_ScalarDeletingDestructor_008c00a0.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionStrafeForward_scalardeletingdestructor_008c00a0.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionStrafeForward_ScalarDeletingDestructor_008c00a0_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionStrafeForward_scalardeletingdestructor_008c00a0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionStrafeBackward_ScalarDeletingDestructor_008c00c0.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionStrafeBackward_scalardeletingdestructor_008c00c0.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionStrafeBackward_ScalarDeletingDestructor_008c00c0_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionStrafeBackward_scalardeletingdestructor_008c00c0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionBodgeSideStrike_ScalarDeletingDestructor_008c0100.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionBodgeSideStrike_scalardeletingdestructor_008c0100.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionBodgeSideStrike_ScalarDeletingDestructor_008c0100_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionBodgeSideStrike_scalardeletingdestructor_008c0100_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionHobbeLungeAttack_ScalarDeletingDestructor_008c9d70.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionHobbeLungeAttack_scalardeletingdestructor_008c9d70.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionHobbeLungeAttack_ScalarDeletingDestructor_008c9d70_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionHobbeLungeAttack_scalardeletingdestructor_008c9d70_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionNymphSummonInto_ScalarDeletingDestructor_008ca980.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionNymphSummonInto_scalardeletingdestructor_008ca980.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionNymphSummonInto_ScalarDeletingDestructor_008ca980_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionNymphSummonInto_scalardeletingdestructor_008ca980_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionSheatheWeapons_ScalarDeletingDestructor_008cc3f0.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionSheatheWeapons_scalardeletingdestructor_008cc3f0.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionSheatheWeapons_ScalarDeletingDestructor_008cc3f0_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionSheatheWeapons_scalardeletingdestructor_008cc3f0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionSummonerSummonOutOf_ScalarDeletingDestructor_008cc430.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionSummonerSummonOutOf_scalardeletingdestructor_008cc430.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionSummonerSummonOutOf_ScalarDeletingDestructor_008cc430_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionSummonerSummonOutOf_scalardeletingdestructor_008cc430_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbOutOfGroundSmash_ScalarDeletingDestructor_008cc4a0.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbOutOfGroundSmash_scalardeletingdestructor_008cc4a0.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionSummonerLightningOrbOutOfGroundSmash_ScalarDeletingDestructor_008cc4a0_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionSummonerLightningOrbOutOfGroundSmash_scalardeletingdestructor_008cc4a0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombat_ScalarDeletingDestructor_008cd2c0.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombat_scalardeletingdestructor_008cd2c0.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionBalverineBreakOffFromCombat_ScalarDeletingDestructor_008cd2c0_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionBalverineBreakOffFromCombat_scalardeletingdestructor_008cd2c0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombatLong_ScalarDeletingDestructor_008cd2e0.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionBalverineBreakOffFromCombatLong_scalardeletingdestructor_008cd2e0.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionBalverineBreakOffFromCombatLong_ScalarDeletingDestructor_008cd2e0_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionBalverineBreakOffFromCombatLong_scalardeletingdestructor_008cd2e0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionReleaseTimeSpell_ScalarDeletingDestructor_008ced00.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionReleaseTimeSpell_scalardeletingdestructor_008ced00.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionReleaseTimeSpell_ScalarDeletingDestructor_008ced00_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionReleaseTimeSpell_scalardeletingdestructor_008ced00_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeGetHit_ScalarDeletingDestructor_008cfb20.cpp takes the HEAD text of rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeGetHit_scalardeletingdestructor_008cfb20.cpp (same address)
+header snapshot: rebuild/tests/00/8c/CCreatureActionTentacleStrikeGetHit_ScalarDeletingDestructor_008cfb20_test.cpp takes the HEAD text of rebuild/tests/00/8c/CCreatureActionTentacleStrikeGetHit_scalardeletingdestructor_008cfb20_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCombatActionRecoverFromDazed_ScalarDeletingDestructor_008e4be0.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCombatActionRecoverFromDazed_scalardeletingdestructor_008e4be0.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCombatActionRecoverFromDazed_ScalarDeletingDestructor_008e4be0_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCombatActionRecoverFromDazed_scalardeletingdestructor_008e4be0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionTrollVulnerableInto_ScalarDeletingDestructor_008e4c00.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionTrollVulnerableInto_scalardeletingdestructor_008e4c00.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionTrollVulnerableInto_ScalarDeletingDestructor_008e4c00_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionTrollVulnerableInto_scalardeletingdestructor_008e4c00_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionTrollVulnerableOutOf_ScalarDeletingDestructor_008e4c20.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionTrollVulnerableOutOf_scalardeletingdestructor_008e4c20.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionTrollVulnerableOutOf_ScalarDeletingDestructor_008e4c20_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionTrollVulnerableOutOf_scalardeletingdestructor_008e4c20_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionIceTrollIcicleAssaultOutOf_ScalarDeletingDestructor_008e4c60.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionIceTrollIcicleAssaultOutOf_scalardeletingdestructor_008e4c60.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionIceTrollIcicleAssaultOutOf_ScalarDeletingDestructor_008e4c60_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionIceTrollIcicleAssaultOutOf_scalardeletingdestructor_008e4c60_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_ScalarDeletingDestructor_008e4cc0.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionScorpionSummon_scalardeletingdestructor_008e4cc0.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionScorpionSummon_ScalarDeletingDestructor_008e4cc0_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionScorpionSummon_scalardeletingdestructor_008e4cc0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionScorpionRecover_ScalarDeletingDestructor_008e4ce0.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionScorpionRecover_scalardeletingdestructor_008e4ce0.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionScorpionRecover_ScalarDeletingDestructor_008e4ce0_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionScorpionRecover_scalardeletingdestructor_008e4ce0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_ScalarDeletingDestructor_008e6e70.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrike_scalardeletingdestructor_008e6e70.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionCastStrengthMultiStrike_ScalarDeletingDestructor_008e6e70_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionCastStrengthMultiStrike_scalardeletingdestructor_008e6e70_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_ScalarDeletingDestructor_008e6e90.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_scalardeletingdestructor_008e6e90.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionCastStrengthMultiStrikeProper_ScalarDeletingDestructor_008e6e90_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionCastStrengthMultiStrikeProper_scalardeletingdestructor_008e6e90_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCreatureActionUndeadReturnToEarth_ScalarDeletingDestructor_008ec790.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCreatureActionUndeadReturnToEarth_scalardeletingdestructor_008ec790.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCreatureActionUndeadReturnToEarth_ScalarDeletingDestructor_008ec790_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCreatureActionUndeadReturnToEarth_scalardeletingdestructor_008ec790_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8e/CCombatActionFallStunned_ScalarDeletingDestructor_008edbb0.cpp takes the HEAD text of rebuild/src/compiled/00/8e/CCombatActionFallStunned_scalardeletingdestructor_008edbb0.cpp (same address)
+header snapshot: rebuild/tests/00/8e/CCombatActionFallStunned_ScalarDeletingDestructor_008edbb0_test.cpp takes the HEAD text of rebuild/tests/00/8e/CCombatActionFallStunned_scalardeletingdestructor_008edbb0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupHoverMovementBase_ScalarDeletingDestructor_008fe105.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupHoverMovementBase_scalardeletingdestructor_008fe105.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupHoverMovementBase_ScalarDeletingDestructor_008fe105_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupHoverMovementBase_scalardeletingdestructor_008fe105_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_ScalarDeletingDestructor_008feb4f.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupMinionWander_scalardeletingdestructor_008feb4f.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupMinionWander_ScalarDeletingDestructor_008feb4f_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupMinionWander_scalardeletingdestructor_008feb4f_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupMinionWorkInInn_ScalarDeletingDestructor_008fec05.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupMinionWorkInInn_scalardeletingdestructor_008fec05.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupMinionWorkInInn_ScalarDeletingDestructor_008fec05_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupMinionWorkInInn_scalardeletingdestructor_008fec05_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_ScalarDeletingDestructor_008fee6d.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_scalardeletingdestructor_008fee6d.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupBanditGossip_ScalarDeletingDestructor_008fee6d_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupBanditGossip_scalardeletingdestructor_008fee6d_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupMinionKidGroupTag_ScalarDeletingDestructor_008fef2f.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupMinionKidGroupTag_scalardeletingdestructor_008fef2f.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupMinionKidGroupTag_ScalarDeletingDestructor_008fef2f_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupMinionKidGroupTag_scalardeletingdestructor_008fef2f_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardReactToBodyFoundMessage_ScalarDeletingDestructor_008ff486.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupMinionGuardReactToBodyFoundMessage_scalardeletingdestructor_008ff486.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupMinionGuardReactToBodyFoundMessage_ScalarDeletingDestructor_008ff486_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupMinionGuardReactToBodyFoundMessage_scalardeletingdestructor_008ff486_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupButterflyWander_ScalarDeletingDestructor_008ff7f2.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupButterflyWander_scalardeletingdestructor_008ff7f2.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupButterflyWander_ScalarDeletingDestructor_008ff7f2_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupButterflyWander_scalardeletingdestructor_008ff7f2_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupBirdFlyToFood_ScalarDeletingDestructor_008ff8b2.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupBirdFlyToFood_scalardeletingdestructor_008ff8b2.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupBirdFlyToFood_ScalarDeletingDestructor_008ff8b2_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupBirdFlyToFood_scalardeletingdestructor_008ff8b2_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupWorkAtSchool_ScalarDeletingDestructor_008ffcd4.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupWorkAtSchool_scalardeletingdestructor_008ffcd4.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupWorkAtSchool_ScalarDeletingDestructor_008ffcd4_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupWorkAtSchool_scalardeletingdestructor_008ffcd4_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupTellStory_ScalarDeletingDestructor_008ffd02.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupTellStory_scalardeletingdestructor_008ffd02.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupTellStory_ScalarDeletingDestructor_008ffd02_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupTellStory_scalardeletingdestructor_008ffd02_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_ScalarDeletingDestructor_008ffe3c.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupStayNearSchool_scalardeletingdestructor_008ffe3c.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupStayNearSchool_ScalarDeletingDestructor_008ffe3c_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupStayNearSchool_scalardeletingdestructor_008ffe3c_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/8f/CAIStateGroupIdleAtHome_ScalarDeletingDestructor_008ffebc.cpp takes the HEAD text of rebuild/src/compiled/00/8f/CAIStateGroupIdleAtHome_scalardeletingdestructor_008ffebc.cpp (same address)
+header snapshot: rebuild/tests/00/8f/CAIStateGroupIdleAtHome_ScalarDeletingDestructor_008ffebc_test.cpp takes the HEAD text of rebuild/tests/00/8f/CAIStateGroupIdleAtHome_scalardeletingdestructor_008ffebc_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_ScalarDeletingDestructor_009000f2.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupWanderAroundShops_scalardeletingdestructor_009000f2.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupWanderAroundShops_ScalarDeletingDestructor_009000f2_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupWanderAroundShops_scalardeletingdestructor_009000f2_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupGoToPub_ScalarDeletingDestructor_009001d6.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupGoToPub_scalardeletingdestructor_009001d6.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupGoToPub_ScalarDeletingDestructor_009001d6_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupGoToPub_scalardeletingdestructor_009001d6_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupHandyMan_ScalarDeletingDestructor_00900313.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupHandyMan_scalardeletingdestructor_00900313.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupHandyMan_ScalarDeletingDestructor_00900313_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupHandyMan_scalardeletingdestructor_00900313_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupBalverineCornered_ScalarDeletingDestructor_00900517.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupBalverineCornered_scalardeletingdestructor_00900517.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupBalverineCornered_ScalarDeletingDestructor_00900517_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupBalverineCornered_scalardeletingdestructor_00900517_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupNymphAttack_ScalarDeletingDestructor_0090062b.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupNymphAttack_scalardeletingdestructor_0090062b.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupNymphAttack_ScalarDeletingDestructor_0090062b_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupNymphAttack_scalardeletingdestructor_0090062b_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupMinionReactToNoise_ScalarDeletingDestructor_00900b25.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupMinionReactToNoise_scalardeletingdestructor_00900b25.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupMinionReactToNoise_ScalarDeletingDestructor_00900b25_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupMinionReactToNoise_scalardeletingdestructor_00900b25_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupCreatureGoUnderground_ScalarDeletingDestructor_0090101e.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupCreatureGoUnderground_scalardeletingdestructor_0090101e.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupCreatureGoUnderground_ScalarDeletingDestructor_0090101e_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupCreatureGoUnderground_scalardeletingdestructor_0090101e_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupBeetleToggleHover_ScalarDeletingDestructor_0090120a.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupBeetleToggleHover_scalardeletingdestructor_0090120a.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupBeetleToggleHover_ScalarDeletingDestructor_0090120a_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupBeetleToggleHover_scalardeletingdestructor_0090120a_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupServeFoodAtHome_ScalarDeletingDestructor_00901a2d.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupServeFoodAtHome_scalardeletingdestructor_00901a2d.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupServeFoodAtHome_ScalarDeletingDestructor_00901a2d_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupServeFoodAtHome_scalardeletingdestructor_00901a2d_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupServeFoodAtTavern_ScalarDeletingDestructor_00901a6d.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupServeFoodAtTavern_scalardeletingdestructor_00901a6d.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupServeFoodAtTavern_ScalarDeletingDestructor_00901a6d_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupServeFoodAtTavern_scalardeletingdestructor_00901a6d_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupSetupWares_ScalarDeletingDestructor_00901c77.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupSetupWares_scalardeletingdestructor_00901c77.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupSetupWares_ScalarDeletingDestructor_00901c77_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupSetupWares_scalardeletingdestructor_00901c77_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupBanditPlot_ScalarDeletingDestructor_00901cf7.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupBanditPlot_scalardeletingdestructor_00901cf7.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupBanditPlot_ScalarDeletingDestructor_00901cf7_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupBanditPlot_scalardeletingdestructor_00901cf7_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupOnHeroPush_ScalarDeletingDestructor_00901e29.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupOnHeroPush_scalardeletingdestructor_00901e29.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupOnHeroPush_ScalarDeletingDestructor_00901e29_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupOnHeroPush_scalardeletingdestructor_00901e29_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupAvoidRegionExit_ScalarDeletingDestructor_00901e69.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupAvoidRegionExit_scalardeletingdestructor_00901e69.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupAvoidRegionExit_ScalarDeletingDestructor_00901e69_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupAvoidRegionExit_scalardeletingdestructor_00901e69_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_ScalarDeletingDestructor_009031fa.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_scalardeletingdestructor_009031fa.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupCreatureFindCover_ScalarDeletingDestructor_009031fa_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupCreatureFindCover_scalardeletingdestructor_009031fa_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_ScalarDeletingDestructor_009032e0.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage3_scalardeletingdestructor_009032e0.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupJackOfBladesStage3_ScalarDeletingDestructor_009032e0_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupJackOfBladesStage3_scalardeletingdestructor_009032e0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupCreatureAdvanceInCover_ScalarDeletingDestructor_009033c8.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupCreatureAdvanceInCover_scalardeletingdestructor_009033c8.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupCreatureAdvanceInCover_ScalarDeletingDestructor_009033c8_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupCreatureAdvanceInCover_scalardeletingdestructor_009033c8_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/90/CAIStateGroupCreatureTakeCover_ScalarDeletingDestructor_00903408.cpp takes the HEAD text of rebuild/src/compiled/00/90/CAIStateGroupCreatureTakeCover_scalardeletingdestructor_00903408.cpp (same address)
+header snapshot: rebuild/tests/00/90/CAIStateGroupCreatureTakeCover_ScalarDeletingDestructor_00903408_test.cpp takes the HEAD text of rebuild/tests/00/90/CAIStateGroupCreatureTakeCover_scalardeletingdestructor_00903408_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCreatureActionSnapDragon_ScalarDeletingDestructor_009538e0.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCreatureActionSnapDragon_scalardeletingdestructor_009538e0.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCreatureActionSnapDragon_ScalarDeletingDestructor_009538e0_test.cpp takes the HEAD text of rebuild/tests/00/95/CCreatureActionSnapDragon_scalardeletingdestructor_009538e0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCreatureActionSnapDragonFast_ScalarDeletingDestructor_00953900.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCreatureActionSnapDragonFast_scalardeletingdestructor_00953900.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCreatureActionSnapDragonFast_ScalarDeletingDestructor_00953900_test.cpp takes the HEAD text of rebuild/tests/00/95/CCreatureActionSnapDragonFast_scalardeletingdestructor_00953900_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCreatureActionDragonRoar_ScalarDeletingDestructor_00953920.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCreatureActionDragonRoar_scalardeletingdestructor_00953920.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCreatureActionDragonRoar_ScalarDeletingDestructor_00953920_test.cpp takes the HEAD text of rebuild/tests/00/95/CCreatureActionDragonRoar_scalardeletingdestructor_00953920_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCreatureActionDragonLand_ScalarDeletingDestructor_00953940.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCreatureActionDragonLand_scalardeletingdestructor_00953940.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCreatureActionDragonLand_ScalarDeletingDestructor_00953940_test.cpp takes the HEAD text of rebuild/tests/00/95/CCreatureActionDragonLand_scalardeletingdestructor_00953940_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCombatActionWillShieldInto_ScalarDeletingDestructor_00956900.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCombatActionWillShieldInto_scalardeletingdestructor_00956900.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCombatActionWillShieldInto_ScalarDeletingDestructor_00956900_test.cpp takes the HEAD text of rebuild/tests/00/95/CCombatActionWillShieldInto_scalardeletingdestructor_00956900_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCombatActionWillEnflameInto_ScalarDeletingDestructor_00956920.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCombatActionWillEnflameInto_scalardeletingdestructor_00956920.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCombatActionWillEnflameInto_ScalarDeletingDestructor_00956920_test.cpp takes the HEAD text of rebuild/tests/00/95/CCombatActionWillEnflameInto_scalardeletingdestructor_00956920_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCreatureActionWaspQueenPrimaryAttack_ScalarDeletingDestructor_0095cc40.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCreatureActionWaspQueenPrimaryAttack_scalardeletingdestructor_0095cc40.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCreatureActionWaspQueenPrimaryAttack_ScalarDeletingDestructor_0095cc40_test.cpp takes the HEAD text of rebuild/tests/00/95/CCreatureActionWaspQueenPrimaryAttack_scalardeletingdestructor_0095cc40_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/95/CCreatureActionQueenHornetShootBabies_ScalarDeletingDestructor_0095cc80.cpp takes the HEAD text of rebuild/src/compiled/00/95/CCreatureActionQueenHornetShootBabies_scalardeletingdestructor_0095cc80.cpp (same address)
+header snapshot: rebuild/tests/00/95/CCreatureActionQueenHornetShootBabies_ScalarDeletingDestructor_0095cc80_test.cpp takes the HEAD text of rebuild/tests/00/95/CCreatureActionQueenHornetShootBabies_scalardeletingdestructor_0095cc80_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/97/CCreatureActionJackFlash_ScalarDeletingDestructor_009773c0.cpp takes the HEAD text of rebuild/src/compiled/00/97/CCreatureActionJackFlash_scalardeletingdestructor_009773c0.cpp (same address)
+header snapshot: rebuild/tests/00/97/CCreatureActionJackFlash_ScalarDeletingDestructor_009773c0_test.cpp takes the HEAD text of rebuild/tests/00/97/CCreatureActionJackFlash_scalardeletingdestructor_009773c0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/97/CCreatureActionJackShotFloat_ScalarDeletingDestructor_009773e0.cpp takes the HEAD text of rebuild/src/compiled/00/97/CCreatureActionJackShotFloat_scalardeletingdestructor_009773e0.cpp (same address)
+header snapshot: rebuild/tests/00/97/CCreatureActionJackShotFloat_ScalarDeletingDestructor_009773e0_test.cpp takes the HEAD text of rebuild/tests/00/97/CCreatureActionJackShotFloat_scalardeletingdestructor_009773e0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/97/CCreatureActionJackShotNear_ScalarDeletingDestructor_00977400.cpp takes the HEAD text of rebuild/src/compiled/00/97/CCreatureActionJackShotNear_scalardeletingdestructor_00977400.cpp (same address)
+header snapshot: rebuild/tests/00/97/CCreatureActionJackShotNear_ScalarDeletingDestructor_00977400_test.cpp takes the HEAD text of rebuild/tests/00/97/CCreatureActionJackShotNear_scalardeletingdestructor_00977400_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/97/CCreatureActionJackShotFar_ScalarDeletingDestructor_00977420.cpp takes the HEAD text of rebuild/src/compiled/00/97/CCreatureActionJackShotFar_scalardeletingdestructor_00977420.cpp (same address)
+header snapshot: rebuild/tests/00/97/CCreatureActionJackShotFar_ScalarDeletingDestructor_00977420_test.cpp takes the HEAD text of rebuild/tests/00/97/CCreatureActionJackShotFar_scalardeletingdestructor_00977420_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableLeftTurnAttack_ScalarDeletingDestructor_0097c9c0.cpp takes the HEAD text of rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableLeftTurnAttack_scalardeletingdestructor_0097c9c0.cpp (same address)
+header snapshot: rebuild/tests/00/97/CCreatureActionScorpionUnblockableLeftTurnAttack_ScalarDeletingDestructor_0097c9c0_test.cpp takes the HEAD text of rebuild/tests/00/97/CCreatureActionScorpionUnblockableLeftTurnAttack_scalardeletingdestructor_0097c9c0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableRightTurnAttack_ScalarDeletingDestructor_0097c9e0.cpp takes the HEAD text of rebuild/src/compiled/00/97/CCreatureActionScorpionUnblockableRightTurnAttack_scalardeletingdestructor_0097c9e0.cpp (same address)
+header snapshot: rebuild/tests/00/97/CCreatureActionScorpionUnblockableRightTurnAttack_ScalarDeletingDestructor_0097c9e0_test.cpp takes the HEAD text of rebuild/tests/00/97/CCreatureActionScorpionUnblockableRightTurnAttack_scalardeletingdestructor_0097c9e0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/98/CCreatureActionBeetleTakeOff_ScalarDeletingDestructor_00982cd0.cpp takes the HEAD text of rebuild/src/compiled/00/98/CCreatureActionBeetleTakeOff_scalardeletingdestructor_00982cd0.cpp (same address)
+header snapshot: rebuild/tests/00/98/CCreatureActionBeetleTakeOff_ScalarDeletingDestructor_00982cd0_test.cpp takes the HEAD text of rebuild/tests/00/98/CCreatureActionBeetleTakeOff_scalardeletingdestructor_00982cd0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/98/CCreatureActionBeetleLand_ScalarDeletingDestructor_00982cf0.cpp takes the HEAD text of rebuild/src/compiled/00/98/CCreatureActionBeetleLand_scalardeletingdestructor_00982cf0.cpp (same address)
+header snapshot: rebuild/tests/00/98/CCreatureActionBeetleLand_ScalarDeletingDestructor_00982cf0_test.cpp takes the HEAD text of rebuild/tests/00/98/CCreatureActionBeetleLand_scalardeletingdestructor_00982cf0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/aa/C3DMeshFileXBoundingBoxChunk_ScalarDeletingDestructor_00aa7160.cpp takes the HEAD text of rebuild/src/compiled/00/aa/C3DMeshFileXBoundingBoxChunk_scalardeletingdestructor_00aa7160.cpp (same address)
+header snapshot: rebuild/tests/00/aa/C3DMeshFileXBoundingBoxChunk_ScalarDeletingDestructor_00aa7160_test.cpp takes the HEAD text of rebuild/tests/00/aa/C3DMeshFileXBoundingBoxChunk_scalardeletingdestructor_00aa7160_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_ScalarDeletingDestructor_00b2faf0.cpp takes the HEAD text of rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_scalardeletingdestructor_00b2faf0.cpp (same address)
+header snapshot: rebuild/tests/00/b2/CEnginePrimitiveOcclusionManager_ScalarDeletingDestructor_00b2faf0_test.cpp takes the HEAD text of rebuild/tests/00/b2/CEnginePrimitiveOcclusionManager_scalardeletingdestructor_00b2faf0_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_ScalarDeletingDestructor_00b91460.cpp takes the HEAD text of rebuild/src/compiled/00/b9/CEnginePrimitiveManagerOcclusionBase_scalardeletingdestructor_00b91460.cpp (same address)
+header snapshot: rebuild/tests/00/b9/CEnginePrimitiveManagerOcclusionBase_ScalarDeletingDestructor_00b91460_test.cpp takes the HEAD text of rebuild/tests/00/b9/CEnginePrimitiveManagerOcclusionBase_scalardeletingdestructor_00b91460_test.cpp (same address)
+header snapshot: rebuild/src/compiled/00/ba/CEnginePrimitiveManager_ScalarDeletingDestructor_00bacde0.cpp takes the HEAD text of rebuild/src/compiled/00/ba/CEnginePrimitiveManager_scalardeletingdestructor_00bacde0.cpp (same address)
+header snapshot: rebuild/tests/00/ba/CEnginePrimitiveManager_ScalarDeletingDestructor_00bacde0_test.cpp takes the HEAD text of rebuild/tests/00/ba/CEnginePrimitiveManager_scalardeletingdestructor_00bacde0_test.cpp (same address)
+header snapshot: 152 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 07:13:11 +21s
+[step 1e] 07:13:13 +23s
+header policy: 152 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 07:13:14 +24s
+catalog edits 154
+oracle edits 76
+rows: 0; owners: 76
+[step 2] 07:13:14 +24s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 76 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 07:13:20 +30s
+table lines 86 to apply; 0 adds already in the table
+{'add': 76, 'delete': 7, 'rewitness': 3} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 1 replaced (in-place rows) 75
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1027, now 1027; widened or new 0
+respelt selves 76; descriptive lines left on an old spelling 0
+[step 3d] 07:13:21 +31s
+orphan check: 82 symbols lose their last address
+orphan check: 61 landed candidate objects
+orphan check: symbol cache 61 hits, 0 compiled (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/orphan_cache)
+  ?CAIStateGroup_AvoidRegionExit_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BalverineCornered_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BanditGossip_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BanditPlot_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BeetleToggleHover_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_BirdFlyToFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ButterflyWander_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureAdvanceInCover_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureAdvanceInCover_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureFindCover_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureFindCover_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureGoUnderground_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureTakeCover_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_CreatureTakeCover_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_GoToPub_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_HandyMan_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_IdleAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_JackOfBladesStage3_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionGuardReactToBodyFoundMessage_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionKidGroupTag_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionReactToNoise_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionWander_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_MinionWorkInInn_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_NymphAttack_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_OnHeroPush_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ServeFoodAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_ServeFoodAtTavern_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_SetupWares_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_StayNearSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_TellStory_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WanderAroundShops_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAIStateGroup_WorkAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_FallStunned_scalar_deleting_destructor@@YIPAXPAVCCombatAction_FallStunned@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_RecoverFromDazed_scalar_deleting_destructor@@YIPAXPAVCCombatAction_RecoverFromDazed@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_WillEnflameInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillEnflameInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_WillShieldInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillShieldInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BalverineBreakOffFromCombatLong_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BalverineBreakOffFromCombatLong@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BalverineBreakOffFromCombat_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BalverineBreakOffFromCombat@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BeetleLand_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BeetleLand@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BeetleTakeOff_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BeetleTakeOff@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BodgeSideStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BodgeSideStrike@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastStrengthMultiStrikeProper_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastStrengthMultiStrikeProper@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastStrengthMultiStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastStrengthMultiStrike@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DiagonalStrafeBR_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DiagonalStrafeBR@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonLand_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonLand@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonRoar_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonRoar@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GenericAimProjectileWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GenericAimProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GenericFireProjectileWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GenericFireProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_GenericLoadProjectileWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_GenericLoadProjectileWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_HobbeLungeAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_HobbeLungeAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_IceTrollIcicleAssaultOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_IceTrollIcicleAssaultOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackFlash_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackFlash@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackShotFar_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackShotFar@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackShotFloat_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackShotFloat@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_JackShotNear_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JackShotNear@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphSummonInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphSummonInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_QueenHornetShootBabies_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_QueenHornetShootBabies@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ReleaseTimeSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ReleaseTimeSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionRecover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionRecover@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionSummon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionSummon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionUnblockableLeftTurnAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionUnblockableLeftTurnAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScorpionUnblockableRightTurnAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionUnblockableRightTurnAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SheatheWeapons@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SnapDragonFast_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SnapDragonFast@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SnapDragon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SnapDragon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_StrafeBackward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StrafeBackward@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_StrafeForward_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_StrafeForward@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerLightningOrbOutOfGroundSmash_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerLightningOrbOutOfGroundSmash@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerSummonOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSummonOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TentacleStrikeGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeGetHit@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TrollVulnerableInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollVulnerableInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TrollVulnerableOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollVulnerableOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UndeadReturnToEarth_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UndeadReturnToEarth@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_WaspQueenPrimaryAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_WaspQueenPrimaryAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerOcclusionBase_dtor@@YIXPAUCEnginePrimitiveManagerOcclusionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveManagerOcclusionBase_scalar_deleting_destructor@@YIPAXPAUCEnginePrimitiveManagerOcclusionBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnginePrimitiveOcclusionManager_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveOcclusionManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@C3DMeshFileXBoundingBoxChunk@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CEnginePrimitiveManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@C3DMeshFileXBoundingBoxChunk@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CEnginePrimitiveManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 07:13:51 +61s
+# residual binders: 0
+[step 4] 07:14:43 +113s
+regrade 76 / 76 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 07:16:10 +200s
+[step 5] 07:16:10 +200s
+008bffc0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008bffe0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008c0000 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008c0080 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008c00a0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+008c00c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+008c0100 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008c9d70 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ca980 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008cc3f0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008cc430 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008cc4a0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008cd2c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008cd2e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ced00 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008cfb20 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e4be0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e4c00 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e4c20 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e4c60 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e4cc0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e4ce0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e6e70 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008e6e90 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ec790 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008edbb0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008fe105 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 2)
+008feb4f no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008fec05 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008fee6d no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008fef2f no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ff486 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008ff7f2 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+008ff8b2 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+008ffcd4 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008ffd02 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+008ffe3c no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008ffebc no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009000f2 no-home debt copy changed: ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+009000f2 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+009001d6 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+00900313 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00900517 no-home debt copy changed: ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+00900517 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0090062b no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00900b25 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0090101e no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0090120a no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00901a2d no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00901a6d no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00901c77 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00901cf7 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00901e29 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00901e69 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009031fa no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009032e0 no-home pick-any copies gained 18: booked and graded EQ 0, listed (unbooked, unreached) 18, stopping 0 (static / strong copies with no address, not graded: 0)
+009033c8 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00903408 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009538e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00953900 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00953920 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00953940 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00956900 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00956920 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0095cc40 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0095cc80 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+009773c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+009773e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00977400 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00977420 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0097c9c0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0097c9e0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00982cd0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00982cf0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00aa7160 no-home pick-any copies gained 103: booked and graded EQ 0, listed (unbooked, unreached) 103, stopping 0 (static / strong copies with no address, not graded: 0)
+00b2faf0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00b91460 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+00bacde0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 165 NOADDR 215 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 212 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 07:18:43 +353s
+vtgate2: 76 objects with a vftable, 64 OK, 12 as recorded in VT_ACCEPT.tsv
+[step 6b] 07:19:48 +418s
+strong-definition pre-check: 76 row objects, 93 self hits compiled, 0 clashes, 34 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 76 new selves (0 homes define no copy, 0 anonymous-namespace), 5700 candidate objects read (0 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt
+[step 7] 07:21:07 +497s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 07:21:07 +497s
+[step 7d] 07:21:07 +497s
+leaf equality 008bffc0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008bffe0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008c0000: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008c0080: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008c00a0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008c00c0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008c0100: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008c9d70: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008ca980: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008cc3f0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008cc430: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008cc4a0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008cd2c0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008cd2e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008ced00: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008cfb20: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e4be0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e4c00: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e4c20: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e4c60: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e4cc0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e4ce0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e6e70: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008e6e90: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008ec790: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008edbb0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 008fe105: LEAFEQ PASS (34 bytes, 3 relocations, map 2 lines)
+leaf equality 008feb4f: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008fec05: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008fee6d: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008fef2f: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ff486: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ff7f2: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ff8b2: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ffcd4: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ffd02: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ffe3c: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 008ffebc: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 009000f2: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 009001d6: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00900313: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00900517: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 0090062b: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00900b25: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 0090101e: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 0090120a: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00901a2d: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00901a6d: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00901c77: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00901cf7: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00901e29: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 00901e69: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 009031fa: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 009032e0: LEAFEQ PASS (28 bytes, 2 relocations, map 1 lines)
+leaf equality 009033c8: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 00903408: LEAFEQ PASS (28 bytes, 2 relocations, map 2 lines)
+leaf equality 009538e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00953900: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00953920: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00953940: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00956900: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00956920: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0095cc40: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0095cc80: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 009773c0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 009773e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00977400: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00977420: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0097c9c0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 0097c9e0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00982cd0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00982cf0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00aa7160: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00b2faf0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00b91460: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 00bacde0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+[step 7b] 07:21:44 +534s
+owner link: 76 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 07:21:45 +535s
+moves 76 expected 76
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 07:21:52 +542s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 07:21:52 +542s
+[step end] 07:21:52 +542s
+steps (s): 0=6 0b=12 0e=2 1=2 1e=1 1b=0 2=6 3=1 3d=30 3b=52 4=87 4b=0 5=153 6=65 6b=79 7=0 7c=0 7d=37 7b=1 8=7 9=0 10=0 total=542
+KIT_N1_E1C_GATES_PASS
