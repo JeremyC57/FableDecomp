@@ -1,0 +1,10 @@
+address	new_symbol	basis	evidence	lane
+0129f650	??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@	rtti	RTTI COL of vftable 0x0129F650 .?AV?$CDynamicObjectHeap@$0HE@$0CBB@@@ (template CDynamicObjectHeap<116,529>, Ego_r/FableWin template; the <116,529> arguments are TLC's, no PDB build has them); home 0x00AF8CA0 already binds it	C
+012a20f0	??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@		egod_carved_names.tsv; RTTI .?AV?$CDynamicObjectHeap@$0EI@$0BA@@@ of vftable 0x012A20F0	C
+00af8bc0	?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ	rtti	vftable 0x0129F650 slot 1 (RTTI <116,529>); the template member ?Release@?$CDynamicObjectHeap@...@@EAEXXZ of FableWin/Ego_r; self row already spells it	C
+00b48d40	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ		fablewin_pdb_names.tsv + egor_pdb_names.tsv	C
+00af8c50	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	rtti	stores vftable 0x0129F650 (RTTI <116,529>), calls its Release 0x00AF8BC0 then ~CDynamicObjectHeapBase: the out-of-line template destructor (FableWin ??1?$CDynamicObjectHeap@...@@UAE@XZ), as landed 0x00AF89F0 for <156,2100>	C
+00b495f0	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ		fablewin_pdb_names.tsv; stores vftable 0x012A20F0 (RTTI <72,16>), calls its Release 0x00B48D40	C
+0122ac70	_$E2	compiler	Ego_r/FableWin dynamic atexit destructor for 'LOCAL_HEAP_CRandomAcceleration'; per-TU _$E2 of the initializer 0x012244F0's TU (Option S thin row)	C
+0122ac90	_$E2	compiler	Ego_r/FableWin dynamic atexit destructor for 'LOCAL_HEAP_CParticle'; per-TU _$E2 of the initializer 0x01224540's TU	C
+0122acb0	_$E2	compiler	Ego_r/FableWin dynamic atexit destructor for 'LOCAL_HEAP_CDecal'; per-TU _$E2 of the initializer 0x01224590's TU	C

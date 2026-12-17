@@ -1,0 +1,10 @@
+old	new	address	note
+?g_vtbl_CInputProcessManager_0129f650@@3QBQBXB	??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@	00af8c50	the call / reference to 0x0129F650 (respell_batch)
+@MemberDtor_686df0_00af8bc0@4	?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ	00af8c50	the call / reference to 0x00AF8BC0 (respell_batch)
+@DtorInputProcessManager@8	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	00af8c50	the self (respell_batch)
+?g_vtbl_CInputProcessManager_012a20f0@@3QBQBXB	??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@	00b495f0	the call / reference to 0x012A20F0 (respell_batch)
+@MemberDtor_686df0_00b48d40@4	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ	00b495f0	the call / reference to 0x00B48D40 (respell_batch)
+@DtorInputProcessManager@8	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	00b495f0	the self (respell_batch)
+?ClearCachedDefs@@YIXXZ	_$E2	0122ac70	the self (respell_batch)
+?ClearCachedDefs@@YIXXZ	_$E2	0122ac90	the self (respell_batch)
+?ClearCachedDefs@@YIXXZ	_$E2	0122acb0	the self (respell_batch)
