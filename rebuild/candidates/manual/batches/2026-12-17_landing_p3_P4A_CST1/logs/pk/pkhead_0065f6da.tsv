@@ -1,0 +1,8 @@
+# leaf ??$GetPBestThing@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingCompare_Nearest@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z

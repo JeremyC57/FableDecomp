@@ -765,6 +765,12 @@ public:
     // ??$GetAllLeafThings@...@CThingSearchTools@@QBEX...@Z, the declaration the retail branch carries outside LEAFBODY. Declaration only.
     template<class T,class Container,class Filter> void GetAllLeafThings(const Filter&,Container&)const;
 #endif
+#ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGS_DECL
+    // P4A round 23 add-only opt-in (flattened layout; row 0x005198B0, the CThingSearchTools template unit, S2_CST-5): the const member template Ego_r.pdb /
+    // FableWin.pdb ??$GetAllThings@...@CThingSearchTools@@QBEX...@Z, the declaration the retail branch carries outside ALLTHINGSBODY.
+    // Declaration only: no layout change.
+    template<class T,class Container,class Filter> void GetAllThings(const Filter&,Container&)const;
+#endif
 #ifdef FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKTYPELIST
     // PLAN3 S2_CST add-only opt-in (flattened layout; the leaf-search row 0x00947780): the protected const
     // accessor Ego_r.pdb / FableWin.pdb ?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z

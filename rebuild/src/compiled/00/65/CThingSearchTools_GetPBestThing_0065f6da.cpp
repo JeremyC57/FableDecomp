@@ -1,5 +1,8 @@
 // CThingSearchTools::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out) [TFilter = std::binary_compose<std::logical_or<bool>, CThingFilter_HasTC, CThingFilter_HasTC>, TCompare = CThingCompare_Nearest, TThing = CThing] -- the nearest scan-visible thing that has either of two thing components
-// Leaf: GetPBestThing
+// Leaf: ??$GetPBestThing@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+// Name fix (P4A round 23, CThingSearchTools template unit): Ego_r.pdb / FableWin.pdb ??$GetPBestThing@..@CThingSearchTools@@QBE..@Z: the const
+//   member template is CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_DECL), was the derived stand-in
+//   CThingSearchToolsMethods (QAE). The unused stand-in members of the row went with it.
 // Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
 // to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
 // CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
@@ -16,6 +19,7 @@
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_DECL
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
 #include "engine/CThingSearchTools.h"
 
@@ -75,16 +79,9 @@ class CThingCompare_Nearest { public:                       // out-of-line membe
     template <class T> T* operator()(T* best, T* candidate) const;
 };
 
-struct CThingSearchToolsMethods : CThingSearchTools {
-    CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
-    template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
-};
-
-
 // Best (by the comparator) scan-visible TThing of the whole thing list that passes the filter.
 template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out)
+bool CThingSearchTools::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out) const
 {
     TThing* best = 0;
     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
@@ -105,4 +102,4 @@ bool CThingSearchToolsMethods::GetPBestThing(const TFilter& filter, const TCompa
     return best != 0;
 }
 
-template bool CThingSearchToolsMethods::GetPBestThing<std::binary_compose<std::logical_or<bool>, CThingFilter_HasTC, CThingFilter_HasTC>, CThingCompare_Nearest, CThing >(const std::binary_compose<std::logical_or<bool>, CThingFilter_HasTC, CThingFilter_HasTC>&, const CThingCompare_Nearest&, CThing**);
+template bool CThingSearchTools::GetPBestThing<std::binary_compose<std::logical_or<bool>, CThingFilter_HasTC, CThingFilter_HasTC>, CThingCompare_Nearest, CThing >(const std::binary_compose<std::logical_or<bool>, CThingFilter_HasTC, CThingFilter_HasTC>&, const CThingCompare_Nearest&, CThing**) const;

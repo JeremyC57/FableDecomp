@@ -1,5 +1,8 @@
 // CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >, const CThingBuilding>(const CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >&, const CThingBuilding**) -- first scan-visible building (type mask 0x47) passing both bound filters
-// Leaf: GetPFirstThing
+// Leaf: ??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingBuilding@@@Z
+// Name fix (P4A round 23, CThingSearchTools template unit): Ego_r.pdb / FableWin.pdb ??$GetPFirstThing@..@CThingSearchTools@@QBE..@Z: the const
+//   member template is CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL), was the derived stand-in
+//   CThingSearchToolsMethods (QAE). The unused stand-in members of the row went with it.
 // Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
 // to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
 // CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
@@ -19,6 +22,7 @@
 // Model: CThingSearchTools from engine/CThingSearchTools.h (this is only passed through to the list
 // getter); CThing is a local retail-layout model (see below; retail sits 0x10 below Ego_r.pdb from
 // ThingTypeFlags on). The thing type is selected by its THING_TYPE mask (TThing::ThingTypeMask).
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
 #include "engine/CThingSearchTools.h"
 
@@ -105,17 +109,9 @@ public:
     template <class T> bool operator()(const T& thing) const { return (*F1)(thing) && (*F2)(thing) && (*F3)(thing); }
 };
 
-struct CThingSearchToolsMethods : CThingSearchTools {
-    CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
-    template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TThing> bool GetPFirstLeafThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
-};
-
 // First thing of the whole thing list that is of type TThing, scan-visible and passes the filter.
 template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstThing(const TFilter& filter, TThing** out)
+bool CThingSearchTools::GetPFirstThing(const TFilter& filter, TThing** out) const
 {
     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
@@ -130,58 +126,4 @@ bool CThingSearchToolsMethods::GetPFirstThing(const TFilter& filter, TThing** ou
     return false;
 }
 
-// First scan-visible thing of TThing's own type list that passes the filter.
-template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstLeafThing(const TFilter& filter, TThing** out)
-{
-    CThingList* things = PeekTypeList(TThing::ThingListType);
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
-        {
-            *out = (TThing*)thing;
-            return true;
-        }
-    }
-    return false;
-}
-
-// Best (by the comparator) scan-visible TThing of the whole thing list that passes the filter.
-template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out)
-{
-    TThing* best = 0;
-    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        // `*it` is re-read for each use: VC7.1 drops a null test on a pointer it has seen dereferenced,
-        // and only a fresh `*it` keeps retail's `test esi,esi` after the type test.
-        if ((*it)->IsIncludedInThingScans() && IsThingOfType<TThing>(*it))
-        {
-            TThing* candidate = (TThing*)*it;
-            if (candidate && filter(*candidate))
-                best = compare(best, candidate);
-        }
-    }
-    *out = best;
-    return best != 0;
-}
-
-// Best scan-visible thing of TThing's own type list that passes the filter.
-template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out)
-{
-    TThing* best = 0;
-    CThingList* things = PeekTypeList(TThing::ThingListType);
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
-            best = compare(best, (TThing*)thing);
-    }
-    *out = best;
-    return best != 0;
-}
-
-template bool CThingSearchToolsMethods::GetPFirstThing<CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >, const CThingBuilding >(const CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >&, const CThingBuilding**);
+template bool CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >, const CThingBuilding >(const CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >&, const CThingBuilding**) const;

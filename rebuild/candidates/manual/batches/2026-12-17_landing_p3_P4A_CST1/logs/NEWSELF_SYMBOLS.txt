@@ -1,0 +1,10 @@
+??$GetAllLeafThings@VCThingVillage@@V?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@@Z
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+??$GetPBestThing@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z
+??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingBuilding@@@Z
+??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@$$CBVCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_InMap@@VCThingFilter_IsInQuest@@@@PAPBVCThingObject@@@Z
+??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In3DRange@@@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In3DRange@@@@PAPAVCThing@@@Z
+??$GetPFirstThing@VCThingFilter_HasTC@@$$CBVCThingVillage@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPBVCThingVillage@@@Z
+??$GetPFirstThing@VCThingFilter_HasTC@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z
+??$GetPFirstThing@VCThingFilter_HasTC@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPAVCThingAICreature@@@Z

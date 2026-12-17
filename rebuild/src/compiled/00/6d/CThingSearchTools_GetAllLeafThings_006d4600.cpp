@@ -1,5 +1,9 @@
 // CThingSearchTools::GetAllLeafThings(const TFilter& filter, TContainer& result) [TThing = CThingVillage, TContainer = std::vector<CThingVillage*>, TFilter = CThingFilter_None] -- append every scan-visible village (type list 4) to the result vector
-// Leaf: GetAllLeafThings
+// Leaf: ??$GetAllLeafThings@VCThingVillage@@V?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingVillage@@V?$allocator@PAVCThingVillage@@@std@@@std@@@Z
+// Name fix (P4A round 23, CThingSearchTools template unit): Ego_r.pdb / FableWin.pdb ??$GetAllLeafThings@..@CThingSearchTools@@QBE..@Z: the const
+//   member template is CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLLEAFTHINGS_DECL), was the derived stand-in
+//   CThingSearchToolsMethods (QAE); the list getter 0x0049C780 is the PDB CThingSearchTools::PeekTypeList(long) const (opt-in _PEEKTYPELIST, the
+//   S2_CST-7 route), was the stand-in's CThingList* PeekTypeList(long). The unused stand-in members of the row went with it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006D4600, 121 bytes (+ int3 padding to 128) (`ret 8`).
 // Callees: PeekTypeList(4) 0x0049C780, vector::_M_insert_overflow 0x006D4320; CThingFilter_None inlines to true
 // (the catalog label's CThingFilter_HasTC is propagated: the body calls no filter).
@@ -14,6 +18,8 @@
 // A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
 // __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
 // inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLLEAFTHINGS_DECL
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKTYPELIST
 #include "engine/CThingSearchTools.h"
 #include <stdlib.h>
 
@@ -164,16 +170,11 @@ public:
     bool operator()(const CThing&) const { return true; }
 };
 
-struct CThingSearchToolsMethods : CThingSearchTools {
-    CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
-    template <class TThing, class TContainer, class TFilter> void GetAllLeafThings(const TFilter& filter, TContainer& result);
-};
-
 // Every scan-visible thing of TThing's own type list that passes the filter.
 template <class TThing, class TContainer, class TFilter>
-void CThingSearchToolsMethods::GetAllLeafThings(const TFilter& filter, TContainer& result)
+void CThingSearchTools::GetAllLeafThings(const TFilter& filter, TContainer& result) const
 {
-    CThingList* things = PeekTypeList(TThing::ThingListType);
+    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekTypeList(TThing::ThingListType)));
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
     {
         CThing* thing = *it;
@@ -182,4 +183,4 @@ void CThingSearchToolsMethods::GetAllLeafThings(const TFilter& filter, TContaine
     }
 }
 
-template void CThingSearchToolsMethods::GetAllLeafThings<CThingVillage, std::vector<CThingVillage*>, CThingFilter_None >(const CThingFilter_None&, std::vector<CThingVillage*>&);
+template void CThingSearchTools::GetAllLeafThings<CThingVillage, std::vector<CThingVillage*>, CThingFilter_None >(const CThingFilter_None&, std::vector<CThingVillage*>&) const;

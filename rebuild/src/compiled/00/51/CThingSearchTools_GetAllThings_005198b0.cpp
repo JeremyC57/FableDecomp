@@ -1,5 +1,8 @@
 // CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThing, TContainer = std::vector<CThing*>, TFilter = CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>] -- append every scan-visible thing passing the filter to the result vector
-// Leaf: GetAllThings
+// Leaf: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+// Name fix (P4A round 23, CThingSearchTools template unit): Ego_r.pdb / FableWin.pdb ??$GetAllThings@..@CThingSearchTools@@QBE..@Z: the const
+//   member template is CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGS_DECL), was the derived stand-in
+//   CThingSearchToolsMethods (QAE). The unused stand-in members of the row went with it.
 // Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
 // to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
 // CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
@@ -18,6 +21,7 @@
 // A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
 // __true_type tag: the same-TU noinline STLport overflow body shows VC7.1 the tag is never read); a list push
 // inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGS_DECL
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
 #include "engine/CThingSearchTools.h"
 #include <stdlib.h>
@@ -170,13 +174,9 @@ public:
     bool operator()(CThing& thing) const;             // 0x00518DC0 for CTCActionUseScriptedHook (PDB: QBE_NAAVCThing@@)
 };
 
-struct CThingSearchToolsMethods : CThingSearchTools {
-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
-};
-
 // Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
 template <class TThing, class TContainer, class TFilter>
-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
+void CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) const
 {
     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
@@ -187,4 +187,4 @@ void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& r
     }
 }
 
-template void CThingSearchToolsMethods::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook> >(const CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>&, std::vector<CThing*>&);
+template void CThingSearchTools::GetAllThings<CThing, std::vector<CThing*>, CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook> >(const CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>&, std::vector<CThing*>&) const;

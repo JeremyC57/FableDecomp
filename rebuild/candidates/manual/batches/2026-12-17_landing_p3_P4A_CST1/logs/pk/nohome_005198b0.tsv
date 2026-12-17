@@ -1,0 +1,17 @@
+??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z
+??$ThingCast@VCThing@@@@YAPAVCThing@@PAV0@@Z
+??$fill_n@PAPAVCThing@@IPAV1@@std@@YAPAPAVCThing@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?_M_clear@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@I@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z
+?end@CThingList@@QAE?AUiterator@1@XZ
+?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ
