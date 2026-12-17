@@ -390,7 +390,16 @@ neq=0; debt=0; chg=0; eq=0; na=0; nhstop=0; nhlist=0; mkdir -p $L/pk; for a in $
 m={r['symbol'].split(' -> ')[0]:r['symbol'].split(' -> ')[1] for r in csv.DictReader(open('$NR/TABLE_CHANGES.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE) if r['action']=='replace'}
 for l in sys.stdin:
     q=l.rstrip('\n').split('\t'); q[-1]=m.get(q[-1],q[-1]); print('\t'.join(q))"; }
-    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap | sort -u > $L/pk/nqhead_$a.tsv
+    # (P4A_U228) pkhead grades HEAD's object on the kit's tables, so a copy whose old spelling a replace line took out grades NOADDR there
+    # and never reached nqhead: it enters under the new spelling at the replace line's target, and the comm -12 / debt_changed.py check
+    # below still requires it to be comdat_cmp IDENTICAL to the kit's copy (same copy, same target: same grade), else it is gained
+    rtgt() { python3 -c "import sys,csv
+m={}
+for r in csv.DictReader(open('$NR/TABLE_CHANGES.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    if r['action']=='replace': o,n=r['symbol'].split(' -> '); m.setdefault(o,[]).append((r['target'],n))
+for l in sys.stdin:
+    for tg,n in m.get(l.rstrip('\n'),[]): print(tg+'\t'+n)"; }
+    awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/nq_$a.tsv; { awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pkhead_$a.tsv | rmap; awk -F'\t' '$1=="NOADDR" && $5=="pickany"{print $NF}' $L/pk/pkhead_$a.tsv | rtgt; } | sort -u > $L/pk/nqhead_$a.tsv
     comm -23 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv > $L/pk/gained_$a.tsv
     # (N1_TOOLS3) HEAD's debt is the same copy only: each copy kept by key is comdat_cmp'd with HEAD's own (kit/debt_changed.py)
     mkdir -p $L/pk/debtcmp; comm -12 $L/pk/nq_$a.tsv $L/pk/nqhead_$a.tsv | cut -f2 | sort -u | python3 $LC/kit/debt_changed.py $NR $a $o $L/own_head/$a.obj $L/pk/debtcmp > $L/pk/changed_$a.txt || stop "debt_changed $a"
