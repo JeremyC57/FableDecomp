@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9b/CPersistContext_TransferSubComponentSaveText_009bada0.cpp: new local class CPersistContext_TransferableSubComponentGenericType (no shared header)

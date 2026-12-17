@@ -1,0 +1,67 @@
+addr       parity           behav  name
+007babe0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007babe0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007babe0   WARN SHARED_HEADER_AVAILABLE CTCThingOwner (engine/CTCThingOwner.h)
+007babe0   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+007babe0   RELOCATION_MATCH PASS   GetFreeSeat
+0090fb60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0090fb60   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0090fb60   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitAtInn (engine/CAIStateGroup_MinionSitAtInn.h)
+0090fb60   WARN RELOC_NAME: ??0CBaseIntelligentPointerCtor@@QAE@XZ -> 00a01b10 labelled 'CBaseIntelligentPointer::CBaseIntelligentPointer'
+0090fb60   WARN RELOC_NAME: ??1CBaseIntelligentPointerCtor@@QAE@XZ -> 00a01c10 labelled 'CBaseIntelligentPointer::~CBaseIntelligentPointer'
+0090fb60   RELOCATION_MATCH PASS   GetSeat
+008db620   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008db620   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+008db620   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008db620   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008db620   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008db620   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008db620   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008db620   RELOCATION_MATCH PASS   StartBeamEffect
+008e0780   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e0780   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e0780   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e0780   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e0780   RELOCATION_MATCH PASS   FrameUpdate
+00a754e0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00a754e0   RELOCATION_MATCH PASS   LoadBinary
+00a2e860   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00a2e860   WARN SHARED_HEADER_AVAILABLE CContainmentVolume (engine/CContainmentVolume.h)
+00a2e860   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a2e860   RELOCATION_MATCH PASS   LoadBinary
+00be3910   RELOCATION_MATCH PASS   TesselatePatch
+00be61b0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CTesselationData (engine/CTesselationData.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CLandscapeTesselatorBase (engine/CLandscapeTesselatorBase.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CEngineWaterBackgroundSubPatch (engine/CEngineWaterBackgroundSubPatch.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be61b0   RELOCATION_MATCH PASS   UpdateTesselation
+00bfd290   WARN SHARED_HEADER_AVAILABLE CTesselationData (engine/CTesselationData.h)
+00bfd290   RELOCATION_MATCH PASS   TesselatePatch
+00a5ec40   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a5ec40   RELOCATION_MATCH PASS   CPixelShaderData
+00a5ecb0   WARN SHARED_HEADER_AVAILABLE CShaderBase (engine/CShaderBase.h)
+00a5ecb0   WARN SHARED_HEADER_AVAILABLE CPixelShader (engine/CPixelShader.h)
+00a5ecb0   RELOCATION_MATCH PASS   CPixelShader
+009bada0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009bada0   RELOCATION_MATCH PASS   TransferSubComponentSaveText
+00455f3c   WARN SHARED_HEADER_AVAILABLE CTCNoiseDef (engine/CTCNoiseDef.h)
+00455f3c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00455f3c   RELOCATION_MATCH PASS   TransferSubComponent
+
+WINS: 13
+  007babe0 RELOCATION_MATCH CTCTavern::?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z
+  0090fb60 RELOCATION_MATCH CAIStateGroup_MinionSitAtInn::?GetSeat@CAIStateGroup_MinionSitAtInn@@MAEXPAVCThing@@@Z
+  008db620 RELOCATION_MATCH CModeDragonFireBeam::?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+  008e0780 RELOCATION_MATCH NCreatureMode::CModeDragonFireBeam::?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+  00a754e0 RELOCATION_MATCH CContainmentVolume::?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+  00a2e860 RELOCATION_MATCH C3DMeshVolume::?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+  00be3910 RELOCATION_MATCH CLandscapeTesselatorBase::?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z
+  00be61b0 RELOCATION_MATCH CLandscapeBackgroundPatch::?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ
+  00bfd290 RELOCATION_MATCH CEngineWaterBackgroundSubPatch::?TesselatePatch@CWaterSubPatchMethods@@QAE_NAAVCTesselationData@@@Z
+  00a5ec40 RELOCATION_MATCH CPixelShaderData::??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+  00a5ecb0 RELOCATION_MATCH CPixelShader::??0CPixelShader@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+  009bada0 RELOCATION_MATCH CPersistContext::?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+  00455f3c RELOCATION_MATCH CPersistContext::??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z

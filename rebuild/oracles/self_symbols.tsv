@@ -10906,7 +10906,7 @@ address	symbol	status	leaf_given
 007ba550	?OnInitialActivate@CTCTavernBar@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 007baac0	?GetClassTypeName@CTCTavernBar@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTavernBar@@UBE?AVCCharString@@XZ
 007bab30	?CTCTavernBar_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007babe0	?GetFreeSeat@CTCTavern@@QAEPAVCThing@@J@Z	RELOCATION_MATCH	GetFreeSeat
+007babe0	?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z	RELOCATION_MATCH	?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z
 007bace0	?GetClassTypeName@CTCTavern@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTavern@@UBE?AVCCharString@@XZ
 007bad00	?CTCTavern_scalar_deleting_destructor@@YIPAXPAVCTCTavern@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007bad60	?GetClassTypeName@CTCTrespassable@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTrespassable@@UBE?AVCCharString@@XZ
@@ -14868,7 +14868,7 @@ address	symbol	status	leaf_given
 008dacb0	?CreateHandGlow@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	CreateHandGlow
 008db240	?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ
 008db460	?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ
-008db620	?StartBeamEffect@CModeDragonFireBeam@@QAEXXZ	RELOCATION_MATCH	StartBeamEffect
+008db620	?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
 008dba90	?KillBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	?KillBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
 008dc590	?OnDeactivate@CModeDragonFlying@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnDeactivate
 008dc660	?OnDeactivate@CModeDragonStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeDragonStrafe
@@ -17443,7 +17443,7 @@ address	symbol	status	leaf_given
 009babf0	?EndSection@CPersistContext@@QAEXAAVCPersistContextWriteSection@@@Z	RELOCATION_MATCH	EndSection
 009bac80	?TransferVectorSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z	RELOCATION_MATCH	TransferVectorSaveText
 009bad60	?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z	RELOCATION_MATCH	TransferObjectSaveText
-009bada0	?TransferSubComponentSaveText@CPersistContext@@QAEXPBDPAUTransferableSubComponentGenericType@1@@Z	RELOCATION_MATCH	TransferSubComponentSaveText
+009bada0	?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	RELOCATION_MATCH	?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
 009badd0	??0CPersistContext@@QAE@PAVCStringParser@@P6AXPAVCCharString@@@Z_NPAVCDefinitionManager@@PAVCSymbolMap@@1@Z	MATCH	??0CPersistContext
 009bae10	??0CPersistContext@@QAE@AAVCCharString@@@Z	MATCH	??0CPersistContext@@QAE@AAVCCharString@@@Z
 009bae30	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z	MATCH	??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z
@@ -19049,7 +19049,7 @@ address	symbol	status	leaf_given
 00a5e900	?__destroy_aux@std@@YIXPAU?$pair@KVCArrayHolder@@@1@0ABU__false_type@1@@Z	RELOCATION_MATCH	__destroy_aux
 00a5eb70	??1CVertexShaderInput@@UAE@XZ	RELOCATION_MATCH	??1CVertexShaderInput
 00a5ebe0	??_GCShaderResource@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00a5ec40	??0CPixelShaderData@@QAE@PAUIDirect3DPixelShader9@@ABUCLongVector@@J@Z	RELOCATION_MATCH	??0CPixelShaderData
+00a5ec40	??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
 00a5ed00	??_GCPixelShaderData@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPixelShaderData
 00a5ee20	?GetDefault@CStreamingFontBankStateBlock_Methods@@QAEXAAVCBankStateBlock@@@Z	MATCH	GetDefault
 00a5ee40	?Set@C@@QAEXAAUP@@@Z	MATCH	Set
@@ -19356,7 +19356,7 @@ address	symbol	status	leaf_given
 00a75400	?SaveBinary@CContainmentVolume_Methods@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveBinary
 00a75460	?IsContainingSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	IsContainingSphere
 00a754a0	?IsContainingPartOfSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	IsContainingPartOfSphere
-00a754e0	?LoadBinary@CContainmentVolume_Methods@@QAE_NAAVCDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	LoadBinary
+00a754e0	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
 00a755c0	?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	Initialise
 00a75790	??$IsContaining@VCIsContainingSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	MATCH	IsContaining<CIsContainingSphere>
 00a757f0	??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	MATCH	IsContaining<CIsContainingPartOfSphere>
@@ -21744,7 +21744,7 @@ address	symbol	status	leaf_given
 00be32a0	??0CEngineLandscapeMeshBuilder@@QAE@XZ	RELOCATION_MATCH	??0CEngineLandscapeMeshBuilder@@QAE@XZ
 00be32d0	??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z
 00be3660	?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z	RELOCATION_MATCH	?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z
-00be3910	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAUSLandscapePatch_00be3910@@PAX@Z	RELOCATION_MATCH	TesselatePatch
+00be3910	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	RELOCATION_MATCH	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z
 00be4400	?DiscardStructResult@CDiscarder_Retail@@QAEXXZ	RELOCATION_MATCH	AddLearnedExpression
 00be59c0	??0CTesselationData@@QAE@PAVCEngineMap@@JJGG@Z	RELOCATION_MATCH	??0CTesselationData@
 00be5bb0	??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CLandscapeBackgroundPatch

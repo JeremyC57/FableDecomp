@@ -1,5 +1,7 @@
 // CAIStateGroup_MinionSitAtInn::GetSeat(CThing* owner) -- ask the owner building's tavern component for a free seat
 // Leaf: ?GetSeat@CAIStateGroup_MinionSitAtInn@@MAEXPAVCThing@@@Z
+// Naming (PLAN5 agent A, P4A_C7I): the callee 0x007BABE0 binds its PDB spelling ?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z
+//   (was ?GetFreeSeat@CTCTavern@@QAEPAVCThing@@PAV2@@Z); the creature and the seat are cast at the call (single inheritance, offset 0).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the interface lookup written as the ternary entry pick (`((it == last || type < it->type) ? last : it)->component`, the landed 0x00584157 idiom): the component loads straight into ecx
 // for the creature and keep it in PSeat.
@@ -91,8 +93,9 @@ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
     FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
 };
 
+class CThingObject;
 class CTCTavern { public:                              // interface type 0xAB
-    CThing* GetFreeSeat(CThing* creature);      // 0x007BABE0
+    CThingObject* GetFreeSeat(CThingAICreature* creature);   // 0x007BABE0 (Ego_r.pdb + FableWin.pdb)
 };
 
 struct CThingF : CThing {
@@ -118,6 +121,6 @@ void CAIStateGroup_MinionSitAtInn::GetSeat(CThing* owner)
     CTCTavern* tavern = 0;
     if (owner->HasTC(TCI_TAVERN))
         tavern = ((CTCTavern*)&((CThingF*)owner)->GetTC(TCI_TAVERN));
-    CThing* seat = tavern->GetFreeSeat(PBrain->PCreature);
+    CThing* seat = (CThing*)tavern->GetFreeSeat((CThingAICreature*)PBrain->PCreature);
     PSeat = seat;
 }

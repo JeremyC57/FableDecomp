@@ -44,8 +44,9 @@ public:
 protected:
     // Naming (N3 S1_SIG4): Ego_r + FableWin ?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
     void TransferSubComponentLoadText(const char* name, CPersistContext_TransferableSubComponentGenericType& item);   // 0x009BBCC0
+    // Naming (PLAN5 agent A, P4A_C7I): Ego_r + FableWin ?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+    void TransferSubComponentSaveText(const char* name, CPersistContext_TransferableSubComponentGenericType& item);   // 0x009BADA0
 public:
-    void TransferSubComponentSaveText(const char* name, CPersistContext_TransferableSubComponentBase& item);   // 0x009BADA0
     template <class T> void TransferSubComponent(const char* name, T& value);
 };
 
@@ -58,7 +59,7 @@ void CPersistContext::TransferSubComponent(const char* name, T& value)
         value.TransferBinary(this);
     } else if (mode == 1) {
         CPersistContext_TransferableSubComponent<T> item(value);
-        TransferSubComponentSaveText(name, item);
+        TransferSubComponentSaveText(name, (CPersistContext_TransferableSubComponentGenericType&)item);
     } else {
         CPersistContext_TransferableSubComponent<T> item(value);
         TransferSubComponentLoadText(name, (CPersistContext_TransferableSubComponentGenericType&)item);

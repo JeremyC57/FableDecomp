@@ -34,7 +34,7 @@ class CMemoryDataInputStream { public:
 class CContainmentVolume { public:
     unsigned char m_body[0x10];
     CContainmentVolume();                                  // 0x00A752D0
-    bool LoadBinary(CMemoryDataInputStream* in, CMovableResourceMemoryPool* pool);   // 0x00A754E0
+    bool LoadBinary(CMemoryDataInputStream& in, CMovableResourceMemoryPool* pool);   // 0x00A754E0 (Ego_r.pdb + FableWin.pdb: by reference)
 };
 
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
@@ -51,5 +51,5 @@ bool C3DMeshVolume::LoadBinary(CMemoryDataInputStream& in, CMovableResourceMemor
 {
     Name = in.ReadString();
     ConvexVolume.Reset(new CContainmentVolume);
-    return ConvexVolume.Data->LoadBinary(&in, pool);
+    return ConvexVolume.Data->LoadBinary(in, pool);
 }

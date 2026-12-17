@@ -1,0 +1,14 @@
+??0CPixelShaderData@@QAE@PAUIDirect3DPixelShader9@@ABUCLongVector@@J@Z	00a5ec40
+??0CPixelShaderData@@QAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z	00a5ec40
+?GetFreeSeat@CTCTavern@@QAEPAVCThing@@J@Z	007babe0
+?GetFreeSeat@CTCTavern@@QAEPAVCThing@@PAV2@@Z	007babe0
+?LoadBinary@CContainmentVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	00a754e0
+?LoadBinary@CContainmentVolume_Methods@@QAE_NAAVCDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	00a754e0
+?StartBeamEffect@CModeDragonFireBeam@@QAEXXZ	008db620
+?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ	008db620
+?TesselateEdgeGeneric@CLandscapeTesselatorBase@@QAE_NJPAUSLandscapeEdge_00be3910@@PAX@Z	00be37e0
+?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAUSLandscapePatch_00be3910@@PAX@Z	00be3910
+?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAX@Z	00be3910
+?TesselatePatch@CWaterTessellator@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	00be3910
+?TransferSubComponentSaveText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z	009bada0
+?TransferSubComponentSaveText@CPersistContext@@QAEXPBDPAUTransferableSubComponentGenericType@1@@Z	009bada0

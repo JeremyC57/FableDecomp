@@ -1,0 +1,4 @@
+00be3910	?GetEdgeStrip@CTesselationData@@QAEPAVCPatchTesselationEdgeStrip@@K@Z	listed: unbooked, unreached
+00a5ec40	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	listed: unbooked, unreached
+00a5ec40	?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	listed: unbooked, unreached
+00a5ec40	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	listed: unbooked, unreached

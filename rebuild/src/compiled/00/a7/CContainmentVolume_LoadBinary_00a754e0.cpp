@@ -1,5 +1,10 @@
-// CContainmentVolume::LoadBinary(CDataInputStream& stream, CMovableResourceMemoryPool* pool) -- read the plane count, allocate count*16 bytes from the movable pool and read the CPlane array into it
-// Leaf: LoadBinary
+// CContainmentVolume::LoadBinary(CMemoryDataInputStream& stream, CMovableResourceMemoryPool* pool) -- read the plane count, allocate count*16 bytes from the movable pool and read the CPlane array into it
+// Leaf: ?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+// Naming (PLAN5 agent A, P4A_C7I): PDB spelling ?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+//   (Ego_r.pdb + FableWin.pdb; placed by Ego_r object order and the FableWin caller match of 0x00A2E860 C3DMeshVolume::LoadBinary).
+//   The member is declared by the engine/CContainmentVolume.h opt-in FABLE_RETAIL_CCONTAINMENTVOLUME_LOADBINARY (the stand-in
+//   CContainmentVolume_Methods goes); the CMemoryDataInputStream is read through the row's CDataInputStream base model (offset 0).
+//   Was ?LoadBinary@CContainmentVolume_Methods@@QAE_NAAVCDataInputStream@@PAVCMovableResourceMemoryPool@@@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A754E0, 178 bytes (192 with padding), `ret 8`.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (the inlined 4-byte Read's slow path),
 //   CMovableResourceMemoryPool::AllocateResource(long*, CMovableResource*, ulong, ulong) 0x00A62E40,
@@ -11,6 +16,7 @@
 //   the dead `stream` argument slot; `Size > 0` gives the unsigned `jbe`.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCONTAINMENTVOLUME_MOVABLERESOURCE
+#define FABLE_RETAIL_CCONTAINMENTVOLUME_LOADBINARY
 #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
 #include "engine/CContainmentVolume.h"
@@ -53,14 +59,11 @@ class CDataInputStream { public:
 private:
     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
 };
+class CMemoryDataInputStream;                                  // the stream type of the PDB signature (CDataInputStream at offset 0)
 
-
-struct CContainmentVolume_Methods : CContainmentVolume {
-    bool LoadBinary(CDataInputStream& stream, CMovableResourceMemoryPool* pool);
-};
-
-bool CContainmentVolume_Methods::LoadBinary(CDataInputStream& stream, CMovableResourceMemoryPool* pool)
+bool CContainmentVolume::LoadBinary(CMemoryDataInputStream& memoryStream, CMovableResourceMemoryPool* pool)
 {
+    CDataInputStream& stream = (CDataInputStream&)memoryStream;
     Size = stream.ReadULong();
     MemoryPool = pool;
     if (Size > 0) {

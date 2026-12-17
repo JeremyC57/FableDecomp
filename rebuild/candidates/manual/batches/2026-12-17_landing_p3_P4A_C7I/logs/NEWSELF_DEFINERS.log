@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 1027 landed candidate objects
+orphan check: symbol cache 1027 hits, 0 compiled ($S/orphan_cache)
+  ??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z: 0 landed objects define or reference it, 0 not cleared

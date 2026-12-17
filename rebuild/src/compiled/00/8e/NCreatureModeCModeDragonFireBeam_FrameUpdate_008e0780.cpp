@@ -53,7 +53,7 @@ class CModeDragonHover : public CModeStandBase { public: // retail sizeof 0x80
 struct CModeDragonFireBeam : CModeDragonHover {   // vtable 0x01285900
     long          Timer;                   // +0x80
     unsigned char PBeamWeaponEffect[8];    // +0x84 CIntelligentPointer<CThing>
-    void StartBeamEffect();                // 0x008DB620
+    private: void StartBeamEffect(); public:                // 0x008DB620 (Ego_r.pdb + FableWin.pdb ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ, private)
     private: void UpdateBeam(); public:                     // 0x008DB810
     virtual void FrameUpdate();
 };

@@ -55,6 +55,11 @@ class CPlane;
 #ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_MOVABLERESOURCE
 class CContainmentVolume : public CMovableResource {
 public:
+#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_LOADBINARY
+    // Opt-in (PLAN5 agent A, P4A_C7I; row 0x00A754E0): Ego_r.pdb + FableWin.pdb
+    // ?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+    bool LoadBinary(class CMemoryDataInputStream& stream, CMovableResourceMemoryPool* pool);
+#endif
 #else
 class CContainmentVolume {
 public:

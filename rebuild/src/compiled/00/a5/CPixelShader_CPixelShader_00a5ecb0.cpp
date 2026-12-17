@@ -22,7 +22,9 @@ struct CPixelShaderData {                          // 0x14 bytes, vtable 0x0129D
     unsigned long          ReferenceCount;         // +0x08
     unsigned long          ConstCount;             // +0x0c
     long*                  ConstIndices;           // +0x10
-    CPixelShaderData(IDirect3DPixelShader9* shader, const CArray<long>& constIndices, const CCharString& name);   // 0x00A5EC40
+private:
+    CPixelShaderData(IDirect3DPixelShader9* shader, const CArray<long>& constIndices, const CCharString& name);   // 0x00A5EC40 (Ego_r + FableWin AAE, private)
+    friend class CPixelShader;
 };
 
 class CShaderBase { public:                               // vtable 0x0129A030

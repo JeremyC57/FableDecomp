@@ -291,7 +291,7 @@ _FreeThing@4	00451b82	00453630
 ??_7CSoundThemeDef@@6B@	01233824	00455eac
 ??_7CThingNoiseDef@@6B@	0123388c	00455ef0
 ??_7?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@6B@	012338fc	00455f3c
-?TransferSubComponentSaveText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z	009bada0	00455f3c
+?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z	009bada0	00455f3c
 ??_7CCreatureGenerationFamilyDef@@6B@	0123390c	00455fca
 ??_7CHeroStatsDef@@6B@	012339dc	004560e1
 ?Copy@CSub@@QAEXPBU1@@Z	00456263	00456244
@@ -4406,7 +4406,7 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 @InternalPrimitiveCtor@4	00be21f0	00be2260
 ?FreeMemory@CEngineSubPrimitiveGameMesh@@QAEXXZ	00beb550	00be2520
 ??_7CEngineLandscapeMeshBuilder@@6B@	012a7fb8	00be32a0
-?TesselateEdgeGeneric@CLandscapeTesselatorBase@@QAE_NJPAUSLandscapeEdge_00be3910@@PAX@Z	00be37e0	00be3910
+?TesselateEdgeGeneric@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCPatchTesselationEdgeStrip@@PAVCMovableResource@@@Z	00be37e0	00be3910
 ?Method_00be4380@CDiscarder_Retail@@QAE?AUCResult24@@XZ	00be4380	00be4400
 ??_7CTesselationData@@6B@	012a800c	00be59c0
 ??1EdgeStrip@Native@@QAE@XZ	00bfc410	00be6090
@@ -7621,7 +7621,7 @@ __imp__accept@12	01440524	008f8ea0
 ?RemoveFromCombat@CTCCombat@@QAEXXZ	00733580	008d8fe0
 ?CountLivingHelpers@CTCBoss@@QAEJXZ	007aeec0	008dffd0
 ?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ	008db460	008e0780
-?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ	008db620	008e0780
+?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	008db620	008e0780
 ?UpdateBeam@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	008db810	008e0780
 ?FindHitEvent@CModeBriarRoseConcentrate@NCreatureMode@@AAE_NXZ	008e79a0	008e8760
 ?GetAnimMovementDistance@CThingCreatureBase@@QBEMJ@Z	006627a0	008e9110
@@ -13240,7 +13240,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z	008b8190	00908e90
 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z	008bc8c0	00909140
 ?FindCallHomeEvent@CAIStateGroup_MinionKidCalledToMother@@AAEPBVCMessageEvent@@XZ	0090ee20	0090eeb0
-?GetFreeSeat@CTCTavern@@QAEPAVCThing@@PAV2@@Z	007babe0	0090fb60
+?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z	007babe0	0090fb60
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0090fd20
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@UCMessageEventFilter_IsForThing@@@@@Z	00910cf0	00910d50
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	00910d50
@@ -13444,7 +13444,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4C3DMeshInfo@@QAEAAV0@ABV0@@Z	00a2b3c0	00a2bbb0
 ??0C3DAnimationInfo@@QAE@ABV0@@Z	00a2a4f0	00a2d200
 ?_M_insert_overflow@?$vector@VC3DAnimationInfo@@V?$allocator@VC3DAnimationInfo@@@std@@@std@@IAEXPAVC3DAnimationInfo@@ABV3@ABU__false_type@2@I_N@Z	00a2cac0	00a2d200
-?LoadBinary@CContainmentVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	00a754e0	00a2e860
+?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	00a754e0	00a2e860
 ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	00a755c0	00a2e9a0
 ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	00a31640	00a2e9a0
 ?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z	00a75400	00a2eaa0
@@ -13491,7 +13491,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CVertexShader@@QAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z	00a63020	00a5d510
 ??4?$CArray@USStreamInput@@@@QAEAAV0@ABV0@@Z	00a5e9c0	00a5d8b0
 ??4?$CArray@U_D3DVERTEXELEMENT9@@@@QAEAAV0@ABV0@@Z	00a5e2e0	00a5d8b0
-??0CPixelShaderData@@QAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z	00a5ec40	00a5ecb0
+??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z	00a5ec40	00a5ecb0
 ?GFCheckBlackHeight@@YIJPAVCMemoryArea@CMemoryAllocatorVariableSize@@J@Z	00a644a0	00a644a0
 ??0CVolume@@QAE@ABV0@@Z	00a673e0	00a67ea0
 ?CopyFromVolume@CVolume@@QAEJPBVC3DBoxI@@ABV1@0K@Z	00a67670	00a68130
@@ -13723,7 +13723,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?OnRegistedZSortingPatchRelocation@CEngineLandscapeRenderer@@QAEXJPAVCLandscapeBackgroundPatch@@@Z	00b67780	00be5d80
 ?SetMovableResourceHandler@CPatchTesselationEdgeStrip@@QAEXPAVCMovableResource@@@Z	00bfc510	00be5d80
 ?TesselatePatch@CEngineWaterBackgroundSubPatch@@QAE_NAAVCTesselationData@@@Z	00bfd290	00be61b0
-?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAX@Z	00be3910	00be61b0
+?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	00be3910	00be61b0
 ?Reprioritise@AsyncMgr@@QAEXPAXPAVCBankFileAsyncData@@@Z	00bd9ab0	00beaa30
 ?Inner_CollectStats@@YIXPAVCEngineInternalPrimitiveMeshBase@@AAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z	00bec680	00bec8b0
 ?InitialiseCompositeSurface@CResourceBank@@QAEXPAVCCompositeSurfaceInfo@@@Z	00b2c460	00becba0
@@ -44045,7 +44045,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SwordPullCutscene@CV_SwordInTheStoneScript@NScript@@QAEXXZ	00ed5830	00ed57e0
 ?TeleportOutHero@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ	00d64080	00d63dc0
 ?TeleportOutHero@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ	00d66f50	00d66ca0
-?TesselatePatch@CWaterTessellator@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	00be3910	00bfd290
 ?ToInteger@C2DBox@@QBE?AVC2DBoxI@@XZ	00a55a30	00730f90
 ?Transfer@CPersistContext@@QAEXAAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004657f2	00466b37
 ?Transfer@CPersistContext@@QAEXAAVCHeroAbilityStatPackage@@@Z	00463ca6	00463bff

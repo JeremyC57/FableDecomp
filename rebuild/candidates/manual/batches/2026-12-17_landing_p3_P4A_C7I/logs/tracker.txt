@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	007babe0	split_unknown	->	agree_pdb	1	?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z
+MOVE	008db620	split_unknown	->	agree_pdb	1	?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+MOVE	009bada0	split_unknown	->	agree_pdb	1	?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+MOVE	00a5ec40	split_unknown	->	agree_pdb	1	??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+MOVE	00a754e0	split_unknown	->	agree_pdb	1	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+MOVE	00be37e0	split_fixable	->	agree_pdb	1	?TesselateEdgeGeneric@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCPatchTesselationEdgeStrip@@PAVCMovableResource@@@Z
+MOVE	00be3910	split_unknown	->	agree_pdb	1	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

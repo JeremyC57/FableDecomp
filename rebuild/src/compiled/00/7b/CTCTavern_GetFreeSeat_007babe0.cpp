@@ -1,5 +1,8 @@
-// CTCTavern::GetFreeSeat(long) -- the first alive owned object of the tavern thing that is a seat (type flag bit 16) with a free action point, or null
-// Leaf: GetFreeSeat
+// CTCTavern::GetFreeSeat(CThingAICreature*) -- the first alive owned object of the tavern thing that is a seat (type flag bit 16) with a free action point, or null
+// Leaf: ?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z
+// Naming (PLAN5 agent A, P4A_C7I): PDB spelling ?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z (Ego_r.pdb +
+//   FableWin.pdb; placed by Ego_r object order and the FableWin caller match of 0x0090FB60 GetSeat); was the stand-in
+//   ?GetFreeSeat@CTCTavern@@QAEPAVCThing@@J@Z. The seat is found as a CThing and handed out as CThingObject* (single inheritance, offset 0).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z; 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007BABE0, 225 bytes (`ret 4`; the argument is not read).
 // Callees: the interface LowerBound @ 0x0040F020 (unchecked interface 0x21 lookup) and its const twin @ 0x004365B0 (interface
@@ -13,6 +16,8 @@
 // is a named local after the alive test; HasTC is the raw bitset test and GetTC the one-ternary const lookup into ecx.
 #include "fable_compiler.h"
 class CThing;
+class CThingObject;
+class CThingAICreature;
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -90,10 +95,10 @@ struct CTCUserActionPointBase {
 class CTCTavern { public:
     virtual void v00();
     CThing* ParentThing;                                // +0x04 (CTCBase)
-    CThing* GetFreeSeat(long unused);
+    CThingObject* GetFreeSeat(CThingAICreature* creature);
 };
 
-CThing* CTCTavern::GetFreeSeat(long unused)
+CThingObject* CTCTavern::GetFreeSeat(CThingAICreature* creature)
 {
     CTCThingOwner* owner;
     ParentThing->GetInterface(0x21, &owner);
@@ -103,7 +108,7 @@ CThing* CTCTavern::GetFreeSeat(long unused)
             CThing* seat = object.GetPItem();
             if (((unsigned char)(seat->GetThingTypeFlags() >> 16) & 1) && seat->HasTC(0x2d)) {
                 if (((CTCUserActionPointBase*)seat->GetTC(0x2d))->IsActionPointFree())
-                    return seat;
+                    return (CThingObject*)seat;
             }
         }
     }

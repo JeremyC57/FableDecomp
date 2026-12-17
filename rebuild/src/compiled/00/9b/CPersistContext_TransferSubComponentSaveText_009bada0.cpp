@@ -1,4 +1,9 @@
-// CPersistContext::TransferSubComponentSaveText(const char* name, CPersistContext::TransferableSubComponentGenericType* subComponent) -- text save of a sub-component: "<name>." then the sub-component's own text
+// CPersistContext::TransferSubComponentSaveText(const char* name, CPersistContext_TransferableSubComponentGenericType& subComponent) -- text save of a sub-component: "<name>." then the sub-component's own text
+// Leaf: ?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+// Naming (PLAN5 agent A, P4A_C7I): PDB spelling ?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+//   (Ego_r.pdb + FableWin.pdb; placed by Ego_r object order and the FableWin caller match of 0x00455F3C TransferSubComponent<CTCNoiseDef>):
+//   protected, the sub-component by reference as the global CPersistContext_TransferableSubComponentGenericType (the type the landed
+//   TransferSubComponentLoadText 0x009BBCC0 takes). Was ...@@QAEXPBDPAUTransferableSubComponentGenericType@1@@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BADA0, length 42 bytes (+ int3 padding).
 // Callees: CCharString::operator+=(const char*) @ 0x0099F100 twice on PStringToSaveTo (+0x20); the sub-component's
 // virtual slot 0 (`call [edx]`) with this context. Literal "." @ 0x01238794.
@@ -14,6 +19,12 @@ class CCharString { public:
 };
 class CMemoryDataInputStream;
 class CDataOutputStream;
+
+class CPersistContext;
+class CPersistContext_TransferableSubComponentGenericType {   // the sub-component's generic view (Ego_r.pdb / FableWin.pdb parameter type)
+public:
+    virtual void TransferSaveText(CPersistContext* context);   // slot 0
+};
 
 // CPersistContext (0x2c bytes, PDB layout Ego_r.pdb; no engine header, HAND_OWNED in engine/INDEX.tsv)
 class CPersistContext { public:
@@ -32,15 +43,13 @@ class CPersistContext { public:
     CMemoryDataInputStream* PLoadStream;                  // +0x24
     CDataOutputStream*      PSaveStream;                  // +0x28
 
-    struct TransferableSubComponentGenericType {
-        virtual void TransferSaveText(CPersistContext* context);   // slot 0
-    };
-    void TransferSubComponentSaveText(const char* name, TransferableSubComponentGenericType* subComponent);
+protected:
+    void TransferSubComponentSaveText(const char* name, CPersistContext_TransferableSubComponentGenericType& subComponent);
 };
 
-void CPersistContext::TransferSubComponentSaveText(const char* name, TransferableSubComponentGenericType* subComponent)
+void CPersistContext::TransferSubComponentSaveText(const char* name, CPersistContext_TransferableSubComponentGenericType& subComponent)
 {
     *PStringToSaveTo += name;
     *PStringToSaveTo += ".";
-    subComponent->TransferSaveText(this);
+    subComponent.TransferSaveText(this);
 }

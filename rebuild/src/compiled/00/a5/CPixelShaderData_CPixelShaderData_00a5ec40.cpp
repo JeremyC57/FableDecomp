@@ -1,6 +1,10 @@
-// CPixelShaderData::CPixelShaderData(IDirect3DPixelShader9* shader, const vector<long>& constIndices, long unused) -- wrap a created pixel shader with one reference and a private copy of its constant-index list
+// CPixelShaderData::CPixelShaderData(IDirect3DPixelShader9* shader, const CArray<long>& constIndices, const CCharString& name) -- wrap a created pixel shader with one reference and a private copy of its constant-index list
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5EC40, length 107 bytes (+ int3 padding).
-// Leaf: ??0CPixelShaderData
+// Leaf: ??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+// Naming (PLAN5 agent A, P4A_C7I): PDB spelling ??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+//   (Ego_r.pdb + FableWin.pdb; placed by Ego_r object order and the FableWin caller match of 0x00A5ECB0 CPixelShader::CPixelShader): private,
+//   the indices as engine/CArray.h CArray<long>, the third argument the (unread) shader name. Its caller CPixelShader is another class, so the
+//   model declares `friend class CPixelShader;` (private in both PDBs). Was ??0CPixelShaderData@@QAE@PAUIDirect3DPixelShader9@@ABUCLongVector@@J@Z.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, operator new[] @ 0x00BFEB22, memmove @ 0x00BFEAE6 (STLport copy of a POD range).
 // Layout: Ego_r.pdb CPixelShaderData (0x14 bytes, vtable 0x0129D58C): PixelShader +4, ReferenceCount +8, ConstCount
 // +0xc, ConstIndices +0x10.
@@ -17,14 +21,8 @@ protected:
     CBaseClassNonCopyable();                                       // 0x0099A2F0
 };
 
-struct CLongVector {                               // STLport vector<long>
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    const long* begin() const { return _M_start; }
-    const long* end() const { return _M_finish; }
-    long size() const { return _M_finish - _M_start; }
-};
+class CCharString;
+#include "engine/CArray.h"                          // CArray<long> : std::vector<long> (STLport: start, finish, end of storage)
 
 inline long* CopyTrivial(const long* first, const long* last, long* result)   // STLport __copy_trivial
 {
@@ -38,10 +36,12 @@ struct CPixelShaderData : CBaseClassNonCopyable {                  // vtable 0x0
     unsigned long          ReferenceCount;         // +0x08
     unsigned long          ConstCount;             // +0x0c
     long*                  ConstIndices;           // +0x10
-    CPixelShaderData(IDirect3DPixelShader9* shader, const CLongVector& constIndices, long unused);
+private:
+    CPixelShaderData(IDirect3DPixelShader9* shader, const CArray<long>& constIndices, const CCharString& name);
+    friend class CPixelShader;                     // retail's CPixelShader ctor 0x00A5ECB0 builds it
 };
 
-CPixelShaderData::CPixelShaderData(IDirect3DPixelShader9* shader, const CLongVector& constIndices, long unused)
+CPixelShaderData::CPixelShaderData(IDirect3DPixelShader9* shader, const CArray<long>& constIndices, const CCharString& name)
     : PixelShader(shader), ReferenceCount(1), ConstCount(constIndices.size()), ConstIndices(0)
 {
     if (ConstCount) {

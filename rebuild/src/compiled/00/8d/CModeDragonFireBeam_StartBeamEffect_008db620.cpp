@@ -1,4 +1,8 @@
-// CModeDragonFireBeam::StartBeamEffect() -- once: find the dragon's mouth dummy, look up the BEAM_ATTACK effect in the owner's special-effects def, create it at the mouth into PBeamWeaponEffect and attach its particle emitter to the mouth dummy; mark the beam active
+// NCreatureMode::CModeDragonFireBeam::StartBeamEffect() -- once: find the dragon's mouth dummy, look up the BEAM_ATTACK effect in the owner's special-effects def, create it at the mouth into PBeamWeaponEffect and attach its particle emitter to the mouth dummy; mark the beam active
+// Leaf: ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+// Naming (PLAN5 agent A, P4A_C7I): PDB spelling ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ (Ego_r.pdb + FableWin.pdb;
+//   placed by Ego_r object order and the FableWin caller match of 0x008E0780 FrameUpdate): the class moves into NCreatureMode (as
+//   0x008E0780's FableWin name has it) and the member is private. Was ?StartBeamEffect@CModeDragonFireBeam@@QAEXXZ.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail 0x008DB620, 481 bytes, plain `ret`.
@@ -130,6 +134,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { 
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
+namespace NCreatureMode {
 struct CModeDragonFireBeam {
     void*                       __vftable;
     CThing*                     Owner;                // +0x04
@@ -137,10 +142,12 @@ struct CModeDragonFireBeam {
     CIntelligentPointer<CThing> PBeamWeaponEffect;    // +0x84
     long                        LastExplodeFrame;     // +0x8C
     bool                        BeamActive;           // +0x90
+private:
     void StartBeamEffect();
 };
+}
 
-void CModeDragonFireBeam::StartBeamEffect()
+void NCreatureMode::CModeDragonFireBeam::StartBeamEffect()
 {
     if (BeamActive)
         return;

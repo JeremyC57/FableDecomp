@@ -1,0 +1,2 @@
+HEAD	008db620 (strong) v 0x00669D30 (pickany): ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+HEAD	00be61b0 (pickany) v 0x00BE59C0 (strong): ??0CTesselationData@@QAE@PAVCEngineMap@@JJGG@Z

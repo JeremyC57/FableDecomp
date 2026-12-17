@@ -1,5 +1,7 @@
 // CLandscapeBackgroundPatch::UpdateTesselation() -- when landscape tesselation is enabled, fill a CTesselationData record for this patch (world origin, size, map, index buffer, the four edge strips and the bridge buffers) and tesselate it: water-only patches through the water sub-patch; otherwise through the engine's landscape tesselator, taking back the bridge buffers and poly counts it produced, then the water sub-patch if any; on success mark all four edge strips tesselated
 // Leaf: ?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ
+// Naming (PLAN5 agent A, P4A_C7I): the callee 0x00BE3910 binds its PDB spelling
+//   ?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z (was ...PAX@Z); the patch is passed as its CMovableResource.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00BE61B0, 573 bytes (+ int3 padding).
 // Callees: CTesselationData ctor (inline; out-of-line copy 0x00BE59C0, base CBaseClass ctor 0x0099A2D0, vtable 0x012A800C) and dtor
 //   (CBaseClass dtor 0x0099A2E0); CLandscapeTesselatorBase::TesselatePatch 0x00BE3910 on the engine global 0x01436EA8 (+0x66C);
@@ -35,8 +37,9 @@ class CTesselationData : public CBaseClass { public:                   // vtable
     CTesselationData(CEngineMap* map, long worldX, long worldY, unsigned short width, unsigned short height)
         : PatchWorldX(worldX), PatchWorldY(worldY), Width(width), Height(height), EngineMap(map) { }
 };
+class CMovableResource;
 struct CLandscapeTesselatorBase {
-    bool TesselatePatch(CTesselationData* data, void* resource);   // 0x00BE3910
+    bool TesselatePatch(CTesselationData* data, CMovableResource* owner);   // 0x00BE3910 (Ego_r.pdb + FableWin.pdb)
 };
 struct CEngineGlobal { unsigned char _pad[0x66c]; CLandscapeTesselatorBase Tesselator; };   // +0x66C
 extern CEngineGlobal* g_pEngine;                    // 0x01436EA8
@@ -97,7 +100,7 @@ void CLandscapeBackgroundPatch::UpdateTesselation()
     if (WaterOnlyPatch) {
         tesselated = WaterSubPatch->TesselatePatch(data);
     } else {
-        tesselated = g_pEngine->Tesselator.TesselatePatch(&data, this);
+        tesselated = g_pEngine->Tesselator.TesselatePatch(&data, (CMovableResource*)this);
         for (long i = 0; i < 4; ++i) {
             BridgeIndexBuffers[i] = data.BridgeIndexBuffers[i];
             BridgeVertexBuffers[i] = data.BridgeVertexBuffers[i];

@@ -1,0 +1,6 @@
+# leaf ??0CPixelShaderData@@QAE@PAUIDirect3DPixelShader9@@ABUCLongVector@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CLongVector@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CLongVector@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?CopyTrivial@@YAPAJPBJ0PAJ@Z
+NEQ	NEQ	00a5ed00	c	pickany	30	63	n	y	??_GCPixelShaderData@@UAEPAXI@Z
