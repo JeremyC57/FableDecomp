@@ -221,8 +221,10 @@ The review found no problem in this landing path. Points 4 and 7 are tightened; 
 ### 5.2 Decisions ledger and validator: adopt
 - **A decision** is one line: `address  new_symbol  basis  evidence  lane`. Every kit carries its decisions as `DECISIONS.tsv`, written
   **before** the lane edits a row.
-- **The pending ledger** is the DECISIONS files of all kits that are queued or returned and not yet landed
-  (`plan5/decisions/<KIT>.tsv`, copied there by the coordinator when it queues a kit; removed when the kit lands or is dropped).
+- **The pending ledger** is the DECISIONS files of all kits that are queued or returned and not yet landed. `decisions_check.py
+  --pending` reads it straight from FullDecomp: every `DECISIONS.tsv` in a kit folder under `pending/2026-12-15_plan3/` or
+  `pending/2026-12-17_codex_plan5/` whose kit has no landing batch yet, plus `plan5/decisions/<KIT>.tsv` (where the coordinator puts the
+  decisions of a Codex decisions-only return, `CXD_` kits, until a Claude lane applies them). Nothing has to be copied at queue time.
 - **`plan5/tools/decisions_check.py`** checks a DECISIONS file against the committed tables and the pending ledger. It needs no
   compiler, so Codex can run it too. Checks: LANE (the address is the lane's), STANDIN (the tracker's own stand-in pattern), ONE_ADDRESS
   (the name is not bound or decided at another address), TWO_NAMES (one address, two decisions), BASIS (a name in no PDB set has a
@@ -250,9 +252,10 @@ The review found no problem in this landing path. Points 4 and 7 are tightened; 
   (objeq_rename, or leafeq for a self respell whose class model changes). No agent hand-proves a rename.
 - **What is new and adopted:** the token rename itself. Most placeholder identifiers are unique tokens by construction, because they
   contain the address (`CVar_0040abcd`, `CObject_...`, `g_Unproven..._013D2E38`). For those, a whole-word replace over the files that
-  contain the token is exact and needs no AST. The applier is a small script: DECISIONS.tsv in, edits in the worktree out, then
-  `respell_batch.py build` proves each row. The agent decides names; the script renames. A `tools:` item, **before launch** for lane C
-  (header rounds) and for applying Codex decisions.
+  contain the token is exact and needs no AST. The applier is `plan5/tools/apply_tokens.py` (built 2026-12-17): a map of
+  `old_token new_token` in, whole-word edits in the worktree out (code only; `//` history notes are kept), then `respell_batch.py build`
+  proves each row. It refuses an old token with no address in it (UNIQUE), a new token that already exists (COLLIDE) or is itself a
+  placeholder (STANDIN), chained renames, and absent tokens; on any refusal it writes nothing. The agent decides names; the script renames.
 - **Where an AST is needed:** names that are not unique tokens (`T`, `Host`, `field_10`, a member name reused across classes). These
   are row-local in most rows (each of the about 58k rows is its own TU with its own models), so the scope is one file.
   **Pilot:** clang-rename (clang 18.1.3 is installed) on 40 such rows of one unit, in MSVC-compatibility mode. Measure the parse rate
@@ -314,8 +317,10 @@ The review found no problem in this landing path. Points 4 and 7 are tightened; 
 General rule inside a lane: resume queues first, then **units by records per decision**, largest first (`OWNER_UNITS.tsv` filtered to
 the lane). One decision that names a template family or a class closes many records; a single-record unit comes last.
 
-**Before launch (coordinator):** the gate's no-new-placeholder step and the token applier (5.1, 5.4); the `plan5/decisions/` folder;
-TRUTH X4, X5, X6, X2, X8a.
+**Built before launch (2026-12-17, commit 59b96f14a7):** the gate's no-new-placeholder step (`coordinator/kit/placeholder_gate.py`,
+land_check after the include graph; six landed kits replay with 0 new identifiers), the token applier (`tools/apply_tokens.py`) and the
+pending ledger (`decisions_check.py --pending`).
+**First coordinator items after launch** (table-only, while the agents work their resume queues): TRUTH X4, X5, X6, X2, X8a.
 
 **Codex** (details in `codex/START_HERE.md`):
 1. D8 and D9 (libpk / audio stand-ins, nearly all reserved rows), then C9 and C8. Start with the largest units (`PKCTRList<>` 149).

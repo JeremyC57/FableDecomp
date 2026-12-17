@@ -99,11 +99,17 @@ serial, about 10 minutes a kit; the coordinator may raise the size for reserved 
 3. **No prefix or casing rule of your own.** Retail is not Hungarian: do not add `m_`, `p`, `g_` or camelCase. Copy the spelling
    style of the class's PDB-named siblings and its PDB layout, and name the sibling in the basis (`style:<Class>::<Sibling>`).
 4. **Decide before you edit.** Write the kit's `DECISIONS.tsv` (`address new_symbol basis evidence lane`, lane `CODEX`) first and run
-   `python3 rebuild/candidates/manual/naming/plan5/tools/decisions_check.py [--rows <kit rows.txt>] <kit>/DECISIONS.tsv
-   rebuild/candidates/manual/naming/plan5/decisions/*.tsv` from the repo root. It needs no compiler. Fix or drop every FAIL line
+   `python3 rebuild/candidates/manual/naming/plan5/tools/decisions_check.py --pending [--rows <kit rows.txt>] <kit>/DECISIONS.tsv`
+   from the repo root (`--pending` reads every DECISIONS.tsv of a kit on `FullDecomp` that has not landed yet). It needs no compiler. Fix or drop every FAIL line
    before you build anything.
 5. **Class first:** name a placeholder class (`CVar_xxxxxxxx`, `T`, `Host`, `Unproven...`) before its members, in one kit per class,
    and respell every row that uses the class in that same kit.
+6. **Let the script rename.** For address-bearing placeholder tokens (`CObject_00c36480`, `CUnprovenKey_00834fd0`, ...) write a map
+   `old_token new_token` and run `python3 rebuild/candidates/manual/naming/plan5/tools/apply_tokens.py --dry-run MAP.tsv`, then without
+   `--dry-run`, from your checkout's root. It renames whole identifiers in code (history comments stay), and refuses collisions, placeholder
+   targets and tokens with no address. Do not hand-edit the same token across files. It proves nothing: the row checks of RULES.md do.
+7. **No new placeholders.** The gate now refuses a kit that adds a placeholder identifier HEAD lacks
+   (`tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/placeholder_gate.py`; run it on your kit folder before you package).
 
 ## 5. Returning kits, and how they land
 
