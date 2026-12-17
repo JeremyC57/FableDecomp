@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	008b8820	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+MOVE	008fe62d	rtti_identified	->	agree_pdb	1	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+MOVE	009e2b20	rtti_identified	->	agree_pdb	1	??_GCVertexBufferBase@@UAEPAXI@Z
+MOVE	009ffb80	rtti_identified	->	agree_pdb	1	??_GCManagedTextureOwner@@UAEPAXI@Z
+MOVE	00b9c6f0	rtti_identified	->	agree_pdb	1	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

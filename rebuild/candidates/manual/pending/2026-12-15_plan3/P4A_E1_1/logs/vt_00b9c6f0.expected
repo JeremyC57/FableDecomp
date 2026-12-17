@@ -1,0 +1,51 @@
+00b9c6f0.obj ??_7CBaseClass@@6B@ retail 01231710 slots 1 OK notes 0
+  0 OK 004371f0 ??_ECBaseClass@@UAEPAXI@Z ??_G bytes EQ (30)
+00b9c6f0.obj ??_7CEngineInternalPrimitiveMeshBase@@6B@ retail 012a41d4 slots 32 BAD notes 0
+  0 OK 00ba7ff0 ??_ECEngineInternalPrimitiveMeshBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00bec8b0 ?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z want ?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z
+  6 BAD 00b8fd90 ?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z want ?M@C_00b8fd90@@QAEKHH@Z
+  7 BAD 00b8fdb0 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z want ?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z
+  8 BAD 00b8fda0 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z want ?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z
+  13 BAD 00beb5c0 ?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ want ?GetFadeDistance@CEngineInternalPrimitiveMeshBase@@UBE?AVCEngineFadeDistance@@XZ
+  19 BAD 00ba8010 ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveBase@@UAE_NAAM@Z want ?GetR@CEngineInternalPrimitiveMeshBase@@QAE_NPAM@Z
+  25 BAD 00ba8030 ?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z want ?SetMeshEffect@CEngineInternalPrimitiveMeshBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+  26 BAD 00ba8070 ?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z want ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+  27 BAD 00b9c650 ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ want ?CEngineInternalPrimitiveOcclusionBase_GetAsOcclusionPrimitive@@YIPAXPAX@Z
+  28 BAD 00b90390 __purecall want ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z
+  29 BAD 00bfea08 ?GetTransformFrameStart@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z want ;__purecall
+  30 BAD 00ba7fc0 ?GetTransformFrameEnd@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z want ?GetTransformFrameStart@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z
+  31 BAD 00ba7fd0 ?GetMorphInfo@CEngineInternalPrimitiveMeshBase@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ want ?GetTransformFrameEnd@CEngineInternalPrimitiveMeshBase@@UBE_NAAVCMatrix3x4@@@Z
+  RETAIL_LONGER next dword 00ba7fe0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 32, 32 emitted (our table is short)
+00b9c6f0.obj ??_7CEngineInternalPrimitiveOcclusionBase@@6B@ retail 012a3ed4 slots 28 BAD notes 0
+  0 OK 00b9c6f0 ??_ECEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00b3aa90 ?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z want ?CEngineInternalPrimitiveBase_CollectStats@@YGXHHH@Z
+  6 BAD 00b8fd90 ?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z want ?M@C_00b8fd90@@QAEKHH@Z
+  7 BAD 00b8fdb0 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z want ?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z
+  8 BAD 00b8fda0 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z want ?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z
+  13 BAD 00b3a990 ?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ want ?CEngineInternalPrimitiveBase_GetFadeDistance@@YIPAUPair@@PAUFD@@HPAU1@@Z
+  25 BAD 00b3aa60 ?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z want ?CEngineInternalPrimitiveBase_SetMeshEffect@@YGXH@Z
+  26 BAD 00b3aa70 ?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z want ?CEngineInternalPrimitiveBase_GetMeshEffect@@YI_NPAXHH@Z
+  27 BAD 00b9c650 ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ want ?CEngineInternalPrimitiveOcclusionBase_GetAsOcclusionPrimitive@@YIPAXPAX@Z
+  RETAIL_LONGER next dword 00b90390 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 28, 28 emitted (our table is short)
+00b9c6f0.obj ??_7CEngineInternalPrimitiveStaticMesh@@6B@ retail 012a425c slots 32 BAD notes 0
+  0 OK 00ba80f0 ??_ECEngineInternalPrimitiveStaticMesh@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00bec8b0 ?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z want ?CollectStats@CEngineInternalPrimitiveMeshBase@@QAEXAAUStatMap@@W4EEnginePrimitiveStatIndex@@K@Z
+  6 BAD 00b8fd90 ?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z want ?M@C_00b8fd90@@QAEKHH@Z
+  7 BAD 00b8fdb0 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z want ?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z
+  8 BAD 00b8fda0 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z want ?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z
+  13 BAD 00beb5c0 ?GetFadeDistance@CEngineInternalPrimitiveBase@@UBE?AVCEngineFadeDistance@@XZ want ?GetFadeDistance@CEngineInternalPrimitiveMeshBase@@UBE?AVCEngineFadeDistance@@XZ
+  16 BAD 00b9d980 ?GetBoundingBoxTransform@CEngineInternalPrimitiveStaticMesh@@UAE_NAAVCMatrix3x4@@@Z want ?CEngineInternalPrimitiveStaticMesh_GetBoundingBoxTransform@@YI_NPAVCEngineInternalPrimitiveStaticMesh@@HAAVCMatrix3x4@@@Z
+  19 BAD 00ba8010 ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveBase@@UAE_NAAM@Z want ?GetR@CEngineInternalPrimitiveMeshBase@@QAE_NPAM@Z
+  25 BAD 00ba8030 ?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z want ?SetMeshEffect@CEngineInternalPrimitiveMeshBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+  26 BAD 00ba8070 ?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z want ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+  27 BAD 00b9c650 ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ want ?CEngineInternalPrimitiveOcclusionBase_GetAsOcclusionPrimitive@@YIPAXPAX@Z
+  28 BAD 00b90390 ?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ want ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z
+  29 BAD 00ba80e0 ?GetTransformFrameStart@CEngineInternalPrimitiveStaticMesh@@UBE_NAAVCMatrix3x4@@@Z want ?M@C_00ba80e0@@QAEPAUSub_00ba80e0@@XZ
+  30 BAD 00b9d000 ?GetTransformFrameEnd@CEngineInternalPrimitiveStaticMesh@@UBE_NAAVCMatrix3x4@@@Z want ?GetTransformFrameStart@CEngineInternalPrimitiveStaticMesh@@UBE_NAAVCMatrix3x4@@@Z
+  31 BAD 00b9d020 ?GetMorphInfo@CEngineInternalPrimitiveMeshBase@@UAEPAVCEngineInternalPrimitiveMorphInfo@@XZ want ?GetTransformFrameEnd@CEngineInternalPrimitiveStaticMesh@@UBE_NAAVCMatrix3x4@@@Z
+  RETAIL_LONGER next dword 00ba7fe0 is a manifest function start
+00b9c6f0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 BAD

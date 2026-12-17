@@ -1,0 +1,6 @@
+address	field	old	new
+008b8820	name	CCreatureAction_UnsheatheWeapons::`scalar_deleting_destructor'	CCreatureAction_UnsheatheWeapons::`scalar deleting destructor'
+008fe62d	name	CAIStateGroup_ServeFood::`scalar_deleting_destructor'	CAIStateGroup_ServeFood::`scalar deleting destructor'
+009e2b20	name	CVertexBufferBase::`scalar_deleting_destructor'	CVertexBufferBase::`scalar deleting destructor'
+009ffb80	name	CManagedTextureOwner::`scalar_deleting_destructor'	CManagedTextureOwner::`scalar deleting destructor'
+00b9c6f0	name	CEngineInternalPrimitiveOcclusionBase::`scalar_deleting_destructor'	CEngineInternalPrimitiveOcclusionBase::`scalar deleting destructor'

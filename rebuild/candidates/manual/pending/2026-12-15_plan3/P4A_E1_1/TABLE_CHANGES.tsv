@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	008b8820	008b8590	P4A_E1_1: the RTTI deleting destructor, bound by the vftable store of 0x008B8590
+add	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	008fe62d	00901a49	P4A_E1_1: the RTTI deleting destructor, bound by the vftable store of 0x00901A49
+delete	?CVertexBufferBase_dtor@@YIXPAUCVertexBufferBase@@@Z	0099a300	009e2b20	P4A_E1_1: 0x009E2B20 becomes a thin row of 0x009E2830; no other landed row binds ?CVertexBufferBase_dtor@@YIXPAUCVertexBufferBase@@@Z at 0x0099A300
+add	??_GCVertexBufferBase@@UAEPAXI@Z	009e2b20	009e2830	P4A_E1_1: the RTTI deleting destructor, bound by the vftable store of 0x009E2830
+delete	?Dtor@CManagedTextureOwner@@QAEXXZ	009fc550	009ffb80	P4A_E1_1: 0x009FFB80 becomes a thin row of 0x00B2D9F0; no other landed row binds ?Dtor@CManagedTextureOwner@@QAEXXZ at 0x009FC550
+add	??_GCManagedTextureOwner@@UAEPAXI@Z	009ffb80	00b2d9f0	P4A_E1_1: the RTTI deleting destructor, bound by the vftable store of 0x00B2D9F0
+delete	?CEngineInternalPrimitiveOcclusionBase_dtor@@YIXPAVCEngineInternalPrimitiveOcclusionBase@@@Z	00b9c660	00b9c6f0	P4A_E1_1: 0x00B9C6F0 becomes a thin row of 0x00BA0FC0; no other landed row binds ?CEngineInternalPrimitiveOcclusionBase_dtor@@YIXPAVCEngineInternalPrimitiveOcclusionBase@@@Z at 0x00B9C660
+add	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z	00b9c6f0	00ba0fc0	P4A_E1_1: the RTTI deleting destructor, bound by the vftable store of 0x00BA0FC0

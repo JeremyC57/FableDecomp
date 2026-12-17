@@ -1,0 +1,5 @@
+008b8820	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+008fe62d	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+009e2b20	??_GCVertexBufferBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVertexBufferBase@@UAEPAXI@Z
+009ffb80	??_GCManagedTextureOwner@@UAEPAXI@Z	RELOCATION_MATCH	??_GCManagedTextureOwner@@UAEPAXI@Z
+00b9c6f0	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+009ffb80.obj ??_7CCompositeSurfaceCache@@6B@ retail 012a116c slots 11 BAD notes 0
+  0 OK 00b2ee00 ??_ECCompositeSurfaceCache@@UAEPAXI@Z ??_G bytes EQ (30)
+  10 BAD 00b2b120 ?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ want ?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ
+  END next dword 006f0063 is in .text but no manifest function start (A4.1)
+009ffb80.obj ??_7CManagedTexture@@6B@ retail 0129c880 slots 1 OK notes 0
+  0 OK 00a00620 ??_ECManagedTexture@@UAEPAXI@Z ??_G bytes EQ (30)
+009ffb80.obj ??_7CManagedTextureOwner@@6B@ retail 0129c848 slots 10 BAD notes 0
+  0 OK 009ffb80 ??_ECManagedTextureOwner@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
