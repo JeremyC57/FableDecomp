@@ -1,0 +1,9 @@
+address	new_symbol	basis	evidence	lane
+006b0f70	?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z		FableWin.pdb debug\tc_physics_base.obj module stream lists this name (one PDB); count-equal: the one Reset copy of the TU	B
+006ca6c0	?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z		FableWin.pdb debug\tc_hero.obj module stream lists this name (one PDB); count-equal: the one Reset copy of the TU	B
+00732550	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z		FableWin.pdb debug\tc_spot_light.obj module stream lists this name (one PDB); count-equal: the one Reset copy of the TU	B
+00781280	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z		FableWin.pdb debug\tc_flammable.obj module stream lists this name (one PDB); count-equal: the one Reset copy of the TU	B
+007a31d0	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z		FableWin.pdb debug\tc_will_lightning.obj module stream lists this name (one PDB); count-equal: the one Reset copy of the TU	B
+005d9e50	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z		placement:module-order; FableWin.pdb debug\tc_inventory_item.obj lists the T set (one PDB); copy 1 of 2, byte-identical copies	B
+006ade10	?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z		placement:module-order; FableWin.pdb debug\thing_player_creature.obj lists the T set (one PDB); copy 1 of 2, byte-identical copies	B
+006ade40	?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z		placement:module-order; FableWin.pdb debug\thing_player_creature.obj lists the T set (one PDB); copy 2 of 2, byte-identical copies	B

@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z	005d9e50	005d9e50	respell_batch P4B_R16A: the PDB spelling, bound by 005d9e50
+add	?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z	006ade10	006ade10	respell_batch P4B_R16A: the PDB spelling, bound by 006ade10
+add	?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z	006ade40	006ade40	respell_batch P4B_R16A: the PDB spelling, bound by 006ade40
+add	?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z	006b0f70	006b0f70	respell_batch P4B_R16A: the PDB spelling, bound by 006b0f70
+add	?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z	006ca6c0	006ca6c0	respell_batch P4B_R16A: the PDB spelling, bound by 006ca6c0
+add	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z	00732550	00732550	respell_batch P4B_R16A: the PDB spelling, bound by 00732550
+add	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	00781280	00781280	respell_batch P4B_R16A: the PDB spelling, bound by 00781280
+add	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z	007a31d0	007a31d0	respell_batch P4B_R16A: the PDB spelling, bound by 007a31d0

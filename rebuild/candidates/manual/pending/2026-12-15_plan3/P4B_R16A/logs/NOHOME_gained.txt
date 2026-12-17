@@ -1,0 +1,2 @@
+005d9e50	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ	listed: unbooked, unreached
+006ca6c0	?Release@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXXZ	listed: unbooked, unreached

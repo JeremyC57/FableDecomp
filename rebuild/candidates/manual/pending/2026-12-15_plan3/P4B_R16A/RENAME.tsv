@@ -1,0 +1,9 @@
+old	new	address	note
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z	005d9e50	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z	006ade10	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z	006ade40	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z	006b0f70	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z	006ca6c0	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z	00732550	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	00781280	the self (respell_batch)
+?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z	007a31d0	the self (respell_batch)

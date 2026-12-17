@@ -1,0 +1,9 @@
+address	field	old	new
+006b0f70	name	_global::CIVCountedPointer_Attach_006b0f70	CDefPointer<const CPhysicsDef>::Reset
+006ca6c0	name	_global::CIVCountedPointer_Attach_006ca6c0	CDefPointer<const CHeroTitleDef>::Reset
+00732550	name	_global::CIVCountedPointer_Attach_00732550	CDefPointer<const CSpotLightDef>::Reset
+00781280	name	_global::CIVCountedPointer_Attach_00781280	CDefPointer<const CFlammableDef>::Reset
+007a31d0	name	_global::CIVCountedPointer_Attach_007a31d0	CDefPointer<const CSpecialAbilitiesLightningSpellDef>::Reset
+005d9e50	name	_global::CIVCountedPointer_Attach_005d9e50	CDefPointer<const CThingBaseDef>::Reset
+006ade10	name	_global::CIVCountedPointer_Attach_006ade10	CDefPointer<const CHeroCombatDef>::Reset
+006ade40	name	_global::CIVCountedPointer_Attach_006ade40	CDefPointer<const CPlayerMovementDef>::Reset

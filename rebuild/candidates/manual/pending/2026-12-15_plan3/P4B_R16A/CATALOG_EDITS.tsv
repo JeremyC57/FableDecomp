@@ -1,0 +1,9 @@
+address	field	old	new
+006b0f70	Module	_global	CDefPointer<const CPhysicsDef>
+006ca6c0	Module	_global	CDefPointer<const CHeroTitleDef>
+00732550	Module	_global	CDefPointer<const CSpotLightDef>
+00781280	Module	_global	CDefPointer<const CFlammableDef>
+007a31d0	Module	_global	CDefPointer<const CSpecialAbilitiesLightningSpellDef>
+005d9e50	Module	_global	CDefPointer<const CThingBaseDef>
+006ade10	Module	_global	CDefPointer<const CHeroCombatDef>
+006ade40	Module	_global	CDefPointer<const CPlayerMovementDef>
