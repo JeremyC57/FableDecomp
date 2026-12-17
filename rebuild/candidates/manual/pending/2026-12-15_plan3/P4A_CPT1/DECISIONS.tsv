@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00405940	?TransferBinaryIn@?$CPersistTraits@E@@QAEXAAVCMemoryDataInputStream@@AAE@Z		Ego_r.pdb + FableWin.pdb names it; the self row is respelt onto it (LEAFEQ: same bytes and relocations; callers bind it); was ?TransferBinaryIn@?$CPersistTraits@E@@QBEXPAUCMemoryDataInputStreamReader@@PAE@Z (P4A_MIX16)	A

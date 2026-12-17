@@ -1,0 +1,9 @@
+address	leaf
+01228bf0	_$E2
+0121a3b0	_$E1
+01229a20	_$E2
+0121ed70	_$E1
+0049bb90	?Get@CGameJoystickManager@@SIAAV1@XZ
+0073b130	?RegisterModes@CTCCreatureModeManager@@SIXXZ
+0073a8e0	?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z
+0073ae10	?AddMode@CTCCreatureModeManager@@QAE_NK@Z

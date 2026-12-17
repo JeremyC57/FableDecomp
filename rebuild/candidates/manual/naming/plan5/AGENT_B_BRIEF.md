@@ -1,6 +1,6 @@
-You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 16**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 17**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (the gate, kit-format and lane sections; ruling 6). Its work order is history. Your order is below.
+You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (the gate, kit-format and lane sections; ruling 6). Its work order is history. Your order is below.
 
 > **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
 > commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
@@ -23,7 +23,7 @@ You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and
   - c32book now uses the same flag reading.
   - Use the repo `respell_batch.py`; `rb/respell_batch_b.py` is retired.
 - **Gone, regenerate when needed:** every older lane (`$S/names*` except `names14/dry/dry_check.sh`, `$S/sweep*`, `$S/stl*` kits). Where a note points at one, re-derive the file from the committed tools and data, and say so in your report.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b16 origin/FullDecomp`. Make gate16.sh, dry16.sh, reset16.sh and dry_check16.sh from the round-15 scripts (`sed s/wt_p4b15/wt_p4b16/g`), and fix any session URL to the one below.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b17 origin/FullDecomp`. Make gate17.sh, dry17.sh, reset17.sh and dry_check17.sh from the round-16 scripts (`sed s/wt_p4b16/wt_p4b17/g`), and fix any session URL to the one below.
 - **Agents A and C** run alongside you (A: identity; C: a new lane for data / initializer pairs and respell header rounds). The EP initializer-pair route (C1 / D1 / C3 / D3 / B7) now belongs to agent C: answer C's questions about it if the coordinator forwards them.
 
 
@@ -71,18 +71,18 @@ You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and
    lane sections of the PLAN4 brief. Then build straight from your pause note, with no new survey.
 
 ## Work order
-**Round 16 (2026-12-17).** Round 15 handed over P4B_R14A (21 moves, ccaa83a238, queued; the 27-byte copies before each Reset are ??1 and
-Release, placed by R13A's order rule). `$S/p4b/PAUSE_STATE.md` is the exact resume point; lane scripts in `$S/p4b/r15/`.
-1. **Ruling 4, refined:** the existing `FABLE_RETAIL_CDEFPOINTER_RESET` adds an AddRef and cannot emit the 45-byte adopt copies, so add a
-   new guarded opt-in (`FABLE_RETAIL_CDEFPOINTER_RESET_ADOPT`: Release, then store, no AddRef) to `engine/CDefPointer.h`. Rows define it
-   before the include. Step 4b must show all 1,627 includers unchanged (the macro is undefined there). The 9 CDefPointer Reset rows ride
-   on it, placed as in R14A. Leave the old opt-in and its row 0x00779CD0 as they are.
-2. **0x0054E4F0** (agent A's, waiting on your D5 units): after R14A lands, say in your hand-off whether it is landable and by which route.
-3. **The Assign groups** (ruling 5).
-4. Then C6 by container class, largest unit first (placeholder element types take the real T from the callers; one shared model per kit).
-   If your first three C6 kits stay under 30 moves each, report before building more. Then the 0x006F5C10 truth-fix kit (STL-R2), the
-   C6 leftovers and the `_M_create_node` route for 0x005F9E60 / 0x005F9EA5. 0x00ACA830 / 0x00AD6740 stays T3. K6O waits on N1_K6O.
-   Then D5b (862), C5 (568), D7 (376), B8 (141).
+**Round 17 (2026-12-17).** Round 16 handed over P4B_R16A (8 moves, 2e4e89ee26, queued). `$S/p4b/PAUSE_STATE.md` is the resume point;
+scoping in `$S/p4b/r16/`. 0x0054E4F0 went to agent A (namespace-scope include), so it is off your list.
+1. **The Assign groups (42 rows), best-guess route (ruling 5, P4A_TR1 precedent):** no PDB set names a void `const&` member of the three
+   pointer classes. Pick one retail-style member name per class from what the body does, the same for every T, with descriptive lines
+   (basis best-evidence; note that no PDB set names such a member). Never operator=. Land the 15 TU-placed rows first; the other 27 take
+   their class and T from callers or landed neighbours, or T3.
+2. Then C6 by container class, largest unit first (`__uninitialized_copy<>()` 144, `list<>` 129, `_List_base<>` 109, `__copy<>()` 108,
+   ...): placeholder element types take the real T from the callers; one shared model per kit. If your first three C6 kits stay under 30
+   moves each, report before building more.
+3. Then the 0x006F5C10 truth-fix kit (STL-R2), the C6 leftovers and the `_M_create_node` route for 0x005F9E60 / 0x005F9EA5. Follow-on
+   from R16A (FINDINGS_LOG): check whether rows 0x006B0780 / 0x00780D20 / 0x007A0630 prove with the adopting Reset body, then retire the
+   AddRef opt-in. 0x00ACA830 / 0x00AD6740 stays T3. K6O waits on N1_K6O. Then D5b (862), C5 (568), D7 (376), B8 (141).
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -95,6 +95,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round15.md first);
+  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round16.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

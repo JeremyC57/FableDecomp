@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+013b89a0	?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A		Ego_d S_PUB32 exact (one PDB); binder 0x0049BB90 CGameJoystickManager::Get relocation; the initializer 0x0121A3B0 defines it (EP0 screen EQ with the real type)	C
+013bad44	?RegisteredModes@CTCCreatureModeManager@@0V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A		Ego_d S_PUB32 exact; Ego_r + FableWin dynamic initializer for CTCCreatureModeManager::RegisteredModes; binder 0x0073B130 RegisterModes	C
+01228bf0	_$E2	compiler	the initializer TU's compiled atexit thunk (EP0 screen EQ, Option S thin row)	C
+01229a20	_$E2	compiler	the initializer TU's compiled atexit thunk (EP0 screen EQ, Option S thin row)	C

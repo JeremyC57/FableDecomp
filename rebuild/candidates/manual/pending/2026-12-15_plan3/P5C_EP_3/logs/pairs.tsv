@@ -1,0 +1,6 @@
+datum	initializer	thunk	datum_symbol	destructor	name	X
+013d2e38	012244f0	0122ac70	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	??1CDynamicObjectHeapBase@@UAE@XZ	pdb	LOCAL_HEAP_CRandomAcceleration
+013d7e50	01224540	0122ac90	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	??1CDynamicObjectHeapBase@@UAE@XZ	pdb	LOCAL_HEAP_CParticle
+01427e20	01224590	0122acb0	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	??1CDynamicObjectHeapBase@@UAE@XZ	pdb	LOCAL_HEAP_CDecal
+013b89a0	0121a3b0	01228bf0	?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A	??3@YAXPAX@Z	pdb	CGameJoystickManager::PClass
+013bad44	0121ed70	01229a20	?RegisteredModes@CTCCreatureModeManager@@0V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A	_free	pdb	CTCCreatureModeManager::RegisteredModes

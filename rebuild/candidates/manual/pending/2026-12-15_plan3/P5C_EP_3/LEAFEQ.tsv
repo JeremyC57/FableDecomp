@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+01228bf0	?Release_013b89a0@@YAXXZ	_$E2	?g_pointer_013b89a0@@3UCCountedPointerStatic@@A	?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A
+01228bf0	?Release_013b89a0@@YAXXZ	_$E2	??3@YAXPAX@Z	??3@YAXPAX@Z
+01229a20	?DisplayProgress@@YIXXZ	_$E2	?g_AutoTinyOptionalObject_013bad44@@3PAXA	?RegisteredModes@CTCCreatureModeManager@@0V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A
+01229a20	?DisplayProgress@@YIXXZ	_$E2	_free	_free
+0121a3b0	_$E1	_$E1
+0121ed70	_$E1	_$E1

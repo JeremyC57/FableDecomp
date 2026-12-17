@@ -1,0 +1,3 @@
+address	field	old	new
+01228bf0	name	_global::Release_013b89a0	`dynamic atexit destructor for 'CGameJoystickManager::PClass''
+01229a20	name	_global::FreeGlobal_0x13bad44_01229a20	`dynamic atexit destructor for 'CTCCreatureModeManager::RegisteredModes''

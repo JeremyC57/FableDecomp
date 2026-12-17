@@ -1,4 +1,4 @@
-You are **agent C** (respell and data) of the PLAN5 naming run, **round 3**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent C** (respell and data) of the PLAN5 naming run, **round 4**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
 You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializer-pair route and the `--headers` respell rounds), so your rule book is agent B's: read `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (all of it) for the gate, the kit format, the lane conventions, the efficiency budget and the kit procedure (its committing step is the coordinator's now, see the owner rule below). Its work order is history; yours is below. Read `CLAUDE.md` and `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md` for the naming rules.
 
@@ -12,7 +12,7 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 ## Your lane
 - **Scratchpad:** `S=/tmp/claude-0/s/998039617953/scratchpad`. Your lane folder is `$S/p4c/` (round-1 scripts gate1.sh, dry1.sh, dry_check1.sh, reset1.sh; make round-2 copies for `wt_p4c2`). Build kits in `$S/p4c/kits/<KIT>/`.
 - **Kit names:** `P5C_<route>_<n>` (e.g. `P5C_EP_1`, `P5C_HDR_CDefinitionManager_1`). They land under `rebuild/candidates/manual/pending/2026-12-15_plan3/<KIT>/`; you hand the finished folder to the coordinator, who commits, queues and lands it.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c3 origin/FullDecomp`. Never work in /home/user/FableDecomp itself (the coordinator lands there).
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c4 origin/FullDecomp`. Never work in /home/user/FableDecomp itself (the coordinator lands there).
 - **Background reading for your routes** (agent B's notes, read-only for you): `$S/p4b/PAUSE_STATE_round*.md` (the EP lessons: EP1 177 moves, EP3 63, EP7 51; what failed and why), the landed kits `pending/2026-12-15_plan3/P4B_EP*` and `P4B_R7FIX*`, and `tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py` (docstring: `prep` / `build`, `--headers`, `--auto`).
 - **Agents A and B** run alongside you (A: RTTI / PDB identity; B: STLport and counted pointers). Codex works the best-guess families. Never stage their addresses; questions about B's old routes go to the coordinator (SendMessage "main"), who forwards them.
 
@@ -46,25 +46,24 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 - **Decisions** `plan5/tools/decisions_check.py --pending --rows <rows.txt> <kit>/DECISIONS.tsv` before you edit.
 
 ## Work order
-**Round 3 (2026-12-17).** Round 2 handed over P5C_MT_1 (8a45747cac), P5C_EP_2 (f9a25a7adb) and P5C_HEAP_1 (27fa9f7daf), 15 moves;
-B7 folds into the header rounds (each class's vftable record rides in its header kit) and 0x012B37FC went to Codex. `$S/p4c/PAUSE_STATE.md`
-is the exact state. Worktree `$S/wt_p4c3`; make round-3 scripts from the round-2 ones. Rulings on your round-2 findings:
-- **0x01375550 ConstantFPS:** a T3 line and a FINDINGS note, as you proposed (its binders read a protected static; the accessor route
-  emits an out-of-line call). Its two initializers 0121f260 / 0121f7e0 stay open with it.
-- **C3 targets:** the assigned target is a suggestion. Pick the name the evidence supports (a PDB name, then the most binders), say so in
-  DECISIONS evidence, and never land a weaker name to match the assignment. An Ego_d-only global (`GEnableSIMD`,
-  `NGlobalConsole::AllowSneakAtAnySpeed`, `GInitialFadeAllowedToBeActive`) is a one-PDB name: it counts as proven once the address is
-  pinned (a binder's relocation, or the initializer's datum).
+**Round 4 (2026-12-17).** Round 3 handed over P5C_C3_1 (6e36f9af68, landed 83e063efa3) and P5C_EP_3 (78f26dbbcc, queued), 19 moves.
+`$S/p4c/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4c4`; make round-4 scripts from the round-3 ones (`sed s/wt_p4c3/wt_p4c4/g`).
+Rulings on your round-3 findings: 0x0143BC7C stays open (its binder is Codex's); the lighting ClearCachedDefs thunks 0122ad00 / 0122ad20 /
+0122ad40 stay on T3 (10-byte body against retail's 30) until a header round touches their unit.
 Order:
-1. **P5C_EP_3** once P5C_HEAP_1 has landed (`git log origin/FullDecomp` shows its landing subject): the ClearCachedDefs thunks 0122ac70 /
-   0122ac90 / 0122acb0 as thin rows of their initializers (datum witness line for 0122ac70), plus the 0121a3b0 / 0121ed70 hand-thunk
-   pairs, one probe each.
-2. **RD_2** when the coordinator tells you the census delta is committed: the 00B314E0 probe, the three unused `_kTwoPi` definers
-   00c25e20 / 00c25e50 / 00c25f40, kPi / kMinusPi / g_DegreesPerTurn.
-3. **C3 respells** (screen in `$S/p4c/c3/`), then C1 / D1 rows that close through them.
-4. **Header rounds by unit, largest first** (`plan5/OWNER_UNITS.tsv` filtered to lane C; `CDefinitionManager` 69 first), one header per
+1. **The remaining C3 records** (literals, statics; screen in `$S/p4c/c3/`), then the C1 / D1 rows that close through them. Ride along:
+   the Ego_d NGlobalConsole lead. About 70 Ego_d names have no address yet; their bools cluster at 0x013756EC-0x01375756 and from
+   0x013B86C9. Pin each the way 0x01375749 was pinned (a binder's relocation plus matching behaviour, or the initializer's datum); a
+   pinned Ego_d-only name is a one-PDB name (proven, ONE_PDB note, no descriptive line). Put them in the same C3 kits, not alone.
+2. **The ??_G / ??_E identity of 0x00AF8A40 / 0x00AF8A70 / 0x00AF8CA0** (blocks thunks 0122ac70 / 0122ac90 / 0122acb0). Check what
+   retail's vftable slot and the call sites take, and what VC7.1 emits for those classes (scalar-only `??_G` unless an array delete
+   exists). If the home rows' `??_E` spelling is wrong, respell them in the kit (NAME_FIXES.tsv line with the evidence); if it is right,
+   write why in FINDINGS and leave the thunks on T3. Then build the three thin rows if the identity allows.
+3. **Header rounds by unit, largest first** (`plan5/OWNER_UNITS.tsv` filtered to lane C; `CDefinitionManager` 69 first), one header per
    kit, `respell_batch.py --headers`, each class's B7 vftable record included: B3 / B4 / B6b / B6c (1,193), then B5 / B6d (835), with
    Phase P for each unit you close (PLAN5 6).
+4. Open since round 1, when a header round reaches them: 0121a040 / 0121a360 / 0121ed80, 0121e260, 0122a680 / 01229ba8, and
+   0x01375550 ConstantFPS with 0121f260 / 0121f7e0.
 
 The efficiency budget is binding:
 - one build round per row or unit;
@@ -77,6 +76,6 @@ The efficiency budget is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round2.md first);
+  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round3.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
