@@ -1,0 +1,3 @@
+symbol	reason
+?PClass@CGameJoystickManager@@2V?$CCountedPointer@VCGameJoystickManager@@@@A	the only hit is the host behaviour test of 0x0049BB90 (CGameJoystickManager_Get_0049bb90_test.cpp), which defines its own local model and PClass and binds no retail address
+?RegisteredModes@CTCCreatureModeManager@@2V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A	the only hit is a comment line in 0x0121ED60 (staticinit_DEFAULTUNARMEDCOMBATIDLECOUNT_0121ed60.cpp line 21, Anniv360 note); its object does not reference RegisteredModes

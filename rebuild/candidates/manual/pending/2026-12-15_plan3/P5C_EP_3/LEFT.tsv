@@ -1,0 +1,7 @@
+owner	target	X	P	reason
+0122ad00	-	-	-	EP0 screen NEQ: the initializer 0x012246E0 TU emits a 10-byte _$E2, retail thunk is 30 bytes (the lighting heap TUs model the CDynamicObjectHeap destructor differently from the particle TUs)
+0122ad20	-	-	-	same (initializer 0x01224730)
+0122ad40	-	-	-	same (initializer 0x01224780)
+0122ac70	-	-	-	EP0 screen EQ, but as an Option S thin row of 0x012244F0 the object gains the init TU's ??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z, reached by the leaf through the vftable 0x0129F638 slot 0 = 0x00AF8A40, whose home is the ??_E row (the parent's HEAD copy is NEQ there); gate step 5 stops. Needs the ??_E / ??_G identity at 0x00AF8A40 first
+0122ac90	-	-	-	same (parent 0x01224540, vftable 0x0129F644, ??_E row 0x00AF8A70)
+0122acb0	-	-	-	same (parent 0x01224590, vftable 0x0129F650, ??_E row 0x00AF8CA0)
