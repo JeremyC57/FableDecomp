@@ -1,0 +1,25 @@
+source	address	unit	reason
+CX_D8_PKCTRList_1	0x00C17D90	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C17E60	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C17F30	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C18000	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C180D0	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C181A0	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C18270	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C18340	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C18410	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C184E0	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C186D0	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x00C187A0	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211F47	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211F59	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211F6B	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211F7D	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211F8F	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211FA1	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211FB3	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211FC5	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211FD7	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x01211FE9	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x0121202B	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.
+CX_D8_PKCTRList_1	0x0121203D	PKCTRMorphable port	Whole-object mismatch after port to libpk/PKCTRMorphable.h. CString::Init gained a NOADDR definition. Resolve with the CString owner.

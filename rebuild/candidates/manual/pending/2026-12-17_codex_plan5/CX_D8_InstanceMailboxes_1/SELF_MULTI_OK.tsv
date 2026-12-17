@@ -1,0 +1,26 @@
+symbol	address	reason
+??1CInstanceFinalChannel@@QAE@XZ	00c39ba0	RP-1 and PLAN5 0.4. Same parent 00c39ba0 and existing EH slices at 00c39ba0, 01214b30. Identical set at HEAD.
+??1CInstanceFinalChannel@@QAE@XZ	01214b30	RP-1 and PLAN5 0.4. Same parent 00c39ba0 and existing EH slices at 00c39ba0, 01214b30. Identical set at HEAD.
+??1CInstanceFormatChannel@@QAE@XZ	00c39bf0	RP-1 and PLAN5 0.4. Same parent 00c39bf0 and existing EH slices at 00c39bf0, 01214b50. Identical set at HEAD.
+??1CInstanceFormatChannel@@QAE@XZ	01214b50	RP-1 and PLAN5 0.4. Same parent 00c39bf0 and existing EH slices at 00c39bf0, 01214b50. Identical set at HEAD.
+??1CInstanceFrameChannel@@QAE@XZ	00c39c40	RP-1 and PLAN5 0.4. Same parent 00c39c40 and existing EH slices at 00c39c40, 01214b70. Identical set at HEAD.
+??1CInstanceFrameChannel@@QAE@XZ	01214b70	RP-1 and PLAN5 0.4. Same parent 00c39c40 and existing EH slices at 00c39c40, 01214b70. Identical set at HEAD.
+??1CInstanceStartChannel@@QAE@XZ	00c39c90	RP-1 and PLAN5 0.4. Same parent 00c39c90 and existing EH slices at 00c39c90, 01214b90. Identical set at HEAD.
+??1CInstanceStartChannel@@QAE@XZ	01214b90	RP-1 and PLAN5 0.4. Same parent 00c39c90 and existing EH slices at 00c39c90, 01214b90. Identical set at HEAD.
+??1CInstanceStopChannel@@QAE@XZ	00c39ce0	RP-1 and PLAN5 0.4. Same parent 00c39ce0 and existing EH slices at 00c39ce0, 01214bb0. Identical set at HEAD.
+??1CInstanceStopChannel@@QAE@XZ	01214bb0	RP-1 and PLAN5 0.4. Same parent 00c39ce0 and existing EH slices at 00c39ce0, 01214bb0. Identical set at HEAD.
+?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	00c392f0	RP-1 and PLAN5 0.4. Same parent 00c392f0 and existing EH slices at 00c392f0, 01214870, 01214878. Identical set at HEAD.
+?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	01214870	RP-1 and PLAN5 0.4. Same parent 00c392f0 and existing EH slices at 00c392f0, 01214870, 01214878. Identical set at HEAD.
+?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	01214878	RP-1 and PLAN5 0.4. Same parent 00c392f0 and existing EH slices at 00c392f0, 01214870, 01214878. Identical set at HEAD.
+?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	00c394b0	RP-1 and PLAN5 0.4. Same parent 00c394b0 and existing EH slices at 00c394b0, 012148d0, 012148d8. Identical set at HEAD.
+?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	012148d0	RP-1 and PLAN5 0.4. Same parent 00c394b0 and existing EH slices at 00c394b0, 012148d0, 012148d8. Identical set at HEAD.
+?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	012148d8	RP-1 and PLAN5 0.4. Same parent 00c394b0 and existing EH slices at 00c394b0, 012148d0, 012148d8. Identical set at HEAD.
+?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	00c39670	RP-1 and PLAN5 0.4. Same parent 00c39670 and existing EH slices at 00c39670, 01214930, 01214938. Identical set at HEAD.
+?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	01214930	RP-1 and PLAN5 0.4. Same parent 00c39670 and existing EH slices at 00c39670, 01214930, 01214938. Identical set at HEAD.
+?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	01214938	RP-1 and PLAN5 0.4. Same parent 00c39670 and existing EH slices at 00c39670, 01214930, 01214938. Identical set at HEAD.
+?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	00c39830	RP-1 and PLAN5 0.4. Same parent 00c39830 and existing EH slices at 00c39830, 01214990, 01214998. Identical set at HEAD.
+?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	01214990	RP-1 and PLAN5 0.4. Same parent 00c39830 and existing EH slices at 00c39830, 01214990, 01214998. Identical set at HEAD.
+?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	01214998	RP-1 and PLAN5 0.4. Same parent 00c39830 and existing EH slices at 00c39830, 01214990, 01214998. Identical set at HEAD.
+?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	00c399f0	RP-1 and PLAN5 0.4. Same parent 00c399f0 and existing EH slices at 00c399f0, 012149f0, 012149f8. Identical set at HEAD.
+?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	012149f0	RP-1 and PLAN5 0.4. Same parent 00c399f0 and existing EH slices at 00c399f0, 012149f0, 012149f8. Identical set at HEAD.
+?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	012149f8	RP-1 and PLAN5 0.4. Same parent 00c399f0 and existing EH slices at 00c399f0, 012149f0, 012149f8. Identical set at HEAD.

@@ -1,0 +1,11 @@
+action	address	symbol	basis	note
+add	00c392f0	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c394b0	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39670	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39830	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c399f0	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39ba0	??1CInstanceFinalChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39bf0	??1CInstanceFormatChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39c40	??1CInstanceFrameChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39c90	??1CInstanceStartChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39ce0	??1CInstanceStopChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence

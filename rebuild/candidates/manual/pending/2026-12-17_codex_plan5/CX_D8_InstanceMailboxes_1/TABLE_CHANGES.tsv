@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+replace	?Get@CInner@@QAEPAUCUIState@@PAH@Z -> ?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	00c399f0	00c38af0	
+replace	??1CPart2C_00c38b20@@QAE@XZ -> ??1CInstanceFormatChannel@@QAE@XZ	00c39bf0	00c38b20	
+replace	??1CPart60_00c38b20@@QAE@XZ -> ??1CInstanceFrameChannel@@QAE@XZ	00c39c40	00c38b20	
+replace	??1CPart94_00c38b20@@QAE@XZ -> ??1CInstanceStartChannel@@QAE@XZ	00c39c90	00c38b20	
+replace	??1CPartCC_00c38b20@@QAE@XZ -> ??1CInstanceStopChannel@@QAE@XZ	00c39ce0	00c38b20	
+replace	??1CReceptorBase_00c38b20@@QAE@XZ -> ??1CInstanceFinalChannel@@QAE@XZ	00c39ba0	00c38b20	
+replace	?Read@CFormatMailbox_00c38a40@@QAE?AUCFormatMessage_00c38a40@@XZ -> ?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	00c394b0	00c38a40	
+replace	?Read@CStreamMailbox_00c38a40@@QAE?AUCStreamMessage_00c38a40@@XZ -> ?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	00c39830	00c38a40	
+replace	?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z -> ?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	00c392f0	00c38b10	
+replace	?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z -> ?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	00c39670	00c38ac0	

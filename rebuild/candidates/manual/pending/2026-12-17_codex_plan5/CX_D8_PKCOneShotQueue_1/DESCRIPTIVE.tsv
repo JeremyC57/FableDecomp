@@ -1,0 +1,11 @@
+action	address	symbol	basis	note
+add	00c39d50	?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39e20	?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c39f30	?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a010	?Put@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEXABVCInstanceFormatMessage@@@Z	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a130	?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a210	?Put@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEXABVCInstanceFrameMessage@@@Z	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a330	?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a420	?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a540	?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c3a610	?Put@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEXABVCInstanceStopMessage@@@Z	string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence

@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+replace	?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z -> ?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	00c6fc80	00c6fe10	
+replace	?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z -> ?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	00c6fbb0	00c6fe10	
+replace	?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z -> ?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	00c6e1f0	00c6e410	
+replace	?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z -> ?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	00c6e290	00c6e410	
+replace	?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z -> ?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	00c6f800	00c6f990	
+replace	?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z -> ?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	00c6f730	00c6f990	
+replace	?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z -> ?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	00c6ecd0	00c6eef0	
+replace	?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z -> ?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	00c6ed70	00c6eef0	
+replace	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z -> ?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	00c5bef0	00c5c090	
+replace	?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z -> ?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	00c6f1a0	00c6f3e0	

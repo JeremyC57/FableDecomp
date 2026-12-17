@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c5c090	?MixAdd16Ramp@CVtable_012b5d40@@UAEXPBFPAJFF@Z	?MixAdd16Ramp@CVtable_012b5d40@@UAEXPBFPAJFF@Z	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z
+00c6e410	?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z
+00c6e410	?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z
+00c6eef0	?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z
+00c6eef0	?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z
+00c6f3e0	?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z	?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z
+00c6f990	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z
+00c6f990	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z
+00c6fe10	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z
+00c6fe10	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z
