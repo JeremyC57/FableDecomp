@@ -5690,7 +5690,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??_7?$PKCStaticQueue@PAVCCodaFrame@@@@6B@	012b80c8	00c49af0
 ??1CFrontEndScreen@NUISystem@@QAE@XZ	00f35b40	00ce0ec0
 ??1CTimer@@QAE@XZ	00cd4470	00daabd0
-?g_pointer_013b89a0@@3UCCountedPointerStatic@@A	013b89a0	01228bf0
 ?g_pointer_013b89e0@@3UCCountedPointerStatic@@A	013b89e0	01228c60
 ?clear@CList_006e4b90@@QAEXXZ	006e4b90	01229510
 ?g_List_013baba0@@3UCList_006e4b90@@A	013baba0	01229510
@@ -12065,7 +12064,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__insertion_sort@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	004975e0	004977d0
 ?__unguarded_insertion_sort@@YIXPAVCWideString@@0VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	004972e0	004977d0
 ?WordWrapText@CProgressDisplay@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z	00497a60	00497f80
-?PClass@CGameJoystickManager@@2V?$CCountedPointer@VCGameJoystickManager@@@@A	013b89a0	0049bb90
 ?Reset@?$CCountedPointer@VCGameJoystickManager@@@@QAEXPAVCGameJoystickManager@@@Z	0049bce0	0049bb90
 ?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ	0040d2a0	0049d4b0
 ?GetStaticMapDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a410	0049d550
@@ -25840,7 +25838,6 @@ _WHITE	0137d700	0061ad60
 ?Alloc@CModeVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742690	0073b130
 ?Alloc@CModeWading@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742aa0	0073b130
 ?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00744160	0073b130
-?RegisteredModes@CTCCreatureModeManager@@2V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A	013bad44	0073b130
 ?push_back@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAEXABU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@@Z	00743b30	0073b130
 ??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	0046ebe4	0046ce2d
 ??4?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0046f06a	0046ce2d
@@ -44505,7 +44502,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyOptionalObject_013bab94@@3PAXA	013bab94	012294f0
 ?g_AutoTinyOptionalObject_013baba4@@3PAXA	013baba4	01229530
 ?g_AutoTinyOptionalObject_013bad18@@3PAXA	013bad18	01229990
-?g_AutoTinyOptionalObject_013bad44@@3PAXA	013bad44	01229a20
 ?g_AutoTinyOptionalObject_013bad80@@3PAXA	013bad80	01229ab0
 ?g_AutoTinyOptionalObject_013c5a88@@3PAXA	013c5a88	0122a660
 ?g_AutoTinyOptionalObject_013d2828@@3PAXA	013d2828	0122aa80
@@ -46171,3 +46167,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z	00732550	00732550
 ?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	00781280	00781280
 ?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z	007a31d0	007a31d0
+?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A	013b89a0	0121a3b0
+?RegisteredModes@CTCCreatureModeManager@@0V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A	013bad44	0121ed70

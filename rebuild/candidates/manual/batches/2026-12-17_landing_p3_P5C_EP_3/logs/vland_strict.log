@@ -1,0 +1,19 @@
+addr       parity           behav  name
+01228bf0   RELOCATION_MATCH PASS   PClass''
+0121a3b0   WARN RELOC_NAME: _$E2 -> 01228bf0 labelled '`dynamic atexit destructor for 'CGameJoystickManager::PClass'''
+0121a3b0   RELOCATION_MATCH PASS   g_CStatic_01228bf0_01228bf0
+01229a20   RELOCATION_MATCH PASS   RegisteredModes''
+0121ed70   WARN RELOC_NAME: _$E2 -> 01229a20 labelled '`dynamic atexit destructor for 'CTCCreatureModeManager::RegisteredModes'''
+0121ed70   RELOCATION_MATCH PASS   g_CStatic_01229a20_01229a20
+0073b130   RELOCATION_MATCH PASS   RegisterModes
+0073a8e0   RELOCATION_MATCH PASS   AllocateMode
+0073ae10   RELOCATION_MATCH PASS   AddMode
+
+WINS: 7
+  01228bf0 RELOCATION_MATCH _global::_$E2
+  0121a3b0 RELOCATION_MATCH _static_init::_$E1
+  01229a20 RELOCATION_MATCH _global::_$E2
+  0121ed70 RELOCATION_MATCH _static_init::_$E1
+  0073b130 RELOCATION_MATCH CTCCreatureModeManager::?RegisterModes@CTCCreatureModeManager@@SIXXZ
+  0073a8e0 RELOCATION_MATCH CTCCreatureModeManager::?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z
+  0073ae10 RELOCATION_MATCH CTCCreatureModeManager::?AddMode@CTCCreatureModeManager@@QAE_NK@Z

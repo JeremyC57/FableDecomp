@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15948 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 663 landed candidate objects
+orphan check: symbol cache 663 hits, 0 compiled ($S/orphan_cache)
+  ?PClass@CGameJoystickManager@@2V?$CCountedPointer@VCGameJoystickManager@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?RegisteredModes@CTCCreatureModeManager@@2V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AutoTinyOptionalObject_013bad44@@3PAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_pointer_013b89a0@@3UCCountedPointerStatic@@A: 0 landed objects define or reference it, 0 not cleared

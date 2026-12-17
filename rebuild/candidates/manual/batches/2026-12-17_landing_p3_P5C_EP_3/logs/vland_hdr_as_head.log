@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0049bb90   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0049bb90   WARN SHARED_HEADER_AVAILABLE CGameJoystickManager (engine/CGameJoystickManager.h)
+0049bb90   RELOCATION_MATCH PASS   Get
+
+WINS: 1
+  0049bb90 RELOCATION_MATCH CGameJoystickManager::?Get@CGameJoystickManager@@SIAAV1@XZ

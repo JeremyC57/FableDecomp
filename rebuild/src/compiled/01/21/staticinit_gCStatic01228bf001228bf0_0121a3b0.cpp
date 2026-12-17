@@ -1,18 +1,14 @@
-// dynamic initializer for CStatic_01228bf0 g_CStatic_01228bf0_01228bf0 @ 0x01228BF0 -- has nothing to run for the constructor, then registers its destructor with atexit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A3B0, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x1228bf0 ; call 0x4012bc ; pop ecx ; ret 
-// Compiler-generated `??__E` dynamic initializer for one static-storage object of type CStatic_01228bf0
-// living at 0x01228BF0: it has nothing to run for the constructor and registers the
-// destructor thunk @ 0x01228BF0 (the destructor is inlined into the thunk, so the object's address and type are not recoverable here)
-// with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
-// exact function (and the thunk) from the .CRT$XCU table; the object's name is descriptive, its
-// real identifier is not recoverable. One of 43 bodies of this shape.
-struct CStatic_01228bf0 {
-    // trivial default constructor: nothing observable runs before the atexit registration
-    ~CStatic_01228bf0();                // 0x00000000, reached through the atexit thunk
-};
+// dynamic initializer for 'CGameJoystickManager::PClass' (0x013B89A0): the counted pointer's constructor folds to static zero data, so
+//   the initializer only registers the destructor thunk 0x01228BF0 (`dynamic atexit destructor for 'CGameJoystickManager::PClass'`) with atexit.
+// Leaf: _$E1
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0121A3B0, 12 bytes: push 0x1228bf0 ; call 0x4012bc ; pop ecx ; ret
+// Name: Ego_d ?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A (private static; the binder
+//   CGameJoystickManager::Get 0x0049BB90 reads it). P5C_EP_3: was the stand-in CStatic_01228bf0 g_CStatic_01228bf0_01228bf0, whose
+//   type hid the destructor; with the real type the TU's `_$E2` is the thunk 0x01228BF0 byte for byte (EP0 screen).
+// Layout: engine/CCountedPointer.h (Data +0, Info +4), engine/CGameJoystickManager.h (PClass opt-in).
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_PCLASS
+#include "engine/CCountedPointer.h"
+#include "engine/CGameJoystickManager.h"
 
-CStatic_01228bf0 g_CStatic_01228bf0_01228bf0;
+CCountedPointer<CGameJoystickManager> CGameJoystickManager::PClass;

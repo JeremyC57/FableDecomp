@@ -110,7 +110,10 @@ public:
         CModeBase* (__fastcall* AllocFunc)(CThing&);
     };
     static void __fastcall RegisterModes();                              // 0x0073B130
+    // P5C_EP_3: private, as Ego_d ?RegisteredModes@CTCCreatureModeManager@@0V... (0x013BAD44) has it.
+private:
     static CVectorMap<unsigned long, CRegisteredModeInfo> RegisteredModes;   // 0x013BAD44
+public:
 #endif
 #ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_ALLOCATEMODE
     // Opt-in (NF62, row 0x0073A8E0): Ego_r.pdb ?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z

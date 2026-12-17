@@ -1,0 +1,2 @@
+01228bf0	013b89a0	?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A	added
+01229a20	013bad44	?RegisteredModes@CTCCreatureModeManager@@0V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A	added
