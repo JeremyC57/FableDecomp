@@ -1866,8 +1866,6 @@ T3	standin	CLandscapeBackgroundPatchMethods	3	3		00be5d20 00be5d40 00be5d60
 T3	standin	CLibraryObject_Retail	3	3		00ca5520 00ca5530 00ca5540
 T3	standin	CLineCountedMemoryDataOutputStream_00c2be10	3	3		01213848 01213853 0121385b
 T3	standin	CList_00c08c50	3	3		00c08c50 01210a77 01210a7f
-T3	standin	CMailboxQueue_00c392f0	3	4		00c392f0 01214870 01214878
-T3	standin	CMailboxQueue_00c39670	3	4		00c39670 01214930 01214938
 T3	standin	CMailbox_00c48860	3	3		01215810 01215818 01215820
 T3	standin	CMesh_00c161a0	3	3		00c161a0 01211ca1 01211ca9
 T3	standin	CNameTable_00c0aa40	3	3		00c0aa40 01210e12 01210e1a
@@ -2013,9 +2011,6 @@ T3	standin	CIntelligentPointer_01238c6c	2	2		00883a30 008840b0
 T3	standin	CItemManager_00c26de0	2	2		00c26de0 01213320
 T3	standin	CListenerState	2	2		00c40970 00c40a70
 T3	standin	CLockedUpdater_00caf820	2	2		00caf820 012172c0
-T3	standin	CMailboxQueue_00c394b0	2	2		012148d0 012148d8
-T3	standin	CMailboxQueue_00c39830	2	2		01214990 01214998
-T3	standin	CMailboxQueue_00c399f0	2	2		012149f0 012149f8
 T3	standin	CMailboxQueue_00c48960	2	3		00c48960 01215850
 T3	standin	CMailboxQueue_00c48a00	2	3		00c48a00 01215870
 T3	standin	CMailboxQueue_00c48aa0	2	3		00c48aa0 01215890
@@ -2042,10 +2037,6 @@ T3	standin	CPair_00c387e0	2	2		00c387e0 01214830
 T3	standin	CPair_00c487b0	2	2		00c487b0 012157d0
 T3	standin	CPair_00c49a70	2	2		00c49a70 01215aa0
 T3	standin	CPair_00c4bab0	2	2		00c4bab0 01215cb0
-T3	standin	CPart2C_00c38b20	2	3		00c39bf0 01214b50
-T3	standin	CPart60_00c38b20	2	3		00c39c40 01214b70
-T3	standin	CPart94_00c38b20	2	3		00c39c90 01214b90
-T3	standin	CPartCC_00c38b20	2	3		00c39ce0 01214bb0
 T3	standin	CParticleProgram_00c149e0	2	2		00c149e0 01211964
 T3	standin	CParticleProgram_00c2c750	2	2		00c2c750 01213940
 T3	standin	CParticleProgram_00c38410	2	2		00c38410 01214750
@@ -2056,7 +2047,6 @@ T3	standin	CPointerArray_00c324f0	2	2		00c324f0 012141fa
 T3	standin	CPointerArray_00c327b0	2	2		00c327b0 01214230
 T3	standin	CReactionFrequency_00c1e500	2	2		00c1e500 01212624
 T3	standin	CReactionManager_00cb1030	2	2		00cb1030 012173c0
-T3	standin	CReceptorBase_00c38b20	2	3		00c39ba0 01214b30
 T3	standin	CRenderEffectHolder_00cb0040	2	2		00cb0040 01217380
 T3	standin	CResourceArray_00c32bf0	2	2		01214288 01214290
 T3	standin	CResourceMapOwner_00c364a0	2	2		0121446d 01214475
@@ -4469,9 +4459,6 @@ T3	-	CLockedQueue_00c4c2f0	1	2		00c4c2f0
 T3	-	CLookupOwner_00c21e20	1	8		00c21e20
 T3	-	CMailboxQueue_00c26cd0	1	2		00c26cd0
 T3	-	CMailboxQueue_00c27130	1	2		00c27130
-T3	-	CMailboxQueue_00c394b0	1	2		00c394b0
-T3	-	CMailboxQueue_00c39830	1	2		00c39830
-T3	-	CMailboxQueue_00c399f0	1	2		00c399f0
 T3	-	CMailbox_00c48860	1	2		00c48860
 T3	-	CMailbox_00c49ff0	1	3		00c49ff0
 T3	-	CMapBrushList_0081e960	1	2		0081e960

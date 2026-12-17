@@ -46834,25 +46834,25 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00c38d60	?Update@CInstance@@QAEXKKK@Z	CInstance::Update	agree_unverified			open	
 00c39130	??0CActivationReceptor_00c38b20@@QAE@XZ	CActivationReceptor_00c38b20::CActivationReceptor_00c38b20	split_unknown	T3		open	
 00c39290	??0CScriptEntry_00c39290@@QAE@PAX0@Z	CScriptEntry_00c39290::CScriptEntry_00c39290	split_unknown	T3		open	
-00c392f0	?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z	CMailboxQueue_00c392f0::DispatchMessage_CMailboxQueue_00c392f0	standin	T3		open	
+00c392f0	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	CInstanceFinalMailbox::Receive	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
 00c393f0	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	split_unknown	T3		open	
 00c39450	??0CScriptEntry_00c39450@@QAE@PAX0@Z	CScriptEntry_00c39450::CScriptEntry_00c39450	split_unknown	T3		open	
-00c394b0	?DispatchMessage_CMailboxQueue_00c394b0@CMailboxQueue_00c394b0@@QAEPAXPAX@Z	CMailboxQueue_00c394b0::DispatchMessage_CMailboxQueue_00c394b0	split_unknown	T3		open	
+00c394b0	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	CInstanceFormatMailbox::Receive	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
 00c395b0	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	split_unknown	T3		open	
 00c39610	??0CScriptEntry_00c39610@@QAE@PAX0@Z	CScriptEntry_00c39610::CScriptEntry_00c39610	split_unknown	T3		open	
-00c39670	?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z	CMailboxQueue_00c39670::DispatchMessage_CMailboxQueue_00c39670	standin	T3		open	
+00c39670	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	CInstanceFrameMailbox::Receive	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
 00c39770	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	split_unknown	T3		open	
 00c397d0	??0CScriptEntry_00c397d0@@QAE@PAX0@Z	CScriptEntry_00c397d0::CScriptEntry_00c397d0	split_unknown	T3		open	
-00c39830	?DispatchMessage_CMailboxQueue_00c39830@CMailboxQueue_00c39830@@QAEPAXPAX@Z	CMailboxQueue_00c39830::DispatchMessage_CMailboxQueue_00c39830	split_unknown	T3		open	
+00c39830	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	CInstanceStartMailbox::Receive	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
 00c39930	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	split_unknown	T3		open	
 00c39990	??0CScriptEntry_00c39990@@QAE@PAX0@Z	CScriptEntry_00c39990::CScriptEntry_00c39990	split_unknown	T3		open	
-00c399f0	?DispatchMessage_CMailboxQueue_00c399f0@CMailboxQueue_00c399f0@@QAEPAXPAX@Z	CMailboxQueue_00c399f0::DispatchMessage_CMailboxQueue_00c399f0	split_unknown	T3		open	
+00c399f0	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	CInstanceStopMailbox::Receive	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
 00c39af0	?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ	CV_StatueMasterScript_00c39af0::Query	split_unknown	T3		open	
-00c39ba0	??1CReceptorBase_00c38b20@@QAE@XZ	CReceptorBase_00c38b20::~CReceptorBase_00c38b20	standin	T3		open	
-00c39bf0	??1CPart2C_00c38b20@@QAE@XZ	CPart2C_00c38b20::~CPart2C_00c38b20	standin	T3		open	
-00c39c40	??1CPart60_00c38b20@@QAE@XZ	CPart60_00c38b20::~CPart60_00c38b20	standin	T3		open	
-00c39c90	??1CPart94_00c38b20@@QAE@XZ	CPart94_00c38b20::~CPart94_00c38b20	standin	T3		open	
-00c39ce0	??1CPartCC_00c38b20@@QAE@XZ	CPartCC_00c38b20::~CPartCC_00c38b20	standin	T3		open	
+00c39ba0	??1CInstanceFinalChannel@@QAE@XZ	CInstanceFinalChannel::~CInstanceFinalChannel	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
+00c39bf0	??1CInstanceFormatChannel@@QAE@XZ	CInstanceFormatChannel::~CInstanceFormatChannel	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
+00c39c40	??1CInstanceFrameChannel@@QAE@XZ	CInstanceFrameChannel::~CInstanceFrameChannel	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
+00c39c90	??1CInstanceStartChannel@@QAE@XZ	CInstanceStartChannel::~CInstanceStartChannel	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
+00c39ce0	??1CInstanceStopChannel@@QAE@XZ	CInstanceStopChannel::~CInstanceStopChannel	agree_descriptive			string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	y
 00c39d30	??0CUnprovenBase_00c39d30@@QAE@XZ	CUnprovenBase_00c39d30::CUnprovenBase_00c39d30	split_unknown	T3		open	
 00c39d50	?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ	PKCOneShotQueue<class CInstanceFinalMessage>::Take	agree_descriptive			string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	
 00c39e20	?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z	PKCOneShotQueue<class CInstanceFinalMessage>::Put	agree_descriptive			string:0x012B3350 "PKCOneShotQueue.h" + 0x012B542C ".\CInstance.cpp"	
@@ -57342,24 +57342,24 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 01214810	??1CPair_00c38790@@QAE@XZ	CPair_00c38790::~CPair_00c38790	standin	T3		open	
 01214830	??1CPair_00c387e0@@QAE@XZ	CPair_00c387e0::~CPair_00c387e0	standin	T3		open	
 01214850	??0CScriptEntry_00c39290@@QAE@PAX0@Z	CScriptEntry_00c39290::CScriptEntry_00c39290	standin	T3		open	
-01214870	?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z	CMailboxQueue_00c392f0::DispatchMessage_CMailboxQueue_00c392f0	standin	T3		open	
-01214878	?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z	CMailboxQueue_00c392f0::DispatchMessage_CMailboxQueue_00c392f0	standin	T3		open	
+01214870	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	CInstanceFinalMailbox::Receive	agree_std			funclet	
+01214878	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	CInstanceFinalMailbox::Receive	agree_std			funclet	
 01214890	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	agree_unverified			open	
 012148b0	??0CScriptEntry_00c39450@@QAE@PAX0@Z	CScriptEntry_00c39450::CScriptEntry_00c39450	standin	T3		open	
-012148d0	?DispatchMessage_CMailboxQueue_00c394b0@CMailboxQueue_00c394b0@@QAEPAXPAX@Z	CMailboxQueue_00c394b0::DispatchMessage_CMailboxQueue_00c394b0	standin	T3		open	
-012148d8	?DispatchMessage_CMailboxQueue_00c394b0@CMailboxQueue_00c394b0@@QAEPAXPAX@Z	CMailboxQueue_00c394b0::DispatchMessage_CMailboxQueue_00c394b0	standin	T3		open	
+012148d0	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	CInstanceFormatMailbox::Receive	agree_std			funclet	
+012148d8	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	CInstanceFormatMailbox::Receive	agree_std			funclet	
 012148f0	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	agree_unverified			open	
 01214910	??0CScriptEntry_00c39610@@QAE@PAX0@Z	CScriptEntry_00c39610::CScriptEntry_00c39610	standin	T3		open	
-01214930	?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z	CMailboxQueue_00c39670::DispatchMessage_CMailboxQueue_00c39670	standin	T3		open	
-01214938	?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z	CMailboxQueue_00c39670::DispatchMessage_CMailboxQueue_00c39670	standin	T3		open	
+01214930	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	CInstanceFrameMailbox::Receive	agree_std			funclet	
+01214938	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	CInstanceFrameMailbox::Receive	agree_std			funclet	
 01214950	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	agree_unverified			open	
 01214970	??0CScriptEntry_00c397d0@@QAE@PAX0@Z	CScriptEntry_00c397d0::CScriptEntry_00c397d0	standin	T3		open	
-01214990	?DispatchMessage_CMailboxQueue_00c39830@CMailboxQueue_00c39830@@QAEPAXPAX@Z	CMailboxQueue_00c39830::DispatchMessage_CMailboxQueue_00c39830	standin	T3		open	
-01214998	?DispatchMessage_CMailboxQueue_00c39830@CMailboxQueue_00c39830@@QAEPAXPAX@Z	CMailboxQueue_00c39830::DispatchMessage_CMailboxQueue_00c39830	standin	T3		open	
+01214990	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	CInstanceStartMailbox::Receive	agree_std			funclet	
+01214998	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	CInstanceStartMailbox::Receive	agree_std			funclet	
 012149b0	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	CV_StatueMasterScript::GetAngleBasedOnTimeOfDay	agree_unverified			open	
 012149d0	??0CScriptEntry_00c39990@@QAE@PAX0@Z	CScriptEntry_00c39990::CScriptEntry_00c39990	standin	T3		open	
-012149f0	?DispatchMessage_CMailboxQueue_00c399f0@CMailboxQueue_00c399f0@@QAEPAXPAX@Z	CMailboxQueue_00c399f0::DispatchMessage_CMailboxQueue_00c399f0	standin	T3		open	
-012149f8	?DispatchMessage_CMailboxQueue_00c399f0@CMailboxQueue_00c399f0@@QAEPAXPAX@Z	CMailboxQueue_00c399f0::DispatchMessage_CMailboxQueue_00c399f0	standin	T3		open	
+012149f0	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	CInstanceStopMailbox::Receive	agree_std			funclet	
+012149f8	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	CInstanceStopMailbox::Receive	agree_std			funclet	
 01214a10	?Query@CV_StatueMasterScript_00c39af0@@QAEJXZ	CV_StatueMasterScript_00c39af0::Query	standin	T3		open	
 01214a30	?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	CInstance_00c388a0::CheckFrameStreamer	standin	T3		open	
 01214a38	?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ	CInstance_00c388a0::CheckFrameStreamer	standin	T3		open	
@@ -57379,11 +57379,11 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 01214aed	??0CActivationReceptor_00c38b20@@QAE@XZ	CActivationReceptor_00c38b20::CActivationReceptor_00c38b20	standin	T3		open	
 01214afb	??0CActivationReceptor_00c38b20@@QAE@XZ	CActivationReceptor_00c38b20::CActivationReceptor_00c38b20	standin	T3		open	
 01214b09	??0CActivationReceptor_00c38b20@@QAE@XZ	CActivationReceptor_00c38b20::CActivationReceptor_00c38b20	standin	T3		open	
-01214b30	??1CReceptorBase_00c38b20@@QAE@XZ	CReceptorBase_00c38b20::~CReceptorBase_00c38b20	standin	T3		open	
-01214b50	??1CPart2C_00c38b20@@QAE@XZ	CPart2C_00c38b20::~CPart2C_00c38b20	standin	T3		open	
-01214b70	??1CPart60_00c38b20@@QAE@XZ	CPart60_00c38b20::~CPart60_00c38b20	standin	T3		open	
-01214b90	??1CPart94_00c38b20@@QAE@XZ	CPart94_00c38b20::~CPart94_00c38b20	standin	T3		open	
-01214bb0	??1CPartCC_00c38b20@@QAE@XZ	CPartCC_00c38b20::~CPartCC_00c38b20	standin	T3		open	
+01214b30	??1CInstanceFinalChannel@@QAE@XZ	CInstanceFinalChannel::~CInstanceFinalChannel	agree_std			funclet	
+01214b50	??1CInstanceFormatChannel@@QAE@XZ	CInstanceFormatChannel::~CInstanceFormatChannel	agree_std			funclet	
+01214b70	??1CInstanceFrameChannel@@QAE@XZ	CInstanceFrameChannel::~CInstanceFrameChannel	agree_std			funclet	
+01214b90	??1CInstanceStartChannel@@QAE@XZ	CInstanceStartChannel::~CInstanceStartChannel	agree_std			funclet	
+01214bb0	??1CInstanceStopChannel@@QAE@XZ	CInstanceStopChannel::~CInstanceStopChannel	agree_std			funclet	
 01214bd0	?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ	PKCOneShotQueue<class CInstanceFinalMessage>::Take	agree_std			funclet	
 01214bf0	?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z	PKCOneShotQueue<class CInstanceFinalMessage>::Put	agree_std			funclet	
 01214c10	?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ	PKCOneShotQueue<class CInstanceFormatMessage>::Take	agree_std			funclet	

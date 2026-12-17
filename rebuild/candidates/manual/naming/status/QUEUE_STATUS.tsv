@@ -1160,7 +1160,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1175	587	00c39610	??0CScriptEntry_00c39610@@QAE@PAX0@Z	partial	?M@SubObj@@QAEXPAVCThingNoiseDef@@H@Z
 1176	587	00c3a310	??0CSlotTable_00c3a310	open	??0CSlotTable_00c3a310@@QAE@XZ || ?Transfer@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z
 1177	587	00c397d0	??0CScriptEntry_00c397d0@@QAE@PAX0@Z	partial	?DoIt@CThingNoiseMember@@QAEXPAXH@Z
-1178	587	00c39ba0	?	open	??1CReceptorBase_00c38b20@@QAE@XZ
+1178	587	00c39ba0	?	open	??1CInstanceFinalChannel@@QAE@XZ
 1179	588	00ae4d80	??$__uninitialized_copy@PAVC3DQuad2@@PAV1@@std@@YIPAVC3DQuad2@@PAV1@00ABU__false_type@0@@Z	closed	
 1180	588	00ae4f60	??$fill@PAVC3DQuad2@@V1@@std@@YIXPAVC3DQuad2@@0ABV1@@Z	closed	
 1181	588	00ae4f90	??$uninitialized_fill_n@PAVC3DQuad2@@IV1@@std@@YIPAVC3DQuad2@@PAV1@IABV1@@Z	closed	
@@ -4566,7 +4566,7 @@ line	tag	address	correct_symbol	status	other_spellings
 5173	land0411zg	00c38d60	?Update@CInstance@@QAEXKKK@Z	closed	
 5174	land0411zg	00c38a40	?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z	partial	?Query@CActivationReceptor_00c38b20@@QAE_NPA_NJ@Z || ?ReceiveStatus@CStreamPlayer_00c38a40@@QAE_NPA_NPAUCStreamRange_00c38a40@@@Z
 5175	land0411zg	00c38ac0	?Current@CInstance@@QAEPAUSItem_00c38b20@@XZ	partial	?Current@CActivationReceptor_00c38b20@@QAEPAUSItem_00c38b20@@XZ || ?ReceiveMessage@CMessageReceiver_00c38ac0@@QAEJXZ
-5176	land0411zg	00c38af0	?Stop@CInstance@@QAEXXZ	partial	?Stop@CActivationReceptor_00c38b20@@QAEXXZ
+5176	land0411zg	00c38af0	?Stop@CInstance@@QAEXXZ	partial	?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z || ?Stop@CActivationReceptor_00c38b20@@QAEXXZ
 5177	land0411zg	00c38b10	?Final@CInstance@@QAEXXZ	partial	?Final@CActivationReceptor_00c38b20@@QAEXXZ
 5178	land0411zg	00c38b20	??1CInstance@@QAE@XZ	open	??1CActivationReceptor_00c38b20@@QAE@XZ || ??1CMeshPart_00c2d2f0@@QAE@XZ
 5179	land0411zg	00c388a0	?CheckFrameStreamer@CInstance@@QAEJXZ	partial	?CheckFrameStreamer@CInstance_00c388a0@@QAEJXZ
