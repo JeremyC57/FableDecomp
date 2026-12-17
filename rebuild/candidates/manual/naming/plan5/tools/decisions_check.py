@@ -23,8 +23,10 @@ Checks (the count each stopped in Codex pass 33 is in codex/RULES.md):
   COVERAGE    (with --rows KIT_ROWS.txt) a landed row that binds the address (assign `rows_touched`) is not in the kit
 Exit status 1 when any line fails. Output: one `FAIL <check> <address> <detail>` line each, then a summary.
 
-Usage (repo root): python3 decisions_check.py [--rows ROWS.txt] DECISIONS.tsv [MORE_DECISIONS.tsv ...]
+Usage (repo root): python3 decisions_check.py [--rows ROWS.txt] [--pending] DECISIONS.tsv [MORE_DECISIONS.tsv ...]
 The first file is the one being checked; the others are the pending ledger (other lanes' decisions not yet landed).
+--pending adds the ledger on FullDecomp: every DECISIONS.tsv of a kit folder under pending/2026-12-15_plan3/ or
+pending/2026-12-17_codex_plan5/ (and plan5/decisions/*.tsv) whose kit has no landing batch (batches/*_landing_*_<KIT>) yet.
 """
 import collections, csv, glob, os, re, sys
 csv.field_size_limit(10 ** 9)
@@ -42,10 +44,20 @@ def tsv(p):
 
 def main():
     args = sys.argv[1:]
-    rows = None
-    if args and args[0] == '--rows':
+    rows = None; pending = False
+    while args and args[0] in ('--rows', '--pending'):
+        if args[0] == '--pending': pending = True; args = args[1:]; continue
         rows = {l.split()[0].lower().replace('0x', '') for l in open(args[1]) if l.strip()}; args = args[2:]
     if not args: sys.exit(__doc__)
+    if pending:
+        M = os.path.join(ROOT, 'rebuild', 'candidates', 'manual')
+        landed = {os.path.basename(b).split('_landing_', 1)[1].split('_', 1)[-1] for b in glob.glob(os.path.join(M, 'batches', '*_landing_*'))}
+        me = os.path.abspath(args[0])
+        for f in sorted(glob.glob(os.path.join(M, 'pending', '2026-12-15_plan3', '*', 'DECISIONS.tsv')) +
+                        glob.glob(os.path.join(M, 'pending', '2026-12-17_codex_plan5', '*', 'DECISIONS.tsv')) +
+                        glob.glob(os.path.join(P5, 'decisions', '*.tsv'))):
+            kit = os.path.basename(os.path.dirname(f)) if f.endswith('DECISIONS.tsv') else os.path.basename(f)[:-4]
+            if os.path.abspath(f) != me and kit not in landed: args.append(f)
     pdb = ns.pdb_names()
     lane_of, touched = {}, {}
     for f in glob.glob(os.path.join(P5, 'assign', '*', '*.tsv')):

@@ -125,6 +125,10 @@ done < $NR/FILES.tsv
 # staged, owner and kit-row `#include "...src/compiled/..."` names its target in exact case; an add may not collide by case with a kept file.
 python3 -I $LC/kit/include_gate.py --root . $NR > $L/INCLUDE_GATE.txt 2>&1 || { grep -vP '\tcarried$' $L/INCLUDE_GATE.txt | head -40; stop "include graph (include_gate.py; $L/INCLUDE_GATE.txt)"; }
 grep '^include_gate:' $L/INCLUDE_GATE.txt
+# (PLAN5 audit pass, 2026-12-17) kit/placeholder_gate.py: a staged file may not add a placeholder identifier (Unproven*, CClass_<addr>,
+# sub_<addr>, field_<n>, ...) that the HEAD text of the files the kit replaces or deletes lacks; PLACEHOLDER_OK.tsv lists a justified one.
+python3 -I $LC/kit/placeholder_gate.py $NR > $L/PLACEHOLDER_GATE.txt 2>&1 || { head -40 $L/PLACEHOLDER_GATE.txt; stop "new placeholder identifier (placeholder_gate.py; $L/PLACEHOLDER_GATE.txt)"; }
+tail -1 $L/PLACEHOLDER_GATE.txt
 step 1e
 # 1e. (tools02) header-policy stop: a staged row source (tests: a note) whose text gains a shared-header warning its HEAD text lacks (HDR_AS_HEAD or not)
 python3 $KT/hdr_gate.py check $NR $L/hdr_snap.json || stop "header policy: a row gains a SHARED_HEADER_AVAILABLE / GENERIC_STRUCT warning it lacks at HEAD"

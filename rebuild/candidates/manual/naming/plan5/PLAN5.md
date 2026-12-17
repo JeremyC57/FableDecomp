@@ -378,10 +378,10 @@ kits stay under 30 moves, the coordinator reports it and the owner decides wheth
 - **Stale:** a Codex kit held `stale` twice comes back as decisions only.
 - **Codex** applies the same budget to its own kits (`codex/RULES.md`).
 
-## 12. Owner decisions open
+## 12. Owner decisions (answered 2026-12-17)
 
-1. **Source file names** with stand-ins (up to 1,746 agreed rows): keep ruling NAME-R1 (never rename a source file), or lift it for a
-   final scripted rename.
-2. **Local variable and parameter names:** stay outside the naming work, or get a rule.
-3. **Parked D6 and D4** if their pilots fail: accept them as documented stand-ins, or fund a new route.
-4. **The style guide:** confirm that no prefix or casing rule is added (section 4).
+1. **Source file names:** keep ruling NAME-R1. Source files are never renamed; the name inside the file is what counts.
+2. **Local variable and parameter names:** outside the naming work. They change no retail byte or symbol.
+3. **Parked D6 and D4:** if a pilot fails, the family is closed as documented stand-ins, each with a basis note. No new route is funded.
+4. **Style guide:** no prefix or casing rule. Exact PDB spelling everywhere; a best-guess name copies the PDB naming of its class's
+   sibling members (section 4).
