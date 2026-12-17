@@ -1,27 +1,51 @@
-# P4A pause state (round 23, 2026-12-17)
+# Lane A PAUSE_STATE (round 24, paused on owner request 2026-12-17)
 
-## Kits handed to main this round (gated on 8b2929b104, in $S/p4a/kits/)
-- P4A_CST1: 10 CThingSearchTools template selves -> const member templates; 10 x split_fixable -> agree_pdb; 17 T3_ADD lines; CThingSearchTools.h + ALLTHINGS_DECL.
-- P4A_GEV1: 7 GetEvent selves -> CTCEntityEvents const member template + 5 binders; 7 moves; 6 reloc_bindings replaces. (queued by main)
-- P4A_CIV1 (GATES_PASS, handed to main; lane $S/p4a/r23m): coordinator ruling: bundle CIVCountedPointeeBase into the next class kit. Rows: 004c3000 ctor port
-  (engine/CEngineMeshEffect.h + INLINE_CTORS add-only opt-in) with Option S thin rows 004c2f50 / 004c2fe0 / 004c3070 (??_G CEngineMeshEffect /
-  OutlineBase / OutlineSmooth); 0077c210 DistanceFade ctor port with thin row 0077c280; CWorldMap 0063e950 (nested CWorldMap::CThingFilterBase).
-  5 moves expected (4 rtti_conflict -> agree_pdb, 1 split_fixable -> agree_pdb). All ports BYTES EQ in probes.
+## State
+- No kit was handed over this round. Kit P4A_CWM1 (CWorldMap unit, base a565cc6cca) has NOT passed its gates.
+  - Last run: g8. It stopped at 7d: `CHAIN_STOP leafeq 004fb4d0`.
+  - Cause: the LEAFEQ map for 0x004FB4D0 lacks the callee respell `?gnr@P@@QAEHHH@Z -> ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z`.
+  - Fix: fill columns 5/6 (map_old/map_new) of the 004fb4d0 line in p4a/r24/cfg/rows.tsv. That line now reads `004fb4d0  ?M@S@@QAEHHH@Z  ?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z`.
+    Copy the map format from a line that has one, e.g. 004fb330.
+  - Steps 0 to 7b passed in g8 (8 is not reached yet).
+- The worktree is removed. The unpassed kit folder is saved at p4a/r24/kit_P4A_CWM1_unpassed/ (plus README.draft.md, which still lists 0x004FB310: remove it from the draft).
+  All inputs are in p4a/r24/: cfg/, new/, stage.py, vt/*.expected, DECISIONS.tsv.keep, and g*.log.
+- Restart:
+  1. `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a24 <base>` (absolute path!).
+  2. `python3 p4a/r24/stage.py $W $KD P4A_CWM1 p4a/r24/cfg`.
+  3. `cp p4a/r24/DECISIONS.tsv.keep $KD/DECISIONS.tsv; mkdir $KD/logs; cp p4a/r24/vt/*.expected $KD/logs/`.
+  4. `bash gate_slot.sh bash p4a/gate24.sh P4A_CWM1 $PWD/p4a/r24/g9`.
+  5. Run `git checkout -- .` before every restage.
+  6. On a new base, recheck that the HEAD texts of all touched files and the OPEN records are unchanged.
 
-## Next units
-1. CWorldMap rest (14): B2 00500eb0 / 00501d30, B3 004fc180, B5 00506940 (dtor), 6x B6b stand-in aliases (004fb310, 004fb330, 004fb4d0,
-   004fcbb0, 004fe630, 004ff390), B6d 0051d1e0, B7 01244ab4, C10 0063a6e0, E2 004fb4b0 (emit ?DrawGetNoMaps@CWorldMap@@UBEJXZ).
-2. CShaderRenderManager 11, CGameCameraManager 10, CGroundNavigatorExternalInterface_Methods 10 (E3), CHandleBasedMemoryPool 8, ...
-- CIVCountedPointeeBase, other 14 classes: no ctor row (ctors inlined elsewhere) or need the CEngineInternalPrimitiveBase attached-header port
-  (00b8ff00 -> 00b90000 / 00b8ffe0).
-- CThingSearchTools: C7 rows 00685ee0 (binder 00684210) / 00914aa0 (binder 00914c60) after CST1 lands (FIRSTLEAFTHING / BESTLEAFTHING DECL).
+## Kit P4A_CWM1 now: 16 rows, 15 expected moves (all to agree_pdb)
+- Rows: 004fb4b0 004fc130 004fc150 004fb330 004fb4d0 004fcbb0 004ff390 00828590 0063a6e0 0051d1e0 (Option S thin row of 005066e0) 006b1580 006bdc60
+  004b3060 004b33e0 00891e30 00506940.
+- Moves:
+  - rtti_identified: 004fb4b0 004fc130 004fc150.
+  - split_unknown: 00828590 0063a6e0.
+  - split_fixable: 004fb330 004fb4d0 004fcbb0 004ff390 0051d1e0 00500eb0 004fc180 00506940 01244ab4 01244284 (lane B's record).
+- Fixes this round, after the gate stops:
+  - CIDrawWorldMap.h: the trailing assert is pinned as FABLE_STATIC_ASSERT_AT(20, ...). Without the pin, 4b found 260 includers that differed.
+  - PK_DEBT has 2 lines: 0051d1e0 map/vector ctor copies, emitter 005066e0, comdat IDENTICAL. The thin row carries a Pick-any note, and T3_ADD has 2 matching lines.
+  - VT_ACCEPT has 2 lines, 0051d1e0 and 00506940, with logs/vt_*.expected.
+- Dropped from the kit: 0x004FB310 PeekDefinitionManager (and with it the 00415fbc side move and the Run_00415fbc table delete). Reason: 6b CLASH.
+  - The new self would be strong, but landed 0x00502E90 (PEEKDEFINITIONMANAGER_INLINE) defines a referenced pick-any copy, which would give LNK2005.
+  - It needs a unit decision: an Option S unit with 00502e90, or a change to 00502e90. Ask main.
+
+## LEFT for CWorldMap
+- 0x004FB310 (above).
+- 0x004FE630 GetNavigationSectionOffsetInFile: needs the real std::set / pair / CAFile.
+- 0x00501D30 GetLevelFilesFromWorldFile: the stand-in body is in binder 00502170.
+- The now-unused PASS22_SOUNDTHEME opt-in in CWorldMap.h (phase P).
+- The 006b1580 F2d rider.
+
+## Next units (brief round 24)
+- CShaderRenderManager 11, CGameCameraManager 10, CGroundNavigatorExternalInterface_Methods 10 (E3), CHandleBasedMemoryPool 8, then 5+ classes by size.
+- Then the CThingSearchTools C7 rows 0x00685EE0 / 0x00914AA0.
 
 ## Lessons
-- Pre-screen 6b: compile each landed binder defining the new self and cmpc its pick-any copy (r23/copies.py); DIFFERENT stops.
-- LEAFEQ callee-rename map: rows.tsv columns 5/6, not RENAME.tsv.
-- C7 Methods -> Class respells are often PDB names (egor/fablewin_pdb_names.tsv column 2): agree_pdb, basis empty.
-- A kit row with a bare or missing `// Leaf:` fails strict-leaf regrade (LEAF_MISMATCH): give the full self_symbols spelling.
-- Empty-dtor classes over CIVCountedPointeeBase: ??_G stores only the base vftable (derived stores dropped); RTTI slot 0 names the class;
-  emit through the ctor TU (Option S thin row: `#include "../src/compiled/..."` of the ctor row; OPTION_S.tsv thin/parent).
-- decisions_check.py usage: `decisions_check.py KIT/DECISIONS.tsv --pending`; lane column must be `A`.
-- Never feed cl.exe a `<(...)` process substitution (it hangs under wine).
+- A header add that moves lines before an unpinned FABLE_STATIC_ASSERT changes __LINE__ and breaks 4b exact-text equivalence: pin it.
+- An Option S thin row gains every copy of the parent TU. Book NEQ copies as PK_DEBT against the parent, and record the vtgate2 verdict in VT_ACCEPT.
+- A respell of a function that a landed row also emits inline (pick-any) fails 6b: check `llvm-objdump -t` of the binders first.
+- Respelt callees need LEAFEQ map columns.
+- Never run `git stash` in the worktree (the stash list is shared with the main checkout). An accidental one was dropped at once.
