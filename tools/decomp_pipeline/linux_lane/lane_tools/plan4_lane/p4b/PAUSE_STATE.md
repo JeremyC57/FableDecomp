@@ -1,40 +1,40 @@
-# Agent B (PLAN4 round 12, final agent of the session): state at the pause (2026-12-17)
-S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Round-12 work: `$S/p4b/r7fix12/`.
-Earlier notes: PAUSE_STATE_round11.md .. _round1. Worktree `$S/wt_p4b12` removed at the pause. Round-12 scripts: gate12.sh / dry12.sh /
-reset12.sh / commit12.sh / dry_check12.sh (they use wt_p4b12: copy them with the name changed for the next worktree).
+# Agent B (PLAN5 round 13): state at the pause (2026-12-17)
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`; round-13 work in `$S/p4b/r13/`. Earlier notes: PAUSE_STATE_round12.md .. _round1.
+Round-13 scripts: gate13.sh / dry13.sh / reset13.sh / commit13.sh / dry_check13.sh (worktree wt_p4b13, removed at the pause; recreate it
+with `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b13 origin/FullDecomp`). **Owner rule (2026-12-17): agents never commit
+or push.** commit13.sh is retired: leave the finished kit in `$S/p4b/kits/<KIT>/` and message the coordinator (path, base, pass line, moves).
 
-## This round: P4B_R7FIX2 committed 85b11c3953 (origin FullDecomp), gated KIT_P4B_R7FIX2_GATES_PASS at d1ba59b072 (run 2), reported
-- Kit: `$S/p4b/kits/P4B_R7FIX2` (committed path `rebuild/candidates/manual/pending/2026-12-15_plan3/P4B_R7FIX2/`).
-- 19 rows: 14 in-place `_Link_type` respells (OBJEQ) + 5 ports (LEAFEQ): STL3 widened 0x00813530 / 0x006F2760 / 0x006F27B0, STL4
-  0x0059B5D7 / 0x00A617E0. 10 tracker moves (dry run = EXPECTED_MOVES, gain_spelling 0). T3_ADD 6 lines.
-- Gate run 1 (d1ba59b072) stopped at 6b on 0x00AD6740 (new self = referenced pick-any copy in landed 0x00ACA830, DIFFERENT) -> dropped by
-  hand from the built kit (census cache was mid-refresh, prep could not rerun). Run 2 = the trimmed kit.
-- During run 2 the coordinator's census refresh (final.sh, ~29k rows, ~5 h from 02:38) had removed ~8,300 cache entries; strongdef
-  (6b) treats uncached rows as candidates and compiles them, so 6b took 6336 s (gate total 6684 s). Coordinator: kit held until the census finishes.
+## This round: P4B_R13A gated KIT_P4B_R13A_GATES_PASS at fb3fd5a425 (run 2), committed by the coordinator as ef80fc44ec, queued behind P4A_TR1
+- Kit `$S/p4b/kits/P4B_R13A` (132 rows, 133 tracker moves): 130 D5 CDefPointer<T> Release / ~ copies (8 one-PDB single-T; 122 multi-T
+  placed Release group then ~ group in FableWin module order, recorded in the new rebuild/oracles/placement_guesses.tsv), 0x005B3167
+  (0x0042AE90 private bound, OBJEQ), 0x00A609C0 (struct pair + private bound, LEAFEQ). Run 1 stopped only at step 10 (STRONGDEF.txt 416 KB;
+  fixed by the coordinator in fb3fd5a425).
+- Rulings this round: 0x01229B40 (+0x013BADD8 / 0x0121EF70) belongs to agent C; one-PDB rule covers nf426's single-T rows; multi-T rows
+  may land a best-guess placement (placement_guesses.tsv, empty basis, `placement:` evidence) only where the bytes cannot decide (measured:
+  all copies in a TU byte-identical, no relocations); boundary / count-mismatch rows stay HOLD; 0x0054E4F0 stays out of lane B (TRUTH).
 
-## Lane files ($S/p4b/r7fix12)
-- edits_v3.patch = the 20-row source state (incl. 0x00AD6740); edits.patch = 19 rows. HAND.tsv / R7FIX2.tsv (19 rows), *_v2/_v3 backups.
-- verdicts.tsv (local OBJEQ), verdicts_port.tsv (ports LEAFEQ), port_pairs.py, manpair.py, cc12.py (HEAD+new compile at row path, gate
-  flag reading), tiptable.py (coupled-target table), build12.sh (reset, prep, apply, build; NEEDS a complete census cache), T3_ADD.tsv.
-- 005b3167.patch: the QBE -> ABE access respell at 0x0042AE90, OBJEQ in the lane; not kitted (HEAD source had no census entry).
-- rb/respell_batch_b.py: lane copy (import path, _flagstrip as the gate, binder leafeq with 1-2 callee pairs).
+## Lane files ($S/p4b/r13)
+- K.tsv (132 kit lines), HAND.tsv, a.patch (005b3167), edit_a609c0.py, gen13.py (single-T), gen13b.py (plan-driven multi-T),
+  plan_mt.py -> mt_plan.tsv (placement plan: address member T symbol TU k n bound own), DALL.tsv (decisions), PG.tsv (placement lines),
+  build13.sh (reset, prep, apply, build), cc13.py (HEAD/new compile of one row), objdiff.py (whole-object COMDAT diff), dryaddrs.txt.
+- Measurements: aca830.orig + the T3 line in the kit (0x00ACA830 parents-first: 2 macros make the copy IDENTICAL, TU +31 / ~6 COMDATs).
 
 ## Exact next steps
-1. P4B_R7FIX2 (85b11c3953) waits in the coordinator queue (held until the census refresh ends). Strike-list in its README "T3 lines" and in the report.
-2. After the census refresh finishes (`tail $S/census/logs/wdelta-0.log`): 0x005B3167 access respell (apply 005b3167.patch on a fresh
-   worktree, respell_batch prep/build with a one-line HAND, OBJEQ expected; 0x0042AE90 then has one spelling) - fold into the next kit.
-3. Parents-first follow-ons from T3_ADD: 0x00ACA830's operator[] copy identical first, then 0x00AD6740 (0x00AD24F0 / 0x00AD5630 close
-   with it); 0x00A609C0's model to struct pair + private bound (one OBJEQ row); 0x005F9E60 / 0x005F9EA5 need a `_M_create_node` route.
-4. Pair thunks: 0x0122AD00 / 0x0122AD20 NEQ (CDynamicObjectHeap dtor inline in retail); 0x01229B40 needs a ruling (datum is the `_$S2`
-   temporary bound by the reference static NFire::OPINION_SOURCE_DEF_NAME). Coordinator: keep on T3, rule later. Options:
-   (a) EP7 anonymous route: Option S thin row of 0x0121EF70 (Leaf `_$E3`), no DATUM_WITNESSES line, stand-in datum line deleted;
-   (b) the same plus a `_$S2` reloc_bindings line at 0x013BADD8 witnessed by 0x0121EF70; (c) the same plus a descriptive datum name.
-5. Then (unstarted this round): 0x006F5C10 truth-fix kit (STL-R2), then the C6 leftovers (C6-R2), both as in PAUSE_STATE_round10/11.
-6. K6O rows (0x0047547D 0x004754C6 0x00475D07 0x00475D50 + binders 0x00475453 0x00475CDD 0x00519230): their `_Link_type` respell is
-   OBJEQ in the lane (edits_v2.patch has the texts) but waits on N1_K6O (one name at two addresses, gate 3c).
+1. P4B_R13A (ef80fc44ec) waits in the queue; the coordinator does its T3 strikes / rewords and takes 0x004D9B9F to TRUTH F2d.
+2. D5 left: 0x004044D0 / 0x00A9CB30 / 0x00A9CFB0 (one-PDB CIVCountedPointer, needs a header-row form) and lib_mesh_data_bank (10, CCountedPointer
+   / CIVCountedPointer names) - T3 lines in R13A. Smaller D5 groups: `?Adopt@CIVCP` 36, `?Assign@AutoTinyCountedHandle` 26, `?Assign@CIVCP` 16,
+   CIntelligentPointer 17 + 7: these rows have callers (Adopt is called), so T comes from the callers' member types; not started.
+   0x00428CBF now has a unique self (?CIVCountedPointer_Dest_val@...): needs a name or basis.
+3. Then C6 by container class, largest unit first (`__uninitialized_copy<>()` 144, `list<>` 129, `_List_base<>` 109, `__copy<>()` 108, ...):
+   placeholder element types (CUnprovenRecord*, N<addr>::Element) need the real T from the callers; one shared model per kit (STL2 pattern).
+4. 0x006F5C10 truth-fix (STL-R2: 30 includers with FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY; PAUSE_STATE_round8 lines 12-16) and the
+   C6 leftovers (round 9/10 notes) are still unstarted.
+5. 0x005F9E60 / 0x005F9EA5 `_M_create_node` route: unstarted (T3 P4B_R7FIX2).
 
 ## Lessons (measured)
-- respell_batch prep needs the census cache complete; during a coordinator census refresh it LEFTs rows and strongdef 6b gets slow.
-- An STL4 port whose new self is the STLport operator[] spelling must be checked against landed caller units' pick-any copies first
-  (6b): 0x00AD6740 v 0x00ACA830 joined 0x00AD6420 / 0x00BD9110.
-- The K6O stand-in selves share one spelling at two addresses: never respell one pair member alone.
+- respell_batch reverts a row whose new TEST gains a local model of a class with a shared header (SHARED_HEADER_AVAILABLE): write tests as
+  self-contained models with other class names (DefHandleModel), as EP7 did.
+- A self respell off a stand-in whose catalog name is a stand-in lands as `catalog_standin` unless the kit carries ORACLE_EDITS `name` lines.
+- Moving one address off a shared stand-in self can move the other sharer (0x00428CBF standin -> agree_unverified): take EXPECTED_MOVES from the dry run.
+- A large new-self kit makes 6b's listing big (fixed: strongdef_check writes OUTSIDE_COPIES / SAME_COPIES side files).
+- orphan_cache is now warm (13,409 hits): definer checks are minutes, not half an hour.
