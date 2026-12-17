@@ -1,40 +1,37 @@
-# Agent C (PLAN5 lane C) pause state, round 3, 2026-12-17
+# Agent C (PLAN5 lane C) pause state, round 4, 2026-12-17
 
-Round-2 note: PAUSE_STATE_round2.md (round 1: PAUSE_STATE_round1.md). Owner rule: agents never commit or push; kits go to $S/p4c/kits/<KIT>/ + SendMessage "main".
-Round-3 scripts: gate3.sh / dry3.sh / dry_check3.sh / reset3.sh (worktree $S/wt_p4c3; recreate with
-`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c3 origin/FullDecomp`). Run them under $S/gate_slot.sh.
+Round-3 note: PAUSE_STATE_round3.md (earlier: _round2, _round1). Owner rule: agents never commit or push; kits go to $S/p4c/kits/<KIT>/ + SendMessage "main".
+Round-4 scripts: gate4.sh / dry4.sh / dry_check4.sh / reset4.sh (worktree $S/wt_p4c4, removed at pause; recreate with
+`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c4 origin/FullDecomp`). Run them under $S/gate_slot.sh.
 
-## Round 3 kits
-| kit | base gated | rows | moves | coordinator commit |
+## Round 4 kits
+| kit | base gated | rows | moves | status |
 |---|---|---|---|---|
-| P5C_C3_1 | 17c9baf044 | 16 binders | 13: 01375749/01375cdc split_unknown->agree_pdb (Ego_d one-PDB, ruled proven); 11 split_unknown->agree_descriptive | 6e36f9af68 |
-| P5C_EP_3 | e06eb499d9 | 8 rows (5 staged + 3 header-driven owners) | 6: 013b89a0/013bad44 ->agree_pdb; 01228bf0/01229a20 split_unknown->agree_std; 0121a3b0/0121ed70 standin->agree_std | (handed to coordinator) |
+| P5C_NGC_1 | c7486cdcc9 | 29 (24 respell_batch + 0x00651B04 + 4 Option S thin rows of 0x00858130) | 25: 17 agree_descriptive, 4 standin, 1 split_unknown (01375744), 3 split_fixable -> agree_pdb | handed to coordinator |
 
-## Rulings (round 3)
-- RD_2: kPi / kMinusPi NOT built alone (T3 line carried in P5C_C3_1; 12/15 binders are Codex RESERVED). 0x00B314E0 probe failed
-  (VC7.1 folds literal / inline-helper chains); FINDINGS in FINDINGS_LOG 4d96450766. RD_2 is closed for lane C.
-- Ego_d one-PDB names: a binder relocation that pins the address + matching behaviour is enough (no initializer datum needed).
-- Put any FINDINGS note in the kit as FINDINGS.md; the coordinator copies it to FINDINGS_LOG.
+Also: C12 list ($S/p4c/c12/C12_egod_pins.tsv) committed by the coordinator as plan5/assign/c/C12_egod_pins.tsv (9759cf353c).
 
-## P5C_EP_3 (handed over, gated at e06eb499d9, 6 moves)
-- Hand pairs 0121a3b0/01228bf0 (CGameJoystickManager::PClass 0V) and 0121ed70/01229a20 (CTCCreatureModeManager::RegisteredModes 0V):
-  real types in the init TUs, thunks -> Option S thin rows, binders 0049bb90 / 0073b130 / 0073a8e0 / 0073ae10 respelt 2V->0V through
-  guarded header opt-ins (CGameJoystickManager.h PCLASS; CTCCreatureModeManager.h REGISTRY block private).
-- LEFT (T3_ADD in the kit): 0122ac70/ac90/acb0 (thin rows gain ??_G heap copies whose vftable-slot homes 00af8a40/8a70/8ca0 bind ??_E);
-  0122ad00/ad20/ad40 (lighting init TUs emit a 10-byte _$E2 v retail 30).
-- Lessons: a changed init row is proven by LEAFEQ (`_$E1 _$E1`), not objeq; check every includer that defines an opt-in macro
-  (git grep -l over rebuild/src, no head cut) before editing a guarded block; ep_build_c's LEAFEQ map_old / head_leaf can be empty
-  or bare (fill the HEAD datum spelling, the mangled self); keep the Option S parents as owners (with HDR_AS_HEAD if their HEAD text
-  fails strict headers), or the thin row's copies count as gained.
+## Rulings (round 4)
+- NGlobalConsole Ego_d pins on agree_descriptive addresses join lane C through a coordinator-committed pilot list (C12); never land past a LANE FAIL.
+- Addresses whose binder is in another lane's lists or RESERVED stay with that owner: 01375714 (00520d00, B), 01375754 (00402510, A), 013b86d6 (006345c0, Codex).
+- Lane files win over truth lines (013b86d5 closed the X7 line).
 
-## Queue after EP_3
-1. C3 respells: remaining C3 records (non-identifier: literals, statics) not screened; C1 / D1 rows that close through them.
-2. Header rounds by unit (OWNER_UNITS lane C, CDefinitionManager 69 first), B7 record per class, Phase P per closed unit.
-3. Lane C NGlobalConsole lead: ~70 Ego_d NGlobalConsole names are not yet bound (list via egod_carved_names minus data_vas);
-   bools cluster 0x013756EC..0x01375756 and 0x013B86C9..; C3 / D3 records in those ranges may pin by behaviour (one-PDB).
-## Lessons
-- Census cache keeps several hashes per row; use only <addr>.<sha1sum of current source>.tsv. Inline COMDAT copies (DoRender's
-  EndScreenFadeOut) are not census pairs: respell by hand + owner + RENAME line; respell_batch LEFTs and reverts such rows.
-- respell_batch build reverts LEFT rows in the worktree; re-apply hand edits after it, then recompute FILES.tsv sha1.
-- A row whose leaf came from a renamed global needs a `// Leaf: _$E1` line (strict leaf).
-- decisions_check COVERAGE uses the assigned target's rows_touched: on a tie take the assigned target.
+## Lessons (round 4)
+- respell_batch's HEAD compile of an Option S thin row reads the EDITED parent, so the tool says "X still present" for thin rows: add them
+  by hand (one comment line edit, OWNERS / RENAME / OPTION_S lines); the gate's objeq proves them. The include gate also finds extra thin
+  includers (0x00856040): add owner + RENAME + OPTION_S lines.
+- Non-row test files (tests/00/85/CombatActionStrikeFixture.inc) are not staged by the tool; add them to FILES.tsv or the tests LINK_FAIL.
+- A size-TU row (`// Flags:` with #pragma optimize) is refused by respell_batch ("hand"); hand lines + HDR_AS_HEAD if HEAD warns.
+- DESCRIPTIVE.tsv delete lines need `was:<old symbol>` in the note column (dry_check / land_check assert).
+- Census mirror: $S/p4c/ngc/mirror (symlinks to $S/census/cache + lane entries from $S/p4c/ngc/drv.py) for rows whose current hash lacks an entry.
+- Binder index for screens: $S/p4c/r4/binders.json (target -> [(symbol,row)] at the 7c778e2a31-era tip; rebuild with the snippet in this round's log if stale).
+
+## Queue (next)
+1. C3 identifier records still open (screen $S/p4c/r4/c3id.tsv; 55 identifier-only, most with type mismatches or other-lane binders).
+   Pattern seen: CGameScriptInterface::Set/Get<X> rows 0x0088fa80..0x0088fc30 DEFINE `unsigned char g_<x>` while game binders read a
+   `bool` spelling (013833d0, 013833d8, 013bae18..1c, 013bae25). Needs a ruling: name from the PDB-proven accessor (e.g. CheapHeadLooking)
+   as best evidence vs most binders, and EA -> _NA type unification (codegen must stay objeq). Clean same-type ties: 013ca8a0 (MicroThread
+   StackTop vs g_pStackTop). Local-static pairs 01437888/898/8a8 bind one static under two functions: an inline-copy question, not a rename.
+2. Other C3 kinds (anon+cname 25: file statics `_X` vs `?X@?A0x..`; anon+ep 49 and ep+* 20: EP initializer pairs -> C1/D1 route; ti/guid/real: literals).
+3. ??_G / ??_E identity of 0x00AF8A40 / 0x00AF8A70 / 0x00AF8CA0 (brief item 2), not started.
+4. Header rounds by unit (CDefinitionManager 69 first), Phase P per closed unit.
