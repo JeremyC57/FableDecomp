@@ -1,4 +1,4 @@
-You are **agent A** (units and identity) of the PLAN4 naming run, **round 19**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent A** (units and identity) of the PLAN4 naming run, **round 20**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
 You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (gate, kit and lane sections). Its work order is history. Your order is below.
 
@@ -19,7 +19,7 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
   - `_flagstrip` and `c32book` now read flags as the gate does: drop /O2 /Oy /W3, and `none` means no flags.
   - The composer takes an unchanged self under one or two callee pairs.
   - Use the repo copies; lane copies are no longer needed.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a19 origin/FullDecomp`. Make gate19.sh and env19.sh from gate18.sh and vft2/env18.sh (`sed s/wt_p4a18/wt_p4a19/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a20 origin/FullDecomp`. Make gate20.sh and env20.sh from gate19.sh and vft2/env19.sh (`sed s/wt_p4a19/wt_p4a20/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
 - **Agents B and C** run alongside you (B: STLport and counted pointers; C: data / initializers and respell header rounds, a new lane).
 
 
@@ -58,15 +58,21 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-**Round 19 (2026-12-17).** Round 18 handed over P4A_CPU2 (e7b321ef8f, 3 moves; the CPersistTraits unit is closed). `$S/p4a/PAUSE_STATE.md`
-holds the rulings given after CPU2. Worktree `$S/wt_p4a19`: make the round-19 scripts from the round-18 ones
-(`sed s/wt_p4a18/wt_p4a19/g`). The gate leaves a kit applied in the worktree, so run `git checkout -- rebuild` before restaging.
-Budget: read only the pause note and this brief, then build. Volume is the priority this round.
-1. **E1 thin rows (500), largest unit first.** The first E1 kit also carries 0x0054E4F0 (source ready in `$S/p4a/cup/new/`) and the T3
-   lines drafted in `$S/p4a/cup/t3_next.tsv` (007E3820 / 007E3930, 004B85D0, U228 0x0045228F); set their source column to the kit name.
-   Aim for 20 or more moves per kit. Report after the first kit if E1 stops systematically.
-2. 0x0040FE60 / 0x00452335 only if the pick-any home route and its copy census fit in one round; otherwise T3 lines in an E1 kit.
-3. Then E3, F1, C7, B2 / B6a, units with the most records first. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3. D4 waits for
+**Round 20 (2026-12-17).** Round 19 handed over P4A_E1_1 (landed 5b461545d1, 5 moves; the E1 thin-row route is spent, see FINDINGS_LOG)
+and P4A_E3_1 (8527cc2145, 10 moves). `$S/p4a/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4a20`: make the round-20 scripts from
+the round-19 ones (`sed s/wt_p4a19/wt_p4a20/g`). Budget: read only the pause note and this brief, then build.
+Rulings:
+- **The CIEngine unit (0x00B23380 / 0x00B23390, with 0x00B232D0 Initialise):** you hold the claim on `engine/CInitBaseClass.h` for one
+  kit. Declare `CInitBaseClass::Initialise` behind a guarded add-only opt-in, off by default. Proofs: 4b on its 57 includers (only kit
+  rows change), the F1-H1 vftable test if the declaration is virtual, and vtgate2 unchanged or better. Its one lane-C record
+  (`OWNER_UNITS` class:CInitBaseClass) rides in your kit if it proves; tell me, and I will note it for C.
+- **0x00739A50 / 0x008E4540:** the sources are written and only the compile timed out, so re-run them when the lane is quiet.
+- The E1 emitter ports are not this round.
+Order:
+1. The CIEngine kit, with 0x00739A50 / 0x008E4540 and 0x008B85D0 (C7, the constructor PAV -> AAV respell in 0x008B8820's unit) riding
+   if they prove. Five or more moves.
+2. The rest of E3 by family (forwarders, state-block Set rows, Def families), the largest family first, one generator per family.
+3. Then F1, C7, B2 / B6a, units with the most records first. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3. D4 waits for
    `assign/a/PILOT_D4.tsv`.
 
 The efficiency budget in the brief is binding:
@@ -80,6 +86,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round18.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round19.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

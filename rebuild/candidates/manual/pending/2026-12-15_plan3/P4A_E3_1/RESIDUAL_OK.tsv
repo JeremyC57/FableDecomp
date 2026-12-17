@@ -1,0 +1,2 @@
+symbol	reason
+?M@C_00b38810@@QAEHH@Z	P4A_E3_1: the regex hit is row 0x00CA8090 (CEngineInternalPrimitiveBase_AddChildPrimitive_00ca8090.cpp), a separate function with the same 5-byte body whose own Leaf reuses this stand-in name; it binds the symbol at 0x00CA8090, not 0x00B38810, and no table line is left at 0x00B38810
