@@ -46,7 +46,21 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 - **Decisions** `plan5/tools/decisions_check.py --pending --rows <rows.txt> <kit>/DECISIONS.tsv` before you edit.
 
 ## Work order
-**Round 6 (2026-12-17).** Round 5 handed over P5C_C3_2 (40db61ae61, 5 moves; CTCAIScratchpad script flags). `$S/p4c/PAUSE_STATE.md` is
+**Round 7 (2026-12-17).** Round 6 handed over P5C_HEAP_2 (d8084381a9, 9 moves) and P5C_CVA_1 (00eca3837c, 5 moves; landed a8db6a1655).
+`$S/p4c/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4c7`: make round-7 scripts from the round-6 ones (`sed s/wt_p4c6/wt_p4c7/g`).
+**Stale lists:** the assign/ files date from the 14:04 census. Before you pick records, run
+`python3 tools/decomp_pipeline/naming_status.py --out $S/p4c/open_now` in your worktree (about 8 s) and skip any record not in
+`$S/p4c/open_now/OPEN.tsv`; rerun after each kit lands. `naming/status/NAMES.tsv` (new) has every address's agreed name, status and basis.
+Order:
+1. **C3 identifier records** (pause note): 013d2890 `CMatrix4x4::Identity` (const; binders 01224340 / 00adf300) and 01399d44
+   `ZBUFFER_PARTITION_MAIN_SCENE_START` (binder 00b314e0) first, then the no-PDB ties with a binder-count or behaviour basis and a
+   descriptive line. Bundle to five or more moves; if the C3 records left cannot reach five, fold them into item 2's first kit.
+2. **Header rounds by unit, largest first** (item 3 of round 6 below), `CDefinitionManager` first. B7 0x0125FEE4 goes in one kit with
+   0x006E1F80 and 0x00B0F670 (ruled: lane C owns those two; B skips them).
+3. Round 6 item 4 when a header round reaches those addresses.
+Shared rows 0x008E0780 / 0x0090FB60 / 0x00BFD290: only after A's P4A_C7I has landed (check `$S/landq.done`), and rebased onto it.
+
+**Round 6 (2026-12-17), done.** Round 5 handed over P5C_C3_2 (40db61ae61, 5 moves; CTCAIScratchpad script flags). `$S/p4c/PAUSE_STATE.md` is
 the exact state. Worktree `$S/wt_p4c6`: make round-6 scripts from the round-5 ones (`sed s/wt_p4c5/wt_p4c6/g`; check that gate6 / dry6
 call the round-6 reset / dry_check). Budget: read only the pause note and this brief, then build. Spend context on building.
 Order:
@@ -77,6 +91,6 @@ The efficiency budget is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round5.md first);
+  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round6.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
