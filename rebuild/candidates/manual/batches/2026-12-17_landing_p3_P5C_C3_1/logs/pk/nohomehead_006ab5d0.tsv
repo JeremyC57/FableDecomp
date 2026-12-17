@@ -1,0 +1,9 @@
+??$PeekTC@VCTCHeroSpecialMovement@@@CThing@@QBE_NPAPBVCTCHeroSpecialMovement@@J@Z
+??$PeekTC@VCTCStealth@@@CThing@@QBE_NPAPBVCTCStealth@@J@Z
+??0C3DVector@@QAE@MMM@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?GetBandSpeed@CThingPlayerCreature@@IBEMABVC3DVector@@@Z
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

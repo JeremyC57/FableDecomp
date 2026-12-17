@@ -1,0 +1,14 @@
+??0?$CRetailVector@K@@QAE@XZ
+??0CDefClassInfo@@QAE@ABU0@@Z
+??0CDefClassInfo@@QAE@ABVCDefClassInit@@@Z
+??0CDefPointer@@QAE@ABU0@@Z
+??0SDefClassInfoPair@@QAE@KABUCDefClassInfo@@@Z
+??1?$CRetailVector@K@@QAE@XZ
+??1CDefClassInfo@@QAE@XZ
+??1CDefPointer@@QAE@XZ
+??1SDefClassInfoPair@@QAE@XZ
+??CCDefPointer@@QBEPAVCDefClassBase@@XZ
+?Add@CDefClassInfoMap@@QAEXKABUCDefClassInfo@@@Z
+?GetPDefFromGlobalIndex@CDefinitionManager@@QAE?AUCDefPointer@@K@Z
+?GetString@CCharString@@QBEPBDXZ
+?Sort@CDefClassInfoMap@@QAEXXZ

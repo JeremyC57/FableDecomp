@@ -7,7 +7,7 @@
 //   0x009D8240 with (string, id) and 0x009D8250 with the same id (CWorld::ActivateWorld 0x0049F180); the landed binding
 //   `?LoadingStageDone@@YIXJ@Z` is invented (NAME_FIXES.tsv).
 // Globals: 0x01375CDC, the file-scope bool cleared together with InitialFadeActive by StartScreenFadeOut 0x00434C00 and
-//   EndScreenFadeOut 0x00434C90; kept under its bound descriptive name g_InitialFadeActiveMirror (no PDB name found).
+//   EndScreenFadeOut 0x00434C90; the Ego_d name GInitialFadeAllowedToBeActive (one PDB; was the descriptive g_InitialFadeActiveMirror).
 // Inlined: CFadeInFadeOutBase::Open(float, float, CRGBColour) -- its out-of-line copy is 0x00434840 in this TU, and the store
 //   sequence here is that body with FadeInTime 0, FadeOutTime 3.0f; CRGBColour(0, 0, 0, 255) (R, G, B, A stored in that order);
 //   CFadeInFadeOutBase::Close() (Opening = false, Closing = true; Ego_r.pdb `?Close@CFadeInFadeOutBase@@QAEXXZ`).
@@ -58,7 +58,7 @@ namespace NProfileTimer {
 void __fastcall EndProfile(long id);   // 0x009D8250
 }
 
-extern bool g_InitialFadeActiveMirror;   // 0x01375CDC
+extern bool GInitialFadeAllowedToBeActive;   // 0x01375CDC
 
 class CDisplayEngine : public CDisplayEngineLayout { public:
     void SetAboutToRun();
@@ -66,7 +66,7 @@ class CDisplayEngine : public CDisplayEngineLayout { public:
 
 void CDisplayEngine::SetAboutToRun()
 {
-    if (!ScreenFadeOutLocked && g_InitialFadeActiveMirror) {
+    if (!ScreenFadeOutLocked && GInitialFadeAllowedToBeActive) {
         reinterpret_cast<CFadeInFadeOutBase&>(ScreenFadeOutInfo).Open(0.0f, 3.0f, CRGBColour(0, 0, 0, 255));
         reinterpret_cast<CFadeInFadeOutBase&>(ScreenFadeOutInfo).Update(0.1f);
         reinterpret_cast<CFadeInFadeOutBase&>(ScreenFadeOutInfo).Close();

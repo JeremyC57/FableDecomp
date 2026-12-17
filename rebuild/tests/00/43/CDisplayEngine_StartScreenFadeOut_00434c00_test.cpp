@@ -33,14 +33,14 @@ class CFadeInFadeOutBase {public:
  }
 };
 typedef char CFadeLayoutCheck[sizeof(CFadeInFadeOutBase)==sizeof(CFadeInFadeOutBaseFields)?1:-1];
-extern bool CUnprovenGlobal_01375cdc;
+extern bool GInitialFadeAllowedToBeActive;
 class CDisplayEngine:public CBaseClassNonCopyable {public:
  void StartScreenFadeOut(float,float,CRGBColour,float);
 };
 void CDisplayEngine::StartScreenFadeOut(float fadeInTime,float fadeOutTime,CRGBColour colour,float duration)
 {
  CDisplayEngineFields& fields=*reinterpret_cast<CDisplayEngineFields*>(this);
- fields.InitialFadeActive=false;CUnprovenGlobal_01375cdc=false;
+ fields.InitialFadeActive=false;GInitialFadeAllowedToBeActive=false;
  if(fields.ScreenFadeOutLocked){fields.InitialFadeReadynessCount=0;return;}
  fields.ScreenFadeDuration=duration;fields.TimeSinceFadeStarted=0.0f;
  reinterpret_cast<CFadeInFadeOutBase*>(fields.ScreenFadeOutInfo)->Open(fadeInTime,fadeOutTime,colour);
@@ -48,7 +48,7 @@ void CDisplayEngine::StartScreenFadeOut(float fadeInTime,float fadeOutTime,CRGBC
 
 CBaseClass::~CBaseClass(){}
 CBaseClassNonCopyable::~CBaseClassNonCopyable(){}
-bool CUnprovenGlobal_01375cdc=true;
+bool GInitialFadeAllowedToBeActive=true;
 class TestDisplay:public CDisplayEngine {public:unsigned char storage[sizeof(CDisplayEngineFields)-4];};
 int main(){TestDisplay display;
  CDisplayEngineFields& f=*reinterpret_cast<CDisplayEngineFields*>(&display);
@@ -58,10 +58,10 @@ int main(){TestDisplay display;
  f.ScreenFadeOutLocked=true;f.InitialFadeActive=true;f.InitialFadeReadynessCount=9;
  f.ScreenFadeDuration=99;fade.FadeInTime=77;
  display.StartScreenFadeOut(1.25f,2.5f,c,8);
- if(f.InitialFadeActive||CUnprovenGlobal_01375cdc||f.InitialFadeReadynessCount||f.ScreenFadeDuration!=99||fade.FadeInTime!=77)return 1;
- f.ScreenFadeOutLocked=false;f.InitialFadeActive=true;CUnprovenGlobal_01375cdc=true;f.InitialFadeReadynessCount=4;
+ if(f.InitialFadeActive||GInitialFadeAllowedToBeActive||f.InitialFadeReadynessCount||f.ScreenFadeDuration!=99||fade.FadeInTime!=77)return 1;
+ f.ScreenFadeOutLocked=false;f.InitialFadeActive=true;GInitialFadeAllowedToBeActive=true;f.InitialFadeReadynessCount=4;
  display.StartScreenFadeOut(1.25f,2.5f,c,8);
- if(f.InitialFadeActive||CUnprovenGlobal_01375cdc||f.InitialFadeReadynessCount!=4||f.ScreenFadeDuration!=8||f.TimeSinceFadeStarted!=0)return 2;
+ if(f.InitialFadeActive||GInitialFadeAllowedToBeActive||f.InitialFadeReadynessCount!=4||f.ScreenFadeDuration!=8||f.TimeSinceFadeStarted!=0)return 2;
  if(!fade.Active||fade.Closing||!fade.Opening||fade.FadeInTime!=1.25f||fade.FadeOutTime!=2.5f||fade.CloseTimer!=2.5f||fade.OpenTimer!=0)return 3;
  if(fade.ToColour[0]!=0x56||fade.ToColour[1]!=0x34||fade.ToColour[2]!=0x12||fade.ToColour[3]!=0x78)return 4;
  std::puts("00434c00_TEST PASS");return 0;}

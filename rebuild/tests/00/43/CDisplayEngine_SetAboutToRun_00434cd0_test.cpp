@@ -28,7 +28,7 @@ class CFadeInFadeOutBase { public:
 };
 static int g_profileEnded = -1;
 namespace NProfileTimer { void EndProfile(int id) { g_profileEnded = id; } }
-bool g_InitialFadeActiveMirror = true;
+bool GInitialFadeAllowedToBeActive = true;
 class CDisplayEngine { public:
     CFadeInFadeOutBase ScreenFadeOutInfo;
     bool  ScreenFadeOutLocked;
@@ -37,7 +37,7 @@ class CDisplayEngine { public:
     float TimeSinceFadeStarted;
     void SetAboutToRun()
     {
-        if (!ScreenFadeOutLocked && g_InitialFadeActiveMirror) {
+        if (!ScreenFadeOutLocked && GInitialFadeAllowedToBeActive) {
             ScreenFadeOutInfo.Open(0.0f, 3.0f, CRGBColour(0, 0, 0, 255));
             ScreenFadeOutInfo.Update(0.1f);
             ScreenFadeOutInfo.Close();
@@ -56,10 +56,10 @@ int main()
     e.ScreenFadeOutLocked = true; e.InitialFadeActive = false; e.ScreenFadeDuration = 5.0f; e.TimeSinceFadeStarted = 2.0f;
     e.SetAboutToRun();
     if (g_updates != 0 || e.InitialFadeActive || e.ScreenFadeDuration != 5.0f || g_profileEnded != 1) return fail(__LINE__);
-    g_profileEnded = -1; e.ScreenFadeOutLocked = false; g_InitialFadeActiveMirror = false;
+    g_profileEnded = -1; e.ScreenFadeOutLocked = false; GInitialFadeAllowedToBeActive = false;
     e.SetAboutToRun();
     if (g_updates != 0 || e.InitialFadeActive || g_profileEnded != 1) return fail(__LINE__);
-    g_InitialFadeActiveMirror = true;
+    GInitialFadeAllowedToBeActive = true;
     e.SetAboutToRun();
     CFadeInFadeOutBase& f = e.ScreenFadeOutInfo;
     if (g_updates != 1 || g_updated != 0.1f || !f.Active || f.Opening || !f.Closing) return fail(__LINE__);

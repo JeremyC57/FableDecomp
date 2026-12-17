@@ -1,0 +1,81 @@
+addr       parity           behav  name
+00434c00   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00434c00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00434c00   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00434c00   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00434c00   RELOCATION_MATCH PASS   StartScreenFadeOut
+00434cd0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00434cd0   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00434cd0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00434cd0   RELOCATION_MATCH PASS   SetAboutToRun
+00435530   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+00435530   WARN RELOC_NAME: ?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z -> 009f8d60 labelled '_global::Nop_ret8_009f8d60'
+00435530   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 00436d60 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing*>,CThingFilter_OverlappingCircle>'
+00435530   RELOCATION_MATCH PASS   DoRender
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CTCHeroSpecialMovement (engine/CTCHeroSpecialMovement.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006ab5d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ab5d0   RELOCATION_MATCH PASS   GetCurrentMaxMovementSpeed
+00747da0   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+00747da0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+00747da0   WARN RELOC_NAME: ?IsToggleSneak@CGamePlayerInterface@@QBE_NXZ -> 00445ba0 labelled '_global::GetMember_dword0x7a0_derefbyte0x4a_00445ba0'
+00747da0   RELOCATION_MATCH PASS   FrameUpdate
+007f8300   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007f8300   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f8300   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007f8300   WARN SHARED_HEADER_AVAILABLE CTCCreatureItemLevitationBase (engine/CTCCreatureItemLevitationBase.h)
+007f8300   RELOCATION_MATCH PASS   FrameUpdate
+0095ab50   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0095ab50   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0095ab50   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0095ab50   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095ab50   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095ab50   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueen (engine/CAIStateGroup_HoverHornetQueen.h)
+0095ab50   RELOCATION_MATCH PASS   SetUpCirclePoints
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefClassInit (engine/CDefClassInit.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b0ac0   WARN RELOC_NAME: ??0?$CRetailVector@K@@QAE@ABU0@@Z -> 00535470 labelled 'std::vector::vector'
+009b0ac0   WARN RELOC_NAME: ?SortDefClassInfo@@YIXPAUSDefClassInfoPair@@0UCKeyPairCompareLess@@@Z -> 009b9490 labelled 'std::sort<ClassInfoPair24>'
+009b0ac0   WARN RELOC_NAME: ?GetClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z -> 009ad2e0 labelled 'CDefinitionManager::GetPDefClassInfo'
+009b0ac0   RELOCATION_MATCH PASS   AddDefClass
+009f2550   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+009f2550   RELOCATION_MATCH PASS   GetNoAllocatedAreas
+009f2660   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+009f2660   RELOCATION_MATCH PASS   ConsolidateFreeAreas
+009f2870   WARN SHARED_HEADER_AVAILABLE CMemoryAllocator (engine/CMemoryAllocator.h)
+009f2870   RELOCATION_MATCH PASS   Create
+0121ec90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0121ec90   RELOCATION_MATCH PASS   g_scaled_013bad24
+
+WINS: 12
+  00434c00 RELOCATION_MATCH CDisplayEngine::?StartScreenFadeOut@CDisplayEngine@@QAEXMMVCRGBColour@@M@Z
+  00434cd0 RELOCATION_MATCH CDisplayEngine::?SetAboutToRun@CDisplayEngine@@QAEXXZ
+  00435530 RELOCATION_MATCH CDisplayEngine::?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z
+  006ab5d0 RELOCATION_MATCH CThingPlayerCreature::?GetCurrentMaxMovementSpeed@CThingPlayerCreature@@IBEMXZ
+  00747da0 RELOCATION_MATCH CTCStealth::?FrameUpdate@CTCStealth@@UAEXXZ
+  007f8300 RELOCATION_MATCH CTCCreatureItemLevitationBase::?FrameUpdate@CTCCreatureItemLevitationBase@@UAEXXZ
+  0095ab50 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?SetUpCirclePoints@CAIStateGroup_HoverHornetQueen@@IAEXXZ
+  009b0ac0 RELOCATION_MATCH CDefinitionManager::?AddDefClass@CDefinitionManager@@QAEXABVCDefClassInit@@@Z
+  009f2550 RELOCATION_MATCH CMemoryAllocator::?GetNoAllocatedAreas@CMemoryAllocator@@QAEKXZ
+  009f2660 RELOCATION_MATCH CMemoryAllocator::?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
+  009f2870 RELOCATION_MATCH CMemoryAllocator::?Create@CMemoryAllocator@@KIXXZ
+  0121ec90 RELOCATION_MATCH _static_init::_$E1

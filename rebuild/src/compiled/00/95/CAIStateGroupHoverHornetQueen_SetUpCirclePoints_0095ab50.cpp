@@ -72,7 +72,7 @@ protected:
     const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000 (Ego_r.pdb ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ, protected)  // 0x008FD000
 public:
 };
-extern float g_WaspQueenCircleRadius;           // 0x0138D2D8
+extern float g_HornetDiveBombRange;           // 0x0138D2D8
 struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
     unsigned char _pad14[0x1c - 0x14];
     C3DVector StartPos;                         // +0x1c
@@ -118,5 +118,5 @@ void CAIStateGroup_HoverHornetQueen::SetUpCirclePoints()
             CircleMarkers.push_back(CIntelligentPointer<CThing>(marker));
         }
     } while (IS_THING_ALIVE(marker));
-    g_WaspQueenCircleRadius = maxDistance + 12.0f;
+    g_HornetDiveBombRange = maxDistance + 12.0f;
 }

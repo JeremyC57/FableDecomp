@@ -9,7 +9,7 @@
 //   interface 0x36 = CTCStealth, Sneaking +0x0F), the const interface-map LowerBound 0x004365B0 (fleet descriptive spelling),
 //   the virtual GetMaxWalkingSpeed / GetMaxJoggingSpeed / GetMaxRunningSpeed / GetMaxSprintingSpeed(const C3DVector&) const
 //   (slots 79-82). Interface 0xDF = CTCHeroSpecialMovement (Ego_r Sprinting +0x0C).
-// Data: float pool 0.0f 0x0122DEDC; the sneak-speed option byte 0x01375749 (descriptive name g_bSneakSpeedOption).
+// Data: float pool 0.0f 0x0122DEDC; the sneak-speed option byte 0x01375749 (the Ego_d name NGlobalConsole::AllowSneakAtAnySpeed; was the descriptive g_bSneakSpeedOption).
 // Shape: the parked 412v412 body (band switch inline, single return of `speed`) plus two levers: the const component lookups use
 //   the out-parameter PeekTC form (Ego_r ??$PeekTC@$$CBV..@CThing@@QBE_NPAPBV..@@Z), which loads the 0xDF component into eax and
 //   its flag into cl as retail; the sprint override goes through a named float (`float sprint = ...; speed = sprint;`), which
@@ -129,14 +129,14 @@ protected:
         }
     }
 };
-extern bool g_bSneakSpeedOption;                // 0x01375749
+namespace NGlobalConsole { extern bool AllowSneakAtAnySpeed; }   // 0x01375749 (Ego_d)
 
 float CThingPlayerCreature::GetCurrentMaxMovementSpeed() const
 {
     C3DVector direction = GetPos() + PhysicsTC->GetFacingVector();
     if (IsBlocking())
         return 0.0f;
-    if (g_bSneakSpeedOption)
+    if (NGlobalConsole::AllowSneakAtAnySpeed)
     {
         const CTCStealth* sneak;
         if (PeekTC(&sneak, 0x36) && sneak->Sneaking)

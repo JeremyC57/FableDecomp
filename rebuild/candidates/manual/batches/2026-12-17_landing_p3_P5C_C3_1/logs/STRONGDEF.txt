@@ -1,0 +1,6 @@
+HEAD	00434c00 (pickany) v 0x00434840 (strong): ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+HEAD	00434cd0 (pickany) v 0x00434840 (strong): ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+HEAD	00435530 (pickany) v 0x00436D30 (strong): ??0CEngineManager@@QAE@XZ
+HEAD	00435530 (pickany) v 0x004348D0 (strong): ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+HEAD	00435530 (pickany) v 0x00415D90 (strong): ?ToWideString@CDefString@@QBE?AVCWideString@@XZ
+HEAD	00435530 (pickany) v 0x00434870 (strong): ?Update@CFadeInFadeOutBase@@QAEXM@Z

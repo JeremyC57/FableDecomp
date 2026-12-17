@@ -5,7 +5,7 @@
 // FreeLibrary the module, clear the global handle, return false (stubs stand in for the Win32 imports).
 typedef void* HMODULE;
 typedef void (*PFNConfigRelease)();
-static HMODULE g_hConfigDetectionModule = 0;
+static HMODULE g_hConfigDetection = 0;
 static int g_released = 0;
 static int g_freed = 0;
 static HMODULE g_freedModule = 0;
@@ -19,27 +19,27 @@ static int StubFreeLibrary(HMODULE module) { ++g_freed; g_freedModule = module; 
 
 static bool GFFreeConfigDetection()
 {
-    PFNConfigRelease release = StubGetProcAddress(g_hConfigDetectionModule, "Config_Release");
+    PFNConfigRelease release = StubGetProcAddress(g_hConfigDetection, "Config_Release");
     if (release)
         release();
-    StubFreeLibrary(g_hConfigDetectionModule);
-    g_hConfigDetectionModule = 0;
+    StubFreeLibrary(g_hConfigDetection);
+    g_hConfigDetection = 0;
     return false;
 }
 
 int main()
 {
     static int moduleImage;
-    g_hConfigDetectionModule = &moduleImage;
+    g_hConfigDetection = &moduleImage;
     bool r1 = GFFreeConfigDetection();
-    if (r1 || g_released != 1 || g_freed != 1 || g_freedModule != &moduleImage || g_hConfigDetectionModule != 0) {
+    if (r1 || g_released != 1 || g_freed != 1 || g_freedModule != &moduleImage || g_hConfigDetection != 0) {
         std::printf("00401b20_TEST FAIL\n");
         return 1;
     }
     g_hasExport = false;
-    g_hConfigDetectionModule = &moduleImage;
+    g_hConfigDetection = &moduleImage;
     bool r2 = GFFreeConfigDetection();
-    if (r2 || g_released != 1 || g_freed != 2 || g_hConfigDetectionModule != 0) {
+    if (r2 || g_released != 1 || g_freed != 2 || g_hConfigDetection != 0) {
         std::printf("00401b20_TEST FAIL\n");
         return 1;
     }

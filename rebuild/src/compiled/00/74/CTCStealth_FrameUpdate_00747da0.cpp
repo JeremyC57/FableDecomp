@@ -3,7 +3,7 @@
 // Retail-asm: 0x0074803F `fstp [ebp-8]` / 0x00748042 `fld [ebp-8]` + 0x00748045 `fadd [ebp-10h]` + 0x00748048 `fistp dword ptr [ebp-0Ch]` + 0x0074804B `fild` / 0x0074804E `fsub [ebp-14h]` / 0x00748054 `mov eax,[ebp-8] ; cmp eax,[ebp-18h] ; jne ; dec dword ptr [ebp-0Ch]` -- the engine's inline-assembly ceiling helper expanded in place (0.5f / 1.0f stored as frame constants at 0x0074802B / 0x00748032, a bare dword fistp into a named long). VC7.1 emits no bare dword fistp from C++ (`(long)x` calls __ftol2, /QIfist gives `fistp qword`); same 10-instruction block as the landed retail_asm 0x0079C5F0 / standalone 0x004FA9A0.
 // Helper (2026-11-03 asm twins): the retail inline-asm block is the shared engine/GFFloatToLongCeil.h (two-path: the byte-matching asm, and a FABLE_PORTABLE C++ twin); this row carries no asm of its own.
 // Name: CTCStealth::FrameUpdate is virtual (Ego_r.pdb ?FrameUpdate@CTCStealth@@UAEXXZ); 0x00747DA0 sits in the CTCStealth vtable at 0x01268A10 (RTTI COL 0x01343474 -> .?AVCTCStealth@@), next to HasFrameUpdate 0x00749410 (`mov al,1 ; ret`).
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCStealth@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -152,7 +152,7 @@ protected:
 public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
-extern bool g_sneakToggleOption;                        // 0x01375749
+namespace NGlobalConsole { extern bool AllowSneakAtAnySpeed; }   // 0x01375749 (Ego_d)
 
 // the engine's inline-assembly FPU ceiling helper (standalone copy 0x004FA9A0; landed inlined form 0x0079C5F0)
 #include "engine/GFFloatToLongCeil.h"
@@ -232,7 +232,7 @@ void CTCStealth::FrameUpdate()
                 canSneak = false;
         }
         else if (ParentThing->ThingType == 2) {
-            if (ParentThing->HeroState == 3 || (ParentThing->HeroState == 4 && !g_sneakToggleOption))
+            if (ParentThing->HeroState == 3 || (ParentThing->HeroState == 4 && !NGlobalConsole::AllowSneakAtAnySpeed))
                 canSneak = false;
         }
         else if (radiusSq - 1e-4f <= speedSq)
@@ -259,7 +259,7 @@ void CTCStealth::FrameUpdate()
             FrameStartedSneakingAndMoving = -1;
     }
     else {
-        bool option = g_sneakToggleOption;
+        bool option = NGlobalConsole::AllowSneakAtAnySpeed;
         if ((ParentThing->GetPlayer().Interface->IsToggleSneak() || option || radiusSq - 1e-4f > speedSq) && canSneak) {
             if (modes)
                 modes->AddMode(7);

@@ -1,0 +1,9 @@
+# leaf ?FrameUpdate@CTCStealth@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+EQ	EQ	004fa9a0	c	pickany	58	58	n	n	?GFFloatToLongCeil@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAEPAVCTCCreatureModeManager@@J@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC2@UCScriptTask@@@CThing@@QAEPAUCScriptTask@@J@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAEPAVCTCHeroOpinionDeedLog@@J@Z

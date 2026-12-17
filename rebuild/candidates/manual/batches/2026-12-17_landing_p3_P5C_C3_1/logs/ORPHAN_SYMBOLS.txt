@@ -1,0 +1,15 @@
+?CUnprovenGlobal_01375cdc@@3_NA	01375cdc
+?g_InitialFadeActiveMirror@@3_NA	01375cdc
+?g_ProgressBlackScreenB@@3_NA	013b89c0
+?g_ProgressDisplayEnabled@@3_NA	01375445
+?g_ProgressDisplaySuppressed@@3_NA	013b89d3
+?g_UnprovenScaledFloat_013D2D64@@3MA	013d2d64
+?g_WaspQueenCircleRadius@@3MA	0138d2d8
+?g_allocatorLock_013caa70@@3PAEA	013caa70
+?g_bDefsLoaded@@3_NA	013ca7d8
+?g_bSneakSpeedOption@@3_NA	01375749
+?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A	013b7c8c
+?g_levitationOffset@@3VC3DVector@@A	01384494
+?g_physicalMemoryInUseAtStartCopy@@3KA	013caab0
+?g_scaled_013bad24@@3JA	013bad24
+?g_sneakToggleOption@@3_NA	01375749

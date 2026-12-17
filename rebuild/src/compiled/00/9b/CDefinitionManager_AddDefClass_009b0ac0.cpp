@@ -15,7 +15,7 @@
 // temporary is built after); the map's Add (sets the flag) and Sort (re-reads it) are separate forceinline members so the flag is stored and
 // re-tested; CCharString's GetString/GetLength are written null-first (`p == 0 ? x : p->...`); CDefClassInfo assigns Create then Name in
 // its ctor body (an init-list Create is stored before the vector zeroes).
-// Leaf: AddDefClass
+// Leaf: ?AddDefClass@CDefinitionManager@@QAEXABVCDefClassInit@@@Z
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);           // 0x00BFEA14
 class CCharStringData { public: char* Data; long Length; };
@@ -114,7 +114,7 @@ struct CInstantiatedDefInfo {
     CDefPointer PDef;                                  // +0x0c
 };
 extern bool g_bDefsCompiling;                          // 0x0138E189
-extern bool g_bDefsLoaded;                             // 0x013CA7D8
+extern bool g_bLoadBinaryDefinitions;                             // 0x013CA7D8
 class CDefinitionManager { public:
     unsigned char _pad00[0x78];
     CDefClassInfoMap DefClassInfo;                     // +0x78
@@ -139,7 +139,7 @@ void CDefinitionManager::AddDefClass(const CDefClassInit& init)
     CDefClassInfo info(init);
     DefClassInfo.Add(CCRC::Calc(0, init.Name.GetString(), init.Name.GetLength()), info);
     DefClassInfo.Sort();
-    if (g_bDefsCompiling || !g_bDefsLoaded) {
+    if (g_bDefsCompiling || !g_bLoadBinaryDefinitions) {
         CCharString nullName = "NULLDEF_" + init.Name;
         InstantiateDef(init.Name, nullName, false);
         CDefPointer def = GetPDefFromGlobalIndex(GetClassInfo(init.Name)->Instances._M_start[0]);

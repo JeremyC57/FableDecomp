@@ -107,7 +107,7 @@ class CAIStateGroupBase { public:
     CThing* GetCreature() const { return PBrain->PCreature; }
     CThingSearchTools* PeekThingSearchTools();  // 0x008FD000
 };
-extern float g_WaspQueenCircleRadius;           // 0x0138D2D8
+extern float g_HornetDiveBombRange;           // 0x0138D2D8
 struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
     unsigned char _pad14[0x1c - 0x14];
     C3DVector StartPos;                         // +0x1c
@@ -151,11 +151,11 @@ void CAIStateGroup_HoverHornetQueen::SetUpCirclePoints()
             CircleMarkers.push_back(CIntelligentPointer(marker));
         }
     } while (IS_THING_ALIVE(marker));
-    g_WaspQueenCircleRadius = maxDistance + 12.0f;
+    g_HornetDiveBombRange = maxDistance + 12.0f;
 }
 
 // ---- behaviour-test stubs ----
-float g_WaspQueenCircleRadius;
+float g_HornetDiveBombRange;
 struct SMarker { const char* name; CThing* thing; C3DVector pos; };
 static CThing g_things[4];
 static C3DVector g_positions[4];
@@ -233,11 +233,11 @@ int main()
     if (g_lookups != 3) { ok = 0; printf("lookups %d\n", g_lookups); }
     if (q.CircleMarkers._M_finish - q.CircleMarkers._M_start != 2 || q.CircleMarkers._M_start[0].m_pItem != &g_things[0] ||
         q.CircleMarkers._M_start[1].m_pItem != &g_things[1]) { ok = 0; printf("markers\n"); }
-    if (fabs(g_WaspQueenCircleRadius - 42.0f) > 0.001f) { ok = 0; printf("radius %f\n", g_WaspQueenCircleRadius); }
+    if (fabs(g_HornetDiveBombRange - 42.0f) > 0.001f) { ok = 0; printf("radius %f\n", g_HornetDiveBombRange); }
     // a missing third marker (null result) also ends the scan
     g_lookups = 0; g_markerCount = 1;
     q.SetUpCirclePoints();
-    if (g_lookups != 2 || q.CircleMarkers._M_finish - q.CircleMarkers._M_start != 1 || fabs(g_WaspQueenCircleRadius - 22.0f) > 0.001f) { ok = 0; printf("second\n"); }
+    if (g_lookups != 2 || q.CircleMarkers._M_finish - q.CircleMarkers._M_start != 1 || fabs(g_HornetDiveBombRange - 22.0f) > 0.001f) { ok = 0; printf("second\n"); }
     if (ok) printf("0095ab50_TEST PASS\n");
     return ok ? 0 : 1;
 }

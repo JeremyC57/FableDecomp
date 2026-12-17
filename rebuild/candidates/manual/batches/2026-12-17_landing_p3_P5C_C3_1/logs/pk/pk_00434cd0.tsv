@@ -1,0 +1,4 @@
+# leaf ?SetAboutToRun@CDisplayEngine@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+EQ	EQ	00434840	b	pickany	44	44	n	n	?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Close@CFadeInFadeOutBase@@QAEXXZ

@@ -5582,7 +5582,6 @@ _rand	00bfeb16	00d2c530
 ?g_tree_013b8c1c@@3UCRetailTree_node0x18@@A	013b8c1c	0121ae40
 ?g_tree_013ba8c8@@3UCRetailTree_node0x1c@@A	013ba8c8	0121e070
 ?g_list_013baba0@@3UCRetailList_node0x20@@A	013baba0	0121e3f0
-?g_scaled_013bad24@@3JA	013bad24	0121ec90
 ?g_CCharString_013bad28@@3VCCharString@@A	013bad28	0121eca0
 ??0CStatic_009e5200@@QAE@XZ	009e5200	0121ef30
 ?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	013badb4	0121ef30
@@ -7945,7 +7944,6 @@ __SEH_epilog	004013c7	00401312
 __SEH_prolog	0040138c	00401312
 ___rtc_taa	01369060	00401312
 ___rtc_tzz	01369160	00401312
-?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A	013b7c8c	00401b20
 ?FileInstallerSingletonRelease@@YIXXZ	00406df0	00401b80
 ?Uninitialise@CThreadedFileManager@@QAEXXZ	0098e0d0	00401b80
 ?UninitializeStreamingFontTextureCache@@YIXXZ	009a1660	00401b80
@@ -12993,7 +12991,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z	007f77c0	007f7600
 ?_For_each@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z	007f7b70	007f7850
 ?g_LevitationOffset@@3VC3DVector@@A	01384494	007f8220
-?g_levitationOffset@@3VC3DVector@@A	01384494	007f8300
 ??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z	007f87a0	007f8890
 ?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	007f8890
 ?for_each@@YI?AVCKillParticle@@PAUCParticlePointer@@0V1@@Z	007f8760	007f8b60
@@ -17014,7 +17011,6 @@ __imp__SetCursor@4	014402f4	0099d660
 ??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z	0042b945	0042bf06
 ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	0042abaf	0042bf06
 ?DeleteData@?$CCountedPointer@VCMeshDataBank@@@@SIXPAX@Z	00428ae7	0042fc86
-?CUnprovenGlobal_01375cdc@@3_NA	01375cdc	00434c00
 ??$fill@PAMM@std@@YIXPAM0ABM@Z	0043dfc0	00441020
 ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	004c1d40	004c4430
 ?equal_range@?$_Rb_tree@PAXU?$pair@QAXVCRGBColour@@@std@@U?$_Select1st@U?$pair@QAXVCRGBColour@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAXVCRGBColour@@@std@@U?$_Nonconst_traits@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@U12@@2@ABQAX@Z	004c4080	004c4430
@@ -17877,7 +17873,6 @@ _drftf1@20	00c98e80	00c9bc10
 ?GetNearbyWanderPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@MAAV2@_N@Z	006cb6e0	009852c0
 ?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	0095edf0	009852c0
 ?GetSneakingSpeed@CTCStealth@@QBEMXZ	00747020	006ab5d0
-?g_bSneakSpeedOption@@3_NA	01375749	006ab5d0
 ?ConvertLocalCoordsToWorldMapCoords@CWorldMap@@QBE?AVC3DVector@@JABV2@@Z	004fc4a0	00820840
 ?GetThingsMovement@CScriptedMapBrush@@QBEABVCThingPosAndOrientation@1@_K@Z	0082e4e0	00820840
 ?GetThingsToMove@CScriptedMapBrush@@QBEXAAV?$list@_KV?$allocator@_K@std@@@std@@@Z	0082e860	00820840
@@ -23302,7 +23297,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?UpdateDangerInfo@CTCStealth@@AAEXXZ	00747c70	00747da0
 ?UpdateHearability@CTCStealth@@AAEXXZ	007479b0	00747da0
 ?UpdateViewability@CTCStealth@@AAEXXZ	00747480	00747da0
-?g_sneakToggleOption@@3_NA	01375749	00747da0
 ??$GetSubDef@VCChestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCChestDef@@@@@Z	0074f7d0	0074ee90
 ?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z	0074e860	0074ee90
 ?GiveItems@CTCHeroReceiveItems@@QAEXABV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAVCThing@@_N@Z	007ca9e0	0074ee90
@@ -25213,7 +25207,6 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ?InitClearMode@CPersistContext@@QAEXXZ	009baa70	009b0ac0
 ?SortDefClassInfo@@YIXPAUSDefClassInfoPair@@0UCKeyPairCompareLess@@@Z	009b9490	009b0ac0
 ?g_bDefsCompiling@@3_NA	0138e189	009b0ac0
-?g_bDefsLoaded@@3_NA	013ca7d8	009b0ac0
 ?push_back@CDefClassInfoMap@@QAEXABUSDefClassInfoPair@@@Z	009b9170	009b0ac0
 ?g_szMBErrChar@@3PADA	013ce76c	00a0fdb0
 ?g_szUniErrChar@@3PA_WA	013ce768	00a0fdb0
@@ -28269,7 +28262,6 @@ __imp__FileTimeToLocalFileTime@8	0143fe5c	00a0d980
 __imp__GetDateFormatW@24	0143fdc4	00a0d980
 __imp__GetTimeFormatW@24	0143fd2c	00a0d980
 __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
-?g_InitialFadeActiveMirror@@3_NA	01375cdc	00434c90
 ?CacheMaps@CWorldMap@@IAEXW4ELoadType@1@@Z	00502850	005064b0
 ?AddProfileNameToScreens@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z	00595b24	0059899a
 ?SetMainMenuDefName@CFrontEndManager@NUISystem@@IAEXABVCCharString@@@Z	00595a06	0059899a
@@ -29436,7 +29428,6 @@ __TI1?AUCCreateDeviceFailed@@	013692f8	009c0e50
 __imp__recv@16	0144051c	008f9320
 __imp__recvfrom@24	01440518	008f9320
 ??$GetPFirstThingInRoughArea@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z	007fd110	0095ab50
-?g_WaspQueenCircleRadius@@3MA	0138d2d8	0095ab50
 ?GetAllThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTrackName@@AAUCThingPtrVector@@@Z	00978250	00977c40
 ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z	009c8630	009c9280
 ?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ	009c7be0	009c9280
@@ -32907,9 +32898,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?GetAssignedInputForMovementAction@CUserProfileManager@@QAE_NW4EGameAction@@_NABVC2DVector@@AAVCActionInputControl@@@Z	00408d90	0049124e
 ?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	00475861	0049124e
 ?g_ProgressBlackScreenA@@3_NA	013b89c1	00499d90
-?g_ProgressBlackScreenB@@3_NA	013b89c0	00499d90
-?g_ProgressDisplayEnabled@@3_NA	01375445	00499d90
-?g_ProgressDisplaySuppressed@@3_NA	013b89d3	00499d90
 ??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DBoxF@@JPAVCTexture@@JJMMEEEEKABVC2DVector@@3@Z	0041bf60	00547f60
 ?Move@C2DBoxF@@QAEXABVC2DVector@@@Z	0041a810	00547f60
 ?GetNumberOfContextSensitiveItemButtons@CGamePlayerInterface@@QBEJXZ	00445960	00590d32
@@ -33002,7 +32990,6 @@ __imp__GlobalMemoryStatus@4	0143fe20	00415e85
 ?g_SaveEventPackages@@3_NA	013b85f5	004189c2
 ??0CMemoryAllocator@@IAE@PAX@Z	009f20b0	009f2870
 ?g_physicalMemoryInUseAtStart@@3KA	013caa88	009f2870
-?g_physicalMemoryInUseAtStartCopy@@3KA	013caab0	009f2870
 __imp__VirtualAlloc@16	0143fd44	009f2870
 ??1CMemoryAllocator@@IAE@XZ	009f2310	009f2b20
 ?DestroyWhenEmpty@CMemoryAllocator@@1_NA	013caa94	009f2b20
@@ -33287,7 +33274,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ??2CDecal@NParticleEngine@@SIPAXI@Z	00af8b00	00af5380
 ?ClearLowestPriorityNonVisibleEmitterDecals@CParticleEmitterList@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aeaf80	00af5380
 ?g_UnprovenScaledFloat_013D27DC@@3MA	013d27dc	012242b0
-?g_UnprovenScaledFloat_013D2D64@@3MA	013d2d64	01224430
 ?CloseAllBanks@CASoundManager@@QAEXXZ	009918f0	004175e5
 ?Get@CConsole@@SAPAV1@XZ	00414c90	004175e5
 ?Release@CCountedPointer41915a@@QAEXXZ	0041915a	004175e5
@@ -44613,7 +44599,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_KeyRedefinerFlag@NUISystem@@3EA	013b864f	00557960
 ?g_MouseMovementScale@@3MB	0125b24c	0066f8b0
 ?g_UIList@@3UCGlobalList@@A	013b8a98	0047d78b
-?g_allocatorLock_013caa70@@3PAEA	013caa70	009f2550
 ?g_bCompileFrontendDefinitions@@3_NA	013b8648	00402510
 ?g_bettingActive@@3_NA	013bae1d	007e50c0
 ?g_emptyString@@3PADA	0129aaf4	009ecb70
@@ -46180,3 +46165,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z	00a6af40	00a6af40
 ?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z	00a94f70	00a94f70
 ?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z	00ac6240	00ac6240
+?GInitialFadeAllowedToBeActive@@3_NA	01375cdc	00434c00
+?AllowSneakAtAnySpeed@NGlobalConsole@@3_NA	01375749	006ab5d0

@@ -158,7 +158,7 @@ private:
     unsigned char _pad_0x79[0x9c - 0x79];
 };
 
-extern bool g_InitialFadeActiveMirror;                                   // 0x01375CDC (landed spelling)
+extern bool GInitialFadeAllowedToBeActive;                                   // 0x01375CDC (landed spelling)
 
 
 // ---- logging -------------------------------------------------------------------------------------------------------------
@@ -215,7 +215,7 @@ CDefStringTable GDefStringTable;
 long g_LightsDrawnThisFrame = 99, g_DebugMapDrawLevel = -1, g_013B8A0C = 5, g_013B8A10 = 6, g_ScreenshotCount;
 unsigned char g_RenderThrottleEnabled_013b860c, g_RenderThrottlePaused_013b8629;
 unsigned long GWorldFrame;
-bool g_DrawStatsText, g_DrawBuildVersion, g_ScreenshotMode, g_InitialFadeActiveMirror;
+bool g_DrawStatsText, g_DrawBuildVersion, g_ScreenshotMode, GInitialFadeAllowedToBeActive;
 unsigned long CRenderStateManager::D3DTextureMipMapModeTable[3] = { 0, 1, 2 };
 // NF103 (round 10): the header's stand-ins became the PDB names (NThingMap::MaxLayers, NThingMap::LayerInfo, CThingSearchTools statics).
 long NThingMap::MaxLayers;
@@ -345,12 +345,12 @@ int main()
     E()->InitialFadeReadynessCount = 0; E()->DrawGame = true; g_DrawBuildVersion = false;
     E()->ScreenFadeOutInfo.Active = true; E()->TimeSinceFadeStarted = 0.9f; E()->ScreenFadeDuration = 1.0f;
     g_RenderThrottleEnabled_013b860c = 0; g_RenderThrottlePaused_013b8629 = 1; SET(g_im, 0x38, false);
-    g_DrawStatsText = true; SET(g_comp, 0x161e4, (long)3); SET(g_con, 0x78, true); g_InitialFadeActiveMirror = true;
+    g_DrawStatsText = true; SET(g_comp, 0x161e4, (long)3); SET(g_con, 0x78, true); GInitialFadeAllowedToBeActive = true;
     Frame(false, false);
     Check(g_aboutToRun == 1 && !E()->InitialFadeActive, "frame 2: initial fade ended by alpha");
     Check(Has("EngineManager:OnRender") && Has("View:SetVWindow View:Render") && !g_worldUpdatedSeen, "frame 2: view rendered");
     Check(g_viewWindow.BRX == 640.0f && g_viewWindow.BRY == 480.0f, "frame 2: view window = main window");
-    Check(E()->ScreenFadeDuration == -1.0f && E()->TimeSinceFadeStarted == 0.0f && !g_InitialFadeActiveMirror, "frame 2: fade ended");
+    Check(E()->ScreenFadeDuration == -1.0f && E()->TimeSinceFadeStarted == 0.0f && !GInitialFadeAllowedToBeActive, "frame 2: fade ended");
     Check(g_ntext == 2 && strcmp(g_text[0], "Recording!") == 0 && strcmp(g_text[1], "Frames behind 3") == 0, "frame 2: texts");
     Check(Near(g_tx[1], 320.0f) && Near(g_ty[1], 240.0f), "frame 2: text centred");
     Check(Has("Console:Draw"), "frame 2: console drawn");

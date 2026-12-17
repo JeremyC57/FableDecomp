@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00401b20   RELOCATION_MATCH PASS   GFFreeConfigDetection
+00434c90   RELOCATION_MATCH PASS   EndScreenFadeOut
+00499d90   RELOCATION_MATCH PASS   StopProgress
+01224430   RELOCATION_MATCH PASS   sub_01224430
+
+WINS: 4
+  00401b20 RELOCATION_MATCH _global::?GFFreeConfigDetection@@YI_NXZ
+  00434c90 RELOCATION_MATCH CDisplayEngine::?EndScreenFadeOut@CDisplayEngine@@QAEXXZ
+  00499d90 RELOCATION_MATCH CProgressDisplay::?StopProgress@CProgressDisplay@@UAEX_N0@Z
+  01224430 RELOCATION_MATCH StaticInitialization::_$E1

@@ -1,3 +1,4 @@
+// Leaf: ?FrameUpdate@CTCCreatureItemLevitationBase@@UAEXXZ
 // CTCCreatureItemLevitationBase::FrameUpdate() -- refresh the levitation target, then pin every levitating item at the creature's position plus the levitation offset (drawable, physics awake and moving)
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F8300, length 135 bytes (+ int3 padding). Vtable 0x0124156C slot 9.
@@ -11,7 +12,7 @@
 // Shape: the list end is re-read from the member each pass (the calls may alias it); the position sum is built X first
 // (`fld g ; fadd [pos]`) component by component into the named local.
 #include "engine/C3DVector.h"
-extern C3DVector g_levitationOffset;            // 0x01384494
+extern C3DVector g_LevitationOffset;            // 0x01384494
 
 class CTCPhysicsBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -66,9 +67,9 @@ void CTCCreatureItemLevitationBase::FrameUpdate()
     for (SThingListNode* node = LevitatingItems.head->next; node != LevitatingItems.head; node = node->next) {
         CThing* item = node->value;
         C3DVector itemPosition;
-        itemPosition.X = g_levitationOffset.X + position.X;
-        itemPosition.Y = g_levitationOffset.Y + position.Y;
-        itemPosition.Z = g_levitationOffset.Z + position.Z;
+        itemPosition.X = g_LevitationOffset.X + position.X;
+        itemPosition.Y = g_LevitationOffset.Y + position.Y;
+        itemPosition.Z = g_LevitationOffset.Z + position.Z;
         item->SetAsDrawable(true);
         item->PhysicsTC->SetSlot36(true);
         item->PhysicsTC->SetAsMoving(true);

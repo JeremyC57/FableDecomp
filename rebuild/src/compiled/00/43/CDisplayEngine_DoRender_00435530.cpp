@@ -168,13 +168,13 @@ private:
     unsigned char _pad_0x79[0x9c - 0x79];
 };
 
-extern bool g_InitialFadeActiveMirror;                                   // 0x01375CDC (landed spelling)
+extern bool GInitialFadeAllowedToBeActive;                                   // 0x01375CDC (Ego_d)
 
 #pragma auto_inline(off)
 void CDisplayEngine::EndScreenFadeOut()                                  // 0x00434C90 (landed body, same TU)
 {
     InitialFadeActive = false;
-    g_InitialFadeActiveMirror = false;
+    GInitialFadeAllowedToBeActive = false;
     if (ScreenFadeOutInfo.Active && !ScreenFadeOutLocked) {
         ScreenFadeDuration = -1.0f;
         TimeSinceFadeStarted = 0.0f;

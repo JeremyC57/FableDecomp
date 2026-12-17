@@ -28,14 +28,14 @@ class CFadeInFadeOutBase {public:
  }
 };
 typedef char CFadeLayoutCheck[sizeof(CFadeInFadeOutBase)==sizeof(CFadeInFadeOutBaseFields)?1:-1];
-extern bool CUnprovenGlobal_01375cdc;
+extern bool GInitialFadeAllowedToBeActive;
 class CDisplayEngine:public CBaseClassNonCopyable {public:
  void StartScreenFadeOut(float,float,CRGBColour,float);
 };
 void CDisplayEngine::StartScreenFadeOut(float fadeInTime,float fadeOutTime,CRGBColour colour,float duration)
 {
  CDisplayEngineFields& fields=*reinterpret_cast<CDisplayEngineFields*>(this);
- fields.InitialFadeActive=false;CUnprovenGlobal_01375cdc=false;
+ fields.InitialFadeActive=false;GInitialFadeAllowedToBeActive=false;
  if(fields.ScreenFadeOutLocked){fields.InitialFadeReadynessCount=0;return;}
  fields.ScreenFadeDuration=duration;fields.TimeSinceFadeStarted=0.0f;
  reinterpret_cast<CFadeInFadeOutBase*>(fields.ScreenFadeOutInfo)->Open(fadeInTime,fadeOutTime,colour);

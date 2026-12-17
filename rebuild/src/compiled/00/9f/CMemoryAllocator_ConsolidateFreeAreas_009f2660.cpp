@@ -1,10 +1,10 @@
 // CMemoryAllocator::ConsolidateFreeAreas() -- under the allocator lock, ask every sub-allocator of the global table (0x01396880, 0x1c-byte entries, count at +0x410) to consolidate its free areas (virtual slot 13, +0x34)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2660, length 80 bytes.
-// Leaf: ConsolidateFreeAreas
+// Leaf: ?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
 // Callees: EnterCriticalSection / LeaveCriticalSection on the allocator lock @ 0x013CAA70, the sub-allocators' virtual slot 13. Shape: the table pointer stepped by 0x1c in edi, the count re-read after every call, `ret`.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);   // IAT 0x0143FE0C
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);   // IAT 0x0143FE10
-extern unsigned char g_allocatorLock_013caa70[24];   // 0x013CAA70: the allocator critical section
+extern unsigned char g_allocatorLock[24];   // 0x013CAA70: the allocator critical section
 
 struct IMemoryAllocator_009f2450 {                 // the per-size allocators: virtual statistics slots
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
@@ -30,8 +30,8 @@ class CMemoryAllocator { public:
 
 void CMemoryAllocator::ConsolidateFreeAreas()
 {
-    EnterCriticalSection(g_allocatorLock_013caa70);
+    EnterCriticalSection(g_allocatorLock);
     for (unsigned long i = 0; i < m_noSubAllocators; ++i)
         g_subAllocators_01396880[i].m_pAllocator->ConsolidateFreeAreas();
-    LeaveCriticalSection(g_allocatorLock_013caa70);
+    LeaveCriticalSection(g_allocatorLock);
 }

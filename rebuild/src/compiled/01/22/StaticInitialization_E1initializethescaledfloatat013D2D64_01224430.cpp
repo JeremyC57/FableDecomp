@@ -9,4 +9,4 @@
 #define FABLE_RETAIL_CNAVQUADTREE
 #define FABLE_RETAIL_CNAVQUADTREE_SMALLESTNODESIZE
 #include "engine/CNavQuadTree.h"
-float g_UnprovenScaledFloat_013D2D64=CNavQuadTree::GetSmallestNodeSize()*0.9f;
+float g_MinGoalDistance=CNavQuadTree::GetSmallestNodeSize()*0.9f;

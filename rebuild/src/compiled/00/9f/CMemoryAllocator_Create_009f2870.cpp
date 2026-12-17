@@ -27,7 +27,7 @@ struct SMemoryStatus {               // MEMORYSTATUS
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(SMemoryStatus* status);   // IAT 0x0143FE20
 
 extern unsigned long g_physicalMemoryInUseAtStart;      // 0x013CAA88
-extern unsigned long g_physicalMemoryInUseAtStartCopy;  // 0x013CAAB0
+extern unsigned long g_GraphicsMemoryBytes;  // 0x013CAAB0
 
 class CMemoryAllocator {
 protected:
@@ -49,5 +49,5 @@ void __fastcall CMemoryAllocator::Create()
     GlobalMemoryStatus(&status);
     unsigned long inUse = status.dwTotalPhys - status.dwAvailPhys;
     g_physicalMemoryInUseAtStart = inUse;
-    g_physicalMemoryInUseAtStartCopy = inUse;
+    g_GraphicsMemoryBytes = inUse;
 }

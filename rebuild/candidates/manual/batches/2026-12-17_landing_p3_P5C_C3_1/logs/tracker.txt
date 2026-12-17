@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	01375445	split_unknown	->	agree_descriptive	1	
+MOVE	01375749	split_unknown	->	agree_pdb	1	
+MOVE	01375cdc	split_unknown	->	agree_pdb	1	
+MOVE	01384494	split_unknown	->	agree_descriptive	1	
+MOVE	0138d2d8	split_unknown	->	agree_descriptive	1	
+MOVE	013b7c8c	split_unknown	->	agree_descriptive	1	
+MOVE	013b89c0	split_unknown	->	agree_descriptive	1	
+MOVE	013b89d3	split_unknown	->	agree_descriptive	1	
+MOVE	013bad24	split_unknown	->	agree_descriptive	1	
+MOVE	013ca7d8	split_unknown	->	agree_descriptive	1	
+MOVE	013caa70	split_unknown	->	agree_descriptive	1	
+MOVE	013caab0	split_unknown	->	agree_descriptive	1	
+MOVE	013d2d64	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

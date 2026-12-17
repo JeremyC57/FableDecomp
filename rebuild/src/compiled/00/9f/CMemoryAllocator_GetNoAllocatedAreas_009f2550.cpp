@@ -5,7 +5,7 @@
 // Callees: EnterCriticalSection / LeaveCriticalSection on the allocator lock @ 0x013CAA70 (IAT 0x0143FE0C / 0x0143FE10), the sub-allocators' virtual slot 9. Shape: the sum in ebp, the table pointer stepped by 0x1c in edi, the count (+0x410) re-read after every call, `ret`.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);   // IAT 0x0143FE0C
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);   // IAT 0x0143FE10
-extern unsigned char g_allocatorLock_013caa70[24];   // 0x013CAA70: the allocator critical section
+extern unsigned char g_allocatorLock[24];   // 0x013CAA70: the allocator critical section
 
 struct IMemoryAllocator_009f2450 {                 // the per-size allocators: virtual statistics slots
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
@@ -32,9 +32,9 @@ class CMemoryAllocator { public:
 unsigned long CMemoryAllocator::GetNoAllocatedAreas()
 {
     unsigned long total = 0;
-    EnterCriticalSection(g_allocatorLock_013caa70);
+    EnterCriticalSection(g_allocatorLock);
     for (unsigned long i = 0; i < m_noSubAllocators; ++i)
         total += g_subAllocators_01396880[i].m_pAllocator->GetWastedSpace();
-    LeaveCriticalSection(g_allocatorLock_013caa70);
+    LeaveCriticalSection(g_allocatorLock);
     return total;
 }

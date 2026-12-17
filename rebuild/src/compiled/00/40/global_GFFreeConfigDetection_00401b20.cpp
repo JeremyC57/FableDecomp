@@ -1,5 +1,5 @@
 // _global::GFFreeConfigDetection() -- release the hardware-config detection DLL: call its optional "Config_Release" export, FreeLibrary the module, clear the handle, return false
-// Leaf: GFFreeConfigDetection
+// Leaf: ?GFFreeConfigDetection@@YI_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00401B20, 49 bytes. Callees: kernel32 GetProcAddress
 // (import slot 0x0143FE44), FreeLibrary (import slot 0x0143FE3C); module handle global 0x013B7C8C,
 // export name literal 0x0122D12C ("Config_Release").
@@ -21,14 +21,14 @@ extern "C" __declspec(dllimport) int __stdcall FreeLibrary(HMODULE module);     
 
 typedef void (__stdcall *PFNConfigRelease)();
 
-extern HMODULE g_hConfigDetectionModule;          // 0x013B7C8C
+extern HMODULE g_hConfigDetection;          // 0x013B7C8C
 
 bool __fastcall GFFreeConfigDetection()
 {
-    PFNConfigRelease release = (PFNConfigRelease)GetProcAddress(g_hConfigDetectionModule, "Config_Release");
+    PFNConfigRelease release = (PFNConfigRelease)GetProcAddress(g_hConfigDetection, "Config_Release");
     if (release)
         release();
-    FreeLibrary(g_hConfigDetectionModule);
-    g_hConfigDetectionModule = 0;
+    FreeLibrary(g_hConfigDetection);
+    g_hConfigDetection = 0;
     return false;
 }

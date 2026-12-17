@@ -9,11 +9,11 @@
 #define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
 #define FABLE_RETAIL_CDISPLAYENGINE_ENDSCREENFADEOUT
 #include "engine/CDisplayEngine.h"
-extern bool g_InitialFadeActiveMirror;                   // 0x01375CDC
+extern bool GInitialFadeAllowedToBeActive;                   // 0x01375CDC
 void CDisplayEngine::EndScreenFadeOut()
 {
     InitialFadeActive = false;
-    g_InitialFadeActiveMirror = false;
+    GInitialFadeAllowedToBeActive = false;
     if (ScreenFadeOutInfo.Active && !ScreenFadeOutLocked)
     {
         ScreenFadeDuration = -1.0f;

@@ -1,0 +1,3 @@
+00434740	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+00434d60	?IsRenderingNormalScene@CDisplayEngine@@QBE_NXZ
+00436d60	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

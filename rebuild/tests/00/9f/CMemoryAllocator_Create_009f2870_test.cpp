@@ -20,7 +20,7 @@ struct SMemoryStatus {
 static void GlobalMemoryStatus(SMemoryStatus* status) { status->dwTotalPhys = gTotal; status->dwAvailPhys = gAvail; }
 
 static unsigned long g_physicalMemoryInUseAtStart = 0;
-static unsigned long g_physicalMemoryInUseAtStartCopy = 0;
+static unsigned long g_GraphicsMemoryBytes = 0;
 
 class CMemoryAllocator {
 public:
@@ -41,7 +41,7 @@ void CMemoryAllocator::Create()
     GlobalMemoryStatus(&status);
     unsigned long inUse = status.dwTotalPhys - status.dwAvailPhys;
     g_physicalMemoryInUseAtStart = inUse;
-    g_physicalMemoryInUseAtStartCopy = inUse;
+    g_GraphicsMemoryBytes = inUse;
 }
 
 int main()
@@ -50,7 +50,7 @@ int main()
     CMemoryAllocator::Create();
     bool ok = CMemoryAllocator::Allocator != 0 && CMemoryAllocator::Allocator->m_heap == gHeap
            && gAllocSize == (unsigned long)sizeof(CMemoryAllocator) && gAllocType == 0x3000 && gAllocProtect == 4
-           && g_physicalMemoryInUseAtStart == 750000 && g_physicalMemoryInUseAtStartCopy == 750000;
+           && g_physicalMemoryInUseAtStart == 750000 && g_GraphicsMemoryBytes == 750000;
     delete CMemoryAllocator::Allocator;
     if (!ok) { std::printf("009f2870_TEST FAIL\n"); return 1; }
     std::printf("009f2870_TEST PASS\n");

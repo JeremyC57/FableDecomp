@@ -1,0 +1,19 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15956 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?CUnprovenGlobal_01375cdc@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_InitialFadeActiveMirror@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_ProgressBlackScreenB@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_ProgressDisplayEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_ProgressDisplaySuppressed@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_UnprovenScaledFloat_013D2D64@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_WaspQueenCircleRadius@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_allocatorLock_013caa70@@3PAEA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bDefsLoaded@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bSneakSpeedOption@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_levitationOffset@@3VC3DVector@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_physicalMemoryInUseAtStartCopy@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_scaled_013bad24@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_sneakToggleOption@@3_NA: 0 landed objects define or reference it, 0 not cleared
