@@ -1,0 +1,25 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHABKPBUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHABKPBUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHABKPAVCPooledResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHABKPBVCSoundControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBKPAUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBKPAUCListItem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBKPAVCPooledResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBKPAVCSoundControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessValue@CDriverIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessValue@CSampleIndexComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared

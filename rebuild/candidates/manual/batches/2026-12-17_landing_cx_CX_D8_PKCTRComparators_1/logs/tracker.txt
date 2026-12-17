@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	00c09d20	standin	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+MOVE	00c09d50	standin	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBUCListItem@@0@Z
+MOVE	00c09d70	standin	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHABKPBUCListItem@@@Z
+MOVE	00c09d90	standin	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$B3AE@@UBEHPBKPAUCListItem@@@Z
+MOVE	00c0a010	standin	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
+MOVE	00c0a040	standin	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBUCListItem@@0@Z
+MOVE	00c0a060	standin	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHABKPBUCListItem@@@Z
+MOVE	00c0a080	standin	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@UCListItem@@K$1??_9@$BA@AE@@UBEHPBKPAUCListItem@@@Z
+MOVE	00c24d10	standin	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+MOVE	00c24d40	standin	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+MOVE	00c24d60	standin	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHABKPAVCPooledResource@@@Z
+MOVE	00c24d80	standin	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBKPAVCPooledResource@@@Z
+MOVE	00c24e70	standin	->	agree_descriptive	1	?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
+MOVE	00c24ea0	standin	->	agree_descriptive	1	?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBVCSoundControl@@0@Z
+MOVE	00c24ec0	standin	->	agree_descriptive	1	?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHABKPBVCSoundControl@@@Z
+MOVE	00c24ee0	standin	->	agree_descriptive	1	?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBKPAVCSoundControl@@@Z
+MOVE	00c3af40	standin	->	agree_descriptive	1	?EqualValue@CDriverIndexComparator@@UAEHPBX0@Z
+MOVE	00c3af70	standin	->	agree_descriptive	1	?LessValue@CDriverIndexComparator@@UAEHPBX0@Z
+MOVE	00c3af90	standin	->	agree_descriptive	1	?EqualKey@CDriverIndexComparator@@UAEHPBX0@Z
+MOVE	00c3b4d0	standin	->	agree_descriptive	1	?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z
+MOVE	00c3b500	standin	->	agree_descriptive	1	?LessValue@CSampleIndexComparator@@UAEHPBX0@Z
+MOVE	00c3b520	standin	->	agree_descriptive	1	?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

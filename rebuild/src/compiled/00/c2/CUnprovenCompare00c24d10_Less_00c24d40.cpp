@@ -1,24 +1,18 @@
-// CUnprovenCompare_00c24d10::Less(const CUnprovenObject_00c24d10* a, const CUnprovenObject_00c24d10* b) const -- whether a's getter value is below b's (unsigned)
-// Leaf: ?Less@?$CUnprovenCompare_00c24d10@VCUnprovenObject_00c24d10@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c24d10@@0@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00c24d40, 31 bytes, thiscall (`this` unused), `ret 8`, int result.
-// Identity (descriptive): slot 1 of the non-RTTI vtables 0x012B3BFC / 0x012B3ECC (no class name anywhere); it calls the getter at virtual slot 0 of both arguments through the vcall thunk ??_9@$BA@AE 0x0043E420 and compares the referenced dwords unsigned (`sbb`); slot 0 (0x00C24D10) is the equality over the same getter (family L118), so the class is named after it. Nothing names the comparator, the object class or the getter.
-// Callees: the vcall thunk ??_9@$BA@AE 0x0043E420 (`mov eax,[ecx] ; jmp [eax+0*4]`) for the constant member pointer.
-// Shape (family L119 = slot 1 of family L118's class): the first value is copied before the second call and compared
-//   with the second in place (`cmp esi,[eax] ; sbb eax,eax ; neg eax`); `int` result.
-class CUnprovenObject_00c24d10 {
+// Leaf: ?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+// Retail 0x00C24D40. Descriptive keyed comparator, getter selected through the vcall thunk.
+// 012b3bf8 and 012b3ec8 slot 1 perform unsigned ordering of two stored keys. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
+#include "libpk/CPooledResource.h"
+
+template <class T, class V, long* (T::*Getter)()>
+class PKCTRKeyedList {
 public:
-    virtual const unsigned long& Get() const;             // slot 0
+    virtual int IsEqual(T* a, T* b) const;     // slot 0 (family L118)
+    virtual int IsLess(T* a, T* b) const;      // slot 1
 };
-template <class T, class V, const V& (T::*Getter)() const>
-class CUnprovenCompare_00c24d10 {
-public:
-    virtual int Equal(const T* a, const T* b) const;     // slot 0 (family L118)
-    virtual int Less(const T* a, const T* b) const;      // slot 1
-};
-template <class T, class V, const V& (T::*Getter)() const>
-int CUnprovenCompare_00c24d10<T, V, Getter>::Less(const T* a, const T* b) const
+template <class T, class V, long* (T::*Getter)()>
+int PKCTRKeyedList<T, V, Getter>::IsLess(T* a, T* b) const
 {
-    V x = (a->*Getter)();
-    return x < (b->*Getter)();
+    V x = static_cast<unsigned long>(*(a->*Getter)());
+    return x < static_cast<unsigned long>(*(b->*Getter)());
 }
-template class CUnprovenCompare_00c24d10<CUnprovenObject_00c24d10, unsigned long, &CUnprovenObject_00c24d10::Get>;
+template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;

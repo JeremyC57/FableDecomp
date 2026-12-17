@@ -1,4 +1,4 @@
-// behaviour test for 0x00C09D90 CUnprovenKeyedList_00c09d90<CUnprovenItem_00c09d90, unsigned long, &CUnprovenItem_00c09d90::GetKey>::IsKeyLess(const unsigned long*, CUnprovenItem_00c09d90*) const: true exactly when the probe key is below the item's key, compared as unsigned 32-bit values
+// behaviour test for 0x00C09D90 PKCTRKeyedList<CListItem, unsigned long, &CListItem::GetKey>::IsKeyLess(const unsigned long*, CListItem*) const: true exactly when the probe key is below the item's key, compared as unsigned 32-bit values
 #include <cstdio>
 struct Item {
     unsigned int Key;

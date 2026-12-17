@@ -1,25 +1,18 @@
-// CUnprovenCompare_00c24d10::Equal(const CUnprovenObject_00c24d10* a, const CUnprovenObject_00c24d10* b) const -- whether the two objects' getter values are equal
-// Leaf: ?Equal@?$CUnprovenCompare_00c24d10@VCUnprovenObject_00c24d10@@K$1??_9@$BA@AE@@UBEHPBVCUnprovenObject_00c24d10@@0@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00c24d10, 36 bytes, thiscall (`this` unused), `ret 8`, int result.
-// Identity (descriptive): slot 0 of the non-RTTI vtables 0x012B3BF8 / 0x012B3EC8 (no class name anywhere); it calls the getter at virtual slot 0 of both arguments through the vcall thunk ??_9@$BA@AE 0x0043E420 and compares the referenced dwords; its sibling slot 1 (0x00C24D40) is the unsigned less-than over the same getter. Nothing names the comparator, the object class or the getter.
-// Callees: the vcall thunk ??_9@$BA@AE 0x0043E420 (`mov eax,[ecx] ; jmp [eax+0*4]`) for the constant member pointer.
-// Shape (family L118): a class template over a pointer to a virtual getter (a constant template argument, so the call
-//   goes through the shared vcall thunk); the first value is copied before the second call; `int` result (`xor ecx,ecx
-//   ; sete cl ; mov eax,ecx`; a bool result ends with `mov al,cl`).
-class CUnprovenObject_00c24d10 {
+// Leaf: ?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPAVCPooledResource@@0@Z
+// Retail 0x00C24D10. Descriptive keyed comparator, getter selected through the vcall thunk.
+// 012b3bf8 and 012b3ec8 slot 0 perform equality of two stored keys. CSoundEventSet.h models 012b3ec8 as PKCTRList<CPooledResource>. Activate 00c26560 inserts into that set. Slot 0 of CPooledResource is GetIndexSlot at 00c26740.
+#include "libpk/CPooledResource.h"
+
+template <class T, class V, long* (T::*Getter)()>
+class PKCTRKeyedList {
 public:
-    virtual const unsigned long& Get() const;             // slot 0
+    virtual int IsEqual(T* a, T* b) const;
 };
-template <class T, class V, const V& (T::*Getter)() const>
-class CUnprovenCompare_00c24d10 {
-public:
-    virtual int Equal(const T* a, const T* b) const;
-};
-template <class T, class V, const V& (T::*Getter)() const>
-int CUnprovenCompare_00c24d10<T, V, Getter>::Equal(const T* a, const T* b) const
+template <class T, class V, long* (T::*Getter)()>
+int PKCTRKeyedList<T, V, Getter>::IsEqual(T* a, T* b) const
 {
-    V x = (a->*Getter)();
-    V y = (b->*Getter)();
+    V x = static_cast<unsigned long>(*(a->*Getter)());
+    V y = static_cast<unsigned long>(*(b->*Getter)());
     return x == y;
 }
-template class CUnprovenCompare_00c24d10<CUnprovenObject_00c24d10, unsigned long, &CUnprovenObject_00c24d10::Get>;
+template class PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>;

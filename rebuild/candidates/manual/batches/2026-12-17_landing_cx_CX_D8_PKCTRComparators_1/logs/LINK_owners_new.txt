@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00c3af70.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ) already defined in 00c3af40.obj
+00c3af90.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3AB20::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ) already defined in 00c3af40.obj
+00c3b500.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3B0B0::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ) already defined in 00c3b4d0.obj
+00c3b520.obj : error LNK2005: "public: unsigned long const & __thiscall CUnprovenComparisonRecord_00C3B0B0::KeyAtOffset4(void)" (?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ) already defined in 00c3b4d0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D8_PKCTRComparators_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
