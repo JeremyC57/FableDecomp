@@ -1,0 +1,16 @@
+symbol	targets	ruling	route	note
+_$E2	395	per-TU compiler name	none (tracker e91ae2b3aa)	numbered per translation unit; never a shared name; each record stays standin until its datum closes it
+_WATER_MESH_VERT_SPAN_SINE	26	per-TU file static	FILE_STATIC rule (coordinator) then agent C	Ego_r and FableWin list it in 32 modules (S_LDATA32); 26 retail copies is within that
+_WATER_MESH_VERT_SPAN_COSINE	26	per-TU file static	FILE_STATIC rule then agent C	as _WATER_MESH_VERT_SPAN_SINE
+_mult_to_stay_off_table	3	per-TU file static	FILE_STATIC rule then agent C	3 PDB records in 2 modules (blackjack x2, card base x1) = 3 retail datums
+_MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS	2	per-TU file static (to measure)	FILE_STATIC rule then agent C	module count from file_statics.tsv when agent C ships it
+_RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS	2	per-TU file static (to measure)	FILE_STATIC rule then agent C	as above
+?NullCoord@CScriptThing@@1VC3DVector@@A	3	one datum, member offsets	none	targets 0x0143E8E0 / +4 / +8 are the x, y, z of one C3DVector (binder 0x004AA940 reads y and z); not a split
+_vorbis_ftoi@8	2	per-TU static inline	none	libvorbis os.h `static __inline int vorbis_ftoi(double)`: one copy per including TU (0x00C8BB20, 0x00CA3E50)
+?sal_levelToGain@@YAMH@Z	2	per-TU static (to confirm)	Codex (C9 audio SDK)	SDK helper in two SDK TUs (0x00C54C10, 0x00C5CA60); confirm `static` in the GameCODA header, else one binder is wrong
+?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	2	one binder wrong	agent A (A2 record 0x00905FD0, carries 0x00668D90)	one COMDAT name cannot have two retail copies; compare the bodies
+??_7CFailedAllocationHandler@@6B@	2	libpk copy misnamed	agent C (B7 0x012B37FC)	engine vftable 0x0129B874 keeps the name; libpk 0x012B37FC -> ??_7PKCFailedAllocationHandler@@6B@ (style:libpk-PKC-prefix)
+??_7CPixelShaderData@@6B@	2	SDK row carries a propagated engine label	Codex (C8 libpk record 0x00C17B10)	engine vftable 0x0129D58C keeps the name; 0x012B2DEC is renamed with its library class
+??_7CCreatureAction_SummonerFlameSlice@@6B@	2	SDK row carries a propagated engine label	agent A lane (C9 audio record 0x00C5D790)	engine vftable 0x01264214 keeps the name; 0x012B8FCC is renamed with its SDK class
+??_7CBankFile@@6B@	2	SDK row carries a propagated engine label	agent C lane (C9 audio record 0x00C4F220)	engine vftable 0x0129B54C keeps the name; 0x012B87F4 is renamed with its SDK class (GameCODA CBankFile is a candidate: check the SDK before renaming)
+??_7CAIStateGroup_CreatureUseCoverBase@@6B@	2	library row carries a propagated engine label	agent C lane (C8 libpk record 0x00C3CF40)	engine vftable 0x0128D31C keeps the name; 0x012B5A88 (CAudioObject per NF219) is renamed with its library class
