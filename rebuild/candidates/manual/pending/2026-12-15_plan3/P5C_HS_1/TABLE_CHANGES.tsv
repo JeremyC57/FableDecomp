@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?HasMarriageInState@CTCHeroStats@@QBE_NW4EMarriageState@@@Z	0057ac29	00897b70	respell_batch P5C_HS_1: every binder of this spelling is respelt (00897b70,00897bd0,00897c30)
+delete	?HasMarriageInState@CTCHeroStats_Retail@@QBE_NJ@Z	0057ac29	0057ac4b	respell_batch P5C_HS_1: every binder of this spelling is respelt (0057ac4b)
+add	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z	0057ac29	0057ac29	respell_batch P5C_HS_1: the PDB spelling, bound by 0057ac29

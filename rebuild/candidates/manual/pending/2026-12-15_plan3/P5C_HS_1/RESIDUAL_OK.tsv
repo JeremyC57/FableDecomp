@@ -1,0 +1,2 @@
+symbol	reason
+?HasMarriageInState@CTCHeroStats@@QBE_NW4EMarriageState@@@Z	respell_batch: the text census greps `CTCHeroStats::HasMarriageInState`, which also matches 0 other landed rows and 15 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0057AC29

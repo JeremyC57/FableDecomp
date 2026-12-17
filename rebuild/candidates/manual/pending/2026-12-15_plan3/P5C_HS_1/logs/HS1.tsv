@@ -1,0 +1,13 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0057a730	B6b	respell	X_self	self_other	?SetMaxStamina@CTCHeroStats@@QAEXJ@Z	0057a730	
+0057a774	B6b	respell	X_self	self_other	?SetMoney@CTCHeroStats@@QAEXJ_N@Z	0057a774	
+0057a82a	B6b	respell	X_self	self_other	?Drink@CTCHeroStats@@QAEXM@Z	0057a82a	
+0057a8af	B6b	respell	X_self	self_other	?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z	0057a8af	
+0057a90b	B6b	respell	X_self	self_other	?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ	0057a90b	
+0057a962	B6b	respell	X_self	self_other	?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ	0057a962	
+0057aa5b	B6b	respell	X_self	self_other	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ	0057aa5b	
+0057aaa8	B6b	respell	X_self	self_other	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ	0057aaa8	
+0057ac4b	B6b	respell	X_self	self_other	?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ	0057ac4b	
+0057acc4	B6b	respell	X_self	self_other	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ	0057acc4	
+0057ad1d	B6b	respell	X_self	self_other	?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ	0057ad1d	
+0057ac29	C7	respell	X_self	self_other	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z	0057ac29,0057ac4b,00897b70,00897bd0,00897c30	
