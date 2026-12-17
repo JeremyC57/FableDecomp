@@ -148,3 +148,14 @@ Write `rebuild/candidates/manual/pending/2026-12-17_codex_plan5/STATUS.md`:
 - the exact next kit.
 
 Then return the package (section 5).
+
+## 7. Coordinator notes (newest first; read before each package)
+
+- 2026-12-17: before every package, pull and read `codex/FEEDBACK.tsv`. Two package-01 kits are held there with the fix.
+- 2026-12-17: some SDK and libpk rows in 0x00C1..0x00C9 carry engine class names propagated from byte-identical engine
+  bodies (`plan5/truth_done/X6_RULINGS.tsv`). In your lane: 0x00C17B10 (`CPixelShaderData`, vftable 0x012B2DEC) and the
+  `sal_levelToGain` pair (0x00C54C10 / 0x00C5CA60: confirm `static` in the GameCODA header). Never give such a row an
+  engine class name that `reloc_bindings.tsv` already binds at another address. Use its library class: GameCODA SDK name,
+  or the `PKC` prefix for libpk (`style:libpk-PKC-prefix`).
+- 2026-12-17: tracker e91ae2b3aa: anonymous-namespace names agree with a PDB name modulo the `?A0x` hash, so they need
+  no descriptive line. `_$E` / `_$S` names stay standin until their datum closes (basis `compiler` in DECISIONS).
