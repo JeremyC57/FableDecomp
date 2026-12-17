@@ -73,7 +73,17 @@ def pdb_names():
     # NF500 (R499-6 / R500-4): the deleting-destructor alias pair counts as one name. VC7.1 writes a vftable slot as a weak `??_E<tail>`
     # that defaults to `??_G<tail>`, and a PDB may record either; every spelling the tracker compares is already norm()-ed (??_E -> ??_G),
     # so a PDB `??_E<tail>` also stands for its `??_G<tail>` here.
-    return s | {norm(x) for x in s if x.startswith("??_E")}
+    return _PdbNames(s | {norm(x) for x in s if x.startswith("??_E")})
+
+
+class _PdbNames(set):
+    """the PDB name set, plus (PLAN5 FILE_STATIC) every global-scope C++ spelling `?X@@3..` / `?F@@Y..` of a file-scope static that
+    Ego_r and FableWin both list (rebuild/oracles/file_statics.tsv): the PDBs record such a static undecorated in its module's symbols,
+    so the name sets above never hold its mangled form, yet two PDBs prove it"""
+    def __contains__(self, s):
+        if set.__contains__(self, s): return True
+        m = _FS_CXX.match(s) if isinstance(s, str) else None
+        return bool(m and m.group(1) in FILE_STATICS)
 
 
 def pdb_sets():
@@ -361,6 +371,16 @@ ANON = re.compile(r"\?A0x[0-9a-fA-F]{8}@")   # per-TU anonymous-namespace hash (
 
 
 PER_TU_COMPILER = re.compile(r"^_\$[ES]\d+$")   # compiler-numbered per-TU C names (`?$S1@?..@??F..` guards are function-scoped: not these)
+_FS_CXX = re.compile(r"^\?([A-Za-z_]\w*)@@[0-9]")   # a global-scope C++ data or function name: `?X@@3MB`, `?F@@YAXXZ`
+def _file_statics():
+    """bare name -> min(Ego_r, FableWin) module count, from rebuild/oracles/file_statics.tsv (compiler `$` names excluded)"""
+    p = P("rebuild", "oracles", "file_statics.tsv"); d = {}
+    if os.path.exists(p):
+        for l in open(p, encoding="utf-8").read().splitlines()[1:]:
+            f = l.split("\t")
+            if len(f) >= 3 and f[0] and "$" not in f[0] and f[1].isdigit() and f[2].isdigit(): d[f[0]] = min(int(f[1]), int(f[2]))
+    return d
+FILE_STATICS = _file_statics()
 _PDB_ANON = [None, {}]
 def _pdb_anon(pdb):
     """hash-stripped signature -> the first PDB spelling (sorted) of every PDB name carrying an anonymous-namespace hash"""
@@ -935,6 +955,15 @@ def main():
                 e_done.add(_r); rec[_r].update(status="agree_std", tier="", fix=""); status[_r] = "agree_std"
     shared_pdb = []
     for s2, ts in single.items():
+        # (PLAN5 FILE_STATIC) a C++ file-scope static (`?X@@3..`) that Ego_r and FableWin both list as a module-scope S_LDATA32 / S_LPROC32
+        # (rebuild/oracles/file_statics.tsv, plan5 P5C_TOOLS_FS) is a proven name, once per module that keeps it: at no more addresses
+        # than either PDB has modules it is not a shared name. The C shape `_X` is not proven: the engine modules are C++.
+        _m = _FS_CXX.match(s2)
+        if _m and _m.group(1) in FILE_STATICS and len(ts) <= FILE_STATICS[_m.group(1)]:
+            for t2 in ts:
+                if rec[t2]["status"] in ("agree_unverified", "agree_descriptive", "standin"):
+                    rec[t2].update(status="agree_pdb", tier="", fix="file static (%d PDB modules)" % FILE_STATICS[_m.group(1)]); status[t2] = "agree_pdb"
+            continue
         # (PLAN5 P5C_EP_1) a compiler-numbered per-TU name (`_$E3`, `_$S2`) is numbered per translation unit, so it names
         # nothing by itself and two TUs repeat it legitimately: the record is open (standin) until its datum closes it (e_done ->
         # agree_std above), at one address or at several, and it is never a shared name
