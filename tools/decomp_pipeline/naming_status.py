@@ -21,6 +21,7 @@ Status of an address (measured, not "done"):
   agree_std        one spelling, not a PDB name, std:: / compiler-generated / C name  -> nothing to do (no PDB spelling expected)
   agree_unverified one spelling, not a PDB name, no stand-in marker          -> check later (often a cross-build signature difference)
   agree_descriptive one spelling, not a PDB name, listed in rebuild/oracles/descriptive_names.tsv (best-guess name, owner 2026-11-25)
+                    or a PDB name whose placement on this copy is a best guess, listed in rebuild/oracles/placement_guesses.tsv
   agree_proc       one spelling, an anonymous-namespace static whose initializer both PDBs place (R10, einit_anchors `P` line) -> done, counted apart
   standin          one spelling with a stand-in marker (struct T, _<addr>, Native::, DAT_, ...) -> open
   split_fixable    2+ spellings, exactly one a PDB name                      -> open, the target spelling is known
@@ -733,6 +734,14 @@ def main():
         for _l in open(_dp, encoding="utf-8").read().splitlines()[1:]:
             _f = _l.split("\t")
             if len(_f) > 1 and _f[0].strip(): descr[_f[0].strip().lower().replace("0x", "").zfill(8)] = _f[1].strip()
+    # owner 2026-11-25 + R-NF440-1: a PDB name placed on one of several byte-identical copies by a best guess (P4B_R13A: the T set is
+    # proven by the PDB module, the per-copy order is not) counts as best-guess, not proven. rebuild/oracles/placement_guesses.tsv
+    # (address symbol basis note) is read like descriptive_names.tsv.
+    _pg = P("rebuild", "oracles", "placement_guesses.tsv")
+    if os.path.exists(_pg):
+        for _l in open(_pg, encoding="utf-8").read().splitlines()[1:]:
+            _f = _l.split("\t")
+            if len(_f) > 1 and _f[0].strip(): descr.setdefault(_f[0].strip().lower().replace("0x", "").zfill(8), _f[1].strip())
     ent = landed_rows()
     cat = {r[0].lower(): r[1] for r in read_tsv(P("rebuild", "oracles", "auto-re-candidates.tsv"))[1:] if len(r) > 1}
     by = table_spellings(open(P("rebuild", "oracles", "reloc_bindings.tsv"), encoding="utf-8", errors="replace").read())
