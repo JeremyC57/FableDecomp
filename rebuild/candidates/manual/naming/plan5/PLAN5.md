@@ -261,6 +261,8 @@ The review found no problem in this landing path. Points 4 and 7 are tightened; 
   **Pilot:** clang-rename (clang 18.1.3 is installed) on 40 such rows of one unit, in MSVC-compatibility mode. Measure the parse rate
   of the rows, and the share of the unit's edits it makes with no hand edit. **Threshold:** parse rate under 90 %, or rename share
   under 70 %, and the pilot is dropped with one FINDINGS line. Lane C runs it after its tools round.
+  **Result (2026-12-17, agent C): dropped.** Parse 73/78 TUs (94 %), rename share 26/39 rows (67 %); every clang edit equalled a
+  whole-word code-only replace. Non-unique renames use `apply_tokens.py --allow-short --files` (FINDINGS_LOG 2026-12-17).
 - **What an applier cannot do:** access, virtual and signature respells (`QAE` to `UAE`, a changed parameter type) change the code the
   compiler emits. They are not renames. They stay agent work with a proof per row.
 - **LSP / clangd across the tree: rejected.** There is no single compilation database: rows are independent VC7.1-dialect TUs with
