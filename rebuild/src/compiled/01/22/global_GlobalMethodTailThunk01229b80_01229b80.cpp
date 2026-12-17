@@ -1,10 +1,11 @@
-struct AutoTinyThunkTarget
-// Leaf: ?GlobalMethodTailThunk_01229b80@@YIXXZ
-{
-    void Invoke();
-};
-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013badf0;
-void __fastcall GlobalMethodTailThunk_01229b80()
-{
-    g_AutoTinyThunkObject_013badf0.Invoke();
-}
+// dynamic atexit destructor of REACTION_MANAGER_DEF_INSTANTIATION_NAME -- destroys the static REACTION_MANAGER_DEF_INSTANTIATION_NAME at exit (??1CCharString@@QAE@XZ)
+// Leaf: _$E2
+// Retail: Fable.exe @ 0x01229B80, 10 bytes: b9 f0 ad 3b 01 e9 56 4f 77 ff (the `_$E2` the initializer row 0x0121F000 registers with _atexit).
+// Name: no PDB atexit proc found for REACTION_MANAGER_DEF_INSTANTIATION_NAME; the row keeps its oracle name.
+//   The static: ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xa2a8d553@@3VCCharString@@A (0x013BADF0), defined by the initializer row's TU.
+// Initializer / atexit pair unit (kit P5C_EP_1; PLAN4 ruling R1, PLAN5 lane C; EXTRA_RULES "static initializer / atexit pairs"; the NF234 precedent
+//   0x0121A2DC / 0x01228AF1): VC7.1 emits a static's atexit destructor only in the TU that defines the static, so this row is an Option S
+//   thin row of the initializer 0x0121F000's unit: it includes that file below and has no code of its own. In a per-row link both objects
+//   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
+//   Was a stand-in (?GlobalMethodTailThunk_01229b80@@YIXXZ, ?Invoke@AutoTinyThunkTarget@@QAEXXZ, ?g_AutoTinyThunkObject_013badf0@@3UAutoTinyThunkTarget@@A).
+#include "../src/compiled/01/21/staticinit_REACTIONMANAGERDEFINSTANTIATIONNAME_0121f000.cpp"

@@ -1,0 +1,143 @@
+moves 140 expected 140
+
+MOVE	012289f0	split_unknown	->	standin	1	_$E2
+MOVE	01228a51	split_unknown	->	standin	1	_$E2
+MOVE	01228a5b	split_unknown	->	standin	1	_$E2
+MOVE	01228a65	split_unknown	->	standin	1	_$E2
+MOVE	01228a6f	split_unknown	->	standin	1	_$E2
+MOVE	01228a79	split_unknown	->	standin	1	_$E2
+MOVE	01228a83	split_unknown	->	standin	1	_$E2
+MOVE	01228a8d	split_unknown	->	standin	1	_$E2
+MOVE	01228a97	split_unknown	->	standin	1	_$E2
+MOVE	01228aa1	split_unknown	->	standin	1	_$E2
+MOVE	01228aab	split_unknown	->	standin	1	_$E2
+MOVE	01228ab5	split_unknown	->	standin	1	_$E2
+MOVE	01228abf	split_unknown	->	standin	1	_$E2
+MOVE	01228ac9	split_unknown	->	standin	1	_$E2
+MOVE	01228ad3	split_unknown	->	standin	1	_$E2
+MOVE	01228add	split_unknown	->	standin	1	_$E2
+MOVE	01228b00	split_unknown	->	standin	1	_$E2
+MOVE	01228b98	split_unknown	->	standin	1	_$E2
+MOVE	01228c30	split_unknown	->	standin	1	_$E2
+MOVE	01228de0	split_unknown	->	standin	1	_$E2
+MOVE	01228ef6	split_unknown	->	standin	1	_$E2
+MOVE	01228f00	split_unknown	->	standin	1	_$E2
+MOVE	01228f0a	split_unknown	->	standin	1	_$E2
+MOVE	01228f7f	split_unknown	->	standin	1	_$E2
+MOVE	01228f89	split_unknown	->	standin	1	_$E2
+MOVE	01228f93	split_unknown	->	standin	1	_$E2
+MOVE	01228f9d	split_unknown	->	standin	1	_$E2
+MOVE	01228fb1	split_unknown	->	standin	1	_$E2
+MOVE	01228fbb	split_unknown	->	standin	1	_$E2
+MOVE	01228fc5	split_unknown	->	standin	1	_$E2
+MOVE	0122901f	split_unknown	->	standin	1	_$E2
+MOVE	012291d0	split_unknown	->	standin	1	_$E2
+MOVE	012291e0	split_unknown	->	standin	1	_$E2
+MOVE	012291f0	split_unknown	->	standin	1	_$E2
+MOVE	01229200	split_unknown	->	standin	1	_$E2
+MOVE	01229240	split_unknown	->	standin	1	_$E2
+MOVE	01229440	split_unknown	->	standin	1	_$E2
+MOVE	01229450	split_unknown	->	standin	1	_$E2
+MOVE	01229460	split_unknown	->	standin	1	_$E2
+MOVE	012294c0	split_unknown	->	standin	1	_$E2
+MOVE	012299c0	split_unknown	->	standin	1	_$E2
+MOVE	01229ae0	split_unknown	->	standin	1	_$E2
+MOVE	01229af0	split_unknown	->	standin	1	_$E2
+MOVE	01229b00	split_unknown	->	standin	1	_$E2
+MOVE	01229b10	split_unknown	->	standin	1	_$E2
+MOVE	01229b30	split_unknown	->	standin	1	_$E2
+MOVE	01229b50	split_unknown	->	standin	1	_$E2
+MOVE	01229b80	split_unknown	->	standin	1	_$E2
+MOVE	01229b8a	split_unknown	->	standin	1	_$E2
+MOVE	01229bc0	split_unknown	->	standin	1	_$E2
+MOVE	01229bd0	split_unknown	->	standin	1	_$E2
+MOVE	01229dc0	split_unknown	->	standin	1	_$E2
+MOVE	01229ee0	split_unknown	->	standin	1	_$E2
+MOVE	0122a060	split_unknown	->	standin	1	_$E2
+MOVE	0122a080	split_unknown	->	standin	1	_$E2
+MOVE	0122a090	split_unknown	->	standin	1	_$E2
+MOVE	0122a240	split_unknown	->	standin	1	_$E2
+MOVE	0122a2e0	split_unknown	->	standin	1	_$E2
+MOVE	0122a300	split_unknown	->	standin	1	_$E2
+MOVE	0122a310	split_unknown	->	standin	1	_$E2
+MOVE	0122a320	split_unknown	->	standin	1	_$E2
+MOVE	0122a330	split_unknown	->	standin	1	_$E2
+MOVE	0122a340	split_unknown	->	standin	1	_$E2
+MOVE	0122a350	split_unknown	->	standin	1	_$E2
+MOVE	0122a360	split_unknown	->	standin	1	_$E2
+MOVE	0122a3c0	split_unknown	->	standin	1	_$E2
+MOVE	0122a440	split_unknown	->	standin	1	_$E2
+MOVE	0122a450	split_unknown	->	standin	1	_$E2
+MOVE	0122a480	split_unknown	->	standin	1	_$E2
+MOVE	0122a490	split_unknown	->	standin	1	_$E2
+MOVE	013b86f4	split_unknown	->	agree_descriptive	1	
+MOVE	013b8720	split_unknown	->	agree_descriptive	1	
+MOVE	013b8724	split_unknown	->	agree_descriptive	1	
+MOVE	013b8728	split_unknown	->	agree_descriptive	1	
+MOVE	013b872c	split_unknown	->	agree_descriptive	1	
+MOVE	013b8730	split_unknown	->	agree_descriptive	1	
+MOVE	013b8734	split_unknown	->	agree_descriptive	1	
+MOVE	013b8738	split_unknown	->	agree_descriptive	1	
+MOVE	013b873c	split_unknown	->	agree_descriptive	1	
+MOVE	013b8740	split_unknown	->	agree_descriptive	1	
+MOVE	013b8744	split_unknown	->	agree_descriptive	1	
+MOVE	013b8748	split_unknown	->	agree_descriptive	1	
+MOVE	013b874c	split_unknown	->	agree_descriptive	1	
+MOVE	013b8750	split_unknown	->	agree_descriptive	1	
+MOVE	013b8754	split_unknown	->	agree_descriptive	1	
+MOVE	013b8758	split_unknown	->	agree_descriptive	1	
+MOVE	013b8778	split_unknown	->	agree_descriptive	1	
+MOVE	013b8798	split_unknown	->	agree_descriptive	1	
+MOVE	013b89d4	split_unknown	->	agree_descriptive	1	
+MOVE	013b8a7c	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b50	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b54	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b58	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b84	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b88	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b8c	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b90	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b98	split_unknown	->	agree_descriptive	1	
+MOVE	013b8b9c	split_unknown	->	agree_descriptive	1	
+MOVE	013b8ba0	split_unknown	->	agree_descriptive	1	
+MOVE	013b8bc4	split_unknown	->	agree_descriptive	1	
+MOVE	013ba878	split_unknown	->	agree_descriptive	1	
+MOVE	013ba87c	split_unknown	->	agree_descriptive	1	
+MOVE	013ba880	split_unknown	->	agree_descriptive	1	
+MOVE	013ba884	split_unknown	->	agree_descriptive	1	
+MOVE	013ba894	split_unknown	->	agree_descriptive	1	
+MOVE	013bab18	split_unknown	->	agree_descriptive	1	
+MOVE	013bab1c	split_unknown	->	agree_descriptive	1	
+MOVE	013bab28	split_unknown	->	agree_descriptive	1	
+MOVE	013bab80	split_unknown	->	agree_descriptive	1	
+MOVE	013bad2c	split_unknown	->	agree_descriptive	1	
+MOVE	013bad9c	split_unknown	->	agree_descriptive	1	
+MOVE	013bada4	split_unknown	->	agree_descriptive	1	
+MOVE	013bada8	split_unknown	->	agree_descriptive	1	
+MOVE	013badac	split_unknown	->	agree_descriptive	1	
+MOVE	013baddc	split_unknown	->	agree_descriptive	1	
+MOVE	013bade4	split_unknown	->	agree_descriptive	1	
+MOVE	013badf0	split_unknown	->	agree_descriptive	1	
+MOVE	013badf4	split_unknown	->	agree_descriptive	1	
+MOVE	013bae08	split_unknown	->	agree_descriptive	1	
+MOVE	013bae0c	split_unknown	->	agree_descriptive	1	
+MOVE	013bae6c	split_unknown	->	agree_descriptive	1	
+MOVE	013baf0c	split_unknown	->	agree_descriptive	1	
+MOVE	013baf58	split_unknown	->	agree_descriptive	1	
+MOVE	013bafa0	split_unknown	->	agree_descriptive	1	
+MOVE	013bafa4	split_unknown	->	agree_descriptive	1	
+MOVE	013bb668	split_unknown	->	agree_descriptive	1	
+MOVE	013bb694	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6c0	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6c4	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6c8	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6cc	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6d0	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6d4	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6d8	split_unknown	->	agree_descriptive	1	
+MOVE	013bb6f0	split_unknown	->	agree_descriptive	1	
+MOVE	013bb734	split_unknown	->	agree_descriptive	1	
+MOVE	013bb740	split_unknown	->	agree_descriptive	1	
+MOVE	013bc3a0	split_unknown	->	agree_descriptive	1	
+MOVE	013bc3a8	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
