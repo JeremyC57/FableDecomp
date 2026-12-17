@@ -1,0 +1,5 @@
+# leaf ??$sort_heap@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@KK@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$__pop_heap@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@H@std@@YAXPAU?$pair@KK@0@00U10@V?$CKeyPairCompareLess@KK@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$__pop_heap_aux@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YAXPAU?$pair@KK@0@00V?$CKeyPairCompareLess@KK@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$pop_heap@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YAXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z

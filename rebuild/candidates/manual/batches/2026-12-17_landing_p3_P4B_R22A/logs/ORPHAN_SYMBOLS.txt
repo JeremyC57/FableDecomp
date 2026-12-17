@@ -1,0 +1,12 @@
+?AdjustHeap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cbed0
+?AdjustHeap_00680750@@YIXPAUSPair@@JJU1@USLess@@@Z	00680750
+?AdjustHeap_0088ca20@@YIXPAUSPair@@JJU1@USLess@@@Z	0088ca20
+?AdjustHeap_009b2ff0@@YIXPAUSPair@@JJU1@USLess@@@Z	009b2ff0
+?AdjustHeap_009b3060@@YIXPAUSPair@@JJU1@USLess@@@Z	009b3060
+?SortHeap_004cd130@@YIXPAUSPair@@0USLess@@@Z	004cd130
+?SortHeap_00680e00@@YIXPAUSPair@@0USLess@@@Z	00680e00
+?SortHeap_0088cea0@@YIXPAUSPair@@0USLess@@@Z	0088cea0
+?SortHeap_009b5bb0@@YIXPAUSPair@@0USLess@@@Z	009b5bb0
+?SortHeap_009b5c10@@YIXPAUSPair@@0USLess@@@Z	009b5c10
+?__pop_heap@@YIXPAUSCountedPointerPair@@00U1@UCKeyPairCompareLess@@PAH@Z	006ba180
+?sort_heap@@YIXPAUSCountedPointerPair@@0UCKeyPairCompareLess@@@Z	006ba830,00a83600

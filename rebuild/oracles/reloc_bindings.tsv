@@ -581,7 +581,6 @@ _FreeThing@4	00451b82	00453630
 ?OnThingKilled@CThingManager@@QAEXPAVCThing@@@Z	005202b0	004c9b80
 ?IsTimeForFullUpdate@CBulletTimeManager@@QBE_NXZ	004c6060	004c9d20
 ??_7CMessageClearPrimitives@@6B@	01239a8c	004cb750
-?AdjustHeap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cbed0	004cd130
 ?AddCameraTagFromText@CSubtitledMessage@@AAE_NMABVCCharString@@@Z	004cdc40	004ce4e0
 ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z	004cf810	004d0740
 ?__copy_backward@@YIPAUSFloatKeyedRecord@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	004cf5c0	004d1000
@@ -7845,7 +7844,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?__adjust_heap@@YIXPAUSKeyedHelperPoint@@JJU1@UCKeyPairCompareLess@@@Z	00a32440	00a32b50
 ?__adjust_heap@@YIXPAUPairCharStringScriptInfo@@JJU1@UCKeyPairCompareLess@@@Z	00cb68c0	00cb6b00
 ??_7CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	012da11c	00dc2570
-?__pop_heap@@YIXPAUSCountedPointerPair@@00U1@UCKeyPairCompareLess@@PAH@Z	006ba180	006ba830
 ?__pop_heap@@YIXPAUSMusicEntryPair@@00U1@UCKeyPairCompareLess@@PAH@Z	006bedc0	006bf0e0
 ?__pop_heap_aux@@YIXPAUSVectorLongPair@@00UCCompareTargetedPositionsForFirstPersonTargeting@@@Z	00808db0	0080a3f0
 ?__pop_heap@@YIXPAUSTextureMorphPair@@00U1@UCKeyPairCompareLess@@PAH@Z	0081b910	0081c670
@@ -42704,11 +42702,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?AddOwnedEntityTC@CTCMeshAutomaticEntityCreator@@QAEXPAVCThing@@@Z	0072dd60	0072df50
 ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60	00715710
 ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	0064b6da	00438010
-?AdjustHeap_00680750@@YIXPAUSPair@@JJU1@USLess@@@Z	00680750	00680e00
 ?AdjustHeap_0073d7c0@@YIXPAUSPair@@JJU1@USLess@@@Z	0073d7c0	007423d0
-?AdjustHeap_0088ca20@@YIXPAUSPair@@JJU1@USLess@@@Z	0088ca20	0088cea0
-?AdjustHeap_009b2ff0@@YIXPAUSPair@@JJU1@USLess@@@Z	009b2ff0	009b5bb0
-?AdjustHeap_009b3060@@YIXPAUSPair@@JJU1@USLess@@@Z	009b3060	009b5c10
 ?AdjustHeap_00a6b4f0@@YIXPAUSPair@@JJU1@USLess@@@Z	00a6b4f0	00a6b990
 ?AgentLists@CNavigatorExternalInterface@@2UCAgentLists_Retail@@A	013d2834	006ce670
 ?Align@CBankFileAsync@@QBEKK@Z	009cbb90	009d58d0

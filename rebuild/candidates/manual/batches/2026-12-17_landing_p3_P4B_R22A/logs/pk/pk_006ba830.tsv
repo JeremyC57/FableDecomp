@@ -1,0 +1,12 @@
+# leaf ??$sort_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFaction@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCFaction@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCFaction@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCFaction@@@@QAEXPAVCFaction@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCFaction@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006b8e20	b,c	pickany	78	78	n	n	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	006ba180	a,b	pickany	175	175	y	y	??$__pop_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@H@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@00U10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$__pop_heap_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YAXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@00V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??$pop_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YAXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z

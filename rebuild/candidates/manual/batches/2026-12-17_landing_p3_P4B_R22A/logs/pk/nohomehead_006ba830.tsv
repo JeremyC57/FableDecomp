@@ -1,0 +1,4 @@
+??0CCountedPointer@@QAE@ABU0@@Z
+??0SCountedPointerPair@@QAE@ABU0@@Z
+?__pop_heap_aux@@YAXPAUSCountedPointerPair@@00UCKeyPairCompareLess@@@Z
+?pop_heap@@YAXPAUSCountedPointerPair@@0UCKeyPairCompareLess@@@Z

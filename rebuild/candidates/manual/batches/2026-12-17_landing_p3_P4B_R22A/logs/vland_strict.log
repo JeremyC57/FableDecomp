@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004cd130   RELOCATION_MATCH PASS   pair<ETCInterfaceType,CTCBase*>*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*>>
+00680e00   RELOCATION_MATCH PASS   pair<EReactionSpeechType,long>*,CKeyPairCompareLess<EReactionSpeechType,long>>
+0088cea0   RELOCATION_MATCH PASS   pair<long,CAIStateGroupBase*>*,CKeyPairCompareGreater<long,CAIStateGroupBase*>>
+009b5bb0   RELOCATION_MATCH PASS   pair<unsigned long,long>*,CKeyPairCompareLess<unsigned long,long>>
+009b5c10   RELOCATION_MATCH PASS   pair<unsigned long,unsigned long>*,CKeyPairCompareLess<unsigned long,unsigned long>>
+
+WINS: 5
+  004cd130 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@0V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z
+  00680e00 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@0V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
+  0088cea0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
+  009b5bb0 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z
+  009b5c10 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z

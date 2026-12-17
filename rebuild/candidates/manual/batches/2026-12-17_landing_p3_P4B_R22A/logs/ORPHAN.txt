@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15809 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 25485 landed candidate objects
+orphan check: symbol cache 25479 hits, 6 compiled ($S/orphan_cache)
+  ?AdjustHeap@@YIXPAUSPair@@JJU1@USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustHeap_00680750@@YIXPAUSPair@@JJU1@USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustHeap_0088ca20@@YIXPAUSPair@@JJU1@USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustHeap_009b2ff0@@YIXPAUSPair@@JJU1@USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AdjustHeap_009b3060@@YIXPAUSPair@@JJU1@USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortHeap_004cd130@@YIXPAUSPair@@0USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortHeap_00680e00@@YIXPAUSPair@@0USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortHeap_0088cea0@@YIXPAUSPair@@0USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortHeap_009b5bb0@@YIXPAUSPair@@0USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SortHeap_009b5c10@@YIXPAUSPair@@0USLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSCountedPointerPair@@00U1@UCKeyPairCompareLess@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAUSCountedPointerPair@@0UCKeyPairCompareLess@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,4 +1,5 @@
 // sort_heap<pair*> -- pop_heap until one element remains: swap the last into the front slot's value, copy the first to the back, __adjust_heap @ 0x009B2FF0 from hole 0 (8-byte pairs with a user copy constructor, comparator by value)
+// Leaf: ??$sort_heap@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B5BB0, oracle length 96 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -13,24 +14,10 @@
 // dwords. One of 8 bodies of this shape.
 // Fixed (rename1, 2026-10-24): comments only -- retail STL is STLport 4.x (`sort_heap` / `__pop_heap` /
 //   `__adjust_heap`), not Dinkumware (`_Sort_heap` / `_Adjust_heap`); bytes unchanged.
-struct SPair {
-    long m_first;
-    unsigned long m_second;
-    SPair(const SPair& other) : m_first(other.m_first), m_second(other.m_second) { }
-};
-
-struct SLess { char m_tag; };              // comparator object passed by value
-
-void __fastcall AdjustHeap_009b2ff0(SPair* first, long hole, long bottom, SPair value, SLess pred);   // 0x009B2FF0
-
-inline void PopHeap(SPair* first, SPair* last, SPair* dest, SPair value, SLess pred)
-{
-    *dest = *first;
-    AdjustHeap_009b2ff0(first, 0, last - first, value, pred);
-}
-
-void __fastcall SortHeap_009b5bb0(SPair* first, SPair* last, SLess pred)
-{
-    for (; 1 < last - first; --last)
-        PopHeap(first, last - 1, last - 1, *(last - 1), pred);
-}
+// PLAN5 round 22 (agent B, kit P4B_R22A): the local element / comparator / heap-helper models are retired. The row is the STLport
+//   4.6 sort_heap template by explicit instantiation on the shared headers (STLP_SORT_HEAP_BODY: __pop_heap / __pop_heap_aux / pop_heap inline over the out-of-line __fastcall __adjust_heap (declared only)),
+//   as the NF87 row 0x00AF3770; its own spelling is the ??$ template one its partial_sort caller binds. Leaf COMDAT equal to HEAD.
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+template void __fastcall std::sort_heap(std::pair<unsigned long,long >*,std::pair<unsigned long,long >*,CKeyPairCompareLess<unsigned long,long >);

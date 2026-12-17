@@ -1,0 +1,5 @@
+# leaf ?sort_heap@@YIXPAUSCountedPointerPair@@0UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0SCountedPointerPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?__pop_heap_aux@@YAXPAUSCountedPointerPair@@00UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?pop_heap@@YAXPAUSCountedPointerPair@@0UCKeyPairCompareLess@@@Z

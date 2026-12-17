@@ -1,0 +1,1 @@
+00a83600.obj : error LNK2005: "void __fastcall sort_heap(struct SCountedPointerPair *,struct SCountedPointerPair *,struct CKeyPairCompareLess)" (?sort_heap@@YIXPAUSCountedPointerPair@@0UCKeyPairCompareLess@@@Z) already defined in 006ba830.obj
