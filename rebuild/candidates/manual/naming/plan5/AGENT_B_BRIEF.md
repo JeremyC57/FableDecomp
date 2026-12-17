@@ -71,7 +71,17 @@ You resume exactly where round 19 stopped (2026-12-17). The rules, the gate, and
    lane sections of the PLAN4 brief. Then build straight from your pause note, with no new survey.
 
 ## Work order
-**Round 23 (2026-12-17): continue the template-group units.** Round 22 handed over P4B_R22A (landed 1498524be1, 8 moves), P4B_R22B
+**Round 24 (2026-12-17): template-group units, continued.** Round 23 handed over P4B_R23A (b40b0bfd8b, 5 moves) and P4B_R23B (8629f2786c,
+5 moves). `$S/p4b/PAUSE_STATE.md` and `$S/p4b/r23/` are the exact state. Worktree `$S/wt_p4b24` (absolute path); base it on origin/FullDecomp
+once P4B_R23B is in `$S/landq.done`. Stale-list, orphan cl.exe and disk rules as before.
+1. **CIntelligentPointer<> leftovers:** probe B4 0x004A96F0 / 0x0050F380 and B5 0x00655145; bundle them into the next kit that reaches
+   five moves. The five B3 copy ctors whose binders are Codex C11 `CRetailList` Buynode rows stay LEFT (FINDINGS line; a Codex
+   decision first). The 22 B7 vftable data records and 0x01237F1C stay LEFT unless an existing data route covers them.
+2. **Then the units largest first:** `NInventory::CTCInventoryBase` (33), `GFSerialiseMapBinaryOut<>()` (27), the `__pop_heap<>()` /
+   `pair<>` sort TUs, `NGraphicAppearance::CTCGraphicAppearance` (16), `CCharString` (15), `FindMostRecentMessage<>()` (14), then the
+   rest by size. Codex riders (binding only) go in the README and are copied into `plan5/codex/RIDERS.tsv` by main.
+
+**Round 23 (2026-12-17), done.** Round 22 handed over P4B_R22A (landed 1498524be1, 8 moves), P4B_R22B
 (3e2cea7568, 5 moves) and P4B_R22C (e288fbdb6f, 5 moves). `$S/p4b/PAUSE_STATE.md` and `$S/p4b/r22/` are the exact state. Worktree
 `$S/wt_p4b23` (absolute path, `sed s/wt_p4b22/wt_p4b23/g`); base it on origin/FullDecomp after R22C has landed (`$S/landq.done`).
 Stale-list rule, orphan cl.exe check and disk rule as before (delete your own gate/dry/out folders after each hand-off; under 3 GB
