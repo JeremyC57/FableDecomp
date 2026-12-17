@@ -1,0 +1,7 @@
+old_symbol	target
+?Initialise@CFrontendGameComponent_00495610@@QAEXJ@Z	00b232d0
+?M@C00b23380@@QAE_NH@Z	00b23380
+?M@C00b23390@@QAE_NH@Z	00b23390
+@CCreatureAction_BlockBroken_IsToFaceTargetAtStart@4	00739a50
+@CCreatureAction_IceTrollIcicleAssaultLoop_IsStrikeAction@4	008e4540
+??0CCreatureAction_UnsheatheWeapons@@QAE@PAVCThingCreatureBase@@J@Z	008b85d0

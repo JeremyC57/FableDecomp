@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b232d0	?Initialise@CFrontendGameComponent_00495610@@QAEXJ@Z	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	?InitGraphics_0099a350@CFrontendGameComponent_00495610@@QAE_NXZ	?Initialise@CInitBaseClass@@IAE_NXZ
+00b23380	?M@C00b23380@@QAE_NH@Z	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+00b23390	?M@C00b23390@@QAE_NH@Z	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
+0099a350	?Initialise@CInitBaseClass@@IAE_NXZ	?Initialise@CInitBaseClass@@IAE_NXZ
+00739a50	@CCreatureAction_BlockBroken_IsToFaceTargetAtStart@4	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+008e4540	@CCreatureAction_IceTrollIcicleAssaultLoop_IsStrikeAction@4	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+008b85d0	??0CCreatureAction_UnsheatheWeapons@@QAE@PAVCThingCreatureBase@@J@Z	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+006ebdd0	?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@J@Z	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z

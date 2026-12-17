@@ -1,0 +1,6 @@
+00b232d0	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	RELOCATION_MATCH	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
+00b23380	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z	RELOCATION_MATCH	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+00b23390	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z	RELOCATION_MATCH	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
+00739a50	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+008e4540	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ	RELOCATION_MATCH	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+008b85d0	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z	RELOCATION_MATCH	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z

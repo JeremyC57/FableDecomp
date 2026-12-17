@@ -1,0 +1,3 @@
+symbol	reason
+??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@J@Z	text hits only: 0x008CBEE0 / 0x008B8560 / 0x008B8590 and the tests of 0x0093FCD0 / 0x0090E5D0 / 0x0092E300 name the other ctors (XZ, AAVCThingCreatureBase@@@Z); the host test of 0x006EBDD0 is a self-contained native program with its own mock class (it compiles a copy of the row code, already on the old ShouldPlayUnsheatheWeaponAction signature) and links no row object
+??0CCreatureAction_UnsheatheWeapons@@QAE@PAVCThingCreatureBase@@J@Z	text hits only: the same sources (other ctors of the class, and the self-contained host test of 0x006EBDD0 with its own mock); no landed object defines or references the PAV spelling
