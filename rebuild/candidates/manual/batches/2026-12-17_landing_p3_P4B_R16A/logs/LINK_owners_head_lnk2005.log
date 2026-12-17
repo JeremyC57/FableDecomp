@@ -1,0 +1,7 @@
+006ade10.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj
+006ade40.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj
+006b0f70.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj
+006ca6c0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj
+00732550.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj
+00781280.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj
+007a31d0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005d9e50.obj

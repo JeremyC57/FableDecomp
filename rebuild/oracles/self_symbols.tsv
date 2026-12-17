@@ -30979,3 +30979,11 @@ address	symbol	status	leaf_given
 00a6af40	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z	RELOCATION_MATCH	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z
 00a94f70	?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z	RELOCATION_MATCH	?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z
 00ac6240	?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z	RELOCATION_MATCH	?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z
+005d9e50	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z
+006ade10	?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z
+006ade40	?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z
+006b0f70	?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z
+006ca6c0	?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z
+00732550	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z
+00781280	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z
+007a31d0	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z	RELOCATION_MATCH	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z

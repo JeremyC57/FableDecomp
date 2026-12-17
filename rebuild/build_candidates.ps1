@@ -73588,21 +73588,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ade10'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroCombatDef>'
         Source = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ade10.cpp'
         TestSource = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ade10_test.cpp'
         PassPattern = 'PASS_006ade10'
     }
     [pscustomobject]@{
         Address = '006b0f70'
-        Module = '_global'
+        Module = 'CDefPointer<const CPhysicsDef>'
         Source = '00/6b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006b0f70.cpp'
         TestSource = '00/6b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006b0f70_test.cpp'
         PassPattern = 'PASS_006b0f70'
     }
     [pscustomobject]@{
         Address = '007a31d0'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpecialAbilitiesLightningSpellDef>'
         Source = '00/7a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007a31d0.cpp'
         TestSource = '00/7a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007a31d0_test.cpp'
         PassPattern = 'PASS_007a31d0'
@@ -86407,7 +86407,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005d9e50'
-        Module = '_global'
+        Module = 'CDefPointer<const CThingBaseDef>'
         Source = '00/5d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005d9e50.cpp'
         TestSource = '00/5d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005d9e50_test.cpp'
         PassPattern = 'PASS_005d9e50'
@@ -86435,14 +86435,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ade40'
-        Module = '_global'
+        Module = 'CDefPointer<const CPlayerMovementDef>'
         Source = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ade40.cpp'
         TestSource = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ade40_test.cpp'
         PassPattern = 'PASS_006ade40'
     }
     [pscustomobject]@{
         Address = '006ca6c0'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroTitleDef>'
         Source = '00/6c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ca6c0.cpp'
         TestSource = '00/6c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ca6c0_test.cpp'
         PassPattern = 'PASS_006ca6c0'
@@ -86456,7 +86456,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00732550'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpotLightDef>'
         Source = '00/73/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00732550.cpp'
         TestSource = '00/73/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00732550_test.cpp'
         PassPattern = 'PASS_00732550'
@@ -86470,7 +86470,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00781280'
-        Module = '_global'
+        Module = 'CDefPointer<const CFlammableDef>'
         Source = '00/78/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00781280.cpp'
         TestSource = '00/78/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00781280_test.cpp'
         PassPattern = 'PASS_00781280'

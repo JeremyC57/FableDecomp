@@ -1,0 +1,8 @@
+?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z
+?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z
+?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z
+?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z
+?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z
+?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z
+?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z
+?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z

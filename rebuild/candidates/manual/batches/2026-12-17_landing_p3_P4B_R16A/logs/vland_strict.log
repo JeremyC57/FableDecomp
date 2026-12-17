@@ -1,0 +1,19 @@
+addr       parity           behav  name
+005d9e50   MATCH            PASS   Reset
+006ade10   MATCH            PASS   Reset
+006ade40   MATCH            PASS   Reset
+006b0f70   MATCH            PASS   Reset
+006ca6c0   MATCH            PASS   Reset
+00732550   MATCH            PASS   Reset
+00781280   MATCH            PASS   Reset
+007a31d0   MATCH            PASS   Reset
+
+WINS: 8
+  005d9e50 MATCH CDefPointer<const CThingBaseDef>::?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z
+  006ade10 MATCH CDefPointer<const CHeroCombatDef>::?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z
+  006ade40 MATCH CDefPointer<const CPlayerMovementDef>::?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z
+  006b0f70 MATCH CDefPointer<const CPhysicsDef>::?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z
+  006ca6c0 MATCH CDefPointer<const CHeroTitleDef>::?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z
+  00732550 MATCH CDefPointer<const CSpotLightDef>::?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z
+  00781280 MATCH CDefPointer<const CFlammableDef>::?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z
+  007a31d0 MATCH CDefPointer<const CSpecialAbilitiesLightningSpellDef>::?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z

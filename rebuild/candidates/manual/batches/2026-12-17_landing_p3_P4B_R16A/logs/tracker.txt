@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	005d9e50	standin	->	agree_descriptive	1	?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z
+MOVE	006ade10	standin	->	agree_descriptive	1	?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z
+MOVE	006ade40	standin	->	agree_descriptive	1	?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z
+MOVE	006b0f70	standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z
+MOVE	006ca6c0	standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z
+MOVE	00732550	standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z
+MOVE	00781280	standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z
+MOVE	007a31d0	standin	->	agree_pdb	1	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

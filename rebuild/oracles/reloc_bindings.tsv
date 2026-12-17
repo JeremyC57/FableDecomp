@@ -46163,3 +46163,11 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z	00ac6240	00ac6240
 ?GInitialFadeAllowedToBeActive@@3_NA	01375cdc	00434c00
 ?AllowSneakAtAnySpeed@NGlobalConsole@@3_NA	01375749	006ab5d0
+?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z	005d9e50	005d9e50
+?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z	006ade10	006ade10
+?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z	006ade40	006ade40
+?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z	006b0f70	006b0f70
+?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z	006ca6c0	006ca6c0
+?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z	00732550	00732550
+?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	00781280	00781280
+?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z	007a31d0	007a31d0

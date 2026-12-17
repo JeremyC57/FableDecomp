@@ -148,6 +148,16 @@ public:
         Object = const_cast<CDefPointeeBase*>(static_cast<const CDefPointeeBase*>(object));
         if (Object) Object->AddRef();
     }
+#elif defined(FABLE_RETAIL_CDEFPOINTER_RESET_ADOPT)
+    // Per-row opt-in (P4B_R16A, coordinator ruling 4 of 2026-12-17): the ADOPTING Reset that the unreferenced out-of-line COMDAT
+    // copies carry (FableWin.pdb ?Reset@?$CDefPointer@$$CBV<T>@@@@QAEXPBV<T>@@@Z, e.g. tc_physics_base 0x006B0F70): Release(), then
+    // the new pointer stored with NO AddRef (45 bytes, byte-identical to the CIVCountedPointer adopt copies). Only the rows that
+    // define the macro see this body; every other includer keeps the declaration below. Needs T complete (a def class).
+    FABLE_DEFPTR_INLINE void Reset(T* object)
+    {
+        Release();
+        Object = const_cast<CDefPointeeBase*>(static_cast<const CDefPointeeBase*>(object));
+    }
 #else
     void Reset(T*);                                                      // unproven body (FableWin ?Reset@..QAEXPBV..@Z)
 #endif

@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 11302 landed candidate objects
+orphan check: symbol cache 11302 hits, 0 compiled ($S/orphan_cache)
+  ?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXPBVCHeroCombatDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CDefPointer@$$CBVCHeroTitleDef@@@@QAEXPBVCHeroTitleDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXPBVCPlayerMovementDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXPBVCThingBaseDef@@@Z: 0 landed objects define or reference it, 0 not cleared

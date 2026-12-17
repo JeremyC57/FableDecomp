@@ -1,0 +1,3 @@
+OUTSIDE	0x006B0F70 new self (pickany) v 0x006B0780 (pickany): ?Reset@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXPBVCPhysicsDef@@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x006B0780's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00781280 new self (pickany) v 0x00780D20 (pickany): ?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00780D20's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x007A31D0 new self (pickany) v 0x007A0630 (pickany): ?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x007A0630's own copy at HEAD: pre-existing, listed; unreferenced]
