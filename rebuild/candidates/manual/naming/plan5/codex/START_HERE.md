@@ -118,6 +118,8 @@ For each kit:
    `FILES.tsv` `head_sha1` is each staged file's sha1 at that base.
 2. Read `rebuild/candidates/manual/naming/plan5/codex/FEEDBACK.tsv`. A kit of yours marked `held` or `stale` comes first: rebuild it
    on the current tip, or drop it with the reason in STATUS.md.
+   Also read `codex/RIDERS.tsv`: Codex records whose status or binder spellings a Claude lane kit changed (binding only, no source
+   change). Skip a rider already agreed; rebase any pending work on a rider's new table lines.
 3. Run every check in RULES.md section 2 in a scratch copy of the checkout, never in your clean `FullDecomp` checkout. All must pass;
    write their results into the kit README.
 4. Do not apply the kit to `FullDecomp` yourself. The gate applies it at landing: staged files, TABLE_CHANGES, SELF_SYMBOLS,
