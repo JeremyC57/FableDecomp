@@ -1,0 +1,5 @@
+old_symbol	target
+?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z	00478dd6
+?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z	0047a1e9
+?_M_reserve_map_at_back@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAEXI@Z	00493fa8
+?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXI@Z	009137f0
