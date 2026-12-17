@@ -1,0 +1,5 @@
+address	leaf
+00680750	??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
+00a20750	??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z
+00a5a580	??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+00a5a7d0	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z

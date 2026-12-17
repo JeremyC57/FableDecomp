@@ -1,0 +1,2 @@
+address	source	move	note
+004cbed0	rebuild/src/compiled/00/4c/global_Adjustheap_004cbed0.cpp	LEFT	P4B_R23A (coordinator ruling, round 23): the STLport __adjust_heap port of this row (pair<ETCInterfaceType, CTCBase*> / CKeyPairCompareLess) is proven by probe and build, but its binder respell gives the Codex row 0x004CB640 (C10) a new spelling without a status move (gate step 8 stop). land_check keeps no gain-only EXPECTED_MOVES mode for one row, so it waits for 0x004CB640's own port.

@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??$_Push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a7d0	respell_batch P4B_R23A: every binder of this spelling is respelt (00a5a7d0)
+delete	?_Push_heap@@YIXPAMJJMUSFloatLess@@@Z	00a586d0	00a5a580	respell_batch P4B_R23A: every binder of this spelling is respelt (00a5a580)
+delete	?_Push_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	00a206f0	00a20750	respell_batch P4B_R23A: every binder of this spelling is respelt (00a20750)
+add	??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	00680460	00680750	respell_batch P4B_R23A: the PDB spelling, bound by 00680750
+add	??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a580	respell_batch P4B_R23A: the PDB spelling, bound by 00a5a580
