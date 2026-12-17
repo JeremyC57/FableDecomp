@@ -46,7 +46,21 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 - **Decisions** `plan5/tools/decisions_check.py --pending --rows <rows.txt> <kit>/DECISIONS.tsv` before you edit.
 
 ## Work order
-**Round 8 (2026-12-17).** Round 7 handed over P5C_C3_3 (5a9feb2e4e, 10 moves; landed 1528c02d7d) and P5C_DM_1 (3fcc3fce05, 24 moves).
+**Round 9 (2026-12-17).** Round 8 handed over P5C_DM_2 (8 moves). **Lane split (ce8906c9f7):** your template `group:` units moved to
+agent B (`assign/b/PILOT_CGROUPS.part*.tsv`); you keep the class units, the data / initializer records (D1, C3, C1, D3) and the
+CDefinitionManager GetDef / GetSubDef, `_$E` and CDynamicObjectHeap groups. `$S/p4c/PAUSE_STATE.md` is the exact state. Worktree
+`$S/wt_p4c9`. Stale-list rule and the cl.exe orphan check as in round 8. Budget: one kit should not take a whole round; keep reading to
+the pause note and this section, and hand over each kit as soon as it passes.
+1. **The rest of the CDefinitionManager unit:** the B6d GetDef rows with their callers, 006b2660 / 00cde280 (callers 006b1900 /
+   00ec2240), 009acca0, B2 / B3 / B5, and the `GetSubDef<>()` group (37, mostly B5). The 10 T3 GetDef rows of P5C_DM_2 stay T3 unless a
+   size-mode SIZE_BODY opt-in per T is a one-round build for several of them at once.
+2. **The shared rows 0x008E0780 / 0x0090FB60 / 0x00BFD290** in whichever unit kit they fit.
+3. **Class units by size:** NCreatureMode 32, CTCHeroStats 25, CThingCreatureBase 25, CUserProfileManager 23, CBankFile 22, CThing 22,
+   CPlayerGui 19, CTCVillage 19, CTCInventoryItem 18, CAIStateGroupBase 18, ... One class (one header) per kit, five or more moves;
+   bundle two small classes that share a TU. Not CThingSearchTools.h (agent A) or B's stlport headers.
+4. Then the data records: `_$E2` (61, D1) and the C3 / C1 / D3 records with no unit, by the round-5 / round-7 rulings.
+
+**Round 8 (2026-12-17), done.** Round 7 handed over P5C_C3_3 (5a9feb2e4e, 10 moves; landed 1528c02d7d) and P5C_DM_1 (3fcc3fce05, 24 moves).
 `$S/p4c/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4c8` (`sed s/wt_p4c7/wt_p4c8/g` on the round-7 scripts). The stale-list
 rule holds: run the tracker into `$S/p4c/open_now` and skip records not in OPEN.tsv; rerun after each kit lands. After a compile timeout,
 stop orphaned cl.exe processes your own run started (`ps -eo pid,ppid,etime,args | grep cl.exe`, PPid 1, /Fo under your lane).
@@ -108,6 +122,6 @@ The efficiency budget is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round7.md first);
+  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round8.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
