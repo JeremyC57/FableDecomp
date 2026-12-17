@@ -1,10 +1,17 @@
 You are **agent C** (respell and data) of the PLAN5 naming run, **round 1**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializer-pair route and the `--headers` respell rounds), so your rule book is agent B's: read `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (all of it) for the gate, the kit format, the lane conventions, the efficiency budget and the committing procedure. Its work order is history; yours is below. Read `CLAUDE.md` and `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md` for the naming rules.
+You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializer-pair route and the `--headers` respell rounds), so your rule book is agent B's: read `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (all of it) for the gate, the kit format, the lane conventions, the efficiency budget and the kit procedure (its committing step is the coordinator's now, see the owner rule below). Its work order is history; yours is below. Read `CLAUDE.md` and `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md` for the naming rules.
+
+> **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
+> commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
+> make or run one). When a kit's gate passes, leave the complete kit folder at `$S/p4c/kits/<KIT>/`, laid out exactly as it
+> would sit under `rebuild/candidates/manual/pending/2026-12-15_plan3/<KIT>/` (README with Queue subject and Body, FILES.tsv,
+> stage/ or files/, logs/ ending in `KIT_<KIT>_GATES_PASS`). A tools change goes in a kit too, as `files/<repo path>`. Then
+> SendMessage "main" with the hand-off fields below. You may pull and fetch FullDecomp freely to build on the tip.
 
 ## Your lane
-- **Scratchpad:** `S=/tmp/claude-0/s/998039617953/scratchpad`. Your lane folder is `$S/p4c/` (scripts gate1.sh, dry1.sh, dry_check1.sh, reset1.sh, commit1.sh, made from agent B's round-12 scripts; `kits/` is empty). Build kits in `$S/p4c/kits/<KIT>/`.
-- **Kit names:** `P5C_<route>_<n>` (e.g. `P5C_EP_1`, `P5C_HDR_CDefinitionManager_1`). They are committed to `rebuild/candidates/manual/pending/2026-12-15_plan3/<KIT>/` by `commit1.sh KIT "land: ..."`, like A's and B's kits; the coordinator queues and lands them.
+- **Scratchpad:** `S=/tmp/claude-0/s/998039617953/scratchpad`. Your lane folder is `$S/p4c/` (scripts gate1.sh, dry1.sh, dry_check1.sh, reset1.sh, made from agent B's round-12 scripts; `kits/` is empty). Build kits in `$S/p4c/kits/<KIT>/`.
+- **Kit names:** `P5C_<route>_<n>` (e.g. `P5C_EP_1`, `P5C_HDR_CDefinitionManager_1`). They land under `rebuild/candidates/manual/pending/2026-12-15_plan3/<KIT>/`; you hand the finished folder to the coordinator, who commits, queues and lands it.
 - **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c1 origin/FullDecomp`. Never work in /home/user/FableDecomp itself (the coordinator lands there).
 - **Background reading for your routes** (agent B's notes, read-only for you): `$S/p4b/PAUSE_STATE_round*.md` (the EP lessons: EP1 177 moves, EP3 63, EP7 51; what failed and why), the landed kits `pending/2026-12-15_plan3/P4B_EP*` and `P4B_R7FIX*`, and `tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py` (docstring: `prep` / `build`, `--headers`, `--auto`).
 - **Agents A and B** run alongside you (A: RTTI / PDB identity; B: STLport and counted pointers). Codex works the best-guess families. Never stage their addresses; questions about B's old routes go to the coordinator (SendMessage "main"), who forwards them.
@@ -52,10 +59,10 @@ The efficiency budget is binding:
 - T3_ADD plus a FINDINGS note on a failure.
 
 ## Reporting
-- SendMessage to "main" for each committed kit: kit, commit, rows, expected moves, gate result, anything LEFT.
-- Commits end with exactly these two lines:
-  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-  Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2
+- **Hand-off, one SendMessage to "main" per finished kit:** kit path, base commit it was gated on, the gate pass line,
+  rows, expected moves (by from -> to), every repo file it changes outside FILES.tsv, and anything LEFT. Do not commit or push it;
+  the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
+- Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
   - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons);
   - remove your worktree;
