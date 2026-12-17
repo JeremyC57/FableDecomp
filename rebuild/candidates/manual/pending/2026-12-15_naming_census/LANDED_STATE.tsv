@@ -2851,7 +2851,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0045bbc5	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/stdvectorCRGBColour_Mallocateandcopy_0045bbc5.cpp	?_M_allocate_and_copy@?$vector@VCRGBColour@@U?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@IPBV3@0@Z	
 0045bc09	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/stdvector_operator_0045bc09.cpp	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z	
 0045bcc1	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/std_uninitializedcopy_0045bcc1.cpp	??$__uninitialized_copy@PBKPAK@std@@YIPAKPBK0PAKABU__true_type@0@@Z	
-0045bce4	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/global_OnReadFinished_0045bce4.cpp	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	
+0045bce4	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/global_OnReadFinished_0045bce4.cpp	?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ	
 0045bcf2	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/global_CActiveFileAllocateAndCopy_0045bcf2.cpp	?CActiveFile_AllocateAndCopy@@YGPAXHHH@Z	
 0045bd24	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/CInventoryDef_Alloc_0045bd24.cpp	?Alloc@CInventoryDef@@SIPAVCDefClassBase@@XZ	
 0045bd3d	MATCH	-	n	rebuild/src/compiled/00/45/CInventoryCategoryDef_Copy_0045bd3d.cpp	?Copy@CInventoryCategoryDef@@UAEXPBVCDefClassBase@@@Z	
@@ -2890,7 +2890,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0045c614	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/CCreatureGenerationFamilyDef_operator_0045c614.cpp	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z	
 0045c64d	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/stdvector_operator_0045c64d.cpp	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z	
 0045c71c	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/stdvector_Mallocateandcopy_0045c71c.cpp	??$_M_allocate_and_copy@PBW4ECreatureGeneratorGenerateType@@@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEPAW4ECreatureGeneratorGenerateType@@IPBW42@0@Z	
-0045c75b	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/global_OnReadFinished_0045c75b.cpp	?OnReadFinished_0045c75b@@YIXPAUCActiveFile@@@Z	
+0045c75b	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/global_OnReadFinished_0045c75b.cpp	?_M_clear@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@IAEXXZ	
 0045c769	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/CCreatureGenerationFamilyDef_Alloc_0045c769.cpp	?Alloc@CCreatureGenerationFamilyDef@@SIPAVCDefClassBase@@XZ	
 0045c77f	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/CSpecialEffectsDef_Copy_0045c77f.cpp	?Copy@CSpecialEffectsDef@@UAEXPBVCDefClassBase@@@Z	
 0045c79e	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/45/stdRbtree_operator_0045c79e.cpp	??4?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEAAV01@ABV01@@Z	
@@ -3151,7 +3151,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00461d50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CCombatSequenceDef_operator_00461d50.cpp	??4CCombatSequenceDef@@QAEAAV0@ABV0@@Z	
 00461da1	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/stdvector_operator_00461da1.cpp	??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z	
 00461e70	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_00461e70.cpp	??$_M_allocate_and_copy@PBW4EActionRegisteredType@@@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEPAW4EActionRegisteredType@@IPBW42@0@Z	
-00461eaf	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_OnReadFinished_00461eaf.cpp	?OnReadFinished_461eaf@@YIXPAUCActiveFile@@@Z	
+00461eaf	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_OnReadFinished_00461eaf.cpp	?_M_clear@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@IAEXXZ	
 00461ebd	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CCombatSequenceDef_Alloc_00461ebd.cpp	?Alloc@CCombatSequenceDef@@SIPAVCDefClassBase@@XZ	
 00461ed3	MATCH	-	n	rebuild/src/compiled/00/46/CLightningDef_Copy_00461ed3.cpp	?Copy@CLightningDef@@UAEXPBVCDefClassBase@@@Z	
 00461ed8	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CLightningDef_operator_00461ed8.cpp	??4CLightningDef@@QAEAAV0@ABV0@@Z	
@@ -3170,7 +3170,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0046244c	MATCH	-	n	rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_Copy_0046244c.cpp	?CMeleeCombatAbilityDef_Copy@@YIXPAVCMeleeCombatAbilityDef@@PAX@Z	
 00462451	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_operator_00462451.cpp	??4CMeleeCombatAbilityDef@@QAEAAV0@ABV0@@Z	
 004624c6	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/stdvector_operator_004624c6.cpp	??4?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAV01@ABV01@@Z	
-00462595	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_OnReadFinished_00462595.cpp	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	
+00462595	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_OnReadFinished_00462595.cpp	?_M_clear@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEXXZ	
 004625a3	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/stdvector_Mallocateandcopy_004625a3.cpp	??$_M_allocate_and_copy@PBW4EWeaponClass@@@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@IAEPAW4EWeaponClass@@IPBW42@0@Z	
 004625e2	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_Alloc_004625e2.cpp	?Alloc@CMeleeCombatAbilityDef@@SIPAVCDefClassBase@@XZ	
 004625f8	MATCH	-	n	rebuild/src/compiled/00/46/CMeleeCombatKnockdownEffects_Copy_004625f8.cpp	?Copy@CMeleeCombatKnockdownEffects@@UAEXPBVCDefClassBase@@@Z	
@@ -3210,7 +3210,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00462e2d	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CPlayerInventoryDef_operator_00462e2d.cpp	??4CPlayerInventoryDef@@QAEAAV0@ABV0@@Z	
 00462e78	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/stdvectorboolstdallocatorbool_operator_00462e78.cpp	??4?$vector@_NV?$allocator@_N@std@@@std@@QAEAAV01@ABV01@@Z	
 00462f1f	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/std_uninitializedcopy_00462f1f.cpp	??$__uninitialized_copy@PB_NPA_N@std@@YIPA_NPB_N0PA_NABU__true_type@0@@Z	
-00462f42	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_OnReadFinished_00462f42.cpp	?OnReadFinished_00462f42@@YIXPAUCActiveFile@@@Z	
+00462f42	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_OnReadFinished_00462f42.cpp	?_M_clear@?$vector@_NV?$allocator@_N@std@@@std@@IAEXXZ	
 00462f50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/global_AllocateTypechar_00462f50.cpp	_AllocateType_char_462f50@12	LEAF_NOT_GRADED leaf=_M_allocate_and_copy<bool const *> graded=_AllocateType_char_462f50@12
 00462f7d	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CPlayerInventoryDef_Alloc_00462f7d.cpp	?Alloc@CPlayerInventoryDef@@SIPAVCDefClassBase@@XZ	
 00462f93	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/46/CPlayerGuiDef_Alloc_00462f93.cpp	?Alloc@CPlayerGuiDef@@SIPAVCDefClassBase@@XZ	
@@ -3644,7 +3644,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00471e17	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/COpinionDeedReactionDef_operator_00471e17.cpp	??4COpinionDeedReactionDef@@QAEAAV0@ABV0@@Z	
 00471e44	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/stdvector_operator_00471e44.cpp	??4?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAAV01@ABV01@@Z	
 00471f13	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/stdvector_Mallocateandcopy_00471f13.cpp	??$_M_allocate_and_copy@PBW4EOpinionAttitudeType@@@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEPAW4EOpinionAttitudeType@@IPBW42@0@Z	
-00471f52	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/global_OnReadFinished_00471f52.cpp	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	
+00471f52	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/global_OnReadFinished_00471f52.cpp	?_M_clear@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@IAEXXZ	
 00471f60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/COpinionDeedReactionDef_COpinionDeedReactionDef_00471f60.cpp	??0COpinionDeedReactionDef@@QAE@ABV0@@Z	
 00471f93	MATCH	-	n	rebuild/src/compiled/00/47/COpinionDeedReactionDef_GetSizeofClass_00471f93.cpp	?GetSizeofClass@COpinionDeedReactionDef@@UAEKXZ	
 00471f97	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/47/stdvectorEOpinionAttitudeType_vector_00471f97.cpp	??0?$vector@W4EOpinionAttitudeType@@U?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z	
@@ -9753,8 +9753,8 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00540ec0	MATCH	-	n	rebuild/src/compiled/00/54/NUISystemCDynamicList_ScrollSelectionDown_00540ec0.cpp	?ScrollSelectionDown@CDynamicList@NUISystem@@UAEXXZ	
 00540f50	MATCH	-	n	rebuild/src/compiled/00/54/NUISystemCDynamicList_SetSelectionIndex_00540f50.cpp	?SetSelectionIndex@CDynamicList@NUISystem@@UAEXK@Z	
 00541020	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/NUISystemCDynamicList_Update_00541020.cpp	?Update@CDynamicList@NUISystem@@UAEXM@Z	
-00541120	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/CDynamicList_DeleteChild_00541120.cpp	?RemoveChild@CDynamicList@NUISystem@@QAEXK@Z	
-00541230	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/CDynamicList_DeleteChild_00541230.cpp	?DeleteChild@CDynamicList@NUISystem@@QAEXK@Z	
+00541120	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/CDynamicList_DeleteChild_00541120.cpp	?RemoveChild@CDynamicList@NUISystem@@UAEXK@Z	
+00541230	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/CDynamicList_DeleteChild_00541230.cpp	?DeleteChild@CDynamicList@NUISystem@@UAEXK@Z	
 00541350	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/NUISystemCDynamicList_CDynamicList_00541350.cpp	??1CDynamicList@NUISystem@@UAE@XZ	
 00541390	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/CDynamicList_GetDataFromDef_00541390.cpp	?GetDataFromDef@CDynamicList@NUISystem@@IAEXXZ	
 005414a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/54/NUISystemCDynamicList_vfunc147_005414a0.cpp	?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z	
@@ -11744,7 +11744,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 005b4ea8	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_AddClothingToMannequin_005b4ea8.cpp	?fn_005b4ea8@@YIHPAUIC@@HH@Z	LEAF_NOT_GRADED leaf=AddClothingToMannequin graded=?fn_005b4ea8@@YIHPAUIC@@HH@Z
 005b4eba	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	
 005b5be6	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_OnItemHighlighted_005b5be6.cpp	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z	
-005b5cf8	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_GetItemDescription_005b5cf8.cpp	?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z	
+005b5cf8	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_GetItemDescription_005b5cf8.cpp	?GetItemDescription@CTCInventoryClothing@@UBEXAAVCWideString@@J_N@Z	
 005b62fe	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_GetItemDescriptionNoArmourRating_005b62fe.cpp	?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z	
 005b6767	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_GetItemDescriptionArmourRating_005b6767.cpp	?GetItemDescriptionArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z	
 005b6881	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5b/CTCInventoryClothing_ConstructTitleString_005b6881.cpp	?ConstructTitleString@CTCInventoryClothing_Retail@@QAEXAAVCWideString@@@Z	
@@ -12277,7 +12277,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 005cacb9	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_RefreshWeaponDescriptions_005cacb9.cpp	?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ	
 005cb128	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_RemoveItemFromInventory_005cb128.cpp	?RemoveItemFromInventory@CTCInventoryWeapons@@UAEXJJ@Z	
 005cb2b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_SetThingAsActiveWeapon_005cb2b0.cpp	?SetThingAsActiveWeapon@CTCInventoryWeapons@@QAEXJPAVCComponent@NUISystem@@@Z	
-005cb742	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_ReturnAllConfiscatedItems_005cb742.cpp	?ReturnAllConfiscatedItems@CTCInventoryWeapons@@QAEXXZ	
+005cb742	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_ReturnAllConfiscatedItems_005cb742.cpp	?ReturnAllConfiscatedItems@CTCInventoryWeapons@@UAEXXZ	
 005cb780	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_CheckForSoldWieldedWeapons_005cb780.cpp	?CheckForSoldWieldedWeapons@CTCInventoryWeapons@@QAEXXZ	
 005cb974	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_OnInitialActivate_005cb974.cpp	?OnInitialActivate@CTCInventoryWeapons@@UAEXXZ	
 005cbc36	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/5c/CTCInventoryWeapons_OnItemAdded_005cbc36.cpp	?OnItemAdded@CTCInventoryWeapons@@MAEXJ_N0@Z	
@@ -14161,7 +14161,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00645ce9	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/CStatBar_DrawStatBox_00645ce9.cpp	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	
 00645f2e	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawChangeText_00645f2e.cpp	?DrawChangeText@CStatBar@NPlayerGui@@IAEXABVC2DVector@@ABVCWideString@@ABVCRGBColour@@@Z	
 00645f8d	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCStatBar_ClearGraphics_00645f8d.cpp	?ClearPrimitiveHandles@CStatBar@NPlayerGui@@UAEXXZ	
-00646010	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBarOnLeft_00646010.cpp	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	
+00646010	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBarOnLeft_00646010.cpp	?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	
 0064619f	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCCrimeStatBar_DrawStatBox_0064619f.cpp	?DrawStatBox@CCrimeStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	
 0064639c	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCDrawPerceivers_RemovePerceivingThing_0064639c.cpp	?RemoveThing@CPlayerGuiThingList_0064639c@@QAEXPAVCThingCreatureBase@@@Z	
 006463f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/CRenderTarget_DetachTarget_006463f0.cpp	?DetachTarget@@YIXPAUS@@@Z	
@@ -14172,7 +14172,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00646762	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBarOnLeft_00646762.cpp	?DrawStatBarOnLeft@CStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	
 00646a46	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCStatBar_DrawStatBoxWithText_00646a46.cpp	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z	
 00646b12	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCStatBar_UpdateChangeTexts_00646b12.cpp	?UpdateChangeTexts@CStatBar@NPlayerGui@@QAEXXZ	
-00646c44	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCMultiStatBar_DrawStatBarOnLeft_00646c44.cpp	?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	
+00646c44	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCMultiStatBar_DrawStatBarOnLeft_00646c44.cpp	?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	
 00646d90	MATCH	-	n	rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646d90.cpp	?GetCurrentChange@CMultiStatBar@@QAEJXZ	
 00646da7	MATCH	-	n	rebuild/src/compiled/00/64/CMultiStatBar_GetCurrentChange_00646da7.cpp	?CMultiStatBar_GetCurrentChange@@YIJPAUCMultiStatBar@@@Z	
 00646dbd	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/64/NPlayerGuiCAutoPickupBar_DrawStatBarOnLeft_00646dbd.cpp	?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	
@@ -14484,8 +14484,8 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00657550	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawQuickAccessIconsPC_ClearPrimitivesIfNecessary_00657550.cpp	?ClearPrimitivesIfNecessary@CDrawQuickAccessIconsPC@NPlayerGui@@UAEXXZ	
 00657580	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawQuickAccessIconsPC_Draw_00657580.cpp	?Draw@CDrawQuickAccessIconsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	
 006579b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_CDrawAbilityButtonsPC_006579b0.cpp	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	
-006579e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetAbilityPositionMapping_006579e0.cpp	?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
-00657ac0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetAbilityButtonMapping_00657ac0.cpp	?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
+006579e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetAbilityPositionMapping_006579e0.cpp	?GetAbilityButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
+00657ac0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetAbilityButtonMapping_00657ac0.cpp	?GetAbilityPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
 00657ba0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetExpressionPositionMapping_00657ba0.cpp	?GetExpressionPositionMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
 00657c80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawAbilityButtonsPC_GetExpressionButtonMapping_00657c80.cpp	?GetExpressionButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	
 00657d60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/65/NPlayerGuiCDrawQuickAccessIconsPC_CDrawQuickAccessIconsPC_00657d60.cpp	??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	
@@ -15128,7 +15128,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0066aef0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_CreatePAttachedEmitter_0066aef0.cpp	?CreatePAttachedEmitter@CTCSoundPlayer@@AAEPAVCThingSoundEmitter@@_N@Z	
 0066afa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSamplePitch_0066afa0.cpp	?SetSpecificSamplePitch@CTCSoundPlayer@@QAEXKM@Z	
 0066aff0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_SetSpecificSampleVolume_0066aff0.cpp	?SetSpecificSampleVolume@CTCSoundPlayer@@QAEXKM@Z	
-0066b040	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_OnInitialActivate_0066b040.cpp	?OnInitialActivate@CTCSoundPlayer@@QAEXXZ	
+0066b040	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_OnInitialActivate_0066b040.cpp	?OnInitialActivate@CTCSoundPlayer@@UAEXXZ	
 0066b080	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp	?InternalPlayAttachedSample@CTCSoundPlayer@@AAEKAAVCASoundBank@@JABVCSoundInit@@_N22@Z	
 0066b120	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp	?InternalPlaySoundEvent@CTCSoundPlayer@@AAEKAAVCASoundBank@@ABVCCharString@@_N22J@Z	
 0066b1d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedSoundEvent_0066b1d0.cpp	?PlayAttachedSoundEvent@CTCSoundPlayer@@QAEKABVCCharString@@_N11@Z	
@@ -15136,7 +15136,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0066b300	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedSample_0066b300.cpp	?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z	
 0066b370	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAllSoundEvents_0066b370.cpp	?PlayAllSoundEvents@CTCSoundPlayer@@QAEXXZ	
 0066ba80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedDialogue_0066ba80.cpp	?PlayAttachedDialogue@CTCSoundPlayer@@QAEKK_N000@Z	
-0066bbf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_FrameUpdate_0066bbf0.cpp	?FrameUpdate@CTCSoundPlayer@@QAEXXZ	
+0066bbf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_FrameUpdate_0066bbf0.cpp	?FrameUpdate@CTCSoundPlayer@@UAEXXZ	
 0066bc10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_GetPotentialCriteriaStrings_0066bc10.cpp	?GetPotentialCriteriaStrings@CTCSoundPlayer@@AAEXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	
 0066bd00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAttachedCriteria_0066bd00.cpp	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	
 0066bdf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedCriteria_0066bdf0.cpp	?PlayUnattachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@ABVC3DVector@@_N2@Z	
@@ -15942,15 +15942,15 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00691fe0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/CInputProcessDebugControls_Init_00691fe0.cpp	?Init@CInputProcessDebugControls@@UAEXXZ	
 006920f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventBase_CActionEventBase_006920f0.cpp	??0CActionEventBase@NCreatureAction@@IAE@XZ	
 00692120	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_CActionEventTriggerParticle_00692120.cpp	??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ	
-00692150	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp	?GetHook@CActionEventTriggerParticle@NCreatureAction@@QAE?AVCCharString@@XZ	
+00692150	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventTriggerParticle_GetHook_00692150.cpp	?GetHook@CActionEventTriggerParticle@NCreatureAction@@UBE?AVCCharString@@XZ	
 00692170	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_CActionEventCameraShake_00692170.cpp	??0CActionEventCameraShake@NCreatureAction@@QAE@XZ	
-00692190	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp	?GetHook@CActionEventCameraShake@NCreatureAction@@QAE?AVCCharString@@XZ	
+00692190	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventCameraShake_GetHook_00692190.cpp	?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ	
 006921b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_CActionEventSound_006921b0.cpp	??0CActionEventSound@NCreatureAction@@QAE@XZ	
-006921d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp	?GetHook@CActionEventSound@NCreatureAction@@QAE?AVCCharString@@XZ	
+006921d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventSound_GetHook_006921d0.cpp	?GetHook@CActionEventSound@NCreatureAction@@UBE?AVCCharString@@XZ	
 006921f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_CActionEventShot_006921f0.cpp	??0CActionEventShot@NCreatureAction@@QAE@XZ	
-00692210	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp	?GetHook@CActionEventShot@NCreatureAction@@QAE?AVCCharString@@XZ	
+00692210	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventShot_GetHook_00692210.cpp	?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ	
 00692230	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_CActionEventExplosion_00692230.cpp	??0CActionEventExplosion@NCreatureAction@@QAE@XZ	
-00692250	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp	?GetHook@CActionEventExplosion@NCreatureAction@@QAE?AVCCharString@@XZ	
+00692250	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventExplosion_GetHook_00692250.cpp	?GetHook@CActionEventExplosion@NCreatureAction@@UBE?AVCCharString@@XZ	
 00692270	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_CActionEventAddObject_00692270.cpp	??0CActionEventAddObject@NCreatureAction@@QAE@XZ	
 006922a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventAddObject_GetHook_006922a0.cpp	?GetHook@CActionEventAddObject@NCreatureAction@@UBE?AVCCharString@@XZ	
 006922c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/69/NCreatureActionCActionEventRemoveObject_CActionEventRemoveObject_006922c0.cpp	??0CActionEventRemoveObject@NCreatureAction@@QAE@XZ	
@@ -16822,7 +16822,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 006b13a0	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_FillPhysicsDebugInfoForSelf_006b13a0.cpp	?FillPhysicsDebugInfoForSelf@CTCPhysicsBase@@UBEXAAVCPhysicsDebugInfo@@@Z	
 006b13b0	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_GetPhysicsMeshInfo_006b13b0.cpp	?GetPhysicsMeshInfo@CTCPhysicsBase@@UBEPBVCThingPhysicsMeshInfo@@XZ	
 006b13c0	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_UpdateOldRHSet_006b13c0.cpp	?UpdateOldRHSet@CTCPhysicsBase@@QAEXXZ	
-006b13d0	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_GetOffsetVector_006b13d0.cpp	?GetOffsetVector@CTCPhysicsBase@@UBE?AVC2DVector@@XZ	
+006b13d0	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_GetOffsetVector_006b13d0.cpp	?GetOffsetVector@CTCPhysicsBase@@MBE?AVC2DVector@@XZ	
 006b13f0	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_GetOffsetVector3D_006b13f0.cpp	?GetOffsetVector3D@CTCPhysicsBase@@MBE?AVC3DVector@@XZ	
 006b1410	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_GetFacingVector_006b1410.cpp	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ	
 006b1430	MATCH	-	n	rebuild/src/compiled/00/6b/CTCPhysicsBase_GetFacingVector_006b1430.cpp	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@M@Z	
@@ -17444,7 +17444,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 006ceea0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_IsOfferingSex_006ceea0.cpp	?IsOfferingSex@CTCWife@@QBE_NXZ	
 006ceef0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_WantsNiceGift_006ceef0.cpp	?WantsNiceGift@CTCWife@@QAE_NXZ	
 006cef20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_InitiateDivorce_006cef20.cpp	?InitiateDivorce@CTCWife@@QAEXXZ	
-006cefe0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_OnCreate_006cefe0.cpp	?OnCreate@CTCWife@@QAEXXZ	
+006cefe0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_OnCreate_006cefe0.cpp	?OnCreate@CTCWife@@UAEXXZ	
 006cf040	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_CTCWife_006cf040.cpp	??0CTCWife@@QAE@AAVCThing@@@Z	
 006cf1d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_CTCWife_006cf1d0.cpp	??1CTCWife@@UAE@XZ	
 006cf3b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6c/CTCWife_InitWifeAtEndOfMarriageFrescoStartFadeIn_006cf3b0.cpp	?InitWifeAtEndOfMarriageFrescoStartFadeIn@CTCWife@@QAEXXZ	
@@ -17769,7 +17769,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 006e0df0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_IsParticleCreationDisabled_006e0df0.cpp	?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ	
 006e0e80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_SendCreationCriteriaSound_006e0e80.cpp	?SendCreationCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z	
 006e0f10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_SendDestructionCriteriaSound_006e0f10.cpp	?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z	
-006e0fa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnDie_006e0fa0.cpp	?OnDie@CTCDParticleEmitter@@QAEXXZ	
+006e0fa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnDie_006e0fa0.cpp	?OnDie@CTCDParticleEmitter@@UAEXXZ	
 006e0fc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_OnSetInLimbo_006e0fc0.cpp	?OnSetInLimbo@CTCDParticleEmitter@@UAEX_N@Z	
 006e1020	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetAsDrawable_006e1020.cpp	?SetAsDrawable@CTCDParticleEmitter@@QAEX_N@Z	
 006e1080	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/6e/CTCDParticleEmitter_SetPEmitter_006e1080.cpp	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	
@@ -18881,7 +18881,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00714cc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionTurnToFacePosition_Update_00714cc0.cpp	?Update@CActionTurnToFacePosition@NTCScriptedControl@@UAEXXZ	
 00714d30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnAdd_00714d30.cpp	?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ	
 00714e00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkBase_OnCleanup_00714e00.cpp	?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ	
-00714f60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@UAEXXZ	
+00714f60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionOverheadTalkToThing_DisplayText_00714f60.cpp	?DisplayText@CActionOverheadTalkToThing@NTCScriptedControl@@MAEXXZ	
 00715110	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_OnAdd_00715110.cpp	?OnAdd@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ	
 007152f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionFireProjectileWeapon_Update_007152f0.cpp	?Update@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ	
 007153b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_Update_007153b0.cpp	?Update@CActionPickUpGenericBox@NTCScriptedControl@@UAEXXZ	
@@ -18943,7 +18943,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00718cc0	MATCH	-	n	rebuild/src/compiled/00/71/std_copyptrs_00718cc0.cpp	??$__copy_ptrs@PBU?$pair@MW4EConversationAttitude@@@std@@PAU12@@std@@YIPAU?$pair@MW4EConversationAttitude@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	
 00718d10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/std_copy_00718d10.cpp	??$__copy@PBU?$pair@MVCCharString@@@std@@PAU12@H@std@@YIPAU?$pair@MVCCharString@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	
 00718d50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/CCreatureActionPerformExpression_CCreatureActionPerformExpression_00718d50.cpp	??1CCreatureAction_PerformExpression@@UAE@XZ	
-00718d90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkedTo_GetActionName_00718d90.cpp	?GetActionName@CActionTalkedTo@NTCScriptedControl@@QAE?AVCCharString@@XZ	
+00718d90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionTalkedTo_GetActionName_00718d90.cpp	?GetActionName@CActionTalkedTo@NTCScriptedControl@@UBE?AVCCharString@@XZ	
 00718db0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/CActionDoCreatureAction_GetActionName_00718db0.cpp	?GetActionName@CActionDoCreatureAction@@QAE?AVCCharString@@XZ	
 00718dd0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionSummonerLightningAttackTarget_GetActionName_00718dd0.cpp	?GetActionName@CActionSummonerLightningAttackTarget@NTCScriptedControl@@UBE?AVCCharString@@XZ	
 00718df0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_GetActionName_00718df0.cpp	?GetActionName@CActionPickUpGenericBox@NTCScriptedControl@@UBE?AVCCharString@@XZ	
@@ -19285,7 +19285,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00724fc0	MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_ClearMovement_00724fc0.cpp	?ClearMovement@CTCPhysicsControlled@@QAEXXZ	
 00725000	MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_SetForcedMoveToPos_00725000.cpp	?SetForcedMoveToPos@CTCPhysicsControlled@@QAEXABVC3DVector@@_N@Z	
 00725040	MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_FillPhysicsDebugInfoForSelf_00725040.cpp	?FillPhysicsDebugInfoForSelf@CTCPhysicsControlled@@UBEXAAVCPhysicsDebugInfo@@@Z	
-00725060	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_ApplyControlledAcceleration_00725060.cpp	?ApplyControlledAcceleration@CTCPhysicsControlled@@QAEXABVC3DVector@@M@Z	
+00725060	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_ApplyControlledAcceleration_00725060.cpp	?ApplyControlledAcceleration@CTCPhysicsControlled@@UAEXABVC3DVector@@M@Z	
 00725250	MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_AddImpulseVelocity_00725250.cpp	?AddImpulseVelocity@CTCPhysicsControlled@@QAEXABVC3DVector@@@Z	
 00725290	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_UpdateOnSurface_00725290.cpp	?UpdateOnSurface@CTCPhysicsControlled@@QAEXABU?$vector@PAVCThing@@@@AAVC3DVector@@@Z	
 007254b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCPhysicsControlled_AdjustThingListForDebugHelpers_007254b0.cpp	?AdjustThingListForDebugHelpers@CTCPhysicsControlled@@AAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	
@@ -19378,7 +19378,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00729c30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_SetEntranceAsLocked_00729c30.cpp	?SetEntranceAsLocked@CTCActionUseScriptedHook@@QAEX_N@Z	
 00729c50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GetRegionEntranceName_00729c50.cpp	?GetRegionEntranceName@CTCActionUseScriptedHook@@QBEABVCCharString@@XZ	
 00729ca0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GetRegionEntranceDisplayName_00729ca0.cpp	?GetRegionEntranceDisplayName@CTCActionUseScriptedHook@@QBEABVCCharString@@XZ	
-00729cf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_OnSerialise_00729cf0.cpp	?OnSerialise@CTCActionUseScriptedHook@@QAEXAAVCPersistContext@@_N@Z	
+00729cf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_OnSerialise_00729cf0.cpp	?OnSerialise@CTCActionUseScriptedHook@@UAEXAAVCPersistContext@@_N@Z	
 00729f60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_OnInitialActivate_00729f60.cpp	?OnInitialActivate@CTCActionUseScriptedHook@@UAEXXZ	
 0072a090	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GlobalUpdate_0072a090.cpp	?GlobalUpdate@CTCActionUseScriptedHook@@UAEX_N@Z	
 0072a3e0	MATCH	-	n	rebuild/src/compiled/00/72/CTCActionUseScriptedHook_GetInterfaceType_0072a3e0.cpp	?GetInterfaceType@CTCActionUseScriptedHook@@UBE?AW4ETCInterfaceType@@XZ	
@@ -19426,7 +19426,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0072bc60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_CancelAbilitiesForCutscene_0072bc60.cpp	?CancelAbilitiesForCutscene@CTCSpecialAbilities@@QAEXXZ	
 0072bec0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_ResumeAbilitiesForCutscene_0072bec0.cpp	?ResumeAbilitiesForCutscene@CTCSpecialAbilities@@QAEXXZ	
 0072c230	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCUndeadSoul_FrameUpdate_0072c230.cpp	?FrameUpdate@CTCUndeadSoul@@UAEXXZ	
-0072c370	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_FrameUpdate_0072c370.cpp	?FrameUpdate@CTCSpecialAbilities@@QAEXXZ	
+0072c370	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_FrameUpdate_0072c370.cpp	?FrameUpdate@CTCSpecialAbilities@@UAEXXZ	
 0072c3c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_OnSetInLimbo_0072c3c0.cpp	?OnSetInLimbo@CTCSpecialAbilities@@UAEX_N@Z	
 0072c430	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_IsAbilityAvailable_0072c430.cpp	?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z	
 0072c680	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/72/CTCSpecialAbilities_SetupLightningSpell_0072c680.cpp	?SetupLightningSpell@CTCSpecialAbilities@@AAE_NXZ	
@@ -19649,7 +19649,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007366c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/CTCCombat_RemoveMeleeFlourishAbility_007366c0.cpp	?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z	
 00736760	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/CTCCombat_UpdateFlourishParticles_00736760.cpp	?UpdateFlourishParticles@CTCCombat@@AAEXXZ	
 00736910	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/global_GiveHeroMeleeAbility_00736910.cpp	?GiveHeroMeleeAbility@?A0x96ca0ac0@@YIXJ_N@Z	
-00736ad0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/CTCCombat_OnInitialActivate_00736ad0.cpp	?OnInitialActivate@CTCCombat@@UAEXXZ	
+00736ad0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/CTCCombat_OnInitialActivate_00736ad0.cpp	?OnInitialActivate@CTCCombat@@EAEXXZ	
 00736ae0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/73/CTCCombat_FrameUpdate_00736ae0.cpp	?FrameUpdate@CTCCombat@@EAEXXZ	
 00736e10	MATCH	-	n	rebuild/src/compiled/00/73/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00736e10.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
 00736e30	MATCH	-	n	rebuild/src/compiled/00/73/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00736e30.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
@@ -20527,7 +20527,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0074e860	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/CTCContainerRewardHero_GetRewardItems_0074e860.cpp	?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z	
 0074ec50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/CTCContainerRewardHero_CreateItemPickupContainer_0074ec50.cpp	?CreateItemPickupContainer@CTCContainerRewardHero@@IAEXXZ	
 0074ee90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/CTCContainerRewardHero_RewardHeroWithItems_0074ee90.cpp	?RewardHeroWithItems@CTCContainerRewardHero@@QAE_NXZ	
-0074f080	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/CTCContainerRewardHero_OnDie_0074f080.cpp	?OnDie@CTCContainerRewardHero@@QAEXXZ	
+0074f080	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/74/CTCContainerRewardHero_OnDie_0074f080.cpp	?OnDie@CTCContainerRewardHero@@UAEXXZ	
 0074f210	MATCH	-	n	rebuild/src/compiled/00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f210.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
 0074f230	MATCH	-	n	rebuild/src/compiled/00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f230.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
 0074f250	MATCH	-	n	rebuild/src/compiled/00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f250.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
@@ -20776,7 +20776,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00759a50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_GetFacingAngleXY_00759a50.cpp	?GetFacingAngleXY@CTCPhysicsRigidBody@@UBEMXZ	
 00759ab0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_GetFacingAngleYZ_00759ab0.cpp	?GetFacingAngleYZ@CTCPhysicsRigidBody@@UBEMXZ	
 00759b20	MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_GetFacingVector_00759b20.cpp	?GetFacingVector@CTCPhysicsRigidBody@@UBE?AVC3DVector@@XZ	
-00759b40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_GetRHSet_00759b40.cpp	?GetRHSet@CTCPhysicsRigidBody@@QBE?AVCRightHandedSet@@M@Z	
+00759b40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_GetRHSet_00759b40.cpp	?GetRHSet@CTCPhysicsRigidBody@@UBE?AVCRightHandedSet@@M@Z	
 00759d30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_ComputeForces_00759d30.cpp	?ComputeForces@CTCPhysicsRigidBody@@AAEXAAVCRigidBodyConfig@CRigidBody@@@Z	
 00759ec0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_CalculateVertices_00759ec0.cpp	?CalculateVertices@CTCPhysicsRigidBody@@AAEXAAVCRigidBodyConfig@CRigidBody@@@Z	
 00759f80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCPhysicsRigidBody_Integrate_00759f80.cpp	?Integrate@CTCPhysicsRigidBody@@AAEXM@Z	
@@ -20832,7 +20832,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0075c940	MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_IsLeafCriteriaMet_0075c940.cpp	?IsLeafCriteriaMet@CTCCameraPointDefinitionBase@@UAE_NXZ	
 0075c950	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_scalardeletingdestructor_0075c950.cpp	?ScalarDeletingDestructor@CTCCameraPointDefinitionBase@@QAEPAXI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?ScalarDeletingDestructor@CTCCameraPointDefinitionBase@@QAEPAXI@Z
 0075c9b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScriptedSplineCKeyCamera_GetEvent_0075c9b0.cpp	?GetEvent@CKeyCamera@CTCCameraPointScriptedSpline@@QBE?AVCCharString@@XZ	
-0075cad0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointTrack_UpdateActiveCameraPosition_0075cad0.cpp	?UpdateActiveCameraPosition@CTCCameraPointTrack@@QAEXXZ	
+0075cad0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointTrack_UpdateActiveCameraPosition_0075cad0.cpp	?UpdateActiveCameraPosition@CTCCameraPointTrack@@MAEXXZ	
 0075cc60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScripted_CTCCameraPointScripted_0075cc60.cpp	??0CTCCameraPointScripted@@QAE@AAVCThing@@@Z	
 0075ccb0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScripted_GetLookDirection_0075ccb0.cpp	?GetLookDirection@CTCCameraPointScripted@@QBE?AVC3DVector@@PBVCRightHandedSet@@@Z	
 0075ccf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScripted_GetLookDirectionEnd_0075ccf0.cpp	?GetLookDirectionEnd@CTCCameraPointScripted@@QBE?AVC3DVector@@PBVCRightHandedSet@@@Z	
@@ -20847,7 +20847,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0075d140	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointFixedPoint_OnSerialseLeaf_0075d140.cpp	?OnSerialseLeaf@CTCCameraPointFixedPoint@@UAEXAAVCPersistContext@@@Z	
 0075d1c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointGeneralCase_OnSerialseLeaf_0075d1c0.cpp	?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z	
 0075d2b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_HasMessage_0075d2b0.cpp	?HasMessage@CTCCameraPointScriptedSpline@@QAE_NABVCCharString@@@Z	
-0075d320	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScripted_OnSerialseLeaf_0075d320.cpp	?OnSerialseLeaf@CTCCameraPointScripted@@QAEXAAVCPersistContext@@@Z	
+0075d320	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScripted_OnSerialseLeaf_0075d320.cpp	?OnSerialseLeaf@CTCCameraPointScripted@@UAEXAAVCPersistContext@@@Z	
 0075d580	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp	?UpdateCameraParams@CTCCameraPointScriptedSpline@@QAEMMAAVC3DVector@@0AAM1AA_NPBV2@PBVCRightHandedSet@@@Z	
 0075d8b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_IsCombatSplineValidForAnimAndThing_0075d8b0.cpp	?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z	
 0075d8f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointShapeActivationBase_IsLeafCriteriaMet_0075d8f0.cpp	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	
@@ -20856,7 +20856,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0075daa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointBuilding_IsLeafCriteriaMet_0075daa0.cpp	?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ	
 0075db90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointFixedDolly_GetFixedDollyVector_0075db90.cpp	?GetFixedDollyVector@CTCCameraPointFixedDolly@@QBE?AVC3DVector@@XZ	
 0075dc00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointTrack_Validate_0075dc00.cpp	?Validate@CTCCameraPointTrack@@UBE_NAAVCCharString@@@Z	
-0075dc60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointTrack_GetActiveCameraPosition_0075dc60.cpp	?GetActiveCameraPosition@CTCCameraPointTrack@@QBE?AVC3DVector@@XZ	
+0075dc60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointTrack_GetActiveCameraPosition_0075dc60.cpp	?GetActiveCameraPosition@CTCCameraPointTrack@@MBE?AVC3DVector@@XZ	
 0075dcf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCLook_IsTurningBody_0075dcf0.cpp	?AddAnimIndexToAvailableAnimList@CTCCameraPointScriptedSpline@@QAEXJ@Z	
 0075dd10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_CTCCameraPointScriptedSpline_0075dd10.cpp	??0CTCCameraPointScriptedSpline@@QAE@AAVCThing@@@Z	
 0075ddf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateSplines_0075ddf0.cpp	?UpdateSplines@CTCCameraPointScriptedSpline@@AAEXXZ	
@@ -21111,7 +21111,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0076aff0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/STLmapEObjectAugmentationTypeCObjectAugmentationSoundSet_operator_0076aff0.cpp	??A?$map@W4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@4@@std@@QAEAAVCObjectAugmentationSoundSet@@ABW4EObjectAugmentationType@@@Z	
 0076b0e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/CRetailVectorSPairCMember0099eae020_CRetailVectorSPairCMember0099eae020_0076b0e0.cpp	??1CRetailVector_SPairCMember_0099eae020@@QAE@XZ	
 0076b120	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/CArray_pushback_0076b120.cpp	?push_back@?$CArray@U?$pair@KVC3DVector@@@std@@@@QAEXABU?$pair@KVC3DVector@@@std@@@Z	
-0076b1a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/CRetailVectorSPairCMember0099eae020_CRetailVectorSPairCMember0099eae020_0076b1a0.cpp	??1CRetailVector_SPairCMember_0099eae020@@QAE@XZ	
+0076b1a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/CRetailVectorSPairCMember0099eae020_CRetailVectorSPairCMember0099eae020_0076b1a0.cpp	?_M_clear@?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@IAEXXZ	
 0076b1e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/stdvector_operator_0076b1e0.cpp	??4?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	
 0076b320	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/stdvector_operator_0076b320.cpp	??4?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@QAEAAV01@ABV01@@Z	
 0076b4d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/76/CLandscapeBackgroundPatch_vectordeletingdestructor_0076b4d0.cpp	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	
@@ -21340,7 +21340,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00774d20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_BuyItem_00774d20.cpp	?BuyItem@CTCShop@@QAEXJ@Z	
 007751a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_SetShopKeeper_007751a0.cpp	?SetShopKeeper@CTCShop@@QAEXPAVCThingCreatureBase@@@Z	
 00775350	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_UpdateStock_00775350.cpp	?UpdateStock@CTCShop@@QAEXXZ	
-00775b20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_OnInitialActivate_00775b20.cpp	?OnInitialActivate@CTCShop@@QAEXXZ	
+00775b20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_OnInitialActivate_00775b20.cpp	?OnInitialActivate@CTCShop@@UAEXXZ	
 00775b40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_FrameUpdate_00775b40.cpp	?FrameUpdate@CTCShop@@UAEXXZ	
 00775c60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/CTCShop_OnSerialise_00775c60.cpp	?OnSerialise@CTCShop@@UAEXAAVCPersistContext@@_N@Z	
 00776410	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/77/global_operator_00776410.cpp	??$?9VCThingCreatureBase@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	
@@ -21665,8 +21665,8 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007827a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_OnSerialise_007827a0.cpp	?OnSerialise@CTCBoastingArea@@MAEXAAVCPersistContext@@_N@Z	
 007827d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_OnHeroEnteringArea_007827d0.cpp	?OnHeroEnteringArea@CTCBoastingArea@@AAEXAAVCThing@@@Z	
 00782860	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_OnHeroLeavingArea_00782860.cpp	?OnHeroLeavingArea@CTCBoastingArea@@AAEXAAVCThing@@@Z	
-007828e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_FrameUpdate_007828e0.cpp	?FrameUpdate@CTCBoastingArea@@QAEXXZ	
-00782a90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_OnKill_00782a90.cpp	?OnKill@CTCBoastingArea@@QAEXXZ	
+007828e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_FrameUpdate_007828e0.cpp	?FrameUpdate@CTCBoastingArea@@UAEXXZ	
+00782a90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_OnKill_00782a90.cpp	?OnKill@CTCBoastingArea@@UAEXXZ	
 00782ad0	MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_GetInterfaceType_00782ad0.cpp	?GetInterfaceType@CTCBoastingArea@@UBE?AW4ETCInterfaceType@@XZ	
 00782ae0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_GetClassTypeName_00782ae0.cpp	?GetClassTypeName@CTCBoastingArea@@UBE?AVCCharString@@XZ	
 00782b00	MATCH	-	n	rebuild/src/compiled/00/78/CTCBoastingArea_HasFrameUpdate_00782b00.cpp	?HasFrameUpdate@CTCBoastingArea@@UBE_NXZ	
@@ -21809,7 +21809,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00787c18	MATCH	-	n	rebuild/src/compiled/00/78/CTCTrapBase_IsCurrentTrapToCauseKnockdown_00787c18.cpp	?IsCurrentTrapToCauseKnockdown@CTCTrapBase@@QBE_NXZ	
 00787c1b	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCTrapBase_IsOpen_00787c1b.cpp	?GetTarget_00787c1b@CClass_00787c1b@@UAEPAVCBaseObject@@XZ	LEAF_NOT_GRADED leaf=IsOpen graded=?GetTarget_00787c1b@CClass_00787c1b@@UAEPAVCBaseObject@@XZ
 00787c23	MATCH	-	n	rebuild/src/compiled/00/78/C3DAnimation2_CanRelocateData_00787c23.cpp	?fn_00787c23@@YIHPAUCR@@@Z	LEAF_NOT_GRADED leaf=CanRelocateData graded=?fn_00787c23@@YIHPAUCR@@@Z
-00787c34	MATCH	-	n	rebuild/src/compiled/00/78/CTCProjectileTrap_ResetTrap_00787c34.cpp	?ResetTrap@CTCProjectileTrap@@QAEXXZ	
+00787c34	MATCH	-	n	rebuild/src/compiled/00/78/CTCProjectileTrap_ResetTrap_00787c34.cpp	?ResetTrap@CTCProjectileTrap@@MAEXXZ	
 00787c35	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCTrapBase_SetTransitionParams_00787c35.cpp	?SetTransitionParams@CTCTrapBase@@IAEXMM@Z	
 00787c62	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/global_GetUpdateTimeForThing_00787c62.cpp	?GetUpdateTimeForThing@?A0xbacf6676@@YIMABVCThing@@ABVCWorld@@@Z	
 00787ca5	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCProjectileTrap_TriggerTrap_00787ca5.cpp	?TriggerTrap@CTCProjectileTrap@@MAEXXZ	
@@ -21817,7 +21817,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00787d94	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCTrapBase_OnKill_00787d94.cpp	?OnKill@CTCTrapBase@@UAEXXZ	
 00787dbc	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCMeleeTrap_CTCMeleeTrap_00787dbc.cpp	??0CTCMeleeTrap@@QAE@AAVCThing@@@Z	
 00787ddc	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCProjectileTrap_CTCProjectileTrap_00787ddc.cpp	??0CTCProjectileTrap@@QAE@AAVCThing@@@Z	
-00787e12	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCProjectileTrap_UpdateTrap_00787e12.cpp	?UpdateTrap@CTCProjectileTrap@@QAEXXZ	
+00787e12	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCProjectileTrap_UpdateTrap_00787e12.cpp	?UpdateTrap@CTCProjectileTrap@@MAEXXZ	
 00787f29	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseStrikeAnimation_00787f29.cpp	?InitialiseStrikeAnimation@CTCMeleeTrap@@AAEXABVCAnimationEntry@@@Z	
 0078809b	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseAnimation_0078809b.cpp	?InitialiseAnimation@CTCMeleeTrap@@AAEXABVCCharString@@_N@Z	
 00788198	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseContinuousPlay_00788198.cpp	?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ	
@@ -21987,7 +21987,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0078f8f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCDivineWrath_CancelForCutscene_0078f8f0.cpp	?CancelForCutscene@CTCDivineWrath@@QAEXXZ	
 0078faf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCDivineWrath_FinalCleanup_0078faf0.cpp	?FinalCleanup@CTCDivineWrath@@AAEXXZ	
 0078fd40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCDivineWrath_OnKill_0078fd40.cpp	?OnKill@CTCDivineWrath@@UAEXXZ	
-0078fd50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCDivineWrath_FinalCleanup_0078fd50.cpp	_CTCDivineWrath_FinalCleanup	
+0078fd50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCDivineWrath_FinalCleanup_0078fd50.cpp	?OnRemove@CTCDivineWrath@@UAEXXZ	
 0078fd60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/78/CTCDivineWrath_FrameUpdate_0078fd60.cpp	?FrameUpdate@CTCDivineWrath@@UAEXXZ	
 007921a0	MATCH	-	n	rebuild/src/compiled/00/79/CUnprovenRbTree007921A0_begin_007921a0.cpp	?begin@CUnprovenRbTree_007921A0@@QAE?AUiterator@1@XZ	
 007921b0	MATCH	-	n	rebuild/src/compiled/00/79/CUnprovenRbTree007921A0_end_007921b0.cpp	?end@CUnprovenRbTree_007921A0@@QAE?AUiterator@1@XZ	
@@ -22047,7 +22047,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00794e60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCUnholyPower_CancelForCutscene_00794e60.cpp	?CancelForCutscene@CTCUnholyPower@@QAEXXZ	
 00795090	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCUnholyPower_FinalCleanup_00795090.cpp	?FinalCleanup@CTCUnholyPower@@AAEXXZ	
 007952e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCUnholyPower_OnKill_007952e0.cpp	?OnKill@CTCUnholyPower@@UAEXXZ	
-007952f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCUnholyPower_FinalCleanup_007952f0.cpp	_CTCUnholyPower_FinalCleanup	
+007952f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCUnholyPower_FinalCleanup_007952f0.cpp	?OnRemove@CTCUnholyPower@@UAEXXZ	
 00795300	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCUnholyPower_FrameUpdate_00795300.cpp	?FrameUpdate@CTCUnholyPower@@UAEXXZ	
 00797740	MATCH	-	n	rebuild/src/compiled/00/79/stdRbtreeCThingCreatureBasestdpairCThingCreatureBaseconstCTCUnholyPowerPerCreatu_begin_00797740.cpp	?begin@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@XZ	
 00797750	MATCH	-	n	rebuild/src/compiled/00/79/stdRbtreeCThingCreatureBasestdpairCThingCreatureBaseconstCTCUnholyPowerPerCreatu_end_00797750.cpp	?end@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@2@XZ	
@@ -22123,7 +22123,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0079a4b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCShopKeeper_scalardeletingdestructor_0079a4b0.cpp	?CTCShopKeeper_scalar_deleting_destructor@@YIPAXPAVCTCShopKeeper@@HI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CTCShopKeeper_scalar_deleting_destructor@@YIPAXPAVCTCShopKeeper@@HI@Z
 0079a4d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCShopKeeper_CTCShopKeeper_0079a4d0.cpp	??1CTCShopKeeper@@UAE@XZ	
 0079a5f0	MATCH	-	n	rebuild/src/compiled/00/79/CTCSummonSpell_OnKill_0079a5f0.cpp	?OnKill@CTCSummonSpell@@UAEXXZ	
-0079a600	MATCH	-	n	rebuild/src/compiled/00/79/CTCSummonSpell_FinalCleanup_0079a600.cpp	?FinalCleanup@CTCSummonSpell@@AAEXXZ	
+0079a600	MATCH	-	n	rebuild/src/compiled/00/79/CTCSummonSpell_FinalCleanup_0079a600.cpp	?OnRemove@CTCSummonSpell@@UAEXXZ	
 0079a610	MATCH	-	n	rebuild/src/compiled/00/79/CountReferences_CountReferences_0079a610.cpp	?M@C_0079a610@@QAEKXZ	
 0079a620	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCSummonSpell_CTCSummonSpell_0079a620.cpp	??1CTCSummonSpell@@UAE@XZ	
 0079a660	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCSummonSpell_CancelForCutscene_0079a660.cpp	?CancelForCutscene@CTCSummonSpell@@QAEXXZ	
@@ -22174,7 +22174,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0079d2d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCBulletTime_FinalCleanup_0079d2d0.cpp	?FinalCleanup@CTCBulletTime@@AAEXXZ	
 0079d360	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCBulletTime_CTCBulletTime_0079d360.cpp	??0CTCBulletTime@@QAE@AAVCThing@@@Z	
 0079d7c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCBulletTime_OnKill_0079d7c0.cpp	?OnKill@CTCBulletTime@@UAEXXZ	
-0079d7d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCBulletTime_FinalCleanup_0079d7d0.cpp	_CTCBulletTime_FinalCleanup	
+0079d7d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCBulletTime_FinalCleanup_0079d7d0.cpp	?OnRemove@CTCBulletTime@@UAEXXZ	
 0079d7e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCBulletTime_UnPause_0079d7e0.cpp	?UnPause@CTCBulletTime@@QAEXXZ	
 0079daf0	MATCH	-	n	rebuild/src/compiled/00/79/CDefPointerconstCSpecialAbilitiesBulletTimeDef_Release_0079daf0.cpp	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAEXXZ	
 0079db50	MATCH	-	n	rebuild/src/compiled/00/79/CDefPointerconstCSpecialAbilitiesBulletTimeDef_CDefPointer_0079db50.cpp	??1?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAE@XZ	
@@ -22203,7 +22203,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0079eb30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_FrameUpdate_0079eb30.cpp	?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ	
 0079ec10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_UnPause_0079ec10.cpp	?UnPause@CTCPhysicalShieldSpell@@QAEXXZ	
 0079ec70	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_OnKill_0079ec70.cpp	?OnKill@CTCPhysicalShieldSpell@@UAEXXZ	
-0079ec80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_FinalCleanup_0079ec80.cpp	_CTCPhysicalShieldSpell_FinalCleanup	
+0079ec80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_FinalCleanup_0079ec80.cpp	?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ	
 0079ecb0	MATCH	-	n	rebuild/src/compiled/00/79/CDefPointerconstCSpecialAbilitiesPhysicalShieldDef_Release_0079ecb0.cpp	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QAEXXZ	
 0079ee50	MATCH	-	n	rebuild/src/compiled/00/79/CDefPointerconstCSpecialAbilitiesPhysicalShieldDef_CDefPointer_0079ee50.cpp	??1?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QAE@XZ	
 0079eec0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/79/unattributed_FreeTreeCTreeOwner0079eec0_0079eec0.cpp	?FreeTree_CTreeOwner_0079eec0@CTreeOwner_0079eec0@@QAEXPAUSNode@@@Z	
@@ -22246,7 +22246,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007a0950	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_FinalCleanup_007a0950.cpp	?FinalCleanup@CTCWillLightning@@AAEXXZ	
 007a09b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp	??0CTCWillLightning@@QAE@AAVCThing@@@Z	
 007a0d70	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_OnKill_007a0d70.cpp	?OnKill@CTCWillLightning@@UAEXXZ	
-007a0d80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_FinalCleanup_007a0d80.cpp	_CTCWillLightning_FinalCleanup	
+007a0d80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_FinalCleanup_007a0d80.cpp	?OnRemove@CTCWillLightning@@UAEXXZ	
 007a0d90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_GetTargets_007a0d90.cpp	?GetTargets@CTCWillLightning@@AAE_NAAV?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@JPAVCThing@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@3@MMM_N@Z	
 007a1380	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightningCLightningBeam_Activate_007a1380.cpp	?Activate@CLightningBeam@CTCWillLightning@@QAEXXZ	
 007a16f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillLightning_InitialiseBeams_007a16f0.cpp	?InitialiseBeams@CTCWillLightning@@AAEXXZ	
@@ -22291,7 +22291,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007a4210	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CCountedPointer_CCountedPointer_007a4210.cpp	??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@PAVCLightningBeam@CTCWillLightning@@@Z	
 007a4260	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/STL_sort_007a4260.cpp	??$sort@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z	
 007a42f0	MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillEnflame_OnKill_007a42f0.cpp	?OnKill@CTCWillEnflame@@UAEXXZ	
-007a4300	MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillEnflame_FinalCleanup_007a4300.cpp	?FinalCleanup@CTCWillEnflame@@IAEXXZ	
+007a4300	MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillEnflame_FinalCleanup_007a4300.cpp	?OnRemove@CTCWillEnflame@@UAEXXZ	
 007a4310	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillEnflame_CTCWillEnflame_007a4310.cpp	??1CTCWillEnflame@@UAE@XZ	
 007a4350	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillEnflame_SetPTarget_007a4350.cpp	?SetPTarget@CTCWillEnflame@@QAEXPAVCThing@@_N@Z	
 007a43a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCWillEnflame_CTCWillEnflame_007a43a0.cpp	??0CTCWillEnflame@@QAE@AAVCThing@@@Z	
@@ -22307,7 +22307,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007a5190	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CThingSearchTools_GetAllThingsInRoughArea_007a5190.cpp	??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	
 007a5420	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CBaseObjectPropertyForwarder_NotifyOwnerProperty150_007a5420.cpp	?NotifyOwnerProperty150@CFlashPropertySender150@@QAEXXZ	LEAF_NOT_GRADED leaf=CFlash_ graded=?NotifyOwnerProperty150@CFlashPropertySender150@@QAEXXZ
 007a5440	MATCH	-	n	rebuild/src/compiled/00/7a/gapscan_sub007a5440_007a5440.cpp	?Hook@T@@QAEXXZ	LEAF_NOT_GRADED leaf=vfunc_14 graded=?Hook@T@@QAEXXZ
-007a5450	MATCH	-	n	rebuild/src/compiled/00/7a/CTCForcePushPower_FinalCleanup_007a5450.cpp	?FinalCleanup@CTCForcePushPower@@AAEXXZ	
+007a5450	MATCH	-	n	rebuild/src/compiled/00/7a/CTCForcePushPower_FinalCleanup_007a5450.cpp	?OnRemove@CTCForcePushPower@@UAEXXZ	
 007a5460	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCForcePushPower_CTCForcePushPower_007a5460.cpp	??1CTCForcePushPower@@UAE@XZ	
 007a54a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCForcePushPower_CTCForcePushPower_007a54a0.cpp	??0CTCForcePushPower@@QAE@AAVCThing@@@Z	
 007a5580	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCForcePushPower_PlayCastSound_007a5580.cpp	?PlayCastSound@CTCForcePushPower@@AAEXXZ	
@@ -22353,7 +22353,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007a75f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_FinalCleanup_007a75f0.cpp	?FinalCleanup@CTCBattleCharge@@AAEXXZ	
 007a76f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_CreateStartUpEffect_007a76f0.cpp	?CreateStartUpEffect@CTCBattleCharge@@AAEXXZ	
 007a7bd0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_OnKill_007a7bd0.cpp	?OnKill@CTCBattleCharge@@UAEXXZ	
-007a7be0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_FinalCleanup_007a7be0.cpp	_CTCBattleCharge_FinalCleanup	
+007a7be0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_FinalCleanup_007a7be0.cpp	?OnRemove@CTCBattleCharge@@UAEXXZ	
 007a7bf0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_FinishMove_007a7bf0.cpp	?FinishMove@CTCBattleCharge@@QAEXPAVCThingCreatureBase@@_N@Z	
 007a7d10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_CancelCharge_007a7d10.cpp	?CancelCharge@CTCBattleCharge@@QAEXXZ	LEAF_NOT_GRADED leaf=PrepareForLoad graded=?CancelCharge@CTCBattleCharge@@QAEXXZ
 007a7d20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCBattleCharge_CreateHitEffect_007a7d20.cpp	?CreateHitEffect@CTCBattleCharge@@AAEXXZ	
@@ -22443,7 +22443,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007ad7b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CPersistContextTransferableComponent_TransferIn_007ad7b0.cpp	?TransferIn@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	
 007ad7d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CPersistContextTransferableComponentEScriptingStateGroups_TransferOut_007ad7d0.cpp	?TransferOut@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	
 007ad7f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CPersistTraits_TransferBinaryIn_007ad7f0.cpp	?TransferBinaryIn@?$CPersistTraits@W4EScriptingStateGroups@@@@QAEXAAVCMemoryDataInputStream@@AAW4EScriptingStateGroups@@@Z	
-007ad880	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCAIScratchpad_OnCreate_007ad880.cpp	?OnCreate@CTCAIScratchpad@@QAEXXZ	
+007ad880	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCAIScratchpad_OnCreate_007ad880.cpp	?OnCreate@CTCAIScratchpad@@EAEXXZ	
 007ad9c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CDefClassBase_GetSubDefCAIScratchpadDef_007ad9c0.cpp	??$GetSubDef@VCAIScratchpadDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAIScratchpadDef@@@@@Z	
 007ada80	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCAIScratchpad_scalardeletingdestructor_007ada80.cpp	?CTCAIScratchpad_scalar_deleting_destructor@@YIPAXPAVCTCAIScratchpad@@HI@Z	
 007adaa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7a/CTCAIScratchpad_CTCAIScratchpad_007adaa0.cpp	??1CTCAIScratchpad@@UAE@XZ	
@@ -22765,7 +22765,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007bd80a	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_CTCShotDefinitionDrainLife_007bd80a.cpp	??1CTCShotDefinitionDrainLife@NThingShot@@UAE@XZ	
 007bd845	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_InitMovement_007bd845.cpp	?InitMovement@CTCShotDefinitionDrainLife@NThingShot@@MAEXXZ	
 007bdac7	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionDrainLife_UpdateCollision_007bdac7.cpp	?UpdateCollision@CTCShotDefinitionDrainLife@@QAEXPA_N@Z	
-007bdb66	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionNymphFun_OnCollision_007bdb66.cpp	?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	
+007bdb66	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionNymphFun_OnCollision_007bdb66.cpp	?OnCollision@CTCShotDefinitionNymphFun@NThingShot@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	
 007bdcfc	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/CTCShotDefinitionMultiArrow_GetShotDamage_007bdcfc.cpp	?GetShotDamage@CTCShotDefinitionMultiArrow@@QBEMXZ	
 007bdd77	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionMultiArrow_InitAttachedEffects_007bdd77.cpp	?InitAttachedEffects@CTCShotDefinitionMultiArrow@NThingShot@@MAEXXZ	
 007bde31	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7b/NThingShotCTCShotDefinitionFireballSpell_OnCollision_007bde31.cpp	?OnCollision@CTCShotDefinitionFireballSpell@NThingShot@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	
@@ -22842,7 +22842,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007c2d10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CThingSearchTools_GetAllThingsInRoughArea_007c2d10.cpp	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0xd8a2d73f@@VCThingFilter_SolidToThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0xd8a2d73f@@VCThingFilter_SolidToThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	
 007c3000	MATCH	-	n	rebuild/src/compiled/00/7c/E2_E2_007c3000.cpp	?M@C007c3000@@QAEXXZ	
 007c3020	MATCH	-	n	rebuild/src/compiled/00/7c/CTCDrainLife_OnKill_007c3020.cpp	?OnKill@CTCDrainLife@@UAEXXZ	
-007c3030	MATCH	-	n	rebuild/src/compiled/00/7c/CTCDrainLife_FinalCleanup_007c3030.cpp	?FinalCleanup@CTCDrainLife@@AAEXXZ	
+007c3030	MATCH	-	n	rebuild/src/compiled/00/7c/CTCDrainLife_FinalCleanup_007c3030.cpp	?OnRemove@CTCDrainLife@@UAEXXZ	
 007c3040	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCDrainLife_SetAICast_007c3040.cpp	?SetAICast@CTCDrainLife@@QAEXJJ@Z	
 007c3070	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CCreatureActionBase_GetActionSpeedParameter_007c3070.cpp	?GetActionSpeedParameter@CCreatureActionBase@@QAEJXZ	
 007c30e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCDrainLife_CTCDrainLife_007c30e0.cpp	??0CTCDrainLife@@QAE@AAVCThing@@@Z	
@@ -22867,7 +22867,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007c3fb0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_FrameUpdate_007c3fb0.cpp	?FrameUpdate@CTCHealLife@@UAEXXZ	
 007c4320	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_FinalCleanup_007c4320.cpp	?FinalCleanup@CTCHealLife@@AAEXXZ	
 007c4410	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_OnKill_007c4410.cpp	?OnKill@CTCHealLife@@UAEXXZ	
-007c4420	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_FinalCleanup_007c4420.cpp	_CTCHealLife_FinalCleanup	
+007c4420	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_FinalCleanup_007c4420.cpp	?OnRemove@CTCHealLife@@UAEXXZ	
 007c4430	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_StartHealingEffect_007c4430.cpp	?StartHealingEffect@CTCHealLife@@QAEXXZ	
 007c4bd0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCHealLife_CTCHealLife_007c4bd0.cpp	??0CTCHealLife@@QAE@AAVCThing@@@Z	
 007c4d20	MATCH	-	n	rebuild/src/compiled/00/7c/CDefPointerconstCSpecialAbilitiesHealLifeDef_Release_007c4d20.cpp	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAEXXZ	
@@ -22887,7 +22887,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007c53f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_IsThingGhostSword_007c53f0.cpp	?IsThingGhostSword@CTCGhostSword@@SI_NPBVCThing@@@Z	
 007c5440	MATCH	-	n	rebuild/src/compiled/00/7c/AddExclusiveObserver_AddExclusiveObserver_007c5440.cpp	?M@C_007c5440@@QAEXK@Z	
 007c5460	MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_OnKill_007c5460.cpp	?OnKill@CTCGhostSword@@UAEXXZ	
-007c5470	MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_FinalCleanup_007c5470.cpp	?FinalCleanup@CTCGhostSword@@AAEXXZ	
+007c5470	MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_FinalCleanup_007c5470.cpp	?OnRemove@CTCGhostSword@@UAEXXZ	
 007c5480	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_CancelForCutscene_007c5480.cpp	?CancelForCutscene@CTCGhostSword@@QAEXXZ	
 007c54f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_ResumeForCutscene_007c54f0.cpp	?ResumeForCutscene@CTCGhostSword@@QAEXXZ	
 007c5560	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCGhostSword_CTCGhostSword_007c5560.cpp	??0CTCGhostSword@@QAE@AAVCThing@@@Z	
@@ -22957,7 +22957,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007c8fd0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_CancelMove_007c8fd0.cpp	?CancelMove@CTCFireballSpell@@QAEXXZ	
 007c90a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_FinalCleanup_007c90a0.cpp	?FinalCleanup@CTCFireballSpell@@AAEXXZ	
 007c9160	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_OnKill_007c9160.cpp	?OnKill@CTCFireballSpell@@UAEXXZ	
-007c9170	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_FinalCleanup_007c9170.cpp	_CTCFireballSpell_FinalCleanup	
+007c9170	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_FinalCleanup_007c9170.cpp	?OnRemove@CTCFireballSpell@@UAEXXZ	
 007c9180	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_FinishSpell_007c9180.cpp	?FinishSpell@CTCFireballSpell@@QAEXXZ	
 007c93b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_FrameUpdate_007c93b0.cpp	?FrameUpdate@CTCFireballSpell@@UAEXXZ	
 007c9580	MATCH	-	n	rebuild/src/compiled/00/7c/CTCFireballSpell_GetInterfaceType_007c9580.cpp	?GetInterfaceType@CTCFireballSpell@@UBE?AW4ETCInterfaceType@@XZ	
@@ -23044,7 +23044,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007ccb00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_StartMultiHit_007ccb00.cpp	?StartMultiHit@CTCMultiStrike@@QAEXABVCHitParameters@@PAVCThing@@@Z	
 007ccd70	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_FinalCleanup_007ccd70.cpp	?FinalCleanup@CTCMultiStrike@@AAEXXZ	
 007cce00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_OnKill_007cce00.cpp	?OnKill@CTCMultiStrike@@UAEXXZ	
-007cce10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_FinalCleanup_007cce10.cpp	_CTCMultiStrike_FinalCleanup	
+007cce10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_FinalCleanup_007cce10.cpp	?OnRemove@CTCMultiStrike@@UAEXXZ	
 007cce20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_FrameUpdate_007cce20.cpp	?FrameUpdate@CTCMultiStrike@@UAEXXZ	
 007ccf50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_ApplyEffectOnWeapon_007ccf50.cpp	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	
 007cd390	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCMultiStrike_CTCMultiStrike_007cd390.cpp	??0CTCMultiStrike@@QAE@AAVCThing@@@Z	
@@ -23059,7 +23059,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007cd8c0	MATCH	-	n	rebuild/src/compiled/00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007cd8c0.cpp	?Release@CIVCP@@QAEXXZ	
 007cd930	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_FinalCleanup_007cd930.cpp	?FinalCleanup@CTCBurntEffect@@AAEXXZ	
 007cd980	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_OnKill_007cd980.cpp	?OnKill@CTCBurntEffect@@UAEXXZ	
-007cd990	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_FinalCleanup_007cd990.cpp	_CTCBurntEffect_FinalCleanup	
+007cd990	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_FinalCleanup_007cd990.cpp	?OnRemove@CTCBurntEffect@@UAEXXZ	
 007cd9a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_FrameUpdate_007cd9a0.cpp	?FrameUpdate@CTCBurntEffect@@UAEXXZ	
 007cdc20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_CTCBurntEffect_007cdc20.cpp	??1CTCBurntEffect@@UAE@XZ	
 007cdd10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCBurntEffect_Reset_007cdd10.cpp	?Reset@CTCBurntEffect@@QAEXXZ	
@@ -23089,7 +23089,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007cee40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_FrameUpdate_007cee40.cpp	?FrameUpdate@CTCCreatureTintEffect@@UAEXXZ	
 007cf040	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_FinalCleanup_007cf040.cpp	?FinalCleanup@CTCCreatureTintEffect@@AAEXXZ	
 007cf090	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_OnKill_007cf090.cpp	?OnKill@CTCCreatureTintEffect@@UAEXXZ	
-007cf0a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_FinalCleanup_007cf0a0.cpp	_CTCCreatureTintEffect_FinalCleanup	
+007cf0a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_FinalCleanup_007cf0a0.cpp	?OnRemove@CTCCreatureTintEffect@@UAEXXZ	
 007cf0b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_CTCCreatureTintEffect_007cf0b0.cpp	??1CTCCreatureTintEffect@@UAE@XZ	
 007cf110	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7c/CTCCreatureTintEffect_CTCCreatureTintEffect_007cf110.cpp	??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z	
 007cf250	MATCH	-	n	rebuild/src/compiled/00/7c/CDefPointerconstCSpecialAbilitiesCreatureTintDef_Release_007cf250.cpp	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@QAEXXZ	
@@ -23265,7 +23265,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007da1a0	MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_CanSplit_007da1a0.cpp	?CanSplit@CTCTavernGameCardBlackjack@@QAE_NXZ	
 007da230	MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_GetHandValue_007da230.cpp	?GetHandValue@CTCTavernGameCardBlackjack@@QAEJPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@_N@Z	
 007da290	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_TurnPlayerCards_007da290.cpp	?TurnPlayerCards@CTCTavernGameCardBlackjack@@QAEXXZ	
-007da360	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_FrameUpdate_007da360.cpp	?FrameUpdate@CTCTavernGameCardBlackjack@@QAEXXZ	
+007da360	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_FrameUpdate_007da360.cpp	?FrameUpdate@CTCTavernGameCardBlackjack@@UAEXXZ	
 007da3a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_GetWinPhrase_007da3a0.cpp	?GetWinPhrase@CTCTavernGameCardBlackjack@@UAE?AVCWideString@@XZ	
 007da400	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_GetCurrentScore_007da400.cpp	?GetCurrentScore@CTCTavernGameCardBlackjack@@UAE?AVCWideString@@XZ	
 007da520	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7d/CTCTavernGameCardBlackjack_GetRequiredScore_007da520.cpp	?GetRequiredScore@CTCTavernGameCardBlackjack@@UAE?AVCWideString@@XZ	
@@ -23381,7 +23381,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007e0600	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCTeleporter_scalardeletingdestructor_007e0600.cpp	?ScalarDeletingDestructor@CTCTeleporter@@QAEPAXI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?ScalarDeletingDestructor@CTCTeleporter@@QAEPAXI@Z
 007e0670	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670.cpp	?SetSprinting@CTCHeroSpecialMovement_Retail@@QAEX_N@Z	
 007e0700	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_IsAvailableForSprint_007e0700.cpp	?IsAvailableForSprint@CTCHeroSpecialMovement_Retail@@QBE_NXZ	
-007e0750	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_FrameUpdate_007e0750.cpp	?FrameUpdate@CTCHeroSpecialMovement@@QAEXXZ	
+007e0750	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_FrameUpdate_007e0750.cpp	?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ	
 007e08e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_CTCHeroSpecialMovement_007e08e0.cpp	??0CTCHeroSpecialMovement@@QAE@AAVCThing@@@Z	
 007e0910	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_OnCreate_007e0910.cpp	?OnCreate@CTCHeroSpecialMovement@@UAEXXZ	
 007e0980	MATCH	-	n	rebuild/src/compiled/00/7e/CDefPointerconstCHeroSpecialMovementDef_Release_007e0980.cpp	?Release@?$CDefPointer@$$CBVCHeroSpecialMovementDef@@@@QAEXXZ	
@@ -23433,7 +23433,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007e1cb0	MATCH	-	n	rebuild/src/compiled/00/7e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007e1cb0.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
 007e1d10	MATCH	-	n	rebuild/src/compiled/00/7e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007e1d10.cpp	?Reset@AutoTinyCountedHandle@@QAEXXZ	
 007e1d30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CDefClassBase_GetSubDefCBonusItemDef_007e1d30.cpp	??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z	
-007e1df0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCCarriedActionUseRead_OnCreate_007e1df0.cpp	?OnCreate@CTCCarriedActionUseRead@@QAEXXZ	
+007e1df0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCCarriedActionUseRead_OnCreate_007e1df0.cpp	?OnCreate@CTCCarriedActionUseRead@@UAEXXZ	
 007e1e00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCCarriedActionUseRead_OnSerialise_007e1e00.cpp	?OnSerialise@CTCCarriedActionUseRead@@MAEXAAVCPersistContext@@_N@Z	
 007e1e30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CCarriedReadableDef_Transfer_007e1e30.cpp	?Transfer@CCarriedReadableDef@@UAEXAAVCPersistContext@@@Z	
 007e1eb0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCCarriedActionUseRead_vfunc28_007e1eb0.cpp	?vfunc_28@CTCCarriedActionUseRead@@QAEXPAVCThing@@@Z	
@@ -23468,7 +23468,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007e2d70	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCFineDialogue_scalardeletingdestructor_007e2d70.cpp	??_GCTCFineDialogue@@UAEPAXI@Z	
 007e2da0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCWobble_SetWobbleParameters_007e2da0.cpp	?SetWobbleParameters@CTCWobble@@QAEXMM@Z	
 007e2df0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCWobble_OnInitialActivate_007e2df0.cpp	?OnInitialActivate@CTCWobble@@UAEXXZ	
-007e2f00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCWobble_FrameUpdate_007e2f00.cpp	?FrameUpdate@CTCWobble@@QAEXXZ	
+007e2f00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCWobble_FrameUpdate_007e2f00.cpp	?FrameUpdate@CTCWobble@@UAEXXZ	
 007e3010	MATCH	-	n	rebuild/src/compiled/00/7e/CTCCameraCollision_CTCCameraCollisionHasCameraPhysicsMeshObject2_007e3010.cpp	?HasCameraPhysicsMeshObject@CTCCameraCollision@@QBE_NXZ	
 007e3020	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCCameraCollision_CTCCameraCollision_007e3020.cpp	??0CTCCameraCollision@@QAE@AAVCThing@@@Z	
 007e3040	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCCameraCollision_OnCreate_007e3040.cpp	?OnCreate@CTCCameraCollision@@UAEXXZ	
@@ -23561,7 +23561,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007e5b30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCFireRangedWeaponOnLeavingStateGroup_OnInitialActivate_007e5b30.cpp	?OnInitialActivate@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ	
 007e5b40	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCFireRangedWeaponOnLeavingStateGroup_Cleanup_007e5b40.cpp	?Cleanup@CTCFireRangedWeaponOnLeavingStateGroup@@SIXAAVCThingAICreature@@@Z	
 007e5b90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCFireRangedWeaponOnLeavingStateGroup_FrameUpdate_007e5b90.cpp	?FrameUpdate@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ	
-007e5cc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCFireRangedWeaponOnLeavingStateGroup_FinalCleanup_007e5cc0.cpp	?FinalCleanup@CTCFireRangedWeaponOnLeavingStateGroup@@QAEXXZ	
+007e5cc0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCFireRangedWeaponOnLeavingStateGroup_FinalCleanup_007e5cc0.cpp	?OnRemove@CTCFireRangedWeaponOnLeavingStateGroup@@UAEXXZ	
 007e5d00	MATCH	-	n	rebuild/src/compiled/00/7e/CTCOracleMinigame_OutputsFiring_007e5d00.cpp	?OutputsFiring@CTCOracleMinigame@@QAE_NXZ	
 007e5d20	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCOracleMinigame_PlayGame_007e5d20.cpp	?PlayGame@CTCOracleMinigame@@QAEXXZ	
 007e5f00	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7e/CTCOracleMinigame_CTCOracleMinigame_007e5f00.cpp	??0CTCOracleMinigame@@QAE@AAVCThing@@@Z	
@@ -23993,7 +23993,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 007f83f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_SetTarget_007f83f0.cpp	?SetTarget@CTCCreatureItemLevitationNymph@@QAEXPAVCThing@@MM@Z	
 007f8490	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CTCCreatureItemLevitationBase_PopItem_007f8490.cpp	?PopItem@CTCCreatureItemLevitationBase@@IAEXXZ	
 007f84c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CTCCreatureItemLevitationNymph_UpdateLevitationTarget_007f84c0.cpp	?UpdateLevitationTarget@CTCCreatureItemLevitationNymph@@QAEXXZ	
-007f8540	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CTCCreatureItemLevitationHero_LeafUpdate_007f8540.cpp	?LeafUpdate@CTCCreatureItemLevitationHero@@UAEXXZ	
+007f8540	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CTCCreatureItemLevitationHero_LeafUpdate_007f8540.cpp	?LeafUpdate@CTCCreatureItemLevitationHero@@MAEXXZ	
 007f8760	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/std_foreach_007f8760.cpp	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@USKillThing@@@std@@YI?AUSKillThing@@PAV?$CIntelligentPointer@VCThing@@@@0U1@@Z	
 007f87a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CDefClassBase_GetSubDefCParticleAttacherDef_007f87a0.cpp	??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z	
 007f8860	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/7f/CTCParticleAttacher_DetachParticles_007f8860.cpp	?DetachParticles@CTCParticleAttacher@@QAEXXZ	
@@ -24146,7 +24146,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00800540	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCPreCalculatedNavigationRoute_CalculateRouteFromTo_00800540.cpp	?CalculateRouteFromTo@CTCPreCalculatedNavigationRoute@@ABEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z	
 008006d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCPreCalculatedNavigationRoute_SaveRoute_008006d0.cpp	?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z	
 008008b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCPreCalculatedNavigationRoute_LoadRoute_008008b0.cpp	?LoadRoute@CTCPreCalculatedNavigationRoute@@AAEXAAVCPersistContext@@J@Z	
-00800a60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCPreCalculatedNavigationRoute_OnSerialise_00800a60.cpp	?OnSerialise@CTCPreCalculatedNavigationRoute@@QAEXAAVCPersistContext@@_N@Z	
+00800a60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCPreCalculatedNavigationRoute_OnSerialise_00800a60.cpp	?OnSerialise@CTCPreCalculatedNavigationRoute@@MAEXAAVCPersistContext@@_N@Z	
 00800b90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CPersistContext_TransferC2DVector_00800b90.cpp	??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z	
 00800c60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/global_FUN00800c60_00800c60.cpp	?erase@vector_SElement9@@QAEPAUSElement9@@PAU2@0@Z	
 00800c90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/global_FUN00800c90_00800c90.cpp	?FUN_00800c90@CStorage_00800c90@@QAEXXZ	
@@ -24183,7 +24183,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 008025d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCTargetingPlayer_GetFOVToBeInToBeTargetable_008025d0.cpp	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	
 00802610	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCTargetingPlayer_GetPTargetedThing_00802610.cpp	?GetPTargetedThing@CTCTargetingPlayer@@UBEPAVCThing@@XZ	
 00802650	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCTargetingPlayer_ClearLockedTarget_00802650.cpp	?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	
-008026a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCTargetingPlayer_OnInitialActivate_008026a0.cpp	?OnInitialActivate@CTCTargetingPlayer@@QAEXXZ	
+008026a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCTargetingPlayer_OnInitialActivate_008026a0.cpp	?OnInitialActivate@CTCTargetingPlayer@@UAEXXZ	
 00802890	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/global_GetTargetingRange_00802890.cpp	?GetTargetingRange@@YIMABVCTargetingDef@@W4ETargetingType@@@Z	
 008028d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/global_GetTargetingRangeForTargetType_008028d0.cpp	?GetTargetingRangeForTargetType@?A0x58ed6966@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z	
 00802b60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/anonymousnamespace_GetTargetingRangeForTarget_00802b60.cpp	?GetTargetingRangeForTarget@?A0x8cf622b5@@YIMABVCThing@@0PBV2@@Z	
@@ -24312,7 +24312,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 0080c210	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_GetDistanceFromMeAsRatioOfDamageRadius_0080c210.cpp	?GetDistanceFromMeAsRatioOfDamageRadius@CTCDExplosion@@QBEMPBVCThing@@@Z	
 0080c250	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_Construct_0080c250.cpp	?Construct@CTCDExplosion@@AAEXABVC3DVector@@@Z	
 0080c350	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_IsDynamicExplosionFinished_0080c350.cpp	?IsDynamicExplosionFinished@CTCDExplosion@@ABE_NXZ	
-0080c3c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_OnInitialActivate_0080c3c0.cpp	?OnInitialActivate@CTCDExplosion@@QAEXXZ	
+0080c3c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_OnInitialActivate_0080c3c0.cpp	?OnInitialActivate@CTCDExplosion@@UAEXXZ	
 0080c410	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_OnKill_0080c410.cpp	?OnKill@CTCDExplosion@@UAEXXZ	
 0080c460	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_Create_0080c460.cpp	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	
 0080c500	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/80/CTCDExplosion_Create_0080c500.cpp	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z	
@@ -29693,8 +29693,8 @@ address	grade	matches_with	funclet	source	self_symbol	note
 008db030	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeGuildmasterPowerUpHeal_CModeGuildmasterPowerUpHeal_008db030.cpp	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z	
 008db0e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeGuildmasterPowerUpShield_CModeGuildmasterPowerUpShield_008db0e0.cpp	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@M@Z	
 008db190	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeGuildmasterPowerUpSpeed_CModeGuildmasterPowerUpSpeed_008db190.cpp	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@M@Z	
-008db240	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeDragonLanded_FrameUpdate_008db240.cpp	?FrameUpdate@CModeDragonLanded@NCreatureMode@@QAEXXZ	
-008db460	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_FrameUpdate_008db460.cpp	?FrameUpdate@CModeDragonHover@NCreatureMode@@QAEXXZ	
+008db240	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeDragonLanded_FrameUpdate_008db240.cpp	?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ	
+008db460	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeDragonHover_FrameUpdate_008db460.cpp	?FrameUpdate@CModeDragonHover@NCreatureMode@@UAEXXZ	
 008db620	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/CModeDragonFireBeam_StartBeamEffect_008db620.cpp	?StartBeamEffect@CModeDragonFireBeam@@QAEXXZ	
 008db810	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_UpdateBeam_008db810.cpp	?UpdateBeam@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	
 008dba90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_KillBeamEffect_008dba90.cpp	?KillBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	
@@ -31385,9 +31385,9 @@ address	grade	matches_with	funclet	source	self_symbol	note
 009034b5	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_Alloc_009034b5.cpp	?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ	
 009034d9	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/CAIStateGroupJackOfBladesStage1_Alloc_009034d9.cpp	?Alloc@CAIStateGroup_JackOfBladesStage1@@SIPAVCAIStateGroupBase@@XZ	
 009034f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayAnimation_CActionPlayAnimation_009034f0.cpp	??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z	
-00903570	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayAnimation_GetActionName_00903570.cpp	?GetActionName@CActionPlayAnimation@NTCScriptedControl@@QAE?AVCCharString@@XZ	
+00903570	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayAnimation_GetActionName_00903570.cpp	?GetActionName@CActionPlayAnimation@NTCScriptedControl@@UBE?AVCCharString@@XZ	
 00903590	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/CActionPlayCombatAnimation_CActionPlayCombatAnimation_00903590.cpp	??0CActionPlayCombatAnimation@@QAE@ABVCCharString@@_N1111@Z	
-009035f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayCombatAnimation_GetActionName_009035f0.cpp	?GetActionName@CActionPlayCombatAnimation@NTCScriptedControl@@QAE?AVCCharString@@XZ	
+009035f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionPlayCombatAnimation_GetActionName_009035f0.cpp	?GetActionName@CActionPlayCombatAnimation@NTCScriptedControl@@UBE?AVCCharString@@XZ	
 00903610	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionWait_CActionWait_00903610.cpp	??0CActionWait@NTCScriptedControl@@QAE@J@Z	
 00903640	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionWait_GetActionName_00903640.cpp	?GetActionName@CActionWait@NTCScriptedControl@@UBE?AVCCharString@@XZ	
 00903660	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/90/NTCScriptedControlCActionStopScripting_CActionStopScripting_00903660.cpp	??0CActionStopScripting@NTCScriptedControl@@QAE@XZ	
@@ -40981,7 +40981,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00af1360	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_BeginLoading_00af1360.cpp	?BeginLoading@CEmitterData@CParticleEmitterInfo@NParticleEngine@@QAEXXZ	
 00af1440	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfoCEmitterData_UnloadResource_00af1440.cpp	?UnloadResource@CEmitterData@@QAE_NXZ	
 00af1480	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleEmitterInfo_GetEmitterTemplate_00af1480.cpp	?GetEmitterTemplate@CParticleEmitterInfo@NParticleEngine@@QAE_NAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@_N@Z	
-00af15b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp	?Close@CParticleDataBank@NParticleEngine@@QAEXXZ	
+00af15b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp	?Close@CParticleDataBank@NParticleEngine@@UAEXXZ	
 00af1600	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp	??1CParticleDataBank@NParticleEngine@@UAE@XZ	
 00af1670	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1670.cpp	??0CParticleDataBank@NParticleEngine@@QAE@XZ	
 00af16e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp	?NotifyBankSize@CParticleDataBank@@QAEXKPAX@Z	
@@ -41251,7 +41251,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00b05a50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetClassTypeName_00b05a50.cpp	?GetClassTypeName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ	
 00b05a70	MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetComponentType_00b05a70.cpp	?GetComponentType@CPSCRenderMesh@NParticleEngine@@UBE?AW4EPSCType@2@XZ	
 00b05a80	MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetComponentSubType_00b05a80.cpp	?GetComponentSubType@CPSCRenderMesh@NParticleEngine@@UBE?AW4EPSCSubType@2@XZ	
-00b05a90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp	?GetGUIName@CPSCRenderMesh@NParticleEngine@@QAE?AVCCharString@@XZ	
+00b05a90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_GetGUIName_00b05a90.cpp	?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ	
 00b05ab0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_DatabaseClone_00b05ab0.cpp	?DatabaseClone@CPSCRenderMesh@NParticleEngine@@UBEPAVCPSCBase@2@XZ	
 00b05ad0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCPSCRenderMesh_scalardeletingdestructor_00b05ad0.cpp	?ScalarDeletingDestructor@CPSCRenderMesh@@QAEPAXI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?ScalarDeletingDestructor@CPSCRenderMesh@@QAEPAXI@Z
 00b05b10	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b0/NParticleEngineCParticleSystem_GetSystemEndTransform_00b05b10.cpp	?GetSystemEndTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z	
@@ -41388,7 +41388,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00b186e0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetClassTypeName_00b186e0.cpp	?GetClassTypeName@CPSCAttractor@NParticleEngine@@UBE?AVCCharString@@XZ	
 00b18700	MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetComponentType_00b18700.cpp	?GetComponentType@CPSCAttractor@NParticleEngine@@UBE?AW4EPSCType@2@XZ	
 00b18710	MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetComponentSubType_00b18710.cpp	?GetComponentSubType@CPSCAttractor@NParticleEngine@@UBE?AW4EPSCSubType@2@XZ	
-00b18720	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetGUIName_00b18720.cpp	?GetGUIName@CPSCAttractor@NParticleEngine@@QBE?AVCCharString@@XZ	
+00b18720	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_GetGUIName_00b18720.cpp	?GetGUIName@CPSCAttractor@NParticleEngine@@UBE?AVCCharString@@XZ	
 00b18740	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_DatabaseClone_00b18740.cpp	?DatabaseClone@CPSCAttractor@NParticleEngine@@UBEPAVCPSCBase@2@XZ	
 00b18760	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_scalardeletingdestructor_00b18760.cpp	?CPSCAttractor_scalar_deleting_destructor@@YIPAXPAUCPSCAttractor@@HI@Z	LEAF_NOT_GRADED leaf=`scalar_deleting_destructor' graded=?CPSCAttractor_scalar_deleting_destructor@@YIPAXPAUCPSCAttractor@@HI@Z
 00b18780	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_CPSCAttractor_00b18780.cpp	??1CPSCAttractor@NParticleEngine@@UAE@XZ	
@@ -56015,7 +56015,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00f25f50	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CArenaWaveDef_Copy_00f25f50.cpp	?Copy@CArenaWaveDef@@UAEXPBVCDefClassBase@@@Z	
 00f25f60	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CArenaWaveDef_operator_00f25f60.cpp	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z	
 00f25f90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvectorCArenaCreatureDef_operator_00f25f90.cpp	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z	
-00f26110	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26110.cpp	??1CRetailVector_poly0x38@@QAE@XZ	
+00f26110	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f26110.cpp	?_M_clear@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEXXZ	
 00f26150	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvector_Mallocateandcopy_00f26150.cpp	??$_M_allocate_and_copy@PBVCArenaCreatureDef@@@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEPAVCArenaCreatureDef@@IPBV2@0@Z	
 00f261a0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvectorCArenaRoundDef_Mallocateandcopy_00f261a0.cpp	??$_M_allocate_and_copy@PBVCArenaRoundDef@@@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEPAVCArenaRoundDef@@IPBV2@0@Z	
 00f261f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CArenaWaveDef_Transfer_00f261f0.cpp	?Transfer@CArenaWaveDef@@UAEXAAVCPersistContext@@@Z	
@@ -56033,7 +56033,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00f268c0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaCreatureDef_Resize_00f268c0.cpp	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaCreatureDef@@@@EAEXJ@Z	
 00f268f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CArenaRoundDef_Copy_00f268f0.cpp	?Copy@CArenaRoundDef@@UAEXPBVCDefClassBase@@@Z	
 00f26920	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvectorCArenaWaveDef_operator_00f26920.cpp	??4?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z	
-00f26aa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CRetailVectorpoly0x3c_CRetailVectorpoly0x3c_00f26aa0.cpp	??1CRetailVector_poly0x3c@@QAE@XZ	
+00f26aa0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CRetailVectorpoly0x3c_CRetailVectorpoly0x3c_00f26aa0.cpp	?_M_clear@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXXZ	
 00f26ae0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvector_Mallocateandcopy_00f26ae0.cpp	??$_M_allocate_and_copy@PBVCArenaWaveDef@@@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEPAVCArenaWaveDef@@IPBV2@0@Z	
 00f26b30	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/std_copyptrs_00f26b30.cpp	??$__copy_ptrs@PBVCArenaRoundDef@@PAV1@@std@@YIPAVCArenaRoundDef@@PBV1@0PAV1@ABU__false_type@0@@Z	
 00f26b90	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/NScriptCQHeroSoulsArenaScript_Init_00f26b90.cpp	?Init@CQ_HeroSoulsArenaScript@NScript@@UAEXXZ	
@@ -56060,7 +56060,7 @@ address	grade	matches_with	funclet	source	self_symbol	note
 00f27190	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CHeroSoulsCreatureDef_operator_00f27190.cpp	??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z	
 00f271d0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CHeroSoulsWaveDef_Copy_00f271d0.cpp	?Copy@CHeroSoulsWaveDef@@UAEXPBVCDefClassBase@@@Z	
 00f27200	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvectorCHeroSoulsCreatureDef_operator_00f27200.cpp	??4?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z	
-00f273b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00f273b0.cpp	??1CRetailVector_poly0x34@@QAE@XZ	
+00f273b0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00f273b0.cpp	?_M_clear@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXXZ	
 00f273f0	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvector_Mallocateandcopy_00f273f0.cpp	??$_M_allocate_and_copy@PBVCHeroSoulsCreatureDef@@@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEPAVCHeroSoulsCreatureDef@@IPBV2@0@Z	
 00f27440	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/stdvectorCHeroSoulsRoundDef_Mallocateandcopy_00f27440.cpp	??$_M_allocate_and_copy@PBVCHeroSoulsRoundDef@@@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEPAVCHeroSoulsRoundDef@@IPBV2@0@Z	
 00f27490	RELOCATION_MATCH	-	n	rebuild/src/compiled/00/f2/CHeroSoulsWaveDef_Transfer_00f27490.cpp	?Transfer@CHeroSoulsWaveDef@@UAEXAAVCPersistContext@@@Z	

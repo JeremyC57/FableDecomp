@@ -528,3 +528,34 @@ Tracker changes since f8a416642e:
 **fix4: 4 rewitness lines applied, 0 status moves.** The table witnesses of four STL tree symbols pointed at rows STL3 / STL4 changed; each now names a current binder (0x0042AEB5 → 0x0042C058, 0x008840D0 → 0x008843F0, 0x00884120 → 0x00884490, 0x009AA900 → 0x009AAEB0). Multi-target 44 → 44. Never-recorded addresses: 320 (unchanged).
 
 `TRACKER_DIFF.tsv` shrinks by 1 line, to 247 (counted as the earlier deltas count it): 0x0121E480 (the AttitudeStrings initializer of the f8a416642e delta) is removed, closed by P4B_EP9's rewitness.
+
+## Delta at 3ceb0f613b (2026-12-17, after five more PLAN4 landings, P4A_R11B1 through P4A_R11B4H)
+
+The files in this folder are now the census at **3ceb0f613b**.
+
+How it was run: `final.sh`, census worktree moved from d08e568148. `inv.py` marked 90 cached rows stale (61 by a changed include, 19 by oracle, 10 by catalog; 93 changed files, 154 with includers). The first run graded P4B_STL2's 0x0045BCE4 SRC_FAIL; the gate's verifier (recheck.py + vland.py) grades the same source RELOCATION_MATCH, so the census cache entry was set aside and the census re-run, which graded it RELOCATION_MATCH. A one-off census compile failure, not a source fault.
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1).
+
+Tracker changes since d08e568148:
+
+| status | change |
+|---|---:|
+| agree_pdb | +72 |
+| agree_std | +12 |
+| agree_descriptive | −1 |
+| split_fixable | −11 |
+| split_unknown | −12 |
+| agree_unverified | −60 |
+
+**The kits add up exactly.** The five kits landed in this interval have 84 EXPECTED_MOVES lines with the same net change per status:
+
+| kit | moves |
+|---|---:|
+| P4A_R11B1 | 31 (R11b base-anchored, letters only) |
+| P4A_R11B3 | 18 (R11c sibling / derived, R11d TPI anchors; plus the CDrawAbilityButtonsPC swap, 0 moves) |
+| P4B_STL2 | 12 (C6 vector `_M_clear`, two-callee binder) |
+| P4A_R11B4 | 9 (CTCBase slot-2 OnRemove, plus 5 name corrections) |
+| P4A_R11B4H | 14 (the last 7 OnRemove forwarders; family 17 / 17) |
+
+fix4: no table change. Never-recorded addresses: 320 (unchanged). `TRACKER_DIFF.tsv`: 247 lines, unchanged.
