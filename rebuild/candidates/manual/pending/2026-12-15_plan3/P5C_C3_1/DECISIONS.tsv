@@ -1,0 +1,14 @@
+address	new_symbol	basis	evidence	lane
+01375445	?g_bProgressDisplayEnabled@@3_NA	best-evidence:most-binders	2 binders (00499aa0, 00499c50) vs 1 (00499d90 g_ProgressDisplayEnabled); no PDB name	C
+01375749	?AllowSneakAtAnySpeed@NGlobalConsole@@3_NA		Ego_d S_PUB32 ?AllowSneakAtAnySpeed@NGlobalConsole@@3_NA (one PDB). Address: binder relocations 00747da0 CTCStealth::FrameUpdate and 006ab5d0 CThingPlayerCreature::GetCurrentMaxMovementSpeed read 0x01375749 (no initializer datum; pin by behaviour). FrameUpdate keeps sneaking while jogging (HeroState 4) and starts sneaking at any speed when it is set. The slot sits between the landed NGlobalConsole bools 0x01375748 GDefaultToUsingPhysicsInCutsceneAnimations and 0x0137574A AllowCreatureActionRepulsion	C
+01375cdc	?GInitialFadeAllowedToBeActive@@3_NA		Ego_d S_PUB32 ?GInitialFadeAllowedToBeActive@@3_NA (one PDB). Address: binder relocation 00434cd0 CDisplayEngine::SetAboutToRun reads 0x01375CDC and sets InitialFadeActive only when it is set (no initializer datum; pin by behaviour). StartScreenFadeOut 00434c00 and EndScreenFadeOut 00434c90 clear it together with InitialFadeActive	C
+01384494	?g_LevitationOffset@@3VC3DVector@@A	best-evidence:tie-bound-witness	1-1 tie (007f8220 vs 007f8300 case only); data_vas bound spelling	C
+0138d2d8	?g_HornetDiveBombRange@@3MA	best-evidence:tie-assigned-target	1-1 tie (0095c1f0 CAIStateGroup_HoverHornetQueen::Update reads it as the dive-bomb range, 15.0f; 0095ab50 SetUpCirclePoints writes the circle radius); the assigned target, kept on the tie	C
+013b7c8c	?g_hConfigDetection@@3PAUHINSTANCE__@@A	best-evidence:tie-definer	1-1 tie; 004017b0 GFConfigDetection defines it (LoadLibraryA result)	C
+013b89c0	?g_bSaveLoadFailed@@3_NA	best-evidence:most-binders	4 binders vs 1 (00499d90 g_ProgressBlackScreenB)	C
+013b89d3	?g_bProgressDisplaySuppressed@@3_NA	best-evidence:most-binders	4 binders vs 1	C
+013bad24	?g_HeroIdleParticleDelay@@3JA	best-evidence:only-non-placeholder	0071c9f0 vs placeholder g_scaled_013bad24 (definer 0121ec90)	C
+013ca7d8	?g_bLoadBinaryDefinitions@@3_NA	best-evidence:most-binders	2 binders (00402510 shared A, untouched; 009b08c0) vs 1 (009b0ac0)	C
+013caa70	?g_allocatorLock@@3PAEA	best-evidence:most-binders	13 binders vs 2 placeholder	C
+013caab0	?g_GraphicsMemoryBytes@@3KA	best-evidence:most-binders	3 vs 1	C
+013d2d64	?g_MinGoalDistance@@3MA	best-evidence:only-non-placeholder	00a87580 vs placeholder (definer 01224430)	C

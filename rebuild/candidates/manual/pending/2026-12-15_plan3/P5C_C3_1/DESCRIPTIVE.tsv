@@ -1,0 +1,12 @@
+action	address	symbol	basis	note
+add	01375445	?g_bProgressDisplayEnabled@@3_NA	best-evidence:most-binders	C3 respell (P5C_C3_1), no PDB name found: 2 binders (00499aa0, 00499c50) vs 1 (00499d90 g_ProgressDisplayEnabled); no PDB name
+add	01384494	?g_LevitationOffset@@3VC3DVector@@A	best-evidence:tie-bound-witness	C3 respell (P5C_C3_1), no PDB name found: 1-1 tie (007f8220 vs 007f8300 case only); data_vas bound spelling
+add	0138d2d8	?g_HornetDiveBombRange@@3MA	best-evidence:tie-assigned-target	C3 respell (P5C_C3_1), no PDB name found: 1-1 tie (0095c1f0 CAIStateGroup_HoverHornetQueen::Update reads it as the dive-bomb range, 15.0f; 0095ab50 SetUpCirclePoints writes the circle radius); the assigned target, kept on the tie
+add	013b7c8c	?g_hConfigDetection@@3PAUHINSTANCE__@@A	best-evidence:tie-definer	C3 respell (P5C_C3_1), no PDB name found: 1-1 tie; 004017b0 GFConfigDetection defines it (LoadLibraryA result)
+add	013b89c0	?g_bSaveLoadFailed@@3_NA	best-evidence:most-binders	C3 respell (P5C_C3_1), no PDB name found: 4 binders vs 1 (00499d90 g_ProgressBlackScreenB)
+add	013b89d3	?g_bProgressDisplaySuppressed@@3_NA	best-evidence:most-binders	C3 respell (P5C_C3_1), no PDB name found: 4 binders vs 1
+add	013bad24	?g_HeroIdleParticleDelay@@3JA	best-evidence:only-non-placeholder	C3 respell (P5C_C3_1), no PDB name found: 0071c9f0 vs placeholder g_scaled_013bad24 (definer 0121ec90)
+add	013ca7d8	?g_bLoadBinaryDefinitions@@3_NA	best-evidence:most-binders	C3 respell (P5C_C3_1), no PDB name found: 2 binders (00402510 shared A, untouched; 009b08c0) vs 1 (009b0ac0)
+add	013caa70	?g_allocatorLock@@3PAEA	best-evidence:most-binders	C3 respell (P5C_C3_1), no PDB name found: 13 binders vs 2 placeholder
+add	013caab0	?g_GraphicsMemoryBytes@@3KA	best-evidence:most-binders	C3 respell (P5C_C3_1), no PDB name found: 3 vs 1
+add	013d2d64	?g_MinGoalDistance@@3MA	best-evidence:only-non-placeholder	C3 respell (P5C_C3_1), no PDB name found: 00a87580 vs placeholder (definer 01224430)

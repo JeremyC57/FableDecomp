@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+0143bc7c	-	-	-	C3 record left: binder 00c52e40 is RESERVED (Codex, C9 libpk); the Ego_d GEnableSIMD is already bound at 0x013D2880, so it is no candidate here

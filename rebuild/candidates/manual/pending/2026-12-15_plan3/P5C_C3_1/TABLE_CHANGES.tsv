@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	?CUnprovenGlobal_01375cdc@@3_NA	01375cdc	00434c00	respell_batch P5C_C3_1: every binder of this spelling is respelt (00434c00)
+delete	?g_InitialFadeActiveMirror@@3_NA	01375cdc	00434c90	respell_batch P5C_C3_1 + hand: every binder of this spelling is respelt (00434c90, 00434cd0; 00435530 references it only from its inline EndScreenFadeOut copy, respelt by hand)
+delete	?g_ProgressBlackScreenB@@3_NA	013b89c0	00499d90	respell_batch P5C_C3_1: every binder of this spelling is respelt (00499d90)
+delete	?g_ProgressDisplayEnabled@@3_NA	01375445	00499d90	respell_batch P5C_C3_1: every binder of this spelling is respelt (00499d90)
+delete	?g_ProgressDisplaySuppressed@@3_NA	013b89d3	00499d90	respell_batch P5C_C3_1: every binder of this spelling is respelt (00499d90)
+delete	?g_UnprovenScaledFloat_013D2D64@@3MA	013d2d64	01224430	respell_batch P5C_C3_1: every binder of this spelling is respelt (01224430)
+delete	?g_WaspQueenCircleRadius@@3MA	0138d2d8	0095ab50	respell_batch P5C_C3_1: every binder of this spelling is respelt (0095ab50)
+delete	?g_allocatorLock_013caa70@@3PAEA	013caa70	009f2550	respell_batch P5C_C3_1: every binder of this spelling is respelt (009f2550,009f2660)
+delete	?g_bDefsLoaded@@3_NA	013ca7d8	009b0ac0	respell_batch P5C_C3_1: every binder of this spelling is respelt (009b0ac0)
+delete	?g_bSneakSpeedOption@@3_NA	01375749	006ab5d0	respell_batch P5C_C3_1: every binder of this spelling is respelt (006ab5d0)
+delete	?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A	013b7c8c	00401b20	respell_batch P5C_C3_1: every binder of this spelling is respelt (00401b20)
+delete	?g_levitationOffset@@3VC3DVector@@A	01384494	007f8300	respell_batch P5C_C3_1: every binder of this spelling is respelt (007f8300)
+delete	?g_physicalMemoryInUseAtStartCopy@@3KA	013caab0	009f2870	respell_batch P5C_C3_1: every binder of this spelling is respelt (009f2870)
+delete	?g_scaled_013bad24@@3JA	013bad24	0121ec90	respell_batch P5C_C3_1: every binder of this spelling is respelt (0121ec90)
+delete	?g_sneakToggleOption@@3_NA	01375749	00747da0	respell_batch P5C_C3_1: every binder of this spelling is respelt (00747da0)
+add	?GInitialFadeAllowedToBeActive@@3_NA	01375cdc	00434c00	respell_batch P5C_C3_1: the PDB spelling, bound by 00434c00
+add	?AllowSneakAtAnySpeed@NGlobalConsole@@3_NA	01375749	006ab5d0	respell_batch P5C_C3_1: the PDB spelling, bound by 006ab5d0

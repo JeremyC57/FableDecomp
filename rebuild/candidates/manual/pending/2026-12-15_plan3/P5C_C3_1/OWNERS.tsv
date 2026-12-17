@@ -1,0 +1,17 @@
+address	leaf
+00401b20	?GFFreeConfigDetection@@YI_NXZ
+00434c00	?StartScreenFadeOut@CDisplayEngine@@QAEXMMVCRGBColour@@M@Z
+00434c90	?EndScreenFadeOut@CDisplayEngine@@QAEXXZ
+00434cd0	?SetAboutToRun@CDisplayEngine@@QAEXXZ
+00435530	?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z
+00499d90	?StopProgress@CProgressDisplay@@UAEX_N0@Z
+006ab5d0	?GetCurrentMaxMovementSpeed@CThingPlayerCreature@@IBEMXZ
+00747da0	?FrameUpdate@CTCStealth@@UAEXXZ
+007f8300	?FrameUpdate@CTCCreatureItemLevitationBase@@UAEXXZ
+0095ab50	?SetUpCirclePoints@CAIStateGroup_HoverHornetQueen@@IAEXXZ
+009b0ac0	?AddDefClass@CDefinitionManager@@QAEXABVCDefClassInit@@@Z
+009f2550	?GetNoAllocatedAreas@CMemoryAllocator@@QAEKXZ
+009f2660	?ConsolidateFreeAreas@CMemoryAllocator@@QAEXXZ
+009f2870	?Create@CMemoryAllocator@@KIXXZ
+0121ec90	_$E1
+01224430	_$E1
