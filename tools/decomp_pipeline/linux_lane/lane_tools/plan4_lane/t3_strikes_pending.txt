@@ -102,3 +102,10 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-17 01:28: P4B_R7FIX c0df13849d queued (99 owners, 0 moves). Census after the final landings.
 2026-12-17 01:28: P4A_R11B2 landed ed87e0b42f.
 2026-12-17 01:36: P4A_R11B5 dcc411b403 queued (19 moves; last kit of the session).
+2026-12-17 01:51: P4B_R7FIX landed a714e50abc.
+2026-12-17 01:56: OWNER: one more agent. B round 12 (final) spawned wt_p4b12: R7FIX2. A's lane closed (pause note p4a/PAUSE_STATE.md).
+2026-12-17 02:11: P4A_R11B5 landed d1ba59b072 (3rd since census 3ceb0f613b: R11B2, R7FIX, R11B5).
+2026-12-17 02:38: census refresh16 started (R11B2, R7FIX, R11B5). HOLD R7FIX2 until FINAL_OK.
+2026-12-17 03:38: census refresh16 rebuilding 13,385 rows (fable_map.h includers after R7FIX); wait re-armed 2h.
+2026-12-17 03:53: census d1ba59b072 committed (37 = kits, grades unchanged, fix4 29 rewitness).
+2026-12-17 04:49: P4B_R7FIX2 85b11c3953 queued (10 moves). AFTER: T3 strikes per B's list (R7FIX 22-row line; STL3 0x00813530, 0x006F2760/0x006F27B0; STL4 5-addr line reword; EP5 line drop 0x006F0C70/0x006F0CF0).
