@@ -1,0 +1,9 @@
+address	kit	change	note
+00680460	P4B_R23A	standin -> agree_std	binding only: callers now bind ??$__push_heap<pair<EReactionSpeechType,long>>; source untouched
+004cfd80	P4B_R23A	standin -> agree_unverified	binding only; source untouched
+00a586d0	P4B_R23A	table respell, stays split_unknown	Dinkumware _Push_heap binder spellings replaced by STLport ??$__push_heap<float,less<float>> (same bytes); source untouched
+00a206f0	P4B_R23A	table delete	?_Push_heap@@...CAStarState binder pair deleted; source untouched
+006b9000	P4B_R22B	binder add	std ??$__push_heap spelling added; record stays split
+00a801a0	P4B_R22B	binder add	same
+00ae9b00	P4B_R22B	binder add	same
+0088c7c0	P4B_R22C	binder add	std __push_heap binder spelling added
