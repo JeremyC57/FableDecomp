@@ -1,0 +1,6 @@
+address	field	old	new
+004d0910	name	CDefinitionManager::GetDef_004d0910	CDefinitionManager::GetDef<CGlobalDef>
+00685d90	name	CDefinitionManager::GetDef_00685d90	CDefinitionManager::GetDef<COpinionReactionMaskDef>
+0079f0e0	name	CDefinitionManager::GetDef_0079f0e0	CDefinitionManager::GetDef<CSpecialAbilitiesPhysicalShieldDef>
+007a35d0	name	CDefinitionManager::GetDef_007a35d0	CDefinitionManager::GetDef<CSpecialAbilitiesLightningSpellDef>
+0083b000	name	CDefinitionManager::GetDef_0083b000	CDefinitionManager::GetDef<CMaterialDef>

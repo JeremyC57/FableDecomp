@@ -58,7 +58,26 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-**Round 22 (2026-12-17).** Round 21 handed over P4A_E3_4 (9 moves), P4A_E3_5 (6) and P4A_CM1 (1); `$S/p4a/PAUSE_STATE.md` is the exact
+**Round 23 (2026-12-17): units by class.** Round 22 handed over P4A_C7I (7 moves), P4A_B2A (5) and P4A_B6A (5). Family-by-family kits
+now yield 5 to 7 moves, because most rows left need a class model. So this round goes **class by class**: one unit = one class (or one
+member-template family), every open lane-A record of that class in one kit, across families (B2 / B3 / B5 / B6a-d / C7 / E2 / E3), with
+the class's header opt-in built once. `$S/p4a/units_r23.tsv` lists all 2,025 open lane-A records by class (from the tracker at
+cfd2ccb885); rerun the tracker into `$S/p4a/open_now` and filter before each kit. Worktree `$S/wt_p4a23` (`sed s/wt_p4a22/wt_p4a23/g`).
+The round-21 standing header grant holds (guarded, add-only, off by default, kit rows only; not C's CDynamicObjectHeap.h /
+CDefinitionManager.h, not B's stlport / fable_containers headers). Five or more moves per kit. Order:
+1. **CThingSearchTools member templates** (GetAllThings 22, GetPFirstThing 11, GetPBestThing 11, GetAllLeafThings 9, GetPBestLeafThing 7,
+   GetPFirstLeafThing and the rest; about 60 records, mostly B6a). One header model of the templates, then the instantiations. The
+   P4A_C7I / P4A_B2A binders already bind some of the spellings.
+2. **GetEvent** (20, C7) and **CIVCountedPointeeBase** (18, A1 rtti_conflict): one kit each if it reaches five.
+3. **Then classes of five or more open records, largest first** (CWorldMap 15, CShaderRenderManager 11, CGameCameraManager 10,
+   CGroundNavigatorExternalInterface_Methods 10 E3, CHandleBasedMemoryPool 8, CAnimateThing, CTCPhysicsBase, ...). Bundle two small
+   classes into one kit when they share a header or a TU. Skip a class after one failed build round (T3_ADD plus a FINDINGS note).
+4. CPersistTraits (60) stays as measured in round 17: only its tier-A/B rows, if a unit above opens its header.
+**D4 is closed (coordinator, 2026-12-17):** P4A_D4S measured 7 of 542 in an RTTI class's destructor slot, none fit an E1 thin row, and
+the E1 thin-row route ran out at 5 of 290 (FINDINGS_LOG). No PILOT_D4 file comes; the 542 stay documented stand-ins (PLAN5 section 9.3).
+The E1 records with no class (402) stay parked with it. 0x0040EFB0 / 0x00464D23 / 0x005CC6C0 stay T3.
+
+**Round 22 (2026-12-17), done.** Round 21 handed over P4A_E3_4 (9 moves), P4A_E3_5 (6) and P4A_CM1 (1); `$S/p4a/PAUSE_STATE.md` is the exact
 state. Worktree `$S/wt_p4a22`: make the round-22 scripts from the round-21 ones (`sed s/wt_p4a21/wt_p4a22/g`). Budget: read only the pause
 note and this brief, then build.
 **Stale lists (new rule):** the `assign/` lists date from the 14:04 census, and some records have landed since (0x00B21630 / 0x00B06060 /
@@ -85,6 +104,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round21.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round22.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
