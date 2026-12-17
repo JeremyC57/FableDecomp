@@ -1,0 +1,6 @@
+00485686.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+005c09f6.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+005c0a25.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+00788dbe.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+00cd2671.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+00cd26a8.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj

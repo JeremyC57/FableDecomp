@@ -23488,14 +23488,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00485657'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureDef>'
         Source = '00/48/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00485657.cpp'
         TestSource = '00/48/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00485657_test.cpp'
         PassPattern = 'AUTO_TINY_00485657_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00485686'
-        Module = '_global'
+        Module = 'CDefPointer<const CInventoryDef>'
         Source = '00/48/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00485686.cpp'
         TestSource = '00/48/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00485686_test.cpp'
         PassPattern = 'AUTO_TINY_00485686_TEST PASS'
@@ -23565,14 +23565,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c09f6'
-        Module = '_global'
+        Module = 'CDefPointer<const CInventoryCategoryDef>'
         Source = '00/5c/CEngineInternalPrimitiveMeshBase_GetMeshEffect_005c09f6.cpp'
         TestSource = '00/5c/CEngineInternalPrimitiveMeshBase_GetMeshEffect_005c09f6_test.cpp'
         PassPattern = 'AUTO_TINY_005c09f6_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005c0a25'
-        Module = '_global'
+        Module = 'CDefPointer<const CResurrectionItemDef>'
         Source = '00/5c/CEngineInternalPrimitiveMeshBase_GetMeshEffect_005c0a25.cpp'
         TestSource = '00/5c/CEngineInternalPrimitiveMeshBase_GetMeshEffect_005c0a25_test.cpp'
         PassPattern = 'AUTO_TINY_005c0a25_TEST PASS'
@@ -23628,7 +23628,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00788dbe'
-        Module = '_global'
+        Module = 'CDefPointer<const CTrapDef>'
         Source = '00/78/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00788dbe.cpp'
         TestSource = '00/78/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00788dbe_test.cpp'
         PassPattern = 'AUTO_TINY_00788dbe_TEST PASS'
@@ -23656,14 +23656,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd2671'
-        Module = '_global'
+        Module = 'CDefPointer<const CScriptDef>'
         Source = '00/cd/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00cd2671.cpp'
         TestSource = '00/cd/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00cd2671_test.cpp'
         PassPattern = 'AUTO_TINY_00cd2671_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cd26a8'
-        Module = '_global'
+        Module = 'CDefPointer<const CCutsceneDef>'
         Source = '00/cd/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00cd26a8.cpp'
         TestSource = '00/cd/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00cd26a8_test.cpp'
         PassPattern = 'AUTO_TINY_00cd26a8_TEST PASS'

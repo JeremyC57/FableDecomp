@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00485657	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00485686	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	005c09f6	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	005c0a25	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00788dbe	standin	->	agree_pdb	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00cd2671	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCScriptDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00cd26a8	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

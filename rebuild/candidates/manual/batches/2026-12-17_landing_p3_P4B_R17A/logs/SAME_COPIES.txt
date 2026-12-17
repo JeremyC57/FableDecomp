@@ -1,0 +1,2 @@
+SAME	0x00485657 new self (pickany) v 0x005B3AEF (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassB [comdat_cmp IDENTICAL]
+SAME	0x005C0A25 new self (pickany) v 0x005BF77D (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXABV?$CDefPointer@$$CBVCD [comdat_cmp IDENTICAL]

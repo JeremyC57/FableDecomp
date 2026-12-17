@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+00485686.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+005c09f6.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+005c0a25.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+00788dbe.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+00cd2671.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+00cd26a8.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 00485657.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_p3_P4B_R17A\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found
