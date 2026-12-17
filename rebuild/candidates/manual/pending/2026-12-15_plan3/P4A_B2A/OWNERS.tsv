@@ -1,0 +1,6 @@
+address	leaf
+0065a852	?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+00b68610	?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z
+009f5e10	?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z
+00463f9c	??$GFSerialiseVectorBinaryIn@W4EWeaponClass@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
