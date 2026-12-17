@@ -760,6 +760,11 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
   kit gives the home pick-any selection with r16's address-taking helper form and proves it by regrade match, comdat_cmp identical
   to the witness copies, and 7b showing the symbol leaves the LNK2005 set. First case: GetSubDef<CMazeBattleDef> 0x008C3510 and
   GetSubDef<CTavernGameCoinBaseDef> 0x008F00F0.
+  **Applies to header-inline member specializations too** (coordinator ruling, 2026-12-17, PLAN5 agent A, CPersistTraits<> unit, after a
+  Fable review): explicit member specializations and members of an explicit class specialization whose retail copies are pick-any in many
+  objects take this route (a new off-by-default header opt-in plus the address-taking scaffolding helper of 0x008C3510), never an invented
+  noinline forwarder / forceinline overload set, and never a strong home with a looser 6b. Strong landed definers of the same names go to the
+  header inline in the same kit (LEAFEQ unchanged), and any name they also define strongly (bool) joins the kit; S2_SELFIX-5 still holds.
 - **Anonymous-namespace leaves in gates** (advisor ruling, S2_SUBDEF-2): the `?A0x` hash follows the tree root path, so LEAFEQ and
   any exact-name gate step compare `?A0x` leaves with the 8 hex digits normalised (objeq_rename's `N()`), while still requiring the
   `?A0x` token on both sides. Committed text carrying such a leaf (LEAFEQ names, EXPECTED_MOVES, reloc_bindings, stand-in table
