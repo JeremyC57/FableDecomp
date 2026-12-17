@@ -1,7 +1,7 @@
 # proof.py ROWS_TSV : R11B_PROOF lines for base-anchored signature rows (R11b tests 1/2/3/4 + R11d items b/c)
 # ROWS_TSV: addr old_self new_self ; anchor from r12/pass_kinds.tsv col 8 (first 'base' clause)
 import json, collections, sys, re
-S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a14'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a15'
 rec=json.load(open(S+'/p4a/r12/rec.json'))
 st=lambda a:(rec.get(a) or {}).get('status','')
 occ=collections.defaultdict(list); vt=collections.defaultdict(dict)
