@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+delete	?g_PlayerUsingMeleeDummies@@3_NA	013bae18	0088fa90	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fa90)
+delete	?g_PlayerUsingRangedDummies@@3EA	013bae19	0088faa0	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088faa0)
+delete	?g_PlayerUsingWillDummies@@3_NA	013bae1a	0088fad0	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fad0)
+delete	?g_PrizeTavernTable@@3_NA	013833d0	0088fb30	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fb30)
+delete	?g_SpotTheAdditionBeaten@@3_NA	013bae25	0088fbd0	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fbd0)
+delete	?g_bTavernPrizesEnabled@@3_NA	013833d0	007d8ab0	respell_batch P5C_C3_2: every binder of this spelling is respelt (007d8ab0)
+delete	?g_bTavernScoreReported@@3_NA	013bae25	007d8ab0	respell_batch P5C_C3_2: every binder of this spelling is respelt (007d8ab0)
+delete	?g_dummyTypeInUse0@@3_NA	013bae18	00929f70	respell_batch P5C_C3_2: every binder of this spelling is respelt (00929f70,0092a0c0,0092a220)
+delete	?g_dummyTypeInUse1@@3_NA	013bae19	00929f70	respell_batch P5C_C3_2: every binder of this spelling is respelt (00929f70,0092a0c0,0092a220)
+delete	?g_dummyTypeInUse2@@3_NA	013bae1a	00929f70	respell_batch P5C_C3_2: every binder of this spelling is respelt (00929f70,0092a0c0,0092a220)
+delete	?g_playerUsingMeleeDummies@@3EA	013bae18	0088fa80	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fa80)
+delete	?g_playerUsingRangedDummies@@3_NA	013bae19	0088fab0	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fab0)
+delete	?g_playerUsingWillDummies@@3EA	013bae1a	0088fac0	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fac0)
+delete	?g_prizeTavernTable@@3EA	013833d0	0088fb20	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fb20)
+delete	?g_spotTheAdditionBeaten@@3EA	013bae25	0088fbc0	respell_batch P5C_C3_2: every binder of this spelling is respelt (0088fbc0)
+add	?PrizeTavernTable@CTCAIScratchpad@@2_NA	013833d0	007d8ab0	respell_batch P5C_C3_2: the PDB spelling, bound by 007d8ab0
+add	?SpotTheAdditionBeaten@CTCAIScratchpad@@2_NA	013bae25	007d8ab0	respell_batch P5C_C3_2: the PDB spelling, bound by 007d8ab0
+add	?PlayerUsingMeleeDummies@CTCAIScratchpad@@2_NA	013bae18	0088fa80	respell_batch P5C_C3_2: the PDB spelling, bound by 0088fa80
+add	?PlayerUsingRangedDummies@CTCAIScratchpad@@2_NA	013bae19	0088faa0	respell_batch P5C_C3_2: the PDB spelling, bound by 0088faa0
+add	?PlayerUsingWillDummies@CTCAIScratchpad@@2_NA	013bae1a	0088fac0	respell_batch P5C_C3_2: the PDB spelling, bound by 0088fac0

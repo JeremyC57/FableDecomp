@@ -1,0 +1,15 @@
+address	leaf
+007d8ab0	?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ
+0088fa80	?CGameScriptInterface_SetPlayerUsingMeleeDummies@@YGXE@Z
+0088fa90	?GetPlayerUsingMeleeDummies@CGameScriptInterface@@UAE_NXZ
+0088faa0	?CGameScriptInterface_SetPlayerUsingRangedDummies@@YIXPAVCGameScriptInterface@@HE@Z
+0088fab0	?GetPlayerUsingRangedDummies@CGameScriptInterface@@UAE_NXZ
+0088fac0	?SetPlayerUsingWillDummies@CGameScriptInterface@@UAEX_N@Z
+0088fad0	?CGameScriptInterface_GetPlayerUsingWillDummies@@YA_NPAX@Z
+0088fb20	?SetPrizeTavernTable@CGameScriptInterface@@UAEX_N@Z
+0088fb30	?GetPrizeTavernTable@CGameScriptInterface@@UAE_NXZ
+0088fbc0	?CGameScriptInterface_SetSpotTheAdditionBeaten@@YIXPAVCGameScriptInterface@@HE@Z
+0088fbd0	?GetSpotTheAdditionBeaten@CGameScriptInterface@@UAE_NXZ
+00929f70	?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@SG_NJ@Z
+0092a0c0	?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ
+0092a220	?MoveToAppropriateDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ
