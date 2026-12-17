@@ -1816,3 +1816,29 @@ against CODAApi.lib, or stay compiled C++?
 - 2026-12-17 (PLAN5, agent B P4B_R20A / P4B_R20B) the D5b `~CCountedPointer<T>` dtor route is done and stopped (46 moves: 32 agree_pdb, 14 agree_descriptive placement guesses). Retail holds 683 copies (identical 53-byte bodies but for the operator delete rel32): 96 with a real T, 587 placeholders. FableWin.pdb lists 419 dtor Ts, each in one module; Ego_d and Ego_r add none, so at least 264 retail copies have a T no PDB lists. Only 5 of the 660 records have a retail caller (all from 0x00A8B990), so the copies are unreferenced COMDATs and only module name set plus anchors applies. Controls: FableWin module order equals retail address order in 16 of 19 modules (not main_game_component, thing_creature_base, engine_landscape_map), and the neighbour row is the same T only 12 of 43 times, so neither is proof alone. Gate negative: 0x007E7130 (single-T count-equal CScriptGameResourceObjectScriptedThingBase) stopped at 6b, because landed 0x00CBFB7D calls a different 66-byte Validate-form dtor of that T; single-T count-equal is weaker than a pin. The remaining ~520 stay documented stand-ins (owner: never guess). Kit FINDINGS: pending/2026-12-15_plan3/P4B_R20B/FINDINGS.md.
 - 2026-12-17 (PLAN5, agent A round 22) 0x006A75D0 stays open. It is not a COMDAT twin of 0x006C4560 (catalog bodies 26 and 23 bytes, different hashes), and every PDB name set lists one `CThingFilter_AICreatureHasProperty::operator()` (`??R...@@QBE_NABVCThingAICreature@@@Z`, Ego_r 005a2f80, FableWin 01f94450), which 0x006C4560 holds as agree_pdb. The tables reach 0x006A75D0 as that overload (binder 0x009823D0) and as `...QBE_NABVCThing@@@Z` (binder 0x00982450, in no PDB). Body: returns `creature.<vslot 48, +0xC0>() == m_property` (m_property at +0); callers GetPFirstLeafThing<..., CThingAICreature> (0x00685F21) and CTCTrophy::FrameUpdate. Either a `const CThing&` overload the PDBs omit or another class's operator() of the same shape; a descriptive line needs a second source (Ego_d carved name, FSE, the class's other overloads). Also from P4A_B6A: 0x006A81F0 (CThingFilter_NoiseCameFromThing) stopped at 6b because landed 0x00744FB0's model inlines the operator() as a pick-any copy (T3 line added with the next idle table edit).
 - 2026-12-17 (PLAN5 coordinator) D4 closed without a pilot: P4A_D4S (2026-12-16) found 7 of the 542 shared deleting destructors in an RTTI class's destructor slot, none fitting an E1 thin row, and agent A's E1 thin-row route ran out at 5 of 290. Under PLAN5 section 9.3 the 542 stay documented stand-ins; no PILOT_D4 file. Lane A moves to class-by-class units in round 23 (2,025 open lane-A records, 684 of them E1 / E3 rows with no class).
+- 2026-12-17 (PLAN5, agent B round 21) C5 / D7 / B8 scope after P4B_R21B (11) and P4B_R21D (8):
+  - C5 std_key_letters, access letters (P4B_R21B 11 + P4B_R21D 8 landed or queued):
+    - (b) `vector::_M_allocate_and_copy` 0x0043212B / 0x006758B0 stay open. The census is 10 Q / 10 I, the header's default branch is
+      public, and no PDB set or STLport source is on disk to break the tie (ruling 21b: never guess a letter).
+    - (c) 6b: the new `I` self of `_M_insert_overflow` collides with a binder TU's own, differing pick-any copy at 0x00709840
+      (0x007070D0), 0x00749420 (0x00749620), 0x00A82380 (0x00A79930 / 0x00A79A30 / 0x00A83770) and 0x00A82480 (0x00A837E0). These need
+      the binder copy made EQ first.
+    - (d) pk_all NEQ: 0x00AD4E20 (owner 0x00ACA5F0) and 0x00B29470 (owner 0x00B262C0). The binder's pick-any `_M_insert_overflow` copy is
+      HEAD debt that the rename would carry under the new name.
+    - (e) The editor found no public in-class declaration in 7 rows: 0x005196A0 (binder 0x006C2D40, no class body), 0x007CA250,
+      0x00A3D060, 0x00CDBDC0 (no in-class declaration), and 0x008F6BB0, 0x0098D240, 0x00AD4D10 (the declaration sits in a private section).
+    - (e2) `_M_fill_insert`: 5 binders still hold `I` after the edit: 0x0075BB00, 0x0076B950, 0x0081CE50, 0x008F6C90, 0x00B83B00.
+    - (f) `_Rb_tree::_M_lower_bound` 0x005D84F2 / 0x0082F0D0: `A` (private) against `Q`, not a protected-letter pair. Unruled.
+  - C5 std_variants: 462 open. For 359, the object's self is not the one table spelling: an identical-COMDAT fold of different T. STLport
+    internals are in no PDB name set, so the address's T has no second source. No build.
+  - B8 GFSerialiseVector{BinaryIn,Out}<> (16 open, not T3, no CRetailVector):
+    - The selves use local `CDataOutputStreamWriter` / `CMemoryDataInputStreamReader` stand-ins. These carry friend access and callee
+      spellings (`TransferBinaryIn(Reader*)`), so a port changes their callees' spellings too: a multi-target port, not a respell.
+    - Only 0x006D3A30 needs just the allocator argument, which is under 5 moves. Not built.
+  - B8 iter_swap<> (9): the self's own identity line proves `swap<pair<...>>`. 0x006B8E70's callers are `__unguarded_partition` and an
+    `iter_swap` jmp stub (0x006B9EC0), so the tracker's single PDB target (`iter_swap`) is probably the stub's name, not this address's.
+    Needs a ruling before any respell.
+  - D7 (376): 366 are placeholder-T STLport instances that no table line binds (list ctor 162, `_Rb_tree_base` ctor 106, `~list` 91,
+    `_Rb_tree` 7). This is the same T problem as D5b: no caller, no PDB T. They are closed as documented stand-ins, with no build.
+    10 have a plain-name leaf (`__linear_insert` 4, `__pop_heap_aux` 2, ...); not scoped.
+  - Coordinator: D7's 366 placeholder-T instances are closed as documented stand-ins (same T problem as D5b); C5's 359 folded variants stay open without a build; the iter_swap ruling is that 0x006B8E70 keeps its swap identity unless a second source names it iter_swap.
