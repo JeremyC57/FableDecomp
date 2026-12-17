@@ -1,0 +1,106 @@
+// CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_In3DRange >, CThing>(const CFilter_Bind2<CThingFilter_IsNot, CThingFilter_In3DRange >&, CThing**) -- first scan-visible thing passing both bound filters (byte twin of 0x00615750)
+// Leaf: ??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In3DRange@@@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In3DRange@@@@PAPAVCThing@@@Z
+// Name fix (P4A round 23, CThingSearchTools template unit): Ego_r.pdb / FableWin.pdb ??$GetPFirstThing@..@CThingSearchTools@@QBE..@Z: the const
+//   member template is CThingSearchTools's own (flattened-branch opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL), was the derived stand-in
+//   CThingSearchToolsMethods (QAE). The unused stand-in members of the row went with it.
+// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
+// Naming (naming wave 24): the search templates call the filter on a reference (`filter(*p)`); CFilter_Bind2/3 hold their filters by pointer (Ego_r.pdb F1/F2/F3) and forward the reference; each CThingFilter_X::operator() takes its PDB `const T&` (DECISIONS_W22_RESOLVED item 2; wave 24: the six rows DECISIONS_W23_RESOLVED item 5 held out, re-identified from the filter addresses they call).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00777000, length 128 bytes (`ret 8`).
+// Callees: PeekClassList() 0x0049C770, CThingFilter_IsNot::operator() (Identity, naming wave 24: was CThingFilter_HasTC; FableWin.pdb instantiates this template on CThingFilter_IsNot and the callee label names it) 0x006A76A0, CThingFilter_In3DRange::operator() (Identity, naming wave 24: was CThingFilter_InMap; FableWin.pdb instantiates this template on CThingFilter_In3DRange and the callee label names it) 0x006A7780 (manifest: CThingFilter_In2DRange).
+// Model: CThingSearchTools from engine/CThingSearchTools.h (this is only passed through to the list
+// getter); CThing is a local retail-layout model (see below; retail sits 0x10 below Ego_r.pdb from
+// ThingTypeFlags on). The thing type is selected by its THING_TYPE mask (TThing::ThingTypeMask).
+// Label check: the callees are IsNot and In2DRange, not HasTC and InMap; same template shape.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_DECL
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+#include "engine/CThingSearchTools.h"
+
+// ---- CThing (retail layout; Ego_r.pdb offsets in brackets) -------------------------------------
+// Retail CThing sits 0x10 below the PDB from ThingTypeFlags on (the PDB bitset<274> and vector map
+// carry debug padding): UsingComponents +0x20 [PDB +0x20], ThingTypeFlags +0x6c [PDB +0x7c],
+// the state bit byte +0x91 [PDB +0xa1] = Dead 0x01, IncludeInThingScans 0x04, Activated 0x08, InLimbo 0x20.
+class CThing { public:
+    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
+    unsigned char _pad_0x00[0x20];
+    unsigned long UsingComponents[9];                 // +0x20 bitset of present thing components
+    unsigned char _pad_0x44[0x6c - 0x44];
+    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
+    unsigned char _pad_0x70[0x91 - 0x70];
+    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
+
+    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
+    bool IsIncludedInThingScans() const
+    {
+        unsigned char f = StateBits;
+        unsigned char nf = ~f;
+        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
+            return true;
+        return false;
+    }
+};
+
+// The type test: the mask is copied into a local first, so VC7.1 folds `x & 0` for CThing late
+// and keeps retail's `xor al,al ; jne` (a constant enum operand folds the whole test away).
+template <class T> inline bool IsThingOfType(const CThing* thing)
+{
+    unsigned long mask = T::ThingTypeMask;
+    return (thing->ThingTypeFlags & mask) == mask;
+}
+// std::list<CThing*> (STLport: the node pointer at +0, node = next, prev, value).
+struct CThingList {
+    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
+    SNode* m_pHead;
+    struct iterator {
+        SNode* m_pNode;
+        iterator(SNode* node) : m_pNode(node) {}
+        CThing* operator*() const { return m_pNode->m_value; }
+        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
+        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+    };
+    iterator begin() { return iterator(m_pHead->m_pNext); }
+    iterator end() { return iterator(m_pHead); }
+};
+
+class CThingFilter_IsNot { public:
+    const void* Thing;                            // the excluded thing                                    // ETCInterfaceType
+    bool operator()(const CThing& thing) const;      // 0x006A76A0
+};
+class CThingFilter_In3DRange { public:
+    long MapNumber;
+    bool operator()(const CThing& thing) const;      // 0x006A7780 (manifest: CThingFilter_In2DRange)
+};
+template <class A, class B> class CFilter_Bind2 { public:     // Ego_r.pdb: both filters held by pointer
+    const A* F1;
+    const B* F2;
+    CFilter_Bind2(const A& f1, const B& f2) : F1(&f1), F2(&f2) {}
+    template <class T> bool operator()(const T& thing) const { return (*F1)(thing) && (*F2)(thing); }
+};
+template <class A, class B, class C> class CFilter_Bind3 { public:     // Ego_r.pdb: the filters held by pointer
+    const A* F1;
+    const B* F2;
+    const C* F3;
+    CFilter_Bind3(const A& f1, const B& f2, const C& f3) : F1(&f1), F2(&f2), F3(&f3) {}
+    template <class T> bool operator()(const T& thing) const { return (*F1)(thing) && (*F2)(thing) && (*F3)(thing); }
+};
+
+// First thing of the whole thing list that is of type TThing, scan-visible and passes the filter.
+template <class TFilter, class TThing>
+bool CThingSearchTools::GetPFirstThing(const TFilter& filter, TThing** out) const
+{
+    CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+    {
+        CThing* thing = *it;
+        if (IsThingOfType<TThing>(thing) && thing->IsIncludedInThingScans() && filter(*(TThing*)thing))
+        {
+            *out = (TThing*)thing;
+            return true;
+        }
+    }
+    return false;
+}
+
+template bool CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_In3DRange >, CThing >(const CFilter_Bind2<CThingFilter_IsNot, CThingFilter_In3DRange >&, CThing**) const;
