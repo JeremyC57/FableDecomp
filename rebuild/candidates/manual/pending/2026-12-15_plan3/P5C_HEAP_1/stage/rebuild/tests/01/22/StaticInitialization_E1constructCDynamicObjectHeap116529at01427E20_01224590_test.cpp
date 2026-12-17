@@ -1,0 +1,9 @@
+#include "fable_compiler.h"
+#include <stdio.h>
+#ifndef _MSC_VER
+#define __forceinline inline
+#endif
+class CDynamicObjectHeapBase{public:long AllocCount,TotalAllocatorBlocks;bool RefCountReleaseEnabled;CDynamicObjectHeapBase* HeapNext;CDynamicObjectHeapBase();virtual ~CDynamicObjectHeapBase();private:virtual void Release()=0;};
+template<int ObjectSize,int NumObjects>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry Blocks[NumObjects];CObjectAllocatorBlockEntry* NextEntry;};CObjectEntry* FreeList;CObjectAllocatorBlockEntry StartBlock;bool AllowHeapToGrow;FABLE_FORCEINLINE CDynamicObjectHeap(bool grow):AllowHeapToGrow(grow){StartBlock.NextEntry=0;CObjectEntry* last=0;for(long i=0;i<NumObjects;++i){StartBlock.Blocks[i].NextEntry=last;last=&StartBlock.Blocks[i];}FreeList=last;}virtual ~CDynamicObjectHeap(){Release();}private:virtual void Release();};
+CDynamicObjectHeap<116,529> LOCAL_HEAP_CDecal(false);
+static int baseConstructed;static CDynamicObjectHeapBase* firstHeap;CDynamicObjectHeapBase::CDynamicObjectHeapBase(){++baseConstructed;AllocCount=0;TotalAllocatorBlocks=0;RefCountReleaseEnabled=false;HeapNext=firstHeap;firstHeap=this;}CDynamicObjectHeapBase::~CDynamicObjectHeapBase(){}template<int S,int N>void CDynamicObjectHeap<S,N>::Release(){}int main(){bool ok=baseConstructed==1&&firstHeap==&LOCAL_HEAP_CDecal&&!LOCAL_HEAP_CDecal.AllocCount&&!LOCAL_HEAP_CDecal.TotalAllocatorBlocks&&!LOCAL_HEAP_CDecal.RefCountReleaseEnabled&&!LOCAL_HEAP_CDecal.HeapNext&&!LOCAL_HEAP_CDecal.AllowHeapToGrow&&!LOCAL_HEAP_CDecal.StartBlock.NextEntry&&LOCAL_HEAP_CDecal.FreeList==&LOCAL_HEAP_CDecal.StartBlock.Blocks[528];for(int i=0;i<529;++i)ok=ok&&LOCAL_HEAP_CDecal.StartBlock.Blocks[i].NextEntry==(i?&LOCAL_HEAP_CDecal.StartBlock.Blocks[i-1]:0);puts(ok?"01224590_TEST PASS":"01224590_TEST FAIL");return ok?0:1;}

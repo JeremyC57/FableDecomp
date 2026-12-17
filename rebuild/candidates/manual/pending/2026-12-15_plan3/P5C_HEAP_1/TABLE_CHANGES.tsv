@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	00af8ad0	respell_batch P5C_HEAP_1: every binder of this spelling is respelt (00af8ad0,00af8b00,0122acb0)
+delete	?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	013d7e50	00af8650	respell_batch P5C_HEAP_1: every binder of this spelling is respelt (00af8650,00af86c0)
+delete	?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	00af8620	respell_batch P5C_HEAP_1: every binder of this spelling is respelt (00af8620,00af8680,0122ac70)
+delete	?g_ShadowedSpotLightHeap@@3U?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450	00b480e0	respell_batch P5C_HEAP_1: every binder of this spelling is respelt (00b480e0)
+delete	?g_UnprovenDynamicHeap_013D2E38@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	012244f0	respell_batch P5C_HEAP_1: every binder of this spelling is respelt (012244f0)
+delete	?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	01224590	respell_batch P5C_HEAP_1: every binder of this spelling is respelt (01224590)
+add	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	012244f0	P5C_HEAP_1: the PDB spelling (Ego_d S_PUB32; Ego_r + FableWin `dynamic initializer for 'LOCAL_HEAP_CRandomAcceleration''), witnessed by its initializer 0x012244F0, which defines it (binders 0x00AF8620, 0x00AF8680, 0x0122AC70)
+add	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	01224590	P5C_HEAP_1: the PDB identifier LOCAL_HEAP_CDecal (Ego_d / Ego_r / FableWin) with TLC's heap arguments, witnessed by its initializer 0x01224590, which defines it (binders 0x00AF8AD0, 0x00AF8B00, 0x0122ACB0)

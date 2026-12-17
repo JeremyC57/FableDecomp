@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+013d2e38	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A		egod:S_PUB32 exact; egor+fablewin dynamic initializer for 'LOCAL_HEAP_CRandomAcceleration' (particle.obj)	C
+013d7e50	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	best-evidence:pdb-identifier-tlc-heap-args	egod/egor/fablewin identifier LOCAL_HEAP_CParticle; TLC heap args from the stored vtable's RTTI	C
+01427e20	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	best-evidence:pdb-identifier-tlc-heap-args	egod/egor/fablewin identifier LOCAL_HEAP_CDecal; TLC heap args from the stored vtable's RTTI	C
+01437450	?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A		egod:S_PUB32 exact; egor+fablewin dynamic initializer (engine_lighting.obj)	C

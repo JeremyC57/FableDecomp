@@ -1,0 +1,12 @@
+address	leaf
+00af8620	??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z
+00af8650	??3CParticle@NParticleEngine@@SIXPAX@Z
+00af8680	??2CRandomAcceleration@NParticleEngine@@SIPAXI@Z
+00af86c0	??2CParticle@NParticleEngine@@SIPAXI@Z
+00af8ad0	??3CDecal@NParticleEngine@@SIXPAX@Z
+00af8b00	??2CDecal@NParticleEngine@@SIPAXI@Z
+00b480e0	?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
+012244f0	_$E1
+01224590	_$E1
+0122ac70	?ClearCachedDefs@@YIXXZ
+0122acb0	?ClearCachedDefs@@YIXXZ
