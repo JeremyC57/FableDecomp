@@ -1,7 +1,7 @@
 # tu14.py ADDRFILE : each address -> FableWin object by bracketing agree_pdb anchors (nf426 tu.py method), and that module's
 # counted-pointer procs (CIVCountedPointer / CCountedPointer / CIntelligentPointer) with their ordinals
 import json, collections, sys, bisect, re
-R='/tmp/claude-0/s/998039617953/scratchpad/wt_p4b14'
+R='/tmp/claude-0/s/998039617953/scratchpad/wt_p4b15'
 r=json.load(open('rec.json'))
 fw=collections.defaultdict(set); mods=collections.defaultdict(list)
 for l in open(R+'/ghidra_out/fablewin_obj_functions.tsv',errors='replace'):
