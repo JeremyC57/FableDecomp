@@ -1,5 +1,7 @@
+// Leaf: ??$GetDef@VCMaterialDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
 // CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer&) -- GetPDefFromInstantiationName @ 0x009ADA40 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0083B000, oracle length 104 bytes.
+// Name (P5C_DM_1): the member template CDefinitionManager::GetDef<CMaterialDef> (Ego_r.pdb / FableWin.pdb), the spelling its callers bind: ??$GetDef@VCMaterialDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
@@ -65,19 +67,34 @@ template <class T> class CDefPointer { public:   // CDefPointer<T> (Ego_r.pdb / 
         }
         return *this;
     }
+    template <class U> CDefPointer& operator=(const CDefPointer<U>& other)   // the converting form (CDefPointer<const T> = CDefPointer<const CDefClassBase>)
+    {
+        if (m_p != other.m_p) {
+            if (m_p) {
+                m_p->Release();
+                m_p = 0;
+            }
+            m_p = other.m_p;
+            if (m_p)
+                ++m_p->m_count;
+        }
+        return *this;
+    }
 };
 
+class CMaterialDef;
 class CDefinitionManager { public:
     CDefPointer<const CDefClassBase> GetPDefFromInstantiationName(const CCharString& name) const;   // 0x009ADA40 (hidden result pointer)
-    bool GetDef_0083b000(const CCharString& name, CDefPointer<const CDefClassBase>& out);
+    template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const;
 };
 
-bool CDefinitionManager::GetDef_0083b000(const CCharString& name, CDefPointer<const CDefClassBase>& out)
+template <class T> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const T>* out) const
 {
     CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
     if (def.m_p) {
-        out = def;
+        *out = def;
         return true;
     }
     return false;
 }
+template bool CDefinitionManager::GetDef<CMaterialDef>(const CCharString&, CDefPointer<const CMaterialDef>*) const;

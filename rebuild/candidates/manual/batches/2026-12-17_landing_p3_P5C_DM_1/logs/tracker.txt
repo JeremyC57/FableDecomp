@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	00415890	split_fixable	->	agree_pdb	1	??$GetDef@VCUILocaleGraphicsDef@NUISystem@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@@Z
+MOVE	004ab920	split_fixable	->	agree_pdb	1	??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+MOVE	004d0910	split_fixable	->	agree_pdb	1	??$GetDef@VCGlobalDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
+MOVE	0057ff30	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesDrunkennessDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@@Z
+MOVE	00685d90	split_fixable	->	agree_pdb	1	??$GetDef@VCOpinionReactionMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionReactionMaskDef@@@@@Z
+MOVE	00685e70	split_fixable	->	agree_pdb	1	??$GetDef@VCOpinionPersonalityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@@Z
+MOVE	006f0e80	split_fixable	->	agree_pdb	1	??$GetDef@VCAttackPatternDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCAttackPatternDef@@@@@Z
+MOVE	0074f760	split_fixable	->	agree_pdb	1	??$GetDef@VCObjectFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCObjectFamilyDef@@@@@Z
+MOVE	0079bd10	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesSummonSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@@Z
+MOVE	0079f0e0	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesPhysicalShieldDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@@Z
+MOVE	007a35d0	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesLightningSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@@Z
+MOVE	007a90f0	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesBattleChargeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@@Z
+MOVE	007ab530	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesAssassinRushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@@Z
+MOVE	007c4f80	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesHealLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@@Z
+MOVE	007c6600	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesGhostSwordDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@@Z
+MOVE	007cc8e0	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesMultiArrowDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesMultiArrowDef@@@@@Z
+MOVE	007ce100	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesBurntEffectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBurntEffectDef@@@@@Z
+MOVE	007cec90	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesElectrocutedEffectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesElectrocutedEffectDef@@@@@Z
+MOVE	007cf2e0	split_fixable	->	agree_pdb	1	??$GetDef@VCSpecialAbilitiesCreatureTintDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@@Z
+MOVE	0082e1e0	split_fixable	->	agree_pdb	1	??$GetDef@VCSimBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSimBuildingDef@@@@@Z
+MOVE	0083b000	split_fixable	->	agree_pdb	1	??$GetDef@VCMaterialDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+MOVE	0083b970	split_fixable	->	agree_pdb	1	??$GetDef@VCThingVillageDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingVillageDef@@@@@Z
+MOVE	0083bd10	split_fixable	->	agree_pdb	1	??$GetDef@VCThingHolySiteDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingHolySiteDef@@@@@Z
+MOVE	0083d630	split_fixable	->	agree_pdb	1	??$GetDef@VCThingMarkerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingMarkerDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

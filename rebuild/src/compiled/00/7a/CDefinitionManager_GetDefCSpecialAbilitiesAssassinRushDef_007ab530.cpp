@@ -1,5 +1,7 @@
+// Leaf: ??$GetDef@VCSpecialAbilitiesAssassinRushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@@Z
 // CDefinitionManager::GetDef<T>(long, CDefPointer&) -- GetPDefFromGlobalIndex @ 0x009AD9E0 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007AB530, oracle length 108 bytes.
+// Name (P5C_DM_1): the member template CDefinitionManager::GetDef<CSpecialAbilitiesAssassinRushDef> (Ego_r.pdb / FableWin.pdb), the spelling its callers bind: ??$GetDef@VCSpecialAbilitiesAssassinRushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@@Z
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
@@ -62,21 +64,36 @@ template <class T> class CDefPointer { public:
         }
         return *this;
     }
+    template <class U> CDefPointer& operator=(const CDefPointer<U>& other)   // the converting form (CDefPointer<const T> = CDefPointer<const CDefClassBase>)
+    {
+        if (m_p != other.m_p) {
+            if (m_p) {
+                m_p->Release();
+                m_p = 0;
+            }
+            m_p = other.m_p;
+            if (m_p)
+                ++m_p->m_count;
+        }
+        return *this;
+    }
 };
 
+class CSpecialAbilitiesAssassinRushDef;
 class CDefinitionManager { public:
     CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (hidden result pointer)
-    bool GetDef_007ab530(long index, CDefPointer<const CDefClassBase>& out);
+    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;
 };
 
-bool CDefinitionManager::GetDef_007ab530(long index, CDefPointer<const CDefClassBase>& out)
+template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
 {
     if (index <= 0)
         return false;
     CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
     if (def.m_p) {
-        out = def;
+        *out = def;
         return true;
     }
     return false;
 }
+template bool CDefinitionManager::GetDef<CSpecialAbilitiesAssassinRushDef>(long, CDefPointer<const CSpecialAbilitiesAssassinRushDef>*) const;

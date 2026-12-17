@@ -1,0 +1,27 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 9165 landed candidate objects
+orphan check: symbol cache 9165 hits, 0 compiled ($S/orphan_cache)
+  ??$GetDef@VCAttackPatternDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCAttackPatternDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetDef@VCGlobalDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCGlobalDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCMaterialDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMaterialDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCObjectFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCObjectFamilyDef@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetDef@VCOpinionPersonalityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCOpinionReactionMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionReactionMaskDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSimBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSimBuildingDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesAssassinRushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesBattleChargeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesBurntEffectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBurntEffectDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesCreatureTintDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesDrunkennessDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesElectrocutedEffectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesElectrocutedEffectDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesGhostSwordDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesHealLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesLightningSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$GetDef@VCSpecialAbilitiesMultiArrowDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesMultiArrowDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetDef@VCSpecialAbilitiesPhysicalShieldDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesSummonSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCThingHolySiteDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingHolySiteDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetDef@VCThingMarkerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingMarkerDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetDef@VCThingVillageDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingVillageDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCUILocaleGraphicsDef@NUISystem@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@@Z: 1 landed objects define or reference it, 1 not cleared

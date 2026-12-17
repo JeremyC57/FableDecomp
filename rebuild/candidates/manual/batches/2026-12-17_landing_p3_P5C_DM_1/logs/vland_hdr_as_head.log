@@ -1,0 +1,99 @@
+addr       parity           behav  name
+00415890   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00415890   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00415890   RELOCATION_MATCH PASS   CUILocaleGraphicsDef>
+004ab920   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004ab920   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004ab920   RELOCATION_MATCH PASS   GetDef<CCameraManagerSetDef>
+004d0910   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004d0910   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004d0910   RELOCATION_MATCH PASS   GetDef<CGlobalDef>
+0057ff30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0057ff30   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0057ff30   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesDrunkennessDef>
+00685d90   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00685d90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00685d90   RELOCATION_MATCH PASS   GetDef<COpinionReactionMaskDef>
+00685e70   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00685e70   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00685e70   RELOCATION_MATCH PASS   GetDef<COpinionPersonalityDef>
+006f0e80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006f0e80   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006f0e80   RELOCATION_MATCH PASS   GetDef<CAttackPatternDef>
+0074f760   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0074f760   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0074f760   RELOCATION_MATCH PASS   GetDef<CObjectFamilyDef>
+0079bd10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0079bd10   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0079bd10   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesSummonSpellDef>
+0079f0e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0079f0e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0079f0e0   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesPhysicalShieldDef>
+007a35d0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007a35d0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007a35d0   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesLightningSpellDef>
+007a90f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007a90f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007a90f0   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesBattleChargeDef>
+007ab530   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007ab530   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007ab530   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesAssassinRushDef>
+007c4f80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c4f80   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c4f80   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesHealLifeDef>
+007c6600   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c6600   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c6600   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesGhostSwordDef>
+007cc8e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007cc8e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007cc8e0   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesMultiArrowDef>
+007ce100   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007ce100   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007ce100   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesBurntEffectDef>
+007cec90   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007cec90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007cec90   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesElectrocutedEffectDef>
+007cf2e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007cf2e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007cf2e0   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesCreatureTintDef>
+0082e1e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0082e1e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0082e1e0   RELOCATION_MATCH PASS   GetDef<CSimBuildingDef>
+0083b000   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0083b000   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0083b000   RELOCATION_MATCH PASS   GetDef<CMaterialDef>
+0083b970   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0083b970   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0083b970   RELOCATION_MATCH PASS   GetDef<CThingVillageDef>
+0083bd10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0083bd10   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0083bd10   RELOCATION_MATCH PASS   GetDef<CThingHolySiteDef>
+0083d630   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0083d630   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0083d630   RELOCATION_MATCH PASS   GetDef<CThingMarkerDef>
+
+WINS: 24
+  00415890 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCUILocaleGraphicsDef@NUISystem@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@@Z
+  004ab920 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+  004d0910 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCGlobalDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
+  0057ff30 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesDrunkennessDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@@Z
+  00685d90 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCOpinionReactionMaskDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionReactionMaskDef@@@@@Z
+  00685e70 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCOpinionPersonalityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@@Z
+  006f0e80 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCAttackPatternDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCAttackPatternDef@@@@@Z
+  0074f760 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCObjectFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCObjectFamilyDef@@@@@Z
+  0079bd10 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesSummonSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@@Z
+  0079f0e0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesPhysicalShieldDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@@Z
+  007a35d0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesLightningSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@@Z
+  007a90f0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesBattleChargeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@@Z
+  007ab530 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesAssassinRushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@@Z
+  007c4f80 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesHealLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@@Z
+  007c6600 RELOCATION_MATCH CDefTree::??$GetDef@VCSpecialAbilitiesGhostSwordDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesGhostSwordDef@@@@@Z
+  007cc8e0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesMultiArrowDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesMultiArrowDef@@@@@Z
+  007ce100 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesBurntEffectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBurntEffectDef@@@@@Z
+  007cec90 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesElectrocutedEffectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesElectrocutedEffectDef@@@@@Z
+  007cf2e0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesCreatureTintDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesCreatureTintDef@@@@@Z
+  0082e1e0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSimBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSimBuildingDef@@@@@Z
+  0083b000 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCMaterialDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+  0083b970 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingVillageDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingVillageDef@@@@@Z
+  0083bd10 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingHolySiteDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingHolySiteDef@@@@@Z
+  0083d630 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCThingMarkerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingMarkerDef@@@@@Z
