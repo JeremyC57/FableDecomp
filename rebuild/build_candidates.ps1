@@ -70901,7 +70901,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00447d50'
-        Module = '_global'
+        Module = 'CCountedPointer<const CInputTypeBase>'
         Source = '00/44/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00447d50.cpp'
         TestSource = '00/44/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00447d50_test.cpp'
         PassPattern = 'PASS_00447d50'
@@ -71405,7 +71405,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006fad10'
-        Module = '_global'
+        Module = 'CCountedPointer<NAnimationEvents::CManager>'
         Source = '00/6f/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006fad10.cpp'
         TestSource = '00/6f/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006fad10_test.cpp'
         PassPattern = 'PASS_006fad10'
@@ -71426,7 +71426,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00718900'
-        Module = '_global'
+        Module = 'CCountedPointer<NTCScriptedControl::CScriptConversation>'
         Source = '00/71/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00718900.cpp'
         TestSource = '00/71/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00718900_test.cpp'
         PassPattern = 'PASS_00718900'
@@ -71755,21 +71755,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a6ea0'
-        Module = '_global'
+        Module = 'CCountedPointer<CDebugManager>'
         Source = '00/9a/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a6ea0.cpp'
         TestSource = '00/9a/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a6ea0_test.cpp'
         PassPattern = 'PASS_009a6ea0'
     }
     [pscustomobject]@{
         Address = '009a6f50'
-        Module = '_global'
+        Module = 'CCountedPointer<CInputManager>'
         Source = '00/9a/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a6f50.cpp'
         TestSource = '00/9a/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a6f50_test.cpp'
         PassPattern = 'PASS_009a6f50'
     }
     [pscustomobject]@{
         Address = '009a6f90'
-        Module = '_global'
+        Module = 'CCountedPointer<CDisplayManager>'
         Source = '00/9a/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a6f90.cpp'
         TestSource = '00/9a/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009a6f90_test.cpp'
         PassPattern = 'PASS_009a6f90'
@@ -72063,21 +72063,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a29870'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DQuadricBasedMeshOptimiser>'
         Source = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a29870.cpp'
         TestSource = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a29870_test.cpp'
         PassPattern = 'PASS_00a29870'
     }
     [pscustomobject]@{
         Address = '00a298b0'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DMeshStripifier>'
         Source = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a298b0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a298b0_test.cpp'
         PassPattern = 'PASS_00a298b0'
     }
     [pscustomobject]@{
         Address = '00a29980'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DMesh2>'
         Source = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a29980.cpp'
         TestSource = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a29980_test.cpp'
         PassPattern = 'PASS_00a29980'
@@ -73302,21 +73302,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b37b10'
-        Module = '_global'
+        Module = 'CCountedPointer<CEnginePrimitiveManagerGameMeshes>'
         Source = '00/b3/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b37b10.cpp'
         TestSource = '00/b3/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b37b10_test.cpp'
         PassPattern = 'PASS_00b37b10'
     }
     [pscustomobject]@{
         Address = '00b37b50'
-        Module = '_global'
+        Module = 'CCountedPointer<CEnginePrimitiveOcclusionGroupManager>'
         Source = '00/b3/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b37b50.cpp'
         TestSource = '00/b3/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b37b50_test.cpp'
         PassPattern = 'PASS_00b37b50'
     }
     [pscustomobject]@{
         Address = '00b37c00'
-        Module = '_global'
+        Module = 'CCountedPointer<CEnginePrimitiveGroupManager>'
         Source = '00/b3/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b37c00.cpp'
         TestSource = '00/b3/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b37c00_test.cpp'
         PassPattern = 'PASS_00b37c00'
@@ -84560,7 +84560,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00403cb0'
-        Module = '_global'
+        Module = 'CCountedPointer<CAProgressDisplay>'
         Source = '00/40/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00403cb0.cpp'
         TestSource = '00/40/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00403cb0_test.cpp'
         PassPattern = 'PASS_00403cb0'
@@ -85029,7 +85029,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006eec90'
-        Module = '_global'
+        Module = 'CCountedPointer<CCombatSequenceBase>'
         Source = '00/6e/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006eec90.cpp'
         TestSource = '00/6e/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006eec90_test.cpp'
         PassPattern = 'PASS_006eec90'
@@ -85526,7 +85526,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f0990'
-        Module = '_global'
+        Module = 'CCountedPointer<CCodeSectionManager>'
         Source = '00/9f/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009f0990.cpp'
         TestSource = '00/9f/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_009f0990_test.cpp'
         PassPattern = 'PASS_009f0990'
@@ -85610,14 +85610,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a298f0'
-        Module = '_global'
+        Module = 'CCountedPointer<CPushBufferBuildInfo>'
         Source = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a298f0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a298f0_test.cpp'
         PassPattern = 'PASS_00a298f0'
     }
     [pscustomobject]@{
         Address = '00a29bc0'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DAnimation2>'
         Source = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a29bc0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a29bc0_test.cpp'
         PassPattern = 'PASS_00a29bc0'
@@ -85827,14 +85827,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a7c9a0'
-        Module = '_global'
+        Module = 'CCountedPointer<CNavRegionConnection>'
         Source = '00/a7/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a7c9a0.cpp'
         TestSource = '00/a7/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a7c9a0_test.cpp'
         PassPattern = 'PASS_00a7c9a0'
     }
     [pscustomobject]@{
         Address = '00a7cb90'
-        Module = '_global'
+        Module = 'CCountedPointer<CNavConnectorNode>'
         Source = '00/a7/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a7cb90.cpp'
         TestSource = '00/a7/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a7cb90_test.cpp'
         PassPattern = 'PASS_00a7cb90'
@@ -86219,7 +86219,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae4c90'
-        Module = '_global'
+        Module = 'CCountedPointer<CParticleSimulationRenderData>'
         Source = '00/ae/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00ae4c90.cpp'
         TestSource = '00/ae/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00ae4c90_test.cpp'
         PassPattern = 'PASS_00ae4c90'
@@ -86268,14 +86268,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b2e390'
-        Module = '_global'
+        Module = 'CCountedPointer<CGraphicBankStateBlock>'
         Source = '00/b2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b2e390.cpp'
         TestSource = '00/b2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b2e390_test.cpp'
         PassPattern = 'PASS_00b2e390'
     }
     [pscustomobject]@{
         Address = '00b2e870'
-        Module = '_global'
+        Module = 'CCountedPointer<CCompositeSurfaceCache>'
         Source = '00/b2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b2e870.cpp'
         TestSource = '00/b2/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00b2e870_test.cpp'
         PassPattern = 'PASS_00b2e870'

@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	00403cb0	standin	->	agree_pdb	1	??1?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ
+MOVE	00447d50	standin	->	agree_pdb	1	??1?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ
+MOVE	006eec90	standin	->	agree_pdb	1	??1?$CCountedPointer@VCCombatSequenceBase@@@@QAE@XZ
+MOVE	006fad10	standin	->	agree_pdb	1	??1?$CCountedPointer@VCManager@NAnimationEvents@@@@QAE@XZ
+MOVE	00718900	standin	->	agree_pdb	1	??1?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@XZ
+MOVE	009a6ea0	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCDebugManager@@@@QAE@XZ
+MOVE	009a6f50	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCInputManager@@@@QAE@XZ
+MOVE	009a6f90	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCDisplayManager@@@@QAE@XZ
+MOVE	009f0990	standin	->	agree_pdb	1	??1?$CCountedPointer@VCCodeSectionManager@@@@QAE@XZ
+MOVE	00a29870	standin	->	agree_descriptive	1	??1?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAE@XZ
+MOVE	00a298b0	standin	->	agree_descriptive	1	??1?$CCountedPointer@VC3DMeshStripifier@@@@QAE@XZ
+MOVE	00a298f0	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCPushBufferBuildInfo@@@@QAE@XZ
+MOVE	00a29980	standin	->	agree_descriptive	1	??1?$CCountedPointer@VC3DMesh2@@@@QAE@XZ
+MOVE	00a29bc0	standin	->	agree_pdb	1	??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ
+MOVE	00a7c9a0	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCNavRegionConnection@@@@QAE@XZ
+MOVE	00a7cb90	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCNavConnectorNode@@@@QAE@XZ
+MOVE	00ae4c90	standin	->	agree_pdb	1	??1?$CCountedPointer@VCParticleSimulationRenderData@@@@QAE@XZ
+MOVE	00b2e390	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@XZ
+MOVE	00b2e870	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ
+MOVE	00b37b10	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCEnginePrimitiveManagerGameMeshes@@@@QAE@XZ
+MOVE	00b37b50	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCEnginePrimitiveOcclusionGroupManager@@@@QAE@XZ
+MOVE	00b37c00	standin	->	agree_descriptive	1	??1?$CCountedPointer@VCEnginePrimitiveGroupManager@@@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

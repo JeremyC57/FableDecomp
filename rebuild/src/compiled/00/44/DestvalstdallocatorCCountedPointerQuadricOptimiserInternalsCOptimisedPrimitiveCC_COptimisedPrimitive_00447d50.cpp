@@ -1,13 +1,17 @@
-// CCountedPointer<CUnprovenPointee_00447d50>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCUnprovenPointee_00447d50@@@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00447D50, 53 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
+// CCountedPointer<const CInputTypeBase>::~CCountedPointer() -- release one counted pointer
+// Leaf: ??1?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00447D50, 53 bytes, no retail caller (the unreferenced out-of-line COMDAT copy the game_player_interface TU emits).
+//   Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
 //
 // The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
 // freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
 // ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
 // order of the two stores is the destructor's, not ReleaseData's (Info first).
-// T unresolved: no typed caller with PDB evidence names the pointee, so a stand-in pointee class carries it (CUnproven<Kind>_<addr>, EXTRA_RULES 2026-10-28).
+// Identity (one PDB, owner rule 2026-11-30; PLAN5 D5b, round-15 ruling 2): T from FableWin.pdb's debug\game_player_interface.obj module stream
+//   (the module lists 1 such Ts against 2 retail placeholder copies, so the pin decides this one). This copy sits between the proven anchors 0x00447BB0 (ordinal 3, CSavedInputEvent::CSavedInputEvent) and 0x00447D90 (ordinal 140, CCountedPointer<CInputTypeBase>::Reset);
+//   that gap holds exactly this copy, and exactly one unplaced candidate ordinal lies between the two: ~CCountedPointer<const CInputTypeBase> (ordinal 136).
+//   Was a generated stand-in pointee class (EXTRA_RULES 2026-10-28).
 // Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
 #include "engine/CCountedPointer.h"
-class CUnprovenPointee_00447d50;
-template CCountedPointer<CUnprovenPointee_00447d50>::~CCountedPointer();
+class CInputTypeBase;
+template CCountedPointer<const CInputTypeBase>::~CCountedPointer();

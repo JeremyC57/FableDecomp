@@ -1,0 +1,25 @@
+orphan check: 22 symbols to census (--symbols)
+orphan check: 28964 landed candidate objects
+orphan check: symbol cache 28955 hits, 9 compiled ($S/orphan_cache)
+  ??1?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ: 22 landed objects define or reference it, 22 not cleared
+  ??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??1?$CCountedPointer@VC3DMesh2@@@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$CCountedPointer@VC3DMeshStripifier@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$CCountedPointer@VCCodeSectionManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCCombatSequenceBase@@@@QAE@XZ: 7 landed objects define or reference it, 7 not cleared
+  ??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ: 23 landed objects define or reference it, 23 not cleared
+  ??1?$CCountedPointer@VCDebugManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCDisplayManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveGroupManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerGameMeshes@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveOcclusionGroupManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$CCountedPointer@VCInputManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCManager@NAnimationEvents@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$CCountedPointer@VCNavConnectorNode@@@@QAE@XZ: 19 landed objects define or reference it, 19 not cleared
+  ??1?$CCountedPointer@VCNavRegionConnection@@@@QAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??1?$CCountedPointer@VCParticleSimulationRenderData@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCPushBufferBuildInfo@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
