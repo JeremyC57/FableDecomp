@@ -1,0 +1,2 @@
+address	field	old	new
+00662170	name	_global::GetMember_dword0xe0_deref0x124_00662170	CThingCreatureBase::GetCombatType
