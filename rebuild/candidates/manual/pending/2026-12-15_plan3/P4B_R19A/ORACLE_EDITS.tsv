@@ -1,0 +1,5 @@
+address	field	old	new
+00673d30	name	std::__uninitialized_copy	std::__uninitialized_copy<std::pair<EBodyLocation,CWoundMorphs::CEntry> const*,std::pair<EBodyLocation,CWoundMorphs::CEntry>*>
+00a5ad80	name	std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	std::__uninitialized_copy<std::pair<long,CCountedPointer<CContainmentVolume>> const*,std::pair<long,CCountedPointer<CContainmentVolume>>*>
+00cba460	name	_global::UninitCopy_PairU64ActiveEntityScriptConst_00cba460	std::__uninitialized_copy<std::pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase>> const*,std::pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase>>*>
+00cb60f0	name	_global::UninitializedCopy_PairCharStringScriptInfo_00cb60f0	std::__uninitialized_copy<std::pair<CCharString,CScriptInfo>*,std::pair<CCharString,CScriptInfo>*>

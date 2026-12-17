@@ -1,0 +1,3 @@
+symbol	reason
+?__uninitialized_copy@std@@YIPAU?$pair@JUCEntry@FableCopy_00673d30@@@FableCopy_00673d30@@PBU23@0PAU23@ABU__false_type@@@Z	respell_batch: the text census greps the unqualified std::__uninitialized_copy text, which every landed fable_containers.h / STLport row carries; this spelling (local FableCopy_00673d30 element) is bound only by the self at 0x00673D30 (census, r18 rec.json: two spellings, the caller std one and this self)
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text hits are the "Was the generated stand-in" comment lines of the landed P4B_R18B rows (each defines std::__uninitialized_copy over its own T, agree_std); the census (r18 rec.json) shows no binder of this spelling at 0x00A5AD80 other than the self this kit respells
