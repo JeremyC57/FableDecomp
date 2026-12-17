@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0057f846	0057f846	respell_batch P4B_R18A: the PDB spelling, bound by 0057f846
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0057f875	0057f875	respell_batch P4B_R18A: the PDB spelling, bound by 0057f875
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0057f8d1	0057f8d1	respell_batch P4B_R18A: the PDB spelling, bound by 0057f8d1
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCLightDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592e40	00592e40	respell_batch P4B_R18A: the PDB spelling, bound by 00592e40
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCGiftDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592e6f	00592e6f	respell_batch P4B_R18A: the PDB spelling, bound by 00592e6f
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592e9e	00592e9e	respell_batch P4B_R18A: the PDB spelling, bound by 00592e9e
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592ee3	00592ee3	respell_batch P4B_R18A: the PDB spelling, bound by 00592ee3
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592f12	00592f12	respell_batch P4B_R18A: the PDB spelling, bound by 00592f12
+add	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592f41	00592f41	respell_batch P4B_R18A: the PDB spelling, bound by 00592f41

@@ -1,0 +1,10 @@
+address	field	old	new
+0057f846	name	_global::CIVCountedPointer_Attach_0057f846	CDefPointer<const CSpecialAbilitiesDrunkennessDef>::SetDynamicCast<const CDefClassBase>
+0057f875	name	_global::CIVCountedPointer_Attach_0057f875	CDefPointer<const CHeroDef>::SetDynamicCast<const CDefClassBase>
+0057f8d1	name	_global::CIVCountedPointer_Attach_0057f8d1	CDefPointer<const CInterestingToVillagersDef>::SetDynamicCast<const CDefClassBase>
+00592e40	name	_global::CIVCountedPointer_Attach_00592e40	CDefPointer<const CLightDef>::SetDynamicCast<const CDefClassBase>
+00592e6f	name	_global::CIVCountedPointer_Attach_00592e6f	CDefPointer<const CGiftDef>::SetDynamicCast<const CDefClassBase>
+00592e9e	name	_global::CIVCountedPointer_Attach_00592e9e	CDefPointer<const CAppearanceModifierDef>::SetDynamicCast<const CDefClassBase>
+00592ee3	name	_global::CIVCountedPointer_Attach_00592ee3	CDefPointer<const CBonusItemDef>::SetDynamicCast<const CDefClassBase>
+00592f12	name	_global::CIVCountedPointer_Attach_00592f12	CDefPointer<const CContextSensitiveItemDef>::SetDynamicCast<const CDefClassBase>
+00592f41	name	_global::CIVCountedPointer_Attach_00592f41	CDefPointer<const COpinionOfHeroDef>::SetDynamicCast<const CDefClassBase>
