@@ -1,0 +1,8 @@
+address	leaf
+004c3000	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
+0077c210	??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z
+004c2f50	??_GCEngineMeshEffect@@UAEPAXI@Z
+004c2fe0	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z
+004c3070	??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z
+0077c280	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z
+0063e950	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z
