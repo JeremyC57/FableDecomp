@@ -1,0 +1,13 @@
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	note
+006f3530	unmeasured	U0_unmeasured					std::for_each	??$for_each@PAVCProng@CDefendingCombatantInfo@@VCGetBestFreeProngForAttacker@?A0x		00/6f/std_foreach_006f3530.cpp				
+0085b840	unmeasured	U0_unmeasured					std::for_each<std::pair<CCharString,float>*,`anonymous namespace'::CGetMatchingStrikeEndEventName>	??$for_each@PAU?$pair@VCCharString@@M@std@@VCGetMatchingStrikeEndEventName@?A0x		00/85/std_foreach_0085b840.cpp				
+012139db	unmeasured	U0_unmeasured					_global::Unwind@012139db	Unwind@012139db		01/21/global_Unwind012139db_012139db.cpp				
+012139e3	unmeasured	U0_unmeasured					_global::Unwind@012139e3	Unwind@012139e3		01/21/global_Unwind012139e3_012139e3.cpp				
+012139eb	unmeasured	U0_unmeasured					_global::Unwind@012139eb	Unwind@012139eb		01/21/global_Unwind012139eb_012139eb.cpp				
+012139f6	unmeasured	U0_unmeasured					_global::Unwind@012139f6	Unwind@012139f6		01/21/global_Unwind012139f6_012139f6.cpp				
+01214fe0	unmeasured	U0_unmeasured					_global::Unwind@01214fe0			01/21/global_Unwind01214fe0_01214fe0.cpp				
+01215000	unmeasured	U0_unmeasured					_global::Unwind@01215000	.text$x		01/21/global_Unwind01215000_01215000.cpp				
+01215080	unmeasured	U0_unmeasured					_global::Unwind@01215080	$L1205		01/21/global_Unwind01215080_01215080.cpp				
+0121508b	unmeasured	U0_unmeasured					_global::Unwind@0121508b	$L1206		01/21/global_Unwind0121508b_0121508b.cpp				
+01215096	unmeasured	U0_unmeasured					_global::Unwind@01215096	$L1207		01/21/global_Unwind01215096_01215096.cpp				
+012150a1	unmeasured	U0_unmeasured					_global::Unwind@012150a1	$L1208		01/21/global_Unwind012150a1_012150a1.cpp				
