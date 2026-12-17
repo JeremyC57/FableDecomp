@@ -70,8 +70,10 @@ public:
         else
             _M_insert_overflow(this->_M_finish, __x, _IsPODType(), 1UL, true);
     }
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len,
                             bool __atend = false);   // vector<CBankFileAsync*>: 0x009D7FC0 (same-TU body below)
+public:
     unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
     void _M_clear() { this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start); }
     void _M_set(_Tp* __s, _Tp* __f, _Tp* __e)

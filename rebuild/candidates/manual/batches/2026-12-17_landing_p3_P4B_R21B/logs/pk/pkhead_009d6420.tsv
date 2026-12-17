@@ -1,0 +1,14 @@
+# leaf ?RegisterBank@CLoadingMemoryFailureHandler@@QAEXPAVCBankFileAsync@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCBankFileAsync@@PAV1@@std@@YAXPAPAVCBankFileAsync@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXPAPAVCBankFileAsync@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCBankFileAsync@@@std@@QAEPAPAVCBankFileAsync@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCBankFileAsync@@@std@@QAEXPAPAVCBankFileAsync@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCBankFileAsync@@IPAV1@@std@@YAPAPAVCBankFileAsync@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXXZ
+EQ	EQ	009d7fc0	a	pickany	216	216	y	y	?_M_insert_overflow@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXPAPAVCBankFileAsync@@ABQAV3@ABU__true_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXABQAVCBankFileAsync@@@Z

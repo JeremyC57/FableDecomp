@@ -1,5 +1,5 @@
 // std::_Deque_base::_M_initialize_map(size_t num_elements) -- STLport deque<CBezierCurve> map setup: max(8, nodes + 2) map slots, the node buffers malloc'd for the centred node range, start/finish cursors set
-// Leaf: ?_M_initialize_map@?$_Deque_base@
+// Leaf: ?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009137F0, 183 bytes (192 with padding), __fastcall `ret 4`.
 // Identity: STLport 4.6 _Deque_base<CBezierCurve, allocator<CBezierCurve> >::_M_initialize_map; called by the deque
@@ -115,7 +115,9 @@ public:
     typedef _STLP_alloc_proxy<_Tp**, _Tp*, allocator<_Tp*> > _Map_alloc_proxy;
     static size_t buffer_size() { return (size_t)_Deque_iterator_base<_Tp>::__buffer_size; }
     enum { _S_initial_map_size = 8 };
+protected:
     void _M_initialize_map(size_t);
+public:
     void _M_create_nodes(_Tp** __nstart, _Tp** __nfinish);
 
     iterator _M_start;                          // +0x00

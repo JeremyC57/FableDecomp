@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 28220 landed candidate objects
+orphan check: symbol cache 28220 hits, 0 compiled ($S/orphan_cache)
+  ?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_reserve_map_at_back@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXI@Z: 1 landed objects define or reference it, 1 not cleared

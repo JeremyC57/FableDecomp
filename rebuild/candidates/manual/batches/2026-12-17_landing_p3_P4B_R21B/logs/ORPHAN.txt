@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15811 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 28376 landed candidate objects
+orphan check: symbol cache 28376 hits, 0 compiled ($S/orphan_cache)
+  ?_M_create_node@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEPAU?$_List_node@VCStringParserCommentBoundaries@@@2@ABVCStringParserCommentBoundaries@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCAStarState@CNavigatorAStar@@V?$allocator@PAVCAStarState@CNavigatorAStar@@@std@@@std@@QAEXPAPAVCAStarState@CNavigatorAStar@@ABQAV34@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCAsyncLoadingProcessCallback@@V?$allocator@PAVCAsyncLoadingProcessCallback@@@std@@@std@@QAEXPAPAVCAsyncLoadingProcessCallback@@ABQAV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXPAPAVCBankFileAsync@@ABQAV3@ABU__true_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXPAVCDataBankTextEntry@NGameText@@ABV34@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,5 +1,5 @@
 // std::vector::push_back(const NGameText::CDataBankTextEntry& x) -- vector<NGameText::CDataBankTextEntry>::push_back: copy-construct x at the end (add-ref the text-bank entry), or grow through _M_insert_overflow when full
-// Leaf: ?push_back@
+// Leaf: ?push_back@?$vector@VCDataBankTextEntry@NGameText@@V?$allocator@VCDataBankTextEntry@NGameText@@@std@@@std@@QAEXABVCDataBankTextEntry@NGameText@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CB740, 65 bytes (+ int3 padding), thiscall `ret 4`.
 // Identity: called once by the NGameText::CDataBank virtual at 0x009C8C00 on `lea ecx,[ebx+...]` = CDataBank::TextEntryBuffer (retail +0x1EC),
 //   Ego_r.pdb CArray<NGameText::CDataBankTextEntry> (retail CArray = the 12-byte STLport vector). The catalog label is descriptive.
@@ -50,8 +50,10 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef __false_type _IsPODType;
     void push_back(const _Tp& __x);
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
                             bool __atend = false);   // 0x009CB4E0
+public:
 private:
     _Tp* _M_start;                                      // +0x00
     _Tp* _M_finish;                                     // +0x04

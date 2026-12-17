@@ -1,0 +1,9 @@
+??$_Construct@PAVCAStarState@CNavigatorAStar@@PAV12@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@ABQAV12@@Z
+??$__distance_type@PAVCAStarState@CNavigatorAStar@@@std@@YAPAHPBQAVCAStarState@CNavigatorAStar@@@Z
+??$__push_heap_aux@PAPAVCAStarState@CNavigatorAStar@@VCAStarStateTotalGreaterThan@@HPAV12@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@0VCAStarStateTotalGreaterThan@@PAH0@Z
+??$__value_type@PAVCAStarState@CNavigatorAStar@@@std@@YAPAPAVCAStarState@CNavigatorAStar@@PBQAV12@@Z
+??$push_heap@PAPAVCAStarState@CNavigatorAStar@@VCAStarStateTotalGreaterThan@@@std@@YAXPAPAVCAStarState@CNavigatorAStar@@0VCAStarStateTotalGreaterThan@@@Z
+??0__true_type@std@@QAE@XZ
+?begin@?$vector@PAVCAStarState@CNavigatorAStar@@V?$allocator@PAVCAStarState@CNavigatorAStar@@@std@@@std@@QAEPAPAVCAStarState@CNavigatorAStar@@XZ
+?end@?$vector@PAVCAStarState@CNavigatorAStar@@V?$allocator@PAVCAStarState@CNavigatorAStar@@@std@@@std@@QAEPAPAVCAStarState@CNavigatorAStar@@XZ
+?push_back@?$vector@PAVCAStarState@CNavigatorAStar@@V?$allocator@PAVCAStarState@CNavigatorAStar@@@std@@@std@@QAEXABQAVCAStarState@CNavigatorAStar@@@Z

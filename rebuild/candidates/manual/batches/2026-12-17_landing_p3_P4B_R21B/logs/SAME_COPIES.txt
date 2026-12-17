@@ -1,0 +1,1 @@
+SAME	0x009137F0 new self (pickany) v 0x009130D0 (pickany): ?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z [comdat_cmp IDENTICAL]

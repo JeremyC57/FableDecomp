@@ -1,7 +1,7 @@
 // vector<CScreenFilterSThingByPass>::push_back(const CScreenFilterSThingByPass& x) -- STLport push_back: copy-construct at the finish pointer while capacity remains, else the out-of-line overflow insert
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-// Leaf: ?push_back@
+// Leaf: ?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3E7B, 69 bytes, `__fastcall` (vector in ecx, the element on the
 //   stack: `ret 4`). Callers: the cutscene screen-filter macro code @ 0x00CD1008 / 0x00CD10FA (each pushes a stack
@@ -32,7 +32,9 @@ public:
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
+protected:
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00CD3DCD
+public:
     void push_back(const T& x)
     {
         if (_M_finish != _M_end_of_storage) {

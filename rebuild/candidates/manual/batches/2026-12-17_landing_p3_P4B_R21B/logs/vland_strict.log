@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004638c8   RELOCATION_MATCH PASS   _M_insert_dispatch
+004bb780   RELOCATION_MATCH PASS   push_back
+
+WINS: 2
+  004638c8 RELOCATION_MATCH std::list<CStringParserCommentBoundaries>::??$_M_insert_dispatch@U?$_List_iterator@VCStringParserCommentBoundaries@@ABV1@@std@@@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXU?$_List_iterator@VCStringParserCommentBoundaries@@AAV1@@1@U?$_List_iterator@VCStringParserCommentBoundaries@@ABV1@@1@1ABU__false_type@1@@Z
+  004bb780 RELOCATION_MATCH std::vector::?push_back@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@2@@Z

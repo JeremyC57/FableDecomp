@@ -11,7 +11,7 @@
 // 0x48 element size is `lea [n+n*8] ; shl 3` / `lea [p+n*8]`. Frame-pointer size TU (`optimize("y", off)` +
 // `("s", on)`), the inline STLport helpers `__forceinline`.
 // Label: the catalog's "CAbilityTrackLevelDef_vector_Reallocate" (caller 0x00478DCB, the push_back/insert path).
-// Leaf: _M_insert_overflow
+// Leaf: ?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -83,8 +83,10 @@ public:
         _M_finish = __f;
         _M_end_of_storage._M_data = __e;
     }
+protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
                             unsigned int __fill_len, bool __atend = false);
+public:
 };
 
 template <class _Tp, class _Alloc>

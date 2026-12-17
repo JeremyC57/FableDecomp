@@ -20,7 +20,9 @@ public:
     _Tp* _M_start;
     _Tp* _M_finish;
     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len, bool __atend);
+public:
     void push_back(const _Tp& __x)
     {
         if (this->_M_finish != this->_M_end_of_storage._M_data) {

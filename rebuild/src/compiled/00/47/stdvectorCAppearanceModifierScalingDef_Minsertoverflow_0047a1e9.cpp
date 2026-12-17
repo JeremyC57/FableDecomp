@@ -14,7 +14,7 @@
 // Label correction: the catalog calls this row "CAbilityTrackLevelDef_vector_Reallocate" too (propagated across
 // the identical body); its element copy 0x004784B3 is the landed CAppearanceModifierScalingDef copy constructor
 // and its _M_clear 0x00478469 sits in that def's TU (callers 0x0047A1DE and a reference at 0x00CAC41A).
-// Leaf: _M_insert_overflow
+// Leaf: ?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -86,8 +86,10 @@ public:
         _M_finish = __f;
         _M_end_of_storage._M_data = __e;
     }
+protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&,
                             unsigned int __fill_len, bool __atend = false);
+public:
 };
 
 template <class _Tp, class _Alloc>

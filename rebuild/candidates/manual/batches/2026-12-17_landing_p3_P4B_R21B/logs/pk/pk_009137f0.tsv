@@ -1,0 +1,7 @@
+# leaf ?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_M_set_node@?$_Deque_iterator_base@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCBezierCurve@@@std@@QAEPAPAVCBezierCurve@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCBezierCurve@@@std@@QAEPAVCBezierCurve@@I@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?_M_create_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXPAPAVCBezierCurve@@0@Z

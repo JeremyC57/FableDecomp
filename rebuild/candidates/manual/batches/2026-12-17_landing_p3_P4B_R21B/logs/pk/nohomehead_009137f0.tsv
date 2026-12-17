@@ -1,0 +1,6 @@
+??$max@I@std@@YAABIABI0@Z
+?_M_create_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXPAPAVCBezierCurve@@0@Z
+?_M_set_node@?$_Deque_iterator_base@VCBezierCurve@@@std@@QAEXPAPAVCBezierCurve@@@Z
+?allocate@?$allocator@PAVCBezierCurve@@@std@@QAEPAPAVCBezierCurve@@I@Z
+?allocate@?$allocator@VCBezierCurve@@@std@@QAEPAVCBezierCurve@@I@Z
+?buffer_size@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@SAIXZ

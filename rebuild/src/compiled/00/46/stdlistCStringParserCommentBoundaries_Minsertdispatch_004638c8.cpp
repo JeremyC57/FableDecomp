@@ -1,5 +1,5 @@
 // std::list<CStringParserCommentBoundaries>::_M_insert_dispatch(iterator pos, const_iterator first, const_iterator last, const __false_type&) -- STLport range insert: copy every element of [first, last) into a new node linked in before pos
-// Leaf: ??$_M_insert_dispatch@
+// Leaf: ??$_M_insert_dispatch@U?$_List_iterator@VCStringParserCommentBoundaries@@ABV1@@std@@@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXU?$_List_iterator@VCStringParserCommentBoundaries@@AAV1@@1@U?$_List_iterator@VCStringParserCommentBoundaries@@ABV1@@1@1ABU__false_type@1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004638C8, 57 bytes, `ret 10h` (the three iterators by value plus the tag reference);
 //         size TU without a frame pointer.
 // Callees: list<CStringParserCommentBoundaries>::_M_create_node(const CStringParserCommentBoundaries&) @ 0x00463901 (thiscall:
@@ -60,7 +60,9 @@ public:
 
     _List_node_base* _M_node;           // +0x00 the sentinel
 
+protected:
     _List_node<_Tp>* _M_create_node(const _Tp& __x);   // 0x00463901
+public:
 
     FABLE_FORCEINLINE iterator insert(iterator __position, const _Tp& __x)
     {

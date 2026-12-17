@@ -1,5 +1,5 @@
 // std::vector::push_back(const pair<CCharString, CPersistInfo>& x) -- append one entry to the quest manager's persistence table storage: construct it in place when there is room, else grow through _M_insert_overflow
-// Leaf: ?push_back@
+// Leaf: ?push_back@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004BB780, 99 bytes (+ int3 padding), thiscall `ret 4`.
 // Callers: 0x004B4ED0 / 0x004B4FDB (CRuntimeQuestPersistence::SetQuestScriptPersistScript 0x004B4E30 and
 //   SetQuestMasterDataPersistScript 0x004B4F30, landed) and 0x004BB957.
@@ -64,7 +64,9 @@ public:
     _Tp* _M_start;                                      // +0x00
     _Tp* _M_finish;                                     // +0x04
     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);   // 0x004BB400
+public:
     void push_back(const _Tp& __x)
     {
         if (this->_M_finish != this->_M_end_of_storage._M_data) {

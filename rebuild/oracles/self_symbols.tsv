@@ -1806,7 +1806,7 @@ address	symbol	status	leaf_given
 00478be4	?resize@CArrayElem@@QAEXIABUElem@@@Z	RELOCATION_MATCH	push_back
 00478c2d	?erase@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEPAVCAbilityTrackLevelDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCAbilityTrackLevelDef@@
 00478c79	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCAbilityTrackLevelDef@@
-00478dd6	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
+00478dd6	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@IAEXPAVCAbilityTrackLevelDef@@ABV3@ABU__false_type@2@I_N@Z
 00478ebc	?UninitFillN_CElement72_004787f6_00478ebc@@YIPAUCElement72_004787f6@@PAU1@KABU1@@Z	RELOCATION_MATCH	UninitFillN_CElement72_004787f6_00478ebc
 0047931e	?CPersistTraits_OpinionList_TransferBinaryOut_0047931e@@YIXPAX0PAUOpinionStream@@PAUOpinionList@@@Z	RELOCATION_MATCH	TransferBinaryOut
 00479359	?CalcStringLength@List@@QAEHXZ	MATCH	CalcStringLength
@@ -1821,7 +1821,7 @@ address	symbol	status	leaf_given
 00479c94	?UninitFillN_CEngineLocalDetailLayerDef_00479c94@@YIPAVCEngineLocalDetailLayerDef@@PAV1@KABV1@@Z	RELOCATION_MATCH	UninitFillN_CEngineLocalDetailLayerDef_00479c94
 0047a03c	?erase@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEPAVCAppearanceModifierScalingDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCAppearanceModifierScalingDef@@
 0047a08c	?_M_fill_insert@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXPAVCAppearanceModifierScalingDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCAppearanceModifierScalingDef@@
-0047a1e9	?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
+0047a1e9	?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@IAEXPAVCAppearanceModifierScalingDef@@ABV3@ABU__false_type@2@I_N@Z
 0047a452	?erase@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEPAVCAbilityTrackDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCAbilityTrackDef@@
 0047a4a2	?_M_fill_insert@?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@QAEXPAVCAbilityTrackDef@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCAbilityTrackDef@@
 0047a6e7	@Fill_n_0047a6e7@12	RELOCATION_MATCH	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>
@@ -15924,7 +15924,7 @@ address	symbol	status	leaf_given
 00913490	??_GCAIStateGroup_FlyingThingBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00913690	?FreeBufferArray@@YGXPAPAX0@Z	RELOCATION_MATCH	FreeBufferArray
 009137c0	?FreeBuffer@T@@QAEXXZ	RELOCATION_MATCH	FreeBuffer
-009137f0	?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?_M_initialize_map@?$_Deque_base@
+009137f0	?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z	RELOCATION_MATCH	?_M_initialize_map@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXI@Z
 009138b0	?PopFrontAux@CRetailDeque_009138b0@@QAEXXZ	RELOCATION_MATCH	PopFrontAux
 00913930	??$__destroy_aux@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0ABU__false_type@0@@Z	MATCH	??$__destroy_aux@
 00913960	?GetAssignedInputsPassive@CUserProfileManager@@QAEAAUSElement30@@XZ	MATCH	GetAssignedInputsPassive
@@ -31066,3 +31066,4 @@ address	symbol	status	leaf_given
 00b37b10	??1?$CCountedPointer@VCEnginePrimitiveManagerGameMeshes@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VCEnginePrimitiveManagerGameMeshes@@@@QAE@XZ
 00b37b50	??1?$CCountedPointer@VCEnginePrimitiveOcclusionGroupManager@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VCEnginePrimitiveOcclusionGroupManager@@@@QAE@XZ
 00b37c00	??1?$CCountedPointer@VCEnginePrimitiveGroupManager@@@@QAE@XZ	RELOCATION_MATCH	??1?$CCountedPointer@VCEnginePrimitiveGroupManager@@@@QAE@XZ
+00493fa8	?_M_reserve_map_at_back@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXI@Z	RELOCATION_MATCH	?_M_reserve_map_at_back@?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXI@Z
