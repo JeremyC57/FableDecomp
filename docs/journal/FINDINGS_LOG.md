@@ -1842,3 +1842,12 @@ against CODAApi.lib, or stay compiled C++?
     `_Rb_tree` 7). This is the same T problem as D5b: no caller, no PDB T. They are closed as documented stand-ins, with no build.
     10 have a plain-name leaf (`__linear_insert` 4, `__pop_heap_aux` 2, ...); not scoped.
   - Coordinator: D7's 366 placeholder-T instances are closed as documented stand-ins (same T problem as D5b); C5's 359 folded variants stay open without a build; the iter_swap ruling is that 0x006B8E70 keeps its swap identity unless a second source names it iter_swap.
+
+- 2026-12-17 PLAN5 lane B round 22 (kits P4B_R22A/B/C), LEFT items with a known cause:
+  - 0x00825B80 / 0x00828DC0 (`__adjust_heap` on pair<long, CCountedPointer<CContainmentVolume / CRegionConnectionNode>>): the STLport
+    port emits a pick-any `CCountedPointer<T>::ReleaseData` copy that differs from the landed ones at 0x00824390 / 0x00510BF0
+    (pk_all NEQ). This is HEAD debt: those copies must be made equal before these two rows can move. 0x00827F80 (pair operator=)
+    also fails ONE_ADDRESS against 0x00448380 (split_pdb_multi).
+  - 0x004CBED0 / 0x00680750 (scalar `__adjust_heap`): proven, but each respell moves Codex C10/C11 records (binder spelling at
+    0x004CB640; `_Push_heap` records 0x00680460 / 0x004CFD80). Coordinator ruling: lane B carries them as listed expected moves, with
+    no Codex row source changed.

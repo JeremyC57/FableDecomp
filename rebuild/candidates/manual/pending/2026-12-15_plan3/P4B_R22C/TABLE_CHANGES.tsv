@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?_Push_heap@FableHeap_0088ca20@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z	0088c7c0	0088ca20	respell_batch P4B_R22C: every binder of this spelling is respelt (0088ca20)
+delete	?_Push_heap@FableHeap_009b2ff0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b1d10	009b2ff0	respell_batch P4B_R22C: every binder of this spelling is respelt (009b2ff0)
+delete	?_Push_heap@FableHeap_009b3060@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b1d80	009b3060	respell_batch P4B_R22C: every binder of this spelling is respelt (009b3060)
+add	??$__push_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	0088c7c0	0088ca20	respell_batch P4B_R22C: the PDB spelling, bound by 0088ca20
+add	??$__push_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	009b1d10	009b2ff0	respell_batch P4B_R22C: the PDB spelling, bound by 009b2ff0
+add	??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	009b1d80	009b3060	respell_batch P4B_R22C: the PDB spelling, bound by 009b3060
