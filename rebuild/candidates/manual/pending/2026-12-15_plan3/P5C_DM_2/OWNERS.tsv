@@ -1,0 +1,16 @@
+address	leaf
+004ab990	??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+00637650	??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+006697e0	??$GetDef@VCHeroCombatDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z
+0078da50	??$GetDef@VCSpecialAbilitiesBerserkDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@@Z
+00792350	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+00798c10	??$GetDef@VCSpecialAbilitiesForcePushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@@Z
+0079dbb0	??$GetDef@VCSpecialAbilitiesBulletTimeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@@Z
+007a5080	??$GetDef@VCSpecialAbilitiesEnflameDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@@Z
+008edff0	??0CWillButtonHelperTimer@@QAE@W4EHeroAbility@@AAVCThing@@@Z
+0078c000	?GetNumFramesBeforeCrazyIdle@CTCBerserk@@SIJXZ
+0069adc0	?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ
+0069ae80	??0CGameCameraManager@@QAE@ABVCWorld@@@Z
+0082d3b0	?PeekPCameraManagerSetDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@XZ
+007c6e50	?FrameUpdate@CTCTurncoatSpell@@UAEXXZ
+00663340	?GetPHeroCombatDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ

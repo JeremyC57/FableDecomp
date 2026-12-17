@@ -71,7 +71,25 @@ You resume exactly where round 19 stopped (2026-12-17). The rules, the gate, and
    lane sections of the PLAN4 brief. Then build straight from your pause note, with no new survey.
 
 ## Work order
-**Round 21 (2026-12-17).** Round 20 handed over P4B_R20A (landed 0e60746c94, 24 moves), P4B_R20B (a001167f11, 22 moves) and P4B_R20C
+**Round 22 (2026-12-17): template-group units moved from lane C.** Round 21 handed over P4B_R21B (11 moves, landed 88c30542cf) and
+P4B_R21D (8 moves). Lane B's own families are spent or closed: D5b and D7 placeholder-T instances stay documented stand-ins, C5's 359
+folded variants stay open without a build, C6 stays paused. Lane C had 1,370 open records in template `group:` units; 1,288 of them
+(every `group:` unit except the CDefinitionManager GetDef / GetSubDef, `_$E` initializer and CDynamicObjectHeap groups) are now yours:
+`assign/b/PILOT_CGROUPS.part1.tsv` / `.part2.tsv` (same 16 columns; column `unit`). Lane C keeps its class units and data records.
+Worktree `$S/wt_p4b22` (`sed s/wt_p4b21/wt_p4b22/g`). Stale-list rule as before (tracker into `$S/p4b/open_now`, skip what is not open).
+After a compile timeout, stop orphaned cl.exe processes your own run started (PPid 1, /Fo under your lane).
+1. **Units largest first:** `pair<>` 43, `sort_heap<>()` 39, `CIntelligentPointer<>` 38, `NInventory::CTCInventoryBase` 33,
+   `GFSerialiseMapBinaryOut<>()` 27, `NGraphicAppearance::CTCGraphicAppearance` 16, `CCharString` 15, `FindMostRecentMessage<>()` 14,
+   then the rest. One unit (one header or template family) per kit, five or more moves; bundle two small units that share a header.
+   Your stlport / fable_containers headers are yours; an `engine/<Class>.h` opt-in is allowed under the standing grant (guarded, add-only,
+   off by default, kit rows only) but not CDefinitionManager.h / CDynamicObjectHeap.h (lane C) or CThingSearchTools.h (lane A, round 23).
+2. Per unit, the B-family rows (binder / self respells onto the PDB spelling) first; C6 / C5 / D5b rows of the unit only where the unit's
+   PDB T evidence pins them (the D5b rules hold: never guess a T).
+3. Skip a unit after one failed build round (T3_ADD plus a FINDINGS note).
+Rulings standing from round 21: `_M_allocate_and_copy` stays open (no tie-break); `iter_swap` 0x006B8E70 keeps its swap identity unless
+a second source names it iter_swap.
+
+**Round 21 (2026-12-17), done.** Round 20 handed over P4B_R20A (landed 0e60746c94, 24 moves), P4B_R20B (a001167f11, 22 moves) and P4B_R20C
 (091ee18f60, STL-R2 truth fix, 0 moves). D5b `~CCountedPointer<T>` is stopped: the ~520 placeholder dtors stay documented stand-ins.
 `$S/p4b/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4b21` (`sed s/wt_p4b20/wt_p4b21/g` on the round-20 scripts).
 **Stale lists:** before you pick records, run `python3 tools/decomp_pipeline/naming_status.py --out $S/p4b/open_now` in your worktree
@@ -116,6 +134,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round20.md first);
+  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round21.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

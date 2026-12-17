@@ -1,0 +1,99 @@
+[gate_slot] slot 1 20:21:43 bash /tmp/claude-0/s/998039617953/scratchpad/p4a/gate23.sh P4A_GEV1 /tmp/claude-0/s/998039617953/scratchpad/p4a/r23e/g2
+FABLE_ROOT=/tmp/claude-0/s/998039617953/scratchpad/wt_p4a23
+GATED_AT=8b2929b104
+[step 0] 20:21:44 +1s
+[step 0b] 20:21:51 +8s
+[step 0e] 20:21:53 +10s
+header snapshot: 12 staged sources / tests (0 new); HDR_AS_HEAD 12 rows
+[step 1] 20:21:54 +11s
+include_gate: 12 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 19 file(s)
+placeholder_gate: 12 staged files, 0 new placeholder identifiers
+[step 1e] 20:21:55 +12s
+header policy: 12 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 20:21:56 +13s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 7
+[step 2] 20:21:56 +13s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 20:21:57 +14s
+table lines 6 to apply; 0 adds already in the table
+{'replace': 6} misses 0
+multi-target before 43 after 43 new []
+self_symbols lines added 0 replaced (in-place rows) 7
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1018, now 1018; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+[step 3d] 20:21:57 +14s
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15816 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 179 landed candidate objects
+orphan check: symbol cache 179 hits, 0 compiled (/tmp/claude-0/s/998039617953/scratchpad/orphan_cache)
+  ??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEvent@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 20:22:02 +19s
+# residual binders: 0
+[step 4] 20:22:06 +23s
+regrade 12 / 12 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 20:22:17 +34s
+[step 4w] 20:22:17 +34s
+datum witnesses: none
+[step 4p] 20:22:17 +34s
+einit proc anchors: none; einit thunks: none
+[step 5] 20:22:17 +34s
+006c7f30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+005ed5a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+007afb90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+007de2e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+007fce10 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0094e480 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+0094e530 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 0 NOADDR 107 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 3; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 20:22:29 +46s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 20:22:29 +46s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 7 row objects, 3 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 49 candidate objects read (7 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 20:22:38 +55s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 20:22:38 +55s
+[step 7d] 20:22:38 +55s
+leaf equality 006c7f30: LEAFEQ PASS (141 bytes, 2 relocations, map 2 lines)
+leaf equality 005ed5a0: LEAFEQ PASS (126 bytes, 2 relocations, map 2 lines)
+leaf equality 007afb90: LEAFEQ PASS (164 bytes, 4 relocations, map 2 lines)
+leaf equality 007de2e0: LEAFEQ PASS (169 bytes, 4 relocations, map 2 lines)
+leaf equality 007fce10: LEAFEQ PASS (141 bytes, 3 relocations, map 2 lines)
+leaf equality 0094e480: LEAFEQ PASS (173 bytes, 4 relocations, map 2 lines)
+leaf equality 0094e530: LEAFEQ PASS (152 bytes, 3 relocations, map 2 lines)
+[step 7b] 20:22:41 +58s
+owner link: 7 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 20:22:41 +58s
+moves 7 expected 7
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 0
+[step 9] 20:22:50 +67s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 20:22:50 +67s
+[step end] 20:22:50 +67s
+steps (s): 0=7 0b=2 0e=1 1=1 1e=1 1b=0 2=1 3=0 3d=5 3b=4 4=11 4b=0 4w=0 4p=0 5=12 6=0 6b=9 7=0 7c=0 7d=3 7b=0 8=9 9=0 10=0 total=67
+KIT_P4A_GEV1_GATES_PASS

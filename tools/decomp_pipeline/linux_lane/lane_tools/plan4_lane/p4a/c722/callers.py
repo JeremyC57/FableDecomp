@@ -1,5 +1,5 @@
 import sys,re,bisect,struct,os
-S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a22'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a23'
 src=open(S+'/p4a/c722/callmatch.py').read(); src=src[:src.index('L=[l.rstrip')]
 src=src.replace("rec=json.load(open(S+'/p4a/c722/rec.json'))","rec={}")
 exec(src)
