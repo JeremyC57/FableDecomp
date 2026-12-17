@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+007f77c0	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z		Ego_r 0x007EF670 + FableWin 0x02637DC0; slot 1 of CTCActivationReceptorBase 0x01271F7C (and Door / Relay / Chest), CTCBase slot-1 override; PDB members DeactivateAfterSetTime +0x20 / FramesAfterActivationToDeactivate +0x24	A
+00b21630	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		Ego_r 0x00AE2C30 + FableWin 0x018332F9; CPSCSplineBase 0x012A0B14 slot 16; r12 pass_kinds binders/split (sibling anchor 0x00AFEE00 CPSCRenderMesh::WriteBinary UBEXAAV)	A
+00b1aff0	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		Ego_r 0x00ADC490 + FableWin 0x017C4980; CPSCSpline 0x012A0934 slot 16	A
+00b06060	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		Ego_r 0x00AC75D0 + FableWin 0x017CEB60; CPSCSingleSprite 0x0129FB84 slot 16; r12 pass_kinds signature (sibling anchor 0x00AFEE00)	A
+008d4720	??_GCGameScriptThing@@UAEPAXI@Z	compiler	retail RTTI: slot 0 of CGameScriptThing 0x012852CC (.?AVCGameScriptThing@@); scalar body calling ~CGameScriptThing 0x008D4740 (Ego_r 0x0090B420 / FableWin 0x02AFE830); E1 Option S thin row of 0x008D4740	A
+008ed2b0	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z		Ego_r 0x00913010 + FableWin 0x02AE5910; CTCContainer 0x012693AC slot 1; R11b base anchor CTCBase::OnSerialise 0x00686960; coordinator ruling option a	A

@@ -1,0 +1,2 @@
+address	verdict
+008d4720	GATE2 BAD (the parent unit 0x008d4740's own verdict: the thin row is that translation unit)

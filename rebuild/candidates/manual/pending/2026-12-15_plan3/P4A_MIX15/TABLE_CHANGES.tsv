@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+replace	?OnSerialise@CTCActivationReceptorBase@@QAEXAAVCPersistContext@@_N@Z -> ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z	007f77c0	007f7600	P4A_MIX15: the PDB spelling (Ego_r + FableWin), protected virtual CTCBase slot-1 override; 0x007F7600's base call binds it
+replace	?WriteBinary@CPSCSplineBase@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z -> ?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b21630	00b1aff0	P4A_MIX15: the PDB spelling (Ego_r + FableWin); 0x00B1AFF0's base call binds it
+add	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b21630	00b06060	P4A_MIX15: 0x00B06060's base call (unrecorded at HEAD, then the pointer stand-in) binds the PDB spelling
+replace	?CGameScriptThing_dtor@@YIXPAVCGameScriptThing@@@Z -> ??1CGameScriptThing@@UAE@XZ	008d4740	008d4720	P4A_MIX15: 0x008D4720 becomes a thin row of 0x008D4740; its ??_G calls the PDB destructor
+add	??_GCGameScriptThing@@UAEPAXI@Z	008d4720	008d4740	P4A_MIX15: the RTTI deleting destructor, bound by the vftable of 0x008D4740
+replace	?Persist@CTCContainer_Calls@@UAEXPAVCPersistContext@@_N@Z -> ?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	008ed2b0	0074e240	P4A_MIX15: the PDB spelling (Ego_r + FableWin); 0x0074E240's base call binds it through engine/CTCContainer.h's opt-in
+add	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	008ed2b0	00750010	P4A_MIX15: 0x00750010 CTCChest::Persist calls the CTCContainer slot-1 hook non-virtually (unrecorded at HEAD, the stand-in ?Persist@CTCContainer_Calls@@); it binds the PDB spelling (step 3b census found it)

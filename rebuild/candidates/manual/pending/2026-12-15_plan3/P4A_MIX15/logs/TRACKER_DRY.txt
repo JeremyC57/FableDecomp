@@ -1,0 +1,19 @@
+moves 7
+MOVE	007f77c0	split_unknown	->	agree_pdb	1	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
+MOVE	008d4720	rtti_identified	->	agree_pdb	1	??_GCGameScriptThing@@UAEPAXI@Z
+MOVE	008d4740	split_fixable	->	agree_pdb	1	??1CGameScriptThing@@UAE@XZ
+MOVE	008ed2b0	split_unknown	->	agree_pdb	1	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
+MOVE	00b06060	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b1aff0	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b21630	split_unknown	->	agree_pdb	1	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+gain_spelling 0
+REC	007f77c0	split_unknown	2	->	agree_pdb	1	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z (007f7600,self)
+REC	008d4720	rtti_identified	1	->	agree_pdb	1	??_GCGameScriptThing@@UAEPAXI@Z (008d4740,self)
+REC	008d4740	split_fixable	2	->	agree_pdb	1	??1CGameScriptThing@@UAE@XZ (008d4720,self)
+REC	008ed2b0	split_unknown	2	->	agree_pdb	1	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z (0074e240,00750010,self)
+REC	00b06060	agree_unverified	1	->	agree_pdb	1	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	00b1aff0	agree_unverified	1	->	agree_pdb	1	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (self)
+REC	00b21630	split_unknown	2	->	agree_pdb	1	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (00b06060,00b1aff0,self)
+REC	0074e240	split_unknown	2	->	split_unknown	2	?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z (00812370) || ?Persist@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z (self)
+REC	007f7600	agree_pdb	1	->	agree_pdb	1	?OnSerialise@CTCActivationReceptorCreatureGenerator@@MAEXAAVCPersistContext@@_N@Z (self)
+REC	00750010	agree_descriptive	1	->	agree_descriptive	1	?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z (self)

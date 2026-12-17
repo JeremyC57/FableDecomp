@@ -1,0 +1,7 @@
+old_symbol	target
+?OnPersist@CAT_BanditAlly@@QAEXPAVCPersistContext@@J@Z	007f77c0
+?WriteBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataOutputStream@@@Z	00b21630
+?WriteBinary@CPSCSpline@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b1aff0
+?WriteBinary@CPSCSingleSprite@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b06060
+?CGameScriptThing_scalar_deleting_destructor@@YIPAXPAVCGameScriptThing@@HI@Z	008d4720
+?OnSerialise@CTCContainer@@QAEXAAVCPersistContext@@_N@Z	008ed2b0

@@ -1,0 +1,9 @@
+symbol	reason
+?OnSerialise@CTCActivationReceptorBase@@QAEXAAVCPersistContext@@_N@Z	the same function under the kit's PDB spelling (MAE): the only hit is the standalone test of 0x007F7600 (its own local model, no row include, not linked to a row)
+?WriteBinary@CPSCSplineBase@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	the same function under the kit's PDB spelling (UBEXAAV): the hits are standalone tests of the CPSC rows (own local models, no row include)
+?WriteBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataOutputStream@@@Z	the same function under the kit's PDB spelling (UBEXAAV, const): the hits are standalone tests of the CPSC rows (own local models, no row include)
+?Persist@CTCContainer_Calls@@UAEXPAVCPersistContext@@_N@Z	both landed binders (0x0074E240, 0x00750010) are in the kit; the remaining hits are their standalone tests (own local models, no row include)
+?OnPersist@CAT_BanditAlly@@QAEXPAVCPersistContext@@J@Z	another function: the hit 0x00F0A8E0 is NScript::CQ_AmbushTradersScript::CAT_BanditAlly::OnPersist (a different class scope and address)
+?WriteBinary@CPSCSpline@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	the same function under the kit's PDB spelling (UBEXAAV): the source hits (0x00B1AF50, 0x00B1B1B0, 0x00B1B2E0, 0x00B1AFC0) name it only in comments; the rest are standalone tests
+?WriteBinary@CPSCSingleSprite@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	the same function under the kit's PDB spelling (UBEXAAV): the source hit 0x00B068F0 names it only in a comment; the rest are standalone tests
+?OnSerialise@CTCContainer@@QAEXAAVCPersistContext@@_N@Z	the same function under the kit's PDB spelling (MAE): the source hits (0x008ED510, 0x008ED3B0, 0x008ED440, 0x008ED4D0, 0x0074F640, ...) name it only in comments; the rest are standalone tests

@@ -1,0 +1,6 @@
+007f77c0	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
+00b21630	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+00b1aff0	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+00b06060	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+008d4720	??_GCGameScriptThing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGameScriptThing@@UAEPAXI@Z
+008ed2b0	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
