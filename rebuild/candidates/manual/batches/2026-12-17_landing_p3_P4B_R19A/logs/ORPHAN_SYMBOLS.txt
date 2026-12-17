@@ -1,0 +1,5 @@
+?UninitCopy_PairU64ActiveEntityScriptConst_00cba460@@YIPAUSEntityScriptEntry@@PBU1@0PAU1@ABU__false_type@@@Z	00cba460
+?UninitCopy_Record20_00a31fd0@@YIPAUSRecord20_00a31fd0@@PBU1@0PAU1@ABU__false_type@@@Z	00a31fd0
+?UninitCopy_SNamedRecord14_00a6ed80@@YIPAUSNamedRecord14@@PBU1@0PAU1@ABU__false_type@@@Z	00a6ed80
+?UninitializedCopy_PairCharStringScriptInfo_00cb60f0@@YIPAUPairCharStringScriptInfo@@PAU1@00ABU__false_type@@@Z	00cb60f0
+?__uninitialized_copy@std@@YIPAU?$pair@JUCEntry@FableCopy_00673d30@@@FableCopy_00673d30@@PBU23@0PAU23@ABU__false_type@@@Z	00673d30

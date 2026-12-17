@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cb60f0   RELOCATION_MATCH PASS   pair<CCharString,CScriptInfo>*>
+
+WINS: 1
+  00cb60f0 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCScriptInfo@@@0@PAU10@00ABU__false_type@0@@Z

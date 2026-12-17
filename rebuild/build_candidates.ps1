@@ -84208,7 +84208,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5ad80'
-        Module = '_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std'
+        Module = 'std'
         Source = '00/a5/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00a5ad80.cpp'
         TestSource = '00/a5/UninitcopystdVectorconstiteratorstdVectorvalstdpairunsignedint64CCountedPointerC_pairunsignedint64CCountedPointerCActiveEntityScr_00a5ad80_test.cpp'
         PassPattern = 'PASS_00a5ad80'
@@ -283270,7 +283270,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb60f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_UninitializedCopyPairCharStringScriptInfo00cb60f_00cb60f0.cpp'
         TestSource = '00/cb/global_UninitializedCopyPairCharStringScriptInfo00cb60f_00cb60f0_test.cpp'
         PassPattern = '00cb60f0_TEST PASS'
@@ -287292,7 +287292,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cba460'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_UninitCopyPairU64ActiveEntityScriptConst00cba460_00cba460.cpp'
         TestSource = '00/cb/global_UninitCopyPairU64ActiveEntityScriptConst00cba460_00cba460_test.cpp'
         PassPattern = '00cba460_TEST PASS'
