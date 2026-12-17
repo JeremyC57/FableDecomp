@@ -29,6 +29,12 @@ public:
     // Ego_r 00A60C80, FableWin 02ED26B0. Overrides slot 20 of 012A524C.
     virtual bool IsInsideFrustum(const CEngineCamera& camera, bool ignoreFrustum);
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDZSPRITE_BOUNDS
+    // Opt-in (PLAN5 agent A, E3, row 0x00BAA430): the override of CEngineInternalPrimitiveBase's virtual, Ego_r.pdb + FableWin.pdb
+    // ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z (retail RTTI vftable 0x012A524C).
+    // A declaration only: no new slot, no layout change.
+    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);
+#endif
 #ifdef FABLE_RETAIL_REPEATED_SPRITE_TRANSITION_PASS33
     // Shared body for the original owner and the sort-list renderer.
     CEngineFadeDistance GetTransitionFade() const

@@ -26,6 +26,12 @@ public:
     CEngineInternalPrimitiveRepeatedStaticMesh();                        // ??0CEngineInternalPrimitiveRepeatedStaticMesh@@QAE@XZ
     virtual ~CEngineInternalPrimitiveRepeatedStaticMesh();
     CEngineRenderInfoRepeatedStaticMesh* GetRenderInfo() { return &RenderInfo; }
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDSTATICMESH_BOUNDS
+    // Opt-in (PLAN5 agent A, E3, row 0x00B98D70): the override of CEngineInternalPrimitiveBase's virtual, Ego_r.pdb + FableWin.pdb
+    // ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z (retail RTTI vftable 0x012A3F4C).
+    // A declaration only: no new slot, no layout change.
+    virtual bool GetBoundingBoxWorldSpace(C3DBoundingBox&);
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEREPEATEDSTATICMESH_PEEKLIGHTS
     // Nested opt-in (audit h3c2b, row 0x00B99300 ProcessLightingSW): Ego_d.pdb inline one-liners, emitted right after ProcessLightingSW in
     // Engine_Primitive_Manager_Repeated_Meshes.obj (its first user): PeekRenderInfo (19 debug bytes, header line 101, LF_MFUNCTION

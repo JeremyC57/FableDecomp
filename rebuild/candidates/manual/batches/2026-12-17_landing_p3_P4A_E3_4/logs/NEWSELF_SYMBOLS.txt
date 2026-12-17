@@ -1,0 +1,9 @@
+?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z
+?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z
+?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z
+?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z
+?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveParticleGroup@@UAE_NAAVC3DBoundingSphere@@@Z
+?GetSizeofClass@CEngineDef@@UAEKXZ
+?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+?OnAppearanceClear@CTCSpotLight@@UAEXXZ
+?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ

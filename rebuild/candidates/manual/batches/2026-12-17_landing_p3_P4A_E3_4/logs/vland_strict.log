@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00433fd0   MATCH            PASS   GetSizeofClass
+00731aa0   MATCH            PASS   OnAppearanceClear
+0090313b   MATCH            PASS   IsTimingCritical
+00b8fd90   MATCH            PASS   AddChildPrimitive
+00b98d70   MATCH            PASS   GetBoundingBoxWorldSpace
+00ba8010   MATCH            PASS   GetBoundingSphereRadiusWorldSpace
+00ba80e0   MATCH            PASS   PeekRenderInfoMeshBase
+00baa430   MATCH            PASS   GetBoundingBoxWorldSpace
+00bbbe10   MATCH            PASS   GetBoundingSphereWorldSpace
+
+WINS: 9
+  00433fd0 MATCH CEngineDef::?GetSizeofClass@CEngineDef@@UAEKXZ
+  00731aa0 MATCH CTCSpotLight::?OnAppearanceClear@CTCSpotLight@@UAEXXZ
+  0090313b MATCH CAIStateGroup_HoverHornetQueen::?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+  00b8fd90 MATCH CEngineInternalPrimitiveBase::?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z
+  00b98d70 MATCH CEngineInternalPrimitiveRepeatedStaticMesh::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z
+  00ba8010 MATCH CEngineInternalPrimitiveMeshBase::?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z
+  00ba80e0 MATCH CEngineInternalPrimitiveStaticMesh::?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ
+  00baa430 MATCH CEngineInternalPrimitiveRepeatedZSprite::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z
+  00bbbe10 MATCH CEngineInternalPrimitiveParticleGroup::?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveParticleGroup@@UAE_NAAVC3DBoundingSphere@@@Z

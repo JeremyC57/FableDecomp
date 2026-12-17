@@ -48,6 +48,12 @@ public:
 #else
  float GetBoundingSphereRadiusWorldSpace()const;
 #endif
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETBOUNDINGSPHERERADIUSWORLDSPACE
+ // Opt-in (PLAN5 agent A, E3, row 0x00BA8010): the virtual bool overload, the override of CEngineInternalPrimitiveBase's slot, Ego_r.pdb +
+ // FableWin.pdb ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z (SafeBoundingRadius +0x38 times Scale).
+ // A declaration only: no new slot, no layout change.
+ virtual bool GetBoundingSphereRadiusWorldSpace(float&);
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEMESHBASE_GETMAXDRAWDISTANCE
  // Opt-in (egod e07, row 0x00BCF040): Ego_r.pdb / FableWin.pdb ?GetMaxDrawDistance@CEngineInternalPrimitiveMeshBase@@QBEMXZ (Ego_r 0x00AA38B0),
  // out of line in retail at 0x00BEB660 (reads FadeDistance +0x18 and the mesh flags +0x34; the landed callers bind a descriptive

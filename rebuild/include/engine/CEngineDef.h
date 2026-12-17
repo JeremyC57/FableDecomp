@@ -45,6 +45,11 @@ private:
 private:
     unsigned char _pad_0x25[0x5b];                                       // +0x25 members not modelled yet
 #endif
+#ifdef FABLE_RETAIL_CENGINEDEF_GETSIZEOFCLASS
+// Opt-in (PLAN5 agent A, E3, row 0x00433FD0): the override of CDefClassBase's slot 20, FableWin.pdb
+// ?GetSizeofClass@CEngineDef@@UAEKXZ (retail RTTI vftable of CEngineDef; returns sizeof 0x80). Declaration only; no layout change, no new slot.
+public: virtual unsigned long GetSizeofClass();
+#endif
 #ifdef FABLE_RETAIL_CENGINEDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.

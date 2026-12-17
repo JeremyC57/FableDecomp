@@ -20,6 +20,12 @@
 #include "stlport/fable_containers.h"
 class CThing;
 class CAIStateGroup_HoverHornetQueen : public CAIStateGroup_HoverMovementBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ISTIMINGCRITICAL
+public:
+    // Opt-in (PLAN5 agent A, E3, row 0x0090313B; with _ATTACK_PASS23): the override, Ego_r.pdb + FableWin.pdb ?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+    // (retail RTTI vftable of CAIStateGroup_HoverHornetQueen; returns TimingCritical +0x60). Declaration only; no layout change, no new slot.
+    virtual bool IsTimingCritical() const;
+#endif
 protected:
     bool IsStillRunnable();                                              // 0x0095A420 ?IsStillRunnable@CAIStateGroup_HoverHornetQueen@@IAE_NXZ
     void Attack();

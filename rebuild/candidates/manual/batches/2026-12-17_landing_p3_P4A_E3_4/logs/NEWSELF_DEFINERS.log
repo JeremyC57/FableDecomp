@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 3893 landed candidate objects
+orphan check: symbol cache 3893 hits, 0 compiled ($S/orphan_cache)
+  ?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveParticleGroup@@UAE_NAAVC3DBoundingSphere@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetSizeofClass@CEngineDef@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnAppearanceClear@CTCSpotLight@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ: 1 landed objects define or reference it, 1 not cleared

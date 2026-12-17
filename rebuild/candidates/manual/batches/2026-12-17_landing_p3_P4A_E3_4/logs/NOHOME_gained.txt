@@ -1,0 +1,1 @@
+00ba8010	?GetSafeBoundingRadius@C3DMeshInfo@@QBEMXZ	listed: unbooked, unreached

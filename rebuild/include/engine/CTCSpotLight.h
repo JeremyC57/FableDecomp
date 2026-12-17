@@ -42,6 +42,12 @@ public:
         CRGBColour Colour;                                   // +0x14
     };
     virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance& p0, const NGraphicAppearance::CGraphicAppearanceDrawInfo& p1);
+#ifdef FABLE_RETAIL_CTCSPOTLIGHT_ONAPPEARANCECLEAR
+    // Opt-in (PLAN5 agent A, E3, row 0x00731AA0): the override of NGraphicAppearance::CAGraphicAppearanceComponent's pure virtual, Ego_r.pdb +
+    // FableWin.pdb ?OnAppearanceClear@CTCSpotLight@@UAEXXZ (retail RTTI, the component-base vftable 0x01266FA4; clears LightPrimitive +0x20).
+    // Declaration only; no layout change, no new slot.
+    virtual void OnAppearanceClear();
+#endif
     // Accessors: Ego_r ?GetColour@CTCSpotLight@@QAE?AVCRGBColour@@XZ / ?GetWidth / ?GetInnerRadius / ?GetOuterRadius @@QAEMXZ (non-const,
     // by value), inline in retail. The if/else spelling is the one that reproduces retail's register assignment (row 0x00731EA0).
     CRGBColour GetColour() { if (Overridden) return PLightInfo->Colour; else return PLightDef->Colour; }
@@ -88,17 +94,17 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTCSpotLight) == 0x2c);
+FABLE_STATIC_ASSERT_AT(91, sizeof(CTCSpotLight) == 0x2c);
 #ifndef FABLE_RETAIL_CTCSPOTLIGHT_VSLOTS
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(93, offsetof(CTCSpotLight, __vftable) == 0x0);
 #endif
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, PLightInfo_Data) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, PLightInfo_Info) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, PLightDef_Object) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, Overridden) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, LightPrimitive) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, AccumilativeFlickerFactor) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CTCSpotLight, OldAccumilativeFlickerFactor) == 0x28);
+FABLE_STATIC_ASSERT_AT(95, offsetof(CTCSpotLight, PLightInfo_Data) == 0x10);
+FABLE_STATIC_ASSERT_AT(96, offsetof(CTCSpotLight, PLightInfo_Info) == 0x14);
+FABLE_STATIC_ASSERT_AT(97, offsetof(CTCSpotLight, PLightDef_Object) == 0x18);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CTCSpotLight, Overridden) == 0x1c);
+FABLE_STATIC_ASSERT_AT(99, offsetof(CTCSpotLight, LightPrimitive) == 0x20);
+FABLE_STATIC_ASSERT_AT(100, offsetof(CTCSpotLight, AccumilativeFlickerFactor) == 0x24);
+FABLE_STATIC_ASSERT_AT(101, offsetof(CTCSpotLight, OldAccumilativeFlickerFactor) == 0x28);
 
 #endif // !FABLE_RETAIL_CTCSPOTLIGHT_BASES
 #endif // FABLE_ENGINE_CTCSPOTLIGHT_H

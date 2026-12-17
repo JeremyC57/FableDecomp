@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00433fd0	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CEngineDef@@UAEKXZ
+MOVE	00731aa0	rtti_identified	->	agree_pdb	1	?OnAppearanceClear@CTCSpotLight@@UAEXXZ
+MOVE	0090313b	rtti_identified	->	agree_pdb	1	?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+MOVE	00b8fd90	rtti_identified	->	agree_pdb	1	?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z
+MOVE	00b98d70	rtti_identified	->	agree_pdb	1	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z
+MOVE	00ba8010	rtti_identified	->	agree_pdb	1	?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z
+MOVE	00ba80e0	rtti_identified	->	agree_pdb	1	?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ
+MOVE	00baa430	rtti_identified	->	agree_pdb	1	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z
+MOVE	00bbbe10	rtti_identified	->	agree_pdb	1	?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveParticleGroup@@UAE_NAAVC3DBoundingSphere@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
