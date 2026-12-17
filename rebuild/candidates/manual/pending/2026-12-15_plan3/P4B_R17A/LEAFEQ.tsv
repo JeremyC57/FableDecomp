@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00485657	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00485686	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005c09f6	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+005c0a25	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00788dbe	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00cd2671	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCScriptDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00cd26a8	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

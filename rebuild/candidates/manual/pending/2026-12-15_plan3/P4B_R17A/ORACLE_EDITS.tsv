@@ -1,0 +1,8 @@
+address	field	old	new
+00788dbe	name	_global::CIVCountedPointer_Attach_00788dbe	CDefPointer<const CTrapDef>::SetDynamicCast<const CDefClassBase>
+00cd2671	name	_global::CIVCountedPointer_Attach_00cd2671	CDefPointer<const CScriptDef>::SetDynamicCast<const CDefClassBase>
+00cd26a8	name	_global::CIVCountedPointer_Attach_00cd26a8	CDefPointer<const CCutsceneDef>::SetDynamicCast<const CDefClassBase>
+00485657	name	_global::CIVCountedPointer_Attach_00485657	CDefPointer<const CCreatureDef>::SetDynamicCast<const CDefClassBase>
+00485686	name	_global::CIVCountedPointer_Attach_00485686	CDefPointer<const CInventoryDef>::SetDynamicCast<const CDefClassBase>
+005c09f6	name	_global::CIVCountedPointer_Attach_005c09f6	CDefPointer<const CInventoryCategoryDef>::SetDynamicCast<const CDefClassBase>
+005c0a25	name	_global::CIVCountedPointer_Attach_005c0a25	CDefPointer<const CResurrectionItemDef>::SetDynamicCast<const CDefClassBase>

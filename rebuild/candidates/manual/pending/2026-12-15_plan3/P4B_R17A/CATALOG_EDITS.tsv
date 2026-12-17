@@ -1,0 +1,8 @@
+address	field	old	new
+00788dbe	Module	_global	CDefPointer<const CTrapDef>
+00cd2671	Module	_global	CDefPointer<const CScriptDef>
+00cd26a8	Module	_global	CDefPointer<const CCutsceneDef>
+00485657	Module	_global	CDefPointer<const CCreatureDef>
+00485686	Module	_global	CDefPointer<const CInventoryDef>
+005c09f6	Module	_global	CDefPointer<const CInventoryCategoryDef>
+005c0a25	Module	_global	CDefPointer<const CResurrectionItemDef>

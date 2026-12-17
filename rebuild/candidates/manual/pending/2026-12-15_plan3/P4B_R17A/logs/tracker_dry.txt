@@ -1,0 +1,15 @@
+MOVE	00485657	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00485686	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	005c09f6	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	005c0a25	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00788dbe	standin	->	agree_pdb	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00cd2671	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCScriptDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	00cd26a8	standin	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+REC	00788dbe	standin	1	->	agree_pdb	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (00788dbe,self)
+REC	00cd2671	standin	1	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCScriptDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (00cd2671,self)
+REC	00cd26a8	standin	1	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (00cd26a8,self)
+REC	00485657	standin	1	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (00485657,self)
+REC	00485686	standin	1	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (00485686,self)
+REC	005c09f6	standin	1	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (005c09f6,self)
+REC	005c0a25	standin	1	->	agree_descriptive	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (005c0a25,self)
+DRY_DONE
