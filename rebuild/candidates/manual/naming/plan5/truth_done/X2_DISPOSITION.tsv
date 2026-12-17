@@ -1,0 +1,59 @@
+address	symbol	action	reason
+005bc3ed	?GFGetGraphicFrame@?A0xfbddf27f@@YIKMKKK@Z	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+0062eae0	?Initialise@CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@UAEXXZ	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+0062eb00	??_GCCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@UAEPAXI@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+0062f380	?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@UBEPAVCCreatureActionBase@@XZ	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+00643b9f	?GFGetGraphicFrame@?A0xd789928e@@YIKMKKK@Z	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+007c2800	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x6dcc4763@@VCThingFilter_SolidToThing@@@@QBE_NABVCThing@@@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+007fda20	??RCThingFilter_IsAffectedByObstructions@?A0x3cd3fb68@@QBE_NABVCThing@@@Z	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0080e400	??RCThingFilter_IsThrownByExplosion@?A0xe4909639@@QBE_NABVCThing@@@Z	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0087c660	??RCTurningAnimCompare@?A0xcbb11ef1@@QBE_NPBVCAnimationEntry@@0@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+0087c6b0	??RCTurningAnimCompare@?A0x004357b6@@QBE_NPBVCAnimationEntry@@@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+008d43c0	??RCEventFilter_HitEventWithWeapon@?A0x958f16b8@@QBE_NPAVCEventHitBase@NEntityEvents@@@Z	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+008e2a90	??0CGetBestIciclePointForTarget@?A0xcee9a82c@@QAE@ABVCThing@@M@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+008e2b60	?GetBestPosition@CGetBestIciclePointForTarget@?A0xcee9a82c@@QBE_NAAVC3DVector@@@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+008e2e40	??RCIsUsableIciclePoint@?A0xcee9a82c@@QBE_NABVC3DVector@@@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+0096db60	??0CCreatureAction_ScreamerIntoAggressive@?A0xa8c5c7c5@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+009a3460	?ReadTextFileIntoArray@?A0xfe46a155@@YIKABVCWideString@@AAV?$CArray@G@@@Z	delete	deleted: PDB name modulo the per-TU ?A0x hash (tracker rule, this commit); record agree_pdb
+012134d1	?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012134e3	??0PKCHandleBasedMemoryPool@@QAE@XZ	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012160c0	?CreateEAXListener@CCodaEAX@@AAEHXZ	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+01216180	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+0121618b	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+01216196	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012161a1	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012161ac	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012161b7	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012161c2	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+012161cd	?CreateRenderer@CSalSw3DVoice@@AAEPAVCSalRender@@W4CHRTFMODE@@@Z	delete	deleted: EH unwind funclet record is agree_std; the parent function keeps its own basis line
+01230014	?g_alphaScale@@3MB	delete	deleted: the float constant is a merged __real@ literal now (NF418); no source names it
+0125c674	?g_RotateAroundVTable@NCameraModes@@3PAPAXA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+012925cc	?ReachScale@@3MB	delete	deleted: the float constant is a merged __real@ literal now (NF418); no source names it
+01381194	?DISTANCE_AWAY_TO_ALLOW_ONSURFACE_UPDATE_FOR_NAVIGATORS@?A0xcdab7e05@@3MA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0138289c	?TRAIL_EXISTENCE_TIME_SECONDS@?A0x8cc36e08@@3MA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013828a4	?MAX_PROJECTILE_TRAIL_SIZE@?A0x8cc36e08@@3JA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+01384040	?g_BetRepeatDelay@@3JA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+01384044	?g_BetRepeatSlow@@3JA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+01384048	?g_BetRepeatFast@@3JA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+0138404c	?g_BetMultiplierRate@@3JA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+01388a84	?JACK_FADE_UP_TIME@?A0x5d059014@@3JA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0138e068	?numTextureCacheGlyphDatasPerChunk@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0138e06c	?glyphTextureCacheGlyphDataCacheChunk@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0138e070	?GFontTextureBytesPerPixel@?A0x837960d0@@3JA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+01398658	?SDividingPlaneNormalTable@?A0x1bc43079@@3PAVC3DVector@@A	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+0139950c	?g_ParticlesEnabled@NParticleEngine@@3_NA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+013b86c9	?g_ValidateAnimationStates@@3_NA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+013b879c	?g_allocator@@3UCAllocator@@A	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+013bda28	?textureCacheSize@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013bda2c	?glyphTextureCacheGlyphDataSize@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013bda30	?glyphTextureCacheGlyphDataNumIndices@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013bda44	?textureCacheNumGlyphs@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013bda48	?textureCacheNumGlyphAdjustments@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013bda4c	?textureCacheMemOffset@?A0x837960d0@@3KA	delete	deleted (found by the rule): PDB name modulo the per-TU ?A0x hash; record agree_pdb
+013c5a74	?g_RegisteredEntryCursor@@3PAXA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+013c5a78	?g_RegisteredEntryLast@@3PAXA	delete	deleted: the binding now binds the PDB data name; the old style name survives only in test-local models
+00c74f40	?nearestPrime@@YAII@Z	keep	kept: file-static nearestPrime (internal in its TU, no record); FILE_STATIC rule, coordinator task
+00c3d9a0	??_ECCodaListener@@UAEPAXI@Z	keep	kept: leaf and self_symbols are ??_E; the census sees the ??_G alias, so the record reads agree_std: TRUTH X4 item
+00c3f0b0	??_ECSalSw3DVoice@@UAEPAXI@Z	keep	kept: as 00c3d9a0
+00c3f6b0	??_ECSalSw2DVoice@@UAEPAXI@Z	keep	kept: as 00c3d9a0

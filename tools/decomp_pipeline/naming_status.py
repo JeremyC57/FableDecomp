@@ -360,6 +360,18 @@ def table_spellings(text):
 ANON = re.compile(r"\?A0x[0-9a-fA-F]{8}@")   # per-TU anonymous-namespace hash (see the merge in main)
 
 
+PER_TU_COMPILER = re.compile(r"^_\$[ES]\d+$")   # compiler-numbered per-TU C names (`?$S1@?..@??F..` guards are function-scoped: not these)
+_PDB_ANON = [None, {}]
+def _pdb_anon(pdb):
+    """hash-stripped signature -> the first PDB spelling (sorted) of every PDB name carrying an anonymous-namespace hash"""
+    if _PDB_ANON[0] is not pdb:
+        m = {}
+        for s in sorted(pdb):
+            if "?A0x" in s: m.setdefault(ANON.sub("?A0x@", s), s)
+        _PDB_ANON[:] = [pdb, m]
+    return _PDB_ANON[1]
+
+
 def anonymous_aliases(names, pdb, descriptive="", self_leaf=""):
     """Resolve TU-hash variants using measurements and curated donor evidence at one address."""
     groups = collections.defaultdict(list)
@@ -371,6 +383,13 @@ def anonymous_aliases(names, pdb, descriptive="", self_leaf=""):
         if descriptive in pdb and ANON.sub("?A0x@", descriptive) == signature:
             aliases.update((s, descriptive) for s in variants if s != descriptive)
             continue
+        # (PLAN5 TRUTH X2) a PDB name that differs from every landed variant only by the per-TU hash proves the name: the hash
+        # comes from the source path, which no rebuild reproduces, so no descriptive line is needed to bridge it.
+        if not any(s in pdb for s in variants):
+            pv = _pdb_anon(pdb).get(signature)
+            if pv:
+                aliases.update((s, pv) for s in variants)
+                continue
         if len(variants) < 2:
             continue
         representative = next((s for s in variants if s in pdb), None)
@@ -916,6 +935,14 @@ def main():
                 e_done.add(_r); rec[_r].update(status="agree_std", tier="", fix=""); status[_r] = "agree_std"
     shared_pdb = []
     for s2, ts in single.items():
+        # (PLAN5 P5C_EP_1) a compiler-numbered per-TU name (`_$E3`, `_$S2`) is numbered per translation unit, so it names
+        # nothing by itself and two TUs repeat it legitimately: the record is open (standin) until its datum closes it (e_done ->
+        # agree_std above), at one address or at several, and it is never a shared name
+        if PER_TU_COMPILER.match(s2):
+            for t2 in ts:
+                if t2 in e_done or rec[t2]["status"] not in ("agree_unverified", "standin"): continue
+                rec[t2].update(status="standin", tier="T3", fix="per-TU compiler name (closes with its datum)"); status[t2] = "standin"
+            continue
         if len(ts) < 2: continue
         # R498-4: import thunks of one import through one IAT slot (two import-library objects) are one name at two addresses legitimately
         if "4" in R498 and len(set(import_slot_at(x) for x in ts)) == 1 and import_slot_at(ts[0]): continue
