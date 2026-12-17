@@ -1,0 +1,19 @@
+address	head_leaf	new_leaf	map_old	map_new
+006f5c10	?StatRegisterClass@CCreatureActionBase@@SIXXZ	?StatRegisterClass@CCreatureActionBase@@SIXXZ
+006f7e20	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z
+006f7e60	??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z	??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z
+006f7e80	??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z	??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z
+006f7ea0	??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z	??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z
+006f7ee0	??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z	??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z
+006f7f20	??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z	??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z
+006f7f50	??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z	??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z
+006f7f70	??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z	??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z
+006f7ff0	??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z	??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z
+006f8050	??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z	??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z
+006f8070	??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z	??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z
+006f8090	??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z	??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z
+006f80b0	??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z	??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z
+006f80d0	??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z	??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z
+006f8140	??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z	??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z
+006f81d0	??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z	??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z
+006f81f0	??_GCCreatureAction_SummonerDie@@UAEPAXI@Z	??_GCCreatureAction_SummonerDie@@UAEPAXI@Z
