@@ -46,3 +46,4 @@ subt('00/46/global_AllocateTypechar_00462f50_test.cpp',
 p = 'rebuild/tests/00/b8/stdvector_Minsertoverflow_00b83c30_test.cpp'; t = open(p, encoding='utf-8').read()
 open(p, 'w', encoding='utf-8').write(t.replace('CUnprovenPointee_00b83c30', 'CEngineSimulationBase'))
 # strict-leaf: 0x00462F50 has no Leaf line (the catalog name is not its symbol); added after the gate's first round (stage edited in place)
+sub('00/46/global_AllocateTypechar_00462f50.cpp', '#pragma optimize("s",on)\n#include "rebuild_abi.h"\n', '#pragma optimize("s",on)\n// Leaf: _AllocateType_char_462f50@12\n#include "rebuild_abi.h"\n')
