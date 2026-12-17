@@ -1,0 +1,7 @@
+00695560.obj ??_7CActionEventShot@NCreatureAction@@6B@ retail 0125c13c slots 4 BAD notes 0
+  0 OK 006955b0 ??_ECActionEventShot@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00871430 ?v01@CActionEventBase@NCreatureAction@@UAEXXZ want ?Dispatch@CActionEventShot@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+  2 BAD 00692210 ?v02@CActionEventBase@NCreatureAction@@UAEXXZ want ?GetHook@CActionEventShot@NCreatureAction@@UBE?AVCCharString@@XZ
+  RETAIL_LONGER next dword 00870c80 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 4 emitted (our table is short)
+GATE2 BAD

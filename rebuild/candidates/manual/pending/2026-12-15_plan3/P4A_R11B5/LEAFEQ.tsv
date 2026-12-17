@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+00543ee0	?Draw@CParticleEffect@NUISystem@@UAEXJJJJJ@Z	?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z		
+00695480	?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z		
+006954f0	?Alloc@CActionEventSound@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z		
+00695560	?Alloc@CActionEventShot@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z		
+00695710	?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z		
+00728400	?Copy@CTCRandomAppearanceMorph@@QAEXABV1@@Z	?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z		
+007611c0	?IsPosInShape@CBasicShape@NShape@@UAEEABVC3DVector@@@Z	?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z		
+007803f0	?OnSetInLimbo@CTCFlammable@@QAEXH@Z	?OnSetInLimbo@CTCFlammable@@UAEX_N@Z		
+00870c50	?Dispatch@CActionEventSound@NCreatureAction@@QAEXABUCActionEventContext@2@@Z	?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z		
+00af9620	?WriteBinary@CPSCRenderSprite@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		
+00b0b370	?DatabaseCopy@CPSCUpdateNormal@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	?DatabaseCopy@CPSCUpdateNormal@NParticleEngine@@UAEXABVCPSCBase@2@@Z		
+00b0b5c0	?WriteBinary@CPSCUpdateNormal@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCUpdateNormal@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		
+00b0c7b0	?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@QAEXAAVCParticleSystemCost@2@JJJ@Z	?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z		
+00b12ef0	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		
+00b163e0	?WriteBinary@CPSCOrbit@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCOrbit@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		
+00b16f60	?ReadBinary@CPSCOrbit@NParticleEngine@@QAEXPAVCDataInputStream@@@Z	?ReadBinary@CPSCOrbit@NParticleEngine@@UAEXAAVCDataInputStream@@@Z		
+00b17f70	?WriteBinary@CPSCAttractor@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCAttractor@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		
+00b18950	?WriteBinary@CPSCLight@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	?WriteBinary@CPSCLight@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z		
+00bfa0f0	?Load@CLocalDetailPrimitiveMesh@@QAE_NPAVCDataInputStream@@@Z	?Load@CLocalDetailPrimitiveMesh@@UAE_NAAVCDataInputStream@@@Z		
