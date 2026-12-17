@@ -8218,6 +8218,39 @@ row	0121723b	CODEX
 row	01217246	CODEX	
 row	012173a0	CODEX	
 row	012173ab	CODEX	
+row	0041cf2c	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00440550	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	004517e5	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00451916	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0049d820	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0057de14	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0057fe26	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0059271d	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	005bc501	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	005bc58c	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	005bc746	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00654dfd	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0065d806	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0065d822	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0065d87f	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0065d8d0	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0065d8f6	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0065fe38	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	006d6340	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	006dd740	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0071ee70	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	0072a840	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	007e2780	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	007f6150	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00838a30	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	009f3220	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00a96810	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00aac580	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00c25de0	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00c25e00	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00c40f50	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00c61be0	CODEX	Codex review 18: own self/caller row missing from the census footprint
+row	00e76040	CODEX	Codex review 18: own self/caller row missing from the census footprint
 header	rebuild/include/engine/CActionDoCreatureAction.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CFloatReverbDspEngine.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CQuickDrawTriInfo.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches

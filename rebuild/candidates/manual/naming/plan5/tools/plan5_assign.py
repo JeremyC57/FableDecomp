@@ -70,6 +70,20 @@ def owner_class(sym):
     return ''
 
 
+def physical_rows(census_rows, r):
+    """Census rows_touched plus every row the tracker record itself names: the self row (`source`, when a spelling is
+    marked `(self)`) and each `(<row>)` in `spellings`. Codex review 18 found 35 records whose census footprint missed one."""
+    rows = [x for x in census_rows.split(',') if x]
+    sp = r.get('spellings', '')
+    extra = re.findall(r'\(([0-9a-f]{8})\)', sp)
+    src = r.get('source', '')
+    m = re.search(r'_([0-9a-f]{8})\.cpp$', src)
+    if m and '(self)' in sp: extra.append(m.group(1))
+    for x in extra:
+        if x not in rows: rows.append(x)
+    return ','.join(rows)
+
+
 HDR = ['address', 'tracker_status', 'family', 'group', 'kind', 'side', 'region', 'catalog_name',
        'self_symbol', 'spellings', 'source', 'rows_touched', 'target_or_best', 't3', 'unit', 'note']
 items = {}    # address -> dict
@@ -87,7 +101,7 @@ for x in inv:
     items[a] = dict(address=a, tracker_status=st, family=fam, group=q.get('group', ''), kind=q.get('kind', ''),
                     side=q.get('side', ''), region=q.get('region', ''), catalog_name=r.get('catalog', ''),
                     self_symbol=r.get('self_leaf', ''), spellings=r.get('spellings', '')[:300],
-                    source=r.get('source', ''), rows_touched=q.get('rows_touched', ''), target_or_best=tb,
+                    source=r.get('source', ''), rows_touched=physical_rows(q.get('rows_touched', ''), r), target_or_best=tb,
                     t3=x.get('t3', ''), unit='', note=note, lane=ln, cls=cls)
 
 # F2 buckets (agree_unverified with no PDB hint)
