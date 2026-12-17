@@ -1,0 +1,32 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b12/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py	2026-12-17 01:56:42.254727558 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4b/r7fix12/rb/respell_batch_b.py	2026-12-17 02:14:45.754563393 +0000
+@@ -41,7 +41,7 @@
+ mismatch is written to FINDINGS.tsv, never copied over the prediction), LEFT.tsv, land_check.sh (the stub, or with --local-gate a copy of
+ coordinator/kit/land_check.sh plus tools/, for gating before tools02 is applied), README.md (skeleton). The worktree keeps the proven edits."""
+ import argparse, collections, csv, hashlib, json, os, re, shutil, subprocess, sys
+-HERE = os.path.dirname(os.path.abspath(__file__))
++HERE = os.path.join(os.getcwd(), 'tools/decomp_pipeline/linux_lane/lane_tools/naming_batch')   # lane copy (agent B, P4B_R7FIX): run from the worktree root
+ sys.path.insert(0, HERE)
+ import census_pairs as CP   # noqa: E402
+ 
+@@ -153,9 +153,8 @@
+         if new: f.write('owner\ttarget\tX\tP\treason\n')
+         for ln, why in left: f.write('\t'.join([ln['owner'], ln['target'], ln['X'], ln['P'], why]) + '\n')
+ 
+-def _flagstrip(x):
+-    x = ' '.join(t for t in x.split() if t != '/W3')
+-    return x[len('/O2 /Oy'):].strip() if (x + ' ').startswith('/O2 /Oy ') else x
++def _flagstrip(x):   # lane copy (P4B_R7FIX): the gate's own flag reading (land_check drops /O2 /Oy /W3); `none` is the landed spelling of no flags
++    return ' '.join(t for t in x.split() if t not in ('/O2', '/Oy', '/W3', 'none'))
+ 
+ def normalize_comments(o, sp, kv, lns, P_):
+     txt = open(sp, newline='').read(); orig = txt
+@@ -304,7 +303,7 @@
+         if r.returncode != 0:
+             selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+             hs = P_.get(o + '#self') or ''
+-            if not selfm and len(calls) == 1 and hs and hs not in {x for x, _ in calls}:
++            if not selfm and len(calls) in (1, 2) and hs and hs not in {x for x, _ in calls}:   # lane copy (P4B_STL2 / P4B_R7FIX2): a binder with two callee pairs
+                 selfm = [(hs, hs)]   # (N1_IDB) a binder whose class model changes: the unchanged self's COMDAT under the one call pair
+             if len(selfm) == 1 and len(calls) <= 2:   # (N1_TOOLS5, N1_K6P) up to two callee pairs: gate step 7d reads every LEAFEQ line
+                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)

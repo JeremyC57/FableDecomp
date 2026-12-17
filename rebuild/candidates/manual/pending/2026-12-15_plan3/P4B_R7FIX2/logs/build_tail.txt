@@ -1,0 +1,6 @@
+FABLE_ROOT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b12 AT=d1ba59b072
+prep: 26 kit addresses, 20 owner rows, 30 lines (0 with no wrong spelling at HEAD), 0 left
+definer_check: 16 deletes, 0 kept because a landed row outside the kit still defines or references the spelling
+build: 20 rows proven, 30 renames, 9 leafeq, 14 self respells, 37 table lines, 13 predicted moves (tracker check: matches (13 moves)), 0 lines left
+20
+BUILD_END
