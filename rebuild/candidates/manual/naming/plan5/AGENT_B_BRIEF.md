@@ -71,7 +71,24 @@ You resume exactly where round 19 stopped (2026-12-17). The rules, the gate, and
    lane sections of the PLAN4 brief. Then build straight from your pause note, with no new survey.
 
 ## Work order
-**Round 20 (2026-12-17).** Round 19 handed over P4B_R18C (aa72e2ece2, 5 moves) and P4B_R19A (69c788502b, 6 moves). C6 yields 5 to 15 moves
+**Round 21 (2026-12-17).** Round 20 handed over P4B_R20A (landed 0e60746c94, 24 moves), P4B_R20B (a001167f11, 22 moves) and P4B_R20C
+(091ee18f60, STL-R2 truth fix, 0 moves). D5b `~CCountedPointer<T>` is stopped: the ~520 placeholder dtors stay documented stand-ins.
+`$S/p4b/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4b21` (`sed s/wt_p4b20/wt_p4b21/g` on the round-20 scripts).
+**Stale lists:** before you pick records, run `python3 tools/decomp_pipeline/naming_status.py --out $S/p4b/open_now` in your worktree
+(about 8 s) and skip any record not in `$S/p4b/open_now/OPEN.tsv`; rerun after each kit lands. `naming/status/NAMES.tsv` has every
+address's agreed name, status and basis.
+1. **`_M_create_node` route, 0x005F9E60 / 0x005F9EA5.** `stlport/fable_map.h` and `fable_containers.h` are your lane's headers; a header
+   kit there is yours (guarded, add-only, off by default; step 4b over every includer). Base it on P4B_R20C once it has landed
+   (`$S/landq.done`), because R20C selects a fable_map.h body. If the route needs a header outside your lane, ask main first.
+2. **AddRef opt-in follow-on:** rows 0x006B0780 / 0x00780D20 / 0x007A0630. Bundle with item 1 if together they reach five moves.
+3. **Then C5 (568), D7 (376), B8 (141), largest proven-T group first.** Before building, scope each with one generator, as you did for
+   D5b, and report the per-kind yield. Stop a route below 5 moves a kit. The rules from the D5b ruling apply: count-equal single and
+   pinned rows are proven (one PDB is enough); k-in-k placement guesses take a placement_guesses line that cites the module-order check;
+   a single-T count-equal name must pass 6b (the 0x007E7130 lesson); never guess a T no source ties to an address.
+4. The ~90 non-dtor `CCountedPointer` members and the other D5b groups only if a quick scope shows a pinned route.
+Not yours: 0x006E1F80 / 0x00B0F670 (agent C), RESERVED rows (Codex).
+
+**Round 20 (2026-12-17), done.** Round 19 handed over P4B_R18C (aa72e2ece2, 5 moves) and P4B_R19A (69c788502b, 6 moves). C6 yields 5 to 15 moves
 a kit, so it is paused: no new C6 T groups. `$S/p4b/PAUSE_STATE.md` and `$S/p4b/r19/` are the exact state. Worktree `$S/wt_p4b20`: make
 the round-20 scripts from the round-19 ones (`sed s/wt_p4b19/wt_p4b20/g`). Budget: read only the pause note and this brief, then build.
 1. **D5b `CCountedPointer<>` identify_template_argument (660 of 862 records; `assign/b/D5b_template_placeholder_arg.part*.tsv`):** each
@@ -99,6 +116,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round19.md first);
+  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round20.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

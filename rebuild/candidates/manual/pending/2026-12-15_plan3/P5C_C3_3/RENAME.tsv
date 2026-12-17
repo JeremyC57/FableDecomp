@@ -1,0 +1,10 @@
+old	new	address	note
+?g_YAxis@@3VC3DVector@@B	?g_InventoryAnimYAxis@@3VC3DVector@@A	005bd699	the call / reference to 0x0137CDF0 (respell_batch)
+?g_XAxis@@3VC3DVector@@B	?g_InventoryAnimXAxis@@3VC3DVector@@A	005bd699	the call / reference to 0x0137CDFC (respell_batch)
+?g_ZAxis@@3VC3DVector@@B	?g_InventoryAnimZAxis@@3VC3DVector@@A	005bd699	the call / reference to 0x0137CE08 (respell_batch)
+?g_bUsePhysicsMeshSegmentation@@3EA	?GUseSegmentationPhysics@@3_NA	00a18760	the call / reference to 0x013984D0 (respell_batch)
+?g_PhysicsUseSegmentation@@3_NA	?GUseSegmentationPhysics@@3_NA	00a187c0	the call / reference to 0x013984D0 (respell_batch)
+?g_ParticleDragReference@@3VCMatrix4x4@@B	?Identity@CMatrix4x4@@2V1@B	00adf300	the call / reference to 0x013D2890 (respell_batch)
+?g_value@@3PAXA	?GParticleGraphicBank@@3PBVCGraphicDataBank@@B	00aeaa80	the call / reference to 0x013D2E08 (respell_batch)
+?g_DefaultZBufferStart@@3MA	?ZBUFFER_PARTITION_MAIN_SCENE_START@@3MB	00b314e0	the call / reference to 0x01399D44 (respell_batch)
+?Identity@CMatrix4x4@@2V1@A	?Identity@CMatrix4x4@@2V1@B	01224340	the call / reference to 0x013D2890 (respell_batch)

@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+replace	?AddEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z -> ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0076d1b0	0065a852	P4A_B2A: the binder takes the callee self spelling (Ego_r + FableWin)
+replace	?Sizeof@CManagedTexture@@QAEJXZ -> ?Sizeof@CManagedTexture@@QBEKXZ	00a69e60	009fe380	P4A_B2A: the binder takes the callee self spelling (Ego_r + FableWin)
+replace	?UpdateForeground@CEngineLandscapeMap@@QAEHXZ -> ?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	00bdc510	00b68610	P4A_B2A: the binder takes the callee self spelling (Ego_r + FableWin)
+replace	?LoadAllEventPackages@CInputManager@@QAEXABVCVersion@@AAVCDiskFileWin32@@@Z -> ?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z	009f5d70	009f5e10	P4A_B2A: the binder takes the callee self spelling (Ego_r + FableWin)
+replace	?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QBEXAAVCMemoryDataInputStream@@PAW4EWeaponClass@@@Z -> ?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWeaponClass@@@Z	00464030	00463f9c	P4A_B2A: the binder takes the callee self spelling (FableWin.pdb, one PDB)

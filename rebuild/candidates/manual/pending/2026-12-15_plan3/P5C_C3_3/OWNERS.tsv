@@ -1,0 +1,8 @@
+address	leaf
+005bd699	?UpdateInventoryAnim@CTCInventoryBase@NInventory@@QAEXXZ
+00a18760	?GetPointIntersectionFromTo@CPhysicsMesh@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+00a187c0	?GetSphereIntersectionFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+00adf300	?ApplyDragging@CParticleSimulation@@AAEXABVCParticleContext@@@Z
+00aeaa80	?SetGraphicBank@NParticleEngine@@YIXABVCGraphicDataBank@@@Z
+00b314e0	?Process@CEngineCamera@@QAEX_N@Z
+01224340	_$E1

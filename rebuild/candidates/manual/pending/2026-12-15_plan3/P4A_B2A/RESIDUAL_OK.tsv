@@ -1,0 +1,5 @@
+symbol	reason
+?AddEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	P4A_B2A: no table line left; outside hits are the callee self row and its test, comment mentions (std::find 0x0076D5D0) and 0x0089C000 whose local model already declares AddEnemyThing(const CThing*) (binds the new spelling)
+?Sizeof@CManagedTexture@@QAEJXZ	P4A_B2A: no table line left; outside hits are the callee self row and comment mentions of 0x00A69E60 / other classes Sizeof members, none binds the old spelling
+?UpdateForeground@CEngineLandscapeMap@@QAEHXZ	P4A_B2A: no table line left; outside hits are the callee self row and an evidence comment in 0x00BF36C0
+?LoadAllEventPackages@CInputManager@@QAEXABVCVersion@@AAVCDiskFileWin32@@@Z	P4A_B2A: no table line left; outside hits are the callee self row, its test and an identity comment in 0x009F6A70

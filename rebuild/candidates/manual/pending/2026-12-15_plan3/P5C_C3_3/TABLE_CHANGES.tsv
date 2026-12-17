@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?Identity@CMatrix4x4@@2V1@A	013d2890	01224340	respell_batch P5C_C3_3: every binder of this spelling is respelt (01224340)
+delete	?g_DefaultZBufferStart@@3MA	01399d44	00b314e0	respell_batch P5C_C3_3: every binder of this spelling is respelt (00b314e0)
+delete	?g_ParticleDragReference@@3VCMatrix4x4@@B	013d2890	00adf300	respell_batch P5C_C3_3: every binder of this spelling is respelt (00adf300)
+delete	?g_PhysicsUseSegmentation@@3_NA	013984d0	00a187c0	respell_batch P5C_C3_3: every binder of this spelling is respelt (00a187c0)
+delete	?g_XAxis@@3VC3DVector@@B	0137cdfc	005bd699	P5C_C3_3: the only binder of this spelling at 0137cdfc (005bd699) is respelt; 0x008FC430 binds it at 0x013893B8, booked by the add line
+add	?g_XAxis@@3VC3DVector@@B	013893b8	008fc430	P5C_C3_3: 0x008FC430 binds ?g_XAxis@@3VC3DVector@@B at 0x013893B8 (its census pair; X5 never_in_table)
+delete	?g_YAxis@@3VC3DVector@@B	0137cdf0	005bd699	P5C_C3_3: the only binder of this spelling at 0137cdf0 (005bd699) is respelt; 0x008FC430 binds it at 0x013893C4, booked by the add line
+add	?g_YAxis@@3VC3DVector@@B	013893c4	008fc430	P5C_C3_3: 0x008FC430 binds ?g_YAxis@@3VC3DVector@@B at 0x013893C4 (its census pair; X5 never_in_table)
+delete	?g_ZAxis@@3VC3DVector@@B	0137ce08	005bd699	P5C_C3_3: the only binder of this spelling at 0137ce08 (005bd699) is respelt; 0x008FC430 binds it at 0x013893D0, booked by the add line
+add	?g_ZAxis@@3VC3DVector@@B	013893d0	008fc430	P5C_C3_3: 0x008FC430 binds ?g_ZAxis@@3VC3DVector@@B at 0x013893D0 (its census pair; X5 never_in_table)
+delete	?g_bUsePhysicsMeshSegmentation@@3EA	013984d0	00a18760	respell_batch P5C_C3_3: every binder of this spelling is respelt (00a18760)
+delete	?g_value@@3PAXA	013d2e08	00aeaa80	respell_batch P5C_C3_3: every binder of this spelling is respelt (00aeaa80)
+add	?GUseSegmentationPhysics@@3_NA	013984d0	00a18760	respell_batch P5C_C3_3: the PDB spelling, bound by 00a18760
+add	?Identity@CMatrix4x4@@2V1@B	013d2890	00adf300	respell_batch P5C_C3_3: the PDB spelling, bound by 00adf300
