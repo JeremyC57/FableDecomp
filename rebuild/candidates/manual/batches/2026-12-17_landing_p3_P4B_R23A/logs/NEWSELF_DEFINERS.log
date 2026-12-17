@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 25556 landed candidate objects
+orphan check: symbol cache 25556 hits, 0 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z: 3 landed objects define or reference it, 3 not cleared

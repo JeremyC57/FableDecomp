@@ -7428,7 +7428,7 @@ address	symbol	status	leaf_given
 00680450	?Get@T@@QAE_NXZ	MATCH	sub_00680450
 006804c0	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z	MATCH	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z
 00680700	??$__unguarded_insertion_sort_aux@PAV?$pair@W4EReactionSpeechType@@J@std@@V12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAV?$pair@W4EReactionSpeechType@@J@0@00V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	MATCH	??$__unguarded_insertion_sort_aux@PAV?$pair@W4EReactionSpeechType@@J@std@@
-00680750	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	RELOCATION_MATCH	_Adjust_heap
+00680750	??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
 006808c0	?TransferBinaryOut@CSimVoice@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut
 00680910	?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z	RELOCATION_MATCH	?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z
 00680950	?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z
@@ -18443,7 +18443,7 @@ address	symbol	status	leaf_given
 00a1fba0	?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	RELOCATION_MATCH	?MoveToNavLineOfSightProximity@CNavigatorAStar@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
 00a200b0	?Advance@T@@QAEPADXZ	MATCH	sub_00a200b0
 00a206f0	?_Push_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	MATCH	_Push_heap
-00a20750	?_Adjust_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	RELOCATION_MATCH	_Adjust_heap
+00a20750	??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z
 00a20860	?CSBGoal_GetType@@YIHXZ	MATCH	GetType
 00a20870	??_GCSB@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00a208a0	??_GCSB@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
@@ -19001,7 +19001,7 @@ address	symbol	status	leaf_given
 00a586d0	?_Push_heap@@YIXPAMJJMUSFloatLess@@@Z	MATCH	_Push_heap
 00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xe2c42d5f@@QBE?AVC2DVector@@ABVC3DVector@@@Z	MATCH	??RCTransformWorldCoordsToPlaneCoords@?A0x
 00a5a540	??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@YIXPAM00U?$less@M@0@@Z	MATCH	??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@
-00a5a580	?_Adjust_heap@@YIXPAMJJMUSFloatLess@@@Z	RELOCATION_MATCH	_Adjust_heap
+00a5a580	??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	RELOCATION_MATCH	??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
 00a5a660	??$__make_heap@PAMU?$less@M@std@@MH@std@@YIXPAM0U?$less@M@0@0PAH@Z	RELOCATION_MATCH	??$__make_heap@
 00a5a770	??$__linear_insert@PAMMU?$less@M@std@@@std@@YIXPAM0MU?$less@M@0@@Z	RELOCATION_MATCH	??$__linear_insert@PAMMU?$less@M@std@@@std@@
 00a5a7d0	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	RELOCATION_MATCH	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z

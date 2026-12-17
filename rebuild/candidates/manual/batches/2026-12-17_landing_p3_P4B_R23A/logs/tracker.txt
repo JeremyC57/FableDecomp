@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	004cfd80	standin	->	agree_unverified	1	_Push_heap
+MOVE	00680460	standin	->	agree_std	1	
+MOVE	00680750	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
+MOVE	00a20750	split_unknown	->	agree_std	1	??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z
+MOVE	00a5a580	split_unknown	->	agree_std	1	??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

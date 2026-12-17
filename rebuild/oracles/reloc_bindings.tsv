@@ -7750,7 +7750,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?_Push_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cb640	004cbed0
 ?_Push_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@?A0x90142fe1@@@Z	00806990	00807520
 ?_Push_heap@@YIXPAUSExpressionPair@@JJU1@UCKeyPairCompareLess@@@Z	0086f100	0086f450
-?_Push_heap@@YIXPAMJJMUSFloatLess@@@Z	00a586d0	00a5a580
 ??$__push_heap@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@HV123@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@HHV123@P6I_NABV123@2@Z@Z	00ad0920	00ad1dd0
 ??$__push_heap@PAVCBlockInfo@CVertexGroupBlockOptimiser@@HV12@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@YIXPAVCBlockInfo@CVertexGroupBlockOptimiser@@HHV12@U?$less@VCBlockInfo@CVertexGroupBlockOptimiser@@@0@@Z	00adaaa0	00adb000
 ?PoolFree@@YIXPAX@Z	00c16680	00c27e60
@@ -7892,7 +7891,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??$__adjust_heap@PAUTHitLocationIntersectionElement@N008182e0@@HU12@UTHitLocationIntersectionElementPred@2@@N008182e0@@YIXPAUTHitLocationIntersectionElement@0@HHU10@UTHitLocationIntersectionElementPred@0@@Z	008175d0	008182e0
 ??1CSoundBankRecord@N00992940@@QAE@XZ	00992510	00992940
 ??4CSoundBankRecord@N00992940@@QAEAAU01@ABU01@@Z	00992630	00992940
-??$_Push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a7d0
 ??4?$CRetailVector@UCCompositeBlendDesc@N00bee420@@@N00bee420@@QAEAAU01@ABU01@@Z	006cade0	00bee420
 ??0CEntryVector@@QAE@ABU0@@Z	00673e10	00674ce0
 ?__adjust_heap@@YIXPAUPairULongParamDesc@@JJU1@UCParticleUpdateCCompareParamDesc@@@Z	0076a4e0	0076b650
@@ -13410,7 +13408,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSphereIntersectionFromToUsingFullCollision@CPhysicsMesh@@ABE_NMABVC3DVector@@0AAVCMeshIntersectionData@@@Z	00a182c0	00a187c0
 ?GetSphereIntersectionFromToUsingSegmentation@CPhysicsMesh@@ABE_NMABVC3DVector@@0AAVCMeshIntersectionData@@@Z	00a17af0	00a187c0
 ?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z	00a1d6e0	00a1df60
-?_Push_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	00a206f0	00a20750
 ?DiscardAsyncData@CBankFileAsync@@QAEXAAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d67e0	00a259f0
 ?resize@?$vector@PAVCMeshDataBankEntry@@V?$allocator@PAVCMeshDataBankEntry@@@std@@@std@@QAEXIABQAVCMeshDataBankEntry@@@Z	00a2d0e0	00a26660
 ?reserve@?$vector@VC3DMeshInfo@@V?$allocator@VC3DMeshInfo@@@std@@@std@@QAEXI@Z	00a2c210	00a26660
@@ -46187,3 +46184,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__push_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	0088c7c0	0088ca20
 ??$__push_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	009b1d10	009b2ff0
 ??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	009b1d80	009b3060
+??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	00680460	00680750
+??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a580

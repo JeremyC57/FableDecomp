@@ -1,0 +1,5 @@
+00680750	??0?$pair@W4EReactionSpeechType@@J@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+00680750	??R?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@QBE_NABU?$pair@W4EReactionSpeechType@@J@std@@0@Z	listed: unbooked, unreached
+00a20750	??RCAStarStateTotalGreaterThan@@QBE_NPBVCAStarState@CNavigatorAStar@@0@Z	listed: unbooked, unreached
+00a20750	?GetTotalCost@CAStarState@CNavigatorAStar@@QBEMXZ	listed: unbooked, unreached
+00a5a580	??R?$less@M@std@@QBE_NABM0@Z	listed: unbooked, unreached

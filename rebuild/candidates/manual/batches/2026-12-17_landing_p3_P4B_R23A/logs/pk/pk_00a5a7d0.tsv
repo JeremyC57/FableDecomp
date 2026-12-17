@@ -1,0 +1,5 @@
+# leaf ??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??R?$less@M@std@@QBE_NABM0@Z
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	??$_Adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+NOADDR	NOADDR	-	-	pickany	99	-	n	n	??$_Pop_heap@PAMHMU?$less@M@std@@@std@@YIXPAM00MU?$less@M@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	??$_Pop_heap_0@PAMMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@0@Z

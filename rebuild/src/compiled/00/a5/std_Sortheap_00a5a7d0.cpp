@@ -4,6 +4,8 @@
 // Name fix (NF382): was the Dinkumware-only `_Sort_heap` spelling. Retail links STLport (NF301; GOTCHAS: retail STL is
 //   STLport), whose out-of-line algorithm is `sort_heap`; the only retail caller, the landed STLport __partial_sort below this
 //   address, binds this spelling here (reloc_bindings). The callee keeps its landed spelling (NAME_FIXES). Same bytes.
+// PLAN5 round 23 (agent B, kit P4B_R23A): the out-of-line callee 0x00A586D0 takes the STLport `__push_heap` spelling (was the
+//   Dinkumware `_Push_heap`), the one the __adjust_heap row 0x00A5A580 now binds there too. Same bytes.
 // Retail: Fable.exe @ 0x00A5A7D0, 144 bytes (/O2). Callee: STLport __push_heap<float*,int,float,less<float>>
 // 0x00A586D0 (`__fastcall`, `ret 0Ch`; catalog label `_Push_heap<pair<float,CCharString>*,...>` is propagated).
 // Shape: the same STLport `sort_heap` source as 0x00777EE0 (the integer twin): `for (; 1 < _Last - _First;
@@ -16,7 +18,7 @@ template <class _Ty> struct less {
     bool operator()(const _Ty& _Left, const _Ty& _Right) const { return _Left < _Right; }
 };
 template <class _RanIt, class _Diff, class _Ty, class _Pr>
-void __fastcall _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred);   // 0x00A586D0
+void __fastcall __push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred);   // 0x00A586D0
 template <class _RanIt, class _Diff, class _Ty, class _Pr> FABLE_FORCEINLINE
 void _Adjust_heap(_RanIt _First, _Diff _Hole, _Diff _Bottom, _Ty _Val, _Pr _Pred)
 {
@@ -32,7 +34,7 @@ void _Adjust_heap(_RanIt _First, _Diff _Hole, _Diff _Bottom, _Ty _Val, _Pr _Pred
         *(_First + _Hole) = *(_First + (_Idx - 1));
         _Hole = _Idx - 1;
     }
-    _Push_heap(_First, _Hole, _Top, _Val, _Pred);
+    __push_heap(_First, _Hole, _Top, _Val, _Pred);
 }
 template <class _RanIt, class _Diff, class _Ty, class _Pr> FABLE_FORCEINLINE
 void _Pop_heap(_RanIt _First, _RanIt _Last, _RanIt _Dest, _Ty _Val, _Pr _Pred, _Diff*)

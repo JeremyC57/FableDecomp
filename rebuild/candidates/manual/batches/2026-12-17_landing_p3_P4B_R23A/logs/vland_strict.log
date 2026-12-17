@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00680750   WARN STANDIN_LEAF ??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z (catalog _global::_Adjust_heap; names another function)
+00680750   RELOCATION_MATCH PASS   _Adjust_heap
+00a20750   WARN STANDIN_LEAF ??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z (catalog _global::_Adjust_heap; names another function)
+00a20750   RELOCATION_MATCH PASS   _Adjust_heap
+00a5a580   WARN STANDIN_LEAF ??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z (catalog _global::_Adjust_heap; names another function)
+00a5a580   RELOCATION_MATCH PASS   _Adjust_heap
+00a5a7d0   RELOCATION_MATCH PASS   sort_heap
+
+WINS: 4
+  00680750 RELOCATION_MATCH _global::??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
+  00a20750 RELOCATION_MATCH _global::??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z
+  00a5a580 RELOCATION_MATCH _global::??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z
+  00a5a7d0 RELOCATION_MATCH std::??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
