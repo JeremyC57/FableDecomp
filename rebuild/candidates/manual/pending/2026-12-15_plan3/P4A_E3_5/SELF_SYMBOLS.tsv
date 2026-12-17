@@ -1,0 +1,5 @@
+00a8ca00	?CanRelocateData@C3DMesh2@@UBE_NJ@Z	RELOCATION_MATCH	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
+00aaeab0	?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+006c27d0	?SuspendableProcess@CLevelLoader@@MAEXXZ	RELOCATION_MATCH	?SuspendableProcess@CLevelLoader@@MAEXXZ
+00bb6980	?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z
+006af700	?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z	RELOCATION_MATCH	?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z

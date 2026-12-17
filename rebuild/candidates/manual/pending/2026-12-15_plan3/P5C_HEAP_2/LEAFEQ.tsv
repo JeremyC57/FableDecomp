@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00af8c50	@DtorInputProcessManager@8	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	?g_vtbl_CInputProcessManager_0129f650@@3QBQBXB	??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@
+00af8c50	@DtorInputProcessManager@8	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	@MemberDtor_686df0_00af8bc0@4	?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ
+00b495f0	@DtorInputProcessManager@8	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	?g_vtbl_CInputProcessManager_012a20f0@@3QBQBXB	??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@
+00b495f0	@DtorInputProcessManager@8	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	@MemberDtor_686df0_00b48d40@4	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
+0122ac70	?ClearCachedDefs@@YIXXZ	_$E2
+0122ac90	?ClearCachedDefs@@YIXXZ	_$E2
+0122acb0	?ClearCachedDefs@@YIXXZ	_$E2
+00af8700	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z
+00af8b40	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z

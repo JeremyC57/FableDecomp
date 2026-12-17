@@ -1,0 +1,4 @@
+symbol	address	reason
+_$E2	0122ac70	per-TU compiler-local name (dynamic atexit destructor of its initializer TU, Option S thin row); one address per TU, like the 15 HEAD _$E2 selves
+_$E2	0122ac90	per-TU compiler-local name (dynamic atexit destructor of its initializer TU, Option S thin row); one address per TU, like the 15 HEAD _$E2 selves
+_$E2	0122acb0	per-TU compiler-local name (dynamic atexit destructor of its initializer TU, Option S thin row); one address per TU, like the 15 HEAD _$E2 selves

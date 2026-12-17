@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?g_vtbl_CInputProcessManager_0129f650@@3QBQBXB	0129f650	00af8c50	respell_batch P5C_HEAP_2: every binder of this spelling is respelt (00af8c50)
+delete	?g_vtbl_CInputProcessManager_012a20f0@@3QBQBXB	012a20f0	00b495f0	respell_batch P5C_HEAP_2: every binder of this spelling is respelt (00b495f0)
+delete	@MemberDtor_686df0_00af8bc0@4	00af8bc0	00af8c50	respell_batch P5C_HEAP_2: every binder of this spelling is respelt (00af8c50)
+delete	@MemberDtor_686df0_00b48d40@4	00b48d40	00b495f0	respell_batch P5C_HEAP_2: every binder of this spelling is respelt (00b495f0)
+add	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	00af8c50	00af8c50	respell_batch P5C_HEAP_2: the PDB spelling, bound by 00af8c50
+add	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	00b495f0	00b495f0	respell_batch P5C_HEAP_2: the PDB spelling, bound by 00b495f0
+delete	??_7CDynamicObjectHeap_116_529@@6B@	0129f650	00af8b40	P5C_HEAP_2: stale; the HEAD object of 0x00AF8B40 already binds the template ??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@ at 0x0129F650 (lane census at 6dafc00d51), and no landed row defines or references the old non-template spelling

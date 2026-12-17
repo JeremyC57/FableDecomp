@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a8ca00	?CanRelocateData@C3DMesh2_Retail@@QAE_NJ@Z	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
+00aaeab0	?GetChunkDescription@C3DAnimFileTimingEventChunk_Methods@@QAE?AVCCharString@@XZ	?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+006c27d0	_CLevelLoader_SuspendableProcess	?SuspendableProcess@CLevelLoader@@MAEXXZ	_ForwardTarget_006c2710	?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ
+00bb6980	?U@C@@QAEXAAUP@@K@Z	?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z	?Method@C@@QAEXH@Z	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
+006af700	?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z	?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z

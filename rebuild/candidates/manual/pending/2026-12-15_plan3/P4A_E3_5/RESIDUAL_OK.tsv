@@ -1,0 +1,2 @@
+symbol	reason
+?U@C@@QAEXAAUP@@K@Z	text hit only: the three sources are the other primitive Update rows 0x00B9E570, 0x00BD2B70 and 0x00BD2D50, each defining its own TU-local stand-in `void C::U(P&, unsigned long)` (its own self at its own address, different bodies), none a reference to 0x00BB6980; the table holds no line for the old symbol at 0x00BB6980

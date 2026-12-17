@@ -1,0 +1,3 @@
+owner	target	X	P	reason
+00af8860	00af8860	-	?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ	F2d_needs_basis rider (agree_unverified): the <156,2100> arguments are TLC's RTTI ones, in no PDB name set; descriptive_names has no `rtti` basis word, so no DESCRIPTIVE line was added (coordinator ruling wanted on the basis spelling for RTTI-argument template members)
+01224590	01224590	-	_$E1	D1 standin record unchanged (the dry run keeps it standin, as 01224540); not touched by this kit
