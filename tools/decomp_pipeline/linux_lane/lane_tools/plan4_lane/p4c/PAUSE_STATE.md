@@ -1,49 +1,40 @@
-# Agent C (PLAN5 lane C) pause state, round 2, 2026-12-17
+# Agent C (PLAN5 lane C) pause state, round 3, 2026-12-17
 
-Round-1 note: PAUSE_STATE_round1.md. Owner rule: agents never commit or push; kits go to $S/p4c/kits/<KIT>/ and a SendMessage to "main".
+Round-2 note: PAUSE_STATE_round2.md (round 1: PAUSE_STATE_round1.md). Owner rule: agents never commit or push; kits go to $S/p4c/kits/<KIT>/ + SendMessage "main".
+Round-3 scripts: gate3.sh / dry3.sh / dry_check3.sh / reset3.sh (worktree $S/wt_p4c3; recreate with
+`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c3 origin/FullDecomp`). Run them under $S/gate_slot.sh.
 
-## Round 2 kits (all handed to the coordinator)
+## Round 3 kits
 | kit | base gated | rows | moves | coordinator commit |
 |---|---|---|---|---|
-| P5C_MT_1 | 7bfbbe6f27 | 007daef0 | 1: 01383c98 agree_descriptive->agree_pdb | (committed + queued by coordinator) |
-| P5C_EP_2 | d6292b8771 | 01229b40, 0121ef70, 0122aad0 + 5 rewitness | 8: 0121ea20/0121eba0/0121ebc0/01223fc0/01224c50/0122aad0 standin->agree_std, 01229b40 split_unknown->standin, 013badd8 split_unknown->agree_descriptive | f9a25a7adb |
-| P5C_HEAP_1 | f9a25a7adb | 11 binders | 6: 013d2e38/01437450 ->agree_pdb, 013d7e50/01427e20 ->agree_descriptive, 012244f0/01224780 standin->agree_std | 27fa9f7daf |
+| P5C_C3_1 | 17c9baf044 | 16 binders | 13: 01375749/01375cdc split_unknown->agree_pdb (Ego_d one-PDB, ruled proven); 11 split_unknown->agree_descriptive | 6e36f9af68 |
+| P5C_EP_3 | e06eb499d9 | 8 rows (5 staged + 3 header-driven owners) | 6: 013b89a0/013bad44 ->agree_pdb; 01228bf0/01229a20 split_unknown->agree_std; 0121a3b0/0121ed70 standin->agree_std | (handed to coordinator) |
 
-## Rulings received (round 2)
-- B7: no pilot. Each class's B7 vftable record rides in that class's header-round kit. 0x012B37FC went to Codex (3 of 5 binders RESERVED); dropped from lane C.
-- 013badd8 `_$S2` descriptive line: the coordinator fixes it after EP_2 lands.
-- RD_2: wait for the coordinator's message (census delta after RD_1).
+## Rulings (round 3)
+- RD_2: kPi / kMinusPi NOT built alone (T3 line carried in P5C_C3_1; 12/15 binders are Codex RESERVED). 0x00B314E0 probe failed
+  (VC7.1 folds literal / inline-helper chains); FINDINGS in FINDINGS_LOG 4d96450766. RD_2 is closed for lane C.
+- Ego_d one-PDB names: a binder relocation that pins the address + matching behaviour is enough (no initializer datum needed).
+- Put any FINDINGS note in the kit as FINDINGS.md; the coordinator copies it to FINDINGS_LOG.
 
-## Queue (coordinator order)
-1. **EP thin-row kit (next, P5C_EP_3)**, after P5C_HEAP_1 lands (it changes 0122ac70 / 0122acb0):
-   - the ClearCachedDefs stand-in thunks 0122ac70 / 0122ac90 / 0122acb0 (`?ClearCachedDefs@@YIXXZ`, 3 addresses, HEAD LNK2005)
-     -> Option S thin rows of 012244f0 / 01224540 / 01224590 (Leaf `_$E2`, test = self-contained model, the P5C_EP_1 / ep_build_c.py form)
-     + a DATUM_WITNESSES line for 0122ac70 -> 013d2e38 (agree_pdb, so it closes); the other two go to standin (datums agree_descriptive).
-     Screen the emitted `_$E2` against retail first (ep/tools/ep0_screen_n.py). Delete `?ClearCachedDefs@@YIXXZ` table/self lines if it is the last binder.
-   - hand thunks 01228bf0 (`?Release_013b89a0@@YAXXZ`, init 0121a3b0, CGameJoystickManager::PClass, CStatic stand-in) and
-     01229a20 (`?DisplayProgress@@YIXXZ`, init 0121ed70, CTCCreatureModeManager::RegisteredModes): ruling R2 work (real type in the init TU first);
-     a probe per pair; under the efficiency rule one round each, else T3 + FINDINGS.
-   - also open from round 1: 0121a040 / 0121a360 / 0121ed80 (CStatic_<addr> stand-in types), 0121e260 (datum 013bab40 three spellings,
-     PDB `?WifeAppearanceDialogueGroupStemNames@CTCWife@@0QBVCCharString@@B`, rows bind `2PAV`: a type change), deferred 0122a680 / 01229ba8 (kits_deferred/).
-2. **C3 respells.** Screens in $S/p4c/c3/ (cand2.tsv: 14 identifier-only records; binders.tsv from the census cache).
-   - Naming caution: several target_or_best picks are weak (013b89c0 picks g_ProgressBlackScreenB, 1 binder, over g_bSaveLoadFailed, 5 binders).
-     Ego_d-only candidates worth checking for address evidence: ?GEnableSIMD@@3_NA (0143bc7c?), ?AllowSneakAtAnySpeed@NGlobalConsole@@3_NA
-     (01375749?), ?GInitialFadeAllowedToBeActive@@3_NA (01375cdc?). Retail globals use G<Name> style (GGame, GSkipConfigDetection).
-   - **FAILED (one round, P5C_EP_3 prep at 27fa9f7daf): 01375550 ConstantFPS** (binders 0057cb7e, 006d8580, 0075aec0, 008c6db0 spell
-     g_framesPerSecond / g_FramesPerSecond). Including engine/CMainGameComponent.h and reading CMainGameComponent::GetConstantFPS() emits
-     the accessor out of line (`?GetConstantFPS@CMainGameComponent@@SIJXZ` COMDAT + a call), so objeq_rename fails on all 4 (lane
-     $S/p4c/fps/out/LEFT.tsv). ConstantFPS is protected, so a free read needs a friend / member context. Needs a T3_ADD line + FINDINGS
-     note (send to coordinator). If 01375550 closes, rewitness 013bae70 -> 0121f260 and 013bafe8 -> 0121f7e0 (both then close), and
-     17 standin `_$E1` inits bind ConstantFPS (most have no witnessed datum, so they stay open).
-3. **Header rounds by unit**, largest first (plan5/OWNER_UNITS.tsv lane C; CDefinitionManager 69 first), one header per kit; each class's
-   B7 vftable record rides along (B7 screen: $S/p4c/b7/SCREEN.tsv). Phase P per closed unit.
-4. RD_2 when told.
+## P5C_EP_3 (handed over, gated at e06eb499d9, 6 moves)
+- Hand pairs 0121a3b0/01228bf0 (CGameJoystickManager::PClass 0V) and 0121ed70/01229a20 (CTCCreatureModeManager::RegisteredModes 0V):
+  real types in the init TUs, thunks -> Option S thin rows, binders 0049bb90 / 0073b130 / 0073a8e0 / 0073ae10 respelt 2V->0V through
+  guarded header opt-ins (CGameJoystickManager.h PCLASS; CTCCreatureModeManager.h REGISTRY block private).
+- LEFT (T3_ADD in the kit): 0122ac70/ac90/acb0 (thin rows gain ??_G heap copies whose vftable-slot homes 00af8a40/8a70/8ca0 bind ??_E);
+  0122ad00/ad20/ad40 (lighting init TUs emit a 10-byte _$E2 v retail 30).
+- Lessons: a changed init row is proven by LEAFEQ (`_$E1 _$E1`), not objeq; check every includer that defines an opt-in macro
+  (git grep -l over rebuild/src, no head cut) before editing a guarded block; ep_build_c's LEAFEQ map_old / head_leaf can be empty
+  or bare (fill the HEAD datum spelling, the mangled self); keep the Option S parents as owners (with HDR_AS_HEAD if their HEAD text
+  fails strict headers), or the thin row's copies count as gained.
 
-## Lane notes
-- Round-2 scripts: gate2.sh / dry2.sh / dry_check2.sh / reset2.sh (worktree $S/wt_p4c2; removed at pause, recreate with
-  `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c2 origin/FullDecomp`). Run them under $S/gate_slot.sh.
-- respell_batch prep only takes the owner rows you list: find all binders with `grep -r -F -f pats.txt $S/census/cache` (the table keeps one witness per pair).
-- The tracker's R498-2 sees only datums the row WITNESSES in reloc_bindings. A rewitness (TABLE_CHANGES `rewitness`) from a binder to the initializer
-  closes an `_$E1` whose datum is agree_pdb. Do not rewitness away from an init whose closure depends on it (012243d0 case). Use DATUM_WITNESSES for thin rows.
-- A parent row with local models fails the strict regrade as an owner: list only the thin row as owner.
-- Heredocs with backticks: quote the delimiter ('EOF') or the shell runs them.
+## Queue after EP_3
+1. C3 respells: remaining C3 records (non-identifier: literals, statics) not screened; C1 / D1 rows that close through them.
+2. Header rounds by unit (OWNER_UNITS lane C, CDefinitionManager 69 first), B7 record per class, Phase P per closed unit.
+3. Lane C NGlobalConsole lead: ~70 Ego_d NGlobalConsole names are not yet bound (list via egod_carved_names minus data_vas);
+   bools cluster 0x013756EC..0x01375756 and 0x013B86C9..; C3 / D3 records in those ranges may pin by behaviour (one-PDB).
+## Lessons
+- Census cache keeps several hashes per row; use only <addr>.<sha1sum of current source>.tsv. Inline COMDAT copies (DoRender's
+  EndScreenFadeOut) are not census pairs: respell by hand + owner + RENAME line; respell_batch LEFTs and reverts such rows.
+- respell_batch build reverts LEFT rows in the worktree; re-apply hand edits after it, then recompute FILES.tsv sha1.
+- A row whose leaf came from a renamed global needs a `// Leaf: _$E1` line (strict leaf).
+- decisions_check COVERAGE uses the assigned target's rows_touched: on a tie take the assigned target.
