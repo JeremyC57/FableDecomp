@@ -1,6 +1,6 @@
-You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 17**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 18**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (the gate, kit-format and lane sections; ruling 6). Its work order is history. Your order is below.
+You resume exactly where round 17 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (the gate, kit-format and lane sections; ruling 6). Its work order is history. Your order is below.
 
 > **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
 > commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
@@ -23,7 +23,7 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
   - c32book now uses the same flag reading.
   - Use the repo `respell_batch.py`; `rb/respell_batch_b.py` is retired.
 - **Gone, regenerate when needed:** every older lane (`$S/names*` except `names14/dry/dry_check.sh`, `$S/sweep*`, `$S/stl*` kits). Where a note points at one, re-derive the file from the committed tools and data, and say so in your report.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b17 origin/FullDecomp`. Make gate17.sh, dry17.sh, reset17.sh and dry_check17.sh from the round-16 scripts (`sed s/wt_p4b16/wt_p4b17/g`), and fix any session URL to the one below.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b18 origin/FullDecomp`. Make gate18.sh, dry18.sh, reset18.sh and dry_check18.sh from the round-17 scripts (`sed s/wt_p4b17/wt_p4b18/g`), and fix any session URL to the one below.
 - **Agents A and C** run alongside you (A: identity; C: a new lane for data / initializer pairs and respell header rounds). The EP initializer-pair route (C1 / D1 / C3 / D3 / B7) now belongs to agent C: answer C's questions about it if the coordinator forwards them.
 
 
@@ -71,18 +71,22 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
    lane sections of the PLAN4 brief. Then build straight from your pause note, with no new survey.
 
 ## Work order
-**Round 17 (2026-12-17).** Round 16 handed over P4B_R16A (8 moves, 2e4e89ee26, queued). `$S/p4b/PAUSE_STATE.md` is the resume point;
-scoping in `$S/p4b/r16/`. 0x0054E4F0 went to agent A (namespace-scope include), so it is off your list.
-1. **The Assign groups (42 rows), best-guess route (ruling 5, P4A_TR1 precedent):** no PDB set names a void `const&` member of the three
-   pointer classes. Pick one retail-style member name per class from what the body does, the same for every T, with descriptive lines
-   (basis best-evidence; note that no PDB set names such a member). Never operator=. Land the 15 TU-placed rows first; the other 27 take
-   their class and T from callers or landed neighbours, or T3.
-2. Then C6 by container class, largest unit first (`__uninitialized_copy<>()` 144, `list<>` 129, `_List_base<>` 109, `__copy<>()` 108,
-   ...): placeholder element types take the real T from the callers; one shared model per kit. If your first three C6 kits stay under 30
-   moves each, report before building more.
-3. Then the 0x006F5C10 truth-fix kit (STL-R2), the C6 leftovers and the `_M_create_node` route for 0x005F9E60 / 0x005F9EA5. Follow-on
-   from R16A (FINDINGS_LOG): check whether rows 0x006B0780 / 0x00780D20 / 0x007A0630 prove with the adopting Reset body, then retire the
-   AddRef opt-in. 0x00ACA830 / 0x00AD6740 stays T3. K6O waits on N1_K6O. Then D5b (862), C5 (568), D7 (376), B8 (141).
+**Round 18 (2026-12-17).** Round 17 handed over P4B_R17A (4ec58ed713, 7 moves): the Assign stand-ins are FableWin's member template
+`CDefPointer<const T>::SetDynamicCast<const CDefClassBase>` (FINDINGS_LOG). `$S/p4b/PAUSE_STATE.md` and `$S/p4b/r17/` are the exact state.
+Worktree `$S/wt_p4b18`: make gate18/dry18/reset18/dry_check18 from the round-17 scripts (`sed s/wt_p4b17/wt_p4b18/g`).
+1. **The 35 LEFT SetDynamicCast rows, one kit.** Ruling on your question: where rows sit between two modules and the listed names of the
+   bracketing modules together equal the row count exactly (tc_hero_stats + tc_register = 3 names for 3 rows), the rows take their T in
+   combined listing order. Each gets a placement_guesses line whose basis names both modules and the count. If the count is not exact,
+   the rows stay LEFT (no T3 line). tc_shot_definition / tc_village (4 copies, 2 names) stay LEFT unless a caller, a neighbour or the
+   tc_village `<const CThingBaseDef>` name decides them. Build this kit only if it reaches five moves.
+2. **C6 `__uninitialized_copy<>()` (111 rows, `r17/c6_uc.tsv`).** Write the generator: it rewrites the placeholder `SElementN` bodies
+   into explicit instantiations from stlport/fable_containers.h over the real T, following landed row 0x00AD1990. T comes from the callers.
+   Then one pilot kit of about 10 rows, then the rest by T group. If the pilot shows a systematic stop, report before building more.
+   The other C6 classes follow (`list<>` 129, `_List_base<>` 109, `__copy<>()` 108, ...) on the same generator. Report if the first three
+   C6 kits stay under 30 moves each.
+3. Then the 0x006F5C10 truth-fix kit (STL-R2), the `_M_create_node` route for 0x005F9E60 / 0x005F9EA5, and the AddRef opt-in follow-on
+   (rows 0x006B0780 / 0x00780D20 / 0x007A0630). 0x00ACA830 / 0x00AD6740 stays T3. K6O waits on N1_K6O. Then D5b (862), C5 (568),
+   D7 (376), B8 (141).
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -95,6 +99,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round16.md first);
+  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round17.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004cbc70	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z
+MOVE	004cbd50	split_fixable	->	agree_pdb	1	?TransferBinaryIn@?$CPersistTraits@C@@QAEXAAVCMemoryDataInputStream@@AAC@Z
+MOVE	005d8185	split_fixable	->	agree_pdb	1	?TransferOut@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCCharString@@ABK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

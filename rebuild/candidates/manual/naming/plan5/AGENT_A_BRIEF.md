@@ -1,4 +1,4 @@
-You are **agent A** (units and identity) of the PLAN4 naming run, **round 18**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent A** (units and identity) of the PLAN4 naming run, **round 19**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
 You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (gate, kit and lane sections). Its work order is history. Your order is below.
 
@@ -19,7 +19,7 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
   - `_flagstrip` and `c32book` now read flags as the gate does: drop /O2 /Oy /W3, and `none` means no flags.
   - The composer takes an unchanged self under one or two callee pairs.
   - Use the repo copies; lane copies are no longer needed.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a18 origin/FullDecomp`. Make gate18.sh and env18.sh from gate17.sh and vft2/env17.sh (`sed s/wt_p4a17/wt_p4a18/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a19 origin/FullDecomp`. Make gate19.sh and env19.sh from gate18.sh and vft2/env18.sh (`sed s/wt_p4a18/wt_p4a19/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
 - **Agents B and C** run alongside you (B: STLport and counted pointers; C: data / initializers and respell header rounds, a new lane).
 
 
@@ -58,28 +58,16 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-**Round 18 (2026-12-17).** Round 17 handed over P4A_MIX16 (landed 1abf13bc73, 4 moves) and P4A_CPT1 (86c398076b, queued, 1 move).
-`$S/p4a/PAUSE_STATE.md` (it holds the CPersistTraits ruling and its conditions), `$S/p4a/cpu/FINDINGS.md` and `$S/p4a/u228/` are the exact
-state. Worktree `$S/wt_p4a18`: make the round-18 scripts from the round-17 ones (`sed s/wt_p4a17/wt_p4a18/g`). Budget: read only the pause
-note, this brief and those two folders, then build; no new survey.
-Rulings on your round-17 findings:
-- **U228, 0x0045228F, route (a).** Route (b) is rejected: it leaves 007e1e30 on a retired spelling (3d orphan). 007e1e30's 60-byte copy comes
-  from its row-local `CPersistContext` model (an inline `Transfer(CDefString&)` body, rows lines 20-50), not from the home's 55-byte body.
-  Put the home's body into the shared CPersistContext header as the template's inline definition, behind a guarded add-only opt-in.
-  Reuse an existing opt-in if its body is identical (as in CPT1). The home becomes a pick-any copy through the S2_SUBDEF-4 address-taking
-  helper (r16's form), and 007e1e30 drops its local model for the header. Proofs: 6b SAME (comdat_cmp IDENTICAL), 007e1e30 LEAFEQ
-  unchanged, 4b includers unchanged. The gate step-5 fix (8407f689fe) stays in force. If the copy cannot be made IDENTICAL in one build
-  round, keep the T3 line and write a FINDINGS note. It may ride in the CPersistTraits unit kit if the header claim is shared.
-- **The self-only respells 007e3820 / 007e3930 / 004b85d0 ride with the unit.** You measured no other definer and callers already on the
-  new spelling. 0040fe60 (`<long>`, 28 definers) and 00452335 (`<CDefIndex>`, 004e89f7) belong in the unit.
-Order:
-1. **The CPersistTraits unit**, per the ruling in your pause note: `short` / `signed char` / `_K` / `bool` / `TransferOut<K>` with
-   004c84b0 / 004ca390 as kit rows (pick-any through the header; LEAFEQ unchanged). The two DIFFERENT copies (0057f9e9 `_K`, 0040f970
-   `TransferOut<K>`) are ported in the kit (S2_SELFIX-5) or get T3 lines. Proofs: 4b, 7b, comdat_cmp and the copy census.
-2. **U228** by the ruling above (inside the unit kit or right after it).
-3. **0x0054E4F0:** move the CCountedPointer.h include to global scope (out of namespace NUISystem) and respell.
-4. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3 unless a kit above already touches their orphans.
-5. Then E1 thin rows (500), E3, F1, C7, B2 / B6a, units with the most records first. D4 waits for `assign/a/PILOT_D4.tsv`.
+**Round 19 (2026-12-17).** Round 18 handed over P4A_CPU2 (e7b321ef8f, 3 moves; the CPersistTraits unit is closed). `$S/p4a/PAUSE_STATE.md`
+holds the rulings given after CPU2. Worktree `$S/wt_p4a19`: make the round-19 scripts from the round-18 ones
+(`sed s/wt_p4a18/wt_p4a19/g`). The gate leaves a kit applied in the worktree, so run `git checkout -- rebuild` before restaging.
+Budget: read only the pause note and this brief, then build. Volume is the priority this round.
+1. **E1 thin rows (500), largest unit first.** The first E1 kit also carries 0x0054E4F0 (source ready in `$S/p4a/cup/new/`) and the T3
+   lines drafted in `$S/p4a/cup/t3_next.tsv` (007E3820 / 007E3930, 004B85D0, U228 0x0045228F); set their source column to the kit name.
+   Aim for 20 or more moves per kit. Report after the first kit if E1 stops systematically.
+2. 0x0040FE60 / 0x00452335 only if the pick-any home route and its copy census fit in one round; otherwise T3 lines in an E1 kit.
+3. Then E3, F1, C7, B2 / B6a, units with the most records first. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3. D4 waits for
+   `assign/a/PILOT_D4.tsv`.
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -92,6 +80,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round17.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round18.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
