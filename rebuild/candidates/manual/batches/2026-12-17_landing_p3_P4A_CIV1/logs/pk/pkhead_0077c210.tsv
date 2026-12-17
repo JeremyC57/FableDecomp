@@ -1,0 +1,7 @@
+# leaf ??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CEngineMeshEffectRoot@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEngineMeshEffectRoot@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CEngineMeshEffect@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CEngineMeshEffect@@UAE@XZ
+NEQ	NEQ	004c2f50	c	pickany	30	31	n	n	??_GCEngineMeshEffect@@UAEPAXI@Z
+NEQ	NEQ	0077c280	c	pickany	30	31	n	y	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+??_GCEngineMeshEffect@@UAEPAXI@Z
+??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z
+??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z
+??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z
+?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z

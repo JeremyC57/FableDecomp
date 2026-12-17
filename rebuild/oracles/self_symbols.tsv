@@ -2586,10 +2586,10 @@ address	symbol	status	leaf_given
 004c2dd0	??0C3DAnimationBlendState@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationBlendState@
 004c2e20	??0C3DAnimationInterpolator@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationInterpolator@
 004c2ef0	?GetInterpolated@CVectorPairInterpolator_004c2ef0@@QAE?AVC3DVector@@M@Z	MATCH	GetInterpolated
-004c2f50	??_GCIVCountedPointeeBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-004c2fe0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+004c2f50	??_GCEngineMeshEffect@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineMeshEffect@@UAEPAXI@Z
+004c2fe0	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z
 004c3000	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z	RELOCATION_MATCH	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
-004c3070	??_GCIVCountedPointeeBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+004c3070	??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z
 004c3090	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	MATCH	??0CEnginePrimitiveLine
 004c31e0	??0C3DMeshObject@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshObject@
 004c3250	??_GC3DMeshObject@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
@@ -6624,7 +6624,7 @@ address	symbol	status	leaf_given
 0063e2e0	?InitPassabilityFromThemesIfNecessary@CWorldMap@@IAEXABVC2DBoxI@@@Z	RELOCATION_MATCH	?InitPassabilityFromThemesIfNecessary@CWorldMap@@IAEXABVC2DBoxI@@@Z
 0063e3c0	?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z	RELOCATION_MATCH	?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z
 0063e590	?GetNavigationLayerAt@CWorldMap@@QBEJABVC3DVector@@PBVCThing@@@Z	RELOCATION_MATCH	GetNavigationLayerAt@CWorldMap
-0063e950	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABUCThingFilterBase@@@Z	RELOCATION_MATCH	GetHeightZBelowAt
+0063e950	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z	RELOCATION_MATCH	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z
 0063eb20	?DestroyThemeAt@CWorldMap@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?DestroyThemeAt@CWorldMap@@QAEXABVC3DVector@@@Z
 0063ec80	?M@C0063ec80@@QAEPAU1@XZ	MATCH	??0CPlane@
 0063efb0	??RCThingFindNavigationLayerAt@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFindNavigationLayerAt
@@ -10330,7 +10330,7 @@ address	symbol	status	leaf_given
 0077c160	?GetMeshesUsed@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z	RELOCATION_MATCH	GetMeshesUsed
 0077c210	??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z	RELOCATION_MATCH	??0CEngineMeshEffectDistanceFade@
 0077c260	?GetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UBE?AVCCharString@@XZ
-0077c280	??_GCIVCountedPointeeBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0077c280	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z
 0077c350	?Clear@T@@QAEXXZ	MATCH	vfunc_1
 0077c3d0	?Hook@T@@QAEXH@Z	MATCH	vfunc_2
 0077c3e0	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCGraphicAppearanceSprite

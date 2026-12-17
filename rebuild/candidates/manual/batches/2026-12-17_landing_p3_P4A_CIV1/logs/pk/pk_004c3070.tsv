@@ -1,0 +1,26 @@
+# leaf ??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CIVCountedPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ_AMBIG	EQ	00550820	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	005df5d0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00b49ad0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00b49af0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00b8ffe0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00b90000	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bb1850	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bb1870	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bb1890	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bb6ca0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bbbb80	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bc3b20	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bc99c0	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00bce340	c	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CEngineMeshEffect@@IAE@W4EEngineMeshEffect@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineMeshEffect@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEngineMeshEffectOutlineBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	004c2f50	c	pickany	31	31	n	n	??_GCEngineMeshEffect@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	97	-	n	n	??0CEngineMeshEffectOutlineBase@@QAE@MMABVCRGBColour@@EW4EEngineMeshEffect@@JJ@Z
+EQ	EQ	004c2fe0	c	pickany	31	31	n	n	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z
+EQ	EQ	004c3000	b,c	strong	103	103	n	n	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z

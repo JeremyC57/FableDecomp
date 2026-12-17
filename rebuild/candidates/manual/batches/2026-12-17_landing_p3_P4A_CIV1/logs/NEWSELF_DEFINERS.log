@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 2935 landed candidate objects
+orphan check: symbol cache 2935 hits, 0 compiled ($S/orphan_cache)
+  ??_GCEngineMeshEffect@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z: 1 landed objects define or reference it, 1 not cleared

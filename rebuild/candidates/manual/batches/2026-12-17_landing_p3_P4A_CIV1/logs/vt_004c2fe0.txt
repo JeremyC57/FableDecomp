@@ -1,0 +1,9 @@
+004c2fe0.obj ??_7CEngineMeshEffect@@6B@ retail 0123982c slots 2 OK notes 0
+  0 OK 004c2f50 ??_ECEngineMeshEffect@@UAEPAXI@Z ??_G bytes EQ (31)
+004c2fe0.obj ??_7CEngineMeshEffectOutlineBase@@6B@ retail 01239848 slots 2 OK notes 0
+  0 OK 004c2fe0 ??_ECEngineMeshEffectOutlineBase@@UAEPAXI@Z ??_G bytes EQ (31)
+004c2fe0.obj ??_7CEngineMeshEffectOutlineSmooth@@6B@ retail 01239854 slots 2 OK notes 0
+  0 OK 004c3070 ??_ECEngineMeshEffectOutlineSmooth@@UAEPAXI@Z ??_G bytes EQ (31)
+004c2fe0.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

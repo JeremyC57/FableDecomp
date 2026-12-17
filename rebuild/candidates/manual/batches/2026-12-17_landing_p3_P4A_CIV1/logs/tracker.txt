@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	004c2f50	rtti_conflict	->	agree_pdb	1	??_GCEngineMeshEffect@@UAEPAXI@Z
+MOVE	004c2fe0	rtti_conflict	->	agree_pdb	1	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z
+MOVE	004c3070	rtti_conflict	->	agree_pdb	1	??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z
+MOVE	0063e950	split_fixable	->	agree_pdb	1	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z
+MOVE	0077c280	rtti_conflict	->	agree_pdb	1	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

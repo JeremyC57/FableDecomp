@@ -64,6 +64,12 @@ public:
 protected:
  #endif
     EEngineMeshEffect MeshEffect;                        // +0x08
+#ifdef FABLE_RETAIL_CENGINEMESHEFFECT_INLINE_CTORS
+    // P4A round 23 add-only opt-in: Ego_r / FableWin ??0CEngineMeshEffect@@IAE@W4EEngineMeshEffect@@@Z, protected and inline in retail
+    // (expanded into 0x004C3000 / 0x0077C210). Needs FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR for the count of 1.
+protected:
+    CEngineMeshEffect(EEngineMeshEffect meshEffect) : MeshEffect(meshEffect) { }
+#endif
 };
 
 #ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
@@ -71,6 +77,10 @@ protected:
 class CEngineMeshEffectDistanceFade:public CEngineMeshEffect {
 public:
  float GetAlphaAtDistance(float)const;
+#ifdef FABLE_RETAIL_CENGINEMESHEFFECT_INLINE_CTORS
+ // P4A round 23 add-only opt-in (row 0x0077C210): Ego_r / FableWin ??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z, out of line at 0x0077C210.
+ CEngineMeshEffectDistanceFade(float nearClipDistance,float nearFadeDistance,float farFadeDistance,float farClipDistance);
+#endif
  float NearClipDistance,NearFadeDistance,FarFadeDistance,FarClipDistance;
 };
 #endif
@@ -82,6 +92,16 @@ public:
     unsigned char StencilBit;                            // +0x18
     unsigned char TextureAlphaRef;                       // +0x19
     unsigned char TextureAlphaBias;                      // +0x1a
+#ifdef FABLE_RETAIL_CENGINEMESHEFFECT_INLINE_CTORS
+    // P4A round 23 add-only opt-in (row 0x004C3000, the CIVCountedPointeeBase unit): the outline base constructor, inline in retail (the
+    // smooth constructor 0x004C3000 has no calls). The ctor TU then emits ??_7 / ??_G of CEngineMeshEffect, CEngineMeshEffectOutlineBase and
+    // CEngineMeshEffectOutlineSmooth (RTTI vftables 0x0123982C / 0x01239848 / 0x01239854 slot 0 = 0x004C2F50 / 0x004C2FE0 / 0x004C3070).
+    // Parameter list as the Ego_r / FableWin TPI record (float,float,const CRGBColour&,unsigned char,EEngineMeshEffect,long,long).
+    CEngineMeshEffectOutlineBase(float widthWorldSpace, float widthScreenSpace, const CRGBColour& colour, unsigned char stencilBit,
+                                 EEngineMeshEffect meshEffect, long textureAlphaRef, long textureAlphaBias)
+        : CEngineMeshEffect(meshEffect), WidthWorldSpace(widthWorldSpace), WidthScreenSpace(widthScreenSpace), Colour(colour),
+          StencilBit(stencilBit), TextureAlphaRef((unsigned char)textureAlphaRef), TextureAlphaBias((unsigned char)textureAlphaBias) { }
+#endif
 };
 class CEngineMeshEffectOutline : public CEngineMeshEffectOutlineBase {
 };

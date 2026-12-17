@@ -1,0 +1,7 @@
+0077c280.obj ??_7CEngineMeshEffect@@6B@ retail 0123982c slots 2 OK notes 0
+  0 OK 004c2f50 ??_ECEngineMeshEffect@@UAEPAXI@Z ??_G bytes EQ (31)
+0077c280.obj ??_7CEngineMeshEffectDistanceFade@@6B@ retail 0126ade0 slots 2 OK notes 0
+  0 OK 0077c280 ??_ECEngineMeshEffectDistanceFade@@UAEPAXI@Z ??_G bytes EQ (31)
+0077c280.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 OK notes 0
+  0 OK 004664e0 ??_ECIVCountedPointeeBase@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

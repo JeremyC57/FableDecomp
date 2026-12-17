@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0063e950   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CMeshIntersectionData (engine/CMeshIntersectionData.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshObject (engine/CPhysicsMeshObject.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CThingFilter_OverlappingCircle (engine/CThingFilter_OverlappingCircle.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0063e950   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0063e950   RELOCATION_MATCH PASS   GetHeightZBelowAt
+
+WINS: 1
+  0063e950 RELOCATION_MATCH CWorldMap::?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z

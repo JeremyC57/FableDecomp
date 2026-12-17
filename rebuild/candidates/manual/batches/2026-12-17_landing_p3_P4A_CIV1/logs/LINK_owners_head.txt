@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+004c2fe0.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+004c3070.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+0077c280.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004c2f50.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_p3_P4A_CIV1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

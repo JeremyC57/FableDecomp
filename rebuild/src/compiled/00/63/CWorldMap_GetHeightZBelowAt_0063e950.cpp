@@ -1,5 +1,7 @@
 // CWorldMap::GetHeightZBelowAt(const C3DVector& pos, float radius, bool useTheme, const CThingFilterBase& filter) const -- the highest surface below pos: starts from the ground (or theme) height, gathers the things whose rough area overlaps a circle of `radius` round pos and pass `filter`, and raises the height to any physics-mesh hit (+0.007) on the 200-unit drop segment below pos that lies under pos
-// Leaf: GetHeightZBelowAt
+// Leaf: ?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z
+// Name fix (P4A round 23, CWorldMap unit): the filter is CWorldMap's nested CThingFilterBase (Ego_r.pdb / FableWin.pdb spelling above, the one
+//   the landed caller 0x0077C960 binds); was ?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABUCThingFilterBase@@@Z (a global struct).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0063E950, 463 bytes, `ret 10h`.
 //   PDB ?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z.
@@ -44,8 +46,19 @@ public:
     CPhysicsMeshObject GetPhysicsMeshObject() const;   // 0x006B0850
 };
 #include "engine/CThing.h"
-struct CThingFilterBase {
-    virtual bool operator()(const CThing* thing) const;
+class CWorld;
+class CWorldMap {
+public:
+    class CThingFilterBase {                      // nested: PDB ...ABVCThingFilterBase@1@ (CWorldMap::CThingFilterBase)
+    public:
+        virtual bool operator()(const CThing* thing) const;
+    };
+    void*   __vftable;
+    long    f4;                                  // +0x04
+    CWorld* World;                               // +0x08
+    float GetGroundSizeZAt(const C3DVector& pos) const;      // 0x0063A300
+    float GetThemeSizeZAt(const C3DVector& pos) const;       // 0x0063A390
+    float GetHeightZBelowAt(const C3DVector& pos, float radius, bool useTheme, const CThingFilterBase& filter) const;
 };
 
 extern "C" void* __cdecl malloc(unsigned int size);      // 0x00BFEA0E (MSVCR71)
@@ -96,8 +109,8 @@ class CThingFilter_OverlappingCircle { public:
 };
 struct CBoundThingFilter {                               // the circle test and the caller's filter, by reference
     const CThingFilter_OverlappingCircle& Circle;
-    const CThingFilterBase&               Filter;
-    CBoundThingFilter(const CThingFilter_OverlappingCircle& circle, const CThingFilterBase& filter) : Circle(circle), Filter(filter) { }
+    const CWorldMap::CThingFilterBase&    Filter;
+    CBoundThingFilter(const CThingFilter_OverlappingCircle& circle, const CWorldMap::CThingFilterBase& filter) : Circle(circle), Filter(filter) { }
 };
 
 CThing* NextThingInRoughArea(const C2DBoxI& box, CThing* previous);
@@ -121,15 +134,6 @@ class CWorld { public:
     CThingSearchTools* ThingSearchTools;         // +0x20
 };
 
-class CWorldMap {
-public:
-    void*   __vftable;
-    long    f4;                                  // +0x04
-    CWorld* World;                               // +0x08
-    float GetGroundSizeZAt(const C3DVector& pos) const;      // 0x0063A300
-    float GetThemeSizeZAt(const C3DVector& pos) const;       // 0x0063A390
-    float GetHeightZBelowAt(const C3DVector& pos, float radius, bool useTheme, const CThingFilterBase& filter) const;
-};
 
 float CWorldMap::GetHeightZBelowAt(const C3DVector& pos, float radius, bool useTheme, const CThingFilterBase& filter) const
 {

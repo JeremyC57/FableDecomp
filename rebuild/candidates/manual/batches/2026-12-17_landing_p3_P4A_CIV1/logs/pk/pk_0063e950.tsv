@@ -1,0 +1,13 @@
+# leaf ?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0CThingList@@QAE@XZ
+NEQ	NEQ	004ab490	b	pickany	58	62	n	n	??1CThingList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?push_back@CThingList@@QAEXPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_OverlappingCircle@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CBoundThingFilter@@QAE@ABVCThingFilter_OverlappingCircle@@ABVCThingFilterBase@CWorldMap@@@Z
+NEQ	NEQ	0063fd40	a,b	strong	102	661	y	y	?ForEachInRoughArea@CThingSearchTools@@QAEXABVC2DBoxI@@ABUCBoundThingFilter@@AAUCThingList@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMeshIntersectionData@@QAE@XZ

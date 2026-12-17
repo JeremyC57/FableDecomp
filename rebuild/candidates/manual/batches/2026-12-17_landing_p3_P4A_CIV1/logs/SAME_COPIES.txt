@@ -1,0 +1,2 @@
+SAME	0x004C2F50 new self (pickany) v 0x0077C210 (pickany): ??_GCEngineMeshEffect@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x004C2F50 new self (pickany) v 0x0077C280 (pickany): ??_GCEngineMeshEffect@@UAEPAXI@Z [comdat_cmp IDENTICAL]

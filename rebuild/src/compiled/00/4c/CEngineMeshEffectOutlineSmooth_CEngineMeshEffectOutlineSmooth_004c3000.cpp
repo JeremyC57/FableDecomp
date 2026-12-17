@@ -12,42 +12,23 @@
 // The colour copy loads all four bytes before storing any (one spilled into the dead first-argument slot): its copy
 // constructor forwards the four channels to an inline Set(r, g, b, a), whose right-to-left argument evaluation fixes the
 // load order A, B, G, R. Member names past the PDB-less layout are descriptive.
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
-    {
-        R = r;
-        G = g;
-        B = b;
-        A = a;
-    }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
+// Shared headers (P4A round 23, the CIVCountedPointeeBase unit): the row-local CRGBColour / outline-base models give way to
+//   engine/CEngineMeshEffect.h with its INLINE_CTORS opt-in (inline CEngineMeshEffect and CEngineMeshEffectOutlineBase constructors over the
+//   inline CIVCountedPointeeBase one) and engine/CRGBColour.h's original declarations (copy constructor through Initialise). Same bytes.
+//   This TU now emits ??_7 and ??_G of CEngineMeshEffect, CEngineMeshEffectOutlineBase and CEngineMeshEffectOutlineSmooth: the deleting
+//   destructors at 0x004C2F50 / 0x004C2FE0 / 0x004C3070 are its thin rows.
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CENGINEMESHEFFECT
+#define FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+#define FABLE_RETAIL_CENGINEMESHEFFECT_OUTLINESMOOTH
+#define FABLE_RETAIL_CENGINEMESHEFFECT_INLINE_CTORS
+#include "engine/CEngineMeshEffect.h"
 
-struct CEngineMeshEffectOutlineBase {              // vtable 0x01239848
-    long          m_refCount;                      // +0x04
-    void*         m_pOwner;                        // +0x08
-    float         m_width;                         // +0x0C
-    float         m_fade;                          // +0x10
-    CRGBColour    m_colour;                        // +0x14
-    unsigned char m_optionA;                       // +0x18
-    unsigned char m_optionB;                       // +0x19
-    unsigned char m_optionC;                       // +0x1A
-    virtual void v00();
-    CEngineMeshEffectOutlineBase(float width, float fade, const CRGBColour& colour, unsigned char a, unsigned char b,
-                                 unsigned char c)
-        : m_refCount(1), m_pOwner(0), m_width(width), m_fade(fade), m_colour(colour), m_optionA(a), m_optionB(b),
-          m_optionC(c) { }
-};
-
-struct CEngineMeshEffectOutlineSmooth : CEngineMeshEffectOutlineBase {   // vtable 0x01239854
-    virtual void v00();
-    CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour, unsigned char a, long b,
-                                   long c);
-};
-
-CEngineMeshEffectOutlineSmooth::CEngineMeshEffectOutlineSmooth(float width, float fade, const CRGBColour& colour,
-                                                               unsigned char a, long b, long c)
-    : CEngineMeshEffectOutlineBase(width, fade, colour, a, (unsigned char)b, (unsigned char)c)
+CEngineMeshEffectOutlineSmooth::CEngineMeshEffectOutlineSmooth(float widthWorldSpace, float widthScreenSpace, const CRGBColour& colour,
+                                                               unsigned char stencilBit, long textureAlphaRef, long textureAlphaBias)
+    : CEngineMeshEffectOutlineBase(widthWorldSpace, widthScreenSpace, colour, stencilBit, MESH_EFFECT_OUTLINE_SMOOTH, textureAlphaRef,
+                                   textureAlphaBias)
 {
 }

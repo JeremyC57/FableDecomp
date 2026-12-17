@@ -1,0 +1,5 @@
+0077c210 no-home debt copy changed: ??1CEngineMeshEffect@@UAE@XZ
+004c2f50 no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@XZ
+004c2fe0 no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@XZ
+004c3070 no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@XZ
+0077c280 no-home debt copy changed: ??0CIVCountedPointeeBase@@QAE@XZ

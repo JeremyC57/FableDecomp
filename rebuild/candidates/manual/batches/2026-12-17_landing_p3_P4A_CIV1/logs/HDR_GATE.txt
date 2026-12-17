@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/63/CWorldMap_GetHeightZBelowAt_0063e950.cpp: 1 declarations added to the local model of CWorldMap, which has a shared header
