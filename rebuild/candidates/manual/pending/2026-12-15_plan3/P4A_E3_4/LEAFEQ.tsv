@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00433fd0	?Get@T@@QAEHXZ	?GetSizeofClass@CEngineDef@@UAEKXZ
+00731aa0	?M@C00731aa0@@QAEXXZ	?OnAppearanceClear@CTCSpotLight@@UAEXXZ
+0090313b	?M@C_0090313b@@QAEEXZ	?IsTimingCritical@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+00b8fd90	?M@C_00b8fd90@@QAEKHH@Z	?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z
+00b98d70	?M@C_00b98d70@@QAEEPAUP_00b98d70@@@Z	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z
+00ba8010	?GetR@CEngineInternalPrimitiveMeshBase@@QAE_NPAM@Z	?GetBoundingSphereRadiusWorldSpace@CEngineInternalPrimitiveMeshBase@@UAE_NAAM@Z
+00ba80e0	?M@C_00ba80e0@@QAEPAUSub_00ba80e0@@XZ	?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngineRenderInfoMeshBase@@XZ
+00baa430	?M@C_00baa430@@QAEEPAUP_00baa430@@@Z	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBoundingBox@@@Z
+00bbbe10	?M@C_00bbbe10@@QAEEPAUP_00bbbe10@@@Z	?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveParticleGroup@@UAE_NAAVC3DBoundingSphere@@@Z

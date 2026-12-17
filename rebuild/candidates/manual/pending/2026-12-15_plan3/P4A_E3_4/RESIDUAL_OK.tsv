@@ -1,0 +1,3 @@
+symbol	reason
+?Get@T@@QAEHXZ	text hit only: the eight sources are other rows' own gap-scan stand-ins (`T::Get()` in 0x0084FD10, 0x0075EDF0, 0x0075FBF0 and the bool / comment variants in 0x00834CC0, 0x008C36A0, 0x008C37B0, 0x00AD0900, 0x007A6160), each a TU-local definition of its own address (a different constant), none a reference to 0x00433FD0; the table holds no line for the old symbol
+?GetR@CEngineInternalPrimitiveMeshBase@@QAE_NPAM@Z	text hit only: rebuild/tests/00/ba/CEngineInternalPrimitiveMeshBase_GetBoundingSphereRadiusWorldSpace_00ba8010_test.cpp is a self-contained host program with its own copy of the stand-in model and body (lines 4-5) whose main() calls o.GetR(&r); it links no row object
