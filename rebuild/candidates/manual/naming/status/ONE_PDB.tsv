@@ -10421,12 +10421,14 @@ address	set	witnessed_by_other_row	symbol
 013824a8	egod	y	?RegionCreationLimit@CTCCreatureGenerator@@1JA
 0138289c	egod	n	?TRAIL_EXISTENCE_TIME_SECONDS@?A0x22d77832@@3MA
 013828a4	egod	n	?MAX_PROJECTILE_TRAIL_SIZE@?A0x22d77832@@3JA
+01383c94	fablewin	y	_mult_to_stay_off_table
 01384040	egod	y	?BET_CHANGE_FIRST_DELAY@?A0x02ebff64@@3JA
 01384044	egod	y	?BET_CHANGE_REPEAT_DELAY_1@?A0x02ebff64@@3JA
 01384048	egod	y	?BET_CHANGE_REPEAT_DELAY_2@?A0x02ebff64@@3JA
 0138404c	egod	y	?BET_CHANGE_INCREASE@?A0x02ebff64@@3JA
 01385ae8	egod	n	?MAX_DOT_FOR_ANGLE_YZ_CHANGE@?A0x433451c9@@3MA
 01388a84	egod	n	?JACK_FADE_UP_TIME@?A0xcee9a82c@@3JA
+0138927c	fablewin	y	_mult_to_stay_off_table
 0138d2d4	egod	n	?FRAMES_BETWEEN_CHECKING_IS_STILL_VALID@?A0x6488a09d@@3JA
 0138de48	egod	y	?MemTrackingID@CWideString@@2JA
 0138de50	egod	y	?ErrorArray@@3PAUERRORARRAYSTRUCT@@A

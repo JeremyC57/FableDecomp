@@ -12233,8 +12233,6 @@ target	status	tier	fix	klass	n_spellings	pdb_spelling	self_leaf	landed	catalog	s
 0137575a	standin	T3	standin		1			n			?g_UpdateThingType1Enabled_0137575a@@3_NA (0051fcc0)	
 0137575b	standin	T3	standin		1			n			?g_mouseCursorVisible_0137575b@@3_NA (006571d0)	
 013760b0	standin	T3	standin		1			n			?g_NoPlayerNumber_013760b0@@3JA (0044a070)	
-01383c94	standin	T3	shared name (2 addresses)		1			n			_mult_to_stay_off_table (007dac10)	
-0138927c	standin	T3	shared name (2 addresses)		1			n			_mult_to_stay_off_table (008f0bd0)	
 0138ce30	standin	T3	standin		1			n			?g_MaxShoppersPerShop_0138ce30@@3KA (00946f90)	
 013964a8	standin	T3	standin		1			n			?g_pendingFlag_013964a8@@3_NA (009d81e0)	
 01396880	standin	T3	standin		1			n			?g_subAllocators_01396880@@3PAUSAllocatorEntry_009f2450@@A (009f2550)	

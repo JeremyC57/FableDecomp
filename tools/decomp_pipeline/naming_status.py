@@ -376,13 +376,23 @@ _FS_CXX = re.compile(r"^(?:_([A-Za-z_]\w*)|\?([A-Za-z_]\w*)@@Y\S*)$")
 def _fs_name(s):
     m = _FS_CXX.match(s) if isinstance(s, str) else None
     return (m.group(1) or m.group(2)) if m else None
+FILE_STATIC_SETS = {}   # bare name -> frozenset of the PDB sets that list it at module scope ("egor", "fablewin")
 def _file_statics():
-    """bare name -> min(Ego_r, FableWin) module count, from rebuild/oracles/file_statics.tsv (compiler `$` names excluded)"""
-    p = P("rebuild", "oracles", "file_statics.tsv"); d = {}
-    if os.path.exists(p):
+    """bare name -> module count, from rebuild/oracles/file_statics.tsv (both PDBs: the smaller count) and file_statics_one_pdb.tsv
+    (one PDB, owner 2026-11-30 "use the name but note that it is one": that PDB's count); compiler `$` names excluded"""
+    d = {}
+    for fn, one in (("file_statics.tsv", False), ("file_statics_one_pdb.tsv", True)):
+        p = P("rebuild", "oracles", fn)
+        if not os.path.exists(p): continue
         for l in open(p, encoding="utf-8").read().splitlines()[1:]:
             f = l.split("\t")
-            if len(f) >= 3 and f[0] and "$" not in f[0] and f[1].isdigit() and f[2].isdigit(): d[f[0]] = min(int(f[1]), int(f[2]))
+            if len(f) < 3 or not f[0] or "$" in f[0] or not (f[1].isdigit() and f[2].isdigit()) or f[0] in d: continue
+            e, w = int(f[1]), int(f[2])
+            if one:
+                ss = frozenset(x for x, n in (("egor", e), ("fablewin", w)) if n); n = max(e, w)
+            else:
+                ss = frozenset(("egor", "fablewin")); n = min(e, w)
+            if n: d[f[0]] = n; FILE_STATIC_SETS[f[0]] = ss
     return d
 FILE_STATICS = _file_statics()
 _REAL = re.compile(r"^__real@([0-9a-f]{8}|[0-9a-f]{16})$")
@@ -1067,7 +1077,7 @@ def main():
     for t2, r2 in rec.items():
         if r2["status"] != "agree_pdb": continue
         s2 = r2.get("pdb_spelling") or (r2.get("names") or [""])[0]
-        ss = psets.get(s2, frozenset())
+        ss = psets.get(s2, frozenset()) or FILE_STATIC_SETS.get(_fs_name(s2) or "", frozenset())   # a file static's sets (FILE_STATIC)
         r2["pdb_sets"] = ",".join(sorted(ss))
         if len(ss) == 1:
             other = any(w != t2 for w in by.get(t2, {}).get(s2, ()))

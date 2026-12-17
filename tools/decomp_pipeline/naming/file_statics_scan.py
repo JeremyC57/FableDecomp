@@ -11,8 +11,13 @@ A record is module scope when it sits outside every procedure / block / thunk sc
 (file statics; `-p` adds S_LPROC32, static functions). Statics local to a function are left out. Names both PDBs list in at least
 2 modules are written. A name at more retail addresses than min(egor_modules, fablewin_modules) is not covered by the rule.
 
+--one-pdb PATH (P5C_TOOLS_FS2, coordinator 2026-12-17) also writes the names only one PDB lists at module scope in 2 or more modules
+(the other PDB lists them in fewer, e.g. at function scope: `mult_to_stay_off_table`, FableWin module scope, Ego_r inside DealCards) to
+rebuild/oracles/file_statics_one_pdb.tsv: the same columns plus `pdb` (egor / fablewin, the PDB whose module list `modules` is). Where the
+two PDBs disagree on a static's scope the tracker follows FableWin (Fable.exe is the Windows build) and notes it as one PDB.
+
 Usage (repo root):
-  python3 tools/decomp_pipeline/naming/file_statics_scan.py [-p] [--out PATH] EGO_R_PDB FABLEWIN_PDB
+  python3 tools/decomp_pipeline/naming/file_statics_scan.py [-p] [--out PATH] [--one-pdb PATH] EGO_R_PDB FABLEWIN_PDB
   (or set EGOR_PDB / FABLEWIN_PDB). Reads the PDBs only; writes names and counts, never PDB bytes.
 """
 import os, struct, sys, collections
@@ -74,6 +79,8 @@ def scan(path, procs):
 def main():
     a = sys.argv[1:]; procs = '-p' in a; a = [x for x in a if x != '-p']; out = 'rebuild/oracles/file_statics.tsv'
     if '--out' in a: k = a.index('--out'); out = a[k + 1]; del a[k:k + 2]
+    one = None
+    if '--one-pdb' in a: k = a.index('--one-pdb'); one = a[k + 1]; del a[k:k + 2]
     egor = a[0] if a else os.environ.get('EGOR_PDB'); fw = a[1] if len(a) > 1 else os.environ.get('FABLEWIN_PDB')
     if not egor or not fw: sys.exit(__doc__)
     e, f = scan(egor, procs), scan(fw, procs); rows = []
@@ -83,6 +90,16 @@ def main():
     with open(out, 'w', encoding='utf-8', newline='\n') as o:
         o.write('name\tegor_modules\tfablewin_modules\tmodules\n'); o.writelines(rows)
     print('file statics: %d names in 2+ modules of both PDBs -> %s (%d bytes)' % (len(rows), out, os.path.getsize(out)))
+    if one:
+        rows1 = []
+        for nm in sorted(set(e) | set(f)):
+            ne, nf = len(e.get(nm, ())), len(f.get(nm, ()))
+            if (ne >= 2) == (nf >= 2): continue
+            side, mods = ('egor', e[nm]) if ne >= 2 else ('fablewin', f[nm])
+            rows1.append('%s\t%d\t%d\t%s\t%s\n' % (nm, ne, nf, ','.join(sorted(mods, key=str.lower)), side))
+        with open(one, 'w', encoding='utf-8', newline='\n') as o:
+            o.write('name\tegor_modules\tfablewin_modules\tmodules\tpdb\n'); o.writelines(rows1)
+        print('one-PDB file statics: %d names in 2+ modules of one PDB only -> %s (%d bytes)' % (len(rows1), one, os.path.getsize(one)))
 
 
 if __name__ == '__main__':
