@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/8e/CTCContainer_OnSerialise_008ed2b0.cpp: new local class CTCBase_008ed2b0 (no shared header)

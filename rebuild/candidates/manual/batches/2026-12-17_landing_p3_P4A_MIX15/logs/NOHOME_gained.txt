@@ -1,0 +1,4 @@
+008d4720	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+008d4720	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+008d4720	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+008d4720	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	listed: unbooked, unreached

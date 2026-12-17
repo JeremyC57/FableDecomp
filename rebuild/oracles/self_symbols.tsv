@@ -11483,7 +11483,7 @@ address	symbol	status	leaf_given
 007f75c0	?Validate@CTCActivationReceptorCreatureGenerator@@MBE_NAAVCCharString@@@Z	RELOCATION_MATCH	Validate
 007f7600	?OnSerialise@CTCActivationReceptorCreatureGenerator@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCActivationReceptorCreatureGenerator
 007f7710	??0CTCActivationReceptorBase@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCActivationReceptorBase
-007f77c0	?OnPersist@CAT_BanditAlly@@QAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	OnPersist
+007f77c0	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
 007f7810	?AddRecordItem@CPointerListOwner_007f7810@@QAEXPBUSItemRecord@@@Z	RELOCATION_MATCH	AddRecordItem
 007f7870	?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCActivationReceptorBase@@UAEXXZ
 007f7930	?FUN_007f7930@CIterator_007f7930@@QAEAAU1@J@Z	MATCH	FUN_007f7930
@@ -14760,7 +14760,7 @@ address	symbol	status	leaf_given
 008d45a0	??$?RPAVCEventHitBy@NEntityEvents@@@?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@VCEventFilter_HitEventWithWeapon@?A0xe4eb9c7d@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@QBE_NABQAVCEventHitBy@NEntityEvents@@@Z	RELOCATION_MATCH	??$?RPAVCEventHitBy@
 008d4670	?IncrementScriptCounter@CGameScriptThing@@UAEXXZ	MATCH	?IncrementScriptCounter@CGameScriptThing@@UAEXXZ
 008d4690	?CGameScriptThing_GetScriptCounter@@YIHPBE@Z	MATCH	GetScriptCounter
-008d4720	?CGameScriptThing_scalar_deleting_destructor@@YIPAXPAVCGameScriptThing@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008d4720	??_GCGameScriptThing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGameScriptThing@@UAEPAXI@Z
 008d47a0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@Z	RELOCATION_MATCH	GetEvent
 008d4840	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@Z	RELOCATION_MATCH	GetEvent
 008d48f0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithNoWeapon@?A0x550eec45@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByThingWithScriptName@NEntityEvents@@UCEventFilter_HitEventWithNoWeapon@?A0x550eec45@@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	RELOCATION_MATCH	GetEvent
@@ -15055,7 +15055,7 @@ address	symbol	status	leaf_given
 008ecc80	?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z	RELOCATION_MATCH	?OnHit@CTCDegradableBase@@UAEXABVC3DVector@@0@Z
 008ece80	?ScalarDeletingDestructor@CTCDegradableBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 008ecef0	??$__find_if@PAU?$pair@JVCCharString@@@std@@VCIsItemWithDefIndex@@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@0VCIsItemWithDefIndex@@ABUrandom_access_iterator_tag@0@@Z	MATCH	__find_if
-008ed2b0	?OnSerialise@CTCContainer@@QAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCContainer@@
+008ed2b0	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
 008ed4d0	??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z	RELOCATION_MATCH	??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z
 008ed510	??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z	RELOCATION_MATCH	??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z
 008ed590	?GetRandomObject@CObjectFamilyDef@@QBEJXZ	RELOCATION_MATCH	?GetRandomObject@CObjectFamilyDef@@QBEJXZ
@@ -20515,7 +20515,7 @@ address	symbol	status	leaf_given
 00b05a90	?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetGUIName@CPSCRenderMesh@NParticleEngine@@UBE?AVCCharString@@XZ
 00b05ad0	?ScalarDeletingDestructor@CPSCRenderMesh@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b05c20	?GFInterpolate@NParticleEngine@@YIJJJM@Z	RELOCATION_MATCH	?GFInterpolate@NParticleEngine@@
-00b06060	?WriteBinary@CPSCSingleSprite@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	WriteBinary
+00b06060	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
 00b079b0	?DatabaseSerialise@CPSCSingleSprite@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	RELOCATION_MATCH	?DatabaseSerialise@CPSCSingleSprite@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
 00b09360	??0CPSCSingleSprite@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCSingleSprite
 00b09e20	??0list_T_0x10_00b09e20@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_00b09e20@std@@
@@ -20582,7 +20582,7 @@ address	symbol	status	leaf_given
 00b1ae70	?DatabaseClone@CPSCLight@NParticleEngine@@UBEPAVCPSCBase@2@XZ	RELOCATION_MATCH	?DatabaseClone@CPSCLight@NParticleEngine@@
 00b1ae90	?CPSCLight_scalar_deleting_destructor@@YIPAXPAUCPSCLight@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b1af40	_CPSCSpline_GetComponentCost	RELOCATION_MATCH	GetComponentCost
-00b1aff0	?WriteBinary@CPSCSpline@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	WriteBinary
+00b1aff0	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
 00b1b030	?GetUpdateParam@CPSCSpline@NParticleEngine@@UAE_NPAVC3DVector@@JMJAAUCParticleUpdateParameters@@J@Z	RELOCATION_MATCH	?GetUpdateParam@CPSCSpline@NParticleEngine
 00b1b350	??0CPSCSpline@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCSpline
 00b1b430	?GetClassTypeName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCSpline@NParticleEngine@@UBE?AVCCharString@@XZ
@@ -20611,7 +20611,7 @@ address	symbol	status	leaf_given
 00b214c0	?GetClosestParameterisedControlPoints@CSplinePosParamData@NParticleEngine@@QAE_NPAUCParticleUpdateParameters@2@MPAUC3DVector@2@111@Z	RELOCATION_MATCH	GetClosestParameterisedControlPoints
 00b21530	??0CPSCSplineBase@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCSplineBase
 00b215a0	?Initialise@CPSCSplineBase@NParticleEngine@@QAE_NPAXKPAUCParticleUpdateParameters@2@M@Z	RELOCATION_MATCH	Initialise
-00b21630	?WriteBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	WriteBinary
+00b21630	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
 00b217d0	?InterpolateTo@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z	RELOCATION_MATCH	?InterpolateTo@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z
 00b21a00	??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z	RELOCATION_MATCH	??0CSplinePosParamData
 00b21c90	?ReadBinary@CSplinePosParamData@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	ReadBinary@CSplinePosParamData

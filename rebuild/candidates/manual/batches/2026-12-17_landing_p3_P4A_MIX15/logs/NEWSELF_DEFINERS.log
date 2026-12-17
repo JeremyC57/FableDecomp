@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 6154 landed candidate objects
+orphan check: symbol cache 6154 hits, 0 compiled ($S/orphan_cache)
+  ??_GCGameScriptThing@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

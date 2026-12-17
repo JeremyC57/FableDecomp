@@ -1,0 +1,50 @@
+addr       parity           behav  name
+0074e240   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0074e240   WARN SHARED_HEADER_AVAILABLE CTCContainerRewardHero (engine/CTCContainerRewardHero.h)
+0074e240   RELOCATION_MATCH PASS   Persist
+00750010   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00750010   WARN SHARED_HEADER_AVAILABLE CTCChest (engine/CTCChest.h)
+00750010   RELOCATION_MATCH PASS   Persist
+007f7600   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007f7600   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f7600   RELOCATION_MATCH PASS   OnSerialise
+007f7710   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007f7710   WARN SHARED_HEADER_AVAILABLE CTCActivationReceptorBase (engine/CTCActivationReceptorBase.h)
+007f7710   RELOCATION_MATCH PASS   CTCActivationReceptorBase
+007f77c0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007f77c0   RELOCATION_MATCH PASS   OnSerialise
+008ed2b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008ed2b0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008ed2b0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008ed2b0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008ed2b0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+008ed2b0   WARN SHARED_HEADER_AVAILABLE CTCContainer (engine/CTCContainer.h)
+008ed2b0   RELOCATION_MATCH PASS   OnSerialise
+00b06060   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00b06060   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b06060   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b06060   WARN SHARED_HEADER_AVAILABLE CPSCSingleSprite (engine/CPSCSingleSprite.h)
+00b06060   RELOCATION_MATCH PASS   WriteBinary
+00b1aff0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00b1aff0   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b1aff0   WARN SHARED_HEADER_AVAILABLE CPSCSpline (engine/CPSCSpline.h)
+00b1aff0   RELOCATION_MATCH PASS   WriteBinary
+00b21630   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b21630   WARN RELOC_NAME: ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z -> 006f0810 labelled 'std::vector<C3DVector>::vector'
+00b21630   WARN RELOC_NAME: ?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z -> 00b20b10 labelled 'CSplinePosParamData::WriteToFile'
+00b21630   RELOCATION_MATCH PASS   WriteBinary
+
+WINS: 9
+  0074e240 RELOCATION_MATCH CTCContainerRewardHero::?Persist@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z
+  00750010 RELOCATION_MATCH CTCChest::?Persist@CTCChest@@UAEXPAVCPersistContext@@_N@Z
+  007f7600 RELOCATION_MATCH CTCActivationReceptorCreatureGenerator::?OnSerialise@CTCActivationReceptorCreatureGenerator@@MAEXAAVCPersistContext@@_N@Z
+  007f7710 RELOCATION_MATCH CTCActivationReceptorBase::??0CTCActivationReceptorBase@@QAE@AAVCThing@@@Z
+  007f77c0 RELOCATION_MATCH CTCActivationReceptorBase::?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
+  008ed2b0 RELOCATION_MATCH CTCContainer::?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
+  00b06060 RELOCATION_MATCH NParticleEngine::CPSCSingleSprite::?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b1aff0 RELOCATION_MATCH NParticleEngine::CPSCSpline::?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b21630 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z

@@ -14,7 +14,9 @@ class CPersistContext { public:
 class CTCActivationReceptorBase { public:             // retail 0x2c bytes (see 0x007F7710)
     virtual void v00();
     unsigned char _body[0x28];
-    void OnSerialise(CPersistContext& context, bool loading);   // 0x007F77C0
+protected:
+    virtual void OnSerialise(CPersistContext& context, bool loading);   // 0x007F77C0 (PDB: protected virtual, CTCBase slot 1 override; PLAN5 agent A)
+public:
 };
 
 struct CTCActivationReceptorCreatureGenerator : CTCActivationReceptorBase {

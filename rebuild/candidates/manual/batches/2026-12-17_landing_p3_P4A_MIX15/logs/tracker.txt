@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	007f77c0	split_unknown	->	agree_pdb	1	?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
+MOVE	008d4720	rtti_identified	->	agree_pdb	1	??_GCGameScriptThing@@UAEPAXI@Z
+MOVE	008d4740	split_fixable	->	agree_pdb	1	??1CGameScriptThing@@UAE@XZ
+MOVE	008ed2b0	split_unknown	->	agree_pdb	1	?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
+MOVE	00b06060	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b1aff0	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b21630	split_unknown	->	agree_pdb	1	?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

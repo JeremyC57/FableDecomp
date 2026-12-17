@@ -32,6 +32,13 @@ public:
 protected:
 #endif
     std::vector<std::pair<long,CCharString> > ContainerItems;
+#ifdef FABLE_RETAIL_CTCCONTAINER_ONSERIALISE
+    // PLAN5 agent A (2026-12-17, F1-H1; coordinator ruling for 0x008ED2B0, option a): Ego_r.pdb / FableWin.pdb
+    // ?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z, the override of CTCBase slot 1 (0x008ED2B0 sits in slot 1 of CTCContainer
+    // 0x012693AC). Declaration only: no new slot, no layout change. The binder 0x0074E240 (CTCContainerRewardHero) calls it.
+protected:
+    virtual void OnSerialise(CPersistContext&, bool);                    // slot 1, 0x008ED2B0
+#endif // FABLE_RETAIL_CTCCONTAINER_ONSERIALISE
 #ifdef FABLE_RETAIL_CTCCONTAINER_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

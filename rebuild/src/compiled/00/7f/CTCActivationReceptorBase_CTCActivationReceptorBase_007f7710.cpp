@@ -1,6 +1,6 @@
 // CTCActivationReceptorBase::CTCActivationReceptorBase(CThing& owner) -- CTCBase(owner), not activated, an empty trigger vector, logic type 1, deactivate after a set time with the global default frame count (150), last activation frame 0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F7710, length 62 bytes.
-// Leaf: ??0CTCActivationReceptorBase
+// Leaf: ??0CTCActivationReceptorBase@@QAE@AAVCThing@@@Z
 // Callees: CTCBase::CTCBase(CThing&) @ 0x00686800. Vtable 0x01271F7C = CTCActivationReceptorBase (rtti-vtables.tsv). The
 // default frames-to-deactivate is the long global @ 0x0138448C (initialised data, 150).
 // engine/CTCActivationReceptorBase.h is NOT used: it carries the PDB's 16-byte std::vector (Triggers 0x10..0x20, LogicType
