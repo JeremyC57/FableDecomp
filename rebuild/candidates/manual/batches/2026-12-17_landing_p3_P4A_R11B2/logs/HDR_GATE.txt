@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/56/CTCBoastUI_GlobalUpdate_0056be00.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/71/CTCEmoteIcon_HandleMessage_0071b040.cpp: new local class CMessageBase (no shared header)
+NOTE	rebuild/src/compiled/00/72/CTCMeshAutomaticEntityCreator_HandleMessage_0072e560.cpp: new local class CMessageBase (no shared header)
+NOTE	rebuild/src/compiled/00/72/CTCMeshAutomaticEntityCreator_HandleMessage_0072e560.cpp: new local class CMessageOnMeshReplaced (no shared header)
+NOTE	rebuild/src/compiled/00/72/CTCActionUseBuyHouse_GlobalUpdate_0072ee30.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/76/CTCShapeManager_DrawPreparePrimitivesForRendering_00761b10.cpp: 1 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/src/compiled/00/7f/CTCParticleAttacher_HandleMessage_007f8b60.cpp: new local class CMessageBase (no shared header)
+NOTE	rebuild/src/compiled/00/9f/CGraphicInfoFrameCFrameData_GetDebugMemoryInUse_009fdcb0.cpp: new local class CFrameDataBase_009fdcb0 (no shared header)

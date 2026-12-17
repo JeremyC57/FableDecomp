@@ -1,0 +1,20 @@
+orphan check: 17 symbols to census (--symbols)
+orphan check: 25094 landed candidate objects
+orphan check: symbol cache 25094 hits, 0 compiled ($S/orphan_cache)
+  ?ChangeState@CListArrow@NUISystem@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CThingBuilding@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCBoastUI@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCMeshAutomaticEntityCreator@@UAEXABVCMessageBase@NTCMessages@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z: 1 landed objects define or reference it, 1 not cleared

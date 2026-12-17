@@ -1,0 +1,17 @@
+?ChangeState@CListArrow@NUISystem@@UAEXK@Z
+?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawPreparePrimitivesForRendering@CThingBuilding@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
+?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z
+?GlobalUpdate@CTCBoastUI@@UAEX_N@Z
+?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z
+?HandleMessage@CTCMeshAutomaticEntityCreator@@UAEXABVCMessageBase@NTCMessages@@@Z
+?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z
+?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
+?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z
+?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z

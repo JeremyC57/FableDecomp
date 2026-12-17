@@ -1,0 +1,94 @@
+addr       parity           behav  name
+0054c270   RELOCATION_MATCH PASS   ChangeState
+0056be00   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0056be00   WARN RELOC_NAME: ?g_BoastList@@3PAUSListNode@@A -> 013b8a98 labelled 'std::list<NUISystem::CList *, std::allocator<NUISystem::CList *>> NUISystem::CList::GPreviousSelected'
+0056be00   RELOCATION_MATCH PASS   GlobalUpdate
+00657d90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00657d90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00657d90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00657d90   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+00657d90   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00657d90   WARN RELOC_NAME: ?GetExpressionSlotOffsets@CDrawAbilityButtonsPC@NPlayerGui@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z -> 00657ba0 labelled 'NPlayerGui::CDrawAbilityButtonsPC::GetExpressionPositionMapping'
+00657d90   RELOCATION_MATCH PASS   DrawExpressionList
+006a98c0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006a98c0   MATCH            PASS   DrawGetEditDrawInfo
+0071b040   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+0071b040   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0071b040   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0071b040   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+0071b040   MATCH            PASS   HandleMessage
+0072ab40   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0072ab40   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+0072ab40   RELOCATION_MATCH PASS   OnSerialise
+0072dac0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMagic (engine/CTCInventoryMagic.h)
+0072dac0   WARN RELOC_NAME: ?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z -> 005bc4d8 labelled '_global::Nop_ret8_005bc4d8'
+0072dac0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+0072e560   RELOCATION_MATCH PASS   HandleMessage
+0072ee30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCOwnedEntity (engine/CTCOwnedEntity.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0072ee30   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+0072ee30   RELOCATION_MATCH PASS   GlobalUpdate
+00761b10   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+00761b10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00761b10   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00761b10   WARN SHARED_HEADER_AVAILABLE CTCShapeManager (engine/CTCShapeManager.h)
+00761b10   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+007b7de0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+007f8b60   RELOCATION_MATCH PASS   HandleMessage
+00812370   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00812370   WARN SHARED_HEADER_AVAILABLE CTCContainerRewardHero (engine/CTCContainerRewardHero.h)
+00812370   WARN RELOC_NAME: ?OnSerialise@CTCContainerRewardHero@@UAEXPAVCPersistContext@@_N@Z -> 0074e240 labelled 'CTCContainerRewardHero::Persist'
+00812370   RELOCATION_MATCH PASS   OnSerialise
+0082d080   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0082d080   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0082d080   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+009fdcb0   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+009fdcb0   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+009fdcb0   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+009fdcb0   RELOCATION_MATCH PASS   GetDebugMemoryInUse
+00af9310   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00af9310   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af9310   WARN SHARED_HEADER_AVAILABLE CPSCRenderSprite (engine/CPSCRenderSprite.h)
+00af9310   MATCH            PASS   Initialise
+00bfa8a0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bfa8a0   WARN SHARED_HEADER_AVAILABLE CLocalDetailPrimitiveMeshZSpriteBatch (engine/CLocalDetailPrimitiveMeshZSpriteBatch.h)
+00bfa8a0   WARN RELOC_NAME: ?UpdatePrimitive@CEngine_01436e80@@QAEXPAVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z -> 00b32000 labelled '_global::Forward_UpdateRepeatedZSprite_via0x298_00b32000'
+00bfa8a0   RELOCATION_MATCH PASS   RelocateData
+
+WINS: 17
+  0054c270 RELOCATION_MATCH NUISystem::CListArrow::?ChangeState@CListArrow@NUISystem@@UAEXK@Z
+  0056be00 RELOCATION_MATCH CTCBoastUI::?GlobalUpdate@CTCBoastUI@@UAEX_N@Z
+  00657d90 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+  006a98c0 MATCH CThingPlayerCreature::?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+  0071b040 MATCH CTCEmoteIcon::?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z
+  0072ab40 RELOCATION_MATCH CTCSpecialAbilities::?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z
+  0072dac0 RELOCATION_MATCH CTCInventoryMagic::?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0072e560 RELOCATION_MATCH CTCMeshAutomaticEntityCreator::?HandleMessage@CTCMeshAutomaticEntityCreator@@UAEXABVCMessageBase@NTCMessages@@@Z
+  0072ee30 RELOCATION_MATCH CTCActionUseBuyHouse::?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z
+  00761b10 RELOCATION_MATCH CTCShapeManager::?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  007b7de0 RELOCATION_MATCH CTCOverheadDisplay::?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  007f8b60 RELOCATION_MATCH CTCParticleAttacher::?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z
+  00812370 RELOCATION_MATCH CTCSearchableContainer::?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
+  0082d080 RELOCATION_MATCH CThingBuilding::?DrawPreparePrimitivesForRendering@CThingBuilding@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  009fdcb0 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
+  00af9310 MATCH NParticleEngine::CPSCRenderSprite::?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+  00bfa8a0 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z

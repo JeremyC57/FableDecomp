@@ -1,0 +1,6 @@
+??4CIVCountedPointer@@QAEAAV0@H@Z
+??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?IsUnique@CIVCountedPointer@@QBE_NXZ
+?IsValid@CEnginePrimitiveHandle@@QBE_NXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+?Release@CEnginePrimitiveHandle@@QAEXXZ

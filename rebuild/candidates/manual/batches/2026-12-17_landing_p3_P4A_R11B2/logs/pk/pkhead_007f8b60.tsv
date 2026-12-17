@@ -1,0 +1,3 @@
+# leaf ?HandleMessage@CTCParticleAttacher@@UAEXPAUCTCMessage@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CKillParticle@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@CParticleVector@@QAEXXZ

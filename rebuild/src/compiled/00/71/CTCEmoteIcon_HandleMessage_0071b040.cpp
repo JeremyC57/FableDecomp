@@ -1,4 +1,5 @@
-// CTCEmoteIcon::HandleMessage(const CTCMessage* message) -- on a message of type 1 with a primitive shown, release the primitive handle
+// CTCEmoteIcon::HandleMessage(const NTCMessages::CMessageBase& message) -- on a message of type 1 with a primitive shown, release the primitive handle
+// Leaf: ?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B040, length 83 bytes.
 // Callees: the message's virtual slot 1 (+0x04, GetType), the primitive's virtual slots 3 (+0x0C, with the handle) and
 // 1 (+0x04, Destroy when the count reaches zero).
@@ -10,14 +11,21 @@
 // second unconditional zero store (`mov [esi+4],0` twice).
 // Shape: `this` in esi across the message's virtual call; the handle is tested with IsValid (+0x2c) and then released
 // (+0x2c read again by IsUnique); with `this` dead afterwards esi itself becomes the handle (`add esi,28h`).
+// P4A_R11B2: the self is the virtual override of CTCBase slot 27 at vftable 0x01265ABC (Ego_r + FableWin
+// ?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z; anchor 0x006869B0 ?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z):
+// CTCBase comes from the header's retail branch (FABLE_RETAIL_CTCBASE, existing opt-in: vptr, ParentThing +0x04, flags +0x08, 12 bytes as the
+// flattened branch), and the message is the PDB's const NTCMessages::CMessageBase& (was the stand-in const CTCMessage*).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
 
-class CTCMessage {
+namespace NTCMessages {
+class CMessageBase {                               // Ego_r + FableWin: virtual ~CMessageBase (slot 0), virtual GetType (slot 1)
 public:
-    virtual void v000();
+    virtual ~CMessageBase();
     virtual long GetType() const;                  // slot 1 (+0x04)
 };
+}
 
 class CEnginePrimitiveHandle;
 
@@ -75,11 +83,11 @@ class CTCEmoteIcon : public CTCBase { public:
     bool          Replaceable;                     // +0x25
     bool          Enabled;                         // +0x26
     CEnginePrimitiveHandle PrimitiveHandle;        // +0x28
-    void HandleMessage(const CTCMessage* message);
+    virtual void HandleMessage(const NTCMessages::CMessageBase& message);
 };
 
-void CTCEmoteIcon::HandleMessage(const CTCMessage* message)
+void CTCEmoteIcon::HandleMessage(const NTCMessages::CMessageBase& message)
 {
-    if (message->GetType() == 1 && PrimitiveHandle.IsValid())
+    if (message.GetType() == 1 && PrimitiveHandle.IsValid())
         PrimitiveHandle.Release();
 }

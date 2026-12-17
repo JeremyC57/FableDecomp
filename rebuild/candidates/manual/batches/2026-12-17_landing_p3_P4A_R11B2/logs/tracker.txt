@@ -1,0 +1,21 @@
+moves 18 expected 18
+
+MOVE	0054c270	agree_unverified	->	agree_pdb	1	?ChangeState@CListArrow@NUISystem@@UAEXK@Z
+MOVE	0056be00	agree_unverified	->	agree_pdb	1	?GlobalUpdate@CTCBoastUI@@UAEX_N@Z
+MOVE	00657d90	agree_unverified	->	agree_pdb	1	?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+MOVE	006a98c0	agree_unverified	->	agree_pdb	1	?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+MOVE	0071b040	agree_unverified	->	agree_pdb	1	?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z
+MOVE	0072ab40	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z
+MOVE	0072dac0	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	0072e4c0	split_unknown	->	agree_unverified	1	?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z
+MOVE	0072e560	agree_unverified	->	agree_pdb	1	?HandleMessage@CTCMeshAutomaticEntityCreator@@UAEXABVCMessageBase@NTCMessages@@@Z
+MOVE	0072ee30	agree_unverified	->	agree_pdb	1	?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z
+MOVE	00761b10	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	007b7de0	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	007f8b60	agree_unverified	->	agree_pdb	1	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z
+MOVE	00812370	agree_unverified	->	agree_pdb	1	?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z
+MOVE	0082d080	agree_unverified	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CThingBuilding@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	009fdcb0	agree_unverified	->	agree_pdb	1	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
+MOVE	00af9310	agree_unverified	->	agree_pdb	1	?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+MOVE	00bfa8a0	agree_unverified	->	agree_pdb	1	?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

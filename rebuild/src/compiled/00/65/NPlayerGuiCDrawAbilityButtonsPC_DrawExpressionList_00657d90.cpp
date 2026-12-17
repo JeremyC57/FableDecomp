@@ -1,4 +1,4 @@
-// NPlayerGui::CDrawAbilityButtonsPC::DrawExpressionList(CEnginePrimitivePrepareInfo*, float) -- draw the hero's expression grid: for a live hero with the expression component, scale by 0.75, fetch the expression list, and starting at the row after the scroll row draw every row that holds at least one expression, then wrap round to the rows before the scroll row, numbering the drawn rows consecutively
+// NPlayerGui::CDrawAbilityButtonsPC::DrawExpressionList(const CEnginePrimitivePrepareInfo&, float) -- draw the hero's expression grid: for a live hero with the expression component, scale by 0.75, fetch the expression list, and starting at the row after the scroll row draw every row that holds at least one expression, then wrap round to the rows before the scroll row, numbering the drawn rows consecutively
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00657D90, length 653 bytes (`ret 8`).
 // Callees: GetPlayer 0x00643D7C, CPlayer::PeekPControlledCreature 0x00487DD0, slot-offset fill 0x00657BA0 (same-TU stand-in body below),
 //   LowerBound 0x004365B0 (const), CTCInventoryAbilities::GetPrioritisedExpressionDefs 0x005EED8C, DrawExpressionButton (virtual slot 9, 0x00658020),
@@ -8,7 +8,11 @@
 // Grade note: matched by advisor A3. The slot-offset fill is a same-TU noinline stand-in that reads Start/Finish/End before writing,
 //   so the vector stops escaping and _M_start stays in ebp (rematerialised from the vector) as in retail; `long row = firstRow;` is
 //   declared before `long drawn = firstRow - 1;`; the wrap-round scan runs on its own counter.
-// Leaf: DrawExpressionList
+// Leaf: ?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+// P4A_R11B2: the self is the protected virtual override at vftable 0x0125A7D8 slot 7 (Ego_r + FableWin
+//   ?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z; anchor the base body 0x006571B4
+//   ?DrawExpressionList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z): placeholder v07 becomes the declaration,
+//   and the slot-9 DrawExpressionButton call (virtual, no symbol) passes the same const reference.
 // Naming wave 31 (family dgp): GetPlayer is the non-const NPlayerGui::CDrawBase member ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0x00643D7C
 //   (Ego_r.pdb / FableWin.pdb; returns CPlayer&), on a CDrawBase base of the local CDrawAbilityButtonsPC; was the invented
 //   ?GetPlayer@CDrawAbilityButtonsPC@NPlayerGui@@QAEPAVCPlayer@@XZ
@@ -68,10 +72,13 @@ struct CDrawAbilityButtonsPC : CDrawBase {
     long            Columns;                // +0x28
     void GetExpressionSlotOffsets(std::vector<long>& offsets);   // 0x00657BA0
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void DrawExpressionButton(CEnginePrimitivePrepareInfo* info, std::vector<long>* expressions, long slot, long index,
+    virtual void v05(); virtual void v06();
+protected:
+    virtual void DrawExpressionList(const CEnginePrimitivePrepareInfo& info, float scale);   // slot 7
+public:
+    virtual void v08();
+    virtual void DrawExpressionButton(const CEnginePrimitivePrepareInfo& info, std::vector<long>* expressions, long slot, long index,
                                       long row, float scale);   // slot 9
-    void DrawExpressionList(CEnginePrimitivePrepareInfo* info, float scale);
 };
 
 __declspec(noinline) void CDrawAbilityButtonsPC::GetExpressionSlotOffsets(std::vector<long>& offsets)
@@ -91,7 +98,7 @@ __declspec(noinline) void CDrawAbilityButtonsPC::GetExpressionSlotOffsets(std::v
         *offsets._M_finish++ = i * Columns + 1;
     }
 }
-void CDrawAbilityButtonsPC::DrawExpressionList(CEnginePrimitivePrepareInfo* info, float scale)
+void CDrawAbilityButtonsPC::DrawExpressionList(const CEnginePrimitivePrepareInfo& info, float scale)
 {
     const CThingNative* hero = GetPlayer().PeekPControlledCreature();
     if (hero == 0 || (hero->LifeFlags & 1))

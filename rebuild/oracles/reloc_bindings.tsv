@@ -2013,8 +2013,6 @@ __CIfmod	00bfeb28	006f99b0
 ?CurrentCreatureGlobalDefNum@CTCSpecialAbilities@@2JA	0138306c	0072ab40
 ?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	0079e300	0072ac90
 ?CancelAllAbilities@CTCSpecialAbilities@@QAEXXZ	0072ba40	0072c370
-?DrawPreparePrimitives@CTCInventoryBase@@QAEXPAUCViewport@@J@Z	005bc4d8	0072dac0
-?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	0072e4c0	0072e560
 ??_7CTCActionUseBuyHouse@@6B@	01266a7c	0072e690
 ??$GetSubDef@VCBuyHouseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBuyHouseDef@@@@@Z	0072ef60	0072e7f0
 ??_7CTCDummyVillager@@6B@	01266cdc	0072f0f0
@@ -13093,7 +13091,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CScriptedMapBrush@@QAE@ABV0@@Z	00827040	00820f80
 ??0CScriptedMapBrush@@QAE@ABVCScriptedMapBrushInit@@@Z	0082e600	00820f80
 ?RegisterScriptedMapBrush@CWorldMap@@QAEXJPAVCScriptedMapBrush@@@Z	004ff900	00820f80
-?PrepareForDraw@CTCGraphicAppearance@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	004be4e0	0082d080
 ?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	0088ba40	008326a0
 ?UpdateAI@CThingAICreature@@IAE_N_NABVCBrainOutput@@AAVC3DVector@@@Z	006d5d30	008326a0
 ?UpdateBrain@CThingAICreature@@QAE_NJPAVCBrainOutput@@@Z	006d5a90	008326a0

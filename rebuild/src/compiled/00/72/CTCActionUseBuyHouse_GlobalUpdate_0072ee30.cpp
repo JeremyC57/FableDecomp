@@ -1,5 +1,5 @@
-// CTCActionUseBuyHouse::GlobalUpdate(long) -- while waiting for the buy confirmation, take the most recent answer message (type 0x10); if this sign still belongs to a living buyable house, confirm the purchase on a yes, stop waiting, and after the buy question go on to the rent question once the player owns the house; the message is consumed
-// Leaf: GlobalUpdate
+// CTCActionUseBuyHouse::GlobalUpdate(bool) -- while waiting for the buy confirmation, take the most recent answer message (type 0x10); if this sign still belongs to a living buyable house, confirm the purchase on a yes, stop waiting, and after the buy question go on to the rent question once the player owns the house; the message is consumed
+// Leaf: ?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0072EE30, 255 bytes (+17 int3 padding), `ret 4` (the argument is never read);
 //   CTCActionUseBuyHouse vtable 0x01266A7C slot 26.
@@ -101,15 +101,19 @@ template <class T> class CDefPointer { public:
     T* operator->() const { return Object; }
 };
 
+// P4A_R11B2: GlobalUpdate is the virtual override of CTCBase slot 26 at vftable 0x01266A7C (Ego_r + FableWin
+// ?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z; anchor 0x006869A0 ?GlobalUpdate@CTCBase@@UAEX_N@Z): the local CTCBase is polymorphic (retail's
+// vptr at +0x00) in place of the old `void* __vftable` word, and the unread argument is the PDB's bool (was long).
 class CTCBase
 {
+public:
+    virtual ~CTCBase();
 protected:
     CWorld& GetWorld() const;   // 0x00686A70
 };
 
 class CTCActionUseBase : public CTCBase {
 public:
-    void*   __vftable;                          // +0x00 (CTCBase)
     CThing* ParentThing;                        // +0x04
     bool    ToBeRemoved;                        // +0x08
     bool    IsInGlobalUpdateTCs;                // +0x09
@@ -123,12 +127,12 @@ public:
     bool           WaitingForConfirmation;      // +0x18
     EHouseQuestion HouseQuestion;               // +0x1c
     void OnActionUseRent(CTCBuyableHouse* house);        // 0x0072E810
-    void GlobalUpdate(long frame);
+    virtual void GlobalUpdate(bool paused);
 private:
     void ReceivedConfirmation(CTCBuyableHouse& house);   // 0x0072EB40 ?ReceivedConfirmation@CTCActionUseBuyHouse@@AAEXAAVCTCBuyableHouse@@@Z (Ego_r.pdb + FableWin.pdb, private, reference; name-fix 2026-11-12)
 };
 
-void CTCActionUseBuyHouse::GlobalUpdate(long frame)
+void CTCActionUseBuyHouse::GlobalUpdate(bool)
 {
     if (WaitingForConfirmation) {
         CMessageEventManager* messages = GetWorld().PMessageEventManager;

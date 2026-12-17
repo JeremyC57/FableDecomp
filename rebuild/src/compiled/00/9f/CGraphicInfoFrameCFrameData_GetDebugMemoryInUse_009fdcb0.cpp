@@ -1,7 +1,7 @@
 // CGraphicInfoFrame::CFrameData::GetDebugMemoryInUse() const -- debug estimate of a graphic frame's memory: the
 // object plus its frame data and loading texture, minus the mip levels above the touched/small level that are not
 // resident (each level a quarter of the one above)
-// Leaf: GetDebugMemoryInUse
+// Leaf: ?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ
 // Name fix (NF93, round 8, q11274): the local CSurface / CTexture models (GetMipmapSurface, a made-up name) replaced by the shared
 //   engine/CTexture.h (SIZED: Ego_r.pdb ?GetSurfaceLevel@CTexture@@QBE?AVCSurface@@J@Z 0x009F9E00) and engine/CSurface.h (the 0x009FED30 set).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FDCB0, length 226 bytes, `ret`.
@@ -17,6 +17,9 @@
 // `data ? data->Sizeof() + 4 : 4`, + the loading texture), copied into the result local (retail's `mov ebx,edi`); the
 // level is two Dinkumware min statements over long temporaries (the first result re-used in its slot); the mip-surface temporary is destroyed through CSurface's inline dtor; the loop
 // subtracts then quarters.
+// P4A_R11B2: the self is the virtual const override of CResource slot 8 at vftable 0x0129C89C (Ego_r + FableWin
+//   ?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ; anchor 0x009FBF00 ?GetDebugMemoryInUse@CResource@@UBEKXZ): it returns unsigned long
+//   (was long), and the 0x1C-byte base block is a polymorphic local base (retail's vptr at +0x00), so sizeof stays 0x44.
 
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_CTEXTURE
@@ -47,6 +50,11 @@ public:
     unsigned long Sizeof() const;                   // 0x00A69E60
 };
 
+struct CFrameDataBase_009fdcb0 {                    // CManagedTextureOwner / CResource / CIVCountedPointeeBase block, 0x1C bytes
+    virtual ~CFrameDataBase_009fdcb0();
+    unsigned char _pad04[0x18];
+};
+
 template <class T> inline const T& Min(const T& left, const T& right) { return right < left ? right : left; }
 
 class CGraphicInfoFrame {
@@ -55,9 +63,8 @@ public:
     unsigned short FrameNum;                        // +0x04
     signed char SmallMipmapLevel;                   // +0x06
 
-    class CFrameData {
+    class CFrameData : public CFrameDataBase_009fdcb0 {
     public:
-        unsigned char _base[0x1c];
         CGraphicFrame Frame;                        // +0x1C
         CManagedTexture ManagedTexture;             // +0x20
         CManagedTexture LoadingManagedTexture;      // +0x28
@@ -74,11 +81,11 @@ public:
                 size += LoadingManagedTexture.Sizeof();
             return size;
         }
-        long GetDebugMemoryInUse() const;
+        virtual unsigned long GetDebugMemoryInUse() const;
     };
 };
 
-long CGraphicInfoFrame::CFrameData::GetDebugMemoryInUse() const
+unsigned long CGraphicInfoFrame::CFrameData::GetDebugMemoryInUse() const
 {
     if (TouchedMipmapLevel == 0x7f || Frame.FrameData == 0)
         return 0;

@@ -1,0 +1,24 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16281 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 25095 landed candidate objects
+orphan check: symbol cache 25095 hits, 0 compiled ($S/orphan_cache)
+  ?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeState@CListArrow@NUISystem@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetEditDrawInfo@CThingPlayerCreature@@QAE_NHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitives@CTCInventoryBase@@QAEXPAUCViewport@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@QAEXPAUCViewport@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCShapeManager@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CThingBuilding@@QAE_NPAVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCActionUseBuyHouse@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCBoastUI@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCEmoteIcon@@QAEXPBVCTCMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCParticleAttacher@@UAEXPAUCTCMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CPSCRenderSprite@NParticleEngine@@QAE_NPAVCIEngine@@PAVCParticleSystem@2@PAV?$CParticleUpdateParameters@KK@2@PAVCEnginePrimitiveHandle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCSearchableContainer@@UAEXPAVCPersistContext@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialise@CTCSpecialAbilities@@UAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PrepareForDraw@CTCGraphicAppearance@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXPAXPAD1K@Z: 0 landed objects define or reference it, 0 not cleared

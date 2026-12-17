@@ -1,4 +1,4 @@
-// Leaf: ?GlobalUpdate@CTCBoastUI@@QAEXJ@Z
+// Leaf: ?GlobalUpdate@CTCBoastUI@@UAEX_N@Z
 // Port (NFB13 run cam2, acctB_b12b14 / F-NFB12-1): the callees bind their selves' PDB spellings, the body unchanged: the CSnapToPoint ctor
 //   0x0056E330 ??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z (its self; was a
 //   pointer / non-const stand-in) and the definition lookup 0x0056D0C0 as FableWin.pdb's template
@@ -6,7 +6,7 @@
 //   CDefPointer<const CCameraModeDef> is the PDB's const instance now, so its pick-any ~CDefPointer COMDAT shares a name with the camera
 //   TU-mates': ReleaseTemporary is written `if (--count == 0) Destroy()` so the copy is the 8-instruction form of 0x0069A1A0 / 0x00698D10
 //   (symeq, run cam2 evidence); the inline expansion in GlobalUpdate is unchanged.
-// CTCBoastUI::GlobalUpdate(long) -- per-frame update of the boast UI: a quitting UI deletes its menu components,
+// CTCBoastUI::GlobalUpdate(bool) -- per-frame update of the boast UI: a quitting UI deletes its menu components,
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountInfo (= CCPPointerInfo) members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Naming wave 18: the global stand-in g_pEngine (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -159,14 +159,18 @@ struct CComponentVector {
     void clear() { erase(begin(), end()); }
 };
 
+// P4A_R11B2: GlobalUpdate is the virtual override of CTCBase slot 26 (vftable 0x0124DCFC; Ego_r + FableWin
+// ?GlobalUpdate@CTCBoastUI@@UAEX_N@Z, anchor 0x006869A0 ?GlobalUpdate@CTCBase@@UAEX_N@Z); the local CTCBase is polymorphic
+// (retail's vptr at +0x00) in place of the old `void* __vftable` word.
 class CTCBase
 {
+public:
+    virtual ~CTCBase();
 protected:
     CPlayerManager& GetPlayerManager();   // 0x00686D40
 };
 
 class CTCBoastUI : public CTCBase { public:
-    void*            __vftable;                        // +0x00
     CThing*          ParentThing;                      // +0x04
     unsigned char    _pad08[0x18 - 0x08];              // CTCBase flags, BoastGroups (12-byte map)
     bool             Active;                           // +0x18
@@ -177,7 +181,7 @@ class CTCBoastUI : public CTCBase { public:
     bool             ActivationRequested;              // +0x2a
     bool             ActivateLater;                    // +0x2b
     void Activate();                                   // 0x0056AD40
-    void GlobalUpdate(long);
+    virtual void GlobalUpdate(bool);
 };
 
 extern "C" int StandInSink(int, int);
@@ -197,7 +201,7 @@ template <> CCountedPointer<NCameraModes::CBase>::~CCountedPointer()
     StandInSink((int)Data, (int)Info);
 }
 #pragma auto_inline(on)
-void CTCBoastUI::GlobalUpdate(long)
+void CTCBoastUI::GlobalUpdate(bool)
 {
     if (Quitting) {
         for (unsigned long i = 0; i < Components.size(); ++i)

@@ -1,0 +1,7 @@
+# leaf ?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSurface@@UAE@XZ
+EQ	EQ	0041c9c0	c	pickany	36	36	n	y	??_GCSurface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetTexture@CGraphicFrame@@QBEPAVCTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?Sizeof@CGraphicFrame@@QBEKXZ
+EQ	EQ	009fdbe0	b	pickany	51	51	n	n	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$Min@J@@YAABJABJ0@Z

@@ -1,5 +1,5 @@
-// NParticleEngine::CPSCRenderSprite::Initialise(CIEngine* engine, CParticleSystem* system, CParticleUpdateParameters* params, CEnginePrimitiveHandle* parent) -- create the sprite child primitive (type 0x1b) and the trail child primitive (type 0x1a) under the parent handle when their banks are set and they do not exist yet, then mark the component initialised; returns the initialised flag
-// Leaf: Initialise
+// NParticleEngine::CPSCRenderSprite::Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters& params, CEnginePrimitiveHandle& parent) -- create the sprite child primitive (type 0x1b) and the trail child primitive (type 0x1a) under the parent handle when their banks are set and they do not exist yet, then mark the component initialised; returns the initialised flag
+// Leaf: ?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF9310, 250 bytes (+ int3 padding), `ret 10h`; CPSCRenderSprite vtable 0x0129F67C slot 28.
 // Callees: the engine's virtual slot 26 (+0x68) CreateChildPrimitive(CEnginePrimitiveHandle*, const SSpriteCreateInfo*, long).
 // Layout: Ego_r.pdb CPSCRenderSprite (retail offsets equal): CPSCBase flags +8 (UpdateStarted bit 0, Initialised bit 1),
@@ -8,6 +8,10 @@
 //   model (type, a zero dword, three zero bytes, bank, 16-bit flags, blend mode, blend op).
 // Shape: the trail blend mode / op are read into locals before the first create; the sprite create reuses the loaded
 //   bit-field word, the trail create re-reads it after the call.
+// P4A_R11B2: the self is the virtual override of CPSCBase slot 28 at vftable 0x0129F67C (Ego_r + FableWin
+//   ?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z;
+//   anchor 0x00AF2AB0 ?Initialise@CPSCBase@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z):
+//   the system, parameters and parent handle are references (was pointers).
 class CEnginePrimitiveHandle;
 struct SSpriteCreateInfo {
     long           Type;                           // +0x00
@@ -74,10 +78,10 @@ class CPSCRenderSprite : public CPSCBase { public:               // vtable 0x012
     long          ChildPrimIndex;                  // +0x44
     unsigned char _pad48[0x50 - 0x48];             // +0x48 TrailPrimHandle
     long          ChildTrailPrimIndex;             // +0x50
-    bool Initialise(CIEngine* engine, CParticleSystem* system, CParticleUpdateParameters<unsigned long, unsigned long>* params, CEnginePrimitiveHandle* parent);
+    virtual bool Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& parent);
 };
 
-bool CPSCRenderSprite::Initialise(CIEngine* engine, CParticleSystem* system, CParticleUpdateParameters<unsigned long, unsigned long>* params, CEnginePrimitiveHandle* parent)
+bool CPSCRenderSprite::Initialise(CIEngine* engine, CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, CEnginePrimitiveHandle& parent)
 {
     if (engine) {
         unsigned long trailBlendOp = TrailBlendOp;
@@ -93,7 +97,7 @@ bool CPSCRenderSprite::Initialise(CIEngine* engine, CParticleSystem* system, CPa
             info.Flags = (unsigned short)Flags;
             info.BlendMode = BlendMode;
             info.BlendOp = BlendOp;
-            ChildPrimIndex = engine->CreateChildPrimitive(parent, &info, 0);
+            ChildPrimIndex = engine->CreateChildPrimitive(&parent, &info, 0);
         }
         if (TrailBankIndex && ChildTrailPrimIndex == -1) {
             info.Type = 0x1a;
@@ -105,7 +109,7 @@ bool CPSCRenderSprite::Initialise(CIEngine* engine, CParticleSystem* system, CPa
             info.Flags = (unsigned short)Flags;
             info.BlendMode = trailBlendMode;
             info.BlendOp = trailBlendOp;
-            ChildTrailPrimIndex = engine->CreateChildPrimitive(parent, &info, 0);
+            ChildTrailPrimIndex = engine->CreateChildPrimitive(&parent, &info, 0);
         }
         Initialised = true;
     }

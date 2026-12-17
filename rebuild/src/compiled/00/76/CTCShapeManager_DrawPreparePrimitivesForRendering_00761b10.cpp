@@ -1,4 +1,5 @@
-// CTCShapeManager::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo*) -- when the world has a current game camera, fetches the camera position and draws the shapes for it
+// CTCShapeManager::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) -- when the world has a current game camera, fetches the camera position and draws the shapes for it
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00761B10, length 52 bytes (+12 int3 padding); vtable CTCShapeManager 0x0126A2A4 slot 11.
 // Callees: CTCBase::PeekWorld() const @ 0x00686A80 (the manifest label "CViewBase::GetDisplayEngine" is propagated), the
@@ -9,6 +10,10 @@
 // constructor); DrawShapes takes it by reference; the prepare-info argument is re-read from its slot after the virtual call.
 // The world (not the camera) is the named local and the camera member is read twice (test, then as `this`): VC CSEs it
 // straight into ecx; a camera pointer local is loaded into eax and copied (`mov ecx,eax`).
+// P4A_R11B2: the self is the virtual override of CTCBase slot 11 at vftable 0x0126A2A4 (Ego_r + FableWin
+//   ?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z; anchor 0x006868C0
+//   ?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z): the info is a const reference (was a pointer) and the
+//   local CTCBase is polymorphic (retail's vptr at +0x00).
 #include "engine/C3DVector.h"
 
 class CAIGameCameraBase { public:
@@ -27,21 +32,23 @@ class CEnginePrimitivePrepareInfo;
 
 class CTCBase
 {
+public:
+    virtual ~CTCBase();
 protected:
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
 
 class CTCShapeManager : public CTCBase { public:
-    void DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo* info);
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 private:
     void DrawShapes(const CEnginePrimitivePrepareInfo& info, const C3DVector& viewPos);   // 0x00761980
 };
 
-void CTCShapeManager::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo* info)
+void CTCShapeManager::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     const CWorld* world = (&PeekWorld());
     if (world->PCurrentGameCamera) {
         C3DVector position = world->PCurrentGameCamera->GetPosition();
-        DrawShapes(*info, position);
+        DrawShapes(info, position);
     }
 }
