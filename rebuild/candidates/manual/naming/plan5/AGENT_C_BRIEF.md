@@ -46,7 +46,20 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 - **Decisions** `plan5/tools/decisions_check.py --pending --rows <rows.txt> <kit>/DECISIONS.tsv` before you edit.
 
 ## Work order
-**Round 9 (2026-12-17).** Round 8 handed over P5C_DM_2 (8 moves). **Lane split (ce8906c9f7):** your template `group:` units moved to
+**Round 10 (2026-12-17): class units.** Round 9 handed over P5C_DM_3 (5 moves). The CDefinitionManager residue (007cd760, 0083cfa0,
+0078b230, 0056d0c0, 00cde280, 005c0c99, 009adae0, the DM_2 leftovers and the 37 `GetSubDef<>()` records) needs one caller port per row,
+about one move each: it is **paused** below the five-move bar, documented in your pause note, not T3. Worktree `$S/wt_p4c10`.
+**Disk:** the root disk filled during round 9. After each kit is handed over, delete that kit's gate / dry / out folders under `$S/p4c`
+(keep only `kits/<KIT>/`); never delete another lane's folders. Check `df -h /` before a gate run; under 3 GB free, clean your own lane
+first and tell main.
+1. **Class units by size**, one class (one header) per kit, five or more moves, bundle two small classes that share a TU: NCreatureMode 32,
+   CThingCreatureBase 25, CTCHeroStats 25, CUserProfileManager 23, CBankFile 22, CThing 22, CPlayerGui 19, CTCVillage 19,
+   CTCInventoryItem 18, CAIStateGroupBase 18, CTCInventory 17, CWorld 16, CPlayer 16, ... (refilter against a fresh OPEN.tsv; the
+   lane split moved every template `group:` unit to agent B). A class whose rows all need per-row caller ports is skipped the same way.
+2. 0x00BFD290 rides a CEngineWaterBackgroundSubPatch unit kit; 0x008E0780 rides the CCreatureActionBase unit (its record 006925a0).
+3. Then the data records: `_$E2` (61, D1) and the C3 / C1 / D3 records with no unit.
+
+**Round 9 (2026-12-17), done.** Round 8 handed over P5C_DM_2 (8 moves). **Lane split (ce8906c9f7):** your template `group:` units moved to
 agent B (`assign/b/PILOT_CGROUPS.part*.tsv`); you keep the class units, the data / initializer records (D1, C3, C1, D3) and the
 CDefinitionManager GetDef / GetSubDef, `_$E` and CDynamicObjectHeap groups. `$S/p4c/PAUSE_STATE.md` is the exact state. Worktree
 `$S/wt_p4c9`. Stale-list rule and the cl.exe orphan check as in round 8. Budget: one kit should not take a whole round; keep reading to
@@ -122,6 +135,6 @@ The efficiency budget is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round8.md first);
+  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round9.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

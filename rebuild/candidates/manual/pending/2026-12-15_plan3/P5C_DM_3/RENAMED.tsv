@@ -1,0 +1,4 @@
+old_symbol	target
+?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	006b2660
+?GetDef_007c3a60@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	007c3a60
+?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z	009acca0
