@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+01228d00	_$E2	_$E2	?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	?GeneralAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A
+01228d40	_$E2	_$E2	?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	?ConversationAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A
+01228d80	_$E2	_$E2	?ConversationAttitudeToAnimGroupName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	?ConversationAttitudeToAnimGroupName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A

@@ -1,0 +1,10 @@
+address	leaf
+004cd670	?Init@CConversationAttitude@@SIXXZ
+004cd9b0	?GetAnimName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z
+004cd9c0	?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z
+0121a460	_$E1
+0121a4f0	_$E1
+0121a580	_$E1
+01228d00	_$E2
+01228d40	_$E2
+01228d80	_$E2

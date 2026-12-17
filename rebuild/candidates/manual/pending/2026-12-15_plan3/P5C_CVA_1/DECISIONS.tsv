@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+013b8a2c	?GeneralAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	std	egod_carved_names.tsv (one PDB: private static); Ego_r/FableWin dynamic initializer 0x0121A460 names the member; Init 0x004CD670 fills it (18 attitude anim names)	C
+013b8a38	?ConversationAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	std	egod_carved_names.tsv (one PDB: private static); Ego_r/FableWin dynamic initializer 0x0121A4F0 (the Ego_d carved set drops @std@@ lines, so the tracker classes the spelling std; pilot PILOT_CVA)	C
+013b8a44	?ConversationAttitudeToAnimGroupName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	std	egod_carved_names.tsv (one PDB: private static); Ego_r/FableWin dynamic initializer 0x0121A580 (the Ego_d carved set drops @std@@ lines, so the tracker classes the spelling std; pilot PILOT_CVA)	C
+013b8a28	?Initialised@CConversationAttitude@@0_NA		egod_carved_names.tsv (one PDB: private static bool); the guard Init 0x004CD670 tests and sets (pilot PILOT_CVA)	C

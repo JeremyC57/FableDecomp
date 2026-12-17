@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?ConversationAttitudeToAnimGroupName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a44	01228d80	respell_batch P5C_CVA_1: every binder of this spelling is respelt (004cd670,004cd9c0,0121a580,01228d80)
+delete	?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a38	01228d40	respell_batch P5C_CVA_1: every binder of this spelling is respelt (004cd670,004cd9b0,0121a4f0,01228d40)
+delete	?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c	01228d00	respell_batch P5C_CVA_1: every binder of this spelling is respelt (0121a460,01228d00)
+delete	?g_AttitudeAnimNames@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c	004cd670	respell_batch P5C_CVA_1: every binder of this spelling is respelt (004cd670)
+delete	?g_ConversationAttitudeInitialised@@3_NA	013b8a28	004cd670	respell_batch P5C_CVA_1: every binder of this spelling is respelt (004cd670)
+add	?GeneralAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c	004cd670	respell_batch P5C_CVA_1: the PDB spelling, bound by 004cd670
+add	?ConversationAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a38	004cd670	respell_batch P5C_CVA_1: the PDB spelling, bound by 004cd670
+add	?ConversationAttitudeToAnimGroupName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a44	004cd670	respell_batch P5C_CVA_1: the PDB spelling, bound by 004cd670
+add	?Initialised@CConversationAttitude@@0_NA	013b8a28	004cd670	respell_batch P5C_CVA_1: the PDB spelling, bound by 004cd670

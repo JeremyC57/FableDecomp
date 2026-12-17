@@ -1,0 +1,2 @@
+symbol	reason
+?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	respell_batch: the text census greps `CConversationAttitude::GeneralAttitudeToAnimName`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x013B8A2C
