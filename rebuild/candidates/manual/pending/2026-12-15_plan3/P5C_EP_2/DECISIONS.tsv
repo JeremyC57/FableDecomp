@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+01229b40	_$E3	compiler	per-TU compiler name (885fa24998); coordinator ruling (b) 2026-12-17: Option S thin row of 0x0121EF70, Leaf _$E3, screened EQ	C
+013badd8	_$S2	compiler	per-TU compiler name (885fa24998); coordinator ruling (b) 2026-12-17: compiler static name of 0x0121EF70 TU	C

@@ -82,7 +82,7 @@ class _PdbNames(set):
     so the name sets above never hold its mangled form, yet two PDBs prove it"""
     def __contains__(self, s):
         if set.__contains__(self, s): return True
-        return _fs_name(s) in FILE_STATICS
+        return _fs_name(s) in FILE_STATICS or _ls_key(s) in LOCAL_STATICS
 
 
 def pdb_sets():
@@ -395,6 +395,27 @@ def _file_statics():
             if n: d[f[0]] = n; FILE_STATIC_SETS[f[0]] = ss
     return d
 FILE_STATICS = _file_statics()
+# PLAN5 LOCAL_STATIC (P5C_TOOLS_FS3): a function-local static datum `?NAME@?<scope>@??FUNC@<Class@...>@<sig>@4<type>` (free function:
+# `??FUNC@@Y..`). The PDBs list NAME as S_LDATA32 inside the proc, never the decorated form, so the name sets above cannot hold it.
+# rebuild/oracles/local_statics.tsv (name proc pdb_sets module scope) proves it when NAME is listed inside CLASS::FUNC; the scope
+# number is the compiler's (the row's OBJEQ proves it), not checked against the PDB. One set = one PDB, noted, not demoted.
+_LS = re.compile(r"^\?([A-Za-z_]\w*)@\?(?:[0-9]|[A-P]+@)\?\?([A-Za-z_]\w*)@((?:[A-Za-z_]\w*@)*)@\S*@4\S+$")
+def _ls_key(s):
+    m = _LS.match(s) if isinstance(s, str) else None
+    if not m: return None
+    q = [x for x in m.group(3).split("@") if x]
+    return (m.group(1), "::".join(q[::-1] + [m.group(2)]))
+def _local_statics():
+    d = {}; p = P("rebuild", "oracles", "local_statics.tsv")
+    if not os.path.exists(p): return d
+    lab = {"fablewin": "fablewin", "ego_r": "egor", "egor": "egor", "ego_d": "egod", "egod": "egod"}
+    for l in open(p, encoding="utf-8").read().splitlines()[1:]:
+        f = l.split("\t")
+        if len(f) < 3 or not f[0] or not f[1]: continue
+        ss = frozenset(lab[x] for x in f[2].split(",") if x in lab)
+        if ss: d[(f[0], f[1])] = d.get((f[0], f[1]), frozenset()) | ss
+    return d
+LOCAL_STATICS = _local_statics()
 _REAL = re.compile(r"^__real@([0-9a-f]{8}|[0-9a-f]{16})$")
 _EXE = []
 def _retail_bytes(va_hex, n):
@@ -1077,7 +1098,8 @@ def main():
     for t2, r2 in rec.items():
         if r2["status"] != "agree_pdb": continue
         s2 = r2.get("pdb_spelling") or (r2.get("names") or [""])[0]
-        ss = psets.get(s2, frozenset()) or FILE_STATIC_SETS.get(_fs_name(s2) or "", frozenset())   # a file static's sets (FILE_STATIC)
+        ss = psets.get(s2, frozenset()) or FILE_STATIC_SETS.get(_fs_name(s2) or "", frozenset()) \
+             or LOCAL_STATICS.get(_ls_key(s2), frozenset())   # a file static's sets (FILE_STATIC), a local static's (LOCAL_STATIC)
         r2["pdb_sets"] = ",".join(sorted(ss))
         if len(ss) == 1:
             other = any(w != t2 for w in by.get(t2, {}).get(s2, ()))

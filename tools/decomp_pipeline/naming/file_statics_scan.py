@@ -16,8 +16,16 @@ A record is module scope when it sits outside every procedure / block / thunk sc
 rebuild/oracles/file_statics_one_pdb.tsv: the same columns plus `pdb` (egor / fablewin, the PDB whose module list `modules` is). Where the
 two PDBs disagree on a static's scope the tracker follows FableWin (Fable.exe is the Windows build) and notes it as one PDB.
 
+--local PATH (P5C_TOOLS_FS3, coordinator 2026-12-17) also writes the function-local statics, rebuild/oracles/local_statics.tsv:
+  name      the S_LDATA32 name inside a procedure (`mult_to_stay_off_table`)
+  proc      the enclosing S_LPROC32 / S_GPROC32 name as the PDB writes it (`CTCTavernGameCardBlackjack::DealCard`)
+  pdb_sets  the PDBs that list NAME inside that proc (fablewin, ego_r; comma list)
+  module    the module basenames (both sets joined, sorted, comma list)
+  scope     `function` (directly in the proc) or `block` (inside an S_BLOCK32 of it); where the sets disagree, FableWin's (owner rule)
+One line per (name, proc). The optional third PDB (EGOD_PDB / --egod) is read the same way when it parses.
+
 Usage (repo root):
-  python3 tools/decomp_pipeline/naming/file_statics_scan.py [-p] [--out PATH] [--one-pdb PATH] EGO_R_PDB FABLEWIN_PDB
+  python3 tools/decomp_pipeline/naming/file_statics_scan.py [-p] [--out PATH] [--one-pdb PATH] [--local PATH [--egod EGO_D_PDB]] EGO_R_PDB FABLEWIN_PDB
   (or set EGOR_PDB / FABLEWIN_PDB). Reads the PDBs only; writes names and counts, never PDB bytes.
 """
 import os, struct, sys, collections
@@ -76,10 +84,37 @@ def scan(path, procs):
     return out
 
 
+def scan_local(path):
+    """{(name, proc): (scope, {module})} for S_LDATA32 records inside a procedure scope."""
+    m = Msf(path); dbi = m.stream(3); modsz = struct.unpack('<I', dbi[24:28])[0]; mi = dbi[64:64 + modsz]; i = 0
+    out = {}
+    while i + 64 <= len(mi):
+        st, = struct.unpack('<H', mi[i + 34:i + 36]); symb, = struct.unpack('<I', mi[i + 36:i + 40])
+        j = i + 64; mod = mi[j:mi.index(b'\0', j)].decode('latin1'); j += len(mod) + 1
+        j = mi.index(b'\0', j) + 1; i = (j + 3) & ~3
+        if st == 0xFFFF or st >= len(m.sizes): continue
+        r = m.stream(st)[:symb]; k0 = 4; stack = []; base = mod.replace('/', '\\').split('\\')[-1]
+        while k0 + 4 <= len(r):
+            ln, k = struct.unpack('<HH', r[k0:k0 + 4])
+            if ln < 2: break
+            if k in DATA and stack:
+                nm = name_at(r, k0 + 14, k == 0x1007); procs = [p for p in stack if p]
+                if nm and procs:
+                    key = (nm, procs[-1]); sc = 'function' if stack[-1] else 'block'
+                    old = out.get(key); out[key] = (old[0] if old else sc, (old[1] if old else set()) | {base})
+            if k in OPEN:
+                stack.append(name_at(r, k0 + 39, k in (0x100a, 0x100b)) if k in (0x110f, 0x1110, 0x100a, 0x100b) else '')
+            elif k in CLOSE and stack: stack.pop()
+            k0 += 2 + ln
+    return out
+
+
 def main():
     a = sys.argv[1:]; procs = '-p' in a; a = [x for x in a if x != '-p']; out = 'rebuild/oracles/file_statics.tsv'
     if '--out' in a: k = a.index('--out'); out = a[k + 1]; del a[k:k + 2]
-    one = None
+    one = None; local = None; egod = os.environ.get('EGOD_PDB')
+    if '--local' in a: k = a.index('--local'); local = a[k + 1]; del a[k:k + 2]
+    if '--egod' in a: k = a.index('--egod'); egod = a[k + 1]; del a[k:k + 2]
     if '--one-pdb' in a: k = a.index('--one-pdb'); one = a[k + 1]; del a[k:k + 2]
     egor = a[0] if a else os.environ.get('EGOR_PDB'); fw = a[1] if len(a) > 1 else os.environ.get('FABLEWIN_PDB')
     if not egor or not fw: sys.exit(__doc__)
@@ -100,6 +135,21 @@ def main():
         with open(one, 'w', encoding='utf-8', newline='\n') as o:
             o.write('name\tegor_modules\tfablewin_modules\tmodules\tpdb\n'); o.writelines(rows1)
         print('one-PDB file statics: %d names in 2+ modules of one PDB only -> %s (%d bytes)' % (len(rows1), one, os.path.getsize(one)))
+
+    if local:
+        sets = [('fablewin', fw), ('ego_r', egor)] + ([('ego_d', egod)] if egod else [])
+        got = {}
+        for nm_set, path in sets:
+            try: got[nm_set] = scan_local(path)
+            except Exception as ex: print('local statics: %s not read (%s: %s)' % (nm_set, type(ex).__name__, ex)); continue
+        keys = sorted(set().union(*[set(v) for v in got.values()]))
+        with open(local, 'w', encoding='utf-8', newline='\n') as o:
+            o.write('name\tproc\tpdb_sets\tmodule\tscope\n')
+            for key in keys:
+                have = [n for n, _ in sets if n in got and key in got[n]]
+                mods = set().union(*[got[n][key][1] for n in have]); sc = got[have[0]][key][0]   # fablewin first
+                o.write('%s\t%s\t%s\t%s\t%s\n' % (key[0], key[1], ','.join(have), ','.join(sorted(mods, key=str.lower)), sc))
+        print('local statics: %d (name, proc) lines -> %s (%d bytes)' % (len(keys), local, os.path.getsize(local)))
 
 
 if __name__ == '__main__':
