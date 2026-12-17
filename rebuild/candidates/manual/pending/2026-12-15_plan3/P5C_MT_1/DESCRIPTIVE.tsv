@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	01383c98	_mult_to_stay_off_table	style	P5C_MT_1: the address now binds its FableWin spelling ?mult_to_stay_off_table@?BG@??DealCard@CTCTavernGameCardBlackjack@@QAEXXZ@4MA (S_LDATA32 in an S_BLOCK32 of DealCard; one PDB), so the style name is retired; was:_mult_to_stay_off_table
