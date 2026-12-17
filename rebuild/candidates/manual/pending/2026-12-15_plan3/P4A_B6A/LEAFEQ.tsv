@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00798dd0	?HasBeenCustomer@CTCShopKeeper@@QAE_NPAVCThing@@@Z	?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z		
+007509d0	?SetDiscovered@CTCDiscovery@@QAEX_NPAVCBaseObject@@@Z	?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z		
+0046944c	?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCDataInputStream@@@Z	?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z		
+00760870	?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC2DVector@@@Z	?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z		
+00640320	?OnUpdate@CEngineManager@@QAEXPAX@Z	?OnUpdate@CEngineManager@@QAEX_N@Z		
