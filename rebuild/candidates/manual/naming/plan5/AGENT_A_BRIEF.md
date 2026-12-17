@@ -1,6 +1,13 @@
-You are **agent A** (units and identity) of the PLAN4 naming run, **round 15**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent A** (units and identity) of the PLAN4 naming run, **round 16**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You resume exactly where round 14 stopped (2026-12-17 05:10). The rules, the gate, the lane conventions and the committing procedure are unchanged. Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (all of it). Its work order is history. Your order is below.
+You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (all of it). Its work order is history. Your order is below.
+
+> **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
+> commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
+> make or run one). When a kit's gate passes, leave the complete kit folder at `$S/p4a/kits/<KIT>/`, laid out exactly as it
+> would sit under `rebuild/candidates/manual/pending/2026-12-15_plan3/<KIT>/` (README with Queue subject and Body, FILES.tsv,
+> stage/ or files/, logs/ ending in `KIT_<KIT>_GATES_PASS`). A tools change goes in a kit too, as `files/<repo path>`. Then
+> SendMessage "main" with the hand-off fields below. You may pull and fetch FullDecomp freely to build on the tip.
 
 ## What changed since round 14: a new container
 - **The scratchpad is new:** `S=/tmp/claude-0/s/998039617953/scratchpad`. Every `5221bbec...` path in the old brief and pause notes means this S now. Your lane is `$S/p4a/`, restored from the committed snapshot with the S path already fixed. It holds scripts and notes only: no kits, run directories or objects. Your pause note is `$S/p4a/PAUSE_STATE.md`; read it first, it is the exact state.
@@ -12,7 +19,7 @@ You resume exactly where round 14 stopped (2026-12-17 05:10). The rules, the gat
   - `_flagstrip` and `c32book` now read flags as the gate does: drop /O2 /Oy /W3, and `none` means no flags.
   - The composer takes an unchanged self under one or two callee pairs.
   - Use the repo copies; lane copies are no longer needed.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a15 origin/FullDecomp`. Make gate15.sh and env15.sh from gate14.sh and vft2/env14.sh (`sed s/wt_p4a14/wt_p4a15/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a16 origin/FullDecomp`. Make gate16.sh and env16.sh from gate15.sh and vft2/env15.sh (`sed s/wt_p4a15/wt_p4a16/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
 - **Agents B and C** run alongside you (B: STLport and counted pointers; C: data / initializers and respell header rounds, a new lane).
 
 
@@ -51,16 +58,17 @@ You resume exactly where round 14 stopped (2026-12-17 05:10). The rules, the gat
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-1. Round-11 queue, as in your pause note:
-   - 0x007F77C0 (CTCActivationReceptorBase.h under F1-H1's override-only test);
-   - 0x008CFF60;
-   - 0x00857F30 with binder 0x0066A690;
-   - 0x006AF700 (after my answer).
-2. The pass_kinds `binders/split` rows: the 0x00B21630 kit, then 0x00B06060; and 0x008ED2B0 (option a).
-3. Rerun r12 pass_kinds at the current tip, then the letters and signature rows the R11b kits did not take.
-4. 0x0054E4F0 waits for agent B's counted-pointer unit (D5). Do not open it.
-5. Then your PLAN5 records in `plan5/assign/a/` (2,533), units with the most records first: `Transfer<>()` (103) and `CPersistTraits<>` (79), then E1 ranked rows (500), E3 follow-ons (443), F1 (385) and C7 (283) with TPI witnesses, and the B2 / B6a signature batches (229). A1 / A2 / E2 only where a route exists. The 523 records of other families in your folder are worked with their units.
-6. Parked D4 (PLAN5 9), only from `assign/a/PILOT_D4.tsv` once the coordinator writes it: the 7 rows with an RTTI owner go with your E1 rows; after your E1 units, one pilot kit of 40 D4 rows through the E1 thin-row route (15 moves or more, or one T3 family line).
+**Round 16 (2026-12-17).** Round 15 handed back P4A_MIX15 (landed 0635e0d9b6, 7 moves) and P4A_TR1 (96 moves; committed by the
+coordinator as df3c6d8ef6 and queued). Your pause note `$S/p4a/PAUSE_STATE.md` is the exact state; its "Next" list is your order:
+1. 0x0045228F (CDefString `Transfer<T>`): port row 0x007E1E30's inline non-template spelling first (pk_all stays EQ), then respell its
+   binders 0x00463BFF / 0x00458D6F / 0x004E5D08 (proven LEAFEQ in TR1). Carry 0x004792CF (C5 std::list) in the same kit if it builds.
+2. The `CPersistTraits<>` unit (79 records), not opened yet.
+3. A2 0x00905FD0 / 0x00668D90 (the `CCountedPointer<CCreatureActionBase>::Reset` pair): compare the bodies, respell the wrong binder,
+   carry 0x00668D90 as an owner.
+4. Then E1 thin rows (500; the 0x008D4720 route needs VT_ACCEPT plus an expected file for the parent's vftable verdict), E3, F1, C7 and
+   B2 / B6a, units with the most records first. A1 / A2 / E2 only where a route exists.
+5. 0x0054E4F0 still waits on agent B's counted-pointer unit (D5). D4 waits for `assign/a/PILOT_D4.tsv`; when it exists, the 7 rows
+   with an RTTI owner go with your E1 rows, then one pilot kit of 40 D4 rows (15 moves or more, or one T3 family line).
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -68,11 +76,11 @@ The efficiency budget in the brief is binding:
 - T3_ADD plus a FINDINGS note on a failure.
 
 ## Reporting
-- SendMessage to "main" for each committed kit, using the fields in the brief.
-- Commits end with exactly these two lines:
-  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-  Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2
+- **Hand-off, one SendMessage to "main" per finished kit:** kit path, base commit it was gated on, the gate pass line,
+  rows, expected moves (by from -> to), every repo file it changes outside FILES.tsv, and anything LEFT. Do not commit or push it;
+  the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
+- Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round14.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round15.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.

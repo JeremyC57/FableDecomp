@@ -1,6 +1,13 @@
-You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 13**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 14**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You resume exactly where round 12 stopped (2026-12-17). The rules, the gate, the lane conventions and the committing procedure are unchanged. Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (all of it). Its work order is history. Your order is below.
+You resume exactly where round 13 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (all of it). Its work order is history. Your order is below.
+
+> **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
+> commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
+> make or run one). When a kit's gate passes, leave the complete kit folder at `$S/p4b/kits/<KIT>/`, laid out exactly as it
+> would sit under `rebuild/candidates/manual/pending/2026-12-15_plan3/<KIT>/` (README with Queue subject and Body, FILES.tsv,
+> stage/ or files/, logs/ ending in `KIT_<KIT>_GATES_PASS`). A tools change goes in a kit too, as `files/<repo path>`. Then
+> SendMessage "main" with the hand-off fields below. You may pull and fetch FullDecomp freely to build on the tip.
 
 ## What changed since round 12: a new container
 - **The scratchpad is new:** `S=/tmp/claude-0/s/998039617953/scratchpad`. Every `5221bbec...` path in the old brief and pause notes means this S now.
@@ -16,7 +23,7 @@ You resume exactly where round 12 stopped (2026-12-17). The rules, the gate, the
   - c32book now uses the same flag reading.
   - Use the repo `respell_batch.py`; `rb/respell_batch_b.py` is retired.
 - **Gone, regenerate when needed:** every older lane (`$S/names*` except `names14/dry/dry_check.sh`, `$S/sweep*`, `$S/stl*` kits). Where a note points at one, re-derive the file from the committed tools and data, and say so in your report.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b13 origin/FullDecomp`. Make gate13.sh, dry13.sh, reset13.sh, commit13.sh and dry_check13.sh from the round-12 scripts (`sed s/wt_p4b12/wt_p4b13/g`), and fix any session URL to the one below.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b14 origin/FullDecomp`. Make gate14.sh, dry14.sh, reset14.sh and dry_check14.sh from the round-13 scripts (`sed s/wt_p4b13/wt_p4b14/g`), and fix any session URL to the one below.
 - **Agents A and C** run alongside you (A: identity; C: a new lane for data / initializer pairs and respell header rounds). The EP initializer-pair route (C1 / D1 / C3 / D3 / B7) now belongs to agent C: answer C's questions about it if the coordinator forwards them.
 
 
@@ -50,23 +57,25 @@ You resume exactly where round 12 stopped (2026-12-17). The rules, the gate, the
   - Never give a compiler temporary a descriptive name (so not option c).
   - Route: an Option S thin row of 0x0121EF70 with Leaf `_$E3` (the EP7 anonymous route); delete any other stand-in datum line for 0x013BADD8.
   - It is one row: fold it into your next kit rather than building it alone.
-  - If the table or the tracker treats `_$S2` as a global one-name-one-address symbol (it is not in respell_batch's PER_TU pattern), report that with the measured effect before you change PER_TU. A PER_TU change is a tools item for its own `tools:` commit.
+  - If the table or the tracker treats `_$S2` as a global one-name-one-address symbol (it is not in respell_batch's PER_TU pattern), report that with the measured effect before you change PER_TU. A PER_TU change is a tools item: hand it over as its own kit (`files/<repo path>`), the coordinator commits it.
 - **0x0122AD00 / 0x0122AD20** stay on T3 (the CDynamicObjectHeap destructor is inline in retail).
 
-## Work order (from your pause note)
-1. The 0x005B3167 access respell: apply `r7fix12/005b3167.patch` on a fresh worktree, then respell_batch prep/build with a one-line HAND; OBJEQ is expected. Fold it into the next kit with 0x01229B40.
-2. Parents-first follow-ons from T3_ADD:
-   - 0x00ACA830's operator[] copy identical first, then 0x00AD6740 (0x00AD24F0 / 0x00AD5630 close with it);
-   - 0x00A609C0's model to a struct pair plus a private bound (one OBJEQ row);
-   - a `_M_create_node` route for 0x005F9E60 / 0x005F9EA5.
-3. The 0x006F5C10 truth-fix kit (STL-R2), then the C6 leftovers (C6-R2), as in PAUSE_STATE_round10/11.
-4. The find / _M_find template-ness question: one T3 class line.
-5. K6O rows wait on N1_K6O. Do not open them.
-6. Then your PLAN5 records in `plan5/assign/b/` (4,922), units with the most records first:
-   - the counted-pointer units (`?Reset@AutoTinyCountedHandle` 279, `?Release@CIVCP` 157; D5 is 560 in all and unblocks agent A's 0x0054E4F0);
-   - C6 by container class, largest unit first (2,168), with one shared model per kit (STL2's pattern) to raise the yield above the measured 10 to 28 per kit;
-   - then D5b (862), C5 (568), D7 (376) and B8 (141). The 247 records of other families in your folder are worked with their units.
-   - If your first three unit kits stay under 30 moves each, report it to the coordinator before building more (PLAN5 10).
+## Work order
+**Round 14 (2026-12-17).** Round 13 handed back P4B_R13A (133 moves; committed by the coordinator as ef80fc44ec and queued). The
+coordinator does its T3 strikes and rewords and takes 0x004D9B9F to TRUTH. `$S/p4b/PAUSE_STATE.md` ("Exact next steps") is the state:
+1. The smaller D5 groups: `?Adopt@CIVCP` 36, `?Assign@AutoTinyCountedHandle` 26, `?Assign@CIVCP` 16, CIntelligentPointer 17 + 7. These rows
+   have callers, so T comes from the callers' member types. Fold in 0x00428CBF (unique self now; needs a name or basis), and give
+   0x004044D0 / 0x00A9CB30 / 0x00A9CFB0 and lib_mesh_data_bank a header-row form if the same kit can carry it. This unblocks agent A's
+   0x0054E4F0: say so in the hand-off when it is landable.
+2. C6 by container class, largest unit first (`__uninitialized_copy<>()` 144, `list<>` 129, `_List_base<>` 109, `__copy<>()` 108, ...):
+   placeholder element types (CUnprovenRecord*, N<addr>::Element) take the real T from the callers; one shared model per kit (STL2
+   pattern) to raise the yield above the measured 10 to 28 per kit. If your first three C6 kits stay under 30 moves each, report to the
+   coordinator before building more (PLAN5 10).
+3. The 0x006F5C10 truth-fix kit (STL-R2, 30 includers; PAUSE_STATE_round8 lines 12-16), then the C6 leftovers, and the `_M_create_node`
+   route for 0x005F9E60 / 0x005F9EA5.
+4. Parents-first 0x00ACA830 / 0x00AD6740 stays a T3 line until its 6 changed and 31 gained COMDATs are graded against their homes.
+5. K6O rows wait on N1_K6O. Do not open them. Then D5b (862), C5 (568), D7 (376) and B8 (141), with the other-family records of your
+   folder worked with their units.
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -74,11 +83,11 @@ The efficiency budget in the brief is binding:
 - T3_ADD plus a FINDINGS note on a failure.
 
 ## Reporting
-- SendMessage to "main" for each committed kit, using the fields in the brief.
-- Commits end with exactly these two lines:
-  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-  Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2
+- **Hand-off, one SendMessage to "main" per finished kit:** kit path, base commit it was gated on, the gate pass line,
+  rows, expected moves (by from -> to), every repo file it changes outside FILES.tsv, and anything LEFT. Do not commit or push it;
+  the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
+- Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round12.md first);
+  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round13.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
