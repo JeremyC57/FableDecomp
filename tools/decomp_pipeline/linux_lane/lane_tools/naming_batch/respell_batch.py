@@ -153,9 +153,8 @@ def write_left(out, left, mode='a'):
         if new: f.write('owner\ttarget\tX\tP\treason\n')
         for ln, why in left: f.write('\t'.join([ln['owner'], ln['target'], ln['X'], ln['P'], why]) + '\n')
 
-def _flagstrip(x):
-    x = ' '.join(t for t in x.split() if t != '/W3')
-    return x[len('/O2 /Oy'):].strip() if (x + ' ').startswith('/O2 /Oy ') else x
+def _flagstrip(x):   # (PLAN4 tools) the gate's own flag reading: land_check drops /O2 /Oy /W3 anywhere; `none` is the landed spelling of no flags
+    return ' '.join(t for t in x.split() if t not in ('/O2', '/Oy', '/W3', 'none'))
 
 def normalize_comments(o, sp, kv, lns, P_):
     txt = open(sp, newline='').read(); orig = txt
@@ -202,6 +201,14 @@ def header_includers(W, hdrs):
         names |= {os.path.basename(x) for x in r}
     files = set(sh(['grep', '-rlE', '#include "[^"]*(%s)"' % '|'.join(re.escape(n) for n in names), 'rebuild/src/compiled', 'rebuild/tests']).stdout.split())
     ent = CP.catalog(ROOT); rows = sorted(ad for ad, kv in ent.items() if 'rebuild/src/compiled/' + kv['Source'] in files or 'rebuild/tests/' + kv.get('TestSource', '-') in files)
+    # (PLAN4 tools) an Option S thin or fold row compiles another row's file through `#include "../src/compiled/..."`, so the grep above
+    # never names it: add every row that includes a reached row source (naming_status.includers_of, transitive)
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    lent = NS.landed_rows(); thin = set()
+    for f in files:
+        if f.startswith('rebuild/src/compiled/'): thin |= set(NS.includers_of(f[len('rebuild/src/compiled/'):], lent))
+    rows = sorted(set(rows) | (thin & set(ent)))
     old = os.path.join(W, 'oldinc'); shutil.rmtree(old, ignore_errors=True); os.makedirs(old)
     subprocess.run('git archive HEAD rebuild/include | tar -x -C %s' % old, shell=True, check=True)
     open(os.path.join(W, 'eqrows.txt'), 'w').write('\n'.join(rows) + '\n')
@@ -304,8 +311,8 @@ def build(a):
         if r.returncode != 0:
             selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
             hs = P_.get(o + '#self') or ''
-            if not selfm and len(calls) == 1 and hs and hs not in {x for x, _ in calls}:
-                selfm = [(hs, hs)]   # (N1_IDB) a binder whose class model changes: the unchanged self's COMDAT under the one call pair
+            if not selfm and len(calls) in (1, 2) and hs and hs not in {x for x, _ in calls}:
+                selfm = [(hs, hs)]   # (N1_IDB; PLAN4 tools, P4B_STL2 / P4B_R7FIX2) a binder whose class model changes: the unchanged self's COMDAT under one or two call pairs
             if len(selfm) == 1 and len(calls) <= 2:   # (N1_TOOLS5, N1_K6P) up to two callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0][0], selfm[0][1], lf])

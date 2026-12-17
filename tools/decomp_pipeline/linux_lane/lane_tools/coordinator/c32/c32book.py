@@ -45,10 +45,10 @@ elif cmd == "flags":
         blk = catalog_block(bc, a)
         if blk is None: bad.append((a, "no catalog entry")); continue
         m = re.search(r"Source = '([^']+)'", blk); src = f"rebuild/src/compiled/{m.group(1)}"
-        f = re.search(r"^// Flags:\s*(.*?)\s*$", rd(src), re.M); c = re.search(r"CompilerFlags = '([^']*)'", blk)
+        f = re.search(r"^// Flags:[ \t]*(.*?)[ \t]*$", rd(src), re.M); c = re.search(r"CompilerFlags = '([^']*)'", blk)
         fs = " ".join(f.group(1).split()) if f else ""; cs = " ".join(c.group(1).split()) if c else ""
         # catalog = BASE_FLAGS + extra (verify_and_land.py:740); /W3 sets only the warning level (36 landed `// Flags: /O2 /Oy` rows carry no catalog flags)
-        strip = lambda x: " ".join(t for t in x.split() if t != "/W3")[len("/O2 /Oy"):].strip() if (" ".join(t for t in x.split() if t != "/W3") + " ").startswith("/O2 /Oy ") else " ".join(t for t in x.split() if t != "/W3")
+        strip = lambda x: " ".join(t for t in x.split() if t not in ("/O2", "/Oy", "/W3", "none"))   # the gate's reading (respell_batch._flagstrip)
         fs = strip(fs); cs = strip(cs)
         if fs != cs: bad.append((a, f"source '{fs}' catalog '{cs}'"))
     print("flags bad", len(bad), *bad, sep="\n  " if bad else " "); sys.exit(1 if bad else 0)
