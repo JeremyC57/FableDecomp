@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ		Ego_r.pdb / FableWin.pdb; retail bytes read the creature def CombatTypeDef +0x124; binder 0x00890F40 already spells it; the self row becomes an Option S thin row of 0x00664D40, whose TU defines it (and expands it inline in GetPCombatTypeDef)	C
+00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ		Ego_r.pdb / FableWin.pdb; the self row 0x00664D40 Leaf and engine/CThingCreatureBase.h; binder 0x00667C00 drops its non-const CDefPointer<CCombatTypeDef> stand-in return type	C

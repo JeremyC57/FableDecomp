@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00662170	?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z	?GetCombatType@CThingCreatureBase@@QBEJXZ
+00667c00	?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ	?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ
