@@ -13053,7 +13053,7 @@ address	symbol	status	leaf_given
 0088c840	??4CBrainOutput@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CBrainOutput
 0088c970	??$__unguarded_partition@PAU?$pair@JPAVCAIStateGroupBase@@@std@@U12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIPAU?$pair@JPAVCAIStateGroupBase@@@0@PAU10@0U10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	MATCH	??$__unguarded_partition@
 0088c9d0	??$__unguarded_insertion_sort_aux@PAUSKeyedPair@@U1@USKeyGreater@@@std@@YIXPAUSKeyedPair@@00USKeyGreater@@@Z	MATCH	??$__unguarded_insertion_sort_aux@
-0088ca20	?_Adjust_heap@FableHeap_0088ca20@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z	RELOCATION_MATCH	_Adjust_heap
+0088ca20	??$__adjust_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
 0088cb70	??$__make_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@U12@H@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@
 0088cc20	?_M_insert_overflow@?$vector@VCUnprovenElement_0088cc20@@V?$allocator@VCUnprovenElement_0088cc20@@@std@@@std@@IAEXPAVCUnprovenElement_0088cc20@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCUnprovenElement_0088cc20@@V?$allocator@
 0088cd30	??$__linear_insert@PAU?$pair@JPAVCAIStateGroupBase@@@std@@U12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0U10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	RELOCATION_MATCH	??$__linear_insert@
@@ -17327,8 +17327,8 @@ address	symbol	status	leaf_given
 009b2d40	??$__unguarded_insertion_sort_aux@PAU?$pair@KJ@std@@U12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@00V?$CKeyPairCompareLess@KJ@@@Z	MATCH	??$__unguarded_insertion_sort_aux@
 009b2db0	??$__unguarded_insertion_sort_aux@PAU?$pair@KK@std@@U12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@00V?$CKeyPairCompareLess@KK@@@Z	MATCH	??$__unguarded_insertion_sort_aux@
 009b2ea0	??$__adjust_heap@PAVCWideString@@HV1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@HHV1@U?$less@VCWideString@@@0@@Z	RELOCATION_MATCH	??$__adjust_heap@
-009b2ff0	?_Adjust_heap@FableHeap_009b2ff0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
-009b3060	?_Adjust_heap@FableHeap_009b3060@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
+009b2ff0	??$__adjust_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z
+009b3060	??$__adjust_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z
 009b31a0	?ReleaseCountedPointerAt0C@@YIXPAUSCountedRecord10@@@Z	MATCH	ReleaseCountedPointerAt0C
 009b3430	??0_Rb_tree_base_node0x18_009b3430@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_009b3430@std@@
 009b3580	??$__unguarded_partition@PAVCWideString@@V1@U?$less@VCWideString@@@std@@@std@@YIPAVCWideString@@PAV1@0V1@U?$less@VCWideString@@@0@@Z	RELOCATION_MATCH	??$__unguarded_partition@

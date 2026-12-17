@@ -7728,13 +7728,10 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z	0099ec30	007696a0
 ??$__push_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	00769e20	0076a4e0
 ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z	0099ec30	00786d60
-?_Push_heap@FableHeap_0088ca20@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z	0088c7c0	0088ca20
 ??0CSoundBankRecord@FableHeap_00992b80@@QAE@ABU01@@Z	009922f0	00992b80
 ??1CSoundBankRecord@FableHeap_00992b80@@QAE@XZ	00992510	00992b80
 ??4CSoundBankRecord@FableHeap_00992b80@@QAEAAU01@ABU01@@Z	00992630	00992b80
 ?_Push_heap@FableHeap_00992b80@@YIXPAU?$pair@JUCSoundBankRecord@FableHeap_00992b80@@@1@JJU21@UCKeyPairCompareLess@1@@Z	00992940	00992b80
-?_Push_heap@FableHeap_009b2ff0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b1d10	009b2ff0
-?_Push_heap@FableHeap_009b3060@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b1d80	009b3060
 ?_Push_heap@FableHeap_009d3750@@YIXPAKJJKUCompareDataOffset@1@@Z	009d3040	009d3750
 ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z	0099ec30	009edfe0
 ??_7CGenericVar@FableCons_009edfe0@@6B@	0129c3e4	009edfe0
@@ -46189,3 +46186,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	00741390	00741370
 ??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	008ac4b0	008ac4b0
 ??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	008ac4d0	008ac4b0
+??$__push_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	0088c7c0	0088ca20
+??$__push_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	009b1d10	009b2ff0
+??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	009b1d80	009b3060

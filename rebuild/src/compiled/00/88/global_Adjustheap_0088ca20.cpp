@@ -1,6 +1,6 @@
 // _global::_Adjust_heap(SKeyedPair*, long, long, SKeyedPair, SKeyGreater) -- Dinkumware heap sift-down for 8-byte (long key, dword value) pairs ordered by a GREATER-key comparator, then _Push_heap @ 0x0088C7C0
 // Flags: /Gr
-// Leaf: _Adjust_heap
+// Leaf: ??$__adjust_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088ca20, 106 bytes.
 // Callee: 0x0088C7C0 _Push_heap (same instantiation; its loop also tests `jle`, i.e. moves the parent
 // down while parent.key > value.key).  Callers 0x0088CB2E.. are the make_heap/pop_heap/sort_heap of
@@ -12,35 +12,14 @@
 // The compare is a SIGNED dword `cmp ; jle` that decrements when right.key > left.key: the key is a
 // long and the comparator is "greater" (a min-heap), not CKeyPairCompareLess<float,...> as the
 // propagated label pair<float,EConversationAttitude> claims.
-namespace FableHeap_0088ca20 {
-
-struct SKeyedPair {
-    long m_key;
-    unsigned long m_value;
-    SKeyedPair(const SKeyedPair& other) : m_key(other.m_key), m_value(other.m_value) { }
-};
-
-struct SKeyGreater {
-    char m_tag;
-    bool operator()(const SKeyedPair& a, const SKeyedPair& b) const { return a.m_key > b.m_key; }
-};
-
-void __fastcall _Push_heap(SKeyedPair* first, long hole, long top, SKeyedPair value, SKeyGreater pred);   // 0x0088C7C0
-
-void __fastcall _Adjust_heap(SKeyedPair* first, long hole, long bottom, SKeyedPair value, SKeyGreater pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    _Push_heap(first, hole, top, value, pred);
-}
-
-}
+// PLAN5 round 22 (agent B, kit P4B_R22C): the local SPair / SLess / FableHeap pair and comparator models are retired. The
+//   row is the STLport 4.6 _heap.c __adjust_heap by explicit instantiation (FABLE_RETAIL_STLP_DECAL_HEAP body; /Gr makes it __fastcall)
+//   on the shared stlport std::pair and the engine comparator header (CVectorMap.h / CKeyPairCompareGreater.h). Its own spelling is the
+//   ??$__adjust_heap one its partial_sort and sort_heap callers bind; leaf COMDAT equal to HEAD under the __push_heap pair; the __push_heap
+//   is emitted out of line as in retail (callee address in the header comment).
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
+#include "stlport/fable_containers.h"
+#include "engine/CKeyPairCompareGreater.h"
+class CAIStateGroupBase;
+template void std::__adjust_heap(std::pair<long,CAIStateGroupBase* >*,int,int,std::pair<long,CAIStateGroupBase* >,CKeyPairCompareGreater<long,CAIStateGroupBase* >);

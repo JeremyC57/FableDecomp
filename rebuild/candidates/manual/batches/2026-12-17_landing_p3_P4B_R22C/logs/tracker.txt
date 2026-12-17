@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0088ca20	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
+MOVE	009b1d10	split_unknown	->	agree_std	1	??$__push_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z
+MOVE	009b1d80	split_unknown	->	agree_std	1	??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z
+MOVE	009b2ff0	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z
+MOVE	009b3060	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

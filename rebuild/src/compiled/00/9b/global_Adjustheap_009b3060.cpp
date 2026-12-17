@@ -1,6 +1,6 @@
 // _global::_Adjust_heap(SKeyedPair*, long, long, SKeyedPair, SKeyLess) -- Dinkumware heap sift-down for 8-byte (unsigned long key, dword value) pairs ordered by an UNSIGNED less-key comparator, then _Push_heap @ 0x009B1D80
 // Flags: /Gr
-// Leaf: _Adjust_heap
+// Leaf: ??$__adjust_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009b3060, 106 bytes.
 // Callee: 0x009B1D80 _Push_heap (same instantiation).  first arrives in ecx, hole in edx (link-time
 // __fastcall); bottom, the pair by value (8 bytes, built in its argument slot by the user copy
@@ -11,35 +11,13 @@
 // pair.  The propagated label pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<..>>
 // cannot be right as written: the PDB gives CParticleUpdateParamDesc<ulong,ulong> 12 bytes, which
 // would make a 16-byte element; the 8-byte stride says the second member is a single dword.
-namespace FableHeap_009b3060 {
+// PLAN5 round 22 (agent B, kit P4B_R22C): the local SPair / SLess / FableHeap pair and comparator models are retired. The
+//   row is the STLport 4.6 _heap.c __adjust_heap by explicit instantiation (FABLE_RETAIL_STLP_DECAL_HEAP body; /Gr makes it __fastcall)
+//   on the shared stlport std::pair and the engine comparator header (CVectorMap.h / CKeyPairCompareGreater.h). Its own spelling is the
+//   ??$__adjust_heap one its partial_sort and sort_heap callers bind; leaf COMDAT equal to HEAD under the __push_heap pair; the __push_heap
+//   is emitted out of line as in retail (callee address in the header comment).
+#define FABLE_RETAIL_STLP_DECAL_HEAP
 
-struct SKeyedPair {
-    unsigned long m_key;
-    unsigned long m_value;
-    SKeyedPair(const SKeyedPair& other) : m_key(other.m_key), m_value(other.m_value) { }
-};
-
-struct SKeyLess {
-    char m_tag;
-    bool operator()(const SKeyedPair& a, const SKeyedPair& b) const { return a.m_key < b.m_key; }
-};
-
-void __fastcall _Push_heap(SKeyedPair* first, long hole, long top, SKeyedPair value, SKeyLess pred);   // 0x009B1D80
-
-void __fastcall _Adjust_heap(SKeyedPair* first, long hole, long bottom, SKeyedPair value, SKeyLess pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    _Push_heap(first, hole, top, value, pred);
-}
-
-}
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+template void std::__adjust_heap(std::pair<unsigned long,unsigned long >*,int,int,std::pair<unsigned long,unsigned long >,CKeyPairCompareLess<unsigned long,unsigned long >);

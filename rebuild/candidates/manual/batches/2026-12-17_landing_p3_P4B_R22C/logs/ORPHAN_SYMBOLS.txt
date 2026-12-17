@@ -1,0 +1,6 @@
+?_Adjust_heap@FableHeap_0088ca20@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z	0088ca20
+?_Adjust_heap@FableHeap_009b2ff0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b2ff0
+?_Adjust_heap@FableHeap_009b3060@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b3060
+?_Push_heap@FableHeap_0088ca20@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z	0088c7c0
+?_Push_heap@FableHeap_009b2ff0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b1d10
+?_Push_heap@FableHeap_009b3060@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	009b1d80

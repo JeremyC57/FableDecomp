@@ -1,0 +1,6 @@
+0088ca20	??0?$pair@JPAVCAIStateGroupBase@@@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+0088ca20	??R?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@QBE_NABU?$pair@JPAVCAIStateGroupBase@@@std@@0@Z	listed: unbooked, unreached
+009b2ff0	??0?$pair@KJ@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+009b2ff0	??R?$CKeyPairCompareLess@KJ@@QBE_NABU?$pair@KJ@std@@0@Z	listed: unbooked, unreached
+009b3060	??0?$pair@KK@std@@QAE@ABU01@@Z	listed: unbooked, unreached
+009b3060	??R?$CKeyPairCompareLess@KK@@QBE_NABU?$pair@KK@std@@0@Z	listed: unbooked, unreached
