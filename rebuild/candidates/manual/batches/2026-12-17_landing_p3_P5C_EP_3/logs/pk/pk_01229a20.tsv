@@ -1,0 +1,21 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@QAEXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@YAXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@1@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@YAXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@@std@@YAXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@std@@YAXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	12	-	n	n	_$E1

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/01/22/global_Release013b89a0_01228bf0_test.cpp: new local class StaticStringModel (no shared header)
+NOTE	rebuild/tests/01/22/global_DisplayProgress_01229a20_test.cpp: new local class StaticStringModel (no shared header)

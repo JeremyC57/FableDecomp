@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@ABV0@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?begin@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@XZ
+?begin@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@XZ
+?end@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QAEPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@XZ
+?end@?$vector@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$allocator@U?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@@2@@std@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@2@XZ

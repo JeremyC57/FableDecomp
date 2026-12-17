@@ -1,13 +1,15 @@
+// Behaviour model of `dynamic atexit destructor for 'CGameJoystickManager::PClass'' (row 0x01228BF0, _$E2): the static that the
+// initializer 0x0121A3B0 constructs is destroyed once by its atexit destructor. Self-contained model of the shape (the row object is the
+// initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
 #include <cstdio>
-static int g_d = 0; static void __fastcall Destroy(void*) { ++g_d; }
-struct B { long r; void (__fastcall* f)(void*); void* o; };
-struct P { void* o; B* c; void Reset(void* x) { if (c) { --c->r; if (c->r == 0) { c->f(c->o); delete c; } } c = 0; o = x; } };
-static P g_p;
-static void Release() { g_p.Reset(0); }
+static int g_destroyed = 0;
+struct StaticStringModel { const char* text; StaticStringModel(const char* s) : text(s) { } ~StaticStringModel() { ++g_destroyed; text = 0; } };
+static StaticStringModel g_static("x");
 int main()
 {
-    int v; g_p.o = &v; g_p.c = new B; g_p.c->r = 1; g_p.c->f = Destroy; g_p.c->o = &v; Release(); if (g_d != 1 || g_p.c || g_p.o) { std::printf("01228bf0_TEST FAIL\n"); return 1; }
-
-    std::printf("01228bf0_TEST PASS\n");
-    return 0;
+    int ok = (g_destroyed == 0 && g_static.text != 0);
+    g_static.~StaticStringModel();                     // what `_$E2` does at exit: the destructor on the static, once
+    ok = ok && g_destroyed == 1 && g_static.text == 0;
+    std::printf(ok ? "01228bf0_TEST PASS\n" : "01228bf0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

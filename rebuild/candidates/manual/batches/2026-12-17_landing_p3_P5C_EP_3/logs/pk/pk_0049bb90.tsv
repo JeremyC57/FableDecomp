@@ -1,0 +1,9 @@
+# leaf ?Get@CGameJoystickManager@@SIAAV1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	0049bb60	c	pickany	26	26	n	n	??0CGameJoystickManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCGameJoystickManager@@@@QBEAAVCGameJoystickManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCGameJoystickManager@@@@QBEPAVCGameJoystickManager@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCGameJoystickManager@@@@QAEXXZ
+EQ	EQ	0049bc20	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCGameJoystickManager@@@@SIXPAX@Z
+NEQ	NEQ	0049bc70	c	pickany	30	36	n	y	??_GCGameJoystickManager@@UAEPAXI@Z
+EQ	EQ	0049bce0	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCGameJoystickManager@@@@QAEXPAVCGameJoystickManager@@@Z

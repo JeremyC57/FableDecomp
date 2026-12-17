@@ -1,0 +1,4 @@
+?PClass@CGameJoystickManager@@2V?$CCountedPointer@VCGameJoystickManager@@@@A	013b89a0
+?RegisteredModes@CTCCreatureModeManager@@2V?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@A	013bad44
+?g_AutoTinyOptionalObject_013bad44@@3PAXA	013bad44
+?g_pointer_013b89a0@@3UCCountedPointerStatic@@A	013b89a0

@@ -28,7 +28,9 @@ class CGameJoystickManager : public CBaseClassNonCopyable { public:
         : m_MainPlayerJoystickDeviceNumber(0), m_MainPlayerJoystickDeviceNumberSet(false)
     {
     }
-    static CCountedPointer<CGameJoystickManager> PClass;   // 0x013B89A0
+private:
+    static CCountedPointer<CGameJoystickManager> PClass;   // 0x013B89A0 (Ego_d: private, 0V)
+public:
     static CGameJoystickManager& __fastcall Get();
 };
 

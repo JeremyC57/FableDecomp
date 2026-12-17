@@ -8,6 +8,9 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_PCLASS
+template <class T> class CCountedPointer;
+#endif
 #pragma pack(push, 1)
 class CGameJoystickManager {
 public:
@@ -29,6 +32,13 @@ public:
     long GetMainPlayerJoystickDeviceNumber() const;
     bool HasExplicitMainPlayerJoystickDeviceNumber() const;
 #endif
+#endif
+#ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_PCLASS
+    // Opt-in (P5C_EP_3, rows 0x0121A3B0 / 0x01228BF0): Ego_d ?PClass@CGameJoystickManager@@0V?$CCountedPointer@VCGameJoystickManager@@@@A
+    // (private static, 0x013B89A0). Declaration only; no layout change.
+private:
+    static CCountedPointer<CGameJoystickManager> PClass;
+public:
 #endif
     long          MainPlayerJoystickDeviceNumber;            // +0x04
     bool          MainPlayerJoystickDeviceNumberSet;         // +0x08
