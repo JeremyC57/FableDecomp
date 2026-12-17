@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+004c3000	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z		
+0077c210	??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z	??0CEngineMeshEffectDistanceFade@@QAE@MMMM@Z		
+004c2f50	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineMeshEffect@@UAEPAXI@Z		
+004c2fe0	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineMeshEffectOutlineBase@@UAEPAXI@Z		
+004c3070	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineMeshEffectOutlineSmooth@@UAEPAXI@Z		
+0077c280	??_GCIVCountedPointeeBase@@UAEPAXI@Z	??_GCEngineMeshEffectDistanceFade@@UAEPAXI@Z		
+0063e950	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABUCThingFilterBase@@@Z	?GetHeightZBelowAt@CWorldMap@@QBEMABVC3DVector@@M_NABVCThingFilterBase@1@@Z		
