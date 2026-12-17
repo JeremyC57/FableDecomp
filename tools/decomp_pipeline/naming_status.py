@@ -77,13 +77,12 @@ def pdb_names():
 
 
 class _PdbNames(set):
-    """the PDB name set, plus (PLAN5 FILE_STATIC) every global-scope C++ spelling `?X@@3..` / `?F@@Y..` of a file-scope static that
+    """the PDB name set, plus (PLAN5 FILE_STATIC) the C-shape datum `_X` / the C++ function `?F@@Y..` of a file-scope static that
     Ego_r and FableWin both list (rebuild/oracles/file_statics.tsv): the PDBs record such a static undecorated in its module's symbols,
     so the name sets above never hold its mangled form, yet two PDBs prove it"""
     def __contains__(self, s):
         if set.__contains__(self, s): return True
-        m = _FS_CXX.match(s) if isinstance(s, str) else None
-        return bool(m and m.group(1) in FILE_STATICS)
+        return _fs_name(s) in FILE_STATICS
 
 
 def pdb_sets():
@@ -371,16 +370,52 @@ ANON = re.compile(r"\?A0x[0-9a-fA-F]{8}@")   # per-TU anonymous-namespace hash (
 
 
 PER_TU_COMPILER = re.compile(r"^_\$[ES]\d+$")   # compiler-numbered per-TU C names (`?$S1@?..@??F..` guards are function-scoped: not these)
-_FS_CXX = re.compile(r"^\?([A-Za-z_]\w*)@@[0-9]")   # a global-scope C++ data or function name: `?X@@3MB`, `?F@@YAXXZ`
+# VC7.1 gives a file-scope static datum the C-shape symbol `_X` (storage class STATIC, no C++ decoration: agent C's cl 13.10.3077 probe,
+# P5C, and the landed 0x01224620's `_WATER_MESH_VERT_SPAN_SINE`); a static function keeps its global-scope C++ name `?F@@Y..`
+_FS_CXX = re.compile(r"^(?:_([A-Za-z_]\w*)|\?([A-Za-z_]\w*)@@Y\S*)$")
+def _fs_name(s):
+    m = _FS_CXX.match(s) if isinstance(s, str) else None
+    return (m.group(1) or m.group(2)) if m else None
+FILE_STATIC_SETS = {}   # bare name -> frozenset of the PDB sets that list it at module scope ("egor", "fablewin")
 def _file_statics():
-    """bare name -> min(Ego_r, FableWin) module count, from rebuild/oracles/file_statics.tsv (compiler `$` names excluded)"""
-    p = P("rebuild", "oracles", "file_statics.tsv"); d = {}
-    if os.path.exists(p):
+    """bare name -> module count, from rebuild/oracles/file_statics.tsv (both PDBs: the smaller count) and file_statics_one_pdb.tsv
+    (one PDB, owner 2026-11-30 "use the name but note that it is one": that PDB's count); compiler `$` names excluded"""
+    d = {}
+    for fn, one in (("file_statics.tsv", False), ("file_statics_one_pdb.tsv", True)):
+        p = P("rebuild", "oracles", fn)
+        if not os.path.exists(p): continue
         for l in open(p, encoding="utf-8").read().splitlines()[1:]:
             f = l.split("\t")
-            if len(f) >= 3 and f[0] and "$" not in f[0] and f[1].isdigit() and f[2].isdigit(): d[f[0]] = min(int(f[1]), int(f[2]))
+            if len(f) < 3 or not f[0] or "$" in f[0] or not (f[1].isdigit() and f[2].isdigit()) or f[0] in d: continue
+            e, w = int(f[1]), int(f[2])
+            if one:
+                ss = frozenset(x for x, n in (("egor", e), ("fablewin", w)) if n); n = max(e, w)
+            else:
+                ss = frozenset(("egor", "fablewin")); n = min(e, w)
+            if n: d[f[0]] = n; FILE_STATIC_SETS[f[0]] = ss
     return d
 FILE_STATICS = _file_statics()
+_REAL = re.compile(r"^__real@([0-9a-f]{8}|[0-9a-f]{16})$")
+_EXE = []
+def _retail_bytes(va_hex, n):
+    """n bytes of retail Fable.exe at the VA (hex string), or None without FABLE_EXE / outside every section"""
+    import struct
+    if not _EXE:
+        p = os.environ.get("FABLE_EXE", ""); secs = []; data = b""
+        if p and os.path.exists(p):
+            data = open(p, "rb").read(); pe = struct.unpack_from("<I", data, 0x3c)[0]
+            ns = struct.unpack_from("<H", data, pe + 6)[0]; opt = struct.unpack_from("<H", data, pe + 20)[0]
+            base = struct.unpack_from("<I", data, pe + 24 + 28)[0]; sh = pe + 24 + opt
+            for i in range(ns):
+                vs, va, rs, ra = struct.unpack_from("<IIII", data, sh + 40 * i + 8); secs.append((base + va, max(vs, rs), ra, rs))
+        _EXE[:] = [data, secs]
+    data, secs = _EXE
+    va = int(va_hex, 16)
+    for sva, size, ra, rs in secs:
+        if sva <= va and va + n <= sva + size:
+            off = va - sva
+            return data[ra + off: ra + off + n] if off + n <= rs else None
+    return None
 _PDB_ANON = [None, {}]
 def _pdb_anon(pdb):
     """hash-stripped signature -> the first PDB spelling (sorted) of every PDB name carrying an anonymous-namespace hash"""
@@ -953,16 +988,23 @@ def main():
             if not _hh: continue
             if _hh == _x[2].strip() and rec.get(_th, {}).get("status") in ("agree_std", "agree_pdb"):
                 e_done.add(_r); rec[_r].update(status="agree_std", tier="", fix=""); status[_r] = "agree_std"
+    # (PLAN5 P5C_RD_1) `__real@<hex>` is the compiler's COMDAT name of a float (8 hex) / double (16 hex) literal: the name is the value,
+    # so it is proven when retail's bytes at the address are that value (FABLE_EXE; without the exe the record stays as it is)
+    for t2, r2 in rec.items():
+        if r2["status"] == "agree_unverified" and r2.get("n_spellings") == 1:
+            m2 = _REAL.match(r2.get("self_leaf") or r2.get("pdb_spelling") or r2.get("spellings", "").split(" (")[0])
+            if m2 and _retail_bytes(t2, len(m2.group(1)) // 2) == bytes.fromhex(m2.group(1))[::-1]:
+                r2.update(status="agree_std", tier="", fix=""); status[t2] = "agree_std"
     shared_pdb = []
     for s2, ts in single.items():
-        # (PLAN5 FILE_STATIC) a C++ file-scope static (`?X@@3..`) that Ego_r and FableWin both list as a module-scope S_LDATA32 / S_LPROC32
+        # (PLAN5 FILE_STATIC) a file-scope static (datum `_X`, function `?F@@Y..`) that Ego_r and FableWin both list as a module-scope S_LDATA32 / S_LPROC32
         # (rebuild/oracles/file_statics.tsv, plan5 P5C_TOOLS_FS) is a proven name, once per module that keeps it: at no more addresses
-        # than either PDB has modules it is not a shared name. The C shape `_X` is not proven: the engine modules are C++.
-        _m = _FS_CXX.match(s2)
-        if _m and _m.group(1) in FILE_STATICS and len(ts) <= FILE_STATICS[_m.group(1)]:
+        # than either PDB has modules it is not a shared name. A datum spelt `?X@@3..` is an extern declaration, not the static: unproven.
+        _fn = _fs_name(s2)
+        if _fn in FILE_STATICS and len(ts) <= FILE_STATICS[_fn]:
             for t2 in ts:
                 if rec[t2]["status"] in ("agree_unverified", "agree_descriptive", "standin"):
-                    rec[t2].update(status="agree_pdb", tier="", fix="file static (%d PDB modules)" % FILE_STATICS[_m.group(1)]); status[t2] = "agree_pdb"
+                    rec[t2].update(status="agree_pdb", tier="", fix="file static (%d PDB modules)" % FILE_STATICS[_fn]); status[t2] = "agree_pdb"
             continue
         # (PLAN5 P5C_EP_1) a compiler-numbered per-TU name (`_$E3`, `_$S2`) is numbered per translation unit, so it names
         # nothing by itself and two TUs repeat it legitimately: the record is open (standin) until its datum closes it (e_done ->
@@ -1035,7 +1077,7 @@ def main():
     for t2, r2 in rec.items():
         if r2["status"] != "agree_pdb": continue
         s2 = r2.get("pdb_spelling") or (r2.get("names") or [""])[0]
-        ss = psets.get(s2, frozenset())
+        ss = psets.get(s2, frozenset()) or FILE_STATIC_SETS.get(_fs_name(s2) or "", frozenset())   # a file static's sets (FILE_STATIC)
         r2["pdb_sets"] = ",".join(sorted(ss))
         if len(ss) == 1:
             other = any(w != t2 for w in by.get(t2, {}).get(s2, ()))

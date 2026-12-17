@@ -34,7 +34,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
 import naming_status as ns
 PER_TU = re.compile(r'^(_\$E\d+|_\$S\d+|\?\$S\d+@|.*\?A0x[0-9a-f]{8}@)')
-PER_TU_COMPILER = re.compile(r'^(_\$E\d+|_\$S\d+|\?\$S\d+@)')   # compiler-made per-TU names: basis `compiler` (P5C_EP_1)
+PER_TU_COMPILER = re.compile(r'^(_\$E\d+|_\$S\d+|\?\$S\d+@|__real@([0-9a-f]{8}|[0-9a-f]{16})$)')   # __real@: the literal's value (tracker checks the bytes)   # compiler-made per-TU names: basis `compiler` (P5C_EP_1)
 BASIS = re.compile(r'^(style|string|sdk|fse|egocore|one-source|best-evidence|two-source):\S')
 P5 = os.path.join(ROOT, 'rebuild', 'candidates', 'manual', 'naming', 'plan5')
 
