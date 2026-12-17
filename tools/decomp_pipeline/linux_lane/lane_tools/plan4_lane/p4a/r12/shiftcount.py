@@ -2,7 +2,7 @@
 # (hint class or an offset-0 base; Ego_r and FableWin agree) vs its retail slot. A class's chain is unshifted when every other such row
 # in its vftable has delta 0; rows with delta != 0 in an unshifted chain are the count.
 import json, collections, re
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'
+S='/tmp/claude-0/s/998039617953/scratchpad'
 rec=json.load(open('rec.json'))
 def ld(f):
     d=collections.defaultdict(lambda: collections.defaultdict(set))

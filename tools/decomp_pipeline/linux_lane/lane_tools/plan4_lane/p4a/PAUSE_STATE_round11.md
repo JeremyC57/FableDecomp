@@ -1,6 +1,6 @@
 # PLAN4 agent A: state, round 11 (2026-12-16; paused between kits at handback)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round10.md .. _round2.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round10.md .. _round2.
 Worktree wt_p4a11 removed at handback. To resume: fetch, `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a12 origin/FullDecomp`, then
 `sed s/wt_p4a11/wt_p4a12/` on gate11.sh -> gate12.sh, vft2/env11.sh -> env12.sh, and in c7a/f1a/c7h/home/f1b/f1v cmpall.sh (env11 -> env12).
 f1v/cmpall.sh reads HEAD sources from /home/user/FableDecomp (shared checkout, read only): switch it to the worktree if the shared tree lags.

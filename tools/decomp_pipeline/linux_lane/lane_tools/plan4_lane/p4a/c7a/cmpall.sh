@@ -1,6 +1,6 @@
 #!/bin/bash
 # cmpall.sh LIST : LIST lines "addr old_leaf new_leaf"; compiles HEAD and lane-new sources, compares leaf COMDATs, runs vtgate2 on new
-source /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/vft2/env11.sh
+source /tmp/claude-0/s/998039617953/scratchpad/p4a/vft2/env11.sh
 E=$S/p4a/c7a; mkdir -p $E/obj
 while read a old new; do
   h=$(ls rebuild/src/compiled/00/${a:2:2}/*_$a.cpp); n=$E/new/$(basename $h)

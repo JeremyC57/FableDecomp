@@ -1,6 +1,6 @@
 # PLAN4 agent A: state at handback, round 6 (2026-12-16)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round5.md .. _round2.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round5.md .. _round2.
 Worktree: round 6 used $S/wt_p4a6 (removed at handback). `gate6.sh` and `vft2/env6.sh` point at wt_p4a6 (the plain gate.sh / env.sh at
 wt_p4a5): recreate with `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a6 origin/FullDecomp`, or sed the path once more.
 

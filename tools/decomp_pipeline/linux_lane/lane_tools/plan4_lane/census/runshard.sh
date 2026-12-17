@@ -2,7 +2,7 @@
 # runshard.sh <owner> <start|end> <worktree at the census commit> : claim shards from SHARDS.tsv until none is todo; 2 workers per shard.
 # Writes per-row pairs into $S/census/cache (address + sha1 of the source); each row's object is deleted once read.
 OWN=$1; FROM=$2; WT=$3
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; C=$S/census
+S=/tmp/claude-0/s/998039617953/scratchpad; C=$S/census
 source $S/wine/env.sh
 export FABLE_ROOT=$WT FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003
 cd $WT

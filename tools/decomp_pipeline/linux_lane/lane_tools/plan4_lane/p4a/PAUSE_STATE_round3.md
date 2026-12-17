@@ -1,6 +1,6 @@
 # PLAN4 agent A: state at handback, round 3 (2026-12-16)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Round 2's state: PAUSE_STATE_round2.md.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Round 2's state: PAUSE_STATE_round2.md.
 Worktree: round 3 used **$S/wt_p4a3**, because another session's `worktree remove` took `wt_p4a` at 13:18. It is removed at handback.
 `$S/p4a/gate.sh` now points at wt_p4a3: recreate it with `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a3 origin/FullDecomp`.
 

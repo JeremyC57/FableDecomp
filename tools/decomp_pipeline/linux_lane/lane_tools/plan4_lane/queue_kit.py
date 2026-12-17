@@ -1,6 +1,6 @@
 # queue_kit.py KIT [hold]: read the kit README's landing block from wt_coord and append (or hold) its queue line.
 import re,sys,os
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_coord'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_coord'
 K=sys.argv[1]; r=open(W+'/rebuild/candidates/manual/pending/2026-12-15_plan3/%s/README.md'%K).read()
 subj=re.search(r"[Qq]ueue subject:?\**:?\s*`([^`]*)`",r).group(1)
 body=''

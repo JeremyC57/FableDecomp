@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 10): state at the pause (2026-12-16 ~23:55, owner: usage nearly out, no new agents)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier notes: PAUSE_STATE_round9.md .. _round1.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Earlier notes: PAUSE_STATE_round9.md .. _round1.
 Worktree `$S/wt_p4b10` removed. Nothing committed this round. The first R7FIX report went to the coordinator (SendMessage "main").
 Round-9 scripts gate9.sh / dry9.sh / reset9.sh / commit9.sh use wt_p4b9: for the next round, copy them with the worktree name changed.
 

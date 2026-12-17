@@ -19,7 +19,7 @@ Output: <out>/ANCHORS.tsv (target, kind, egor_object, egor_proc, X, fablewin_obj
 moves that row's Ego_r object to its neighbour's (a wrong object) in the written file, marked `planted`.
 Reads only; no compile."""
 import sys, os, re, json, csv, collections
-R = "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b3"
+R = "/tmp/claude-0/s/998039617953/scratchpad/wt_p4b3"
 rec = json.load(open(sys.argv[1])); pairs_f = sys.argv[2]; out = sys.argv[3]; os.makedirs(out, exist_ok=True)
 PLANT = sys.argv[sys.argv.index("--plant") + 1].lower() if "--plant" in sys.argv else ""
 RUNS = {"I": (0x01219E90, 0x012288AF), "D": (0x012288B0, 0x0122AFFF)}

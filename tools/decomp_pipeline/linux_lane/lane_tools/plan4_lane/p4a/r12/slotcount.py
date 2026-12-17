@@ -1,7 +1,7 @@
 # slotcount.py : R11b no-build count. For each C7 / F1 tier-C row of the r11 proof tables, test R11b's four conditions against the
 # retail RTTI vftable slot table (p4a/tv/rtti.tsv), ghidra_out/rtti_bases.tsv and the current tracker record (r12/rec.json).
 import json, collections, re, sys, os
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a12'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a12'
 rec=json.load(open(S+'/p4a/r12/rec.json'))
 # slot table
 occ=collections.defaultdict(list)          # func -> [(vt, slot, col, td, cls)]

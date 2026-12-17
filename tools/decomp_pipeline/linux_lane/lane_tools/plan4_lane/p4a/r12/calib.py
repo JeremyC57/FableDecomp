@@ -2,7 +2,7 @@
 # whose RTTI hierarchy holds it at offset 0 with a col-0 vftable), compare every agree_pdb body at slot N: method name, parameters,
 # `this` qualifier and return type (llvm-undname, access / virtual / class scope stripped). Output: CALIB.tsv + summary.
 import json, collections, re, subprocess, sys
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a12'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a12'
 rec=json.load(open(S+'/p4a/r12/rec.json'))
 vt=collections.defaultdict(dict)
 for l in open(S+'/p4a/tv/rtti.tsv'):

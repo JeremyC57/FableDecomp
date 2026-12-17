@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 9): state at the pause (2026-12-16 ~23:35, context)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round8.md .. _round1.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round8.md .. _round1.
 Worktree `$S/wt_p4b9` removed at the pause. Round-9 scripts: gate9.sh / dry9.sh (+dry_check9.sh) / reset9.sh / commit9.sh (wt_p4b9; for round 10 copy with the name changed).
 Two container restarts this round (~22:08, ~22:48): trust only gate logs that end in PASS / FAIL; reset the worktree if a run died.
 

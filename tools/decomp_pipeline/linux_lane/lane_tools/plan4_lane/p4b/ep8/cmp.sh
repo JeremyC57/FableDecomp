@@ -1,6 +1,6 @@
 #!/bin/bash
 # cmp.sh ADDR LEAF [MAP] : compile HEAD's row and the edited row (edits/<same path>) with the row's catalog flags; comdat_cmp the leaf
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; export S; cd $S/wt_p4b6
+S=/tmp/claude-0/s/998039617953/scratchpad; export S; cd $S/wt_p4b6
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b6 W=$S/wt_p4b6
 a=$1; src=$(python3 -c "
 import re;ps=open('rebuild/build_candidates.ps1',encoding='utf-8-sig').read()

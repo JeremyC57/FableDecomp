@@ -1,6 +1,6 @@
 import sys,re,os
 sys.path.insert(0,'tools/decomp_pipeline/linux_lane/lane_tools/naming_batch'); import census_pairs as CP
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'
+S='/tmp/claude-0/s/998039617953/scratchpad'
 rows=sys.argv[1].split(',')
 info={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(S+'/p4a/c7/f1sel_info.tsv')}
 ent=CP.catalog('.')

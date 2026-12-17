@@ -1,7 +1,7 @@
 # intro.py TPI OUT : every introducing virtual (LF_ONEMETHOD / LF_METHODLIST entry with mprop 4 or 6) of every defined class in an
 # extracted TPI stream: class, method, vtable offset (vbaseoff), slot = offset / 4, pure (mprop 6).
 import struct, sys
-sys.path.insert(0, '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/vft1/pdb')
+sys.path.insert(0, '/tmp/claude-0/s/998039617953/scratchpad/p4a/vft1/pdb')
 from tpi import numleaf, cstr
 def load(path):
     d=open(path,'rb').read(); hs=struct.unpack_from('<I',d,4)[0]; ti=struct.unpack_from('<I',d,8)[0]; o=hs; rec={}

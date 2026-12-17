@@ -1,6 +1,6 @@
 #!/bin/bash
 # mkroot.sh <dir> : a tracker root that shares the worktree but owns copies of reloc_bindings.tsv and self_symbols.tsv
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; W=$S/wt_census; D=$1
+S=/tmp/claude-0/s/998039617953/scratchpad; W=$S/wt_census; D=$1
 rm -rf $D; mkdir -p $D/rebuild/oracles $D/rebuild/candidates/manual
 for x in tools ghidra_out docs refs; do ln -s $W/$x $D/$x; done
 for x in $W/rebuild/*; do b=$(basename $x); [ $b = oracles ] || [ $b = candidates ] || ln -s $x $D/rebuild/$b; done

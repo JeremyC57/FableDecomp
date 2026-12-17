@@ -1,5 +1,5 @@
 import json, collections, re
-N="/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wt_p4b/rebuild/candidates/manual/pending/2026-12-15_naming_census/NAMING_WORK.tsv"
+N="/tmp/claude-0/s/998039617953/scratchpad/wt_p4b/rebuild/candidates/manual/pending/2026-12-15_naming_census/NAMING_WORK.tsv"
 A=lambda s: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s)
 nw=collections.defaultdict(list)
 for l in open(N,errors='replace').read().splitlines()[1:]:

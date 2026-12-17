@@ -1,6 +1,6 @@
 #!/bin/bash
 # finish.sh : after stage.py, add the unchanged emitter owners, relabel, labels, proof, land_check stub
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; K=$S/p4a/r11b4h/kit; T=$'\t'
+S=/tmp/claude-0/s/998039617953/scratchpad; K=$S/p4a/r11b4h/kit; T=$'\t'
 cp $S/p4a/r11b4/kit/land_check.sh $K/
 for p in "007a09b0 ??0CTCWillLightning@@QAE@AAVCThing@@@Z" "007a71b0 ??0CTCBattleCharge@@QAE@AAVCThing@@@Z" "007a73f0 ??1CTCBattleCharge@@UAE@XZ" "007c3f10 ??1CTCHealLife@@UAE@XZ" "007cdc20 ??1CTCBurntEffect@@UAE@XZ" "007cdfe0 ??0CTCBurntEffect@@QAE@AAVCThing@@@Z" "007cf0b0 ??1CTCCreatureTintEffect@@UAE@XZ" "007cf110 ??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z"; do set -- $p; echo "$1$T$2" >> $K/OWNERS.tsv; echo $1 >> $K/HDR_AS_HEAD.txt; done
 { echo "address${T}module${T}name${T}manifest_name_now${T}manifest_module_now"; for l in "0079d7d0 CTCBulletTime" "007a0d80 CTCWillLightning" "007a7be0 CTCBattleCharge" "007c9170 CTCFireballSpell" "007c4420 CTCHealLife" "007cd990 CTCBurntEffect" "007cf0a0 CTCCreatureTintEffect"; do set -- $l; echo "$1${T}$2${T}OnRemove${T}FinalCleanup${T}$2"; done; } > $K/MANIFEST_RELABEL.tsv

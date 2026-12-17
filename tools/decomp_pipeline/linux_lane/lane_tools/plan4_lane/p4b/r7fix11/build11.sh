@@ -1,6 +1,6 @@
 #!/bin/bash
 # build11.sh : P4B_R7FIX at the tip: reset, prep (clean tree), apply edits.patch, build --headers --hand (tip respell_batch). Log build.log
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; export S; D=$S/p4b/r7fix11; cd $S/wt_p4b11
+S=/tmp/claude-0/s/998039617953/scratchpad; export S; D=$S/p4b/r7fix11; cd $S/wt_p4b11
 git reset -q --hard; git clean -fdq -- rebuild tools ghidra_out; git fetch -q origin FullDecomp; git checkout -q --detach origin/FullDecomp
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b11 W=$S/wt_p4b11; echo "FABLE_ROOT=$FABLE_ROOT AT=$(git rev-parse --short=10 HEAD)"
 RB=$D/rb/respell_batch_b.py

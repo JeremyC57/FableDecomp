@@ -1,7 +1,7 @@
 #!/bin/bash
 # final.sh : move the census worktree to the shared HEAD, compile the delta, aggregate everything into $S/census/out
 set -e
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; C=$S/census; W=$S/wt_census; export S
+S=/tmp/claude-0/s/998039617953/scratchpad; C=$S/census; W=$S/wt_census; export S
 OLD=$(git -C $W rev-parse HEAD); NEW=$(git -C /home/user/FableDecomp rev-parse HEAD)
 if [ "$OLD" != "$NEW" ]; then
   git -C $W checkout -q --detach $NEW
@@ -11,9 +11,9 @@ echo "HEAD $NEW"
 source $S/wine/env.sh
 export FABLE_ROOT=$W FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003 CENSUS_OVERRIDE=$C/ovr.json
 cd $W
-for w in 0 1; do CENSUS_TAG=delta- python3 $C/drv.py $w 2 > $C/logs/delta-$w.out 2>&1 & done; wait
+for w in 0 1 2 3; do CENSUS_TAG=delta- python3 $C/drv.py $w 4 > $C/logs/delta-$w.out 2>&1 & done; wait
 rm -rf $C/work/wdelta-*
-tail -qn1 $C/logs/wdelta-0.log $C/logs/wdelta-1.log
+tail -qn1 $C/logs/wdelta-[0-3].log
 # library proofs for every LIBRARY row (cheap)
 L=$(cd $C/cache && find . -name '*.tsv' -exec grep -l "^#	LIBRARY" {} + | sed 's|./||' | cut -c1-8 | sort -u)
 python3 $C/libproof.py $C/libproof.tsv $L > $C/libproof.log 2>&1

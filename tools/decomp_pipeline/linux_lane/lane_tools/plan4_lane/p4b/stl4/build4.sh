@@ -1,6 +1,6 @@
 #!/bin/bash
 # build4.sh : P4B_STL4 respell_batch flow at the tip (reset, prep --auto, assemble ports, build)
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; export S; cd $S/wt_p4b8
+S=/tmp/claude-0/s/998039617953/scratchpad; export S; cd $S/wt_p4b8
 git reset -q --hard; git clean -fdq -- rebuild tools ghidra_out; git fetch -q origin FullDecomp; git checkout -q --detach origin/FullDecomp
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b8 W=$S/wt_p4b8; echo "FABLE_ROOT=$FABLE_ROOT AT=$(git rev-parse --short=10 HEAD)"
 D=$S/p4b/stl4; rm -rf $D/out

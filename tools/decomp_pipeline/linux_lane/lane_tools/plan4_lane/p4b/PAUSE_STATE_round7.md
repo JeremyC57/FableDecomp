@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 7): state at the pause (2026-12-16, context)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round6.md .. _round1.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round6.md .. _round1.
 Worktree `$S/wt_p4b7` removed at the pause. Round-7 scripts: gate7.sh / dry7.sh (+dry_check7.sh) / reset7.sh / commit7.sh (all on wt_p4b7;
 for round 8 copy them with the worktree name changed).
 

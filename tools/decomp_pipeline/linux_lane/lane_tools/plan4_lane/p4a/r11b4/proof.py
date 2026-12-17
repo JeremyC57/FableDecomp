@@ -1,6 +1,6 @@
 # proof.py ADDRS... : R11B_PROOF lines for CTCBase slot-2 OnRemove rows (base anchor CTCBase 0x006867F0), R11b tests 1/2 + R11d item 2 (function starts)
 import json, collections, sys
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'; W=S+'/wt_p4a13'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a13'
 rec=json.load(open(S+'/p4a/r12/rec.json'))
 st=lambda a:(rec.get(a) or {}).get('status','')
 occ=collections.defaultdict(list); vt=collections.defaultdict(dict); vtva={}

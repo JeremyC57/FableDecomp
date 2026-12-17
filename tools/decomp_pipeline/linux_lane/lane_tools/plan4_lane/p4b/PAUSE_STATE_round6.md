@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 6): state at the pause (2026-12-16, context)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round5.md .. _round1.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round5.md .. _round1.
 Worktree `$S/wt_p4b6` removed at the pause (recreate: worktree add --detach $S/wt_p4b6 origin/FullDecomp). Round-6 scripts: gate6.sh / dry6.sh (+dry_check6.sh) / reset6.sh / commit6.sh (wt_p4b6). gate6p.sh is obsolete (PROC2 applied).
 
 ## Done this round

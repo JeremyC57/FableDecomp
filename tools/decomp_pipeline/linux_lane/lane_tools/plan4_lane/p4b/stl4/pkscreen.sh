@@ -1,6 +1,6 @@
 #!/bin/bash
 # pkscreen.sh ADDR [NEWSELF]: pk_all on the probe's port object; prints NEQ/NEQ_AMBIG lines whose symbol the HEAD object did not define
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; cd $S/wt_p4b8; source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b8
+S=/tmp/claude-0/s/998039617953/scratchpad; cd $S/wt_p4b8; source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b8
 a=$1; L=${2:-$(grep -P "^$a" $S/p4b/r7/R7_VARIANTS.tsv | cut -f3)}
 python3 -I -B tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py $S/p4b/stl4/obj/$a.head.obj $a --tsv --nohome=rebuild/oracles/nohome_copies.tsv 2>/dev/null | awk -F'\t' '$1!~/^#/{print $1"\t"$NF}' > $S/p4b/stl4/obj/$a.headpk
 python3 -I -B tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py $S/p4b/stl4/obj/$a.port.obj $a "--leaf=$L" --tsv --nohome=rebuild/oracles/nohome_copies.tsv --reach-vtables 2>/dev/null > $S/p4b/stl4/obj/$a.portpk

@@ -1,5 +1,5 @@
 import struct,sys
-P="/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/dl/game/Fable The Lost Chapters/Fable.exe"
+P="/tmp/claude-0/s/998039617953/scratchpad/dl/game/Fable The Lost Chapters/Fable.exe"
 d=open(P,'rb').read()
 pe=struct.unpack_from('<I',d,0x3c)[0]
 n=struct.unpack_from('<H',d,pe+6)[0]; so=struct.unpack_from('<H',d,pe+20)[0]

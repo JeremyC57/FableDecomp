@@ -1,7 +1,7 @@
 # xref.py ADDR... : retail references to each address: E8 / E9 rel32 (call / jmp) from executable sections, and absolute dwords
 # (vftable slots and other data), each absolute hit tagged when rtti.tsv lists it as a vftable slot.
 import sys, struct, os, collections
-S='/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad'
+S='/tmp/claude-0/s/998039617953/scratchpad'
 E=open(os.environ['FABLE_EXE'],'rb').read(); pe=struct.unpack_from('<I',E,0x3c)[0]; ns=struct.unpack_from('<H',E,pe+6)[0]
 so=pe+24+struct.unpack_from('<H',E,pe+20)[0]; SEC=[]
 for i in range(ns):

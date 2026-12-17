@@ -1,7 +1,7 @@
 #!/bin/bash
 # table_dry.sh : P4B_R7FIX table-only tracker dry run on a clean worktree: baseline, then reloc_bindings / self_symbols lines of each old
 # node-base spelling X respelt to its _Link_type spelling P (HAND_raw.tsv pairs), tracker again; moves in td/tracker_dry.txt
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; R=$S/p4b/r7fix; L=$R/td; W=$S/wt_p4b10
+S=/tmp/claude-0/s/998039617953/scratchpad; R=$S/p4b/r7fix; L=$R/td; W=$S/wt_p4b10
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$W; cd $W; echo FABLE_ROOT=$FABLE_ROOT
 git checkout -q -- rebuild; git status --porcelain -- rebuild | head -3
 mkdir -p $L; rm -rf $L/*

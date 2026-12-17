@@ -3,7 +3,7 @@
 # CFGDIR holds rows.tsv (addr relpath old_leaf new_leaf), extra.tsv (repo_path new_file_basename), tables.tsv (TABLE_CHANGES lines),
 # t3.tsv (T3_ADD lines), desc.tsv (DESCRIPTIVE lines), hdr_as_head.txt, optional.
 import hashlib, os, shutil, sys
-WT, KD, KIT, CFG = sys.argv[1:5]; M = os.path.dirname(os.path.abspath(__file__)); NEW = '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/p4a/c7h/new'
+WT, KD, KIT, CFG = sys.argv[1:5]; M = os.path.dirname(os.path.abspath(__file__)); NEW = '/tmp/claude-0/s/998039617953/scratchpad/p4a/c7h/new'
 ADV = 'rebuild/candidates/manual/pending/2026-12-15_plan3/' + KIT
 sha = lambda b: hashlib.sha1(b).hexdigest()
 def hsha(p):

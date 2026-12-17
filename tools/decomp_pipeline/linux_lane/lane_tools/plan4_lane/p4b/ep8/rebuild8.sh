@@ -1,6 +1,6 @@
 #!/bin/bash
 # rebuild P4B_EP8 + P4B_EP8a at the worktree tip (worktree reset first)
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; export S; cd $S/wt_p4b6
+S=/tmp/claude-0/s/998039617953/scratchpad; export S; cd $S/wt_p4b6
 git reset -q --hard; git clean -fdq -- rebuild tools ghidra_out; git fetch -q origin FullDecomp; git checkout -q --detach origin/FullDecomp
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b6 W=$S/wt_p4b6
 P=$S/p4b/ep8; rm -rf $S/p4b/kits/P4B_EP8 $S/p4b/kits/P4B_EP8a

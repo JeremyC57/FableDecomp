@@ -1,6 +1,6 @@
 # PLAN4 agent A: state, round 8 (2026-12-16; paused between kits for context)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round7.md .. _round2.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round7.md .. _round2.
 Worktree wt_p4a8 removed at handback. To resume: `git -C /home/user/FableDecomp fetch origin FullDecomp; git -C /home/user/FableDecomp worktree add
 --detach $S/wt_p4a9 origin/FullDecomp`, then `sed s/wt_p4a8/wt_p4a9/` on gate8.sh -> gate9.sh, vft2/env8.sh -> env9.sh, c7a/cmpall.sh (sources env8),
 c7/*.py (W default).

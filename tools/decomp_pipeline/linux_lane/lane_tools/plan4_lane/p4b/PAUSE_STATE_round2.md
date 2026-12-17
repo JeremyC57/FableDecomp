@@ -1,6 +1,6 @@
 # Agent B (PLAN4 round 2): state at the pause (2026-12-16, about 14:10 UTC)
 
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: `$S/p4b/`. Round 1's note: `PAUSE_STATE_round1.md`.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane: `$S/p4b/`. Round 1's note: `PAUSE_STATE_round1.md`.
 Stopped between kits (context). Nothing is half-done. The worktree `$S/wt_p4b` is removed.
 
 ## Committed this round (kit folders only, pushed to origin FullDecomp)

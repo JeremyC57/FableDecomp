@@ -2,9 +2,9 @@
 # commit4.sh KIT "subject" : commit only the kit folder from agent B's worktree ($S/wt_p4b7) on a fresh origin/FullDecomp and push; on a
 # reject, fetch and merge origin/FullDecomp with a trailered merge message (up to 4 tries). Never amends, rebases or forces.
 set -o pipefail
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; W=$S/wt_p4b7; P=rebuild/candidates/manual/pending/2026-12-15_plan3/$1
+S=/tmp/claude-0/s/998039617953/scratchpad; W=$S/wt_p4b7; P=rebuild/candidates/manual/pending/2026-12-15_plan3/$1
 TR="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01QQZuPZz9HopDchJ6W4b1nu"
+Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2"
 cd $W; git reset -q --hard; git clean -fdq -- rebuild ghidra_out tools
 git fetch -q origin FullDecomp; git checkout -q --detach origin/FullDecomp || exit 1
 rm -rf $P; mkdir -p $(dirname $P); cp -r $S/p4b/kits/$1 $P; find $P -name __pycache__ -prune -exec rm -rf {} +

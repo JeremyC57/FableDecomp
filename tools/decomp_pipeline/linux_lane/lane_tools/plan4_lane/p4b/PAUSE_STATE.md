@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 12, final agent of the session): state at the pause (2026-12-17)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Round-12 work: `$S/p4b/r7fix12/`.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Round-12 work: `$S/p4b/r7fix12/`.
 Earlier notes: PAUSE_STATE_round11.md .. _round1. Worktree `$S/wt_p4b12` removed at the pause. Round-12 scripts: gate12.sh / dry12.sh /
 reset12.sh / commit12.sh / dry_check12.sh (they use wt_p4b12: copy them with the name changed for the next worktree).
 

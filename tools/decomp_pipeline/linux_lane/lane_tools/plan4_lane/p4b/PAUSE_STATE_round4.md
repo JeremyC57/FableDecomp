@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 4): state at the pause (2026-12-16, context)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round3.md, _round2, _round1.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round3.md, _round2, _round1.
 Worktree `$S/wt_p4b4` removed at the pause. Scripts for round 4: `commit4.sh` (wt_p4b4; trailered merge message on a reject). gate3/dry3/reset3
 hard-code wt_p4b3: copy them to *4 with W=$S/wt_p4b4 before gating.
 

@@ -1,6 +1,6 @@
 # PLAN4 agent A: state at handback, round 2 (2026-12-16)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Worktree $S/wt_p4a is removed.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Worktree $S/wt_p4a is removed.
 
 ## Committed (pushed to FullDecomp)
 | kit | commit | gate | tracker moves | state |

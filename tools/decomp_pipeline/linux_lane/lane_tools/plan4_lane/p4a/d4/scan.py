@@ -1,5 +1,5 @@
 import sys, os, struct, re, collections, capstone
-S = "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad"
+S = "/tmp/claude-0/s/998039617953/scratchpad"
 EXE = open(os.environ["FABLE_EXE"], "rb").read()
 pe = struct.unpack_from("<I", EXE, 0x3c)[0]; ns = struct.unpack_from("<H", EXE, pe+6)[0]; so = pe+24+struct.unpack_from("<H", EXE, pe+20)[0]
 SEC = []

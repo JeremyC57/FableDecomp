@@ -1,6 +1,6 @@
 # Agent B (PLAN4 round 1): state at the pause (2026-12-16, about 12:50 UTC)
 
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: `$S/p4b/`. Wave 1 of the brief is done.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane: `$S/p4b/`. Wave 1 of the brief is done.
 Stopped between kits (context). Nothing is half-done; the worktree `$S/wt_p4b` is removed at handback.
 
 ## Committed (kit folders only, pushed to origin FullDecomp)

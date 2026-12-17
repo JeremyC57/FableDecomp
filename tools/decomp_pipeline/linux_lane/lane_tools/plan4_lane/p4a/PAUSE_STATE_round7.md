@@ -1,6 +1,6 @@
 # PLAN4 agent A: state, round 7 (2026-12-16; in progress)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round6.md .. _round2.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round6.md .. _round2.
 Worktree: $S/wt_p4a7. `gate7.sh` and `vft2/env7.sh` point at it.
 
 ## Committed this round

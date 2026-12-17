@@ -1,6 +1,6 @@
 # PLAN4 agent A: state, round 14 (2026-12-17; final round of the session, handback)
 
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round13.md .. _round2.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round13.md .. _round2.
 The worktree wt_p4a14 is removed at handback. To resume:
 1. Fetch, then `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a15 origin/FullDecomp`.
 2. Run `sed s/wt_p4a14/wt_p4a15/g` on gate14.sh -> gate15.sh, vft2/env14.sh -> env15.sh, and the W= line of r11b2/proof.py and r11b5/proof.py.

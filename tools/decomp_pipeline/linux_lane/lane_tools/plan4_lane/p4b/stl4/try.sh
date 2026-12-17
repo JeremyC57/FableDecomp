@@ -1,6 +1,6 @@
 #!/bin/bash
 # try.sh ADDR... : for each binder try defsets A, C, B, D; stop at the first LEAFEQ PASS with gainedNEQ 0; log to res/ADDR.txt
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; export S; cd $S/p4b/stl4; mkdir -p res
+S=/tmp/claude-0/s/998039617953/scratchpad; export S; cd $S/p4b/stl4; mkdir -p res
 for a in "$@"; do
   for d in A C B D; do
     T=40 ./run.sh $a AUTO $d > res/$a.$d.txt 2>&1

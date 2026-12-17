@@ -1,7 +1,7 @@
 #!/bin/bash
 # replay_dw.sh KIT OUT : the real shared gate with P4B_TOOLS_DW overlaid (patched land_check.sh + datum_witness.py from $S/p4b/tools_dw/b),
 # on agent B's worktree at the tip with the kit placed; records the datum_witnesses.tsv diff the gated tree holds (what the landing commits).
-S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; export S
+S=/tmp/claude-0/s/998039617953/scratchpad; export S
 bash $S/p4b/reset.sh $1 || exit 1
 source $S/wine/env.sh >/dev/null 2>&1; export FABLE_ROOT=$S/wt_p4b W=$S/wt_p4b; cd $FABLE_ROOT
 KK=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit

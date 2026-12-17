@@ -1,5 +1,5 @@
 # Agent B (PLAN4 round 5): state at the pause (2026-12-16, context)
-S = /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round4.md .. _round1.
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Earlier: PAUSE_STATE_round4.md .. _round1.
 Worktree `$S/wt_p4b5` removed at the pause. Round-5 scripts: gate5.sh / dry5.sh / reset5.sh / commit5.sh (hard-code wt_p4b5: copy to *6
 with W=$S/wt_p4b6). gate5p.sh = gate5 plus the PROC2 patches (replay form). dry5.sh calls `dry_check5.sh` (names14 dry_check plus step
 dry4o: appends the kit's DATUM_WITNESSES / EINIT_ANCHORS / EINIT_THUNKS lines unmeasured before the tracker, so EXPECTED_MOVES = the gate's).
