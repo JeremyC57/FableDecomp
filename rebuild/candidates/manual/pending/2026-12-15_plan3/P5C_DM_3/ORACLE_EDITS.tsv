@@ -1,0 +1,3 @@
+address	field	old	new
+006b2660	name	CDefinitionManager::GetDef_006b2660	CDefinitionManager::GetDef<CSoundThemeDef>
+007c3a60	name	CDefinitionManager::GetDef_007c3a60	CDefinitionManager::GetDef<CSpecialAbilitiesDrainLifeDef>

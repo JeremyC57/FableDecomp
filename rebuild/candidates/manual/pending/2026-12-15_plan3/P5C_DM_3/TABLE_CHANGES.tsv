@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??$GetDef@$$CBVCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager_Calls@@QAE_NJAAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z	007c3a60	007c3040	respell_batch P5C_DM_3: every binder of this spelling is respelt (007c3040)
+delete	?GetClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	009ad2e0	009b0ac0	respell_batch P5C_DM_3: every binder of this spelling is respelt (009b0ac0)
+delete	?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z	009ad410	006e11f0	respell_batch P5C_DM_3: every binder of this spelling is respelt (006e11f0)
+delete	?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	006b2660	006b1900	respell_batch P5C_DM_3: every binder of this spelling is respelt (006b1900)

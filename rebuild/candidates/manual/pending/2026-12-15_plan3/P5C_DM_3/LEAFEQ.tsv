@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+006b1900	?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z	?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z	?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+006b2660	?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+007c3040	?SetAICast@CTCDrainLife@@QAEXJJ@Z	?SetAICast@CTCDrainLife@@QAEXJJ@Z	??$GetDef@$$CBVCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager_Calls@@QAE_NJAAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z	??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z
+007c3a60	?GetDef_007c3a60@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z
+009acca0	?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z
+006b1d30	?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z	?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z
