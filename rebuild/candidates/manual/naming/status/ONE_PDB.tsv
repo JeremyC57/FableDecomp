@@ -565,12 +565,14 @@ address	set	witnessed_by_other_row	symbol
 00486c30	fablewin	n	?ProcessWhilePaused@CInputProcessPhotojournalCapture@@UBE_NXZ
 0048a3d0	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ
 0048a400	fablewin	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+0048ad60	fablewin	n	?Release@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXXZ
 0048afb0	fablewin	y	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
 0048b160	fablewin	y	??$?RVCThingVillage@@@CThingCompare_Nearest@@QBEPAVCThingVillage@@PAV1@0@Z
 0048b220	fablewin	y	??$?R$$CBVCThingVillage@@@CThingCompare_Nearest@@QBEPBVCThingVillage@@PBV1@0@Z
 0048b2f0	fablewin	n	??R?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@QBE_NPBVCThing@@VCCharString@@@Z
 0048b3a0	fablewin	n	?ProcessWhilePaused@CInputProcessConsole@@UBE_NXZ
 0048bd20	fablewin	y	??4?$CIntelligentPointer@VCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z
+0048c5a0	fablewin	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
 0048c5c0	fablewin	y	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
 0048cec0	fablewin	y	??1CInputProcessZTarget@@UAE@XZ
 0048d520	fablewin	y	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
@@ -624,9 +626,11 @@ address	set	witnessed_by_other_row	symbol
 004b6a80	fablewin	n	??1?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAE@XZ
 004b6ad0	fablewin	y	?DeleteData@?$CCountedPointer@VCScriptBase@@@@SIXPAX@Z
 004b6ae0	fablewin	y	?DeleteData@?$CCountedPointer@VCScriptDataBase@@@@SIXPAX@Z
+004b6b30	fablewin	n	?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ
 004b75e0	fablewin	n	??_GCCharString@@QAEPAXI@Z
 004b7650	fablewin	n	??4?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEAAU01@ABU01@@Z
 004b77e0	fablewin	n	??_GCCharString@@QAEPAXI@Z
+004b7d40	fablewin	n	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
 004b8660	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@H@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 004b86b0	fablewin	n	??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ
 004b87d0	fablewin	y	?size@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBEIXZ
@@ -2793,6 +2797,8 @@ address	set	witnessed_by_other_row	symbol
 007d21f0	fablewin	n	?GetInterfaceType@CTCTavernGameCoinBase@@UBE?AW4ETCInterfaceType@@XZ
 007d4b30	fablewin	n	?Release@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXXZ
 007d4b70	fablewin	n	??1?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@XZ
+007d5c00	fablewin	n	?Release@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXXZ
+007d5ca0	fablewin	n	??1?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@XZ
 007d7950	fablewin	n	??1CCardDef@@UAE@XZ
 007d79c0	fablewin	n	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z
 007d7a00	fablewin	n	??0CCardDef@@QAE@XZ
@@ -4938,6 +4944,8 @@ address	set	witnessed_by_other_row	symbol
 00b5baf0	fablewin	n	?PeekSceneFilterFlags@CEngineScreenEffectColourFilter@@UBEKXZ
 00b5eaf0	fablewin	y	?PeekSceneFilterFlags@CEngineScreenEffectRadialBlurRenderer@@UBEKXZ
 00b61a10	fablewin	n	?PeekSceneFilterFlags@CEngineScreenEffectGlowRenderer@@UBEKXZ
+00b66b90	fablewin	n	?Release@?$CDefPointer@$$CBVCSkyDef@@@@QAEXXZ
+00b66bf0	fablewin	n	??1?$CDefPointer@$$CBVCSkyDef@@@@QAE@XZ
 00b66c10	fablewin	n	?GetTexture@CGraphicInfoFrame@@QBE_NPAPBVCTexture@@KK@Z
 00b66de0	fablewin	n	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ
 00b67040	fablewin	n	??0CLandscapeGPUUpdateQueue@@QAE@XZ
@@ -7915,7 +7923,9 @@ address	set	witnessed_by_other_row	symbol
 0126baf4	egod	y	??_7CTCHeroRangedAttacks@@6B@
 0126bb94	egod	y	??_7CTCBerserk@@6B@
 0126be84	egod	y	??_7CTCDivineWrath@@6B@
+0126bf2c	fablewin	y	?GUMPH@?JK@??FrameUpdate@CTCDivineWrath@@UAEXXZ@4MB
 0126bfdc	egod	y	??_7CTCUnholyPower@@6B@
+0126c04c	fablewin	y	?GUMPH@?JK@??FrameUpdate@CTCUnholyPower@@UAEXXZ@4MB
 0126c09c	egod	y	??_7CTCForcePushed@@6B@
 0126c154	egod	y	??_7CTCShopKeeper@@6B@
 0126c2b4	egod	y	??_7CTCSummonSpell@@6B@
@@ -10460,6 +10470,7 @@ address	set	witnessed_by_other_row	symbol
 01396fcc	egod	y	?D3DTextureTransformModeTable@CRenderStateManager@@0PAKA
 01396ff4	egod	y	?D3DMaterialColourSourceTable@CRenderStateManager@@0PAKA
 01397098	egod	y	?g_uCP@@3IA
+013971f8	egor	y	?mult@?1??Process@CSteeringAgent@@QAEXXZ@4MA
 01398658	egod	n	?SDividingPlaneNormalTable@?A0xc9698b9e@@3PAVC3DVector@@A
 0139950c	egod	y	?RenderingEnabled@NParticleEngine@@3_NA
 0139ac60	egod	y	?OcclusionGroupDelay@CEngineSceneGrid@@0KA
