@@ -1,0 +1,11 @@
+address	head_leaf	new_leaf	map_old	map_new
+00bb18d0	?M@C_00bb18d0@@QAEHHHH@Z	?RenderPrimitive@CEnginePrimitiveManager2DSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+00b38820	?M@C_00b38820@@QAE_NHHH@Z	?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
+00b38810	?M@C_00b38810@@QAEHH@Z	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z
+00a19b00	?M@C_00a19b00@@QAEPAXXZ	?GetCurrentDestination@CNavigatorFlyer@@UBEABVC3DVector@@XZ
+004df477	?M@C004df477@@QAEPAXXZ	?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+004df47b	?M@C004df47b@@QAEPAXXZ	?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+00987ee0	?M@C00987ee0@@QAEKXZ	?CountReferences@CPixelShader@@EAEKXZ
+006b7310	?M@C_006b7310@@QAEPAXXZ	?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ
+006b7330	?M@C_006b7330@@QAEPAXXZ	?PeekSunVector@CEnvironment@@UBEABVC3DVector@@XZ
+006b7340	?M@C_006b7340@@QAEPAXXZ	?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ
