@@ -1,5 +1,9 @@
 // CTCContainer::OnSerialise(CPersistContext&, bool) -- persist the container's items as def names ("ContainerContents")
-// Leaf: ?OnSerialise@CTCContainer@@
+// Leaf: ?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
+// Identity (PLAN5 agent A, 2026-12-17; coordinator ruling, option a): Ego_r.pdb / FableWin.pdb ?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z,
+//   protected virtual, slot 1 of CTCContainer 0x012693AC (R11b base anchor: CTCBase::OnSerialise 0x00686960 at the same slot); the local model's
+//   CTCBase part is a polymorphic local base (CTCBase_008ed2b0: engine/CTCBase.h's name is taken) so the override is virtual. The binder
+//   0x0074E240 calls it through engine/CTCContainer.h's opt-in FABLE_RETAIL_CTCCONTAINER_ONSERIALISE.
 // Retail 0x008ED2B0, 0xB7 bytes, thiscall `ret 8` (CTCContainer::OnSerialise(CPersistContext&, bool), the bool unused).
 //   Manifest label "Persist_TransferContainerContents" is descriptive; the PDB name set has
 //   `?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z`.
@@ -159,11 +163,17 @@ public:
     template <class T> void TransferVector(const char* name, std::vector<T>& value);   // <CCharString> 0x0049B8D0
 };
 
-class CTCContainer {
+class CTCBase_008ed2b0 {                         // the CTCBase part (vptr, parent thing, flags: 0xc bytes)
 public:
-    unsigned char _base[0xc];                   // +0x00 CTCBase (vptr, parent thing, flags)
+    virtual ~CTCBase_008ed2b0();                // slot 0
+    unsigned char _pad04[0x8];                  // +0x04
+};
+
+class CTCContainer : public CTCBase_008ed2b0 {
+public:
     std::vector<CContainerItem> ContainerItems;   // +0x0c
-    void OnSerialise(CPersistContext& context, bool savedInGame);
+protected:
+    virtual void OnSerialise(CPersistContext& context, bool savedInGame);   // slot 1
 };
 
 void CTCContainer::OnSerialise(CPersistContext& context, bool)

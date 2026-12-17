@@ -1,4 +1,7 @@
 // NParticleEngine::CPSCSingleSprite::WriteBinary(CDataOutputStream*) -- serialize the single-sprite renderer's settings, then the spline base's
+// Leaf: ?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+// Identity (PLAN5 agent A, 2026-12-17): Ego_r.pdb / FableWin.pdb ?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (const virtual,
+// reference), slot 16 of CPSCSingleSprite 0x0129FB84; the local spline base is polymorphic and the base call binds 0x00B21630's PDB self.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B06060, 573 bytes (vtable slot 16 of CPSCSingleSprite, 0x0129FB84).
 // Callees (lane names, as in the landed CPSCAttractor/CPSCLight WriteBinary): WriteLong 0x00993EB0, WriteColour
@@ -15,8 +18,8 @@ class CRGBColour { public: union { struct { unsigned char B, G, R, A; }; unsigne
 class CEnginePrimitiveHandle { public: long Index; long Generation; };
 namespace NParticleEngine {
 class CPSCSplineBase { public:
-    unsigned char _base[0x34];                          // CPSCBase + spline data (retail size)
-    void WriteBinary(CDataOutputStream* out);           // 0x00B21630
+    virtual void WriteBinary(CDataOutputStream& out) const;   // 0x00B21630
+    unsigned char _base[0x30];                          // CPSCBase + spline data after the vptr (retail size 0x34)
 };
 class CPSCSingleSprite : public CPSCSplineBase { public:
     long SpriteBankIndex;                               // +0x34
@@ -57,11 +60,11 @@ class CPSCSingleSprite : public CPSCSplineBase { public:
     bool UsePosition;                                   // +0x95
     bool UseSplinePoints;                               // +0x96
     bool EnteringTimelineEnd;                           // +0x97
-    void WriteBinary(CDataOutputStream* out);
+    virtual void WriteBinary(CDataOutputStream& out) const;
 };
-void CPSCSingleSprite::WriteBinary(CDataOutputStream* destination)
+void CPSCSingleSprite::WriteBinary(CDataOutputStream& destination) const
 {
-    CDataOutputStream* out = (CDataOutputStream*)destination;
+    CDataOutputStream* out = &destination;
     out->WriteSLONG(SpriteBankIndex);
     out->WriteColour(StartColour);
     out->WriteColour(MidColour);

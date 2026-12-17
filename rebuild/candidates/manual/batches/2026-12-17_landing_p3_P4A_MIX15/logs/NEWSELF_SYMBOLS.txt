@@ -1,0 +1,6 @@
+??_GCGameScriptThing@@UAEPAXI@Z
+?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
+?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z
+?WriteBinary@CPSCSingleSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z

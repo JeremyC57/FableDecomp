@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008d4740   RELOCATION_MATCH PASS   ~CGameScriptThing
+008d4720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  008d4740 RELOCATION_MATCH CGameScriptThing::??1CGameScriptThing@@UAE@XZ
+  008d4720 RELOCATION_MATCH CGameScriptThing::??_GCGameScriptThing@@UAEPAXI@Z

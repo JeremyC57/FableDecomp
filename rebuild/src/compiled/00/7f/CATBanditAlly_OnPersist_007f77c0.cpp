@@ -1,5 +1,5 @@
-// CAT_BanditAlly::OnPersist(CPersistContext*, long) -- persists DeactivateAfterSetTime (+0x20, signed char) and FramesAfterActivationToDeactivate (+0x24, long) through two typed context transfers with zero defaults
-// Leaf: OnPersist
+// CTCActivationReceptorBase::OnSerialise(CPersistContext&, bool) -- persists DeactivateAfterSetTime (+0x20, signed char) and FramesAfterActivationToDeactivate (+0x24, long) through two typed context transfers with zero defaults
+// Leaf: ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F77C0, oracle length 70 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,20 +11,20 @@
 // overlap). The second member's address is formed in place (`add esi,0x24 ; push esi`,
 // GOTCHAS). The second argument is unused by this body. Member types follow the default's
 // store width. One of 9 bodies of this shape.
+// Identity (PLAN5 agent A, 2026-12-17): Ego_r.pdb / FableWin.pdb ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z (the
+// PDB members DeactivateAfterSetTime +0x20 / FramesAfterActivationToDeactivate +0x24 are the two transferred fields); slot 1 of
+// CTCActivationReceptorBase 0x01271F7C (and its Door / Relay / Chest tables), the override of CTCBase::OnSerialise 0x00686960. Was the made-up
+// CAT_BanditAlly::OnPersist on a local pad model; now the shared header through its F1-H1 opt-in FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ONSERIALISE.
+#define FABLE_RETAIL_ACTIVATION_RECEPTOR_FRAME_PASS32
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ONSERIALISE
 class CPersistContext { public:
     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // 0x004045C0 Transfer<bool>, 0x004106F0 Transfer<unsigned long> (agentNF19: Ego_r/FableWin ??$Transfer@_N@.. / ??$Transfer@K@..)
 };
+#include "engine/CTCActivationReceptorBase.h"
 
-struct CAT_BanditAlly {
-    unsigned char _pad[0x20];
-    bool m_20;                        // +0x20 "DeactivateAfterSetTime"
-    unsigned char _pad2[0x3];
-    unsigned long m_24;               // +0x24 "FramesAfterActivationToDeactivate"
-    void OnPersist(CPersistContext* context, long unused);
-};
-
-void CAT_BanditAlly::OnPersist(CPersistContext* context, long unused)
+void CTCActivationReceptorBase::OnSerialise(CPersistContext& context, bool)
 {
-    context->Transfer<bool>("DeactivateAfterSetTime", m_20, false);
-    context->Transfer<unsigned long>("FramesAfterActivationToDeactivate", m_24, 0);
+    context.Transfer<bool>("DeactivateAfterSetTime", DeactivateAfterSetTime, false);
+    context.Transfer<unsigned long>("FramesAfterActivationToDeactivate", FramesAfterActivationToDeactivate, 0);
 }

@@ -1,4 +1,7 @@
 // NParticleEngine::CPSCSplineBase::WriteBinary(CDataOutputStream&) -- write the spline's control-point count and points (from a copy of the array), then a presence flag and the body of the random-offset and pos-param data when they exist
+// Leaf: ?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+// Identity (PLAN5 agent A, 2026-12-17): Ego_r.pdb / FableWin.pdb ?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (const virtual), slot 16;
+// the derived WriteBinary rows 0x00B1AFF0 / 0x00B06060 call it through the same spelling.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B21630, length 192 bytes. Virtual: slot 16 of
@@ -64,10 +67,10 @@ class CPSCSplineBase : public CPSCBase { public:          // vtable 0x012A0B14
     CCardinalSpline                           Spline;                 // +0x10
     CCountedPointer<CSplineRandomOffsetData>  SplineRandomOffsetData; // +0x24
     CCountedPointer<CSplinePosParamData>      SplinePosParamData;     // +0x2c
-    virtual void WriteBinary(CDataOutputStream& stream);
+    virtual void WriteBinary(CDataOutputStream& stream) const;
 };
 
-void CPSCSplineBase::WriteBinary(CDataOutputStream& stream)
+void CPSCSplineBase::WriteBinary(CDataOutputStream& stream) const
 {
     unsigned long count = Spline.ControlPoints.Size();
     stream.WriteULONG(count);

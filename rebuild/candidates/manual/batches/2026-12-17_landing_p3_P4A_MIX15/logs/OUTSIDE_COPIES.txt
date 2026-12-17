@@ -1,0 +1,2 @@
+OUTSIDE	0x008D4720 new self (pickany) v 0x008CFF60 (pickany): ??_GCGameScriptThing@@UAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x008CFF60's own copy at HEAD: pre-existing, listed; reached by alias: ??_ECGameScriptThing@@UAEPAXI@Z (weak, default this copy) from .rdata]
+OUTSIDE	0x008D4720 new self (pickany) v 0x008D0250 (pickany): ??_GCGameScriptThing@@UAEPAXI@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x008D0250's own copy at HEAD: pre-existing, listed; reached by alias: ??_ECGameScriptThing@@UAEPAXI@Z (weak, default this copy) from .rdata]

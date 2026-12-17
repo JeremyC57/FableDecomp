@@ -12865,7 +12865,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z	00466a75	0074c5f0
 ?TransferIn@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAVCDefIndex@@@Z	00a3e0d0	0074cda0
 ?TransferOut@?$CPersistTraits@VCDefIndex@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAVCDefIndex@@@Z	00a3e180	0074cdd0
-?Persist@CTCContainer_Calls@@UAEXPAVCPersistContext@@_N@Z	008ed2b0	0074e240
+?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	008ed2b0	0074e240
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCChestDef@@@@@Z	0074f7d0	00750050
 ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ	0070b460	00732950
 ?GetMeshBank@CAnimateThing@@QAEPAVCMeshDataBank@@XZ	0070c0d0	00753930
@@ -12996,7 +12996,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ	0082d2d0	007f50b0
 ?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z	007ea2f0	007f5950
 ??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z	007f6fd0	007f7040
-?OnSerialise@CTCActivationReceptorBase@@QAEXAAVCPersistContext@@_N@Z	007f77c0	007f7600
+?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z	007f77c0	007f7600
 ?_For_each@@YI?AVCInformTriggerOfReceptorDeath@@PAPAVCThing@@0V1@@Z	007f7b70	007f7850
 ?g_LevitationOffset@@3VC3DVector@@A	01384494	007f8220
 ?g_levitationOffset@@3VC3DVector@@A	01384494	007f8300
@@ -13684,7 +13684,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z	00af4ee0	00af5960
 ?GetEmitterCost@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z	00aed020	00b0c7b0
 ??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0074ca20	00b1a640
-?WriteBinary@CPSCSplineBase@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b21630	00b1aff0
+?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b21630	00b1aff0
 ?GetPointAtPos@CPSCSplineBase@NParticleEngine@@QAEXAAUCParticleUpdateParameters@@PAVC3DVector@@MM@Z	00b21940	00b1b030
 ??0CCardinalSpline@@QAE@ABVC3DVector@@0M_N@Z	00a56aa0	00b21530
 ?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z	00b20b10	00b21630
@@ -42947,7 +42947,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CFirstPerson_dtor@@YIXPAUCFirstPerson@@@Z	0056e0e0	00873b40
 ?CFrontEndScreen_dtor@@YIXPAUCFrontEndScreen@@@Z	0054e450	0054e580
 ?CGameScriptThingManager_dtor@@YIXPAVCGameScriptThingManager@@@Z	004bb600	004bb7f0
-?CGameScriptThing_dtor@@YIXPAVCGameScriptThing@@@Z	008d4740	008d4720
+??1CGameScriptThing@@UAE@XZ	008d4740	008d4720
 ?CGraphicBankManager_dtor@@YIXPAVCGraphicBankManager@@@Z	009f86c0	009f8af0
 ?CGraphicDataBank_dtor@@YIXPAVCGraphicDataBank@@@Z	009febc0	00a01800
 ?CGroundNavigatorExternalInterface_dtor@@YIXPAVCGroundNavigatorExternalInterface@@@Z	006cdd50	006ce710
@@ -46092,3 +46092,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@ABU?$pair@JJ@2@@Z	00ad24f0	00ad24f0
 ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@ABVCCharString@@@Z	00cd2884	00cd2884
 ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@ABVCCharString@@@Z	00cd28bc	00cd3d2e
+?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	00b21630	00b06060
+??_GCGameScriptThing@@UAEPAXI@Z	008d4720	008d4740
+?OnSerialise@CTCContainer@@MAEXAAVCPersistContext@@_N@Z	008ed2b0	00750010

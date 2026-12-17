@@ -20,6 +20,13 @@ public:
     virtual void FrameUpdate();
     virtual void Activate() = 0;
     virtual void Deactivate() = 0;
+#ifdef FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ONSERIALISE
+// PLAN5 agent A (2026-12-17, F1-H1): Ego_r.pdb / FableWin.pdb ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z, the
+// override of CTCBase slot 1 (0x007F77C0 sits in slot 1 of CTCActivationReceptorBase 0x01271F7C and its Door / Relay / Chest tables).
+// Declaration only: no new slot, no layout change.
+protected:
+    virtual void OnSerialise(CPersistContext&, bool);                    // slot 1, 0x007F77C0
+#endif // FABLE_RETAIL_CTCACTIVATIONRECEPTORBASE_ONSERIALISE
 protected:
     enum ELogicType { LOGIC_TYPE_NULL, LOGIC_TYPE_AND, LOGIC_TYPE_OR, LOGIC_TYPE_NOR, LOGIC_TYPE_NAND };
     typedef std::vector<CThing*> TTriggerContainer;

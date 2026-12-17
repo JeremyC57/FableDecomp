@@ -1,4 +1,7 @@
 // NParticleEngine::CPSCSpline::WriteBinary(CDataOutputStream*) -- writes the bounce and speed-scaling flags and the animation speed, then the CPSCSplineBase data
+// Leaf: ?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+// Identity (PLAN5 agent A, 2026-12-17): Ego_r.pdb / FableWin.pdb ?WriteBinary@CPSCSpline@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (const virtual, reference),
+// slot 16 of CPSCSpline 0x012A0934; the base call binds ?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z (0x00B21630's PDB self).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B1AFF0, length 58 bytes.
 // Callees: CDataOutputStream::WriteEBOOL @ 0x00993E30 (x2), CDataOutputStream::WriteFloat @ 0x00993EE0,
 // NParticleEngine::CPSCSplineBase::WriteBinary @ 0x00B21630.
@@ -21,7 +24,7 @@ public:
 namespace NParticleEngine {
 class CPSCSplineBase : public CBase { public:
     unsigned char _body[0x30];              // +0x04 .. +0x34 (CPSCBase part, SplineAnimSpeed, Spline, the two counted data pointers)
-    void WriteBinary(CDataOutputStream* out);   // 0x00B21630
+    virtual void WriteBinary(CDataOutputStream& out) const;   // 0x00B21630
 };
 
 class CPSCSpline : public CPSCSplineBase { public:        // vtable 0x012A0934
@@ -30,14 +33,14 @@ class CPSCSpline : public CPSCSplineBase { public:        // vtable 0x012A0934
     bool  SplineBounce;                     // +0x39
     bool  ScaleSplineSpeed;                 // +0x3a
     float SplineAnimSpeed;                  // +0x3c
-    void WriteBinary(CDataOutputStream* out);
+    virtual void WriteBinary(CDataOutputStream& out) const;
 };
 
-void CPSCSpline::WriteBinary(CDataOutputStream* out)
+void CPSCSpline::WriteBinary(CDataOutputStream& out) const
 {
-    out->WriteEBOOL(SplineBounce);
-    out->WriteEBOOL(ScaleSplineSpeed);
-    out->WriteFloat(SplineAnimSpeed);
+    out.WriteEBOOL(SplineBounce);
+    out.WriteEBOOL(ScaleSplineSpeed);
+    out.WriteFloat(SplineAnimSpeed);
     CPSCSplineBase::WriteBinary(out);
 }
 }

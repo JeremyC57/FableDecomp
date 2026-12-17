@@ -1,0 +1,10 @@
+?CGameScriptThing_dtor@@YIXPAVCGameScriptThing@@@Z	008d4740
+?CGameScriptThing_scalar_deleting_destructor@@YIPAXPAVCGameScriptThing@@HI@Z	008d4720
+?OnPersist@CAT_BanditAlly@@QAEXPAVCPersistContext@@J@Z	007f77c0
+?OnSerialise@CTCActivationReceptorBase@@QAEXAAVCPersistContext@@_N@Z	007f77c0
+?OnSerialise@CTCContainer@@QAEXAAVCPersistContext@@_N@Z	008ed2b0
+?Persist@CTCContainer_Calls@@UAEXPAVCPersistContext@@_N@Z	008ed2b0
+?WriteBinary@CPSCSingleSprite@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b06060
+?WriteBinary@CPSCSpline@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b1aff0
+?WriteBinary@CPSCSplineBase@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z	00b21630
+?WriteBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataOutputStream@@@Z	00b21630

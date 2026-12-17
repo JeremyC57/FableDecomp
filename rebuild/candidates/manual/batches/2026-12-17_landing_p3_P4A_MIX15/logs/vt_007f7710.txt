@@ -1,0 +1,4 @@
+007f7710.obj ??_7CTCActivationReceptorBase@@6B@ retail 01271f7c slots 1 BAD notes 0
+  0 BAD 007f7a50 ?v00@CTCActivationReceptorBase@@UAEXXZ want ?ScalarDeletingDestructor@CTCActivationReceptorBase@@QAEPAXI@Z
+  RETAIL_LONGER next dword 007f77c0 is a manifest function start
+GATE2 BAD
