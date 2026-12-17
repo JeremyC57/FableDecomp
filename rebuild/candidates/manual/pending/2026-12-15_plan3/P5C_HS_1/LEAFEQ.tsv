@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+0057a8af	?GetHeroStatExperience@CTCHeroStats_Retail@@QBEJJ@Z	?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z
+0057a90b	?GetMaxExtraMaxHealth@CTCHeroStats_Retail@@QBEMXZ	?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ
+0057a962	?GetMaxExtraMaxStamina@CTCHeroStats_Retail@@QBEJXZ	?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ
+0057aa5b	?GetFavouriteAbility@CTCHeroStats_Retail@@QBEJXZ	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ
+0057aaa8	?GetNumberOfAbilityCasts@CTCHeroStats_Retail@@QBEJXZ	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ
+0057ac29	?HasMarriageInState@CTCHeroStats_Retail@@QAE_NJ@Z	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z
+0057acc4	?GetHeroSexuality@CTCHeroStats_Retail@@QBEJXZ	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ
+0057ad1d	?GetNumberOfCurrentSpouses@CTCHeroStats_Retail@@QAEJXZ	?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ

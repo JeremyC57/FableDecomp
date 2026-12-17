@@ -1,0 +1,857 @@
+diff --git a/rebuild/include/engine/CTCHeroStats.h b/rebuild/include/engine/CTCHeroStats.h
+index 4a5b5ec491..bfb3ae50a5 100644
+--- a/rebuild/include/engine/CTCHeroStats.h
++++ b/rebuild/include/engine/CTCHeroStats.h
+@@ -26,6 +26,9 @@ class CPersistContext;
+ enum EHeroSexuality;                                         // MS forward enum
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++enum EMarriageState;                                         // MS forward enum (HasMarriageInState)
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROSTATS_MARRIAGE
+ #ifdef FABLE_RETAIL_CTCWIFE_MARRY
+ class CThingBuilding;
+@@ -544,6 +547,21 @@ public:
+     // 0x00620481).
+     long GetRenownLevel() const { return RenownLevel; }
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++    // P5C round 10 opt-in (the CTCHeroStats self rows 0x0057A730..0x0057AC4B; needs FABLE_RETAIL_CTCHEROSTATS_SERIALISE): out-of-line
++    // retail members the declarations above lack, declaration only (no layout change). Ego_r.pdb ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z,
++    // ?SetMoney@CTCHeroStats@@QAEXJ_N@Z, ?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z, ?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ,
++    // ?ResetTrainingStatus@CTCHeroStats@@QAEXXZ and the private ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z.
++public:
++    void SetMaxStamina(long max_stamina);                                // 0x0057A730
++    void SetMoney(long amount, bool count_transaction);                  // 0x0057A774
++    long GetMaxBoastingCrowdForRenownLevel(long renown_level) const;     // 0x0057AB6A
++    bool HasCurrentMarriage() const;                                     // 0x0057AC4B
++    void ResetTrainingStatus();                                          // 0x0057ADB8
++private:
++    bool HasMarriageInState(EMarriageState state) const;                 // 0x0057AC29
++public:
++#endif
+ #elif defined(FABLE_RETAIL_CTCHEROSTATS_FINEPAID)
+     // Retail opt-in (wf17, row 0x007E2A60 CTCFineDialogue::GlobalUpdate): Ego_r.pdb ?AddMoney@CTCHeroStats@@QAEXJ_N@Z (0x0057B327),
+     // ?KickHeroToMostRecentSafeRegion@CTCHeroStats@@QAEXXZ (0x0057DF85, out of line), and the inline Ego_r.pdb accessors
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_Drink_0057a82a.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_Drink_0057a82a.cpp
+index 38f1d3a9e9..272998f37b 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_Drink_0057a82a.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_Drink_0057a82a.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Drink@CTCHeroStats@@QAEXM@Z
+ // CTCHeroStats::Drink(float) -- pours a drink into the beer reservoir (scaled by the current drink multiplier), counts it, and makes the next drink count for less
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A82A, 74 bytes.
+ // Callee: CTCBase::GetDefinitionManager() @ 0x006869D0 (ParentThing's definition holder; +0xDC its CDefPointer<CHeroStatsDef>).
+@@ -15,39 +16,29 @@
+ // not 16): NumberOfDrinks +0xF0 (PDB +0xF8), BeerReservoir +0x1A0 (PDB +0x1B8), DrinkAffectMultiplier +0x1A4
+ // (PDB +0x1BC); CHeroStatsDef::DrinkAffectMultiplierMultiplier +0x88 (PDB +0x90).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CHeroStatsDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCHeroStats.h"
+ 
+-class CHeroStatsDef { public:
+-    unsigned char _pad_0x00[0x88];
+-    float         DrinkAffectMultiplierMultiplier;     // +0x88 (PDB +0x90)
+-};
+-
+-class CGameDefinitionManager { public:
+-    unsigned char  _pad_0x00[0xDC];
+-    CHeroStatsDef* PHeroStatsDef;              // +0xDC CDefPointer<const CHeroStatsDef>::Object
+-};
+-
+-class CTCBase
+-{
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+-};
+-
+-struct CTCHeroStats_Retail : public CTCBase {
+-    void*         __vftable;                   // +0x00
+-    void*         ParentThing;                 // +0x04 CTCBase
+-    unsigned char _pad_0x08[0xE8];
+-    long          NumberOfDrinks;              // +0xF0 (PDB +0xF8)
+-    unsigned char _pad_0xf4[0xAC];
+-    float         BeerReservoir;               // +0x1A0 (PDB +0x1B8)
+-    float         DrinkAffectMultiplier;       // +0x1A4 (PDB +0x1BC)
+-
+-    void Drink(float amount);
+-};
+-
+-void CTCHeroStats_Retail::Drink(float amount)
++void CTCHeroStats::Drink(float drink)
+ {
+-    BeerReservoir += DrinkAffectMultiplier * amount;
++    BeerReservoir += DrinkAffectMultiplier * drink;
+     float sobering = 1.0f - GetDefinitionManager().PHeroStatsDef->DrinkAffectMultiplierMultiplier;
+     ++NumberOfDrinks;
+-    DrinkAffectMultiplier *= 1.0f - sobering * amount;
+-}
+\ No newline at end of file
++    DrinkAffectMultiplier *= 1.0f - sobering * drink;
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetFavouriteAbility_0057aa5b.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetFavouriteAbility_0057aa5b.cpp
+index 19061677cf..af87614beb 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetFavouriteAbility_0057aa5b.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetFavouriteAbility_0057aa5b.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?GetFavouriteAbility@CTCHeroStats@@QBEJXZ
+ // CTCHeroStats::GetFavouriteAbility() const -- index of the most-used ability (ties keep the first; -1 when no ability was ever used)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057AA5B, 77 bytes.
+ //
+@@ -9,23 +10,19 @@
+ // Layout: retail CTCHeroStats sits 0x10 below the PDB here (map and two vectors ahead are 12 bytes, not 16):
+ // NumberOfTimesUsedAbility +0x130 (PDB +0x140).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
+ 
+-struct CLongVector {                           // retail std::vector<long>: first, last, end
+-    long* m_pFirst;
+-    long* m_pLast;
+-    long* m_pEnd;
+-    unsigned long size() const { return m_pLast - m_pFirst; }
+-    const long& operator[](unsigned long index) const { return m_pFirst[index]; }
+-};
+-
+-struct CTCHeroStats_Retail {
+-    unsigned char _pad_0x00[0x130];
+-    CLongVector   NumberOfTimesUsedAbility;    // +0x130 (PDB +0x140)
+-
+-    long GetFavouriteAbility() const;
+-};
+-
+-long CTCHeroStats_Retail::GetFavouriteAbility() const
++long CTCHeroStats::GetFavouriteAbility() const
+ {
+     long favourite = -1;
+     long mostUses = -1;
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroSexuality_0057acc4.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroSexuality_0057acc4.cpp
+index 665de4d301..3c3d30829c 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroSexuality_0057acc4.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroSexuality_0057acc4.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ
+ // CTCHeroStats::GetHeroSexuality() const -- classifies the hero from scripted sex and current marriages: 0 none, 1 straight, 2 bisexual, 3 gay
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057ACC4, 89 bytes.
+ //
+@@ -8,42 +9,35 @@
+ // (`neg al ; sbb eax,eax ; add eax,3`); the no-gay case is tested first (`if (!gay)`: `if (gay)` swaps the blocks).
+ // Layout: retail CTCHeroStats sits 0x14 below the PDB here: HadScriptedSex +0x158 (PDB +0x16C), HadScriptedGaySex +0x159
+ // (PDB +0x16D), Marriages +0x1D8 (PDB +0x1F0); marriage node: State +0x18, GayMarriage +0x1C.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_CHEROMARRIAGEINFO_STATE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CHeroMarriageInfo.h"
++#include "engine/CTCHeroStats.h"
+ #pragma optimize("s", on)
+ 
+-struct CHeroMarriageInfoNode {                 // std::list<CHeroMarriageInfo> node
+-    CHeroMarriageInfoNode* Next;               // +0x00
+-    CHeroMarriageInfoNode* Prev;               // +0x04
+-    unsigned __int64       WifeUID;            // +0x08
+-    unsigned __int64       MaritalHomeUID;     // +0x10
+-    long                   State;              // +0x18 EMarriageState
+-    bool                   GayMarriage;        // +0x1C
+-};
+-
+-struct CTCHeroStats_Retail {
+-    unsigned char          _pad_0x00[0x158];
+-    bool                   HadScriptedSex;     // +0x158 (PDB +0x16C)
+-    bool                   HadScriptedGaySex;  // +0x159 (PDB +0x16D)
+-    unsigned char          _pad_0x15a[0x7E];
+-    CHeroMarriageInfoNode* Marriages_Head;     // +0x1D8 (PDB +0x1F0)
+-
+-    long GetHeroSexuality() const;
+-};
+-
+-long CTCHeroStats_Retail::GetHeroSexuality() const
++EHeroSexuality CTCHeroStats::GetHeroSexuality() const
+ {
+     bool straight = HadScriptedSex;
+     bool gay = HadScriptedGaySex;
+-    CHeroMarriageInfoNode* head = Marriages_Head;
+-    for (CHeroMarriageInfoNode* node = head->Next; node != head; node = node->Next) {
+-        long state = node->State;
++    for (std::list<CHeroMarriageInfo>::const_iterator it = Marriages.begin(); it != Marriages.end(); ++it) {
++        EMarriageState state = it->State;
+         if (state == 1 || state == 3 || state == 2 || state == 4) {
+-            if (node->GayMarriage)
++            if (it->GayMarriage)
+                 gay = true;
+             else
+                 straight = true;
+         }
+     }
+     if (!gay)
+-        return straight ? 1 : 0;
+-    return straight ? 2 : 3;
+-}
+\ No newline at end of file
++        return (EHeroSexuality)(straight ? 1 : 0);
++    return (EHeroSexuality)(straight ? 2 : 3);
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroStatExperience_0057a8af.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroStatExperience_0057a8af.cpp
+index 1f52231076..dfffba6975 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroStatExperience_0057a8af.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetHeroStatExperience_0057a8af.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z
+ // CTCHeroStats::GetHeroStatExperience(EHeroStat) const -- experience banked in one of the four hero stats
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A8AF, 43 bytes.
+ //
+@@ -9,8 +10,19 @@
+ // Layout: retail CTCHeroStats sits 8 bytes below the PDB here (map and vector ahead are 12 bytes, not 16):
+ // HeroStatsExperience +0x118 (PDB +0x120).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
+ 
+-static inline long GetHeroStatIndex(long stat)
++static inline long GetHeroStatIndex(EHeroExperienceStatCategory stat)
+ {
+     long index = 0;
+     switch (stat) {
+@@ -22,14 +34,7 @@ static inline long GetHeroStatIndex(long stat)
+     return index;
+ }
+ 
+-struct CTCHeroStats_Retail {
+-    unsigned char _pad_0x00[0x118];
+-    long*         HeroStatsExperience;         // +0x118 vector<long>::_First (PDB +0x120)
+-
+-    long GetHeroStatExperience(long stat) const;
+-};
+-
+-long CTCHeroStats_Retail::GetHeroStatExperience(long stat) const
++long CTCHeroStats::GetHeroStatExperience(EHeroExperienceStatCategory stat) const
+ {
+     return HeroStatsExperience[GetHeroStatIndex(stat)];
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxHealth_0057a90b.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxHealth_0057a90b.cpp
+index 84b1836a8c..674aab4861 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxHealth_0057a90b.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxHealth_0057a90b.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ
+ // CTCHeroStats::GetMaxExtraMaxHealth() const -- the hero-stats definition's cap on bonus hit points, read through a counted def-pointer copy
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A90B, 46 bytes.
+ // Callees: CTCBase::GetDefinitionManager() @ 0x006869D0 (ParentThing's definition holder: the global @ 0x013B8A1C, +0x20),
+@@ -11,52 +12,32 @@
+ // pragma pair the by-value holder accessor must be `__forceinline` (plain `inline` is called out of line with the
+ // frame word as its hidden result).
+ // Layout: retail CHeroStatsDef sits 0x14 below the PDB here: MaxExtraMaxHitPoints +0xD8 (PDB +0xEC).
+-#include "fable_compiler.h"
+-#pragma optimize("y", off)
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
++#define FABLE_RETAIL_HUD_STAMINA_PASS30
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_DEFPOINTERS
++#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CHeroStatsDef.h"
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCHeroStats.h"
+ 
+-class CHeroStatsDef { public:
+-    virtual void v00();
+-    virtual void Destroy();                    // slot 1 (+0x04)
+-    long          RefCount;                    // +0x04 CDefPointeeBase
+-    unsigned char _pad_0x08[0xD0];
+-    float         MaxExtraMaxHitPoints;        // +0xD8 (PDB +0xEC)
+-    FABLE_FORCEINLINE void AddRef() { ++RefCount; }
+-    FABLE_FORCEINLINE void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-
+-struct CHeroStatsDefPointer {                  // CDefPointer<const CHeroStatsDef>
+-    CHeroStatsDef* Object;
+-    FABLE_FORCEINLINE CHeroStatsDefPointer(const CHeroStatsDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    FABLE_FORCEINLINE ~CHeroStatsDefPointer() { Object->Release(); }
+-    CHeroStatsDef* operator->() const { return Object; }
+-};
+-
+-class CGameDefinitionManager { public:
+-    unsigned char        _pad_0x00[0xDC];
+-    CHeroStatsDefPointer PHeroStatsDef;        // +0xDC
+-    FABLE_FORCEINLINE CHeroStatsDefPointer GetHeroStatsDef() const { return PHeroStatsDef; }
+-};
+-
+-class CTCBase
+-{
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+-};
+-
+-struct CTCHeroStats_Retail : public CTCBase {
+-    void*         __vftable;                   // +0x00
+-    void*         ParentThing;                 // +0x04 CTCBase
+-
+-    float GetMaxExtraMaxHealth() const;
+-};
+-
+-float CTCHeroStats_Retail::GetMaxExtraMaxHealth() const
++float CTCHeroStats::GetMaxExtraMaxHealth() const
+ {
+-    CHeroStatsDefPointer def = GetDefinitionManager().GetHeroStatsDef();
++    CDefPointer<const CHeroStatsDef> def = GetDefinitionManager().GetPHeroStatsDef();
+     return def->MaxExtraMaxHitPoints;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxStamina_0057a962.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxStamina_0057a962.cpp
+index 150a8eeec6..8e53d93480 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxStamina_0057a962.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetMaxExtraMaxStamina_0057a962.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ
+ // CTCHeroStats::GetMaxExtraMaxStamina() const -- the hero-stats definition's cap on bonus stamina points, read through a counted def-pointer copy
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A962, 39 bytes.
+ // Retry (Fable landing session): the sibling-proven by-value accessor form the author left ungraded grades RELOCATION_MATCH.
+@@ -12,51 +13,32 @@
+ // (41v39); (3) raw-pointer constructor + destructor release: eax and hoisted `dec` (41v39); (4) reference copy +
+ // pointee members: only the `add eax,0DCh ; mov ecx,[eax]` remains (40v39).
+ // Layout: retail CHeroStatsDef sits 0x14 below the PDB here: MaxExtraMaxStaminaPoints +0xDC (PDB +0xF0).
+-#include "fable_compiler.h"
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
++#define FABLE_RETAIL_HUD_STAMINA_PASS30
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_DEFPOINTERS
++#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CHeroStatsDef.h"
++#include "engine/CDefPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CTCHeroStats.h"
+ 
+-class CHeroStatsDef { public:
+-    virtual void v00();
+-    virtual void Destroy();                    // slot 1 (+0x04)
+-    long          RefCount;                    // +0x04 CDefPointeeBase
+-    unsigned char _pad_0x08[0xD4];
+-    long          MaxExtraMaxStaminaPoints;    // +0xDC (PDB +0xF0)
+-    FABLE_FORCEINLINE void AddRef() { ++RefCount; }
+-    FABLE_FORCEINLINE void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-
+-struct CHeroStatsDefPointer {                  // CDefPointer<const CHeroStatsDef>
+-    CHeroStatsDef* Object;
+-    FABLE_FORCEINLINE CHeroStatsDefPointer(const CHeroStatsDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            Object->AddRef();
+-    }
+-    FABLE_FORCEINLINE ~CHeroStatsDefPointer() { Object->Release(); }
+-    CHeroStatsDef* operator->() const { return Object; }
+-};
+-
+-class CGameDefinitionManager { public:
+-    unsigned char        _pad_0x00[0xDC];
+-    CHeroStatsDefPointer PHeroStatsDef;        // +0xDC
+-    CHeroStatsDefPointer GetHeroStatsDef() const { return PHeroStatsDef; }
+-};
+-
+-class CTCBase
+-{
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+-};
+-
+-struct CTCHeroStats_Retail : public CTCBase {
+-    void*         __vftable;                   // +0x00
+-    void*         ParentThing;                 // +0x04 CTCBase
+-
+-    long GetMaxExtraMaxStamina() const;
+-};
+-
+-long CTCHeroStats_Retail::GetMaxExtraMaxStamina() const
++long CTCHeroStats::GetMaxExtraMaxStamina() const
+ {
+-    CHeroStatsDefPointer def = GetDefinitionManager().GetHeroStatsDef();
++    CDefPointer<const CHeroStatsDef> def = GetDefinitionManager().GetPHeroStatsDef();
+     return def->MaxExtraMaxStaminaPoints;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfAbilityCasts_0057aaa8.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfAbilityCasts_0057aaa8.cpp
+index eb04528442..9826e64417 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfAbilityCasts_0057aaa8.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfAbilityCasts_0057aaa8.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ
+ // CTCHeroStats::GetNumberOfAbilityCasts() const -- total number of times the hero has used any ability
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057AAA8, 49 bytes.
+ //
+@@ -7,26 +8,22 @@
+ // addressed through one materialised pointer (`add ecx,130h`).
+ // Layout: NumberOfTimesUsedAbility +0x130 in retail (PDB +0x140; see GetFavouriteAbility).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
+ 
+-struct CLongVector {                           // retail std::vector<long>: first, last, end
+-    long* m_pFirst;
+-    long* m_pLast;
+-    long* m_pEnd;
+-    unsigned long size() const { return m_pLast - m_pFirst; }
+-    const long& operator[](unsigned long index) const { return m_pFirst[index]; }
+-};
+-
+-struct CTCHeroStats_Retail {
+-    unsigned char _pad_0x00[0x130];
+-    CLongVector   NumberOfTimesUsedAbility;    // +0x130 (PDB +0x140)
+-
+-    long GetNumberOfAbilityCasts() const;
+-};
+-
+-long CTCHeroStats_Retail::GetNumberOfAbilityCasts() const
++long CTCHeroStats::GetNumberOfAbilityCasts() const
+ {
+     long casts = 0;
+     for (unsigned long ability = 0; ability != NumberOfTimesUsedAbility.size(); ++ability)
+         casts += NumberOfTimesUsedAbility[ability];
+     return casts;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfCurrentSpouses_0057ad1d.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfCurrentSpouses_0057ad1d.cpp
+index 56cd294bb7..f2beed5c80 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfCurrentSpouses_0057ad1d.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_GetNumberOfCurrentSpouses_0057ad1d.cpp
+@@ -1,4 +1,4 @@
+-#pragma optimize("s",on)
++// Leaf: ?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ
+ // CTCHeroStats::GetNumberOfCurrentSpouses()
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057AD1D, oracle length 47 bytes.
+ // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+@@ -14,32 +14,28 @@
+ // A retail std::vector is {first, last, end} with `first` at +0. Members after such containers
+ // therefore sit earlier than the generated engine header says: 4 bytes per vector/map/set/CArray
+ // and 8 bytes per list that precede them.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_CHEROMARRIAGEINFO_STATE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CHeroMarriageInfo.h"
++#include "engine/CTCHeroStats.h"
++#pragma optimize("s", on)
+ 
+-// PDB CHeroMarriageInfo: +0x00 u64 WifeUID, +0x08 u64 MaritalHomeUID, +0x10 EMarriageState State,
+-// +0x14 bool GayMarriage. std::list node = {next, prev, value}, so State is at node+0x18.
+-struct CHeroMarriageInfoNode {
+-    CHeroMarriageInfoNode* Next;            // +0x00
+-    CHeroMarriageInfoNode* Prev;            // +0x04
+-    unsigned __int64       WifeUID;         // +0x08
+-    unsigned __int64       MaritalHomeUID;  // +0x10
+-    long                   State;           // +0x18 EMarriageState
+-    bool                   GayMarriage;     // +0x1C
+-};
+-
+-struct CTCHeroStats_Retail {
+-    unsigned char          _pad_0x000[0x1D8];
+-    CHeroMarriageInfoNode* Marriages_Head;  // +0x1D8 list sentinel (PDB list at +0x1F0)
+-    long GetNumberOfCurrentSpouses();
+-};
+-
+-long CTCHeroStats_Retail::GetNumberOfCurrentSpouses()
++long CTCHeroStats::GetNumberOfCurrentSpouses() const
+ {
+-    CHeroMarriageInfoNode* head = this->Marriages_Head;
+     long count = 0;
+-    for (CHeroMarriageInfoNode* node = head->Next; node != head; node = node->Next) {
+-        long state = node->State;
++    for (std::list<CHeroMarriageInfo>::const_iterator it = Marriages.begin(); it != Marriages.end(); ++it) {
++        EMarriageState state = it->State;
+         if (state == 1 || state == 3 || state == 2 || state == 4)
+             ++count;
+     }
+     return count;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_HasCurrentMarriage_0057ac4b.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_HasCurrentMarriage_0057ac4b.cpp
+index 23c3e86be3..eb6523bc25 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_HasCurrentMarriage_0057ac4b.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_HasCurrentMarriage_0057ac4b.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ
+ // CTCHeroStats::HasCurrentMarriage() const -- true when any marriage record is in one of the four "current" marriage states (1..4)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057AC4B, 62 bytes.
+ // Callee: CTCHeroStats::HasMarriageInState(EMarriageState) @ 0x0057AC29 (landed; returns bool).
+@@ -5,18 +6,22 @@
+ // Shape: a size-optimised TU: four short-circuit calls with `this` kept in esi, every success jumping to the shared
+ // `xor eax,eax ; inc eax` tail -- a 32-bit (BOOL/long) result, not `bool` (that would be `mov al,1`); the all-false
+ // path has its own `xor eax,eax ; pop esi ; ret`.
+-
+-struct CTCHeroStats_Retail {
+-    unsigned char _pad_0x00[0x1D8];
+-    void*         Marriages_Head;              // +0x1D8 (PDB +0x1F0)
+-
+-    bool HasMarriageInState(long state) const; // 0x0057AC29
+-    long HasCurrentMarriage() const;
+-};
+-
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
+ 
+-long CTCHeroStats_Retail::HasCurrentMarriage() const
++bool CTCHeroStats::HasCurrentMarriage() const
+ {
+-    return HasMarriageInState(1) || HasMarriageInState(2) || HasMarriageInState(3) || HasMarriageInState(4);
+-}
+\ No newline at end of file
++    return HasMarriageInState((EMarriageState)1) || HasMarriageInState((EMarriageState)2) ||
++           HasMarriageInState((EMarriageState)3) || HasMarriageInState((EMarriageState)4);
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_HasMarriageInState_0057ac29.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_HasMarriageInState_0057ac29.cpp
+index b39656ec2d..f80cb27caa 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_HasMarriageInState_0057ac29.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_HasMarriageInState_0057ac29.cpp
+@@ -1,4 +1,4 @@
+-#pragma optimize("s",on)
++// Leaf: ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z
+ // CTCHeroStats::HasMarriageInState(EMarriageState)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057AC29, oracle length 34 bytes.
+ // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+@@ -13,30 +13,27 @@
+ // A retail std::vector is {first, last, end} with `first` at +0. Members after such containers
+ // therefore sit earlier than the generated engine header says: 4 bytes per vector/map/set/CArray
+ // and 8 bytes per list that precede them.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++#define FABLE_RETAIL_CHEROMARRIAGEINFO_STATE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CHeroMarriageInfo.h"
++#include "engine/CTCHeroStats.h"
++#pragma optimize("s", on)
+ 
+-// PDB CHeroMarriageInfo: +0x00 u64 WifeUID, +0x08 u64 MaritalHomeUID, +0x10 EMarriageState State,
+-// +0x14 bool GayMarriage. std::list node = {next, prev, value}, so State is at node+0x18.
+-struct CHeroMarriageInfoNode {
+-    CHeroMarriageInfoNode* Next;            // +0x00
+-    CHeroMarriageInfoNode* Prev;            // +0x04
+-    unsigned __int64       WifeUID;         // +0x08
+-    unsigned __int64       MaritalHomeUID;  // +0x10
+-    long                   State;           // +0x18 EMarriageState
+-    bool                   GayMarriage;     // +0x1C
+-};
+-
+-struct CTCHeroStats_Retail {
+-    unsigned char          _pad_0x000[0x1D8];
+-    CHeroMarriageInfoNode* Marriages_Head;  // +0x1D8 list sentinel (PDB list at +0x1F0)
+-    bool HasMarriageInState(long state);
+-};
+-
+-bool CTCHeroStats_Retail::HasMarriageInState(long state)
++bool CTCHeroStats::HasMarriageInState(EMarriageState state) const
+ {
+-    CHeroMarriageInfoNode* head = this->Marriages_Head;
+-    for (CHeroMarriageInfoNode* node = head->Next; node != head; node = node->Next) {
+-        if (node->State == state)
++    for (std::list<CHeroMarriageInfo>::const_iterator it = Marriages.begin(); it != Marriages.end(); ++it) {
++        if (it->State == state)
+             return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_SetMaxStamina_0057a730.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_SetMaxStamina_0057a730.cpp
+index a2a833db8c..449a8fe4cb 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_SetMaxStamina_0057a730.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_SetMaxStamina_0057a730.cpp
+@@ -1,4 +1,4 @@
+-#pragma optimize("s",on)
++// Leaf: ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z
+ // CTCHeroStats::SetMaxStamina(long)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A730, oracle length 35 bytes.
+ // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+@@ -16,30 +16,31 @@
+ // VC7.1 forwarding the fresh store into the compare (retail re-reads MaxStamina through the
+ // `lea eax,[ecx+5Ch]` pointer), and the size pragma is what makes it address every access through
+ // that pointer. Writing the clamp inline on the members forwards the store and differs. MATCH["s"].
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
+ 
+-// Retail CTCHeroStats view (PDB offsets are +8: the two container members ahead of these fields
+-// are 4 bytes smaller each in retail -- see the batch README container-size rule).
+-struct CTCHeroStats_Retail {
+-    unsigned char _pad_0x00[0x58];
+-    long          Stamina;           // +0x58 (PDB +0x60)
+-    long          MaxStamina;        // +0x5C (PDB +0x64)
+-    unsigned char _pad_0x60[0x30];
+-    long          ExtraMaxStamina;   // +0x90 (PDB +0x98)
+-    void SetMaxStamina(long maxStamina);
+-};
+-
+-// Raise `value` to at least `minimum` (an inline helper the hero-stats code shares).
+ static inline void ClampMin(long& value, long minimum)
+ {
+     if (value < minimum)
+         value = minimum;
+ }
+ 
+-void CTCHeroStats_Retail::SetMaxStamina(long maxStamina)
++void CTCHeroStats::SetMaxStamina(long max_stamina)
+ {
+     // New ceiling, never below the bonus stamina + 1, and the current stamina is cut to fit.
+-    this->MaxStamina = maxStamina;
+-    ClampMin(this->MaxStamina, this->ExtraMaxStamina + 1);
+-    if (this->Stamina > this->MaxStamina)
+-        this->Stamina = this->MaxStamina;
+-}
+\ No newline at end of file
++    MaxStamina = max_stamina;
++    ClampMin(MaxStamina, ExtraMaxStamina + 1);
++    if (Stamina > MaxStamina)
++        Stamina = MaxStamina;
++}
+diff --git a/rebuild/src/compiled/00/57/CTCHeroStats_SetMoney_0057a774.cpp b/rebuild/src/compiled/00/57/CTCHeroStats_SetMoney_0057a774.cpp
+index 49d809bdd2..b12e2be8f2 100644
+--- a/rebuild/src/compiled/00/57/CTCHeroStats_SetMoney_0057a774.cpp
++++ b/rebuild/src/compiled/00/57/CTCHeroStats_SetMoney_0057a774.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?SetMoney@CTCHeroStats@@QAEXJ_N@Z
+ // CTCHeroStats::SetMoney(long, bool) -- sets the purse (optionally booking the difference as earned or spent), raises the high-water mark and floors the purse at 0
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A774, 69 bytes. Called by SetMoneyAsConfiscated (0x0057C999, landed)
+ // with `false`.
+@@ -11,6 +12,18 @@
+ // Layout: retail CTCHeroStats sits 8 bytes below the PDB from here on (the OutstandingCrimes map and the
+ // ExperienceSpentOn vector are 12 bytes, not 16): Money +0x3C (PDB +0x44) .. TotalMoneySpent +0x4C (PDB +0x54).
+ #pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
++#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "engine/CTCHeroStats.h"
+ 
+ template <class T> inline const T& Max(const T& left, const T& right)
+ {
+@@ -23,20 +36,9 @@ static inline void ClampMin(long& value, long minimum)
+         value = minimum;
+ }
+ 
+-struct CTCHeroStats_Retail {
+-    unsigned char _pad_0x00[0x3C];
+-    long          Money;                       // +0x3C (PDB +0x44)
+-    long          MaxMoney;                    // +0x40 (PDB +0x48)
+-    long          ConfiscatedMoney;            // +0x44 (PDB +0x4C)
+-    long          TotalMoneyEarned;            // +0x48 (PDB +0x50)
+-    long          TotalMoneySpent;             // +0x4C (PDB +0x54)
+-
+-    void SetMoney(long amount, bool countTransaction);
+-};
+-
+-void CTCHeroStats_Retail::SetMoney(long amount, bool countTransaction)
++void CTCHeroStats::SetMoney(long amount, bool count_transaction)
+ {
+-    if (countTransaction) {
++    if (count_transaction) {
+         if (amount > Money)
+             TotalMoneyEarned += amount - Money;
+         else if (amount < Money)
+@@ -45,4 +47,4 @@ void CTCHeroStats_Retail::SetMoney(long amount, bool countTransaction)
+     Money = amount;
+     MaxMoney = Max(MaxMoney, Money);
+     ClampMin(Money, 0);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasChildren_00897bd0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasChildren_00897bd0.cpp
+index c5f6385b9e..770ab50b2f 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasChildren_00897bd0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasChildren_00897bd0.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptInterface::GetHeroHasChildren() const -- whether the hero has a marriage with children; false when there is no live hero
+-// Leaf: GetHeroHasChildren@CGameScriptInterface
++// Leaf: ?GetHeroHasChildren@CGameScriptInterface@@UBE_NXZ
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Retail: Fable.exe @ 0x00897BD0, 92 bytes. Calls CPlayerManager::GetMainPlayer 0x00449970, CPlayer::GetPControlledCreature 0x00487DC0,
+ // then CThing::PeekTC<CTCHeroStats> (Ego_r.pdb bool/out-pointer form; const Components lower_bound 0x004365B0).
+@@ -71,9 +71,13 @@ public:
+     float GetBestTimeSorting() const { return BestTimeSorting; }
+     float GetBestTimeGuessTheAddition() const { return BestTimeGuessTheAddition; }
+     const CCharString& GetDeathRecoveryMarkerName() const { return DeathRecoveryMarkerName; }
+-    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
+     bool  HasCurrentMarriage() const;                              // 0x0057AC4B
+     float GetPercentageThroughRenownLevel() const;                 // 0x0057AAD9
++private:
++    // Private in both PDBs (Ego_r / FableWin ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z); the script interface reaches it
++    // as a friend.
++    friend class CGameScriptInterface;
++    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasDivorcedMarriage_00897b70.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasDivorcedMarriage_00897b70.cpp
+index 16edc150ce..e0eb486abb 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasDivorcedMarriage_00897b70.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasDivorcedMarriage_00897b70.cpp
+@@ -1,5 +1,5 @@
+ // CGameScriptInterface::GetHeroHasDivorcedMarriage() const -- whether the hero has a divorced marriage; false when there is no live hero
+-// Leaf: GetHeroHasDivorcedMarriage@CGameScriptInterface
++// Leaf: ?GetHeroHasDivorcedMarriage@CGameScriptInterface@@UBE_NXZ
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Retail: Fable.exe @ 0x00897B70, 92 bytes. Calls CPlayerManager::GetMainPlayer 0x00449970, CPlayer::GetPControlledCreature 0x00487DC0,
+ // then CThing::PeekTC<CTCHeroStats> (Ego_r.pdb bool/out-pointer form; const Components lower_bound 0x004365B0).
+@@ -71,9 +71,13 @@ public:
+     float GetBestTimeSorting() const { return BestTimeSorting; }
+     float GetBestTimeGuessTheAddition() const { return BestTimeGuessTheAddition; }
+     const CCharString& GetDeathRecoveryMarkerName() const { return DeathRecoveryMarkerName; }
+-    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
+     bool  HasCurrentMarriage() const;                              // 0x0057AC4B
+     float GetPercentageThroughRenownLevel() const;                 // 0x0057AAD9
++private:
++    // Private in both PDBs (Ego_r / FableWin ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z); the script interface reaches it
++    // as a friend.
++    friend class CGameScriptInterface;
++    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasMurderedWife_00897c30.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasMurderedWife_00897c30.cpp
+index 25a3da3dbc..54663ccba4 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasMurderedWife_00897c30.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasMurderedWife_00897c30.cpp
+@@ -71,9 +71,13 @@ public:
+     float GetBestTimeSorting() const { return BestTimeSorting; }
+     float GetBestTimeGuessTheAddition() const { return BestTimeGuessTheAddition; }
+     const CCharString& GetDeathRecoveryMarkerName() const { return DeathRecoveryMarkerName; }
+-    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
+     bool  HasCurrentMarriage() const;                              // 0x0057AC4B
+     float GetPercentageThroughRenownLevel() const;                 // 0x0057AAD9
++private:
++    // Private in both PDBs (Ego_r / FableWin ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z); the script interface reaches it
++    // as a friend.
++    friend class CGameScriptInterface;
++    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
+ };
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
