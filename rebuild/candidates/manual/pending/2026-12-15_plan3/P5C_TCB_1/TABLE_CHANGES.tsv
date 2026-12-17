@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?IsBusy@CThingCreatureBase@@QBE_NXZ	00661e70	00843c10	respell_batch P5C_TCB_1: every binder of this spelling is respelt (00843c10)

@@ -1,0 +1,7 @@
+address	leaf
+00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+00662030	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
+006625c0	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+006625e0	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+00662600	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ
+00843c10	?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ

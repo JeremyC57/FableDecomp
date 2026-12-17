@@ -1,0 +1,7 @@
+old	new	address	note
+?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	00661e70	the self (respell_batch)
+?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@QAEMXZ	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ	00662030	the self (respell_batch)
+?CTCWeapon_GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ	006625c0	the self (respell_batch)
+?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ	006625e0	the self (respell_batch)
+?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ	00662600	the self (respell_batch)
+?IsBusy@CThingCreatureBase@@QBE_NXZ	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	00843c10	the call / reference to 0x00661E70 (respell_batch)

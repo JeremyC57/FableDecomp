@@ -1,0 +1,5 @@
+00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	MATCH	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+00662030	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ	MATCH	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
+006625c0	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ	MATCH	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+006625e0	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ	MATCH	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+00662600	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ	MATCH	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ

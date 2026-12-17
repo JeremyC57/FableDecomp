@@ -1,0 +1,5 @@
+address	field	old	new
+00661e70	name	CTCPhysicsStandard::CanCollideWithLandscape	CThingCreatureBase::IsAbortingCurrentAction
+006625c0	name	CTCWeapon::GetAnimationSpeedValue	CThingCreatureBase::GetNominalMeshRadius
+006625e0	name	CTCWeapon::GetAnimationSpeedValue	CThingCreatureBase::GetNominalMeshHeight
+00662600	name	CTCWeapon::GetAnimationSpeedValue	CThingCreatureBase::GetApproxMaxMeshHeight
