@@ -1,0 +1,22 @@
+address	head_leaf	new_leaf	map_old	map_new
+005dfaa0	?Reset@AutoTinyCountedHandle@@QAEXXZ	?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ
+005e00d0	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXPAVCAnimComponentMap@@@Z
+005e0110	?Reset@AutoTinyCountedHandle@@QAEXXZ	??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ
+005e0130	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXPAVCAnimComponentBase@@@Z
+00a281f0	?Release@CIVCP@@QAEXXZ	?Release@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXXZ
+00a28230	?Release@CIVCP@@QAEXXZ	?Release@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXXZ
+00a28260	?Release@CIVCP@@QAEXXZ	?Release@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ
+00a28290	?Release@CIVCP@@QAEXXZ	?Release@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXXZ
+00a28300	?Release@CIVCP@@QAEXXZ	?Release@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXXZ
+00a29a30	?Reset@AutoTinyCountedHandle@@QAEXXZ	??1?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@XZ
+00a29a90	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXPAVC3DMeshLODInfo@@@Z
+00a29ac0	?Reset@AutoTinyCountedHandle@@QAEXXZ	??1?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@XZ
+00a29b10	?Reset@AutoTinyCountedHandle@@QAEXXZ	??1?$CIVCountedPointer@VCPhysicsMesh@@@@QAE@XZ
+00a29b30	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXPAVCPhysicsMesh@@@Z
+00a29b60	?Reset@AutoTinyCountedHandle@@QAEXXZ	??1?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAE@XZ
+00a29cc0	?Reset@AutoTinyCountedHandle@@QAEXXZ	??1?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAE@XZ
+00a29ce0	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXPAVCAnimationData@C3DAnimationInfo@@@Z
+00a3c900	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAEXPAVC3DAnimationStateBase@@@Z
+00a6af40	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z
+00a94f70	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z
+00ac6240	?Adopt@CIVCP@@QAEXPAUObj@@@Z	?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z
