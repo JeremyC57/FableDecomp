@@ -1,4 +1,4 @@
-You are **agent A** (units and identity) of the PLAN4 naming run, **round 17**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent A** (units and identity) of the PLAN4 naming run, **round 18**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
 You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (gate, kit and lane sections). Its work order is history. Your order is below.
 
@@ -19,7 +19,7 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
   - `_flagstrip` and `c32book` now read flags as the gate does: drop /O2 /Oy /W3, and `none` means no flags.
   - The composer takes an unchanged self under one or two callee pairs.
   - Use the repo copies; lane copies are no longer needed.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a17 origin/FullDecomp`. Make gate17.sh and env17.sh from gate16.sh and vft2/env16.sh (`sed s/wt_p4a16/wt_p4a17/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a18 origin/FullDecomp`. Make gate18.sh and env18.sh from gate17.sh and vft2/env17.sh (`sed s/wt_p4a17/wt_p4a18/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
 - **Agents B and C** run alongside you (B: STLport and counted pointers; C: data / initializers and respell header rounds, a new lane).
 
 
@@ -58,20 +58,28 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-**Round 17 (2026-12-17).** Round 16 gated nothing: P4A_MIX16 stopped at step 6b (five CPersistTraits selves already defined by landed rows).
-`$S/p4a/PAUSE_STATE.md` and `$S/p4a/mix16/` are the exact state. Budget: read only the pause note, this brief and the gate / kit sections of the
-PLAN4 brief (grep headings), then build; no new survey.
-1. **P4A_MIX16 at 4 moves, gated now:** 0x00905FD0, 0x00454CFA (with the 0x004715AB respell: it closes the coordinator's census line, so
-   the under-five bar does not apply), 0x004E959D, 0x004EA2BB. Hold the five 6b selves for item 2. Fix the README to the 4-move set.
-2. **The CPersistTraits unit, as a whole:** retail's CPersistTraits members are header inlines (the landed copies are pick-any), so the
-   homes must be pick-any copies identical to the landed ones (comdat_cmp IDENTICAL), or PK_DEBT where the copies are object-identical.
-   The strong definers 004c84b0 / 004ca390 become pick-any through the shared header, not a row-local body. One kit for the unit; count
-   its includers first.
-3. **Respells that pass LEAFEQ but whose binders are not in a kit yet** (007e3820, 007e3930, 0040fe60, 00452335, 004b85d0): add their binders.
-4. **0x0045228F stays T3** until the coordinator answers the step-5 NOADDR question (do not strike its line). Likewise 0x0040EFB0 /
-   0x00464D23 and 0x005CC6C0 (step 3d orphans 0057f78f, 006c78f0, 00755a30: respell them in the same kit, or T3).
-5. Then E1 thin rows (500), E3, F1, C7, B2 / B6a, units with the most records first. 0x0054E4F0 waits on agent B. D4 waits for
-   `assign/a/PILOT_D4.tsv`.
+**Round 18 (2026-12-17).** Round 17 handed over P4A_MIX16 (landed 1abf13bc73, 4 moves) and P4A_CPT1 (86c398076b, queued, 1 move).
+`$S/p4a/PAUSE_STATE.md` (it holds the CPersistTraits ruling and its conditions), `$S/p4a/cpu/FINDINGS.md` and `$S/p4a/u228/` are the exact
+state. Worktree `$S/wt_p4a18`: make the round-18 scripts from the round-17 ones (`sed s/wt_p4a17/wt_p4a18/g`). Budget: read only the pause
+note, this brief and those two folders, then build; no new survey.
+Rulings on your round-17 findings:
+- **U228, 0x0045228F, route (a).** Route (b) is rejected: it leaves 007e1e30 on a retired spelling (3d orphan). 007e1e30's 60-byte copy comes
+  from its row-local `CPersistContext` model (an inline `Transfer(CDefString&)` body, rows lines 20-50), not from the home's 55-byte body.
+  Put the home's body into the shared CPersistContext header as the template's inline definition, behind a guarded add-only opt-in.
+  Reuse an existing opt-in if its body is identical (as in CPT1). The home becomes a pick-any copy through the S2_SUBDEF-4 address-taking
+  helper (r16's form), and 007e1e30 drops its local model for the header. Proofs: 6b SAME (comdat_cmp IDENTICAL), 007e1e30 LEAFEQ
+  unchanged, 4b includers unchanged. The gate step-5 fix (8407f689fe) stays in force. If the copy cannot be made IDENTICAL in one build
+  round, keep the T3 line and write a FINDINGS note. It may ride in the CPersistTraits unit kit if the header claim is shared.
+- **The self-only respells 007e3820 / 007e3930 / 004b85d0 ride with the unit.** You measured no other definer and callers already on the
+  new spelling. 0040fe60 (`<long>`, 28 definers) and 00452335 (`<CDefIndex>`, 004e89f7) belong in the unit.
+Order:
+1. **The CPersistTraits unit**, per the ruling in your pause note: `short` / `signed char` / `_K` / `bool` / `TransferOut<K>` with
+   004c84b0 / 004ca390 as kit rows (pick-any through the header; LEAFEQ unchanged). The two DIFFERENT copies (0057f9e9 `_K`, 0040f970
+   `TransferOut<K>`) are ported in the kit (S2_SELFIX-5) or get T3 lines. Proofs: 4b, 7b, comdat_cmp and the copy census.
+2. **U228** by the ruling above (inside the unit kit or right after it).
+3. **0x0054E4F0:** move the CCountedPointer.h include to global scope (out of namespace NUISystem) and respell.
+4. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3 unless a kit above already touches their orphans.
+5. Then E1 thin rows (500), E3, F1, C7, B2 / B6a, units with the most records first. D4 waits for `assign/a/PILOT_D4.tsv`.
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -84,6 +92,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round16.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round17.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
