@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?InitGraphics_0099a350@CFrontendGameComponent_00495610@@QAE_NXZ	0099a350	00b232d0	P4A_CIE1: the binder now calls ?Initialise@CInitBaseClass@@IAE_NXZ (Ego_r.pdb + FableWin.pdb), a pair the table has
+add	?Initialise@CInitBaseClass@@IAE_NXZ	0099a350	00b232d0	P4A_CIE1: CIEngine::Initialise calls the base Initialise
+replace	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@J@Z -> ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z	008b85d0	006ebdd0	P4A_CIE1: the PDB spelling (Ego_r + FableWin); 0x006EBDD0 is the only binder

@@ -14,7 +14,9 @@ MAP = {  # old token -> new member
 }
 ROWS = sys.argv[1].split(',')
 TOK = re.compile(r'\b(' + '|'.join(MAP) + r')\b')
-PRE = ('#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS\n'
+PRE = ('#define FABLE_RETAIL_DEF_CLASS_BASE\n'
+       '#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS\n'
+       '#include "engine/ETCInterfaceType.h"\n'
        '#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)\n')
 for r in ROWS:
     fs = glob.glob(f'{C}/*/*/*_{r}.cpp'); assert len(fs) == 1, r; f = fs[0]

@@ -1,0 +1,9 @@
+address	leaf
+00b232d0	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
+00b23380	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+00b23390	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
+0099a350	?Initialise@CInitBaseClass@@IAE_NXZ
+00739a50	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+008e4540	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+008b85d0	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+006ebdd0	?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z
