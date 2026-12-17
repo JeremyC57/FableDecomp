@@ -1,0 +1,2 @@
+HEAD	0122aad0 (pickany) v 0x00A76370 (strong): ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+HEAD	0122aad0 (pickany) v 0x00A768C0 (strong): ??0CNavBlockedQuadTreeNode@@QAE@EE@Z

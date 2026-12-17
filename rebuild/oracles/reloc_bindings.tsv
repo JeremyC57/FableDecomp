@@ -23918,8 +23918,8 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?GetHearabilityModifier@CTCStealth@@QAEMXZ	007475c0	007479b0
 ??0CTCContainerRewardHero_Calls@@QAE@PAVCThing@@@Z	0074e6b0	007508d0
 ??_7CTCChest@@6B@	0126957c	007508d0
-?ST_HEAD_TURN_H@@3VCCharString@@B	013bace4	00752640
-?ST_HEAD_TURN_V@@3VCCharString@@B	013bace8	00752640
+?ST_HEAD_TURN_H@@3VCCharString@@B	013bace4	0121eba0
+?ST_HEAD_TURN_V@@3VCCharString@@B	013bace8	0121ebc0
 ??_7CTCDRegionExit@@6B@	0126ab54	00778fa0
 ??_7CTCBob@@6B@	0126b76c	00787750
 ??$GetTCDriver@VCTCDPhysicalObstruction@@@CThing@@QAE_NPAPAVCTCDPhysicalObstruction@@@Z	007890ea	00788229
@@ -29945,7 +29945,7 @@ __imp__recvfrom@24	01440518	008f9320
 ?GetTrickster@CV_AmbushScamScript@NScript@@QAE?AVCScriptThing@@XZ	00e2ec30	00e2fd30
 ?CalculateScoreForHit@CV_ArcheryCompetitionScript@NScript@@QAEXJM@Z	00e36ca0	00e369b0
 ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z	00e38290	00e39140
-?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	00e39140
+?NullString@CScriptThing@@1VCCharString@@A	0143e8ec	01224c50
 ?DoConversation@CV_BookCollectingScript@NScript@@QAEXJJ@Z	00e569d0	00e566f0
 ?PlayCutscene@CV_ChickenKickingScript@NScript@@QAEXVCCharString@@@Z	00e68b20	00e64fb0
 ?SetFightCount@CV_FisticuffsClubScript@NScript@@QAEXXZ	00e82800	00e82650
@@ -31986,7 +31986,7 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABV01@@Z	00778100	00774610
 ??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z	005b30bb	00774610
 ??_7CIntelligentPointerThing@@6B@	01238c6c	007c25a0
-?SHOT_CREATION_DUMMY@@3VCCharString@@B	013bacb4	007c25a0
+?SHOT_CREATION_DUMMY@@3VCCharString@@B	013bacb4	0121ea20
 ?ConvertToVBFormatBump@CAnimatedBlock@N3DPrimitive@@AAEXPAVCTVertexNormBlend4Tex1Bump@@AAVCDeviceIndependent@2@@Z	00a90040	00a91180
 ?ConvertToVBFormatNonBump@CAnimatedBlock@N3DPrimitive@@AAEXPAVCTVertexNormBlend4Tex1@@AAVCDeviceIndependent@2@@Z	00a8ff50	00a91180
 ??1CVertexShaderInputStatic@N3DPrimitive@@UAE@XZ	00a98640	00a92740
@@ -40775,7 +40775,7 @@ _fprintf	00bfedf4	00a15890
 ?InsertNewStreamingFontCacheEntry@?A0xf7be5942@@YIGAAUStreamingFontCacheBufferData@1@@Z	009a1020	009a2000
 ?UpdateUseStreamingFontCacheEntry@?A0xf7be5942@@YIXAAUStreamingFontCacheBufferData@1@G@Z	009a0f90	009a2000
 ?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	013c5a74	009a2000
-?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	013c82f8	009a2000
+?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	013c82f8	01223fc0
 ?g_StreamingFontCacheBufferData2@?A0xf7be5942@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	013c7ac8	009a2000
 ?g_StreamingFontCacheBufferData@?A0xf7be5942@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	013c5a98	009a2000
 ?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	013c5a78	009a2000
@@ -44566,7 +44566,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_013bad94@@3UAutoTinyThunkTarget@@A	013bad94	01229aa0
 ?g_AutoTinyThunkObject_013bad98@@3UAutoTinyThunkTarget@@A	013bad98	01229ad0
 ?g_AutoTinyThunkObject_013badb4@@3UAutoTinyThunkTarget@@A	013badb4	01229b20
-?g_AutoTinyThunkObject_013badd8@@3UAutoTinyThunkTarget@@A	013badd8	01229b40
 ?g_AutoTinyThunkObject_013bade8@@3UAutoTinyThunkTarget@@A	013bade8	01229b60
 ?g_AutoTinyThunkObject_013badec@@3UAutoTinyThunkTarget@@A	013badec	01229b70
 ?g_AutoTinyThunkObject_013badf8@@3UAutoTinyThunkTarget@@A	013badf8	01229b94
