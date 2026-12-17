@@ -1,0 +1,16 @@
+address	leaf
+0090a400	?OnCreate@CCombatSequence2StrikeCombo@@UAEXXZ
+009061e0	?OnCreate@CCombatSequence_BanditAdvanceFar@@UAEXXZ
+00906050	?OnCreate@CCombatSequence_GenericRangedAttack@@UAEXXZ
+0090a1f0	?OnCreate@CCombatSequenceJacksCombo@@UAEXXZ
+0090a340	?OnCreate@CCombatSequenceNonInterruptable2StrikeCombo@@UAEXXZ
+00907e00	?OnCreate@CCombatSequence_TrollRockThrowRock@@UAEXXZ
+00908960	?OnCreate@CCombatSequence_VillagerAdvance@@UAEXXZ
+00908810	?OnCreate@CCombatSequence_VillagerBackOff@@UAEXXZ
+00909e30	?OnCreate@CCombatSequenceWhisperAttackBigCombo@@UAEXXZ
+00908f20	?OnCreate@CCombatSequenceWhisperStrafeAround@@UAEXXZ
+00668d90	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+004e959d	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
+004ea2bb	??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ
+004715ab	?Transfer@CRegionDef@@UAEXAAVCPersistContext@@@Z
+004ec85a	??$GFSerialiseMapBinaryOut@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z

@@ -1,0 +1,4 @@
+symbol	reason
+?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	the spelling stays bound at its own instance 0x00668D90 (reloc_bindings witness 0x00664490); the listed rows are 0x00668D90's binders (census: each binds it at 0x00668D90), none binds it at 0x00905FD0 after this kit
+?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	textual hits on CCountedPointer::Reset of other instances; step 3d: 0 landed objects define or reference this spelling
+?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	textual hits on CPersistContext::Transfer of other types; step 3d: 0 landed objects define or reference this spelling once 004715ab is respelt

@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	009061e0	PLAN5 P4A_MIX16: 009061e0 binds ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+delete	?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	00905fd0	00906050	PLAN5 P4A_MIX16: 00906050 binds ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+delete	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QBEXAAUCDataOutputStreamWriter@@ABVCObjectAugmentationParticleSet@@@Z	004e959d	004ec85a	PLAN5 P4A_MIX16: 004ec85a binds ?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
+delete	?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	00454cfa	004715ab	PLAN5 P4A_MIX16: 004715ab binds ??$Transfer@W4EReverbEnvironmentType@@@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z (census delta 756330e53e)
