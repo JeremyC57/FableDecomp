@@ -21,11 +21,21 @@ You resume exactly where round 12 stopped (2026-12-17). The rules, the gate, the
 
 
 ## PLAN5 (2026-12-17): three Claude agents plus Codex
-- Read `rebuild/candidates/manual/naming/plan5/PLAN5.md` first. It replaces PLAN4's order and lane setup; PLAN4's rules, gate and rulings stay in force.
-- **Lanes:** three Claude agents (A identity, B STLport, C respell and data), all landing through the coordinator's queue, plus **Codex**.
-  Codex works the best-guess families (libpk, audio / SDK, vftables class-first, game tail) and returns kits that the coordinator lands through the same gate.
-- **Your assigned addresses** are in `plan5/assign/b/` (one file per family, columns in the header). Never stage an address from another lane's folder.
-- **RESERVED:** never stage a row, header or address listed in `plan5/RESERVED.tsv` (Codex's). List it LEFT. Rows in `plan5/SHARED_ROWS.tsv` are shared with Codex: grep the pending kits (`pending/2026-12-15_plan3/*/` and `pending/2026-12-17_codex_plan5/*/` FILES.tsv / OWNERS.tsv) before staging one.
+- Read `rebuild/candidates/manual/naming/plan5/PLAN5.md` first (revised 2026-12-17 after review). It replaces PLAN4's order and lane setup; PLAN4's rules, gate and rulings stay in force.
+- **Lanes:** three Claude agents (A identity, B STLport, C respell and data), all landing through the coordinator's queue, plus **Codex**
+  (best-guess families: libpk, audio / SDK, vftables class-first, game tail; it returns kits or decisions that the coordinator lands through the same gate), plus the coordinator's TRUTH lane (table checks).
+- **Your records** are in `plan5/assign/b/` (one file per family; columns in the header; counts in `plan5/ASSIGN_SUMMARY.json`). Never stage an address from another lane's folder.
+- **Owner units (PLAN5 1.1):** a unit is one engine class, template family or shared-body group (column `unit`; `plan5/OWNER_UNITS.tsv`). A unit is never split between lanes, so your folder also holds a few files of families that are not yours: they came with their unit and are your work. You hold the claim on your units' class headers. One kit per unit, one header kit per class at a time. Order: units with the most records first.
+- **Decide, check, then edit (PLAN5 5.2):** write the kit's `DECISIONS.tsv` (`address new_symbol basis evidence lane`) before editing and run `python3 rebuild/candidates/manual/naming/plan5/tools/decisions_check.py --rows <rows.txt> <kit>/DECISIONS.tsv rebuild/candidates/manual/naming/plan5/decisions/*.tsv`. A FAIL line is fixed or left out. Basis `std` / `compiler` for a std or compiler-generated name, empty for a PDB name. Put DECISIONS.tsv in the kit.
+- **Names:** exact PDB spelling. No prefix or casing convention (`m_`, `p`, `g_`): retail is not Hungarian. A best-guess name copies the class's PDB-named siblings and takes a descriptive line. A kit adds no placeholder identifier that HEAD lacks.
+- **One name, one address (PLAN5 0.4):** where your records share one stand-in self name across addresses, each address gets its own name in the unit's kit.
+- **Riders:** when you land a unit, take its lines from `plan5/assign/truth/F2d_needs_basis*.tsv` (same `unit`) as DESCRIPTIVE.tsv lines in the same kit where you have the evidence. They are not DECISIONS.tsv lines. The same holds for `X8b_t3_debt_on_agreed.tsv` lines of your units: close the debt in the unit's kit or leave the T3 line.
+- **Phase P (PLAN5 6):** when a unit's records are closed, one small kit removes the unit's untracked placeholder identifiers (`plan5/SOURCE_PLACEHOLDERS.tsv`); proof is object equality with an empty rename map.
+- **RESERVED:** never stage a row, header or address listed in `plan5/RESERVED.tsv` (Codex's). List it LEFT.
+- **Shared rows:** `plan5/SHARED_ROWS.tsv` lists every row two or more lanes touch (column `lanes`), Claude-to-Claude ones included. Before staging one, grep the pending kits (`pending/2026-12-15_plan3/*/` and `pending/2026-12-17_codex_plan5/*/` FILES.tsv / OWNERS.tsv) and `plan5/decisions/`.
+- **Codex decisions:** the coordinator may hand you a Codex DECISIONS.tsv for a shared row. Apply it on the current tip and prove it like your own kit.
+- **Refused before:** `plan5/NOT_APPLIED_DISPOSITION.tsv` lists pass 33 renames that were refused and why; do not repeat one unchanged.
+- **No sweeps:** no tree-wide or comment-only edit while kits are pending (PLAN5 7).
 - **Gate slots:** the box has 4 cores. Run every gate and tools replay as `$S/gate_slot.sh bash <your gate script> KIT OUT` (at most two agent gates at once). Never wrap a gate in a short timeout.
 - **Census:** rebuilt from scratch at ef39827c7d and verified (grades unchanged row by row, tracker = P4B_R7FIX2's 10 moves, commit 23d5d0c64d). Cache `$S/census/cache`; rows changed since then may lack entries (use a lane copy of drv.py + a symlink mirror and respell_batch `--cache`).
 - **Tools applied (46a7df2bfa):**
@@ -52,10 +62,11 @@ You resume exactly where round 12 stopped (2026-12-17). The rules, the gate, the
 3. The 0x006F5C10 truth-fix kit (STL-R2), then the C6 leftovers (C6-R2), as in PAUSE_STATE_round10/11.
 4. The find / _M_find template-ness question: one T3 class line.
 5. K6O rows wait on N1_K6O. Do not open them.
-6. Then your PLAN5 families in `plan5/assign/b/`:
-   - C6 by container class, largest first (2,222), with one shared model per kit (STL2's pattern) to raise the yield above the measured 10 to 28 per kit;
-   - the D5 counted-pointer unit (560; it unblocks agent A's 0x0054E4F0);
-   - then D5b, C5, D7 and B8.
+6. Then your PLAN5 records in `plan5/assign/b/` (4,922), units with the most records first:
+   - the counted-pointer units (`?Reset@AutoTinyCountedHandle` 279, `?Release@CIVCP` 157; D5 is 560 in all and unblocks agent A's 0x0054E4F0);
+   - C6 by container class, largest unit first (2,168), with one shared model per kit (STL2's pattern) to raise the yield above the measured 10 to 28 per kit;
+   - then D5b (862), C5 (568), D7 (376) and B8 (141). The 247 records of other families in your folder are worked with their units.
+   - If your first three unit kits stay under 30 moves each, report it to the coordinator before building more (PLAN5 10).
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;

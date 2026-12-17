@@ -10,11 +10,22 @@ many units each reason stopped.
 
 ## 1. Rules
 
+0. **Decide first, and check the decisions** (PLAN5 section 5.2). Every kit has a `DECISIONS.tsv`
+   (`address new_symbol basis evidence lane`). `plan5/tools/decisions_check.py` must pass on it before you build. It applies rules 1,
+   2 (binder coverage, with `--rows`), 4 and 7 without a compiler; up to 136 of the 449 refused units could have stopped there.
+   Basis values: empty or `pdb` / `rtti` / `one-pdb:<set>` for a proven name, `std` or `compiler` for a std / compiler-generated
+   name, else a descriptive basis (rule 4).
+   `plan5/NOT_APPLIED_DISPOSITION.tsv` lists each refused unit and where its address is now: never send one again unchanged.
 1. **No stand-in-to-stand-in renames** [75: STANDIN_TO_STANDIN].
    - Never replace one placeholder by another. Placeholders include `CVar_<addr>`, `sub_<addr>`, `FUN_`, `T`, `Host`, `Unproven*`,
      `VirtualNN_*`, `<Class>_<addr>`, and a member name that only restates the address.
    - A new name must be either a retail name (PDB / RTTI / FSE / string evidence) or a best-guess name in retail's style with a
      DESCRIPTIVE line.
+   - This holds for every identifier you add, not only symbols: a kit must not add a placeholder identifier (`field_<n>`,
+     `CObject_<addr>`, `UnprovenSlot*`, ...) that HEAD lacks in the files it stages. The gate will check it
+     once the coordinator adds the step (the pattern is in `plan5/tools/source_placeholders.py`); check it yourself until then.
+   - **No prefix or casing convention.** Do not add `m_`, `p`, `g_` or camelCase to names. Retail's PDB members are not Hungarian
+     (of about 117,600 members of `C*` classes, 131 start with `m_`). A best-guess name copies its class's PDB-named siblings.
 2. **No new split: respell a symbol everywhere at once** [39: TRACKER NEW_SPLIT].
    - When you change the spelling bound at an address, change it in **every landed row that binds that address** (self row and all
      binders: the `rows_touched` column, plus every row whose source names the old spelling) in the same kit.
@@ -42,7 +53,9 @@ many units each reason stopped.
 6. **Vftables** [8: vtgate2 BAD lines HEAD lacks]: for every object that defines a `??_7` vftable COMDAT, `vtgate2.py` must read the
    same as HEAD or better. It must never add a BAD line.
 7. **One address, one name; one name, one address.** A new self spelling must not already be bound at another address in
-   `reloc_bindings.tsv` or `self_symbols.tsv`, and the kit must not bind one symbol at two targets (gate step 3c). If two addresses
+   `reloc_bindings.tsv` or `self_symbols.tsv`, or decided for another address in `plan5/decisions/`, and the kit must not bind one
+   symbol at two targets (gate step 3c). Where a stand-in name is shared by several addresses today (PLAN5 section 0.4), each
+   address gets its own name in the same kit; a name the PDBs really share is in `naming/status/SHARED_PDB.tsv`. If two addresses
    really are the same retail name, ask in STATUS.md, and do not land either.
 8. **Landed rows only** [12: NOT_LANDED]. A naming kit changes landed rows in place. No new rows: if a target is not in the catalog
    (`rebuild/build_candidates.ps1`), list it in STATUS.md.
@@ -50,7 +63,10 @@ many units each reason stopped.
    - No `__asm`, `naked` or `_emit` in a row or test, and `volatile` only where retail used it (`docs/pipeline/ASM_RULES.md`).
    - Model `this` with the shared header (`#include "engine/<Class>.h"`), never a new local struct for a class that has one.
    - Never rename a source file (PLAN4 ruling NAME-R1); keep `// Leaf:` lines complete and equal to the self symbol.
-10. **Small kits, one class or module each** (20 to 60 records).
+10. **One owner unit, class or module per kit**, 20 to 60 records (20 to 40 where shared rows are involved). The coordinator may
+    raise the size for reserved rows in FEEDBACK.tsv after your first package. A unit
+    (`plan5/OWNER_UNITS.tsv`) is never spread over two kits that are pending at the same time, and only one kit at a time edits a
+    given shared header.
     - Parents first: a class whose destructor or base carries debt copies lands before its members.
     - A kit expected to move fewer than five tracker records is not built alone.
     - One build round per row or unit: if a row does not prove, leave it out with a LEFT.tsv line and a reason, and move on.
@@ -67,12 +83,12 @@ paths are repo-relative. `verify_and_land.py` runs natively on Windows (`FABLE_V
    `LANDVERIFY_STRICT_LEAF=1 LANDVERIFY_STRICT_HEADERS=1`. Every row must be MATCH or RELOCATION_MATCH with its test PASS.
 2. **Rename equality.** For each touched row, `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/objeq_rename.py
    <head.obj> <new.obj> <kit>/RENAME.tsv` must print PASS. For an unchanged self with renamed callees, `kit/leafeq.py` (see
-   `naming_batch/respell_batch.py` for how it is called) must PASS; list those in LEAFEQ.tsv.
+   `tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py` for how it is called) must PASS; list those in LEAFEQ.tsv.
 3. **Pick-any.** `python3 tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py <new.obj> <addr> --leaf=<self> --tsv` and the
    same on HEAD's object. Under the rename map, no NEQ line in the new output that HEAD's lacks.
 4. **Tracker.**
    - In a scratch copy, run `python3 tools/decomp_pipeline/naming_status.py --out <d0> --dump-rec <before.json>`.
-   - Apply the kit there: `naming_batch/apply_table.py <kit>/TABLE_CHANGES.tsv`, the SELF_SYMBOLS lines into
+   - Apply the kit there: `tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py <kit>/TABLE_CHANGES.tsv`, the SELF_SYMBOLS lines into
      `rebuild/oracles/self_symbols.tsv`, the DESCRIPTIVE lines into `rebuild/oracles/descriptive_names.tsv`, and the staged sources.
    - Run naming_status again into `<after.json>`, then
      `python3 tools/decomp_pipeline/linux_lane/lane_tools/plan4_lane/census/mv.py <before.json> <after.json> <kit>/EXPECTED_MOVES.tsv`.
@@ -100,6 +116,8 @@ paths are repo-relative. `verify_and_land.py` runs natively on Windows (`FABLE_V
 - **`stage/`** holds the full new text of every staged file at its repo path.
 - **`ROWS.txt` / `rows.txt` / `OWNERS.tsv`:** the kit's rows and every owner (a row whose text the kit changes, or that includes a
   changed header and must re-prove).
+- **`DECISIONS.tsv`** (`address new_symbol basis evidence lane`): every name the kit gives, written before the edits (rule 0). A
+  decisions-only return (START_HERE section 5) has this file, README.md and LEFT.tsv, and no `stage/`.
 - **`SELF_SYMBOLS.tsv`** (`address symbol status leaf_given`), **`TABLE_CHANGES.tsv`** (`action symbol target witness note`),
   **`DESCRIPTIVE.tsv`**, **`LABELS.tsv`** (`address name evidence`, the catalog / Ghidra label for a renamed function), **`RENAME.tsv`**
   (`old new`), **`LEAFEQ.tsv`**, **`EXPECTED_MOVES.tsv`**, **`T3_ADD.tsv`** (a T3_PORT_QUEUE line for anything you leave that needs a

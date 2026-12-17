@@ -1,5 +1,4 @@
 kind	item	lane	note
-address	00404500	CODEX	B5_binder_other
 address	00404860	CODEX	D13_standin_game_named_scope
 address	00406070	CODEX	D12_standin_game_class_placeholder
 address	004060e0	CODEX	D12_standin_game_class_placeholder
@@ -8,17 +7,12 @@ address	00406e30	CODEX	C4_unknown_onto_descriptive
 address	0040d870	CODEX	C10_unknown_unverified
 address	0040f390	CODEX	C10_unknown_unverified
 address	0040f560	CODEX	D12_standin_game_class_placeholder
-address	004110b0	CODEX	B6d_self_other
-address	00412020	CODEX	C7_unknown_pdb_hint
 address	00413120	CODEX	C10_unknown_unverified
 address	00413280	CODEX	D12_standin_game_class_placeholder
 address	00414ef0	CODEX	C10_unknown_unverified
 address	0041627f	CODEX	C10_unknown_unverified
-address	00419764	CODEX	B6d_self_other
 address	0041a780	CODEX	D12_standin_game_class_placeholder
 address	0041a7c0	CODEX	C10_unknown_unverified
-address	0041a8d0	CODEX	C10_unknown_unverified
-address	0041c760	CODEX	B6d_self_other
 address	0041cf2c	CODEX	C10_unknown_unverified
 address	0041cfb2	CODEX	C10_unknown_unverified
 address	00428c38	CODEX	D12_standin_game_class_placeholder
@@ -84,7 +78,6 @@ address	004508a9	CODEX	C10_unknown_unverified
 address	00450930	CODEX	C10_unknown_unverified
 address	00450bba	CODEX	C10_unknown_unverified
 address	00450bff	CODEX	C7_unknown_pdb_hint
-address	00450dab	CODEX	C6_unknown_std_mixed
 address	00450e6e	CODEX	C10_unknown_unverified
 address	00450ebb	CODEX	C10_unknown_unverified
 address	00450f08	CODEX	C10_unknown_unverified
@@ -102,105 +95,56 @@ address	004512b6	CODEX	C10_unknown_unverified
 address	00451303	CODEX	C10_unknown_unverified
 address	0045170f	CODEX	C11_unknown_placeholders
 address	00451739	CODEX	C11_unknown_placeholders
-address	00451763	CODEX	B8_fixable_std
 address	0045177a	CODEX	C11_unknown_placeholders
-address	004517a4	CODEX	B6d_self_other
 address	004517bb	CODEX	C11_unknown_placeholders
 address	004517e5	CODEX	C11_unknown_placeholders
 address	0045180f	CODEX	C10_unknown_unverified
 address	00451835	CODEX	C11_unknown_placeholders
-address	0045185f	CODEX	C10_unknown_unverified
 address	00451876	CODEX	C11_unknown_placeholders
-address	004518a0	CODEX	C6_unknown_std_mixed
 address	00451916	CODEX	C11_unknown_placeholders
 address	00451957	CODEX	C11_unknown_placeholders
-address	00451981	CODEX	C10_unknown_unverified
 address	00451998	CODEX	C11_unknown_placeholders
-address	004519c2	CODEX	C10_unknown_unverified
 address	004519d9	CODEX	C11_unknown_placeholders
-address	00451a03	CODEX	C10_unknown_unverified
 address	00451a1a	CODEX	C11_unknown_placeholders
-address	00451a44	CODEX	C10_unknown_unverified
 address	00451a5b	CODEX	C11_unknown_placeholders
 address	00451b82	CODEX	C10_unknown_unverified
-address	0045322c	CODEX	C10_unknown_unverified
-address	004532c3	CODEX	C10_unknown_unverified
-address	004532e6	CODEX	C10_unknown_unverified
 address	00453309	CODEX	C11_unknown_placeholders
-address	00453327	CODEX	C10_unknown_unverified
-address	0045334a	CODEX	C10_unknown_unverified
 address	0045336d	CODEX	C10_unknown_unverified
-address	004533e3	CODEX	B6d_self_other
-address	00453406	CODEX	B6d_self_other
 address	00453429	CODEX	C11_unknown_placeholders
-address	00453483	CODEX	C10_unknown_unverified
 address	004534a6	CODEX	C10_unknown_unverified
 address	00453572	CODEX	C10_unknown_unverified
-address	0045359e	CODEX	B6d_self_other
 address	0045368c	CODEX	D12_standin_game_class_placeholder
 address	00453698	CODEX	D12_standin_game_class_placeholder
 address	00453e51	CODEX	C10_unknown_unverified
-address	004543af	CODEX	C10_unknown_unverified
 address	004543c6	CODEX	C10_unknown_unverified
 address	00454586	CODEX	C10_unknown_unverified
 address	004545ca	CODEX	C10_unknown_unverified
 address	00454ad1	CODEX	C10_unknown_unverified
 address	00454aef	CODEX	C10_unknown_unverified
-address	00455e59	CODEX	B6d_self_other
 address	004567db	CODEX	C10_unknown_unverified
 address	00456dc0	CODEX	C10_unknown_unverified
-address	0045704a	CODEX	C10_unknown_unverified
-address	004570b7	CODEX	C10_unknown_unverified
 address	00457132	CODEX	C10_unknown_unverified
 address	0045720a	CODEX	C10_unknown_unverified
 address	004572a7	CODEX	C10_unknown_unverified
 address	004576db	CODEX	C10_unknown_unverified
-address	0045775a	CODEX	C10_unknown_unverified
 address	004579c2	CODEX	C10_unknown_unverified
 address	00457ae4	CODEX	C10_unknown_unverified
-address	00457b72	CODEX	C10_unknown_unverified
 address	00457e03	CODEX	C10_unknown_unverified
-address	00457e77	CODEX	C10_unknown_unverified
 address	00457ed6	CODEX	C10_unknown_unverified
 address	004583fa	CODEX	C10_unknown_unverified
 address	00458476	CODEX	C10_unknown_unverified
-address	004588e2	CODEX	C10_unknown_unverified
-address	0045a133	CODEX	C10_unknown_unverified
-address	0045bbb7	CODEX	C6_unknown_std_mixed
-address	0045bcf2	CODEX	C6_unknown_std_mixed
 address	0045cde2	CODEX	C11_unknown_placeholders
 address	0045ce22	CODEX	C10_unknown_unverified
 address	0045d175	CODEX	C10_unknown_unverified
 address	0045deba	CODEX	C10_unknown_unverified
 address	00460aca	CODEX	C10_unknown_unverified
-address	00460c33	CODEX	C10_unknown_unverified
-address	00460d67	CODEX	C6_unknown_std_mixed
-address	00460ea7	CODEX	C10_unknown_unverified
-address	00461009	CODEX	C10_unknown_unverified
 address	0046117a	CODEX	C10_unknown_unverified
-address	0046131b	CODEX	C6_unknown_std_mixed
 address	00461b5c	CODEX	C10_unknown_unverified
 address	00461bb7	CODEX	C10_unknown_unverified
-address	00461f3b	CODEX	B6d_self_other
-address	00462ca2	CODEX	C10_unknown_unverified
-address	00463334	CODEX	C10_unknown_unverified
-address	00463f3c	CODEX	C6_unknown_std_mixed
 address	00463f6a	CODEX	C10_unknown_unverified
-address	00466b65	CODEX	C6_unknown_std_mixed
-address	00467062	CODEX	C6_unknown_std_mixed
-address	00469c3e	CODEX	C11_unknown_placeholders
-address	0046aa63	CODEX	C10_unknown_unverified
-address	0046afc6	CODEX	C10_unknown_unverified
-address	0046b3f4	CODEX	C10_unknown_unverified
-address	0046b92a	CODEX	C10_unknown_unverified
-address	0046be1f	CODEX	C10_unknown_unverified
-address	0046c2a4	CODEX	C11_unknown_placeholders
 address	0046c2d2	CODEX	C10_unknown_unverified
-address	0046ca94	CODEX	C6_unknown_std_mixed
 address	0046cac2	CODEX	C10_unknown_unverified
 address	0046ec57	CODEX	C11_unknown_placeholders
-address	0046ee0a	CODEX	C6_unknown_std_mixed
-address	0046f68c	CODEX	C6_unknown_std_mixed
 address	0046ffd0	CODEX	C10_unknown_unverified
 address	00471865	CODEX	C10_unknown_unverified
 address	00471a4f	CODEX	C10_unknown_unverified
@@ -208,11 +152,7 @@ address	00471b73	CODEX	C10_unknown_unverified
 address	00471be9	CODEX	C10_unknown_unverified
 address	00471c19	CODEX	C11_unknown_placeholders
 address	00471cc5	CODEX	C10_unknown_unverified
-address	00471df4	CODEX	C6_unknown_std_mixed
-address	00472038	CODEX	C10_unknown_unverified
 address	00472eda	CODEX	C10_unknown_unverified
-address	00475026	CODEX	B6d_self_other
-address	0047550f	CODEX	B6d_self_other
 address	004788ca	CODEX	C10_unknown_unverified
 address	00479359	CODEX	C10_unknown_unverified
 address	0047a750	CODEX	D12_standin_game_class_placeholder
@@ -358,7 +298,6 @@ address	004dd25d	CODEX	C11_unknown_placeholders
 address	004dd2d7	CODEX	C11_unknown_placeholders
 address	004dd301	CODEX	C11_unknown_placeholders
 address	004dd32b	CODEX	C10_unknown_unverified
-address	004dd36c	CODEX	C10_unknown_unverified
 address	004dd383	CODEX	C11_unknown_placeholders
 address	004dd3c4	CODEX	C11_unknown_placeholders
 address	004dd3ee	CODEX	C10_unknown_unverified
@@ -372,30 +311,24 @@ address	004dd5c4	CODEX	C11_unknown_placeholders
 address	004dd641	CODEX	C11_unknown_placeholders
 address	004dd6d4	CODEX	D12_standin_game_class_placeholder
 address	004dd860	CODEX	D12_standin_game_class_placeholder
-address	004de60a	CODEX	C10_unknown_unverified
 address	004df7d3	CODEX	C10_unknown_unverified
 address	004df7ff	CODEX	C10_unknown_unverified
 address	004df907	CODEX	C10_unknown_unverified
 address	004df92a	CODEX	C10_unknown_unverified
 address	004df974	CODEX	C11_unknown_placeholders
 address	004df9a0	CODEX	C10_unknown_unverified
-address	004dfa35	CODEX	B6d_self_other
 address	004dfa58	CODEX	D12_standin_game_class_placeholder
 address	004dfa66	CODEX	C10_unknown_unverified
 address	004dfac5	CODEX	C11_unknown_placeholders
 address	004dfae3	CODEX	C11_unknown_placeholders
 address	004dfb47	CODEX	C10_unknown_unverified
-address	004dfb5e	CODEX	C11_unknown_placeholders
 address	004e1b08	CODEX	C10_unknown_unverified
-address	004e1bbb	CODEX	C10_unknown_unverified
-address	004e1bfb	CODEX	C6_unknown_std_mixed
 address	004e2763	CODEX	C10_unknown_unverified
 address	004e29ba	CODEX	C10_unknown_unverified
 address	004e2aec	CODEX	C10_unknown_unverified
 address	004e3088	CODEX	C10_unknown_unverified
 address	004e35d4	CODEX	C10_unknown_unverified
 address	004e40a0	CODEX	C10_unknown_unverified
-address	004e4aeb	CODEX	C10_unknown_unverified
 address	004e4b5e	CODEX	C11_unknown_placeholders
 address	004e5f70	CODEX	C10_unknown_unverified
 address	004e60ca	CODEX	C10_unknown_unverified
@@ -404,13 +337,10 @@ address	004e70c1	CODEX	C10_unknown_unverified
 address	004e711e	CODEX	C10_unknown_unverified
 address	004e726b	CODEX	C10_unknown_unverified
 address	004e740f	CODEX	C10_unknown_unverified
-address	004e8997	CODEX	C11_unknown_placeholders
 address	004e89c5	CODEX	C10_unknown_unverified
 address	004e95f5	CODEX	C10_unknown_unverified
-address	004e9cba	CODEX	C11_unknown_placeholders
 address	004eaad0	CODEX	C10_unknown_unverified
 address	004eae1e	CODEX	C10_unknown_unverified
-address	004eb17a	CODEX	C6_unknown_std_mixed
 address	004eb953	CODEX	C10_unknown_unverified
 address	004eb971	CODEX	C10_unknown_unverified
 address	004eb98f	CODEX	C10_unknown_unverified
@@ -426,9 +356,7 @@ address	00510890	CODEX	D12_standin_game_class_placeholder
 address	00510990	CODEX	D12_standin_game_class_placeholder
 address	005121e0	CODEX	D12_standin_game_class_placeholder
 address	00512870	CODEX	C10_unknown_unverified
-address	00512890	CODEX	C10_unknown_unverified
 address	00513f60	CODEX	D12_standin_game_class_placeholder
-address	005142e0	CODEX	C10_unknown_unverified
 address	00515520	CODEX	D12_standin_game_class_placeholder
 address	00515640	CODEX	D12_standin_game_class_placeholder
 address	005159a0	CODEX	D12_standin_game_class_placeholder
@@ -436,6 +364,7 @@ address	00517650	CODEX	D12_standin_game_class_placeholder
 address	005190d0	CODEX	D12_standin_game_class_placeholder
 address	00519560	CODEX	D12_standin_game_class_placeholder
 address	0051a040	CODEX	D12_standin_game_class_placeholder
+address	0051a110	CODEX	B5_binder_other
 address	00525ff0	CODEX	D12_standin_game_class_placeholder
 address	00526010	CODEX	D12_standin_game_class_placeholder
 address	00526f50	CODEX	D12_standin_game_class_placeholder
@@ -462,7 +391,6 @@ address	00535160	CODEX	D12_standin_game_class_placeholder
 address	00535580	CODEX	D12_standin_game_class_placeholder
 address	0053cae8	CODEX	D12_standin_game_class_placeholder
 address	0053cc90	CODEX	D12_standin_game_class_placeholder
-address	0053cda0	CODEX	C6_unknown_std_mixed
 address	00543a80	CODEX	D12_standin_game_class_placeholder
 address	00543a90	CODEX	D12_standin_game_class_placeholder
 address	0054ff70	CODEX	D12_standin_game_class_placeholder
@@ -567,7 +495,6 @@ address	00594357	CODEX	D12_standin_game_class_placeholder
 address	005943eb	CODEX	D12_standin_game_class_placeholder
 address	00594436	CODEX	D12_standin_game_class_placeholder
 address	00594697	CODEX	C10_unknown_unverified
-address	00594be8	CODEX	B6d_self_other
 address	0059a959	CODEX	D12_standin_game_class_placeholder
 address	0059a970	CODEX	D13_standin_game_named_scope
 address	0059a978	CODEX	D13_standin_game_named_scope
@@ -677,12 +604,8 @@ address	005bc6f9	CODEX	C10_unknown_unverified
 address	005bc70a	CODEX	D13_standin_game_named_scope
 address	005bc729	CODEX	C11_unknown_placeholders
 address	005bc746	CODEX	C10_unknown_unverified
-address	005bc7a6	CODEX	C10_unknown_unverified
-address	005bc7ee	CODEX	C10_unknown_unverified
 address	005bc836	CODEX	D13_standin_game_named_scope
 address	005bc8eb	CODEX	D13_standin_game_named_scope
-address	005bc988	CODEX	C10_unknown_unverified
-address	005bc99c	CODEX	B6d_self_other
 address	005bca05	CODEX	C11_unknown_placeholders
 address	005bca46	CODEX	C11_unknown_placeholders
 address	005bd5db	CODEX	D13_standin_game_named_scope
@@ -704,12 +627,13 @@ address	005c163d	CODEX	D12_standin_game_class_placeholder
 address	005c1688	CODEX	D12_standin_game_class_placeholder
 address	005c16d3	CODEX	D12_standin_game_class_placeholder
 address	005c171f	CODEX	D12_standin_game_class_placeholder
-address	005c2086	CODEX	C10_unknown_unverified
+address	005c1981	CODEX	B6d_self_other
 address	005c2831	CODEX	C10_unknown_unverified
 address	005c2929	CODEX	C10_unknown_unverified
 address	005c2954	CODEX	C10_unknown_unverified
 address	005c2a5c	CODEX	D12_standin_game_class_placeholder
 address	005c2c65	CODEX	C10_unknown_unverified
+address	005cbf58	CODEX	F1_unverified_pdb_hint
 address	005cbfe9	CODEX	D13_standin_game_named_scope
 address	005cc364	CODEX	D12_standin_game_class_placeholder
 address	005cc3af	CODEX	D12_standin_game_class_placeholder
@@ -719,14 +643,7 @@ address	005cc492	CODEX	D12_standin_game_class_placeholder
 address	005d839d	CODEX	D13_standin_game_named_scope
 address	005d8517	CODEX	C10_unknown_unverified
 address	005d86e5	CODEX	D12_standin_game_class_placeholder
-address	005d8c6a	CODEX	C10_unknown_unverified
-address	005d8e50	CODEX	B5_binder_other
-address	005d91f0	CODEX	B5_binder_other
-address	005d92d0	CODEX	B6d_self_other
 address	005d9380	CODEX	D13_standin_game_named_scope
-address	005d9430	CODEX	F1_unverified_pdb_hint
-address	005d9710	CODEX	B5_binder_other
-address	005d98b0	CODEX	B5_binder_other
 address	005db6b0	CODEX	C10_unknown_unverified
 address	005e0420	CODEX	D12_standin_game_class_placeholder
 address	005e07f0	CODEX	C10_unknown_unverified
@@ -980,6 +897,7 @@ address	006b01d0	CODEX	C10_unknown_unverified
 address	006b1450	CODEX	D13_standin_game_named_scope
 address	006b14b0	CODEX	D13_standin_game_named_scope
 address	006b55a0	CODEX	D12_standin_game_class_placeholder
+address	006b5870	CODEX	F1_unverified_pdb_hint
 address	006b6310	CODEX	D12_standin_game_class_placeholder
 address	006b6670	CODEX	D12_standin_game_class_placeholder
 address	006b6e40	CODEX	D13_standin_game_named_scope
@@ -993,7 +911,6 @@ address	006bf480	CODEX	C11_unknown_placeholders
 address	006bf500	CODEX	D12_standin_game_class_placeholder
 address	006bf6a0	CODEX	C10_unknown_unverified
 address	006bf890	CODEX	C10_unknown_unverified
-address	006c2d20	CODEX	C10_unknown_unverified
 address	006c3170	CODEX	D12_standin_game_class_placeholder
 address	006c3a70	CODEX	C11_unknown_placeholders
 address	006c4a00	CODEX	D12_standin_game_class_placeholder
@@ -1072,8 +989,8 @@ address	0070b870	CODEX	D12_standin_game_class_placeholder
 address	00710900	CODEX	C4_unknown_onto_descriptive
 address	00711fd0	CODEX	D12_standin_game_class_placeholder
 address	00712bb0	CODEX	D13_standin_game_named_scope
-address	00713290	CODEX	C10_unknown_unverified
 address	0071a500	CODEX	D13_standin_game_named_scope
+address	0071a6d0	CODEX	B6b_self_alias
 address	0071e130	CODEX	D13_standin_game_named_scope
 address	0071eae0	CODEX	D12_standin_game_class_placeholder
 address	0071ecf0	CODEX	C10_unknown_unverified
@@ -1220,7 +1137,6 @@ address	007befa0	CODEX	C10_unknown_unverified
 address	007bf3d0	CODEX	C10_unknown_unverified
 address	007bf460	CODEX	C7_unknown_pdb_hint
 address	007ca600	CODEX	D13_standin_game_named_scope
-address	007d9ef0	CODEX	C10_unknown_unverified
 address	007dc6a0	CODEX	D12_standin_game_class_placeholder
 address	007de2b0	CODEX	D13_standin_game_named_scope
 address	007e2780	CODEX	C10_unknown_unverified
@@ -1503,10 +1419,6 @@ address	009b91f0	CODEX	C11_unknown_placeholders
 address	009b9490	CODEX	C10_unknown_unverified
 address	009b94f0	CODEX	D12_standin_game_class_placeholder
 address	009b9930	CODEX	D13_standin_game_named_scope
-address	009baa10	CODEX	B6a_self_signature
-address	009baa70	CODEX	B6d_self_other
-address	009bada0	CODEX	C7_unknown_pdb_hint
-address	009badd0	CODEX	B6a_self_signature
 address	009c1ac0	CODEX	D13_standin_game_named_scope
 address	009c20c0	CODEX	D12_standin_game_class_placeholder
 address	009c2200	CODEX	D13_standin_game_named_scope
@@ -1908,6 +1820,8 @@ address	00bf6640	CODEX	D13_standin_game_named_scope
 address	00bf6d50	CODEX	C10_unknown_unverified
 address	00bf7100	CODEX	D13_standin_game_named_scope
 address	00bf8d50	CODEX	D12_standin_game_class_placeholder
+address	00bfc2e0	CODEX	F1_unverified_pdb_hint
+address	00bfc410	CODEX	B5_binder_other
 address	00bfc860	CODEX	E1_rtti_emit_deleting_dtor
 address	00bfd670	CODEX	D13_standin_game_named_scope
 address	00bfdf60	CODEX	D12_standin_game_class_placeholder
@@ -2010,12 +1924,12 @@ address	00c0e980	CODEX	D8_standin_libpk
 address	00c0ea10	CODEX	C8_unknown_libpk
 address	00c0ea70	CODEX	C8_unknown_libpk
 address	00c0eaf0	CODEX	C8_unknown_libpk
+address	00c0eb20	CODEX	C8_unknown_libpk
 address	00c0eb40	CODEX	C8_unknown_libpk
 address	00c0eb70	CODEX	D8_standin_libpk
 address	00c0ec60	CODEX	C4_unknown_onto_descriptive
 address	00c0ece0	CODEX	C8_unknown_libpk
 address	00c0edf0	CODEX	C8_unknown_libpk
-address	00c0ef40	CODEX	C8_unknown_libpk
 address	00c0ef80	CODEX	C8_unknown_libpk
 address	00c0ef90	CODEX	C8_unknown_libpk
 address	00c0efa0	CODEX	C8_unknown_libpk
@@ -2165,8 +2079,6 @@ address	00c15a40	CODEX	C8_unknown_libpk
 address	00c15a50	CODEX	D8_standin_libpk
 address	00c15a70	CODEX	C8_unknown_libpk
 address	00c15aa0	CODEX	D8_standin_libpk
-address	00c15b00	CODEX	C8_unknown_libpk
-address	00c15b90	CODEX	C8_unknown_libpk
 address	00c15c00	CODEX	C8_unknown_libpk
 address	00c15c70	CODEX	C8_unknown_libpk
 address	00c15cd0	CODEX	D8_standin_libpk
@@ -2194,7 +2106,6 @@ address	00c166f0	CODEX	D8_standin_libpk
 address	00c16700	CODEX	D8_standin_libpk
 address	00c16720	CODEX	D8_standin_libpk
 address	00c167b0	CODEX	C8_unknown_libpk
-address	00c167c0	CODEX	C8_unknown_libpk
 address	00c167e0	CODEX	C8_unknown_libpk
 address	00c16800	CODEX	C8_unknown_libpk
 address	00c16820	CODEX	C8_unknown_libpk
@@ -2204,7 +2115,6 @@ address	00c168b0	CODEX	D8_standin_libpk
 address	00c16900	CODEX	C8_unknown_libpk
 address	00c16950	CODEX	C8_unknown_libpk
 address	00c16970	CODEX	C8_unknown_libpk
-address	00c169a0	CODEX	C8_unknown_libpk
 address	00c169d0	CODEX	C8_unknown_libpk
 address	00c16b10	CODEX	C8_unknown_libpk
 address	00c16c10	CODEX	C8_unknown_libpk
@@ -2353,8 +2263,6 @@ address	00c1e300	CODEX	D8_standin_libpk
 address	00c1e4d0	CODEX	D8_standin_libpk
 address	00c1e500	CODEX	D8_standin_libpk
 address	00c1e570	CODEX	D8_standin_libpk
-address	00c1e600	CODEX	C8_unknown_libpk
-address	00c1e640	CODEX	C8_unknown_libpk
 address	00c1e6d0	CODEX	C8_unknown_libpk
 address	00c1e750	CODEX	C8_unknown_libpk
 address	00c1e780	CODEX	C8_unknown_libpk
@@ -2366,7 +2274,6 @@ address	00c1ea40	CODEX	C4_unknown_onto_descriptive
 address	00c1ea80	CODEX	C4_unknown_onto_descriptive
 address	00c1eaa0	CODEX	C4_unknown_onto_descriptive
 address	00c1eb10	CODEX	C4_unknown_onto_descriptive
-address	00c1eb30	CODEX	C4_unknown_onto_descriptive
 address	00c1ed80	CODEX	C8_unknown_libpk
 address	00c1ed90	CODEX	D8_standin_libpk
 address	00c1edb0	CODEX	C8_unknown_libpk
@@ -2586,10 +2493,6 @@ address	00c25e80	CODEX	C8_unknown_libpk
 address	00c25ea0	CODEX	D8_standin_libpk
 address	00c25f40	CODEX	C8_unknown_libpk
 address	00c26060	CODEX	D8_standin_libpk
-address	00c26090	CODEX	C8_unknown_libpk
-address	00c262e0	CODEX	C4_unknown_onto_descriptive
-address	00c26390	CODEX	C4_unknown_onto_descriptive
-address	00c26400	CODEX	C8_unknown_libpk
 address	00c26550	CODEX	C4_unknown_onto_descriptive
 address	00c26580	CODEX	C8_unknown_libpk
 address	00c265a0	CODEX	C8_unknown_libpk
@@ -2997,8 +2900,6 @@ address	00c34b70	CODEX	D8_standin_libpk
 address	00c34b80	CODEX	C8_unknown_libpk
 address	00c34c40	CODEX	D8_standin_libpk
 address	00c34c80	CODEX	D8_standin_libpk
-address	00c34d00	CODEX	C8_unknown_libpk
-address	00c34d40	CODEX	C8_unknown_libpk
 address	00c34dd0	CODEX	C8_unknown_libpk
 address	00c34df0	CODEX	D8_standin_libpk
 address	00c34e20	CODEX	D8_standin_libpk
@@ -3231,7 +3132,6 @@ address	00c3b520	CODEX	D8_standin_libpk
 address	00c3b540	CODEX	D8_standin_libpk
 address	00c3b580	CODEX	D8_standin_libpk
 address	00c3b5d0	CODEX	C8_unknown_libpk
-address	00c3b650	CODEX	C8_unknown_libpk
 address	00c3b670	CODEX	C8_unknown_libpk
 address	00c3b690	CODEX	C8_unknown_libpk
 address	00c3b6b0	CODEX	C8_unknown_libpk
@@ -3365,9 +3265,7 @@ address	00c42850	CODEX	C8_unknown_libpk
 address	00c42a20	CODEX	D8_standin_libpk
 address	00c42a60	CODEX	C8_unknown_libpk
 address	00c42ac0	CODEX	C8_unknown_libpk
-address	00c42ad0	CODEX	C8_unknown_libpk
 address	00c42b50	CODEX	C8_unknown_libpk
-address	00c42b80	CODEX	C8_unknown_libpk
 address	00c42c30	CODEX	D8_standin_libpk
 address	00c42c90	CODEX	D8_standin_libpk
 address	00c42d60	CODEX	C8_unknown_libpk
@@ -3713,6 +3611,7 @@ address	00c62320	CODEX	C9_unknown_audio_sdk
 address	00c62340	CODEX	C9_unknown_audio_sdk
 address	00c623f0	CODEX	C9_unknown_audio_sdk
 address	00c62400	CODEX	C9_unknown_audio_sdk
+address	00c62440	CODEX	C9_unknown_audio_sdk
 address	00c62460	CODEX	C9_unknown_audio_sdk
 address	00c624c0	CODEX	C4_unknown_onto_descriptive
 address	00c62500	CODEX	C9_unknown_audio_sdk
@@ -3917,7 +3816,6 @@ address	00cd2d61	CODEX	C11_unknown_placeholders
 address	00cd2e2d	CODEX	D11_standin_scripts_einit_area
 address	00cd2eb6	CODEX	D11_standin_scripts_einit_area
 address	00cd3119	CODEX	D11_standin_scripts_einit_area
-address	00cd319b	CODEX	B6d_self_other
 address	00cd3625	CODEX	C10_unknown_unverified
 address	00cd42f0	CODEX	D11_standin_scripts_einit_area
 address	00cd4360	CODEX	D11_standin_scripts_einit_area
@@ -4130,8 +4028,6 @@ address	01211b70	CODEX	D8_standin_libpk
 address	01211b90	CODEX	C8_unknown_libpk
 address	01211bb0	CODEX	D8_standin_libpk
 address	01211bd0	CODEX	D8_standin_libpk
-address	01211be2	CODEX	C8_unknown_libpk
-address	01211bf4	CODEX	C8_unknown_libpk
 address	01211c06	CODEX	C8_unknown_libpk
 address	01211c18	CODEX	C8_unknown_libpk
 address	01211c2a	CODEX	D8_standin_libpk
@@ -4951,20 +4847,16 @@ address	012f72a8	CODEX	D2_standin_vftable
 address	012f7354	CODEX	D2_standin_vftable
 address	012f8178	CODEX	D2_standin_vftable
 address	013b8ad8	CODEX	C3_unknown_data
-address	013b8c14	CODEX	B7_fixable_vft_data
 address	013bc440	CODEX	C3_unknown_data
 address	0143bc28	CODEX	C3_unknown_data
 address	9cc69870	CODEX	C9_unknown_audio_sdk
 row	00406070	CODEX	
 row	0040d870	CODEX	
 row	0040f560	CODEX	
-row	004110b0	CODEX	
 row	00413280	CODEX	
 row	00416365	CODEX	
 row	004189c2	CODEX	
-row	00419764	CODEX	
 row	0041a780	CODEX	
-row	0041a8d0	CODEX	
 row	0041cadc	CODEX	
 row	0041cb70	CODEX	
 row	0041cbe4	CODEX	
@@ -5026,20 +4918,10 @@ row	004534a6	CODEX
 row	004545ca	CODEX	
 row	00454ad1	CODEX	
 row	00454aef	CODEX	
-row	00455e59	CODEX	
-row	0045704a	CODEX	
-row	004570b7	CODEX	
 row	004583fa	CODEX	
-row	00458c66	CODEX	
-row	0045a117	CODEX	
-row	0045bbb7	CODEX	
 row	0045cde2	CODEX	
-row	00460d67	CODEX	
 row	0046117a	CODEX	
-row	0046131b	CODEX	
 row	00461acd	CODEX	
-row	00469c2e	CODEX	
-row	0046c294	CODEX	
 row	00471b73	CODEX	
 row	0047a750	CODEX	
 row	0047a770	CODEX	
@@ -5128,7 +5010,6 @@ row	004dd4b1	CODEX
 row	004dd583	CODEX	
 row	004dd5c4	CODEX	
 row	004dd7ea	CODEX	
-row	004de60a	CODEX	
 row	004defa7	CODEX	
 row	004df7d3	CODEX	
 row	004df7ff	CODEX	
@@ -5139,10 +5020,6 @@ row	004dfa58	CODEX
 row	004dfac5	CODEX	
 row	004dfae3	CODEX	
 row	004dfb47	CODEX	
-row	004dfb5e	CODEX	
-row	004e0844	CODEX	
-row	004e08ab	CODEX	
-row	004e08e4	CODEX	
 row	004e0900	CODEX	
 row	004e0c3b	CODEX	
 row	004e1b08	CODEX	
@@ -5151,13 +5028,10 @@ row	004e2aec	CODEX
 row	004e2b68	CODEX	
 row	004e3088	CODEX	
 row	004e3cd7	CODEX	
-row	004e4913	CODEX	
 row	004e60ca	CODEX	
 row	004e748a	CODEX	
-row	004e8987	CODEX	
 row	004e89c5	CODEX	
 row	004e95f5	CODEX	
-row	004e9caa	CODEX	
 row	004eb953	CODEX	
 row	004eb971	CODEX	
 row	004fac70	CODEX	
@@ -5177,6 +5051,7 @@ row	00515640	CODEX
 row	005159a0	CODEX	
 row	005190d0	CODEX	
 row	0051a040	CODEX	
+row	0051adc0	CODEX	
 row	00525ff0	CODEX	
 row	00526010	CODEX	
 row	00526f50	CODEX	
@@ -5194,13 +5069,10 @@ row	0052e2f0	CODEX
 row	0053eda0	CODEX	
 row	00543a80	CODEX	
 row	00543a90	CODEX	
-row	0054a5d0	CODEX	
-row	0054c250	CODEX	
 row	0054ff70	CODEX	
 row	0054ff80	CODEX	
 row	005533d0	CODEX	
 row	00553720	CODEX	
-row	005540f0	CODEX	
 row	00556930	CODEX	
 row	00557330	CODEX	
 row	00557360	CODEX	
@@ -5243,7 +5115,6 @@ row	005805e3	CODEX
 row	00580a64	CODEX	
 row	00581114	CODEX	
 row	00581a14	CODEX	
-row	00584157	CODEX	
 row	00584fe3	CODEX	
 row	005926c0	CODEX	
 row	00592701	CODEX	
@@ -5260,7 +5131,6 @@ row	0059430c	CODEX
 row	00594357	CODEX	
 row	005943eb	CODEX	
 row	00594436	CODEX	
-row	00594be8	CODEX	
 row	0059a959	CODEX	
 row	0059a970	CODEX	
 row	0059a978	CODEX	
@@ -5344,16 +5214,12 @@ row	005bba28	CODEX
 row	005bc4d8	CODEX	
 row	005bc70a	CODEX	
 row	005bc729	CODEX	
-row	005bc7a6	CODEX	
-row	005bc7ee	CODEX	
 row	005bc836	CODEX	
 row	005bc8eb	CODEX	
-row	005bc99c	CODEX	
 row	005bca46	CODEX	
 row	005bd1eb	CODEX	
 row	005bd5db	CODEX	
 row	005bdb68	CODEX	
-row	005be028	CODEX	
 row	005c155b	CODEX	
 row	005c15a6	CODEX	
 row	005c15f1	CODEX	
@@ -5363,16 +5229,14 @@ row	005c16d3	CODEX
 row	005c171f	CODEX	
 row	005c2929	CODEX	
 row	005c2954	CODEX	
+row	005cbf58	CODEX	
 row	005cc364	CODEX	
 row	005cc3af	CODEX	
 row	005cc3fb	CODEX	
 row	005cc447	CODEX	
 row	005cc492	CODEX	
 row	005d86e5	CODEX	
-row	005d92d0	CODEX	
-row	005d9320	CODEX	
 row	005d9380	CODEX	
-row	005d94b0	CODEX	
 row	005e0420	CODEX	
 row	005e07f0	CODEX	
 row	005e0a00	CODEX	
@@ -5514,7 +5378,6 @@ row	00680460	CODEX
 row	00681440	CODEX	
 row	00685ba0	CODEX	
 row	006864c0	CODEX	
-row	006866f0	CODEX	
 row	00689340	CODEX	
 row	0068d700	CODEX	
 row	006922e0	CODEX	
@@ -5538,6 +5401,7 @@ row	006b0150	CODEX
 row	006b0190	CODEX	
 row	006b01d0	CODEX	
 row	006b14b0	CODEX	
+row	006b5870	CODEX	
 row	006b6310	CODEX	
 row	006b8300	CODEX	
 row	006bf700	CODEX	
@@ -5590,6 +5454,7 @@ row	00711fd0	CODEX
 row	00712bb0	CODEX	
 row	00719cb0	CODEX	
 row	0071a500	CODEX	
+row	0071a6d0	CODEX	
 row	0071eae0	CODEX	
 row	0071ecf0	CODEX	
 row	0071edd0	CODEX	
@@ -5695,7 +5560,6 @@ row	007befa0	CODEX
 row	007bf3d0	CODEX	
 row	007bf460	CODEX	
 row	007ca600	CODEX	
-row	007d9ed0	CODEX	
 row	007dc6a0	CODEX	
 row	007de2b0	CODEX	
 row	007e7fa0	CODEX	
@@ -5711,7 +5575,6 @@ row	007f3d60	CODEX
 row	007f3f20	CODEX	
 row	007f4f40	CODEX	
 row	007f7930	CODEX	
-row	007f7a50	CODEX	
 row	007fcd00	CODEX	
 row	008000b0	CODEX	
 row	00800c90	CODEX	
@@ -5881,10 +5744,6 @@ row	009b3ea0	CODEX
 row	009b6c50	CODEX	
 row	009b94f0	CODEX	
 row	009b9930	CODEX	
-row	009baa10	CODEX	
-row	009baa70	CODEX	
-row	009bada0	CODEX	
-row	009badd0	CODEX	
 row	009c1ac0	CODEX	
 row	009c20c0	CODEX	
 row	009c2200	CODEX	
@@ -6145,7 +6004,9 @@ row	00bf7100	CODEX
 row	00bf8d50	CODEX	
 row	00bf9b40	CODEX	
 row	00bf9b90	CODEX	
+row	00bfc2e0	CODEX	
 row	00bfc510	CODEX	
+row	00bfc860	CODEX	
 row	00bfd670	CODEX	
 row	00bfdf60	CODEX	
 row	00c08720	CODEX	
@@ -6246,6 +6107,7 @@ row	00c0e770	CODEX
 row	00c0e7e0	CODEX	
 row	00c0e980	CODEX	
 row	00c0ea70	CODEX	
+row	00c0eb20	CODEX	
 row	00c0eb70	CODEX	
 row	00c0ece0	CODEX	
 row	00c0edf0	CODEX	
@@ -6355,7 +6217,6 @@ row	00c11f50	CODEX
 row	00c12000	CODEX	
 row	00c12040	CODEX	
 row	00c120a0	CODEX	
-row	00c12140	CODEX	
 row	00c12270	CODEX	
 row	00c123b0	CODEX	
 row	00c12460	CODEX	
@@ -6368,7 +6229,6 @@ row	00c131c0	CODEX
 row	00c13310	CODEX	
 row	00c133d0	CODEX	
 row	00c13470	CODEX	
-row	00c135e0	CODEX	
 row	00c13600	CODEX	
 row	00c13620	CODEX	
 row	00c13d20	CODEX	
@@ -6444,12 +6304,10 @@ row	00c15a10	CODEX
 row	00c15a40	CODEX	
 row	00c15a50	CODEX	
 row	00c15aa0	CODEX	
-row	00c15b00	CODEX	
 row	00c15c00	CODEX	
 row	00c15c70	CODEX	
 row	00c15cd0	CODEX	
 row	00c15d50	CODEX	
-row	00c15e30	CODEX	
 row	00c15ea0	CODEX	
 row	00c15f30	CODEX	
 row	00c15f60	CODEX	
@@ -6459,16 +6317,13 @@ row	00c15ff0	CODEX
 row	00c16020	CODEX	
 row	00c16050	CODEX	
 row	00c16130	CODEX	
-row	00c161a0	CODEX	
 row	00c16280	CODEX	
-row	00c162a0	CODEX	
 row	00c162c0	CODEX	
 row	00c16620	CODEX	
 row	00c166f0	CODEX	
 row	00c16700	CODEX	
 row	00c16720	CODEX	
 row	00c16730	CODEX	
-row	00c167c0	CODEX	
 row	00c16800	CODEX	
 row	00c16820	CODEX	
 row	00c16890	CODEX	
@@ -6571,12 +6426,9 @@ row	00c1e230	CODEX
 row	00c1e280	CODEX	
 row	00c1e300	CODEX	
 row	00c1e500	CODEX	
-row	00c1e600	CODEX	
-row	00c1e640	CODEX	
 row	00c1e6d0	CODEX	
 row	00c1e750	CODEX	
 row	00c1e850	CODEX	
-row	00c1ebc0	CODEX	
 row	00c1ec40	CODEX	
 row	00c1ed80	CODEX	
 row	00c1ed90	CODEX	
@@ -6642,7 +6494,6 @@ row	00c20c80	CODEX
 row	00c20e50	CODEX	
 row	00c20eb0	CODEX	
 row	00c21620	CODEX	
-row	00c21780	CODEX	
 row	00c21e20	CODEX	
 row	00c21e90	CODEX	
 row	00c21f00	CODEX	
@@ -6652,7 +6503,6 @@ row	00c21f50	CODEX
 row	00c21fa0	CODEX	
 row	00c21ff0	CODEX	
 row	00c22060	CODEX	
-row	00c22080	CODEX	
 row	00c22100	CODEX	
 row	00c22240	CODEX	
 row	00c22260	CODEX	
@@ -6816,7 +6666,6 @@ row	00c25ce0	CODEX
 row	00c25d50	CODEX	
 row	00c25ea0	CODEX	
 row	00c26060	CODEX	
-row	00c26400	CODEX	
 row	00c265e0	CODEX	
 row	00c26600	CODEX	
 row	00c26620	CODEX	
@@ -6824,12 +6673,10 @@ row	00c26630	CODEX
 row	00c26650	CODEX	
 row	00c266a0	CODEX	
 row	00c266b0	CODEX	
-row	00c267e0	CODEX	
 row	00c26a30	CODEX	
 row	00c26a60	CODEX	
 row	00c26a80	CODEX	
 row	00c26c10	CODEX	
-row	00c26de0	CODEX	
 row	00c26e90	CODEX	
 row	00c26ec0	CODEX	
 row	00c26ee0	CODEX	
@@ -7026,7 +6873,6 @@ row	00c2d1a0	CODEX
 row	00c2d1e0	CODEX	
 row	00c2d2d0	CODEX	
 row	00c2d2f0	CODEX	
-row	00c2d3b0	CODEX	
 row	00c2d420	CODEX	
 row	00c2d5e0	CODEX	
 row	00c2d8e0	CODEX	
@@ -7219,7 +7065,6 @@ row	00c34a40	CODEX
 row	00c34a50	CODEX	
 row	00c34a70	CODEX	
 row	00c34a80	CODEX	
-row	00c34a90	CODEX	
 row	00c34b00	CODEX	
 row	00c34b30	CODEX	
 row	00c34b60	CODEX	
@@ -7228,12 +7073,8 @@ row	00c34b80	CODEX
 row	00c34c40	CODEX	
 row	00c34c80	CODEX	
 row	00c34cb0	CODEX	
-row	00c34cd0	CODEX	
-row	00c34d00	CODEX	
-row	00c34d40	CODEX	
 row	00c34dd0	CODEX	
 row	00c34df0	CODEX	
-row	00c34e60	CODEX	
 row	00c34f30	CODEX	
 row	00c34ff0	CODEX	
 row	00c350d0	CODEX	
@@ -7556,7 +7397,6 @@ row	00c42a20	CODEX
 row	00c42a60	CODEX	
 row	00c42ac0	CODEX	
 row	00c42b50	CODEX	
-row	00c42b80	CODEX	
 row	00c42c30	CODEX	
 row	00c42c90	CODEX	
 row	00c42fb0	CODEX	
@@ -7717,11 +7557,6 @@ row	00c47ef0	CODEX
 row	00c47f00	CODEX	
 row	00c48220	CODEX	
 row	00c48290	CODEX	
-row	00c48300	CODEX	
-row	00c483a0	CODEX	
-row	00c48430	CODEX	
-row	00c484b0	CODEX	
-row	00c48560	CODEX	
 row	00c485e0	CODEX	
 row	00c48640	CODEX	
 row	00c48750	CODEX	
@@ -7888,6 +7723,9 @@ row	00c62180	CODEX
 row	00c621b0	CODEX	
 row	00c62320	CODEX	
 row	00c62400	CODEX	
+row	00c62440	CODEX	
+row	00c62460	CODEX	
+row	00c62500	CODEX	
 row	00c62530	CODEX	
 row	00c62750	CODEX	
 row	00c628f0	CODEX	
@@ -8127,14 +7965,12 @@ row	01210da0	CODEX
 row	01210dc0	CODEX	
 row	01210dc8	CODEX	
 row	01210dd0	CODEX	
-row	012110a4	CODEX	
 row	012110db	CODEX	
 row	012110e3	CODEX	
 row	012110eb	CODEX	
 row	012110f3	CODEX	
 row	01211105	CODEX	
 row	0121110d	CODEX	
-row	01211118	CODEX	
 row	01211123	CODEX	
 row	0121112b	CODEX	
 row	01211136	CODEX	
@@ -8163,8 +7999,6 @@ row	01211b90	CODEX
 row	01211bb0	CODEX	
 row	01211c72	CODEX	
 row	01211ca9	CODEX	
-row	01211d40	CODEX	
-row	01211d52	CODEX	
 row	01211e45	CODEX	
 row	01211ffb	CODEX	
 row	012120ac	CODEX	
@@ -8173,8 +8007,6 @@ row	012123a1	CODEX
 row	01212420	CODEX	
 row	012125d0	CODEX	
 row	012125e2	CODEX	
-row	01212640	CODEX	
-row	0121264b	CODEX	
 row	012126e0	CODEX	
 row	01212700	CODEX	
 row	01212720	CODEX	
@@ -8323,7 +8155,6 @@ row	01214dc0	CODEX
 row	01214e00	CODEX	
 row	01214e1a	CODEX	
 row	01214e42	CODEX	
-row	01214e4a	CODEX	
 row	01214ec0	CODEX	
 row	01214f08	CODEX	
 row	01214f13	CODEX	
@@ -8389,7 +8220,6 @@ row	012173a0	CODEX
 row	012173ab	CODEX	
 header	rebuild/include/engine/CActionDoCreatureAction.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CFloatReverbDspEngine.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
-header	rebuild/include/engine/CObjectFamilyDef.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CQuickDrawTriInfo.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CSalBaseVoice.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CSalOpenALVoice.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
@@ -8400,7 +8230,6 @@ header	rebuild/include/engine/CSalRenderPanDelaySSE2.h	CODEX	every landed includ
 header	rebuild/include/engine/CSalRenderPanMMX.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CSalRenderPanSSE2.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CSalSwBuffer.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
-header	rebuild/include/engine/CSprite.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CTCPhysicsNavigator.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/CodaPositionApi.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
 header	rebuild/include/engine/EAXNativeTypes.h	CODEX	every landed includer is a Codex-exclusive row or a row no lane touches
