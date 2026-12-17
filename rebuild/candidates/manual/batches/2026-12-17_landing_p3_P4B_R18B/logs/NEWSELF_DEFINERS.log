@@ -1,0 +1,18 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 26666 landed candidate objects
+orphan check: symbol cache 26654 hits, 12 compiled ($S/orphan_cache)
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABU__false_type@0@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@00ABU__false_type@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PBV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PBV1@0PAV1@ABU__false_type@0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$__uninitialized_copy@PBV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PBV1@0PAV1@ABU__false_type@0@@Z: 6 landed objects define or reference it, 6 not cleared

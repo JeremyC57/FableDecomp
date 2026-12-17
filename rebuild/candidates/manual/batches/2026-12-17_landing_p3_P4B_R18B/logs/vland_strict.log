@@ -1,0 +1,33 @@
+addr       parity           behav  name
+0054a140   MATCH            PASS   CAction>*>
+006557a0   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+0067fcf0   MATCH            PASS   CPhysicalPrimitiveBase>*>
+00695b90   MATCH            PASS   CActionEventBase>*>
+00763e70   MATCH            PASS   CShape>*>
+00764550   MATCH            PASS   CSubdivisionTriangle>*>
+00a45e60   MATCH            PASS   __uninitialized_copy<CCountedPointer<C3DSkeletalMorphParameter>*,CCountedPointer<C3DSkeletalMorphParameter>*>
+00a5fca0   MATCH            PASS   __uninitialized_copy<CCountedPointer<CJoystick>*,CCountedPointer<CJoystick>*>
+00a95750   MATCH            PASS   __uninitialized_copy<CCountedPointer<C3DClothPrimitive>*,CCountedPointer<C3DClothPrimitive>*>
+00a95ac0   MATCH            PASS   __uninitialized_copy<CCountedPointer<C3DGroup2> const*,CCountedPointer<C3DGroup2>*>
+00aa8e40   MATCH            PASS   __uninitialized_copy<CCountedPointer<CChunkedFileChunk>*,CCountedPointer<CChunkedFileChunk>*>
+00ab1030   MATCH            PASS   __uninitialized_copy<CCountedPointer<C3DAnimFileSequenceChunk>*,CCountedPointer<C3DAnimFileSequenceChunk>*>
+00ab1120   MATCH            PASS   __uninitialized_copy<CCountedPointer<C3DAnimFileSequenceChunk> const*,CCountedPointer<C3DAnimFileSequenceChunk>*>
+00ad1ae0   MATCH            PASS   COptimisedPrimitive>*>
+00b384c0   MATCH            PASS   __uninitialized_copy<CCountedPointer<CEnginePrimitiveManager>*,CCountedPointer<CEnginePrimitiveManager>*>
+
+WINS: 15
+  0054a140 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
+  006557a0 MATCH CDefPointer<const CDoorDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  0067fcf0 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@00ABU__false_type@0@@Z
+  00695b90 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABU__false_type@0@@Z
+  00763e70 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+  00764550 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABU__false_type@0@@Z
+  00a45e60 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z
+  00a5fca0 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z
+  00a95750 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABU__false_type@0@@Z
+  00a95ac0 MATCH std::??$__uninitialized_copy@PBV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00aa8e40 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z
+  00ab1030 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@00ABU__false_type@0@@Z
+  00ab1120 MATCH std::??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00ad1ae0 MATCH std::??$__uninitialized_copy@PBV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00b384c0 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@00ABU__false_type@0@@Z

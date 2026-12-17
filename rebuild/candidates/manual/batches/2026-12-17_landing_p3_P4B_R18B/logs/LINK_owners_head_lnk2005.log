@@ -1,0 +1,13 @@
+0067fcf0.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00695b90.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00763e70.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00764550.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00a45e60.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00a5fca0.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00a95750.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00a95ac0.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00aa8e40.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00ab1030.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00ab1120.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00ad1ae0.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj
+00b384c0.obj : error LNK2005: "struct Elem * __fastcall Uninit_copy(struct Elem *,struct Elem *,struct Elem *,struct Tag)" (?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z) already defined in 0054a140.obj

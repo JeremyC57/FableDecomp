@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	0054a140	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	006557a0	standin	->	agree_pdb	1	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+MOVE	0067fcf0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00695b90	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00763e70	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00764550	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00a45e60	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00a5fca0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00a95750	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00a95ac0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	00aa8e40	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00ab1030	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00ab1120	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	00ad1ae0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	00b384c0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@00ABU__false_type@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
