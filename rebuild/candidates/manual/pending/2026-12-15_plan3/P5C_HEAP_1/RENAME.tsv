@@ -1,0 +1,12 @@
+old	new	address	note
+?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	00af8620	the call / reference to 0x013D2E38 (respell_batch)
+?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	00af8650	the call / reference to 0x013D7E50 (respell_batch)
+?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	00af8680	the call / reference to 0x013D2E38 (respell_batch)
+?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	00af86c0	the call / reference to 0x013D7E50 (respell_batch)
+?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	00af8ad0	the call / reference to 0x01427E20 (respell_batch)
+?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	00af8b00	the call / reference to 0x01427E20 (respell_batch)
+?g_ShadowedSpotLightHeap@@3U?$CDynamicObjectHeap@$0DI@$0BA@@@A	?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A	00b480e0	the call / reference to 0x01437450 (respell_batch)
+?g_UnprovenDynamicHeap_013D2E38@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	012244f0	the call / reference to 0x013D2E38 (respell_batch)
+?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01224590	the call / reference to 0x01427E20 (respell_batch)
+?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	0122ac70	the call / reference to 0x013D2E38 (respell_batch)
+?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	0122acb0	the call / reference to 0x01427E20 (respell_batch)

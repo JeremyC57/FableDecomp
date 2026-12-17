@@ -1,0 +1,14 @@
+#include <stdio.h>
+#ifndef _MSC_VER
+#define __fastcall
+typedef __SIZE_TYPE__ AllocationSize;
+#else
+typedef unsigned int AllocationSize;
+#endif
+class CDynamicObjectHeapBase{public:virtual ~CDynamicObjectHeapBase();long AllocCount,TotalAllocatorBlocks;bool RefCountReleaseEnabled;CDynamicObjectHeapBase* HeapNext;};
+template<long ObjectSize,long BlockCount>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry Blocks[BlockCount];CObjectAllocatorBlockEntry* NextEntry;};CObjectEntry* FreeList;CObjectAllocatorBlockEntry StartBlock;bool AllowHeapToGrow;void* Alloc(long){CObjectEntry* entry=FreeList;if(!entry){if(AllowHeapToGrow){CreateMoreBlocks();entry=FreeList;}else return 0;}++AllocCount;FreeList=entry->NextEntry;return entry;}private:void CreateMoreBlocks();};
+extern CDynamicObjectHeap<24,853> LOCAL_HEAP_CRandomAcceleration;
+class CBaseClass{public:virtual ~CBaseClass(){} };class CBaseClassNonCopyable:public CBaseClass{};
+namespace NParticleEngine{class CRandomAcceleration :public CBaseClassNonCopyable{public:static void* __fastcall operator new(AllocationSize);};void* __fastcall CRandomAcceleration::operator new(AllocationSize size){return LOCAL_HEAP_CRandomAcceleration.Alloc((long)size);}}
+CDynamicObjectHeap<24,853> LOCAL_HEAP_CRandomAcceleration;static int growth,bad;CDynamicObjectHeapBase::~CDynamicObjectHeapBase(){}template<long Size,long Count>void CDynamicObjectHeap<Size,Count>::CreateMoreBlocks(){++growth;if(this!=&LOCAL_HEAP_CRandomAcceleration || FreeList)bad=1;FreeList=&StartBlock.Blocks[0];FreeList->NextEntry=0;}
+int main(){typedef CDynamicObjectHeap<24,853> Heap;Heap::CObjectEntry* first=&LOCAL_HEAP_CRandomAcceleration.StartBlock.Blocks[0];Heap::CObjectEntry* second=&LOCAL_HEAP_CRandomAcceleration.StartBlock.Blocks[1];first->NextEntry=second;second->NextEntry=0;LOCAL_HEAP_CRandomAcceleration.FreeList=first;LOCAL_HEAP_CRandomAcceleration.AllocCount=7;LOCAL_HEAP_CRandomAcceleration.AllowHeapToGrow=false;if(NParticleEngine::CRandomAcceleration::operator new(24)!=first || LOCAL_HEAP_CRandomAcceleration.FreeList!=second || LOCAL_HEAP_CRandomAcceleration.AllocCount!=8 || growth)goto fail;if(NParticleEngine::CRandomAcceleration::operator new(24)!=second || LOCAL_HEAP_CRandomAcceleration.FreeList || LOCAL_HEAP_CRandomAcceleration.AllocCount!=9 || growth)goto fail;if(NParticleEngine::CRandomAcceleration::operator new(24) || LOCAL_HEAP_CRandomAcceleration.FreeList || LOCAL_HEAP_CRandomAcceleration.AllocCount!=9 || growth)goto fail;LOCAL_HEAP_CRandomAcceleration.AllowHeapToGrow=true;if(NParticleEngine::CRandomAcceleration::operator new(24)!=first || LOCAL_HEAP_CRandomAcceleration.FreeList || LOCAL_HEAP_CRandomAcceleration.AllocCount!=10 || growth!=1 || bad)goto fail;puts("00af8680_TEST PASS");return 0;fail:puts("00af8680_TEST FAIL");return 1;}

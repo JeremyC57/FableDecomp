@@ -1,0 +1,7 @@
+address	from	to
+012244f0	standin	agree_std
+01224780	standin	agree_std
+013d2e38	split_unknown	agree_pdb
+013d7e50	split_unknown	agree_descriptive
+01427e20	split_unknown	agree_descriptive
+01437450	split_fixable	agree_pdb
