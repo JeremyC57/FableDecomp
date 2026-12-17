@@ -1,0 +1,27 @@
+# leaf ??A?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAEAAVCEnginePrimitiveHandle@@ABJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	0041c820	b	pickany	16	16	n	n	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??R?$less@J@std@@QBE_NABJ0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QBEAAU?$pair@$$CBJVCEnginePrimitiveHandle@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QBE?AU?$less@J@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+EQ	EQ	005bbf9d	a,b,c	pickany	29	29	y	y	?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QBE?AU?$less@J@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?lower_bound@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@ABJ@Z
+EQ	EQ	0041be50	c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?lower_bound@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+EQ	EQ	004dd728	a,b	pickany	90	90	y	y	??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ
+EQ	EQ	005bb008	a,b	pickany	29	29	y	y	??0?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@ABJABVCEnginePrimitiveHandle@@@Z

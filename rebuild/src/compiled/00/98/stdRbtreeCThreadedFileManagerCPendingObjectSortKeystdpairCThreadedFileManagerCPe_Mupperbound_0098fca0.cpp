@@ -1,5 +1,5 @@
 // std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, pair<const key, CFileObject*>, _Select1st, less, allocator>::_M_upper_bound(const CPendingObjectSortKey& k) const -- STLport _Rb_tree::_M_upper_bound of CThreadedFileManager's map<CPendingObjectSortKey, CFileObject*>: the first pending object that sorts after k (by physical file sort key, file position, then object address), the header when none does
-// Leaf: ?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
+// Leaf: ?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098FCA0, length 89 bytes, `ret 4`, the node pointer in eax.
 // Callers: CThreadedFileManager::CloseAllStreamsForFile @ 0x0098E7D0 (FINDINGS chunk 482) (call 0x0098EA13), the map's equal_range @ 0x009906B0 (call
 //   0x009906BA), RemovePendingObject @ 0x00990CD0 (call 0x00990CDE) and a helper after the lower bound (0x00990235).
@@ -120,12 +120,12 @@ public:
     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
     private:
-    _Base_ptr _M_upper_bound(const _Key& __k) const;
+    _Link_type _M_upper_bound(const _Key& __k) const;
     public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
 {
     _Link_type __y = this->_M_header._M_data;  // last node which is greater than __k
     _Link_type __x = _M_root();                // current node
@@ -140,6 +140,6 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
 typedef pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> _PendingValue;
 typedef _Rb_tree<CThreadedFileManager::CPendingObjectSortKey, _PendingValue, _Select1st<_PendingValue>,
                  less<CThreadedFileManager::CPendingObjectSortKey>, allocator<_PendingValue> > _PendingTree;
-template _Rb_tree_node_base* _PendingTree::_M_upper_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
+template _PendingTree::_Link_type _PendingTree::_M_upper_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
 
 } // namespace std

@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, ...>::_M_upper_bound(const CCharString& k) const -- STLport 4.6 upper-bound walk: the first node whose key is greater than k, or the header
-// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@ABEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007564F0, 67 bytes, thiscall, `ret 4`; returns the node pointer.
 // Identity (proven): its callers are the equal_range 0x00756B60, erase-by-key 0x00756C60 and insert 0x00756790 of the CTCHeroRememberCrimes TU's map<CCharString, pair<long, long> > (the landed _M_find 0x00756350 / TransferMap 0x00756D00 of that tree: Ego_r.pdb CTCHeroRememberCrimes::RegionNamesToCrimeDurationAndFine).
 // Callees: CBasicString<char>::operator< 0x00429950 (through the inline CCharString::operator<: equal data pointers -> false,
@@ -22,5 +22,5 @@
 #include "fable_string.h"
 #include "stlport/fable_map.h"
 namespace std {
-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_M_upper_bound(const CCharString&) const;
+template std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_M_upper_bound(const CCharString&) const;
 }

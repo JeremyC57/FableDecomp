@@ -1,7 +1,7 @@
 // CCountedPointer<CQuestManager::CActiveQuest>::DeleteData(void* data) -- the counted pointer's per-type deleter: destroy the active quest (out-of-line destructor) and free it
 // Leaf: ?DeleteData@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@SIXPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004BAEF0, 23 bytes, static __fastcall (`ret`).
-// Flags: none
+// Flags: /O2 /Oy
 // Name: Ego_r.pdb 0x004BE0B0 + FableWin.pdb 0x01C67F10 ?DeleteData@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@SIXPAX@Z; retail stores
 //   0x004BAEF0 as the count block's deleter of CCountedPointer<CActiveQuest> in CQuestManager::ActivateQuests (0x004B3F94, 0x004B40CD;
 //   the landed 0x004B3CE0 binds this symbol). Name-fix pass (2026-11-12): was the stand-in free function OnDie_3 on a CTCMapwho

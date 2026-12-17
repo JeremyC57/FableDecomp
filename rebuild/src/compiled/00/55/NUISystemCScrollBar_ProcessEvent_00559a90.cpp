@@ -1,6 +1,6 @@
 // NUISystem::CScrollBar::ProcessEvent -- process a drag and forward the event to the clickable control.
 // Leaf: ?ProcessEvent@CScrollBar@NUISystem@@UAEXW4EEvent@2@@Z
-// Flags: none
+// Flags: /O2 /Oy
 // Inline-budget: the visible map COMDAT preserves the nonescaping key. Keep its tree lower-bound walk out of line at 0x0042AD6C.
 // Retail: Fable.exe @ 0x00559A90, 2163 bytes (`ret 4`). CObserver vtable 0x0124B7BC slot 1 (this = the CObserver subobject, full-4).
 // Callees: CManager::GetInstance 0x0041E5F2, CManager::GetUIScale 0x0041CF47, std::map<unsigned long,CUIState>::operator[] 0x0042D5B1,

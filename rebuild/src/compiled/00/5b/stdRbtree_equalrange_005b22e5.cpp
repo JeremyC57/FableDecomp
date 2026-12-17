@@ -1,5 +1,5 @@
 // std::_Rb_tree::equal_range(const key_type& k) -- (map<NUISystem::CComponent*, NUISystem::CList*>) STLport equal_range: the [lower_bound(k), upper_bound(k)) iterator pair from the out-of-line node searches, returned through the hidden result
-// Leaf: ?equal_range@?$_Rb_tree@
+// Leaf: ?equal_range@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@U12@@2@ABQAVCComponent@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B22E5, 42 bytes, thiscall, `ret 8` (hidden result, key), returns the result.
 // Identity: map<NUISystem::CComponent*, NUISystem::CList*> -- proven; it is called by the tree's erase(const key&) 0x005B27D6 (`pair p = equal_range(k);
 //   n = distance(p.first, p.second); erase(p.first, p.second)`), whose erase(first, last) 0x005B228D is this chunk's G014 row
@@ -66,10 +66,11 @@ public:
     unsigned int _M_node_count;
     _Compare _M_key_compare;
     private:
-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005B1DA0 (own COMDAT)
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x005B1DA0 (own COMDAT)
     public:
     private:
-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005B18D7 (own COMDAT)
+    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x005B18D7 (own COMDAT)
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }

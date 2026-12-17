@@ -1,0 +1,5 @@
+# leaf ?LowerBound@?$CVectorMap@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@@QBEPBU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@ABVCCharString@@@Z  source_a=yes  
+EQ	EQ	00429950	a,b	pickany	88	88	y	y	??M?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@V?$allocator@U?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@@2@@std@@QBEIXZ
+NEQ	NEQ	009e6530	b	pickany	39	108	n	n	??MCCharString@@QBE_NABV0@@Z

@@ -1,0 +1,5 @@
+# leaf ?Reset@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QAEXPAVCActiveQuest@CQuestManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCActiveQuest@CQuestManager@@QAEPAXI@Z
+EQ	EQ	004baef0	a,b	pickany	23	23	y	y	?DeleteData@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@SIXPAX@Z

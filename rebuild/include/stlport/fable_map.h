@@ -632,36 +632,33 @@ public:
     size_t erase(const K& key);
 #endif
 #ifdef FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
-    // Per-TU opt-in (wf4, row 0x004B3CE0 CQuestManager::ActivateQuests): STLport 4.6 _tree.h spelling -- lower_bound / upper_bound /
-    // equal_range are inline wrappers over the out-of-line `_Base_ptr _M_lower_bound(const key_type&) const` / `_M_upper_bound`
+    // Per-TU opt-in (wf4, row 0x004B3CE0 CQuestManager::ActivateQuests): STLport 4.6.2 _tree.h spelling -- lower_bound / upper_bound /
+    // equal_range are inline wrappers over the out-of-line private `_Link_type _M_lower_bound(const key_type&) const` / `_M_upper_bound`
+    // (P4B_R7FIX, PLAN4 rulings R7d / R7e: STLport-4.6.2/stlport/stl/_tree.h lines 482 and 495 declare both `_Link_type`, the typed
+    // node pointer, as do 4.5.1 / 4.5.3 / 4.6 / 4.6.1; only 5.0.x, whose header node is embedded rather than allocated, returns `_Base_ptr`)
     // (retail 0x004B9D00 / 0x004B9D50 for the CCharString-keyed trees, both landed), erase(iterator, iterator) is the out-of-line
     // 0x004B9C10 (landed) and erase(const key_type&) is `equal_range ; distance ; erase(first, last)`. Replaces the expanded walks
     // of the default path and of FABLE_RETAIL_STLP_TREE_ERASE_KEY for this TU (do not define both).
 private:
 #ifdef FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
     // Retail opt-in (Codex pass22): original STLport _tree.c lower/upper walks, same visible bodies as the native TU.
-    _Rb_tree_node_base* _M_lower_bound(const K& key) const {
+    _Link_type _M_lower_bound(const K& key) const {
         _Link_type y=this->_M_header._M_data,x=_M_root();
         while(x!=0) { if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }
         return y;
     }
-    _Rb_tree_node_base* _M_upper_bound(const K& key) const {
+    _Link_type _M_upper_bound(const K& key) const {
         _Link_type y=this->_M_header._M_data,x=_M_root();
         while(x!=0) { if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);} else x=_S_right(x); }
         return y;
     }
 #else
-#ifdef FABLE_RETAIL_INVENTORY_TYPED_LOWER_BOUND_PASS29
-    // STLport 4.6.2 _tree.h returns the typed node. The inventory map consumes its pair at the native lower bound.
-    _Link_type _M_lower_bound(const K& key) const;
-#else
-    _Rb_tree_node_base* _M_lower_bound(const K& key) const;
-#endif
+    _Link_type _M_lower_bound(const K& key) const;   // STLport-4.6.2/stlport/stl/_tree.h:482 (P4B_R7FIX: the PASS29 typed opt-in is now the only spelling)
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
 #ifdef FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
-    // wfm4 TFM opt-in: the private `_Base_ptr _M_upper_bound(const key_type&) const` spelling of this map's out-of-line upper
-    // bound (owner 0x0098FCA0, binder 0x00990CD0; every _M_upper_bound table line binds it). Declaration only.
-    _Rb_tree_node_base* _M_upper_bound(const K& key) const;
+    // wfm4 TFM opt-in: the private `_Link_type _M_upper_bound(const key_type&) const` of this map's out-of-line upper bound
+    // (owner 0x0098FCA0, binder 0x00990CD0; STLport-4.6.2/stlport/stl/_tree.h:495, P4B_R7FIX). Declaration only.
+    _Link_type _M_upper_bound(const K& key) const;
 #else
     // Original STLport 4.6.2 _tree.h, private _Link_type return.
 #ifdef FABLE_RETAIL_CTHREADEDFILE_UPPER_OWNER_PASS30
@@ -680,7 +677,7 @@ private:
 #endif
 #endif
 #else
-    _Rb_tree_node_base* _M_upper_bound(const K& key) const;
+    _Link_type _M_upper_bound(const K& key) const;   // STLport-4.6.2/stlport/stl/_tree.h:495 (P4B_R7FIX)
 #endif
 #endif
 public:
@@ -1547,7 +1544,7 @@ typedef _Rb_tree<unsigned long, CUIStatePair, _Select1st<CUIStatePair>, less<uns
 typedef map<unsigned long, NUISystem::CUIState> CUIStateMap;
 
 template<> __declspec(noinline) inline
-_Rb_tree_node_base* CUIStateTree::_M_lower_bound(const unsigned long& __k) const
+CUIStateTree::_Link_type CUIStateTree::_M_lower_bound(const unsigned long& __k) const   // STLport-4.6.2 _tree.h:482 return (P4B_R7FIX)
 {
     _Link_type y = this->_M_header._M_data;
     _Link_type x = _M_root();

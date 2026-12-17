@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_upper_bound(const CCharString& k) const -- (_Rb_tree<CCharString, pair<const CCharString, unsigned long> >) the first node whose key is greater than k, or the header
-// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009D2B50, 67 bytes, thiscall, `ret 4`; returns the node pointer.
 // Identity (proven): its callers are CBankFile::FindIndexByFilename 0x009CCDF0 and FindIndicesByFilename 0x009CCEF0: Ego_r.pdb CBankFile::FilenameIndices is multimap<CCharString, unsigned long> (map and multimap share the _Rb_tree<CCharString, pair<const CCharString, unsigned long>, ...> instantiation; SymbolIndices is the same tree type).
 // Callees: CBasicString<char>::operator< 0x00429950 (through the inline CCharString::operator<: equal data pointers -> false,
@@ -80,10 +80,11 @@ public:
     static _Base_ptr& _S_left(_Base_ptr __x) { return __x->_M_left; }
     static _Base_ptr& _S_right(_Base_ptr __x) { return __x->_M_right; }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Node*)__x)->_M_value_field); }
-    _Base_ptr _M_upper_bound(const _Key& __k) const;
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+    _Link_type _M_upper_bound(const _Key& __k) const;
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
 {
     _Rb_tree_node_base* __y = this->_M_header._M_data;
     _Rb_tree_node_base* __x = _M_root();
@@ -92,7 +93,7 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
             __y = __x, __x = _S_left(__x);
         else
             __x = _S_right(__x);
-    return __y;
+    return static_cast<_Link_type>(__y);
 }
 typedef pair<const CCharString, unsigned long > _V;
 template class _Rb_tree<CCharString, _V, _Select1st<_V>, less<CCharString>, allocator<_V> >;

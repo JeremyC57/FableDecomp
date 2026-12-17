@@ -1,5 +1,5 @@
 // std::_Rb_tree<int, std::pair<const int, CCharString>, ...>::_M_lower_bound(const int& k) const -- STLport lower bound: walk to the first node whose key is not less than k; return it, or the header when none
-// Leaf: ?_M_lower_bound@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABH@Z
+// Leaf: ?_M_lower_bound@?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHVCCharString@@@std@@@2@ABH@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CD28F4, 37 bytes, thiscall, `ret 4`; size-optimised TU (unaligned address).
 // Identity: called by map<int, CCharString>::operator[] 0x00CD3A16 (agentNF69 q10857, ported on fable_map.h with
 //   FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE, RM PASS) and the tree helper 0x00CD2DDC; signed key (`jl`). Key int, not long:
@@ -16,6 +16,7 @@
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 namespace std {
-template _Rb_tree_node_base* _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>,
+template _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>,
+    allocator<pair<const int, CCharString> > >::_Link_type _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>,
     allocator<pair<const int, CCharString> > >::_M_lower_bound(const int&) const;
 }

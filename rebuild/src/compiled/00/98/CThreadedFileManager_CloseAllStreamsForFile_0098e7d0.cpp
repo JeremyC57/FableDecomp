@@ -1,5 +1,5 @@
 // 0098e7d0 CThreadedFileManager::CloseAllStreamsForFile
-// Flags:
+// Flags: /O2 /Oy
 // Inline-budget: header opt-in FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30 (stlport/fable_containers.h: #pragma optimize("s",on) region + FABLE_FORCEINLINE fill_n / __copy_trivial) -- keep STLport growth visible for the caller and size-optimize its weak body (vector<unsigned long> growth, EQ at 0x00464ACE).
 //   The generic speed copy is 216 bytes, and declaration-only growth changes the leaf to 911 bytes.
 // Leaf: ?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z

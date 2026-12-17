@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, pair<const CCharString, bool> >::erase(const CCharString& key) -- STLport erase by key: take the equal_range, count it with distance, erase that range, return the count
-// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@
+// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAEIABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007ADE60, 92 bytes, thiscall `ret 4`.
 // Identity (proven): reloc_bindings ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@...QAEIABVCCharString@@@Z; its lower bound 0x007ACBB0 is map<CCharString, bool>'s.
 // Callees: _M_upper_bound 0x007ACD30 and _M_lower_bound 0x007ACBB0 (equal_range's pair arguments, evaluated right to left),
@@ -102,10 +102,11 @@ public:
     unsigned int _M_node_count;
     _Compare _M_key_compare;
     private:
-    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x007ACBB0
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+    _Link_type _M_lower_bound(const key_type& __k) const;        // 0x007ACBB0
     public:
     private:
-    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x007ACD30
+    _Link_type _M_upper_bound(const key_type& __k) const;        // 0x007ACD30
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }

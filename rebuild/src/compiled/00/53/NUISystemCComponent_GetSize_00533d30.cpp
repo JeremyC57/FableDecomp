@@ -1,5 +1,5 @@
 // 00533d30 NUISystem::CComponent::GetSize
-// Flags:
+// Flags: /O2 /Oy
 // Leaf: ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
 #define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE

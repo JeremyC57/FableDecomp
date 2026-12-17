@@ -1,5 +1,5 @@
 // std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> >::erase(const CThreadedFileManager::CPendingObjectSortKey& key) -- STLport erase by key: take the equal_range, count it with distance, erase that range, return the count
-// Leaf: ?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@
+// Leaf: ?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEIABVCPendingObjectSortKey@CThreadedFileManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00990CD0, 92 bytes, thiscall `ret 4`.
 // Identity (proven): its lower bound 0x009901D0 is bound ?_M_lower_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@...; caller CThreadedFileManager::RemoveObjectFromPendingMap 0x0098E770.
 // Callees: _M_upper_bound 0x0098FCA0 and _M_lower_bound 0x009901D0 (equal_range's pair arguments, evaluated right to left),
@@ -10,8 +10,11 @@
 //   iterators in registers across the call, as retail does.
 class CThreadedFileManager {
 public:
-    class CPendingObjectSortKey;
     class CFileObject;
+    class CPendingObjectSortKey {                          // Ego_r.pdb, 4 bytes (P4B_R7FIX: complete for the bounds' typed node)
+    public:
+        CFileObject* Object;                              // +0x00
+    };
 };
 namespace std {
 template <class _Tp> class allocator {
@@ -102,10 +105,11 @@ public:
     unsigned int _M_node_count;
     _Compare _M_key_compare;
     private:
-    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x009901D0
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+    _Link_type _M_lower_bound(const key_type& __k) const;        // 0x009901D0
     public:
     private:
-    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x0098FCA0
+    _Link_type _M_upper_bound(const key_type& __k) const;        // 0x0098FCA0
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }

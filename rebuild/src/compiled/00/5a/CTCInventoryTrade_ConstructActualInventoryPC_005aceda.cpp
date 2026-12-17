@@ -1,5 +1,4 @@
 // 005aceda CTCInventoryTrade::ConstructActualInventoryPC
-#define FABLE_RETAIL_INVENTORY_TYPED_LOWER_BOUND_PASS29
 #define FABLE_RETAIL_HEAD_DEED_PASS29
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
 #define FABLE_RETAIL_TRADE_CATEGORY_IDENT_PASS29
@@ -92,7 +91,7 @@
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 // CTCInventoryTrade::ConstructActualInventoryPC
 // Leaf: ?ConstructActualInventoryPC@CTCInventoryTrade@@AAEXXZ
-// Flags: /O2 /Oy
+// Flags: /O2 /Oy /W3 /O2 /Oy
 #define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29
 #include "fable_assert.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA

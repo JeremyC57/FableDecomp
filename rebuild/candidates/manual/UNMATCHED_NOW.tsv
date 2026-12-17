@@ -50,7 +50,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00500540	CWorldMap::LoadRegion	parked (in the pool)	differs at base: DIFFER(2460v2412)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (acctB lane, 2026-11-26; was: parked)))	DIFFER(2396v2412)	original	2416			
 00502e90	CWorldMap::PopulateRegionWithVillagers	parked (in the pool)	differs at base: SRC_FAIL	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: reserved (acctA AUTH1, 2026-11-21; released from Account B, owner 2026-11-21; was: reserved (acctB p25R, 2026-11-21))))	acctC round six: round 6 final (2026-11-16): DIFFER(13587v13622); latest draft 00502e90.cpp + NOTES.md in the folder (grep the 	original	13632			
 00524290	CThingManager_SaveGameState	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1500v1553)	original	1568			
-005fe840	CTCInventoryMap::ConstructRegionExitMarkers	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2424v2379)	original	2384			
 00645853	NPlayerGui::CStatBar::DrawStatBox	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1160v1174)	original	1174			
 0069a2a0	CGameCameraManager_UpdateMode	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1267v1452)	original	1456			
 006aa720	CThingPlayerCreature::SetPlayerCreatureActionForMelee	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1218v1212)	original	1216			

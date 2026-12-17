@@ -144,24 +144,24 @@ template<> std::_Rb_tree_node_base* std::_Rb_global<bool>::_M_increment(std::_Rb
     return node;
 }
 typedef std::_Rb_tree<NUISystem::CComponent*,std::pair<NUISystem::CComponent* const,std::pair<long,long> >,std::_Select1st<std::pair<NUISystem::CComponent* const,std::pair<long,long> > >,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent* const,std::pair<long,long> > > > ItemsTree;
-template<> std::_Rb_tree_node_base* ItemsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+template<> ItemsTree::_Link_type ItemsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
-template<> std::_Rb_tree_node_base* ItemsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+template<> ItemsTree::_Link_type ItemsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
 typedef std::_Rb_tree<NUISystem::CComponent*,std::pair<NUISystem::CComponent* const,std::pair<CWideString,long> >,std::_Select1st<std::pair<NUISystem::CComponent* const,std::pair<CWideString,long> > >,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent* const,std::pair<CWideString,long> > > > TitlesTree;
-template<> std::_Rb_tree_node_base* TitlesTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+template<> TitlesTree::_Link_type TitlesTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
-template<> std::_Rb_tree_node_base* TitlesTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+template<> TitlesTree::_Link_type TitlesTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
 typedef std::_Rb_tree<NUISystem::CComponent*,std::pair<NUISystem::CComponent* const,NUISystem::CList* >,std::_Select1st<std::pair<NUISystem::CComponent* const,NUISystem::CList* > >,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent* const,NUISystem::CList* > > > ListsTree;
-template<> std::_Rb_tree_node_base* ListsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+template<> ListsTree::_Link_type ListsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
-template<> std::_Rb_tree_node_base* ListsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+template<> ListsTree::_Link_type ListsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
 template<> template<> std::_Rb_tree_node<std::pair<NUISystem::CComponent* const,NUISystem::CList* > >* ListsTree::_M_find<NUISystem::CComponent*>(NUISystem::CComponent* const& key)const {

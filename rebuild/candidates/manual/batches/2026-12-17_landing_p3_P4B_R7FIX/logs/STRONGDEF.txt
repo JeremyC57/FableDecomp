@@ -1,0 +1,51 @@
+SAME	0x0042AD6C new self (pickany) v 0x00428494 (pickany): ?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISy [comdat_cmp IDENTICAL]
+SAME	0x0042AD6C new self (pickany) v 0x00533D30 (pickany): ?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISy [comdat_cmp IDENTICAL]
+SAME	0x0042AD6C new self (pickany) v 0x00559A90 (pickany): ?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISy [comdat_cmp IDENTICAL]
+SAME	0x0042AD6C new self (pickany) v 0x005FE840 (pickany): ?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISy [comdat_cmp IDENTICAL]
+SAME	0x0042AD91 new self (pickany) v 0x005A94BD (pickany): ?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$p [comdat_cmp IDENTICAL]
+SAME	0x0042AE33 new self (pickany) v 0x0041E1CD (pickany): ?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJW4EEngine2DLayer@@@std@@U?$_Select1st@U?$pair@$$CBJW4EEngine2DLayer@@ [comdat_cmp IDENTICAL]
+SAME	0x004B9D00 new self (pickany) v 0x006B97E0 (pickany): ?_M_lower_bound@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$alloc [comdat_cmp IDENTICAL]
+SAME	0x004B9D50 new self (pickany) v 0x006B97E0 (pickany): ?_M_upper_bound@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$alloc [comdat_cmp IDENTICAL]
+SAME	0x005B18AA new self (pickany) v 0x005AECC0 (pickany): ?_M_upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$ [comdat_cmp IDENTICAL]
+SAME	0x005B18D7 new self (pickany) v 0x005AECC0 (pickany): ?_M_upper_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Sele [comdat_cmp IDENTICAL]
+SAME	0x005B1D38 new self (pickany) v 0x005AECC0 (pickany): ?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$ [comdat_cmp IDENTICAL]
+SAME	0x005B1DA0 new self (pickany) v 0x005A94BD (pickany): ?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Sele [comdat_cmp IDENTICAL]
+SAME	0x005B1DA0 new self (pickany) v 0x005AECC0 (pickany): ?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Sele [comdat_cmp IDENTICAL]
+SAME	0x005B1DFE new self (pickany) v 0x005A94BD (pickany): ?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@s [comdat_cmp IDENTICAL]
+SAME	0x005B1DFE new self (pickany) v 0x005AECC0 (pickany): ?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@s [comdat_cmp IDENTICAL]
+HEAD	00428494 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	004b2510 (pickany) v 0x004AF000 (strong): ?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
+HEAD	004b3ce0 (pickany) v 0x004AF000 (strong): ?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
+HEAD	004b4260 (pickany) v 0x004AF000 (strong): ?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
+HEAD	004b4a10 (pickany) v 0x004AF000 (strong): ?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
+HEAD	004b5500 (pickany) v 0x004AF000 (strong): ?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
+HEAD	005a94bd (pickany) v 0x005B1E5A (strong): ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+HEAD	005a94bd (pickany) v 0x005B12F4 (strong): ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z
+HEAD	005a94bd (pickany) v 0x005A04F7 (strong): ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocat
+HEAD	005a94bd (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005a94bd (pickany) v 0x0059B79A (strong): ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+HEAD	005a94bd (pickany) v 0x005A30A1 (strong): ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@st
+HEAD	005ac10e (pickany) v 0x005B1E5A (strong): ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+HEAD	005ac10e (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005ac10e (pickany) v 0x005A30A1 (strong): ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@st
+HEAD	005aceda (pickany) v 0x005B1E5A (strong): ??$GetSubDef@VCHeroTitleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroTitleDef@@@@@Z
+HEAD	005aceda (strong) v 0x0099EBF0 (strong): ??0CCharString@@QAE@PBDJ@Z
+HEAD	005aceda (strong) v 0x005A6769 (strong): ?ConstructNormalShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$alloc
+HEAD	005aceda (strong) v 0x005A30A1 (strong): ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@st
+HEAD	005aceda (strong) v 0x0059D9AD (strong): ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ
+HEAD	005aecc0 (strong) v 0x005B1AFD (pickany): ??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@
+HEAD	005aecc0 (pickany) v 0x005B12F4 (strong): ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z
+HEAD	005aecc0 (strong) v 0x0059B79A (strong): ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+HEAD	005b3100 (pickany) v 0x005B12F4 (strong): ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z
+HEAD	005bbfd6 (pickany) v 0x0041BE50 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	005bbfd6 (pickany) v 0x005BB9E4 (strong): ??0CEnginePrimitiveHandle@@QAE@XZ
+HEAD	005bbfd6 (pickany) v 0x0041C4A0 (strong): ??1CEnginePrimitiveHandle@@UAE@XZ
+HEAD	005fe840 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	005fe840 (strong) v 0x005FBAA0 (strong): ?GetRelativePosOnMiniMap@CTCInventoryMap@@IBEXAAVCRegion@@ABVC3DVector@@AAVC2DVector@@@Z
+HEAD	005fe840 (strong) v 0x005FABA0 (strong): ?IsThingAsPosBeingDrawn@CTCInventoryMap@@IBE_NABVC3DVector@@@Z
+HEAD	006b97e0 (pickany) v 0x006B94E0 (strong): ?SetAsAlliedWithFaction@CFaction@@QAEXABV1@@Z
+HEAD	006b97e0 (pickany) v 0x006B9530 (strong): ?SetAsEnemyOfFaction@CFaction@@QAEXABV1@@Z
+HEAD	0077a890 (strong) v 0x0077A350 (strong): ?GetExperienceOrbsToCreateForTotalExperience@CTCDExperienceOrb@@ABEXJAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+HEAD	0077a890 (pickany) v 0x0066F9B0 (strong): ?SetVelocity@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+HEAD	0078cd80 (pickany) v 0x0058148D (strong): ?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+HEAD	009ccef0 (pickany) v 0x009CC1D0 (strong): ?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z

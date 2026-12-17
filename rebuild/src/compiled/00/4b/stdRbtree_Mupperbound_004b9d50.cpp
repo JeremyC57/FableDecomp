@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_upper_bound(const CCharString& k) const -- STLport 4.6 set<CCharString> upper-bound walk: the first node whose key is greater than k, or the header
-// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+// Leaf: ?_M_upper_bound@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@ABEPAU?$_Rb_tree_node@VCCharString@@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004B9D50, 67 bytes, thiscall, `ret 4`; returns the node pointer.
 // Identity: set<CCharString> (Ego_r.pdb CQuestManager::QuestsWithResourcesLoadedThatAreNotActivated and CSymbolMap::NamesUsed are
 //   set<CCharString>); its PDB-named callers CQuestManager::ActivateQuests 0x004B3CE0 (landed, binds this exact private spelling) and
@@ -18,4 +18,4 @@
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
 #include "stlport/fable_map.h"
 #include "fable_string.h"
-template std::_Rb_tree_node_base* std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_upper_bound(const CCharString&) const;
+template std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_Link_type std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_upper_bound(const CCharString&) const;

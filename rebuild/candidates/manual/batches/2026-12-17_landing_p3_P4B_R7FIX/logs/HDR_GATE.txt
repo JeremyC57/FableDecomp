@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp: new local class _Rb_tree_node (no shared header)
+NOTE	rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp: new local class CPendingObjectSortKey (no shared header)

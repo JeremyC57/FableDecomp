@@ -106,7 +106,7 @@ CThreadedFile::CThreadedFile() : DeviceID(static_cast<EThreadedFileDeviceID>(nex
 
 namespace std {
 template<class K,class V,class KeyOfValue,class Compare,class A>
-_Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_lower_bound(const K& key) const
+typename _Rb_tree<K,V,KeyOfValue,Compare,A>::_Link_type _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_lower_bound(const K& key) const
 {
     _Link_type best=this->_M_header._M_data;
     for(_Link_type node=_M_root(); node;) {
@@ -116,7 +116,7 @@ _Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_lower_bound(const K& 
     return best;
 }
 template<class K,class V,class KeyOfValue,class Compare,class A>
-_Rb_tree_node_base* _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_upper_bound(const K& key) const
+typename _Rb_tree<K,V,KeyOfValue,Compare,A>::_Link_type _Rb_tree<K,V,KeyOfValue,Compare,A>::_M_upper_bound(const K& key) const
 {
     _Link_type best=this->_M_header._M_data;
     for(_Link_type node=_M_root(); node;) {

@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, std::pair<CCharString const, CBankFileManager::CBankInfo>, ...>::_M_lower_bound(const CCharString& k) const -- STLport 4.6 lower-bound walk of map<CCharString, CBankFileManager::CBankInfo> (Ego_r.pdb CBankFileManager::Banks): the last node whose key is not less than k (the header when none)
-// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@ABEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009AADB0, 65 bytes, thiscall `ret 4`; returns the node pointer.
 // Identity: NF80's 0x009AC5D0 (map<CCharString, CBankFileManager::CBankInfo>::operator[], Ego_r.pdb CBankFileManager::Banks; RM) calls
 //   0x009AADB0 as this tree's private _M_lower_bound (fable_map.h FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE). The catalog name
@@ -23,5 +23,5 @@
 #include "fable_string.h"
 #include "fable_retail_banks.h"
 namespace std {
-template _Rb_tree_node_base* _Rb_tree<CCharString, pair<CCharString const, CBankFileManager::CBankInfo>, _Select1st<pair<CCharString const, CBankFileManager::CBankInfo> >, less<CCharString>, allocator<pair<CCharString const, CBankFileManager::CBankInfo> > >::_M_lower_bound(const CCharString&) const;
+template _Rb_tree<CCharString, pair<CCharString const, CBankFileManager::CBankInfo>, _Select1st<pair<CCharString const, CBankFileManager::CBankInfo> >, less<CCharString>, allocator<pair<CCharString const, CBankFileManager::CBankInfo> > >::_Link_type _Rb_tree<CCharString, pair<CCharString const, CBankFileManager::CBankInfo>, _Select1st<pair<CCharString const, CBankFileManager::CBankInfo> >, less<CCharString>, allocator<pair<CCharString const, CBankFileManager::CBankInfo> > >::_M_lower_bound(const CCharString&) const;
 }

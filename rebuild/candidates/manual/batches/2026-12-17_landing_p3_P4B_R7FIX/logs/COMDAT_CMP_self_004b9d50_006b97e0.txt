@@ -1,0 +1,7 @@
+selection	2	2	same
+size	67	67	same
+value	0	0	same
+bytes	2076518a1383028de63468fd0832d93e1c9a7908	2076518a1383028de63468fd0832d93e1c9a7908	same
+relocs	1	1	same
+  reloc	+25	type 20	??M?$CBasicString@D@@QBE_NABV0@@Z
+IDENTICAL

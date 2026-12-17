@@ -1,7 +1,7 @@
 // CCountedPointer<CQuestManager::CActiveQuest>::Reset(CQuestManager::CActiveQuest* data) -- drop the shared count block (destroying the quest on last reference), then adopt the new object
 // Leaf: ?Reset@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QAEXPAVCActiveQuest@CQuestManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004BB200, 103 bytes, `ret 4`.
-// Flags: none
+// Flags: /O2 /Oy
 // Name: FableWin.pdb 0x01C64310 ?Reset@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QAEXPAVCActiveQuest@CQuestManager@@@Z; the count
 //   block this body builds stores 0x004BAEF0, ?DeleteData@?$CCountedPointer@VCActiveQuest@CQuestManager@@@@SIXPAX@Z (Ego_r.pdb 0x004BE0B0
 //   + FableWin.pdb 0x01C67F10, landed row 0x004BAEF0). Name-fix pass (2026-11-12): was the stand-in CCountedPointer_004baef0::Reset with a

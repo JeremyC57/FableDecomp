@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, std::pair<CCharString const, CCountedPointer<CConsoleInputBase>>, ...>::_M_lower_bound(const CCharString& k) const -- STLport 4.6 lower-bound walk: the last node whose key is not less than k (the header when none)
-// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009EEC10, 65 bytes, thiscall `ret 4`; returns the node pointer (the 0x004B9D00 / 0x009AADB0 shape).
 // Identity: Ego_r.pdb CConsole::RegisteredConsoleInputs is map<CCharString, CCountedPointer<CConsoleInputBase> > and CConsole::GuessIterator is that map's iterator; its only caller CConsole::SetGuessMode 0x009EAFF0 sets GuessIterator from lower_bound on the console's command map (+0x40; the tree of NF80 0x009EFB80).
 // Callees: CBasicString<char>::operator< 0x00429950 (through the inline CCharString::operator<).
@@ -20,5 +20,5 @@
 #include "engine/CCountedPointer.h"
 class CConsoleInputBase;
 namespace std {
-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<CCharString const, CCountedPointer<CConsoleInputBase> > >, less<CCharString>, allocator<pair<CCharString const, CCountedPointer<CConsoleInputBase> > > >::_M_lower_bound(const CCharString&) const;
+template std::_Rb_tree<CCharString, pair<CCharString const, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<CCharString const, CCountedPointer<CConsoleInputBase> > >, less<CCharString>, allocator<pair<CCharString const, CCountedPointer<CConsoleInputBase> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<CCharString const, CCountedPointer<CConsoleInputBase> > >, less<CCharString>, allocator<pair<CCharString const, CCountedPointer<CConsoleInputBase> > > >::_M_lower_bound(const CCharString&) const;
 }

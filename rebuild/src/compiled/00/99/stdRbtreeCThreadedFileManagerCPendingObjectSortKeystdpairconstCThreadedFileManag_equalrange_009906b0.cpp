@@ -32,6 +32,9 @@ struct _Rb_tree_node_base {
     _Rb_tree_node_base* _M_left;                          // +0x08
     _Rb_tree_node_base* _M_right;                         // +0x0C
 };
+template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {   // STLport-4.6.2 _tree.h (P4B_R7FIX: the bounds return it)
+    _Value _M_value_field;                                // +0x10
+};
 template <class _Tp> struct _Nonconst_traits { };
 template <class _Value, class _Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
@@ -47,8 +50,9 @@ public:
     unsigned int _M_node_count;                           // +0x04
     _Compare _M_key_compare;                              // +0x08
     private:
-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x009901D0
-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x0098FCA0
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x009901D0
+    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x0098FCA0
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }

@@ -1,0 +1,5 @@
+004b4770.obj ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@ retail 01239370 slots 1 OK notes 0
+  0 OK 004b6aa0 ??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z ??_G bytes EQ (31)
+004b4770.obj ??_7CQuestManager@@6B@ retail 01239464 slots 1 OK notes 0
+  0 OK 004bbba0 ??_ECQuestManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

@@ -1,5 +1,5 @@
 // std::_Rb_tree<CCharString, pair<const CCharString, vector<CCharString>> >::erase(const CCharString& key) -- STLport erase by key: take the equal_range, count it with distance, erase that range, return the count
-// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@
+// Leaf: ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@QAEIABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008AE420, 92 bytes, thiscall `ret 4`.
 // Identity (probable): its lower bound 0x007ACC00 is bound ?_M_lower_bound@?$map@VCCharString@@V?$vector@VCCharString@@@std@@...; callers CGameScriptInterface::RemoveRumourCategory / RemoveGossip / RemoveGossipVillages (the gossip map<CCharString, vector<CCharString> >).
 // Callees: _M_upper_bound 0x008ABD80 and _M_lower_bound 0x007ACC00 (equal_range's pair arguments, evaluated right to left),
@@ -31,7 +31,11 @@ template <class _T1, class _T2> struct pair {
 template <class _Tp> struct less { };
 template <class _Pair> struct _Select1st { };
 template <class _Tp> struct _Nonconst_traits { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport-4.6.2 _vector.h _Vector_base members (P4B_R7FIX: the
+    _Tp* _M_start;                                        //   bounds' typed node holds the value, so the type is complete)
+    _Tp* _M_finish;
+    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+};
 struct input_iterator_tag { input_iterator_tag() { } };
 struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
 struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
@@ -102,10 +106,11 @@ public:
     unsigned int _M_node_count;
     _Compare _M_key_compare;
     private:
-    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x007ACC00
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+    _Link_type _M_lower_bound(const key_type& __k) const;        // 0x007ACC00
     public:
     private:
-    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x008ABD80
+    _Link_type _M_upper_bound(const key_type& __k) const;        // 0x008ABD80
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
