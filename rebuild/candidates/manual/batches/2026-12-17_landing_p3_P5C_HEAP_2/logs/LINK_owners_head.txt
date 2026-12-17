@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00b495f0.obj : error LNK2005: @DtorInputProcessManager@8 already defined in 00af8c50.obj
+0122ac90.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ac70.obj
+0122acb0.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ac70.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_p3_P5C_HEAP_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

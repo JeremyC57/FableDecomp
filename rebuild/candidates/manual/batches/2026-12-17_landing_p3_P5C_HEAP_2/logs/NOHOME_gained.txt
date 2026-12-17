@@ -1,0 +1,7 @@
+00af8c50	??_G?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z	booked addr EQ (00af8ca0, reached)
+00b495f0	??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z	booked addr EQ (00b496e0, reached)
+0122ac70	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z	listed: unbooked, unreached
+0122ac90	??0?$CDynamicObjectHeap@$0JM@$0IDE@@@QAE@_N@Z	listed: unbooked, unreached
+0122acb0	??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z	listed: unbooked, unreached
+00af8700	??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z	booked addr EQ (00af8a40, reached)
+00af8b40	??_G?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z	booked addr EQ (00af8ca0, reached)

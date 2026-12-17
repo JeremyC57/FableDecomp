@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00af8bc0	split_unknown	->	agree_unverified	1	?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ
+MOVE	00af8c50	standin	->	agree_unverified	1	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ
+MOVE	00b48d40	split_fixable	->	agree_pdb	1	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
+MOVE	00b495f0	standin	->	agree_pdb	1	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ
+MOVE	0122ac70	split_unknown	->	standin	1	_$E2
+MOVE	0122ac90	split_unknown	->	standin	1	_$E2
+MOVE	0122acb0	split_unknown	->	standin	1	_$E2
+MOVE	0129f650	split_fixable	->	agree_pdb	1	
+MOVE	012a20f0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -4164,7 +4164,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CPSCSpline@NParticleEngine@@QAE@XZ	00b1b350	00af8090
 ??0CPSCDecalRenderer@NParticleEngine@@QAE@XZ	00b1dfd0	00af8100
 ??0CDynamicObjectHeapBase@@QAE@XZ	00f36c60	00af8b40
-??_7CDynamicObjectHeap_116_529@@6B@	0129f650	00af8b40
 ??_7CParticleUpdateParamDesc@@6B@	0125fee4	00b0f310
 ??0CPSCBase@NParticleEngine@@QAE@XZ	00af2620	00b18020
 ??_7CPSCAttractor@NParticleEngine@@6B@	012a04ac	00b18020
@@ -14228,12 +14227,8 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyMemberDestructor_007add50@@YIXPAX@Z	007add50	00d87ab0
 ?AutoTinyFirstMemberDestructor_007add50@@YIXPAX@Z	007add50	00ea86c0
 ?DestructMember_00a94c70@@YIXPAX@Z	00a94c70	00ac3960
-?g_vtbl_CInputProcessManager_0129f650@@3QBQBXB	0129f650	00af8c50
-@MemberDtor_686df0_00af8bc0@4	00af8bc0	00af8c50
 ?CPSCEmitterGeneric_Destruct@@YIXPAX@Z	0099a300	00b15b20
 ?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0	00b15b20
-?g_vtbl_CInputProcessManager_012a20f0@@3QBQBXB	012a20f0	00b495f0
-@MemberDtor_686df0_00b48d40@4	00b48d40	00b495f0
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009d4e90
 ??1CPatchTesselationEdgeStrip@@QAE@XZ	00baa2b0	00baa380
 ??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080
@@ -46168,3 +46163,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PlayerUsingWillDummies@CTCAIScratchpad@@2_NA	013bae1a	0088fac0
 ?InitFrames@CGraphicDataBank@@AAEXXZ	009ff440	009ff580
 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860	00b83c30
+??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	00af8c50	00af8c50
+??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	00b495f0	00b495f0

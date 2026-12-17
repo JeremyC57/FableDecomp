@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00af8c50   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ (catalog CDynamicObjectHeap<116,529>::CDynamicObjectHeap; names another function)
+00af8c50   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b495f0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ (catalog CDynamicObjectHeap<72,16>::CDynamicObjectHeap; names another function)
+00b495f0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+
+WINS: 2
+  00af8c50 RELOCATION_MATCH CDynamicObjectHeap<116,529>::??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ
+  00b495f0 RELOCATION_MATCH CDynamicObjectHeap<72,16>::??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ

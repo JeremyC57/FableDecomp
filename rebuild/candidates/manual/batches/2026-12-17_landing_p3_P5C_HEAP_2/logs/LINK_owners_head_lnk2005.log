@@ -1,0 +1,3 @@
+00b495f0.obj : error LNK2005: @DtorInputProcessManager@8 already defined in 00af8c50.obj
+0122ac90.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ac70.obj
+0122acb0.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ac70.obj

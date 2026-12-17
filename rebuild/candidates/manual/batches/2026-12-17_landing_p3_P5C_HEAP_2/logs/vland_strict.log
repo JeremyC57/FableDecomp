@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0122ac70   RELOCATION_MATCH PASS   ClearCachedDefs
+0122ac90   RELOCATION_MATCH PASS   ClearCachedDefs
+0122acb0   RELOCATION_MATCH PASS   ClearCachedDefs
+00af8700   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00af8b40   RELOCATION_MATCH PASS   CDynamicObjectHeap
+
+WINS: 5
+  0122ac70 RELOCATION_MATCH _global::_$E2
+  0122ac90 RELOCATION_MATCH _global::_$E2
+  0122acb0 RELOCATION_MATCH _global::_$E2
+  00af8700 RELOCATION_MATCH CDynamicObjectHeap<24,853>::??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z
+  00af8b40 RELOCATION_MATCH CDynamicObjectHeap<116,529>::??0?$CDynamicObjectHeap@$0HE@$0CBB@@@QAE@_N@Z

@@ -1,0 +1,2 @@
+00af8700 no-home debt copy changed: ??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z
+00af8b40 no-home debt copy changed: ??_G?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z

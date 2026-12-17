@@ -1,0 +1,3 @@
+00af8c50.obj ??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@ retail 0129f650 slots 2 OK notes 0
+  0 OK 00af8ca0 ??_E?$CDynamicObjectHeap@$0HE@$0CBB@@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

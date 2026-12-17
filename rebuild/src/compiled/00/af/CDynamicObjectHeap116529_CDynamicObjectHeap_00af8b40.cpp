@@ -6,43 +6,20 @@
 //   `??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z`) and the landed <116,529> CreateMoreBlocks 0x00AF8C00.
 //   Renamed from the non-template stand-in CDynamicObjectHeap_116_529 (the chunk label
 //   CSpecialAbilitiesGhostSwordDef::operator= was propagated garbage).
+// Model: engine/CDynamicObjectHeap.h (P5C_HEAP_2: was a row-local copy of the class; the shared header is the PDB layout), the constructor
+//   defined out of line here as retail's TU emitted it; the vftable slot 0 references ??_E as VC7.1's weak-external alias of ??_G.
 // Callees: CDynamicObjectHeapBase::CDynamicObjectHeapBase() 0x00F36C60 (landed).
 // Layout: Ego_r.pdb CDynamicObjectHeap<N,M>: base CDynamicObjectHeapBase (0x14), FreeList +0x14, StartBlock +0x18 =
 //   {CObjectEntry Blocks[529] (0x74 each), NextEntry +0xefcc}, AllowHeapToGrow +0xefd0.
 // Shape: the flag, FreeList and StartBlock.NextEntry assigned in the body (scheduled before the vtable store), then the
 //   push-front loop as a counted `dec ecx ; jne` with FreeList re-read every iteration.
-class CDynamicObjectHeapBase {
-public:
-    virtual ~CDynamicObjectHeapBase();
-    long                    AllocCount;                     // +0x04
-    long                    TotalAllocatorBlocks;           // +0x08
-    bool                    RefCountReleaseEnabled;         // +0x0c
-    CDynamicObjectHeapBase* HeapNext;                       // +0x10
-    CDynamicObjectHeapBase();                               // 0x00F36C60
-};
+#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
+#include "engine/CDynamicObjectHeap.h"
 
 template <long ObjectSize, long BlockCount>
-class CDynamicObjectHeap : public CDynamicObjectHeapBase {
-public:
-    struct CObjectEntry {
-        CObjectEntry* NextEntry;
-        unsigned char Pad[ObjectSize - 4];
-    };
-    struct CObjectAllocatorBlockEntry {
-        CObjectEntry                Blocks[BlockCount];
-        CObjectAllocatorBlockEntry* NextEntry;
-    };
-    CObjectEntry*              FreeList;                    // +0x14
-    CObjectAllocatorBlockEntry StartBlock;                  // +0x18
-    bool                       AllowHeapToGrow;
-    CDynamicObjectHeap(bool allowHeapToGrow);
-    virtual ~CDynamicObjectHeap();
-};
-
-template <long ObjectSize, long BlockCount>
-CDynamicObjectHeap<ObjectSize, BlockCount>::CDynamicObjectHeap(bool allowHeapToGrow)
+CDynamicObjectHeap<ObjectSize, BlockCount>::CDynamicObjectHeap(bool allow_heap_to_grow)
 {
-    AllowHeapToGrow = allowHeapToGrow;
+    AllowHeapToGrow = allow_heap_to_grow;
     FreeList = 0;
     StartBlock.NextEntry = 0;
     for (long i = 0; i < BlockCount; ++i) {
@@ -52,4 +29,4 @@ CDynamicObjectHeap<ObjectSize, BlockCount>::CDynamicObjectHeap(bool allowHeapToG
     }
 }
 
-template class CDynamicObjectHeap<116, 529>;
+template CDynamicObjectHeap<116, 529>::CDynamicObjectHeap(bool);

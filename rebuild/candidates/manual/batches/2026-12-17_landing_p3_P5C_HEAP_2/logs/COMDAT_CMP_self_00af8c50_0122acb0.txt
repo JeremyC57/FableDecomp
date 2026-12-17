@@ -1,0 +1,9 @@
+selection	2	2	same
+size	22	22	same
+value	0	0	same
+bytes	842b1a47c36d503119d33cbc38d0307ac871ae79	842b1a47c36d503119d33cbc38d0307ac871ae79	same
+relocs	3	3	same
+  reloc	+5	type 6	??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@
+  reloc	+a	type 20	?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ
+  reloc	+12	type 20	??1CDynamicObjectHeapBase@@UAE@XZ
+IDENTICAL

@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 142 landed candidate objects
+orphan check: symbol cache 142 hits, 0 compiled ($S/orphan_cache)
+  ??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  _$E2: 6 landed objects define or reference it, 6 not cleared
