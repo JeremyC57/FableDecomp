@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008b8820   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fe62d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009e2b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009ffb80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b9c6f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  008b8820 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+  008fe62d RELOCATION_MATCH CAIStateGroup_ServeFood::??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+  009e2b20 RELOCATION_MATCH CVertexBufferBase::??_GCVertexBufferBase@@UAEPAXI@Z
+  009ffb80 RELOCATION_MATCH CManagedTextureOwner::??_GCManagedTextureOwner@@UAEPAXI@Z
+  00b9c6f0 RELOCATION_MATCH CEngineInternalPrimitiveOcclusionBase::??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z

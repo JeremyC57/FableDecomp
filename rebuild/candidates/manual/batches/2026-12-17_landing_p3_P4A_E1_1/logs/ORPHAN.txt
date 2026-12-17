@@ -1,0 +1,12 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15937 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 14 landed candidate objects
+orphan check: symbol cache 14 hits, 0 compiled ($S/orphan_cache)
+  ?CAIStateGroup_ServeFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UnsheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheWeapons@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveOcclusionBase_dtor@@YIXPAVCEngineInternalPrimitiveOcclusionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineInternalPrimitiveOcclusionBase_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveOcclusionBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CVertexBufferBase_dtor@@YIXPAUCVertexBufferBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CManagedTextureOwner@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CManagedTextureOwner@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

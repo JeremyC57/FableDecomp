@@ -14033,7 +14033,7 @@ address	symbol	status	leaf_given
 008b87c0	?CCreatureAction_ProjectileCrouch_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ProjectileCrouch@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008b87e0	??_GCCreatureAction_Charge@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_Charge@@UAEPAXI@Z
 008b8800	??_GCCreatureAction_ChargeStrike@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ChargeStrike@@UAEPAXI@Z
-008b8820	?CCreatureAction_UnsheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheWeapons@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008b8820	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
 008b88a0	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
 008b8900	?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	RELOCATION_MATCH	Clone
 008b8940	?Clone@CCreatureAction_MidAttackSide@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
@@ -15309,7 +15309,7 @@ address	symbol	status	leaf_given
 008fe5b8	??0CAIStateGroup_Drunk@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_Drunk@
 008fe5dd	@FableDestVal_008fe5dd@4	RELOCATION_MATCH	@FableDestVal_008fe5dd@4
 008fe616	??0CAIStateGroup_ServeFood@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_ServeFood@
-008fe62d	?CAIStateGroup_ServeFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008fe62d	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
 008fe65c	??0CAIStateGroup_ServeFoodAtTavern@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_ServeFoodAtTavern@
 008fe66e	?SetPlaceForSelf@CAIStateGroup_ServeFoodAtTavern@@MAE_NXZ	MATCH	?SetPlaceForSelf@CAIStateGroup_ServeFoodAtTavern@@MAE_NXZ
 008fe697	??0CAIStateGroup_KrakenAttack@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_KrakenAttack@
@@ -17764,7 +17764,7 @@ address	symbol	status	leaf_given
 009e2560	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	RELOCATION_MATCH	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
 009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	RELOCATION_MATCH	TransferIn
 009e27e0	??0CVertexBufferBase@@QAE@XZ	RELOCATION_MATCH	??0CVertexBufferBase@
-009e2b20	?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009e2b20	??_GCVertexBufferBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVertexBufferBase@@UAEPAXI@Z
 009e2b40	?ReleaseFont@CFontManager@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	ReleaseFont
 009e2ba0	?GetStaticFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@K@Z	RELOCATION_MATCH	GetStaticFont
 009e2c10	?GetStreamingFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@K@Z	RELOCATION_MATCH	GetStreamingFont
@@ -18142,7 +18142,7 @@ address	symbol	status	leaf_given
 009ff8b0	?Notify@C@@QAEXPAX0@Z	RELOCATION_MATCH	NotifyBankSize
 009ff8d0	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z	RELOCATION_MATCH	?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
 009ffb50	??0CManagedTextureOwner@@QAE@XZ	RELOCATION_MATCH	??0CManagedTextureOwner@
-009ffb80	?ScalarDeletingDestructor@CManagedTextureOwner@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009ffb80	??_GCManagedTextureOwner@@UAEPAXI@Z	RELOCATION_MATCH	??_GCManagedTextureOwner@@UAEPAXI@Z
 009fff90	?Fill_SElement44_009fff90@@YIXPAUSElement44@@0ABU1@@Z	MATCH	fill<CGraphicInfo*,CGraphicInfo>
 009fffc0	?__uninitialized_fill_n@N009fffc0@@YIPAUCGraphicBankRecord@1@PAU21@IABU21@@Z	MATCH	__uninitialized_fill_n
 009ffff0	?Copy_SElement44_009ffff0@@YIPAUSElement44@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement44_009ffff0
@@ -21317,7 +21317,7 @@ address	symbol	status	leaf_given
 00b9c2e0	?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z	RELOCATION_MATCH	ClipBoundingBox
 00b9c650	?CEngineInternalPrimitiveOcclusionBase_GetAsOcclusionPrimitive@@YIPAXPAX@Z	MATCH	GetAsOcclusionPrimitive
 00b9c660	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ	RELOCATION_MATCH	??1CEngineInternalPrimitiveOcclusionBase@
-00b9c6f0	?CEngineInternalPrimitiveOcclusionBase_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveOcclusionBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00b9c6f0	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
 00b9c710	?ScalarDeletingDestructor@CEngineInternalPrimitiveRepeatedStaticMesh@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b9cb10	??0CEngineSubPrimitiveStaticMesh@@QAE@PAVCEngineInternalPrimitiveStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z	RELOCATION_MATCH	??0CEngineSubPrimitiveStaticMesh@@QAE@PAVCEngineInternalPrimitiveStaticMesh@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z
 00b9ce10	?IsLoadedAndValid@CMeshInfoOwner_00b9ce10@@QAEJXZ	RELOCATION_MATCH	IsLoadedAndValid

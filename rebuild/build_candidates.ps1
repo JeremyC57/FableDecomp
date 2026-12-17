@@ -54544,6 +54544,7 @@ $catalog = @(
         Module = 'CEngineInternalPrimitiveOcclusionBase'
         Source = '00/b9/CEngineInternalPrimitiveOcclusionBase_scalardeletingdestructor_00b9c6f0.cpp'
         TestSource = '00/b9/CEngineInternalPrimitiveOcclusionBase_scalardeletingdestructor_00b9c6f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT200'
         PassPattern = 'CLandscapeBackgroundPatch_00b9c6f0_TEST PASS'
     }
     [pscustomobject]@{

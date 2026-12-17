@@ -42859,7 +42859,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CEngineInternalPrimitiveAnimatedMeshFromFile_dtor@@YIXPAUCEngineInternalPrimitiveAnimatedMeshFromFile@@@Z	00bd9250	00bd9920
 ?CEngineInternalPrimitiveAnimatedMesh_dtor@@YIXPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	00bd9250	00bd94c0
 ?CEngineInternalPrimitiveChanger_dtor@@YIXPAUCEngineInternalPrimitiveChanger@@@Z	00bc5f50	00bc5f30
-?CEngineInternalPrimitiveOcclusionBase_dtor@@YIXPAVCEngineInternalPrimitiveOcclusionBase@@@Z	00b9c660	00b9c6f0
 ?CEngineInternalPrimitiveSpriteTrail_dtor@@YIXPAVCEngineInternalPrimitiveSpriteTrail@@@Z	00bcc340	00bcc320
 ?CEngineLandscapeMemoryManager_dtor@@YIXPAVCEngineLandscapeMemoryManager@@@Z	00bd9ed0	00bdaf60
 ?CEngineLayerRenderer_dtor@@YIXPAVCEngineLayerRenderer@@@Z	00b29780	00b29760
@@ -43249,7 +43248,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CThingNoiseDef_baseTransfer_00c39f10@@YIXPAX@Z	00c39f10	00c3a720
 ?CThreadedFileManager_dtor@@YIXPAVCThreadedFileManager@@@Z	0098e690	00991330
 ?CTriangleList_dtor@@YIXPAUCTriangleList@@@Z	00a97850	00a97830
-?CVertexBufferBase_dtor@@YIXPAUCVertexBufferBase@@@Z	0099a300	009e2b20
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
 ?CVillageTaskBase_Destruct@@YIXPAX@Z	0099a430	006582df
 ?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z	00506940	0051d1e0
@@ -43463,7 +43461,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CJoystick@@QAEXXZ	009e4420	009e4980
 ?Dtor@CLocalDetailObjectCollectionType@@QAEXXZ	0099a300	00bdf740
 ?Dtor@CLookAtFront@@QAEXXZ	0056e0e0	00873b60
-?Dtor@CManagedTextureOwner@@QAEXXZ	009fc550	009ffb80
 ?Dtor@CMap@@QAEXXZ	00820e20	008278b0
 ?Dtor@CMesh@@QAEXXZ	00550230	00550c30
 ?Dtor@CMeshBankManager@@QAEXXZ	00a0a150	00a0a8a0
@@ -46181,3 +46178,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592ee3	00592ee3
 ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592f12	00592f12
 ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592f41	00592f41
+??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	008b8820	008b8590
+??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	008fe62d	00901a49
+??_GCVertexBufferBase@@UAEPAXI@Z	009e2b20	009e2830
+??_GCManagedTextureOwner@@UAEPAXI@Z	009ffb80	00b2d9f0
+??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z	00b9c6f0	00ba0fc0

@@ -1,0 +1,8 @@
+?CAIStateGroup_ServeFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z	008fe62d
+?CCreatureAction_UnsheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheWeapons@@HI@Z	008b8820
+?CEngineInternalPrimitiveOcclusionBase_dtor@@YIXPAVCEngineInternalPrimitiveOcclusionBase@@@Z	00b9c660
+?CEngineInternalPrimitiveOcclusionBase_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveOcclusionBase@@HI@Z	00b9c6f0
+?CVertexBufferBase_dtor@@YIXPAUCVertexBufferBase@@@Z	0099a300
+?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z	009e2b20
+?Dtor@CManagedTextureOwner@@QAEXXZ	009fc550
+?ScalarDeletingDestructor@CManagedTextureOwner@@QAEPAXI@Z	009ffb80

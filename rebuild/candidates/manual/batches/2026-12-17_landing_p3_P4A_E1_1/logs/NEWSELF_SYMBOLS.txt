@@ -1,0 +1,5 @@
+??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z
+??_GCManagedTextureOwner@@UAEPAXI@Z
+??_GCVertexBufferBase@@UAEPAXI@Z

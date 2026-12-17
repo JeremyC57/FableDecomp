@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 7675 landed candidate objects
+orphan check: symbol cache 7675 hits, 0 compiled ($S/orphan_cache)
+  ??_GCAIStateGroup_ServeFood@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCManagedTextureOwner@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCVertexBufferBase@@UAEPAXI@Z: 20 landed objects define or reference it, 20 not cleared

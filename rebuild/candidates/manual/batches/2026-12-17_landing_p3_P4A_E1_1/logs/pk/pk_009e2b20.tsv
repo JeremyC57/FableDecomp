@@ -1,0 +1,7 @@
+# leaf ??_GCVertexBufferBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CVertexCompressionParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0CVertexBufferBase@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CVertexBufferBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	??0CVertexBufferWin32@@QAE@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??_GCVertexBufferWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	43	-	n	n	?ReferenceVertexBufferWin32InitialiseCtor@?A0x111ee6b5@@YAPAVCVertexBufferWin32@@W4EVertexType@@JJKW4EVertexBufferPool@@@Z
