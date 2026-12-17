@@ -2689,9 +2689,9 @@ address	symbol	status	leaf_given
 004cb770	?Get@T@@QAEHXZ	MATCH	vfunc_1
 004cb780	?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004cbbf0	??$_M_allocate_and_copy@PBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@1@IPBU21@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
-004cbc70	?TransferBinaryIn@?$CPersistTraits@F@@QBEXPAUCMemoryDataInputStreamReader@@PAF@Z	RELOCATION_MATCH	TransferBinaryIn
+004cbc70	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z
 004cbd30	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	TransferOut
-004cbd50	?TransferBinaryIn@?$CPersistTraits@E@@QBEXPAUCMemoryDataInputStreamReader@@PAE@Z	RELOCATION_MATCH	TransferBinaryIn
+004cbd50	?TransferBinaryIn@?$CPersistTraits@C@@QAEXAAVCMemoryDataInputStream@@AAC@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@C@@QAEXAAVCMemoryDataInputStream@@AAC@Z
 004cbe00	?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 004cbe80	?__unguarded_insertion_sort_aux@@YIXPAUSComponentPair@@00UCKeyPairCompareLess@@@Z	MATCH	__unguarded_insertion_sort_aux
 004cbed0	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	RELOCATION_MATCH	_Adjust_heap
@@ -5838,7 +5838,7 @@ address	symbol	status	leaf_given
 005d66ba	?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	SetCreatureAsKilled
 005d7fab	?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventoryStats
 005d8135	??_GCWideString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
-005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z
+005d8185	?TransferOut@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCCharString@@ABK@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCCharString@@ABK@Z
 005d81b9	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
 005d8218	?Distance_005d8218@@YAJABUSIterator@@0@Z	RELOCATION_MATCH	Distance_005d8218
 005d82f3	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z

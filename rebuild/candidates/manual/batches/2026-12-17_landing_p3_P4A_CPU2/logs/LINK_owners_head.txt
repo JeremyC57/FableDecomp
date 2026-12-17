@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+004c84b0.obj : error LNK2005: "public: void __thiscall CPersistTraits<short>::TransferBinaryIn(class CMemoryDataInputStream &,short &)" (?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z) already defined in 004ca390.obj
+004c84b0.obj : error LNK2005: "public: void __thiscall CPersistTraits<bool>::TransferBinaryIn(class CMemoryDataInputStream &,bool &)" (?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z) already defined in 004ca390.obj
+0045df5e.obj : error LNK2005: "public: void __thiscall CPersistTraits<bool>::TransferBinaryIn(class CMemoryDataInputStream &,bool &)" (?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z) already defined in 004ca390.obj
+0045e37f.obj : error LNK2005: "public: void __thiscall CPersistTraits<bool>::TransferBinaryIn(class CMemoryDataInputStream &,bool &)" (?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z) already defined in 004ca390.obj
+0045ec72.obj : error LNK2005: "public: void __thiscall CPersistTraits<bool>::TransferBinaryIn(class CMemoryDataInputStream &,bool &)" (?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z) already defined in 004ca390.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_p3_P4A_CPU2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

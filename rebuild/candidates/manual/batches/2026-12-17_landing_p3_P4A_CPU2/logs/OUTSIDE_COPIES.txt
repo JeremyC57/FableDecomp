@@ -1,0 +1,2 @@
+OUTSIDE	0x004CA390 selection 1 -> 2 (pickany) v 0x0057F9E9 (pickany): ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0057F9E9's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x004C84B0 selection 1 -> 2 (pickany) v 0x0057F9E9 (pickany): ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0057F9E9's own copy at HEAD: pre-existing, listed; unreferenced]

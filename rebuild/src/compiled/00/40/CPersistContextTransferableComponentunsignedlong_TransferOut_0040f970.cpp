@@ -11,17 +11,14 @@ class CStringParser;
 class CCharString;
 // Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
 //   the value pushed by reference). Was the free stand-in `TransferOutLong`; bytes unchanged.
-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+// Traits (PLAN5 CPersistTraits<> unit): engine/CPersistTraits.h's generic CPersistTraits<T> with the size-mode unsigned long text writer
+//   (FABLE_RETAIL_CPERSISTTRAITS_ULONG_TRANSFEROUT_SIZE), expanded here; the unreferenced copy this object emits is then the home
+//   0x005D8185's 30-byte body (comdat_cmp IDENTICAL to 0x005D8978's copy), not a 31-byte speed copy. Was a row-local traits template.
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#define FABLE_RETAIL_CPERSISTTRAITS_ULONG_TRANSFEROUT_SIZE
+#include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
-template <class T> class CPersistTraits {               // Ego_r.pdb: T DefaultVal (not touched here)
-public:
-    void TransferOut(CPersistContext& context, CCharString& out, const T& value)
-    {
-        long text = (long)value;
-        CPersistTraitsSLONG::TransferOut(context, out, text);
-    }
-};
 class CPersistContext_TransferableComponentGenericType {
 public:
     virtual void TransferOut(CPersistContext& context, CCharString& out) = 0;   // slot 0

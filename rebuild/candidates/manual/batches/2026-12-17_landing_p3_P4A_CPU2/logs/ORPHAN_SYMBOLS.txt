@@ -1,0 +1,3 @@
+?TransferBinaryIn@?$CPersistTraits@E@@QBEXPAUCMemoryDataInputStreamReader@@PAE@Z	004cbd50
+?TransferBinaryIn@?$CPersistTraits@F@@QBEXPAUCMemoryDataInputStreamReader@@PAF@Z	004cbc70
+?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	005d8185

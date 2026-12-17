@@ -1,0 +1,7 @@
+selection	2	2	same
+size	114	99	DIFF
+value	0	0	same
+bytes	e1a14db45d5ecacd525900e579af3a47552fc2c1	05dcb838df9bce7cd12169dbbf81aec5e60e9fb8	DIFF
+relocs	1	1	DIFF
+  reloc	+5a	type 20	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+DIFFERENT

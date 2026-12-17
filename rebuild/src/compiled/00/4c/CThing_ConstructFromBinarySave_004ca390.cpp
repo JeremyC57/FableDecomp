@@ -43,6 +43,9 @@
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS_NARROW_BINARYIN
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE
 #define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
@@ -71,8 +74,6 @@
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-template<> void CPersistTraits<short>::TransferBinaryIn(CMemoryDataInputStream& stream, short& val) { val = (short)stream.ReadSLONG(); }
-template<> void CPersistTraits<bool>::TransferBinaryIn(CMemoryDataInputStream& stream, bool& val) { val = stream.ReadEBOOL(); }
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif

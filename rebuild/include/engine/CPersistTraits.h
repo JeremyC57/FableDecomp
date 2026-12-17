@@ -101,6 +101,15 @@ template<> inline void CPersistTraits<unsigned char>::TransferBinaryIn(CMemoryDa
 }
 #endif
 #endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_NARROW_BINARYIN
+// PLAN5 opt-in (agent A, CPersistTraits<> unit; homes 0x004CBC70 / 0x004CBD50): Ego_r.pdb / FableWin.pdb
+// ?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z and ..@C@@..AAC@Z, header inlines in retail (pick-any
+// COMDATs; called out of line by CThing::SaveBinary 0x004C84B0 / ConstructFromBinarySave 0x004CA390): a 4-byte long read narrowed on the
+// store. Needs FABLE_RETAIL_CDATAINPUTSTREAM + FABLE_RETAIL_CMEMORYDATAINPUTSTREAM.
+#include "engine/CMemoryDataInputStream.h"
+template<> inline void CPersistTraits<signed char>::TransferBinaryIn(CMemoryDataInputStream& stream,signed char& val) { val=(signed char)stream.ReadSLONG(); }
+template<> inline void CPersistTraits<short>::TransferBinaryIn(CMemoryDataInputStream& stream,short& val) { val=(short)stream.ReadSLONG(); }
+#endif
 
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_COMBOMULTIPLIERDATA_BINARYOUT
 // NF81 opt-in (round 7, q10986 binder, row 0x006DC350 GFSerialiseMapBinaryOut<CComboMultiplierData, long>): the traits of
@@ -266,6 +275,27 @@ inline void CPersistTraits<CCharString>::TransferBinaryOut(CDataOutputStream& os
 template<class T> inline void CPersistTraits<T>::TransferOut(CPersistContext& context,CCharString& out,const T& value) {
     long longValue=(long)value; CPersistTraitsSLONG::TransferOut(context,out,longValue);
 }
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_ULONG_TRANSFEROUT_SIZE
+// PLAN5 nested opt-in (agent A, CPersistTraits<> unit; rows 0x005D8185 / 0x0040F970; needs FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT):
+// Ego_r.pdb / FableWin.pdb ?TransferOut@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCCharString@@ABK@Z is the generic instance above,
+// whose one retail copy (0x005D8185, 30 bytes) is the size-mode compile. Fidelity: the /Os compile of retail's generic instance -- VC7.1
+// takes a template instance's optimize mode at the end of the TU (GOTCHAS 2026-11-24, nf349), so a speed TU that expands the call
+// (CPersistContext_TransferableComponent<unsigned long>::TransferOut 0x0040F970) would emit a 31-byte speed copy; this explicit
+// specialisation with the same body compiles at its definition, between the pragmas. The closing pragma resets the TU's optimize state:
+// a row that sets its own pragmas re-states them after its includes.
+#ifndef FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#error FABLE_RETAIL_CPERSISTTRAITS_ULONG_TRANSFEROUT_SIZE needs FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#endif
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline void CPersistTraits<unsigned long>::TransferOut(CPersistContext& context,CCharString& out,const unsigned long& value) {
+    long longValue=(long)value; CPersistTraitsSLONG::TransferOut(context,out,longValue);
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
 #endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_OBJECTAUGMENTATIONPARTICLESET
 // NF62 opt-in (2026-11-17, rows 0x004E9550 / 0x004E9642): the explicit specialisation CPersistTraits<CObjectAugmentationParticleSet>

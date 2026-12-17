@@ -1,0 +1,7 @@
+selection	2	2	same
+size	30	30	same
+value	0	0	same
+bytes	95eede8afb6c57eddb114411817d0f55a0f0045a	95eede8afb6c57eddb114411817d0f55a0f0045a	same
+relocs	1	1	same
+  reloc	+16	type 20	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+IDENTICAL

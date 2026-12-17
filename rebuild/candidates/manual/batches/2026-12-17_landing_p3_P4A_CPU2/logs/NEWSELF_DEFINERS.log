@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 23133 landed candidate objects
+orphan check: symbol cache 23133 hits, 0 compiled ($S/orphan_cache)
+  ?TransferBinaryIn@?$CPersistTraits@C@@QAEXAAVCMemoryDataInputStream@@AAC@Z: 2 landed objects define or reference it, 2 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@F@@QAEXAAVCMemoryDataInputStream@@AAF@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z: 21 landed objects define or reference it, 21 not cleared
+  ?TransferOut@?$CPersistTraits@K@@QAEXAAVCPersistContext@@AAVCCharString@@ABK@Z: 1 landed objects define or reference it, 1 not cleared

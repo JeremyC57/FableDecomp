@@ -1,0 +1,10 @@
+??$?0W4EOpinionReactionType@@_N@?$pair@$$CBW4EOpinionReactionType@@_N@std@@QAE@ABU?$pair@W4EOpinionReactionType@@_N@1@@Z
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0?$CPersistTraits@W4EOpinionReactionType@@@@QAE@XZ
+??0?$pair@W4EOpinionReactionType@@_N@std@@QAE@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?clear@?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEXXZ
+?insert@?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOpinionReactionType@@_N@2@@Z

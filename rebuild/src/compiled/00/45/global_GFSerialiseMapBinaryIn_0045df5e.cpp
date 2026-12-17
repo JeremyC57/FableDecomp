@@ -30,11 +30,17 @@ enum EOpinionReactionType;
 // CPersistTraits<bool>::TransferBinaryIn (retail COMDAT 0x00403EB0: ReadEBOOL, a 1-byte read then `test ; setne`): its header text,
 // visible in this TU but kept out of line as retail calls it (EXTRA_RULES: a same-TU body under auto_inline(off) tells VC7.1 the call
 // never touches the empty traits object, which it then homes on the live map-pointer frame word, retail `lea ecx,[ebp-10h]`).
+// PLAN5 CPersistTraits<> unit (S2_SELFIX-5): the copy compiles in the default speed mode, as retail's one copy 0x00403EB0 (114 B; it is a
+//   non-template member, so it takes the pragma state at its definition): comdat_cmp IDENTICAL to the home's; this TU's size mode is re-stated
+//   after it (the leaf, a template instance, compiles at the end of the TU).
+#pragma optimize("", on)
 #pragma auto_inline(off)
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
 inline void CPersistTraits<bool>::TransferBinaryIn(CMemoryDataInputStream& is, bool& value) { value = is.ReadEBOOL(); }
 #pragma auto_inline(on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 template void FABLE_FASTCALL GFSerialiseMapBinaryIn<bool, EOpinionReactionType, std::less<EOpinionReactionType> >(CMemoryDataInputStream& is, std::map<EOpinionReactionType, bool, std::less<EOpinionReactionType>, std::allocator<std::pair<const EOpinionReactionType, bool> > >& m);
