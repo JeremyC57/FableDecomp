@@ -1,43 +1,40 @@
-# Agent C (PLAN5 lane C) pause state, round 5, 2026-12-17
+# Agent C (PLAN5 lane C) pause state, round 6, 2026-12-17
 
-Round-4 note: PAUSE_STATE_round4.md (earlier: _round3.._round1). Owner rule: agents never commit or push; kits go to $S/p4c/kits/<KIT>/ + SendMessage "main".
-Round-5 scripts: gate5.sh / dry5.sh / dry_check5.sh / reset5.sh (fixed to call the *5 scripts; worktree $S/wt_p4c5, removed at pause;
-recreate: `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c5 origin/FullDecomp`). Run under $S/gate_slot.sh, in background.
-Round-5 work dir: $S/p4c/r5 (edit.py token renamer for the CTCAIScratchpad family, C3.tsv, DECISIONS.tsv, build.sh, edits.patch, logs).
+Round-5 note: PAUSE_STATE_round5.md (earlier: _round4.._round1). Owner rule: agents never commit or push; kits go to $S/p4c/kits/<KIT>/ + SendMessage "main".
+Round-6 scripts: gate6.sh / dry6.sh / dry_check6.sh / reset6.sh (worktree $S/wt_p4c6, removed at pause; recreate:
+`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4c6 origin/FullDecomp`). Run under $S/gate_slot.sh, in background.
+Work dirs: $S/p4c/heap2 (P5C_HEAP_2; drv.py lane census copy, census/, mirror/ = census cache + lane entries), $S/p4c/cva (P5C_CVA_1; build.sh, dg.sh).
+New rule (coordinator): before picking records run `python3 tools/decomp_pipeline/naming_status.py --out $S/p4c/open_now` in the worktree; skip records not in open_now/OPEN.tsv.
 
-## Round 5 kits
+## Round 6 kits
 | kit | base gated | rows | moves | status |
 |---|---|---|---|---|
-| P5C_C3_2 | 12f5afaa90 | 14 | 5 split_unknown -> agree_pdb (013bae18/19/1a, 013833d0, 013bae25: CTCAIScratchpad::<Name> Ego_d statics) | handed to coordinator |
+| P5C_HEAP_2 | 2754b8e4b9 | 7 | 9 (0129f650, 012a20f0, 00b48d40 -> agree_pdb; 00b495f0 standin -> agree_pdb; 00af8bc0, 00af8c50 -> agree_unverified; 0122ac70/90/b0 split_unknown -> standin) | committed d8084381a9 |
+| P5C_CVA_1 | 87ce3ed452 | 9 | 5 (013b8a2c -> agree_std; 013b8a28 -> agree_pdb; 00af8860/8bc0/8c50 -> agree_descriptive) | handed to coordinator |
 
-## Lessons (round 5)
-- CGameScriptInterface Set/Get flag bytes are Ego_d CTCAIScratchpad public statics (?<Name>@CTCAIScratchpad@@2_NA); header switch
-  FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS (P5C_C3_2) declares 8 of them. Row preamble: #define FABLE_RETAIL_DEF_CLASS_BASE,
-  #define the switch, #include engine/ETCInterfaceType.h, engine/CTCAIScratchpad.h.
-- cl under wine SPINS (no exit) on #error: a small file timing out = probably a missing FABLE_RETAIL_* guard define (CDefPointer.h).
-- Pre-check compiles: tools/.../c32x/fx/cc.py with C32X_CC_TIMEOUT=400, xargs -P3, in background; box load can be 10+.
-- uchar-param stand-in Set rows keep the byte store as *(unsigned char*)&Class::X = val (bool assignment normalises).
-- Other CTCAIScratchpad Ego_d statics exist: BettingAccept/Active/Amount, CountBetMoneyDown, GlobalTargetingDistanceOffset, TradingPriceMult, gossip maps.
+## Lessons (round 6)
+- VC7.1 vftable slot 0 always relocates to ??_E (weak external, default ??_G defined in the same object). A ??_G copy reached through a
+  vftable whose home row has no self_symbols line is NOADDR + reached -> gate step 5 stops. Fix: NOHOME_BOOK.tsv `addr:<home>` (N1_E1FIX precedent).
+- respell_batch skips rows with no rename ("no kit pair is respelt"): add a model-only row by hand (OWNERS + FILES + stage + LEAFEQ identity line).
+- Rows with no census entry: lane drv.py (copy $S/p4c/heap2/drv.py, set C, mkdir census/{cache,logs,work}) on a clean HEAD worktree, then a mirror dir.
+- DESCRIPTIVE delete/replace needs `was:<old symbol>` in the note column.
+- An atexit row that defines its static a second time (LNK2005 at HEAD) gains LNK2005 when the static is respelt: make it an Option S thin
+  row of the initializer (RENAME lines -> LEAFEQ lines with the map; OPTION_S line). Same fix as 0122ac70.. in HEAP_2.
+- _$E2 at several thin rows needs SELF_MULTI_OK.tsv lines.
+- Basis rulings: template members whose class comes from retail RTTI -> `best-evidence:rtti-type-descriptor` (cite TD address). Vector
+  spellings from the Ego_d carved set -> basis `std`.
+- Tests that link the row object must follow a model change (0x00AF8B40 test moved onto the header, Release stub).
 
 ## Queue (next)
-1. C3 identifier records left ($S/p4c/r4/c3id.tsv). T3 now: 013bae1b, 013bae1c, 013833d8 (header has the names; respell when binders
-   use shared headers). Other clean-lane candidates seen, not done: 01399d44 (PDB `ZBUFFER_PARTITION_MAIN_SCENE_START` const float, header
-   const with per-TU dynamic initializers; binder 00b314e0 g_DefaultZBufferStart MA: type change), 013d2890 (PDB ?Identity@CMatrix4x4@@2V1@B
-   const; binders 01224340 (A spelling) and 00adf300), 013b8a2c (PDB ?GeneralAttitudeToAnimName@CConversationAttitude@@0V.. PRIVATE; binders
-   use public 2V / g_AttitudeAnimNames: needs header access), no-PDB ties: 01382998, 0137cdf0/fc/08, 013984d0, 013ca868, 013ca8a0, 013ca9f8,
-   013d2e08, 013b8b04, 0129ba48 (most-binders or behaviour basis + descriptive line).
-2. ??_G/??_E item (brief 2), findings so far (no kit yet): the home rows 00af8a40/8a70/8ca0 already spell ??_G (leaf lines), and the
-   43-byte scalar-only retail body (flag&1 test, no array branch) confirms ??_G is retail's vftable target. The ??_E bindings come from the
-   constructor rows 00af8700/89f0/8b40 (reloc_bindings: ??_E.. bound by them): their local class model declares the virtual destructor out
-   of line, so VC7.1 references ??_E in their vftable. Fix route: move the ctor rows onto engine/CDynamicObjectHeap.h with
-   FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE (retail's inline dtor) so their vftable takes ??_G; their objects then gain ??_G COMDAT
-   copies (whole-object objeq will not pass, needs the gate's pick-any copy booking or leafeq; check how the gate books "no-home pick-any
-   copies"). Then the thin rows 0122ac70/ac90/acb0 can be built (their ??_G copies would agree with the home). Ask main if the extra-COMDAT
-   proof is acceptable before building.
-3. Header rounds by unit (CDefinitionManager 69 first), Phase P per closed unit; brief item 4 open addresses.
+1. C3 identifier records left (check OPEN.tsv first): 013d2890 (?Identity@CMatrix4x4@@2V1@B const; binders 01224340 local class `static
+   CMatrix4x4 Identity` -> const, 00adf300 `extern const CMatrix4x4 g_ParticleDragReference` -> class static const), 01399d44
+   (?ZBUFFER_PARTITION_MAIN_SCENE_START@@3MB; Ego_r has per-TU `dynamic initializer for 'ZBUFFER_PARTITION_MAIN_SCENE_START'`, so it is a
+   header const with dynamic init; binder 00b314e0 `extern float g_DefaultZBufferStart` -> `extern const float ZBUFFER_PARTITION_MAIN_SCENE_START`,
+   00b31160 already spells it). No-PDB ties: 01382998, 0137cdf0/fc/08, 013984d0, 013ca868, 013ca8a0, 013ca9f8, 013d2e08, 013b8b04, 0129ba48.
+   T3: 013bae1b, 013bae1c, 013833d8. Five or more moves per kit.
+2. Header rounds by unit (CDefinitionManager 69 first; CInitBaseClass closed by agent A's P4A_CIE1). B7 0125FEE4 (CParticleUpdateParamDesc
+   vftable family) takes 0x006E1F80 and 0x00B0F670 in the same kit (coordinator, shared with B; skip if off OPEN.tsv).
+3. Brief item 4 open addresses (0121a040 / 0121a360 / 0121ed80, 0121e260, 0122a680 / 01229ba8, 0x01375550 ConstantFPS with 0121f260 / 0121f7e0).
 
-## Coordinator ruling on item 2 (received at pause, 2026-12-17)
-P5C_C3_2 committed 40db61ae61 and queued; the cl-#error gotcha is in GOTCHAS (c72458a062). Item 2 finding confirmed: fix the constructor
-rows 00af8700 / 00af89f0 / 00af8b40 (drop each local model for engine/CDynamicObjectHeap.h, or declare the destructor as retail's class
-did: inline) so the vftable slot binds ??_G, and build the three ClearCachedDefs thin rows 0122ac70/ac90/acb0 in the SAME kit if the
-??_G copies line up (~6 moves, one kit, name P5C_HEAP_2). If a constructor row's leaf moves, T3 it with that reason. This is the next item.
+## Coordinator holds (end of round 6)
+- Do not stage 0x008E0780, 0x0090FB60, 0x00BFD290 until agent A's P4A_C7I (queued at f81499a865) lands; then rebase onto it.

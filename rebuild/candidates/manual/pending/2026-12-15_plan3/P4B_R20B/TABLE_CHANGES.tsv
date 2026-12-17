@@ -1,0 +1,23 @@
+action	symbol	target	witness	note
+add	??1?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ	00403cb0	00403cb0	respell_batch P4B_R20B: the PDB spelling, bound by 00403cb0
+add	??1?$CCountedPointer@$$CBVCInputTypeBase@@@@QAE@XZ	00447d50	00447d50	respell_batch P4B_R20B: the PDB spelling, bound by 00447d50
+add	??1?$CCountedPointer@VCCombatSequenceBase@@@@QAE@XZ	006eec90	006eec90	respell_batch P4B_R20B: the PDB spelling, bound by 006eec90
+add	??1?$CCountedPointer@VCManager@NAnimationEvents@@@@QAE@XZ	006fad10	006fad10	respell_batch P4B_R20B: the PDB spelling, bound by 006fad10
+add	??1?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@XZ	00718900	00718900	respell_batch P4B_R20B: the PDB spelling, bound by 00718900
+add	??1?$CCountedPointer@VCDebugManager@@@@QAE@XZ	009a6ea0	009a6ea0	respell_batch P4B_R20B: the PDB spelling, bound by 009a6ea0
+add	??1?$CCountedPointer@VCInputManager@@@@QAE@XZ	009a6f50	009a6f50	respell_batch P4B_R20B: the PDB spelling, bound by 009a6f50
+add	??1?$CCountedPointer@VCDisplayManager@@@@QAE@XZ	009a6f90	009a6f90	respell_batch P4B_R20B: the PDB spelling, bound by 009a6f90
+add	??1?$CCountedPointer@VCCodeSectionManager@@@@QAE@XZ	009f0990	009f0990	respell_batch P4B_R20B: the PDB spelling, bound by 009f0990
+add	??1?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAE@XZ	00a29870	00a29870	respell_batch P4B_R20B: the PDB spelling, bound by 00a29870
+add	??1?$CCountedPointer@VC3DMeshStripifier@@@@QAE@XZ	00a298b0	00a298b0	respell_batch P4B_R20B: the PDB spelling, bound by 00a298b0
+add	??1?$CCountedPointer@VCPushBufferBuildInfo@@@@QAE@XZ	00a298f0	00a298f0	respell_batch P4B_R20B: the PDB spelling, bound by 00a298f0
+add	??1?$CCountedPointer@VC3DMesh2@@@@QAE@XZ	00a29980	00a29980	respell_batch P4B_R20B: the PDB spelling, bound by 00a29980
+add	??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ	00a29bc0	00a29bc0	respell_batch P4B_R20B: the PDB spelling, bound by 00a29bc0
+add	??1?$CCountedPointer@VCNavRegionConnection@@@@QAE@XZ	00a7c9a0	00a7c9a0	respell_batch P4B_R20B: the PDB spelling, bound by 00a7c9a0
+add	??1?$CCountedPointer@VCNavConnectorNode@@@@QAE@XZ	00a7cb90	00a7cb90	respell_batch P4B_R20B: the PDB spelling, bound by 00a7cb90
+add	??1?$CCountedPointer@VCParticleSimulationRenderData@@@@QAE@XZ	00ae4c90	00ae4c90	respell_batch P4B_R20B: the PDB spelling, bound by 00ae4c90
+add	??1?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@XZ	00b2e390	00b2e390	respell_batch P4B_R20B: the PDB spelling, bound by 00b2e390
+add	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ	00b2e870	00b2e870	respell_batch P4B_R20B: the PDB spelling, bound by 00b2e870
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerGameMeshes@@@@QAE@XZ	00b37b10	00b37b10	respell_batch P4B_R20B: the PDB spelling, bound by 00b37b10
+add	??1?$CCountedPointer@VCEnginePrimitiveOcclusionGroupManager@@@@QAE@XZ	00b37b50	00b37b50	respell_batch P4B_R20B: the PDB spelling, bound by 00b37b50
+add	??1?$CCountedPointer@VCEnginePrimitiveGroupManager@@@@QAE@XZ	00b37c00	00b37c00	respell_batch P4B_R20B: the PDB spelling, bound by 00b37c00

@@ -49,7 +49,7 @@ for l in open(sys.argv[1]):
         ident=['// Identity: PLACEMENT GUESS (rebuild/oracles/placement_guesses.tsv, basis module-order). FableWin.pdb\'s %s module stream (one PDB)'%obj,
                '//   lists exactly %s unplaced ~CCountedPointer<T> between the ordinals of the proven anchors %s,'%(n,anchors),
                '//   and the retail gap between those anchors holds exactly %s placeholder copies (count-equal gap of %s). Copy %s of %s in address order takes'%(n,n,i,n),
-               '//   candidate %s of %s in module order: ~CCountedPointer<%s> (ordinal %s). That order disagrees with retail in 3 of 19 modules on the 96 placed copies.'%(i,T,k)]
+               '//   candidate %s of %s in module order: ~CCountedPointer<%s> (ordinal %s). That order disagrees with retail in 3 of 19 modules on the 96 placed copies.'%(i,n,T,k)]
     src=['// CCountedPointer<%s>::~CCountedPointer() -- release one counted pointer'%T,
          '// Leaf: ??1?$CCountedPointer@%s@@@@QAE@XZ'%t,
          '// Retail: Fable.exe (TLC, VC7.1) @ 0x%s, %s bytes, no retail caller (the unreferenced out-of-line COMDAT copy the %s TU emits).'%(a.upper(),m.group(2),obj.split('\\')[-1][:-4]),
