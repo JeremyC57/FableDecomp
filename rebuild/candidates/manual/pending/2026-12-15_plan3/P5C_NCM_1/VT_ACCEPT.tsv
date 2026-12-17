@@ -1,0 +1,3 @@
+address	verdict
+00741370	Option S thin row of 0x00741390: the object is the parent TU, and its vtgate2 verdict (CAnimFilterBase ??_G slot 2 NEQ, the CModeScreamerAggressive slot 6 OnDeactivate naming) is line for line the landed parent 0x00741390 HEAD verdict; logs/vt_00741370.expected
+008ac4b0	Option S thin row of 0x008AC3F0: the object is the parent TU, and its vtgate2 verdict (CAnimFilterBase ??_G slot 2 NEQ) is line for line the landed parent 0x008AC3F0 HEAD verdict; logs/vt_008ac4b0.expected

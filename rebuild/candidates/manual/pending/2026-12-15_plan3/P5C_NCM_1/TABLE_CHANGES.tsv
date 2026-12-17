@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?CModeScreamerAggressive_dtor@@YIXPAUCModeScreamerAggressive@@@Z	00741390	00741370	respell_batch P5C_NCM_1: every binder of this spelling is respelt (00741370)
+delete	?CModeScreamerSuperAttack_dtor@@YIXPAUCModeScreamerSuperAttack@@@Z	008ac4d0	008ac4b0	respell_batch P5C_NCM_1: every binder of this spelling is respelt (008ac4b0)
+delete	?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z	0085f470	007e0750	respell_batch P5C_NCM_1: every binder of this spelling is respelt (007e0750)
+add	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	00741370	00741370	respell_batch P5C_NCM_1: the PDB spelling, bound by 00741370
+add	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	00741390	00741370	respell_batch P5C_NCM_1: the PDB spelling, bound by 00741370
+add	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	008ac4b0	008ac4b0	respell_batch P5C_NCM_1: the PDB spelling, bound by 008ac4b0
+add	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	008ac4d0	008ac4b0	respell_batch P5C_NCM_1: the PDB spelling, bound by 008ac4b0
