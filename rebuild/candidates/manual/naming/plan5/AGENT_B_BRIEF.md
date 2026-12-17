@@ -1,6 +1,6 @@
-You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 14**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent B** (batches, data, STLport, header rounds, tools) of the PLAN4 naming run, **round 15**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You resume exactly where round 13 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (all of it). Its work order is history. Your order is below.
+You resume exactly where round 14 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_B_BRIEF.md` (the gate, kit-format and lane sections; ruling 6). Its work order is history. Your order is below.
 
 > **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
 > commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
@@ -23,7 +23,7 @@ You resume exactly where round 13 stopped (2026-12-17). The rules, the gate, and
   - c32book now uses the same flag reading.
   - Use the repo `respell_batch.py`; `rb/respell_batch_b.py` is retired.
 - **Gone, regenerate when needed:** every older lane (`$S/names*` except `names14/dry/dry_check.sh`, `$S/sweep*`, `$S/stl*` kits). Where a note points at one, re-derive the file from the committed tools and data, and say so in your report.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b14 origin/FullDecomp`. Make gate14.sh, dry14.sh, reset14.sh and dry_check14.sh from the round-13 scripts (`sed s/wt_p4b13/wt_p4b14/g`), and fix any session URL to the one below.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b15 origin/FullDecomp`. Make gate15.sh, dry15.sh, reset15.sh and dry_check15.sh from the round-14 scripts (`sed s/wt_p4b14/wt_p4b15/g`), and fix any session URL to the one below.
 - **Agents A and C** run alongside you (A: identity; C: a new lane for data / initializer pairs and respell header rounds). The EP initializer-pair route (C1 / D1 / C3 / D3 / B7) now belongs to agent C: answer C's questions about it if the coordinator forwards them.
 
 
@@ -51,31 +51,38 @@ You resume exactly where round 13 stopped (2026-12-17). The rules, the gate, and
   - c32book uses the same flag reading.
   Use the repo copies.
 
-## Coordinator rulings for this round
-- **Pair thunk 0x01229B40: option (b).**
-  - `_$S2` is the compiler's own name for that TU's temporary. That is the retail name, so keep its compiler spelling. reloc_bindings already holds `_$S2 013badd8 0121ef70`, witness-scoped to 0x0121EF70's TU like the `_$E` lines.
-  - Never give a compiler temporary a descriptive name (so not option c).
-  - Route: an Option S thin row of 0x0121EF70 with Leaf `_$E3` (the EP7 anonymous route); delete any other stand-in datum line for 0x013BADD8.
-  - It is one row: fold it into your next kit rather than building it alone.
-  - If the table or the tracker treats `_$S2` as a global one-name-one-address symbol (it is not in respell_batch's PER_TU pattern), report that with the measured effect before you change PER_TU. A PER_TU change is a tools item: hand it over as its own kit (`files/<repo path>`), the coordinator commits it.
-- **0x0122AD00 / 0x0122AD20** stay on T3 (the CDynamicObjectHeap destructor is inline in retail).
+## Coordinator rulings (round 15, 2026-12-17, on your round-14 measurements)
+1. **0x01229B40 / 0x013BADD8 are agent C's** (assign/c, C's round-2 item 2). The round-13 "option (b)" text that sat here is withdrawn
+   from your brief. Do not stage them.
+2. **Unreferenced copies:** your call scan stands (121 of 124 small-group D5 addresses have no caller). Their evidence is R13A's: the
+   FableWin module's name set plus a count-equal check per object. A copy pinned between proven anchors with exactly one candidate per
+   gap, in module listing order, counts as proven (no table line). Any other per-copy order that the bytes cannot decide is a placement
+   guess: a `rebuild/oracles/placement_guesses.tsv` line, basis named (the tracker counts these as best-guess, R-NF440-1).
+3. **A T that no header defines** (`CFilenames`, `CLipSyncDataBankEntry::CData`, `CEmitterData`, the two `CMeshData`): generate
+   `rebuild/include/engine/<Class>.h` with `tools/decomp_pipeline/gen_class_headers.py` when the PDB layouts have the class, and stage it
+   in the kit. Otherwise use a T3 line. Never a local stand-in struct.
+4. **CDefPointer Reset (9):** a header kit is allowed when the out-of-line body sits behind a per-row opt-in macro in
+   `engine/CDefPointer.h`, so includers that don't define the macro are unchanged. Count the includers first, and show 0 non-kit
+   includers differ in the header-equivalence step. Do this after R14A.
+5. **Assign groups (void, const& argument):** first search the three PDB name sets for a void member of CIVCountedPointer / CCountedPointer
+   / CDefPointer taking `const&`. If none exists, follow the P4A_TR1 precedent: a best-guess name in retail's style for that class, with
+   a descriptive_names line (basis best-evidence). Never `operator=`, whose return the bytes refute.
+6. **Budget:** round 14 spent its context on triage. In round 15, read only your pause note, this brief, and the gate / kit-format /
+   lane sections of the PLAN4 brief. Then build R14A straight from `$S/p4b/r14`, with no new survey.
 
 ## Work order
-**Round 14 (2026-12-17).** Round 13 handed back P4B_R13A (133 moves; committed by the coordinator as ef80fc44ec and queued). The
-coordinator does its T3 strikes and rewords and takes 0x004D9B9F to TRUTH. `$S/p4b/PAUSE_STATE.md` ("Exact next steps") is the state:
-1. The smaller D5 groups: `?Adopt@CIVCP` 36, `?Assign@AutoTinyCountedHandle` 26, `?Assign@CIVCP` 16, CIntelligentPointer 17 + 7. These rows
-   have callers, so T comes from the callers' member types. Fold in 0x00428CBF (unique self now; needs a name or basis), and give
-   0x004044D0 / 0x00A9CB30 / 0x00A9CFB0 and lib_mesh_data_bank a header-row form if the same kit can carry it. This unblocks agent A's
-   0x0054E4F0: say so in the hand-off when it is landable.
-2. C6 by container class, largest unit first (`__uninitialized_copy<>()` 144, `list<>` 129, `_List_base<>` 109, `__copy<>()` 108, ...):
-   placeholder element types (CUnprovenRecord*, N<addr>::Element) take the real T from the callers; one shared model per kit (STL2
-   pattern) to raise the yield above the measured 10 to 28 per kit. If your first three C6 kits stay under 30 moves each, report to the
-   coordinator before building more (PLAN5 10).
-3. The 0x006F5C10 truth-fix kit (STL-R2, 30 includers; PAUSE_STATE_round8 lines 12-16), then the C6 leftovers, and the `_M_create_node`
-   route for 0x005F9E60 / 0x005F9EA5.
-4. Parents-first 0x00ACA830 / 0x00AD6740 stays a T3 line until its 6 changed and 31 gained COMDATs are graded against their homes.
-5. K6O rows wait on N1_K6O. Do not open them. Then D5b (862), C5 (568), D7 (376) and B8 (141), with the other-family records of your
-   folder worked with their units.
+**Round 15 (2026-12-17).** Round 14 gated nothing (triage and one probe; `$S/p4b/PAUSE_STATE.md`, lane `$S/p4b/r14`). P4B_R13A
+(ef80fc44ec) is landing.
+1. **P4B_R14A:** the Adopt / Reset(T*) copies, per rulings 2 and 3. Fix the macro sets of the 7 failing Ts (or generate their headers),
+   add each copy's Release partner (the `?Reset@AutoTinyCountedHandle` stand-in just before it, same object and T), write DECISIONS.tsv
+   (`decisions_check --pending --rows`), and run respell_batch with the R13A pattern. Expected 9 to 15 rows. The 12 HOLD rows stay T3.
+2. **The CDefPointer Reset header kit** (ruling 4).
+3. **The Assign groups** (ruling 5).
+4. Then C6 by container class, largest unit first (placeholder element types take the real T from the callers; one shared model per kit).
+   If your first three C6 kits stay under 30 moves each, report before building more. Then the 0x006F5C10 truth-fix kit (STL-R2), the
+   C6 leftovers and the `_M_create_node` route for 0x005F9E60 / 0x005F9EA5. 0x00ACA830 / 0x00AD6740 stays T3. K6O waits on N1_K6O.
+   Then D5b (862), C5 (568), D7 (376), B8 (141).
+5. Agent A's 0x0054E4F0: say in the hand-off when a landed kit makes it landable.
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -88,6 +95,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round13.md first);
+  - write `$S/p4b/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round14.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
