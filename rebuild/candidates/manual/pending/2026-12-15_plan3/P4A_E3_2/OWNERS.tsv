@@ -1,0 +1,8 @@
+address	leaf
+00690df0	?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+008659e0	?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ
+008c3890	?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ
+008cf970	?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ
+008cf9f0	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
+008cfa80	?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
+008e4400	?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ
