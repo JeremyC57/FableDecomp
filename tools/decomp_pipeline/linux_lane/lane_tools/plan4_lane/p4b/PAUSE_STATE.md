@@ -1,40 +1,52 @@
-# Agent B (PLAN5 round 21): state at the pause (2026-12-17)
-S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Round-21 work is in `$S/p4b/r21/`: b = R21B, d = R21D, c = the B8
-GFSerialise draft (not built), a = the dropped Leaf kit. Earlier notes: PAUSE_STATE_round20.md .. _round1.
-- Scripts: gate21.sh / dry21.sh / reset21.sh / dry_check21.sh on worktree wt_p4b21, which is removed at the pause. Recreate it with
-  `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b22 origin/FullDecomp`, then sed wt_p4b21 -> wt_p4b22 and each script name
-  21 -> 22.
-- Agents never commit or push.
-- Before picking records, run `python3 tools/decomp_pipeline/naming_status.py --out $S/p4b/open_now` and skip anything not open.
+# Agent B (PLAN5 round 22): state at the pause (2026-12-17)
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`. Round-22 work is in `$S/p4b/r22/`:
+- a = R22A, b = R22B, c = R22C. Each holds its K / HAND / DECISIONS / compose.py / probe bodies; the out and gate folders are deleted (disk rule).
+- `r22/scope22.py` + `r22/scope.tsv`: unit / binder-lane scope of the PILOT_CGROUPS records.
+- `r22/syms.py`: dumps the COFF defined / external symbols of an object.
+- `r22/b/probe/{probe.sh,chk.py}`: compiles HEAD and probe bodies with catalog flags, then runs leafeq with an auto callee map.
+  `r22/c/probe/` holds the proven bodies for 0x004CBED0 / 0x00680750.
+Earlier notes: PAUSE_STATE_round21.md .. _round1.
+- Scripts gate22.sh / dry22.sh / reset22.sh / dry_check22.sh run on worktree wt_p4b22, which is removed at the pause. To recreate:
+  `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b23 origin/FullDecomp`, then sed wt_p4b22 -> wt_p4b23 and 22 -> 23 in the script names.
+- Agents never commit or push. Disk rule: after a hand-over, delete that kit's gate, dry and out folders; check `df -h /` before a gate.
 
-## Kits this round (handed to main, none committed by me)
-- **P4B_R21B** (gated bc91b9b7cd, queued): C5 access letters. 11 protected STLport internals take `I` (vector `_M_insert_overflow` 7,
-  list `_M_create_node`, deque `_M_reserve_map_at_back`, `_Deque_base::_M_initialize_map`). Moves: 11 split_unknown -> agree_std.
-- **P4B_R21D** (gated 9452c58439): ruling 21a, `vector::_M_fill_insert` is public (`Q`). 8 binders respelt. Moves: 8 split_unknown -> agree_std.
-- Tools: `r21/scope21.py` reads the census-cache self per open record against the table spellings (kinds A / B / C);
-  `r21/kl21.py` splits out the access-letter pairs; `r21/b/acc21.py` and `r21/d/acc21d.py` are the access-letter editors.
+## Kits this round (all handed to main)
+- **P4B_R22A** (landed 1498524be1): 7 sort_heap self ports (NF87 route). 8 moves.
+- **P4B_R22B** (committed 3e2cea7568): 3 CCountedPointer-pair __adjust_heap ports with pair operator= riders. 5 moves. Its FINDINGS
+  lines are in FINDINGS_LOG (269d8e24ac).
+- **P4B_R22C** (committed e288fbdb6f): 3 scalar __adjust_heap ports. 5 moves.
 
-## Rulings this round (coordinator)
-- Items 1 and 2 (`_M_create_node` 0x005F9E60 / 0x005F9EA5, AddRef rows): no truth-fix kit; the T3 lines stay. 0x005F8C1F can ride a
-  later fable_map.h kit.
-- Cut-short Leaf lines: the tracker fix 26dcdade46 moved 47 records. 11 of my 55 stayed open and were reported (real splits).
-- 21a: `_M_fill_insert` canonical is `Q`.
-- 21b: `_M_allocate_and_copy` 0x0043212B / 0x006758B0 stay open; never guess a letter.
-- 21c-f: LEFT, with FINDINGS lines. They are written in `r21/FINDINGS_r21.md`, to hand to main for FINDINGS_LOG.
-- D7: if it is the same T problem as D5b, close it as documented stand-ins with no build. It is (366 of 376).
+## Rulings this round
+- A kit may be organized per sort TU / element type across the sort_heap / __adjust_heap / __pop_heap / pair<> units. Five or more moves.
+- **Next kit: carry 0x004CBED0 and 0x00680750.**
+  - List every Codex record they move in EXPECTED_MOVES as riders: 0x00680460 standin -> agree_std, 0x004CFD80 standin -> agree_unverified.
+  - Change no Codex source; binding-only TABLE adds are fine. Mark the riders in the README.
+- **Open problem for that kit:** gate step 8 also reports that Codex 0x004CB640 *gains a spelling* without a status move (split_unknown
+  stays). land_check counts an EXPECTED_MOVES line with no status change as MISSING, so it cannot be listed there. Find out where the third
+  spelling comes from (after the kit, look at the census pairs at 0x004CB640: another binder of `?_Push_heap@@YIXPAUSPair...`?), or ask main
+  for a ruling (drop 0x004CBED0 again, or let land_check take a gain-only line).
+  - Without 0x004CBED0, the kit is 0x00680750 (1) + riders (2) = 3 moves.
+  - Add 0x00A5A580 (float, less<float>) and 0x00A20750 (CAStarState*), the cheap __adjust_heap stand-ins at 1 move each, to reach 5.
+- **Then CIntelligentPointer<> (36)**, the next large unit. The __pop_heap / pair<> TUs follow.
 
 ## LEFT / next
-1. B8 iter_swap (9): the tracker's single PDB target is probably the `iter_swap` jmp stub's name, not the swap body's. Ask main before
-   any respell.
-2. B8 GFSerialise (16): a multi-target port (Reader / Writer stand-ins, callee spellings), not a respell. Only 0x006D3A30 is cheap.
-3. B8 P_self 52 (42 are T3; binders sit on CRetailVector-style local models) and the 43 long-diff X_self: not scoped further.
-4. The 10 plain-name D7 records (`__linear_insert` ...): not scoped.
-5. Brief item 4 (the ~90 non-dtor CCountedPointer members, the other D5b groups): not started.
+- **sort_heap LEFT:** listed in the R22A README.
+- **More __adjust_heap stand-ins:**
+  - 0x00A7F0F0 / 0x00A7F1A0: a second binder uses the V-pair spelling, so they stay split.
+  - 0x0073D7C0, 0x00B852F0, 0x0086F450: value types.
+  - 0x00497160 (CWideString), 0x004C2C70 / 0x004C2D10 (CMeshInfo): not probed.
+- **__pop_heap<>() stand-ins** (0x009E7060, 0x00CB6B00, 0x00CBBAD0, 0x00624800, 0x00A462A0) unlock the 5 sort_heap rows that need STLP_HEAP.
 
 ## Lessons
-- The census cache header line (`$S/census/cache/<addr>.<sha1(src)>.tsv`, column 5) gives the object's self with no compile. It is the
-  fastest scope.
-- Pick an access letter by header default plus census count plus STLport, never by the header's opt-in branch (R21B first used `I` for
-  `_M_fill_insert`; ruling 21a reversed it).
-- A self respelt onto the protected name can collide at 6b with a binder TU's own differing copy. Check the gate log's "new self" lines
-  and drop those rows.
+- **Probe first:** write a body-only probe with the catalog flags, then check the leafeq map with the right callee pairs. Map by template
+  base name and prefer the `??$__` candidate. The R22 probes predicted every build.
+- **Pick-any emitted copies:** compare them to the home row's HEAD object (comdat_cmp) before the build.
+- **The gate catches what probes don't:**
+  - 6b: another landed row holding a differing pick-any copy (0x007A4140);
+  - step 5: an unbooked no-home copy reached by the leaf;
+  - pk_all: a differing `CCountedPointer::ReleaseData` home;
+  - step 8: a gained spelling on another lane's row.
+  Drop the row and rebuild.
+- **HAND.tsv** needs a header line: `owner old new target`.
+- **decisions_check COVERAGE** reads the assign `rows_touched`, which goes stale after a landed kit. Explain it in the README.
+- **Compile timeouts:** CMusicManager.h and CRandomAppearanceMorph.h probes took over 500 s; skip those types.
