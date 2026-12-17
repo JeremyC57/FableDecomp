@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0046944c	split_fixable	->	agree_pdb	1	?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z
+MOVE	00640320	split_fixable	->	agree_pdb	1	?OnUpdate@CEngineManager@@QAEX_N@Z
+MOVE	007509d0	split_fixable	->	agree_pdb	1	?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z
+MOVE	00760870	split_fixable	->	agree_pdb	1	?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z
+MOVE	00798dd0	split_fixable	->	agree_pdb	1	?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

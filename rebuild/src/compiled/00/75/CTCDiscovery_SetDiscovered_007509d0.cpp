@@ -1,4 +1,6 @@
 // CTCDiscovery::SetDiscovered(bool discovered, const CThing* discoverer) -- store the flag and the discoverer (dropped when not discovered)
+// Naming (PLAN5 agent A, P4A_B6A): the self takes its Ego_r + FableWin spelling ?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z, as its landed caller 0x009378F0 binds it; was ?SetDiscovered@CTCDiscovery@@QAEX_NPAVCBaseObject@@@Z. The intelligent pointer takes the thing as its CBaseObject base (offset 0, incomplete classes, no code).
+// Leaf: ?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007509D0, length 90 bytes.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::SetPItem @ 0x00A01B90 (x2),
 // ::GetPItem @ 0x00A01B50, ::~CBaseIntelligentPointer @ 0x00A01C10. Vtable 0x01237F1C = CIntelligentPointer.
@@ -12,6 +14,7 @@
 //   keeps the member's address (this of SetPItem) after the source's GetPItem call and colours the registers as retail; the
 //   inline `SetPItem(other.GetPItem())` form evaluates the inlined member's `this` first.
 class CBaseObject;
+class CThing;
 
 #pragma pack(push, 1)
 struct CBaseIntelligentPointer {                            // sizeof 8: vptr + PData
@@ -34,14 +37,14 @@ class CTCDiscovery { public:
     unsigned char       _base[0x8];                         // CTCBase: ParentThing +4, flags +8/+9
     bool                Discovered;                         // +0x0c
     CIntelligentPointer Discoverer;                         // +0x0d CIntelligentPointer<const CThing>
-    void SetDiscovered(bool discovered, CBaseObject* discoverer);
+    void SetDiscovered(bool discovered, const CThing* discoverer);
 };
 #pragma pack(pop)
 
-void CTCDiscovery::SetDiscovered(bool discovered, CBaseObject* discoverer)
+void CTCDiscovery::SetDiscovered(bool discovered, const CThing* discoverer)
 {
     if (!discovered && discoverer != 0)
         discoverer = 0;
     Discovered = discovered;
-    Discoverer = CIntelligentPointer(discoverer);
+    Discoverer = CIntelligentPointer((CBaseObject*)discoverer);
 }

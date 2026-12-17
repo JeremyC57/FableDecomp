@@ -1,0 +1,2 @@
+00798dd0	??A?$CRetailVector@UCIntelligentPointer@@@@QBEAAUCIntelligentPointer@@K@Z	listed: unbooked, unreached
+00798dd0	?begin@?$CRetailVector@UCIntelligentPointer@@@@QBE?AUiterator@1@XZ	listed: unbooked, unreached

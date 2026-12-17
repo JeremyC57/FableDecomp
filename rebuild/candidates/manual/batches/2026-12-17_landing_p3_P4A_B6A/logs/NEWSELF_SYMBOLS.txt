@@ -1,0 +1,5 @@
+?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z
+?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z
+?OnUpdate@CEngineManager@@QAEX_N@Z
+?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z
+?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z

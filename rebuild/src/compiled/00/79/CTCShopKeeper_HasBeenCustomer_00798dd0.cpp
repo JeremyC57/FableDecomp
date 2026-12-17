@@ -1,4 +1,6 @@
-// CTCShopKeeper::HasBeenCustomer(CThing*) -- true when the thing is one of the three recent customers (array of CIntelligentPointer at +0x1c)
+// CTCShopKeeper::HasBeenCustomer(const CThing*) const -- true when the thing is one of the three recent customers (array of CIntelligentPointer at +0x1c)
+// Naming (PLAN5 agent A, P4A_B6A): the self takes its Ego_r + FableWin spelling ?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z (const member, const CThing*), as its landed caller 0x00799E30 binds it; was ?HasBeenCustomer@CTCShopKeeper@@QAE_NPAVCThing@@@Z.
+// Leaf: ?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00798DD0, length 55 bytes (+9 int3 padding).
 // Callee: CBaseIntelligentPointer::GetPItem @ 0x00A01B50.
 // Shape: a counted loop over the three 8-byte slots, strength-reduced to a byte offset (`add esi,8 ; cmp esi,18h`); the
@@ -35,22 +37,22 @@ template<class T> struct CRetailVector {
         iterator operator+(long n) const { return iterator(p + n); }
         T& operator*() const { return *p; }
     };
-    iterator begin() { return iterator(first); }
-    T& operator[](unsigned long n) { return *(begin() + n); }
+    iterator begin() const { return iterator(first); }
+    T& operator[](unsigned long n) const { return *(begin() + n); }
 };
 
 class CTCShopKeeper { public:
     unsigned char        _pad[0x1c];
     CRetailVector<CIntelligentPointer> m_recentCustomers;   // +0x1c: vector of three slots (first/last/end)
-    bool HasBeenCustomer(CThing* thing);
+    bool HasBeenCustomer(const CThing* thing) const;
 };
 
-bool CTCShopKeeper::HasBeenCustomer(CThing* thing)
+bool CTCShopKeeper::HasBeenCustomer(const CThing* thing) const
 {
     for (long i = 0; i < 3; ++i)
     {
         CIntelligentPointer& customer = m_recentCustomers[i];
-        if (customer.GetPItem() == (CBaseObject*)thing)
+        if (customer.GetPItem() == (const CBaseObject*)thing)
             return true;
     }
     return false;

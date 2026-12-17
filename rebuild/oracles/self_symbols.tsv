@@ -1569,7 +1569,7 @@ address	symbol	status	leaf_given
 004692d4	??$TransferMap@VCBlendedParticleEffectSet@@J@CPersistContext@@QAEXAAV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@VCBlendedParticleEffectSet@@J@CPersistContext@@QAEXAAV?$map@
 00469309	??$GFSerialiseMapBinaryOut@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseMapBinaryOut
 00469345	?TransferBinaryOut@CBlendedParticleEffectSet@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut
-0046944c	?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn
+0046944c	?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z
 00469728	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
 0046988f	?erase@?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEPAW4ECreatureGeneratorGenerateType@@PAW43@0@Z	MATCH	?erase@?$vector@W4ECreatureGeneratorGenerateType@@
 00469c3e	?TransferBinary_00469c3e@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_00469c3e
@@ -6641,7 +6641,7 @@ address	symbol	status	leaf_given
 006400b0	?Reset@CCountedPointer_006400a0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00640220	?UninitCopy_SElement16_00640220@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	MATCH	UninitCopy_SElement16_00640220
 00640260	?UninitFillN_00640260@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_00640260
-00640320	?OnUpdate@CEngineManager@@QAEXPAX@Z	MATCH	OnUpdate
+00640320	?OnUpdate@CEngineManager@@QAEX_N@Z	MATCH	?OnUpdate@CEngineManager@@QAEX_N@Z
 00640360	?OnPausedUpdate@CEngineManager@@QAEXXZ	MATCH	OnPausedUpdate
 006403a0	?AddMap@CEngineManager@@QAEXJ@Z	MATCH	?AddMap@CEngineManager@@QAEXJ@Z
 00640460	?InterruptAll@CComponentListOwner_00640460@@QAEXXZ	MATCH	InterruptAll
@@ -9904,7 +9904,7 @@ address	symbol	status	leaf_given
 007508d0	??0CTCChest@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCChest@
 00750930	?GetClassTypeName@CTCChest@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCChest@@UBE?AVCCharString@@XZ
 00750980	?CTCChest_scalar_deleting_destructor@@YIPAXPAVCTCChest@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007509d0	?SetDiscovered@CTCDiscovery@@QAEX_NPAVCBaseObject@@@Z	RELOCATION_MATCH	SetDiscovered
+007509d0	?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z	RELOCATION_MATCH	?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z
 00750a40	?GetClassTypeName@CTCDiscovery@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDiscovery@@UBE?AVCCharString@@XZ
 00750a60	?CTCDiscovery_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00750b30	?Init@T@@QAEPAU1@H@Z	MATCH	sub_00750b30
@@ -10061,7 +10061,7 @@ address	symbol	status	leaf_given
 0075fbf0	?Get@T@@QAEHXZ	MATCH	CTCCameraPointScriptedSpline
 0075fc10	?IsLeafCriteriaMet@CTCCameraPointScriptedSpline@@UAE_NXZ	MATCH	IsLeafCriteriaMet
 0075fc20	?CTCCameraPointScriptedSpline_scalar_deleting_destructor@@YIPAXPAVCTCCameraPointScriptedSpline@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00760870	?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC2DVector@@@Z	MATCH	IsPosInAnyShape
+00760870	?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z	MATCH	?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z
 00760a70	?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ	RELOCATION_MATCH	GetUpDirection
 00760bc0	?GetBounds@CShape@NShape@@IBEXAAVC2DBoxF@@@Z	MATCH	GetBounds
 007611c0	?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z	MATCH	?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z
@@ -10607,7 +10607,7 @@ address	symbol	status	leaf_given
 00798cc0	?ScalarDeletingDestructor@CTCForcePushed@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00798d50	?SetItem_CItemOwner_00798d50@CItemOwner_00798d50@@QAEXVCBaseIntelligentPointer@@@Z	RELOCATION_MATCH	SetItem_CItemOwner_00798d50
 00798d90	?AddNewCustomer@CTCShopKeeper@@QAEXUCIntelligentPointer@@@Z	RELOCATION_MATCH	AddNewCustomer
-00798dd0	?HasBeenCustomer@CTCShopKeeper@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	HasBeenCustomer
+00798dd0	?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z
 00798e10	?EmptyCustomerList@CTCShopKeeper@@QAEXXZ	RELOCATION_MATCH	EmptyCustomerList
 007990c0	?RequiresNewCustomer@CTCShopKeeper@@QAE_NXZ	RELOCATION_MATCH	RequiresNewCustomer
 00799120	?M@S@@QAEXXZ	RELOCATION_MATCH	OnDie

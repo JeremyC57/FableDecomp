@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00798dd0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00798dd0   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+00798dd0   RELOCATION_MATCH PASS   HasBeenCustomer
+007509d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007509d0   WARN SHARED_HEADER_AVAILABLE CTCDiscovery (engine/CTCDiscovery.h)
+007509d0   RELOCATION_MATCH PASS   SetDiscovered
+0046944c   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+0046944c   RELOCATION_MATCH PASS   TransferBinaryIn
+00760870   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00760870   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00760870   WARN SHARED_HEADER_AVAILABLE CTCShapeManager (engine/CTCShapeManager.h)
+00760870   MATCH            PASS   IsPosInAnyShape
+00640320   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00640320   MATCH            PASS   OnUpdate
+
+WINS: 5
+  00798dd0 RELOCATION_MATCH CTCShopKeeper::?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z
+  007509d0 RELOCATION_MATCH CTCDiscovery::?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z
+  0046944c RELOCATION_MATCH CBlendedParticleEffectSet::?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z
+  00760870 MATCH CTCShapeManager::?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z
+  00640320 MATCH CEngineManager::?OnUpdate@CEngineManager@@QAEX_N@Z

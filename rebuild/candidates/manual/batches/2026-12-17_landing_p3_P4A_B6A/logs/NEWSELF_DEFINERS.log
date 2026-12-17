@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 22879 landed candidate objects
+orphan check: symbol cache 22879 hits, 0 compiled ($S/orphan_cache)
+  ?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsPosInAnyShape@CTCShapeManager@@QBE_NABVC3DVector@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?OnUpdate@CEngineManager@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDiscovered@CTCDiscovery@@QAEX_NPBVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z: 1 landed objects define or reference it, 1 not cleared

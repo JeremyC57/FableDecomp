@@ -1,4 +1,6 @@
-// CBlendedParticleEffectSet::TransferBinaryIn(CDataInputStream& in) -- read the two particle indices then the two blend values (the mirror of the landed TransferBinaryOut 0x00469345)
+// CBlendedParticleEffectSet::TransferBinaryIn(CMemoryDataInputStream& stream) -- read the two particle indices then the two blend values (the mirror of the landed TransferBinaryOut 0x00469345)
+// Naming (PLAN5 agent A, P4A_B6A): the self takes its Ego_r + FableWin spelling ?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z, as its landed caller 0x00469381 binds it; was ...@@QAEXAAVCDataInputStream@@@Z. The stream is read through the row's CDataInputStream base model by reference cast (as P4A_C7I 0x00A754E0).
+// Leaf: ?TransferBinaryIn@CBlendedParticleEffectSet@@QAEXAAVCMemoryDataInputStream@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046944C, length 359 bytes (`ret 4`); size-optimised def TU (ebp frame,
 //          `leave`), the same TU as the landed TransferBinaryOut.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (x4, the slow path of the inlined Read).
@@ -38,11 +40,12 @@ class CBlendedParticleEffectSet { public:
     float Particle1Value;                       // +0x04
     long  Particle2Index;                       // +0x08
     float Particle2Value;                       // +0x0c
-    void TransferBinaryIn(CDataInputStream& in);
+    void TransferBinaryIn(class CMemoryDataInputStream& stream);
 };
 
-void CBlendedParticleEffectSet::TransferBinaryIn(CDataInputStream& in)
+void CBlendedParticleEffectSet::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
+    CDataInputStream& in = (CDataInputStream&)stream;    // CMemoryDataInputStream derives from CDataInputStream (offset 0)
     Particle1Index = in.ReadLong();
     Particle2Index = in.ReadLong();
     Particle1Value = in.ReadFloat();
