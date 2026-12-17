@@ -560,6 +560,24 @@ Tracker changes since d08e568148:
 
 fix4: no table change. Never-recorded addresses: 320 (unchanged). `TRACKER_DIFF.tsv`: 247 lines, unchanged.
 
+## Delta at ef39827c7d (2026-12-17, a from-scratch census in a new container, after P4B_R7FIX2)
+
+The files in this folder are now the census at **ef39827c7d**. Only P4B_R7FIX2 (20945c24eb) landed rows since d1ba59b072.
+
+How it was run: `final.sh` (plan4 lane snapshot, S fixed to the new scratchpad, `ovr.json` = `{}` as since d7a0bc1bca, 4 workers) on a fresh worktree with an empty cache, so every one of the 58,633 catalog rows was compiled again (4,190 s). The VS 2003 toolset view was rebuilt first (`fetch_sdks.py vs2003-include`, 155 files SHA-1 checked) so the 9 `rtm-vs2003` rows grade on their own toolset.
+
+**Grades: unchanged, row by row** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY_MATCH 350, LIBRARY_UNPROVEN_LANE 101, DIFFER 1 = 0x007E2A60 on owner hold). This is the check that the rebuilt lane reproduces the old one.
+
+Self symbols: 24 rows differ from d1ba59b072, all explained. 13 are P4B_R7FIX2's respelt rows; 11 differ only in an anonymous-namespace hash (`?A0x........`), which VC7.1 derives from the compile path, and the census worktree path changed.
+
+**Tracker:** the net change since d1ba59b072 is exactly P4B_R7FIX2's 10 EXPECTED_MOVES (split_unknown -9, agree_std +9, split_fixable -1, agree_pdb +1), and each move is present. Object truth moves the same way. Never-recorded addresses: 321 (unchanged).
+
+**fix4:** 3 rewitness lines applied (`_M_lower_bound` / `_M_upper_bound` bindings whose witness P4B_R7FIX2 respelt now witness at 0x005D8676), 0 status moves, multi-target 44 -> 44.
+
+**Notes column:** the old scratch log behind the `vland --recheck-landed:` notes (`census/vl/grade.log`) did not survive, so its 51 rows were regraded with `recheck.py` + `vland.py --recheck-landed`. All 51 pass: 47 notes change because the old regrade predates the catalog fixes of g11 / g12 (42 EH funclet rows it graded whole now read RELOCATION_MATCH PASS; 5 pragma-sweep rows and 0x0065A5BB no longer need their sweep). About 100 library-proof notes differ only in the scratch path they print.
+
+`hist_removed.tsv` (the removed-earlier / never-in-table split in NEVER_RECORDED.tsv) was rebuilt from this clone's history, which is shallow (1,085 commits); the split may differ for lines removed before that.
+
 ## Delta at d1ba59b072 (2026-12-17, after P4A_R11B2, P4B_R7FIX and P4A_R11B5)
 
 The files in this folder are now the census at **d1ba59b072**.

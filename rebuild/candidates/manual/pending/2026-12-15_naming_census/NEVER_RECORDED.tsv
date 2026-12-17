@@ -1,9 +1,9 @@
 class	symbol	target	witness	binders	removed_in
 never_in_table	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	00726610	00725b70	00725b70	-
 never_in_table	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@0@0@Z	00475c3b	00475bf6	00475bf6	-
-never_in_table	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3fa83dfd@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x3fa83dfd@@@Z	00979870	00979260	00979260	-
-never_in_table	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x44d58073@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x44d58073@@@Z	0097b660	0097aae0	0097aae0	-
-never_in_table	??0?$CArray@G@@QAE@ABV0@@Z	00a87090	00f3f960	00f3f960	-
+never_in_table	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xeedacd24@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xeedacd24@@@Z	00979870	00979260	00979260	-
+never_in_table	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xed66b6ba@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xed66b6ba@@@Z	0097b660	0097aae0	0097aae0	-
+removed_earlier	??0?$CArray@G@@QAE@ABV0@@Z	00a87090	00f3f960	00f3f960	53c8fc7c37
 never_in_table	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z	005f8578	005f9132	005f9132,005f9379	-
 never_in_table	??0CAnimationEntry@@QAE@ABV0@@Z	004b73a0	0056cb40	0056cb40	-
 never_in_table	??0CComponentContainer@@QAE@J@Z	007f5370	004dce57	004dce57	-
@@ -45,7 +45,7 @@ never_in_table	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	004da4c2	004da4c2	004da4c2	
 never_in_table	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	0059ad64	0059ad64	0059ad64	-
 never_in_table	?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z	0072e4c0	0072e560	0072e560	-
 never_in_table	?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	005e0f40	-
-removed_earlier	?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	00a48650	bfb4aaeaa4
+never_in_table	?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	00a48650	-
 never_in_table	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	006bcc10	006d7e10	006d7e10	-
 never_in_table	?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z	00c21e20	00c115d0	00c115d0	-
 never_in_table	?GetEmbeddedEventNames@C3DAnimationStats@@QBEXPAX@Z	00a4ef90	006f9240	006f9240	-
