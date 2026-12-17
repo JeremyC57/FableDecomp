@@ -2,7 +2,7 @@
 # hint's class; (b) CALLMATCH (R8 method), an agree_pdb retail caller calls the address and the caller's FableWin (or Ego_r) proc calls the hint at
 # the same position of the call sequence filtered to the names both lists know.
 import json, re, struct, subprocess, bisect, sys, os, collections
-S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a22'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a23'
 rec=json.load(open(S+'/p4a/c722/rec.json'))
 class PE:
     def __init__(s,p):

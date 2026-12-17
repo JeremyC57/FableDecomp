@@ -2,7 +2,7 @@
 # position on both sides), FableWin object order (between the same anchors, hint's method name unique there), RTTI slot, conflicts (the hint
 # spelled at another address in self_symbols / reloc_bindings / descriptive_names, or the hint offered at another C7/F1 address).
 import json, collections, re, bisect, sys, os
-S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a22'
+S='/tmp/claude-0/s/998039617953/scratchpad'; W=S+'/wt_p4a23'
 FAM, OUT = sys.argv[1], sys.argv[2]
 rec=json.load(open(S+'/p4a/c722/rec.json'))
 inv=[l.rstrip('\n').split('\t') for l in open(S+'/p4a/c722/inv.tsv')]

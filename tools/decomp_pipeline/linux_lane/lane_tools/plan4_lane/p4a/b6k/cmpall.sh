@@ -1,6 +1,6 @@
 #!/bin/bash
 # cmpall.sh LIST : HEAD objects on the clean tree, then lane headers copied in, new objects, leaf compare, vtgate2, symbol diffs; headers restored
-source /tmp/claude-0/s/998039617953/scratchpad/p4a/vft2/env22.sh
+source /tmp/claude-0/s/998039617953/scratchpad/p4a/vft2/env23.sh
 E=$S/p4a/b6k; mkdir -p $E/obj
 while read a old new; do h=$(ls rebuild/src/compiled/00/${a:2:2}/*_$a.cpp)
   [ -f $E/obj/$a.head.obj ] || python3 $S/p4a/vft2/cc.py $a $h $E/obj/$a.head.obj > $E/obj/$a.head.log 2>&1; done < $1
