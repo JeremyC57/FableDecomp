@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@ABV0@@Z
+??0reverse_iterator@CEventList@@QAE@PAUSNode@1@@Z
+??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ
+??9reverse_iterator@CEventList@@QBE_NABU01@@Z
+??C?$CCountedPointer@VCEventBase@NEntityEvents@@@@QBEPAVCEventBase@NEntityEvents@@XZ
+??Dreverse_iterator@CEventList@@QBEABV?$CCountedPointer@VCEventBase@NEntityEvents@@@@XZ
+??Ereverse_iterator@CEventList@@QAEAAU01@XZ
+?GetEvents@CTCEntityEventsMethods@@QBEABUCEventList@@XZ
+?rbegin@CEventList@@QBE?AUreverse_iterator@1@XZ
+?rend@CEventList@@QBE?AUreverse_iterator@1@XZ

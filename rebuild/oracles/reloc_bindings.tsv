@@ -12886,7 +12886,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_BattleChargeImpact@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z	008ce4b0	007a7bf0
 ?IsValidTeleportPos@CTCAssassinRush@@AAE_NABVC3DVector@@0ABVCWorldMap@@PBVCTCPhysicsBase@@M@Z	007aa880	007aa9e0
 ??4CAIScratchpadDef@@QAEAAV0@ABV0@@Z	007adf00	007adef0
-?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z	007afb90	007af050
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z	007afb90	007af050
 ?GetPFishingRodDef@CTCFishing@@QBEPBVCFishingRodDef@@XZ	007b0880	007b0ba0
 ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z	00703210	007b2ab0
 ?_M_initialize_map@?$CRetailDeque@VCCrimeWaitingForBribe@@@@QAEXI@Z	007b4420	007b2db0
@@ -12915,7 +12915,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z	007dc350	007dcb10
 ??4?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEAAV01@ABV01@@Z	007dc3f0	007dcb10
 ?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z	007dc9a0	007dcb10
-?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z	007de2e0	007dd990
+??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z	007de2e0	007dd990
 ??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z	008f4cb0	007ddcc0
 ?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z	0075c040	0075b000
 ?StartTeleporting@CTCTeleporter@@AAEXAAVCThingPlayerCreature@@@Z	007dff90	007df6a0
@@ -12956,7 +12956,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z	007ea960	007f98e0
 ?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@VCThingCompare_BestForTargeting2@@@Z	007fa0e0	007fa290
 ?__pop_heap_aux@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z	007fa7b0	007fa980
-?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@3@@Z	007fce10	007fb500
+??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z	007fce10	007fb500
 ?Construct@CTCDPhysicalObstruction@@AAEXABVC3DVector@@@Z	007fd430	007fd4b0
 ??$GetAllThingsInRoughArea@VCThingCreatureBase@@U?$CRetailVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@@CThingSearchTools@@QAEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@UCThingFilter_IsAffectedByObstructions@@@@AAU?$CRetailVector@PAVCThingCreatureBase@@@@@Z	007fdb10	007fd580
 ?ForEach@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z	007fda80	007fd580
@@ -20413,7 +20413,7 @@ _New_c35b10@8	00c35b10	00c275e0
 ?SetSelfIlluminating@CTCGraphicAppearance@NGraphicAppearance@@QAEX_N@Z	004bfa20	007e33b0
 ?SetActivePersistenceFlags@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bffd0	006b0150
 ?IsCapableOfStealthAttackBy@CTCWeapon@@QBE_NPAVCThing@@@Z	005dad60	00747790
-?GetEvent@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z	005ed5a0	005eb510
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@2@@Z	005ed5a0	005eb510
 ?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z	00639e40	00435000
 ?IsPosNavLineOfSightTo@CTCCreatureNavigation@@QBE_NABVC3DVector@@@Z	006cba20	008b76b0
 ?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ	0073a6e0	0080e480
@@ -28329,8 +28329,8 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z	009812c0	0094ce60
 ?GetBanter@CTCTavernGame@@QBEJXZ	005ea3c0	0094ce60
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollThrowDef@@@@@Z	008c78f0	0094d680
-?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z	0094e480	0094d9c0
-?GetEvent@CTCEntityEvents@@QAE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z	0094e530	0094d9c0
+??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z	0094e480	0094d9c0
+??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z	0094e530	0094d9c0
 ?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	008e3300	0094fff0
 ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ	0070b460	00950950
 ?FreeBarPoint@CAIStateGroup_TavernKeeper@@QAEXXZ	00968950	009689c0

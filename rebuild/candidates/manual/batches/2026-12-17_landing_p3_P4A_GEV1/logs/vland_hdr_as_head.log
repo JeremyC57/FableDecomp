@@ -1,0 +1,70 @@
+addr       parity           behav  name
+006c7f30   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+006c7f30   RELOCATION_MATCH PASS   GetEvent
+005ed5a0   RELOCATION_MATCH PASS   GetEvent
+007afb90   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+007afb90   RELOCATION_MATCH PASS   GetEvent
+007de2e0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+007de2e0   WARN RELOC_NAME: ??RCIsHitEventHitByShot@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z -> 00810f70 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+007de2e0   RELOCATION_MATCH PASS   GetEvent
+007fce10   RELOCATION_MATCH PASS   GetEvent
+0094e480   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0094e480   WARN RELOC_NAME: ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ -> 00810f00 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+0094e480   RELOCATION_MATCH PASS   GetEvent
+0094e530   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0094e530   WARN RELOC_NAME: ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NABUCEventBase@@@Z -> 00810f60 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+0094e530   RELOCATION_MATCH PASS   GetEvent
+005eb510   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005eb510   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+005eb510   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005eb510   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005eb510   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eb510   RELOCATION_MATCH PASS   PlayerHasBeenHit
+007af050   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007af050   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+007af050   RELOCATION_MATCH PASS   FrameUpdate
+007dd990   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007dd990   WARN SHARED_HEADER_AVAILABLE CTCCreatureFlyInCircles (engine/CTCCreatureFlyInCircles.h)
+007dd990   RELOCATION_MATCH PASS   CheckForHits
+007fb500   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007fb500   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007fb500   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+007fb500   WARN SHARED_HEADER_AVAILABLE CTCKraken (engine/CTCKraken.h)
+007fb500   RELOCATION_MATCH PASS   HasTargetBeenHitByKraken
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TrollBase (engine/CAIStateGroup_TrollBase.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0094d9c0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+0094d9c0   RELOCATION_MATCH PASS   HasEnemyBeenKnockedDown
+
+WINS: 12
+  006c7f30 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z
+  005ed5a0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@2@@Z
+  007afb90 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z
+  007de2e0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z
+  007fce10 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z
+  0094e480 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z
+  0094e530 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z
+  005eb510 RELOCATION_MATCH CTCTavernGame::?PlayerHasBeenHit@CTCTavernGame@@QAE_NXZ
+  007af050 RELOCATION_MATCH CTCBoss::?FrameUpdate@CTCBoss@@UAEXXZ
+  007dd990 RELOCATION_MATCH CTCCreatureFlyInCircles::?CheckForHits@CTCCreatureFlyInCircles@@IAEXXZ
+  007fb500 RELOCATION_MATCH CTCKraken::?HasTargetBeenHitByKraken@CTCKraken@@QAE_NXZ
+  0094d9c0 RELOCATION_MATCH CAIStateGroup_TrollBase::?HasEnemyBeenKnockedDown@CAIStateGroup_TrollBase@@IAE_NXZ

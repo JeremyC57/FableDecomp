@@ -95,8 +95,9 @@ template <class A, class B> class CFilter_Bind2 { public:
     CFilter_Bind2(const A& a, const B& b) : PA(&a), PB(&b) {}
 };
 class CTCEntityEvents { public:
-    bool GetEvent(const NEntityEvents::CEventHitBy** out,
-                  const CFilter_Bind2<NEntityEvents::CIsHitEventHitByMelee, NEntityEvents::CIsHitEventHitBy>& filter);   // 0x007AFB90
+    // P4A round 23 (GetEvent unit): the const member template Ego_r.pdb / FableWin.pdb ??$GetEvent@..@CTCEntityEvents@@QBE_N..@Z,
+    // was a non-template overload; the call deduces the instance: 0x007AFB90 GetEvent<const CEventHitBy, CFilter_Bind2<CIsHitEventHitByMelee, CIsHitEventHitBy> >.
+    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
 };
 class CTCBase {
 public:

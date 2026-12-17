@@ -1,4 +1,5 @@
 // CTCKraken::HasTargetBeenHitByKraken() -- drop dead tentacle pointers from the list, then ask the live target's entity-events component whether one of the live tentacles has hit it
+// Leaf: ?HasTargetBeenHitByKraken@CTCKraken@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FB500, length 262 bytes (+ int3 padding), bool in al. FableWin.pdb
 // ?HasTargetBeenHitByKraken@CTCKraken@@QAE_NXZ.
 // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / GetPItem @ 0x00A01B50 / ~ @ 0x00A01C10
@@ -71,7 +72,9 @@ class CIsHitEventHitBy { public:
 };
 }
 class CTCEntityEvents { public:
-    bool GetEvent(NEntityEvents::CEventHitBy** event, const NEntityEvents::CIsHitEventHitBy& isHit);   // 0x007FCE10 (template instantiation)
+    // P4A round 23 (GetEvent unit): the const member template Ego_r.pdb / FableWin.pdb ??$GetEvent@..@CTCEntityEvents@@QBE_N..@Z,
+    // was a non-template overload; the call deduces the instance: 0x007FCE10 GetEvent<CEventHitBy, CIsHitEventHitBy>.
+    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
 };
 struct SThingListNode {                         // STLport _List_node<CIntelligentPointer<CThing> >
     SThingListNode* _M_next;

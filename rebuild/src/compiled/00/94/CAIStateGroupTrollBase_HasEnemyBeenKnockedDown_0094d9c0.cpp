@@ -263,10 +263,9 @@ template<class A, class B> class CFilter_Bind2 { public:
 };
 template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
 class CTCEntityEvents { public:                        // interface 0x42
-    bool GetEvent(NEntityEvents::CEventHitBy** out, const CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter,
-        NEntityEvents::CIsHitEventHitAndKnockedDownBy>& filter);           // 0x0094E480
-    bool GetEvent(NEntityEvents::CEventHitBy** out, const CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter,
-        NEntityEvents::CIsHitEventHitByExplosion>& filter);                // 0x0094E530
+    // P4A round 23 (GetEvent unit): the const member template Ego_r.pdb / FableWin.pdb ??$GetEvent@..@CTCEntityEvents@@QBE_N..@Z,
+    // was a non-template overload; the call deduces the instance: 0x0094E480 GetEvent<CEventHitBy, CFilter_Bind2<CIsEventCreatedAfter, CIsHitEventHitAndKnockedDownBy> >, 0x0094E530 GetEvent<CEventHitBy, CFilter_Bind2<CIsEventCreatedAfter, CIsHitEventHitByExplosion> >.
+    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
 };
 
 bool CAIStateGroup_TrollBase::HasEnemyBeenKnockedDown()

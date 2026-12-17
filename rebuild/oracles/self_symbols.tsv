@@ -6078,7 +6078,7 @@ address	symbol	status	leaf_given
 005ed330	??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCTavernGameDef@@@@QAE@XZ
 005ed420	?CScriptModuleTavernGame_scalar_deleting_destructor@@YIPAXPAUCScriptModuleTavernGame@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 005ed440	?AssignTarget_005ed440@CClass_005ed440@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetPCreator
-005ed5a0	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@2@@Z	RELOCATION_MATCH	GetEvent
+005ed5a0	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@2@@Z	RELOCATION_MATCH	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@2@@Z
 005ed860	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 005ed940	?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ	RELOCATION_MATCH	AddPrimitive
 005eda20	?QuitMidGame@CTCTavernGame@@QAEXXZ	MATCH	QuitMidGame
@@ -8265,7 +8265,7 @@ address	symbol	status	leaf_given
 006c7c30	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent
 006c7ca0	?Remove_006c7ca0@CRemovalTable_006c7ca0@@QAEXPAX@Z	RELOCATION_MATCH	Remove_006c7ca0
 006c7dc0	?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
-006c7f30	??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z	RELOCATION_MATCH	GetEvent
+006c7f30	??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z	RELOCATION_MATCH	??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z
 006c7fe0	?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	MATCH	erase
 006c82c0	??0list_T_0x1c_006c82c0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x1c_006c82c0@std@@
 006c82e0	??1list_T_006c82e0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_006c82e0@std@@
@@ -10809,7 +10809,7 @@ address	symbol	status	leaf_given
 007af940	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingAICreature@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
 007afa10	??$__copy@PAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@
 007afa50	??$__copy_backward@PAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy_backward@
-007afb90	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z	RELOCATION_MATCH	GetEvent
+007afb90	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z	RELOCATION_MATCH	??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsHitEventHitBy@2@@@@Z
 007afc40	?erase@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@
 007afce0	?GetClassTypeName@CTCBoss@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBoss@@UBE?AVCCharString@@XZ
 007afd10	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingAICreature@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@
@@ -11181,7 +11181,7 @@ address	symbol	status	leaf_given
 007ddcc0	?ChangeMode@CTCCreatureFlyInCircles@@IAEXXZ	RELOCATION_MATCH	?ChangeMode@CTCCreatureFlyInCircles@@IAEXXZ
 007de030	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCCreatureFlyInCircles@@UAEXXZ
 007de1b0	??0?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
-007de2e0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z	RELOCATION_MATCH	GetEvent
+007de2e0	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z	RELOCATION_MATCH	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitBy@NEntityEvents@@VCIsHitEventHitByShot@2@@@@Z
 007de3f0	?GetClassTypeName@CTCCreatureFlyInCircles@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureFlyInCircles@@UBE?AVCCharString@@XZ
 007de420	?CTCCreatureFlyInCircles_scalar_deleting_destructor@@YIPAXPAUCTCCreatureFlyInCircles@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007de440	??1CTCCreatureFlyInCircles@@UAE@XZ	RELOCATION_MATCH	??1CTCCreatureFlyInCircles
@@ -11532,7 +11532,7 @@ address	symbol	status	leaf_given
 007fc800	?EndAttackBeam@CTCKraken@@QAEXXZ	RELOCATION_MATCH	?EndAttackBeam@CTCKraken@@QAEXXZ
 007fc8e0	?OnInitialActivate@CTCKraken@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCKraken@@UAEXXZ
 007fcd00	?AssignTarget_007fcd00@CClass_007fcd00@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_007fcd00
-007fce10	??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z	RELOCATION_MATCH	GetEvent
+007fce10	??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z	RELOCATION_MATCH	??$GetEvent@VCEventHitBy@NEntityEvents@@VCIsHitEventHitBy@2@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABVCIsHitEventHitBy@2@@Z
 007fd580	?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ	RELOCATION_MATCH	?UpdateAdditionalImpulse@CTCDPhysicalObstruction@@AAEXXZ
 007fd830	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
 007fda20	??RCThingFilter_IsAffectedByObstructions@?A0x3cd3fb68@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsAffectedByObstructions@
@@ -16432,8 +16432,8 @@ address	symbol	status	leaf_given
 0094d480	?Cleanup@CAIStateGroupWithBuilding_0094d480@@QAEXXZ	RELOCATION_MATCH	Cleanup
 0094dac0	?IsRunnable@CAIStateGroup_RockTroll@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_RockTroll@@MAE_NXZ
 0094dc40	?ThrowRocks@CAIStateGroup_TrollBase@@IAE?AW4EAIActionReturn@@XZ	RELOCATION_MATCH	ThrowRocks
-0094e480	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z	RELOCATION_MATCH	GetEvent
-0094e530	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z	RELOCATION_MATCH	GetEvent
+0094e480	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z	RELOCATION_MATCH	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z
+0094e530	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z	RELOCATION_MATCH	??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitByExplosion@2@@@@Z
 0094e660	?CCreatureAction_TrollGroundPound_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollGroundPound@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0094e680	?Clone@CCreatureAction_TrollGroundPound@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0094e6b0	?IsRunnable@CAIStateGroup_EarthTroll@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_EarthTroll@@MAE_NXZ

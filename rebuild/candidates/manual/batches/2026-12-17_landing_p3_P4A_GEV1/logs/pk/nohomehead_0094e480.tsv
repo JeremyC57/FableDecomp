@@ -1,0 +1,13 @@
+??$?RVCEventHitBy@NEntityEvents@@@?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@QBE_NABVCEventHitBy@NEntityEvents@@@Z
+??0?$CCountedPointer@UCEventBase@@@@QAE@ABV0@@Z
+??0reverse_iterator@CEventList@@QAE@PAUSNode@1@@Z
+??1?$CCountedPointer@UCEventBase@@@@QAE@XZ
+??9reverse_iterator@CEventList@@QBE_NABU01@@Z
+??C?$CCountedPointer@UCEventBase@@@@QBEPAUCEventBase@@XZ
+??Dreverse_iterator@CEventList@@QBEABV?$CCountedPointer@UCEventBase@@@@XZ
+??Ereverse_iterator@CEventList@@QAEAAU01@XZ
+??RCIsEventCreatedAfter@NEntityEvents@@QBE_NABUCEventBase@@@Z
+??RCIsHitEventHitAndKnockedDownBy@NEntityEvents@@QBE_NABUCEventBase@@@Z
+?GetEvents@CTCEntityEventsMethods@@QBEABUCEventList@@XZ
+?rbegin@CEventList@@QBE?AUreverse_iterator@1@XZ
+?rend@CEventList@@QBE?AUreverse_iterator@1@XZ

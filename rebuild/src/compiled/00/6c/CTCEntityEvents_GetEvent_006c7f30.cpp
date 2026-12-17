@@ -1,5 +1,8 @@
 // CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const [TEvent = NEntityEvents::CEventHeroHasBeenSpottedStealing, TFilter = NEntityEvents::CIsEventOfType] -- the newest event of type 0x15 (CEventHeroHasBeenSpottedStealing) whose type is also the filter's type
-// Leaf: GetEvent
+// Leaf: ??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventHeroHasBeenSpottedStealing@NEntityEvents@@ABVCIsEventOfType@2@@Z
+// Name fix (P4A round 23, GetEvent unit): the member template is CTCEntityEvents's own (header opt-in
+//   FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL, the agentNF5 route of 0x0096BAC0), was the derived stand-in CTCEntityEventsMethods; the event
+//   list is read through the same file-local GetEventList helper.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006C7F30, 141 bytes (`ret 8`, bool in al).
 // Callees: GetType (vtable slot 1, twice: the type test and CIsEventOfType), the count block DeleteFunc, operator delete 0x00BFE9BC.
@@ -9,6 +12,7 @@
 // the counted pointer, the event base and the filters are local models (CEventBase from Ego_r.pdb).
 // Shape: the loop copies each counted pointer (count ++ / -- with the DeleteFunc + operator delete release on
 // both exits); rend() is re-read through `this` every iteration; *out is stored before the copy is released.
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
 #include "engine/CTCEntityEvents.h"
 
 void __cdecl operator delete(void* block);            // 0x00BFE9BC
@@ -62,16 +66,14 @@ namespace NEntityEvents {
 class CEventHeroHasBeenSpottedStealing : public CEventBase { public: enum { EventType = 0x15 }; };
 }
 
-struct CTCEntityEventsMethods : CTCEntityEvents {
-    const CEventList& GetEvents() const { return *(const CEventList*)Events; }
-    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
-};
+// the event list over the flattened layout
+static inline const CEventList& GetEventList(const CTCEntityEvents& events) { return *(const CEventList*)events.Events; }
 
 // The newest event of TEvent's type that passes the filter: stored to *out, true; false when none.
 template <class TEvent, class TFilter>
-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
+bool CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const
 {
-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
+    for (CEventList::reverse_iterator it = GetEventList(*this).rbegin(); it != GetEventList(*this).rend(); ++it)
     {
         CCountedPointer<CEventBase> event = *it;
         if (event->GetType() == TEvent::EventType && filter(*(TEvent*)event.Data))
@@ -83,4 +85,4 @@ bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
     return false;
 }
 
-template bool CTCEntityEventsMethods::GetEvent<NEntityEvents::CEventHeroHasBeenSpottedStealing, NEntityEvents::CIsEventOfType >(NEntityEvents::CEventHeroHasBeenSpottedStealing**, const NEntityEvents::CIsEventOfType&) const;
+template bool CTCEntityEvents::GetEvent<NEntityEvents::CEventHeroHasBeenSpottedStealing, NEntityEvents::CIsEventOfType >(NEntityEvents::CEventHeroHasBeenSpottedStealing**, const NEntityEvents::CIsEventOfType&) const;

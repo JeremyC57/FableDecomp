@@ -72,7 +72,9 @@ class CFilter_Bind2 { public:
 typedef CFilter_Bind2<NEntityEvents::CIsHitEventHitBy, NEntityEvents::CIsHitEventHitByShot> CHitByShotFilter;
 
 class CTCEntityEvents { public:
-    bool GetEvent(NEntityEvents::CEventHitBy** out, const CHitByShotFilter& filter);   // 0x007DE2E0
+    // P4A round 23 (GetEvent unit): the const member template Ego_r.pdb / FableWin.pdb ??$GetEvent@..@CTCEntityEvents@@QBE_N..@Z,
+    // was a non-template overload; the call deduces the instance: 0x007DE2E0 GetEvent<CEventHitBy, CFilter_Bind2<CIsHitEventHitBy, CIsHitEventHitByShot> >.
+    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
 };
 
 class CPlayer { public:

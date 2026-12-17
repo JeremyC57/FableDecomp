@@ -1,5 +1,8 @@
 // CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const [TEvent = NEntityEvents::CEventHitBy, TFilter = CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsHitEventHitAndKnockedDownBy>] -- the newest "hit by" event created after the frame whose attacker is the filter's thing and that knocked the target down
-// Leaf: GetEvent
+// Leaf: ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsHitEventHitAndKnockedDownBy@2@@@@Z
+// Name fix (P4A round 23, GetEvent unit): the member template is CTCEntityEvents's own (header opt-in
+//   FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL, the agentNF5 route of 0x0096BAC0), was the derived stand-in CTCEntityEventsMethods; the event
+//   list is read through the same file-local GetEventList helper.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0094E480, 173 bytes (+ int3 padding to 176) (`ret 8`, bool in al).
 // Callees: GetType (vtable slot 1), CEventHitBase attacker 0x00810FC0 / knocked-down 0x00810F00 accessors, the count
@@ -9,6 +12,7 @@
 // Shape: the loop copies each counted pointer (count ++ / -- with the DeleteFunc + operator delete release on
 // both exits); rend() is re-read through `this` every iteration; *out is stored before the copy is released.
 // Name fix (agentNF23): the accessors are NEntityEvents::CEventHitBase's (Ego_r.pdb): 0x00810FC0 ?GetPHitBy@CEventHitBase@NEntityEvents@@QBEPAVCThing@@XZ (Ego_r 0x008070E0 / FableWin 0x025A7C50) and 0x00810F00 ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ (Ego_r 0x00807020; the spelling 00970190 binds); was the stand-in CEventHitByMethods::GetAttacker / WasKnockedDown returning NEntityEvents::CThing*.
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
 #include "engine/CTCEntityEvents.h"
 
 void __cdecl operator delete(void* block);            // 0x00BFE9BC
@@ -84,16 +88,14 @@ namespace NEntityEvents {
 class CEventHitBy : public CEventBase { public: enum { EventType = 0x1 }; };
 }
 
-struct CTCEntityEventsMethods : CTCEntityEvents {
-    const CEventList& GetEvents() const { return *(const CEventList*)Events; }
-    template <class TEvent, class TFilter> bool GetEvent(TEvent** out, const TFilter& filter) const;
-};
+// the event list over the flattened layout
+static inline const CEventList& GetEventList(const CTCEntityEvents& events) { return *(const CEventList*)events.Events; }
 
 // The newest event of TEvent's type that passes the filter: stored to *out, true; false when none.
 template <class TEvent, class TFilter>
-bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
+bool CTCEntityEvents::GetEvent(TEvent** out, const TFilter& filter) const
 {
-    for (CEventList::reverse_iterator it = GetEvents().rbegin(); it != GetEvents().rend(); ++it)
+    for (CEventList::reverse_iterator it = GetEventList(*this).rbegin(); it != GetEventList(*this).rend(); ++it)
     {
         CCountedPointer<CEventBase> event = *it;
         if (event->GetType() == TEvent::EventType && filter(*(TEvent*)event.Data))
@@ -105,4 +107,4 @@ bool CTCEntityEventsMethods::GetEvent(TEvent** out, const TFilter& filter) const
     return false;
 }
 
-template bool CTCEntityEventsMethods::GetEvent<NEntityEvents::CEventHitBy, CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsHitEventHitAndKnockedDownBy> >(NEntityEvents::CEventHitBy**, const CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsHitEventHitAndKnockedDownBy>&) const;
+template bool CTCEntityEvents::GetEvent<NEntityEvents::CEventHitBy, CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsHitEventHitAndKnockedDownBy> >(NEntityEvents::CEventHitBy**, const CFilter_Bind2<NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsHitEventHitAndKnockedDownBy>&) const;

@@ -1,0 +1,1 @@
+SAME	0x006C7F30 new self (pickany) v 0x006C6E80 (pickany): ??$GetEvent@VCEventHeroHasBeenSpottedStealing@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEv [comdat_cmp IDENTICAL]
