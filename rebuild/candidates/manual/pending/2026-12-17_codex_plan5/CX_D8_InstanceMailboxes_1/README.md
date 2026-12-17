@@ -44,3 +44,11 @@ These are local review results. Claude runs the shared landing gate.
 Queue subject: `land: Identify the CInstance mailboxes and channel destructors (Codex kit CX_D8_InstanceMailboxes_1)`
 
 Body: Identify the CInstance mailboxes and channel destructors. The 10 primary decisions account for 25 expected tracker moves. All 44 owners pass retail grading, tests and object comparison. The kit changes no shared header and adds no duplicate definition.
+
+## Repair (review agent, 2026-12-17; not a Codex edit)
+- Hold: gate step 3b residual binder (FEEDBACK.tsv): `rebuild/tests/00/c3/CComponent_GetCurrentState_00c38af0_test.cpp` still defined
+  `?Get@CInner@@QAEPAUCUIState@@PAH@Z`, the old name of 0x00C399F0.
+- Fix: the test's local model now mirrors the staged source: `struct CInstanceStopMailbox { void* Receive(void* out); }`,
+  `static_cast<CUIState*>(self->inner.Receive(&tmp))`. One staged file and one FILES.tsv line added; nothing else changed.
+- No staged file was stale at 85740b14d6 (every `head_sha1` matched). Gated at 85740b14d6 in a separate worktree:
+  `KIT_CX_D8_INSTANCEMAILBOXES_1_GATES_PASS` (173 s, `logs/gate.log`).
