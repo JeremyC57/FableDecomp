@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_008b7640	008b7640	008b76a0	P4A_E3_3: the forwarder now jumps to ?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ (FableWin.pdb), a pair the table has
+add	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	008b7640	008b76a0	P4A_E3_3: CCreatureAction_RiseUp::PerformAction tail-jumps here
+delete	_ForwardTarget_009ff440	009ff440	009ff580	P4A_E3_3: the forwarder now jumps to ?InitFrames@CGraphicDataBank@@AAEXXZ
+add	?InitFrames@CGraphicDataBank@@AAEXXZ	009ff440	009ff580	P4A_E3_3: CGraphicDataBank::NotifyBankOpened tail-jumps to the private InitFrames (Ego_r + FableWin)

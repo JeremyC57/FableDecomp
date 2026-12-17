@@ -1,0 +1,2 @@
+symbol	reason
+?InitFrames@CGraphicDataBank@@QAEXXZ	text hit only: rebuild/tests/00/9f/CGraphicDataBank_InitFrames_009ff440_test.cpp is a self-contained host program with its own copy of the row model and body (line 545) whose main() calls bank.InitFrames() (so its copy stays public); it links no row object

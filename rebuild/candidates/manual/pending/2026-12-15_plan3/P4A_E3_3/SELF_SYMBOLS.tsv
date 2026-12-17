@@ -1,0 +1,7 @@
+0074db90	?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ	RELOCATION_MATCH	?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ
+008b76a0	?PerformAction@CCreatureAction_RiseUp@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_RiseUp@@UAEXXZ
+0074dd70	?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ	RELOCATION_MATCH	?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ
+0066a6d0	?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ	RELOCATION_MATCH	?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ
+008c3910	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ
+009ff580	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ	RELOCATION_MATCH	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ
+009ff440	?InitFrames@CGraphicDataBank@@AAEXXZ	RELOCATION_MATCH	?InitFrames@CGraphicDataBank@@AAEXXZ

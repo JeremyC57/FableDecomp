@@ -1,0 +1,8 @@
+old_symbol	target
+@CCreatureAction_RiseUp_IsOverrideableByActionOfSamePriority@4	0074db90
+_CCreatureAction_RiseUp_PerformAction	008b76a0
+@CCreatureAction_UndeadIdleUnderground_GetAnimationTransitionInTime@4	0074dd70
+@CCombatAction_GenericResponseToDrain_IsAbleToBeAttacked@4	0066a6d0
+@CCombatAction_WillForcePushInto_IsToFaceTarget@4	008c3910
+_CGraphicDataBank_NotifyBankOpened	009ff580
+?InitFrames@CGraphicDataBank@@QAEXXZ	009ff440
