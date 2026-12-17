@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0050f3d0	B6c	respell	X_self	r23b	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z	0050f3d0	
+00655180	B6c	respell	X_self	r23b	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180	
+007b82c0	B6c	respell	X_self	r23b	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	007b82c0,00967650	
+0065e133	B6c	respell	P_self	r23b	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z	00967650	
+0065e0f8	B6c	respell	P_self	r23b	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	0065ee66	

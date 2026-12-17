@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z	0065e133	00967650	respell_batch P4B_R23B: every binder of this spelling is respelt (00967650)
+delete	??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z	0065e0f8	0065ee66	respell_batch P4B_R23B: every binder of this spelling is respelt (0065ee66)
+delete	??4CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAEAAU012@ABU012@@Z	007b82c0	00967650	respell_batch P4B_R23B: every binder of this spelling is respelt (00967650)
+add	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	0065e0f8	0065ee66	respell_batch P4B_R23B: the PDB spelling, bound by 0065ee66
