@@ -379,12 +379,28 @@ if pre:
         if r.returncode == 0:
             outside.append(line + ' [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x%s\'s own copy at HEAD: pre-existing, listed; %s]' % (x.upper(), how))
         else: stops.append(line + ' [comdat_cmp DIFFERENT, and 0x%s\'s copy is not IDENTICAL to its own copy at HEAD: the kit changes an outside copy]' % x.upper())
-with open(os.path.join(out, 'OUTSIDE_COPIES.txt'), 'w') as f:
-    for s in outside: f.write('OUTSIDE\t' + s + '\n')
+# (PLAN5 P4B_R13A) the gate's step 10 refuses a run file over 400 KB, and a large kit lists thousands of OUTSIDE / SAME copies: those
+# listings go to numbered side files of at most _CAP bytes each, and STRONGDEF.txt keeps every other line (CLASH first) while it fits
+_CAP = 350 * 1024
+def _spill(name, tag, lines):
+    """write `tag<TAB>line` lines to name.txt, name.2.txt, ... of at most _CAP bytes each; returns the file names"""
+    files, buf, n, k = [], [], 0, 1
+    for s in lines + [None]:
+        x = None if s is None else tag + '\t' + s + '\n'
+        if x is None or (buf and n + len(x.encode()) > _CAP):
+            fn = name + ('' if k == 1 else '.%d' % k) + '.txt'; open(os.path.join(out, fn), 'w').write(''.join(buf)); files.append(fn)
+            buf, n, k = [], 0, k + 1
+        if x is not None: buf.append(x); n += len(x.encode())
+    return files
+of = _spill('OUTSIDE_COPIES', 'OUTSIDE', outside)
+sf_ = _spill('SAME_COPIES', 'SAME', same) if same else []
 with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
     for s in stops: f.write('CLASH\t' + s + '\n')
-    for s in outside: f.write('OUTSIDE\t' + s + '\n')
-    for s in same: f.write('SAME\t' + s + '\n')
+    body = ['OUTSIDE\t' + s + '\n' for s in outside] + ['SAME\t' + s + '\n' for s in same]
+    if sum(len(x.encode()) for x in body) <= _CAP // 2: f.write(''.join(body))
+    else:
+        f.write('OUTSIDE\t%d pre-existing outside copies listed in %s\n' % (len(outside), ', '.join(of)))
+        f.write('SAME\t%d identical pick-any copies listed in %s\n' % (len(same), ', '.join(sf_)))
     for s in sdebt: f.write('DEBT\t' + s + '\n')
     for s in noself: f.write('NOCOPY\t0x%s: the home object defines no copy of its new self\n' % s.upper())
     for s in anon: f.write('ANON\t0x%s: an anonymous-namespace self, unique to its unit (no other unit can define it)\n' % s.upper())
