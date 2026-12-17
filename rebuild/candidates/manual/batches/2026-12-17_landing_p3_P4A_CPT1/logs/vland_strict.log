@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00405940   RELOCATION_MATCH PASS   TransferBinaryIn
+
+WINS: 1
+  00405940 RELOCATION_MATCH CPersistTraits<unsigned char>::?TransferBinaryIn@?$CPersistTraits@E@@QAEXAAVCMemoryDataInputStream@@AAE@Z

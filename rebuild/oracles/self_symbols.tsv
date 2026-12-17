@@ -60,7 +60,7 @@ address	symbol	status	leaf_given
 00405350	?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z	RELOCATION_MATCH	?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
 00405650	?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z	RELOCATION_MATCH	?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z
 00405730	?Get@T@@QAEHXZ	MATCH	sub_00405730
-00405940	?TransferBinaryIn@?$CPersistTraits@E@@QBEXPAUCMemoryDataInputStreamReader@@PAE@Z	RELOCATION_MATCH	TransferBinaryIn
+00405940	?TransferBinaryIn@?$CPersistTraits@E@@QAEXAAVCMemoryDataInputStream@@AAE@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@E@@QAEXAAVCMemoryDataInputStream@@AAE@Z
 00405a10	?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 00405d30	?IsOpen@CMemoryFile@@UBE_NXZ	MATCH	?IsOpen@CMemoryFile@@UBE_NXZ
 00405f40	?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	RELOCATION_MATCH	ToC2DCoordI

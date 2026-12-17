@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 23065 landed candidate objects
+orphan check: symbol cache 23059 hits, 6 compiled ($S/orphan_cache)
+  ?TransferBinaryIn@?$CPersistTraits@E@@QAEXAAVCMemoryDataInputStream@@AAE@Z: 3 landed objects define or reference it, 3 not cleared

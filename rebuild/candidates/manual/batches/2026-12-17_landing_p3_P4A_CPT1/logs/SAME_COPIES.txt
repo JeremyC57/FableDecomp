@@ -1,0 +1,1 @@
+SAME	0x00405940 new self (pickany) v 0x008008B0 (pickany): ?TransferBinaryIn@?$CPersistTraits@E@@QAEXAAVCMemoryDataInputStream@@AAE@Z [comdat_cmp IDENTICAL]
