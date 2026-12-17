@@ -1,6 +1,6 @@
-You are **agent A** (units and identity) of the PLAN4 naming run, **round 16**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent A** (units and identity) of the PLAN4 naming run, **round 17**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
-You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (all of it). Its work order is history. Your order is below.
+You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (gate, kit and lane sections). Its work order is history. Your order is below.
 
 > **Owner rule (2026-12-17): agents never commit or push.** No kits, docs, tools, briefs or notes; the coordinator makes every
 > commit from the main session. This overrides the committing procedure in the PLAN4 brief and any `commit*.sh` script (do not
@@ -19,7 +19,7 @@ You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and
   - `_flagstrip` and `c32book` now read flags as the gate does: drop /O2 /Oy /W3, and `none` means no flags.
   - The composer takes an unchanged self under one or two callee pairs.
   - Use the repo copies; lane copies are no longer needed.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a16 origin/FullDecomp`. Make gate16.sh and env16.sh from gate15.sh and vft2/env15.sh (`sed s/wt_p4a15/wt_p4a16/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a17 origin/FullDecomp`. Make gate17.sh and env17.sh from gate16.sh and vft2/env16.sh (`sed s/wt_p4a16/wt_p4a17/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
 - **Agents B and C** run alongside you (B: STLport and counted pointers; C: data / initializers and respell header rounds, a new lane).
 
 
@@ -58,17 +58,20 @@ You resume exactly where round 15 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-**Round 16 (2026-12-17).** Round 15 handed back P4A_MIX15 (landed 0635e0d9b6, 7 moves) and P4A_TR1 (96 moves; committed by the
-coordinator as df3c6d8ef6 and queued). Your pause note `$S/p4a/PAUSE_STATE.md` is the exact state; its "Next" list is your order:
-1. 0x0045228F (CDefString `Transfer<T>`): port row 0x007E1E30's inline non-template spelling first (pk_all stays EQ), then respell its
-   binders 0x00463BFF / 0x00458D6F / 0x004E5D08 (proven LEAFEQ in TR1). Carry 0x004792CF (C5 std::list) in the same kit if it builds.
-2. The `CPersistTraits<>` unit (79 records), not opened yet.
-3. A2 0x00905FD0 / 0x00668D90 (the `CCountedPointer<CCreatureActionBase>::Reset` pair): compare the bodies, respell the wrong binder,
-   carry 0x00668D90 as an owner.
-4. Then E1 thin rows (500; the 0x008D4720 route needs VT_ACCEPT plus an expected file for the parent's vftable verdict), E3, F1, C7 and
-   B2 / B6a, units with the most records first. A1 / A2 / E2 only where a route exists.
-5. 0x0054E4F0 still waits on agent B's counted-pointer unit (D5). D4 waits for `assign/a/PILOT_D4.tsv`; when it exists, the 7 rows
-   with an RTTI owner go with your E1 rows, then one pilot kit of 40 D4 rows (15 moves or more, or one T3 family line).
+**Round 17 (2026-12-17).** Round 16 gated nothing: P4A_MIX16 stopped at step 6b (five CPersistTraits selves already defined by landed rows).
+`$S/p4a/PAUSE_STATE.md` and `$S/p4a/mix16/` are the exact state. Budget: read only the pause note, this brief and the gate / kit sections of the
+PLAN4 brief (grep headings), then build; no new survey.
+1. **P4A_MIX16 at 4 moves, gated now:** 0x00905FD0, 0x00454CFA (with the 0x004715AB respell: it closes the coordinator's census line, so
+   the under-five bar does not apply), 0x004E959D, 0x004EA2BB. Hold the five 6b selves for item 2. Fix the README to the 4-move set.
+2. **The CPersistTraits unit, as a whole:** retail's CPersistTraits members are header inlines (the landed copies are pick-any), so the
+   homes must be pick-any copies identical to the landed ones (comdat_cmp IDENTICAL), or PK_DEBT where the copies are object-identical.
+   The strong definers 004c84b0 / 004ca390 become pick-any through the shared header, not a row-local body. One kit for the unit; count
+   its includers first.
+3. **Respells that pass LEAFEQ but whose binders are not in a kit yet** (007e3820, 007e3930, 0040fe60, 00452335, 004b85d0): add their binders.
+4. **0x0045228F stays T3** until the coordinator answers the step-5 NOADDR question (do not strike its line). Likewise 0x0040EFB0 /
+   0x00464D23 and 0x005CC6C0 (step 3d orphans 0057f78f, 006c78f0, 00755a30: respell them in the same kit, or T3).
+5. Then E1 thin rows (500), E3, F1, C7, B2 / B6a, units with the most records first. 0x0054E4F0 waits on agent B. D4 waits for
+   `assign/a/PILOT_D4.tsv`.
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -81,6 +84,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round15.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round16.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
