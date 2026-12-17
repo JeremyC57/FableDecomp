@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?DrawPreparePrimitives@CTCInventoryBase@@QAEXPAUCViewport@@J@Z	005bc4d8	0072dac0	P4A_R11B2: 0x0072DAC0 now calls ?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z (already bound or the target's self); the stand-in spelling has no other witness
+delete	?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	0072e4c0	0072e560	P4A_R11B2: 0x0072E560 now calls ?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z (already bound or the target's self); the stand-in spelling has no other witness
+delete	?PrepareForDraw@CTCGraphicAppearance@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	004be4e0	0082d080	P4A_R11B2: 0x0082D080 now calls ?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (already bound or the target's self); the stand-in spelling has no other witness

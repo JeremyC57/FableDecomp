@@ -1,0 +1,3 @@
+symbol	reason
+?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	gate step 3d (compiled census): 0 landed objects outside the kit define or reference it; the text hits are the target 0x0072E4C0 itself (its self is ?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z, the spelling 0x0072E560 now calls) and its standalone behaviour test (gate run 1, 3b)
+?PrepareForDraw@CTCGraphicAppearance@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	gate step 3d (compiled census): 0 landed objects outside the kit define or reference it; the text hit 0x00835AC0 binds the other spelling ?PrepareForDraw@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (const reference), not this one (gate run 1, 3b)

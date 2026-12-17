@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+0054c270	?ChangeState@CListArrow@NUISystem@@QAEXJ@Z	?ChangeState@CListArrow@NUISystem@@UAEXK@Z		
+0056be00	?GlobalUpdate@CTCBoastUI@@QAEXJ@Z	?GlobalUpdate@CTCBoastUI@@UAEX_N@Z		
+00657d90	?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@M@Z	?DrawExpressionList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z		
+006a98c0	?DrawGetEditDrawInfo@CThingPlayerCreature@@QAE_NHH@Z	?DrawGetEditDrawInfo@CThingPlayerCreature@@UBE_NMPAVCEditEngineDrawInfo@@@Z		
+0071b040	?HandleMessage@CTCEmoteIcon@@QAEXPBVCTCMessage@@@Z	?HandleMessage@CTCEmoteIcon@@UAEXABVCMessageBase@NTCMessages@@@Z		
+0072ab40	?OnSerialise@CTCSpecialAbilities@@UAEXPAVCPersistContext@@J@Z	?OnSerialise@CTCSpecialAbilities@@UAEXAAVCPersistContext@@_N@Z		
+0072dac0	?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@QAEXPAUCViewport@@@Z	?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitives@CTCInventoryBase@@QAEXPAUCViewport@@J@Z	?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+0072e560	?HandleMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	?HandleMessage@CTCMeshAutomaticEntityCreator@@UAEXABVCMessageBase@NTCMessages@@@Z	?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXPAUCTCMessage@@@Z	?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z
+0072ee30	?GlobalUpdate@CTCActionUseBuyHouse@@QAEXJ@Z	?GlobalUpdate@CTCActionUseBuyHouse@@UAEX_N@Z		
+00761b10	?DrawPreparePrimitivesForRendering@CTCShapeManager@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CTCShapeManager@@UAEXABVCEnginePrimitivePrepareInfo@@@Z		
+007b7de0	?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXJ@Z	?DrawPreparePrimitivesForRendering@CTCOverheadDisplay@@UAEXABVCEnginePrimitivePrepareInfo@@@Z		
+007f8b60	?HandleMessage@CTCParticleAttacher@@UAEXPAUCTCMessage@@@Z	?HandleMessage@CTCParticleAttacher@@UAEXABVCMessageBase@NTCMessages@@@Z		
+00812370	?OnSerialise@CTCSearchableContainer@@UAEXPAVCPersistContext@@_N@Z	?OnSerialise@CTCSearchableContainer@@MAEXAAVCPersistContext@@_N@Z		
+0082d080	?DrawPreparePrimitivesForRendering@CThingBuilding@@QAE_NPAVCEnginePrimitivePrepareInfo@@@Z	?DrawPreparePrimitivesForRendering@CThingBuilding@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	?PrepareForDraw@CTCGraphicAppearance@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+009fdcb0	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@QBEJXZ	?GetDebugMemoryInUse@CFrameData@CGraphicInfoFrame@@UBEKXZ		
+00af9310	?Initialise@CPSCRenderSprite@NParticleEngine@@QAE_NPAVCIEngine@@PAVCParticleSystem@2@PAV?$CParticleUpdateParameters@KK@2@PAVCEnginePrimitiveHandle@@@Z	?Initialise@CPSCRenderSprite@NParticleEngine@@UAE_NPAVCIEngine@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z		
+00bfa8a0	?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXPAXPAD1K@Z	?RelocateData@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXJPAX0J@Z		
