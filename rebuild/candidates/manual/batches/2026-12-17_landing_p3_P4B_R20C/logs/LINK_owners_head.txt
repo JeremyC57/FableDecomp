@@ -1,0 +1,19 @@
+rc=145 LNK2005/LNK1169 lines=18
+006f7e20.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7e60.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7e80.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7ea0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7ee0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7f20.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7f50.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7f70.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f7ff0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f8050.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f8070.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f8090.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f80b0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f80d0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f8140.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f81d0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+006f81f0.obj : error LNK2005: "public: static void __fastcall CCreatureActionBase::StatRegisterClass(void)" (?StatRegisterClass@CCreatureActionBase@@SIXXZ) already defined in 006f5c10.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_p3_P4B_R20C\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

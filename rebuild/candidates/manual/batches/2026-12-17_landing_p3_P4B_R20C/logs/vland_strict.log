@@ -1,0 +1,67 @@
+addr       parity           behav  name
+006f5c10   WARN RELOC_NAME: ??1?$pair@$$CBW4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ -> 00695d90 labelled '_global::Dtor_CountedPtrAt0x8_00695d90'
+006f5c10   WARN RELOC_NAME: ??1?$pair@W4EActionRegisteredType@@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@QAE@XZ -> 006f5260 labelled '_global::Dtor_CountedPtrAt0x8_006f5260'
+006f5c10   RELOCATION_MATCH PASS   StatRegisterClass
+006f5830   MATCH            PASS   IsVitalStrike
+006f5840   MATCH            PASS   IsKnockdownStrike
+006f58b0   MATCH            PASS   IsPartOfComboChain
+006f5a60   MATCH            PASS   IsToEvadeAllHits
+006f5b40   MATCH            PASS   IsUsingAnimationMovement
+006f7e20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7e60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7e80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f80b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f80d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8140   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f81d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f81f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008bff20   MATCH            PASS   IsBlockable
+008bff30   MATCH            PASS   IsKnockdownStrike
+008c9d40   MATCH            PASS   IsKnockdownStrike
+008c9d50   MATCH            PASS   IsBlockable
+008cd210   MATCH            PASS   IsKnockdownStrike
+008cebf0   MATCH            PASS   PerformAction
+008cfaa0   MATCH            PASS   IsUsingAnimationMovement
+008cfab0   MATCH            PASS   IsMovementUsingPhysics
+
+WINS: 31
+  006f5c10 RELOCATION_MATCH CCreatureActionBase::?StatRegisterClass@CCreatureActionBase@@SIXXZ
+  006f5830 MATCH CCreatureAction_InterruptableFarAttack::?IsVitalStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
+  006f5840 MATCH CCreatureAction_InterruptableFarAttack::?IsKnockdownStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
+  006f58b0 MATCH CCreatureAction_InterruptableMidAttack::?IsPartOfComboChain@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
+  006f5a60 MATCH CCreatureAction_BanditKingGetHit::?IsToEvadeAllHits@CCreatureAction_BanditKingGetHit@@UBE_NXZ
+  006f5b40 MATCH CCreatureAction_NymphGetHitDie::?IsUsingAnimationMovement@CCreatureAction_NymphGetHitDie@@UBE_NXZ
+  006f7e20 RELOCATION_MATCH CCreatureAction_ScreamerDrainAttack::??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z
+  006f7e60 RELOCATION_MATCH CCreatureAction_ScreamerIdle::??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z
+  006f7e80 RELOCATION_MATCH CCreatureAction_ScreamerAdvance::??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z
+  006f7ea0 RELOCATION_MATCH CCreatureAction_ScreamerBackOff::??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z
+  006f7ee0 RELOCATION_MATCH CCreatureAction_ScorpionKingDeath::??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z
+  006f7f20 RELOCATION_MATCH CCreatureAction_WaspQueenDeath::??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z
+  006f7f50 RELOCATION_MATCH CCreatureAction_RockTrollFallToDeath::??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z
+  006f7f70 RELOCATION_MATCH CCreatureAction_InterruptableFarAttack::??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z
+  006f7ff0 RELOCATION_MATCH CCreatureAction_MidAttackKnockdown::??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z
+  006f8050 RELOCATION_MATCH CCreatureAction_TurnStrikeLeft::??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z
+  006f8070 RELOCATION_MATCH CCreatureAction_TurnStrikeRight::??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z
+  006f8090 RELOCATION_MATCH CCreatureAction_GenericStrafeLeft::??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z
+  006f80b0 RELOCATION_MATCH CCreatureAction_GenericStrafeRight::??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z
+  006f80d0 RELOCATION_MATCH CCreatureAction_BreakIntoMelee::??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z
+  006f8140 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterFire::??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z
+  006f81d0 RELOCATION_MATCH CCreatureAction_SummonerStrike::??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z
+  006f81f0 RELOCATION_MATCH CCreatureAction_SummonerDie::??_GCCreatureAction_SummonerDie@@UAEPAXI@Z
+  008bff20 MATCH CCreatureAction_UnblockableMidAttack::?IsBlockable@CCreatureAction_UnblockableMidAttack@@UBE_NXZ
+  008bff30 MATCH CCreatureAction_UnblockableMidAttack::?IsKnockdownStrike@CCreatureAction_UnblockableMidAttack@@UBE_NXZ
+  008c9d40 MATCH CCreatureAction_HobbeLungeAttack::?IsKnockdownStrike@CCreatureAction_HobbeLungeAttack@@UBE_NXZ
+  008c9d50 MATCH CCreatureAction_HobbeLungeAttack::?IsBlockable@CCreatureAction_HobbeLungeAttack@@UBE_NXZ
+  008cd210 MATCH CCreatureAction_BalverineLungeAttack::?IsKnockdownStrike@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
+  008cebf0 MATCH CCreatureAction_CastBattleCharge::?PerformAction@CCreatureAction_CastBattleCharge@@UAEXXZ
+  008cfaa0 MATCH CCreatureAction_TentacleStrikeGetHit::?IsUsingAnimationMovement@CCreatureAction_TentacleStrikeGetHit@@UBE_NXZ
+  008cfab0 MATCH CCreatureAction_TentacleStrikeGetHit::?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeGetHit@@UBE_NXZ
