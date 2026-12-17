@@ -4346,7 +4346,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CParticleSimulationRenderData@@6B@	012a56b0	00bb1db0
 ??_7CEngineParticleSimulationRenderData@@6B@	012a56bc	00bb63a0
 ??_7CVertexBufferWin32@@6B@	0129ba20	00bb63a0
-?Method@C@@QAEXH@Z	00b8fd40	00bb6980
 ??_7CEnginePrimitiveManagerWeatherMask@@6B@	012a5780	00bb6a30
 ??_7CEngineInternalPrimitiveWeatherMask@@6B@	012a570c	00bb6a50
 ??_7CEngineInternalPrimitiveDecal@@6B@	012a5ae4	00bba440
@@ -44669,7 +44668,6 @@ _ForwardTarget_00615420	00615420	00616870
 _ForwardTarget_0064db2b	0064db2b	00657220
 _ForwardTarget_00651b04	00651b04	006571f0
 _ForwardTarget_006a4ba0	006a4ba0	00661a60
-_ForwardTarget_006c2710	006c2710	006c27d0
 _ForwardTarget_007280c0	007280c0	007283f0
 _ForwardTarget_0073ac50	0073ac50	008d6770
 _ForwardTarget_0073af60	0073af60	0073b110
@@ -46165,3 +46163,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860	00b83c30
 ??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	00af8c50	00af8c50
 ??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	00b495f0	00b495f0
+?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ	006c2710	006c27d0

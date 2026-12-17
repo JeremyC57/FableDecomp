@@ -8020,7 +8020,7 @@ address	symbol	status	leaf_given
 006af3f0	??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	RELOCATION_MATCH	??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z
 006af570	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z	RELOCATION_MATCH	??0C3DPositionInterpolator@
 006af6d0	?SetThingStandingOn@CTCPhysicsBase_Methods@@QAEXPAU1@@Z	MATCH	SetThingStandingOn
-006af700	?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z	MATCH	ConstructFromParams
+006af700	?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z	RELOCATION_MATCH	?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z
 006af740	?UpdateOldPosition@CTCPhysicsBase@@UAEXXZ	RELOCATION_MATCH	UpdateOldPosition
 006af790	?ResetInterpolation@CTCPhysicsBase_Methods@@QAEXXZ	RELOCATION_MATCH	ResetInterpolation
 006afbf0	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z	RELOCATION_MATCH	GetPhysicsStateFlags
@@ -19545,7 +19545,7 @@ address	symbol	status	leaf_given
 00a8b3a0	?ConvertToMeshStats@C3DMesh2@@QAEXXZ	RELOCATION_MATCH	ConvertToMeshStats
 00a8b4c0	?RelocateData@C3DMesh2@@UAEXJPAX0J@Z	RELOCATION_MATCH	RelocateData
 00a8b5f0	?GetUsedBones@C3DMesh2@@QAEXAAUCBoolArray@@@Z	RELOCATION_MATCH	GetUsedBones
-00a8ca00	?CanRelocateData@C3DMesh2_Retail@@QAE_NJ@Z	MATCH	CanRelocateData
+00a8ca00	?CanRelocateData@C3DMesh2@@UBE_NJ@Z	RELOCATION_MATCH	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
 00a8cb70	?FreeSelf_00a8cb70@CClass_00a8cb70@@QAEXXZ	RELOCATION_MATCH	FreeSelf_00a8cb70
 00a8d5c0	?UninitFillN_CPairCountedRef8_00a8d5c0@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_CPairCountedRef8_00a8d5c0
 00a8d750	??0?$vector@GV?$allocator@G@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@G
@@ -19846,7 +19846,7 @@ address	symbol	status	leaf_given
 00aae4d0	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ	RELOCATION_MATCH	?HasMovementVector@C3DAnimFileHelpersChunk@@QBE_NXZ
 00aae920	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ	RELOCATION_MATCH	?HasMovementTrack@C3DAnimFileMovementVectorChunk@@QBE_NXZ
 00aaea90	?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileHelpersChunk@@UBE?BVCCharString@@XZ
-00aaeab0	?GetChunkDescription@C3DAnimFileTimingEventChunk_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetChunkDescription
+00aaeab0	?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
 00aaee70	?C3DAnimFileHelpersChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileHelpersChunk@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00aaee90	?GetChunkDescription@C3DAnimFileMovementVectorChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileMovementVectorChunk@@UBE?BVCCharString@@XZ
 00aaeeb0	?C3DAnimFileMovementVectorChunk_scalar_deleting_destructor@@YIPAXPAVC3DAnimFileMovementVectorChunk@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -21415,7 +21415,7 @@ address	symbol	status	leaf_given
 00bb1e90	?GetNormalBuffer@CEngineClothRenderer@@AAEPAVC4DVector@@K@Z	RELOCATION_MATCH	GetNormalBuffer
 00bb63a0	??0CEngineParticleSimulationRenderData@@QAE@XZ	RELOCATION_MATCH	??0CEngineParticleSimulationRenderData
 00bb6710	?CEngineClothRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineClothRenderer@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00bb6980	?U@C@@QAEXAAUP@@K@Z	RELOCATION_MATCH	Update
+00bb6980	?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z
 00bb6a30	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
 00bb6a50	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00bb6ab0	?RenderPrimitive@CEnginePrimitiveManagerWeatherMask@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	RenderPrimitive
@@ -31019,3 +31019,4 @@ address	symbol	status	leaf_given
 008c3910	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ
 00af8c50	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ	RELOCATION_MATCH	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ
 00b495f0	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ	RELOCATION_MATCH	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ
+006c27d0	?SuspendableProcess@CLevelLoader@@MAEXXZ	RELOCATION_MATCH	?SuspendableProcess@CLevelLoader@@MAEXXZ

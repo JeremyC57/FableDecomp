@@ -1,0 +1,3 @@
+# leaf ?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PositionVector@CTCPhysicsBase_Methods@@QAEAAVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?OldPositionVector@CTCPhysicsBase_Methods@@QAEAAVC3DVector@@XZ

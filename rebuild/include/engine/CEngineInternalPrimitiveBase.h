@@ -151,6 +151,12 @@ public:
 protected:
  virtual void NotifyReleased(const CEnginePrimitiveHandle&);
  virtual bool WasRendered()const;
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
+ // Opt-in (PLAN5 agent A, E3, row 0x00BB6980 CEngineInternalPrimitiveWeatherMask::Update): Ego_r.pdb + FableWin.pdb
+ // ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z (protected, out of line at 0x00B8FD40).
+ // Declaration only; no layout change.
+ void SetFadeDistanceWithGamePrimitiveDefaults(float);                   // 0x00B8FD40
+#endif
  unsigned long RenderLayerMask;
 private:
  unsigned char Enable:1;

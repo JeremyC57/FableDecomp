@@ -158,6 +158,13 @@ private:
 #else
     unsigned char InverseTransform[48];CMatrix4x4* BoneSpaceTransforms;bool ClothFlag,LockedFromMemoryRelocation;unsigned long MeshID;
 #endif
+#if defined(FABLE_RETAIL_C3DMESH2_CANRELOCATEDATA) && defined(FABLE_RETAIL_C3DMESH2_HELPERPOINTS)
+    // Opt-in (PLAN5 agent A, E3, row 0x00A8CA00): the override of CMovableResource's slot 2, Ego_r.pdb + FableWin.pdb
+    // ?CanRelocateData@C3DMesh2@@UBE_NJ@Z (retail RTTI vftable 0x0129DEF0; !LockedFromMemoryRelocation +0xE5). Declaration only; no new
+    // slot. Placed last in the class so no inline FABLE_RETAIL_ASSERT above it changes its __LINE__.
+public:
+    virtual bool CanRelocateData(long) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(92, sizeof(C3DMesh2)==0xec);
 #ifndef FABLE_RETAIL_C3DMESH2_LOADBINARY

@@ -1,29 +1,28 @@
-// CTCPhysicsBase::ConstructFromParams(const CTCPhysicsBaseParams& params) -- start both OldPosition and Position at the creation position
+// CTCPhysicsBase::ConstructFromParams(const CTCParamsBase& params) -- start both OldPosition and Position at the creation position
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006AF700, 54 bytes, CTCPhysicsBase vtable slot 3. No callees.
-// Layout: engine/CTCPhysicsBase.h (Position +0x0c, OldPosition +0x18). The creation-parameter record carries the start
-//   position at +4 (behind one leading word), read through one reference (`add eax,4`).
+// Layout: engine/CTCPhysicsBase.h retail branch (Position +0x0c, OldPosition +0x18); the parameters are the CTCParamsPhysicsBase
+//   (engine/CTCParamsPhysicsBase.h, Position +4), read through one reference (`add eax,4`).
 // Shape: two whole-vector assignments from the same reference, OldPosition first (`lea edx,[ecx+18h]` copy through esi/edi,
 //   then the Position copy through `add ecx,0Ch`).
-// Leaf: ConstructFromParams
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-#include "engine/CTCPhysicsBase.h"
-
+// Leaf: ?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z
+// Naming (PLAN5 agent A, B6b): was ?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z on a thin derived
+//   view; now the virtual member the retail branch of engine/CTCPhysicsBase.h declares (Ego_r.pdb + FableWin.pdb spelling, the one
+//   CTCPhysicsStandard::ConstructFromParams 0x00723570 already binds). No header change.
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#include "rebuild_abi.h"
 #include "engine/C3DVector.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCParamsPhysicsBase.h"
 
-struct CTCPhysicsBaseParams {
-    long      m_header;                     // +0x00 (leading word, not read here)
-    C3DVector Position;                     // +0x04
-};
-
-struct CTCPhysicsBase_Methods : CTCPhysicsBase {
-    C3DVector& PositionVector()    { return *reinterpret_cast<C3DVector*>(&Position_X); }
-    C3DVector& OldPositionVector() { return *reinterpret_cast<C3DVector*>(&OldPosition_X); }
-    void ConstructFromParams(const CTCPhysicsBaseParams& params);
-};
-
-void CTCPhysicsBase_Methods::ConstructFromParams(const CTCPhysicsBaseParams& params)
+void CTCPhysicsBase::ConstructFromParams(const CTCParamsBase& params)
 {
-    const C3DVector& position = params.Position;
-    OldPositionVector() = position;
-    PositionVector() = position;
+    const C3DVector& position = static_cast<const CTCParamsPhysicsBase&>(params).Position;
+    OldPosition = position;
+    Position = position;
 }

@@ -1,0 +1,5 @@
+?CanRelocateData@C3DMesh2_Retail@@QAE_NJ@Z	00a8ca00
+?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z	006af700
+?GetChunkDescription@C3DAnimFileTimingEventChunk_Methods@@QAE?AVCCharString@@XZ	00aaeab0
+?Method@C@@QAEXH@Z	00b8fd40
+_ForwardTarget_006c2710	006c2710

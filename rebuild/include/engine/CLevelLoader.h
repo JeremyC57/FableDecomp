@@ -58,6 +58,15 @@ public:
     CLevelLoader(CThingManager&,CWorldMap&,CWorld&);
 #endif
     bool IsBusy() const;                                                 // 0x006C20A0
+#ifdef FABLE_RETAIL_CLEVELLOADER_SUSPENDABLEPROCESS
+    // Opt-in (PLAN5 agent A, E3, row 0x006C27D0): the override of CASuspendableProcess's slot 4, Ego_r.pdb + FableWin.pdb
+    // ?SuspendableProcess@CLevelLoader@@MAEXXZ (protected virtual; retail RTTI vftable of CLevelLoader), which tail-jumps to the queue step
+    // 0x006C2710 (descriptive name ProcessHoverAnimQueue, rebuild/oracles/descriptive_names.tsv). Declarations only; no layout change, no new slot.
+    void ProcessHoverAnimQueue();                                        // 0x006C2710
+protected:
+    virtual void SuspendableProcess();                                   // slot 4  0x006C27D0
+public:
+#endif
 #ifdef FABLE_RETAIL_CLEVELLOADER_LOADALL
     // Nested opt-in (chunk 846, row 0x00520D00 CThingManager::LoadEntitiesFromScript): the "load every section" selector. Both PDB
     // name sets carry `dynamic initializer for 'CLevelLoader::LoadAllSectionName'` (a static CCharString member; "XXX_ALL" at

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 9006 landed candidate objects
+orphan check: symbol cache 9005 hits, 1 compiled ($S/orphan_cache)
+  ?CanRelocateData@C3DMesh2@@UBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?SuspendableProcess@CLevelLoader@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/aa/C3DAnimFileTimingEventChunk_GetChunkDescription_00aaeab0.cpp: new local class C3DAnimFileTimingEventChunk (no shared header)
+NOTE	rebuild/src/compiled/00/bb/CEngineInternalPrimitiveWeatherMask_Update_00bb6980.cpp: new local class CEngineInternalPrimitiveWeatherMask (no shared header)

@@ -1,19 +1,41 @@
-struct V4 { int m[4]; };
-struct V6 { int m[6]; };
-struct V12 { int m[12]; };
-struct P { char a[0xc]; V4 blkc; V6 blk1c; V12 blk34; unsigned long f64, f68; };
-struct C {
-  char a[0xc]; unsigned long fc;
-  char b[0x48-0x10]; V4 blk48; V6 blk58; V12 blk70; unsigned long fa0, fa4;
-  void Method(int x);
-  void U(P& primitive, unsigned long k);
+// CEngineInternalPrimitiveWeatherMask::Update(const CEnginePrimitive&, unsigned long): vftable slot 5 of CEngineInternalPrimitiveWeatherMask
+// (retail RTTI); stores the flags word (+0x0C), copies the weather-mask primitive's BSphere / BBox / InvTransform / Scale / Flags into the
+// internal primitive's own members (Ego_r.pdb names, +0x48 .. +0xA4), then applies the game-primitive fade defaults (distance 0).
+// Leaf: ?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z
+// Naming (PLAN5 agent A, E3): was a stand-in member (?U@C@@QAEXAAUP@@K@Z) on a local model; now the member on a local model of the retail
+// class (no engine header for CEngineInternalPrimitiveWeatherMask) derived from engine/CEngineInternalPrimitiveBase.h, reading
+// engine/CEnginePrimitiveWeatherMask.h, and calling ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
+// (opt-in FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS).
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DBOUNDINGBOX
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_CMATRIX3X4
+#include "engine/C3DVector.h"
+#include "engine/CMatrix3x4.h"
+#include "engine/CEngineInternalPrimitiveBase.h"
+#include "engine/CEnginePrimitiveWeatherMask.h"
+
+class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase { public:
+    virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
+    C3DBoundingSphere BSphere;                               // +0x48
+    C3DBoundingBox    BBox;                                  // +0x58
+    CMatrix3x4        InvTransform;                          // +0x70
+    float             Scale;                                 // +0xA0
+    unsigned long     Flags;                                 // +0xA4
 };
-void C::U(P& primitive, unsigned long k){
-  this->fc = k;
-  this->blk48 = primitive.blkc;
-  this->blk58 = primitive.blk1c;
-  this->blk70 = primitive.blk34;
-  this->fa0 = primitive.f64;
-  this->fa4 = primitive.f68;
-  this->Method(0);
+
+void CEngineInternalPrimitiveWeatherMask::Update(const CEnginePrimitive& primitive, unsigned long flags)
+{
+    EnginePrimitiveFlags = flags;
+    const CEnginePrimitiveWeatherMask& mask = static_cast<const CEnginePrimitiveWeatherMask&>(primitive);
+    BSphere = mask.BSphere;
+    BBox = mask.BBox;
+    InvTransform = mask.InvTransform;
+    Scale = mask.Scale;
+    Flags = mask.Flags;
+    SetFadeDistanceWithGamePrimitiveDefaults(0.0f);
 }

@@ -1,0 +1,5 @@
+?CanRelocateData@C3DMesh2@@UBE_NJ@Z
+?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z
+?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+?SuspendableProcess@CLevelLoader@@MAEXXZ
+?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z

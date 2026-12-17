@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00a8ca00   MATCH            PASS   CanRelocateData
+00aaeab0   RELOCATION_MATCH PASS   GetChunkDescription
+006c27d0   RELOCATION_MATCH PASS   SuspendableProcess
+00bb6980   RELOCATION_MATCH PASS   Update
+006af700   MATCH            PASS   ConstructFromParams
+
+WINS: 5
+  00a8ca00 MATCH C3DMesh2::?CanRelocateData@C3DMesh2@@UBE_NJ@Z
+  00aaeab0 RELOCATION_MATCH C3DAnimFileTimingEventChunk::?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+  006c27d0 RELOCATION_MATCH CLevelLoader::?SuspendableProcess@CLevelLoader@@MAEXXZ
+  00bb6980 RELOCATION_MATCH CEngineInternalPrimitiveWeatherMask::?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z
+  006af700 MATCH CTCPhysicsBase::?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z

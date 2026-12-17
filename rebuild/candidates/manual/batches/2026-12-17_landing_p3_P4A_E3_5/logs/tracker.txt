@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	006af700	split_fixable	->	agree_pdb	1	?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z
+MOVE	006c2710	split_unknown	->	agree_descriptive	1	?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ
+MOVE	006c27d0	rtti_identified	->	agree_pdb	1	?SuspendableProcess@CLevelLoader@@MAEXXZ
+MOVE	00a8ca00	rtti_identified	->	agree_pdb	1	?CanRelocateData@C3DMesh2@@UBE_NJ@Z
+MOVE	00aaeab0	rtti_identified	->	agree_pdb	1	?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ
+MOVE	00bb6980	rtti_identified	->	agree_pdb	1	?Update@CEngineInternalPrimitiveWeatherMask@@UAEXABVCEnginePrimitive@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
