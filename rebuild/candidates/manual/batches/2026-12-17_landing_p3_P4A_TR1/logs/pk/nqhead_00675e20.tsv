@@ -1,0 +1,8 @@
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+00431493	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z
+0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0045228f	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+004657f2	??$TransferVector@VCDefString@@@CPersistContext@@QAEXAAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
+00466813	??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z
+00466a47	??$TransferVector@J@CPersistContext@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z

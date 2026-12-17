@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/4d/CWallMountEffectsDef_Transfer_004dedac.cpp: new local class CWallMountEffectsDef (no shared header)

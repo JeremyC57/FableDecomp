@@ -1,4 +1,6 @@
 // CKrakenTentacleDef::Transfer(CPersistContext& context) -- persist the CKrakenTentacleDef's fields (14 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (0x00431061; were the non-template overloads).
 // Leaf: ?Transfer@CKrakenTentacleDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF050, 167 bytes, virtual thiscall `ret 4`; size-optimised def TU (every member address through eax; the entry is 16-aligned by chance).
 // Identity (proven): CKrakenTentacleDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -43,7 +45,7 @@ class CSubDefClassBase : public CDefClassBase {         // vtable 0x01231D54, Eg
 #pragma pack(pop)
 class CPersistContext {
 public:
-    void Transfer(float& value);                                 // 0x00431061
+    template <class T> void Transfer(T& value);   // the one-argument CPersistContext::Transfer<T> (P4A_TR1)
 };
 class CKrakenTentacleDef : public CSubDefClassBase {    // vtable 0x0123DA24
 public:

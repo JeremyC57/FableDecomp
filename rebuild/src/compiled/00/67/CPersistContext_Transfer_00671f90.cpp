@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(EControlledMovementType& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<EControlledMovementType> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00671F90, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `EControlledMovementType`; evidence: its only caller CThingCreatureDef::Transfer 0x00671600 (vtable 0x0125B2DC slot 18, RTTI .?AVCThingCreatureDef@@) passes +0x120 = Ego_r CThingCreatureDef::ControlledMovementType (PDB +0x128)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

@@ -1,4 +1,6 @@
 // CThingBuildingDef::Transfer(CPersistContext&) -- persist the building definition: CThingBaseDef part, die-off timer, sim building def, graphic, wall/floor materials, camera set, reverb type/level, outside occlusion, then the four named flag bits
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z).
 // Leaf: ?Transfer@CThingBuildingDef@@UAEXAAVCPersistContext@@@Z
 #pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454B8E, length 364 bytes (virtual, `ret 4`; unaligned entry, def module).
@@ -22,7 +24,7 @@ class CEngineGraphic { public:
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);                                              // 0x00431102
-    void Transfer(EReverbEnvironmentType& value);                            // 0x00454CFA
+    
     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
     //   instances here: bool 0x004045C0
 };

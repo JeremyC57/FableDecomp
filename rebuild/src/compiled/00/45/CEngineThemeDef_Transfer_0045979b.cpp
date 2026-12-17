@@ -1,4 +1,6 @@
 // CEngineThemeDef::Transfer(CPersistContext&) -- persist the engine theme definition: the texture indices and sizes, illumination floats, group/height/cover/material, minimap type, destruction defs, friction, water height/type/no-water def, then the "Passable" bit (default true)
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EMinimapThemeType@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EWaterType@@@Z).
 // Leaf: ?Transfer@CEngineThemeDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045979B, length 368 bytes (virtual, `ret 4`).
 // Pragma: #pragma optimize("s", on) (unaligned entry, def module; ebp frame).
@@ -20,8 +22,8 @@ enum EMinimapThemeType { MINIMAP_THEME_NONE };
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);                                              // 0x00431102
-    void Transfer(EMinimapThemeType& value);                                 // 0x0045990B
-    void Transfer(EWaterType& value);                                        // 0x004599AF
+    
+    
     template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // CPersistContext::Transfer<T> (member template, PDB)
     //   instances here: bool 0x004045C0
 };

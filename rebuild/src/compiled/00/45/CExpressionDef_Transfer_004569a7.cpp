@@ -1,4 +1,6 @@
 // Leaf: ?Transfer@CExpressionDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?TransferExpressionType@CPersistContext@@QAEXAAH@Z, ?TransferGameEvent@CPersistContext@@QAEXAAH@Z).
 // CExpressionDef::Transfer(CPersistContext&) -- transfers expression definition fields.
 // Retail004569a7 length306. Quarantined donor CExpressionDef first member+0x40;
 // native+0x3c, all subsequent members -4. Native layout below uses donor names.
@@ -6,11 +8,13 @@
 #include <stddef.h>
 class CDefString;
 enum EOpinionDeedType { };
+enum EGameEventType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
+enum EExpressionInventoryType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:
  template <class T> void Transfer(T& value); //0045228f
  void TransferDefIndex(int&); //004522f4
- void TransferGameEvent(int&); //00456ad9
- void TransferExpressionType(int&); //00456c21
+ 
+ 
 };
 class CExpressionDef { public:
  unsigned char DefinitionBase[0x38];
@@ -42,7 +46,7 @@ void CExpressionDef::Transfer(CPersistContext& c) {
  c.Transfer(*(CDefString*)&(SoundCriteria_TablePos));
  c.Transfer(*(CDefString*)&(LoopSoundCriteria_TablePos));
  c.TransferDefIndex(DummyObject_Val);
- c.TransferGameEvent(GameEventType);
+ c.Transfer(*(EGameEventType*)&(GameEventType));
  c.Transfer(*(CDefString*)&(ScriptName_TablePos));
  c.Transfer(ScriptLoadResources);
  c.Transfer(DeactivateScriptAtEnd);
@@ -52,5 +56,5 @@ void CExpressionDef::Transfer(CPersistContext& c) {
  c.Transfer(SheatheWeapons);
  c.Transfer(ReplaceHeldItemWhenDone);
  c.Transfer(*(unsigned long*)&(TextTag));
- c.TransferExpressionType(ExpressionType);
+ c.Transfer(*(EExpressionInventoryType*)&(ExpressionType));
 }

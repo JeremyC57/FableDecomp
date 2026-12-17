@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(NUISystem::EType& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<NUISystem::EType> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4EType@NUISystem@@@CPersistContext@@QAEXAAW4EType@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00632260, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `NUISystem::EType`; evidence: its only caller NUISystem::CUIDef::Transfer 0x00631C60 (vtable 0x01259F8C slot 18, RTTI .?AVCUIDef@NUISystem@@) passes +0x3C = Ego_r CUIDef::Type (PDB +0x40, the def base is 4 bytes shorter in retail; W4EType@NUISystem@@)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

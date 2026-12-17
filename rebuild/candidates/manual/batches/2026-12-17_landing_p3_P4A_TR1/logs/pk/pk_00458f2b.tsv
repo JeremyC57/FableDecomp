@@ -1,0 +1,5 @@
+# leaf ??$Transfer@VCFloatRange@@@CPersistContext@@QAEXAAVCFloatRange@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0CFloatRange@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCFloatRange@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@VCFloatRange@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCFloatRange@@@@QAEXAAVCDataOutputStream@@ABVCFloatRange@@@Z

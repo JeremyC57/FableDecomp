@@ -1,0 +1,442 @@
+addr       parity           behav  name
+00431020   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00431020   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00431020   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00431020   RELOCATION_MATCH PASS   Transfer<unsigned long>
+00431c30   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00431c30   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00431c30   RELOCATION_MATCH PASS   Transfer
+00434290   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00434290   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+00434290   RELOCATION_MATCH PASS   Transfer
+00451d28   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00451d28   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00451d28   WARN SHARED_HEADER_AVAILABLE CInventoryItemDef (engine/CInventoryItemDef.h)
+00451d28   RELOCATION_MATCH PASS   Transfer
+00452184   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452184   WARN SHARED_HEADER_AVAILABLE CTCNoiseDef (engine/CTCNoiseDef.h)
+00452184   RELOCATION_MATCH PASS   Transfer
+004526b3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004526b3   WARN SHARED_HEADER_AVAILABLE CContextSensitiveItemDef (engine/CContextSensitiveItemDef.h)
+004526b3   RELOCATION_MATCH PASS   Transfer
+00452884   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452884   WARN SHARED_HEADER_AVAILABLE CHeroTitleDef (engine/CHeroTitleDef.h)
+00452884   RELOCATION_MATCH PASS   Transfer
+004529ae   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004529ae   WARN SHARED_HEADER_AVAILABLE CTattooDef (engine/CTattooDef.h)
+004529ae   RELOCATION_MATCH PASS   Transfer
+00452cdd   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452cdd   WARN SHARED_HEADER_AVAILABLE CAugmentationDef (engine/CAugmentationDef.h)
+00452cdd   RELOCATION_MATCH PASS   Transfer
+00454b8e   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00454b8e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00454b8e   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00454b8e   WARN SHARED_HEADER_AVAILABLE CThingBuildingDef (engine/CThingBuildingDef.h)
+00454b8e   RELOCATION_MATCH PASS   Transfer
+00454dcb   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00454dcb   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00454dcb   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00454dcb   WARN SHARED_HEADER_AVAILABLE CThingHolySiteDef (engine/CThingHolySiteDef.h)
+00454dcb   RELOCATION_MATCH PASS   Transfer
+00454e21   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00454e21   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00454e21   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00454e21   WARN SHARED_HEADER_AVAILABLE CThingMarkerDef (engine/CThingMarkerDef.h)
+00454e21   RELOCATION_MATCH PASS   Transfer
+00454f15   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00454f15   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00454f15   RELOCATION_MATCH PASS   Transfer
+00454f5f   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00454f5f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00454f5f   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00454f5f   WARN SHARED_HEADER_AVAILABLE CThingVillageDef (engine/CThingVillageDef.h)
+00454f5f   RELOCATION_MATCH PASS   Transfer
+00454fc3   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00454fc3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00454fc3   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00454fc3   WARN SHARED_HEADER_AVAILABLE CThingPhysicalSwitchDef (engine/CThingPhysicalSwitchDef.h)
+00454fc3   RELOCATION_MATCH PASS   Transfer
+00455588   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00455588   RELOCATION_MATCH PASS   Transfer
+004556ce   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004556ce   WARN SHARED_HEADER_AVAILABLE CMessageEventDef (engine/CMessageEventDef.h)
+004556ce   RELOCATION_MATCH PASS   Transfer
+004558df   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004558df   WARN SHARED_HEADER_AVAILABLE CEnvironmentDef (engine/CEnvironmentDef.h)
+004558df   RELOCATION_MATCH PASS   Transfer
+004569a7   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004569a7   WARN SHARED_HEADER_AVAILABLE CExpressionDef (engine/CExpressionDef.h)
+004569a7   WARN RELOC_NAME: ?TransferDefIndex@CPersistContext@@QAEXAAH@Z -> 004522f4 labelled '_global::PersistTransfer_004522f4'
+004569a7   RELOCATION_MATCH PASS   Transfer
+00457a0d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00457a0d   RELOCATION_MATCH PASS   Transfer
+004585fe   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+004585fe   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004585fe   WARN SHARED_HEADER_AVAILABLE CHitLocationDef (engine/CHitLocationDef.h)
+004585fe   RELOCATION_MATCH PASS   Transfer
+00458833   WARN SHARED_HEADER_AVAILABLE CPhysicalPrimitiveInit (engine/CPhysicalPrimitiveInit.h)
+00458833   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00458833   RELOCATION_MATCH PASS   Transfer<CPhysicalPrimitiveInit>
+00458d6f   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00458d6f   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+00458d6f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00458d6f   WARN SHARED_HEADER_AVAILABLE CThingShotDef (engine/CThingShotDef.h)
+00458d6f   RELOCATION_MATCH PASS   Transfer
+0045912f   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+0045912f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045912f   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+0045912f   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+0045912f   RELOCATION_MATCH PASS   Transfer
+00459353   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00459353   RELOCATION_MATCH PASS   Transfer
+0045979b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045979b   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0045979b   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
+0045979b   RELOCATION_MATCH PASS   Transfer
+0045d923   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045d923   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0045d923   WARN SHARED_HEADER_AVAILABLE CTargetingDef (engine/CTargetingDef.h)
+0045d923   RELOCATION_MATCH PASS   Transfer
+0045e7cf   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045e7cf   WARN SHARED_HEADER_AVAILABLE COpinionPersonalityDef (engine/COpinionPersonalityDef.h)
+0045e7cf   WARN RELOC_NAME: ?Transfer_0045ebfd@CPersistContext@@QAEXPAJ@Z -> 0045ebfd labelled 'CPersistContext::TransferMap<bool, EOpinionAttitudeType>'
+0045e7cf   RELOCATION_MATCH PASS   Transfer
+00463bff   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00463bff   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00463bff   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00463bff   WARN SHARED_HEADER_AVAILABLE CHeroAbilityStatPackage (engine/CHeroAbilityStatPackage.h)
+00463bff   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463bff   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+00463bff   RELOCATION_MATCH PASS   Transfer
+0046457d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046457d   RELOCATION_MATCH PASS   Transfer
+00464b8a   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00464b8a   RELOCATION_MATCH PASS   Transfer
+004665b6   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+004665b6   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004665b6   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+004665b6   RELOCATION_MATCH PASS   Transfer
+0046c6f0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046c6f0   RELOCATION_MATCH PASS   Transfer
+0046f203   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0046f203   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046f203   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+0046f203   WARN SHARED_HEADER_AVAILABLE CAbilityButtonGuiDef (engine/CAbilityButtonGuiDef.h)
+0046f203   RELOCATION_MATCH PASS   Transfer
+0046fc51   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0046fc51   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+0046fc51   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0046fc51   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0046fc51   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+0046fc51   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierGraphics (engine/CAppearanceModifierGraphics.h)
+0046fc51   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierDef (engine/CAppearanceModifierDef.h)
+0046fc51   RELOCATION_MATCH PASS   Transfer
+0046fe40   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierGraphics (engine/CAppearanceModifierGraphics.h)
+0046fe40   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0046fe40   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046fe40   WARN RELOC_NAME: ??0CAppearanceModifierGraphics@@QAE@XZ -> 0046fece labelled 'CIndexBuffer::CIndexBuffer'
+0046fe40   RELOCATION_MATCH PASS   Transfer<CAppearanceModifierGraphics>
+004702c8   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004702c8   WARN SHARED_HEADER_AVAILABLE CEntitySoundDef (engine/CEntitySoundDef.h)
+004702c8   RELOCATION_MATCH PASS   Transfer
+004715ab   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+004715ab   RELOCATION_MATCH PASS   Transfer
+00472506   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00472506   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00472506   WARN SHARED_HEADER_AVAILABLE CGlobalDef (engine/CGlobalDef.h)
+00472506   RELOCATION_MATCH PASS   Transfer
+00473504   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+00473504   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00473504   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+00473504   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00473504   WARN SHARED_HEADER_AVAILABLE CAppearanceDef (engine/CAppearanceDef.h)
+00473504   RELOCATION_MATCH PASS   Transfer
+0047367a   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+0047367a   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0047367a   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0047367a   WARN RELOC_NAME: ??1CAnimationSet@@QAE@XZ -> 00461f3b labelled '_global::StdList_Dtor_00461f3b'
+0047367a   RELOCATION_MATCH PASS   Transfer<CAnimationSet>
+00478ab7   WARN SHARED_HEADER_AVAILABLE CAbilityTrackLevelDef (engine/CAbilityTrackLevelDef.h)
+00478ab7   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00478ab7   WARN SHARED_HEADER_AVAILABLE CAbilityTrackDef (engine/CAbilityTrackDef.h)
+00478ab7   RELOCATION_MATCH PASS   Transfer
+004ddb76   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddb76   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+004ddb76   RELOCATION_MATCH PASS   Transfer
+004ddc74   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddc74   WARN SHARED_HEADER_AVAILABLE CKickableDef (engine/CKickableDef.h)
+004ddc74   RELOCATION_MATCH PASS   Transfer
+004ddcfa   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004ddcfa   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddcfa   WARN SHARED_HEADER_AVAILABLE CLightDef (engine/CLightDef.h)
+004ddcfa   RELOCATION_MATCH PASS   Transfer
+004dde50   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004dde50   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dde50   WARN SHARED_HEADER_AVAILABLE CSpotLightDef (engine/CSpotLightDef.h)
+004dde50   RELOCATION_MATCH PASS   Transfer
+004ddeaa   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddeaa   RELOCATION_MATCH PASS   Transfer
+004ddf9e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ddf9e   WARN SHARED_HEADER_AVAILABLE CPerceivedThingDef (engine/CPerceivedThingDef.h)
+004ddf9e   RELOCATION_MATCH PASS   Transfer
+004de4b2   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de4b2   WARN SHARED_HEADER_AVAILABLE CStockItemDef (engine/CStockItemDef.h)
+004de4b2   RELOCATION_MATCH PASS   Transfer
+004de545   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de545   RELOCATION_MATCH PASS   Transfer
+004de8b2   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de8b2   RELOCATION_MATCH PASS   Transfer
+004de9d2   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004de9d2   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004de9d2   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004de9d2   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004de9d2   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004de9d2   WARN SHARED_HEADER_AVAILABLE CTavernTableDef (engine/CTavernTableDef.h)
+004de9d2   RELOCATION_MATCH PASS   Transfer
+004dedac   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004dedac   RELOCATION_MATCH PASS   Transfer
+004df050   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004df050   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004df050   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004df050   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004df050   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004df050   WARN SHARED_HEADER_AVAILABLE CKrakenTentacleDef (engine/CKrakenTentacleDef.h)
+004df050   RELOCATION_MATCH PASS   Transfer
+004df5c7   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004df5c7   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004df5c7   WARN SHARED_HEADER_AVAILABLE CBettingDef (engine/CBettingDef.h)
+004df5c7   RELOCATION_MATCH PASS   Transfer
+004df658   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004df658   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004df658   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004df658   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004df658   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004df658   WARN SHARED_HEADER_AVAILABLE COracleMinigameDef (engine/COracleMinigameDef.h)
+004df658   RELOCATION_MATCH PASS   Transfer
+004df77c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004df77c   RELOCATION_MATCH PASS   Transfer
+004e448d   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e448d   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e448d   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e448d   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e448d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e448d   RELOCATION_MATCH PASS   Transfer
+004e599d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e599d   WARN SHARED_HEADER_AVAILABLE CFlammableDef (engine/CFlammableDef.h)
+004e599d   RELOCATION_MATCH PASS   Transfer
+004e5d08   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e5d08   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e5d08   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e5d08   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e5d08   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e5d08   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e5d08   WARN SHARED_HEADER_AVAILABLE CTrapDef (engine/CTrapDef.h)
+004e5d08   RELOCATION_MATCH PASS   Transfer
+004e77e9   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e77e9   RELOCATION_MATCH PASS   Transfer
+004e795a   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e795a   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004e795a   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004e795a   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e795a   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e795a   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004e795a   RELOCATION_MATCH PASS   Transfer
+004e82c7   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e82c7   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004e82c7   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+004e82c7   RELOCATION_MATCH PASS   Transfer
+004e8ce9   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004e8ce9   WARN SHARED_HEADER_AVAILABLE CFloatRange (engine/CFloatRange.h)
+004e8ce9   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e8ce9   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+004e8ce9   RELOCATION_MATCH PASS   Transfer
+004ea20e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ea20e   WARN SHARED_HEADER_AVAILABLE CReplaceableMeshDef (engine/CReplaceableMeshDef.h)
+004ea20e   RELOCATION_MATCH PASS   Transfer
+004eb02f   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+004eb02f   RELOCATION_MATCH PASS   Transfer
+004eb102   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+004eb102   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004eb102   RELOCATION_MATCH PASS   Transfer<EQuakeStrength>
+004eb13e   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+004eb13e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004eb13e   RELOCATION_MATCH PASS   Transfer<EQuakeLength>
+004eb8c3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004eb8c3   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004eb8c3   WARN SHARED_HEADER_AVAILABLE CMultiStaticMeshEntryDef (engine/CMultiStaticMeshEntryDef.h)
+004eb8c3   RELOCATION_MATCH PASS   Transfer
+004ec53f   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004ec53f   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004ec53f   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationsDef (engine/CObjectAugmentationsDef.h)
+004ec53f   RELOCATION_MATCH PASS   Transfer
+004ecb4d   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ecb4d   WARN SHARED_HEADER_AVAILABLE CShopDef (engine/CShopDef.h)
+004ecb4d   RELOCATION_MATCH PASS   Transfer
+004ed459   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CAnimationSet (engine/CAnimationSet.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ed459   WARN SHARED_HEADER_AVAILABLE CAnimatingObjectDef (engine/CAnimatingObjectDef.h)
+004ed459   RELOCATION_MATCH PASS   Transfer
+004ed472   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004ed472   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ed472   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004ed472   RELOCATION_MATCH PASS   Transfer
+004f9a90   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004f9a90   WARN SHARED_HEADER_AVAILABLE CTavernGameCardBaseDef (engine/CTavernGameCardBaseDef.h)
+004f9a90   RELOCATION_MATCH PASS   Transfer
+00625630   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00625630   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00625630   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00625630   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00625630   RELOCATION_MATCH PASS   Transfer
+00632260   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00632260   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00632260   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00632260   RELOCATION_MATCH PASS   Transfer
+00632340   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00632340   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00632340   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00632340   RELOCATION_MATCH PASS   Transfer
+00632420   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00632420   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00632420   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00632420   RELOCATION_MATCH PASS   Transfer
+00632500   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00632500   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00632500   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00632500   RELOCATION_MATCH PASS   Transfer
+006325e0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006325e0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006325e0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006325e0   RELOCATION_MATCH PASS   Transfer
+006326c0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+006326c0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006326c0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006326c0   RELOCATION_MATCH PASS   Transfer
+00671c10   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00671c10   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00671c10   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00671c10   RELOCATION_MATCH PASS   Transfer
+00671cf0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00671cf0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00671cf0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00671cf0   RELOCATION_MATCH PASS   Transfer
+00671dd0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00671dd0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00671dd0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00671dd0   RELOCATION_MATCH PASS   Transfer
+00671eb0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00671eb0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00671eb0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00671eb0   RELOCATION_MATCH PASS   Transfer
+00671f90   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00671f90   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00671f90   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00671f90   RELOCATION_MATCH PASS   Transfer
+00676740   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+00676740   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00676740   RELOCATION_MATCH PASS   Transfer
+
+WINS: 87
+  00431020 RELOCATION_MATCH CPersistContext::??$Transfer@K@CPersistContext@@QAEXAAK@Z
+  00431c30 RELOCATION_MATCH NUISystem::CUIIconsDef::?Transfer@CUIIconsDef@NUISystem@@UAEXAAVCPersistContext@@@Z
+  00434290 RELOCATION_MATCH CConfigOptionsDefaultsDef::?Transfer@CConfigOptionsDefaultsDef@@UAEXAAVCPersistContext@@@Z
+  00451d28 RELOCATION_MATCH CInventoryItemDef::?Transfer@CInventoryItemDef@@UAEXAAVCPersistContext@@@Z
+  00452184 RELOCATION_MATCH CTCNoiseDef::?Transfer@CTCNoiseDef@@UAEXAAVCPersistContext@@@Z
+  004526b3 RELOCATION_MATCH CContextSensitiveItemDef::?Transfer@CContextSensitiveItemDef@@UAEXAAVCPersistContext@@@Z
+  00452884 RELOCATION_MATCH CHeroTitleDef::?Transfer@CHeroTitleDef@@UAEXAAVCPersistContext@@@Z
+  004529ae RELOCATION_MATCH CTattooDef::?Transfer@CTattooDef@@UAEXAAVCPersistContext@@@Z
+  00452cdd RELOCATION_MATCH CAugmentationDef::?Transfer@CAugmentationDef@@UAEXAAVCPersistContext@@@Z
+  00454b8e RELOCATION_MATCH CThingBuildingDef::?Transfer@CThingBuildingDef@@UAEXAAVCPersistContext@@@Z
+  00454dcb RELOCATION_MATCH CThingHolySiteDef::?Transfer@CThingHolySiteDef@@UAEXAAVCPersistContext@@@Z
+  00454e21 RELOCATION_MATCH CThingMarkerDef::?Transfer@CThingMarkerDef@@UAEXAAVCPersistContext@@@Z
+  00454f15 RELOCATION_MATCH CThingSwitchDef::?Transfer@CThingSwitchDef@@UAEXAAVCPersistContext@@@Z
+  00454f5f RELOCATION_MATCH CThingVillageDef::?Transfer@CThingVillageDef@@UAEXAAVCPersistContext@@@Z
+  00454fc3 RELOCATION_MATCH CThingPhysicalSwitchDef::?Transfer@CThingPhysicalSwitchDef@@UAEXAAVCPersistContext@@@Z
+  00455588 RELOCATION_MATCH CInventoryCategoryDef::?Transfer@CInventoryCategoryDef@@UAEXAAVCPersistContext@@@Z
+  004556ce RELOCATION_MATCH CMessageEventDef::?Transfer@CMessageEventDef@@UAEXAAVCPersistContext@@@Z
+  004558df RELOCATION_MATCH CEnvironmentDef::?Transfer@CEnvironmentDef@@UAEXAAVCPersistContext@@@Z
+  004569a7 RELOCATION_MATCH CExpressionDef::?Transfer@CExpressionDef@@UAEXAAVCPersistContext@@@Z
+  00457a0d RELOCATION_MATCH CSpecialAbilitiesGhostSwordDef::?Transfer@CSpecialAbilitiesGhostSwordDef@@UAEXAAVCPersistContext@@@Z
+  004585fe RELOCATION_MATCH CHitLocationDef::?Transfer@CHitLocationDef@@UAEXAAVCPersistContext@@@Z
+  00458833 RELOCATION_MATCH CPersistContext::??$Transfer@VCPhysicalPrimitiveInit@@@CPersistContext@@QAEXAAVCPhysicalPrimitiveInit@@@Z
+  00458d6f RELOCATION_MATCH CThingShotDef::?Transfer@CThingShotDef@@UAEXAAVCPersistContext@@@Z
+  0045912f RELOCATION_MATCH CThingObjectDef::?Transfer@CThingObjectDef@@UAEXAAVCPersistContext@@@Z
+  00459353 RELOCATION_MATCH CCreatureAbilityDef::?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z
+  0045979b RELOCATION_MATCH CEngineThemeDef::?Transfer@CEngineThemeDef@@UAEXAAVCPersistContext@@@Z
+  0045d923 RELOCATION_MATCH CTargetingDef::?Transfer@CTargetingDef@@UAEXAAVCPersistContext@@@Z
+  0045e7cf RELOCATION_MATCH COpinionPersonalityDef::?Transfer@COpinionPersonalityDef@@UAEXAAVCPersistContext@@@Z
+  00463bff RELOCATION_MATCH CMeleeCombatAbilityDef::?Transfer@CMeleeCombatAbilityDef@@UAEXAAVCPersistContext@@@Z
+  0046457d RELOCATION_MATCH NUISystem::CUILocaleGraphicsDef::?Transfer@CUILocaleGraphicsDef@NUISystem@@UAEXAAVCPersistContext@@@Z
+  00464b8a RELOCATION_MATCH CSimVoicesDef::?Transfer@CSimVoicesDef@@UAEXAAVCPersistContext@@@Z
+  004665b6 RELOCATION_MATCH CHeroCombatDef::?Transfer@CHeroCombatDef@@UAEXAAVCPersistContext@@@Z
+  0046c6f0 RELOCATION_MATCH CCombatSequenceDef::?Transfer@CCombatSequenceDef@@UAEXAAVCPersistContext@@@Z
+  0046f203 RELOCATION_MATCH CAbilityButtonGuiDef::?Transfer@CAbilityButtonGuiDef@@UAEXAAVCPersistContext@@@Z
+  0046fc51 RELOCATION_MATCH CAppearanceModifierDef::?Transfer@CAppearanceModifierDef@@UAEXAAVCPersistContext@@@Z
+  0046fe40 RELOCATION_MATCH CPersistContext::??$Transfer@VCAppearanceModifierGraphics@@@CPersistContext@@QAEXAAVCAppearanceModifierGraphics@@@Z
+  004702c8 RELOCATION_MATCH CEntitySoundDef::?Transfer@CEntitySoundDef@@UAEXAAVCPersistContext@@@Z
+  004715ab RELOCATION_MATCH CRegionDef::?Transfer@CRegionDef@@UAEXAAVCPersistContext@@@Z
+  00472506 RELOCATION_MATCH CGlobalDef::?Transfer@CGlobalDef@@UAEXAAVCPersistContext@@@Z
+  00473504 RELOCATION_MATCH CAppearanceDef::?Transfer@CAppearanceDef@@UAEXAAVCPersistContext@@@Z
+  0047367a RELOCATION_MATCH CPersistContext::??$Transfer@VCAnimationSet@@@CPersistContext@@QAEXAAVCAnimationSet@@@Z
+  00478ab7 RELOCATION_MATCH CAbilityTrackDef::?Transfer@CAbilityTrackDef@@UAEXAAVCPersistContext@@@Z
+  004ddb76 RELOCATION_MATCH CDoorDef::?Transfer@CDoorDef@@UAEXAAVCPersistContext@@@Z
+  004ddc74 RELOCATION_MATCH CKickableDef::?Transfer@CKickableDef@@UAEXAAVCPersistContext@@@Z
+  004ddcfa RELOCATION_MATCH CLightDef::?Transfer@CLightDef@@UAEXAAVCPersistContext@@@Z
+  004dde50 RELOCATION_MATCH CSpotLightDef::?Transfer@CSpotLightDef@@UAEXAAVCPersistContext@@@Z
+  004ddeaa RELOCATION_MATCH CHeroDef::?CHeroDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+  004ddf9e RELOCATION_MATCH CPerceivedThingDef::?Transfer@CPerceivedThingDef@@UAEXAAVCPersistContext@@@Z
+  004de4b2 RELOCATION_MATCH CStockItemDef::?Transfer@CStockItemDef@@UAEXAAVCPersistContext@@@Z
+  004de545 RELOCATION_MATCH CGiftDef::?CGiftDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+  004de8b2 RELOCATION_MATCH COccupiableDef::?Transfer@COccupiableDef@@UAEXAAVCPersistContext@@@Z
+  004de9d2 RELOCATION_MATCH CTavernTableDef::?Transfer@CTavernTableDef@@UAEXAAVCPersistContext@@@Z
+  004dedac RELOCATION_MATCH CWallMountEffectsDef::?Transfer@CWallMountEffectsDef@@UAEXAAVCPersistContext@@@Z
+  004df050 RELOCATION_MATCH CKrakenTentacleDef::?Transfer@CKrakenTentacleDef@@UAEXAAVCPersistContext@@@Z
+  004df5c7 RELOCATION_MATCH CBettingDef::?Transfer@CBettingDef@@UAEXAAVCPersistContext@@@Z
+  004df658 RELOCATION_MATCH COracleMinigameDef::?Transfer@COracleMinigameDef@@UAEXAAVCPersistContext@@@Z
+  004df77c RELOCATION_MATCH CHasNameDef::?Transfer@CHasNameDef@@UAEXAAVCPersistContext@@@Z
+  004e448d RELOCATION_MATCH CClockDef::?Transfer@CClockDef@@UAEXAAVCPersistContext@@@Z
+  004e599d RELOCATION_MATCH CFlammableDef::?Transfer@CFlammableDef@@UAEXAAVCPersistContext@@@Z
+  004e5d08 RELOCATION_MATCH CTrapDef::?Transfer@CTrapDef@@UAEXAAVCPersistContext@@@Z
+  004e77e9 RELOCATION_MATCH CHeroMorphDef::?Transfer@CHeroMorphDef@@UAEXAAVCPersistContext@@@Z
+  004e795a RELOCATION_MATCH CQuestCardDef::?Transfer@CQuestCardDef@@UAEXAAVCPersistContext@@@Z
+  004e82c7 RELOCATION_MATCH CVillageDef::?Transfer@CVillageDef@@UAEXAAVCPersistContext@@@Z
+  004e8ce9 RELOCATION_MATCH CWeaponDef::?Transfer@CWeaponDef@@UAEXAAVCPersistContext@@@Z
+  004ea20e RELOCATION_MATCH CReplaceableMeshDef::?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z
+  004eb02f RELOCATION_MATCH CExplosionDef::?Transfer@CExplosionDef@@UAEXAAVCPersistContext@@@Z
+  004eb102 RELOCATION_MATCH CPersistContext::??$Transfer@W4EQuakeStrength@@@CPersistContext@@QAEXAAW4EQuakeStrength@@@Z
+  004eb13e RELOCATION_MATCH CPersistContext::??$Transfer@W4EQuakeLength@@@CPersistContext@@QAEXAAW4EQuakeLength@@@Z
+  004eb8c3 RELOCATION_MATCH CMultiStaticMeshEntryDef::?Transfer@CMultiStaticMeshEntryDef@@UAEXAAVCPersistContext@@@Z
+  004ec53f RELOCATION_MATCH CObjectAugmentationsDef::?Transfer@CObjectAugmentationsDef@@UAEXAAVCPersistContext@@@Z
+  004ecb4d RELOCATION_MATCH CShopDef::?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z
+  004ed459 RELOCATION_MATCH CAnimatingObjectDef::?Transfer@CAnimatingObjectDef@@UAEXAAVCPersistContext@@@Z
+  004ed472 RELOCATION_MATCH CTavernGameDef::?Transfer@CTavernGameDef@@UAEXAAVCPersistContext@@@Z
+  004f9a90 RELOCATION_MATCH CTavernGameCardBaseDef::?Transfer@CTavernGameCardBaseDef@@UAEXAAVCPersistContext@@@Z
+  00625630 RELOCATION_MATCH NUISystem::CUIStateDef::?Transfer@CUIStateDef@NUISystem@@UAEXAAVCPersistContext@@@Z
+  00632260 RELOCATION_MATCH CPersistContext::??$Transfer@W4EType@NUISystem@@@CPersistContext@@QAEXAAW4EType@NUISystem@@@Z
+  00632340 RELOCATION_MATCH CPersistContext::??$Transfer@W4ETableExpansionTypes@NUISystem@@@CPersistContext@@QAEXAAW4ETableExpansionTypes@NUISystem@@@Z
+  00632420 RELOCATION_MATCH CPersistContext::??$Transfer@W4EEngineGraphicType@@@CPersistContext@@QAEXAAW4EEngineGraphicType@@@Z
+  00632500 RELOCATION_MATCH CPersistContext::??$Transfer@W4EActionType@NUISystem@@@CPersistContext@@QAEXAAW4EActionType@NUISystem@@@Z
+  006325e0 RELOCATION_MATCH CPersistContext::??$Transfer@W4ETextAlignement@NUISystem@@@CPersistContext@@QAEXAAW4ETextAlignement@NUISystem@@@Z
+  006326c0 RELOCATION_MATCH CPersistContext::??$Transfer@W4EEngineSprite2DFlag@@@CPersistContext@@QAEXAAW4EEngineSprite2DFlag@@@Z
+  00671c10 RELOCATION_MATCH CPersistContext::??$Transfer@W4ESex@@@CPersistContext@@QAEXAAW4ESex@@@Z
+  00671cf0 RELOCATION_MATCH CPersistContext::??$Transfer@W4ECreatureType@@@CPersistContext@@QAEXAAW4ECreatureType@@@Z
+  00671dd0 RELOCATION_MATCH CPersistContext::??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z
+  00671eb0 RELOCATION_MATCH CPersistContext::??$Transfer@W4EThingCreatureProperty@@@CPersistContext@@QAEXAAW4EThingCreatureProperty@@@Z
+  00671f90 RELOCATION_MATCH CPersistContext::??$Transfer@W4EControlledMovementType@@@CPersistContext@@QAEXAAW4EControlledMovementType@@@Z
+  00676740 RELOCATION_MATCH CPersistContext::??$Transfer@VCRandomAppearanceMorph@@@CPersistContext@@QAEXAAVCRandomAppearanceMorph@@@Z

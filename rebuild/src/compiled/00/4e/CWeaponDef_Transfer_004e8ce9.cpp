@@ -1,4 +1,6 @@
 // CWeaponDef::Transfer(CPersistContext&) -- serialise every weapon-definition field in retail order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EWeaponClass@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EWeaponType@@@Z).
 // Leaf: ?Transfer@CWeaponDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E8CE9, 511 bytes, `ret 4`; odd address + `push ebp ; mov ebp,esp` frame
 //   = size-optimised TU (#pragma optimize("s", on)).
@@ -34,10 +36,10 @@ struct CArrowTrailMap { void* _M_header[3]; };            // map<EObjectAugmenta
 class CFloatRange { public: float Min; float Max; };
 
 class CPersistContext { public:
-    void Transfer(EWeaponType& value);                  // 0x004E8EE8
-    void Transfer(EWeaponClass& value);                 // 0x004E8F8C
+    
+    
     template <class T> void Transfer(T& value);                // 0x00431020
-    void Transfer(EDamageAttribute& value);             // 0x00459042
+    
     // The one-argument helpers 0x004E9550 / 0x004E8FCD under their landed (descriptive) spellings, as engine/CPersistContext.h's
     // TRANSFERHELPER_PARTICLESET / _WEAPONTRAILGRAPHICSET opt-ins declare them (no PDB names a one-argument transfer of these types).
     void TransferHelper(CObjectAugmentationParticleSet* value); // 0x004E9550

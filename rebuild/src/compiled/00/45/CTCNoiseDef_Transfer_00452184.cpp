@@ -1,7 +1,10 @@
 // Leaf: ?Transfer@CTCNoiseDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?TransferA@CPersistContext@@QAEXPAH@Z).
 #pragma optimize("s",on)
+enum ENoiseType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:
-    void TransferA(int* v);
+    
     template <class T> void Transfer(T& value);
 };
 
@@ -16,7 +19,7 @@ class CTCNoiseDef { public:
 void CTCNoiseDef::Transfer(class CPersistContext& ctx)
 {
     CTCNoiseDef* self = this;
-    ctx.TransferA(&self->a);
+    ctx.Transfer(*(ENoiseType*)(&self->a));
     ctx.Transfer(*(float*)(&self->b));
     ctx.Transfer(*(float*)(&self->c));
 }

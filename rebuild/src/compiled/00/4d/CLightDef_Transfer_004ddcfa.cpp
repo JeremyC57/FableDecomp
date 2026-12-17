@@ -1,4 +1,6 @@
 // CLightDef::Transfer(CPersistContext& context) -- persist the CLightDef's fields (15 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EPointLightChannelEffect@@@Z).
 // Leaf: ?Transfer@CLightDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DDCFA, 178 bytes, virtual thiscall `ret 4`; size-optimised def TU (unaligned entry, every member address through eax).
 // Identity (proven): CLightDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -17,7 +19,7 @@ enum EPointLightChannelEffect { };                          // enumerators not n
 class CPersistContext {
 public:
     template <class T> void Transfer(T& value);                            // 0x004595A3
-    void Transfer(EPointLightChannelEffect& value);              // 0x004DDDAC
+    
 };
 class CLightDef {
 public:

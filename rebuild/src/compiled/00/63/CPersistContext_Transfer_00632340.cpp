@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(NUISystem::ETableExpansionTypes& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<NUISystem::ETableExpansionTypes> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4ETableExpansionTypes@NUISystem@@@CPersistContext@@QAEXAAW4ETableExpansionTypes@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00632340, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `NUISystem::ETableExpansionTypes`; evidence: its only caller NUISystem::CUIDef::Transfer 0x00631C60 (vtable 0x01259F8C slot 18, RTTI .?AVCUIDef@NUISystem@@) passes +0x60 = Ego_r CUIDef::ExpansionType (PDB +0x68; States is a 12-byte STLport vector)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

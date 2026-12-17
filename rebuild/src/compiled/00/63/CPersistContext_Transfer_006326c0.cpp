@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(EEngineSprite2DFlag& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<EEngineSprite2DFlag> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4EEngineSprite2DFlag@@@CPersistContext@@QAEXAAW4EEngineSprite2DFlag@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006326C0, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `EEngineSprite2DFlag`; evidence: its only caller NUISystem::CUIDef::Transfer 0x00631C60 (vtable 0x01259F8C slot 18, RTTI .?AVCUIDef@NUISystem@@) passes +0x224 = Ego_r CUIDef::Sprite2DFlag (PDB +0x258; W4EEngineSprite2DFlag@@)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

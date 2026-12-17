@@ -968,7 +968,7 @@ address	symbol	status	leaf_given
 00452b93	?Transfer@CCombatAbilityStrafeDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CCombatAbilityStrafeDef@@UAEXAAVCPersistContext@@@Z
 00452bb4	?CCombatAbilityUseProjectileWeaponDef_Transfer@@YIXPAVCCombatAbilityUseProjectileWeaponDef@@PAXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 00452c94	?Transfer@CDragonActionNapalmDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CDragonActionNapalmDef@@UAEXAAVCPersistContext@@@Z
-00452df1	?CAbilityDef_Transfer@@YIXPAVCAbilityDef@@PAXPAUCTransferData@@@Z	RELOCATION_MATCH	Transfer
+00452df1	?Transfer@CAbilityDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CAbilityDef@@UAEXAAVCPersistContext@@@Z
 004530bb	?CGuildMasterDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 00453178	?Transfer@CExplosiveTrailDefPersist@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 00453210	?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	RELOCATION_MATCH	GetLookDirection
@@ -30827,3 +30827,4 @@ address	symbol	status	leaf_given
 00c3b4d0	?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?EqualValue@CSampleIndexComparator@@UAEHPBX0@Z
 00c3b500	?LessValue@CSampleIndexComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?LessValue@CSampleIndexComparator@@UAEHPBX0@Z
 00c3b520	?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?EqualKey@CSampleIndexComparator@@UAEHPBX0@Z
+004dedac	?Transfer@CWallMountEffectsDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CWallMountEffectsDef@@UAEXAAVCPersistContext@@@Z

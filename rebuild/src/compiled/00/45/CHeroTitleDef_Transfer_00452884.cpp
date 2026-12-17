@@ -1,4 +1,6 @@
 // CHeroTitleDef::Transfer(CPersistContext& context) -- persist the CHeroTitleDef's fields (11 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EHeroTitle@@@Z).
 // Leaf: ?Transfer@CHeroTitleDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00452884, 134 bytes, virtual thiscall `ret 4`; size-optimised def TU (unaligned entry, every member address through eax).
 // Identity (proven): CHeroTitleDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -12,7 +14,7 @@
 enum EHeroTitle { };                                        // enumerators not needed
 class CPersistContext {
 public:
-    void Transfer(EHeroTitle& value);                            // 0x0045290A
+    
     template <class T> void Transfer(T& value);                                  // 0x00431102
 };
 class CHeroTitleDef {

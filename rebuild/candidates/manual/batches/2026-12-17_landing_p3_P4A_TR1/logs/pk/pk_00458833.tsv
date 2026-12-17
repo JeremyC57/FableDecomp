@@ -1,0 +1,8 @@
+# leaf ??$Transfer@VCPhysicalPrimitiveInit@@@CPersistContext@@QAEXAAVCPhysicalPrimitiveInit@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAE@XZ
+EQ	EQ	0044f3b2	a,b	pickany	44	44	y	y	?ReleaseData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0CPhysicalPrimitiveInit@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CPhysicalPrimitiveInit@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAE@XZ

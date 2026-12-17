@@ -1,4 +1,7 @@
 // CRegionDef::Transfer(CPersistContext&) -- serialise every CRegionDef field through the persist context
+// Leaf: ?Transfer@CRegionDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAVCSoundMap@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EWorldMapNameGraphic@@@Z).
 // Retail 0x004715AB, 442 bytes, `ret 4`. A straight run of CPersistContext::Transfer overloads, one per
 // member, in the def's declared order except that the two camera-manager-set indices are transferred late
 // (after MaxNumAttackersOnHero) and RegionDescription is transferred before the crime flags.
@@ -20,8 +23,8 @@ class C2DVector { public: float X; float Y; };
 class CPersistContext { public:
     template <class T> void Transfer(T& value);                     // 0x00431102
     void Transfer(EReverbEnvironmentType& value);   // 0x00454CFA
-    void Transfer(CSoundMap& value);                // 0x00470301
-    void Transfer(EWorldMapNameGraphic& value);     // 0x00471765
+    
+    
 };
 
 class CRegionDef { public:

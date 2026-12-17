@@ -1,0 +1,5 @@
+# leaf ??$Transfer@VCAppearanceModifierGraphics@@@CPersistContext@@QAEXAAVCAppearanceModifierGraphics@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCAppearanceModifierGraphics@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCAppearanceModifierGraphics@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCAppearanceModifierGraphics@@@@QAEXAAVCMemoryDataInputStream@@AAVCAppearanceModifierGraphics@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCAppearanceModifierGraphics@@@@QAEXAAVCDataOutputStream@@ABVCAppearanceModifierGraphics@@@Z

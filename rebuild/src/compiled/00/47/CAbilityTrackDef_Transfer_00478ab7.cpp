@@ -1,4 +1,6 @@
 // CAbilityTrackDef::Transfer(CPersistContext& context) -- persist the CAbilityTrackDef's fields (3 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EHeroExperienceStatCategory@@@Z).
 // Leaf: ?Transfer@CAbilityTrackDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00478AB7, 46 bytes, virtual thiscall `ret 4`; size-optimised def TU (unaligned entry, every member address through eax).
 // Identity (proven): CAbilityTrackDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -33,7 +35,7 @@ public:
 enum EHeroExperienceStatCategory { };                       // enumerators not needed
 class CPersistContext {
 public:
-    void Transfer(EHeroExperienceStatCategory& value);           // 0x00469B8A
+    
     template <class T> void TransferVectorOfSubComponents(std::vector<T>& value);   // TLC release persist macro form (Ego_r/FableWin ??$TransferVectorOfSubComponents@V..@@@CPersistContext@@)
     // TransferVectorOfSubComponents<CAbilityTrackLevelDef> 0x00478AE5
     template <class T> void Transfer(T& value);                                  // 0x00431102

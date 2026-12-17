@@ -1,9 +1,12 @@
 // Leaf: ?Transfer@CFlammableDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer_004e59e1@CPersistContext@@QAEXPAX@Z).
 #pragma optimize("s",on)
 struct Field { unsigned char b[4]; };
+class CFireEffectCreationSet;   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
     template <class T> void Transfer(T& value);                 // 0x00431102 Transfer(long&)
-    void Transfer_004e59e1(void* value);            // 0x004E59E1 per-type transfer instantiation, element type not attributed
+    
 };
 class CFlammableDef { public:
     unsigned char _pad[0x24];
@@ -21,6 +24,6 @@ void CFlammableDef::Transfer(CPersistContext& ctx)
     ctx.Transfer(*(float*)(&f1));
     ctx.Transfer(*(float*)(&f2));
     ctx.Transfer(*(float*)(&f3));
-    ctx.Transfer_004e59e1(&f4);
+    ctx.Transfer(*(CFireEffectCreationSet*)(&f4));
 }
 // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CFlammableDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.

@@ -1,0 +1,6 @@
+HEAD	00675e20 (strong) v 0x00431102 (strong): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+HEAD	00675e20 (strong) v 0x0045228F (strong): ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+HEAD	00675e20 (strong) v 0x0043314A (strong): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+HEAD	00675e20 (pickany) v 0x00431493 (strong): ??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$all
+HEAD	00675e20 (pickany) v 0x00466813 (strong): ??$TransferMap@MW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@MU?$less@W4
+HEAD	00676740 (pickany) v 0x00675B10 (strong): ??1CRandomAppearanceMorph@@QAE@XZ

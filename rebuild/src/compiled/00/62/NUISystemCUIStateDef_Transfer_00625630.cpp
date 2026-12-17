@@ -1,4 +1,5 @@
 // NUISystem::CUIStateDef::Transfer(CPersistContext& context) -- persist one UI state definition: graphic index, position, zoom, colour, update time, change type, linear flag, change flag and the list of children it leaves alone
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the state-change transfer binds the one-argument template spelling ??$Transfer@W4EStateChangeType@NUISystem@@@CPersistContext@@QAEXAAW4EStateChangeType@NUISystem@@@Z (was the non-template overload).
 // Leaf: ?Transfer@CUIStateDef@NUISystem@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00625630, 167 bytes (+ int3 padding), virtual, `ret 4`.
 // Identity: vtable slot 18 of NUISystem::CUIStateDef (vtable 0x0125871C, RTTI `.?AVCUIStateDef@NUISystem@@`), the
@@ -21,7 +22,6 @@ enum EStateChangeType { STATE_CHANGE_TYPE_NONE };
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);                  // 0x00431020
-    void Transfer(NUISystem::EStateChangeType& value);    // 0x006256E0
     void Transfer(CULongVector& value);                   // 0x00464841
 };
 

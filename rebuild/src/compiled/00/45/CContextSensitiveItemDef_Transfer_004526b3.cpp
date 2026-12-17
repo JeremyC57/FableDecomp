@@ -1,8 +1,11 @@
 // Leaf: ?Transfer@CContextSensitiveItemDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?PersistA_004526f7@CPersistContext@@QAEXPAX@Z).
 #pragma optimize("s",on)
 struct Field { unsigned char b[4]; };
+enum EContextSensitiveType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:
-    void PersistA_004526f7(void* p);
+    
     template <class T> void Transfer(T& value);
 };
 class CContextSensitiveItemDef { public:
@@ -17,7 +20,7 @@ class CContextSensitiveItemDef { public:
 
 void CContextSensitiveItemDef::Transfer(CPersistContext& ctx)
 {
-    ctx.PersistA_004526f7(&f0);
+    ctx.Transfer(*(EContextSensitiveType*)(&f0));
     ctx.Transfer(*(long*)(&f1));
     ctx.Transfer(*(long*)(&f2));
     ctx.Transfer(*(long*)(&f3));

@@ -1,4 +1,6 @@
 // CTavernGameCardBaseDef::Transfer(CPersistContext& context) -- persist the CTavernGameCardBaseDef's fields (18 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAVCRGBColour@@@Z).
 // Leaf: ?Transfer@CTavernGameCardBaseDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004F9A90, 211 bytes, virtual thiscall `ret 4`; size-optimised def TU (every member address through eax; the entry is 16-aligned by chance).
 // Identity (proven): CTavernGameCardBaseDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -75,7 +77,7 @@ public:
 };
 class CPersistContext {
 public:
-    void Transfer(CRGBColour& value);                            // 0x004595A3
+    
     void Transfer(C2DVector& value);                             // 0x004568BC
     template <class T> void TransferVectorOfSubComponents(std::vector<T>& value);   // TLC release persist macro form (Ego_r/FableWin ??$TransferVectorOfSubComponents@V..@@@CPersistContext@@)
     // TransferVectorOfSubComponents<CCardPositionsDef> 0x004F9C07

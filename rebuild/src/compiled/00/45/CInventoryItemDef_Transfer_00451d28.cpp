@@ -1,4 +1,6 @@
 // CInventoryItemDef::Transfer(CPersistContext& context) -- persist the CInventoryItemDef's fields (20 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EInventoryActionType@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EInventoryObjectOrientation@@@Z, ?Transfer@CPersistContext@@QAEXAAW4ETCInterfaceType@@@Z, ?Transfer@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EUIInventoryCategory@@@Z).
 // Leaf: ?Transfer@CInventoryItemDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00451D28, 233 bytes, virtual thiscall `ret 4`; size-optimised def TU (unaligned entry, every member address through eax).
 // Identity (proven): CInventoryItemDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -21,11 +23,11 @@ enum EUIInventoryCategory { };                              // enumerators not n
 class CPersistContext {
 public:
     template <class T> void Transfer(T& value);                        // 0x00451E11
-    void Transfer(EInventoryActionType& value);                  // 0x00451E59
-    void Transfer(ETCInterfaceType& value);                      // 0x00451EFD
-    void Transfer(EInventoryObjectOrientation& value);           // 0x00451FA1
-    void Transfer(ETutorialCategory& value);                     // 0x00452045
-    void Transfer(EUIInventoryCategory& value);                  // 0x00452086
+    
+    
+    
+    
+    
 };
 class CInventoryItemDef {
 public:

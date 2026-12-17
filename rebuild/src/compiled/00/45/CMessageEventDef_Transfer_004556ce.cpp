@@ -1,9 +1,13 @@
 // Leaf: ?Transfer@CMessageEventDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?TransferB_00455712@CPersistContext@@QAEXPAX@Z, ?TransferC@CPersistContext@@QAEXPAX@Z).
 #pragma optimize("s",on)
+enum EMessageEventType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
+enum EReactionSpeechType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:
     template <class T> void Transfer(T& value);
-    void TransferB_00455712(void* p);
-    void TransferC(void* p);
+    
+    
 };
 class CMessageEventDef { public:
     char pad[0x38];
@@ -21,7 +25,7 @@ void CMessageEventDef::Transfer(class CPersistContext& ctx)
     ctx.Transfer(*(long*)(&message->f3c));
     ctx.Transfer(*(long*)(&message->MaxSeenRadius));
     ctx.Transfer(*(long*)(&message->MaxHeardRadius));
-    ctx.TransferB_00455712(&message->ReactionSpeechType);
-    ctx.TransferC(&message->Lifespan);
+    ctx.Transfer(*(EMessageEventType*)(&message->ReactionSpeechType));
+    ctx.Transfer(*(EReactionSpeechType*)(&message->Lifespan));
 }
 // Flatten route (flatten_pilot v4, NF324): CMessageEventDef_Transfer -> CMessageEventDef::Transfer, the RTTI-placed PDB member; class model: the row's local class model.

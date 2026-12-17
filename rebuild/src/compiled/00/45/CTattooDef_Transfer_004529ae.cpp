@@ -1,4 +1,6 @@
 // CTattooDef::Transfer(CPersistContext& context) -- persist the CTattooDef's fields (15 typed binary transfers) in the def's own TRANSFER order
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z).
 // Leaf: ?Transfer@CTattooDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004529AE, 178 bytes, virtual thiscall `ret 4`; size-optimised def TU (unaligned entry, every member address through eax).
 // Identity (proven): CTattooDef::Transfer(CPersistContext&); evidence: slot 18 (the def Transfer slot, as the landed CHeroCombatDef 0x004665B6) of
@@ -17,7 +19,7 @@ enum ECompositeBlendType { };                               // enumerators not n
 class CPersistContext {
 public:
     template <class T> void Transfer(T& value);                           // 0x00431143
-    void Transfer(ECompositeBlendType& value);                   // 0x00452A60
+    
 };
 class CTattooDef {
 public:

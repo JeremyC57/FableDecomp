@@ -1,4 +1,6 @@
 // Leaf: ?Transfer@CEntitySoundDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer_00470301@CPersistContext@@QAEXPAJ@Z).
 #pragma optimize("s",on)
 // CPersistable_004702c8::Transfer(CPersistContext&) -- 4 members at +0x28..+0x50 handed to the context's typed transfer helpers (0x00431061, 0x00431102, 0x00431143, 0x00470301)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004702C8, oracle length 57 bytes.
@@ -11,9 +13,10 @@
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
 class CCharString;
+class CSoundMap;   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:
     template <class T> void Transfer(T& value);   // 0x00431061
-    void Transfer_00470301(long* value);   // 0x00470301
+    
 };
 
 struct CEntitySoundDef {
@@ -29,7 +32,7 @@ struct CEntitySoundDef {
 
 void CEntitySoundDef::Transfer(CPersistContext& context)
 {
-    context.Transfer_00470301(&m_28);
+    context.Transfer(*(CSoundMap*)(&m_28));
     context.Transfer(*(CCharString*)(&m_48));
     context.Transfer(*(float*)(&m_4c));
     context.Transfer(*(long*)(&m_50));

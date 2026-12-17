@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(ECreatureInteractionType& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<ECreatureInteractionType> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4ECreatureInteractionType@@@CPersistContext@@QAEXAAW4ECreatureInteractionType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00671DD0, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `ECreatureInteractionType`; evidence: its only caller CThingCreatureDef::Transfer 0x00671600 (vtable 0x0125B2DC slot 18, RTTI .?AVCThingCreatureDef@@) passes +0xEC = Ego_r CThingCreatureDef::CreatureInteractionType (PDB +0xF4; NavigatorTypes is a 12-byte vector)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

@@ -1,0 +1,1 @@
+00675e20.obj : error LNK2005: "public: void __thiscall CPersistContext::Transfer<unsigned long>(unsigned long &)" (??$Transfer@K@CPersistContext@@QAEXAAK@Z) already defined in 00431020.obj

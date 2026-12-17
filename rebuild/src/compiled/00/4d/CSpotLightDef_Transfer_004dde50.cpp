@@ -1,4 +1,6 @@
 // CSpotLightDef::Transfer(CPersistContext& context) -- persist the def's fields one by one (Colour, InnerRadius, OuterRadius, Width, Flicker, FlickerSpeed, Angle)
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the float transfer binds the one-argument template
+//   spelling ??$Transfer@M@CPersistContext@@QAEXAAM@Z of 0x00431061 (was the non-template overload; the other overloads are not called here).
 // Leaf: ?Transfer@CSpotLightDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DDE50, 90 bytes (size-optimised def TU, odd entry), thiscall, `ret 4`.
 // Identity: CSpotLightDef::Transfer(CPersistContext&) -- proven; evidence: the catalogue row is this virtual (manifest
@@ -13,7 +15,6 @@ class CPersistContext {
 public:
     void Transfer(unsigned long& value);                   // 0x00431020
     void Transfer(long& value);                            // 0x00431102
-    void Transfer(float& value);                           // 0x00431061
     void Transfer(bool& value);                            // 0x0043314A
     template <class T> void Transfer(T& value);            // enum / class instances in this TU
 };

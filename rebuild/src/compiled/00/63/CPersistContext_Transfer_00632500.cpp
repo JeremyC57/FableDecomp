@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(NUISystem::EActionType& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<NUISystem::EActionType> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4EActionType@NUISystem@@@CPersistContext@@QAEXAAW4EActionType@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00632500, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `NUISystem::EActionType`; evidence: its 16 call sites in NUISystem::CUIDef::Transfer 0x00631C60 (vtable 0x01259F8C slot 18, RTTI .?AVCUIDef@NUISystem@@) pass +0xC4..+0x100 = Ego_r CUIDef::Action .. ActionOnDraggedDown (PDB +0xE0..+0x11C, all EActionType)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

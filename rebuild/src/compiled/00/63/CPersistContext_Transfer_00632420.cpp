@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(EEngineGraphicType& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<EEngineGraphicType> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4EEngineGraphicType@@@CPersistContext@@QAEXAAW4EEngineGraphicType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00632420, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `EEngineGraphicType`; evidence: its only caller NUISystem::CUIDef::Transfer 0x00631C60 (vtable 0x01259F8C slot 18, RTTI .?AVCUIDef@NUISystem@@) passes +0xA0 = Ego_r CUIDef::MeshType (PDB +0xBC; five 12-byte vectors and a 12-byte map before it; W4EEngineGraphicType@@)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

@@ -1,4 +1,6 @@
 // Leaf: ?Transfer@CHeroMorphDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer_004e7822@CPersistContext@@QAEXPAJ@Z, ?Transfer_004e788a@CPersistContext@@QAEXPAJ@Z, ?Transfer_004e78f2@CPersistContext@@QAEXPAJ@Z).
 #pragma optimize("s",on)
 // CPersistable_004e77e9::Transfer(CPersistContext&) -- 4 members at +0x28..+0x58 handed to the context's typed transfer helpers (0x004E7822, 0x004E788A, 0x004E78F2)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E77E9, oracle length 57 bytes.
@@ -10,10 +12,16 @@
 // context (3 distinct helpers, one per member type; their labels are propagated so they are
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
-class CPersistContext { public:
-    void Transfer_004e7822(long* value);   // 0x004E7822
-    void Transfer_004e788a(long* value);   // 0x004E788A
-    void Transfer_004e78f2(long* value);   // 0x004E78F2
+class CTextureMorphs;   // PLAN5 P4A_TR1: the Transfer<T> argument type
+class CSkeletalMorphs;   // PLAN5 P4A_TR1: the Transfer<T> argument type
+class CParticleMorphs;   // PLAN5 P4A_TR1: the Transfer<T> argument type
+class CPersistContext {
+public:
+    template <class T> void Transfer(T& value);   // the one-argument CPersistContext::Transfer<T> (PLAN5 P4A_TR1)
+ public:
+    
+    
+    
 };
 
 struct CHeroMorphDef {
@@ -31,9 +39,9 @@ struct CHeroMorphDef {
 
 void CHeroMorphDef::Transfer(CPersistContext& context)
 {
-    context.Transfer_004e7822(&m_28);
-    context.Transfer_004e788a(&m_38);
-    context.Transfer_004e78f2(&m_48);
-    context.Transfer_004e78f2(&m_58);
+    context.Transfer(*(CTextureMorphs*)(&m_28));
+    context.Transfer(*(CSkeletalMorphs*)(&m_38));
+    context.Transfer(*(CParticleMorphs*)(&m_48));
+    context.Transfer(*(CParticleMorphs*)(&m_58));
 }
 // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?Transfer@CHeroMorphDef@@UAEXAAVCPersistContext@@@Z); evidence: RTTI vtable slot + PDB name set.

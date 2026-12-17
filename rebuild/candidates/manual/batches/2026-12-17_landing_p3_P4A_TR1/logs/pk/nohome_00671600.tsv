@@ -1,0 +1,11 @@
+??$__equal_to@W4ENavigatorType@@@std@@YI?AU?$equal_to@W4ENavigatorType@@@0@PAW4ENavigatorType@@@Z
+??$__value_type@W4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PBW41@@Z
+??$adjacent_find@PAW4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PAW41@0@Z
+??$unique@PAW4ENavigatorType@@@std@@YIPAW4ENavigatorType@@PAW41@0@Z
+??$unique_copy@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00@Z
+??0?$equal_to@W4ENavigatorType@@@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ
+?end@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ

@@ -1,4 +1,6 @@
 // Leaf: ?Transfer@COpinionPersonalityDef@@UAEXAAVCPersistContext@@@Z
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer_0045e808@CPersistContext@@QAEXPAJ@Z).
 #pragma optimize("s",on)
 // CPersistable_0045e7cf::Transfer(CPersistContext&) -- 4 members at +0x3c..+0x50 handed to the context's typed transfer helpers (0x00431061, 0x0043314A, 0x0045E808, 0x0045EBFD)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045E7CF, oracle length 57 bytes.
@@ -10,9 +12,10 @@
 // context (4 distinct helpers, one per member type; their labels are propagated so they are
 // named by address). The last member's address is formed in place (`add esi,N`). Member types
 // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
+class COpinionPersonalityTraits;   // PLAN5 P4A_TR1: the Transfer<T> argument type
 class CPersistContext { public:
     template <class T> void Transfer(T& value);   // 0x00431061
-    void Transfer_0045e808(long* value);   // 0x0045E808
+    
     void Transfer_0045ebfd(long* value);   // 0x0045EBFD
 };
 
@@ -29,7 +32,7 @@ struct COpinionPersonalityDef {
 
 void COpinionPersonalityDef::Transfer(CPersistContext& context)
 {
-    context.Transfer_0045e808(&m_3c);
+    context.Transfer(*(COpinionPersonalityTraits**)(&m_3c));
     context.Transfer(*(bool*)(&m_40));
     context.Transfer_0045ebfd(&m_44);
     context.Transfer(*(float*)(&m_50));

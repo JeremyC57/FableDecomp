@@ -1,4 +1,5 @@
 // CEnvironmentDef::Transfer(CPersistContext& context) -- persist the environment definition: the colour lookup texture name, the lookup rows, sea/water/weather texture ids and the lightning/cloud/lake floats, each through the context's typed transfer helper
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the long / float transfers bind the one-argument template spellings ??$Transfer@J@ / ??$Transfer@M@CPersistContext@@QAEXAAJ@Z / QAEXAAM@Z (were ?TransferBinary@CPersistContext@@QAEXPAJ@Z / QAEXPAM@Z).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004558DF, length 830 bytes (virtual, `?Transfer@CEnvironmentDef@@UAEXAAVCPersistContext@@@Z`).
 // Callees (typed CPersistContext transfers of the definition module; the catalog's "CEngineLightingManager::UpdateShadowScene"
 // labels on 0x00431102/0x00431061 are propagated): CCharString 0x00431143, long 0x00431102, float 0x00431061.
@@ -6,14 +7,12 @@
 // CSoundThemeDef 0x0046329E): ColourLookupTexture +0x3c ... WaterLakeMaximumFlowSpeed +0x130.
 // TU: the unaligned 0x43xxxx-0x46xxxx definition band is size-optimised (`optimize("s", on)`).
 // Shape: the members are transferred in source order of the def file, not layout order (the Sea*/Day*/BumpMap groups move).
-// Leaf: Transfer
+// Leaf: ?Transfer@CEnvironmentDef@@UAEXAAVCPersistContext@@@Z
 #pragma optimize("s", on)
 class CCharString { public: void* Data; };
 
 class CPersistContext { public:
-    template <class T> void Transfer(T& value);               // 0x00431143
-    void TransferBinary(long* value);                // 0x00431102
-    void TransferBinary(float* value);               // 0x00431061
+    template <class T> void Transfer(T& value);               // 0x00431143, 0x00431102 (long), 0x00431061 (float): the one-argument CPersistContext::Transfer<T>
 };
 
 class CEnvironmentDef { public:
@@ -86,65 +85,65 @@ class CEnvironmentDef { public:
 void CEnvironmentDef::Transfer(CPersistContext& context)
 {
     context.Transfer(ColourLookupTexture);
-    context.TransferBinary(&DiffuseLookupRow);
-    context.TransferBinary(&AmbientLookupRow);
-    context.TransferBinary(&BacklightLookupRow);
-    context.TransferBinary(&ReflectionLookupRow);
-    context.TransferBinary(&MistEffectColourLookupRow);
-    context.TransferBinary(&FogColourLookupRow);
-    context.TransferBinary(&FogAlphaLookupRow);
-    context.TransferBinary(&SunColourLookupRow);
-    context.TransferBinary(&CloudColourLookupRow);
-    context.TransferBinary(&MoonColourLookupRow);
-    context.TransferBinary(&StarsColourLookupRow);
-    context.TransferBinary(&SunFlareColourLookupRow);
-    context.TransferBinary(&LensFlareColourLookupRow);
-    context.TransferBinary(&SkyGradientTopLookupRow);
-    context.TransferBinary(&SkyGradientTopAlphaLookupRow);
-    context.TransferBinary(&SkyGradientBottomLookupRow);
-    context.TransferBinary(&SkyGradientBottomAlphaLookupRow);
-    context.TransferBinary(&SunlightAttenuatorColourLookupRow);
-    context.TransferBinary(&DiffuseClampAngle);
-    context.TransferBinary(&SunlightAttenuatorAngleFadeStart);
-    context.TransferBinary(&SunlightAttenuatorAngleFadeEnd);
-    context.TransferBinary(&WaterColourLookupRow);
-    context.TransferBinary(&SeaColourLookupRow);
-    context.TransferBinary(&GlowThresholdColourLookupRow);
-    context.TransferBinary(&GlowBloomColourLookupRow);
-    context.TransferBinary(&SeaTexture);
-    context.TransferBinary(&SeaRadius);
-    context.TransferBinary(&SeaFlatSectionStart);
-    context.TransferBinary(&SeaFlatSectionEnd);
-    context.TransferBinary(&DayStartTime);
-    context.TransferBinary(&DaySpeed);
-    context.TransferBinary(&MistAlphaGraphic);
-    context.TransferBinary(&MistAlphaGraphicPC);
-    context.TransferBinary(&IceBumpMap);
-    context.TransferBinary(&IceBumpMapPC);
-    context.TransferBinary(&IceTexture);
-    context.TransferBinary(&WaterEdgeAlphaMap);
-    context.TransferBinary(&WaterSurfMap);
-    context.TransferBinary(&WaterBumpMapPC);
-    context.TransferBinary(&WaterBumpMap);
-    context.TransferBinary(&WaterBumpMap2);
-    context.TransferBinary(&SeaBumpMapPC);
-    context.TransferBinary(&SeaBumpMap);
-    context.TransferBinary(&SeaBumpMap2);
-    context.TransferBinary(&WaterEnvMapOverlayTexture);
-    context.TransferBinary(&RainTexture);
-    context.TransferBinary(&RainTexturePC);
-    context.TransferBinary(&SnowTexture);
-    context.TransferBinary(&RainSplashParticle);
-    context.TransferBinary(&LightningFadeInDuration);
-    context.TransferBinary(&LightningFadeOutDuration);
-    context.TransferBinary(&LightningFlashDuration);
-    context.TransferBinary(&LightningRainThreshold);
-    context.TransferBinary(&LightningTheme);
-    context.TransferBinary(&CloudSpeedMultiplier);
-    context.TransferBinary(&CloudMaxSpeed);
-    context.TransferBinary(&CloudTextureCoordMultiplier);
-    context.TransferBinary(&CloudTextureCoordOffset);
-    context.TransferBinary(&CloudHeightOffset);
-    context.TransferBinary(&WaterLakeMinimumFlowSpeed);
-    context.TransferBinary(&WaterLakeMaximumFlowSpeed);
+    context.Transfer(DiffuseLookupRow);
+    context.Transfer(AmbientLookupRow);
+    context.Transfer(BacklightLookupRow);
+    context.Transfer(ReflectionLookupRow);
+    context.Transfer(MistEffectColourLookupRow);
+    context.Transfer(FogColourLookupRow);
+    context.Transfer(FogAlphaLookupRow);
+    context.Transfer(SunColourLookupRow);
+    context.Transfer(CloudColourLookupRow);
+    context.Transfer(MoonColourLookupRow);
+    context.Transfer(StarsColourLookupRow);
+    context.Transfer(SunFlareColourLookupRow);
+    context.Transfer(LensFlareColourLookupRow);
+    context.Transfer(SkyGradientTopLookupRow);
+    context.Transfer(SkyGradientTopAlphaLookupRow);
+    context.Transfer(SkyGradientBottomLookupRow);
+    context.Transfer(SkyGradientBottomAlphaLookupRow);
+    context.Transfer(SunlightAttenuatorColourLookupRow);
+    context.Transfer(DiffuseClampAngle);
+    context.Transfer(SunlightAttenuatorAngleFadeStart);
+    context.Transfer(SunlightAttenuatorAngleFadeEnd);
+    context.Transfer(WaterColourLookupRow);
+    context.Transfer(SeaColourLookupRow);
+    context.Transfer(GlowThresholdColourLookupRow);
+    context.Transfer(GlowBloomColourLookupRow);
+    context.Transfer(SeaTexture);
+    context.Transfer(SeaRadius);
+    context.Transfer(SeaFlatSectionStart);
+    context.Transfer(SeaFlatSectionEnd);
+    context.Transfer(DayStartTime);
+    context.Transfer(DaySpeed);
+    context.Transfer(MistAlphaGraphic);
+    context.Transfer(MistAlphaGraphicPC);
+    context.Transfer(IceBumpMap);
+    context.Transfer(IceBumpMapPC);
+    context.Transfer(IceTexture);
+    context.Transfer(WaterEdgeAlphaMap);
+    context.Transfer(WaterSurfMap);
+    context.Transfer(WaterBumpMapPC);
+    context.Transfer(WaterBumpMap);
+    context.Transfer(WaterBumpMap2);
+    context.Transfer(SeaBumpMapPC);
+    context.Transfer(SeaBumpMap);
+    context.Transfer(SeaBumpMap2);
+    context.Transfer(WaterEnvMapOverlayTexture);
+    context.Transfer(RainTexture);
+    context.Transfer(RainTexturePC);
+    context.Transfer(SnowTexture);
+    context.Transfer(RainSplashParticle);
+    context.Transfer(LightningFadeInDuration);
+    context.Transfer(LightningFadeOutDuration);
+    context.Transfer(LightningFlashDuration);
+    context.Transfer(LightningRainThreshold);
+    context.Transfer(LightningTheme);
+    context.Transfer(CloudSpeedMultiplier);
+    context.Transfer(CloudMaxSpeed);
+    context.Transfer(CloudTextureCoordMultiplier);
+    context.Transfer(CloudTextureCoordOffset);
+    context.Transfer(CloudHeightOffset);
+    context.Transfer(WaterLakeMinimumFlowSpeed);
+    context.Transfer(WaterLakeMaximumFlowSpeed);
 }

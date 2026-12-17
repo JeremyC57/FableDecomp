@@ -1,4 +1,5 @@
 // CShopDef::Transfer(CPersistContext&) -- serialise every CShopDef field through the persist context
+// Leaf: ?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z
 // Retail 0x004ECB4D, 489 bytes, `ret 4`. One CPersistContext::Transfer overload per member, in declared
 // order except PreferredShopkeeper (+0x94) comes after IsStockDisplayPermanent, the tattoo flag before the
 // barber flag, and MinPriceMultiplierForItemToBeWanted before AlwaysOpen.

@@ -1,5 +1,5 @@
 // CPersistContext::Transfer(NUISystem::ETextAlignement& value) -- binary-only, unnamed enum transfer: CRC-check the empty key, then binary load through CPersistTraits<NUISystem::ETextAlignement> or binary save as a long; the other modes do nothing
-// Leaf: ??$Transfer@
+// Leaf: ??$Transfer@W4ETextAlignement@NUISystem@@@CPersistContext@@QAEXAAW4ETextAlignement@NUISystem@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006325E0, 80 bytes (body 0x4C + int3 padding), thiscall `ret 4`.
 // Identity: T = `NUISystem::ETextAlignement`; evidence: its only caller NUISystem::CUIDef::Transfer 0x00631C60 (vtable 0x01259F8C slot 18, RTTI .?AVCUIDef@NUISystem@@) passes +0x1FC = Ego_r CUIDef::Alignement (PDB +0x22C: 8 vectors and 3 maps, 4 bytes shorter each, plus the def base)
 //   Family G002 (12 byte-identical bodies, one COMDAT per enum: no ICF in retail, so each address is one T; the bodies sit

@@ -1,4 +1,6 @@
 // CSpecialAbilitiesGhostSwordDef::Transfer(CPersistContext& context) -- persist the def's fields one by one (TimeOfSummon[0], TimeOfSummon[1], TimeOfSummon[2], TimeOfSummon[3], FadeInTime, FadeOutTime, CreationDistance)
+// PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAM@Z).
 // Leaf: ?Transfer@CSpecialAbilitiesGhostSwordDef@@UAEXAAVCPersistContext@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00457A0D, 90 bytes (size-optimised def TU, odd entry), thiscall, `ret 4`.
 // Identity: CSpecialAbilitiesGhostSwordDef::Transfer(CPersistContext&) -- proven; evidence: the catalogue row is this virtual (manifest
@@ -12,7 +14,7 @@ class CPersistContext {
 public:
     void Transfer(unsigned long& value);                   // 0x00431020
     void Transfer(long& value);                            // 0x00431102
-    void Transfer(float& value);                           // 0x00431061
+    
     void Transfer(bool& value);                            // 0x0043314A
     template <class T> void Transfer(T& value);            // enum / class instances in this TU
 };

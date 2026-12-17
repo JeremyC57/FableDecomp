@@ -1,0 +1,49 @@
+orphan check: 45 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16108 live self addresses added)
+orphan check: 45 symbols lose their last address
+orphan check: 27963 landed candidate objects
+orphan check: symbol cache 27963 hits, 0 compiled ($S/orphan_cache)
+  ??$Transfer@W4EInventoryCategoryIdentifier@@@CPersistContext@@QAEXAAW4EInventoryCategoryIdentifier@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Accept@CTransferData@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAbilityDef_Transfer@@YIXPAVCAbilityDef@@PAXPAUCTransferData@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PersistA_004526f7@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAVCRGBColour@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAVCSoundMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EHeroExperienceStatCategory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EHeroTitle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EInventoryActionType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EInventoryObjectOrientation@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EMinimapThemeType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EPerceivedThingType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EPointLightChannelEffect@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EStateChangeType@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4ETCInterfaceType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EUIInventoryCategory@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EWaterType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EWeaponClass@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EWeaponType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EWorldMapNameGraphic@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferA@CPersistContext@@QAEXPAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferB_00455712@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinary@CPersistContext@@QAEXPAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferC@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferExpressionType@CPersistContext@@QAEXAAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferGameEvent@CPersistContext@@QAEXAAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_0045e808@CPersistContext@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_00470301@CPersistContext@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004ddecb@CPersistContext@@QAEXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004de566@CPersistContext@@QAEXPAUCMember@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004dedda@CPersistContext@@QAEXPAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004e59e1@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004e7822@CPersistContext@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004e788a@CPersistContext@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer_004e78f2@CPersistContext@@QAEXPAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Xfer_00459363@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Xfer_00464b9a@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Xfer_004ea21e@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
