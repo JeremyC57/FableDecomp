@@ -58,6 +58,19 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
+**Round 24 (2026-12-17): units by class, continued.** Round 23 handed over P4A_CST1 (10 moves, landed c2f0cf991e), P4A_GEV1 (7) and
+P4A_CIV1 (5). The class-by-class rules of round 23 below still hold (unit list `$S/p4a/units_r23.tsv`, refiltered by a fresh tracker
+run into `$S/p4a/open_now`; standing header grant; five or more moves per kit). Worktree `$S/wt_p4a24`. Hand each kit over as soon as it
+passes. After a compile timeout, stop orphaned cl.exe processes your own run started.
+Order:
+1. **CWorldMap** (14 left: B2 x2, B3, B5, B6b x6, B6d, B7, C10, E2), rebased on P4A_CIV1 once it has landed (`$S/landq.done`).
+2. **CShaderRenderManager 11, CGameCameraManager 10, CGroundNavigatorExternalInterface_Methods 10 (E3), CHandleBasedMemoryPool 8**, then
+   the classes of five or more open records by size. Bundle two small classes that share a header or TU.
+3. **CThingSearchTools C7 rows** 0x00685EE0 / 0x00914AA0 (P4A_CST1 has landed) with the FIRSTLEAFTHING / BESTLEAFTHING opt-ins, if they
+   ride a kit of five.
+Not now: the 18 CThingSearchTools 6b rows (binder ports first), the 14 CIVCountedPointeeBase rows, the GetEvent leftovers. S2_CST's
+pending folder is an old, unqueued kit; ignore it.
+
 **Round 23 (2026-12-17): units by class.** Round 22 handed over P4A_C7I (7 moves), P4A_B2A (5) and P4A_B6A (5). Family-by-family kits
 now yield 5 to 7 moves, because most rows left need a class model. So this round goes **class by class**: one unit = one class (or one
 member-template family), every open lane-A record of that class in one kit, across families (B2 / B3 / B5 / B6a-d / C7 / E2 / E3), with
@@ -104,6 +117,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round22.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round23.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
