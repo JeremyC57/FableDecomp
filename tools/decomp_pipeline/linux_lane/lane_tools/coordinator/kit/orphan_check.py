@@ -209,12 +209,16 @@ def symbols(a):
     if not compile_row(a, o): return None, None, None
     stat['compiled'] += 1; _, ys = coff(o)
     d = {y['name'] for y in ys.values() if y['sec'] > 0 and y['cls'] in (2, 3)}; u = {y['name'] for y in ys.values() if y['sec'] == 0 and y['cls'] == 2}
-    open(k + '.tmp', 'w', encoding='utf-8').write(''.join(f'D\t{n}\n' for n in sorted(d)) + ''.join(f'U\t{n}\n' for n in sorted(u))); os.replace(k + '.tmp', k)
-    old = sorted((x for x in os.listdir(CACHE) if x.startswith(a + '.') and x.endswith('.tsv')), key=lambda x: os.path.getmtime(os.path.join(CACHE, x)))
+    tmp = '%s.%d.tmp' % (k, os.getpid())   # (PLAN5) per-process tmp name: two concurrent builds share orphan_cache
+    open(tmp, 'w', encoding='utf-8').write(''.join(f'D\t{n}\n' for n in sorted(d)) + ''.join(f'U\t{n}\n' for n in sorted(u))); os.replace(tmp, k)
+    old = sorted((x for x in os.listdir(CACHE) if x.startswith(a + '.') and x.endswith('.tsv')), key=lambda x: _mtime(os.path.join(CACHE, x)))
     for x in old[:-KEEP]:   # the cache keeps the newest KEEP texts of a row (the tip's and the one before it), so it stays about one entry a row
         try: os.remove(os.path.join(CACHE, x))
         except OSError: pass
     return d, u, o
+def _mtime(p):   # (PLAN5) a concurrent build may evict the entry between listdir and stat
+    try: return os.path.getmtime(p)
+    except OSError: return 0
 def one(a):
     res = []; d, u, o = symbols(a)
     if d is None: return [(s, a, 'compile', 'COMPILE_FAIL') for s in sorted(cand[a])]
