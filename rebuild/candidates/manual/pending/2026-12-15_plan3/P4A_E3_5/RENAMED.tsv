@@ -1,0 +1,6 @@
+old_symbol	target
+?CanRelocateData@C3DMesh2_Retail@@QAE_NJ@Z	00a8ca00
+?GetChunkDescription@C3DAnimFileTimingEventChunk_Methods@@QAE?AVCCharString@@XZ	00aaeab0
+_CLevelLoader_SuspendableProcess	006c27d0
+?U@C@@QAEXAAUP@@K@Z	00bb6980
+?ConstructFromParams@CTCPhysicsBase_Methods@@QAEXABUCTCPhysicsBaseParams@@@Z	006af700

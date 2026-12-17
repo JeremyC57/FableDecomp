@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_006c2710	006c2710	006c27d0	P4A_E3_5: the forwarder now jumps to ?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ (the landed descriptive self of 0x006C2710)
+add	?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ	006c2710	006c27d0	P4A_E3_5: CLevelLoader::SuspendableProcess tail-jumps here
+delete	?Method@C@@QAEXH@Z	00b8fd40	00bb6980	P4A_E3_5: CEngineInternalPrimitiveWeatherMask::Update now calls the PDB-named base member
+add	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z	00b8fd40	00bb6980	P4A_E3_5: CEngineInternalPrimitiveWeatherMask::Update calls the protected base member (Ego_r + FableWin)
