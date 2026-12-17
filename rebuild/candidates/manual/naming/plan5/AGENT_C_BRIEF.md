@@ -46,7 +46,24 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 - **Decisions** `plan5/tools/decisions_check.py --pending --rows <rows.txt> <kit>/DECISIONS.tsv` before you edit.
 
 ## Work order
-**Round 7 (2026-12-17).** Round 6 handed over P5C_HEAP_2 (d8084381a9, 9 moves) and P5C_CVA_1 (00eca3837c, 5 moves; landed a8db6a1655).
+**Round 8 (2026-12-17).** Round 7 handed over P5C_C3_3 (5a9feb2e4e, 10 moves; landed 1528c02d7d) and P5C_DM_1 (3fcc3fce05, 24 moves).
+`$S/p4c/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4c8` (`sed s/wt_p4c7/wt_p4c8/g` on the round-7 scripts). The stale-list
+rule holds: run the tracker into `$S/p4c/open_now` and skip records not in OPEN.tsv; rerun after each kit lands. After a compile timeout,
+stop orphaned cl.exe processes your own run started (`ps -eo pid,ppid,etime,args | grep cl.exe`, PPid 1, /Fo under your lane).
+Order:
+1. **The 18 CDefinitionManager GetDef clash rows** (`$S/p4c/dm/clash_rows.txt`, STRONGDEF.txt), by the U228 ruling: a caller holding a
+   strong `template <>` specialization drops it and takes the instance from `engine/CDefinitionManager.h`'s member template (a pick-any
+   copy of the home through the S2_SUBDEF-4 helper); a caller with a differing stand-in body becomes an Option S thin row or takes the
+   header body so the copies compare IDENTICAL. Base on P5C_DM_1 once it has landed (`$S/landq.done`). One kit if it reaches five moves
+   in one build round per unit; otherwise one T3 line per clashing caller and go on. 006b2660 / 00cde280 (callers 006b1900 / 00ec2240)
+   ride here if the same route fits.
+2. **The rest of the CDefinitionManager unit**: the B6d GetDef rows with their callers, 009acca0, B2 / B3 / B5. C7 / C10 / C11 GetDef
+   records whose target no PDB set holds take a descriptive line only with a binder-count or behaviour basis.
+3. **The shared rows 0x008E0780 / 0x0090FB60 / 0x00BFD290** (free since P4A_C7I landed at 215a528c4b), in whichever unit kit they fit.
+4. **Next units by size** (`_$E2`, `pair<>`, `sort_heap<>`, ...), one header per kit; B7 0x0125FEE4 with 0x006E1F80 / 0x00B0F670.
+5. C3 left: 01382998 once S2_SIZE2 lands; 013ca868 / 013ca8a0 / 013ca9f8 / 013b8b04 / 0129ba48 when a unit opens their scope.
+
+**Round 7 (2026-12-17), done.** Round 6 handed over P5C_HEAP_2 (d8084381a9, 9 moves) and P5C_CVA_1 (00eca3837c, 5 moves; landed a8db6a1655).
 `$S/p4c/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4c7`: make round-7 scripts from the round-6 ones (`sed s/wt_p4c6/wt_p4c7/g`).
 **Stale lists:** the assign/ files date from the 14:04 census. Before you pick records, run
 `python3 tools/decomp_pipeline/naming_status.py --out $S/p4c/open_now` in your worktree (about 8 s) and skip any record not in
@@ -91,6 +108,6 @@ The efficiency budget is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round6.md first);
+  - write `$S/p4c/PAUSE_STATE.md` (state, queue, lessons; copy the old one to PAUSE_STATE_round7.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
