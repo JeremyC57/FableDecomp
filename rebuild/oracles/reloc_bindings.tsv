@@ -8052,7 +8052,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?_M_allocate_and_copy@?$vector@VCCardDef@@@std@@QAEPAVCCardDef@@IPBV3@0@Z	004ec10f	004ebf32
 ?_M_clear@?$vector@VCCardDef@@@std@@QAEXXZ	004ec01c	004ebf32
 ??0?$_Vector_base@VCDefString@@@std@@QAE@IABU?$allocator@VCDefString@@@1@@Z	004ec4f2	004ec4b0
-?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QBEXAAUCDataOutputStreamWriter@@ABVCObjectAugmentationParticleSet@@@Z	004e959d	004ec85a
 ?g_DefaultBulletTimeSlowdown@@3JA	01378d00	004c5fa0
 ?LoadFromFile@CCRCSymbolMap@@QAE_NABVCWideString@@ABVCCharString@@@Z	00a39010	004cdb10
 ?g_MiscDefTypesSymbolMap@@3VCCRCSymbolMap@@A	013b8a54	004cdb10
@@ -13249,7 +13248,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_GenericFireProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z	008bfa60	00906050
 ??0CCreatureAction_GenericLoadProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z	008bfac0	00906050
 ??0CCreatureAction_GenericLeaderCommand@@QAE@AAVCThingCreatureBase@@0@Z	008bfb80	00906150
-?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	00905fd0	00906050
 ??0CCreatureAction_MidAttackSide@@QAE@AAVCThingCreatureBase@@0@Z	008b8200	009062a0
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00857f30	00906380
 ??0CCreatureAction_UnblockableMidAttack@@QAE@AAVCThingCreatureBase@@0@Z	008bfbe0	00906380
@@ -36266,7 +36264,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ	008bfd40	006f5650
 ??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z	008ec850	007710d0
 ??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ	008fe95b	008fef8b
-?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	009061e0
 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0	0090ca60
 ??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z	009572a0	00956fe0
 ?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
@@ -46141,7 +46138,6 @@ __real@00000000	0122dedc	004df485
 __real@3b360b61	01238e00	00878b60
 __real@40c90fdb	0128f608	00b4ac10
 ?mult_to_stay_off_table@?BG@??DealCard@CTCTavernGameCardBlackjack@@QAEXXZ@4MA	01383c98	007daef0
-?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	00454cfa	004715ab
 ?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	012244f0
 ?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	01224590
 ?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ	005dfaa0	005dfaa0

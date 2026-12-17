@@ -1,4 +1,6 @@
 // CRegionDef::Transfer(CPersistContext&) -- serialise every CRegionDef field through the persist context
+// PLAN5 agent A (2026-12-17, P4A_MIX16; census delta 756330e53e, the binder TR1 missed): the CPersistContext calls bind the one-argument template
+//   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z).
 // Leaf: ?Transfer@CRegionDef@@UAEXAAVCPersistContext@@@Z
 // PLAN5 agent A (2026-12-17, P4A_TR1; coordinator ruling on the Transfer<>() unit): the CPersistContext calls bind the one-argument template
 //   spelling ??$Transfer@T@CPersistContext@@QAEXAAT@Z of their targets (was: ?Transfer@CPersistContext@@QAEXAAVCSoundMap@@@Z, ?Transfer@CPersistContext@@QAEXAAW4EWorldMapNameGraphic@@@Z).
@@ -22,7 +24,7 @@ class C2DVector { public: float X; float Y; };
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);                     // 0x00431102
-    void Transfer(EReverbEnvironmentType& value);   // 0x00454CFA
+    
     
     
 };

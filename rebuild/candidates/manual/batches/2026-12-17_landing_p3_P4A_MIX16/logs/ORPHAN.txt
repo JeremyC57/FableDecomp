@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15956 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 29025 landed candidate objects
+orphan check: symbol cache 29017 hits, 8 compiled ($S/orphan_cache)
+  ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXPAVCDataOutputStream@@PBVCObjectAugmentationParticleSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QBEXAAUCDataOutputStreamWriter@@ABVCObjectAugmentationParticleSet@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,11 @@
+??0?$CArray@VCDefString@@@@QAE@XZ
+??0?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAE@XZ
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??1?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAE@XZ
+??9?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@std@@QBE_NABU01@@Z
+??C?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@std@@QBEPBU?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@1@XZ
+??E?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@std@@QAEAAU01@XZ
+?TransferBinaryOut@?$CPersistTraits@W4EObjectAugmentationType@@@@QBEXAAUCDataOutputStreamWriter@@ABW4EObjectAugmentationType@@@Z
+?begin@?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@XZ
+?end@?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@XZ
+?size@?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@QBEKXZ

@@ -1,0 +1,4 @@
+?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	00905fd0
+?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	00454cfa
+?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXPAVCDataOutputStream@@PBVCObjectAugmentationParticleSet@@@Z	004e959d
+?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QBEXAAUCDataOutputStreamWriter@@ABVCObjectAugmentationParticleSet@@@Z	004e959d

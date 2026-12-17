@@ -3902,7 +3902,7 @@ address	symbol	status	leaf_given
 004e910f	??$GFSerialiseMapBinaryOut@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseMapBinaryOut
 004e9321	??$TransferMap@JW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@JW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@
 004e9356	?WriteState_004e9356@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	less<EObjectAugmentationType>>
-004e959d	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXPAVCDataOutputStream@@PBVCObjectAugmentationParticleSet@@@Z	RELOCATION_MATCH	TransferBinaryOut
+004e959d	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z	RELOCATION_MATCH	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
 004e95f5	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
 004e9627	?CDateAndTime@@YIPAV0@PAV0@@Z	MATCH	??0CDateAndTime@
 004e980e	?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z
@@ -3923,7 +3923,7 @@ address	symbol	status	leaf_given
 004ea20a	?GetSizeofClass@CAnimatingObjectDef@@UAEKXZ	MATCH	?GetSizeofClass@CAnimatingObjectDef@@UAEKXZ
 004ea26b	?TransferBinaryOut@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCDataOutputStream@@ABVCReplaceableMeshes@NGraphicAppearance@@@Z	RELOCATION_MATCH	TransferBinaryOut
 004ea2ae	??0CIndexBuffer@@QAE@XZ	MATCH	??0CIndexBuffer@
-004ea2bb	?OnReadFinished@@YIXPAUS@@@Z	RELOCATION_MATCH	OnReadFinished
+004ea2bb	??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ	RELOCATION_MATCH	??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ
 004ea2c9	?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXPAVCDataInputStream@@PAVCReplaceableMeshes@NGraphicAppearance@@@Z	RELOCATION_MATCH	TransferBinaryIn
 004ea40b	?erase@?$vector@UCEngineGraphic@std@@@std@@QAEPAUCEngineGraphic@2@PAU32@0@Z	MATCH	erase
 004ea446	?_M_fill_insert@?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAEXPAVCEngineGraphic@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@

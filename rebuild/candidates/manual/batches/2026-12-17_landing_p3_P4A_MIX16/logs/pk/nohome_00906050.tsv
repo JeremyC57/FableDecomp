@@ -1,0 +1,4 @@
+??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+??4?$CCountedPointer@VCCombatActionBase@@@@QAEAAU0@PAVCCombatActionBase@@@Z
+?GetCreature@CCombatSequenceBase@@QBEPAVCThingCreatureBase@@XZ
+?GetTarget@CCombatSequenceBase@@QBEPAVCThing@@XZ

@@ -1,5 +1,7 @@
 // _global::GFSerialiseMapBinaryOut(CDataOutputStream& stream, const map<EObjectAugmentationType, CObjectAugmentationParticleSet>& value) -- write the element count, then every augmentation key and its particle set in key order
-// Leaf: GFSerialiseMapBinaryOut
+// Leaf: ??$GFSerialiseMapBinaryOut@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z
+// Naming (PLAN5 P4A_MIX16): CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut takes its PDB spelling (Ego_r.pdb / FableWin.pdb
+//   ?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z, home 0x004E959D).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EC85A, 104 bytes, `ret` (__fastcall: the stream in ecx, the map in edx).
 // Identity: the save arm of the CPersistContext map transfer at 0x004EC843; its load arm is GFSerialiseMapBinaryIn
 //   <CObjectAugmentationParticleSet, EObjectAugmentationType> 0x004EC8C2 (whose default pair is the landed 0x004EC9B5).
@@ -95,7 +97,7 @@ template <> struct CPersistTraits<EObjectAugmentationType> {
 };
 template <> struct CPersistTraits<CObjectAugmentationParticleSet> {
     CObjectAugmentationParticleSet DefaultVal;              // +0x00
-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const CObjectAugmentationParticleSet& value) const;   // 0x004E959D
+    void TransferBinaryOut(CDataOutputStream& stream, const CObjectAugmentationParticleSet& value);               // 0x004E959D
 };
 template <class V, class K, class C>
 void __fastcall GFSerialiseMapBinaryOut(CDataOutputStreamWriter& stream, const std::map<K, V, C>& value)

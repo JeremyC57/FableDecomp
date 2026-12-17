@@ -1,0 +1,6 @@
+# leaf ?OnCreate@CCombatSequenceWhisperStrafeAround@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CCountedPointer@VCCreatureActionBase@@@@QAEAAV0@PAVCCreatureActionBase@@@Z
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ

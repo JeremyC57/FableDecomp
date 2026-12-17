@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00668d90   RELOCATION_MATCH PASS   Reset
+004ea2bb   RELOCATION_MATCH PASS   ~CPersistTraits
+
+WINS: 2
+  00668d90 RELOCATION_MATCH CCountedPointer<CCreatureActionBase>::?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+  004ea2bb RELOCATION_MATCH CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::??1?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAE@XZ

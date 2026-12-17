@@ -1,6 +1,9 @@
 class CCombatAction;
 // CCombatSequenceWhisperAttackBigCombo::OnCreate() -- queue Whisper's big combo: four CCreatureAction_InterruptableMidAttack(owner, target) actions (code 150, no sounds) through AddAction, then the base OnCreate; the counted-pointer temporary is released inline
 // Leaf: ?OnCreate@CCombatSequenceWhisperAttackBigCombo@@UAEXXZ
+// Naming (PLAN5 P4A_MIX16): the action pointer is CCountedPointer<CCombatActionBase>, as the 51 landed sibling OnCreate rows bind
+//   0x00905FD0 (FableWin.pdb ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z; the CCreatureActionBase instance is
+//   0x00668D90, a byte-identical body in the creature-action code).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00909E30, 405 bytes (416 with padding).
 // Callees: operator new 0x00BFEA1A (0x118 bytes), CCombatActionBase(CThingCreatureBase*, CThing*, long, const
 //          CSoundPair&) 0x00857F30 (CCreatureAction_InterruptableMidAttack vtable 0x01262EDC, RTTI), the counted
@@ -34,7 +37,7 @@ class CCombatActionBase { public:
     CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
 };
 
-struct CCountedPointer {
+template <class T> struct CCountedPointer {
     CCombatActionBase* m_pObject;           // +0
     SCountBlock* m_pCount;                  // +4
     CCountedPointer() : m_pObject(0), m_pCount(0) { }
@@ -77,7 +80,7 @@ struct CCombatSequenceWhisperAttackBigCombo : CCombatSequenceBase {
 
 void CCombatSequenceWhisperAttackBigCombo::OnCreate()
 {
-    CCountedPointer action;
+    CCountedPointer<CCombatActionBase> action;
     action = new CCreatureAction_InterruptableMidAttack(m_pOwner, m_pTarget);
     PushAction(*(CCombatAction*)&(action));
     action = new CCreatureAction_InterruptableMidAttack(m_pOwner, m_pTarget);

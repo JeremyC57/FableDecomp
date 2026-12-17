@@ -1,0 +1,6 @@
+# leaf ?OnCreate@CCombatSequence_GenericRangedAttack@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CCountedPointer@@QAEAAU0@PAVCCombatActionBase@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@QBEPAVCThing@@XZ

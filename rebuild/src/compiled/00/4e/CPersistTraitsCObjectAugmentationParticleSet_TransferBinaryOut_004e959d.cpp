@@ -1,4 +1,7 @@
 // CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut(CDataOutputStream*, const CObjectAugmentationParticleSet*) -- write PeriodSecs, the four particle-effect indices and the StartPoint/EndPoint def-string arrays
+// Leaf: ?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
+// Naming (PLAN5 P4A_MIX16): the PDB spelling (Ego_r.pdb / FableWin.pdb: every parameter by reference); the body keeps its pointer
+//   names as aliases (no code change).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E959D, 88 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CDataOutputStream::WriteFloat @ 0x00993EE0, WriteLong @ 0x00993EB0 (x4), and the same-TU
@@ -29,11 +32,13 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* stream, const CArr
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CObjectAugmentationParticleSet> {
-    void TransferBinaryOut(CDataOutputStream* stream, const CObjectAugmentationParticleSet* value);
+    void TransferBinaryOut(CDataOutputStream& stream, const CObjectAugmentationParticleSet& value);
 };
 
-void CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut(CDataOutputStream* stream, const CObjectAugmentationParticleSet* value)
+void CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut(CDataOutputStream& stream_, const CObjectAugmentationParticleSet& value_)
 {
+    CDataOutputStream* stream = &stream_;
+    const CObjectAugmentationParticleSet* value = &value_;
     CDataOutputStream* out = (CDataOutputStream*)stream;
     out->WriteFloat(value->PeriodSecs);
     out->WriteSLONG(value->ParticleEffect);

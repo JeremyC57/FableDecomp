@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/4e/CPersistTraitsNGraphicAppearanceCReplaceableMeshes_CPersistTraits_004ea2bb.cpp: new local class CReplaceableMeshes (no shared header)

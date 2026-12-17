@@ -1,6 +1,10 @@
 class CCombatAction;
 // CCombatSequenceNonInterruptable2StrikeCombo::OnCreate() -- queue the sequence's two actions (a new CCreatureAction_MidAttackFacing, then a new CCreatureAction_MidAttackFacing, each on the sequence's creature and target) and run the base OnCreate
 // Leaf: ?OnCreate@CCombatSequenceNonInterruptable2StrikeCombo@@UAEXXZ
+// Naming (PLAN5 P4A_MIX16): the action pointer is CCountedPointer<CCombatActionBase>, as the 51 landed sibling OnCreate rows bind
+//   0x00905FD0 (FableWin.pdb ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z; the CCreatureActionBase instance is
+//   0x00668D90, a byte-identical body in the creature-action code). CCombatActionBase (engine/CCombatActionBase.h, the actions' base)
+//   is only named here: each new action is converted to it by a cast (single inheritance at offset 0: no code).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0090A340, 188 bytes, thiscall, plain `ret` (virtual).
 // Identity (proven): slot 1 of the CCombatSequenceNonInterruptable2StrikeCombo vtable 0x0127A16C (rtti-vtables); FableWin.pdb ?OnCreate@CCombatSequenceNonInterruptable2StrikeCombo@@UAEXXZ; the actions are named
 //   by the RTTI vtables their constructors store and FableWin.pdb's ??0<action>@@QAE@AAVCThingCreatureBase@@0@Z.
@@ -15,6 +19,7 @@ class CCreatureActionBase {
 public:
     virtual ~CCreatureActionBase();
 };
+class CCombatActionBase;
 class CCreatureAction_MidAttackFacing : public CCreatureActionBase {               // retail 0x114 bytes
 public:
     CCreatureAction_MidAttackFacing(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0090A690
@@ -31,7 +36,7 @@ public:
     T*              Data;                                   // +0
     CCPPointerInfo* Info;                                   // +4
     CCountedPointer() : Data(0), Info(0) { }
-    void Reset(T* object);                                  // 0x00905FD0 for CCreatureActionBase
+    void Reset(T* object);                                  // 0x00905FD0 for CCombatActionBase
     CCountedPointer& operator=(T* object) { Reset(object); return *this; }
     ~CCountedPointer()
     {
@@ -68,10 +73,10 @@ public:
 };
 void CCombatSequenceNonInterruptable2StrikeCombo::OnCreate()
 {
-    CCountedPointer<CCreatureActionBase> action;
-    action = new CCreatureAction_MidAttackFacing(GetCreature(), GetTarget());
+    CCountedPointer<CCombatActionBase> action;
+    action = (CCombatActionBase*)new CCreatureAction_MidAttackFacing(GetCreature(), GetTarget());
     PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_MidAttackFacing(GetCreature(), GetTarget());
+    action = (CCombatActionBase*)new CCreatureAction_MidAttackFacing(GetCreature(), GetTarget());
     PushAction(*(CCombatAction*)&(action));
     CCombatSequenceBase::OnCreate();
 }

@@ -1,0 +1,95 @@
+addr       parity           behav  name
+0090a400   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0090a400   WARN SHARED_HEADER_AVAILABLE CCreatureAction_MidAttackFacing (engine/CCreatureAction_MidAttackFacing.h)
+0090a400   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0090a400   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+0090a400   WARN SHARED_HEADER_AVAILABLE CCombatSequence2StrikeCombo (engine/CCombatSequence2StrikeCombo.h)
+0090a400   RELOCATION_MATCH PASS   OnCreate
+009061e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009061e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeForward (engine/CCreatureAction_StrafeForward.h)
+009061e0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009061e0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+009061e0   WARN SHARED_HEADER_AVAILABLE CCombatSequence_BanditAdvanceFar (engine/CCombatSequence_BanditAdvanceFar.h)
+009061e0   RELOCATION_MATCH PASS   OnCreate
+00906050   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericAimProjectileWeapon (engine/CCreatureAction_GenericAimProjectileWeapon.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericFireProjectileWeapon (engine/CCreatureAction_GenericFireProjectileWeapon.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCreatureAction_GenericLoadProjectileWeapon (engine/CCreatureAction_GenericLoadProjectileWeapon.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00906050   WARN SHARED_HEADER_AVAILABLE CCombatSequence_GenericRangedAttack (engine/CCombatSequence_GenericRangedAttack.h)
+00906050   RELOCATION_MATCH PASS   OnCreate
+0090a1f0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0090a1f0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0090a1f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0090a1f0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+0090a1f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttack (engine/CCreatureAction_InterruptableMidAttack.h)
+0090a1f0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceJacksCombo (engine/CCombatSequenceJacksCombo.h)
+0090a1f0   RELOCATION_MATCH PASS   OnCreate
+0090a340   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0090a340   WARN SHARED_HEADER_AVAILABLE CCreatureAction_MidAttackFacing (engine/CCreatureAction_MidAttackFacing.h)
+0090a340   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0090a340   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+0090a340   WARN SHARED_HEADER_AVAILABLE CCombatSequenceNonInterruptable2StrikeCombo (engine/CCombatSequenceNonInterruptable2StrikeCombo.h)
+0090a340   RELOCATION_MATCH PASS   OnCreate
+00907e00   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00907e00   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TrollGetProjectile (engine/CCreatureAction_TrollGetProjectile.h)
+00907e00   WARN SHARED_HEADER_AVAILABLE CCreatureAction_TrollThrowProjectile (engine/CCreatureAction_TrollThrowProjectile.h)
+00907e00   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00907e00   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00907e00   WARN SHARED_HEADER_AVAILABLE CCombatSequence_TrollRockThrowRock (engine/CCombatSequence_TrollRockThrowRock.h)
+00907e00   RELOCATION_MATCH PASS   OnCreate
+00908960   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00908960   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerAdvance (engine/CCreatureAction_VillagerAdvance.h)
+00908960   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00908960   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00908960   WARN SHARED_HEADER_AVAILABLE CCombatSequence_VillagerAdvance (engine/CCombatSequence_VillagerAdvance.h)
+00908960   RELOCATION_MATCH PASS   OnCreate
+00908810   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00908810   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerBackOff (engine/CCreatureAction_VillagerBackOff.h)
+00908810   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00908810   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00908810   WARN SHARED_HEADER_AVAILABLE CCombatSequence_VillagerBackOff (engine/CCombatSequence_VillagerBackOff.h)
+00908810   RELOCATION_MATCH PASS   OnCreate
+00909e30   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00909e30   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00909e30   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00909e30   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00909e30   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttack (engine/CCreatureAction_InterruptableMidAttack.h)
+00909e30   WARN SHARED_HEADER_AVAILABLE CCombatSequenceWhisperAttackBigCombo (engine/CCombatSequenceWhisperAttackBigCombo.h)
+00909e30   RELOCATION_MATCH PASS   OnCreate
+00908f20   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00908f20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeBackward (engine/CCreatureAction_StrafeBackward.h)
+00908f20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeForward (engine/CCreatureAction_StrafeForward.h)
+00908f20   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00908f20   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00908f20   WARN SHARED_HEADER_AVAILABLE CCombatSequenceWhisperStrafeAround (engine/CCombatSequenceWhisperStrafeAround.h)
+00908f20   RELOCATION_MATCH PASS   OnCreate
+004e959d   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e959d   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004e959d   RELOCATION_MATCH PASS   TransferBinaryOut
+004715ab   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004715ab   WARN SHARED_HEADER_AVAILABLE CRegionDef (engine/CRegionDef.h)
+004715ab   RELOCATION_MATCH PASS   Transfer
+004ec85a   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+004ec85a   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+004ec85a   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004ec85a   RELOCATION_MATCH PASS   GFSerialiseMapBinaryOut
+
+WINS: 13
+  0090a400 RELOCATION_MATCH CCombatSequence2StrikeCombo::?OnCreate@CCombatSequence2StrikeCombo@@UAEXXZ
+  009061e0 RELOCATION_MATCH CCombatSequence_BanditAdvanceFar::?OnCreate@CCombatSequence_BanditAdvanceFar@@UAEXXZ
+  00906050 RELOCATION_MATCH CCombatSequence_GenericRangedAttack::?OnCreate@CCombatSequence_GenericRangedAttack@@UAEXXZ
+  0090a1f0 RELOCATION_MATCH CCombatSequenceJacksCombo::?OnCreate@CCombatSequenceJacksCombo@@UAEXXZ
+  0090a340 RELOCATION_MATCH CCombatSequenceNonInterruptable2StrikeCombo::?OnCreate@CCombatSequenceNonInterruptable2StrikeCombo@@UAEXXZ
+  00907e00 RELOCATION_MATCH CCombatSequence_TrollRockThrowRock::?OnCreate@CCombatSequence_TrollRockThrowRock@@UAEXXZ
+  00908960 RELOCATION_MATCH CCombatSequence_VillagerAdvance::?OnCreate@CCombatSequence_VillagerAdvance@@UAEXXZ
+  00908810 RELOCATION_MATCH CCombatSequence_VillagerBackOff::?OnCreate@CCombatSequence_VillagerBackOff@@UAEXXZ
+  00909e30 RELOCATION_MATCH CCombatSequenceWhisperAttackBigCombo::?OnCreate@CCombatSequenceWhisperAttackBigCombo@@UAEXXZ
+  00908f20 RELOCATION_MATCH CCombatSequenceWhisperStrafeAround::?OnCreate@CCombatSequenceWhisperStrafeAround@@UAEXXZ
+  004e959d RELOCATION_MATCH CPersistTraits<CObjectAugmentationParticleSet>::?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
+  004715ab RELOCATION_MATCH CRegionDef::?Transfer@CRegionDef@@UAEXAAVCPersistContext@@@Z
+  004ec85a RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z

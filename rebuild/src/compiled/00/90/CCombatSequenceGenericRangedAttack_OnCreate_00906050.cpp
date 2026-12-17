@@ -1,6 +1,9 @@
 class CCombatAction;
 // CCombatSequence_GenericRangedAttack::OnCreate() -- queue aim, fire and load projectile-weapon actions, then the base OnCreate
 // Leaf: ?OnCreate@CCombatSequence_GenericRangedAttack@@UAEXXZ
+// Naming (PLAN5 P4A_MIX16): the action pointer is CCountedPointer<CCombatActionBase>, as the 51 landed sibling OnCreate rows bind
+//   0x00905FD0 (FableWin.pdb ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z; the CCreatureActionBase instance is
+//   0x00668D90, a byte-identical body in the creature-action code).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00906050, 256 bytes (incl. int3 padding).
 // Callees: operator new 0x00BFEA1A, CCreatureAction_GenericAimProjectileWeapon ctor 0x008BFB20,
 //          CCreatureAction_GenericFireProjectileWeapon ctor 0x008BFA60,
@@ -41,7 +44,7 @@ class CCreatureAction_GenericLoadProjectileWeapon : public CCombatActionBase { p
     CCreatureAction_GenericLoadProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFAC0 (Ego_r + FableWin AAV, 0)
 };
 
-struct CCountedPointer {
+template <class T> struct CCountedPointer {
     CCombatActionBase* m_pObject;           // +0
     SCountBlock* m_pCount;                  // +4
     CCountedPointer() : m_pObject(0), m_pCount(0) { }
@@ -79,7 +82,7 @@ struct CCombatSequence_GenericRangedAttack : CCombatSequenceBase {
 
 void CCombatSequence_GenericRangedAttack::OnCreate()
 {
-    CCountedPointer action;
+    CCountedPointer<CCombatActionBase> action;
     action = new CCreatureAction_GenericAimProjectileWeapon(*GetCreature(), *(CThingCreatureBase*)GetTarget());
     PushAction(*(CCombatAction*)&(action));
     action = new CCreatureAction_GenericFireProjectileWeapon(*GetCreature(), *(CThingCreatureBase*)GetTarget());
