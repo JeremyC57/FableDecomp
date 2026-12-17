@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007daef0   RELOCATION_MATCH PASS   DealCard
+
+WINS: 1
+  007daef0 RELOCATION_MATCH CTCTavernGameCardBlackjack::?DealCard@CTCTavernGameCardBlackjack@@QAEXXZ

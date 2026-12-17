@@ -4730,7 +4730,7 @@ va	section	kind	evidence
 0x01383A5C	.data	bound	?g_ItemUp@@3VC3DVector@@A (witness 007ca670)
 0x01383C3F	.data	bound	_UseCardBaseInput (witness 007d6870)
 0x01383C94	.data	bound	_mult_to_stay_off_table (witness 007dac10)
-0x01383C98	.data	bound	_mult_to_stay_off_table (witness 007daef0)
+0x01383C98	.data	bound	?mult_to_stay_off_table@?BG@??DealCard@CTCTavernGameCardBlackjack@@QAEXXZ@4MA (witness 007daef0)
 0x01384040	.data	bound	?BET_CHANGE_FIRST_DELAY@?A0x02ebff64@@3JA (witness 007e5230)
 0x01384044	.data	bound	?BET_CHANGE_REPEAT_DELAY_1@?A0x02ebff64@@3JA (witness 007e5230)
 0x01384048	.data	bound	?BET_CHANGE_REPEAT_DELAY_2@?A0x02ebff64@@3JA (witness 007e5230)

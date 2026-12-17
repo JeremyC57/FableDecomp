@@ -28110,7 +28110,6 @@ _GExtraFramesToWaitBeforeProgressRender	01378880	004a3740
 ??1C3DAnimationBlendState@@UAE@XZ	004c2df0	0064e978
 ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	004bd420	0064e978
 ?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z	00a3c260	0064e978
-_mult_to_stay_off_table	01383c98	007daef0
 ?BIGGEST_RHW_VERTEX_VALUE@@3MB	0139652c	009ddc60
 ?ClearAllPrimitives@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z	00aee940	00aeeba0
 ?GetNoDecals@CParticleEmitter@NParticleEngine@@QBEJXZ	00aedcd0	00aeeba0
@@ -46163,3 +46162,4 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 __real@00000000	0122dedc	004df485
 __real@3b360b61	01238e00	00878b60
 __real@40c90fdb	0128f608	00b4ac10
+?mult_to_stay_off_table@?BG@??DealCard@CTCTavernGameCardBlackjack@@QAEXXZ@4MA	01383c98	007daef0

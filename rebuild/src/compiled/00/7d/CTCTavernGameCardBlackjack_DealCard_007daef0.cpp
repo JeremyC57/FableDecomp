@@ -24,8 +24,6 @@
 #include "engine/C2DVector.h"
 #include <math.h>
 
-// Original FableWin module332 local data at04a55ac4; native01383c98.
-static float mult_to_stay_off_table=2.0f;
 
 void CTCTavernGameCardBlackjack::DealCard()
 {
@@ -59,6 +57,8 @@ void CTCTavernGameCardBlackjack::DealCard()
         PlaySoundW("TAVERN_GAME_CARD_DEAL");
         (*CurrentDealingCards)[CurrentMovingCard]->Move(offset, false);
     } else {
+        // native 0x01383C98: FableWin.pdb S_LDATA32 float in an S_BLOCK32 of DealCard (one PDB; Ego_r lists it at function scope)
+        static float mult_to_stay_off_table = 2.0f;
         CDefPointer<const CTavernGameCardBaseDef> pcard_def(NULL_DEF);
         GetCardDef(&pcard_def);
         CCard* card = (*CurrentDealingCards)[CurrentMovingCard];
