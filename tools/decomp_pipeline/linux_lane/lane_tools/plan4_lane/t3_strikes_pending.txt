@@ -95,3 +95,9 @@ IDLE (MIX1): strike T3 nf324 0x006970B0 0x006970C0.
 2026-12-16 23:41: B r10 R7FIX report: 77 owners objeq_rename 77/77, control identical, compiles cheap (~2 min full kit), tracker moves 0 (spelling-only), no other header; NOT gated (needs tip with STL2 f1567a4cd2). Next session: follow p4b/PAUSE_STATE.md. Tool gap: --headers misses Option S thin rows that include another row's TU (4 rows).
 2026-12-16 23:46: P4A_R11B4H f32de1a47f queued (14 moves; OnRemove family 17/17). Last kit of the session.
 2026-12-16 23:56: R11B4H landed 60f5e1dbf9 (36th PLAN4 kit; 5 landings since census d08e568148). Claims closed, HANDOFF final. Queue runner stopped (landq.end). Session paused for usage.
+2026-12-17 00:19: OWNER: two more agents then stop. Census refresh15 started at HEAD; queue runner restarted. A r14 + B r15... (final round).
+2026-12-17 00:26: census refresh15 showed 0x0045BCE4 SRC_FAIL (census-only; gate verifier says RELOCATION_MATCH PASS). Cache entry moved to srcfail_probe/cache_bak; census re-run.
+2026-12-17 00:28: census 3ceb0f613b committed (84 = kits, grades unchanged after SRC_FAIL re-run). R7FIX may now be queued alone.
+2026-12-17 01:07: P4A_R11B2 37d014f1a6 queued (18 moves). 0x008ED2B0 stays T3 (final round).
+2026-12-17 01:28: P4B_R7FIX c0df13849d queued (99 owners, 0 moves). Census after the final landings.
+2026-12-17 01:28: P4A_R11B2 landed ed87e0b42f.
