@@ -1433,6 +1433,7 @@ address	set	witnessed_by_other_row	symbol
 0050d1f0	fablewin	y	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader2@@@@SIXPAX@Z
 0050e500	fablewin	y	??$fill@PAGG@std@@YIXPAG0ABG@Z
 0050f2b0	fablewin	y	?Reset@?$CCountedPointer@VCWADBank@@@@QAEXPAVCWADBank@@@Z
+0050f3d0	fablewin	y	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z
 0050f440	fablewin	y	??4?$CIntelligentPointer@VCThingAICreature@@@@QAEAAV0@ABV0@@Z
 0050faa0	fablewin	y	?Reset@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@@Z
 0050fb90	fablewin	y	?Reset@?$CCountedPointer@VCLevelLoader@@@@QAEXPAVCLevelLoader@@@Z
@@ -1870,6 +1871,7 @@ address	set	witnessed_by_other_row	symbol
 00654c8f	fablewin	y	??$?0VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@@@Z
 00654cb9	fablewin	y	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
 00654e67	fablewin	y	??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z
+00655180	fablewin	y	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
 0065533c	fablewin	y	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
 0065572d	fablewin	y	??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
 006557a0	fablewin	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
@@ -2172,6 +2174,7 @@ address	set	witnessed_by_other_row	symbol
 006b6340	fablewin	n	??_GCBlendedEnvironmentTheme@NEnvironmentInternal@@QAEPAXI@Z
 006b6f10	fablewin	n	??_GCEnvironmentThemeSetDay@NEnvironmentInternal@@QAEPAXI@Z
 006b7d60	fablewin	y	??0?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@I@Z
+006b8e20	fablewin	y	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z
 006b9d90	fablewin	y	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z
 006ba830	fablewin	y	??$sort_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
 006bafb0	fablewin	n	?Insert@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXABKABV?$CCountedPointer@VCFaction@@@@@Z
@@ -2520,6 +2523,7 @@ address	set	witnessed_by_other_row	symbol
 007411a0	fablewin	n	?GetAnimFilter@CModeDrunk@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00741270	fablewin	n	?GetAnimFilter@CModeArmsOffTable@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00741360	fablewin	n	?GetAnimFilter@CModeScreamerAggressive@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+00741390	fablewin	y	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
 00741470	fablewin	n	?GetAnimFilter@CModeDrained@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00741550	fablewin	n	?GetAnimFilter@CModeRollAround@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00741620	fablewin	n	?GetAnimFilter@CModeCaged@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
@@ -2807,6 +2811,7 @@ address	set	witnessed_by_other_row	symbol
 007b5010	fablewin	n	?HasFrameUpdate@CTCGuard@@UBE_NXZ
 007b62d0	fablewin	n	?HasFrameUpdate@CTCWaterWader@@UBE_NXZ
 007b8080	fablewin	n	?HasFrameUpdate@CTCOverheadDisplay@@UBE_NXZ
+007b82c0	fablewin	y	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
 007b9ec0	fablewin	y	?resize@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXI@Z
 007bba10	fablewin	n	?HasFrameUpdate@CTCDrunkenness@@UBE_NXZ
 007c2800	fablewin	n	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x6dcc4763@@VCThingFilter_SolidToThing@@@@QBE_NABVCThing@@@Z
@@ -3162,6 +3167,7 @@ address	set	witnessed_by_other_row	symbol
 008aba90	fablewin	n	?IsOverrideableByActionOfSamePriority@CCreatureAction_SitDown@@UBE_NXZ
 008ac490	fablewin	y	?GetType@CModeScreamerSuperAttack@NCreatureMode@@UBEKXZ
 008ac4a0	fablewin	y	?GetAnimFilter@CModeScreamerSuperAttack@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+008ac4d0	fablewin	y	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ
 008adfe0	fablewin	y	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
 008ae1b0	fablewin	y	??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z
 008ae5e0	fablewin	y	?AddGossip@CTCAIScratchpad@@SIXVCCharString@@0@Z
@@ -4739,6 +4745,7 @@ address	set	witnessed_by_other_row	symbol
 00ae91d0	fablewin	y	?DeleteData@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@SIXPAX@Z
 00ae93e0	fablewin	y	?Reset@?$CCountedPointer@VCParticleDataBank@NParticleEngine@@@@QAEXPAVCParticleDataBank@NParticleEngine@@@Z
 00ae96e0	fablewin	y	??4?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+00ae98e0	fablewin	y	??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z
 00aea2f0	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
 00aea6f0	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXABJABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
 00aec780	fablewin	y	?push_back@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z

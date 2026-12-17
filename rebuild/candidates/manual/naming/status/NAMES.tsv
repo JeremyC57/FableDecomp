@@ -5576,7 +5576,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 004cfcb0	?__unguarded_linear_insert@@YIXPAUSFloatKeyedPair@@U1@USFloatKeyPairLess@@@Z	__unguarded_linear_insert	split_unknown	T3		open	
 004cfcf0	??$__unguarded_linear_insert@PAU?$pair@MVCCharString@@@std@@U12@V?$CKeyPairCompareLess@MVCCharString@@@@@std@@YIXPAU?$pair@MVCCharString@@@0@U10@V?$CKeyPairCompareLess@MVCCharString@@@@@Z	std::__unguarded_linear_insert<struct std::pair<float,class CCharString>*,struct std::pair<float,class CCharString>,class CKeyPairCompareLess<float,class CCharString>>	split_unknown	T3		open	
 004cfd40	?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z	__unguarded_linear_insert	agree_unverified			open	
-004cfd80	_Push_heap	Push_heap	standin	T3		open	
+004cfd80	_Push_heap	Push_heap	agree_unverified			open	
 004cfe10	?_Push_heap@@YIXPAU?$pair@MVCCharString@@@@JJU1@V?$CKeyPairCompareLess@MVCCharString@@@@@Z	_Push_heap	agree_unverified			open	
 004cfeb0	?_Push_heap@N004cfeb0@@YIXPAUSFloatKeyedRecord28@1@HHU21@USKeyLess@1@@Z	N004cfeb0::_Push_heap	split_unknown	T3		open	
 004cff70	?clear@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEXXZ	std::_Rb_tree<unsigned long,unsigned long,struct std::_Identity<unsigned long>,struct std::less<unsigned long>,class std::allocator<unsigned long>>::clear	agree_std			std	
@@ -8702,7 +8702,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0050f360	??1?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ	CDefPointer<class CThingCreatureDef const>::~CDefPointer	agree_descriptive			placement:group-then-module-order	
 0050f380	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z	CIntelligentPointer<class CThingBuilding>::CIntelligentPointer	split_fixable	T1		open	
 0050f3a0	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	CIntelligentPointer<class CThingBuilding>::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
-0050f3d0	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingBuilding>::operator=	split_fixable	T3		open	
+0050f3d0	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingBuilding>::operator=	agree_pdb		fablewin	pdb	
 0050f3f0	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z	CIntelligentPointer<class CThingAICreature>::CIntelligentPointer	agree_pdb		egor,fablewin	pdb	
 0050f410	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	CIntelligentPointer<class CThingAICreature>::CIntelligentPointer	agree_pdb		egor,fablewin	pdb	
 0050f440	??4?$CIntelligentPointer@VCThingAICreature@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingAICreature>::operator=	agree_pdb		fablewin	pdb	
@@ -10928,31 +10928,31 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0057a67e	?GetMoralityMax@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetMoralityMax	agree_pdb		egor,fablewin	pdb	
 0057a690	?GetMoralityPercentage@CTCHeroStats@@QBEMXZ	CTCHeroStats::GetMoralityPercentage	agree_pdb		egor,fablewin	pdb	
 0057a6b8	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ	CTCHeroStats::GetMoralityCategory	split_fixable	T3		open	
-0057a730	?SetMaxStamina@CTCHeroStats@@QAEXJ@Z	CTCHeroStats::SetMaxStamina	split_fixable	T3		open	
+0057a730	?SetMaxStamina@CTCHeroStats@@QAEXJ@Z	CTCHeroStats::SetMaxStamina	agree_pdb		egor,fablewin	pdb	
 0057a753	?OnHealthModified@CTCHeroStats@@QAEXXZ	CTCHeroStats::OnHealthModified	agree_pdb		egor,fablewin	pdb	
-0057a774	?SetMoney@CTCHeroStats@@QAEXJ_N@Z	CTCHeroStats::SetMoney	split_fixable	T3		open	
+0057a774	?SetMoney@CTCHeroStats@@QAEXJ_N@Z	CTCHeroStats::SetMoney	agree_pdb		egor,fablewin	pdb	
 0057a7b9	?GetDrinkResistance@CTCHeroStats@@QBE?AVCWideString@@XZ	CTCHeroStats::GetDrinkResistance	agree_pdb		egor,fablewin	pdb	
-0057a82a	?Drink@CTCHeroStats@@QAEXM@Z	CTCHeroStats::Drink	split_fixable	T3		open	
+0057a82a	?Drink@CTCHeroStats@@QAEXM@Z	CTCHeroStats::Drink	agree_pdb		egor,fablewin	pdb	
 0057a874	?IsDrunk@CTCHeroStats@@QBE_NXZ	CTCHeroStats::IsDrunk	agree_pdb		egor,fablewin	pdb	
 0057a89d	?GetMaxDrunkenness@CTCHeroStats@@QBEMXZ	CTCHeroStats::GetMaxDrunkenness	agree_pdb		egor,fablewin	pdb	
-0057a8af	?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z	CTCHeroStats::GetHeroStatExperience	split_fixable	T3		open	
+0057a8af	?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z	CTCHeroStats::GetHeroStatExperience	agree_pdb		egor,fablewin	pdb	
 0057a8da	?AddHeroStatExperience@CTCHeroStats@@QAEXW4EHeroExperienceStatCategory@@J@Z	CTCHeroStats::AddHeroStatExperience	agree_pdb		egor,fablewin	pdb	
-0057a90b	?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ	CTCHeroStats::GetMaxExtraMaxHealth	split_fixable	T3		open	
+0057a90b	?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ	CTCHeroStats::GetMaxExtraMaxHealth	agree_pdb		egor,fablewin	pdb	
 0057a939	?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetStartingMaxStamina	agree_pdb		egor,fablewin	pdb	
-0057a962	?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetMaxExtraMaxStamina	split_fixable	T3		open	
+0057a962	?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetMaxExtraMaxStamina	agree_pdb		egor,fablewin	pdb	
 0057a989	?GetFavouriteRegion@CTCHeroStats@@QBE?AVCWideString@@AAJ@Z	CTCHeroStats::GetFavouriteRegion	agree_pdb		egor,fablewin	pdb	
 0057aa1b	?GetNumRegionsExplored@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetNumRegionsExplored	agree_pdb		egor,fablewin	pdb	
-0057aa5b	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetFavouriteAbility	split_fixable	T3		open	
-0057aaa8	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetNumberOfAbilityCasts	split_fixable	T3		open	
+0057aa5b	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetFavouriteAbility	agree_pdb		egor,fablewin	pdb	
+0057aaa8	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetNumberOfAbilityCasts	agree_pdb		egor,fablewin	pdb	
 0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	CTCHeroStats::GetPercentageThroughRenownLevel	split_fixable	T3		open	
 0057ab14	?GetMaxFollowersForRenownLevel@CTCHeroStats@@QBEJJ@Z	CTCHeroStats::GetMaxFollowersForRenownLevel	agree_pdb		egor,fablewin	pdb	
 0057ab6a	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z	CTCHeroStats::GetMaxBoastingCrowdForRenownLevel	split_fixable	T3		open	
 0057abd6	?GetPMaritalHome@CTCHeroStats@@QBEPBVCThingBuilding@@PBVCThingAICreature@@@Z	CTCHeroStats::GetPMaritalHome	agree_pdb		egor,fablewin	pdb	
-0057ac29	?HasMarriageInState@CTCHeroStats_Retail@@QAE_NJ@Z	CTCHeroStats_Retail::HasMarriageInState	split_unknown	T3		open	
-0057ac4b	?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ	CTCHeroStats::HasCurrentMarriage	split_fixable	T3		open	
+0057ac29	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z	CTCHeroStats::HasMarriageInState	agree_pdb		egor,fablewin	pdb	
+0057ac4b	?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ	CTCHeroStats::HasCurrentMarriage	agree_pdb		egor,fablewin	pdb	
 0057ac89	?PeekMarriageInfo@CTCHeroStats@@QBE_N_KAAVCHeroMarriageInfo@@@Z	CTCHeroStats::PeekMarriageInfo	agree_pdb		egor,fablewin	pdb	
-0057acc4	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ	CTCHeroStats::GetHeroSexuality	split_fixable	T3		open	
-0057ad1d	?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetNumberOfCurrentSpouses	split_fixable	T3		open	
+0057acc4	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ	CTCHeroStats::GetHeroSexuality	agree_pdb		egor,fablewin	pdb	
+0057ad1d	?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ	CTCHeroStats::GetNumberOfCurrentSpouses	agree_pdb		egor,fablewin	pdb	
 0057ad4c	?JustGetTheFrikkingText2@@YI?AVCWideString@@ABVCCharString@@@Z	JustGetTheFrikkingText2	agree_pdb		egor,fablewin	pdb	
 0057adb8	?ResetTrainingStatus@CTCHeroStats@@QAEXXZ	CTCHeroStats::ResetTrainingStatus	split_fixable	T3		open	
 0057adf7	?RemoveHousePosition@CTCHeroStats@@QAEXABVCRegion@@ABVC3DVector@@@Z	CTCHeroStats::RemoveHousePosition	split_fixable	T3		open	
@@ -14378,7 +14378,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00655125	?std_list_node_unlink_and_free@@YGXPAPAULinkedListNodeOverlay@@PAU1@@Z	std_list_node_unlink_and_free	split_unknown	T3		open	
 00655145	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z	CIntelligentPointer<class CThingPhysical const>::CIntelligentPointer	split_fixable	T1		open	
 00655164	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	CIntelligentPointer_ScalarDeletingDestructor	standin	T3		open	
-00655180	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingPhysical>::operator=	split_fixable	T3		open	
+00655180	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingPhysical>::operator=	agree_pdb		fablewin	pdb	
 006551ff	??4?$CDefPointer@$$CBVCUnprovenDef_006551ff@@@@QAEAAV0@ABV0@@Z	CDefPointer<class CUnprovenDef_006551ff const>::operator=	standin	T3		open	
 00655230	?Attach@?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@QAEXPAVCTriangleList@N3DPrimitive@@@Z	CIVCountedPointer<class N3DPrimitive::CTriangleList>::Attach	standin	T3		open	
 00655300	?Reset@AutoTinyCountedHandle@@QAEXXZ	AutoTinyCountedHandle::Reset	standin	T3		open	
@@ -14700,9 +14700,9 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0065e073	?erase@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@2@U32@@Z	std::list<class CIntelligentPointer<class CThingMarker>,class std::allocator<class CIntelligentPointer<class CThingMarker>>>::erase	split_unknown	T3		open	
 0065e09e	?remove@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingMarker@@@@@Z	std::list<class CIntelligentPointer<class CThingMarker>,class std::allocator<class CIntelligentPointer<class CThingMarker>>>::remove	agree_pdb		egor,fablewin	pdb	
 0065e0e0	?Reset@AutoTinyCountedHandle@@QAEXXZ	AutoTinyCountedHandle::Reset	standin	T3		open	
-0065e0f8	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	CIntelligentPointer<class CThingTrackNode const>::CIntelligentPointer	split_fixable	T1		open	
+0065e0f8	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	CIntelligentPointer<class CThingTrackNode const>::CIntelligentPointer	agree_pdb		egor,fablewin	pdb	
 0065e117	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	CIntelligentPointer<class CThingTrackNode const>::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
-0065e133	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z	CIntelligentPointer<class CThingObject>::CIntelligentPointer	split_fixable	T1		open	
+0065e133	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z	CIntelligentPointer<class CThingObject>::CIntelligentPointer	agree_pdb		egor,fablewin	pdb	
 0065e15d	??0?$CIntelligentPointer@VCThingTrackNode@@@@QAE@PAVCThingTrackNode@@@Z	CIntelligentPointer<class CThingTrackNode>::CIntelligentPointer	agree_pdb		egor,fablewin	pdb	
 0065e17c	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	CIntelligentPointer_ScalarDeletingDestructor	standin	T3		open	
 0065e198	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z	CCountedPointer<class CVillageTaskPatrol>::CCountedPointer	split_fixable	T3		open	
@@ -14959,7 +14959,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00661d00	?GetMaterialOnHitByMelee@CThingCreatureBase@@UBEJXZ	CThingCreatureBase::GetMaterialOnHitByMelee	agree_pdb		egor,fablewin	pdb	
 00661d20	?GetNavigationLevelAt@CThingCreatureBase@@QBEJABVC3DVector@@@Z	CThingCreatureBase::GetNavigationLevelAt	split_fixable	T1		open	
 00661d70	?IsThingInFrontCone@CThingCreatureBase@@QBE_NPBVCThing@@@Z	CThingCreatureBase::IsThingInFrontCone	agree_descriptive			one-source:caller-binding	
-00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsAbortingCurrentAction	split_fixable	T3		open	
+00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsAbortingCurrentAction	agree_pdb		egor,fablewin	pdb	
 00661e80	?IsInMelee@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsInMelee	agree_pdb		egor,fablewin	pdb	
 00661ea0	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	CThingCreatureBase::SetUpdateMovementVectorThisFrame	agree_pdb		egor,fablewin	pdb	
 00661ec0	?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ	CThingCreatureBase::GetCombatManager	split_fixable	T3		open	
@@ -14975,7 +14975,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00662000	?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ	CThingCreatureBase::GetCreatureType	agree_pdb		egor,fablewin	pdb	
 00662010	?GetProperty@CThingCreatureBase@@QBEKXZ	CThingCreatureBase::GetProperty	agree_pdb		egor,fablewin	pdb	
 00662020	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z	Getter_FieldE0_FC	split_unknown	T3		open	
-00662030	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetStunnedHealthThreshold	split_fixable	T3		open	
+00662030	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetStunnedHealthThreshold	agree_pdb		egor,fablewin	pdb	
 00662040	?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetStunnedTimeSeconds	agree_pdb		egor,fablewin	pdb	
 00662090	?GetDazedHealthThreshold@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetDazedHealthThreshold	agree_pdb		egor,fablewin	pdb	
 006620a0	?GetDazedTimeSeconds@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetDazedTimeSeconds	agree_pdb		egor,fablewin	pdb	
@@ -14984,7 +14984,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00662100	?GetDefHoverFastSpeed@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetDefHoverFastSpeed	agree_pdb		egor,fablewin	pdb	
 00662110	?MakeNoise@CThingCreatureBase@@QAEXABVCCharString@@@Z	CThingCreatureBase::MakeNoise	split_fixable	T1		open	
 00662160	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ	CThingCreatureBase::GetEyeGraphic	agree_pdb		egor,fablewin	pdb	
-00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ	CThingCreatureBase::GetCombatType	split_fixable	T3		open	
+00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ	CThingCreatureBase::GetCombatType	agree_pdb		egor,fablewin	pdb	
 00662190	?CTCPhysicsBase_GetAirResistance@@YIMPBVCTCPhysicsBase@@@Z	CTCPhysicsBase_GetAirResistance	split_unknown	T3		open	
 006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsAbleToStrafe	agree_pdb		egor,fablewin	pdb	
 006621c0	?IsFreeToFinishAction@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsFreeToFinishAction	agree_pdb		egor,fablewin	pdb	
@@ -15000,9 +15000,9 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 006624a0	?UpdateLastAttackingCreature@CThingCreatureBase@@IAEXXZ	CThingCreatureBase::UpdateLastAttackingCreature	agree_pdb		egor,fablewin	pdb	
 006624f0	?SetAttackedByCreature@CThingCreatureBase@@QAEXPAV1@@Z	CThingCreatureBase::SetAttackedByCreature	agree_pdb		egor,fablewin	pdb	
 00662550	?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z	CThingCreatureBase::AddToCreatureInteraction	split_fixable	T1		open	
-006625c0	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetNominalMeshRadius	split_fixable	T3		open	
-006625e0	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetNominalMeshHeight	split_fixable	T3		open	
-00662600	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetApproxMaxMeshHeight	split_fixable	T3		open	
+006625c0	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetNominalMeshRadius	agree_pdb		egor,fablewin	pdb	
+006625e0	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetNominalMeshHeight	agree_pdb		egor,fablewin	pdb	
+00662600	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ	CThingCreatureBase::GetApproxMaxMeshHeight	agree_pdb		egor,fablewin	pdb	
 00662620	?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsPerformingASneakingIncompatibleAction	split_fixable	T3		open	
 00662650	?FinishCurrentAction@CThingCreatureBase@@QAEXXZ	CThingCreatureBase::FinishCurrentAction	agree_pdb		egor,fablewin	pdb	
 006626a0	?SetHiddenOnMiniMap@CThingCreatureBase@@QAEX_N@Z	CThingCreatureBase::SetHiddenOnMiniMap	agree_pdb		egor,fablewin	pdb	
@@ -15058,7 +15058,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00664c60	?IsAbleToRecoverFromStunned@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsAbleToRecoverFromStunned	agree_pdb		egor,fablewin	pdb	
 00664cb0	?GetMaxSneakingSpeed@CThingCreatureBase@@QBEMABVC3DVector@@@Z	CThingCreatureBase::GetMaxSneakingSpeed	agree_pdb		egor,fablewin	pdb	
 00664d00	?IsBlocking@CThingCreatureBase@@QBE_NXZ	CThingCreatureBase::IsBlocking	agree_pdb		egor,fablewin	pdb	
-00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	CThingCreatureBase::GetPCombatTypeDef	split_fixable	T1		open	
+00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	CThingCreatureBase::GetPCombatTypeDef	agree_pdb		egor,fablewin	pdb	
 00664e50	?IsThingInViewAngle@CThingCreatureBase@@QBE_NABVCThing@@M_N@Z	CThingCreatureBase::IsThingInViewAngle	agree_pdb		egor,fablewin	pdb	
 006650e0	?IsPosInViewAngle@CThingCreatureBase@@QBE_NABVC3DVector@@M_N1@Z	CThingCreatureBase::IsPosInViewAngle	agree_pdb		egor,fablewin	pdb	
 00665190	?IsThingInFOV@CThingCreatureBase@@QBE_NABVCThing@@_N@Z	CThingCreatureBase::IsThingInFOV	split_fixable	T3		open	
@@ -15646,14 +15646,14 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00680400	??$__unguarded_linear_insert@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@U10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	std::__unguarded_linear_insert<struct std::pair<enum EReactionSpeechType,long>*,struct std::pair<enum EReactionSpeechType,long>,class CKeyPairCompareLess<enum EReactionSpeechType,long>>	agree_std			std	
 00680440	?Get@T@@QAE_NXZ	T::Get	standin	T3		open	
 00680450	?Get@T@@QAE_NXZ	T::Get	standin	T3		open	
-00680460	_Push_heap	Push_heap	standin	T3		open	
+00680460	??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	std::__push_heap<struct std::pair<enum EReactionSpeechType,long>*,int,struct std::pair<enum EReactionSpeechType,long>,class CKeyPairCompareLess<enum EReactionSpeechType,long>>	agree_std			std	
 006804c0	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z	CVectorMap<enum EReactionSpeechType,long,class CKeyPairCompareLess<enum EReactionSpeechType,long>>::LowerBound	agree_std			std	
 00680500	?UpperBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z	CVectorMap<enum EReactionSpeechType,long,class CKeyPairCompareLess<enum EReactionSpeechType,long>>::UpperBound	agree_std			std	
 006805b0	??$__uninitialized_copy@PAU?$pair@W4EReactionSpeechType@@J@std@@PAU12@@std@@YIPAU?$pair@W4EReactionSpeechType@@J@0@PAU10@00ABU__false_type@0@@Z	std::__uninitialized_copy<struct std::pair<enum EReactionSpeechType,long>*,struct std::pair<enum EReactionSpeechType,long>*>	agree_std			std	
 00680640	??$__copy_backward_ptrs@PAU?$pair@W4EReactionSpeechType@@J@std@@PAU12@@std@@YIPAU?$pair@W4EReactionSpeechType@@J@0@PAU10@00ABU__false_type@0@@Z	std::__copy_backward_ptrs<struct std::pair<enum EReactionSpeechType,long>*,struct std::pair<enum EReactionSpeechType,long>*>	agree_std			std	
 00680670	??$uninitialized_fill_n@PAU?$pair@W4EReactionSpeechType@@J@std@@IU12@@std@@YIPAU?$pair@W4EReactionSpeechType@@J@0@PAU10@IABU10@@Z	std::uninitialized_fill_n<struct std::pair<enum EReactionSpeechType,long>*,unsigned int,struct std::pair<enum EReactionSpeechType,long>>	agree_std			std	
 00680700	??$__unguarded_insertion_sort_aux@PAV?$pair@W4EReactionSpeechType@@J@std@@V12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAV?$pair@W4EReactionSpeechType@@J@0@00V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	std::__unguarded_insertion_sort_aux<class std::pair<enum EReactionSpeechType,long>*,class std::pair<enum EReactionSpeechType,long>,class CKeyPairCompareLess<enum EReactionSpeechType,long>>	split_unknown	T3		open	
-00680750	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	_Adjust_heap	split_unknown	T3		open	
+00680750	??$__adjust_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	std::__adjust_heap<struct std::pair<enum EReactionSpeechType,long>*,int,struct std::pair<enum EReactionSpeechType,long>,class CKeyPairCompareLess<enum EReactionSpeechType,long>>	agree_std			std	
 00680840	?GetRandomSampleIndexVariation@CSimVoice@@QBEJW4EReactionSpeechType@@AAK@Z	CSimVoice::GetRandomSampleIndexVariation	agree_pdb		egor,fablewin	pdb	
 006808c0	?TransferBinaryOut@CSimVoice@@QBEXAAVCDataOutputStream@@@Z	CSimVoice::TransferBinaryOut	agree_pdb		egor,fablewin	pdb	
 00680910	?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z	CSimVoice::EntryExists	agree_pdb		egor,fablewin	pdb	
@@ -17024,7 +17024,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 006b8d50	?Reset@AutoTinyCountedHandle@@QAEXXZ	AutoTinyCountedHandle::Reset	standin	T3		open	
 006b8da0	??$__uninitialized_copy@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@PAU10@00ABU__false_type@0@@Z	std::__uninitialized_copy<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*>	agree_std			std	
 006b8de0	??$__uninitialized_fill_n@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@IU12@@std@@YIPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	std::__uninitialized_fill_n<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,unsigned int,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>>	agree_std			std	
-006b8e20	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z	std::pair<unsigned long,class CCountedPointer<class CFaction>>::operator=	split_fixable	T1		open	
+006b8e20	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z	std::pair<unsigned long,class CCountedPointer<class CFaction>>::operator=	agree_pdb		fablewin	pdb	
 006b8e70	??$iter_swap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@PAU12@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0@Z	std::iter_swap<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*>	split_fixable	T3		open	
 006b8f40	??$__unguarded_linear_insert@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@U10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	std::__unguarded_linear_insert<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>,class CKeyPairCompareLess<unsigned long,class CCountedPointer<class CFaction>>>	agree_std			std	
 006b9000	??$PushHeap@U?$Pair_006b9000@IU?$CountedPointer_006b9000@UObject_006b9000@@@@@@UCompare_006b9000@@@@YIXPAU?$Pair_006b9000@IU?$CountedPointer_006b9000@UObject_006b9000@@@@@@HHU0@UCompare_006b9000@@@Z	PushHeap<struct Pair_006b9000<unsigned int,struct CountedPointer_006b9000<struct Object_006b9000>>,struct Compare_006b9000>	split_unknown	T3		open	
@@ -17043,7 +17043,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	CDefinitionManager::GetDef<class CFactionDef>	agree_pdb		fablewin	pdb	
 006b9e00	??4?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEAAV01@ABV01@@Z	std::_Rb_tree<class CCharString,class CCharString,struct std::_Identity<class CCharString>,struct std::less<class CCharString>,class std::allocator<class CCharString>>::operator=	split_unknown	T3		open	
 006b9ed0	??$__unguarded_insertion_sort_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@00V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	std::__unguarded_insertion_sort_aux<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>,class CKeyPairCompareLess<unsigned long,class CCountedPointer<class CFaction>>>	split_unknown	T3		open	
-006b9f10	??$AdjustHeap@U?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@UCompare_006b9f10@@@@YIXPAU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@HHU0@UCompare_006b9f10@@@Z	AdjustHeap<struct Pair_006b9f10<unsigned int,struct CountedPointer_006b9f10<struct Object_006b9f10>>,struct Compare_006b9f10>	split_unknown	T3		open	
+006b9f10	??$__adjust_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@HU12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@HHU10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	std::__adjust_heap<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,int,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>,class CKeyPairCompareLess<unsigned long,class CCountedPointer<class CFaction>>>	agree_std			std	y
 006ba030	?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z	CPersistTraits<class CFaction>::TransferBinaryOut	agree_pdb		egor,fablewin	pdb	
 006ba0d0	??4CFaction@@QAEAAV0@ABV0@@Z	CFaction::operator=	agree_pdb		egor,fablewin	pdb	
 006ba100	??$__unguarded_partition@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	std::__unguarded_partition<struct std::pair<unsigned long,class CCountedPointer<class CFaction>>*,struct std::pair<unsigned long,class CCountedPointer<class CFaction>>,class CKeyPairCompareLess<unsigned long,class CCountedPointer<class CFaction>>>	agree_std			std	
@@ -20112,8 +20112,8 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	NCreatureMode::CModeScreamerAggressive::CModeScreamerAggressive	agree_pdb		egor,fablewin	pdb	
 00741350	?GetType@CModeScreamerAggressive@NCreatureMode@@UBEKXZ	NCreatureMode::CModeScreamerAggressive::GetType	agree_pdb		egor,fablewin	pdb	
 00741360	?GetAnimFilter@CModeScreamerAggressive@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	NCreatureMode::CModeScreamerAggressive::GetAnimFilter	agree_pdb		fablewin	pdb	
-00741370	?CModeScreamerAggressive_scalar_deleting_destructor@@YIPAXPAUCModeScreamerAggressive@@HI@Z	CModeScreamerAggressive_scalar_deleting_destructor	agree_unverified			open	
-00741390	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	NCreatureMode::CModeScreamerAggressive::~CModeScreamerAggressive	split_fixable	T1		open	
+00741370	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	NCreatureMode::CModeScreamerAggressive::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
+00741390	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	NCreatureMode::CModeScreamerAggressive::~CModeScreamerAggressive	agree_pdb		fablewin	pdb	
 007413c0	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z	NCreatureMode::CModeDrained::CModeDrained	agree_pdb		egor,fablewin	pdb	
 00741460	?GetType@CModeDrained@NCreatureMode@@UBEKXZ	NCreatureMode::CModeDrained::GetType	agree_pdb		egor,fablewin	pdb	
 00741470	?GetAnimFilter@CModeDrained@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	NCreatureMode::CModeDrained::GetAnimFilter	agree_pdb		fablewin	pdb	
@@ -22717,7 +22717,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 007b80b0	??1CTCOverheadDisplay@@UAE@XZ	CTCOverheadDisplay::~CTCOverheadDisplay	split_fixable	T1		open	
 007b8210	??$fill@PAPAVCThingAICreature@@PAV1@@std@@YIXPAPAVCThingAICreature@@0ABQAV1@@Z	std::fill<class CThingAICreature**,class CThingAICreature*>	agree_std			std	
 007b8230	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingObject@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingObject@@@@PAV1@IABV1@ABU__false_type@0@@Z	std::__uninitialized_fill_n<class CIntelligentPointer<class CThingObject>*,unsigned int,class CIntelligentPointer<class CThingObject>>	agree_std			std	
-007b82c0	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingObject>::operator=	split_fixable	T3		open	
+007b82c0	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	CIntelligentPointer<class CThingObject>::operator=	agree_pdb		fablewin	pdb	
 007b82f0	?Release@CIVCP@@QAEXXZ	CIVCP::Release	standin	T3		open	
 007b8380	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThingObject@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThingObject@@@@PAV1@00ABU__false_type@0@@Z	std::__uninitialized_copy<class CIntelligentPointer<class CThingObject>*,class CIntelligentPointer<class CThingObject>*>	agree_std			std	
 007b83d0	??$fill@PAV?$CIntelligentPointer@VCThingObject@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThingObject@@@@0ABV1@@Z	std::fill<class CIntelligentPointer<class CThingObject>*,class CIntelligentPointer<class CThingObject>>	agree_std			std	
@@ -26129,7 +26129,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0085f310	?IsSitting@NCreatureMode@@YI_NABVCThing@@@Z	NCreatureMode::IsSitting	agree_pdb		egor,fablewin	pdb	
 0085f370	?IsFaceHitterOnHit@NCreatureMode@@YI_NABVCThing@@@Z	NCreatureMode::IsFaceHitterOnHit	agree_pdb		egor,fablewin	pdb	
 0085f3e0	?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z	NCreatureMode::IsAbleToMove	agree_pdb		egor,fablewin	pdb	
-0085f470	?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z	NCreatureMode::IsAvailableForHeroSprint	split_fixable	T1		open	
+0085f470	?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z	NCreatureMode::IsAvailableForHeroSprint	agree_pdb		egor,fablewin	pdb	
 0085f560	?IsAvailableForHeroRun@NCreatureMode@@YI_NABVCThing@@@Z	NCreatureMode::IsAvailableForHeroRun	agree_pdb		egor,fablewin	pdb	
 0085f600	?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z	NCreatureMode::RemoveMovementBlockingModes	agree_pdb		egor,fablewin	pdb	
 0085f6a0	?RemoveAnimationBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z	NCreatureMode::RemoveAnimationBlockingModes	agree_pdb		egor,fablewin	pdb	
@@ -27019,7 +27019,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0088c840	??4CBrainOutput@@QAEAAV0@ABV0@@Z	CBrainOutput::operator=	agree_pdb		egor,fablewin	pdb	
 0088c970	??$__unguarded_partition@PAU?$pair@JPAVCAIStateGroupBase@@@std@@U12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIPAU?$pair@JPAVCAIStateGroupBase@@@0@PAU10@0U10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	std::__unguarded_partition<struct std::pair<long,class CAIStateGroupBase*>*,struct std::pair<long,class CAIStateGroupBase*>,class CKeyPairCompareGreater<long,class CAIStateGroupBase*>>	agree_std			std	
 0088c9d0	??$__unguarded_insertion_sort_aux@PAUSKeyedPair@@U1@USKeyGreater@@@std@@YIXPAUSKeyedPair@@00USKeyGreater@@@Z	std::__unguarded_insertion_sort_aux<struct SKeyedPair*,struct SKeyedPair,struct SKeyGreater>	split_unknown	T3		open	
-0088ca20	?_Adjust_heap@FableHeap_0088ca20@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z	FableHeap_0088ca20::_Adjust_heap	split_unknown	T3		open	
+0088ca20	??$__adjust_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	std::__adjust_heap<struct std::pair<long,class CAIStateGroupBase*>*,int,struct std::pair<long,class CAIStateGroupBase*>,class CKeyPairCompareGreater<long,class CAIStateGroupBase*>>	agree_std			std	
 0088cb70	??$__make_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@U12@H@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@0PAH@Z	std::__make_heap<struct std::pair<long,class CAIStateGroupBase*>*,class CKeyPairCompareGreater<long,class CAIStateGroupBase*>,struct std::pair<long,class CAIStateGroupBase*>,int>	agree_std			std	
 0088cc20	?_M_insert_overflow@?$vector@VCUnprovenElement_0088cc20@@V?$allocator@VCUnprovenElement_0088cc20@@@std@@@std@@IAEXPAVCUnprovenElement_0088cc20@@ABV3@ABU__false_type@2@I_N@Z	std::vector<class CUnprovenElement_0088cc20,class std::allocator<class CUnprovenElement_0088cc20>>::_M_insert_overflow	split_unknown	T3		open	
 0088cd30	??$__linear_insert@PAU?$pair@JPAVCAIStateGroupBase@@@std@@U12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0U10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z	std::__linear_insert<struct std::pair<long,class CAIStateGroupBase*>*,struct std::pair<long,class CAIStateGroupBase*>,class CKeyPairCompareGreater<long,class CAIStateGroupBase*>>	split_unknown	T3		open	
@@ -28007,8 +28007,8 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 008ac3f0	??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z	NCreatureMode::CModeScreamerSuperAttack::CModeScreamerSuperAttack	agree_pdb		egor,fablewin	pdb	
 008ac490	?GetType@CModeScreamerSuperAttack@NCreatureMode@@UBEKXZ	NCreatureMode::CModeScreamerSuperAttack::GetType	agree_pdb		fablewin	pdb	
 008ac4a0	?GetAnimFilter@CModeScreamerSuperAttack@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	NCreatureMode::CModeScreamerSuperAttack::GetAnimFilter	agree_pdb		fablewin	pdb	
-008ac4b0	?CModeScreamerSuperAttack_scalar_deleting_destructor@@YIPAXPAUCModeScreamerSuperAttack@@HI@Z	CModeScreamerSuperAttack_scalar_deleting_destructor	agree_unverified			open	
-008ac4d0	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	NCreatureMode::CModeScreamerSuperAttack::~CModeScreamerSuperAttack	split_fixable	T1		open	
+008ac4b0	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	NCreatureMode::CModeScreamerSuperAttack::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
+008ac4d0	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	NCreatureMode::CModeScreamerSuperAttack::~CModeScreamerSuperAttack	agree_pdb		fablewin	pdb	
 008ac500	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	CTCCarryable_OnKill	standin	T3		open	
 008ac540	??0?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV01@@Z	std::vector<class CIntelligentPointer<class CThingAICreature>,class std::allocator<class CIntelligentPointer<class CThingAICreature>>>::vector	agree_pdb		egor,fablewin	pdb	
 008ac5a0	?Init@T@@QAEPAU1@H@Z	T::Init	split_unknown	T3		open	
@@ -34689,8 +34689,8 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 009b1b40	??$swap@U?$pair@VCCharString@@J@std@@@std@@YIXAAU?$pair@VCCharString@@J@0@0@Z	std::swap<struct std::pair<class CCharString,long>>	agree_std			std	
 009b1c30	??$__push_heap@PAVCWideString@@HV1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@HHV1@U?$less@VCWideString@@@0@@Z	std::__push_heap<class CWideString*,int,class CWideString,struct std::less<class CWideString>>	agree_std			std	
 009b1ca0	??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@N009b1ca0@@HU12@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@2@@N009b1ca0@@YIXPAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@0@HHU10@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N009b1ca0@@@0@@Z	N009b1ca0::_Push_heap<struct N009b1ca0::pair<unsigned long,struct N009b1ca0::CRandomAppearanceMorph::CTextureMorph>*,int,struct N009b1ca0::pair<unsigned long,struct N009b1ca0::CRandomAppearanceMorph::CTextureMorph>,struct N009b1ca0::CKeyPairCompareLess<unsigned long,struct N009b1ca0::CRandomAppearanceMorph::CTextureMorph>>	split_unknown	T3		open	
-009b1d10	??$__push_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	std::__push_heap<struct std::pair<unsigned long,long>*,int,struct std::pair<unsigned long,long>,class CKeyPairCompareLess<unsigned long,long>>	split_unknown	T3		open	
-009b1d80	??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	std::__push_heap<struct std::pair<unsigned long,unsigned long>*,int,struct std::pair<unsigned long,unsigned long>,class CKeyPairCompareLess<unsigned long,unsigned long>>	split_unknown	T3		open	
+009b1d10	??$__push_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	std::__push_heap<struct std::pair<unsigned long,long>*,int,struct std::pair<unsigned long,long>,class CKeyPairCompareLess<unsigned long,long>>	agree_std			std	
+009b1d80	??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	std::__push_heap<struct std::pair<unsigned long,unsigned long>*,int,struct std::pair<unsigned long,unsigned long>,class CKeyPairCompareLess<unsigned long,unsigned long>>	agree_std			std	
 009b1e20	??$__copy_backward@PAU?$pair@VCCharString@@K@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@K@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	std::__copy_backward<struct std::pair<class CCharString,unsigned long>*,struct std::pair<class CCharString,unsigned long>*,int>	agree_std			std	
 009b1ed0	?Adopt@CIVCP@@QAEXPAUObj@@@Z	CIVCP::Adopt	standin	T3		open	
 009b1f10	??1?$CCountedPointer@VCUnprovenPointee_009b1f10@@@@QAE@XZ	CCountedPointer<class CUnprovenPointee_009b1f10>::~CCountedPointer	standin	T3		open	
@@ -34723,8 +34723,8 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 009b2e00	??$swap@U?$pair@VCCharString@@K@std@@@std@@YIXAAU?$pair@VCCharString@@K@0@0@Z	std::swap<struct std::pair<class CCharString,unsigned long>>	agree_std			std	
 009b2ea0	??$__adjust_heap@PAVCWideString@@HV1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@HHV1@U?$less@VCWideString@@@0@@Z	std::__adjust_heap<class CWideString*,int,class CWideString,struct std::less<class CWideString>>	agree_std			std	
 009b2f30	??$__adjust_heap@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@HU12@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@std@@YIXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@HHU10@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@Z	std::__adjust_heap<struct std::pair<unsigned long,class CDefClassBase::CSubDefInfo>*,int,struct std::pair<unsigned long,class CDefClassBase::CSubDefInfo>,class CKeyPairCompareLess<unsigned long,class CDefClassBase::CSubDefInfo>>	agree_std			std	
-009b2ff0	?_Adjust_heap@FableHeap_009b2ff0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	FableHeap_009b2ff0::_Adjust_heap	split_unknown	T3		open	
-009b3060	?_Adjust_heap@FableHeap_009b3060@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	FableHeap_009b3060::_Adjust_heap	split_unknown	T3		open	
+009b2ff0	??$__adjust_heap@PAU?$pair@KJ@std@@HU12@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@HHU10@V?$CKeyPairCompareLess@KJ@@@Z	std::__adjust_heap<struct std::pair<unsigned long,long>*,int,struct std::pair<unsigned long,long>,class CKeyPairCompareLess<unsigned long,long>>	agree_std			std	
+009b3060	??$__adjust_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	std::__adjust_heap<struct std::pair<unsigned long,unsigned long>*,int,struct std::pair<unsigned long,unsigned long>,class CKeyPairCompareLess<unsigned long,unsigned long>>	agree_std			std	
 009b3100	??$__copy_backward_ptrs@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z	std::__copy_backward_ptrs<struct std::pair<unsigned long,long>*,struct std::pair<unsigned long,long>*>	agree_std			std	
 009b31a0	?ReleaseCountedPointerAt0C@@YIXPAUSCountedRecord10@@@Z	ReleaseCountedPointerAt0C	agree_unverified			open	
 009b3430	??0_Rb_tree_base_node0x18_009b3430@std@@QAE@UCRetailAllocator@@@Z	std::_Rb_tree_base_node0x18_009b3430::_Rb_tree_base_node0x18_009b3430	standin	T3		open	
@@ -36906,7 +36906,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a205c0	??_G?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@QAEPAXI@Z	std::pair<long const,class CNavigatorAStar::CAStarState>::`scalar deleting destructor'	agree_pdb		fablewin	pdb	
 00a20670	??0?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@QAE@ABU01@@Z	std::pair<long const,class CNavigatorAStar::CAStarState>::pair	agree_std			std	
 00a206f0	?_Push_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	_Push_heap	split_unknown	T3		open	
-00a20750	?_Adjust_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z	_Adjust_heap	split_unknown	T3		open	
+00a20750	??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z	std::__adjust_heap<class CNavigatorAStar::CAStarState**,int,class CNavigatorAStar::CAStarState*,class CAStarStateTotalGreaterThan>	agree_std			std	
 00a20860	?CSBGoal_GetType@@YIHXZ	CSBGoal_GetType	rtti_identified	T3		open	
 00a20870	??_GCSB@@UAEPAXI@Z	CSB::`scalar deleting destructor'	rtti_conflict	T3		open	
 00a208a0	??_GCSB@@UAEPAXI@Z	CSB::`scalar deleting destructor'	rtti_conflict	T3		open	
@@ -38112,7 +38112,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a593f0	?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z	NBBBMaths::CCylinder::GetFirstIntersectionWithTriangle	split_fixable	T1		open	
 00a59fd0	?GetFirstIntersectionWithFiniteLine@CCylinder@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z	NBBBMaths::CCylinder::GetFirstIntersectionWithFiniteLine	split_fixable	T1		open	
 00a5a540	??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@YIXPAM00U?$less@M@0@@Z	std::__unguarded_insertion_sort_aux<float*,float,struct std::less<float>>	split_unknown	T3		open	
-00a5a580	?_Adjust_heap@@YIXPAMJJMUSFloatLess@@@Z	_Adjust_heap	split_unknown	T3		open	
+00a5a580	??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	std::__adjust_heap<float*,int,float,struct std::less<float>>	agree_std			std	
 00a5a660	??$__make_heap@PAMU?$less@M@std@@MH@std@@YIXPAM0U?$less@M@0@0PAH@Z	std::__make_heap<float*,struct std::less<float>,float,int>	agree_std			std	
 00a5a770	??$__linear_insert@PAMMU?$less@M@std@@@std@@YIXPAM0MU?$less@M@0@@Z	std::__linear_insert<float*,float,struct std::less<float>>	agree_std			std	
 00a5a7d0	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	std::sort_heap<float*,struct std::less<float>>	agree_pdb		fablewin	pdb	
@@ -38999,7 +38999,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a80ee0	??4?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEAAV01@ABV01@@Z	std::vector<class CANavQuadTreeNode*,class std::allocator<class CANavQuadTreeNode*>>::operator=	split_fixable	T1		open	
 00a80ff0	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z	std::__unguarded_insertion_sort_aux<struct std::pair<long,class CCountedPointer<class CNavConnectorNode>>*,struct std::pair<long,class CCountedPointer<class CNavConnectorNode>>,class CKeyPairCompareLess<long,class CCountedPointer<class CNavConnectorNode>>>	split_unknown	T3		open	
 00a81030	?VecDel@T@@QAEPAXI@Z	T::VecDel	standin	T3		open	
-00a81170	??$_Adjust_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00a81170@@@FableHeap_00a81170@@@FableHeap_00a81170@@UCKeyPairCompareLess@2@@FableHeap_00a81170@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00a81170@@@FableHeap_00a81170@@@0@HHU10@UCKeyPairCompareLess@0@@Z	FableHeap_00a81170::_Adjust_heap<struct FableHeap_00a81170::pair<int,class FableHeap_00a81170::CCountedPointer<struct FableHeap_00a81170::CNavConnectorNode>>,struct FableHeap_00a81170::CKeyPairCompareLess>	split_unknown	T3		open	
+00a81170	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z	std::__adjust_heap<struct std::pair<long,class CCountedPointer<class CNavConnectorNode>>*,int,struct std::pair<long,class CCountedPointer<class CNavConnectorNode>>,class CKeyPairCompareLess<long,class CCountedPointer<class CNavConnectorNode>>>	agree_std			std	y
 00a812f0	?DeallocateMemory@?$CArray@PAVCANavQuadTreeNode@@@@QAEXXZ	CArray<class CANavQuadTreeNode*>::DeallocateMemory	agree_pdb		fablewin	pdb	
 00a81340	??0?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE@XZ	std::map<class CANavQuadTreeNode const*,long,struct std::less<class CANavQuadTreeNode const*>,class std::allocator<struct std::pair<class CANavQuadTreeNode const* const,long>>>::map	agree_pdb		fablewin	pdb	
 00a81380	??1?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE@XZ	std::map<class CANavQuadTreeNode const*,long,struct std::less<class CANavQuadTreeNode const*>,class std::allocator<struct std::pair<class CANavQuadTreeNode const* const,long>>>::~map	agree_pdb		fablewin	pdb	
@@ -40896,7 +40896,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00ae9770	??_GCPairCounted_00ae9770@@QAEPAXI@Z	CPairCounted_00ae9770::`scalar deleting destructor'	standin	T3		open	
 00ae9860	??$__uninitialized_copy@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@00ABU__false_type@0@@Z	std::__uninitialized_copy<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*>	agree_std			std	
 00ae98a0	??$__uninitialized_fill_n@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	std::__uninitialized_fill_n<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,unsigned int,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>>	agree_std			std	
-00ae98e0	??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z	std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>::operator=	split_fixable	T1		open	
+00ae98e0	??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z	std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>::operator=	agree_pdb		fablewin	pdb	
 00ae9930	?Dest_val@@YIXPAUPair@@@Z	Dest_val	standin	T3		open	
 00ae9970	??$iter_swap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0@Z	std::iter_swap<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*>	split_fixable	T3		open	
 00ae9a40	??$__unguarded_linear_insert@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	std::__unguarded_linear_insert<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,class CKeyPairCompareLess<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>>	agree_std			std	
@@ -40905,7 +40905,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00ae9cb0	??$__copy@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	std::__copy<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,int>	split_unknown	T3		open	
 00ae9d50	??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0ABU__false_type@0@@Z	std::__destroy_aux<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*>	agree_std			std	
 00ae9db0	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	std::__unguarded_insertion_sort_aux<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,class CKeyPairCompareLess<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>>	split_unknown	T3		open	
-00ae9df0	??$_Adjust_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@UCKeyPairCompareLess@2@@FableHeap_00ae9df0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@0@HHU10@UCKeyPairCompareLess@0@@Z	FableHeap_00ae9df0::_Adjust_heap<struct FableHeap_00ae9df0::pair<int,class FableHeap_00ae9df0::CCountedPointer<struct FableHeap_00ae9df0::CNavConnectorNode>>,struct FableHeap_00ae9df0::CKeyPairCompareLess>	split_unknown	T3		open	
+00ae9df0	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	std::__adjust_heap<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,int,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,class CKeyPairCompareLess<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>>	agree_std			std	y
 00ae9f40	??$__unguarded_partition@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	std::__unguarded_partition<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,class CKeyPairCompareLess<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>>	agree_std			std	
 00ae9fc0	??$__pop_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@H@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@00U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@PAH@Z	std::__pop_heap<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,class CKeyPairCompareLess<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,int>	agree_std			std	
 00aea070	??$__make_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@U12@H@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@0PAH@Z	std::__make_heap<struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>*,class CKeyPairCompareLess<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,struct std::pair<long,class CCountedPointer<class NParticleEngine::CParticleEmitter>>,int>	agree_std			std	

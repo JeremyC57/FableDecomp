@@ -179,7 +179,7 @@ line	tag	address	correct_symbol	status	other_spellings
 181	524	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z || ?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z || ?GetRandomLoadedAnim@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z || ?GetRandomLoadedAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z || ?GetTableAnimation@@YIPAVCAnimationEntry
 182	524	00693b30	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	partial	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z || ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z
 183	524	0049d870	?GetFrame@CWorld@@SIJXZ	closed	
-184	524	00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	partial	?IsBusy@CThingCreatureBase@@QBE_NXZ
+184	524	00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	closed	
 185	524	006644f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	partial	?SetCurrentAction@CThingAICreature@@QAE_NPAVCCreatureActionBase@@@Z
 186	524	00693ef0	??1CCreatureActionBase@@UAE@XZ	partial	??1CCreatureAction_PlayAnimation@@QAE@XZ || ??1CCreatureAction_PlayAnimationBase@@QAE@XZ || ??1CPhysicsMeshInfo@@QAE@XZ || ?Dtor@CCreatureAction_PlayAnimationWithLookTurning@@QAEXXZ
 187	524	00694430	?FinishAction@CCreatureActionBase@@UAEXXZ	partial	?FinishAction@Base@@UAEXXZ
@@ -3417,8 +3417,8 @@ line	tag	address	correct_symbol	status	other_spellings
 3905	c710	006f1770	??1CCombatSequenceGeneric@@UAE@XZ	partial	?CCombatSequenceGeneric_dtor@@YIXPAUCCombatSequenceGeneric@@@Z
 3906	c710	007e0b20	??1CTCHeroSpecialMovement@@UAE@XZ	partial	?CTCHeroSpecialMovement_dtor@@YIXPAVCTCHeroSpecialMovement@@@Z
 3907	c710	00740420	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ	partial	?CModeJackOfBladesFloat_dtor@@YIXPAUCModeJackOfBladesFloat@@@Z
-3908	c710	00741390	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	partial	?CModeScreamerAggressive_dtor@@YIXPAUCModeScreamerAggressive@@@Z
-3909	c710	008ac4d0	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	partial	?CModeScreamerSuperAttack_dtor@@YIXPAUCModeScreamerSuperAttack@@@Z
+3908	c710	00741390	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	closed	
+3909	c710	008ac4d0	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	closed	
 3910	c710	00749a70	??1CTCNoise@@UAE@XZ	partial	?CTCNoise_dtor@@YIXPAVCTCNoise@@@Z
 3911	c710	008e31a0	??1CModeDragonHover@NCreatureMode@@UAE@XZ	closed	
 3912	c710	0073ae70	?RemoveAllModes@CTCCreatureModeManager@@QAEXXZ	closed	
@@ -3432,8 +3432,8 @@ line	tag	address	correct_symbol	status	other_spellings
 3920	c710	006f1750	??_GCCombatSequenceGeneric@@UAEPAXI@Z	no_binding	
 3921	c710	007e0b00	??_GCTCHeroSpecialMovement@@UAEPAXI@Z	no_binding	
 3922	c710	00740400	??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z	no_binding	
-3923	c710	00741370	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	no_binding	
-3924	c710	008ac4b0	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	no_binding	
+3923	c710	00741370	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	closed	
+3924	c710	008ac4b0	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	closed	
 3925	c710	00749a50	??_GCTCNoise@@UAEPAXI@Z	no_binding	
 3926	c710	008e3860	??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z	open	?CModeDragonFireBeam_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 3927	c710	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@QAE@XZ || ??1CIntelligentPointer@@QAE@XZ || ??1CMember_00a01c10@@QAE@XZ || ??1CValue_00a01c10@@QAE@XZ || ??1SubA@@QAE@XZ || ?Dtor_00a01c10@T@@QAEXXZ || ?Release_00a01c10@Part@@QAEXXZ || _ForwardTarget_00a01c10
@@ -5407,7 +5407,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7364	land1011aq	00527e00	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@U?$_Select1st@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@1@AB_K@Z	closed	
 7365	land1011aq	00580d21	?insert_unique@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@_N@2@ABU?$pair@QAXM@2@@Z	closed	
 7366	land1011aq	00634190	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z	closed	
-7367	land1011aq	00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	partial	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ
+7367	land1011aq	00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	closed	
 7368	land1011aq	00669640	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	closed	
 7369	land1011aq	00669770	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	closed	
 7370	land1011aq	00687540	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z	closed	
@@ -5784,7 +5784,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7759	land1011bk	00746100	??$GetSubDef@VCPerceivedThingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPerceivedThingDef@@@@@Z	closed	
 7760	land1011bk	0042b248	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z	partial	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NAAV?$CDefPointer@VCAugmentationDef@@@@@Z || ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z
 7761	land1011bl	006b2660	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	closed	
-7764	land1011bm	00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ	partial	?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z
+7764	land1011bm	00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ	closed	
 7765	land1011bm	004c3000	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z	closed	
 7766	land1011bm	0070ec30	?ClearAllAnims@CAnimateThing@@QAEXXZ	closed	
 7767	land1011bm	0070d920	?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z	closed	
