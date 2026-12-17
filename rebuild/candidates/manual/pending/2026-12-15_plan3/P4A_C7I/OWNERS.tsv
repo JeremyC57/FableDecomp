@@ -1,0 +1,14 @@
+address	leaf
+007babe0	?GetFreeSeat@CTCTavern@@QAEPAVCThingObject@@PAVCThingAICreature@@@Z
+0090fb60	?GetSeat@CAIStateGroup_MinionSitAtInn@@MAEXPAVCThing@@@Z
+008db620	?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ
+008e0780	?FrameUpdate@CModeDragonFireBeam@NCreatureMode@@UAEXXZ
+00a754e0	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+00a2e860	?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+00be3910	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z
+00be61b0	?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ
+00bfd290	?TesselatePatch@CWaterSubPatchMethods@@QAE_NAAVCTesselationData@@@Z
+00a5ec40	??0CPixelShaderData@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+00a5ecb0	??0CPixelShader@@AAE@PAUIDirect3DPixelShader9@@ABV?$CArray@J@@ABVCCharString@@@Z
+009bada0	?TransferSubComponentSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z
+00455f3c	??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
