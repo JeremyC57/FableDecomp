@@ -10143,8 +10143,6 @@ _fclose	00bfea20	00402130
 ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@PAU10@00ABU__false_type@0@@Z	004b8210	004bb400
 ??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@0@PAU10@IABU10@ABU__false_type@0@@Z	004b8260	004bb400
 ?SerialiseThingInfo@CThing@@SIX_NAAVCCharString@@AAVCSerialiseInfo@1@@Z	004c88e0	004c8a30
-?g_AttitudeAnimNames@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c	004cd670
-?g_ConversationAttitudeInitialised@@3_NA	013b8a28	004cd670
 ??$__uninitialized_copy@PAU?$pair@MVCCharString@@@std@@PAU12@@std@@YIPAU?$pair@MVCCharString@@@0@PAU10@00ABU__false_type@0@@Z	004cf950	004d1940
 ??$__uninitialized_fill_n@PAU?$pair@MVCCharString@@@std@@IU12@@std@@YIPAU?$pair@MVCCharString@@@0@PAU10@IABU10@ABU__false_type@0@@Z	004cf990	004d1940
 ??$uninitialized_fill_n@PAVCEngineGraphic@@IV1@@std@@YIPAVCEngineGraphic@@PAV1@IABV1@@Z	004ea57f	004ea446
@@ -15650,9 +15648,6 @@ _s_NoGroupAnimFilter_01382438	01382438	01229a10
 ?GAME_LOCAL_MACHINE_REG_KEY@CSystemRegistry@@2VCWideString@@B	013bca30	01223e40
 ?PID_KEY_NAME@CSystemRegistry@@2VCWideString@@B	013bca34	01223e80
 ?GForcedStaticMapUpdateList@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8678	012289b0
-?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c	01228d00
-?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a38	01228d40
-?ConversationAttitudeToAnimGroupName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a44	01228d80
 ?RegisteredComponentDefaults@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c38	01229090
 ?RegisteredComponentsByType@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c28	01229120
 ?ThemeWeights@?1??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	013ba8ec	01229370
@@ -46186,3 +46181,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$CCountedPointer@VCEnginePrimitiveManager2DSprites@@@@QAE@XZ	00b4b480	00b4b480
 ??1?$CCountedPointer@VCEnginePrimitive2DViewportManager@@@@QAE@XZ	00b4b530	00b4b530
 ??1?$CCountedPointer@VCEnginePrimitiveManager2DParticleGroup@@@@QAE@XZ	00b4b5e0	00b4b5e0
+?GeneralAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c	004cd670
+?ConversationAttitudeToAnimName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a38	004cd670
+?ConversationAttitudeToAnimGroupName@CConversationAttitude@@0V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a44	004cd670
+?Initialised@CConversationAttitude@@0_NA	013b8a28	004cd670

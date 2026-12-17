@@ -1,0 +1,4 @@
+includer	01228d00	rebuild/src/compiled/01/22/global_E2_01228d00.cpp	../src/compiled/01/21/CConversationAttitude_EGeneralAttitudeToAnimName_0121a460.cpp	rebuild/src/compiled/01/21/CConversationAttitude_EGeneralAttitudeToAnimName_0121a460.cpp	carried
+includer	01228d40	rebuild/src/compiled/01/22/global_E2_01228d40.cpp	../src/compiled/01/21/CConversationAttitude_EConversationAttitudeToAnimName_0121a4f0.cpp	rebuild/src/compiled/01/21/CConversationAttitude_EConversationAttitudeToAnimName_0121a4f0.cpp	carried
+includer	01228d80	rebuild/src/compiled/01/22/global_E2_01228d80.cpp	../src/compiled/01/21/CConversationAttitude_EConversationAttitudeToAnimGroupName_0121a580.cpp	rebuild/src/compiled/01/21/CConversationAttitude_EConversationAttitudeToAnimGroupName_0121a580.cpp	carried
+include_gate: 9 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 18 file(s)

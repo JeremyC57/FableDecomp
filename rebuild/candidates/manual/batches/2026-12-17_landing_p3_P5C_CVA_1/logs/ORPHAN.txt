@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15896 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled ($S/orphan_cache)
+  ?ConversationAttitudeToAnimGroupName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_AttitudeAnimNames@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_ConversationAttitudeInitialised@@3_NA: 0 landed objects define or reference it, 0 not cleared

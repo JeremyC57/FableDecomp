@@ -1,0 +1,8 @@
+??$_Construct@VCCharString@@V1@@std@@YAXPAVCCharString@@ABV1@@Z
+??$__uninitialized_fill_n@PAVCCharString@@IV1@@std@@YAPAVCCharString@@PAV1@IABV1@ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAVCCharString@@IV1@@std@@YAPAVCCharString@@PAV1@IABV1@@Z
+??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z
+??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@IABVCCharString@@ABV?$allocator@VCCharString@@@1@@Z
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@VCCharString@@@std@@QAEPAVCCharString@@IPBX@Z

@@ -1,0 +1,5 @@
+?ConversationAttitudeToAnimGroupName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a44
+?ConversationAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a38
+?GeneralAttitudeToAnimName@CConversationAttitude@@2V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c
+?g_AttitudeAnimNames@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8a2c
+?g_ConversationAttitudeInitialised@@3_NA	013b8a28

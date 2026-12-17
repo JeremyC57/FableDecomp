@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/4c/CConversationAttitude_Init_004cd670.cpp: 2 declarations added to the local model of CConversationAttitude, which has a shared header

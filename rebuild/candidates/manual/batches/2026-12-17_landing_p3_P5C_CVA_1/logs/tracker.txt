@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00af8860	agree_unverified	->	agree_descriptive	1	?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ
+MOVE	00af8bc0	agree_unverified	->	agree_descriptive	1	?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ
+MOVE	00af8c50	agree_unverified	->	agree_descriptive	1	??1?$CDynamicObjectHeap@$0HE@$0CBB@@@UAE@XZ
+MOVE	013b8a28	agree_descriptive	->	agree_pdb	1	
+MOVE	013b8a2c	split_unknown	->	agree_std	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

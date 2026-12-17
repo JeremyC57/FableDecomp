@@ -44,6 +44,7 @@ public:
 class CConversationAttitude {
 public:
     static const CCharString& __fastcall GetAnimName(EConversationAttitude attitude);
+private:   // Ego_d ?ConversationAttitudeToAnimName@CConversationAttitude@@0V...: private static
     static std::vector<CCharString> ConversationAttitudeToAnimName;        // 0x013B8A38
 };
 

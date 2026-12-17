@@ -112,6 +112,7 @@ public:
 
 class CConversationAttitude {                            // Ego_r.pdb: static members only
 public:
+private:   // Ego_d ?ConversationAttitudeToAnimName@CConversationAttitude@@0V...: private static
     static std::vector<CCharString> ConversationAttitudeToAnimName;   // 0x013B8A38
 };
 

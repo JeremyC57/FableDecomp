@@ -1,0 +1,27 @@
+addr       parity           behav  name
+004cd670   WARN SHARED_HEADER_AVAILABLE CConversationAttitude (engine/CConversationAttitude.h)
+004cd670   RELOCATION_MATCH PASS   Init
+004cd9b0   WARN SHARED_HEADER_AVAILABLE CConversationAttitude (engine/CConversationAttitude.h)
+004cd9b0   RELOCATION_MATCH PASS   GetAnimName
+004cd9c0   WARN SHARED_HEADER_AVAILABLE CConversationAttitude (engine/CConversationAttitude.h)
+004cd9c0   RELOCATION_MATCH PASS   GetAnimGroupName
+0121a460   WARN SHARED_HEADER_AVAILABLE CConversationAttitude (engine/CConversationAttitude.h)
+0121a460   RELOCATION_MATCH PASS   GeneralAttitudeToAnimName''
+0121a4f0   WARN SHARED_HEADER_AVAILABLE CConversationAttitude (engine/CConversationAttitude.h)
+0121a4f0   RELOCATION_MATCH PASS   ConversationAttitudeToAnimName''
+0121a580   WARN SHARED_HEADER_AVAILABLE CConversationAttitude (engine/CConversationAttitude.h)
+0121a580   RELOCATION_MATCH PASS   ConversationAttitudeToAnimGroupName''
+01228d00   RELOCATION_MATCH PASS   _$E2
+01228d40   RELOCATION_MATCH PASS   _$E2
+01228d80   RELOCATION_MATCH PASS   _$E2
+
+WINS: 9
+  004cd670 RELOCATION_MATCH CConversationAttitude::?Init@CConversationAttitude@@SIXXZ
+  004cd9b0 RELOCATION_MATCH CConversationAttitude::?GetAnimName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z
+  004cd9c0 RELOCATION_MATCH CConversationAttitude::?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z
+  0121a460 RELOCATION_MATCH CConversationAttitude::_$E1
+  0121a4f0 RELOCATION_MATCH CConversationAttitude::_$E1
+  0121a580 RELOCATION_MATCH CConversationAttitude::_$E1
+  01228d00 RELOCATION_MATCH _global::_$E2
+  01228d40 RELOCATION_MATCH _global::_$E2
+  01228d80 RELOCATION_MATCH _global::_$E2

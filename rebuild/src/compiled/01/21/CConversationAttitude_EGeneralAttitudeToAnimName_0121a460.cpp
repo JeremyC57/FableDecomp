@@ -91,6 +91,7 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector : protected _V
 } // namespace std
 
 class CConversationAttitude { public:
+private:   // Ego_d ?GeneralAttitudeToAnimName@CConversationAttitude@@0V...: private static
     static std::vector<CCharString> GeneralAttitudeToAnimName;            // 0x013B8A2C
 };
 std::vector<CCharString> CConversationAttitude::GeneralAttitudeToAnimName(18, "");

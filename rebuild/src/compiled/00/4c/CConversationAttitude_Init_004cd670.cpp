@@ -28,37 +28,37 @@ public:
 };
 }
 
-extern bool g_ConversationAttitudeInitialised;                            // 0x013B8A28
-extern std::vector<CCharString> g_AttitudeAnimNames;                     // 0x013B8A2C (18, by EAttitude)
-
 class CConversationAttitude {
 public:
     static void __fastcall Init();
+private:   // Ego_d: the four statics are private (?<Name>@CConversationAttitude@@0...; P5C_CVA_1, was g_ConversationAttitudeInitialised / g_AttitudeAnimNames)
+    static bool Initialised;                                               // 0x013B8A28
+    static std::vector<CCharString> GeneralAttitudeToAnimName;             // 0x013B8A2C (18, by EAttitude)
     static std::vector<CCharString> ConversationAttitudeToAnimName;        // 0x013B8A38 (12, by EConversationAttitude)
     static std::vector<CCharString> ConversationAttitudeToAnimGroupName;   // 0x013B8A44 (12, by EConversationAttitude)
 };
 
 void __fastcall CConversationAttitude::Init()
 {
-    if (!g_ConversationAttitudeInitialised) {
-        g_AttitudeAnimNames[0] = "STANDARD_TALK_GENERIC";
-        g_AttitudeAnimNames[1] = "STANDARD_TALK_GENERIC";
-        g_AttitudeAnimNames[2] = "STANDARD_TALK_LOVE";
-        g_AttitudeAnimNames[3] = "STANDARD_TALK_GENERIC";
-        g_AttitudeAnimNames[4] = "STANDARD_TALK_GENERIC";
-        g_AttitudeAnimNames[5] = "STANDARD_TALK_FEAR";
-        g_AttitudeAnimNames[6] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[7] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[8] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[9] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[10] = "STANDARD_TALK_LOVE";
-        g_AttitudeAnimNames[11] = "STANDARD_TALK_GENERIC";
-        g_AttitudeAnimNames[12] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[13] = "STANDARD_TALK_FEAR";
-        g_AttitudeAnimNames[14] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[15] = "STANDARD_TALK_ANGER";
-        g_AttitudeAnimNames[16] = "STANDARD_TALK_LOVE";
-        g_AttitudeAnimNames[17] = "STANDARD_TALK_GENERIC";
+    if (!Initialised) {
+        GeneralAttitudeToAnimName[0] = "STANDARD_TALK_GENERIC";
+        GeneralAttitudeToAnimName[1] = "STANDARD_TALK_GENERIC";
+        GeneralAttitudeToAnimName[2] = "STANDARD_TALK_LOVE";
+        GeneralAttitudeToAnimName[3] = "STANDARD_TALK_GENERIC";
+        GeneralAttitudeToAnimName[4] = "STANDARD_TALK_GENERIC";
+        GeneralAttitudeToAnimName[5] = "STANDARD_TALK_FEAR";
+        GeneralAttitudeToAnimName[6] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[7] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[8] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[9] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[10] = "STANDARD_TALK_LOVE";
+        GeneralAttitudeToAnimName[11] = "STANDARD_TALK_GENERIC";
+        GeneralAttitudeToAnimName[12] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[13] = "STANDARD_TALK_FEAR";
+        GeneralAttitudeToAnimName[14] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[15] = "STANDARD_TALK_ANGER";
+        GeneralAttitudeToAnimName[16] = "STANDARD_TALK_LOVE";
+        GeneralAttitudeToAnimName[17] = "STANDARD_TALK_GENERIC";
         ConversationAttitudeToAnimName[0] = "NULL";
         ConversationAttitudeToAnimName[1] = "STANDARD_TALK_GENERIC";
         ConversationAttitudeToAnimName[2] = "STANDARD_TALK_LOVE";
@@ -83,6 +83,6 @@ void __fastcall CConversationAttitude::Init()
         ConversationAttitudeToAnimGroupName[9] = "CONVERSATION_BELLIGERENT";
         ConversationAttitudeToAnimGroupName[10] = "CONVERSATION_CAGED";
         ConversationAttitudeToAnimGroupName[11] = "CONVERSATION_HOLDING_SWORD";
-        g_ConversationAttitudeInitialised = true;
+        Initialised = true;
     }
 }
