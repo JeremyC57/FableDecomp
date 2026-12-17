@@ -1,0 +1,38 @@
+moves 35 expected 35
+
+MOVE	00c0f220	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@XZ
+MOVE	00c0f230	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@XZ
+MOVE	00c0f240	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@J@Z
+MOVE	00c0f250	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@UCDriver@@@@UAEXJ@Z
+MOVE	00c0f260	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@UCDriver@@@@UAEJXZ
+MOVE	00c15220	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+MOVE	00c15230	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+MOVE	00c15240	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@J@Z
+MOVE	00c15250	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@UCEvent@@@@UAEXJ@Z
+MOVE	00c15260	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@UCEvent@@@@UAEJXZ
+MOVE	00c15330	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+MOVE	00c15340	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ
+MOVE	00c15350	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@J@Z
+MOVE	00c15360	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@VCEventScript@@@@UAEXJ@Z
+MOVE	00c15370	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@VCEventScript@@@@UAEJXZ
+MOVE	00c2dd70	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@XZ
+MOVE	00c2dd80	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@XZ
+MOVE	00c2dd90	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@J@Z
+MOVE	00c2dda0	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@UCSegment@@@@UAEXJ@Z
+MOVE	00c2ddb0	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@UCSegment@@@@UAEJXZ
+MOVE	00c30b60	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ
+MOVE	00c30b70	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ
+MOVE	00c30b80	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@J@Z
+MOVE	00c30b90	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@UCLoadMessage@@@@UAEXJ@Z
+MOVE	00c30ba0	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@UCLoadMessage@@@@UAEJXZ
+MOVE	00c3ad70	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ
+MOVE	00c3ad80	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ
+MOVE	00c3ad90	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@J@Z
+MOVE	00c3ada0	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@USDriverIndexNode@@@@UAEXJ@Z
+MOVE	00c3adb0	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@USDriverIndexNode@@@@UAEJXZ
+MOVE	00c3b300	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@XZ
+MOVE	00c3b310	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@XZ
+MOVE	00c3b320	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@J@Z
+MOVE	00c3b330	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@USSampleIndexNode@@@@UAEXJ@Z
+MOVE	00c3b340	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@USSampleIndexNode@@@@UAEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

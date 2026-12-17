@@ -1,0 +1,38 @@
+orphan check: 35 symbols to census (--symbols)
+orphan check: 459 landed candidate objects
+orphan check: symbol cache 1 hits, 458 compiled ($S/orphan_cache)
+  ?GetCount@?$PKCTRList@UCDriver@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@UCEvent@@@@UAEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetCount@?$PKCTRList@UCLoadMessage@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@UCSegment@@@@UAEJXZ: 6 landed objects define or reference it, 6 not cleared
+  ?GetCount@?$PKCTRList@USDriverIndexNode@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@USSampleIndexNode@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@VCEventScript@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetFirst@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@XZ: 6 landed objects define or reference it, 6 not cleared
+  ?GetFirst@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetItemByIndex@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@J@Z: 6 landed objects define or reference it, 6 not cleared
+  ?GetItemByIndex@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetLast@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@UCSegment@@@@UAEPAUCSegment@@XZ: 6 landed objects define or reference it, 6 not cleared
+  ?GetLast@?$PKCTRList@USDriverIndexNode@@@@UAEPAUSDriverIndexNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@USSampleIndexNode@@@@UAEPAUSSampleIndexNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@UCDriver@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@UCEvent@@@@UAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reserve@?$PKCTRList@UCLoadMessage@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@UCSegment@@@@UAEXJ@Z: 6 landed objects define or reference it, 6 not cleared
+  ?Reserve@?$PKCTRList@USDriverIndexNode@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@USSampleIndexNode@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@VCEventScript@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
