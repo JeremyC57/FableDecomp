@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00673d30   MATCH            PASS   CEntry>*>
+00a31fd0   MATCH            PASS   UninitCopy_Record20_00a31fd0
+00a5ad80   MATCH            PASS   pair<long,CCountedPointer<CContainmentVolume>>*>
+00a6ed80   RELOCATION_MATCH PASS   UninitCopy_SNamedRecord14_00a6ed80
+00cba460   MATCH            PASS   pair<unsigned __int64,CCountedPointer<CActiveEntityScriptBase>>*>
+
+WINS: 5
+  00673d30 MATCH std::??$__uninitialized_copy@PBU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  00a31fd0 MATCH _global::??$__uninitialized_copy@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABU__false_type@0@@Z
+  00a5ad80 MATCH std::??$__uninitialized_copy@PBU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  00a6ed80 RELOCATION_MATCH _global::??$__uninitialized_copy@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@00ABU__false_type@0@@Z
+  00cba460 MATCH std::??$__uninitialized_copy@PBU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
