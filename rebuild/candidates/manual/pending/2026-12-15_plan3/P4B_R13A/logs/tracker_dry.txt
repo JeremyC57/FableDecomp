@@ -1,0 +1,269 @@
+moves 133
+MOVE	00428cbf	standin	->	agree_unverified	1	?CIVCountedPointer_Dest_val@@YIXPAUCIVCountedPointer@@@Z
+MOVE	0042ae90	split_unknown	->	agree_std	1	?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@ABQAVCComponent@NUISystem@@@Z
+MOVE	00484ff9	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+MOVE	00485015	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ
+MOVE	00485033	standin	->	agree_pdb	1	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+MOVE	0048548b	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+MOVE	004854af	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+MOVE	004854c7	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAE@XZ
+MOVE	0048550c	standin	->	agree_pdb	1	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+MOVE	0048ad60	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXXZ
+MOVE	0048c5a0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+MOVE	004b6b30	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ
+MOVE	004b7d40	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+MOVE	004d6954	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+MOVE	004d696c	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+MOVE	004d6984	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCReadableDef@@@@QAEXXZ
+MOVE	004d69bc	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+MOVE	004d69d4	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCVillageMemberDef@@@@QAEXXZ
+MOVE	004d69ec	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ
+MOVE	004d6a18	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSmashableDef@@@@QAEXXZ
+MOVE	004d6a34	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHeroSuitDef@@@@QAEXXZ
+MOVE	004d6a54	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCBoastingPodiumDef@@@@QAEXXZ
+MOVE	004d6a70	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHitLocationsDef@@@@QAEXXZ
+MOVE	004d6a88	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCParticleAttacherDef@@@@QAEXXZ
+MOVE	004d6aa0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAEXXZ
+MOVE	004d6ab8	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCDecapitationDef@@@@QAEXXZ
+MOVE	004d6ad8	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCExplosionDef@@@@QAEXXZ
+MOVE	004d6af0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXXZ
+MOVE	004d6b08	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCKrakenDef@@@@QAEXXZ
+MOVE	004d6b20	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAEXXZ
+MOVE	004d6b38	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAEXXZ
+MOVE	004d6b50	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCRumbleDef@@@@QAEXXZ
+MOVE	004d6b70	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAEXXZ
+MOVE	004d6b90	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCNymphDef@@@@QAEXXZ
+MOVE	004d6ba8	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSummonDef@@@@QAEXXZ
+MOVE	004d6bc0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCLightningDef@@@@QAEXXZ
+MOVE	004d6bd8	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCLightningOrbDef@@@@QAEXXZ
+MOVE	004d6bf0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHasNameDef@@@@QAEXXZ
+MOVE	004d6c08	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCExplosiveTrailDef@@@@QAEXXZ
+MOVE	004d6c20	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHitLocationDef@@@@QAEXXZ
+MOVE	004d6c38	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCArmourDef@@@@QAEXXZ
+MOVE	004d9947	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ
+MOVE	004d995f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+MOVE	004d9977	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCReadableDef@@@@QAE@XZ
+MOVE	004d998f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+MOVE	004d99a7	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCVillageMemberDef@@@@QAE@XZ
+MOVE	004d99bf	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ
+MOVE	004d99d7	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSmashableDef@@@@QAE@XZ
+MOVE	004d99ef	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHeroSuitDef@@@@QAE@XZ
+MOVE	004d9a07	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCBoastingPodiumDef@@@@QAE@XZ
+MOVE	004d9a1f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHitLocationsDef@@@@QAE@XZ
+MOVE	004d9a37	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCParticleAttacherDef@@@@QAE@XZ
+MOVE	004d9a4f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAE@XZ
+MOVE	004d9a67	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCDecapitationDef@@@@QAE@XZ
+MOVE	004d9a7f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCExplosionDef@@@@QAE@XZ
+MOVE	004d9a97	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAE@XZ
+MOVE	004d9aaf	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCKrakenDef@@@@QAE@XZ
+MOVE	004d9ac7	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAE@XZ
+MOVE	004d9adf	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAE@XZ
+MOVE	004d9af7	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCRumbleDef@@@@QAE@XZ
+MOVE	004d9b0f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAE@XZ
+MOVE	004d9b27	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCNymphDef@@@@QAE@XZ
+MOVE	004d9b3f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSummonDef@@@@QAE@XZ
+MOVE	004d9b57	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCLightningDef@@@@QAE@XZ
+MOVE	004d9b6f	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCLightningOrbDef@@@@QAE@XZ
+MOVE	004d9b87	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHasNameDef@@@@QAE@XZ
+MOVE	004d9bbc	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHitLocationDef@@@@QAE@XZ
+MOVE	004d9bd4	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCArmourDef@@@@QAE@XZ
+MOVE	0050bd90	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCThingCreatureDef@@@@QAEXXZ
+MOVE	0050be90	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCBuyableHouseDef@@@@QAEXXZ
+MOVE	0050bf70	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXXZ
+MOVE	0050bff0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCVillagePeopleDef@@@@QAEXXZ
+MOVE	0050c060	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ
+MOVE	0050c0b0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCShopDef@@@@QAEXXZ
+MOVE	0050f360	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ
+MOVE	0050f620	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCBuyableHouseDef@@@@QAE@XZ
+MOVE	0050f790	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@XZ
+MOVE	0050f820	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCVillagePeopleDef@@@@QAE@XZ
+MOVE	0050f890	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ
+MOVE	0050f8f0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ
+MOVE	00526210	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXXZ
+MOVE	00526230	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCThingHolySiteDef@@@@QAEXXZ
+MOVE	00527430	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAE@XZ
+MOVE	00527450	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCThingHolySiteDef@@@@QAE@XZ
+MOVE	006a2770	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCarryingDef@@@@QAEXXZ
+MOVE	006a2790	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCarrySlotDef@@@@QAEXXZ
+MOVE	006a2970	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCarryingDef@@@@QAE@XZ
+MOVE	006a2990	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCarrySlotDef@@@@QAE@XZ
+MOVE	006ee200	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAEXXZ
+MOVE	006ee220	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCombatDialogueDef@@@@QAEXXZ
+MOVE	006ee280	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCAttackPatternDef@@@@QAEXXZ
+MOVE	006ee420	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@QAEXXZ
+MOVE	006ef3d0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAE@XZ
+MOVE	006ef3f0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCombatDialogueDef@@@@QAE@XZ
+MOVE	006ef460	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCAttackPatternDef@@@@QAE@XZ
+MOVE	006ef810	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@QAE@XZ
+MOVE	0074c8c0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@QAEXXZ
+MOVE	0074c8e0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEXXZ
+MOVE	0074cc00	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@QAE@XZ
+MOVE	0074cc20	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAE@XZ
+MOVE	0074f210	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@QAEXXZ
+MOVE	0074f230	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCObjectFamilyDef@@@@QAEXXZ
+MOVE	0074f250	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCChestDef@@@@QAEXXZ
+MOVE	0074f440	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@QAE@XZ
+MOVE	0074f460	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCObjectFamilyDef@@@@QAE@XZ
+MOVE	0074f480	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCChestDef@@@@QAE@XZ
+MOVE	007b23a0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCFishingDef@@@@QAEXXZ
+MOVE	007b23c0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCFishDef@@@@QAEXXZ
+MOVE	007b23e0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCFishingRodDef@@@@QAEXXZ
+MOVE	007b2420	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCFishingDef@@@@QAE@XZ
+MOVE	007b2440	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCFishDef@@@@QAE@XZ
+MOVE	007b2460	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCFishingRodDef@@@@QAE@XZ
+MOVE	007c3940	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@QAEXXZ
+MOVE	007c3960	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDataDef@@@@QAEXXZ
+MOVE	007c39a0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@QAE@XZ
+MOVE	007c39c0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDataDef@@@@QAE@XZ
+MOVE	007d5c00	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXXZ
+MOVE	007d5ca0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@XZ
+MOVE	008c7780	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEXXZ
+MOVE	008c77a0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@QAEXXZ
+MOVE	008c77f0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ
+MOVE	008c7810	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@QAE@XZ
+MOVE	008efdc0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAEXXZ
+MOVE	008efdf0	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@QAEXXZ
+MOVE	008efee0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAE@XZ
+MOVE	008eff00	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@QAE@XZ
+MOVE	00a609c0	split_unknown	->	agree_std	1	?_M_lower_bound@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@ABVCWideString@@@Z
+MOVE	00b66b90	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSkyDef@@@@QAEXXZ
+MOVE	00b66bf0	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSkyDef@@@@QAE@XZ
+MOVE	00cd202e	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCScriptDef@@@@QAEXXZ
+MOVE	00cd20eb	standin	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXXZ
+MOVE	00cd23c2	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCutsceneDef@@@@QAE@XZ
+MOVE	00cd2427	standin	->	agree_pdb	1	??1?$CDefPointer@$$CBVCScriptDef@@@@QAE@XZ
+gain_spelling 0
+REC	0042ae90	split_unknown	2	->	agree_std	1	?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U (0042c058,self)
+REC	00484ff9	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ (00484ff9,self)
+REC	00485015	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ (00485015,self)
+REC	00485033	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ (00485033,self)
+REC	0048548b	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ (0048548b,self)
+REC	004854af	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ (004854af,self)
+REC	004854c7	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCUILocaleGraphicsDef@NUISystem@@@@QAE@XZ (004854c7,self)
+REC	0048550c	standin	1	->	agree_pdb	1	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (0048550c,self)
+REC	0048ad60	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHeroCombatDef@@@@QAEXXZ (0048ad60,self)
+REC	0048c5a0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ (0048c5a0,self)
+REC	004b6b30	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ (004b6b30,self)
+REC	004b7d40	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ (004b7d40,self)
+REC	004d6954	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ (004d6954,self)
+REC	004d696c	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ (004d696c,self)
+REC	004d6984	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCReadableDef@@@@QAEXXZ (004d6984,self)
+REC	004d69bc	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ (004d69bc,self)
+REC	004d69d4	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCVillageMemberDef@@@@QAEXXZ (004d69d4,self)
+REC	004d69ec	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXXZ (004d69ec,self)
+REC	004d6a18	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSmashableDef@@@@QAEXXZ (004d6a18,self)
+REC	004d6a34	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHeroSuitDef@@@@QAEXXZ (004d6a34,self)
+REC	004d6a54	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCBoastingPodiumDef@@@@QAEXXZ (004d6a54,self)
+REC	004d6a70	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHitLocationsDef@@@@QAEXXZ (004d6a70,self)
+REC	004d6a88	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCParticleAttacherDef@@@@QAEXXZ (004d6a88,self)
+REC	004d6aa0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAEXXZ (004d6aa0,self)
+REC	004d6ab8	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCDecapitationDef@@@@QAEXXZ (004d6ab8,self)
+REC	004d6ad8	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCExplosionDef@@@@QAEXXZ (004d6ad8,self)
+REC	004d6af0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXXZ (004d6af0,self)
+REC	004d6b08	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCKrakenDef@@@@QAEXXZ (004d6b08,self)
+REC	004d6b20	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAEXXZ (004d6b20,self)
+REC	004d6b38	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAEXXZ (004d6b38,self)
+REC	004d6b50	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCRumbleDef@@@@QAEXXZ (004d6b50,self)
+REC	004d6b70	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAEXXZ (004d6b70,self)
+REC	004d6b90	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCNymphDef@@@@QAEXXZ (004d6b90,self)
+REC	004d6ba8	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSummonDef@@@@QAEXXZ (004d6ba8,self)
+REC	004d6bc0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCLightningDef@@@@QAEXXZ (004d6bc0,self)
+REC	004d6bd8	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCLightningOrbDef@@@@QAEXXZ (004d6bd8,self)
+REC	004d6bf0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHasNameDef@@@@QAEXXZ (004d6bf0,self)
+REC	004d6c08	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCExplosiveTrailDef@@@@QAEXXZ (004d6c08,self)
+REC	004d6c20	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCHitLocationDef@@@@QAEXXZ (004d6c20,self)
+REC	004d6c38	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCArmourDef@@@@QAEXXZ (004d6c38,self)
+REC	004d9947	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ (004d9947,self)
+REC	004d995f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ (004d995f,self)
+REC	004d9977	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCReadableDef@@@@QAE@XZ (004d9977,self)
+REC	004d998f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ (004d998f,self)
+REC	004d99a7	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCVillageMemberDef@@@@QAE@XZ (004d99a7,self)
+REC	004d99bf	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCExpressionDef@@@@QAE@XZ (004d99bf,self)
+REC	004d99d7	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSmashableDef@@@@QAE@XZ (004d99d7,self)
+REC	004d99ef	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHeroSuitDef@@@@QAE@XZ (004d99ef,self)
+REC	004d9a07	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCBoastingPodiumDef@@@@QAE@XZ (004d9a07,self)
+REC	004d9a1f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHitLocationsDef@@@@QAE@XZ (004d9a1f,self)
+REC	004d9a37	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCParticleAttacherDef@@@@QAE@XZ (004d9a37,self)
+REC	004d9a4f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAE@XZ (004d9a4f,self)
+REC	004d9a67	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCDecapitationDef@@@@QAE@XZ (004d9a67,self)
+REC	004d9a7f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCExplosionDef@@@@QAE@XZ (004d9a7f,self)
+REC	004d9a97	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAE@XZ (004d9a97,self)
+REC	004d9aaf	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCKrakenDef@@@@QAE@XZ (004d9aaf,self)
+REC	004d9ac7	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QAE@XZ (004d9ac7,self)
+REC	004d9adf	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCarriedReadableDef@@@@QAE@XZ (004d9adf,self)
+REC	004d9af7	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCRumbleDef@@@@QAE@XZ (004d9af7,self)
+REC	004d9b0f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAE@XZ (004d9b0f,self)
+REC	004d9b27	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCNymphDef@@@@QAE@XZ (004d9b27,self)
+REC	004d9b3f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSummonDef@@@@QAE@XZ (004d9b3f,self)
+REC	004d9b57	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCLightningDef@@@@QAE@XZ (004d9b57,self)
+REC	004d9b6f	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCLightningOrbDef@@@@QAE@XZ (004d9b6f,self)
+REC	004d9b87	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHasNameDef@@@@QAE@XZ (004d9b87,self)
+REC	004d9bbc	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCHitLocationDef@@@@QAE@XZ (004d9bbc,self)
+REC	004d9bd4	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCArmourDef@@@@QAE@XZ (004d9bd4,self)
+REC	0050bd90	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCThingCreatureDef@@@@QAEXXZ (0050bd90,self)
+REC	0050be90	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCBuyableHouseDef@@@@QAEXXZ (0050be90,self)
+REC	0050bf70	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXXZ (0050bf70,self)
+REC	0050bff0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCVillagePeopleDef@@@@QAEXXZ (0050bff0,self)
+REC	0050c060	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ (0050c060,self)
+REC	0050c0b0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCShopDef@@@@QAEXXZ (0050c0b0,self)
+REC	0050f360	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCThingCreatureDef@@@@QAE@XZ (0050f360,self)
+REC	0050f620	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCBuyableHouseDef@@@@QAE@XZ (0050f620,self)
+REC	0050f790	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@XZ (0050f790,self)
+REC	0050f820	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCVillagePeopleDef@@@@QAE@XZ (0050f820,self)
+REC	0050f890	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ (0050f890,self)
+REC	0050f8f0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCShopDef@@@@QAE@XZ (0050f8f0,self)
+REC	00526210	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAEXXZ (00526210,self)
+REC	00526230	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCThingHolySiteDef@@@@QAEXXZ (00526230,self)
+REC	00527430	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCPlayerMovementDef@@@@QAE@XZ (00527430,self)
+REC	00527450	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCThingHolySiteDef@@@@QAE@XZ (00527450,self)
+REC	006a2770	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCarryingDef@@@@QAEXXZ (006a2770,self)
+REC	006a2790	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCarrySlotDef@@@@QAEXXZ (006a2790,self)
+REC	006a2970	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCarryingDef@@@@QAE@XZ (006a2970,self)
+REC	006a2990	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCarrySlotDef@@@@QAE@XZ (006a2990,self)
+REC	006ee200	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAEXXZ (006ee200,self)
+REC	006ee220	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCombatDialogueDef@@@@QAEXXZ (006ee220,self)
+REC	006ee280	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCAttackPatternDef@@@@QAEXXZ (006ee280,self)
+REC	006ee420	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@QAEXXZ (006ee420,self)
+REC	006ef3d0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCombatSequenceDef@@@@QAE@XZ (006ef3d0,self)
+REC	006ef3f0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCombatDialogueDef@@@@QAE@XZ (006ef3f0,self)
+REC	006ef460	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCAttackPatternDef@@@@QAE@XZ (006ef460,self)
+REC	006ef810	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCombatAbilityStrafeDef@@@@QAE@XZ (006ef810,self)
+REC	0074c8c0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@QAEXXZ (0074c8c0,self)
+REC	0074c8e0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEXXZ (0074c8e0,self)
+REC	0074cc00	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@QAE@XZ (0074cc00,self)
+REC	0074cc20	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAE@XZ (0074cc20,self)
+REC	0074f210	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@QAEXXZ (0074f210,self)
+REC	0074f230	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCObjectFamilyDef@@@@QAEXXZ (0074f230,self)
+REC	0074f250	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCChestDef@@@@QAEXXZ (0074f250,self)
+REC	0074f440	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@QAE@XZ (0074f440,self)
+REC	0074f460	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCObjectFamilyDef@@@@QAE@XZ (0074f460,self)
+REC	0074f480	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCChestDef@@@@QAE@XZ (0074f480,self)
+REC	007b23a0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCFishingDef@@@@QAEXXZ (007b23a0,self)
+REC	007b23c0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCFishDef@@@@QAEXXZ (007b23c0,self)
+REC	007b23e0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCFishingRodDef@@@@QAEXXZ (007b23e0,self)
+REC	007b2420	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCFishingDef@@@@QAE@XZ (007b2420,self)
+REC	007b2440	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCFishDef@@@@QAE@XZ (007b2440,self)
+REC	007b2460	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCFishingRodDef@@@@QAE@XZ (007b2460,self)
+REC	007c3940	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@QAEXXZ (007c3940,self)
+REC	007c3960	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDataDef@@@@QAEXXZ (007c3960,self)
+REC	007c39a0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@QAE@XZ (007c39a0,self)
+REC	007c39c0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDataDef@@@@QAE@XZ (007c39c0,self)
+REC	007d5c00	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAEXXZ (007d5c00,self)
+REC	007d5ca0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@QAE@XZ (007d5ca0,self)
+REC	008c7780	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTrollBattleDef@@@@QAEXXZ (008c7780,self)
+REC	008c77a0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@QAEXXZ (008c77a0,self)
+REC	008c77f0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTrollBattleDef@@@@QAE@XZ (008c77f0,self)
+REC	008c7810	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@QAE@XZ (008c7810,self)
+REC	008efdc0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAEXXZ (008efdc0,self)
+REC	008efdf0	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@QAEXXZ (008efdf0,self)
+REC	008efee0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCTavernGameCoinBaseDef@@@@QAE@XZ (008efee0,self)
+REC	008eff00	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCoinGameObstacleDef@@@@QAE@XZ (008eff00,self)
+REC	00a609c0	split_unknown	2	->	agree_std	1	?_M_lower_bound@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCa (00a617e0,self)
+REC	00b66b90	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCSkyDef@@@@QAEXXZ (00b66b90,self)
+REC	00b66bf0	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCSkyDef@@@@QAE@XZ (00b66bf0,self)
+REC	00cd202e	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCScriptDef@@@@QAEXXZ (00cd202e,self)
+REC	00cd20eb	standin	1	->	agree_pdb	1	?Release@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXXZ (00cd20eb,self)
+REC	00cd23c2	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCCutsceneDef@@@@QAE@XZ (00cd23c2,self)
+REC	00cd2427	standin	1	->	agree_pdb	1	??1?$CDefPointer@$$CBVCScriptDef@@@@QAE@XZ (00cd2427,self)
+REC	00428cbf	standin	1	->	agree_unverified	1	?CIVCountedPointer_Dest_val@@YIXPAUCIVCountedPointer@@@Z (self)
+REC	004d9b9f	agree_unverified	1	->	agree_unverified	1	?Dest_val_release@@YIXPAUCIVCountedPointer@@@Z (self)
