@@ -1,0 +1,5 @@
+# leaf ?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L409
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L410
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z

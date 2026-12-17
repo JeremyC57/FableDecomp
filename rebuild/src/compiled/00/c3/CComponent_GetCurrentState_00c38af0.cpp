@@ -1,16 +1,17 @@
+// Leaf: ?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z
 struct CUIState;
 
-struct CInner {
-    CUIState* Get(int* out);
+struct CInstanceStopMailbox {
+    void* Receive(void* out);
 };
 
 struct CComponent {
     char pad[0xd8];
-    CInner inner;
+    CInstanceStopMailbox inner;
 };
 
 CUIState* __fastcall CComponent_GetCurrentState(CComponent* self)
 {
     int tmp;
-    return self->inner.Get(&tmp);
+    return static_cast<CUIState*>(self->inner.Receive(&tmp));
 }

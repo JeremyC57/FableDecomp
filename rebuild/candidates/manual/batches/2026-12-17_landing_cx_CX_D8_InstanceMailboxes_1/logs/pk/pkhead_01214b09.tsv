@@ -1,0 +1,18 @@
+# leaf ??0CActivationReceptor_00c38b20@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39290@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39450@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39610@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c397d0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptEntry_00c39990@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CReceptorBase_00c38b20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CPart2C_00c38b20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CPart60_00c38b20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CPart94_00c38b20@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CPartCC_00c38b20@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L617
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L618
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L619
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L620
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L621
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L622
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CActivationReceptor_00c38b20@@QAE@XZ

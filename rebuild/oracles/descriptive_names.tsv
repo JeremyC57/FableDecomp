@@ -2678,3 +2678,13 @@ address	symbol	basis	note
 0137cdfc	?g_InventoryAnimXAxis@@3VC3DVector@@A	best-evidence:behaviour	descriptive; tie g_InventoryAnimXAxis (0x005BCD2D) vs g_XAxis const (0x005BD699): retail initialised .data (-1,0,0), non-const, no writer; negative X axis used by the inventory-anim rotations
 0137ce08	?g_InventoryAnimZAxis@@3VC3DVector@@A	best-evidence:behaviour	descriptive; tie g_InventoryAnimZAxis (0x005BCD2D) vs g_ZAxis const (0x005BD699): retail initialised .data (0,0,-1), non-const, no writer; negative Z axis used by the inventory-anim rotations
 013d2e08	?GParticleGraphicBank@@3PBVCGraphicDataBank@@B	best-evidence:behaviour	descriptive in retail's G-global style (GUseSegmentationPhysics, GReverseCamJoyXAxis); written only by NParticleEngine::SetGraphicBank 0x00AEAA80 (mov [0x013D2E08],ecx, the address of its const CGraphicDataBank& argument) and read only by NParticleEngine::GetGraphicBank 0x00AEAAA0; g_value was a non-name
+00c392f0	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c394b0	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39670	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39830	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c399f0	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39ba0	??1CInstanceFinalChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39bf0	??1CInstanceFormatChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39c40	??1CInstanceFrameChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39c90	??1CInstanceStartChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c39ce0	??1CInstanceStopChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence

@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	00c392f0	standin	->	agree_descriptive	1	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z
+MOVE	00c394b0	split_unknown	->	agree_descriptive	1	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z
+MOVE	00c39670	standin	->	agree_descriptive	1	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z
+MOVE	00c39830	split_unknown	->	agree_descriptive	1	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z
+MOVE	00c399f0	split_unknown	->	agree_descriptive	1	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z
+MOVE	00c39ba0	standin	->	agree_descriptive	1	??1CInstanceFinalChannel@@QAE@XZ
+MOVE	00c39bf0	standin	->	agree_descriptive	1	??1CInstanceFormatChannel@@QAE@XZ
+MOVE	00c39c40	standin	->	agree_descriptive	1	??1CInstanceFrameChannel@@QAE@XZ
+MOVE	00c39c90	standin	->	agree_descriptive	1	??1CInstanceStartChannel@@QAE@XZ
+MOVE	00c39ce0	standin	->	agree_descriptive	1	??1CInstanceStopChannel@@QAE@XZ
+MOVE	01214870	standin	->	agree_std	1	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z
+MOVE	01214878	standin	->	agree_std	1	?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z
+MOVE	012148d0	standin	->	agree_std	1	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z
+MOVE	012148d8	standin	->	agree_std	1	?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z
+MOVE	01214930	standin	->	agree_std	1	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z
+MOVE	01214938	standin	->	agree_std	1	?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z
+MOVE	01214990	standin	->	agree_std	1	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z
+MOVE	01214998	standin	->	agree_std	1	?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z
+MOVE	012149f0	standin	->	agree_std	1	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z
+MOVE	012149f8	standin	->	agree_std	1	?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z
+MOVE	01214b30	standin	->	agree_std	1	??1CInstanceFinalChannel@@QAE@XZ
+MOVE	01214b50	standin	->	agree_std	1	??1CInstanceFormatChannel@@QAE@XZ
+MOVE	01214b70	standin	->	agree_std	1	??1CInstanceFrameChannel@@QAE@XZ
+MOVE	01214b90	standin	->	agree_std	1	??1CInstanceStartChannel@@QAE@XZ
+MOVE	01214bb0	standin	->	agree_std	1	??1CInstanceStopChannel@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

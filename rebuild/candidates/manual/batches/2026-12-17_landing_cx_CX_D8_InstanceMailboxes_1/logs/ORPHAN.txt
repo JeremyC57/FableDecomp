@@ -1,0 +1,17 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15802 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 7 landed candidate objects
+orphan check: symbol cache 7 hits, 0 compiled ($S/orphan_cache)
+  ??1CPart2C_00c38b20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPart60_00c38b20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPart94_00c38b20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPartCC_00c38b20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CReceptorBase_00c38b20@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchMessage_CMailboxQueue_00c394b0@CMailboxQueue_00c394b0@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchMessage_CMailboxQueue_00c39830@CMailboxQueue_00c39830@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DispatchMessage_CMailboxQueue_00c399f0@CMailboxQueue_00c399f0@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Get@CInner@@QAEPAUCUIState@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Read@CFormatMailbox_00c38a40@@QAE?AUCFormatMessage_00c38a40@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Read@CStreamMailbox_00c38a40@@QAE?AUCStreamMessage_00c38a40@@XZ: 0 landed objects define or reference it, 0 not cleared

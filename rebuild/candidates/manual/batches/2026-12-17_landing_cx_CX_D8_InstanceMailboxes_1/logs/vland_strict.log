@@ -1,0 +1,103 @@
+addr       parity           behav  name
+00c38a40   WARN RELOC_NAME: ?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z -> 00c39830 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c39830'
+00c38a40   WARN RELOC_NAME: ?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z -> 00c394b0 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c394b0'
+00c38a40   WARN STANDIN_LEAF ?ReceiveStatus@CStreamPlayer_00c38a40@@QAE_NPA_NPAUCStreamRange_00c38a40@@@Z (catalog CInstance::Query; address-only name)
+00c38a40   RELOCATION_MATCH PASS   Query
+00c38ac0   WARN RELOC_NAME: ?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z -> 00c39670 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c39670'
+00c38ac0   WARN STANDIN_LEAF ?ReceiveMessage@CMessageReceiver_00c38ac0@@QAEJXZ (catalog CInstance::Current; address-only name)
+00c38ac0   RELOCATION_MATCH PASS   Current
+00c38af0   WARN RELOC_NAME: ?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z -> 00c399f0 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c399f0'
+00c38af0   WARN STANDIN_LEAF ?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z (catalog CInstance::Stop; names another function)
+00c38af0   RELOCATION_MATCH PASS   Stop
+00c38b10   WARN RELOC_NAME: ?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z -> 00c392f0 labelled '_unattributed::DispatchMessage_CMailboxQueue_00c392f0'
+00c38b10   RELOCATION_MATCH PASS   Final
+00c38b20   WARN RELOC_NAME: ?Unregister@CRegistry_00c38b20@@QAEXPAX@Z -> 00c48430 labelled 'CAIStateGroup_BirdFlyToFood::Update'
+00c38b20   WARN RELOC_NAME: ??1CPart138_00c38b20@@QAE@XZ -> 00c3a7a0 labelled '_global::Nop_ret0_00c3a7a0'
+00c38b20   WARN RELOC_NAME: ??1CRegistry_00c38b20@@QAE@XZ -> 00c48290 labelled '_unattributed::~CAInputProcess_00c48290'
+00c38b20   WARN RELOC_NAME: ??1CInstanceStopChannel@@QAE@XZ -> 00c39ce0 labelled '_unattributed::~CPair_00c39ce0'
+00c38b20   WARN RELOC_NAME: ??1CInstanceStartChannel@@QAE@XZ -> 00c39c90 labelled '_unattributed::~CPair_00c39c90'
+00c38b20   WARN RELOC_NAME: ??1CInstanceFrameChannel@@QAE@XZ -> 00c39c40 labelled '_unattributed::~CPair_00c39c40'
+00c38b20   WARN RELOC_NAME: ??1CInstanceFormatChannel@@QAE@XZ -> 00c39bf0 labelled '_unattributed::~CPair_00c39bf0'
+00c38b20   WARN RELOC_NAME: ??1CInstanceFinalChannel@@QAE@XZ -> 00c39ba0 labelled '_unattributed::~CPair_00c39ba0'
+00c38b20   RELOCATION_MATCH PASS   ~CActivationReceptor_00c38b20
+00c39130   WARN RELOC_NAME: ??0CAsyncDecoder_00c48640@@QAE@XZ -> 00c48640 labelled '_global::CScriptDefinitionManager_Initialize'
+00c39130   RELOCATION_MATCH PASS   CActivationReceptor_00c38b20
+00c39ba0   WARN STANDIN_LEAF ??1CInstanceFinalChannel@@QAE@XZ (catalog _unattributed::~CPair_00c39ba0; names another function)
+00c39ba0   RELOCATION_MATCH PASS   ~CPair_00c39ba0
+00c39bf0   WARN STANDIN_LEAF ??1CInstanceFormatChannel@@QAE@XZ (catalog _unattributed::~CPair_00c39bf0; names another function)
+00c39bf0   RELOCATION_MATCH PASS   ~CPair_00c39bf0
+00c39c40   WARN STANDIN_LEAF ??1CInstanceFrameChannel@@QAE@XZ (catalog _unattributed::~CPair_00c39c40; names another function)
+00c39c40   RELOCATION_MATCH PASS   ~CPair_00c39c40
+00c39c90   WARN STANDIN_LEAF ??1CInstanceStartChannel@@QAE@XZ (catalog _unattributed::~CPair_00c39c90; names another function)
+00c39c90   RELOCATION_MATCH PASS   ~CPair_00c39c90
+00c39ce0   WARN STANDIN_LEAF ??1CInstanceStopChannel@@QAE@XZ (catalog _unattributed::~CPair_00c39ce0; names another function)
+00c39ce0   RELOCATION_MATCH PASS   ~CPair_00c39ce0
+01214870   RELOCATION_MATCH PASS   Unwind@01214870
+01214878   RELOCATION_MATCH PASS   Unwind@01214878
+012148d0   RELOCATION_MATCH PASS   Unwind@012148d0
+012148d8   RELOCATION_MATCH PASS   Unwind@012148d8
+01214930   RELOCATION_MATCH PASS   Unwind@01214930
+01214938   RELOCATION_MATCH PASS   Unwind@01214938
+01214990   RELOCATION_MATCH PASS   Unwind@01214990
+01214998   RELOCATION_MATCH PASS   Unwind@01214998
+012149f0   RELOCATION_MATCH PASS   Unwind@012149f0
+012149f8   RELOCATION_MATCH PASS   Unwind@012149f8
+01214a4a   RELOCATION_MATCH PASS   Unwind@01214a4a
+01214a52   RELOCATION_MATCH PASS   Unwind@01214a52
+01214a5d   RELOCATION_MATCH PASS   Unwind@01214a5d
+01214a68   RELOCATION_MATCH PASS   Unwind@01214a68
+01214a76   RELOCATION_MATCH PASS   Unwind@01214a76
+01214a84   RELOCATION_MATCH PASS   Unwind@01214a84
+01214a92   RELOCATION_MATCH PASS   Unwind@01214a92
+01214acf   RELOCATION_MATCH PASS   Unwind@01214acf
+01214ad7   RELOCATION_MATCH PASS   Unwind@01214ad7
+01214ae2   RELOCATION_MATCH PASS   Unwind@01214ae2
+01214aed   RELOCATION_MATCH PASS   Unwind@01214aed
+01214afb   RELOCATION_MATCH PASS   Unwind@01214afb
+01214b09   RELOCATION_MATCH PASS   Unwind@01214b09
+01214b30   RELOCATION_MATCH PASS   Unwind@01214b30
+01214b50   RELOCATION_MATCH PASS   Unwind@01214b50
+01214b70   RELOCATION_MATCH PASS   Unwind@01214b70
+01214b90   RELOCATION_MATCH PASS   Unwind@01214b90
+01214bb0   RELOCATION_MATCH PASS   Unwind@01214bb0
+
+WINS: 39
+  00c38a40 RELOCATION_MATCH CStreamPlayer_00c38a40::?ReceiveStatus@CStreamPlayer_00c38a40@@QAE_NPA_NPAUCStreamRange_00c38a40@@@Z
+  00c38ac0 RELOCATION_MATCH CMessageReceiver_00c38ac0::?ReceiveMessage@CMessageReceiver_00c38ac0@@QAEJXZ
+  00c38af0 RELOCATION_MATCH CComponent::?CComponent_GetCurrentState@@YIPAUCUIState@@PAUCComponent@@@Z
+  00c38b10 RELOCATION_MATCH CActivationReceptor_00c38b20::?Final@CActivationReceptor_00c38b20@@QAEXXZ
+  00c38b20 RELOCATION_MATCH CActivationReceptor::??1CActivationReceptor_00c38b20@@QAE@XZ
+  00c39130 RELOCATION_MATCH CActivationReceptor_00c38b20::??0CActivationReceptor_00c38b20@@QAE@XZ
+  00c39ba0 RELOCATION_MATCH _unattributed::??1CInstanceFinalChannel@@QAE@XZ
+  00c39bf0 RELOCATION_MATCH _unattributed::??1CInstanceFormatChannel@@QAE@XZ
+  00c39c40 RELOCATION_MATCH _unattributed::??1CInstanceFrameChannel@@QAE@XZ
+  00c39c90 RELOCATION_MATCH _unattributed::??1CInstanceStartChannel@@QAE@XZ
+  00c39ce0 RELOCATION_MATCH _unattributed::??1CInstanceStopChannel@@QAE@XZ
+  01214870 RELOCATION_MATCH _global::Unwind@01214870
+  01214878 RELOCATION_MATCH _global::Unwind@01214878
+  012148d0 RELOCATION_MATCH _global::Unwind@012148d0
+  012148d8 RELOCATION_MATCH _global::Unwind@012148d8
+  01214930 RELOCATION_MATCH _global::Unwind@01214930
+  01214938 RELOCATION_MATCH _global::Unwind@01214938
+  01214990 RELOCATION_MATCH _global::Unwind@01214990
+  01214998 RELOCATION_MATCH _global::Unwind@01214998
+  012149f0 RELOCATION_MATCH _global::Unwind@012149f0
+  012149f8 RELOCATION_MATCH _global::Unwind@012149f8
+  01214a4a RELOCATION_MATCH _global::Unwind@01214a4a
+  01214a52 RELOCATION_MATCH _global::Unwind@01214a52
+  01214a5d RELOCATION_MATCH _global::Unwind@01214a5d
+  01214a68 RELOCATION_MATCH _global::Unwind@01214a68
+  01214a76 RELOCATION_MATCH _global::Unwind@01214a76
+  01214a84 RELOCATION_MATCH _global::Unwind@01214a84
+  01214a92 RELOCATION_MATCH _global::Unwind@01214a92
+  01214acf RELOCATION_MATCH _global::Unwind@01214acf
+  01214ad7 RELOCATION_MATCH _global::Unwind@01214ad7
+  01214ae2 RELOCATION_MATCH _global::Unwind@01214ae2
+  01214aed RELOCATION_MATCH _global::Unwind@01214aed
+  01214afb RELOCATION_MATCH _global::Unwind@01214afb
+  01214b09 RELOCATION_MATCH _global::Unwind@01214b09
+  01214b30 RELOCATION_MATCH _global::Unwind@01214b30
+  01214b50 RELOCATION_MATCH _global::Unwind@01214b50
+  01214b70 RELOCATION_MATCH _global::Unwind@01214b70
+  01214b90 RELOCATION_MATCH _global::Unwind@01214b90
+  01214bb0 RELOCATION_MATCH _global::Unwind@01214bb0

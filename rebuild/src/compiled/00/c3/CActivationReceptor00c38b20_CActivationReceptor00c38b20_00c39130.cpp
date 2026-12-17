@@ -13,9 +13,7 @@
 //   ONE EH state: base 0 (head 0x00C39D30 + entry 0x00C39290), +0x2C 1 (0x00C39F10 + entry at +0x14 0x00C39450), +0x60 2
 //   (0x00C3A110 + 0x00C39610), +0x94 3 (0x00C3A310 + entry at +0x18 0x00C397D0), +0xCC 4 (0x00C3A520 + 0x00C39990),
 //   registry +0xFC 5 (0x00C48640); the +0x138 CInterpolatedFloat(0, 0) 0x00C3A970 is last (nothing after it can throw).
-// Names: every class here is a landed placeholder (one spelling per callee address, as each callee's own landed row
-//   spells its constructor). The part destructors keep the spellings the landed element destructor binds; their own
-//   landed rows spell them CPair_<addr>::~CPair_<addr> (review at landing).
+// Channel names describe the five mailbox roles in the CInstance stream state machine at 00c38d60.
 // Shape: the parts are base / members in address order with inline constructors `: m_entry(this, (void*)1) {}`; the
 //   state word is a mem-initializer (stored between the +0xCC part and the registry), the tail words are body stores
 //   in retail order (the three -1 words, the sink pointer, the 1.0f).
@@ -63,35 +61,35 @@ public:
     void* Field08;
 };
 
-struct CReceptorBase_00c38b20 {   // 0x2C
+struct CInstanceFinalChannel {   // 0x2C
     CUnprovenBase_00c39d30 m_head;                       // +0x00
     CScriptEntry_00c39290 m_entry;                       // +0x0C
-    CReceptorBase_00c38b20() : m_entry(this, (void*)1) {}
-    ~CReceptorBase_00c38b20();                           // 0x00C39BA0
+    CInstanceFinalChannel() : m_entry(this, (void*)1) {}
+    ~CInstanceFinalChannel();                           // 0x00C39BA0
 };
-struct CPart2C_00c38b20 {          // 0x34
+struct CInstanceFormatChannel {          // 0x34
     CSlotTable_00c39f10 m_head;                       // +0x00
     CScriptEntry_00c39450 m_entry;                       // +0x14
-    CPart2C_00c38b20() : m_entry(this, (void*)1) {}
-    ~CPart2C_00c38b20();                                 // 0x00C39BF0
+    CInstanceFormatChannel() : m_entry(this, (void*)1) {}
+    ~CInstanceFormatChannel();                                 // 0x00C39BF0
 };
-struct CPart60_00c38b20 {          // 0x34
+struct CInstanceFrameChannel {          // 0x34
     CSlotTable_00c3a110 m_head;                       // +0x00
     CScriptEntry_00c39610 m_entry;                       // +0x14
-    CPart60_00c38b20() : m_entry(this, (void*)1) {}
-    ~CPart60_00c38b20();                                 // 0x00C39C40
+    CInstanceFrameChannel() : m_entry(this, (void*)1) {}
+    ~CInstanceFrameChannel();                                 // 0x00C39C40
 };
-struct CPart94_00c38b20 {          // 0x38
+struct CInstanceStartChannel {          // 0x38
     CSlotTable_00c3a310 m_head;                       // +0x00
     CScriptEntry_00c397d0 m_entry;                       // +0x18
-    CPart94_00c38b20() : m_entry(this, (void*)1) {}
-    ~CPart94_00c38b20();                                 // 0x00C39C90
+    CInstanceStartChannel() : m_entry(this, (void*)1) {}
+    ~CInstanceStartChannel();                                 // 0x00C39C90
 };
-struct CPartCC_00c38b20 {       // 0x2C
+struct CInstanceStopChannel {       // 0x2C
     CUnprovenBase_00c3a520 m_head;                       // +0x00
     CScriptEntry_00c39990 m_entry;                       // +0x0C
-    CPartCC_00c38b20() : m_entry(this, (void*)1) {}
-    ~CPartCC_00c38b20();                                 // 0x00C39CE0
+    CInstanceStopChannel() : m_entry(this, (void*)1) {}
+    ~CInstanceStopChannel();                                 // 0x00C39CE0
 };
 struct CAsyncDecoder_00c48640 {                          // +0xFC registry, 0x3C bytes
     unsigned char _body[0x3c];
@@ -107,11 +105,11 @@ struct CInterpolatedFloat {                              // +0x138, 0x34 bytes
 };
 struct ISink_00c38b20;
 
-struct CActivationReceptor_00c38b20 : CReceptorBase_00c38b20 {   // 0x180 bytes
-    CPart2C_00c38b20 m_2c;                               // +0x2C
-    CPart60_00c38b20 m_60;                               // +0x60
-    CPart94_00c38b20 m_94;                               // +0x94
-    CPartCC_00c38b20 m_cc;                               // +0xCC (entry +0xD8)
+struct CActivationReceptor_00c38b20 : CInstanceFinalChannel {   // 0x180 bytes
+    CInstanceFormatChannel m_2c;                               // +0x2C
+    CInstanceFrameChannel m_60;                               // +0x60
+    CInstanceStartChannel m_94;                               // +0x94
+    CInstanceStopChannel m_cc;                               // +0xCC (entry +0xD8)
     long m_state;                                        // +0xF8
     CAsyncDecoder_00c48640 m_registry;                   // +0xFC
     CInterpolatedFloat m_138;                            // +0x138

@@ -1,0 +1,10 @@
+??1CInstanceFinalChannel@@QAE@XZ
+??1CInstanceFormatChannel@@QAE@XZ
+??1CInstanceFrameChannel@@QAE@XZ
+??1CInstanceStartChannel@@QAE@XZ
+??1CInstanceStopChannel@@QAE@XZ
+?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z
+?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z
+?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z
+?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z
+?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z

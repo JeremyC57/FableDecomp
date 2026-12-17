@@ -2,15 +2,15 @@
 
 struct CUIState;
 
-struct CInner {
-    CUIState* Get(int* out);
+struct CInstanceStopMailbox {
+    void* Receive(void* out);
 };
 
 static CUIState* g_ret;
-static CInner* g_seen_self;
-static int* g_seen_out;
+static CInstanceStopMailbox* g_seen_self;
+static void* g_seen_out;
 
-CUIState* CInner::Get(int* out)
+void* CInstanceStopMailbox::Receive(void* out)
 {
     g_seen_self = this;
     g_seen_out = out;
@@ -19,13 +19,13 @@ CUIState* CInner::Get(int* out)
 
 struct CComponent {
     char pad[0xd8];
-    CInner inner;
+    CInstanceStopMailbox inner;
 };
 
 CUIState* __fastcall CComponent_GetCurrentState(CComponent* self)
 {
     int tmp;
-    return self->inner.Get(&tmp);
+    return static_cast<CUIState*>(self->inner.Receive(&tmp));
 }
 
 int main()

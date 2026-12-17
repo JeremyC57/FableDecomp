@@ -1,0 +1,30 @@
+rc=145 LNK2005/LNK1169 lines=29
+01214870.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c392f0::DispatchMessage_CMailboxQueue_00c392f0(void *)" (?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z) already defined in 00c392f0.obj
+01214878.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c392f0::DispatchMessage_CMailboxQueue_00c392f0(void *)" (?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z) already defined in 00c392f0.obj
+012148d0.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c394b0::DispatchMessage_CMailboxQueue_00c394b0(void *)" (?DispatchMessage_CMailboxQueue_00c394b0@CMailboxQueue_00c394b0@@QAEPAXPAX@Z) already defined in 00c394b0.obj
+012148d8.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c394b0::DispatchMessage_CMailboxQueue_00c394b0(void *)" (?DispatchMessage_CMailboxQueue_00c394b0@CMailboxQueue_00c394b0@@QAEPAXPAX@Z) already defined in 00c394b0.obj
+01214930.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c39670::DispatchMessage_CMailboxQueue_00c39670(void *)" (?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z) already defined in 00c39670.obj
+01214938.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c39670::DispatchMessage_CMailboxQueue_00c39670(void *)" (?DispatchMessage_CMailboxQueue_00c39670@CMailboxQueue_00c39670@@QAEPAXPAX@Z) already defined in 00c39670.obj
+01214990.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c39830::DispatchMessage_CMailboxQueue_00c39830(void *)" (?DispatchMessage_CMailboxQueue_00c39830@CMailboxQueue_00c39830@@QAEPAXPAX@Z) already defined in 00c39830.obj
+01214998.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c39830::DispatchMessage_CMailboxQueue_00c39830(void *)" (?DispatchMessage_CMailboxQueue_00c39830@CMailboxQueue_00c39830@@QAEPAXPAX@Z) already defined in 00c39830.obj
+012149f0.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c399f0::DispatchMessage_CMailboxQueue_00c399f0(void *)" (?DispatchMessage_CMailboxQueue_00c399f0@CMailboxQueue_00c399f0@@QAEPAXPAX@Z) already defined in 00c399f0.obj
+012149f8.obj : error LNK2005: "public: void * __thiscall CMailboxQueue_00c399f0::DispatchMessage_CMailboxQueue_00c399f0(void *)" (?DispatchMessage_CMailboxQueue_00c399f0@CMailboxQueue_00c399f0@@QAEPAXPAX@Z) already defined in 00c399f0.obj
+01214a4a.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a52.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a5d.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a68.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a76.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a84.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214a92.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::~CActivationReceptor_00c38b20(void)" (??1CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c38b20.obj
+01214acf.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214ad7.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214ae2.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214aed.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214afb.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214b09.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214b30.obj : error LNK2005: "public: __thiscall CReceptorBase_00c38b20::~CReceptorBase_00c38b20(void)" (??1CReceptorBase_00c38b20@@QAE@XZ) already defined in 00c39ba0.obj
+01214b50.obj : error LNK2005: "public: __thiscall CPart2C_00c38b20::~CPart2C_00c38b20(void)" (??1CPart2C_00c38b20@@QAE@XZ) already defined in 00c39bf0.obj
+01214b70.obj : error LNK2005: "public: __thiscall CPart60_00c38b20::~CPart60_00c38b20(void)" (??1CPart60_00c38b20@@QAE@XZ) already defined in 00c39c40.obj
+01214b90.obj : error LNK2005: "public: __thiscall CPart94_00c38b20::~CPart94_00c38b20(void)" (??1CPart94_00c38b20@@QAE@XZ) already defined in 00c39c90.obj
+01214bb0.obj : error LNK2005: "public: __thiscall CPartCC_00c38b20::~CPartCC_00c38b20(void)" (??1CPartCC_00c38b20@@QAE@XZ) already defined in 00c39ce0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D8_InstanceMailboxes_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

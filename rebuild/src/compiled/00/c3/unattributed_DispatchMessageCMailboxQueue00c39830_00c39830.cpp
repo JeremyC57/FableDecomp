@@ -1,4 +1,5 @@
-// CMailboxQueue_00c39830::DispatchMessage(void*) -- acquire the semaphore at +0x1C (@ 0x00C2A090), scoped lock, assert the mailbox at +0x18 holds an item (virtual slot 2; else a debug-stream message and a debugger break), dispatch the message through virtual slot 0, return it; EH-framed
+// Leaf: ?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z
+// CInstanceStartMailbox::Receive(void*) -- acquire the semaphore at +0x1C (@ 0x00C2A090), scoped lock, assert the mailbox at +0x18 holds an item (virtual slot 2; else a debug-stream message and a debugger break), dispatch the message through virtual slot 0, return it; EH-framed
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C2A090 ?Wait@PKCSemaphore@@QAEXXZ (was ?Acquire@CSemaphore@@QAEXXZ)
@@ -19,7 +20,7 @@
 // through the funclet pass. The manifest label is propagated; the literals are the retail
 // strings. One of 6 bodies of this shape.
 #include "libpk/PKCProtectionInstance.h"
-struct CMailboxQueue_00c39830;
+struct CInstanceStartMailbox;
 
 
 #include "libpk/PKCSemaphore.h"
@@ -45,14 +46,14 @@ struct CDebugBreak {                       // empty class whose constructor brea
 extern char* _afxPchNil;               // 0x0139C900
 extern void (__fastcall* g_pfnErrorReport)(const char* text);   // 0x0143BB2C
 
-struct CMailboxQueue_00c39830 {
+struct CInstanceStartMailbox {
     unsigned char _pad[0x18];
     CMailbox* m_pMailbox;                  // +0x18
     PKCSemaphore m_semaphore;                // +0x1C
-    void* DispatchMessage_CMailboxQueue_00c39830(void* message);
+    void* Receive(void* message);
 };
 
-void* CMailboxQueue_00c39830::DispatchMessage_CMailboxQueue_00c39830(void* message)
+void* CInstanceStartMailbox::Receive(void* message)
 {
     m_semaphore.Wait();
     PKCProtectionInstance lock((PKCCriticalSection*)this);

@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??1CInstanceFinalChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CInstanceFormatChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CInstanceFrameChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CInstanceStartChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CInstanceStopChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@CInstanceFinalMailbox@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@CInstanceFormatMailbox@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@CInstanceFrameMailbox@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@CInstanceStartMailbox@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@CInstanceStopMailbox@@QAEPAXPAX@Z: 0 landed objects define or reference it, 0 not cleared

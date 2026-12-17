@@ -1,0 +1,6 @@
+# leaf ??1CInstanceStopChannel@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1CInstanceStopMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L353
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CInstanceStopMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L371
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CInstanceStopChannel@@QAE@XZ

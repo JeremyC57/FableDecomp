@@ -1,0 +1,6 @@
+# leaf ??1CReceptorBase_00c38b20@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1CReceptorBase_00c38b20_Inner@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L352
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CReceptorBase_00c38b20_Inner@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L370
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CReceptorBase_00c38b20@@QAE@XZ

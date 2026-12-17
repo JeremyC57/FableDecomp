@@ -1,4 +1,5 @@
-// CPart2C_00c38b20::~CPart2C_00c38b20() -- EH-framed empty destructor: member at +0x1c (@ 0x00C29FB0) then base @ 0x00C1C820, on the sub-object at +0x14
+// Leaf: ??1CInstanceFormatChannel@@QAE@XZ
+// CInstanceFormatChannel::~CInstanceFormatChannel() -- EH-framed empty destructor: member at +0x1c (@ 0x00C29FB0) then base @ 0x00C1C820, on the sub-object at +0x14
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C29FB0 ??1PKCSemaphore@@QAE@XZ (was ??1CMember_00c29fb0@@QAE@XZ); 0x00C1C820 ??1PKCCriticalSection@@QAE@XZ (was ??1CBase_00c1c820@@QAE@XZ)
@@ -10,24 +11,23 @@
 // Built with C++ exceptions enabled (/EHsc). Non-polymorphic aggregate (no vtable stores): the
 // member at +0x1c is destroyed out of line @ 0x00C29FB0 under EH state 0, then the base
 // destructor @ 0x00C1C820 runs under state -1. The whole thing is the inline destructor of a member embedded at +0x14 of the owner, inlined into the owner's empty destructor.
-// The manifest label (`_Dest_val<...pair<CCharString,CScriptInfo>>`) names a map pair; classes are
-// placeholders named by their destructor addresses. One of 6 bodies.
+// 00c39130 constructs this single-item channel for the CInstance stream state machine at 00c38d60.
 #include "libpk/PKCProtectionInstance.h"
 
 #include "libpk/PKCSemaphore.h"
 
-struct CPart2C_00c38b20_Inner : PKCCriticalSection {
+struct CInstanceFormatMailbox : PKCCriticalSection {
     unsigned char _pad[0x4];   // after the 0x18-byte PKCCriticalSection base (libpk/PKCCriticalSection.h)
     PKCSemaphore m_member;          // +0x1c
-    ~CPart2C_00c38b20_Inner() { }                        // inline: inlined into the owner's destructor
+    ~CInstanceFormatMailbox() { }                        // inline: inlined into the owner's destructor
 };
 
-struct CPart2C_00c38b20 {
+struct CInstanceFormatChannel {
     unsigned char _pad[0x14];
-    CPart2C_00c38b20_Inner m_inner;                       // +0x14
-    ~CPart2C_00c38b20();
+    CInstanceFormatMailbox m_inner;                       // +0x14
+    ~CInstanceFormatChannel();
 };
 
-CPart2C_00c38b20::~CPart2C_00c38b20()
+CInstanceFormatChannel::~CInstanceFormatChannel()
 {
 }
