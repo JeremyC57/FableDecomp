@@ -75,12 +75,8 @@ symbol	target
 ??_GCEngineLandscapePatch@@UAEPAXI@Z	00bdd3e0
 ??_GCEngineLandscapePatch@@UAEPAXI@Z	00bf5d30
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	004664e0
-??_GCIVCountedPointeeBase@@UAEPAXI@Z	004c2f50
-??_GCIVCountedPointeeBase@@UAEPAXI@Z	004c2fe0
-??_GCIVCountedPointeeBase@@UAEPAXI@Z	004c3070
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	00550820
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	005df5d0
-??_GCIVCountedPointeeBase@@UAEPAXI@Z	0077c280
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	00b49ad0
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	00b49af0
 ??_GCIVCountedPointeeBase@@UAEPAXI@Z	00b8ffe0

@@ -611,6 +611,7 @@ address	set	witnessed_by_other_row	symbol
 004ab810	fablewin	n	??$Transfer@N@CPersistContext@@QAEXPBDAAN@Z
 004ab840	fablewin	y	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z
 004ab920	fablewin	y	??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+004ab990	fablewin	y	??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
 004ac4b0	fablewin	y	?push_back@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXABQAVCThingAICreature@@@Z
 004ac8a0	fablewin	n	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
 004acab0	fablewin	n	??$GetTC@VCTCRegionDisplay@@@CThing@@QAE_NPAPAVCTCRegionDisplay@@@Z
@@ -660,6 +661,7 @@ address	set	witnessed_by_other_row	symbol
 004cc0d0	fablewin	y	?reset@?$bitset@$0BBC@@std@@QAEAAV12@I@Z
 004cc9b0	fablewin	y	?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z
 004cca80	fablewin	n	??$Transfer@_K@CPersistContext@@QAEXPBDAA_K@Z
+004cd130	fablewin	y	??$sort_heap@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@0V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z
 004cd1b0	fablewin	y	?PreOnKill@CThing@@MAE_NXZ
 004cd1c0	fablewin	y	?OnSetInLimbo@CThing@@MAEX_N@Z
 004cd1d0	fablewin	y	?DrawUpdate@CThing@@UAEXPBVCInterpolationInfo@@@Z
@@ -1838,6 +1840,7 @@ address	set	witnessed_by_other_row	symbol
 00632550	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EActionType@NUISystem@@@@QAEXAAVCMemoryDataInputStream@@AAW4EActionType@NUISystem@@@Z
 00632630	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ETextAlignement@NUISystem@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETextAlignement@NUISystem@@@Z
 00632900	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ETableSprites@NUISystem@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETableSprites@NUISystem@@@Z
+00637650	fablewin	y	??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
 00637810	fablewin	n	?IsRaiseUpOnHeroNearby@CMoveOnCylinder@NCameraModes@@UBE_NXZ
 00637820	fablewin	n	?IsStretchAroundHero@CMoveOnCylinder@NCameraModes@@UBE_NXZ
 0063a220	fablewin	n	?HasFrameUpdate@CTCRegionDisplay@@UBE_NXZ
@@ -1946,6 +1949,7 @@ address	set	witnessed_by_other_row	symbol
 00669110	fablewin	n	??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
 00669640	fablewin	y	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
 00669770	fablewin	y	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
+006697e0	fablewin	y	??$GetDef@VCHeroCombatDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z
 0066a650	fablewin	n	?IsUsingAnimationMovement@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
 0066a660	fablewin	n	?IsOverrideableByActionOfSamePriority@CCombatAction_GenericResponseToExplosion@@UBE_NXZ
 0066a6d0	fablewin	n	?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ
@@ -1987,6 +1991,7 @@ address	set	witnessed_by_other_row	symbol
 0067f700	fablewin	n	?GetType@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
 0067f760	fablewin	n	?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
 00680320	fablewin	y	??$fill@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@0ABU10@@Z
+00680e00	fablewin	y	??$sort_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@0V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
 006811c0	fablewin	n	?Insert@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEXABW4EReactionSpeechType@@ABJ@Z
 00685840	fablewin	y	?TransferIn@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 00685860	fablewin	y	?TransferOut@?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
@@ -2160,6 +2165,7 @@ address	set	witnessed_by_other_row	symbol
 006b13f0	fablewin	n	?GetOffsetVector3D@CTCPhysicsBase@@MBE?AVC3DVector@@XZ
 006b1490	fablewin	n	?GetImpulse@CTCPhysicsBase@@UBE?AVC3DVector@@XZ
 006b2500	fablewin	n	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@XZ
+006b2660	fablewin	y	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
 006b2720	fablewin	y	??$GetAllThingsInRoughArea@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z
 006b2a70	fablewin	n	??0CIDrawEnvironment@@QAE@XZ
 006b5b00	fablewin	y	??1CIDrawEnvironmentTextureSet@@QAE@XZ
@@ -2167,6 +2173,7 @@ address	set	witnessed_by_other_row	symbol
 006b6f10	fablewin	n	??_GCEnvironmentThemeSetDay@NEnvironmentInternal@@QAEPAXI@Z
 006b7d60	fablewin	y	??0?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@I@Z
 006b9d90	fablewin	y	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z
+006ba830	fablewin	y	??$sort_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
 006bafb0	fablewin	n	?Insert@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXABKABV?$CCountedPointer@VCFaction@@@@@Z
 006bbed0	fablewin	n	?CallCommandFunction@?$CConsoleCommand@VCGameTimeManager@@@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 006bd060	fablewin	y	??$GetDef@VCRegionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCRegionDef@@@@@Z
@@ -2210,6 +2217,7 @@ address	set	witnessed_by_other_row	symbol
 006d3800	fablewin	y	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
 006d3c40	fablewin	y	?SetWifeLivingHere@CTCBuyableHouse@@QAEXPAVCThing@@@Z
 006d3e80	fablewin	y	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z
+006d3fb0	fablewin	y	??$GetPFirstThing@VCThingFilter_HasTC@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z
 006d4570	fablewin	n	?IsSerialiseCreatable@CTCWife@@UBE_NXZ
 006d58e0	fablewin	n	?HasFrameUpdate@CTCFollowed@@UBE_NXZ
 006d61b0	fablewin	n	??_GCBrainOutput@@QAEPAXI@Z
@@ -2710,11 +2718,13 @@ address	set	witnessed_by_other_row	symbol
 0078b2a0	fablewin	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@@Z
 0078d950	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QAEXXZ
 0078d9e0	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QAE@XZ
+0078da50	fablewin	y	??$GetDef@VCSpecialAbilitiesBerserkDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@@Z
 0078dac0	fablewin	n	?GetInterfaceType@CTCBerserk@@UBE?AW4ETCInterfaceType@@XZ
 0078daf0	fablewin	n	?HasFrameUpdate@CTCBerserk@@UBE_NXZ
 0078e300	fablewin	n	??0PerCreatureInfo@CTCDivineWrath@@QAE@XZ
 0078e370	fablewin	n	??_GPerEffectInfo@CTCDivineWrath@@QAEPAXI@Z
 0078e600	fablewin	n	??0PerEffectInfo@CTCDivineWrath@@QAE@ABU01@@Z
+00792350	fablewin	y	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
 00792830	fablewin	n	??1CWillButtonHelperTimer@@QAE@XZ
 00792b30	fablewin	n	??0?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAE@XZ
 00793340	fablewin	n	?HasFrameUpdate@CTCDivineWrath@@UBE_NXZ
@@ -2726,6 +2736,7 @@ address	set	witnessed_by_other_row	symbol
 00797e30	fablewin	n	??0?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@5@@std@@QAE@XZ
 00798180	fablewin	n	?HasFrameUpdate@CTCUnholyPower@@UBE_NXZ
 00798410	fablewin	y	?push_back@?$vector@UPerEffectInfo@CTCUnholyPower@@V?$allocator@UPerEffectInfo@CTCUnholyPower@@@std@@@std@@QAEXABUPerEffectInfo@CTCUnholyPower@@@Z
+00798c10	fablewin	y	??$GetDef@VCSpecialAbilitiesForcePushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@@Z
 00798cb0	fablewin	n	?HasFrameUpdate@CTCForcePushed@@UBE_NXZ
 00799d70	fablewin	n	?HasFrameUpdate@CTCShopKeeper@@UBE_NXZ
 0079bbf0	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesSummonSpellDef@@@@QAEXXZ
@@ -2738,6 +2749,7 @@ address	set	witnessed_by_other_row	symbol
 0079c4a0	fablewin	n	?HasFrameUpdate@CTCSummonableCreature@@UBE_NXZ
 0079daf0	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAEXXZ
 0079db50	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAE@XZ
+0079dbb0	fablewin	y	??$GetDef@VCSpecialAbilitiesBulletTimeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@@Z
 0079dc80	fablewin	n	?HasFrameUpdate@CTCBulletTime@@UBE_NXZ
 0079ecb0	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QAEXXZ
 0079ee50	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QAE@XZ
@@ -2754,6 +2766,7 @@ address	set	witnessed_by_other_row	symbol
 007a4f70	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@QAEXXZ
 007a4fe0	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@QAE@XZ
 007a5070	fablewin	n	?HasFrameUpdate@CTCWillEnflame@@UBE_NXZ
+007a5080	fablewin	y	??$GetDef@VCSpecialAbilitiesEnflameDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@@Z
 007a5ef0	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDataDef@@@@QAEXXZ
 007a6050	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDataDef@@@@QAE@XZ
 007a6c10	fablewin	n	?Release@?$CDefPointer@$$CBVCReplaceableMeshDef@@@@QAEXXZ
@@ -2798,6 +2811,7 @@ address	set	witnessed_by_other_row	symbol
 007bba10	fablewin	n	?HasFrameUpdate@CTCDrunkenness@@UBE_NXZ
 007c2800	fablewin	n	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x6dcc4763@@VCThingFilter_SolidToThing@@@@QBE_NABVCThing@@@Z
 007c2ab0	fablewin	y	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@I@Z
+007c3a60	fablewin	y	??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z
 007c3c10	fablewin	n	?HasFrameUpdate@CTCDrainLife@@UBE_NXZ
 007c4d20	fablewin	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAEXXZ
 007c4e20	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAE@XZ
@@ -3127,6 +3141,7 @@ address	set	witnessed_by_other_row	symbol
 00885a80	fablewin	y	??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z
 00888e60	fablewin	y	??$GetDef@VCEnvironmentThemeDaySetDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCEnvironmentThemeDaySetDef@@@@@Z
 008897d0	fablewin	y	??$fill@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@V12@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABV12@@Z
+0088cea0	fablewin	y	??$sort_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
 0088cf20	fablewin	n	?Insert@?$CVectorMap@JPAVCAIStateGroupBase@@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@@QAEXABJABQAVCAIStateGroupBase@@@Z
 008aa6a0	fablewin	y	??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV0@@Z
 008aa7e0	fablewin	y	?DeleteData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@SIXPAX@Z
@@ -4366,6 +4381,8 @@ address	set	witnessed_by_other_row	symbol
 009b1f50	fablewin	y	?Reset@?$CCountedPointer@VCSymbolMap@@@@QAEXPAVCSymbolMap@@@Z
 009b4a90	fablewin	y	?DeallocateMemory@?$CArray@K@@QAEXXZ
 009b4eb0	fablewin	y	?reserve@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXI@Z
+009b5bb0	fablewin	y	??$sort_heap@PAU?$pair@KJ@std@@V?$CKeyPairCompareLess@KJ@@@std@@YIXPAU?$pair@KJ@0@0V?$CKeyPairCompareLess@KJ@@@Z
+009b5c10	fablewin	y	??$sort_heap@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z
 009b5d30	fablewin	n	??0CDefClassInfo@CDefinitionManager@@QAE@XZ
 009b5d50	fablewin	n	??1CDefClassInfo@CDefinitionManager@@QAE@XZ
 009b5fb0	fablewin	y	?DeallocateMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ
@@ -4609,6 +4626,7 @@ address	set	witnessed_by_other_row	symbol
 00a81d60	fablewin	n	??_G?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAEPAXI@Z
 00a825d0	fablewin	y	??0?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@ABU01@@Z
 00a83110	fablewin	y	??0CNavRegion@@QAE@ABV0@@Z
+00a83600	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
 00a83770	fablewin	n	?Insert@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QAEXAB_KAB_N@Z
 00a837e0	fablewin	n	?Insert@?$CVectorMap@_KPAVCANavQuadTreeNode@@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@@QAEXAB_KABQAVCANavQuadTreeNode@@@Z
 00a84470	fablewin	y	??$sort_heap@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@0V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z
