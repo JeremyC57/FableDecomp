@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerStaticMeshes@@@@QAE@XZ	00b37430	00b37430	respell_batch P4B_R20A: the PDB spelling, bound by 00b37430
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerAnimatedMeshes@@@@QAE@XZ	00b374e0	00b374e0	respell_batch P4B_R20A: the PDB spelling, bound by 00b374e0
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerRepeatedStaticMeshes@@@@QAE@XZ	00b37590	00b37590	respell_batch P4B_R20A: the PDB spelling, bound by 00b37590
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerRepeatedZSprites@@@@QAE@XZ	00b37640	00b37640	respell_batch P4B_R20A: the PDB spelling, bound by 00b37640
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerSprites@@@@QAE@XZ	00b376f0	00b376f0	respell_batch P4B_R20A: the PDB spelling, bound by 00b376f0
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerFlareSprites@@@@QAE@XZ	00b377a0	00b377a0	respell_batch P4B_R20A: the PDB spelling, bound by 00b377a0
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerWeaponTrails@@@@QAE@XZ	00b37850	00b37850	respell_batch P4B_R20A: the PDB spelling, bound by 00b37850
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@QAE@XZ	00b37900	00b37900	respell_batch P4B_R20A: the PDB spelling, bound by 00b37900
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerLines@@@@QAE@XZ	00b379b0	00b379b0	respell_batch P4B_R20A: the PDB spelling, bound by 00b379b0
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerText@@@@QAE@XZ	00b37a60	00b37a60	respell_batch P4B_R20A: the PDB spelling, bound by 00b37a60
+add	??1?$CCountedPointer@VCEnginePrimitiveChangerManager@@@@QAE@XZ	00b37cb0	00b37cb0	respell_batch P4B_R20A: the PDB spelling, bound by 00b37cb0
+add	??1?$CCountedPointer@VCEngineClothRenderer@@@@QAE@XZ	00b37d60	00b37d60	respell_batch P4B_R20A: the PDB spelling, bound by 00b37d60
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerParticleLineGroup@@@@QAE@XZ	00b37e10	00b37e10	respell_batch P4B_R20A: the PDB spelling, bound by 00b37e10
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerParticleMeshGroup@@@@QAE@XZ	00b37ec0	00b37ec0	respell_batch P4B_R20A: the PDB spelling, bound by 00b37ec0
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerParticleSpriteGroup@@@@QAE@XZ	00b37f70	00b37f70	respell_batch P4B_R20A: the PDB spelling, bound by 00b37f70
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerParticleSpriteTrailGroup@@@@QAE@XZ	00b38020	00b38020	respell_batch P4B_R20A: the PDB spelling, bound by 00b38020
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerParticleGroup@@@@QAE@XZ	00b380d0	00b380d0	respell_batch P4B_R20A: the PDB spelling, bound by 00b380d0
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerDecal@@@@QAE@XZ	00b38180	00b38180	respell_batch P4B_R20A: the PDB spelling, bound by 00b38180
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerParticleDecalGroup@@@@QAE@XZ	00b38230	00b38230	respell_batch P4B_R20A: the PDB spelling, bound by 00b38230
+add	??1?$CCountedPointer@VCEnginePrimitiveManagerWeatherMask@@@@QAE@XZ	00b382e0	00b382e0	respell_batch P4B_R20A: the PDB spelling, bound by 00b382e0
+add	??1?$CCountedPointer@VCEnginePrimitiveManager2DAnimatedMeshes@@@@QAE@XZ	00b4b3d0	00b4b3d0	respell_batch P4B_R20A: the PDB spelling, bound by 00b4b3d0
+add	??1?$CCountedPointer@VCEnginePrimitiveManager2DSprites@@@@QAE@XZ	00b4b480	00b4b480	respell_batch P4B_R20A: the PDB spelling, bound by 00b4b480
+add	??1?$CCountedPointer@VCEnginePrimitive2DViewportManager@@@@QAE@XZ	00b4b530	00b4b530	respell_batch P4B_R20A: the PDB spelling, bound by 00b4b530
+add	??1?$CCountedPointer@VCEnginePrimitiveManager2DParticleGroup@@@@QAE@XZ	00b4b5e0	00b4b5e0	respell_batch P4B_R20A: the PDB spelling, bound by 00b4b5e0
