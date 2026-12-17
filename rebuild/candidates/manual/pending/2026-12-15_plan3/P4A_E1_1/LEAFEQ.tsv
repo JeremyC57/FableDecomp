@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+008b8820	?CCreatureAction_UnsheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheWeapons@@HI@Z	??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z
+008fe62d	?CAIStateGroup_ServeFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_ServeFood@@UAEPAXI@Z
+009e2b20	?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z	??_GCVertexBufferBase@@UAEPAXI@Z	?CVertexBufferBase_dtor@@YIXPAUCVertexBufferBase@@@Z	??1CBaseClassNonCopyable@@MAE@XZ
+009ffb80	?ScalarDeletingDestructor@CManagedTextureOwner@@QAEPAXI@Z	??_GCManagedTextureOwner@@UAEPAXI@Z	?Dtor@CManagedTextureOwner@@QAEXXZ	??1CResource@@UAE@XZ
+00b9c6f0	?CEngineInternalPrimitiveOcclusionBase_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveOcclusionBase@@HI@Z	??_GCEngineInternalPrimitiveOcclusionBase@@UAEPAXI@Z	?CEngineInternalPrimitiveOcclusionBase_dtor@@YIXPAVCEngineInternalPrimitiveOcclusionBase@@@Z	??1CEngineInternalPrimitiveOcclusionBase@@UAE@XZ

@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+0054a140	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
+006557a0	?Assign@CIVCP@@QAEXPBU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0067fcf0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@PAV1@00ABU__false_type@0@@Z
+00695b90	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABU__false_type@0@@Z
+00763e70	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABU__false_type@0@@Z
+00764550	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABU__false_type@0@@Z
+00a45e60	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@PAV1@00ABU__false_type@0@@Z
+00a5fca0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z
+00a95750	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DClothPrimitive@@@@PAV1@00ABU__false_type@0@@Z
+00a95ac0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DGroup2@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+00aa8e40	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@00ABU__false_type@0@@Z
+00ab1030	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@00ABU__false_type@0@@Z
+00ab1120	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PBV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+00ad1ae0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PBV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+00b384c0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@00ABU__false_type@0@@Z

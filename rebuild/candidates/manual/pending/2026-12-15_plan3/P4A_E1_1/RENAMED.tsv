@@ -1,0 +1,6 @@
+old_symbol	target
+?CCreatureAction_UnsheatheWeapons_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheWeapons@@HI@Z	008b8820
+?CAIStateGroup_ServeFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z	008fe62d
+?CVertexBufferBase_scalar_deleting_destructor@@YIPAXPAUCVertexBufferBase@@HI@Z	009e2b20
+?ScalarDeletingDestructor@CManagedTextureOwner@@QAEPAXI@Z	009ffb80
+?CEngineInternalPrimitiveOcclusionBase_scalar_deleting_destructor@@YIPAXPAVCEngineInternalPrimitiveOcclusionBase@@HI@Z	00b9c6f0

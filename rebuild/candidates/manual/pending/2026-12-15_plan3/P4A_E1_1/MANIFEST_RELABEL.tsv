@@ -1,0 +1,6 @@
+address	module	name	manifest_name_now	manifest_module_now
+008b8820	CCreatureAction_UnsheatheWeapons	`scalar deleting destructor'	`scalar_deleting_destructor'	CCreatureAction_UnsheatheWeapons
+008fe62d	CAIStateGroup_ServeFood	`scalar deleting destructor'	`scalar_deleting_destructor'	CAIStateGroup_ServeFood
+009e2b20	CVertexBufferBase	`scalar deleting destructor'	`scalar_deleting_destructor'	CVertexBufferBase
+009ffb80	CManagedTextureOwner	`scalar deleting destructor'	`scalar_deleting_destructor'	CManagedTextureOwner
+00b9c6f0	CEngineInternalPrimitiveOcclusionBase	`scalar deleting destructor'	`scalar_deleting_destructor'	CEngineInternalPrimitiveOcclusionBase
