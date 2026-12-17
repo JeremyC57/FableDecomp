@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+delete	?HUDRingAlpha@@3JA	01375744	00652fa4	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00652fa4,00657580)
+delete	?g_CombatStressTestEnabled@@3_NA	013b86d5	00834760	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00834760)
+delete	?g_DebugMapDrawLevel@@3JA	01375720	00435530	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00435530)
+delete	?g_DrawBuildVersion@@3_NA	013b86e7	00435530	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00435530)
+delete	?g_JumpingEnabled@@3_NA	013b86e5	006a4040	respell_batch P5C_NGC_1: every binder of this spelling is respelt (006a4040)
+delete	?g_LightingChannelDrawFilter@@3JA	013756f0	007e15c0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (007e15c0)
+delete	?g_LoadMapCellsPerSuspend@@3JA	01375718	00821a80	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00821a80)
+delete	?g_MeleeUsesCameraDirection@@3_NA	01375750	006aabe0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (006aabe0)
+delete	?g_RepopulateVillages@@3_NA	013b86e9	0065c781	respell_batch P5C_NGC_1: every binder of this spelling is respelt (0065c781)
+delete	?g_RollingWithProjectileWeaponEnabled@@3_NA	013b86e6	0062d3d0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (0062d3d0)
+delete	?g_SprintEnabled@@3_NA	013b86c5	007e0700	respell_batch P5C_NGC_1: every binder of this spelling is respelt (007e0700,0085f470)
+delete	?g_StrikeHitPauseFrames@@3JA	013b86d0	00858130	respell_batch P5C_NGC_1 + hand: every binder of this spelling is respelt (00858130 and its Option S thin rows 00858400, 00858590, 008587b0)
+delete	?g_UpdateThingType1Enabled_0137575a@@3_NA	0137575a	0051fcc0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (0051fcc0)
+delete	?g_UpdateThingType5Enabled_01375759@@3_NA	01375759	0051fcc0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (0051fcc0)
+delete	?g_UpdateThingsEnabled_01375755@@3_NA	01375755	0051fcc0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (0051fcc0)
+delete	?g_bCreaturesInvulnerable@@3_NA	013b86c8	006a62e0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (006a62e0)
+delete	?g_bFollowersEnemyProxyEnabled@@3_NA	01375731	0076cfe0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (0076cfe0)
+delete	?g_bForceStandAroundBrain@@3_NA	013b86ea	008338d0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (008338d0)
+delete	?g_bPlayerInvulnerable@@3_NA	013b86c7	006a62e0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (006a62e0)
+delete	?g_bRegionLoadingEnabled@@3_NA	013756f6	00502500	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00502500,00502850,005063e0)
+delete	?g_bSpeechGainManagementEnabled@NSpeechGainManager@@3_NA	01375730	006e2b70	respell_batch P5C_NGC_1: every binder of this spelling is respelt (006e2b70)
+delete	?g_bVolumeTrackingEnabled@@3EA	01375757	00785b40	respell_batch P5C_NGC_1: every binder of this spelling is respelt (00785b40)
+delete	?g_fadeDistanceOverridden_013b86ca@@3EA	013b86ca	004bd2e0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (004bd2e0)
+delete	?g_fadeDistanceOverride_01375710@@3JA	01375710	004bd2e0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (004bd2e0)
+delete	?g_mouseCursorVisible_0137575b@@3_NA	0137575b	006571d0	respell_batch P5C_NGC_1: every binder of this spelling is respelt (006571d0)
+add	?GDrawThingMapLevel@NGlobalConsole@@3JA	01375720	00435530	respell_batch P5C_NGC_1: the PDB spelling, bound by 00435530
+add	?ShowBuildNumber@NGlobalConsole@@3_NA	013b86e7	00435530	respell_batch P5C_NGC_1: the PDB spelling, bound by 00435530
+add	?UseMapRegions@NGlobalConsole@@3_NA	013756f6	00502500	respell_batch P5C_NGC_1: the PDB spelling, bound by 00502500
+add	?EnableUpdateEntities@NGlobalConsole@@3_NA	01375755	0051fcc0	respell_batch P5C_NGC_1: the PDB spelling, bound by 0051fcc0
+add	?EnableUpdateObjects@NGlobalConsole@@3_NA	01375759	0051fcc0	respell_batch P5C_NGC_1: the PDB spelling, bound by 0051fcc0
+add	?EnableUpdateCreatures@NGlobalConsole@@3_NA	0137575a	0051fcc0	respell_batch P5C_NGC_1: the PDB spelling, bound by 0051fcc0
+add	?EnableHeroRollWhenInProjectileWeaponMode@NGlobalConsole@@3_NA	013b86e6	0062d3d0	respell_batch P5C_NGC_1: the PDB spelling, bound by 0062d3d0
+add	?GCloverLeafAlpha@NGlobalConsole@@3JA	01375744	00652fa4	respell_batch P5C_NGC_1: the PDB spelling, bound by 00652fa4
+add	?EnableMouseCursor@NGlobalConsole@@3_NA	0137575b	006571d0	respell_batch P5C_NGC_1: the PDB spelling, bound by 006571d0
+add	?RespawnVillage@NGlobalConsole@@3_NA	013b86e9	0065c781	respell_batch P5C_NGC_1: the PDB spelling, bound by 0065c781
+add	?EnableHeroJump@NGlobalConsole@@3_NA	013b86e5	006a4040	respell_batch P5C_NGC_1: the PDB spelling, bound by 006a4040
+add	?HeroGodMode@NGlobalConsole@@3_NA	013b86c7	006a62e0	respell_batch P5C_NGC_1: the PDB spelling, bound by 006a62e0
+add	?EnemyGodMode@NGlobalConsole@@3_NA	013b86c8	006a62e0	respell_batch P5C_NGC_1: the PDB spelling, bound by 006a62e0
+add	?TargetingAttackInCameraDirectionIfNotOverridden@NGlobalConsole@@3_NA	01375750	006aabe0	respell_batch P5C_NGC_1: the PDB spelling, bound by 006aabe0
+add	?EnableDialogueGainLayering@NGlobalConsole@@3_NA	01375730	006e2b70	respell_batch P5C_NGC_1: the PDB spelling, bound by 006e2b70
+add	?EnableFollowersEnemyProxy@NGlobalConsole@@3_NA	01375731	0076cfe0	respell_batch P5C_NGC_1: the PDB spelling, bound by 0076cfe0
+add	?EnableUpdateVolumeContainmentTracker@NGlobalConsole@@3_NA	01375757	00785b40	respell_batch P5C_NGC_1: the PDB spelling, bound by 00785b40
+add	?EnableHeroSprint@NGlobalConsole@@3_NA	013b86c5	007e0700	respell_batch P5C_NGC_1: the PDB spelling, bound by 007e0700
+add	?NoMapCellsToLoadPerSuspend@NGlobalConsole@@3JA	01375718	00821a80	respell_batch P5C_NGC_1: the PDB spelling, bound by 00821a80
+add	?AllAIsStandStill@NGlobalConsole@@3_NA	013b86ea	008338d0	respell_batch P5C_NGC_1: the PDB spelling, bound by 008338d0
+add	?GCombatStressTestDebug@NGlobalConsole@@3_NA	013b86d5	00834760	respell_batch P5C_NGC_1: the PDB spelling, bound by 00834760
+add	?GCombatActionHitThingsPauseFrames@NGlobalConsole@@3JA	013b86d0	00858130	respell_batch P5C_NGC_1: the PDB spelling, bound by 00858130
+delete	?HUDRingAlpha@@3EA	01375744	00651b04	hand P5C_NGC_1: the last binder 00651b04 is respelt by hand
