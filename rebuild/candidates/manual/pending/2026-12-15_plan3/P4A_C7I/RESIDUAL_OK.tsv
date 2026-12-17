@@ -1,0 +1,8 @@
+symbol	reason
+?GetFreeSeat@CTCTavern@@QAEPAVCThing@@PAV2@@Z	text hits are a comment in 0x00942B30 (names the landed 0x007BABE0) and the standalone behaviour test of 0x007BABE0 (its own fixture model, no row source included)
+?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@QAEXXZ	text hits are another function (CModeDragonStrafeBurninate::StartBeamEffect 0x008DC720, its own PDB name) and the standalone behaviour test of 0x008DB620 (own fixture model)
+?LoadBinary@CContainmentVolume@@QAE_NPAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	text hits are a comment in 0x00A754A0 (names 0x00A754E0) and the standalone behaviour test of 0x00A754E0 (own fixture model)
+?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAX@Z	text hits are standalone behaviour tests of 0x00BE4660 / 0x00BE3970 / 0x00BE4FE0 (own fixture models, no row source included)
+?TesselatePatch@CWaterTessellator@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	text hit is the standalone behaviour test of 0x00BFD290 (own fixture model)
+?TesselateEdgeGeneric@CLandscapeTesselatorBase@@QAE_NJPAUSLandscapeEdge_00be3910@@PAX@Z	text hits are 0x00BE37E0's own definition (already the PDB spelling) and its standalone behaviour test (own fixture model)
+?TransferSubComponentSaveText@CPersistContext@@QAEXPBDAAVCPersistContext_TransferableSubComponentBase@@@Z	text hit is the standalone behaviour test of 0x009BADA0 (own fixture model)
