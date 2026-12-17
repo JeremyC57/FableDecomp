@@ -1,0 +1,6 @@
+??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@0ABU__false_type@0@@Z	00b83580
+??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@00ABU__false_type@0@@Z	00b82df0
+??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860
+?CActiveFile_CopyRange@@YIPAXHHPAXPBX@Z	0045bcc1
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@ABV3@ABU__false_type@2@I_N@Z	00b83c30
+?fable_init_462f50@@YIXPAX00PAD@Z	00462f1f

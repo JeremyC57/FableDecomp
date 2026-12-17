@@ -1,0 +1,11 @@
+??$_Construct@V?$CCountedPointer@VCEngineSimulationBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@@Z
+??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@ABV0@@Z
+??1?$CCountedPointer@VCEngineSimulationBase@@@@QAE@XZ
+??_G?$CCountedPointer@VCEngineSimulationBase@@@@QAEPAXI@Z
+?_M_clear@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@I@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@I@Z
+?size@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QBEIXZ

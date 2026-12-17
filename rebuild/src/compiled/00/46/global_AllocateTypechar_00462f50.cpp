@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: _AllocateType_char_462f50@12
 #include "rebuild_abi.h"
 
 // 0x00462f50  AllocateType<char>  (CSimpleMemoryPool)
@@ -8,7 +9,13 @@
 // Returns esi (the allocated block, or null).
 
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71)
-extern void FABLE_FASTCALL fable_init_462f50(void* p2, void* p3, void* mem, char* localByte);
+// Callee 0x00462F1F: STLport 4.6 std::__uninitialized_copy<const bool*, bool*>(..., const __true_type&) (__fastcall; the landed
+//   row 0x00462E78 binds the same spelling); the tag reference is the address of the uninitialised local byte.
+namespace std {
+struct __true_type { };
+template <class _InputIter, class _ForwardIter>
+_ForwardIter FABLE_FASTCALL __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __true_type&);
+}
 
 extern "C" void* FABLE_STDCALL AllocateType_char_462f50(fable_u32 count, void* p2, void* p3)
 {
@@ -18,6 +25,6 @@ extern "C" void* FABLE_STDCALL AllocateType_char_462f50(fable_u32 count, void* p
     {
         mem = ((void*)(malloc(count)));
     }
-    fable_init_462f50(p2, p3, mem, &localByte);
+    std::__uninitialized_copy((const bool*)p2, (const bool*)p3, (bool*)mem, *(const std::__true_type*)&localByte);
     return mem;
 }

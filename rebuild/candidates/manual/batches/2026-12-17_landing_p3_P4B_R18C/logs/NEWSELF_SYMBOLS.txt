@@ -1,0 +1,3 @@
+??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z
+?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z

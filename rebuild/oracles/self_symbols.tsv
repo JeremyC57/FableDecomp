@@ -13628,7 +13628,7 @@ address	symbol	status	leaf_given
 008b2340	??0_Rb_tree_base_node0x18_008b2340@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_008b2340@std@@
 008b2370	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 008b23b0	??0_Rb_tree_base_node0x18_008b23b0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_008b23b0@std@@
-008b24f0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+008b24f0	??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z
 008b2530	?UninitFillN_CPairCountedRef8_008b2530@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_CPairCountedRef8_008b2530
 008b2580	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 008b25c0	??$__copy@PAVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -21100,7 +21100,7 @@ address	symbol	status	leaf_given
 00b82860	?UninitFillN_CPairCountedRef8_00b82860@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_CPairCountedRef8_00b82860
 00b829d0	??_GCEngineSimulationBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b82cc0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
-00b82df0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
+00b82df0	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
 00b82ec0	?Move_CountedPointer_00b82ec0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00b82ec0
 00b83170	?List_InitializeNode_12Bytes_SecondForm@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	List_InitializeNode_12Bytes_SecondForm
 00b832b0	??$fill@PAV?$CCountedPointer@VCParticleSimulation@@@@V1@@std@@YIXPAV?$CCountedPointer@VCParticleSimulation@@@@0ABV1@@Z	RELOCATION_MATCH	??$fill@
@@ -21111,7 +21111,7 @@ address	symbol	status	leaf_given
 00b83930	?List_InitializeNode_12Bytes_ThirdForm@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	List_InitializeNode_12Bytes_ThirdForm
 00b83950	??1list_T_00b83950@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00b83950@std@@
 00b83970	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCParticleSimulation@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
-00b83c30	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@
+00b83c30	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z
 00b83d10	?PeekSceneFilterFlags@CEngineSimulationManager@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineSimulationManager@@UBEKXZ
 00b83d30	?DeallocateMemory@?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@QAEXXZ	RELOCATION_MATCH	?DeallocateMemory@
 00b83fa0	?CEngineSimulationManager_scalar_deleting_destructor@@YIPAXPAVCEngineSimulationManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

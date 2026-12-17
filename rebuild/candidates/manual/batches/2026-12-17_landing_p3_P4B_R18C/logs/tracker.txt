@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0045bcc1	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBKPAK@std@@YIPAKPBK0PAKABU__true_type@0@@Z
+MOVE	00462f1f	split_unknown	->	agree_std	1	??$__uninitialized_copy@PB_NPA_N@std@@YIPA_NPB_N0PA_NABU__true_type@0@@Z
+MOVE	008b24f0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z
+MOVE	00b82df0	split_unknown	->	agree_std	1	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
+MOVE	00b83c30	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

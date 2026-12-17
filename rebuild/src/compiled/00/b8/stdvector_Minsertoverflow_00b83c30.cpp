@@ -1,8 +1,9 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CCountedPointer<CUnprovenPointee_00b83c30>>) STLport growth insert for an 8-byte counted-pointer element: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CCountedPointer<CEngineSimulationBase>>) STLport growth insert for an 8-byte counted-pointer element: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B83C30, 218 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CCountedPointer<CUnprovenPointee_00b83c30>` (descriptive: the pointee is a placeholder); evidence: its only caller is the fill insert 0x00B83E70 behind two resize bodies; the element's destroy helper 0x00B83580 is shared by bodies the manifest labels CParticleProgram/CNavigatorQueueManager/CActiveFile.
+// Identity: element `CCountedPointer<CEngineSimulationBase>`: its only caller is the fill insert 0x00B83E70 (proven: Ego_r.pdb
+//   CEnginePrimitiveSimulationInfo::Simulations, CArray<CCountedPointer<CEngineSimulationBase> >), which binds this body with that element behind two resize bodies; the element's destroy helper 0x00B83580 is shared by bodies the manifest labels CParticleProgram/CNavigatorQueueManager/CActiveFile.
 //   Family F011 (17 byte-identical bodies, one COMDAT per element type): the manifest label "Vector_Reallocate_8Byte" is
 //   propagated and behavioural. STLport 4.6 vector.c `_M_insert_overflow(pos, x, const __false_type&, fill_len, atend)`
 //   (no EH: _STLP_TRY/_STLP_UNWIND are empty) with the three range helpers out of line.
@@ -21,7 +22,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 #include "engine/CCountedPointer.h"
 
 
-class CUnprovenPointee_00b83c30;                    // descriptive: pointee type unproven
+class CEngineSimulationBase;
 
 namespace std {
 
@@ -116,5 +117,5 @@ void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x,
     _M_clear();
     _M_set(__new_start, __new_finish, __new_start + __len);
 }
-template void vector<CCountedPointer<CUnprovenPointee_00b83c30> >::_M_insert_overflow(CCountedPointer<CUnprovenPointee_00b83c30>*, const CCountedPointer<CUnprovenPointee_00b83c30>&, const __false_type&, unsigned int, bool);
+template void vector<CCountedPointer<CEngineSimulationBase> >::_M_insert_overflow(CCountedPointer<CEngineSimulationBase>*, const CCountedPointer<CEngineSimulationBase>&, const __false_type&, unsigned int, bool);
 } // namespace std

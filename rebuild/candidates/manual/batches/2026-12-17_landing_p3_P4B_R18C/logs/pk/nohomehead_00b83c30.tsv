@@ -1,0 +1,13 @@
+??$_Construct@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V1@@std@@YAXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@ABV1@@Z
+??$_Destroy@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@YAXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@0@Z
+??$_Destroy@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@YAXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@QAE@XZ
+??_G?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@QAEPAXI@Z
+?_M_clear@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@00@Z
+?allocate@?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@QAEPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@I@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@QAEXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@I@Z
+?size@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@@std@@QBEIXZ

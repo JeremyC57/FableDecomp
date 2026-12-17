@@ -368,7 +368,6 @@ _FreeThing@4	00451b82	00453630
 ??0CMember12_00453309@@QAE@XZ	00453309	0045a0ee
 ??_7CUILocaleGraphicsDef@NUISystem@@6B@	01235344	0045a0ee
 ?Sub3c_Notify@@YIXPAUSub3c@@@Z	0045180f	0045a133
-?CActiveFile_CopyRange@@YIPAXHHPAXPBX@Z	0045bcc1	0045bcf2
 ??4CBase_00431ed0@@QAEAAU0@ABU0@@Z	00431ed0	0045d57d
 ??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z	0045c64d	0045c614
 ?HHQ_vtbl@@3HA	01230ba0	0045ce22
@@ -393,7 +392,6 @@ _FreeThing@4	00451b82	00453630
 ??4CHeroCombatDef@@QAEAAV0@ABV0@@Z	00461f7c	00461f77
 @BaseCopy@12	00431ed0	004e4648
 ??4CBoolVector@@QAEAAU0@ABU0@@Z	00462e78	00462e2d
-?fable_init_462f50@@YIXPAX00PAD@Z	00462f1f	00462f50
 ?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	00463334	0046329e
 ??0CCharString@@QAE@ABV0@@Z	0099ec30	0046381b
 ??0CStringParserCommentList@@QAE@ABU0@@Z	00463871	0046381b
@@ -10404,9 +10402,6 @@ _fclose	00bfea20	00402130
 ??$__destroy_aux@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@@std@@YIXPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@0ABU__false_type@0@@Z	00b38930	00b38bb0
 ??$__uninitialized_copy@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@00ABU__false_type@0@@Z	00b384c0	00b38bb0
 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEnginePrimitiveManager@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEnginePrimitiveManager@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b38500	00b38bb0
-??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@0ABU__false_type@0@@Z	00b83580	00b83c30
-??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@00ABU__false_type@0@@Z	00b82df0	00b83c30
-??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860	00b83c30
 ??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@0ABU__false_type@0@@Z	00b96920	00b97cb0
 ??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@00ABU__false_type@0@@Z	00b95f60	00b97cb0
 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b95fa0	00b97cb0
@@ -46172,3 +46167,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PlayerUsingRangedDummies@CTCAIScratchpad@@2_NA	013bae19	0088faa0
 ?PlayerUsingWillDummies@CTCAIScratchpad@@2_NA	013bae1a	0088fac0
 ?InitFrames@CGraphicDataBank@@AAEXXZ	009ff440	009ff580
+??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860	00b83c30

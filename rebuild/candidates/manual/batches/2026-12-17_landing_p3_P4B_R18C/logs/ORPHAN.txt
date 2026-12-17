@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15923 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 29147 landed candidate objects
+orphan check: symbol cache 29140 hits, 7 compiled ($S/orphan_cache)
+  ??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@IABV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_CopyRange@@YIPAXHHPAXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fable_init_462f50@@YIXPAX00PAD@Z: 0 landed objects define or reference it, 0 not cleared

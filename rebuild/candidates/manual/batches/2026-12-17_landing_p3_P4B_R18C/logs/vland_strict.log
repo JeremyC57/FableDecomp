@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0045bcf2   RELOCATION_MATCH PASS   CActiveFile_AllocateAndCopy
+00462f50   WARN STANDIN_LEAF _AllocateType_char_462f50@12 (catalog std::vector<bool, std::allocator<bool>>::_M_allocate_and_copy<bool const *>; names another function)
+00462f50   RELOCATION_MATCH PASS   _M_allocate_and_copy<bool const *>
+008b24f0   MATCH            PASS   __uninitialized_copy<CCombatAction*,CCombatAction*>
+00b82df0   MATCH            PASS   __uninitialized_copy<CCountedPointer<CEngineSimulationBase>*,CCountedPointer<CEngineSimulationBase>*>
+00b83c30   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z -> 00b82860 labelled '_global::UninitFillN_CPairCountedRef8_00b82860'
+00b83c30   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YIXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0ABU__false_type@0@@Z -> 00b83580 labelled '_global::DestroyRange_CountedPointer_00b83580'
+00b83c30   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 5
+  0045bcf2 RELOCATION_MATCH _global::?CActiveFile_AllocateAndCopy@@YGPAXHHH@Z
+  00462f50 RELOCATION_MATCH ::_AllocateType_char_462f50@12
+  008b24f0 MATCH std::??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z
+  00b82df0 MATCH std::??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
+  00b83c30 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z

@@ -1,4 +1,4 @@
-// behaviour test for 0x00B83C30 std::vector<CCountedPointer<CUnprovenPointee_00b83c30>>::_M_insert_overflow (__false_type form): head copy, single construct or n-fold fill, tail copy unless atend, growth to size + max(size, n), old elements released and old block freed, every live copy holding one reference
+// behaviour test for 0x00B83C30 std::vector<CCountedPointer<CEngineSimulationBase>>::_M_insert_overflow (__false_type form): head copy, single construct or n-fold fill, tail copy unless atend, growth to size + max(size, n), old elements released and old block freed, every live copy holding one reference
 #include <cstdio>
 #include <cstdlib>
 #include <stddef.h>
