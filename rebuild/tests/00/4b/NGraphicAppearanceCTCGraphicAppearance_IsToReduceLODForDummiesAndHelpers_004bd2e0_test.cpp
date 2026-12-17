@@ -46,8 +46,8 @@ public:
 
 C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
 
-extern unsigned char g_fadeDistanceOverridden_013b86ca;     // 0x013B86CA
-extern long g_fadeDistanceOverride_01375710;                // 0x01375710
+namespace NGlobalConsole { extern bool ForcePrimitiveFadeDistance; }   // 0x013B86CA (Ego_d)
+namespace NGlobalConsole { extern long PrimitiveFadeDistance; }   // 0x01375710 (Ego_d)
 extern float g_primitiveDrawDistanceScale;                  // 0x013B8774
 
 namespace NGraphicAppearance {
@@ -63,7 +63,7 @@ public:
 
 bool CTCGraphicAppearance::IsToReduceLODForDummiesAndHelpers() const
 {
-    float fadeDistance = (g_fadeDistanceOverridden_013b86ca ? (float)g_fadeDistanceOverride_01375710
+    float fadeDistance = (NGlobalConsole::ForcePrimitiveFadeDistance ? (float)NGlobalConsole::PrimitiveFadeDistance
                                                            : ParentThing->PBaseDef->RenderFadeDistance)
                          * (g_primitiveDrawDistanceScale + 1.0f);
     const CWorld* world = GetWorld();
@@ -76,7 +76,7 @@ bool CTCGraphicAppearance::IsToReduceLODForDummiesAndHelpers() const
 
 // ---- test stubs for the retail callees ----
 static C3DVector g_view, g_pos; static bool g_rendered; static float g_lastInterp = -1.0f;
-unsigned char g_fadeDistanceOverridden_013b86ca; long g_fadeDistanceOverride_01375710; float g_primitiveDrawDistanceScale;
+namespace NGlobalConsole { bool ForcePrimitiveFadeDistance; long PrimitiveFadeDistance; } float g_primitiveDrawDistanceScale;
 void CWorld::v00() {} void CWorld::v01() {} void CWorld::v02() {} void CWorld::v03() {}
 void CWorld::v04() {} void CWorld::v05() {} void CWorld::v06() {} void CWorld::v07() {}
 C3DVector CWorld::GetViewPosition() const { return g_view; }
@@ -100,7 +100,7 @@ int main()
     if (ga.IsToReduceLODForDummiesAndHelpers()) ok = 0;
     g_rendered = false;                            // not rendered -> reduce
     if (!ga.IsToReduceLODForDummiesAndHelpers()) ok = 0;
-    g_rendered = true; g_fadeDistanceOverridden_013b86ca = 1; g_fadeDistanceOverride_01375710 = 5;   // fade 10: 13 > 10
+    g_rendered = true; NGlobalConsole::ForcePrimitiveFadeDistance = 1; NGlobalConsole::PrimitiveFadeDistance = 5;   // fade 10: 13 > 10
     if (!ga.IsToReduceLODForDummiesAndHelpers()) ok = 0;
     if (!ok) { std::printf("004bd2e0_TEST FAIL\n"); return 1; }
     std::printf("004bd2e0_TEST PASS\n");

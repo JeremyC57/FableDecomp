@@ -16,7 +16,7 @@
 // Helper (2026-11-03 asm twins): the retail inline-asm block is the shared engine/GFFloatToLongCeil.h (two-path: the byte-matching asm, and a FABLE_PORTABLE C++ twin); this row carries no asm of its own.
 class CThing;
 #include "engine/C3DVector.h"
-extern unsigned char g_bVolumeTrackingEnabled;  // 0x01375757
+namespace NGlobalConsole { extern bool EnableUpdateVolumeContainmentTracker; }   // 0x01375757 (Ego_d)
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -57,7 +57,7 @@ class CTCVolumeContainmentTracker : public CTCBase { public:
 
 void CTCVolumeContainmentTracker::FrameUpdate()
 {
-    if (!g_bVolumeTrackingEnabled)
+    if (!NGlobalConsole::EnableUpdateVolumeContainmentTracker)
         return;
     if (!PDef->AlwaysUpdate && PreviouslyUpdated) {
         long interval = GFFloatToLongCeil(CMainGameComponent::GetConstantFPS() * 5.0f);

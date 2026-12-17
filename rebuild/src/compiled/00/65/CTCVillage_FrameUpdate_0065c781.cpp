@@ -108,7 +108,7 @@ public:
 bool __fastcall IS_THING_ALIVE(CThingSoundEmitter* const& thing);   // 0x0065D55F
 #define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
 #include "engine/CASoundManager.h"
-extern bool g_RepopulateVillages;               // 0x013B86E9
+namespace NGlobalConsole { extern bool RespawnVillage; }   // 0x013B86E9 (Ego_d)
 // NF122 (2026-11-20, q4490): 0x006BB2C0 is Ego_r.pdb / FableWin.pdb ?IsDay@CGameTimeManager@@QBE_NXZ (const), declared by
 //   engine/CGameTimeManager.h (FABLE_RETAIL_CGAMETIMEMANAGER + _ISDAY); was the non-const IsDay() on a local CGameTimeManager model.
 #define FABLE_RETAIL_CGAMETIMEMANAGER
@@ -209,9 +209,9 @@ void CTCVillage::FrameUpdate()
     ClearOutNullMembers();
     ReleaseInvalidTasks();
     UpdateCrowds();
-    if (g_RepopulateVillages) {
+    if (NGlobalConsole::RespawnVillage) {
         GetWorldMap().PopulateRegionWithVillagers(*ParentThing);
-        g_RepopulateVillages = false;
+        NGlobalConsole::RespawnVillage = false;
     }
     bool torchesUpdated = false;
     for (long* type = PDef->TaskTypesStart; type != PDef->TaskTypesFinish; ++type) {

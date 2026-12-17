@@ -1,5 +1,5 @@
 // CThingPhysical::InternalModifyHealth(float delta, bool allowDeath) -- apply a health delta: invulnerability cheats, boss phase floor, def minimum, death floor, observer notifications
-// Leaf: InternalModifyHealth
+// Leaf: ?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +4.
 // Retail: ?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z (private). Callees: CTCBoss::GetCurrentPhase 0x7AED10, GetMinHealthForPhase 0x7AEE40,
 //   TC4 0x57A753 (catalog label AddSuccessfulBlockParry is wrong: hero health observer), TC9 0x7EA270 (label AddExclusiveObserver is wrong: flag setter),
@@ -32,8 +32,8 @@ struct CThingPhysicalDef {
     unsigned char _pad00[0x54];
     float MinimumHealth;                                    // +0x54
 };
-extern bool g_bPlayerInvulnerable;                          // 0x013B86C7
-extern bool g_bCreaturesInvulnerable;                       // 0x013B86C8
+namespace NGlobalConsole { extern bool HeroGodMode; }   // 0x013B86C7 (Ego_d)
+namespace NGlobalConsole { extern bool EnemyGodMode; }   // 0x013B86C8 (Ego_d)
 class CThing
 {
 public:
@@ -80,9 +80,9 @@ class CTCHeroStats { public: void OnHealthModified(); };
 void CThingPhysical::InternalModifyHealth(float delta, bool allowDeath)
 {
     if (delta < 0.0f) {
-        if (ThingClass == 2 && g_bPlayerInvulnerable)
+        if (ThingClass == 2 && NGlobalConsole::HeroGodMode)
             return;
-        if (ThingClass == 1 && g_bCreaturesInvulnerable)
+        if (ThingClass == 1 && NGlobalConsole::EnemyGodMode)
             return;
         if (!Damageable)
             return;

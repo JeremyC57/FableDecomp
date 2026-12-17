@@ -1,0 +1,30 @@
+orphan check: 26 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15941 live self addresses added)
+orphan check: 26 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?HUDRingAlpha@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?HUDRingAlpha@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CombatStressTestEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_DebugMapDrawLevel@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_DrawBuildVersion@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_JumpingEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LightingChannelDrawFilter@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_LoadMapCellsPerSuspend@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_MeleeUsesCameraDirection@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_RepopulateVillages@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_RollingWithProjectileWeaponEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_SprintEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_StrikeHitPauseFrames@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_UpdateThingType1Enabled_0137575a@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_UpdateThingType5Enabled_01375759@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_UpdateThingsEnabled_01375755@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bCreaturesInvulnerable@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bFollowersEnemyProxyEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bForceStandAroundBrain@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bPlayerInvulnerable@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bRegionLoadingEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bSpeechGainManagementEnabled@NSpeechGainManager@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bVolumeTrackingEnabled@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_fadeDistanceOverridden_013b86ca@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_fadeDistanceOverride_01375710@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_mouseCursorVisible_0137575b@@3_NA: 0 landed objects define or reference it, 0 not cleared

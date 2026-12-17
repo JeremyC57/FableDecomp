@@ -11,7 +11,7 @@
 //   sound theme name list into class indices, (4) reads every height map cell (height * 2048, flags, engine blends / themes, and for
 //   versions below 3 the sound theme of the game cell it covers), (5) for version 2+ remaps the atmos palette and reads every game
 //   map cell (atmos blends / themes, for version 3+ the sound theme). The process is suspended between the phases and every
-//   g_LoadMapCellsPerSuspend height cells.
+//   NGlobalConsole::NoMapCellsToLoadPerSuspend height cells.
 // Callees: CGameDefinitionManager::Get 0x0044C6B0, operator new 0x00BFEA1A / delete 0x00BFE9BC, ??0CFileLargeThemePalette 0x0050EE40
 //   (x2, the header's implicit ctor), ??0CCachedFile(long) 0x00A5B590, CCachedFile::OpenFromFile 0x00A5B210,
 //   CReplaceSerialise<CFileFormatLevel,..>::ReadFromFile 0x0051A240, CHeightMap::Clear 0x008F6050, CCachedFile::SetPosition
@@ -39,8 +39,8 @@
 //    one store of size_x after the join); `++` on initialised locals stores size_x after each definition.
 //  - FITTED: the game map bounds and cell are read through GameMap-> each time (retail reloads SizeX / SizeY); the sound index
 //    bound is `>` size() (0x008220D8 / 0x00822412 `jbe`), as retail has it.
-//  - Descriptive names (found in no PDB / string / FSE source): g_bResetThingUIDsOnMapLoad 0x013B8636, g_LoadMapCellsPerSuspend
-//    0x01375718; T of GetDef 0x0042B144 is written CDefClassBase and the sound def type CSoundThemeDef (FableWin's by-name
+//  - Descriptive names (found in no PDB / string / FSE source): g_bResetThingUIDsOnMapLoad 0x013B8636;
+//    NGlobalConsole::NoMapCellsToLoadPerSuspend 0x01375718 is the Ego_d PUB32 name (one PDB, PLAN5 C12 pin); T of GetDef 0x0042B144 is written CDefClassBase and the sound def type CSoundThemeDef (FableWin's by-name
 //    instantiation), neither changes a byte here.
 // Same-TU donor block: rebuild/src/compiled/00/82/CMap_LoadBrushesFromFile_00821010.cpp (defines + /GS); additions marked (2055).
 #define FABLE_RETAIL_CCHARSTRING
@@ -85,7 +85,7 @@
 extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8 (MSVCR71 import)
 class CEngineThemeDef;                                  // ??$GetDef@VCEngineThemeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCEngineThemeDef@@@@@Z 0x0063F3A0
 extern bool g_bResetThingUIDsOnMapLoad;                 // 0x013B8636 (descriptive; no PDB data symbol)
-extern long g_LoadMapCellsPerSuspend;                   // 0x01375718 (descriptive; .data 0x800)
+namespace NGlobalConsole { extern long NoMapCellsToLoadPerSuspend; }   // 0x01375718 (Ego_d; .data 0x800)
 
 
 class CSoundThemeDef;
@@ -190,7 +190,7 @@ void CMap::LoadFromFile(CAFile& file, CASuspendableProcess* psuspendable_process
             size_x = HeightMapSizeX;
             size_y = HeightMapSizeY;
         }
-        const long cells_per_suspend = g_LoadMapCellsPerSuspend;
+        const long cells_per_suspend = NGlobalConsole::NoMapCellsToLoadPerSuspend;
         const long no_cells = size_x * size_y;
         for (long i = 0; i < no_cells; ++i) {
             CFileFormatHeightMapCell file_cell;

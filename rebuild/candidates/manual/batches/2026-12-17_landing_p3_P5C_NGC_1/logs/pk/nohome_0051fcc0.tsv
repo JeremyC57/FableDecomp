@@ -1,0 +1,6 @@
+??A?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QAEAAUThingLList@@I@Z
+??A?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEAAVCClassTypeInfo@@I@Z
+?GetClassTypeInfo@CThingManager@@QAEAAV?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@XZ
+?GetUpdateListFromType@CThingManager@@QAEAAUThingLList@@J@Z
+?begin@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QAEPAUThingLList@@XZ
+?begin@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEPAVCClassTypeInfo@@XZ

@@ -1,10 +1,11 @@
+// Leaf: ?SetPlayerPos@CWorldMap@@QAEXJABVC3DVector@@W4ELoadType@1@@Z
 // CWorldMap::SetPlayerPos(long, const C3DVector&, ELoadType) -- place a player: with region loading on and the destination map not loaded, unload the player's previous region (if different) and load the new region (or just the level when it has none); record the position and cache the maps around it
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe @ 0x005063E0, 196 bytes, `ret 0Ch`. PDB ?SetPlayerPos@CWorldMap@@QAEXJABVC3DVector@@W4ELoadType@1@@Z
 // Callees: CWorldMap virtual slots 16 GetMapNumberAt(const C3DVector&) const (+0x40, 0x004FC0C0), 10 IsMapLoaded(long)
 // const (+0x28, 0x004FC050); GetRegionNumberMapIsIn(long) const 0x004FC190, UnloadRegion(long, bool) 0x004FEEC0,
 // LoadRegion(long, ELoadType, bool) 0x00500540, LoadLevel(long, ELoadType) 0x00502620, CacheMaps(ELoadType) 0x00502850.
-// Global bool 0x013756F6 (region loading enabled; name descriptive, same global as StartMovePlayerPos 0x00502500).
+// Global bool 0x013756F6 (NGlobalConsole::UseMapRegions, Ego_d PUB32, one PDB; same global as StartMovePlayerPos 0x00502500).
 // Retail offsets: CWorldMap PlayerPositionInfo (vector<CPlayerPositionInfo>, 13-byte packed elements {bool Set;
 // C3DVector Pos;}) +0x78 (PDB +0x8C).
 // Shape: STLport operator[] is `*(begin() + n)`; the previous position's Set test and Pos address share one index
@@ -26,7 +27,7 @@ template <class T> struct CVector {
     T& operator[](unsigned long n) { return *(begin() + n); }
 };
 
-extern bool g_bRegionLoadingEnabled;                         // 0x013756F6
+namespace NGlobalConsole { extern bool UseMapRegions; }   // 0x013756F6 (Ego_d)
 
 class CWorldMap { public:
     // NF108 (2026-11-19, q4648): ELoadType is nested in CWorldMap (Ego_r.pdb / FableWin.pdb LF_ENUMERATE WAIT_FOR_LOAD 0,
@@ -56,7 +57,7 @@ public:
 
 void CWorldMap::SetPlayerPos(long player, const C3DVector& pos, ELoadType loadType)
 {
-    if (g_bRegionLoadingEnabled)
+    if (NGlobalConsole::UseMapRegions)
     {
         long newMap = GetMapNumberAt(pos);
         if (!IsMapLoaded(newMap))

@@ -12,7 +12,7 @@ class CCharString { public:
     const CCharString& operator=(const char* text);   // 0x0099EFE0
     bool IsEmpty() const { return PData == 0 || PData->Length == 0; }
 };
-bool g_bForceStandAroundBrain = false;
+namespace NGlobalConsole { bool AllAIsStandStill = false; }
 class CBrainDef { public:
     virtual void v00();
     virtual void Destroy();                     // slot 1
@@ -106,7 +106,7 @@ void CThingAICreature::InitialiseFromDef()
     MaxFlyingSpeed = PDef->MaxFlyingSpeed;
     ImmuneToAttack = PDef->ImmuneToAttack;
     InitialiseMovementSpeeds();
-    if (g_bForceStandAroundBrain)
+    if (NGlobalConsole::AllAIsStandStill)
         OverridingBrainName = "BRAIN_STAND_AROUND_LIKE_A_MORON";
     if (OverridingBrainName.IsEmpty()) {
         if (PDef->BrainDef) {
@@ -150,7 +150,7 @@ int main()
     def.BrainDef = 0; g_indexOk = true; def.ImmuneToAttack = 0;
     c.InitialiseFromDef();
     ok = ok && g_setBrain == 1 && !c.ImmuneToAttack;
-    g_bForceStandAroundBrain = true;                         // the debug switch overrides by name
+    NGlobalConsole::AllAIsStandStill = true;                         // the debug switch overrides by name
     c.InitialiseFromDef();
     ok = ok && c.OverridingBrainName.PData == &g_moron && g_setBrain == 2 && g_lastBrain == &g_byName && g_byName.m_refCount == 1;
     if (!ok) { std::printf("008338d0_TEST FAIL\n"); return 1; }

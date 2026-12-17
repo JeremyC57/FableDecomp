@@ -1,0 +1,14 @@
+??$PeekTC@VCTCEnemy@@@CThing@@QBEPBVCTCEnemy@@W4ETCInterfaceType@@@Z
+??$PeekTC@VCTCFollowed@@@CThing@@QBEPBVCTCFollowed@@W4ETCInterfaceType@@@Z
+??$PeekTC@VCTCTurncoat@@@CThing@@QBEPBVCTCTurncoat@@W4ETCInterfaceType@@@Z
+??A?$bitset@$0BBC@@std@@QBE_NI@Z
+??D?$scoped_ptr@VCPlayerManager@@@@QBEAAVCPlayerManager@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

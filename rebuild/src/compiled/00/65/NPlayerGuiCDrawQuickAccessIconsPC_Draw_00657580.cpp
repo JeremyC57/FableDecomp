@@ -59,7 +59,7 @@
 #include "engine/CGamePlayerInterface.h"
 #include "engine/CTCInventory.h"
 
-extern long HUDRingAlpha;                                             // 0x01375744 (descriptive, as the landed 0x00652FA4)
+namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (Ego_d, as the landed 0x00652FA4)
 
 namespace NPlayerGui {
 
@@ -83,7 +83,7 @@ void CDrawQuickAccessIconsPC::Draw(const CEnginePrimitivePrepareInfo& info)
                 const C2DVector& offset = gui_def.QuickAccessItemButtons[0].Offset;
                 C2DVector hot_bar_pos = offset + GFAnchorToBottomLeft(gui_def.DPadRingsPos) + gui_def.HotBarOffset;
                 CEnginePrimitive2DSprite hot_bar_sprite(0, GFToScreen(hot_bar_pos), (EEngine2DLayer)0x46, gui_def.HotBarSingleGraphic, 0,
-                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)HUDRingAlpha), 0xff, 0xff,
+                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff,
                     0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
                 info.Engine.SetPersistentPrimitive(HotBarPrimitiveHandles[0], hot_bar_sprite, 0xc0);
                 HotBarPrimitiveHandles[1].Clear();
@@ -91,7 +91,7 @@ void CDrawQuickAccessIconsPC::Draw(const CEnginePrimitivePrepareInfo& info)
                 C2DVector hot_bar_pos = GFAnchorToBottomLeft(gui_def.DPadRingsPos) +
                     gui_def.QuickAccessItemButtons[num_allocated_quick_access_buttons - 1].Offset + gui_def.HotBarOffset;
                 CEnginePrimitive2DSprite hot_bar_sprite(0, GFToScreen(hot_bar_pos), (EEngine2DLayer)0x46, gui_def.HotBarMainGraphic, 0,
-                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)HUDRingAlpha), 0xff, 0xff,
+                    ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff,
                     0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
                 info.Engine.SetPersistentPrimitive(HotBarPrimitiveHandles[0], hot_bar_sprite, 0xc0);
                 long end_graphic = gui_def.HotBarEndGraphics[num_allocated_quick_access_buttons - 2];
@@ -100,7 +100,7 @@ void CDrawQuickAccessIconsPC::Draw(const CEnginePrimitivePrepareInfo& info)
                     hot_bar_pos.X = hot_bar_pos.X - graphic_bank.GetGraphicMaxWidth(end_graphic) + gui_def.HotBarEndOffset.X;
                     hot_bar_pos.Y = hot_bar_pos.Y + gui_def.HotBarEndOffset.Y;
                     CEnginePrimitive2DSprite hot_bar_end_sprite(0, GFToScreen(hot_bar_pos), (EEngine2DLayer)0x46, end_graphic, 0,
-                        ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)HUDRingAlpha), 0xff,
+                        ENGINE_PRIMITIVE_BLEND_ALPHA, ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff,
                         0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
                     info.Engine.SetPersistentPrimitive(HotBarPrimitiveHandles[1], hot_bar_end_sprite, 0xc0);
                 }

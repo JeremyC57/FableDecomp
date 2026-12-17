@@ -50,7 +50,7 @@
 #include "engine/CDefinitionManager.h"
 #include "engine/CGameDefinitionManager.h"
 
-extern bool g_bForceStandAroundBrain;                          // 0x013B86EA
+namespace NGlobalConsole { extern bool AllAIsStandStill; }   // 0x013B86EA (Ego_d)
 
 void CThingAICreature::InitialiseFromDef()
 {
@@ -60,7 +60,7 @@ void CThingAICreature::InitialiseFromDef()
     MaxFlyingSpeed = PDef->MaxFlyingSpeed;
     ImmuneToAttack = PDef->ImmuneToAttack;
     InitialiseMovementSpeeds();
-    if (g_bForceStandAroundBrain)
+    if (NGlobalConsole::AllAIsStandStill)
         OverridingBrainName = "BRAIN_STAND_AROUND_LIKE_A_MORON";
     if (OverridingBrainName.IsEmpty()) {
         if (PDef->BrainDef) {

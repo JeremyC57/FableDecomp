@@ -16,7 +16,7 @@ struct Appearance {
     std::vector<Prim*> all;
     Prim* AddPersistentPrimitive(unsigned long mesh) { Prim* p = new Prim; p->mesh = mesh; p->refreshes = 0; p->hasPacket = false; all.push_back(p); return p; }
 };
-static long g_LightingChannelDrawFilter = -1;
+namespace NGlobalConsole { static long MultipleStaticMeshesToDraw = -1; }
 struct MultipleStaticMeshes {
     std::vector<Prim*> PrimHandles; std::vector<Entry> Meshes; bool bulletTime;
     bool OnAppearanceDraw(Appearance& tc, int reasons) {
@@ -34,7 +34,7 @@ struct MultipleStaticMeshes {
             Channel channel;
             if (Meshes[i].OverrideLightingChannel) channel.Index0 = (unsigned char)Meshes[i].LightingChannel;
             else channel = tc.lighting;
-            if (g_LightingChannelDrawFilter < 0 || channel.Index0 == 0) {
+            if (NGlobalConsole::MultipleStaticMeshesToDraw < 0 || channel.Index0 == 0) {
                 float fade = fade_distance;
                 if (Meshes[i].OverrideRenderFadeDistance) fade = Meshes[i].RenderFadeDistance;
                 Packet p; p.mesh = Meshes[i].Mesh; p.size = size; p.fade = fade; p.lit = true; p.bullet = bulletTime;
@@ -70,7 +70,7 @@ int main() {
     check(m.OnAppearanceDraw(a, 1), "returns true (refresh)");
     check(a.all[0]->refreshes == 1 && a.all[1]->refreshes == 1 && !a.all[0]->hasPacket && a.all.size() == 4, "refresh only");
     // filter >= 0: only entries whose channel index0 is 0 are drawn
-    g_LightingChannelDrawFilter = 0;
+    NGlobalConsole::MultipleStaticMeshesToDraw = 0;
     check(m.OnAppearanceDraw(a, 2), "returns true (filtered)");
     check(!a.all[0]->hasPacket && !a.all[1]->hasPacket && !a.all[2]->hasPacket && a.all[3]->hasPacket, "filter keeps index0 == 0 only");
     check(a.all.size() == 4 && a.all[3]->packet.channel.Index0 == 0 && a.all[3]->packet.fade == 40.0f, "no new primitives, channel 0 drawn");

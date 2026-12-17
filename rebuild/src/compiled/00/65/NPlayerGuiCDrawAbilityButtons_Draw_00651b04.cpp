@@ -32,7 +32,7 @@
 //   (4) operand order of the anchor + offset sums (0x00652743 / 0x0065291C / 0x00652BF8): named references for the uncastable offset,
 //   the special button def and its effect position (c2 record-id keyed; window: 1 fewer or 1 more name breaks it).
 // (see the Retail / Flags lines above)
-// Made-up name: HUDRingAlpha (0x01375744, unnamed .data byte, found in no PDB / FSE / EgoCore list).
+// Name: NGlobalConsole::GCloverLeafAlpha (0x01375744, .data dword 255, read here as a byte): the Ego_d PUB32 name (one PDB).
 
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -155,7 +155,7 @@
 #include "engine/CMainGameComponent.h"
 #include "engine/CGamePlayerInterface.h"
 #include "engine/NCreatureMode.h"
-extern unsigned char HUDRingAlpha;                                    // 0x01375744 (unnamed .data byte, 0xFF; descriptive name)
+namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (Ego_d, one PDB; .data dword 255)
 void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
 using NParticleEngine::CParticleEmitter;
 extern CDisplayManager* GPDisplayManager;                             // 0x013B8390 ?GPDisplayManager@@3PAVCDisplayManager@@A
@@ -245,24 +245,24 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
     if (normal) {
         if (def.ABXYRingsGraphic > 0) {
             CEnginePrimitive2DSprite sprite(0, C2DVector(pos), (EEngine2DLayer)0x46, def.ABXYRingsGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,
-                ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(HUDRingAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+                ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
             info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
         }
     } else if (def.ABXYRingsFavouriteGraphic > 0) {
         CEnginePrimitive2DSprite sprite(0, C2DVector(pos), (EEngine2DLayer)0x46, def.ABXYRingsFavouriteGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,
-            ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(HUDRingAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+            ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
         info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
     }
     pos += def.ABXYRingsTopOffset;
     if (normal) {
         if (def.ABXYRingsTopGraphic > 0) {
             CEnginePrimitive2DSprite sprite(0, C2DVector(pos), (EEngine2DLayer)0x46, def.ABXYRingsTopGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,
-                ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(HUDRingAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+                ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
             info.Engine.SetPersistentPrimitive(PrimitiveHandles[1], sprite, 0xc0);
         }
     } else if (def.ABXYRingsTopFavouriteGraphic > 0) {
         CEnginePrimitive2DSprite sprite(0, C2DVector(pos), (EEngine2DLayer)0x46, def.ABXYRingsTopFavouriteGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,
-            ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha(HUDRingAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+            ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
         info.Engine.SetPersistentPrimitive(PrimitiveHandles[1], sprite, 0xc0);
     }
     const CTCInventoryWeapons* weapons = 0;

@@ -11,7 +11,7 @@
 //   CBaseIntelligentPointer::GetPItem() const 0x00A01B50, CPlayerManager::GetMainPlayer() 0x00449970 (non-const, the landed leaf),
 //   CPlayer::GetPControlledCreature() const 0x00487DC0, CTCFollowed::IsFollower(const CThing*) const 0x006D4D70 (it walks Followers
 //   +0x0C; the AIFollowers twin IsAIFollower is 0x006D4DB0). Data: CMainGameComponent::Get() 0x013B86A0 (PPlayerManager +0x1C), the
-//   follower-proxy switch 0x01375731 (a .data bool initialised 1, read only here; descriptive name).
+//   follower-proxy switch 0x01375731 (a .data bool initialised 1, read only here; NGlobalConsole::EnableFollowersEnemyProxy, Ego_d PUB32, one PDB).
 // Layout: retail CThing CClass::Type +0x10, UsingComponents +0x20, Components +0x44, Dead +0x91 bit 0; CTCEnemy
 //   EnableFollowersEnemyProxy +0x0D (Ego_r); CTCTurncoat TurncoatOriginator +0x24 (engine/CTCTurncoat.h); interfaces 0x49 CTCEnemy,
 //   0x9F CTCTurncoat, 0xBC CTCFollowed.
@@ -76,7 +76,7 @@ public:
     scoped_ptr<CPlayerManager> PPlayerManager;          // +0x1C
     CPlayerManager& GetPlayerManager() { return *PPlayerManager; }
 };
-extern bool g_bFollowersEnemyProxyEnabled;              // 0x01375731 (descriptive)
+namespace NGlobalConsole { extern bool EnableFollowersEnemyProxy; }   // 0x01375731 (Ego_d)
 
 class CBaseIntelligentPointer {
 public:
@@ -130,7 +130,7 @@ bool __fastcall CTCEnemy::CalculateEnemyTC(const CThing& thing, const CTCEnemy**
             }
         }
     }
-    if (!no_follower_proxy && g_bFollowersEnemyProxyEnabled && (*enemy_tc == 0 || (*enemy_tc)->EnableFollowersEnemyProxy) &&
+    if (!no_follower_proxy && NGlobalConsole::EnableFollowersEnemyProxy && (*enemy_tc == 0 || (*enemy_tc)->EnableFollowersEnemyProxy) &&
         thing.Type != 2) {
         const CThing* player = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
         if (player && !player->Dead && player->HasTC((ETCInterfaceType)0xBC) &&

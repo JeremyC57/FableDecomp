@@ -11,8 +11,8 @@
 //   (+0x20, C3DVector by value); CThingAICreature::UpdateMovement 0x008326A0; CThingCreatureBase::UpdateAnimation 0x00665860;
 //   CThing::GetTC expanded for TCI_WEAPON_TRAIL 76 (UsingComponents bit 76 = +0x28 bit 12; CVectorMap LowerBound 0x0040F020);
 //   CTCWeaponTrail::UpdateWeaponTrails 0x0076EFA0.
-// Data: the stress-test switch byte 0x013B86D5 (descriptive name; Ego_d's ?GCombatStressTestDebug@NGlobalConsole@@3_NA is a one-source
-//   lead with no address, not applied).
+// Data: the stress-test switch byte 0x013B86D5 is NGlobalConsole::GCombatStressTestDebug (Ego_d PUB32, one PDB; pinned
+//   by this binder: it runs CombatStressTestDebug when set; PLAN5 C12, also the TRUTH X7 line).
 // Layout (shared headers, retail offsets): UsingComponents +0x20, Components +0x44, Dead +0x91 bit 0, MovementVector +0x10C,
 //   CurrentlyFrameUpdating +0x15C bit 0, UpdateMovementVectorThisFrame +0x15D bit 1.
 #define FABLE_RETAIL_CTHINGAICREATURE
@@ -52,11 +52,11 @@ class CThingSearchTools;
 namespace {
 void __fastcall CombatStressTestDebug(CThingAICreature& creature, const CThingSearchTools& tools, unsigned long* seed);   // 0x00834530
 }
-extern bool g_CombatStressTestEnabled;                         // 0x013B86D5
+namespace NGlobalConsole { extern bool GCombatStressTestDebug; }   // 0x013B86D5 (Ego_d)
 
 bool CThingAICreature::WorldUpdate()
 {
-    if (g_CombatStressTestEnabled)
+    if (NGlobalConsole::GCombatStressTestDebug)
         CombatStressTestDebug(*this, PeekThingSearchTools(), GetPWorldSeed());
     CurrentlyFrameUpdating = true;
     UpdateAction();

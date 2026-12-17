@@ -44,7 +44,7 @@ protected:
 public:
     bool IsEventGameAction(EGameAction action, const CInputEvent& event) const;    // 0x00687CF0
 };
-extern bool g_JumpingEnabled;                      // 0x013B86E5
+namespace NGlobalConsole { extern bool EnableHeroJump; }   // 0x013B86E5 (Ego_d)
 class CInputProcessJumpingAndRolling : public CInputProcessGameBase {
 public:
     private:
@@ -54,7 +54,7 @@ public:
 
 void CInputProcessJumpingAndRolling::ProcessJumping(const CInputEvent& event, CProcessedInput& processed)
 {
-    if (g_JumpingEnabled && IsEventButtonPressed(event) && IsEventGameAction((EGameAction)(0x1d), event)) {
+    if (NGlobalConsole::EnableHeroJump && IsEventButtonPressed(event) && IsEventGameAction((EGameAction)(0x1d), event)) {
         CGameEvent gameEvent(0x32);
         processed.AddGameEvent(gameEvent);
     }

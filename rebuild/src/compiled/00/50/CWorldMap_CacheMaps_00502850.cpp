@@ -1,7 +1,7 @@
 // CWorldMap::CacheMaps(ELoadType loadType) -- proximity map caching: for every used map that loads on player
 // proximity, unload it (posting message 0x25) once the player is 64+ cells away, or start loading it when the player
 // comes within 48 cells (draining the level loader immediately for load type 0); disabled while region loading runs
-// Leaf: CacheMaps
+// Leaf: ?CacheMaps@CWorldMap@@IAEXW4ELoadType@1@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00502850, 330 bytes, `ret 4`. PDB ?CacheMaps@CWorldMap@@IAEXW4ELoadType@1@@Z.
 // Callees: CWorldMap::GetMinPlayerDistanceFromMap(long) 0x004FCB30, CWorldMap::IsMapLoaded(long) const virtual slot 10
@@ -10,7 +10,7 @@
 //   IsActionPointFree-labelled busy test 0x006C20A0 and its virtual slot 1 update.
 // Layout: retail CWorldMap (local model, as the landed CWorldMap rows): World +0x08, Maps +0x20 (CMapInfo 0x48 bytes:
 //   Used +0x24, Loading +0x27, LoadedOnPlayerProximity +0x28), PLevelLoader data +0xbc; region-loading flag byte
-//   0x013756F6 (landed name g_bRegionLoadingEnabled).
+//   0x013756F6 (NGlobalConsole::UseMapRegions, Ego_d PUB32, one PDB).
 // Note: the "unload" branch tests Maps[loadType].Loading -- retail indexes the map array with the load type there.
 // Name fix (agentNF5 2026-11-10): CMessageEventManager::AddMessage 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z (Ego_r.pdb / FableWin.pdb): EMessageEventType, a const C3DVector reference, CMessageEvent* result.
 enum EMessageEventType;                            // MS forward enum (CMessageEventManager::AddMessage 0x00687540 takes it)
@@ -45,7 +45,7 @@ struct CMapInfoArray {
     long size() const { return _M_finish - _M_start; }
     CMapInfo& operator[](long n) { return _M_start[n]; }
 };
-extern bool g_bRegionLoadingEnabled;                    // 0x013756F6
+namespace NGlobalConsole { extern bool UseMapRegions; }   // 0x013756F6 (Ego_d)
 class CWorldMap { public:
     // NF108 (2026-11-20, q4648 follow-up): ELoadType is nested in CWorldMap (Ego_r.pdb / FableWin.pdb LF_ENUMERATE WAIT_FOR_LOAD 0,
     //   DONT_WAIT_FOR_LOAD 1; engine/CWorldMap.h) and LoadLevel / CacheMaps are protected in both PDBs: this row's own leaf is
@@ -75,7 +75,7 @@ protected:
 };
 void CWorldMap::CacheMaps(ELoadType loadType)
 {
-    if (g_bRegionLoadingEnabled)
+    if (NGlobalConsole::UseMapRegions)
         return;
     for (long i = 0; i < Maps.size(); ++i) {
         if (Maps[i].Used && Maps[i].LoadedOnPlayerProximity) {

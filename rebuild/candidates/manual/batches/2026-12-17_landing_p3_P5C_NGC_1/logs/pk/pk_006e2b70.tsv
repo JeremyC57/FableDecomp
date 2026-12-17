@@ -1,0 +1,5 @@
+# leaf ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@F@std@@QBEPBFXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@QBEPBVCDialogueLayerDef@NSpeechGainManager@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@F@std@@QBEABFI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@QBEABVCDialogueLayerDef@NSpeechGainManager@@I@Z

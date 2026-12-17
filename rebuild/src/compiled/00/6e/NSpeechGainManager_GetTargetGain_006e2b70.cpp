@@ -1,5 +1,5 @@
 // NSpeechGainManager::GetTargetGain(const CActiveDialogueInfo& info, const vector<CDialogueLayerDef>& layerDefs) -- the gain a speaking line should fade to: 1 when speech-gain management is off, otherwise the layer def's high/mid/low level picked from the line's layer, whether it heads its layer and how many lines speak on the layers above it
-// Leaf: ?GetTargetGain@NSpeechGainManager@@
+// Leaf: ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E2B70, 137 bytes (+ int3 padding), `__fastcall` (ecx = info, edx = layerDefs),
 //   float in st(0), plain `ret`.
@@ -32,6 +32,7 @@ public:
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
+namespace NGlobalConsole { extern bool EnableDialogueGainLayering; }   // 0x01375730 (Ego_d)   // Ego_d PUB32 (one PDB), declared outside NSpeechGainManager
 namespace NSpeechGainManager {
 
 enum EDialogueLayer { DIALOGUE_LAYER_FOREGROUND = 0, DIALOGUE_LAYER_MIDGROUND = 1, DIALOGUE_LAYER_BACKGROUND = 2, DIALOGUE_LAYER_LAST = 3 };
@@ -56,12 +57,11 @@ public:
     float FocusShiftDistanceThreshold;                      // +0x3C
 };
 
-extern bool g_bSpeechGainManagementEnabled;                 // 0x01375730
 extern std::vector<short> g_LayerSpeakerCounts;             // 0x013BAB94
 
 float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vector<CDialogueLayerDef>& layerDefs)
 {
-    if (!g_bSpeechGainManagementEnabled)
+    if (!NGlobalConsole::EnableDialogueGainLayering)
         return 1.0f;
     float gain = 0.0f;
     switch (info.Layer) {

@@ -50,8 +50,8 @@ public:
 
 C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
 
-extern unsigned char g_fadeDistanceOverridden_013b86ca;     // 0x013B86CA
-extern long g_fadeDistanceOverride_01375710;                // 0x01375710
+namespace NGlobalConsole { extern bool ForcePrimitiveFadeDistance; }   // 0x013B86CA (Ego_d)
+namespace NGlobalConsole { extern long PrimitiveFadeDistance; }   // 0x01375710 (Ego_d)
 extern float g_primitiveDrawDistanceScale;                  // 0x013B8774
 
 class CTCBase
@@ -72,7 +72,7 @@ public:
 
 bool CTCGraphicAppearance::IsToReduceLODForDummiesAndHelpers() const
 {
-    float fadeDistance = (g_fadeDistanceOverridden_013b86ca ? (float)g_fadeDistanceOverride_01375710
+    float fadeDistance = (NGlobalConsole::ForcePrimitiveFadeDistance ? (float)NGlobalConsole::PrimitiveFadeDistance
                                                            : ParentThing->PBaseDef->RenderFadeDistance)
                          * (g_primitiveDrawDistanceScale + 1.0f);
     const CWorld* world = (&PeekWorld());

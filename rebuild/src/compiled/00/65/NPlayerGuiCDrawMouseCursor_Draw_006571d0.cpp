@@ -12,7 +12,7 @@ class CPlayerGui {
 public:
     static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
 };    // 0x00438570
-extern bool g_mouseCursorVisible_0137575b;         // 0x0137575B
+namespace NGlobalConsole { extern bool EnableMouseCursor; }   // 0x0137575B (Ego_d)
 
 namespace NPlayerGui {
 
@@ -24,7 +24,7 @@ class CDrawMouseCursor { public:
 
 void CDrawMouseCursor::Draw(const CEnginePrimitivePrepareInfo&)
 {
-    if (g_mouseCursorVisible_0137575b) {
+    if (NGlobalConsole::EnableMouseCursor) {
         Drawing = true;
         (&CPlayerGui::PeekGuiDef());
     }

@@ -7,7 +7,7 @@
 //   GetWorld 0x004C7AA0, GetPos 0x004C73D0, CTCCarrying::GetThingInPrimarySlot 0x006A1440, CTCWeapon::IsUsableBy 0x005DAB10.
 // Levers: C3DVector::GetSquaredMagnitude2D / IsNonZero as running statements (retail loads X, Y and X, Z, Y in source order),
 //   CTCPhysicsBase::GetFacingVector() at slot 70 (chunk 718's overload order), the camera vector copied then Z zeroed, a named angle.
-// Global 0x01375750 g_MeleeUsesCameraDirection is descriptive (one reader; a console bool initialised to 1; no PDB data name on disk).
+// Global 0x01375750 NGlobalConsole::TargetingAttackInCameraDirectionIfNotOverridden is the Ego_d PUB32 name (one PDB; one reader; a console bool initialised to 1).
 // Grade: RELOCATION_MATCH (chunk 732, attempts s1..s10 plus header probes v1..v23).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -46,7 +46,7 @@
 #include "engine/CPlayer.h"
 #include "engine/NTargeting.h"
 
-extern bool g_MeleeUsesCameraDirection;          // 0x01375750 descriptive (one reader, this row; a console bool, initialised 1)
+namespace NGlobalConsole { extern bool TargetingAttackInCameraDirectionIfNotOverridden; }   // 0x01375750 (Ego_d, one PDB)
 extern const float DELTA_NOTIONAL_ZERO;          // 0x0129BA3C ?DELTA_NOTIONAL_ZERO@@3MB (1e-4f)
 
 template<class T> inline bool __fastcall IS_THING_ALIVE(const T& thing) { return thing && !thing->IsDead(); }   // FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
@@ -63,7 +63,7 @@ bool CThingPlayerCreature::SetActionForMelee(const CCreatureAbilityDef& ability)
     if (IS_THING_ALIVE(GetCombatManager().GetBestEnemyForCombatant(*this, facing)))
         enemy_in_facing = true;
     C3DVector direction = facing;
-    if (g_MeleeUsesCameraDirection) {
+    if (NGlobalConsole::TargetingAttackInCameraDirectionIfNotOverridden) {
         CGameCameraManager* manager;
         if (GetWorld().GetGameCamera()->GetCameraManager(&manager)) {
             C3DVector camera_direction = manager->GetCamera().PeekViewDirection();

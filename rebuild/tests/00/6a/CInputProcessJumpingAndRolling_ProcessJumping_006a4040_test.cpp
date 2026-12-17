@@ -38,7 +38,7 @@ public:
     bool IsEventButtonReleased(const CInputEvent& event);                 // 0x00687BD0 (kind 0x15)
     bool IsEventGameAction(long action, const CInputEvent& event);    // 0x00687CF0
 };
-extern bool g_JumpingEnabled;                      // 0x013B86E5
+namespace NGlobalConsole { extern bool EnableHeroJump; }   // 0x013B86E5 (Ego_d)
 class CInputProcessJumpingAndRolling : public CInputProcessGameBase {
 public:
     void ProcessJumping(const CInputEvent& event, CProcessedInput& processed);
@@ -46,14 +46,14 @@ public:
 
 void CInputProcessJumpingAndRolling::ProcessJumping(const CInputEvent& event, CProcessedInput& processed)
 {
-    if (g_JumpingEnabled && IsEventButtonPressed(event) && IsEventGameAction(0x1d, event)) {
+    if (NGlobalConsole::EnableHeroJump && IsEventButtonPressed(event) && IsEventGameAction(0x1d, event)) {
         CGameEvent gameEvent(0x32);
         processed.AddGameEvent(gameEvent);
     }
 }
 
 // ---- instrumented stubs ----
-bool g_JumpingEnabled = false;
+namespace NGlobalConsole { bool EnableHeroJump = false; }
 class CInputEvent { public: bool pressed; long action; };
 void CInputProcessGameBase::v00() { }
 static int g_events = 0, g_pressCalls = 0, g_actionCalls = 0;
@@ -76,12 +76,12 @@ int main()
     g_expectThis = &proc; g_expectProcessed = &processed; g_expectEvent = &ev;
 
     // Jumping disabled: nothing asked, nothing queued.
-    reset(); g_JumpingEnabled = false; ev.pressed = true; ev.action = 0x1d;
+    reset(); NGlobalConsole::EnableHeroJump = false; ev.pressed = true; ev.action = 0x1d;
     proc.ProcessJumping(ev, processed);
     CHECK(g_pressCalls == 0 && g_actionCalls == 0 && g_events == 0);
 
     // Enabled, not a press.
-    reset(); g_JumpingEnabled = true; ev.pressed = false;
+    reset(); NGlobalConsole::EnableHeroJump = true; ev.pressed = false;
     proc.ProcessJumping(ev, processed);
     CHECK(g_pressCalls == 1 && g_actionCalls == 0 && g_events == 0);
 

@@ -9,7 +9,7 @@
 //   CTCTargetingBase::GetPTargetedThing (slot 33), CThingPlayerCreature::GetCurrentRelativeMovementAngleXY 0x006A9640, C3DVector::RotateXY 0x00A14040,
 //   C3DVector::AccurateNormalise 0x00A14440, the CCombatAction_ControlledStrafeJump ctor 0x0085C190 (run csj), CThingCreatureBase::SetCurrentAction
 //   0x006644F0, ~CCombatActionBase 0x0062E900 (the temporary's implicit dtor). Globals: ?DELTA_NOTIONAL_ZERO@@3MB 0x0129BA3C and the bool 0x013B86E6
-//   (no name in any source: descriptive g_RollingWithProjectileWeaponEnabled, DESCRIPTIVE_NAMES.tsv; the byte after g_JumpingEnabled 0x013B86E5).
+//   (NGlobalConsole::EnableHeroRollWhenInProjectileWeaponMode, Ego_d PUB32, one PDB; the byte after NGlobalConsole::EnableHeroJump 0x013B86E5).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -52,7 +52,7 @@
 #include "engine/ThingAlive.h"
 
 extern const float DELTA_NOTIONAL_ZERO;                 // 0x0129BA3C (1e-4f)
-extern bool g_RollingWithProjectileWeaponEnabled;       // 0x013B86E6 (descriptive)
+namespace NGlobalConsole { extern bool EnableHeroRollWhenInProjectileWeaponMode; }   // 0x013B86E6 (Ego_d)
 
 void CWorld::EAControlledCreatureRoll(const CGameEvent* event)
 {
@@ -68,7 +68,7 @@ void CWorld::EAControlledCreatureRoll(const CGameEvent* event)
     facing.Z = event_data.GetFloat();
     C3DVector roll_direction(x_axis, y_axis, 0.0f);
     if (IS_THING_ALIVE(phero) && y_axis * y_axis + x_axis * x_axis > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO) {
-        if (pplayer->GetCurrentMode() == PLAYER_MODE_USE_PROJECTILE_WEAPON && !g_RollingWithProjectileWeaponEnabled)
+        if (pplayer->GetCurrentMode() == PLAYER_MODE_USE_PROJECTILE_WEAPON && !NGlobalConsole::EnableHeroRollWhenInProjectileWeaponMode)
             return;
         CThing* target = phero;
         const CTCTargetingBase* targeting;

@@ -14,8 +14,8 @@
 //   `PDef->Meshes[i]`: retail re-reads Meshes._M_start after the channel block (0x007E17A1, PDef.Object kept in ecx) and sinks the fade
 //   store below it (0x007E17A4); the `continue` form or an entry reference keeps the entry pointer in a register (960 / 961 bytes).
 //   (This block form was found by grading; the 0x007E15C0 notes list the ~250 grades of the earlier forms.)
-// Names: g_LightingChannelDrawFilter (0x013756F0, .data, initialised -1, read only here and at 0x0077BAC7) is DESCRIPTIVE (no symbol
-//   in Ego_r / FableWin / Anniversary PDBs, not in reloc_bindings).
+// Names: NGlobalConsole::MultipleStaticMeshesToDraw (0x013756F0, .data, initialised -1, read only here and at 0x0077BAC7) is the Ego_d PUB32 name (one PDB;
+//   absent from Ego_r / FableWin), bound at 0x013756F0 by 0x0077BA40.
 #define FABLE_RETAIL_CENGINEPRIMITIVETHEMECHANNELDESC_INDICES
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
@@ -84,7 +84,7 @@ inline CEnginePrimitiveStaticMesh::CEnginePrimitiveStaticMesh(unsigned __int64 i
       MeshEffect(), ThemeChannelDesc(theme), TintColour(tint), Alpha(alpha), Lit(lit), BulletTimeAffectsCloth(bullet_time_affects_cloth)
 {
 }
-extern long g_LightingChannelDrawFilter;                        // 0x013756F0 (descriptive)
+namespace NGlobalConsole { extern long MultipleStaticMeshesToDraw; }   // 0x013756F0 (Ego_d)
 
 namespace NGraphicAppearance {
 class CTCGraphicAppearanceMultipleStaticMeshes : public CTCBase, public CAGraphicAppearanceComponent {
@@ -118,7 +118,7 @@ bool CTCGraphicAppearanceMultipleStaticMeshes::OnAppearanceDraw(CTCGraphicAppear
             channel.ChannelIndex0 = (unsigned char)PDef->Meshes[i].LightingChannel;
         else
             channel = tc_appearance.PeekLightingChannel();
-        if (g_LightingChannelDrawFilter < 0 || channel.ChannelIndex0 == 0) {
+        if (NGlobalConsole::MultipleStaticMeshesToDraw < 0 || channel.ChannelIndex0 == 0) {
             float fade = fade_distance;
             if (PDef->Meshes[i].OverrideRenderFadeDistance)
                 fade = PDef->Meshes[i].RenderFadeDistance;

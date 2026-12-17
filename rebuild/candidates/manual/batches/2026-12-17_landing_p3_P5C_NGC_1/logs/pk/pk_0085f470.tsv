@@ -1,0 +1,5 @@
+# leaf ?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetTC@CThing@@QBEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?GetModeManager@CThing@@QBEPBVCTCCreatureModeManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ

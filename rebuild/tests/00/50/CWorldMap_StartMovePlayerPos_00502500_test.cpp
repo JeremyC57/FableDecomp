@@ -9,7 +9,7 @@ template <class T> struct CVector {
     T& operator[](unsigned long n) { return *(begin() + n); }
 };
 enum ELoadType { LOAD_TYPE_DEFAULT = 0, LOAD_TYPE_X = 2 };
-static bool g_bRegionLoadingEnabled = true;
+namespace NGlobalConsole { static bool UseMapRegions = true; }
 static long g_unloadedRegion = -1, g_loadedRegion = -1, g_forced = -1; static ELoadType g_loadType = LOAD_TYPE_DEFAULT;
 static int g_unloadAll = 0; static bool g_mapLoaded = false;
 
@@ -29,7 +29,7 @@ class CWorldMap { public:
 void CWorldMap::StartMovePlayerPos(long player, const C3DVector& pos, ELoadType loadType)
 {
     long newMap = GetMapNumberAt(pos);
-    if (g_bRegionLoadingEnabled)
+    if (NGlobalConsole::UseMapRegions)
     {
         long oldRegion = GetRegionNumberMapIsIn(GetMapNumberAt(PlayerPositionInfo[player].Pos));
         long newRegion = GetRegionNumberMapIsIn(newMap);
@@ -60,7 +60,7 @@ int main()
     C3DVector p2 = { 350, 0, 0 };                         // map 4, region 20
     w.StartMovePlayerPos(0, p2, LOAD_TYPE_X);
     if (g_unloadedRegion != 10 || g_loadedRegion != 20 || g_loadType != LOAD_TYPE_X || infos[0].Pos.X != 350) ok = false;
-    g_bRegionLoadingEnabled = false; g_mapLoaded = false;
+    NGlobalConsole::UseMapRegions = false; g_mapLoaded = false;
     w.StartMovePlayerPos(1, p1, LOAD_TYPE_DEFAULT);
     if (g_unloadAll != 1 || g_forced != 2 || !infos[1].Set || infos[1].Pos.X != 120) ok = false;
     g_mapLoaded = true; g_forced = -1;

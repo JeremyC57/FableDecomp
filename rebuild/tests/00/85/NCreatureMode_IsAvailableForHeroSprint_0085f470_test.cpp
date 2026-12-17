@@ -160,7 +160,7 @@ public:
 CPlayerManager      gPlayerManager;
 CMainGameComponent  gMainGameComponent = { &gPlayerManager };
 CMainGameComponent* g_pMainGameComponent = &gMainGameComponent;
-bool g_SprintEnabled = true;
+namespace NGlobalConsole { bool EnableHeroSprint = true; }
 bool g_bHeroRunOption = true;
 class CTCHeroSpecialMovement : public CTCBase {
 public:
@@ -259,7 +259,7 @@ bool __fastcall NCreatureMode::IsCarryingTooHeavyWeapon(const CThing& thing)
 bool __fastcall NCreatureMode::IsAvailableForHeroSprint(const CThing& thing)
 {
     const CThingCreatureBase& creature = (const CThingCreatureBase&)thing;
-    if (g_SprintEnabled && g_pMainGameComponent->PlayerManager->IsThingMainPlayer(thing) && !creature.IsPerformingAnyAction()
+    if (NGlobalConsole::EnableHeroSprint && g_pMainGameComponent->PlayerManager->IsThingMainPlayer(thing) && !creature.IsPerformingAnyAction()
         && creature.MovementState == 3 && thing.HasTC(0xdf)
         && ((const CTCHeroSpecialMovement*)thing.GetTC(0xdf))->IsAvailableForSprint() && thing.HasTC(0x31)) {
         long mode = thing.GetModeManager()->GetCurrentMode().GetType();
@@ -292,9 +292,9 @@ int main()
     hero.PerformingAnyAction = true;
     Check(IsAvailableForHeroSprint(hero) == false, "performing an action");
     hero.PerformingAnyAction = false;
-    g_SprintEnabled = false;
+    NGlobalConsole::EnableHeroSprint = false;
     Check(IsAvailableForHeroSprint(hero) == false, "option off");
-    g_SprintEnabled = true;
+    NGlobalConsole::EnableHeroSprint = true;
     gPlayerManager.MainPlayer = 0;
     Check(IsAvailableForHeroSprint(hero) == false, "not the main player");
     gPlayerManager.MainPlayer = &hero;

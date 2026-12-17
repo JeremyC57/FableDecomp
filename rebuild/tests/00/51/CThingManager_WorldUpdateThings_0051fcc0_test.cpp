@@ -2,9 +2,9 @@
 // and 5 also behind their own flags) has its update list walked; each visited thing bumps the counter, live activated things
 // outside limbo get FrameUpdate and leave the update list when they report no frame update; UpdateDeaths always runs last.
 #include <stdio.h>
-bool g_UpdateThingsEnabled_01375755 = true;
-bool g_UpdateThingType1Enabled_0137575a = true;
-bool g_UpdateThingType5Enabled_01375759 = true;
+namespace NGlobalConsole { bool EnableUpdateEntities = true; }
+namespace NGlobalConsole { bool EnableUpdateCreatures = true; }
+namespace NGlobalConsole { bool EnableUpdateObjects = true; }
 int  g_NoThingsUpdated_013b8a84 = 0;
 static int g_frameUpdates = 0, g_removed = 0, g_deaths = 0;
 class CThingManager;
@@ -44,13 +44,13 @@ void CThingManager::WorldUpdateThings()
 {
     g_NoThingsUpdated_013b8a84 = 0;
     FirstRenderOfFrame = true;
-    if (g_UpdateThingsEnabled_01375755) {
+    if (NGlobalConsole::EnableUpdateEntities) {
         for (int type = 1; type < 16; ++type) {
             if (type == 1) {
-                if (!g_UpdateThingType1Enabled_0137575a)
+                if (!NGlobalConsole::EnableUpdateCreatures)
                     continue;
             } else if (type == 5) {
-                if (!g_UpdateThingType5Enabled_01375759)
+                if (!NGlobalConsole::EnableUpdateObjects)
                     continue;
             }
             if (!ClassTypeInfo[type].Used)
@@ -94,17 +94,17 @@ int main()
     init(z, false, true, false, true); m.UpdateLists[0].Head = &z;    // type 0 is never walked
     m.ClassTypeInfo[7].Used = false; CThing u; init(u, false, true, false, true); m.UpdateLists[7].Head = &u;
     m.FirstRenderOfFrame = false; g_NoThingsUpdated_013b8a84 = 99;
-    g_UpdateThingType1Enabled_0137575a = false;
+    NGlobalConsole::EnableUpdateCreatures = false;
     m.WorldUpdateThings();
     if (!m.FirstRenderOfFrame || g_deaths != 1) return fail(__LINE__);
     if (g_NoThingsUpdated_013b8a84 != 6 || g_frameUpdates != 3 || g_removed != 1) return fail(__LINE__);   // a..e + g
     if (!a.Updated || b.Updated || c.Updated || d.Updated || !e.Updated || f.Updated || !g.Updated || z.Updated || u.Updated)
         return fail(__LINE__);
     if (m.UpdateLists[3].Head != &b) return fail(__LINE__);
-    g_UpdateThingType1Enabled_0137575a = true; g_UpdateThingType5Enabled_01375759 = false;
+    NGlobalConsole::EnableUpdateCreatures = true; NGlobalConsole::EnableUpdateObjects = false;
     m.WorldUpdateThings();
     if (g_NoThingsUpdated_013b8a84 != 5 || !f.Updated || g_frameUpdates != 5 || g_deaths != 2) return fail(__LINE__);   // b..e + f
-    g_UpdateThingsEnabled_01375755 = false; m.FirstRenderOfFrame = false;
+    NGlobalConsole::EnableUpdateEntities = false; m.FirstRenderOfFrame = false;
     m.WorldUpdateThings();
     if (g_NoThingsUpdated_013b8a84 != 0 || g_frameUpdates != 5 || !m.FirstRenderOfFrame || g_deaths != 3) return fail(__LINE__);
     printf("0051fcc0_TEST PASS\n");

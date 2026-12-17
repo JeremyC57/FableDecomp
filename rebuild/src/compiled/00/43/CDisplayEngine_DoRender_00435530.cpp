@@ -23,7 +23,8 @@
 //   so c2 knows `things` is not captured (things._M_start becomes a split candidate like i: same bytes, retail reload order).
 // CRGBColour(r,g,b,a) through the existing opt-in ..._CTOR4_INITIALISE (FableWin /Od 18i = ours; same release bytes).
 // Names: 0x013B85E0 is GVersionString (Ego_r.pdb dynamic initializer; landed spelling since agentNF26; was FableFullBuildVersion).
-// Descriptive names: the globals g_DebugMapDrawLevel / g_013B8A0C / g_013B8A10 / g_DrawStatsText / g_DrawBuildVersion / g_ScreenshotMode /
+// Ego_d names (one PDB, PLAN5 C12 pins): NGlobalConsole::GDrawThingMapLevel 0x01375720, NGlobalConsole::ShowBuildNumber 0x013B86E7.
+// Descriptive names: the globals g_013B8A0C / g_013B8A10 / g_DrawStatsText / g_ScreenshotMode /
 //   g_ScreenshotCount (no PDB / FSE name found); g_LightsDrawnThisFrame / g_RenderThrottle*_013b86xx are landed spellings; GWorldFrame 0x013B7D70 is the PDB name (RN74-1).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -135,14 +136,14 @@ extern CDisplayManager* GPDisplayManager;                                // 0x01
 extern CInputManager* GPInputManager;                                    // 0x013B8388
 extern CCharString GVersionString;                                       // 0x013B85E0
 extern long g_LightsDrawnThisFrame;                                      // 0x013BA85C (landed spelling, descriptive)
-extern long g_DebugMapDrawLevel;                                         // 0x01375720 (descriptive)
+namespace NGlobalConsole { extern long GDrawThingMapLevel; }   // 0x01375720 (Ego_d)
 extern long g_013B8A0C;                                                  // 0x013B8A0C
 extern long g_013B8A10;                                                  // 0x013B8A10
 extern unsigned char g_RenderThrottleEnabled_013b860c;                   // 0x013B860C (landed spelling)
 extern unsigned char g_RenderThrottlePaused_013b8629;                    // 0x013B8629 (landed spelling)
 extern unsigned long GWorldFrame;                             // 0x013B7D70 ?GWorldFrame@@3KA (Ego_r.pdb + FableWin.pdb; both builds' DoRender read it: RN74-1)
 extern bool g_DrawStatsText;                                             // 0x013B86EB (descriptive)
-extern bool g_DrawBuildVersion;                                          // 0x013B86E7 (descriptive)
+namespace NGlobalConsole { extern bool ShowBuildNumber; }   // 0x013B86E7 (Ego_d)
 extern bool g_ScreenshotMode;                                            // 0x01375455 (descriptive)
 extern long g_ScreenshotCount;                                           // 0x013B862C (descriptive)
 
@@ -234,10 +235,10 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
         ScreenFadeOutInfo.Update(time);
     }
     unsigned char white = 0xff;
-    if (g_DebugMapDrawLevel >= 0) {
+    if (NGlobalConsole::GDrawThingMapLevel >= 0) {
         CCamera render_camera = World->GetCurrentRenderCamera(*info);
         const C3DVector& pos = render_camera.PeekWorldPos();
-        World->PeekWorldMap().GetThingMapManager().DebugDraw(pos.ToC2DCoordI(), g_DebugMapDrawLevel);
+        World->PeekWorldMap().GetThingMapManager().DebugDraw(pos.ToC2DCoordI(), NGlobalConsole::GDrawThingMapLevel);
         std::vector<CThing*> things;
         World->PeekThingSearchTools().GetAllThingsInRoughArea<CThing>(C2DBoxI(pos.ToC2DCoordI(), 1), CThingFilter_OverlappingCircle(pos, 0.5f), things);
         long i = 0;
@@ -258,7 +259,7 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
         GPRenderManager->Draw2DText(C2DVector(VIRTUAL_SCREEN_WIDTH * 0.5, VIRTUAL_SCREEN_HEIGHT * 0.5), L"Skipping unrecorded frames!", PeekMainFont(), CRGBColour(white, white, white, white), 0);
     if (CConsole::Get().IsActive())
         CConsole::Get().Draw(C2DBoxF(0.0f, 0.0f, VIRTUAL_SCREEN_WIDTH, (VIRTUAL_SCREEN_HEIGHT * 5.0) / 12.0));
-    if (g_DrawBuildVersion) {
+    if (NGlobalConsole::ShowBuildNumber) {
         GPRenderManager->Draw2DText(C2DVector(VIRTUAL_SCREEN_WIDTH * 0.1, VIRTUAL_SCREEN_HEIGHT - 2.0 * PeekMainFont().GetVFontMaxHeight()),
                                    GVersionString.ToWideString(), PeekMainFont(), CRGBColour(white, white, white, white), 0);
     }

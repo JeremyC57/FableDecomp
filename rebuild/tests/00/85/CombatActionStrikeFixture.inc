@@ -52,7 +52,7 @@ static bool omit_existing, allow_action;
 static CThingGameObject* expected_target;
 static CThingCreatureBase* instigator;
 static NHitLocations::CHitLocation hit;
-long g_StrikeHitPauseFrames=7;
+namespace NGlobalConsole { long GCombatActionHitThingsPauseFrames =7; }
 bool g_ProcessFramesRunningForOnHit=false;
 extern const float DELTA_NOTIONAL_ZERO=0.0001f;
 static CCombatActionBase::CStrikeEvent* event;

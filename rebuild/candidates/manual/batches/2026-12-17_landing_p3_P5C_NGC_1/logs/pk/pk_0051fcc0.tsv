@@ -1,0 +1,7 @@
+# leaf ?WorldUpdateThings@CThingManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetClassTypeInfo@CThingManager@@QAEAAV?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QAEPAUThingLList@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEPAVCClassTypeInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@UThingLList@@V?$allocator@UThingLList@@@std@@@std@@QAEAAUThingLList@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEAAVCClassTypeInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?GetUpdateListFromType@CThingManager@@QAEAAUThingLList@@J@Z

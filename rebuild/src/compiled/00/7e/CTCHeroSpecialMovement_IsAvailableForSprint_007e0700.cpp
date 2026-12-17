@@ -1,3 +1,4 @@
+// Leaf: ?IsAvailableForSprint@CTCHeroSpecialMovement_Retail@@QBE_NXZ
 // CTCHeroSpecialMovement::IsAvailableForSprint() const -- sprinting is allowed while a sprint still has frames left, or when enough frames have recharged for a new one
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -16,7 +17,7 @@ protected:
 public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
-extern bool g_SprintEnabled;                   // 0x013B86C5
+namespace NGlobalConsole { extern bool EnableHeroSprint; }   // 0x013B86C5 (Ego_d)
 
 class CHeroSpecialMovementDef { public:
     unsigned char _pad_0x00[0x2C];
@@ -39,7 +40,7 @@ struct CTCHeroSpecialMovement_Retail {
 bool CTCHeroSpecialMovement_Retail::IsAvailableForSprint() const
 {
     float minimumFrames = CMainGameComponent::GetConstantFPS() * PHeroSpecialMovementDef->MinSprintRechargeSeconds;
-    if (!g_SprintEnabled)
+    if (!NGlobalConsole::EnableHeroSprint)
         return false;
     if (Sprinting && SprintFramesRemaining > 0.0f)
         return true;

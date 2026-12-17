@@ -16,7 +16,7 @@ class C3DVector { public:
     C3DVector operator-(const C3DVector& v) const { return C3DVector(X - v.X, Y - v.Y, Z - v.Z); }
     float GetMagnitudeSquared() const { return X * X + Y * Y + Z * Z; }
 };
-unsigned char g_bVolumeTrackingEnabled = 1;
+namespace NGlobalConsole { bool EnableUpdateVolumeContainmentTracker = 1; }
 long g_framesPerSecond = 15;
 long g_currentFrame = 0;
 class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870
@@ -30,7 +30,7 @@ class CTCVolumeContainmentTracker { public:
     void Update() { ++Updates; }
     void FrameUpdate()
     {
-        if (!g_bVolumeTrackingEnabled)
+        if (!NGlobalConsole::EnableUpdateVolumeContainmentTracker)
             return;
         if (!PDef->AlwaysUpdate && PreviouslyUpdated) {
             long interval = GFFloatToLongCeil(g_framesPerSecond * 5.0f);
@@ -69,7 +69,7 @@ int main()
     ok = ok && Run(t, 10) == 10;
     t.PreviouslyUpdated = true; def.AlwaysUpdate = true; // def says always
     ok = ok && Run(t, 10) == 10;
-    def.AlwaysUpdate = false; g_bVolumeTrackingEnabled = 0;
+    def.AlwaysUpdate = false; NGlobalConsole::EnableUpdateVolumeContainmentTracker = 0;
     ok = ok && Run(t, 150) == 0;
     std::printf(ok ? "00785b40_TEST PASS\n" : "00785b40_TEST FAIL\n");
     return ok ? 0 : 1;

@@ -1,6 +1,6 @@
 // Behaviour test for 0x00435530 CDisplayEngine::DoRender: links the ROW OBJECT (DoRender, and the same-TU EndScreenFadeOut it
 // defines) and drives it through stub callees, raw object storage and fake vtables (CFontBank slot 2 GetFontMaxHeight, the
-// NDisplayView::CViewBase slots 2 / 3). The debug-map branch is off (g_DebugMapDrawLevel = -1). Checks, over three frames:
+// NDisplayView::CViewBase slots 2 / 3). The debug-map branch is off (NGlobalConsole::GDrawThingMapLevel = -1). Checks, over three frames:
 // SetAboutToRun only while InitialFadeReadynessCount > 0, otherwise the initial fade ends when the fade alpha drops below 0x80;
 // MainWindow = (0, 0, W, H); BeginRender / ClearRenderTarget / DrawBufferedPolys / Render2DDrawList / EndRender every frame; the
 // normal scene (DrawGame) renders the engine manager and the current view (SetVWindow + Render with world_updated); the profile
@@ -125,14 +125,14 @@ extern CDisplayManager* GPDisplayManager;                                // 0x01
 extern CInputManager* GPInputManager;                                    // 0x013B8388
 extern CCharString GVersionString;                                       // 0x013B85E0
 extern long g_LightsDrawnThisFrame;                                      // 0x013BA85C (landed spelling, descriptive)
-extern long g_DebugMapDrawLevel;                                         // 0x01375720 (descriptive)
+namespace NGlobalConsole { extern long GDrawThingMapLevel; }   // 0x01375720 (Ego_d)
 extern long g_013B8A0C;                                                  // 0x013B8A0C
 extern long g_013B8A10;                                                  // 0x013B8A10
 extern unsigned char g_RenderThrottleEnabled_013b860c;                   // 0x013B860C (landed spelling)
 extern unsigned char g_RenderThrottlePaused_013b8629;                    // 0x013B8629 (landed spelling)
 extern unsigned long GWorldFrame;                             // 0x013B7D70 ?GWorldFrame@@3KA (RN74-1)
 extern bool g_DrawStatsText;                                             // 0x013B86EB (descriptive)
-extern bool g_DrawBuildVersion;                                          // 0x013B86E7 (descriptive)
+namespace NGlobalConsole { extern bool ShowBuildNumber; }   // 0x013B86E7 (Ego_d)
 extern bool g_ScreenshotMode;                                            // 0x01375455 (descriptive)
 extern long g_ScreenshotCount;                                           // 0x013B862C (descriptive)
 
@@ -212,10 +212,11 @@ CDisplayManager* GPDisplayManager = reinterpret_cast<CDisplayManager*>(g_dm);
 CInputManager* GPInputManager = reinterpret_cast<CInputManager*>(g_im);
 CCharString GVersionString;
 CDefStringTable GDefStringTable;
-long g_LightsDrawnThisFrame = 99, g_DebugMapDrawLevel = -1, g_013B8A0C = 5, g_013B8A10 = 6, g_ScreenshotCount;
+namespace NGlobalConsole { long GDrawThingMapLevel = -1; bool ShowBuildNumber; }
+long g_LightsDrawnThisFrame = 99, g_013B8A0C = 5, g_013B8A10 = 6, g_ScreenshotCount;
 unsigned char g_RenderThrottleEnabled_013b860c, g_RenderThrottlePaused_013b8629;
 unsigned long GWorldFrame;
-bool g_DrawStatsText, g_DrawBuildVersion, g_ScreenshotMode, GInitialFadeAllowedToBeActive;
+bool g_DrawStatsText, g_ScreenshotMode, GInitialFadeAllowedToBeActive;
 unsigned long CRenderStateManager::D3DTextureMipMapModeTable[3] = { 0, 1, 2 };
 // NF103 (round 10): the header's stand-ins became the PDB names (NThingMap::MaxLayers, NThingMap::LayerInfo, CThingSearchTools statics).
 long NThingMap::MaxLayers;
@@ -324,7 +325,7 @@ int main()
     I()->Current.GTPredictedTimeSinceLastRenderFrame = 0.25f;
 
     // frame 1: no normal scene; readyness count -> SetAboutToRun; fade 0.5 -> 0.75 (still running); build version; wish-world shot
-    g_DrawBuildVersion = true; g_ScreenshotMode = true; g_ScreenshotCount = 2; g_fontHeight = 10.0f;
+    NGlobalConsole::ShowBuildNumber = true; g_ScreenshotMode = true; g_ScreenshotCount = 2; g_fontHeight = 10.0f;
     Frame(true, true);
     Check(g_aboutToRun == 1 && E()->InitialFadeActive, "frame 1: SetAboutToRun, initial fade kept");
     Check(E()->MainWindow.TLX == 0.0f && E()->MainWindow.BRX == 640.0f && E()->MainWindow.BRY == 480.0f, "main window");
@@ -342,7 +343,7 @@ int main()
 
     // frame 2: normal scene; fade alpha 0 < 0x80 ends the initial fade; fade passes its duration -> EndScreenFadeOut; recording
     // (paused, not loading) + stats text; console; no build version; not loading -> the last wish-world shot; no gamma, no swap
-    E()->InitialFadeReadynessCount = 0; E()->DrawGame = true; g_DrawBuildVersion = false;
+    E()->InitialFadeReadynessCount = 0; E()->DrawGame = true; NGlobalConsole::ShowBuildNumber = false;
     E()->ScreenFadeOutInfo.Active = true; E()->TimeSinceFadeStarted = 0.9f; E()->ScreenFadeDuration = 1.0f;
     g_RenderThrottleEnabled_013b860c = 0; g_RenderThrottlePaused_013b8629 = 1; SET(g_im, 0x38, false);
     g_DrawStatsText = true; SET(g_comp, 0x161e4, (long)3); SET(g_con, 0x78, true); GInitialFadeAllowedToBeActive = true;

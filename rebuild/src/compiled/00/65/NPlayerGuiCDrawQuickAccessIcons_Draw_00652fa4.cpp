@@ -187,7 +187,7 @@
 // The sprite position constructor 0x00493AC2 is the header body (FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_CRIME_CTOR, with the FableWin three-argument
 // CEnginePrimitive constructor): retail calls it here, and its body must be visible with the C2DBoxF corners constructor 0x004371A0
 // (FABLE_RETAIL_C2DBOXF_CORNERS) for c2 to order the flash sprite's x87 store against the argument pushes as retail (0x006540BB..0x006540CB).
-extern long HUDRingAlpha;                                             // 0x01375744 (unnamed .data dword, 255; descriptive name; read as byte and as dword here)
+namespace NGlobalConsole { extern long GCloverLeafAlpha; }   // 0x01375744 (unnamed .data dword, 255; Ego_d name; read as byte and as dword here)
 extern C2DVector QuickAccessNumberOffset;                             // 0x01375404 (unnamed static C2DVector (0.1f, 0.01f); descriptive name)
 void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
 CWideString __fastcall GFIntToWideString(long value);                 // 0x00405F00
@@ -282,12 +282,12 @@ void CDrawQuickAccessIcons::Draw(const CEnginePrimitivePrepareInfo& info)
     if (!PlayerGui->IsNormalToSpecial() && !PlayerGui->IsSpecialToNormal() && PlayerGui->IsShowSpecialAbilityButtons()) {
         if (def.DPadRingsFavouriteGraphic > 0) {
             CEnginePrimitive2DSprite sprite(0, GFToScreen(pos), (EEngine2DLayer)0x46, def.DPadRingsFavouriteGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,
-                ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)HUDRingAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+                ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
             info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
         }
     } else if (def.DPadRingsGraphic > 0) {
         CEnginePrimitive2DSprite sprite(0, GFToScreen(pos), (EEngine2DLayer)0x46, def.DPadRingsGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,
-            ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)HUDRingAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
+            ENGINE_INTERPOLATION_SET_0, 0.0f, 0.0f, ScaleAlpha((unsigned char)NGlobalConsole::GCloverLeafAlpha), 0xff, 0xff, 0xff, 0, C2DVector(0.0f, 0.0f), C2DVector(0.0f, 0.0f));
         info.Engine.SetPersistentPrimitive(PrimitiveHandles[0], sprite, 0xc0);
     }
     pos += def.DPadRingsTopOffset;
@@ -299,14 +299,14 @@ void CDrawQuickAccessIcons::Draw(const CEnginePrimitivePrepareInfo& info)
         if (World->GetGuildSealRecallPos().IsNonZero())
             topGraphic = def.GuildSealRecallGraphic;
     }
-    long alpha = HUDRingAlpha;
+    long alpha = NGlobalConsole::GCloverLeafAlpha;
     long sealIndex = World->PeekDefinitionManager().GetDefGlobalIndexFromName("OBJECT_GUILD_SEAL_1");
     if (sealIndex > 0 && inventory->GetNumberOfItemsOfTypeInInventory(sealIndex) <= 0)
         alpha /= 2;
     if (topGraphic > 0) {
         if (PlayerManager->GetMainPlayer().AggressiveMode) {
             topGraphic = def.DPadRingsTopAggressiveGraphic;
-            alpha = HUDRingAlpha;
+            alpha = NGlobalConsole::GCloverLeafAlpha;
         }
         alpha = (long)(PlayerGui->GetGuildSealAlpha() * alpha);
         CEnginePrimitive2DSprite sprite(0, GFToScreen(pos), (EEngine2DLayer)0x46, topGraphic, 0, ENGINE_PRIMITIVE_BLEND_ALPHA,

@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	013756f0	split_fixable	->	agree_pdb	1	
+MOVE	013756f6	agree_descriptive	->	agree_pdb	1	
+MOVE	01375710	split_fixable	->	agree_pdb	1	
+MOVE	01375718	agree_descriptive	->	agree_pdb	1	
+MOVE	01375720	agree_descriptive	->	agree_pdb	1	
+MOVE	01375730	agree_descriptive	->	agree_pdb	1	
+MOVE	01375731	agree_descriptive	->	agree_pdb	1	
+MOVE	01375744	split_unknown	->	agree_pdb	1	
+MOVE	01375750	agree_descriptive	->	agree_pdb	1	
+MOVE	01375755	standin	->	agree_pdb	1	
+MOVE	01375757	agree_descriptive	->	agree_pdb	1	
+MOVE	01375759	standin	->	agree_pdb	1	
+MOVE	0137575a	standin	->	agree_pdb	1	
+MOVE	0137575b	standin	->	agree_pdb	1	
+MOVE	013b86c5	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86c7	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86c8	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86ca	split_fixable	->	agree_pdb	1	
+MOVE	013b86d0	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86d5	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86e5	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86e6	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86e7	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86e9	agree_descriptive	->	agree_pdb	1	
+MOVE	013b86ea	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

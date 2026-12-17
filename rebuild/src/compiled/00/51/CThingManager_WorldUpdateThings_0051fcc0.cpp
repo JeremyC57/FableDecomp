@@ -14,8 +14,8 @@
 //   Name +0x10), FirstRenderOfFrame +0x56, UpdateLists vector<ThingLList> +0x8C (Ego_r.pdb offsets less the Dinkumware
 //   container sizes). CThing: UpdateListNext +0x88, the flag byte +0x91 (Dead bit 0, Activated bit 3, InLimbo bit 5; Ego_r.pdb
 //   +0x98 / +0xA1, less 0x10). No engine header for CThingManager or CThing.
-// Data: the three gate flags 0x01375755 / 0x0137575A / 0x01375759 and the counter 0x013B8A84 have no PDB names and no other
-//   references; their names are descriptive.
+// Data: the three gate flags 0x01375755 / 0x0137575A / 0x01375759 are the Ego_d PUB32 names (one PDB) NGlobalConsole::EnableUpdateEntities /
+//   EnableUpdateCreatures (type 1, AI creature) / EnableUpdateObjects (type 5, object); the counter 0x013B8A84 has no PDB name (descriptive).
 // Shape: the per-type gates as an if / else-if pair (VC7.1 merges the two flag tests); the update list walked by reading the next
 //   link before the thing can be unlinked; GetUpdateListFromType inline (Ego_r.pdb `?GetUpdateListFromType@CThingManager@@QAEAAUThingLList@@J@Z`).
 #define CClassFactory CClassFactoryLayout
@@ -93,22 +93,22 @@ class CThingManager : public CClassFactoryLayout { public:
     void WorldUpdateThings();
 };
 
-extern bool g_UpdateThingsEnabled_01375755;                  // 0x01375755
-extern bool g_UpdateThingType1Enabled_0137575a;              // 0x0137575A
-extern bool g_UpdateThingType5Enabled_01375759;              // 0x01375759
+namespace NGlobalConsole { extern bool EnableUpdateEntities; }   // 0x01375755 (Ego_d)
+namespace NGlobalConsole { extern bool EnableUpdateCreatures; }   // 0x0137575A (Ego_d)
+namespace NGlobalConsole { extern bool EnableUpdateObjects; }   // 0x01375759 (Ego_d)
 extern long g_NoThingsUpdated_013b8a84;                      // 0x013B8A84
 
 void CThingManager::WorldUpdateThings()
 {
     g_NoThingsUpdated_013b8a84 = 0;
     FirstRenderOfFrame = true;
-    if (g_UpdateThingsEnabled_01375755) {
+    if (NGlobalConsole::EnableUpdateEntities) {
         for (long type = 1; type < 16; ++type) {
             if (type == 1) {
-                if (!g_UpdateThingType1Enabled_0137575a)
+                if (!NGlobalConsole::EnableUpdateCreatures)
                     continue;
             } else if (type == 5) {
-                if (!g_UpdateThingType5Enabled_01375759)
+                if (!NGlobalConsole::EnableUpdateObjects)
                     continue;
             }
             if (!GetClassTypeInfo()[type].Used)

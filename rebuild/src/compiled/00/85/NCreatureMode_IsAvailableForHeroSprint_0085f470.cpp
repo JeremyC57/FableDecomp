@@ -159,7 +159,7 @@ class CTCHeroSpecialMovement {                          // interface 0xDF
 public:
     bool IsAvailableForSprint() const;                  // 0x007E0700
 };
-extern bool g_SprintEnabled;                            // 0x013B86C5
+namespace NGlobalConsole { extern bool EnableHeroSprint; }   // 0x013B86C5 (Ego_d)
 namespace NCreatureMode {
 bool __fastcall IsAvailableForHeroSprint(const CThing& thing);
 bool __fastcall IsCarryingTooHeavyWeapon(const CThing& thing);
@@ -168,7 +168,7 @@ bool __fastcall IsCarryingTooHeavyWeapon(const CThing& thing);
 bool __fastcall NCreatureMode::IsAvailableForHeroSprint(const CThing& thing)
 {
     const CThingCreatureBase& creature = (const CThingCreatureBase&)thing;
-    if (g_SprintEnabled && CMainGameComponent::Get()->PlayerManager->IsThingMainPlayer(thing) && !creature.IsPerformingAnyAction()
+    if (NGlobalConsole::EnableHeroSprint && CMainGameComponent::Get()->PlayerManager->IsThingMainPlayer(thing) && !creature.IsPerformingAnyAction()
         && creature.MovementState == 3 && thing.HasTC(0xdf)
         && ((const CTCHeroSpecialMovement*)thing.GetTC(0xdf))->IsAvailableForSprint() && thing.HasTC(0x31)) {
         long mode = thing.GetModeManager()->GetCurrentMode().GetType();

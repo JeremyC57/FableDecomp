@@ -9,7 +9,7 @@ template <class T> struct CVector {
     T& operator[](unsigned long n) { return *(begin() + n); }
 };
 enum ELoadType { LOAD_TYPE_DEFAULT = 0, LOAD_TYPE_X = 3 };
-static bool g_bRegionLoadingEnabled = true;
+namespace NGlobalConsole { static bool UseMapRegions = true; }
 static long g_unloadedRegion = -1, g_loadedRegion = -1, g_loadedLevel = -1; static int g_cache = 0;
 static bool g_mapLoaded = false;
 
@@ -28,7 +28,7 @@ class CWorldMap { public:
 
 void CWorldMap::SetPlayerPos(long player, const C3DVector& pos, ELoadType loadType)
 {
-    if (g_bRegionLoadingEnabled)
+    if (NGlobalConsole::UseMapRegions)
     {
         long newMap = GetMapNumberAt(pos);
         if (!IsMapLoaded(newMap))

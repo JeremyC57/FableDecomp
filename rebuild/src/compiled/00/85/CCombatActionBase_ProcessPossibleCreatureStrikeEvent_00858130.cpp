@@ -39,7 +39,7 @@
 #include "engine/CCombatActionBase.h"
 namespace std { template<> void vector<C3DVector>::push_back(const C3DVector&); }
 extern const float DELTA_NOTIONAL_ZERO;  // 0x0129BA3C (0.0001f, the engine's vector epsilon)
-extern long g_StrikeHitPauseFrames;             // 0x013B86D0
+namespace NGlobalConsole { extern long GCombatActionHitThingsPauseFrames; }   // 0x013B86D0 (Ego_d)
 namespace {
 void __fastcall ProcessFramesRunningForOnHitWithParams(float& runningTime, float lastRunningTime,
     const std::pair<C3DVector, C3DVector>& previous, const std::pair<C3DVector, C3DVector>& current,
@@ -94,7 +94,7 @@ void CCombatActionBase::ProcessPossibleCreatureStrikeEvent(float attack_point_ra
         possible_hit_thing.GetMeleeHitParameters(phit_location, *PCreature.operator->(), pweapon, collide_pos, hit_direction, hit_params);
         possible_hit_thing.OnHit(hit_params);
         if (PTarget.GetPItem() == &possible_hit_thing || (!(PTarget != 0 && !PTarget->IsDead()) && !HitThing))
-            FrameUpdatePauseFrames = g_StrikeHitPauseFrames;
+            FrameUpdatePauseFrames = NGlobalConsole::GCombatActionHitThingsPauseFrames;
         HitThing = true;
         HitCreature = true;
         ProcessFramesRunningForOnHitWithParams(RunningTimeSeconds, LastRunningTimeSeconds, old_pos, new_pos, collide_pos);
@@ -126,7 +126,7 @@ void CCombatActionBase::ProcessPossibleProneThingsStrikeEvent(float attack_point
             PerformedAction = true;
         }
         if (PTarget.GetPItem() == &possible_hit_thing || (!(PTarget != 0 && !PTarget->IsDead()) && !HitThing))
-            FrameUpdatePauseFrames = g_StrikeHitPauseFrames;
+            FrameUpdatePauseFrames = NGlobalConsole::GCombatActionHitThingsPauseFrames;
         HitThing = true;
         ProcessFramesRunningForOnHitWithParams(RunningTimeSeconds, LastRunningTimeSeconds, old_pos, new_pos, collide_pos);
     }
@@ -163,7 +163,7 @@ void CCombatActionBase::ProcessPossibleShotStrikeEvent(float attack_point_radius
         possible_hit_thing.GetMeleeHitParameters(phit_location, *PCreature.operator->(), pweapon, collide_pos, hit_direction, hit_params);
         possible_hit_thing.OnHit(hit_params);
         if (PTarget.GetPItem() == &possible_hit_thing || (!(PTarget != 0 && !PTarget->IsDead()) && !HitThing))
-            FrameUpdatePauseFrames = g_StrikeHitPauseFrames;
+            FrameUpdatePauseFrames = NGlobalConsole::GCombatActionHitThingsPauseFrames;
         HitThing = true;
         ProcessFramesRunningForOnHitWithParams(RunningTimeSeconds, LastRunningTimeSeconds, old_pos, new_pos, collide_pos);
     }
@@ -199,7 +199,7 @@ void CCombatActionBase::ProcessPossibleObjectStrikeEvent(float attack_point_radi
         possible_hit_thing.GetMeleeHitParameters(phit_location, *PCreature.operator->(), pweapon, collide_pos, hit_direction, hit_params);
         possible_hit_thing.OnHit(hit_params);
         if (PTarget.GetPItem() == &possible_hit_thing || (!(PTarget != 0 && !PTarget->IsDead()) && !HitThing))
-            FrameUpdatePauseFrames = g_StrikeHitPauseFrames;
+            FrameUpdatePauseFrames = NGlobalConsole::GCombatActionHitThingsPauseFrames;
         HitThing = true;
         ProcessFramesRunningForOnHitWithParams(RunningTimeSeconds, LastRunningTimeSeconds, old_pos, new_pos, collide_pos);
     }

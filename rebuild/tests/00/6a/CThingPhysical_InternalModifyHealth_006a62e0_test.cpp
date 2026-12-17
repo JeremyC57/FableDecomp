@@ -45,8 +45,8 @@ struct CThingPhysicalDef {
     unsigned char _pad00[0x54];
     float MinimumHealth;                                    // +0x54
 };
-extern bool g_bPlayerInvulnerable;                          // 0x013B86C7
-extern bool g_bCreaturesInvulnerable;                       // 0x013B86C8
+namespace NGlobalConsole { extern bool HeroGodMode; }   // 0x013B86C7 (Ego_d)
+namespace NGlobalConsole { extern bool EnemyGodMode; }   // 0x013B86C8 (Ego_d)
 class CThingPhysical { public:
     unsigned char _pad00[0x10];
     unsigned char ThingClass;                               // +0x10 (1 creature, 2 player)
@@ -83,9 +83,9 @@ class CThingPhysical { public:
 void CThingPhysical::InternalModifyHealth(float delta, bool allowDeath)
 {
     if (delta < 0.0f) {
-        if (ThingClass == 2 && g_bPlayerInvulnerable)
+        if (ThingClass == 2 && NGlobalConsole::HeroGodMode)
             return;
-        if (ThingClass == 1 && g_bCreaturesInvulnerable)
+        if (ThingClass == 1 && NGlobalConsole::EnemyGodMode)
             return;
         if (!Damageable)
             return;
@@ -119,8 +119,8 @@ void CThingPhysical::InternalModifyHealth(float delta, bool allowDeath)
     SetAsFrameUpdated();
 }
 
-bool g_bPlayerInvulnerable = false;
-bool g_bCreaturesInvulnerable = false;
+namespace NGlobalConsole { bool HeroGodMode = false; }
+namespace NGlobalConsole { bool EnemyGodMode = false; }
 class CTCBase { public: int dummy; };
 static CInterfaceMap::SEntry* Lower(CInterfaceMap::SEntry* b, CInterfaceMap::SEntry* e, long type)
 {
@@ -180,20 +180,20 @@ int main()
     Check(t.Health == 60.0f, "undamageable still heals");
     t.Damageable = 1;
 
-    t.ThingClass = 2; g_bPlayerInvulnerable = true;
+    t.ThingClass = 2; NGlobalConsole::HeroGodMode = true;
     t.InternalModifyHealth(-10.0f, true);
     Check(t.Health == 60.0f, "player invulnerable");
-    g_bPlayerInvulnerable = false;
+    NGlobalConsole::HeroGodMode = false;
     t.InternalModifyHealth(-10.0f, true);
     Check(t.Health == 50.0f && g_heroNotes == 0, "player damaged, no observer");
     SetTC(t, 4);
     t.InternalModifyHealth(-10.0f, true);
     Check(g_heroNotes == 1, "hero observer notified");
 
-    t.ThingClass = 1; g_bCreaturesInvulnerable = true;
+    t.ThingClass = 1; NGlobalConsole::EnemyGodMode = true;
     t.InternalModifyHealth(-10.0f, true);
     Check(t.Health == 40.0f, "creature invulnerable");
-    g_bCreaturesInvulnerable = false;
+    NGlobalConsole::EnemyGodMode = false;
     SetTC(t, 9); obs.Flags = 6;
     t.InternalModifyHealth(-10.0f, true);
     Check(t.Health == 30.0f && g_setFlags == 0xffffffff, "alive creature leaves observable");

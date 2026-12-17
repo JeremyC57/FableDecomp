@@ -1567,7 +1567,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@	0125a518	00656c77
 ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@	0125a46c	00656caa
 ?InsertGrow@CRetailVector_CElement16_00654dd4@@QAEXPAUCElement16_00654dd4@@ABU2@ABUSScalarTag@@K_N@Z	00656d5e	00656ef2
-?g_mouseCursorVisible_0137575b@@3_NA	0137575b	006571d0
 ??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@	0125a7d8	006579b0
 ??_7CDrawQuickAccessIconsPC@NPlayerGui@@6B@	0125a804	00657d60
 ??_7CVillageTaskBase@@6B@	0125a830	00658301
@@ -2316,7 +2315,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CTCWallMountEffects@@6B@	0126fc84	007df610
 ??$GetSubDef@VCWallMountEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWallMountEffectsDef@@@@@Z	007df9e0	007df610
 ??_7CTCTeleporter@@6B@	0126fda4	007dfee0
-?g_SprintEnabled@@3_NA	013b86c5	007e0700
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	007e08e0
 ??_7CTCHeroSpecialMovement@@6B@	0126fe3c	007e08e0
 ??_7CTCEffectOnDie@@6B@	0126feb4	007e0b50
@@ -5845,8 +5843,6 @@ __aullshr	00bfecf0	00779340
 ?IsGeneratorAlive@CTCCreatureGeneratorCreator@@IBE_NXZ	007c98a0	007c9920
 ?UpdateRenderedLastFrameFlag@CTCGraphicAppearance@NGraphicAppearance@@QBEXXZ	004bc620	004bd200
 ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ	004bd200	004bd2e0
-?g_fadeDistanceOverridden_013b86ca@@3EA	013b86ca	004bd2e0
-?g_fadeDistanceOverride_01375710@@3JA	01375710	004bd2e0
 ??$GetSubDef@VCHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroDef@@@@@Z	00580034	006ca4e0
 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	006ca4e0
 ?SetTitle@CTCHero@@QAEXJ@Z	006ca400	006ca4e0
@@ -6451,7 +6447,6 @@ _wcsncmp	00bfeb0a	004071c0
 ?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ	008023a0	007a16f0
 ?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5920	007baf00
 ?UpdateMovement@CThingAICreature@@IAEXM@Z	008326a0	00834760
-?g_CombatStressTestEnabled@@3_NA	013b86d5	00834760
 ??_7CTCWillLightning@@6B@	0126c724	007a07f0
 ?clear@CBeamList@@QAEXXZ	007a3910	007a07f0
 ?UpdateEmitterThingAttachment@CTCDParticleEmitter@@QAEX_NM@Z	006dffb0	0071a9c0
@@ -14829,7 +14824,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4?$vector@GV?$allocator@G@std@@@std@@QAEAAV01@ABV01@@Z	00f3b640	00f3b850
 ?MakeSwordsAppear@CTCGhostSword@@QAEXXZ	007c5db0	0072aa50
 ?SetWeaponState@CTCWillLightning@@QAEXW4EWEAPON_STATE@CTCSpecialAbilities@@@Z	0079f680	0072c680
-?g_bVolumeTrackingEnabled@@3EA	01375757	00785b40
 ?DetectCpu@@YAXXZ	00c52e40	00c6b3a0
 ?g_cpuDetected@@3_NA	0143bc78	00c6b3a0
 ?g_cpuHasSSE2@@3_NA	0143bc7d	00c6b3a0
@@ -16754,7 +16748,6 @@ _local_book_besterror@8	00ca02b0	00ca0620
 ?_M_insert_overflow@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@ABU32@ABU__false_type@2@I_N@Z	006fc6a0	006fc7a0
 ?GetWeaponType@CTCWeapon@@QBE?AW4EWeaponType@@XZ	005da7d0	0072b940
 ?IsTurncoated@CTCTurncoat@@QBE_NXZ	007c7890	0076cfe0
-?g_bFollowersEnemyProxyEnabled@@3_NA	01375731	0076cfe0
 ??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z	0078b230	007c0e80
 ?GetCreatedShotDefGlobalIndex@CTCWeapon@@QBEJXZ	005da750	007c0e80
 ?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	007c0690	007c0e80
@@ -16932,9 +16925,6 @@ __imp__SetCursor@4	014402f4	0099d660
 ?FrameUpdate@CThing@@QAEXXZ	004c9d20	0051fcc0
 ?RemoveFromUpdateList@CThingManager@@QAEXAAVCThing@@@Z	0051ecc0	0051fcc0
 ?g_NoThingsUpdated_013b8a84@@3JA	013b8a84	0051fcc0
-?g_UpdateThingType1Enabled_0137575a@@3_NA	0137575a	0051fcc0
-?g_UpdateThingType5Enabled_01375759@@3_NA	01375759	0051fcc0
-?g_UpdateThingsEnabled_01375755@@3_NA	01375755	0051fcc0
 ??_7CEditBox@NUISystem@@6BCActionParam@1@@	01246b5c	005408f0
 ??_7CEditBox@NUISystem@@6BCObserver@1@@	01246b64	005408f0
 ??_7CEditBox@NUISystem@@6BCUIInterface@1@@	01246b8c	005408f0
@@ -19831,7 +19821,6 @@ _GVertexShaderConstantLayoutEmpty	013ca8a8	009da9f0
 ?GetDefenderZone@CCombatManager@@QBE?AW4ECombatZone@@ABVCThingCreatureBase@@0J@Z	006e99b0	006aabe0
 ?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCreatureBase@@ABVCThing@@ABVC3DVector@@@Z	006ea5f0	006aabe0
 ?SetPlayerCreatureActionForMelee@CThingPlayerCreature@@IAEXW4ECombatZone@@ABVC3DVector@@PAVCThing@@ABVCCreatureAbilityDef@@@Z	006aa720	006aabe0
-?g_MeleeUsesCameraDirection@@3_NA	01375750	006aabe0
 ??_7?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@6B@	012e2820	00e2b090
 ?Alloc@CAS_Ambusher@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e2bb60	00e2b090
 ?Alloc@CAS_Buddy@CV_AmbushScamScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e2bec0	00e2b090
@@ -22650,8 +22639,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?FinishAction@CCreatureActionBase@@UAEXXZ	00694430	0069f670
 ?UpdateFrontMode@CTCCreatureModeManager@@QAEXXZ	0073a840	006d83b0
 ?SetTargetingFlags@CTCTargeted@@QAEXK@Z	007ea270	006a62e0
-?g_bCreaturesInvulnerable@@3_NA	013b86c8	006a62e0
-?g_bPlayerInvulnerable@@3_NA	013b86c7	006a62e0
 ?DetachFromDummyVillager@CTCVillage@@QAEXPAVCThing@@@Z	0065b2c4	006c0fd0
 ?DetachFromShop@CTCShopKeeper@@QAEXXZ	00799000	006c0fd0
 ?clear@CCreatureList@@QAEXXZ	00510d40	006c0fd0
@@ -22893,7 +22880,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?SetTransitionParams@CTCTrapBase@@IAEXMM@Z	00787c35	00788406
 ?STrapReset@?A0xbede6206@@3VCCharString@@A	013badfc	007884f5
 ?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ	00830dd0	008338d0
-?g_bForceStandAroundBrain@@3_NA	013b86ea	008338d0
 ??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z	0083cf20	0083ddc0
 ?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ	0083d900	0083ddc0
 ?GetActiveSet@CState@CMusicManager@@QBEJXZ	006bd760	006bd9b0
@@ -23212,7 +23198,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetPActiveStrikeEvent@CCombatActionBase@@IAEPAVCStrikeEvent@1@XZ	00856e50	00858130
 ?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z	00856f00	00858130
 ?ProcessFramesRunningForOnHitWithParams@?A0xd148cf7f@@YIXAAMMABU?$pair@VC3DVector@@V1@@std@@1ABVC3DVector@@@Z	00856040	00858130
-?g_StrikeHitPauseFrames@@3JA	013b86d0	00858130
 ?ProcessFramesRunningForOnHitWithParams@?A0x752683f8@@YIXAAMMABU?$pair@VC3DVector@@V1@@std@@1ABVC3DVector@@@Z	00856040	00858400
 ?ProcessFramesRunningForOnHitWithParams@?A0x76c90328@@YIXAAMMABU?$pair@VC3DVector@@V1@@std@@1ABVC3DVector@@@Z	00856040	00858590
 ?ProcessFramesRunningForOnHitWithParams@?A0x5380ca06@@YIXAAMMABU?$pair@VC3DVector@@V1@@std@@1ABVC3DVector@@@Z	00856040	008587b0
@@ -26286,7 +26271,6 @@ _UseCardBaseInput	01383c3f	007d6870
 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	004348d0	00652fa4
 ?GetGuildSealAlpha@CPlayerGui@@QBEMXZ	00437820	00652fa4
 ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z	00581e33	00652fa4
-?HUDRingAlpha@@3JA	01375744	00652fa4
 ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z	0072c430	00652fa4
 ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	0048da30	00652fa4
 ?QuickAccessNumberOffset@@3VC2DVector@@A	01375404	00652fa4
@@ -26304,7 +26288,6 @@ _UseCardBaseInput	01383c3f	007d6870
 ?GetNumAssignedReceivedExpressions@CTCInventoryAbilities@@QBEJXZ	005ee24b	00651b04
 ?GetSpecialAbilityGraphicSetToButton@CTCInventoryAbilities@@QBEJJ@Z	005ee31d	00651b04
 ?GetSpecialAbilityPDefSetToButton@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@J@Z	005ee365	00651b04
-?HUDRingAlpha@@3EA	01375744	00651b04
 ?IsAvailableForHeroRun@NCreatureMode@@YI_NABVCThing@@@Z	0085f560	00651b04
 ?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCInputEvent@@J@Z	009f4c60	00651b04
 ?UpdateWeaponAbilities@CDrawAbilityButtons@NPlayerGui@@IAEXXZ	0064b1ac	00651b04
@@ -27902,7 +27885,6 @@ _GExtraFramesToWaitBeforeProgressRender	01378880	004a3740
 ??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@I@Z	007c2ab0	007bfe30
 ??0CThingFilter_SolidToThing@@QAE@ABVCThing@@@Z	00661620	007bfe30
 ?GetPCombatFirstHitLocationIntersectionWithFiniteLine@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@0AAV4@1M@Z	008168b0	007bfe30
-?g_LightingChannelDrawFilter@@3JA	013756f0	007e15c0
 ?DoRender@CDisplayEngine@@IAEXPBVCInterpolationInfo@@_N1@Z	00435530	00435f70
 ?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ	00437770	00439070
 ?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ	00744950	006d1e30
@@ -28240,7 +28222,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?g_rangedWeaponModeGate@@3_NA	01375752	0068f180
 ??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z	00690db0	00690d30
 ?Deactivate@CTCCreditsUI@@QAEXXZ	007e49c0	00691470
-?g_JumpingEnabled@@3_NA	013b86e5	006a4040
 ?UpdateMiniGame@CDrawQuestInfo@@QAEXMJJ@Z	00644efd	006df480
 ?GetGold@CTCGold@@QBEJXZ	007cbdc0	0074e500
 ?CalculateRadius@CTCPhysicsBase@@IBEMXZ	006afe20	0075a530
@@ -30544,7 +30525,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?ReadFromFile@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	008275b0	00821a80
 ?ReadFromFile@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	0051cbb0	00821a80
 ?SetPosition@CCachedFile@@UAEXJ@Z	00a5b020	00821a80
-?g_LoadMapCellsPerSuspend@@3JA	01375718	00821a80
 ?g_bResetThingUIDsOnMapLoad@@3_NA	013b8636	00821a80
 ??4?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEAAV01@ABV01@@Z	009f6890	009f54d0
 ?BuildMesh@CMeshData@CPhysicsMeshInfo@@QAEXXZ	00a25d20	00a262b0
@@ -31368,7 +31348,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ??_7CCreatureAction_UnsheatheItemFromInventory@@6B@	0125ccbc	0069f0f0
 ?GetRentMoneyPos@CTCBuyableHouse@@AAE_NAAVC3DVector@@JJ@Z	006c06d0	006c0c90
 ?g_LayerSpeakerCounts@NSpeechGainManager@@3V?$vector@F@std@@A	013bab94	006e2b70
-?g_bSpeechGainManagementEnabled@NSpeechGainManager@@3_NA	01375730	006e2b70
 ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@@Z	006e2b70	006e3440
 ?IsAttachedSoundPlaying@CTCSoundPlayer@@QBE_NK@Z	0066ae10	006e3440
 ?g_ResponseTimes@NSpeechGainManager@@3V?$vector@VCResponseTimes@NSpeechGainManager@@@std@@A	013baba4	006e3440
@@ -31720,8 +31699,6 @@ _sc_fDefaultLongReverbInputDelay	012bf138	00c78150
 ?SetAboutToRun@CDisplayEngine@@QAEXXZ	00434cd0	00435530
 ?g_013B8A0C@@3JA	013b8a0c	00435530
 ?g_013B8A10@@3JA	013b8a10	00435530
-?g_DebugMapDrawLevel@@3JA	01375720	00435530
-?g_DrawBuildVersion@@3_NA	013b86e7	00435530
 ?g_DrawStatsText@@3_NA	013b86eb	00435530
 ?g_ScreenshotCount@@3JA	013b862c	00435530
 ?g_ScreenshotMode@@3_NA	01375455	00435530
@@ -31938,7 +31915,6 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ?OnRegionUnloaded@CQuestManager@@QAEXABVCCharString@@@Z	004afc30	004feec0
 ?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ	004ff390	00502500
 ?UnloadRegion@CWorldMap@@IAEXJ_N@Z	004feec0	00502500
-?g_bRegionLoadingEnabled@@3_NA	013756f6	00502500
 ?GetMinPlayerDistanceFromMap@CWorldMap@@IBEJJ@Z	004fcb30	00502850
 ?IsBusy@CLevelLoader@@QBE_NXZ	006c20a0	00502850
 ?LoadLevel@CWorldMap@@IAEXJW4ELoadType@1@@Z	00502620	00502850
@@ -33878,7 +33854,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?UpdateCurfew@CTCVillage@@AAEXXZ	0065ad37	0065c781
 ?UpdateHornTasks@CTCVillage@@AAEXXZ	0065be6c	0065c781
 ?UpdateSecuritySweepTasks@CTCVillage@@AAEXXZ	0065c08a	0065c781
-?g_RepopulateVillages@@3_NA	013b86e9	0065c781
 ?UpdateCollision@CTCShotDefinitionBase@@QAEXPA_N@Z	007bfe30	007bdac7
 ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QAE_NPAVCTCPerceiveThing@@@Z	0093c4e0	0093c6d0
 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z	008bca00	00956380
@@ -39419,7 +39394,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?Copy@CEngineVideoOptionsDef@@UAEXPBVCDefClassBase@@@Z	00434440	00434540
 ?Copy@CUIDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	00631710	0062fe60
 ?Transfer@CUIDef@NUISystem@@UAEXAAVCPersistContext@@@Z	00631c60	0062fe60
-?g_RollingWithProjectileWeaponEnabled@@3_NA	013b86e6	0062d3d0
 ??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	0085c190	0062d3d0
 ?Save@CClass@@UAEXAAVCCharString@@@Z	00a19ab0	00a372d0
 ?GetSizeofClass@CControlsDef@@UAEKXZ	00430470	00430430
@@ -46176,3 +46150,25 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00788dbe	00788dbe
 ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCScriptDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00cd2671	00cd2671
 ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00cd26a8	00cd26a8
+?GDrawThingMapLevel@NGlobalConsole@@3JA	01375720	00435530
+?ShowBuildNumber@NGlobalConsole@@3_NA	013b86e7	00435530
+?UseMapRegions@NGlobalConsole@@3_NA	013756f6	00502500
+?EnableUpdateEntities@NGlobalConsole@@3_NA	01375755	0051fcc0
+?EnableUpdateObjects@NGlobalConsole@@3_NA	01375759	0051fcc0
+?EnableUpdateCreatures@NGlobalConsole@@3_NA	0137575a	0051fcc0
+?EnableHeroRollWhenInProjectileWeaponMode@NGlobalConsole@@3_NA	013b86e6	0062d3d0
+?GCloverLeafAlpha@NGlobalConsole@@3JA	01375744	00652fa4
+?EnableMouseCursor@NGlobalConsole@@3_NA	0137575b	006571d0
+?RespawnVillage@NGlobalConsole@@3_NA	013b86e9	0065c781
+?EnableHeroJump@NGlobalConsole@@3_NA	013b86e5	006a4040
+?HeroGodMode@NGlobalConsole@@3_NA	013b86c7	006a62e0
+?EnemyGodMode@NGlobalConsole@@3_NA	013b86c8	006a62e0
+?TargetingAttackInCameraDirectionIfNotOverridden@NGlobalConsole@@3_NA	01375750	006aabe0
+?EnableDialogueGainLayering@NGlobalConsole@@3_NA	01375730	006e2b70
+?EnableFollowersEnemyProxy@NGlobalConsole@@3_NA	01375731	0076cfe0
+?EnableUpdateVolumeContainmentTracker@NGlobalConsole@@3_NA	01375757	00785b40
+?EnableHeroSprint@NGlobalConsole@@3_NA	013b86c5	007e0700
+?NoMapCellsToLoadPerSuspend@NGlobalConsole@@3JA	01375718	00821a80
+?AllAIsStandStill@NGlobalConsole@@3_NA	013b86ea	008338d0
+?GCombatStressTestDebug@NGlobalConsole@@3_NA	013b86d5	00834760
+?GCombatActionHitThingsPauseFrames@NGlobalConsole@@3JA	013b86d0	00858130
