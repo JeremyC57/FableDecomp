@@ -1,0 +1,10 @@
+addr       parity           behav  name
+009ff440   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009ff440   RELOCATION_MATCH PASS   InitFrames
+
+WINS: 1
+  009ff440 RELOCATION_MATCH CGraphicDataBank::?InitFrames@CGraphicDataBank@@AAEXXZ

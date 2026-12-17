@@ -1,0 +1,90 @@
+[step 0] 17:11:06 +0s
+[step 0b] 17:11:16 +10s
+[step 0e] 17:11:19 +13s
+header snapshot: 7 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 17:11:20 +14s
+include_gate: 7 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 18 file(s)
+placeholder_gate: 11 staged files, 0 new placeholder identifiers
+[step 1e] 17:11:24 +18s
+header policy: 7 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 17:11:24 +18s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 7
+[step 2] 17:11:24 +18s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 17:11:26 +20s
+table lines 3 to apply; 1 adds already in the table
+{'delete': 2, 'add': 1} misses 0
+multi-target before 43 after 43 new []
+self_symbols lines added 4 replaced (in-place rows) 3
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1018, now 1018; widened or new 0
+respelt selves 7; descriptive lines left on an old spelling 0
+[step 3d] 17:11:26 +20s
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15923 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 356 landed candidate objects
+orphan check: symbol cache 356 hits, 0 compiled (/tmp/claude-0/s/998039617953/scratchpad/orphan_cache)
+  ?InitFrames@CGraphicDataBank@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  _CCreatureAction_RiseUp_PerformAction: 0 landed objects define or reference it, 0 not cleared
+  _CGraphicDataBank_NotifyBankOpened: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_008b7640: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_009ff440: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 17:11:40 +34s
+# residual binders: 0
+[step 4] 17:11:48 +42s
+regrade 7 / 7 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 17:12:05 +59s
+header includers to check 25 via 4 headers
+header equivalence: 25 includers, 5 differ (kit rows only: yes)
+[step 4w] 17:12:13 +67s
+datum witnesses: none
+[step 4p] 17:12:13 +67s
+einit proc anchors: none; einit thunks: none
+[step 5] 17:12:13 +67s
+0074db90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008b76a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0074dd70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0066a6d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008c3910 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009ff580 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+009ff440 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 2 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 17:12:24 +78s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 17:12:24 +78s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 7 new selves (orphan cache census)
+strong-definition pre-check: 7 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 7 new selves (0 homes define no copy, 0 anonymous-namespace), 42 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 17:13:27 +141s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 17:13:27 +141s
+[step 7d] 17:13:27 +141s
+leaf equality 0074db90: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 008b76a0: LEAFEQ PASS (5 bytes, 1 relocations, map 2 lines)
+leaf equality 0074dd70: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 0066a6d0: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 008c3910: LEAFEQ PASS (3 bytes, 0 relocations, map 1 lines)
+leaf equality 009ff580: LEAFEQ PASS (5 bytes, 1 relocations, map 2 lines)
+leaf equality 009ff440: LEAFEQ PASS (313 bytes, 1 relocations, map 1 lines)
+[step 7b] 17:13:30 +144s
+owner link: 7 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 17:13:31 +145s
+moves 8 expected 8
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 0
+[step 9] 17:13:41 +155s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 17:13:41 +155s
+[step end] 17:13:41 +155s
+steps (s): 0=10 0b=3 0e=1 1=4 1e=0 1b=0 2=2 3=0 3d=14 3b=8 4=17 4b=8 4w=0 4p=0 5=11 6=0 6b=63 7=0 7c=0 7d=3 7b=1 8=10 9=0 10=0 total=155
+KIT_P4A_E3_3_GATES_PASS

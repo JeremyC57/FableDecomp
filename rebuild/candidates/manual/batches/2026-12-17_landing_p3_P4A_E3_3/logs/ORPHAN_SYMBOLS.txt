@@ -1,0 +1,5 @@
+?InitFrames@CGraphicDataBank@@QAEXXZ	009ff440
+_CCreatureAction_RiseUp_PerformAction	008b76a0
+_CGraphicDataBank_NotifyBankOpened	009ff580
+_ForwardTarget_008b7640	008b7640
+_ForwardTarget_009ff440	009ff440

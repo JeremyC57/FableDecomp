@@ -16,5 +16,12 @@ public:
     // (vtable slot 4, 0x008C2980). Declaration only: no layout change.
     virtual void FinishAction();                                         // slot 4, 0x008C2980
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTION_WILLFORCEPUSHINTO_ISTOFACETARGET
+    // Opt-in (PLAN5 agent A, E3, round 20): declarations only, no layout change, off by default. Each overrides a virtual its base chain
+    // declares (engine/CCreatureActionBase.h retail branch / engine/CCombatActionBase.h MELEE_OWN_VIRTUALS): no new slot.
+    // 0x008C3910: ?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ (FableWin.pdb), base CCombatActionBase::IsToFaceTarget
+    // (MELEE_OWN_VIRTUALS, which the includer defines)
+    virtual bool IsToFaceTarget() const;
+#endif
 };
 #endif

@@ -1,4 +1,7 @@
-// CGraphicDataBank::InitFrames() PDB00B5CE60. Leaf: InitFrames
+// CGraphicDataBank::InitFrames() PDB00B5CE60.
+// Leaf: ?InitFrames@CGraphicDataBank@@AAEXXZ
+// Naming (PLAN5 agent A, C7): private in Ego_r.pdb + FableWin.pdb (?InitFrames@CGraphicDataBank@@AAEXXZ); was public (QAE). Its only
+// binder, CGraphicDataBank::NotifyBankOpened 0x009FF580, tail-jumps here.
 #include "fable_compiler.h"
 #define CGraphicDataBank CGraphicDataBankDonor
 #include "engine/_quarantine/CGraphicDataBank.h"
@@ -60,7 +63,7 @@ class CGraphicDataBank:public CBankFileAsync,public CResourceBank { public:CGrap
  virtual unsigned long GetGraphicMaxWidth(unsigned long)const;
  virtual unsigned long GetGraphicMaxHeight(unsigned long)const;
  virtual bool IsUsingSurfaces()const;
-GraphicArray GraphicList;FrameArray GraphicFrameBuffer;unsigned char UntouchedTail[0x114];void InitFrames();}; // genuine ctor PDB00B5CCB0; untouched native base opaque
+GraphicArray GraphicList;FrameArray GraphicFrameBuffer;unsigned char UntouchedTail[0x114];private: void InitFrames();}; // genuine ctor PDB00B5CCB0; untouched native base opaque
 void CGraphicDataBank::InitFrames(){
  unsigned long total=0;unsigned long count=GraphicList.size();
  for(unsigned long i=0;i<count;++i)if(GraphicList[i].Index!=-1)total+=GraphicList[i].Header.FrameCount;

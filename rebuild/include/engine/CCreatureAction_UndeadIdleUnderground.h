@@ -17,5 +17,12 @@ public:
 public:
     virtual bool IsToEvadeAllHits() const;
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS2
+    // Opt-in (PLAN5 agent A, E3, round 20): declarations only, no layout change, off by default. Each overrides a virtual its base chain
+    // declares (engine/CCreatureActionBase.h retail branch / engine/CCombatActionBase.h MELEE_OWN_VIRTUALS): no new slot.
+    // 0x0074DD70: ?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ (FableWin.pdb), base CCreatureActionBase
+public:
+    virtual long GetAnimationTransitionInTime() const;
+#endif
 };
 #endif // FABLE_ENGINE_CCREATUREACTION_UNDEADIDLEUNDERGROUND_H

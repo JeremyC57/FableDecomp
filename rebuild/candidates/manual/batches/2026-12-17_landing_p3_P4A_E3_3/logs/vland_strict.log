@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0074db90   MATCH            PASS   IsOverrideableByActionOfSamePriority
+008b76a0   RELOCATION_MATCH PASS   PerformAction
+0074dd70   MATCH            PASS   GetAnimationTransitionInTime
+0066a6d0   MATCH            PASS   IsAbleToBeAttacked
+008c3910   MATCH            PASS   IsToFaceTarget
+009ff580   RELOCATION_MATCH PASS   NotifyBankOpened
+
+WINS: 6
+  0074db90 MATCH CCreatureAction_RiseUp::?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ
+  008b76a0 RELOCATION_MATCH CCreatureAction_RiseUp::?PerformAction@CCreatureAction_RiseUp@@UAEXXZ
+  0074dd70 MATCH CCreatureAction_UndeadIdleUnderground::?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ
+  0066a6d0 MATCH CCombatAction_GenericResponseToDrain::?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ
+  008c3910 MATCH CCombatAction_WillForcePushInto::?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ
+  009ff580 RELOCATION_MATCH CGraphicDataBank::?NotifyBankOpened@CGraphicDataBank@@MAEXXZ

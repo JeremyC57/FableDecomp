@@ -44689,12 +44689,10 @@ _ForwardTarget_007f7700	007f7700	007f75b0
 _ForwardTarget_008153c0	008153c0	00815870
 _ForwardTarget_0082be60	0082be60	0082c060
 _ForwardTarget_00857520	00857520	008b6520
-_ForwardTarget_008b7640	008b7640	008b76a0
 _ForwardTarget_0094b730	0094b730	00900216
 _ForwardTarget_0099a300	0099a300	00a44610
 _ForwardTarget_0099eae0	0099eae0	008fe93b
 _ForwardTarget_009cd850	009cd850	009ce360
-_ForwardTarget_009ff440	009ff440	009ff580
 _ForwardTarget_00a01c10	00a01c10	0043e0a0
 _ForwardTarget_00a16eb0	00a16eb0	00a155c0
 _ForwardTarget_00a36f90	00a36f90	00a17590
@@ -46173,3 +46171,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PlayerUsingMeleeDummies@CTCAIScratchpad@@2_NA	013bae18	0088fa80
 ?PlayerUsingRangedDummies@CTCAIScratchpad@@2_NA	013bae19	0088faa0
 ?PlayerUsingWillDummies@CTCAIScratchpad@@2_NA	013bae1a	0088fac0
+?InitFrames@CGraphicDataBank@@AAEXXZ	009ff440	009ff580

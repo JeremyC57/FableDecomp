@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	0066a6d0	rtti_identified	->	agree_pdb	1	?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ
+MOVE	0074db90	rtti_identified	->	agree_pdb	1	?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ
+MOVE	0074dd70	rtti_identified	->	agree_pdb	1	?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ
+MOVE	008b7640	split_fixable	->	agree_pdb	1	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ
+MOVE	008b76a0	rtti_identified	->	agree_pdb	1	?PerformAction@CCreatureAction_RiseUp@@UAEXXZ
+MOVE	008c3910	rtti_identified	->	agree_pdb	1	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ
+MOVE	009ff440	split_unknown	->	agree_pdb	1	?InitFrames@CGraphicDataBank@@AAEXXZ
+MOVE	009ff580	rtti_identified	->	agree_pdb	1	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

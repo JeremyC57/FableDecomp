@@ -35,6 +35,16 @@ public:
     virtual long GetAnimationTransitionInTime() const;
 private:
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_RISEUP_RTTI_DECLS2
+    // Opt-in (PLAN5 agent A, E3, round 20): declarations only, no layout change, off by default. Each overrides a virtual its base chain
+    // declares (engine/CCreatureActionBase.h retail branch / engine/CCombatActionBase.h MELEE_OWN_VIRTUALS): no new slot.
+    // 0x0074DB90: ?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb), base CCreatureActionBase
+    // 0x008B76A0: ?PerformAction@CCreatureAction_RiseUp@@UAEXXZ (FableWin.pdb), base CCreatureActionBase::PerformAction (pure) / CCombatActionBase
+public:
+    virtual bool IsOverrideableByActionOfSamePriority() const;
+    virtual void PerformAction();
+private:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CCreatureAction_RiseUp) == 0x118);
 #endif // FABLE_ENGINE_CCREATUREACTION_RISEUP_H

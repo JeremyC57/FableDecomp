@@ -14002,7 +14002,7 @@ address	symbol	status	leaf_given
 008b7470	?PerformAction@CCreatureAction_LeapLong@@UAEXXZ	RELOCATION_MATCH	PerformAction
 008b74d0	?Initialise@CCreatureAction_OnGenerate@@UAEXXZ	RELOCATION_MATCH	Initialise
 008b7640	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	RELOCATION_MATCH	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ
-008b76a0	_CCreatureAction_RiseUp_PerformAction	RELOCATION_MATCH	PerformAction
+008b76a0	?PerformAction@CCreatureAction_RiseUp@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_RiseUp@@UAEXXZ
 008b7f80	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z
 008b7ff0	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@
 008b8050	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@@
@@ -18135,8 +18135,8 @@ address	symbol	status	leaf_given
 009fe550	?InitialiseFrame@CGraphicInfoFrame@@QAEXABUSharedFrame@@ABVCManagedTexture@@C@Z	RELOCATION_MATCH	InitialiseFrame
 009fe8e0	?UnloadFrame@CGraphicInfo@@QAEXK@Z	RELOCATION_MATCH	UnloadFrame
 009fea00	?ReleaseTexture@CFrameData@CGraphicInfoFrame@@UAEXXZ	RELOCATION_MATCH	?ReleaseTexture@CFrameData@CGraphicInfoFrame@@UAEXXZ
-009ff440	?InitFrames@CGraphicDataBank@@QAEXXZ	RELOCATION_MATCH	InitFrames
-009ff580	_CGraphicDataBank_NotifyBankOpened	RELOCATION_MATCH	NotifyBankOpened
+009ff440	?InitFrames@CGraphicDataBank@@AAEXXZ	RELOCATION_MATCH	?InitFrames@CGraphicDataBank@@AAEXXZ
+009ff580	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ	RELOCATION_MATCH	?NotifyBankOpened@CGraphicDataBank@@MAEXXZ
 009ff6b0	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z	RELOCATION_MATCH	InternalGetFrameForcedLoading
 009ff710	?GetVolumeTexture@CGraphicInfoFrame@@QBE_NPAPAVCVolumeTexture@@K@Z	RELOCATION_MATCH	?GetVolumeTexture@CGraphicInfoFrame@@QBE_NPAPAVCVolumeTexture@@K@Z
 009ff8b0	?Notify@C@@QAEXPAX0@Z	RELOCATION_MATCH	NotifyBankSize
@@ -31013,3 +31013,7 @@ address	symbol	status	leaf_given
 008cf9f0	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ	RELOCATION_MATCH	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
 008cfa80	?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ	RELOCATION_MATCH	?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
 008e4400	?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ	RELOCATION_MATCH	?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ
+0074db90	?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ	RELOCATION_MATCH	?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ
+0074dd70	?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ	RELOCATION_MATCH	?GetAnimationTransitionInTime@CCreatureAction_UndeadIdleUnderground@@UBEJXZ
+0066a6d0	?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ	RELOCATION_MATCH	?IsAbleToBeAttacked@CCombatAction_GenericResponseToDrain@@UBE_NXZ
+008c3910	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ
