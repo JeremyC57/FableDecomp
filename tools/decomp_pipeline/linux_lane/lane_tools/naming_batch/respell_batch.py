@@ -419,6 +419,24 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     open(os.path.join(out, 'OWNER_DEFINERS.txt'), 'w').write(''.join(d + '\n' for d in sorted(defs)))
     for fn in ('DEFINERS.txt', 'ROWS.txt', 'BOOK_EXTRA.txt'): open(os.path.join(out, fn), 'w').write('')
     open(os.path.join(out, 'rows.txt'), 'w').write(''.join(o + '\n' for o in ok))
+    # (PLAN5 tools) OPTION_S.tsv: every proven owner that compiles another landed row's source through `#include "../src/compiled/..."`
+    # (an Option S thin or fold row) gets its `thin parent` line, so the gate links one object per translation unit (agent C's replay of
+    # P4B_R7FIX: the tool proved four thin rows but left their lines to a hand edit). Lines already in the file are kept.
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
+    import naming_status as NS
+    lent = NS.landed_rows(); im = NS.includers_map(lent); by_src = {}
+    for ad, kv in lent.items(): by_src.setdefault(kv.get('Source', ''), []).append(ad)
+    osl = set()
+    for src, incs in im.items():
+        for th in incs:
+            if th.lower() in ok:
+                par = sorted(by_src.get(src, []), key=lambda x: (x.lower() not in ok, x))
+                if par: osl.add((th.lower(), par[0].lower()))
+    op = os.path.join(out, 'OPTION_S.tsv')
+    have = [l.split('\t')[:2] for l in open(op).read().splitlines()[1:] if l.strip()] if os.path.exists(op) else []
+    allo = sorted({tuple(x) for x in have if len(x) == 2} | osl)
+    if allo: open(op, 'w').write('thin\tparent\n' + ''.join('%s\t%s\n' % x for x in allo))
+    print('OPTION_S lines: %d (%d found by the tool)' % (len(allo), len(osl)))
     for fn, h in (('BOUNDS.tsv', 'start\tlength\tname\tevidence\n'), ('CATALOG_EDITS.tsv', 'address\tfield\told\tnew\n'), ('DESCRIPTIVE.tsv', 'action\taddress\tsymbol\tbasis\tnote\n'),
                   ('GAPS.tsv', 'host_addr\thost_name\thost_len_raw\thost_len_trimmed\tgap_addr\tgap_len\tgap_bytes\n'), ('LABELS.tsv', 'address\tname\tevidence\n'),
                   ('MANIFEST_RELABEL.tsv', 'address\tmodule\tname\tmanifest_name_now\tmanifest_module_now\n'),
