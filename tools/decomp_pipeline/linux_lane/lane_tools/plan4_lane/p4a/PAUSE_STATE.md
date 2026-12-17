@@ -11,8 +11,8 @@ The worktree wt_p4a14 is removed at handback. To resume:
 ## Committed this round
 | kit | commit | gate | tracker moves | state |
 |---|---|---|---|---|
-| P4A_R11B2 | 37d014f1a6 | PASS run 4 at 3ceb0f613b | 18 (17 agree_unverified -> agree_pdb; 0x0072E4C0 split_unknown -> agree_unverified) | pushed; coordinator queued it |
-| P4A_R11B5 | see the handback report | run 1 at 634f282f4c | 19 (agree_unverified -> agree_pdb) | see the handback report |
+| P4A_R11B2 | 37d014f1a6 | PASS run 4 at 3ceb0f613b | 18 (17 agree_unverified -> agree_pdb; 0x0072E4C0 split_unknown -> agree_unverified) | LANDED ed87e0b42f |
+| P4A_R11B5 | dcc411b403 | PASS run 2 at 37d014f1a6 (pre-R11B2 land, pre-R7FIX; 0 table lines, no shared file, no fable_map.h) | 19 (agree_unverified -> agree_pdb); 4 VT_ACCEPT (improvement only) | pushed; reported; regate on the current tip if the queue asks |
 
 Lane dirs: $S/p4a/r11b2 and $S/p4a/r11b5 (new/ = edited sources, list.txt, cfg/, proof.py -> proof_all.tsv, cmpall.sh, stage.py, kit/).
 
