@@ -1,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp b/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp
+index 1c184255d6..602b22ff1e 100644
+--- a/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp
++++ b/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp
+@@ -43,8 +43,10 @@ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Al
+ public:
+     typedef _Rb_tree_node_base* _Base_ptr;
+     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX2)
++private:                                               // STLport 4.6.2 _tree.h: _M_lower_bound is private (P4B_R7FIX2)
+     _Link_type _M_lower_bound(const _Key& __k) const;      // 0x0042AE90
++public:
+     iterator lower_bound(const _Key& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator end() { return iterator(_M_header._M_data); }
+     _STLP_alloc_proxy<_Base_ptr, allocator<_Rb_tree_node<_Value> > > _M_header;
