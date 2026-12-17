@@ -1,0 +1,2 @@
+bash /tmp/claude-0/s/998039617953/scratchpad/p4c/dry6.sh P5C_CVA_1 /tmp/claude-0/s/998039617953/scratchpad/p4c/cva/dry3 "013b8a28 013b8a2c 013b8a38 013b8a44 00af8bc0 00af8c50 00af8860 0121a460 0121a4f0 0121a580 01228d00 01228d40 01228d80" > /tmp/claude-0/s/998039617953/scratchpad/p4c/cva/dry3.out 2>&1
+bash /tmp/claude-0/s/998039617953/scratchpad/p4c/gate6.sh P5C_CVA_1 /tmp/claude-0/s/998039617953/scratchpad/p4c/cva/gate2 > /tmp/claude-0/s/998039617953/scratchpad/p4c/cva/gate2.out 2>&1
