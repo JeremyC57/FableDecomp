@@ -1,5 +1,6 @@
-// Leaf: @CCreatureAction_BeStunned_GetAnimDelayTime@4
-#include "rebuild_abi.h"
-struct C { char d; };
-extern "C" int FABLE_FASTCALL CCreatureAction_BeStunned_GetAnimDelayTime(C *action){ return 0; }
-// Stand-in (owner rule 2026-11-05): CCreatureAction_BeStunned_GetAnimDelayTime for CCreatureAction_BeStunned::GetAnimDelayTime; RTTI vtable slot ?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ + PDB name set (fablewin).
+// CCreatureAction_BeStunned::GetAnimDelayTime() const: vftable slot of CCreatureAction_BeStunned (retail RTTI); answers 0.
+// Leaf: ?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ
+// Naming (PLAN5 agent A, E3): was an extern "C" fastcall stand-in (@CCreatureAction_BeStunned_GetAnimDelayTime@4); now the member on a local polymorphic model of the retail
+// class (no engine header for CCreatureAction_BeStunned; the leaf touches no member or base).
+class CCreatureAction_BeStunned { public: virtual long GetAnimDelayTime() const; };
+long CCreatureAction_BeStunned::GetAnimDelayTime() const { return 0; }

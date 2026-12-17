@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 10 landed candidate objects
+orphan check: symbol cache 10 hits, 0 compiled ($S/orphan_cache)
+  ?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared

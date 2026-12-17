@@ -1,5 +1,6 @@
-// Leaf: @CCombatAction_RecoverFromDazed_IsOverrideableByActionOfSamePriority@4
-#include "rebuild_abi.h"
-struct C { char d; };
-extern "C" char FABLE_FASTCALL CCombatAction_RecoverFromDazed_IsOverrideableByActionOfSamePriority(C *action){ return 1; }
-// Stand-in (owner rule 2026-11-05): CCombatAction_RecoverFromDazed_IsOverrideableByActionOfSamePriority for CCombatAction_RecoverFromDazed::IsOverrideableByActionOfSamePriority; RTTI vtable slot ?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ + PDB name set (fablewin).
+// CCombatAction_RecoverFromDazed::IsOverrideableByActionOfSamePriority() const: vftable slot of CCombatAction_RecoverFromDazed (retail RTTI); answers true.
+// Leaf: ?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ
+// Naming (PLAN5 agent A, E3): was an extern "C" fastcall stand-in (@CCombatAction_RecoverFromDazed_IsOverrideableByActionOfSamePriority@4); now the member on a local polymorphic model of the retail
+// class (no engine header for CCombatAction_RecoverFromDazed; the leaf touches no member or base).
+class CCombatAction_RecoverFromDazed { public: virtual bool IsOverrideableByActionOfSamePriority() const; };
+bool CCombatAction_RecoverFromDazed::IsOverrideableByActionOfSamePriority() const { return true; }

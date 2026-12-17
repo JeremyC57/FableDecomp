@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00690df0   MATCH            PASS   IsAbleToBeAttacked
+008659e0   MATCH            PASS   GetAnimDelayTime
+008c3890   MATCH            PASS   IsToEvadeAllHits
+008cf970   MATCH            PASS   IsMovementUsingPhysics
+008cf9f0   MATCH            PASS   IsMovementUsingPhysics
+008cfa80   MATCH            PASS   IsOverrideableByActionOfSamePriority
+008e4400   MATCH            PASS   IsOverrideableByActionOfSamePriority
+
+WINS: 7
+  00690df0 MATCH CCombatAction_GenericBreakOffDrain::?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+  008659e0 MATCH CCreatureAction_BeStunned::?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ
+  008c3890 MATCH CCreatureAction_JackGetUp::?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ
+  008cf970 MATCH CCreatureAction_TentacleIdle::?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ
+  008cf9f0 MATCH CCreatureAction_TentacleStrikeLoop::?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
+  008cfa80 MATCH CCreatureAction_TentacleStrikeOutOf::?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
+  008e4400 MATCH CCombatAction_RecoverFromDazed::?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ

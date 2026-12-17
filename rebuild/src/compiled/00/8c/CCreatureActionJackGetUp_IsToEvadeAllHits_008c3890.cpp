@@ -1,5 +1,6 @@
-// Leaf: @CCreatureAction_JackGetUp_IsToEvadeAllHits@4
-#include "rebuild_abi.h"
-struct C { char d; };
-extern "C" char FABLE_FASTCALL CCreatureAction_JackGetUp_IsToEvadeAllHits(C *action){ return 1; }
-// Stand-in (owner rule 2026-11-05): CCreatureAction_JackGetUp_IsToEvadeAllHits for CCreatureAction_JackGetUp::IsToEvadeAllHits; RTTI vtable slot ?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ + PDB name set (fablewin).
+// CCreatureAction_JackGetUp::IsToEvadeAllHits() const: vftable slot of CCreatureAction_JackGetUp (retail RTTI); answers true.
+// Leaf: ?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ
+// Naming (PLAN5 agent A, E3): was an extern "C" fastcall stand-in (@CCreatureAction_JackGetUp_IsToEvadeAllHits@4); now the member on a local polymorphic model of the retail
+// class (no engine header for CCreatureAction_JackGetUp; the leaf touches no member or base).
+class CCreatureAction_JackGetUp { public: virtual bool IsToEvadeAllHits() const; };
+bool CCreatureAction_JackGetUp::IsToEvadeAllHits() const { return true; }

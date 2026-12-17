@@ -1,5 +1,6 @@
-// Leaf: @CCombatAction_GenericBreakOffDrain_IsAbleToBeAttacked@4
-#include "rebuild_abi.h"
-struct C { char d; };
-extern "C" char FABLE_FASTCALL CCombatAction_GenericBreakOffDrain_IsAbleToBeAttacked(C *action){ return 0; }
-// Stand-in (owner rule 2026-11-05): CCombatAction_GenericBreakOffDrain_IsAbleToBeAttacked for CCombatAction_GenericBreakOffDrain::IsAbleToBeAttacked; RTTI vtable slot ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ + PDB name set (fablewin).
+// CCombatAction_GenericBreakOffDrain::IsAbleToBeAttacked() const: vftable slot of CCombatAction_GenericBreakOffDrain (retail RTTI); answers false.
+// Leaf: ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+// Naming (PLAN5 agent A, E3): was an extern "C" fastcall stand-in (@CCombatAction_GenericBreakOffDrain_IsAbleToBeAttacked@4); now the member on a local polymorphic model of the retail
+// class (no engine header for CCombatAction_GenericBreakOffDrain; the leaf touches no member or base).
+class CCombatAction_GenericBreakOffDrain { public: virtual bool IsAbleToBeAttacked() const; };
+bool CCombatAction_GenericBreakOffDrain::IsAbleToBeAttacked() const { return false; }

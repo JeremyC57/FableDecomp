@@ -1,0 +1,7 @@
+?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ
+?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ
+?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
+?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ
+?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
+?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ

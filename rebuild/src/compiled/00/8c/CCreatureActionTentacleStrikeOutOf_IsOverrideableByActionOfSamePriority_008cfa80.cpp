@@ -1,5 +1,6 @@
-// Leaf: @CCreatureAction_TentacleStrikeOutOf_IsOverrideableByActionOfSamePriority@4
-#include "rebuild_abi.h"
-struct C { char d; };
-extern "C" char FABLE_FASTCALL CCreatureAction_TentacleStrikeOutOf_IsOverrideableByActionOfSamePriority(C *action){ return 1; }
-// Stand-in (owner rule 2026-11-05): CCreatureAction_TentacleStrikeOutOf_IsOverrideableByActionOfSamePriority for CCreatureAction_TentacleStrikeOutOf::IsOverrideableByActionOfSamePriority; RTTI vtable slot ?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ + PDB name set (fablewin).
+// CCreatureAction_TentacleStrikeOutOf::IsOverrideableByActionOfSamePriority() const: vftable slot of CCreatureAction_TentacleStrikeOutOf (retail RTTI); answers true.
+// Leaf: ?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
+// Naming (PLAN5 agent A, E3): was an extern "C" fastcall stand-in (@CCreatureAction_TentacleStrikeOutOf_IsOverrideableByActionOfSamePriority@4); now the member on a local polymorphic model of the retail
+// class (no engine header for CCreatureAction_TentacleStrikeOutOf; the leaf touches no member or base).
+class CCreatureAction_TentacleStrikeOutOf { public: virtual bool IsOverrideableByActionOfSamePriority() const; };
+bool CCreatureAction_TentacleStrikeOutOf::IsOverrideableByActionOfSamePriority() const { return true; }

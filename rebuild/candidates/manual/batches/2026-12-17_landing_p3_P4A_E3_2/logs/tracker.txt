@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00690df0	rtti_identified	->	agree_pdb	1	?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+MOVE	008659e0	rtti_identified	->	agree_pdb	1	?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ
+MOVE	008c3890	rtti_identified	->	agree_pdb	1	?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ
+MOVE	008cf970	rtti_identified	->	agree_pdb	1	?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ
+MOVE	008cf9f0	rtti_identified	->	agree_pdb	1	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
+MOVE	008cfa80	rtti_identified	->	agree_pdb	1	?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
+MOVE	008e4400	rtti_identified	->	agree_pdb	1	?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

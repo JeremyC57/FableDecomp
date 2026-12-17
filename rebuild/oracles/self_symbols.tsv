@@ -31006,3 +31006,10 @@ address	symbol	status	leaf_given
 006557a0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
 00739a50	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
 008e4540	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ	RELOCATION_MATCH	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+00690df0	?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ	RELOCATION_MATCH	?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ
+008659e0	?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ	RELOCATION_MATCH	?GetAnimDelayTime@CCreatureAction_BeStunned@@UBEJXZ
+008c3890	?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ	RELOCATION_MATCH	?IsToEvadeAllHits@CCreatureAction_JackGetUp@@UBE_NXZ
+008cf970	?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ	RELOCATION_MATCH	?IsMovementUsingPhysics@CCreatureAction_TentacleIdle@@UBE_NXZ
+008cf9f0	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ	RELOCATION_MATCH	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
+008cfa80	?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ	RELOCATION_MATCH	?IsOverrideableByActionOfSamePriority@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
+008e4400	?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ	RELOCATION_MATCH	?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ
