@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CreatureUnsheathWeapon@CCombatManager_Retail@@QAEXPAUCThing_Retail@@J@Z	006ebdd0	00890ba0	P4A_CM1: EntitySheatheWeapons now calls the engine/CCombatManager.h member (PDB spelling, leaf-equal to the self)
+delete	?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	006ebdd0	0092b3e0	P4A_CM1: the self takes the PDB spelling; PracticeSkills calls it by reference with the EUnsheatheWeaponType enumerators

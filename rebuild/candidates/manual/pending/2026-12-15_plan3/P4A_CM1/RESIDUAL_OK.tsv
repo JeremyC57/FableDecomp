@@ -1,0 +1,2 @@
+symbol	reason
+?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	text hit only: 0x006EBEE0 and 0x0093C030 already declare and call CreatureUnsheathWeapon(CThingCreatureBase&, EUnsheatheWeaponType) (the PDB spelling this kit gives the self); the five test files define their own TU-local CCombatManager mocks (standalone behaviour tests, no link to the retail symbol); the step-3d orphan check finds 0 landed objects defining or referencing the old spelling, and the table holds no line for it
