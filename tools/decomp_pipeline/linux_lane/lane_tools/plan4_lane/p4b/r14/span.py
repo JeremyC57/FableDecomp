@@ -1,7 +1,7 @@
 # span.py OBJ... : retail span of each FableWin object (its unique agree_pdb anchors), and every row start in it whose 36 bytes = the Adopt body
 import json,collections,sys,glob,os
 exec(open('rb.py').read().split('for a in sys.argv')[0])
-R='/tmp/claude-0/s/998039617953/scratchpad/wt_p4b14'
+R='/tmp/claude-0/s/998039617953/scratchpad/wt_p4b15'
 r=json.load(open('rec.json')); fw=collections.defaultdict(set)
 for l in open(R+'/ghidra_out/fablewin_obj_functions.tsv',errors='replace'):
     f=l.rstrip('\n').split('\t')

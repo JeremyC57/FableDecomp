@@ -36292,7 +36292,7 @@ _Unlink_0042a34e	0042a34e	00519560
 ?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
 ??1CBaseClassNonCopyable@@QAE@XZ	0099a300	00a8e040
 ??0CCharString@N_0099aed0@@QAE@XZ	0099aed0	0055de90
-?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	012289f0
+?Invoke@AutoTinyThunkTarget@@QAEXXZ	0099eae0	01228ae7
 ?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	0099f2e0	004fe630
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	009ab020
 ??0CElement60_009de890@@QAE@ABU0@@Z	009de890	009e1870
@@ -46163,3 +46163,4 @@ __real@00000000	0122dedc	004df485
 __real@3b360b61	01238e00	00878b60
 __real@40c90fdb	0128f608	00b4ac10
 ?mult_to_stay_off_table@?BG@??DealCard@CTCTavernGameCardBlackjack@@QAEXXZ@4MA	01383c98	007daef0
+?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	00454cfa	004715ab

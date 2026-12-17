@@ -1,40 +1,53 @@
-# Agent B (PLAN5 round 13): state at the pause (2026-12-17)
-S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`; round-13 work in `$S/p4b/r13/`. Earlier notes: PAUSE_STATE_round12.md .. _round1.
-Round-13 scripts: gate13.sh / dry13.sh / reset13.sh / commit13.sh / dry_check13.sh (worktree wt_p4b13, removed at the pause; recreate it
-with `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b13 origin/FullDecomp`). **Owner rule (2026-12-17): agents never commit
-or push.** commit13.sh is retired: leave the finished kit in `$S/p4b/kits/<KIT>/` and message the coordinator (path, base, pass line, moves).
+# Agent B (PLAN5 round 14): state at the pause (2026-12-17)
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`; round-14 work in `$S/p4b/r14/`. Earlier notes: PAUSE_STATE_round13.md .. _round1.
+Round-14 scripts: gate14.sh / dry14.sh / reset14.sh / dry_check14.sh (worktree wt_p4b14, removed at the pause; recreate with
+`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b14 origin/FullDecomp`). Agents never commit or push (owner rule).
 
-## This round: P4B_R13A gated KIT_P4B_R13A_GATES_PASS at fb3fd5a425 (run 2), committed by the coordinator as ef80fc44ec, queued behind P4A_TR1
-- Kit `$S/p4b/kits/P4B_R13A` (132 rows, 133 tracker moves): 130 D5 CDefPointer<T> Release / ~ copies (8 one-PDB single-T; 122 multi-T
-  placed Release group then ~ group in FableWin module order, recorded in the new rebuild/oracles/placement_guesses.tsv), 0x005B3167
-  (0x0042AE90 private bound, OBJEQ), 0x00A609C0 (struct pair + private bound, LEAFEQ). Run 1 stopped only at step 10 (STRONGDEF.txt 416 KB;
-  fixed by the coordinator in fb3fd5a425).
-- Rulings this round: 0x01229B40 (+0x013BADD8 / 0x0121EF70) belongs to agent C; one-PDB rule covers nf426's single-T rows; multi-T rows
-  may land a best-guess placement (placement_guesses.tsv, empty basis, `placement:` evidence) only where the bytes cannot decide (measured:
-  all copies in a TU byte-identical, no relocations); boundary / count-mismatch rows stay HOLD; 0x0054E4F0 stays out of lane B (TRUTH).
+## This round: no kit built (context ran out during triage); measurements below are the state
+P4B_R13A was landing (queue start 13:28). Base read: origin/FullDecomp 8d3de68206 (+ P4A_TR1 8a6abe1f2f landed after).
 
-## Lane files ($S/p4b/r13)
-- K.tsv (132 kit lines), HAND.tsv, a.patch (005b3167), edit_a609c0.py, gen13.py (single-T), gen13b.py (plan-driven multi-T),
-  plan_mt.py -> mt_plan.tsv (placement plan: address member T symbol TU k n bound own), DALL.tsv (decisions), PG.tsv (placement lines),
-  build13.sh (reset, prep, apply, build), cc13.py (HEAD/new compile of one row), objdiff.py (whole-object COMDAT diff), dryaddrs.txt.
-- Measurements: aca830.orig + the T3 line in the kit (0x00ACA830 parents-first: 2 macros make the copy IDENTICAL, TU +31 / ~6 COMDATs).
+### Measured (r14/)
+1. **The brief's "T from the callers" premise is false for the small D5 groups.** callers.py (retail E8/E9 scan of the one exec
+   section .text): 121 of the 124 small-group addresses (Adopt 36, Assign@AutoTiny 26, Assign@CIVCP 16, ??4CIntelligentPointer 17,
+   CIntelligentPointer<CVillageTaskBase> ctor 7, Dest_val / Attach / ip_equal / pair / find_if) have NO caller; no absolute pointer either.
+   Only 0x0065E37E (6 calls from 0x00659EFC), 0x00788DA3 (1), 0x00946D80 (1) are called. rec.json spellings are `(self)` only.
+   They are unreferenced COMDAT copies: the evidence is R13A's kind (FableWin module name set + count-equal per TU run).
+2. **Adopt (36): all 36 retail bodies are byte-identical** (44 B, no relocations): the adopting `Reset(T*)` = Release(); Object = object.
+   Name by TU (tu14.py anchors + run.py contiguous same-object run): `?Reset@?$CIVCountedPointer@V<T>@@@@QAEXPAV<T>@@@Z` in lib TUs,
+   `CDefPointer<const T>::Reset` (QAEXPBV) in tc/thing TUs. Exact FableWin spellings: r14/resets.txt. Count-equal TU runs:
+   - single-T CIV: 0x00ABFA70 CFilenames@C3DMeshMaterial, 0x00AC6240 CMapFilenames@C3DMeshFileEngineMaterialChunk, 0x00A433F0
+     CData@CLipSyncDataBankEntry, 0x00A6AF40 CManagedTextureData, 0x00A94F70 CDeviceIndependent@CAnimatedBlock@N3DPrimitive,
+     0x00AF19F0 CEmitterData@CParticleEmitterInfo@NParticleEngine;
+   - multi-T CIV: animation_set 0x005E00D0 / 0x005E0130 (CAnimComponentMap ord 211 / CAnimComponentBase 230), lib_3d_animation_state
+     0x00A3C900 / 0x00A3C990 (C3DAnimationStateBase 25 / C3DAnimationBlendState::CSharedData 37), lib_mesh_data_bank 0x00A29A90 /
+     A29AE0 / A29B30 / A29B80 / A29CE0 = C3DMeshLODInfo / C3DMeshInfo::CMeshData / CPhysicsMesh / CPhysicsMeshInfo::CMeshData /
+     C3DAnimationInfo::CAnimationData: module order, and agree_pdb CCountedPointer anchors bracket it exactly as the module lists them
+     (0x00A299C0 Reset<C3DMesh2> < 4 IV copies < 0x00A29C50 Reset<C3DAnimation2> < 0x00A29CE0 < 0x00A29D20 Reset<CMeshDataBankEntry>),
+     so 0x00A29CE0 is placed by anchors, the other 4 by module order. Each IV Reset is preceded by its Release copy (the
+     ?Reset@AutoTinyCountedHandle stand-ins 0x00A29A30 / AC0 / B10 / B60 / CC0, 0x005E0110): same TU, same T, can join the kit.
+   - CDefPointer: single 0x006B0F70 CPhysicsDef, 0x006CA6C0 CHeroTitleDef, 0x00732550 CSpotLightDef, 0x00781280 CFlammableDef,
+     0x007A31D0 CSpecialAbilitiesLightningSpellDef; two-T tc_inventory_item 0x005D9E50/9FF0, thing_player_creature 0x006ADE10/E40.
+     engine/CDefPointer.h only DECLARES Reset (line 61): needs a guarded header body = a header kit (ask the coordinator, count includers).
+   - HOLD: `?` TU (0x0043EEC0, 0x005E8AD0, 0x0069C5C0, 0x006EF4C0, 0x00779B10, 0x009B1ED0, 0x009C9EE0, 0x009C9F40, 0x00B91480,
+     0x00BA7CC0) and ui_manager 0x0041BCD0 / 0x0041BD20 (0 Reset names in the module).
+3. **Probe (one build round, probe14.py + spec.tsv):** row = defines (CCHARSTRING, DEF_CLASS_BASE, CIVCOUNTEDPOINTEEBASE_CTOR,
+   CIVCOUNTEDPOINTER, CIVCOUNTEDPOINTER_RESET_ADOPT + the T header's own macro) + `template void CIVCountedPointer<T>::Reset(T*);`.
+   EQ to retail bytes (all 44 B): **0x00AC6240** (+FABLE_RETAIL_CCHUNKEDFILECHUNK/SUPERCHUNK/C3DMESHFILEENGINEMATERIALCHUNK) and
+   **0x00A94F70** (+FABLE_RETAIL_C3DPRIMITIVE2_ANIMATEDBLOCKS, FABLE_RETAIL_CANIMATEDBLOCK_DATA). Compile errors (T not complete or not
+   declared under the macro set tried): 0x00A6AF40, 0x005E0130, 0x00A3C900, 0x00A3C990, 0x00A29A90, 0x00A29B30, 0x00A29CE0 (C3DAnimationInfo.h
+   static assert), 0x005E00D0 compile TIMEOUT 150 s (CAnimationEntry.h). No T definition in any header: CFilenames, CLipSyncDataBankEntry::CData,
+   CEmitterData, C3DMeshInfo::CMeshData, CPhysicsMeshInfo::CMeshData (forward declarations only) -> header opt-ins or T3.
+4. **0x01229B40: decisions_check LANE FAIL** (`assigned to C, decision from B`; 0x013BADD8 too, assign/c C1/C3). Not staged: LEFT; the
+   brief's ruling section looks stale against PLAN5's lane files. Coordinator to re-route or move the address to assign/b.
+5. **Assign groups (26 + 16): void-shaped** (`... pop edi ; pop esi ; ret 4`, no `mov eax,this`), so `??4...QAEAAV0@ABV0@@Z` cannot emit
+   them. Before any build: grep the modules' decorated column for a void member taking a const reference; if none, a coordinator ruling
+   (P4A_TR1's "PDB signature cannot reproduce the bytes" case).
 
 ## Exact next steps
-1. P4B_R13A (ef80fc44ec) waits in the queue; the coordinator does its T3 strikes / rewords and takes 0x004D9B9F to TRUTH F2d.
-2. D5 left: 0x004044D0 / 0x00A9CB30 / 0x00A9CFB0 (one-PDB CIVCountedPointer, needs a header-row form) and lib_mesh_data_bank (10, CCountedPointer
-   / CIVCountedPointer names) - T3 lines in R13A. Smaller D5 groups: `?Adopt@CIVCP` 36, `?Assign@AutoTinyCountedHandle` 26, `?Assign@CIVCP` 16,
-   CIntelligentPointer 17 + 7: these rows have callers (Adopt is called), so T comes from the callers' member types; not started.
-   0x00428CBF now has a unique self (?CIVCountedPointer_Dest_val@...): needs a name or basis.
-3. Then C6 by container class, largest unit first (`__uninitialized_copy<>()` 144, `list<>` 129, `_List_base<>` 109, `__copy<>()` 108, ...):
-   placeholder element types (CUnprovenRecord*, N<addr>::Element) need the real T from the callers; one shared model per kit (STL2 pattern).
-4. 0x006F5C10 truth-fix (STL-R2: 30 includers with FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY; PAUSE_STATE_round8 lines 12-16) and the
-   C6 leftovers (round 9/10 notes) are still unstarted.
-5. 0x005F9E60 / 0x005F9EA5 `_M_create_node` route: unstarted (T3 P4B_R7FIX2).
-
-## Lessons (measured)
-- respell_batch reverts a row whose new TEST gains a local model of a class with a shared header (SHARED_HEADER_AVAILABLE): write tests as
-  self-contained models with other class names (DefHandleModel), as EP7 did.
-- A self respell off a stand-in whose catalog name is a stand-in lands as `catalog_standin` unless the kit carries ORACLE_EDITS `name` lines.
-- Moving one address off a shared stand-in self can move the other sharer (0x00428CBF standin -> agree_unverified): take EXPECTED_MOVES from the dry run.
-- A large new-self kit makes 6b's listing big (fixed: strongdef_check writes OUTSIDE_COPIES / SAME_COPIES side files).
-- orphan_cache is now warm (13,409 hits): definer checks are minutes, not half an hour.
+1. Adopt kit (P4B_R14A) after P4B_R13A lands (placement_guesses.tsv then exists): fix the macro sets of the 7 failing Ts (read each T header's
+   guards and a landed sibling row's define block, as done for 0x00AC6240 from row 0x00AC5770), add the Release partners of the placed TUs,
+   then DECISIONS.tsv (single-T: empty basis, one-PDB evidence; multi-T: placement lines; decisions_check passed for the 6 single-T lines),
+   respell_batch build with ORACLE_EDITS/CATALOG_EDITS name+Module lines and self-contained DefHandleModel-style tests (R13A pattern, gen13b.py).
+   Expected yield about 9-15 rows; under 5 do not build alone.
+2. CDefPointer Reset rows (9): header kit question to the coordinator (CDefPointer.h Reset body opt-in; includer count first).
+3. Then brief items 2-5 unchanged (C6 by container class; 0x006F5C10; `_M_create_node`; parents-first 0x00ACA830 stays T3).

@@ -7,7 +7,7 @@ for n in $E/new/*.cpp; do b=$(basename $n .cpp); a=${b##*_}; h=$(ls rebuild/src/
   [ -f $E/obj/$a.head.obj ] || python3 $S/p4a/vft2/cc.py $a $h $E/obj/$a.head.obj > /dev/null
   rm -f $E/obj/$a.new.obj; python3 $S/p4a/vft2/cc.py $a $n $E/obj/$a.new.obj > $E/obj/$a.new.log 2>&1; [ -f $E/obj/$a.new.obj ] || { echo "$a COMPILE_FAIL $(grep -m2 error $E/obj/$a.new.log)"; continue; }
   { printf 'old\tnew\n'; awk -F'\t' -v a=$a '$1==a{print $2"\t"$3}' $E/edits.tsv | sort -u; } > $E/obj/$a.map
-  leaf=$(grep -m1 '^// Leaf:' $n | sed 's|^// Leaf: *||'); hleaf=$(grep -m1 "^// Leaf:" $h | sed "s|^// Leaf: *||"); [ -z "$hleaf" ] && hleaf=$(awk -F"\t" -v a=$a '$1==a{print $2}' rebuild/oracles/self_symbols.tsv)
+  leaf=$(grep -m1 '^// Leaf:' $n | sed 's|^// Leaf: *||'); hleaf=$(awk -F"\t" -v a=$a '$1==a{print $2}' rebuild/oracles/self_symbols.tsv); [ -z "$hleaf" ] && hleaf=$(grep -m1 "^// Leaf:" $h | sed "s|^// Leaf: *||")
   r=$(python3 $KT/leafeq.py $E/obj/$a.head.obj $E/obj/$a.new.obj "$hleaf" "$leaf" $E/obj/$a.map 2>&1 | tail -1)
   d=$(diff <(python3 $S/p4a/vft2/cmpc.py $E/obj/$a.head.obj) <(python3 $S/p4a/vft2/cmpc.py $E/obj/$a.new.obj) | grep -c '^[<>]')
   u=$(diff <(python3 $S/p4a/e3c/usyms.py $E/obj/$a.head.obj | sort) <(python3 $S/p4a/e3c/usyms.py $E/obj/$a.new.obj | sort) | grep '^[<>]' | tr '\n' ' ')

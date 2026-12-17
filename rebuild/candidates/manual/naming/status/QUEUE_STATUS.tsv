@@ -2327,47 +2327,47 @@ line	tag	address	correct_symbol	status	other_spellings
 2700	c661	00768bc0	??0AttackParticleAndEndPoints@@QAE@XZ	open	??0CQuestThingEntry_00768bc0@@QAE@XZ
 2701	c661	00527950	?_M_erase@?$_Rb_tree@UCUnprovenKey_00527950@@UCUnprovenValue_00527950@@UCUnprovenKeyOfValue_00527950@@U?$less@UCUnprovenKey_00527950@@@std@@V?$allocator@UCUnprovenValue_00527950@@@5@@std@@AAEXPAU?$_Rb_tree_node@UCUnprovenValue_00527950@@@2@@Z	open	?Detach_00527950@CTCCarryable@@QAEXI@Z || ?Erase@CRetailTree_erase00527950@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_K_K@std@@U?$_Select1st@U?$pair@$$CB_K_K@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_K_K@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_K_K@std@@@2@@Z
 2702	c661	013b8a8c	?TCsToBeRemoved@CThing@@2V?$_Rb_tree@UCUnprovenKey_00527950@@UCUnprovenValue_00527950@@UCUnprovenKeyOfValue_00527950@@U?$less@UCUnprovenKey_00527950@@@std@@V?$allocator@UCUnprovenValue_00527950@@@5@@std@@A	open	?UIDsToReplaceWithUID@NThingManager@@3V?$map@_K_KU?$less@_K@std@@V?$allocator@U?$pair@$$CB_K_K@std@@@2@@std@@A
-2703	c661	013b86f4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3dd4413a@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b86f4@@3UAutoTinyThunkTarget@@A
-2704	c661	013b8778	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5861593c@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8778@@3UAutoTinyThunkTarget@@A
-2705	c661	013b8798	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xed1f4720@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8798@@3UAutoTinyThunkTarget@@A
-2706	c661	013b89d4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3b0c6050@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b89d4@@3UAutoTinyThunkTarget@@A
-2707	c661	013b8a7c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5c8fffb5@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8a7c@@3UAutoTinyThunkTarget@@A
+2703	c661	013b86f4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3dd4413a@@3VCCharString@@A
+2704	c661	013b8778	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5861593c@@3VCCharString@@A
+2705	c661	013b8798	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xed1f4720@@3VCCharString@@A
+2706	c661	013b89d4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3b0c6050@@3VCCharString@@A
+2707	c661	013b8a7c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x5c8fffb5@@3VCCharString@@A
 2708	c661	013b8b4c	?TITLE_NAME@?A0x<TU	open	?TITLE_NAME@?A0x04afc15b@@3VCCharString@@A || ?TITLE_NAME@?A0x092419e5@@3VCCharString@@A || ?TITLE_NAME@?A0x5c253dec@@3VCCharString@@A || ?TITLE_NAME@?A0x79dc3622@@3VCCharString@@A || ?TITLE_NAME@?A0xa14b6051@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8b4c@@3UAutoTinyThunkTarget@@A
-2709	c661	013b8b50	?ITEM_DESCRIPTION_STRING@?A0x<TU	open	?ITEM_DESCRIPTION_STRING@?A0x0aef6d1a@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8b50@@3UAutoTinyThunkTarget@@A
-2710	c661	013b8b54	?ITEM_NAME_TABLE_STRING@?A0x<TU	open	?ITEM_NAME_TABLE_STRING@?A0x9cd466f2@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8b54@@3UAutoTinyThunkTarget@@A
-2711	c661	013b8b58	?ITEM_ICON_STRING@?A0x<TU	open	?ITEM_ICON_STRING@?A0x4089f8b2@@3VCCharString@@A || ?g_AutoTinyThunkObject_013b8b58@@3UAutoTinyThunkTarget@@A
-2712	c661	013ba878	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xdd92888c@@3VCCharString@@A || ?g_AutoTinyThunkObject_013ba878@@3UAutoTinyThunkTarget@@A
-2713	c661	013ba884	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x8d516dee@@3VCCharString@@A || ?g_AutoTinyThunkObject_013ba884@@3UAutoTinyThunkTarget@@A
-2714	c661	013ba894	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x361ea95f@@3VCCharString@@A || ?g_AutoTinyThunkObject_013ba894@@3UAutoTinyThunkTarget@@A
-2715	c661	013bab18	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x401eb551@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bab18@@3UAutoTinyThunkTarget@@A
-2716	c661	013bab1c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf34eebc5@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bab1c@@3UAutoTinyThunkTarget@@A
-2717	c661	013bab28	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc30fb71b@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bab28@@3UAutoTinyThunkTarget@@A
-2718	c661	013bab80	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xde18b8ce@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bab80@@3UAutoTinyThunkTarget@@A
+2709	c661	013b8b50	?ITEM_DESCRIPTION_STRING@?A0x<TU	open	?ITEM_DESCRIPTION_STRING@?A0x0aef6d1a@@3VCCharString@@A
+2710	c661	013b8b54	?ITEM_NAME_TABLE_STRING@?A0x<TU	open	?ITEM_NAME_TABLE_STRING@?A0x9cd466f2@@3VCCharString@@A
+2711	c661	013b8b58	?ITEM_ICON_STRING@?A0x<TU	open	?ITEM_ICON_STRING@?A0x4089f8b2@@3VCCharString@@A
+2712	c661	013ba878	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xdd92888c@@3VCCharString@@A
+2713	c661	013ba884	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x8d516dee@@3VCCharString@@A
+2714	c661	013ba894	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x361ea95f@@3VCCharString@@A
+2715	c661	013bab18	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x401eb551@@3VCCharString@@A
+2716	c661	013bab1c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf34eebc5@@3VCCharString@@A
+2717	c661	013bab28	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc30fb71b@@3VCCharString@@A
+2718	c661	013bab80	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xde18b8ce@@3VCCharString@@A
 2719	c661	013babc8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x84f2406a@@3VCCharString@@A || ?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xdfc9ea1d@@3VCCharString@@A || ?g_AutoTinyThunkObject_013babc8@@3UAutoTinyThunkTarget@@A
-2720	c661	013bad2c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7279e915@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bad2c@@3UAutoTinyThunkTarget@@A
-2721	c661	013bada4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x2b7c9161@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bada4@@3UAutoTinyThunkTarget@@A
-2722	c661	013bada8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3b43a52b@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bada8@@3UAutoTinyThunkTarget@@A
-2723	c661	013baddc	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x15fa76f0@@3VCCharString@@A || ?g_AutoTinyThunkObject_013baddc@@3UAutoTinyThunkTarget@@A
-2724	c661	013bade4	?BOASTING_CROWD_HOOK_QUEST_NAME@?A0x<TU	open	?BOASTING_CROWD_HOOK_QUEST_NAME@?A0xde083fb7@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bade4@@3UAutoTinyThunkTarget@@A
+2720	c661	013bad2c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7279e915@@3VCCharString@@A
+2721	c661	013bada4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x2b7c9161@@3VCCharString@@A
+2722	c661	013bada8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3b43a52b@@3VCCharString@@A
+2723	c661	013baddc	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x15fa76f0@@3VCCharString@@A
+2724	c661	013bade4	?BOASTING_CROWD_HOOK_QUEST_NAME@?A0x<TU	open	?BOASTING_CROWD_HOOK_QUEST_NAME@?A0xde083fb7@@3VCCharString@@A
 2725	c661	013bade8	?BOASTING_CROWD_MEMBER_SCRIPT_NAME@?A0x<TU	open	?BOASTING_CROWD_MEMBER_SCRIPT_NAME@?A0xce370bfd@@3VCCharString@@A || ?BOASTING_CROWD_MEMBER_SCRIPT_NAME@?A0xf46e21ba@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bade8@@3UAutoTinyThunkTarget@@A
 2726	c661	013badec	?BOASTING_CROWD_MARKER_SCRIPT_NAME@?A0x<TU	open	?BOASTING_CROWD_MARKER_SCRIPT_NAME@?A0x65104ce4@@3VCCharString@@A || ?BOASTING_CROWD_MARKER_SCRIPT_NAME@?A0xfe765723@@3VCCharString@@A || ?g_AutoTinyThunkObject_013badec@@3UAutoTinyThunkTarget@@A
-2727	c661	013badf0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x90fad426@@3VCCharString@@A || ?g_AutoTinyThunkObject_013badf0@@3UAutoTinyThunkTarget@@A
-2728	c661	013badf4	?STrapUntriggeredAnimName@?A0x<TU	open	?STrapUntriggeredAnimName@?A0x0b1f85b3@@3VCCharString@@A || ?g_AutoTinyThunkObject_013badf4@@3UAutoTinyThunkTarget@@A
+2727	c661	013badf0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x90fad426@@3VCCharString@@A
+2728	c661	013badf4	?STrapUntriggeredAnimName@?A0x<TU	open	?STrapUntriggeredAnimName@?A0x0b1f85b3@@3VCCharString@@A
 2729	c661	013badf8	?STrapTrigger@?A0x<TU	open	?STrapTrigger@?A0x786a9ec1@@3VCCharString@@A || ?STrapTrigger@?A0xf2fa07dc@@3VCCharString@@A || ?g_AutoTinyThunkObject_013badf8@@3UAutoTinyThunkTarget@@A
 2730	c661	013badfc	?STrapReset@?A0x<TU	open	?STrapReset@?A0x3e9f1935@@3VCCharString@@A || ?STrapReset@?A0xbede6206@@3VCCharString@@A || ?STrapReset@?A0xf2fa07dc@@3VCCharString@@A || ?g_AutoTinyThunkObject_013badfc@@3UAutoTinyThunkTarget@@A
-2731	c661	013bae08	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x73696fd0@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bae08@@3UAutoTinyThunkTarget@@A
-2732	c661	013bae0c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x63565b9a@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bae0c@@3UAutoTinyThunkTarget@@A
-2733	c661	013bae6c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x269d2b08@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bae6c@@3UAutoTinyThunkTarget@@A
-2734	c661	013baf58	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf7794bc3@@3VCCharString@@A || ?g_AutoTinyThunkObject_013baf58@@3UAutoTinyThunkTarget@@A
-2735	c661	013bafa0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xd1df023d@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bafa0@@3UAutoTinyThunkTarget@@A
-2736	c661	013bafa4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc1e03677@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bafa4@@3UAutoTinyThunkTarget@@A
-2737	c661	013bb668	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xe60242f2@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bb668@@3UAutoTinyThunkTarget@@A
-2738	c661	013bb694	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7edc6e07@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bb694@@3UAutoTinyThunkTarget@@A
-2739	c661	013bb6c0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x6ee35a4d@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bb6c0@@3UAutoTinyThunkTarget@@A
-2740	c661	013bb734	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xea605068@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bb734@@3UAutoTinyThunkTarget@@A
-2741	c661	013bb740	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0bc56c7d@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bb740@@3UAutoTinyThunkTarget@@A
-2742	c661	013bc3a0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3af106f4@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bc3a0@@3UAutoTinyThunkTarget@@A
-2743	c661	013bc3a8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x42531127@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bc3a8@@3UAutoTinyThunkTarget@@A
+2731	c661	013bae08	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x73696fd0@@3VCCharString@@A
+2732	c661	013bae0c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x63565b9a@@3VCCharString@@A
+2733	c661	013bae6c	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x269d2b08@@3VCCharString@@A
+2734	c661	013baf58	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xf7794bc3@@3VCCharString@@A
+2735	c661	013bafa0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xd1df023d@@3VCCharString@@A
+2736	c661	013bafa4	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xc1e03677@@3VCCharString@@A
+2737	c661	013bb668	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xe60242f2@@3VCCharString@@A
+2738	c661	013bb694	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x7edc6e07@@3VCCharString@@A
+2739	c661	013bb6c0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x6ee35a4d@@3VCCharString@@A
+2740	c661	013bb734	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0xea605068@@3VCCharString@@A
+2741	c661	013bb740	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x0bc56c7d@@3VCCharString@@A
+2742	c661	013bc3a0	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x3af106f4@@3VCCharString@@A
+2743	c661	013bc3a8	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x<TU	open	?REACTION_MANAGER_DEF_INSTANTIATION_NAME@?A0x42531127@@3VCCharString@@A
 2744	c659	005cc772	?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ	closed	
 2745	c659	005d9830	?IsExpression@CTCInventoryItem@@SI_NJ@Z	closed	
 2746	c659	005d96f0	?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	closed	
@@ -2456,8 +2456,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2829	c666	009fcba0	?Uninitialise@CGraphicFrameData@@QAEXXZ	closed	
 2830	c666	009fc550	??1CResource@@UAE@XZ	partial	?Dtor@CActionUseDef@@QAEXXZ || ?Dtor@CCarrySlotDef@@QAEXXZ || ?Dtor@CContextSensitiveItemDef@@QAEXXZ || ?Dtor@CDragonActionHoverDef@@QAEXXZ || ?Dtor@CManagedTextureOwner@@QAEXXZ || ?Dtor@CSmashableDef@@QAEXXZ || ?Dtor@CTCNoiseDef@@QAEXXZ || ?Dtor_009fc550@T@@QAEXXZ
 2831	c666	009e3870	?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ	closed	
-2832	c666	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	partial	?Transfer@CPersistContext@@QAEXAA_N@Z
-2833	c666	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	partial	?TransferBinary@CPersistContext@@QAEXPAJ@Z
+2832	c666	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	closed	
+2833	c666	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	closed	
 2834	c666	0099eae0	??1CCharString@@QAE@XZ	partial	??1A@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubObj@@QAE@XZ 
 2839	c667	009aa780	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@Z	closed	
 2840	c667	008f7860	?IsToCreateCombatParticleEffects@NCombatActionHelpers@@YI_NABVCThing@@PBV2@@Z	closed	
@@ -3405,8 +3405,8 @@ line	tag	address	correct_symbol	status	other_spellings
 3893	c706	004874d0	?IsFirstPersonTargeting@CPlayer@@QBE_NXZ	closed	
 3894	c706	004c7a10	?PeekPlayer@CThing@@QBEABVCPlayer@@XZ	closed	
 3895	c706	006868f0	?OnKill@CTCBase@@UAEXXZ	closed	
-3896	c706	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	partial	?Transfer@CPersistContext@@QAEXAA_N@Z
-3897	c706	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	partial	?Transfer@CPersistContext@@QAEXAAM@Z || ?TransferBinary@CPersistContext@@QAEXPAM@Z
+3896	c706	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	closed	
+3897	c706	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	closed	
 3898	c706	00c77650	??_GCVtable_012bf0c8@@UAEPAXI@Z	open	?VecDel@T@@QAEPAXI@Z
 3899	c706	006af780	?UpdateInterpolation@CTCPhysicsBase@@MAEXXZ	closed	
 3900	c706	00be5c60	?GetEdgeStrip@CLandscapeBackgroundPatch@@QAEPAVCPatchTesselationEdgeStrip@@W4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	closed	
@@ -5190,7 +5190,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7116	land1011v	0139c988	?g_SalCaps@@3U_CCAPS@@A	partial	?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A || ?g_audioConfig@@3USAudioConfig@@A || ?g_defaults_0139c988@@3USBlock160@@A || ?g_record_0139c988@@3USRecord_00c4d340@@A || ?g_voiceCaps@@3PAUSVoiceCaps@@A
 7117	land1011v	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	partial	?Game_013b86a0@@3PAUGame@@A || ?g_pApplication@@3PAUCApplication@@A || ?g_pEngine@@3PAVCEngine@@A || ?g_pWorld@@3PAVCWorld@@A
 7118	land1011v	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8790@@3PAUCGameUI_Retail
-7119	land1011v	013bb6f0	?GET_UP_FROM_FLOOR_ANIM_NAME@@3VCCharString@@A	open	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x30923eac@@3VCCharString@@A || ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x4ae0ba66@@3VCCharString@@A || ?g_AutoTinyThunkObject_013bb6f0@@3UAutoTinyThunkTarget@@A
+7119	land1011v	013bb6f0	?GET_UP_FROM_FLOOR_ANIM_NAME@@3VCCharString@@A	open	?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x30923eac@@3VCCharString@@A || ?GET_UP_FROM_FLOOR_ANIM_NAME@?A0x4ae0ba66@@3VCCharString@@A
 7122	land1011v	013caa90	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A	closed	
 7123	land1011v	013ce558	?GFastOneOverSqrtTable@@3PAKA	closed	
 7124	land1011v	013d28d4	?CurrentAlignment@CMemoryAllocatorBase@@1KA	partial	?g_AllocatorAlignment@@3KA || ?g_CurrentAlignment@@3KA || ?g_LastAllocatorUsage_013d28d4@@3JA || ?g_LastAllocatorUsage_013d28d4@@3KA
@@ -6096,39 +6096,39 @@ line	tag	address	correct_symbol	status	other_spellings
 8090	land1011bx	00842150	??0CCreatureAction_DropGenericBox@@QAE@AAVCThingCreatureBase@@@Z	closed	
 8091	land1011bx	008e5670	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ	closed	
 8092	land1011bx	004874d0	?IsFirstPersonTargeting@CPlayer@@QBE_NXZ	closed	
-8093	land1011by	00451e59	??$Transfer@W4EInventoryActionType@@@CPersistContext@@QAEXAAW4EInventoryActionType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EInventoryActionType@@@Z
-8094	land1011by	00451efd	??$Transfer@W4ETCInterfaceType@@@CPersistContext@@QAEXAAW4ETCInterfaceType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4ETCInterfaceType@@@Z
-8095	land1011by	00451fa1	??$Transfer@W4EInventoryObjectOrientation@@@CPersistContext@@QAEXAAW4EInventoryObjectOrientation@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EInventoryObjectOrientation@@@Z
-8096	land1011by	00452045	??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z
-8097	land1011by	00452086	??$Transfer@W4EUIInventoryCategory@@@CPersistContext@@QAEXAAW4EUIInventoryCategory@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EUIInventoryCategory@@@Z
-8098	land1011by	004521b2	??$Transfer@W4ENoiseType@@@CPersistContext@@QAEXAAW4ENoiseType@@@Z	partial	?TransferA@CPersistContext@@QAEXPAH@Z
-8099	land1011by	004526f7	??$Transfer@W4EContextSensitiveType@@@CPersistContext@@QAEXAAW4EContextSensitiveType@@@Z	partial	?PersistA_004526f7@CPersistContext@@QAEXPAX@Z
-8100	land1011by	0045290a	??$Transfer@W4EHeroTitle@@@CPersistContext@@QAEXAAW4EHeroTitle@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EHeroTitle@@@Z
-8101	land1011by	00452a60	??$Transfer@W4ECompositeBlendType@@@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z
-8102	land1011by	00452e01	??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z	partial	?Accept@CTransferData@@QAEXPAX@Z
+8093	land1011by	00451e59	??$Transfer@W4EInventoryActionType@@@CPersistContext@@QAEXAAW4EInventoryActionType@@@Z	closed	
+8094	land1011by	00451efd	??$Transfer@W4ETCInterfaceType@@@CPersistContext@@QAEXAAW4ETCInterfaceType@@@Z	closed	
+8095	land1011by	00451fa1	??$Transfer@W4EInventoryObjectOrientation@@@CPersistContext@@QAEXAAW4EInventoryObjectOrientation@@@Z	closed	
+8096	land1011by	00452045	??$Transfer@W4ETutorialCategory@@@CPersistContext@@QAEXAAW4ETutorialCategory@@@Z	closed	
+8097	land1011by	00452086	??$Transfer@W4EUIInventoryCategory@@@CPersistContext@@QAEXAAW4EUIInventoryCategory@@@Z	closed	
+8098	land1011by	004521b2	??$Transfer@W4ENoiseType@@@CPersistContext@@QAEXAAW4ENoiseType@@@Z	closed	
+8099	land1011by	004526f7	??$Transfer@W4EContextSensitiveType@@@CPersistContext@@QAEXAAW4EContextSensitiveType@@@Z	closed	
+8100	land1011by	0045290a	??$Transfer@W4EHeroTitle@@@CPersistContext@@QAEXAAW4EHeroTitle@@@Z	closed	
+8101	land1011by	00452a60	??$Transfer@W4ECompositeBlendType@@@CPersistContext@@QAEXAAW4ECompositeBlendType@@@Z	closed	
+8102	land1011by	00452e01	??$Transfer@W4EHeroAbility@@@CPersistContext@@QAEXAAW4EHeroAbility@@@Z	closed	
 8103	land1011by	00454cfa	??$Transfer@W4EReverbEnvironmentType@@@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z
-8104	land1011by	004555f8	??$Transfer@W4EInventoryCategoryIdentifier@NInventory@@@CPersistContext@@QAEXAAW4EInventoryCategoryIdentifier@NInventory@@@Z	partial	??$Transfer@W4EInventoryCategoryIdentifier@@@CPersistContext@@QAEXAAW4EInventoryCategoryIdentifier@@@Z
-8105	land1011by	00455712	??$Transfer@W4EMessageEventType@@@CPersistContext@@QAEXAAW4EMessageEventType@@@Z	partial	?TransferB_00455712@CPersistContext@@QAEXPAX@Z
-8106	land1011by	004557b6	??$Transfer@W4EReactionSpeechType@@@CPersistContext@@QAEXAAW4EReactionSpeechType@@@Z	partial	?TransferC@CPersistContext@@QAEXPAX@Z
-8107	land1011by	00456ad9	??$Transfer@W4EGameEventType@@@CPersistContext@@QAEXAAW4EGameEventType@@@Z	partial	?TransferGameEvent@CPersistContext@@QAEXAAH@Z
-8108	land1011by	00456c21	??$Transfer@W4EExpressionInventoryType@@@CPersistContext@@QAEXAAW4EExpressionInventoryType@@@Z	partial	?TransferExpressionType@CPersistContext@@QAEXAAH@Z
-8109	land1011by	00459042	??$Transfer@W4EDamageAttribute@@@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z
-8110	land1011by	00459363	??$Transfer@W4ECreatureAbility@@@CPersistContext@@QAEXAAW4ECreatureAbility@@@Z	partial	?Xfer_00459363@CPersistContext@@QAEXPAX@Z
-8111	land1011by	0045990b	??$Transfer@W4EMinimapThemeType@@@CPersistContext@@QAEXAAW4EMinimapThemeType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EMinimapThemeType@@@Z
-8112	land1011by	004599af	??$Transfer@W4EWaterType@@@CPersistContext@@QAEXAAW4EWaterType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EWaterType@@@Z
-8113	land1011by	00469b8a	??$Transfer@W4EHeroExperienceStatCategory@@@CPersistContext@@QAEXAAW4EHeroExperienceStatCategory@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EHeroExperienceStatCategory@@@Z
+8104	land1011by	004555f8	??$Transfer@W4EInventoryCategoryIdentifier@NInventory@@@CPersistContext@@QAEXAAW4EInventoryCategoryIdentifier@NInventory@@@Z	closed	
+8105	land1011by	00455712	??$Transfer@W4EMessageEventType@@@CPersistContext@@QAEXAAW4EMessageEventType@@@Z	closed	
+8106	land1011by	004557b6	??$Transfer@W4EReactionSpeechType@@@CPersistContext@@QAEXAAW4EReactionSpeechType@@@Z	closed	
+8107	land1011by	00456ad9	??$Transfer@W4EGameEventType@@@CPersistContext@@QAEXAAW4EGameEventType@@@Z	closed	
+8108	land1011by	00456c21	??$Transfer@W4EExpressionInventoryType@@@CPersistContext@@QAEXAAW4EExpressionInventoryType@@@Z	closed	
+8109	land1011by	00459042	??$Transfer@W4EDamageAttribute@@@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z	closed	
+8110	land1011by	00459363	??$Transfer@W4ECreatureAbility@@@CPersistContext@@QAEXAAW4ECreatureAbility@@@Z	closed	
+8111	land1011by	0045990b	??$Transfer@W4EMinimapThemeType@@@CPersistContext@@QAEXAAW4EMinimapThemeType@@@Z	closed	
+8112	land1011by	004599af	??$Transfer@W4EWaterType@@@CPersistContext@@QAEXAAW4EWaterType@@@Z	closed	
+8113	land1011by	00469b8a	??$Transfer@W4EHeroExperienceStatCategory@@@CPersistContext@@QAEXAAW4EHeroExperienceStatCategory@@@Z	closed	
 8114	land1011by	0046f8da	??$Transfer@W4ECombatCreatureType@@@CPersistContext@@QAEXAAW4ECombatCreatureType@@@Z	closed	
 8115	land1011by	0046f97e	??$Transfer@W4ECombatStrikeRecoilStyle@@@CPersistContext@@QAEXAAW4ECombatStrikeRecoilStyle@@@Z	closed	
 8116	land1011by	00479187	??$Transfer@W4EDialogueLayer@NSpeechGainManager@@@CPersistContext@@QAEXAAW4EDialogueLayer@NSpeechGainManager@@@Z	closed	
 8117	land1011by	0047922b	??$Transfer@W4ECrimeSeverity@@@CPersistContext@@QAEXAAW4ECrimeSeverity@@@Z	closed	
-8118	land1011by	004dddac	??$Transfer@W4EPointLightChannelEffect@@@CPersistContext@@QAEXAAW4EPointLightChannelEffect@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EPointLightChannelEffect@@@Z
-8119	land1011by	004ddecb	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXAAW4EHeroTrainingStatus@@@Z	partial	?Transfer_004ddecb@CPersistContext@@QAEXPAUCMember@@@Z
-8120	land1011by	004de019	??$Transfer@W4EPerceivedThingType@@@CPersistContext@@QAEXAAW4EPerceivedThingType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EPerceivedThingType@@@Z
-8121	land1011by	004de566	??$Transfer@W4EGiftType@@@CPersistContext@@QAEXAAW4EGiftType@@@Z	partial	?Transfer_004de566@CPersistContext@@QAEXPAUCMember@@@Z
-8122	land1011by	004dedda	??$Transfer@W4EWallMountEffects@@@CPersistContext@@QAEXAAW4EWallMountEffects@@@Z	partial	?Transfer_004dedda@CPersistContext@@QAEXPAH@Z
+8118	land1011by	004dddac	??$Transfer@W4EPointLightChannelEffect@@@CPersistContext@@QAEXAAW4EPointLightChannelEffect@@@Z	closed	
+8119	land1011by	004ddecb	??$Transfer@W4EHeroTrainingStatus@@@CPersistContext@@QAEXAAW4EHeroTrainingStatus@@@Z	closed	
+8120	land1011by	004de019	??$Transfer@W4EPerceivedThingType@@@CPersistContext@@QAEXAAW4EPerceivedThingType@@@Z	closed	
+8121	land1011by	004de566	??$Transfer@W4EGiftType@@@CPersistContext@@QAEXAAW4EGiftType@@@Z	closed	
+8122	land1011by	004dedda	??$Transfer@W4EWallMountEffects@@@CPersistContext@@QAEXAAW4EWallMountEffects@@@Z	closed	
 8123	land1011by	004e850a	??$Transfer@W4EVillageStanceToHero@@@CPersistContext@@QAEXAAW4EVillageStanceToHero@@@Z	closed	
-8124	land1011by	004e8ee8	??$Transfer@W4EWeaponType@@@CPersistContext@@QAEXAAW4EWeaponType@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EWeaponType@@@Z
-8125	land1011by	004e8f8c	??$Transfer@W4EWeaponClass@@@CPersistContext@@QAEXAAW4EWeaponClass@@@Z	partial	?Transfer@CPersistContext@@QAEXAAW4EWeaponClass@@@Z
+8124	land1011by	004e8ee8	??$Transfer@W4EWeaponType@@@CPersistContext@@QAEXAAW4EWeaponType@@@Z	closed	
+8125	land1011by	004e8f8c	??$Transfer@W4EWeaponClass@@@CPersistContext@@QAEXAAW4EWeaponClass@@@Z	closed	
 8126	land1011by	00431493	??$TransferMap@JVCCharString@@@CPersistContext@@QAEXAAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	closed	
 8127	land1011by	0045da65	??$TransferMap@MW4ETargetingType@@@CPersistContext@@QAEXAAV?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@@Z	partial	?Transfer@CPersistContext@@QAEXAAUCTargetingRangeMap@@@Z
 8128	land1011by	0045dee9	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z	partial	?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinionReactionType@@_N@@@Z || ?Transfer@CPersistContext@@QAEXAAVCReactionEnabledMap@@@Z
@@ -6150,7 +6150,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8144	land1011by	004ec5fa	??$TransferMap@VCDefString@@W4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@VCDefString@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@4@@std@@@Z	closed	
 8145	land1011by	004ec825	??$TransferMap@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@@std@@@Z	closed	
 8146	land1011by	004ecd36	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z	partial	?Transfer@CPersistContext@@QAEXAAUCOpinionAttitudeFloatMap@@@Z
-8147	land1011by	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	partial	?Transfer@CPersistContext@@QAEXAA_N@Z
+8147	land1011by	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	closed	
 8148	land1011by	004314c8	??$GFSerialiseMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	closed	
 8149	land1011by	0043151d	??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	closed	
 8150	land1011by	0045df1e	??$GFSerialiseMapBinaryOut@_NW4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z	closed	
