@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?AdjustHeap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cbed0	004cd130	respell_batch P4B_R22A: every binder of this spelling is respelt (004cd130)
+delete	?AdjustHeap_00680750@@YIXPAUSPair@@JJU1@USLess@@@Z	00680750	00680e00	respell_batch P4B_R22A: every binder of this spelling is respelt (00680e00)
+delete	?AdjustHeap_0088ca20@@YIXPAUSPair@@JJU1@USLess@@@Z	0088ca20	0088cea0	respell_batch P4B_R22A: every binder of this spelling is respelt (0088cea0)
+delete	?AdjustHeap_009b2ff0@@YIXPAUSPair@@JJU1@USLess@@@Z	009b2ff0	009b5bb0	respell_batch P4B_R22A: every binder of this spelling is respelt (009b5bb0)
+delete	?AdjustHeap_009b3060@@YIXPAUSPair@@JJU1@USLess@@@Z	009b3060	009b5c10	respell_batch P4B_R22A: every binder of this spelling is respelt (009b5c10)
+delete	?__pop_heap@@YIXPAUSCountedPointerPair@@00U1@UCKeyPairCompareLess@@PAH@Z	006ba180	006ba830	respell_batch P4B_R22A: every binder of this spelling is respelt (006ba830)

@@ -1,0 +1,5 @@
+007a3b60|0|engine/CThingCompare_NearestToPos.h|class CThing;|X|X|X
+00bee990|1|D:FABLE_RETAIL_PASS22_STATIC_MESH_RENDER;engine/CVectorMap.h;engine/CCompositeSurfaceInfo.h||long|CCompositeSurfaceInfo|CKeyPairCompareLess
+00bef350|1|D:FABLE_RETAIL_STLP_VECTOR_C;engine/CRGBColour.h;engine/CVectorMap.h;engine/CEngineTextureDecal.h||std::pair<long,long>|CEngineTextureDecal|CKeyPairCompareLess
+006bf0e0|1|engine/CVectorMap.h;engine/CMusicManager.h||long|CMusicManager::CRegisteredMusicEntry|CKeyPairCompareLess
+009b8ca0|1|engine/CVectorMap.h;engine/CDefinitionManager.h||unsigned long|CDefinitionManager::CDefClassInfo|CKeyPairCompareLess
