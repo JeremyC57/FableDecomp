@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00662170   MATCH            PASS   GetCombatType
+00667c00   WARN SHARED_HEADER_AVAILABLE CCombatTypeDef (engine/CCombatTypeDef.h)
+00667c00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00667c00   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00667c00   RELOCATION_MATCH PASS   GetPrefferedCombatDistance
+
+WINS: 2
+  00662170 MATCH _global::?GetCombatType@CThingCreatureBase@@QBEJXZ
+  00667c00 RELOCATION_MATCH CThingCreatureBase::?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ

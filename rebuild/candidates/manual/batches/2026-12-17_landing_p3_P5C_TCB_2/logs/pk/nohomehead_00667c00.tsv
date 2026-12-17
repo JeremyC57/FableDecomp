@@ -1,0 +1,5 @@
+??1?$CDefPointer@VCCombatTypeDef@@@@QAE@XZ
+??B?$CDefPointer@VCCombatTypeDef@@@@QBEPAVCCombatTypeDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ

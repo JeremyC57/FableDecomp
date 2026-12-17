@@ -1,0 +1,7 @@
+# leaf ?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CDefPointer@$$CBVCCombatTypeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??B?$CDefPointer@$$CBVCCombatTypeDef@@@@QBEPBVCCombatTypeDef@@XZ
+EQ	EQ	00666d10	b	pickany	47	47	n	n	?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ

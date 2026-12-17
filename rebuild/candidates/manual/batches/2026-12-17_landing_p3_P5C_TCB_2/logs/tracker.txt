@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00662170	split_fixable	->	agree_pdb	1	?GetCombatType@CThingCreatureBase@@QBEJXZ
+MOVE	00664d40	split_fixable	->	agree_pdb	1	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

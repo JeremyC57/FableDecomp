@@ -12519,7 +12519,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?RemoveParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z	008631b0	006629b0
 ??0CThingBodyReorienter@@QAE@PAVCThingCreatureBase@@@Z	00863750	00663490
 ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	0043ffa0	00665510
-?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ	00664d40	00667c00
 ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	00857f30	0066a690
 ??0CCombatAction_GenericResponseToExplosion@@QAE@ABV0@@Z	0066a7e0	0066a7b0
 ??_7?$CIntelligentPointer@VCThingSoundEmitter@@@@6B@	0125b1b8	0066aef0

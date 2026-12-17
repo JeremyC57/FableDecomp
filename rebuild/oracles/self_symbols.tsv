@@ -7074,7 +7074,7 @@ address	symbol	status	leaf_given
 006620a0	?GetDazedTimeSeconds@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	GetDazedTimeSeconds
 00662110	?MakeNoise@CThingCreatureBase@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	MakeNoise
 00662160	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ	MATCH	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ
-00662170	?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z	MATCH	CountReferences
+00662170	?GetCombatType@CThingCreatureBase@@QBEJXZ	MATCH	?GetCombatType@CThingCreatureBase@@QBEJXZ
 00662190	?CTCPhysicsBase_GetAirResistance@@YIMPBVCTCPhysicsBase@@@Z	MATCH	GetAirResistance
 006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	MATCH	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ
 006622c0	?CCombatAction_IsToCauseRecoilCommon@CClass_006622c0@@QAE_NXZ	MATCH	CCombatAction_IsToCauseRecoilCommon

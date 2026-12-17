@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/66/CPixelShader_CountReferences_00662170_test.cpp: new local class Creature (no shared header)
+NOTE	rebuild/tests/00/66/CPixelShader_CountReferences_00662170_test.cpp: new local class Def (no shared header)

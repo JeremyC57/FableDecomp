@@ -1,0 +1,1 @@
+?GetCombatType@CThingCreatureBase@@QBEJXZ

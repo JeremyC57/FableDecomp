@@ -1,0 +1,2 @@
+?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z	00662170
+?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ	00664d40

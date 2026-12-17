@@ -12,16 +12,16 @@
 //   unused local first (call and release stay, the load goes), then the middle limit into a named local (homed in the
 //   temporary's dead slot) and the far limit inside the return expression.
 struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
+    mutable long m_count;
+    void DecRef() const { --m_count; }
     long GetRefCount() const { return m_count; }
 };
 struct CDefVirtual {
     virtual void v00();
-    virtual void Destroy();                // slot 1
+    virtual void Destroy() const;          // slot 1
 };
 struct CDefBase : CDefVirtual, CRefCounted {
-    void ReleaseTemporary()                // inlined into ~CDefPointer
+    void ReleaseTemporary() const          // inlined into ~CDefPointer
     {
         DecRef();
         if (GetRefCount() == 0)
@@ -51,7 +51,7 @@ template<class T> class CDefPointer { public:
     operator T*() const { return m_p; }
 };
 class CThingCreatureBase { public:
-    CDefPointer<CCombatTypeDef> GetPCombatTypeDef() const;     // 0x00664D40
+    CDefPointer<const CCombatTypeDef> GetPCombatTypeDef() const;     // 0x00664D40 (Ego_r.pdb / FableWin.pdb: a CDefPointer to const)
     const CCombatTypeDef* GetCombatTypeDef() const { return GetPCombatTypeDef(); }
     float GetPrefferedCombatDistance() const;
 };
