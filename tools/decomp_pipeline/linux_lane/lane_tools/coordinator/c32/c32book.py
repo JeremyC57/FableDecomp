@@ -40,6 +40,11 @@ elif cmd == "bsname":
     if n: wr(BS, "\n".join(L))
     print("boundary-starts respelt", n)
 elif cmd == "flags":
+    import subprocess
+    def headflags(src):   # the HEAD text's Flags value, read with the same strip as below
+        r = subprocess.run(["git", "show", "HEAD:" + src], capture_output=True)
+        m = re.search(r"^// Flags:[ \t]*(.*?)[ \t]*$", r.stdout.decode("utf-8", "replace"), re.M) if r.returncode == 0 else None
+        return " ".join(x for x in (" ".join(m.group(1).split()) if m else "").split() if x not in ("/O2", "/Oy", "/W3", "none"))
     bc = rd(BC); bad = []; pre = []
     staged = {q[0] for q in tsv(f"{R}/FILES.tsv")[1:] if q and q[0]} if os.path.exists(f"{R}/FILES.tsv") else set()
     edited = set()
@@ -57,9 +62,10 @@ elif cmd == "flags":
         if fs != cs:
             # (PLAN5, 2026-12-17) a row whose source the kit does not stage and whose catalog block it does not edit carries a HEAD
             # state the kit did not make (1,317 of 1,366 landed unwind thin rows have no `// Flags:` line): reported, not a stop
-            if src not in staged and a not in edited: pre.append((a, f"source '{fs}' catalog '{cs}'"))
+            # also when the kit stages the source but leaves its Flags line as HEAD has it (same value, or absent in both)
+            if a not in edited and (src not in staged or headflags(src) == fs): pre.append((a, f"source '{fs}' catalog '{cs}'"))
             else: bad.append((a, f"source '{fs}' catalog '{cs}'"))
-    if pre: print("flags pre-existing (not staged, not edited)", len(pre), *pre[:20], sep="\n  ")
+    if pre: print("flags pre-existing (Flags line as at HEAD, catalog not edited)", len(pre), *pre[:20], sep="\n  ")
     print("flags bad", len(bad), *bad, sep="\n  " if bad else " "); sys.exit(1 if bad else 0)
 elif cmd == "manifest":
     want = {q[0]: (q[1], q[2]) for q in tsv(f"{R}/MANIFEST_RELABEL.tsv")[1:] if len(q) >= 3}
