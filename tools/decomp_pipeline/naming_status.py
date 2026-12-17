@@ -720,6 +720,45 @@ def history(out):
     return rows
 
 
+AGREED = ("agree_pdb", "agree_std", "agree_descriptive", "agree_proc")
+
+
+def _basis_table(*parts):
+    """address -> basis column of an `address symbol basis note` oracle table (descriptive_names / placement_guesses)."""
+    out, p = {}, P(*parts)
+    if os.path.exists(p):
+        for l in open(p, encoding="utf-8").read().splitlines()[1:]:
+            f = l.split("\t")
+            if len(f) > 2 and f[0].strip(): out.setdefault(f[0].strip().lower().replace("0x", "").zfill(8), f[2].strip())
+    return out
+
+
+def write_names(out, rec, cat):
+    """NAMES.tsv (PLAN5 section 5.1): the tracker's record dump in a stable form, one line per measured address sorted by address.
+    `symbol` is the canonical spelling (the agreed one; on an open record the self Leaf or the only spelling, else empty), `name` its
+    demangled qualified name, `basis` why it holds (pdb / std / proc / funclet, the descriptive or placement table's basis, or `open`),
+    `catalog_standin` y where an agreed record's catalog name is still a stand-in (TRUTH X9: the catalog sync lists these)."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "decomp_pipeline", "naming"))
+    from msvc_demangle import demangle
+    dsc = _basis_table("rebuild", "oracles", "descriptive_names.tsv")
+    plc = _basis_table("rebuild", "oracles", "placement_guesses.tsv")
+    with open(os.path.join(out, "NAMES.tsv"), "w", encoding="utf-8", newline="\n") as o:
+        o.write("address\tsymbol\tname\tstatus\ttier\tpdb_sets\tbasis\tcatalog_standin\n")
+        for t in sorted(rec):
+            r = rec[t]; st = r["status"]; names = r.get("names") or []
+            sym = r.get("pdb_spelling") or (names[0] if len(names) == 1 else "") or r.get("self_leaf") or ""
+            if st == "agree_pdb": b = "pdb"
+            elif st == "agree_std": b = "funclet" if r.get("kind") == "funclet" else "std"
+            elif st == "agree_proc": b = "proc"
+            elif st == "agree_descriptive": b = dsc.get(t) or ("placement:" + plc[t] if t in plc else "descriptive")
+            else: b = "open"
+            nm = ""
+            if sym:
+                d = demangle(sym); nm = (d.get("qual") or "") if d.get("ok") else ""
+            cs = "y" if st in AGREED and r.get("catalog") and CAT_STANDIN.search(r["catalog"]) else ""
+            o.write("\t".join(x.replace("\t", " ") for x in (t, sym, nm, st, r.get("tier") or "", r.get("pdb_sets") or "", b, cs)) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=P("rebuild", "candidates", "manual", "naming", "status"))
@@ -1120,6 +1159,7 @@ def main():
     with open(os.path.join(a.out, "AGREE_PROC.tsv"), "w") as o:
         o.write("address\tinitializer_row\tX\tegor_object\tfablewin_object\tsymbol_hash_stripped\n")
         for x in sorted(agree_proc): o.write("\t".join(x) + "\n")
+    write_names(a.out, rec, cat)
     cols = ["target", "status", "tier", "fix", "klass", "n_spellings", "pdb_spelling", "self_leaf", "landed", "catalog", "source", "spellings", "rtti"]
     if a.dump_rec:
         import json as _json
