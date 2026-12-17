@@ -1,0 +1,3 @@
+# leaf ?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXXZ

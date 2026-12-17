@@ -1,0 +1,18 @@
+005e0110.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 005dfaa0.obj
+005e0130.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00a28230.obj : error LNK2005: "public: void __thiscall CIVCP::Release(void)" (?Release@CIVCP@@QAEXXZ) already defined in 00a281f0.obj
+00a28260.obj : error LNK2005: "public: void __thiscall CIVCP::Release(void)" (?Release@CIVCP@@QAEXXZ) already defined in 00a281f0.obj
+00a28290.obj : error LNK2005: "public: void __thiscall CIVCP::Release(void)" (?Release@CIVCP@@QAEXXZ) already defined in 00a281f0.obj
+00a28300.obj : error LNK2005: "public: void __thiscall CIVCP::Release(void)" (?Release@CIVCP@@QAEXXZ) already defined in 00a281f0.obj
+00a29a30.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 005dfaa0.obj
+00a29a90.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00a29ac0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 005dfaa0.obj
+00a29b10.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 005dfaa0.obj
+00a29b30.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00a29b60.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 005dfaa0.obj
+00a29cc0.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Reset(void)" (?Reset@AutoTinyCountedHandle@@QAEXXZ) already defined in 005dfaa0.obj
+00a29ce0.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00a3c900.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00a6af40.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00a94f70.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj
+00ac6240.obj : error LNK2005: "public: void __thiscall CIVCP::Adopt(struct Obj *)" (?Adopt@CIVCP@@QAEXPAUObj@@@Z) already defined in 005e00d0.obj

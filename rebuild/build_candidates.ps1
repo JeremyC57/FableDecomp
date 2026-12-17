@@ -23761,14 +23761,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005dfaa0'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CAnimComponentBase>'
         Source = '00/5d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005dfaa0.cpp'
         TestSource = '00/5d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005dfaa0_test.cpp'
         PassPattern = 'AUTO_TINY_005dfaa0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005e0110'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CAnimComponentBase>'
         Source = '00/5e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e0110.cpp'
         TestSource = '00/5e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e0110_test.cpp'
         PassPattern = 'AUTO_TINY_005e0110_TEST PASS'
@@ -25217,35 +25217,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a29a30'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DMeshLODInfo>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29a30.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29a30_test.cpp'
         PassPattern = 'AUTO_TINY_00a29a30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a29ac0'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DMeshInfo::CMeshData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29ac0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29ac0_test.cpp'
         PassPattern = 'AUTO_TINY_00a29ac0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a29b10'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CPhysicsMesh>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29b10.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29b10_test.cpp'
         PassPattern = 'AUTO_TINY_00a29b10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a29b60'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CPhysicsMeshInfo::CMeshData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29b60.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29b60_test.cpp'
         PassPattern = 'AUTO_TINY_00a29b60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a29cc0'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DAnimationInfo::CAnimationData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29cc0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29cc0_test.cpp'
         PassPattern = 'AUTO_TINY_00a29cc0_TEST PASS'
@@ -73581,7 +73581,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e0130'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CAnimComponentBase>'
         Source = '00/5e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e0130.cpp'
         TestSource = '00/5e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e0130_test.cpp'
         PassPattern = 'PASS_005e0130'
@@ -73609,7 +73609,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a29a90'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DMeshLODInfo>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29a90.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29a90_test.cpp'
         PassPattern = 'PASS_00a29a90'
@@ -73623,14 +73623,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a29b30'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CPhysicsMesh>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29b30.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29b30_test.cpp'
         PassPattern = 'PASS_00a29b30'
     }
     [pscustomobject]@{
         Address = '00a94f70'
-        Module = '_global'
+        Module = 'CIVCountedPointer<N3DPrimitive::CAnimatedBlock::CDeviceIndependent>'
         Source = '00/a9/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a94f70.cpp'
         TestSource = '00/a9/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a94f70_test.cpp'
         PassPattern = 'PASS_00a94f70'
@@ -73644,7 +73644,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac6240'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DMeshFileEngineMaterialChunk::CMapFilenames>'
         Source = '00/ac/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00ac6240.cpp'
         TestSource = '00/ac/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00ac6240_test.cpp'
         PassPattern = 'PASS_00ac6240'
@@ -79069,35 +79069,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a281f0'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DMeshLODInfo>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a281f0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a281f0_test.cpp'
         PassPattern = 'PASS_00a281f0'
     }
     [pscustomobject]@{
         Address = '00a28230'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DMeshInfo::CMeshData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28230.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28230_test.cpp'
         PassPattern = 'PASS_00a28230'
     }
     [pscustomobject]@{
         Address = '00a28260'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CPhysicsMesh>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28260.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28260_test.cpp'
         PassPattern = 'PASS_00a28260'
     }
     [pscustomobject]@{
         Address = '00a28290'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CPhysicsMeshInfo::CMeshData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28290.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28290_test.cpp'
         PassPattern = 'PASS_00a28290'
     }
     [pscustomobject]@{
         Address = '00a28300'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DAnimationInfo::CAnimationData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28300.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a28300_test.cpp'
         PassPattern = 'PASS_00a28300'
@@ -86414,7 +86414,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e00d0'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CAnimComponentMap>'
         Source = '00/5e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e00d0.cpp'
         TestSource = '00/5e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e00d0_test.cpp'
         PassPattern = 'PASS_005e00d0'
@@ -86505,14 +86505,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a29ce0'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DAnimationInfo::CAnimationData>'
         Source = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29ce0.cpp'
         TestSource = '00/a2/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a29ce0_test.cpp'
         PassPattern = 'PASS_00a29ce0'
     }
     [pscustomobject]@{
         Address = '00a3c900'
-        Module = '_global'
+        Module = 'CIVCountedPointer<C3DAnimationStateBase>'
         Source = '00/a3/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a3c900.cpp'
         TestSource = '00/a3/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a3c900_test.cpp'
         PassPattern = 'PASS_00a3c900'
@@ -86533,7 +86533,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6af40'
-        Module = '_global'
+        Module = 'CIVCountedPointer<CManagedTextureData>'
         Source = '00/a6/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a6af40.cpp'
         TestSource = '00/a6/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00a6af40_test.cpp'
         PassPattern = 'PASS_00a6af40'

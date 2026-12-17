@@ -1,0 +1,3 @@
+# leaf ??1?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+EQ	EQ	00a28300	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXXZ

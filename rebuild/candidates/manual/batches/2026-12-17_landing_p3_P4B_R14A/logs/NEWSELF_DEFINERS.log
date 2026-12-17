@@ -1,0 +1,24 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 17918 landed candidate objects
+orphan check: symbol cache 17917 hits, 1 compiled ($S/orphan_cache)
+  ??1?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ: 24 landed objects define or reference it, 24 not cleared
+  ??1?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$CIVCountedPointer@VCPhysicsMesh@@@@QAE@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?Release@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ: 23 landed objects define or reference it, 23 not cleared
+  ?Release@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Release@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Release@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Release@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAEXPAVC3DAnimationStateBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXPAVC3DMeshLODInfo@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Reset@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXPAVCAnimComponentBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXPAVCAnimComponentMap@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?Reset@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXPAVCAnimationData@C3DAnimationInfo@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Reset@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXPAVCPhysicsMesh@@@Z: 0 landed objects define or reference it, 0 not cleared
