@@ -1,0 +1,39 @@
+addr       parity           behav  name
+004df485   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df485   RELOCATION_MATCH PASS   GetProximityForDirectApproach
+004df492   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df492   RELOCATION_MATCH PASS   GetMinPathCost
+004df499   WARN SHARED_HEADER_AVAILABLE CObstacleNavigatorExternalInterface (engine/CObstacleNavigatorExternalInterface.h)
+004df499   RELOCATION_MATCH PASS   GetMaxPathCost
+00878b60   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00878b60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00878b60   RELOCATION_MATCH PASS   GetLookDirectionXYFromParams
+00878ce0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00878ce0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00878ce0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00878ce0   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00878ce0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00878ce0   RELOCATION_MATCH PASS   SetUpParams
+0089d340   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089d340   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089d340   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+0089d340   WARN RELOC_NAME: ?GetHearingRadius@CTCHearing_Retail@@QAEMXZ -> 00744440 labelled 'CTCPerceiveThing::GetSoundRadius'
+0089d340   RELOCATION_MATCH PASS   EntityGetHearingRadius
+00b4ac10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerAnimatedMeshesBase (engine/CEnginePrimitiveManagerAnimatedMeshesBase.h)
+00b4ac10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DStaticMeshes (engine/CEnginePrimitiveManager2DStaticMeshes.h)
+00b4ac10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DAnimatedMeshes (engine/CEnginePrimitiveManager2DAnimatedMeshes.h)
+00b4ac10   RELOCATION_MATCH PASS   CEnginePrimitiveRenderer2D
+00c25f00   WARN SHARED_HEADER_AVAILABLE CFader (libpk/CFader.h)
+00c25f00   RELOCATION_MATCH PASS   GetOutput
+00b4b720   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004df485 RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetProximityForDirectApproach@CObstacleNavigatorExternalInterface@@UBEMXZ
+  004df492 RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetMinPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ
+  004df499 RELOCATION_MATCH CObstacleNavigatorExternalInterface::?GetMaxPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ
+  00878b60 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z
+  00878ce0 RELOCATION_MATCH NCameraModes::CProjectileWeapon::?SetUpParams@CProjectileWeapon@NCameraModes@@AAEXXZ
+  0089d340 RELOCATION_MATCH CGameScriptInterface::?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z
+  00b4ac10 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??0CEnginePrimitiveRenderer2D@@QAE@XZ
+  00c25f00 RELOCATION_MATCH CFader::?GetOutput@CFader@@QBEMXZ
+  00b4b720 RELOCATION_MATCH CEnginePrimitiveRenderer2D::??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z

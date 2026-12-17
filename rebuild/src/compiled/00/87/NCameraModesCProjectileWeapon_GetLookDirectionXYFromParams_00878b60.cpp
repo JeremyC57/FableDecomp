@@ -1,5 +1,6 @@
 // NCameraModes::CProjectileWeapon::GetLookDirectionXYFromParams(float phi, float heightParam) const -- the camera's horizontal look direction for an orbit angle: the XY offset a quarter turn on (less the def's initial phi offset), turned to face back along the orbit
 // Leaf: ?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Naming (NF157, 2026-11-20; with q4538 / q5037's binder 0x00878DB0): this row's own leaf is private const as both PDBs spell it (Ego_r.pdb
 //   0x00862FA0 / FableWin.pdb 0x029C90B0 ?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z; was QBE). Its only
 //   landed referencer 0x00878DB0 binds the ABE spelling in the same hand-back.
@@ -50,11 +51,10 @@ private:
 #pragma pack(pop)
 }
 
-static const float ONE_OVER_360 = 1.0f / 360.0f;       // 0x01238E00
 
 C3DVector NCameraModes::CProjectileWeapon::GetLookDirectionXYFromParams(float phi, float heightParam) const
 {
-    C3DVector direction = GetCamPosOffsetXY(phi - (PCameraModeDef->ProjectileCameraInitialPhiOffsetForCamera * ONE_OVER_360 - 0.25f));
+    C3DVector direction = GetCamPosOffsetXY(phi - (PCameraModeDef->ProjectileCameraInitialPhiOffsetForCamera * (1.0f / 360.0f) - 0.25f));
     direction = C3DVector(direction.Y, -direction.X, 0.0f) * -1.0f;
     return direction;
 }

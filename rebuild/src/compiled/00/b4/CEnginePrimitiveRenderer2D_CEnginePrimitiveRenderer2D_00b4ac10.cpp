@@ -3,6 +3,7 @@
 //   `empty_scene` and registered through AddPrimitiveManager, FOV2D from the engine def (FOV_2D degrees -> radians, pi/4 when not
 //   positive), the light vector (normalised (1,1,1)), ambient/diffuse/back light colours and the 83-entry 2D layer distance table.
 // Leaf: ??0CEnginePrimitiveRenderer2D@@QAE@XZ
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B4AC10, 826 bytes (body), thiscall, plain `ret`, no EH frame.
 // Identity: Ego_r.pdb 0x009EB690 / FableWin.pdb ??0CEnginePrimitiveRenderer2D@@QAE@XZ; vtable 0x012A2308.
@@ -67,7 +68,6 @@ FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveManager2DAnimatedMeshes) == 0x690);
 
 extern CEnginePrimitiveTypeInfo* g_pEnginePrimitiveTypeInfo;                     // 0x01436E84
 extern const CEngineDef* g_pEngineDef_01436e20;                                  // 0x01436E20 (descriptive)
-extern const float g_TwoPi;                             // 0x0128F608
 
 // Real body of the landed row rebuild/src/compiled/00/b4/CEnginePrimitiveRenderer2D_AddPrimitiveManager_00b4abb0.cpp
 // (CEnginePrimitiveRenderer2D::AddPrimitiveManager 0x00B4ABB0, defined just before this ctor in the same retail TU), copied
@@ -94,7 +94,7 @@ CEnginePrimitiveRenderer2D::CEnginePrimitiveRenderer2D()
     AddPrimitiveManager(Sprite2DManager);
     AddPrimitiveManager(Particle2DManager);
     AddPrimitiveManager(Viewport2DManager);
-    FOV2D = g_TwoPi * (g_pEngineDef_01436e20->FOV_2D * (1.0f / 360.0f));
+    FOV2D = 6.28318531f * (g_pEngineDef_01436e20->FOV_2D * (1.0f / 360.0f));
     if (FOV2D <= 0.0f)
         FOV2D = 0.78539819f;
     C3DVector& light = LightVector;

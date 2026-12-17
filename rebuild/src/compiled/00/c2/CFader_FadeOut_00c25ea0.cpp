@@ -1,5 +1,6 @@
 // CView_00c11860::Update() -- unless the fader is already silent (state 2): a fader whose parameter is at zero goes silent at once (level 0), any other starts fading out (state 0)
-// Leaf: Update
+// Leaf: ?Update@CView_00c11860@@QAEXXZ
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Vendor naming wave V1 (one address, one name): 0x00C25EA0 ?Update@CView_00c11860@@QAEXXZ (was ?FadeOut@CFader@@QAEXXZ)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C25EA0, 90 bytes (`ret`). Descriptive names (no PDB covers the libpk audio
 //   library): the manifest's "C3DMeshFileTransformationChunk_UpdateAngle" is propagated. Its caller 0x00C118B1 is a
@@ -24,7 +25,6 @@ struct CRampedParam {                           // 0x34-byte ramped audio parame
 };
 
 static const float kPi = 3.14159265f;           // 0x0128F604
-static const float kTwoPi = 6.28318531f;        // 0x0128F608
 static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
 
 inline float CRampedParam::GetValue() const
@@ -32,9 +32,9 @@ inline float CRampedParam::GetValue() const
     float value = m_value;
     if (m_bAngle) {
         if (value >= kPi)
-            value -= kTwoPi;
+            value -= 6.28318531f;
         else if (value < kMinusPi)
-            value += kTwoPi;
+            value += 6.28318531f;
     }
     return value;
 }

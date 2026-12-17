@@ -1,5 +1,6 @@
 // CInstanceManager::FindQuietestInstance() -- of the busy instances, return the one whose volume (the +0x138 ramped value, angle-wrapped when flagged) is lowest; null when both are idle
-// Leaf: FindQuietestInstance
+// Leaf: ?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D520, length 192 bytes (181 + int3 padding), __fastcall, plain `ret`.
 // Caller: Assign @ 0x00C2D5E0 (call 0x00C2D62D: the instance to take over when neither is free; the landed source calls it
 //   "Create"). Callees: CInstance::IsIdle @ 0x00C38840. Constants: pi 0x0128F604, 2*pi 0x0128F608, -pi 0x012B1EB8.
@@ -19,14 +20,13 @@ public:
         float value = m_value;
         if (m_bAngle) {
             if (value >= kPi)
-                return value - kTwoPi;
+                return value - 6.28318531f;
             if (value < kMinusPi)
-                return value + kTwoPi;
+                return value + 6.28318531f;
         }
         return value;
     }
     static const float kPi;                 // 0x0128F604
-    static const float kTwoPi;              // 0x0128F608
     static const float kMinusPi;            // 0x012B1EB8
     float         m_value;                  // +0x00 current value
     unsigned char _pad_0x04[0x2c];
@@ -66,7 +66,6 @@ public:
 };
 
 const float CRampedParam::kPi = 3.14159265f;
-const float CRampedParam::kTwoPi = 6.28318531f;
 const float CRampedParam::kMinusPi = -3.14159265f;
 
 CInstance* CInstanceManager::FindQuietestInstance()

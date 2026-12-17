@@ -5885,7 +5885,6 @@ __aullshr	00bfecf0	00779340
 ?g_resultLog_0143bb58@@3UCResultLog_0143bb58@@A	0143bb58	00c3cd00
 ??0CView3DThirdPerson@@QAE@XZ	0069e940	00487cf0
 ?SetView@CDisplayViewManager@@QAEXPAVCView3DThirdPerson@@@Z	00640050	00487cf0
-_s_oneOver360	01238e00	00878ce0
 ??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	00cb1d60	00cac4a0
 ??1CMediaType@@QAE@XZ	00cb1cc0	00cac4a0
 ?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z	00cab990	00cac4a0
@@ -9106,7 +9105,7 @@ _lzo1x_999_compress_internal	00c07af0	00c08130
 ?Update@CSprite@@QAEXXZ	00c15b90	00c0af20
 _kMinusPi	012b1eb8	00c0b4c0
 _kPi	0128f604	00c0b4c0
-_kTwoPi	0128f608	00c0b4c0
+_kTwoPi	0128f608	00c25e20
 ?_afxPchNil@@3PADA	0139c900	00c0b910
 __imp___mbsrchr	0143ffd4	00c0bc20
 ?SafeStrlen@CString@@SGHPBD@Z	00c0bcc0	00c0bfe0
@@ -9295,7 +9294,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?UseInstance@CInstanceManager@@QAEXIPAUSThemeRequest@@@Z	00c2d260	00c2d490
 ?kMinusPi@CRampedParam@@2MB	012b1eb8	00c2d520
 ?kPi@CRampedParam@@2MB	0128f604	00c2d520
-?kTwoPi@CRampedParam@@2MB	0128f608	00c2d520
 ?AddDriver@CBankProcessor@@QAEXPBUSDriverRecord@@@Z	00c2e2b0	00c2e480
 ?IsOk@CLoadLog@@QBE_NXZ	00c307c0	00c2e480
 ?AddDriver@CDriverGroup@@QAEXPAUCDriver@@@Z	00c1e780	00c2e5a0
@@ -32878,7 +32876,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?GetOwnerBuilding@CTCCameraPointBuilding@@QAE_NPAPBVCThing@@@Z	0075d940	0075daa0
 ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z	00877c40	0075daa0
 ??_7CModeSleepBed@NCreatureMode@@6B@	01275760	0084b7c0
-_ONE_OVER_360	01238e00	00878b60
 ?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	00878b60	00878db0
 ?GetPosFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	00878be0	00878db0
 ?GetHeightParamForPostionWithPhi@CProjectileWeapon@NCameraModes@@ABEMABVC3DVector@@M@Z	00879070	00879560
@@ -36324,7 +36321,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ??1CDspGain@@UAE@XZ	00c69680	00c6a340
 _vorbis_ftoi@8	00c89be0	00c8bb20
 ?CDiskFileWin32_vftable@@3PBXB	0122d06c	004016b0
-?g_zero_0122dedc@@3MB	0122dedc	0089d340
 ??_7CEventBase@@6B@	01231710	00d97360
 ??_7CIntelligentPointer@@6B@	01238c6c	006f8560
 ??_7CIntelligentThingPointer@@6B@	01238c6c	008455c0
@@ -44618,7 +44614,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_0143bc00@@3UAutoTinyThunkTarget@@A	0143bc00	0122ae10
 ?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A	0143bdb0	0122ae30
 ?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df
-?g_CombatMinDistance@@3MA	0122dedc	004df485
 ?g_CurrentThingManager_013b8a1c@@3PAXA	013b8a1c	004c74f0
 ?g_EmptyCharString@@3QBDB	0129aaf4	005dc020
 ?g_FloatOne@@3MA	0122ded8	008ca950
@@ -46165,3 +46160,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?Release@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXXZ	00cd20eb	00cd20eb
 ??1?$CDefPointer@$$CBVCCutsceneDef@@@@QAE@XZ	00cd23c2	00cd23c2
 ??1?$CDefPointer@$$CBVCScriptDef@@@@QAE@XZ	00cd2427	00cd2427
+__real@00000000	0122dedc	004df485
+__real@3b360b61	01238e00	00878b60
+__real@40c90fdb	0128f608	00b4ac10

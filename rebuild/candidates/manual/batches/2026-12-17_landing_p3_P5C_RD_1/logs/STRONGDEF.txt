@@ -1,0 +1,2 @@
+HEAD	00b4ac10 (pickany) v 0x00B4AAA0 (strong): ??1CEnginePrimitiveRenderer2D@@UAE@XZ
+HEAD	00b4ac10 (strong) v 0x00B4ABB0 (strong): ?AddPrimitiveManager@CEnginePrimitiveRenderer2D@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z

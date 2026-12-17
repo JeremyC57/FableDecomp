@@ -13,14 +13,14 @@
 // cmpcomdat SAME); GetValue / GetTarget compile to the retail out-of-line copies 0x00C0B730 / 0x00C0B770 (SAME), and expanded they give
 // the TU-mates 0x00C3A8F0 / 0x00C38510 their retail bytes. Constants: pi 0x0128F604, 2*pi 0x0128F608, -pi 0x012B1EB8.
 static const float kPi = 3.14159265f;           // 0x0128F604
-static const float kTwoPi = 6.28318531f;        // 0x0128F608
+// 2*pi 0x0128F608 is the compiler literal __real@40c90fdb, written as 6.28318531f (P5C_RD_1, PLAN5 ruling 2)
 static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
 inline float __stdcall WrapAngle(float angle)   // 0x00C0B4C0
 {
     if (angle >= kPi)
-        return angle - kTwoPi;
+        return angle - 6.28318531f;
     if (angle < kMinusPi)
-        return angle + kTwoPi;
+        return angle + 6.28318531f;
     return angle;
 }
 #endif

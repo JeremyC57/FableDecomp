@@ -3,10 +3,10 @@
 // Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c); the component map (+0x44) LowerBound @ 0x004365B0 with the kind 52 by address (a stack temporary), the inlined `find` tail (`cmp end ; cmp key ; jle`), the component's radius getter @ 0x00744440 (a float in st0); the constant 0.0f @ 0x0122DEDC.
 // Shape: the map address in esi, the entry's value word at +4; the component-kind mask test folded onto the +0x24 word (bit 20).
 // Leaf: ?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 #include "fable_compiler.h"
 struct CTCBase_Retail;
-extern const float g_zero_0122dedc;           // 0x0122DEDC (0.0f)
 struct CTCBase_Retail;
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -76,7 +76,7 @@ class CGameScriptInterface { public:
     CPlayerManager*  PlayerManager;                   // +0x14
     unsigned char           _pad18[4];
     bool                    m_handLampLit;                   // +0x1c (read when the hero has no hand-lamp component)
-    float EntityGetHearingRadius(const CScriptThing& thing) const;
+    virtual float EntityGetHearingRadius(const CScriptThing& thing) const;   // slot 643 (engine/CGameScriptInterface.h); virtual so the object emits the Leaf (U) spelling (P5C_RD_1: HEAD emitted QBEM, LEAF_NOT_GRADED)
 };
 
 float CGameScriptInterface::EntityGetHearingRadius(const CScriptThing& thing) const
@@ -88,5 +88,5 @@ float CGameScriptInterface::EntityGetHearingRadius(const CScriptThing& thing) co
             return tc->GetHearingRadius();
         }
     }
-    return g_zero_0122dedc;
+    return 0.0f;
 }

@@ -1,5 +1,6 @@
 // CFader::GetOutput() const -- the fader's output: the ramped parameter's value (wrapped into [-pi, pi) for an angle parameter) times the fade level
-// Leaf: GetOutput
+// Leaf: ?GetOutput@CFader@@QBEMXZ
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C25F00, 56 bytes (`ret`, result on the FPU stack). Descriptive names (no PDB
 //   covers the libpk audio library): the manifest's "Radius_ApplyModifiers" is propagated. Callers: the fader's Update
 //   0x00C25F40 (twice) and the panel's tail-jump forwarder 0x00C11700.
@@ -21,7 +22,6 @@ struct CRampedParam {                           // 0x34-byte ramped audio parame
 };
 
 static const float kPi = 3.14159265f;           // 0x0128F604
-static const float kTwoPi = 6.28318531f;        // 0x0128F608
 static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
 
 inline float CRampedParam::GetValue() const
@@ -29,9 +29,9 @@ inline float CRampedParam::GetValue() const
     float value = m_value;
     if (m_bAngle) {
         if (value >= kPi)
-            value -= kTwoPi;
+            value -= 6.28318531f;
         else if (value < kMinusPi)
-            value += kTwoPi;
+            value += 6.28318531f;
     }
     return value;
 }

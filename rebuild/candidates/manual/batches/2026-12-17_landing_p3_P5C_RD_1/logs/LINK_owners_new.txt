@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00c3a7d0.obj : error LNK2005: "float __stdcall WrapAngle(float)" (?WrapAngle@@YGMM@Z) already defined in 00c0b4c0.obj
+00c45940.obj : error LNK2005: "float __stdcall WrapAngle(float)" (?WrapAngle@@YGMM@Z) already defined in 00c0b4c0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_p3_P5C_RD_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

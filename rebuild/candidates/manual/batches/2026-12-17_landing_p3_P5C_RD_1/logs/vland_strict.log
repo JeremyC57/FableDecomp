@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00c0b4c0   RELOCATION_MATCH PASS   WrapAngle
+00c0b510   RELOCATION_MATCH PASS   SetImmediate
+00c25ea0   WARN STANDIN_LEAF ?Update@CView_00c11860@@QAEXXZ (catalog CFader::FadeOut; address-only name)
+00c25ea0   RELOCATION_MATCH PASS   FadeOut
+00c2d520   WARN RELOC_NAME: ?IsIdle@CInstance@@QBE_NXZ -> 00c38840 labelled 'CAnimFilterNoGroup::operator()'
+00c2d520   RELOCATION_MATCH PASS   FindQuietestInstance
+00c38510   RELOCATION_MATCH PASS   GetValue
+00c3a7d0   RELOCATION_MATCH PASS   ApplyGainToFrame
+00c3a8f0   RELOCATION_MATCH PASS   IsSettledAtZero
+00c45940   RELOCATION_MATCH PASS   GetLevel
+
+WINS: 8
+  00c0b4c0 RELOCATION_MATCH _global::?WrapAngle@@YGMM@Z
+  00c0b510 RELOCATION_MATCH CRampedParam::?SetImmediate@CRampedParam@@QAEXM@Z
+  00c25ea0 RELOCATION_MATCH CFader::?Update@CView_00c11860@@QAEXXZ
+  00c2d520 RELOCATION_MATCH CInstanceManager::?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ
+  00c38510 RELOCATION_MATCH CRampedParamOwner_00c38510::?GetValue@CRampedParamOwner_00c38510@@QBEMXZ
+  00c3a7d0 RELOCATION_MATCH CRampedParam::?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z
+  00c3a8f0 RELOCATION_MATCH CRampedParam_00c3a8f0::?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ
+  00c45940 RELOCATION_MATCH CAmbientCube::?GetLevel@CAmbientCube@@QBEMXZ

@@ -1,5 +1,6 @@
 // NCameraModes::CProjectileWeapon::SetUpParams() -- reset the projectile-weapon camera's orbit from its def (initial phi offset in turns, initial height), clear the deltas and build the camera axes around the observed thing's flattened facing
 // Leaf: ?SetUpParams@CProjectileWeapon@NCameraModes@@AAEXXZ
+// P5C_RD_1 (PLAN5 ruling 2): 0x0128F608 / 0x0122DEDC / 0x01238E00 are the compiler literals __real@40c90fdb / __real@00000000 / __real@3b360b61.
 // Grade: MATCH (retry 9) -- the three ZAxis constants are stored through an inline `Set(0, 0, 1)` member: three separate
 // member assignments (any order, chained, or before/after the other axes) get scheduled into the YAxis copy by VC7.1,
 // while the inline setter's stores stay together ahead of the YAxis `lea ecx,[esi+0B5h]` as in retail
@@ -86,13 +87,12 @@ class CProjectileWeapon : public CBase { public:                      // vtable 
 #pragma pack(pop)
 }
 
-static const float s_oneOver360 = 1.0f / 360.0f;       // 0x01238E00
 
 void NCameraModes::CProjectileWeapon::SetUpParams()
 {
     const CCameraModeDef* def = PCameraModeDef.Object;
     HeightParam = def->ProjectileCameraInitialHeightParamForCamera;
-    Phi = def->ProjectileCameraInitialPhiOffsetForCamera * s_oneOver360;
+    Phi = def->ProjectileCameraInitialPhiOffsetForCamera * (1.0f / 360.0f);
     DeltaHeightParam = DeltaPhi = DeltaLockDeltaHeightParam = DeltaLockDeltaPhi = LockDeltaHeightParam = LockDeltaPhi = 0.0f;
     C3DVector facing = GetObservedThing()->GetPhysicsTC()->GetFacing();
     facing.Z = 0.0f;

@@ -1,0 +1,5 @@
+?g_CombatMinDistance@@3MA	0122dedc
+?g_zero_0122dedc@@3MB	0122dedc
+?kTwoPi@CRampedParam@@2MB	0128f608
+_ONE_OVER_360	01238e00
+_s_oneOver360	01238e00

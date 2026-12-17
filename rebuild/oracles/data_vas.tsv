@@ -14,7 +14,7 @@ va	section	kind	evidence
 0x0122DE50	.rdata	vftable	RTTI .?AVCDeviceResetCallback@@
 0x0122DED4	.rdata	bound	?g_three@@3MA (witness 0092b800)
 0x0122DED8	.rdata	bound	?g_FloatOne@@3MA (witness 008ca950)
-0x0122DEDC	.rdata	bound	?g_zero_0122dedc@@3MB (witness 0089d340)
+0x0122DEDC	.rdata	bound	__real@00000000 (witness 004df485)
 0x0122DEE8	.rdata	vftable	RTTI .?AVCPersistContext_TransferableVectorGenericType@@
 0x0122DEFC	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@VCCharString@@@@
 0x0122DF2C	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@VCWideString@@@@
@@ -356,7 +356,7 @@ va	section	kind	evidence
 0x01238C74	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@
 0x01238C80	.rdata	vftable	RTTI .?AV?$CPersistContext_TransferableComponent@N@@
 0x01238C8C	.rdata	vftable	RTTI .?AVCScriptThing@@
-0x01238E00	.rdata	bound	_s_oneOver360 (witness 00878ce0)
+0x01238E00	.rdata	bound	?g_TurnsPerDegree@@3MB (witness 00b314e0)
 0x01238F84	.rdata	vftable	RTTI .?AVCSkeletalMorphResourceManager@@
 0x012390DC	.rdata	vftable	RTTI .?AVCWorld@@
 0x012390F0	.rdata	vftable	RTTI .?AVCWorld@@
@@ -2102,7 +2102,7 @@ va	section	kind	evidence
 0x0128EFD4	.rdata	vftable	RTTI .?AVCCreatureAction_MidAttack360@@
 0x0128F590	.rdata	vftable	RTTI .?AVCModeSitChairStudious@NCreatureMode@@
 0x0128F604	.rdata	bound	_kPi (witness 00c0b4c0)
-0x0128F608	.rdata	bound	_kTwoPi (witness 00c0b4c0)
+0x0128F608	.rdata	bound	?g_TwoPi@@3MB (witness 00b314e0)
 0x0128F624	.rdata	vftable	RTTI .?AVCCreatureAction_DeclarePlayerACriminal@@
 0x0128F74C	.rdata	vftable	RTTI .?AVCCreatureAction_OrderSecuritySweep@@
 0x0128F86C	.rdata	vftable	RTTI .?AVCCreatureAction_Curiosity@@

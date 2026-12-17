@@ -1,0 +1,16 @@
+00b4ac10.obj ??_7CEnginePrimitiveManager2DParticleGroup@@6B@ retail 012a22d0 slots 13 BAD notes 0
+  0 OK 00b4b6c0 ??_ECEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00be1a00 ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z want ?CreateInternalPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  2 BAD 00be1a80 ?GetSupportedTypes@CEnginePrimitiveManagerParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z want ?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+  5 BAD 00be0eb0 ?RenderSubPrimitive@CEnginePrimitiveManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z want ?RenderSubPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  7 BAD 00b4b6b0 ?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z want ?RenderPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  8 BAD 00b38810 ?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z want ?M@C_00b38810@@QAEHH@Z
+  9 BAD 00b38820 ?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z want ?M@C_00b38820@@QAE_NHHH@Z
+  10 BAD 00be0cd0 ?Render2DPrimitive@CEnginePrimitiveManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z want ?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z;Render2DPrimitive
+00b4ac10.obj ??_7CEnginePrimitiveRenderer2D@@6B@ retail 012a2308 slots 13 BAD notes 0
+  0 OK 00b4b720 ??_ECEnginePrimitiveRenderer2D@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00b4a5d0 ?FrameStart@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z want ?FrameStart@CEnginePrimitiveRenderer2D@@UAEXABVCEngineComponentParams@@@Z
+  2 BAD 00b4a5e0 ?FrameEnd@CEngineComponent@@UAEXABVCEngineComponentParams@@@Z want ?FrameEnd@CEnginePrimitiveRenderer2D@@UAEXABVCEngineComponentParams@@@Z
+  4 BAD 00b4a700 ?Render@CEngineComponent@@UAEXABVCEngineComponentRenderParams@@@Z want ?Render@CEnginePrimitiveRenderer2D@@UAEXABVCEngineComponentRenderParams@@@Z
+  9 BAD 00b4b6f0 ?GetConsoleEnableFunctionName@CEngineComponent@@UAE?AVCCharString@@XZ want ?GetConsoleEnableFunctionName@CEnginePrimitiveRenderer2D@@UAE?AVCCharString@@XZ
+GATE2 BAD
