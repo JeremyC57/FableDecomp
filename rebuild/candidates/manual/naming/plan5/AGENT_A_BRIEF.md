@@ -1,4 +1,4 @@
-You are **agent A** (units and identity) of the PLAN4 naming run, **round 20**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
+You are **agent A** (units and identity) of the PLAN4 naming run, **round 21**, for FableDecomp (/home/user/FableDecomp, branch FullDecomp): a byte-exact VC7.1 (cl 13.10.3077) C++ reconstruction of the native PC `Fable.exe`.
 
 You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and the lane conventions are unchanged (committing is the coordinator's now, see the owner rule below). Read them in `rebuild/candidates/manual/naming/plan4/AGENT_A_BRIEF.md` (gate, kit and lane sections). Its work order is history. Your order is below.
 
@@ -19,7 +19,7 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
   - `_flagstrip` and `c32book` now read flags as the gate does: drop /O2 /Oy /W3, and `none` means no flags.
   - The composer takes an unchanged self under one or two callee pairs.
   - Use the repo copies; lane copies are no longer needed.
-- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a20 origin/FullDecomp`. Make gate20.sh and env20.sh from gate19.sh and vft2/env19.sh (`sed s/wt_p4a19/wt_p4a20/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
+- **Worktree:** `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a21 origin/FullDecomp`. Make gate21.sh and env21.sh from gate20.sh and vft2/env20.sh (`sed s/wt_p4a20/wt_p4a21/g`), and set the W= line of r11b2/proof.py and r11b5/proof.py the same way. Stage only on a clean tree. The dry run needs DRYREC set.
 - **Agents B and C** run alongside you (B: STLport and counted pointers; C: data / initializers and respell header rounds, a new lane).
 
 
@@ -58,22 +58,22 @@ You resume exactly where round 16 stopped (2026-12-17). The rules, the gate, and
 - **0x00B21630:** fix it first (self UAEXAAV -> UBEXAAV with both binders 0x00B1AFF0 and 0x00B06060, one kit), then 0x00B06060.
 
 ## Work order
-**Round 20 (2026-12-17).** Round 19 handed over P4A_E1_1 (landed 5b461545d1, 5 moves; the E1 thin-row route is spent, see FINDINGS_LOG)
-and P4A_E3_1 (8527cc2145, 10 moves). `$S/p4a/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4a20`: make the round-20 scripts from
-the round-19 ones (`sed s/wt_p4a19/wt_p4a20/g`). Budget: read only the pause note and this brief, then build.
-Rulings:
-- **The CIEngine unit (0x00B23380 / 0x00B23390, with 0x00B232D0 Initialise):** you hold the claim on `engine/CInitBaseClass.h` for one
-  kit. Declare `CInitBaseClass::Initialise` behind a guarded add-only opt-in, off by default. Proofs: 4b on its 57 includers (only kit
-  rows change), the F1-H1 vftable test if the declaration is virtual, and vtgate2 unchanged or better. Its one lane-C record
-  (`OWNER_UNITS` class:CInitBaseClass) rides in your kit if it proves; tell me, and I will note it for C.
-- **0x00739A50 / 0x008E4540:** the sources are written and only the compile timed out, so re-run them when the lane is quiet.
-- The E1 emitter ports are not this round.
+**Round 21 (2026-12-17).** Round 20 handed over P4A_CIE1 (landed 889178d74c, 7 moves), P4A_E3_2 (landed 6dafc00d51, 7) and P4A_E3_3
+(landed 381d8555f1, 8). `$S/p4a/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4a21`: make the round-21 scripts from the round-20
+ones (`sed s/wt_p4a20/wt_p4a21/g`). Budget: read only the pause note and this brief, then build.
+Standing grant for this round: a header claim for a guarded, add-only, off-by-default declaration opt-in is yours when the class's unit is
+in your lists and no other lane holds that header. Agent C holds engine/CDynamicObjectHeap.h and engine/CDefinitionManager.h; agent B
+holds the stlport and fable_containers headers. 4b must show only kit rows changed. Pin any `__LINE__`-named construct you shift, as in
+E3_3. Ask only when a header belongs to another lane.
 Order:
-1. The CIEngine kit, with 0x00739A50 / 0x008E4540 and 0x008B85D0 (C7, the constructor PAV -> AAV respell in 0x008B8820's unit) riding
-   if they prove. Five or more moves.
-2. The rest of E3 by family (forwarders, state-block Set rows, Def families), the largest family first, one generator per family.
-3. Then F1, C7, B2 / B6a, units with the most records first. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3. D4 waits for
-   `assign/a/PILOT_D4.tsv`.
+1. **The rest of E3 by family, the largest first:** the Def Transfer / Copy rows, the engine-primitive Update and bounding rows, the mesh
+   and animation chunk rows, the CGameScriptInterface and memory-allocator rows. Use one generator per family and aim for 8 or more moves
+   per kit. Opaque state blocks (0x00A5EE40 / 0x00A632F0 / 0x009FF8B0) need real fields; take them only if a header already has them.
+2. **The blocked E3 rows** only when an earlier kit already opens their header: 0x00A17590 (CNavigatorManager : CClassFactory),
+   0x008B6520 (ProjectileCrouch polymorphic branch). 0x008EC210, 0x00900216 and 0x00A39DC0 stay LEFT. 0x0085B8A0 waits for a
+   CCreatureActionBase round.
+3. **The CCombatManager unit** (B6b): 0x006EBDD0's self takes the enum spelling with binders 0x00890BA0 / 0x0092B3E0.
+4. Then F1, C7, B2 / B6a by unit size. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3. D4 waits for `assign/a/PILOT_D4.tsv`.
 
 The efficiency budget in the brief is binding:
 - one build round per row or unit;
@@ -86,6 +86,6 @@ The efficiency budget in the brief is binding:
   the coordinator copies it into the repo, commits, pushes and queues it (`$S/ckit.sh`).
 - Any local commit you made before the rule and have not pushed: report its hash, never push it.
 - When your context runs low, stop between kits:
-  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round19.md first);
+  - write `$S/p4a/PAUSE_STATE.md` (and copy the old one to PAUSE_STATE_round20.md first);
   - remove your worktree;
   - hand back a table with tracker moves per kit.
