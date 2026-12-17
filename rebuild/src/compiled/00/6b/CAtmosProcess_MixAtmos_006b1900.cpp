@@ -13,40 +13,25 @@
 //   40 = 0x00A3EED0, descriptive name), the def's virtual slot 1 (+4) when its count drops to zero.
 // Globals: the sound manager pointer 0x013B8394 (landed spellings vary; this one is the CSoundManagerLH form).
 // Shape: a zeroed def-pointer local released behind a null test after the virtual call.
-class CCharString { public: void* PStringData; };
-class CDefPointeeBase { public:
-    virtual void Destroy();                        // slot 0
-    virtual void Delete();                         // slot 1 (+0x04)
-    long m_refCount;                               // +0x04
-};
-struct CDefPointer {
-    CDefPointeeBase* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        if (Object && --Object->m_refCount == 0)
-            Object->Delete();
-    }
-};
-class CDefinitionManager { public:
-    bool GetDef_006b2660(const CCharString& name, CDefPointer& out);   // 0x006B2660
-};
-void* FindDef_CDefinitionManager_GetDef_0();       // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail, landed 0x006B2660): it writes the out pointer only inline, so
-// VC7.1 knows the def local's address does not escape and keeps the def in ecx for the release (`dec [ecx+4] ; jne`).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefinitionManager::GetDef_006b2660(const CCharString& name, CDefPointer& out)
-{
-    void* def = FindDef_CDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    out.Object = (CDefPointeeBase*)def;
-    return true;
-}
-#pragma auto_inline(on)
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();                    // 0x0044C6B0
-};
+// Naming (P5C_DM_3): 0x006B2660 is the member template CDefinitionManager::GetDef<CSoundThemeDef>(const CCharString&,
+//   CDefPointer<const T>*) const (Ego_r.pdb / FableWin.pdb; the spelling the binder 0x006B1D30 already takes). The row-local
+//   CDefPointer / CDefinitionManager stand-ins and the noinline GetDef_006b2660 stand-in body are replaced by the engine headers;
+//   the TU's copy of GetDef<CSoundThemeDef> is the header's by-name body (Get, then the re-reading SetDynamicCast), the same
+//   bytes as its home.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CGameDefinitionManager.h"
+class CSoundThemeDef;
 #include "engine/CASoundManager.h"
 
 class CAtmosProcess {
@@ -58,8 +43,8 @@ public:
 void CAtmosProcess::MixAtmos(const CCharString& from, const CCharString& to, float mix, float time)
 {
     if (PSoundManager) {
-        CDefPointer def;
-        CGameDefinitionManager::Get().GetDef_006b2660(from, def);
+        CDefPointer<const CSoundThemeDef> def;
+        CGameDefinitionManager::Get().GetDef(from, &def);
         PSoundManager->SetChannelGain(from, to, mix, time);
     }
 }

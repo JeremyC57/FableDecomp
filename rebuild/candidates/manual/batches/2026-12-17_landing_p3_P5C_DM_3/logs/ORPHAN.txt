@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15809 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 9184 landed candidate objects
+orphan check: symbol cache 9178 hits, 6 compiled ($S/orphan_cache)
+  ??$GetDef@$$CBVCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager_Calls@@QAE_NJAAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef_007c3a60@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared

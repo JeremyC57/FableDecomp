@@ -1,0 +1,3 @@
+??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z
+?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z

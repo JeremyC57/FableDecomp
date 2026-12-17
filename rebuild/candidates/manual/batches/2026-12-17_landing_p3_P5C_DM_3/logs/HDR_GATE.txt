@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/9b/CDefinitionManager_AddDefClass_009b0ac0.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header

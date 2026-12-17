@@ -1,0 +1,44 @@
+addr       parity           behav  name
+006b1900   WARN SHARED_HEADER_AVAILABLE CAtmosProcess (engine/CAtmosProcess.h)
+006b1900   RELOCATION_MATCH PASS   MixAtmos
+006b2660   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006b2660   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006b2660   RELOCATION_MATCH PASS   GetDef<CSoundThemeDef>
+006e11f0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006e11f0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006e11f0   WARN RELOC_NAME: ?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A -> 013b8a1c labelled 'CThing::PCurrentThingManager'
+006e11f0   WARN STANDIN_LEAF ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z (catalog CTCDParticleEmitter::Create; address-only name)
+006e11f0   RELOCATION_MATCH PASS   Create
+007c3040   WARN SHARED_HEADER_AVAILABLE CTCDrainLife (engine/CTCDrainLife.h)
+007c3040   RELOCATION_MATCH PASS   SetAICast
+007c3a60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007c3a60   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007c3a60   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesDrainLifeDef>
+009acca0   MATCH            PASS   GetDefClassIndexFromGlobalIndex
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefClassInit (engine/CDefClassInit.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+009b0ac0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b0ac0   WARN RELOC_NAME: ??0?$CRetailVector@K@@QAE@ABU0@@Z -> 00535470 labelled 'std::vector::vector'
+009b0ac0   WARN RELOC_NAME: ?SortDefClassInfo@@YIXPAUSDefClassInfoPair@@0UCKeyPairCompareLess@@@Z -> 009b9490 labelled 'std::sort<ClassInfoPair24>'
+009b0ac0   RELOCATION_MATCH PASS   AddDefClass
+006b1d30   WARN SHARED_HEADER_AVAILABLE CSoundThemeDef (engine/CSoundThemeDef.h)
+006b1d30   RELOCATION_MATCH PASS   SetAtmosSoundsAsMuted
+
+WINS: 8
+  006b1900 RELOCATION_MATCH CAtmosProcess::?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z
+  006b2660 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+  006e11f0 RELOCATION_MATCH CTCDParticleEmitter::?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z
+  007c3040 RELOCATION_MATCH CTCDrainLife::?SetAICast@CTCDrainLife@@QAEXJJ@Z
+  007c3a60 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z
+  009acca0 MATCH CDefinitionManager::?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z
+  009b0ac0 RELOCATION_MATCH CDefinitionManager::?AddDefClass@CDefinitionManager@@QAEXABVCDefClassInit@@@Z
+  006b1d30 RELOCATION_MATCH CAtmosProcess::?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z

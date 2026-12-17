@@ -12899,7 +12899,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	006c6990	007bb070
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBUCMultiArrowDef@@@@@Z	007be7ea	007bd2a7
 ?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z	0066ace0	007c04a0
-??$GetDef@$$CBVCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager_Calls@@QAE_NJAAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z	007c3a60	007c3040
 ?GetAVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009becb0	007ca670
 ?g_ItemUp@@3VC3DVector@@A	01383a5c	007ca670
 ?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	007ca670	007ca9e0
@@ -16085,7 +16084,6 @@ __setdefaultprecision	0040135c	00401067
 ??$GetDef@VCHeroCombatDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z	006697e0	00663340
 ??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z	00696130	00692c30
 ?GetMovementBandTypeFromJoytickMagnitude@CThingPlayerCreature@@IBE?AW4EMovementBandType@@M@Z	006ab430	006ad220
-?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z	006b2660	006b1900
 ??$__find@PBJJ@std@@YIPBJPBJ0ABJABUrandom_access_iterator_tag@0@@Z	006bcc10	006bbfa0
 ??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z	006cd2f0	006cdb50
 ?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	00666d10	006e8050
@@ -33020,7 +33018,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ??1CCharString@X_006e11f0@@QAE@XZ	0099eae0	006e11f0
 ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z	00aeb8c0	006e11f0
 ?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380104	006e11f0
-?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z	009ad410	006e11f0
 ?Kill@CThing@X_006e11f0@@QAEX_N@Z	004c9b80	006e11f0
 ?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z	006e2710	006e11f0
 ?Scale@X_006e11f0@@3MB	0125fedc	006e11f0
@@ -45371,7 +45368,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ??RCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@QBEXPAVCThing@@@Z	0080da50	0080e5d0
 ?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7490	00734c60
 ?CalculateNeighbours@CNavQuadTree@@ABEXAAV?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a769a0	00a7a8d0
-?GetClassInfo@CDefinitionManager@@QAEPAUCDefClassInfo@@ABVCCharString@@@Z	009ad2e0	009b0ac0
 ?GetContainmentDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	00a6d670	00a6da40
 ?InitialiseLines@CNavQuadTree@@ABEXAAV?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@ABV?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@3@@Z	00a7a5e0	00a7a8d0
 ?IntoGround@CAIStateGroup_JackDragon@@AAEXXZ	00951070	00952e80

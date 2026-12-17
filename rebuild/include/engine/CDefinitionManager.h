@@ -921,10 +921,19 @@ class CCharStringData;
 class CSymbolMap;
 class CWideStringData;
 struct _func___cdecl_void_CCharString_ptr;
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFGLOBALINDEXFROMNAME
+class CCharString;
+#endif
 
 #pragma pack(push, 1)
 class CDefinitionManager {
 public:
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFGLOBALINDEXFROMNAME
+    // Add-only opt-in (P5C_DM_3, row 0x006E11F0 CTCDParticleEmitter::Create): Ego_r.pdb / FableWin.pdb
+    // ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z, out of line in retail at 0x009AD410 (the retail branch
+    // above declares it unconditionally). Declaration only, no layout change.
+    long GetDefGlobalIndexFromName(const CCharString&) const;           // 0x009AD410
+#endif
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CINSTANTIATEDEFINFO_DECL
     // agentNF28 (row 0x009B4BD0 vector<CDefinitionManager::CInstantiatedDefInfo*>::_M_insert_overflow): the nested record named
     // only, for TUs that use pointers to it without its layout (Ego_r.pdb CDefinitionManager::CInstantiatedDefInfo; InstantiatedDefs

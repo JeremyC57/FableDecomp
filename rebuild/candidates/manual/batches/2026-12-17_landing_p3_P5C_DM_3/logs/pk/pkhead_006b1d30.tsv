@@ -1,0 +1,17 @@
+# leaf ?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z  source_a=yes  
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSoundThemeDef@@@@QBEPBVCSoundThemeDef@@XZ
+EQ	EQ	0050bf70	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?Assign@?$CDefPointer@$$CBVCSoundThemeDef@@@@AAEXPAVCDefPointeeBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+EQ	EQ	0050f790	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSoundThemeDef@@@@QBEPBVCSoundThemeDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$?4$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEAAV0@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+NEQ	NEQ	006b2660	a,a2,b,c	pickany	112	104	y	y	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+NEQ	NEQ	006b25e0	a,b	pickany	121	113	y	y	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
+EQ	EQ	006b1900	b	pickany	94	94	n	n	?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z

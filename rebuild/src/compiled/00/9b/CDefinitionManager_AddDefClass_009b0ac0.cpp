@@ -7,7 +7,7 @@
 // CCRC::Calc 0x004014A0 (__fastcall); STLport vector<unsigned long> copy ctor 0x00535470 (manifest "Std_Vector_Construct_Copy"); class-info
 // vector push_back 0x009B9170; std::sort over the 24-byte pairs 0x009B9490 (manifest "Heap_MakePriority_24byte"); free 0x00BFEA14;
 // operator+(const char*, const CCharString&) 0x0099F690 (__fastcall, hidden result in ecx); InstantiateDef 0x009ADC90; class-info lookup
-// 0x009AD2E0 (manifest "CFactionDatabase::FindFactionBySymbolName" is wrong); LoadDef 0x009AD6E0; CPersistContext::InitClearMode
+// 0x009AD2E0 (GetPDefClassInfo) (manifest "CFactionDatabase::FindFactionBySymbolName" is wrong); LoadDef 0x009AD6E0; CPersistContext::InitClearMode
 // 0x009BAA70; def slot 18 (+0x48) persist, slot 1 release. Globals: bytes 0x0138E189 / 0x013CA7D8 (descriptive names).
 // Layout: local model (retail offsets): class-info CVectorMap at +0x78 (vector, compare byte +0xc, unsorted flag +0xd), InstantiatedDefs at
 // +0xa4 (landed 0x009ADA90 model); CDefClassInfo {Name, Create, vector<unsigned long> Instances} = 0x14, pair with the CRC key = 0x18.
@@ -121,7 +121,12 @@ class CDefinitionManager { public:
     unsigned char _pad88[0xa4 - 0x88];
     CInstantiatedDefInfo** InstantiatedDefs;           // +0xa4 CArray start
     protected: bool InstantiateDef(const CCharString& className, const CCharString& instantiationName, bool a); public:   // 0x009ADC90
-    CDefClassInfo* GetClassInfo(const CCharString& className);   // 0x009AD2E0
+    // Naming (P5C_DM_3): 0x009AD2E0 is ?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z (Ego_r.pdb /
+    //   FableWin.pdb, the self row's Leaf: protected const, returning the nested CDefinitionManager::CDefClassInfo); was the stand-in
+    //   public non-const GetClassInfo returning the row-local ::CDefClassInfo. The nested class is declared only; the row reads the
+    //   record through its local ::CDefClassInfo layout (a pointer reinterpretation, no code).
+    class CDefClassInfo;
+    protected: const CDefClassInfo* GetPDefClassInfo(const CCharString& name) const; public:   // 0x009AD2E0
     protected:
     void LoadDef(unsigned long globalIndex) const;   // 0x009AD6E0 ?LoadDef@CDefinitionManager@@IBEXK@Z (Ego_r.pdb + FableWin.pdb, protected const; name-fix 2026-11-12)
 public:           // 0x009AD6E0
@@ -136,13 +141,13 @@ public:           // 0x009AD6E0
 void CDefinitionManager::AddDefClass(const CDefClassInit& init)
 {
     NProgressDisplay::DisplayProgress("Add Def Class", -1.0f, false, false);
-    CDefClassInfo info(init);
+    ::CDefClassInfo info(init);
     DefClassInfo.Add(CCRC::Calc(0, init.Name.GetString(), init.Name.GetLength()), info);
     DefClassInfo.Sort();
     if (g_bDefsCompiling || !g_bLoadBinaryDefinitions) {
         CCharString nullName = "NULLDEF_" + init.Name;
         InstantiateDef(init.Name, nullName, false);
-        CDefPointer def = GetPDefFromGlobalIndex(GetClassInfo(init.Name)->Instances._M_start[0]);
+        CDefPointer def = GetPDefFromGlobalIndex(reinterpret_cast<const ::CDefClassInfo*>(GetPDefClassInfo(init.Name))->Instances._M_start[0]);
         CPersistContext context;
         context.InitClearMode();
         def->Persist(context);

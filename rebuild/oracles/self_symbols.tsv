@@ -8055,7 +8055,7 @@ address	symbol	status	leaf_given
 006b15c0	?GetBlockHeight@CMyAtmosMap@@UAEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetBlockHeight
 006b1960	??0CAtmosProcess@@QAE@XZ	RELOCATION_MATCH	??0CAtmosProcess
 006b2500	??0?$CIntelligentPointer@VCThingMarker@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
-006b2660	?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_006b2660
+006b2660	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z
 006b2ad0	??_GCIDrawEnvironment@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006b2b10	?OverrideWindDirection@CEnvironment@@QAEXABVC3DVector@@M@Z	RELOCATION_MATCH	OverrideWindDirection
 006b2c00	?IsEnvironmentRequiringWeatherMasks@CEnvironment@@QBE_NXZ	RELOCATION_MATCH	?IsEnvironmentRequiringWeatherMasks@CEnvironment@@QBE_NXZ
@@ -10964,7 +10964,7 @@ address	symbol	status	leaf_given
 007c3040	?SetAICast@CTCDrainLife@@QAEXJJ@Z	RELOCATION_MATCH	SetAICast
 007c3070	?GetActionSpeedParameter@CCreatureActionBase@@QAEJXZ	RELOCATION_MATCH	GetActionSpeedParameter
 007c30e0	??0CTCDrainLife@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCDrainLife
-007c3a60	?GetDef_007c3a60@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_007c3a60
+007c3a60	??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z
 007c3bf0	?GetClassTypeName@CTCDrainLife@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDrainLife@@UBE?AVCCharString@@XZ
 007c3e70	?CTCDrainLife_scalar_deleting_destructor@@YIPAXPAVCTCDrainLife@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007c3e90	?Dest_val@@YIXPAUS@@@Z	RELOCATION_MATCH	CFlash>
@@ -17294,7 +17294,7 @@ address	symbol	status	leaf_given
 009ac9f0	?Error@CDefinitionManager@@IAEXABVCStringParser@@ABVCCharString@@@Z	RELOCATION_MATCH	Error
 009acab0	?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	InternalSaveBinary
 009acb20	?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	InternalLoadBinary
-009acca0	?CDefinitionManager_GetDefClassIndexFromGlobalIndex@@YIJPAVCDefinitionManager@@HH@Z	MATCH	GetDefClassIndexFromGlobalIndex
+009acca0	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z	MATCH	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z
 009accc0	?GetDefNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z	MATCH	?GetDefNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z
 009acce0	?GetDefClassTypeNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z	MATCH	?GetDefClassTypeNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z
 009ad2e0	?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPDefClassInfo@CDefinitionManager@@IBEPBVCDefClassInfo@1@ABVCCharString@@@Z

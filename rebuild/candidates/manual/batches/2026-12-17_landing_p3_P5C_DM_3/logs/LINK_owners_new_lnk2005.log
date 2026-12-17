@@ -1,0 +1,1 @@
+006b1d30.obj : error LNK2005: "public: void __thiscall CAtmosProcess::MixAtmos(class CCharString const &,class CCharString const &,float,float)" (?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z) already defined in 006b1900.obj

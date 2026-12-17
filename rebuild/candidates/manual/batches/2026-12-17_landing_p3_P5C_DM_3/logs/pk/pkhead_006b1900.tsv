@@ -1,0 +1,4 @@
+# leaf ?MixAtmos@CAtmosProcess@@QAEXABVCCharString@@0MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefPointer@@QAE@XZ
+NEQ	NEQ	006b2660	a	strong	25	104	y	y	?GetDef_006b2660@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z

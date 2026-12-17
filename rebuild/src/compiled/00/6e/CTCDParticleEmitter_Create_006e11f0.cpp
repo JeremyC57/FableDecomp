@@ -5,6 +5,7 @@
 // types, and its NParticleEngine emitter result is cast to the row's ::CParticleEmitter (no code). The port onto the shared C3DVector /
 // CRightHandedSet / NParticleEngine::CParticleEmitter headers is queued.
 #define FABLE_RETAIL_CWORLDMAP_FLAT_ISLOADINGANYMAP // NF292: IsLoadingAnyMap 0x004FB4A0 from CWorldMap.h (Ego_r + FableWin QBE). Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members data->Data, info->Info are the header CCountedPointer's (same offsets).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEFGLOBALINDEXFROMNAME   // P5C_DM_3: 0x009AD410 from engine/CDefinitionManager.h (Ego_r + FableWin QBE)
 #include "fable_compiler.h"
 #include <stdlib.h>
 #include <string.h>
@@ -86,9 +87,13 @@ virtual void v10()=0;
 virtual void v11()=0;
 virtual void v12()=0;
 virtual const ::CWorldMap& PeekWorldMap()const=0;};
-struct CDefinitionManagerAdapter: ::CDefinitionManager {int GetDefGlobalIndexFromName(const CCharString&);};extern const float Scale;
+struct CDefinitionManagerAdapter: ::CDefinitionManager {}; /* GetDefGlobalIndexFromName 0x009AD410: the CDefinitionManager.h const member (P5C_DM_3) */extern const float Scale;
 CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent);
 }
+// Naming (P5C_DM_3): 0x009AD410 is Ego_r.pdb / FableWin.pdb ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z, the
+//   engine/CDefinitionManager.h const member (the self row's Leaf); the row's X_006e11f0::CCharString temporary is passed as the global
+//   CCharString (reference reinterpretation, no code). Was the stand-in ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@
+//   QAEHABUCCharString@2@@Z.
 // Naming (NF570, 2026-12-01): callee-only rebind of three calls to their PDB spellings (T1 tracker; the target self rows' Leaf;
 //   engine/CThing.h and engine/CTCDParticleEmitter.h declare them), through bodiless declarations (the row's X_006e11f0 views keep
 //   the layout and are passed at the same address); SetPEmitter is private, so the row's function is named a friend:
@@ -114,5 +119,5 @@ namespace X_006e11f0 {
 // Layout: Matrix6a06e0 is vptr+position12+Axes24=40. Request6e2640 is flags4+IDs8+float4+Axes24+Update36=76.
 // Ptr6e2710 holds data+0/control+4; CCPPointerInfo refs+0/callback+4/object+8.
 // Layout: thing flags+0x28, extra+0x5c; extra flags+0x44,time+0x38,pointer+0x3c.
-CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent){if(!persistent&&((const CWorldMapAdapter&)((const CWorldVirtualSlots*)&::CMainGameComponent::Get()->PeekWorld())->PeekWorldMap()).IsLoadingAnyMap())persistent=true;CThing*object=0;int id=((const CWorldMapVirtualSlots*)g_pThingManager->WorldMap)->GetMapNumberAt(position);if(id>0){int def;{CCharString name("PARTICLE_EMITTER_NORMAL");def=::CGameDefinitionManager::Get().GetDefGlobalIndexFromName(name);}object=(CThing*)::CThing::Create(def,4,id,true);CRightHandedSet axes=DefaultAxes;CTCPhysicsBaseVirtualSlots*physics=(CTCPhysicsBaseVirtualSlots*)object->physics;physics->ConstructFromParams(::CTCParamsPhysicsBase(reinterpret_cast<const ::C3DVector&>(position),reinterpret_cast<const ::CRightHandedSet&>(axes)));CTCDParticleEmitter*extra=0;if(object->flags&0x800)extra=object->extra;extra->zero=0;extra->flags=(extra->flags&0xf9)|((persistent&1)<<1);reinterpret_cast< ::CThing*>(object)->DoActivationSequence();::NParticleEngine::CParticleEmitterManager&effects=::NParticleEngine::GetParticleEmitterManager();::CParticleEmitter*effect=(::CParticleEmitter*)effects.CreateInterpolatedEmitter(a,b,c,(const ::C3DVector&)position,(const ::CRightHandedSet&)axes,persistent);if(effect)reinterpret_cast< ::CTCDParticleEmitter*>(extra)->SetPEmitter((NParticleEngine::CParticleEmitter*)effect);else if(!persistent){extra->flags|=1;extra->frame=(int)(::CMainGameComponent::GetConstantFPS()*Scale);extra->pointer.Reset(new CParticleCreationParameters(a,b,c,axes));}else{object->Kill(false);object=0;}}return object;}
+CThing* __fastcall Create(int a,int b,float c,const C3DVector& position,bool persistent){if(!persistent&&((const CWorldMapAdapter&)((const CWorldVirtualSlots*)&::CMainGameComponent::Get()->PeekWorld())->PeekWorldMap()).IsLoadingAnyMap())persistent=true;CThing*object=0;int id=((const CWorldMapVirtualSlots*)g_pThingManager->WorldMap)->GetMapNumberAt(position);if(id>0){int def;{CCharString name("PARTICLE_EMITTER_NORMAL");def=::CGameDefinitionManager::Get().GetDefGlobalIndexFromName(reinterpret_cast<const ::CCharString&>(name));}object=(CThing*)::CThing::Create(def,4,id,true);CRightHandedSet axes=DefaultAxes;CTCPhysicsBaseVirtualSlots*physics=(CTCPhysicsBaseVirtualSlots*)object->physics;physics->ConstructFromParams(::CTCParamsPhysicsBase(reinterpret_cast<const ::C3DVector&>(position),reinterpret_cast<const ::CRightHandedSet&>(axes)));CTCDParticleEmitter*extra=0;if(object->flags&0x800)extra=object->extra;extra->zero=0;extra->flags=(extra->flags&0xf9)|((persistent&1)<<1);reinterpret_cast< ::CThing*>(object)->DoActivationSequence();::NParticleEngine::CParticleEmitterManager&effects=::NParticleEngine::GetParticleEmitterManager();::CParticleEmitter*effect=(::CParticleEmitter*)effects.CreateInterpolatedEmitter(a,b,c,(const ::C3DVector&)position,(const ::CRightHandedSet&)axes,persistent);if(effect)reinterpret_cast< ::CTCDParticleEmitter*>(extra)->SetPEmitter((NParticleEngine::CParticleEmitter*)effect);else if(!persistent){extra->flags|=1;extra->frame=(int)(::CMainGameComponent::GetConstantFPS()*Scale);extra->pointer.Reset(new CParticleCreationParameters(a,b,c,axes));}else{object->Kill(false);object=0;}}return object;}
 }

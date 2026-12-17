@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 9186 landed candidate objects
+orphan check: symbol cache 9186 hits, 0 compiled ($S/orphan_cache)
+  ??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCSpecialAbilitiesDrainLifeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDrainLifeDef@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z: 12 landed objects define or reference it, 12 not cleared
