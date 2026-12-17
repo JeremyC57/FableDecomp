@@ -1,40 +1,34 @@
-# PLAN5 agent A: state, round 18 (2026-12-17; handback)
+# PLAN5 agent A: state, round 19 (2026-12-17; handback)
 
-S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round17.md .. _round2.
-Worktree wt_p4a18 is removed at handback. To resume: fetch; `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a19 origin/FullDecomp`;
-`sed s/wt_p4a18/wt_p4a19/g` gate18.sh -> gate19.sh, vft2/env18.sh -> env19.sh, W= in r11b2/proof.py, r11b5/proof.py.
-The gate leaves the kit applied in the worktree: `git checkout -- rebuild` before any gencfg / stage (stage reads HEAD sha1s from the tree).
-Kit dir must sit inside the worktree (pending/2026-12-15_plan3/<KIT>) for land_check.sh; copy to $S/p4a/kits/<KIT> after PASS and add
-logs/{land_check.log (gate log), GATED_AT.txt, TRACKER_DRY.txt (= <out>/tracker.txt)}.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round18.md .. _round2.
+Worktree wt_p4a19 was removed at handback. To resume: fetch; `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a20 origin/FullDecomp`;
+`sed s/wt_p4a19/wt_p4a20/g` gate19.sh -> gate20.sh, vft2/env19.sh -> env20.sh, and the W= lines in r11b2/proof.py and r11b5/proof.py.
+The gate leaves the kit applied: run `git checkout -- .` before staging. The kit must sit at pending/2026-12-15_plan3/<KIT> in the worktree for the gate.
 
-## Round 18 kits
-- P4A_CPU2 PASSED (base 2dc52d646d, 3 moves: 004cbc70 004cbd50 005d8185 split_fixable -> agree_pdb), handed to main. Lane $S/p4a/cpu2
-  (new/, cfg/, gencfg.py [header-redefinition check relaxed to subset], stage.py, g1 = run 1 stop, g2 = pass).
-  Header opt-ins added: FABLE_RETAIL_CPERSISTTRAITS_NARROW_BINARYIN, FABLE_RETAIL_CPERSISTTRAITS_ULONG_TRANSFEROUT_SIZE (rulings granted 2026-12-17).
-  Bool copies of 0045df5e / 0045e37f / 0045ec72 fixed in the kit (speed-mode pragma reset around the non-template member).
+## Round 19 kits (both handed to main, gated on 1a35b27ec0)
+- P4A_E1_1 PASS (g4): 5 moves (008b8820 008fe62d 009e2b20 009ffb80 00b9c6f0 rtti_identified -> agree_pdb), E1 thin rows.
+  T3_ADD lines: 007e3820/007e3930, 004b85d0, 0045228f (rulings); 00b8b600/00bb1df0 (vtgate2); 0054e4f0 (its global CCountedPointer
+  ReleaseData 0x00429160 / ShareData 0x0053CEAE copies are NEQ: agent B's header bodies first). FINDINGS.md holds the E1 breakdown.
+- P4A_E3_1 PASS (g3): 10 moves (004df477 004df47b 006b7310 006b7330 006b7340 00987ee0 00a19b00 00b38810 00b38820 00bb18d0).
+  T3_ADD: 009d50f0 (pick-any definers 00be8e60 / 00bfbd80).
 
-## Rulings received this round
-- _K (0044b890) + binder 00619130 held as T3 (S2_SELFIX-5, caller port 0057f9e9 = replace its whole stream model); 004c84b0 keeps strong _K.
-- TransferOut<K>: ULONG_TRANSFEROUT_SIZE opt-in approved (done in CPU2).
+## Lane tools (round 19)
+- E1: $S/p4a/e1t: elig.tsv (290 rows, emitter from plan3/out/E1_EMITTER_GRADES.tsv), elig_e.tsv (the ??_E targets screened as ??_G),
+  scrall/all.json (the merged screen at 1a35b27ec0), member.tsv, tools/ (the e1r2 tools; member13 reads pending_rows_real.tsv;
+  maptgt has the RELOC_SHAPE fix), vt/ (vtgate2 per parent). Only 7 CLEAN+map_ok rows exist; the rest need emitter ports (coordinator: not this round).
+- E3: $S/p4a/e3t: E3.tsv (assign copy), scr0.tsv (header / declaration screen), new/ (the landed kit sources), new2/ (00739a50, 008e4540: the
+  compile timed out at 150 s under load; rerun cmpall2.sh list4.txt when the box is quiet), build.py ROWS KIT (self-respell kit builder:
+  FILES, OWNERS, SELF_SYMBOLS, RENAMED, LEAFEQ, DECISIONS, EXPECTED_MOVES), cmpall.sh LIST ("addr old new": cc + cmpc + vtgate2).
 
 ## Next items
-1. 0x0054E4F0: source ready, $S/p4a/cup/new/ (CCountedPointer.h include at global scope; LEAFEQ PASS old->new self). 1 move: ride in the next kit.
-   Gate will compare the new ::CCountedPointer<NUISystem::CAction> ??4 / ReleaseData / ShareData pick-any copies (agent B family).
-2. U228 (0045228f, ruling route (a)): HEAD home is a pad/stand-in model (CShadowSceneB::Put, PrepShadow, local CPersistContext). Needs a
-   real-shape Transfer<CDefString>(CDefString&) body (CheckCRC(""), MODE_LOAD_BINARY -> traits TransferBinaryIn, MODE_SAVE_BINARY ->
-   WriteSLONG) as a guarded add-only CPersistContext.h inline, home pick-any via helper, 007e1e30 drops its local model (copy 60 v 55 B),
-   binders 00463bff 00458d6f 004e5d08 (lane $S/p4a/u228). One build round; else T3 + FINDINGS.
-3. Unit leftovers: 007e3820 / 007e3930 (binders 00f33480 / 00f334a0 define strong same-TU stand-in reader bodies: need header body);
-   004b85d0 (binder 00569b30 in-class noinline stand-in); 0040fe60 (28 definers) / 00452335 (004e89f7): pick-any home route + copy census.
-   Held sources in $S/p4a/cpu2/left/ and mix16/held/.
-4. 0x0040EFB0 / 0x00464D23 and 0x005CC6C0 stay T3. Then E1 thin rows, E3, F1, C7, B2 / B6a. D4 waits for assign/a/PILOT_D4.tsv.
-
-## Coordinator rulings after CPU2 (P4A_CPU2 committed e7b321ef8f, queued; under-five size accepted)
-- (b) 007e3820/007e3930, (c) 004b85d0, (e) U228: T3 lines only, written into the NEXT kit's T3_ADD (drafted: $S/p4a/cup/t3_next.tsv;
-  set the source column to the real kit name). No build round on them.
-- (d) 0040fe60 / 00452335: build only if the pick-any home route + copy census fit one round (as CPT1); else T3 the same way.
-- (f) 0x0054E4F0 rides in the first E1 kit.
-- Then E1 thin rows (500), largest unit first; volume is the priority. Items 2-3 of "Next items" above are superseded by this.
+1. E3 continues (82 records that are not t3, 10 landed, 1 T3):
+   - the CIEngine unit, 00b23380 / 00b23390 (EQ, sources in e3t/new) plus 00b232d0 Initialise: it needs `bool Initialise();` (IAE,
+     0x0099A350) in engine/CInitBaseClass.h under a new guarded opt-in. Ask main for the header claim. One kit.
+   - 00739a50 / 008e4540: re-measure.
+   - forwarders 00900216 / 009ff580 / 00a17590 / 00a39dc0 (tail jumps: name the target from reloc_bindings);
+   - 00a5ee40 / 00a632f0 (the opaque State needs fields), and the rest of scr0.tsv rows marked H/D.
+2. Then F1, C7 (includes 008b85d0, a ctor PAV->AAV in the unit of 008b8820), B2 / B6a. D4 waits for assign/a/PILOT_D4.tsv.
+3. 0x0040FE60 / 0x00452335 not attempted (pick-any home route + copy census); 0x0040EFB0 / 0x00464D23 / 0x005CC6C0 stay T3.
 
 ## Open questions
-- None pending with main.
+- None pending. 0x0054E4F0 moved to lane A (1a35b27ec0); it is T3 in P4A_E1_1 until CCountedPointer.h's bodies match retail.
