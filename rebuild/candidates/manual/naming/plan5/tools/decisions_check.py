@@ -34,6 +34,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline'))
 import naming_status as ns
 PER_TU = re.compile(r'^(_\$E\d+|_\$S\d+|\?\$S\d+@|.*\?A0x[0-9a-f]{8}@)')
+PER_TU_COMPILER = re.compile(r'^(_\$E\d+|_\$S\d+|\?\$S\d+@)')   # compiler-made per-TU names: basis `compiler` (P5C_EP_1)
 BASIS = re.compile(r'^(style|string|sdk|fse|egocore|one-source|best-evidence|two-source):\S')
 P5 = os.path.join(ROOT, 'rebuild', 'candidates', 'manual', 'naming', 'plan5')
 
@@ -88,7 +89,7 @@ def main():
             if far: fail('ONE_ADDRESS', a, '%s is also at %s' % (s[:80], ','.join(sorted(far)[:4])))
         if len(by_addr[a]) > 1 and a not in two: two.add(a); fail('TWO_NAMES', a, ' | '.join(x[:60] for x in sorted(by_addr[a])))
         proven = ns.norm(s) in pdb or s in pdb
-        if not proven and ns.is_std(s):
+        if not proven and (ns.is_std(s) or PER_TU_COMPILER.match(s)):
             if b not in ('std', 'compiler'): fail('BASIS', a, 'a std / compiler name takes basis std or compiler, not %r' % b[:40])
         elif proven and BASIS.match(b): fail('BASIS', a, 'a PDB name takes no descriptive basis (%s)' % b[:40])
         elif not proven and not (BASIS.match(b) or b.startswith('rtti')): fail('BASIS', a, 'no PDB set holds the name and the basis is %r' % b[:40])
