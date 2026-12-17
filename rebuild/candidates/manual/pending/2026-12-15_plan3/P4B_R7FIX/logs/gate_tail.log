@@ -1,0 +1,60 @@
+rename equality 006bd6a0: OBJEQ_RENAME PASS (1 map lines, 20 sections, 24 symbols)
+rename equality 006c8350: OBJEQ_RENAME PASS (2 map lines, 16 sections, 15 symbols)
+rename equality 0071f890: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 00721640: OBJEQ_RENAME PASS (1 map lines, 23 sections, 27 symbols)
+rename equality 00734340: OBJEQ_RENAME PASS (2 map lines, 25 sections, 24 symbols)
+rename equality 00756100: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 007564f0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 00756b60: OBJEQ_RENAME PASS (2 map lines, 7 sections, 8 symbols)
+rename equality 00756be0: OBJEQ_RENAME PASS (1 map lines, 23 sections, 26 symbols)
+rename equality 00756c60: OBJEQ_RENAME PASS (2 map lines, 13 sections, 15 symbols)
+rename equality 0077a890: OBJEQ_RENAME PASS (1 map lines, 126 sections, 149 symbols)
+rename equality 0078cd80: OBJEQ_RENAME PASS (2 map lines, 89 sections, 128 symbols)
+rename equality 007acbb0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 007acc00: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 007acd30: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 007adbc0: OBJEQ_RENAME PASS (2 map lines, 7 sections, 8 symbols)
+rename equality 007ade60: OBJEQ_RENAME PASS (2 map lines, 15 sections, 18 symbols)
+rename equality 007aebe0: OBJEQ_RENAME PASS (1 map lines, 44 sections, 50 symbols)
+rename equality 008abd80: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 008aca20: OBJEQ_RENAME PASS (2 map lines, 7 sections, 8 symbols)
+rename equality 008adf10: OBJEQ_RENAME PASS (1 map lines, 18 sections, 21 symbols)
+rename equality 008ae420: OBJEQ_RENAME PASS (2 map lines, 15 sections, 18 symbols)
+rename equality 0098e770: OBJEQ_RENAME PASS (2 map lines, 30 sections, 32 symbols)
+rename equality 0098e7d0: OBJEQ_RENAME PASS (2 map lines, 86 sections, 98 symbols)
+rename equality 0098eb20: OBJEQ_RENAME PASS (0 map lines, 13 sections, 19 symbols)
+rename equality 0098eff0: OBJEQ_RENAME PASS (0 map lines, 19 sections, 22 symbols)
+rename equality 0098fca0: OBJEQ_RENAME PASS (1 map lines, 10 sections, 9 symbols)
+rename equality 009901d0: OBJEQ_RENAME PASS (1 map lines, 10 sections, 9 symbols)
+rename equality 009906b0: OBJEQ_RENAME PASS (2 map lines, 7 sections, 8 symbols)
+rename equality 00990cd0: OBJEQ_RENAME PASS (2 map lines, 15 sections, 18 symbols)
+rename equality 00991350: OBJEQ_RENAME PASS (1 map lines, 42 sections, 44 symbols)
+rename equality 009aad60: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 009aadb0: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 009aae00: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 009ac530: OBJEQ_RENAME PASS (1 map lines, 19 sections, 22 symbols)
+rename equality 009ac5d0: OBJEQ_RENAME PASS (1 map lines, 21 sections, 27 symbols)
+rename equality 009ac700: OBJEQ_RENAME PASS (1 map lines, 21 sections, 25 symbols)
+rename equality 009ccef0: OBJEQ_RENAME PASS (2 map lines, 57 sections, 70 symbols)
+rename equality 009d2b50: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 009d4810: OBJEQ_RENAME PASS (1 map lines, 42 sections, 48 symbols)
+rename equality 009e5360: OBJEQ_RENAME PASS (2 map lines, 29 sections, 36 symbols)
+rename equality 009eaff0: OBJEQ_RENAME PASS (1 map lines, 20 sections, 28 symbols)
+rename equality 009eec10: OBJEQ_RENAME PASS (1 map lines, 11 sections, 10 symbols)
+rename equality 00cd28f4: OBJEQ_RENAME PASS (1 map lines, 9 sections, 8 symbols)
+rename equality 00cd3a16: OBJEQ_RENAME PASS (1 map lines, 19 sections, 23 symbols)
+[step 7d] 01:25:53 +1176s
+[step 7b] 01:25:53 +1176s
+owner link: 99 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=4; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=24; LNK2005 symbols or definers gained 0
+[step 8] 01:25:55 +1178s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 3
+[step 9] 01:26:04 +1187s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 1
+RESERVED marked 0
+[step 10] 01:26:04 +1187s
+[step end] 01:26:04 +1187s
+steps (s): 0=9 0b=44 0e=0 1=9 1e=1 1b=0 2=4 3=0 3d=92 3b=35 4=117 4b=326 4w=0 4p=0 5=286 6=6 6b=209 7=0 7c=38 7d=0 7b=2 8=9 9=0 10=0 total=1187
+KIT_P4B_R7FIX_GATES_PASS
