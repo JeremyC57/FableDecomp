@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0050f3d0	split_fixable	->	agree_pdb	1	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z
+MOVE	00655180	split_fixable	->	agree_pdb	1	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
+MOVE	0065e0f8	split_fixable	->	agree_pdb	1	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+MOVE	0065e133	split_fixable	->	agree_pdb	1	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+MOVE	007b82c0	split_fixable	->	agree_pdb	1	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

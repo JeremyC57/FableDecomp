@@ -47159,7 +47159,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0050f3d0'
-        Module = '_global'
+        Module = 'CIntelligentPointer<CThingBuilding>'
         Source = '00/50/CIntelligentPointerCThingCreatureBase_operator_0050f3d0.cpp'
         TestSource = '00/50/CIntelligentPointerCThingCreatureBase_operator_0050f3d0_test.cpp'
         PassPattern = 'IPTR_ASSIGN_OK'
@@ -90233,7 +90233,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655180'
-        Module = '_global'
+        Module = 'CIntelligentPointer<CThingPhysical>'
         Source = '00/65/CIntelligentPointerCThingCreatureBase_operator_00655180.cpp'
         TestSource = '00/65/CIntelligentPointerCThingCreatureBase_operator_00655180_test.cpp'
         PassPattern = 'PASS_00655180'

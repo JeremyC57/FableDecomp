@@ -12507,7 +12507,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?erase@?$SList@V?$CIntelligentPointer@VCThingMarker@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingMarker@@@@@@U2@@Z	0065e073	0065b6dd
 ?erase@?$SList@V?$CIntelligentPointer@VCThingObject@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingObject@@@@@@U2@@Z	0065dee4	0065b6dd
 ?erase@?$SList@V?$CIntelligentPointer@VCThingTrackNode@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@@U2@@Z	0065df69	0065b6dd
-??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z	0065e0f8	0065ee66
 ?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimDefinition@@@@XZ	0082d2d0	0065f056
 ??R?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@QBE_NABVCThing@@@Z	004aa6c0	0065f6da
 ?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@@ABK@Z	0065e412	0065fba4
@@ -24939,8 +24938,6 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ??0CHitParameters@@QAE@ABV0@@Z	00812170	00811760
 ?GetPWeapon@CTCWeaponHolder_77@@QAEPAVCThing@@XZ	007beff0	00811760
 ?Reset@?$CCountedPointer@VCHitParameters@@@@QAEXPAVCHitParameters@@@Z	00812280	00811760
-??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z	0065e133	00967650
-??4CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAEAAU012@ABU012@@Z	007b82c0	00967650
 ?_M_erase@CPointerSet@@QAEXPAUSRbTreeNode@@@Z	009d7430	009d5a90
 ??0CCriticalSectionLock_Retail@@QAE@PAUCRITICAL_SECTION_Fable@@_N@Z	00a62920	009d5b60
 ??1CCriticalSectionLock_Retail@@QAE@XZ	00a629a0	009d5b60
@@ -46186,3 +46183,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__push_heap@PAU?$pair@KK@std@@HU12@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@HHU10@V?$CKeyPairCompareLess@KK@@@Z	009b1d80	009b3060
 ??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	00680460	00680750
 ??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a580
+??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	0065e0f8	0065ee66

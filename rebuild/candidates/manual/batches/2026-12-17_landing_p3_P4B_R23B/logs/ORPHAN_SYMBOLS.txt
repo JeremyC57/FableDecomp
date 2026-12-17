@@ -1,0 +1,3 @@
+??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z	0065e133
+??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z	0065e0f8
+??4CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAEAAU012@ABU012@@Z	007b82c0

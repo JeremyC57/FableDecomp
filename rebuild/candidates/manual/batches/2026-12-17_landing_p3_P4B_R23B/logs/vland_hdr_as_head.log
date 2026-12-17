@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00655180   RELOCATION_MATCH PASS   operator=
+0065ee66   WARN SHARED_HEADER_AVAILABLE CVillageTaskPatrol (engine/CVillageTaskPatrol.h)
+0065ee66   WARN RELOC_NAME: ??0CVillageTask@@QAE@XZ -> 0099a380 labelled 'CBaseObject::CBaseObject'
+0065ee66   RELOCATION_MATCH PASS   CVillageTaskPatrol
+007b82c0   RELOCATION_MATCH PASS   operator=
+00967650   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00967650   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00967650   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00967650   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 4
+  00655180 RELOCATION_MATCH CIntelligentPointer<CThingPhysical>::??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
+  0065ee66 RELOCATION_MATCH CVillageTaskPatrol::??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z
+  007b82c0 RELOCATION_MATCH CIntelligentPointer<CThingObject>::??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
+  00967650 RELOCATION_MATCH CAIStateGroup_TavernServer::?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ

@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 27017 landed candidate objects
+orphan check: symbol cache 27014 hits, 3 compiled ($S/orphan_cache)
+  ??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z: 17 landed objects define or reference it, 17 not cleared
+  ??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z: 27 landed objects define or reference it, 27 not cleared
+  ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z: 4 landed objects define or reference it, 4 not cleared

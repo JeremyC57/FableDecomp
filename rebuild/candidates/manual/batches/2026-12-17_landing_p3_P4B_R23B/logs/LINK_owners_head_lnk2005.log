@@ -1,0 +1,1 @@
+007b82c0.obj : error LNK2005: "public: class CIntelligentPointer * __thiscall CIntelligentPointer::operator=(class CIntelligentPointer *)" (??4CIntelligentPointer@@QAEPAV0@PAV0@@Z) already defined in 00655180.obj

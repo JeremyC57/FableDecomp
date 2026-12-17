@@ -21,6 +21,8 @@
 //          PBrain is the first dword of the flattened base at +0x04.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER
@@ -49,10 +51,6 @@ struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPoi
     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
 };
-namespace N_0065e133 { namespace N_007b82c0 { struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>
-    CIntelligentPointerConstThing(CThing* item);    // 0x0065E133
-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other);   // 0x007B82C0
-}; } using N_007b82c0::CIntelligentPointerConstThing; } using N_0065e133::CIntelligentPointerConstThing;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointerThing& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -89,7 +87,7 @@ bool CAIStateGroup_TavernServer::IsRunnable()
             FreeServingPoint();
             if (GetJug()) {
                 FreeBarPoint();
-                (*(CIntelligentPointerConstThing*)&PJug) = (CThing*)0;
+                (*(CIntelligentPointer<CThingObject>*)&PJug) = (CThingObject*)0;
                 return true;
             }
         }

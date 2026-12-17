@@ -1,0 +1,6 @@
+??_7CIntelligentPointerConstThing@@6B@ retail vftable not found
+0065ee66.obj ??_7CVillageTaskPatrol@@6B@ retail 0125a900 slots 1 BAD notes 0
+  0 BAD 0065eea0 ?v00@CVillageTaskPatrol@@UAEXXZ want ??_GCVillageTaskPatrol@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+GATE2 BAD

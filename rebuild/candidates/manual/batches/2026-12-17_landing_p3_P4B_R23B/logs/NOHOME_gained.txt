@@ -1,0 +1,2 @@
+0065ee66	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ	listed: unbooked, unreached
+00967650	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ	listed: unbooked, unreached

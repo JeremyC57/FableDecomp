@@ -1,28 +1,13 @@
 // CIntelligentPointer<T>::operator= (pointee unproven; the row is one of 24 byte-identical instance bodies)
-// Leaf: ??4CIntelligentPointer@@QAEPAV0@PAV0@@Z
+// Leaf: ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
 // Smart-pointer copy assignment: SetPItem(rhs->GetPItem()); return this;
-
-class CBaseObject;
-class CBaseIntelligentPointer
-{
-public:
-    CBaseObject* GetPItem() const;          // 0x00A01B50 (Ego_r.pdb)
-    void SetPItem(CBaseObject* item);       // 0x00A01B90 (Ego_r.pdb)
-};
-
-class CThingCreatureBase;
-
-class CIntelligentPointer : public CBaseIntelligentPointer
-{
-public:
-    CIntelligentPointer* operator=(CIntelligentPointer* rhs);
-
-    CThingCreatureBase* m_ptr;
-};
-
-// Out-of-line so the compiler emits the body into the .obj.
-CIntelligentPointer* CIntelligentPointer::operator=(CIntelligentPointer* rhs)
-{
-    this->SetPItem(rhs->GetPItem());
-    return this;
-}
+// PLAN5 round 23 (agent B, kit P4B_R23B): the row-local CIntelligentPointer stand-in is retired. The row is
+//   CIntelligentPointer<CThingPhysical>::operator= of the shared engine/CIntelligentPointer.h (retail branch, ASSIGN / ASSIGN_DIRECT:
+//   SetPItem(other.GetPItem()); return *this;) by explicit instantiation, the spelling its retail binder takes (census pairs;
+//   FableWin.pdb names ??4?$CIntelligentPointer@V<T>@@@@QAEAAV0@ABV0@@Z for this family). Leaf COMDAT equal to HEAD (26 bytes).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#include "engine/CIntelligentPointer.h"
+class CThingPhysical;
+template CIntelligentPointer<CThingPhysical>& CIntelligentPointer<CThingPhysical>::operator=(const CIntelligentPointer<CThingPhysical>&);
