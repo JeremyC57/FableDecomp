@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	006b8e20	split_fixable	->	agree_pdb	1	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z
+MOVE	006b9f10	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@HU12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@HHU10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
+MOVE	00a81170	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
+MOVE	00ae98e0	split_fixable	->	agree_pdb	1	??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z
+MOVE	00ae9df0	split_unknown	->	agree_std	1	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

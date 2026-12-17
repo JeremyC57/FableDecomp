@@ -1,0 +1,11 @@
+# leaf ??$_Adjust_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@UCKeyPairCompareLess@2@@FableHeap_00ae9df0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@0@HHU10@UCKeyPairCompareLess@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCKeyPairCompareLess@FableHeap_00ae9df0@@QBE_NABU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@1@0@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAEXPAUCNavConnectorNode@2@PAVCCPPointerInfo@2@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAEAAV01@ABV01@@Z
+EQ	EQ	00ae98e0	a	pickany	78	78	y	y	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAEAAU01@ABU01@@Z
+EQ	EQ	00ae9b00	a	pickany	246	246	y	y	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@UCKeyPairCompareLess@2@@FableHeap_00ae9df0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@0@HHU10@UCKeyPairCompareLess@0@@Z

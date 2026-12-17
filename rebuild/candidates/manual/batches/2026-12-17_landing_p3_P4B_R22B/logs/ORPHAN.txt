@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15807 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 34909 landed candidate objects
+orphan check: symbol cache 34902 hits, 7 compiled ($S/orphan_cache)
+  ??$AdjustHeap@U?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@UCompare_006b9f10@@@@YIXPAU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@HHU0@UCompare_006b9f10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PushHeap@U?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@UCompare_006b9f10@@@@YIXPAU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@HHU0@UCompare_006b9f10@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00a81170@@@FableHeap_00a81170@@@FableHeap_00a81170@@UCKeyPairCompareLess@2@@FableHeap_00a81170@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00a81170@@@FableHeap_00a81170@@@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@UCKeyPairCompareLess@2@@FableHeap_00ae9df0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00a81170@@@FableHeap_00a81170@@@FableHeap_00a81170@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@@FableHeap_00ae9df0@@QAEAAU01@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,11 @@
+# leaf ??$AdjustHeap@U?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@UCompare_006b9f10@@@@YIXPAU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@HHU0@UCompare_006b9f10@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??RCompare_006b9f10@@QBE_NABU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CountedPointer_006b9f10@UObject_006b9f10@@@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBlock@?$CountedPointer_006b9f10@UObject_006b9f10@@@@QBEPAUCountBlock_006b9f10@@XZ
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	?Assign@?$CountedPointer_006b9f10@UObject_006b9f10@@@@QAEAAU1@PAUObject_006b9f10@@PAUCountBlock_006b9f10@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CountedPointer_006b9f10@UObject_006b9f10@@@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1?$CountedPointer_006b9f10@UObject_006b9f10@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@QAE@XZ
+EQ	EQ	006b8e20	a	pickany	78	78	y	y	??4?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@QAE@ABU0@@Z
+EQ	EQ	006b9000	a	pickany	246	246	y	y	??$PushHeap@U?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@UCompare_006b9f10@@@@YIXPAU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@HHU0@UCompare_006b9f10@@@Z
