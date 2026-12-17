@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00485657   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00485686   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+005c09f6   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+005c0a25   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00788dbe   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00cd2671   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00cd26a8   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+
+WINS: 7
+  00485657 MATCH CDefPointer<const CCreatureDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00485686 MATCH CDefPointer<const CInventoryDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  005c09f6 MATCH CDefPointer<const CInventoryCategoryDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  005c0a25 MATCH CDefPointer<const CResurrectionItemDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCResurrectionItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00788dbe MATCH CDefPointer<const CTrapDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTrapDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00cd2671 MATCH CDefPointer<const CScriptDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCScriptDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00cd26a8 MATCH CDefPointer<const CCutsceneDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCutsceneDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

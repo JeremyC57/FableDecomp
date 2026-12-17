@@ -1,0 +1,16 @@
+00485657	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00485657	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+00485686	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00485686	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+005c09f6	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+005c09f6	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+005c09f6	?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ	listed: unbooked, unreached
+005c0a25	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+005c0a25	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+00788dbe	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00788dbe	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+00788dbe	?Release@?$CDefPointer@$$CBVCTrapDef@@@@QAEXXZ	listed: unbooked, unreached
+00cd2671	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00cd2671	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
+00cd26a8	?AddRef@CIVCountedPointeeBase@@QBEXXZ	listed: unbooked, unreached
+00cd26a8	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	listed: unbooked, unreached
