@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+0122aad0	013d2d2c	?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	728f3c6586260a0c04a87b65e0afb6ca0eda3831	P5C_EP_2: the thin row's compiled _$E2 binds this datum (census cache of 0x0122AAD0 / its owner 0x012243D0); R501-1; hash = naming_status.row_sha1 (thin file + owner, R503-6)

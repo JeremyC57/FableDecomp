@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+01229b40	?GlobalMethodTailThunk_01229b40@@YIXXZ	_$E3	?g_AutoTinyThunkObject_013badd8@@3UAutoTinyThunkTarget@@A	_$S2
+01229b40	?GlobalMethodTailThunk_01229b40@@YIXXZ	_$E3	?Invoke@AutoTinyThunkTarget@@QAEXXZ	??1CCharString@@QAE@XZ
