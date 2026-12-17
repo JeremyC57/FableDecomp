@@ -1,1 +1,6 @@
 kit	package	base_commit	result	landed_commit	gate_step	log_line	date
+CX_D8_PKCTRList_1	PLAN5-Codex-01	60b6fec959	landed	7346c6dbe3	-	gate passed	2026-12-17
+CX_D8_PKCTRComparators_1	PLAN5-Codex-01	60b6fec959	landed	7c1f3e82de	-	gate passed	2026-12-17
+CX_D8_PKCOneShotQueue_1	PLAN5-Codex-01	60b6fec959	landing	-	flags (fixed in tools d74c449df6, not the kit)	first run stopped on 10 unwind thin rows with no Flags line at HEAD; retry in progress	2026-12-17
+CX_D8_InstanceMailboxes_1	PLAN5-Codex-01	60b6fec959	queued	-	-	-	2026-12-17
+CX_D9_GameCODAMath_1	PLAN5-Codex-01	60b6fec959	queued	-	-	-	2026-12-17
