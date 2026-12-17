@@ -23,7 +23,7 @@ public:
             for (long i = 0; i < 4; ++i)
                 M[i][j] = (i == j) ? 1.0f : 0.0f;
     }
-    static CMatrix4x4 Identity;                           // 0x013D2890
+    static const CMatrix4x4 Identity;                        // 0x013D2890
 };
 
-CMatrix4x4 CMatrix4x4::Identity(MATRIX34_INIT_IDENTITY);
+const CMatrix4x4 CMatrix4x4::Identity(MATRIX34_INIT_IDENTITY);

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005bd699   RELOCATION_MATCH PASS   UpdateInventoryAnim
+00aeaa80   RELOCATION_MATCH PASS   SetGraphicBank
+
+WINS: 2
+  005bd699 RELOCATION_MATCH NInventory::CTCInventoryBase::?UpdateInventoryAnim@CTCInventoryBase@NInventory@@QAEXXZ
+  00aeaa80 RELOCATION_MATCH NParticleEngine::?SetGraphicBank@NParticleEngine@@YIXABVCGraphicDataBank@@@Z

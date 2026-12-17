@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15816 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 679 landed candidate objects
+orphan check: symbol cache 678 hits, 1 compiled ($S/orphan_cache)
+  ?Identity@CMatrix4x4@@2V1@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_DefaultZBufferStart@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_ParticleDragReference@@3VCMatrix4x4@@B: 0 landed objects define or reference it, 0 not cleared
+  ?g_PhysicsUseSegmentation@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bUsePhysicsMeshSegmentation@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_value@@3PAXA: 0 landed objects define or reference it, 0 not cleared

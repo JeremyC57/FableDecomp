@@ -1,0 +1,7 @@
+??0?$CDefPointer@$$CBVCInventoryDef@@@@QAE@ABV0@@Z
+??C?$CDefPointer@$$CBVCInventoryDef@@@@QBEPBVCInventoryDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCInventoryDef@@@@QBEPBVCInventoryDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPDef@CTCInventoryBase@NInventory@@IBE?AV?$CDefPointer@$$CBVCInventoryDef@@@@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

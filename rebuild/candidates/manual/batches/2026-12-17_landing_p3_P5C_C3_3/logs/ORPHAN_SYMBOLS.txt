@@ -1,0 +1,6 @@
+?Identity@CMatrix4x4@@2V1@A	013d2890
+?g_DefaultZBufferStart@@3MA	01399d44
+?g_ParticleDragReference@@3VCMatrix4x4@@B	013d2890
+?g_PhysicsUseSegmentation@@3_NA	013984d0
+?g_bUsePhysicsMeshSegmentation@@3EA	013984d0
+?g_value@@3PAXA	013d2e08

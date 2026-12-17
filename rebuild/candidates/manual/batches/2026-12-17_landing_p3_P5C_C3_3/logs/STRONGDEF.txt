@@ -1,0 +1,2 @@
+HEAD	00a18760 (strong) v 0x00A17690 (strong): ?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z
+HEAD	00a187c0 (strong) v 0x00A17690 (strong): ?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z

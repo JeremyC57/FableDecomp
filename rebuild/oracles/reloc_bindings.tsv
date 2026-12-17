@@ -4106,7 +4106,6 @@ __chkstk	00bfea30	00ab6060
 ?IntrosortLoop_00aea780@@YIXPAUSElement12@@00JUSCompare@@@Z	00aea780	00aea880
 ?g_maxDrawDistance@@3MA	01399508	00aeaa00
 ?g_MaxDrawDistance@@3MA	01399510	00aeaa60
-?g_value@@3PAXA	013d2e08	00aeaa80
 _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?GetParticleStats@CParticleEmitter@NParticleEngine@@QAEXPAUCParticleStats@@@Z	00aed290	00aeb000
 ?clear@list_T_00aec9d0@std@@QAEXXZ	00aec840	00aec9d0
@@ -6042,7 +6041,6 @@ _wcscmp	00bfe94c	004fdab0
 ?clear@?$CList@$0BM@@@QAEXXZ	00566dc0	00562ff0
 ?GetCombatRadius@CThingCreatureBase@@QBEMXZ	00661f90	00815aa0
 ?AlignedSetInterpolate@CMatrix4x4@@QAEXABV1@0M@Z	00a5cee0	00adf300
-?g_ParticleDragReference@@3VCMatrix4x4@@B	013d2890	00adf300
 ??_7CParticleProgram@@6B@	0129f0d8	00ae3550
 ?Clear@CParticleProgram@@QAEXXZ	00ae3360	00ae3550
 ??_7CDecal@NParticleEngine@@6B@	0129f4fc	00af5770
@@ -6721,7 +6719,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??$__uninitialized_copy@USElement8@@@std@@YI?AU?$_Deque_iterator@USElement8@@@0@U10@00ABU__false_type@0@@Z	00a0e3d0	00a0e680
 ??$__copy_backward@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@H@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a0e850	00a0ed80
 ??$__copy_backward_aux@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@U10@00ABU__false_type@0@@Z	00a0ed80	00a0ef90
-?g_PhysicsUseSegmentation@@3_NA	013984d0	00a187c0
 ?g_PhysicsFacesQueryStamp@@3KA	013d2d44	00a86e20
 ?g_PhysicsFacesTriangleStamps@@3PAKA	013d2d48	00a86e20
 ?reserve@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z	00920ff0	00b18060
@@ -12351,9 +12348,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_InventoryAnimXAxis@@3VC3DVector@@A	0137cdfc	005bcd2d
 ?g_InventoryAnimYAxis@@3VC3DVector@@A	0137cdf0	005bcd2d
 ?g_InventoryAnimZAxis@@3VC3DVector@@A	0137ce08	005bcd2d
-?g_XAxis@@3VC3DVector@@B	0137cdfc	005bd699
-?g_YAxis@@3VC3DVector@@B	0137cdf0	005bd699
-?g_ZAxis@@3VC3DVector@@B	0137ce08	005bd699
 ?GetCategoryName@CCategory_Retail@@QBE?AVCWideString@@XZ	005bdac5	005bdb68
 ?GetPFirstLeafThing@CThingSearchTools@@QAE_NABVCThingFilter_HasTC@@PAPAVCThing@@@Z	005c0d9d	005bdc77
 ?UpdateItemStatsForThing@CTCInventoryBase_Retail@@QAEXABVCThing@@@Z	005bf414	005bf4ed
@@ -15823,7 +15817,6 @@ __imp__GetModuleHandleW@4	0143fea4	00cb0d80
 ?_M_insert_overflow@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXPAVCScriptThing@@ABV3@ABU__false_type@2@I_N@Z	008ad5f0	00eae820
 ??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z	00f26250	00f261f0
 ?LogFile@NProfileTimer@@3VCDiskFileWin32@@A	013ca878	01224100
-?Identity@CMatrix4x4@@2V1@A	013d2890	01224340
 ?DefaultUncompressedPFormat@@3VCPixelFormat@@A	013d28e4	012243b0
 ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	012243b0
 ?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A	013d2d2c	012243d0
@@ -28170,7 +28163,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?GetPointIntersectionFromToUsingFullCollision@CPhysicsMesh@@ABE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z	00a17f80	00a18760
 ?GetPointIntersectionFromToUsingSegmentation@CPhysicsMesh@@ABE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z	00a177a0	00a18760
 ?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z	00a17690	00a18760
-?g_bUsePhysicsMeshSegmentation@@3EA	013984d0	00a18760
 ?AddToLoadingQueue@CResourceBank@@QAEXAAVCResource@@@Z	009fc3d0	00a24a80
 ?g_MeshReadPriority@@3W4EThreadedFilePriority@@A	01397240	00a24a80
 ?g_NextMeshID@@3KA	01397248	00a24a80
@@ -28981,7 +28973,6 @@ _wcscpy	00bfed76	00999850
 ?GetVerticalFOV@CCamera@@QBEMXZ	00a0bea0	00b314e0
 ?ProcessDebugScript@CEngineCamera@@AAEXXZ	00b31160	00b314e0
 ?SetCameraState@CEngineCamera@@QAEXABUCEngineCameraDesc@@_N1@Z	00b30b50	00b314e0
-?g_DefaultZBufferStart@@3MA	01399d44	00b314e0
 ?g_DegreesPerTurn@@3MB	01238020	00b314e0
 ?g_TurnsPerDegree@@3MB	01238e00	00b314e0
 ?g_TwoPi@@3MB	0128f608	00b314e0
@@ -46206,3 +46197,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$CCountedPointer@VCEnginePrimitiveManagerGameMeshes@@@@QAE@XZ	00b37b10	00b37b10
 ??1?$CCountedPointer@VCEnginePrimitiveOcclusionGroupManager@@@@QAE@XZ	00b37b50	00b37b50
 ??1?$CCountedPointer@VCEnginePrimitiveGroupManager@@@@QAE@XZ	00b37c00	00b37c00
+?g_XAxis@@3VC3DVector@@B	013893b8	008fc430
+?g_YAxis@@3VC3DVector@@B	013893c4	008fc430
+?g_ZAxis@@3VC3DVector@@B	013893d0	008fc430
+?GUseSegmentationPhysics@@3_NA	013984d0	00a18760
+?Identity@CMatrix4x4@@2V1@B	013d2890	00adf300

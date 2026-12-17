@@ -1,5 +1,5 @@
 // CEngineCamera::Process(bool flag) -- run the debug camera script when one is running, else build the engine camera description from the game camera (window or console override viewport, FOVs in radians, position, the orthonormal rotation from the camera's up/forward set) and apply it with SetCameraState
-// Leaf: Process
+// Leaf: ?Process@CEngineCamera@@QAEX_N@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B314E0, length 541 bytes (`ret 4`).
 // Callees: CEngineCamera::ProcessDebugScript 0x00B31160, GFVBoxToABox 0x009E1E70 (__fastcall), CCamera FOV/flag getters
@@ -46,7 +46,7 @@ class CCamera { public:
     unsigned long GetFOVFlags() const;                  // 0x00A0BE80
     float GetVerticalFOV() const;                       // 0x00A0BEA0
 };
-extern float g_DefaultZBufferStart;                     // 0x01399D44
+extern const float ZBUFFER_PARTITION_MAIN_SCENE_START;                   // 0x01399D44
 struct CEngineCameraDesc {                              // 108 bytes
     C2DBoxF    Window;                                  // +0x00
     CMatrix3x4 RotationMatrix;                          // +0x10
@@ -64,7 +64,7 @@ struct CEngineCameraDesc {                              // 108 bytes
         StateValid = valid;
         NearZPlane = 0.1f;
         FarZPlane = 4000.0f;
-        ZBufferStart = g_DefaultZBufferStart;
+        ZBufferStart = ZBUFFER_PARTITION_MAIN_SCENE_START;
         ZBufferEnd = 0.99f;
     }
 };

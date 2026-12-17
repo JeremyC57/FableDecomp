@@ -28,9 +28,9 @@ public:
     void AlignedSetInterpolate(const CMatrix4x4& from, const CMatrix4x4& to, float t);   // 0x00A5CEE0
     void InterpolateTo(const CMatrix4x4& to, float t) { AlignedSetInterpolate(*this, to, t); }
     void AlignedTransformTransposedAssumeW(const C4DVector* in, C4DVector* out, unsigned long count, float w) const;   // 0x00A5CB90
+    static const CMatrix4x4 Identity;                         // 0x013D2890 (Ego_d ?Identity@CMatrix4x4@@2V1@B)
 };
 
-extern const CMatrix4x4 g_ParticleDragReference;       // 0x013D2890
 
 class CParticleContext {
 public:
@@ -71,7 +71,7 @@ void CParticleSimulation::ApplyDragging(const CParticleContext& context)
     CMatrix3x4 transform;
     context.GetTransform(transform);
     CMatrix4x4 drag(transform);
-    drag.InterpolateTo(g_ParticleDragReference, 1.0f - DraggingStrength);
+    drag.InterpolateTo(CMatrix4x4::Identity, 1.0f - DraggingStrength);
     drag.AlignedTransformTransposedAssumeW(Positions, Positions, Size, 1.0f);
     drag.AlignedTransformTransposedAssumeW(LastPositions, LastPositions, Size, 1.0f);
 }

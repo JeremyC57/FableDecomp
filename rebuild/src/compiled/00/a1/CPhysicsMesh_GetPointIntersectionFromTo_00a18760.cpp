@@ -1,3 +1,4 @@
+// Leaf: ?GetPointIntersectionFromTo@CPhysicsMesh@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z
 // CPhysicsMesh::GetPointIntersectionFromTo(const C3DVector& from, const C3DVector& to, CMeshIntersectionData& data) -- bounding-box pre-test, then the segmentation or the full-collision intersection
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A18760, length 95 bytes.
@@ -24,7 +25,7 @@ extern "C" double __cdecl fabs(double x);
 #pragma intrinsic(fabs)
 class CMeshIntersectionData;
 class CIPhysicsFacesSegmentBase;
-extern unsigned char g_bUsePhysicsMeshSegmentation;   // 0x013984D0
+extern bool GUseSegmentationPhysics;   // 0x013984D0
 
 class CPhysicsMesh { public:
     unsigned char              _pad00[0x84];
@@ -60,7 +61,7 @@ bool CPhysicsMesh::GetPointIntersectionFromTo(const C3DVector& from, const C3DVe
 {
     bool result = false;
     if (HasBoundingBoxIntersectedFromTo(0.0f, from, to)) {
-        if (g_bUsePhysicsMeshSegmentation && m_pSegmentation)
+        if (GUseSegmentationPhysics && m_pSegmentation)
             result = GetPointIntersectionFromToUsingSegmentation(from, to, data);
         else
             result = GetPointIntersectionFromToUsingFullCollision(from, to, data);

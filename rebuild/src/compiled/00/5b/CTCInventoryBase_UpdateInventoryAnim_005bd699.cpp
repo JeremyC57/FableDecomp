@@ -43,9 +43,9 @@
 #include "engine/NInventory_CTCInventoryBase.h"
 #include "engine/CInventoryDef.h"
 #include "engine/CMainGameComponent.h"
-extern const C3DVector g_XAxis;
-extern const C3DVector g_YAxis;
-extern const C3DVector g_ZAxis;
+extern C3DVector g_InventoryAnimXAxis;
+extern C3DVector g_InventoryAnimYAxis;
+extern C3DVector g_InventoryAnimZAxis;
 
 #pragma optimize("s", on)
 void NInventory::CTCInventoryBase::UpdateInventoryAnim()
@@ -62,9 +62,9 @@ void NInventory::CTCInventoryBase::UpdateInventoryAnim()
         (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimImageYRotationTime);
     float z = InventoryAnimZRotationAngleGain /
         (CMainGameComponent::GetConstantFPS() * GetPDef()->InventoryAnimImageZRotationTime);
-    InventoryAnimCurrentRHSet.Rotate(g_XAxis, -x);
-    InventoryAnimCurrentRHSet.Rotate(g_YAxis, -y);
-    InventoryAnimCurrentRHSet.Rotate(g_ZAxis, -z);
+    InventoryAnimCurrentRHSet.Rotate(g_InventoryAnimXAxis, -x);
+    InventoryAnimCurrentRHSet.Rotate(g_InventoryAnimYAxis, -y);
+    InventoryAnimCurrentRHSet.Rotate(g_InventoryAnimZAxis, -z);
     x += InventoryAnimCurrentXRotationAngle;
     InventoryAnimCurrentXRotationAngle = x;
     y += InventoryAnimCurrentYRotationAngle;

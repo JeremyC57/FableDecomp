@@ -1,0 +1,2 @@
+00a187c0.obj : error LNK2005: "public: bool __thiscall CPhysicsMesh::HasBoundingBoxIntersectedFromTo(float,class C3DVector const &,class C3DVector const &)const " (?HasBoundingBoxIntersectedFromTo@CPhysicsMesh@@QBE_NMABVC3DVector@@0@Z) already defined in 00a18760.obj
+00a187c0.obj : error LNK2005: "public: bool __thiscall CPhysicsMesh::GetPointIntersectionFromTo(class C3DVector const &,class C3DVector const &,class CMeshIntersectionData &)const " (?GetPointIntersectionFromTo@CPhysicsMesh@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z) already defined in 00a18760.obj
