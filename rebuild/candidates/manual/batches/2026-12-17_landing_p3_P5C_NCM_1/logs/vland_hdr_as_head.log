@@ -1,0 +1,10 @@
+addr       parity           behav  name
+007e0750   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+007e0750   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007e0750   WARN SHARED_HEADER_AVAILABLE CHeroSpecialMovementDef (engine/CHeroSpecialMovementDef.h)
+007e0750   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007e0750   WARN SHARED_HEADER_AVAILABLE CTCHeroSpecialMovement (engine/CTCHeroSpecialMovement.h)
+007e0750   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  007e0750 RELOCATION_MATCH CTCHeroSpecialMovement::?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ

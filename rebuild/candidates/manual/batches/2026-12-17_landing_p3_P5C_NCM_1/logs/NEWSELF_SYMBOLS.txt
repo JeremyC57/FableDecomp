@@ -1,0 +1,2 @@
+??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z
+??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z

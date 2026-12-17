@@ -1,0 +1,79 @@
+[step 0] 21:45:41 +0s
+[step 0b] 21:45:50 +9s
+[step 0e] 21:45:51 +10s
+header snapshot: 3 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 21:45:52 +11s
+include_gate: 3 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 6 file(s)
+placeholder_gate: 3 staged files, 0 new placeholder identifiers
+[step 1e] 21:45:53 +12s
+header policy: 3 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 21:45:54 +13s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 3
+[step 2] 21:45:54 +13s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 21:45:55 +14s
+table lines 7 to apply; 0 adds already in the table
+{'delete': 3, 'add': 4} misses 0
+multi-target before 43 after 43 new []
+self_symbols lines added 0 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1017, now 1017; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 21:45:55 +14s
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15808 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled (/tmp/claude-0/s/998039617953/scratchpad/orphan_cache)
+  ?CModeScreamerAggressive_dtor@@YIXPAUCModeScreamerAggressive@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeScreamerAggressive_scalar_deleting_destructor@@YIPAXPAUCModeScreamerAggressive@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeScreamerSuperAttack_dtor@@YIXPAUCModeScreamerSuperAttack@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeScreamerSuperAttack_scalar_deleting_destructor@@YIPAXPAUCModeScreamerSuperAttack@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 21:46:00 +19s
+# residual binders: 0
+[step 4] 21:46:02 +21s
+regrade 3 / 3 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 21:46:10 +29s
+[step 4w] 21:46:10 +29s
+datum witnesses: none
+[step 4p] 21:46:10 +29s
+einit proc anchors: none; einit thunks: none
+[step 5] 21:46:10 +29s
+00741370 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 1)
+007e0750 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+008ac4b0 no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 21 NOADDR 23 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 17 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 21:46:15 +34s
+vtgate2: 2 objects with a vftable, 0 OK, 2 as recorded in VT_ACCEPT.tsv
+[step 6b] 21:46:18 +37s
+new-self definers (N4_TOOLS3): 3 landed objects outside the kit define 2 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 3 row objects, 25 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 5 candidate objects read (1 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 21:48:07 +146s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 21:48:07 +146s
+rename equality 007e0750: OBJEQ_RENAME PASS (1 map lines, 10 sections, 19 symbols)
+[step 7d] 21:48:08 +147s
+leaf equality 00741370: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+leaf equality 008ac4b0: LEAFEQ PASS (30 bytes, 2 relocations, map 2 lines)
+[step 7b] 21:48:09 +148s
+owner link: 3 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 21:48:10 +149s
+moves 5 expected 5
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 21:48:22 +161s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 21:48:22 +161s
+[step end] 21:48:22 +161s
+steps (s): 0=9 0b=1 0e=1 1=1 1e=1 1b=0 2=1 3=0 3d=5 3b=2 4=8 4b=0 4w=0 4p=0 5=5 6=3 6b=109 7=0 7c=1 7d=1 7b=1 8=12 9=0 10=0 total=161
+KIT_P5C_NCM_1_GATES_PASS

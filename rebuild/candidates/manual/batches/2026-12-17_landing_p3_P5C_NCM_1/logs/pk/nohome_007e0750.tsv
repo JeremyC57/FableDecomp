@@ -1,0 +1,5 @@
+?ClampLow@@YAXAAMM@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetThing@CTCHeroSpecialMovement@@QBEAAVCThing@@XZ
+?Raise@@YAXAAMM@Z
+?SetRunning@CTCHeroSpecialMovement@@QAEX_N@Z

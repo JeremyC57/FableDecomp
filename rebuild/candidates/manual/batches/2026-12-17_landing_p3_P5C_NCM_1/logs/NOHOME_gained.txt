@@ -1,0 +1,17 @@
+00741370	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+00741370	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+00741370	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00741370	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	listed: unbooked, unreached
+00741370	??_GCAnimFilterOfGroup@@UAEPAXI@Z	listed: unbooked, unreached
+00741370	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+00741370	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008ac4b0	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+008ac4b0	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached
+008ac4b0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+008ac4b0	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+008ac4b0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	listed: unbooked, unreached
+008ac4b0	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	listed: unbooked, unreached
+008ac4b0	??_GCAnimFilterOfGroup@@UAEPAXI@Z	listed: unbooked, unreached
+008ac4b0	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008ac4b0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008ac4b0	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	listed: unbooked, unreached

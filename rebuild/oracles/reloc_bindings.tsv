@@ -43052,8 +43052,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CModeOutOfActionBase_dtor@@YIXPAUCModeOutOfActionBase@@@Z	008d7580	0073da30
 ?CModeScorpionKingTailPlunge_dtor@@YIXPAUCModeScorpionKingTailPlunge@@@Z	008e37c0	008e37a0
 ?CModeScorpionKingVulnerable_dtor@@YIXPAUCModeScorpionKingVulnerable@@@Z	008e3a20	008e3a00
-?CModeScreamerAggressive_dtor@@YIXPAUCModeScreamerAggressive@@@Z	00741390	00741370
-?CModeScreamerSuperAttack_dtor@@YIXPAUCModeScreamerSuperAttack@@@Z	008ac4d0	008ac4b0
 ?CModeSummonerLightningOrb_dtor@@YIXPAUCModeSummonerLightningOrb@@@Z	008cc280	008cc260
 ?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z	00742930	00742910
 ?CMovableResourceMemoryPool_dtor@@YIXPAVCMovableResourceMemoryPool@@@Z	00a02db0	00a62f90
@@ -43839,7 +43837,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?IsActiveThreadTerminating@CV_TalentlessBardScript@NScript@@QAEEXZ	00cb7940	00ed7c70
 ?IsActiveThreadTerminating@CV_TempleOfLightScript@NScript@@QAEEXZ	00cb7940	00edbc30
 ?IsAttacked@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	006e9270	00662430
-?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z	0085f470	007e0750
 ?IsClosing@CTCQuickAccessMenu@@QBE_NXZ	00625940	00584a73
 ?IsCompressed@CPixelFormatMethods@@QBE_NXZ	009e3940	009fd2b0
 ?IsCookTime_00658b6b@CTCVillage@@QAE_NXZ	00658b6b	009462a0
@@ -46188,3 +46185,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__push_heap@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@HU12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@HHU10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	006b9000	006b9f10
 ??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z	00a801a0	00a81170
 ??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	00ae9b00	00ae9df0
+??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	00741370	00741370
+??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	00741390	00741370
+??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	008ac4b0	008ac4b0
+??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	008ac4d0	008ac4b0

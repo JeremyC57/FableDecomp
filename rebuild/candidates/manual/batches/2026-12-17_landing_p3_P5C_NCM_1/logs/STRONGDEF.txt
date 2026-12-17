@@ -1,0 +1,3 @@
+SAME	0x008AC4B0 new self (pickany) v 0x008AC4D0 (pickany): ??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+HEAD	00741370 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z [the landed parent unit 0x00741390 carries it]
+HEAD	008ac4b0 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z [the landed parent unit 0x008AC3F0 carries it]

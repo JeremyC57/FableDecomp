@@ -6,7 +6,7 @@
 //   Ego_r.pdb: `?FrameUpdate@CTCHeroSpecialMovement@@UAEXXZ`.
 // Callees: CThing::PeekPlayer (const) @ 0x004C7A10 and CThing::GetPlayer @ 0x004C7A30, CPlayer::GetPlayerNumber @ 0x00487510,
 //   CGamePlayerInterface::IsGameActionEventInQueue(EGameAction, EInputButtonEventType, long) @ 0x00446B10,
-//   IsAvailableForHeroRun(CThing*) @ 0x0085F560 and IsAvailableForHeroSprint(CThing*) @ 0x0085F470 (`__fastcall`),
+//   IsAvailableForHeroRun(CThing*) @ 0x0085F560 and NCreatureMode::IsAvailableForHeroSprint(const CThing&) @ 0x0085F470 (`__fastcall`),
 //   __ftol2 @ 0x00BFEA70.
 // Data: the run-option byte @ 0x013756EA, CMainGameComponent::GetConstantFPS() @ 0x01375550 (long); 0x0122DED8 is 1.0f, 0x0122DEDC 0.0f.
 // Shape: SetRunning / SetSprinting (retail 0x007E06B0 / 0x007E0670, same TU) are defined inline in the class, so VC7.1
@@ -42,8 +42,12 @@ class CPlayer { public:
 #define FABLE_RETAIL_CTHING_PEEKPLAYER
 #include "engine/CThing.h"
 // Naming (NF439 gen, 2026-11-25): callee 0x0085F560 binds its PDB spelling ?IsAvailableForHeroRun@NCreatureMode@@YI_NABVCThing@@@Z (T1 target; was the free stand-in ?IsAvailableForHeroRun@@YI_NPAVCThing@@@Z).
-namespace NCreatureMode { bool __fastcall IsAvailableForHeroRun(CThing const& thing); }
-bool __fastcall IsAvailableForHeroSprint(CThing* thing);    // 0x0085F470
+// Naming (PLAN5 P5C_NCM_1): callee 0x0085F470 binds its PDB spelling ?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z (Ego_r.pdb /
+//   FableWin.pdb, the landed self row's Leaf; was the free stand-in ?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z), as IsAvailableForHeroRun above.
+namespace NCreatureMode {
+bool __fastcall IsAvailableForHeroRun(CThing const& thing);       // 0x0085F560
+bool __fastcall IsAvailableForHeroSprint(CThing const& thing);    // 0x0085F470
+}
 
 class CHeroSpecialMovementDef { public:
     unsigned char _pad00[0x28];
@@ -76,7 +80,7 @@ class CTCHeroSpecialMovement : public CTCBase { public:
     void SetSprinting(bool sprinting)                   // 0x007E0670
     {
         if (sprinting) {
-            if (!Sprinting && IsAvailableForHeroSprint(ParentThing))
+            if (!Sprinting && NCreatureMode::IsAvailableForHeroSprint(*ParentThing))
                 Sprinting = true;
         } else if (Sprinting)
             Sprinting = false;
@@ -108,12 +112,12 @@ void CTCHeroSpecialMovement::FrameUpdate()
             SetSprinting(false);
     } else {
         SetSprinting(input->IsGameActionEventInQueue(GAME_ACTION_SPRINT, (EInputButtonEventType)2, GetThing().GetPlayer().GetJoystickDeviceNumber())
-                     && IsAvailableForHeroSprint(ParentThing));
+                     && NCreatureMode::IsAvailableForHeroSprint(*ParentThing));
     }
     if (Sprinting) {
         SprintFramesRemaining -= 1.0f;
         ClampLow(SprintFramesRemaining, 0.0f);
-        if (SprintFramesRemaining == 0.0f || !IsAvailableForHeroSprint(ParentThing))
+        if (SprintFramesRemaining == 0.0f || !NCreatureMode::IsAvailableForHeroSprint(*ParentThing))
             SetSprinting(false);
         if (Sprinting)
             return;

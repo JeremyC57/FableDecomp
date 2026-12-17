@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00741370	agree_unverified	->	agree_pdb	1	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z
+MOVE	00741390	split_fixable	->	agree_pdb	1	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
+MOVE	0085f470	split_fixable	->	agree_pdb	1	?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z
+MOVE	008ac4b0	agree_unverified	->	agree_pdb	1	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z
+MOVE	008ac4d0	split_fixable	->	agree_pdb	1	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

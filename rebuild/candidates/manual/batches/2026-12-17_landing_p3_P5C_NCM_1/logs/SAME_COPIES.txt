@@ -1,0 +1,1 @@
+SAME	0x008AC4B0 new self (pickany) v 0x008AC4D0 (pickany): ??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z [comdat_cmp IDENTICAL]

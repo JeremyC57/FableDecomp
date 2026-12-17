@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00741370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ac4b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00741370 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z
+  008ac4b0 RELOCATION_MATCH NCreatureMode::CModeScreamerSuperAttack::??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z
