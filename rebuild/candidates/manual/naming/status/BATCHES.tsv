@@ -103,6 +103,7 @@ T1	standin_alias	CCombatAbilityBlockingData	1	1	engine/CCombatAbilityBlockingDat
 T1	standin_alias	CCombatAbilityData	1	1	engine/CCombatAbilityData.h	01232484
 T1	standin_alias	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	006f83c0
 T1	standin_alias	CCombatManager	1	1	engine/CCombatManager.h	006eae20
+T1	standin_alias	CCompressedMemoryDataInputStream	1	1	engine/CCompressedMemoryDataInputStream.h	0129a758
 T1	standin_alias	CConsole	1	1	engine/CConsole.h	009eaf80
 T1	standin_alias	CConsoleCommandBase	1	1	engine/CConsoleCommandBase.h	0122e638
 T1	standin_alias	CConsoleCommandLine	1	1	engine/CConsoleCommandLine.h	0129c400
@@ -380,7 +381,7 @@ T1	other	CCountedPointer	22	56	engine/CCountedPointer.h	00403d20 00413520 004191
 T1	other	(none)	21	49		00cbfb7d 0129ba40 0129cb44 013828a0 0139a728 013b8384 013b8388 013b861b 013b8648 013b864f 013b8a54 013ba8d8 013c5a70 013c5a98 013c7ac8 013ca828 013cb530 013d2880 01437450 01437884 0143e8f8
 T1	other	list	16	25		00463871 004b8940 004ba390 004ba4e0 004c3460 004db5bb 00519420 0055c4c0 00579a1c 00618da0 0062f610 00655ece 006604eb 0076ff90 0084ace0 00da0ed0
 T1	other	map	14	22		0042d5b1 004df81d 004df86c 005692b0 005b30bb 005bbbf3 0062ee80 006f33a0 00721640 008267c0 009b7bc0 00a96e40 00cd3d2e 00cdbfb0
-T1	other	CCharString	11	127		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
+T1	other	CCharString	11	129		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	CTCGraphicAppearance	10	12		004bd200 004bd390 004bde90 004be000 004be490 004be4e0 004c08c0 004c12d0 004c5da0 013b8a04
 T1	other	NEngineInternal	10	23	engine/NEngineInternal.h	01436e18 01436e20 01436e24 01436e48 01436e74 01436e84 01436e88 01436e90 01436ea8 01436eac
 T1	other	CTCInventoryBase	9	19		005bc499 005bc65b 005bc68e 005bcace 005bd273 005bd4ea 005bdb4d 005bfa8e 005bff07
@@ -544,7 +545,7 @@ T1	other	C2DBoxF	1	1	engine/C2DBoxF.h	00a55a30
 T1	other	C3DAnimFileLoader	1	1	engine/C3DAnimFileLoader.h	00a996d0
 T1	other	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00a55420
 T1	other	C3DAnimationManager	1	1	engine/C3DAnimationManager.h	00aa4170
-T1	other	C3DAnimationStats	1	1	engine/C3DAnimationStats.h	00a4ef90
+T1	other	C3DAnimationStats	1	2	engine/C3DAnimationStats.h	00a4ef90
 T1	other	C3DBoundingBox	1	2	engine/C3DBoundingBox.h	00adebc0
 T1	other	C3DMeshFileClothChunk	1	1	engine/C3DMeshFileClothChunk.h	00a9d3c0
 T1	other	C3DMeshFileEngineMaterialChunk	1	1	engine/C3DMeshFileEngineMaterialChunk.h	00a9d270
@@ -682,7 +683,6 @@ T1	other	CGPUScratchBufferTextureManager	1	1	engine/CGPUScratchBufferTextureMana
 T1	other	CGameDefinitionManager	1	2	engine/CGameDefinitionManager.h	0044c6b0
 T1	other	CGameEvent	1	1	engine/CGameEvent.h	009f1760
 T1	other	CGamePlayerInterface	1	1	engine/CGamePlayerInterface.h	00446720
-T1	other	CGameScriptThing	1	1	engine/CGameScriptThing.h	008d4740
 T1	other	CGameScriptThingManager	1	1		004bb600
 T1	other	CGenericVar	1	2	engine/CGenericVar.h	0129c3e4
 T1	other	CGraphicBankManager	1	1	engine/CGraphicBankManager.h	009f86c0
@@ -4132,7 +4132,6 @@ T3	-	CAInputProcessBase_00c885c0	1	3		012beffc
 T3	-	CAInputProcess_00c16130	1	2		00c16130
 T3	-	CAInputProcess_00c48290	1	2		00c48290
 T3	-	CASuspendableProcess	1	2	engine/CASuspendableProcess.h	00a4b220
-T3	-	CAT_BanditAlly	1	2		007f77c0
 T3	-	CAbilitySoundComponent_00c0b200	1	2		012b1e84
 T3	-	CActionBase_00c09380	1	3		012b1a64
 T3	-	CActionBase_00c5d790	1	11		012b5868
@@ -4275,7 +4274,6 @@ T3	-	CCombatant	1	2		00c41e40
 T3	-	CCombatantMap	1	2		006f4e40
 T3	-	CComplexShaderSet	1	2		00c3b970
 T3	-	CComponentInstanceVector	1	2		00af7a10
-T3	-	CCompressedMemoryDataInputStream_Retail	1	1		0129a758
 T3	-	CCompressorZlib	1	2	engine/CCompressorZlib.h	00c426c0
 T3	-	CConsole_Retail	1	2		009eb220
 T3	-	CConstraintBase_00c38470	1	3		012b53a0
@@ -4501,7 +4499,7 @@ T3	-	CLocalDetailCacheMap_Methods	1	2		00bddd70
 T3	-	CLockedAudioObject00cafd90	1	2		00cafd90
 T3	-	CLockedHandler_00c5d750	1	2		00c5d750
 T3	-	CLockedQueue_00c4c2f0	1	2		00c4c2f0
-T3	-	CLookupOwner_00c21e20	1	7		00c21e20
+T3	-	CLookupOwner_00c21e20	1	8		00c21e20
 T3	-	CMailboxQueue_00c26cd0	1	2		00c26cd0
 T3	-	CMailboxQueue_00c27130	1	2		00c27130
 T3	-	CMailboxQueue_00c394b0	1	2		00c394b0
@@ -4567,7 +4565,6 @@ T3	-	CPKRiffReader_00c427d0	1	2		00c42850
 T3	-	CPKSerialisedShaderGroup_00c2ee80	1	3		00c2ee80
 T3	-	CPKVoiceHandle	1	2		00c61f60
 T3	-	CPKVoiceParams	1	4		00c27c10
-T3	-	CPSCSplineBase	1	2	engine/CPSCSplineBase.h	00b21630
 T3	-	CPackedBlockAllocator	1	2		009d0630
 T3	-	CPair_Retail	1	2		006ca8b0
 T3	-	CParticleAttachmentInfoVector	1	2		004e29ba
@@ -4826,7 +4823,6 @@ T3	-	CTCBribable_00789900	1	2		00789900
 T3	-	CTCBuyableHouse	1	2	engine/CTCBuyableHouse.h	006c1be0
 T3	-	CTCCameraPointBuilding	1	2		0075d940
 T3	-	CTCCameraPointScripted	1	2		005813a0
-T3	-	CTCContainer	1	2	engine/CTCContainer.h	008ed2b0
 T3	-	CTCContainerRewardHero	1	2	engine/CTCContainerRewardHero.h	0074e240
 T3	-	CTCCountedComponent_007b5130	1	2		007b5130
 T3	-	CTCCreatureModeManager	1	2	engine/CTCCreatureModeManager.h	013bad44
@@ -5858,7 +5854,6 @@ T3	emit ?GetAngleXY@CGameScriptThing@@UBEMXZ	(none)	1	1		008cff10
 T3	emit ?IsUnconscious@CGameScriptThing@@UBE_NXZ	(none)	1	1		008cff30
 T3	emit ?IsOpenDoor@CGameScriptThing@@UBE_NXZ	(none)	1	1		008d0820
 T3	emit ?GetScriptCounter@CGameScriptThing@@UAEJXZ	(none)	1	1		008d4690
-T3	emit ??_GCGameScriptThing@@UAEPAXI@Z	(none)	1	1		008d4720
 T3	emit ??_GCCreatureAction_FireMissileTest@@UAEPAXI@Z	(none)	1	1		008d60f0
 T3	emit ?IsOverrideableByActionOfSamePriority@CCombatAction_RecoverFromDazed@@UBE_NXZ	(none)	1	1		008e4400
 T3	emit ?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ	(none)	1	1		008e4540

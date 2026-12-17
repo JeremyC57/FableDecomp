@@ -2731,7 +2731,7 @@ address	set	witnessed_by_other_row	symbol
 007ab4d0	fablewin	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesAssassinRushDef@@@@QAE@XZ
 007ab5d0	fablewin	n	?HasFrameUpdate@CTCAssassinRush@@UBE_NXZ
 007ac7a0	fablewin	n	?Release@?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAEXXZ
-007acac0	fablewin	n	??1CAIScratchpadDef@@UAE@XZ
+007acac0	fablewin	y	??1CAIScratchpadDef@@UAE@XZ
 007acb30	fablewin	n	??1?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAE@XZ
 007acdd0	fablewin	n	?IsComponentSerialisable@CTCAIScratchpad@@MBE_NXZ
 007ad7b0	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4EScriptingStateGroups@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
@@ -3702,7 +3702,7 @@ address	set	witnessed_by_other_row	symbol
 008fded6	fablewin	y	?GetName@CAIStateGroup_JackOfBladesStage2@@SI?AVCCharString@@XZ
 008fdee9	fablewin	y	?GetName@CAIStateGroup_JackOfBladesStage3@@SI?AVCCharString@@XZ
 008fdefc	fablewin	y	?GetName@CAIStateGroup_MazeTeleport@@SI?AVCCharString@@XZ
-008fdf0f	fablewin	n	??1CAIStateGroup_MazeBase@@UAE@XZ
+008fdf0f	fablewin	y	??1CAIStateGroup_MazeBase@@UAE@XZ
 008fdf22	fablewin	y	?GetName@CAIStateGroup_MazeRangedCombat@@SI?AVCCharString@@XZ
 008fdf35	fablewin	y	?GetName@CAIStateGroup_MazeDefensiveMeleeCombat@@SI?AVCCharString@@XZ
 008fdf48	fablewin	y	?GetName@CAIStateGroup_MazeShieldedChase@@SI?AVCCharString@@XZ
@@ -4655,7 +4655,7 @@ address	set	witnessed_by_other_row	symbol
 00aea6f0	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXABJABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
 00aec780	fablewin	y	?push_back@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
 00aec9f0	fablewin	n	??_GCParticleEmitterManager@NParticleEngine@@QAEPAXI@Z
-00af0880	fablewin	n	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z
+00af0880	fablewin	y	??0CEnginePrimitive2DParticleGroup@@QAE@W4EEngine2DLayer@@ABVCMatrix3x4@@ABVC2DVector@@_N3@Z
 00af0ef0	fablewin	y	?reserve@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEXI@Z
 00af1860	fablewin	y	?Reset@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@@Z
 00af29b0	fablewin	y	?OnCreate@CPSCBase@NParticleEngine@@UAEXXZ
@@ -5008,7 +5008,7 @@ address	set	witnessed_by_other_row	symbol
 00bba260	fablewin	n	??0CEngineSubPrimitiveDecal@@QAE@PAVCEngineInternalPrimitiveDecal@@@Z
 00bbd600	fablewin	n	?ClearChildIterator@CEngineInternalPrimitiveParticleGroup@@QAEXK@Z
 00bc7a50	fablewin	y	??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
-00bc7b20	fablewin	n	??1CEnginePrimitiveManagerText@@UAE@XZ
+00bc7b20	fablewin	y	??1CEnginePrimitiveManagerText@@UAE@XZ
 00bc9b80	fablewin	n	?FindID@CEngineTreeFilerBase@@QAEKPAK@Z
 00bc9c30	fablewin	n	??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z
 00bc9f50	fablewin	n	?DrawBuffersNonIndexed@CShaderRenderManager@@QAEXAAVCVertexBufferWin32@@KKW4EPrimitiveType@@@Z

@@ -3406,7 +3406,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3894	c706	004c7a10	?PeekPlayer@CThing@@QBEABVCPlayer@@XZ	closed	
 3895	c706	006868f0	?OnKill@CTCBase@@UAEXXZ	closed	
 3896	c706	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	partial	?Transfer@CPersistContext@@QAEXAA_N@Z
-3897	c706	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	partial	?Transfer@CPersistContext@@QAEXAAM@Z
+3897	c706	00431061	??$Transfer@M@CPersistContext@@QAEXAAM@Z	partial	?Transfer@CPersistContext@@QAEXAAM@Z || ?TransferBinary@CPersistContext@@QAEXPAM@Z
 3898	c706	00c77650	??_GCVtable_012bf0c8@@UAEPAXI@Z	open	?VecDel@T@@QAEPAXI@Z
 3899	c706	006af780	?UpdateInterpolation@CTCPhysicsBase@@MAEXXZ	closed	
 3900	c706	00be5c60	?GetEdgeStrip@CLandscapeBackgroundPatch@@QAEPAVCPatchTesselationEdgeStrip@@W4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	closed	
@@ -3586,7 +3586,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4077	c715	009bdb40	??1CXMVPlayer@@UAE@XZ	partial	?Dtor@CXMVPlayer@@QAEXXZ
 4078	c715	00a2b630	??1CMeshData@CPhysicsMeshInfo@@UAE@XZ	partial	?CMeshData_dtor@@YIXPAUCMeshData@@@Z
 4079	c715	00670090	??1CTCCoopSpirit@@UAE@XZ	closed	
-4080	c715	008d4740	??1CGameScriptThing@@UAE@XZ	partial	?CGameScriptThing_dtor@@YIXPAVCGameScriptThing@@@Z
+4080	c715	008d4740	??1CGameScriptThing@@UAE@XZ	closed	
 4081	c715	00a3b970	??1CTextureRenderer@@UAE@XZ	partial	?CTextureRenderer_dtor@@YIXPAUCTextureRenderer@@@Z
 4082	c715	00e37680	??1CV_ArcheryCompetitionScript@NScript@@UAE@XZ	partial	?CLandscapeBackgroundPatch_dtor_00e37680@@YIXPAVCLandscapeBackgroundPatch@@@Z
 4083	c715	00e37660	??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
@@ -5181,7 +5181,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7104	land1011v	00bacdd0	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	partial	?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z
 7105	land1011v	00c11520	?SetEventPosition@CSoundEventManager@@UAEXJABUCSoundPositionVector@@@Z	open	?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
 7106	land1011v	00c20390	??0CSoundPosition@@QAE@XZ	partial	??0CNavigationLayer@@QAE@XZ || ??0COcclusionBase_00c20390@@QAE@XZ || ??0CPosition_00c2bb10@@QAE@XZ || ??0SEventRecord@@QAE@XZ
-7107	land1011v	00c21e20	?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z	partial	?Find@CObservable@@QAEPAUCObserver@@PAX@Z || ?Find@CObservable_00c11330@@QAEPAUCObserver_00c11330@@PAX@Z || ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z || ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z || ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z || ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z
+7107	land1011v	00c21e20	?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z	partial	?Find@CObservable@@QAEPAUCObserver@@PAX@Z || ?Find@CObservable_00c11330@@QAEPAUCObserver_00c11330@@PAX@Z || ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z || ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z || ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z || ?Find@CSoundEventSet@@QAEPAUCObserver@@PAX@Z || ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObje
 7110	land1011v	00c3d090	?SetError@CCodaContext@@QAEXH@Z	partial	?SetError@CAudioSystem@@QAEXJ@Z
 7112	land1011v	00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	partial	?SecondsToMixBlocks@@YAJM@Z
 7113	land1011v	00c5a9d0	?UpdateMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z	closed	
