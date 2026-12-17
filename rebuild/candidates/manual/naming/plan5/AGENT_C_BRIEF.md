@@ -46,7 +46,19 @@ You are a new lane. Your routes were built by agent B in PLAN4 (the EP initializ
 - **Decisions** `plan5/tools/decisions_check.py --pending --rows <rows.txt> <kit>/DECISIONS.tsv` before you edit.
 
 ## Work order
-**Round 10 (2026-12-17): class units.** Round 9 handed over P5C_DM_3 (5 moves). The CDefinitionManager residue (007cd760, 0083cfa0,
+**Round 11 (2026-12-17): class units, continued.** Round 10 handed over P5C_NCM_1 (5 moves), P5C_TCB_1 (5), P5C_TCB_2 (2) and P5C_HS_1
+(ed24cc3096, 12). `$S/p4c/PAUSE_STATE.md` is the exact state. Worktree `$S/wt_p4c11` (absolute path); base it on origin/FullDecomp once
+P5C_HS_1 is in `$S/landq.done`. Stale-list, orphan cl.exe and disk rules as before.
+1. **CTCHeroStats rest, only as one kit of five or more moves:** the CHeroStatsDef vector opt-in (0057aad9 / 0057ab6a) together with
+   whatever of B3 0057b26f / 0057c999, B6d 0057a5be, B6a 0057a6b8 / 0057ae53 / 0057bb8d / 0057bc6e probes clean in one build round.
+   0057adb8 (GetSubDef<CHeroDef>), 0057adf7 / 0057cb4b (HousePositions) and 0057b3e2 (PeekTC) only if they fall out of the same round.
+   If the kit does not reach five, leave CTCHeroStats in the pause note and move on.
+2. **Then the class units by size** (refilter against a fresh OPEN.tsv): CUserProfileManager, CBankFile, CThing, CPlayerGui, CTCVillage,
+   CTCInventoryItem, CAIStateGroupBase, CTCInventory, CWorld, CPlayer, ... The round-10 rules hold: one class (header) per kit, five or more
+   moves, skip a class whose rows all need per-row caller ports. 0x00BFD290 / 0x008E0780 ride their units as in round 10.
+3. Not yours: 0085f0c0 (its binder 0x006622D0 is agent A's C7 self). NCreatureMode ??_G rows that need ctor ports stay LEFT.
+
+**Round 10 (2026-12-17), done. Class units.** Round 9 handed over P5C_DM_3 (5 moves). The CDefinitionManager residue (007cd760, 0083cfa0,
 0078b230, 0056d0c0, 00cde280, 005c0c99, 009adae0, the DM_2 leftovers and the 37 `GetSubDef<>()` records) needs one caller port per row,
 about one move each: it is **paused** below the five-move bar, documented in your pause note, not T3. Worktree `$S/wt_p4c10`.
 **Disk:** the root disk filled during round 9. After each kit is handed over, delete that kit's gate / dry / out folders under `$S/p4c`
