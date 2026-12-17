@@ -5,14 +5,12 @@ address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	sp
 012384e0	standin	D3_standin_data	(global)	data	no_row	data			?g_FrontendInitialRepeatDelay_00494380@@3NA (00494380)		00494380	?g_FrontendInitialRepeatDelay_00494380@@3NA			
 012384e8	standin	D3_standin_data	(global)	data	no_row	data			?g_FrontendHeldRepeatDelay_00494380@@3NA (00494380)		00494380	?g_FrontendHeldRepeatDelay_00494380@@3NA			
 01241d68	standin	D3_standin_data	(global)	data	no_row	data			?g_value_01241d68@@3MA (004df4a3)		004df4a3,006cdb10	?g_value_01241d68@@3MA			
-01246dfc	standin	D3_standin_data	NUISystem	data	no_row	data			?DynamicListResetStates_01246dfc@NUISystem@@3QBJB (005416b0)		005416b0	?DynamicListResetStates_01246dfc@NUISystem@@3QBJB		group:NUISystem	
 0124f6f4	standin	D3_standin_data	(global)	data	no_row	data			?g_dayEnd_0124f6f4@@3MB (006bb1e0)		006bb1e0,006bb790	?g_dayEnd_0124f6f4@@3MB			
 0125aab8	standin	D3_standin_data	(global)	data	no_row	data			?g_value_0125aab8@@3MA (00661cc0)		00661cc0	?g_value_0125aab8@@3MA			
 0125d620	standin	D3_standin_data	(global)	data	no_row	data			?g_nightEnd_0125d620@@3MB (006bb210)		006bb210	?g_nightEnd_0125d620@@3MB			
 0125d624	standin	D3_standin_data	(global)	data	no_row	data			?g_dayStart_0125d624@@3MB (006bb2c0)		006bb2c0	?g_dayStart_0125d624@@3MB			
 0125d628	standin	D3_standin_data	(global)	data	no_row	data			?g_dayEnd_0125d628@@3MB (006bb2c0)		006bb2c0	?g_dayEnd_0125d628@@3MB			
 0125d62c	standin	D3_standin_data	(global)	data	no_row	data			?g_nightStart_0125d62c@@3MB (006bb210)		006bb210	?g_nightStart_0125d62c@@3MB			
-0125fedc	standin	D3_standin_data	X_006e11f0	data	no_row	data			?Scale@X_006e11f0@@3MB (006e11f0)		006e11f0	?Scale@X_006e11f0@@3MB		group:X_006e11f0	
 01266300	standin	D3_standin_data	(global)	data	no_row	data			?g_timeScale_01266300@@3MB (00a66880)		00a66880	?g_timeScale_01266300@@3MB			
 0126a88c	standin	D3_standin_data	(global)	data	no_row	data			?g_podiumRadiusSquared_0126a88c@@3MB (00771de0)		00771de0	?g_podiumRadiusSquared_0126a88c@@3MB			
 0126cbf0	standin	D3_standin_data	(global)	data	no_row	data			_MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE (007a8700)		007a8700	_MAX_ALLOWED_Z_CHANGE_FOR_RUSH_MOVE			
