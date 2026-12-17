@@ -1,32 +1,41 @@
-# Agent B (PLAN5 round 17): state at the pause (2026-12-17)
-S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`; round-17 work in `$S/p4b/r17/`. Earlier notes: PAUSE_STATE_round16.md .. _round1.
-Round-17 scripts: gate17.sh / dry17.sh / reset17.sh / dry_check17.sh (worktree wt_p4b17, removed at the pause; recreate with
-`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b17 origin/FullDecomp`). Agents never commit or push (owner rule).
+# Agent B (PLAN5 round 18): state at the pause (2026-12-17)
+S = /tmp/claude-0/s/998039617953/scratchpad. Lane `$S/p4b/`; round-18 work in `$S/p4b/r18/`. Earlier notes: PAUSE_STATE_round17.md .. _round1.
+Round-18 scripts: gate18.sh / dry18.sh / reset18.sh / dry_check18.sh (worktree wt_p4b18, removed at the pause; recreate with
+`git -C /home/user/FableDecomp worktree add --detach $S/wt_p4b18 origin/FullDecomp`). Agents never commit or push (owner rule).
 
-## This round
-- **P4B_R17A gated** at abd0e62ae6 (KIT_P4B_R17A_GATES_PASS, 7 moves: 1 agree_pdb 0x00788DBE, 6 agree_descriptive via placement_guesses).
-  Kit at `$S/p4b/kits/P4B_R17A/`, handed to main. Coordinator approved the PDB route before the build.
-  - Finding: the 42 "Assign" rows (?Assign@CIVCP / ?Assign@AutoTinyCountedHandle) are FableWin's void const& member template
-    `CDefPointer<const T>::SetDynamicCast<const CDefClassBase>` (one PDB). R16A's search missed member templates (kit FINDINGS.md).
-  - Recipe: keep the row's `#pragma optimize("s", on)`, define FABLE_RETAIL_DEF_CLASS_BASE + FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD,
-    include engine/CDefPointer.h, forward-declare CDefClassBase and T (including the T def header made cl run past 150 s), then
-    `template void CDefPointer<const T>::SetDynamicCast<const CDefClassBase>(const CDefPointer<const CDefClassBase>&);`. EQ, 47 B.
-  - Build: r17/build17.sh (reset, respell_batch prep, gen17.py plan.tsv, build). Tables: r17/mk17.py. Probe: r17/probe17.py
-    (use forward decls; cc14's 150 s timeout). Kit assembly: copy out/ minus _work, mk17 ORACLE/CATALOG_EDITS + DECISIONS, stage
-    placement_guesses = tip file + PG.tsv. FILES.tsv column 6 for a replaced file is plain `sha1sum` of the tip text, NOT the git blob id.
-  - LEFT (35, no T3): tc_shot_definition 0x007BE70B/73A/769/798 (2 names: Fireball, DrainLife; 4 copies; the module tc_shot_definition_base
-    interleaves there, check its SetDynamicCast names), tc_village 0x0065E5B7/689/7F6/825 (2 names, one is SetDynamicCast<const CThingBaseDef>);
-    27 rows whose TU is not settled (list in the kit README). Possible next angle: count SetDynamicCast names of BOTH bracket modules
-    (e.g. tc_hero_stats 2 + tc_register 1 = 3 rows at 0x0057F846..; tc_inventory 1 + creature_action 5 = 6 rows at 0x00592E40..) and
-    ask the coordinator whether a pair-count-equal bracket counts as a placement guess.
+## This round (both kits committed + queued by the coordinator)
+- **P4B_R18A** (692bc40a4a, 9 moves standin -> agree_descriptive): the two-module bracket rule (ruling round 18 item 1):
+  tc_hero_stats+tc_register 3 rows, tc_inventory+creature_action 6 rows. Files r18/a/ (plan.tsv, gen18a.py, mk18a.py, build18a.sh).
+  Bracket table: r16/assign_tu.tsv logic (agree_pdb anchors); r18/clus.out is the nearest-single-module-neighbour view (looser).
+- **P4B_R18B** (e98c88f8d6, 15 moves): C6 pilot, 14 `__uninitialized_copy<[const] CCountedPointer<X>*, CCountedPointer<X>*>` rows
+  split_unknown -> agree_std (generator r18/gen18.py kind `ccp`; plan r18/b/plan.tsv; mk18b.py; build18b.sh runs gen18 + gen18a)
+  + rider 0x006557A0 CDoorDef standin -> agree_pdb (both neighbours agree_pdb player_gui_draw_modules; coordinator accepted, no PG line).
+- Coordinator rulings this round: C6 generator-kind kits need >= 5 moves; a placeholder T with < 5 rows of a kind goes LEFT (no T3).
+  The 10 C6 rows whose self is already right and only need a caller-binder respell are cheap: bundle them with a T group early.
+
+## D5 SetDynamicCast LEFT (25 rows, no T3)
+Counts not exact (README of P4B_R18A lists them): 0x0042A6C3..0x0042A7D0 (6), 0x0042FE4E/7D, 0x0045098C, 0x005B19D9/A08, 0x005BA957,
+0x005CC010, 0x005F8121, 0x005F834A/79/A8; tc_shot_definition 0x007BE70B/73A/769/798, tc_village 0x0065E5B7/689/7F6/825.
+
+## C6 `__uninitialized_copy<>()` state (r17/c6_uc.tsv, 111 rows; r18/survey.tsv: per-row self ok?, tag, T, header; r18/callers.py PATTERN
+## prints self + caller tracker status from r18/rec.json, a tracker dump taken with R18A applied)
+- CCountedPointer group LEFT (10): callers not agree 0x00534760 0x006EFE10 0x006EFE80 0x0098BFF0 0x00AA8F00 0x00AF0A60 0x00B82CC0;
+  caller respell needed 0x00A95820(+0x00A97F70) 0x00B82DF0(+0x00B83C30); nested T 0x007F37E0 (engine/CTCLightningNode.h makes cl run >120 s).
+- `hdr` kind probe (r18/probe18.py: T's engine header + fable_containers.h + PASS26 macro, explicit instantiation; probe sources r18/probe_<a>.cpp):
+  EQ: 0x008B24F0, 0x008B2580 (CCombatAction), 0x00A11210 (CPlane) -> 3 rows (under 5, bundle).
+  NEQ by size: 0x008AC140 CScriptThing 58 v 56, 0x00B6BAB0 CVertexShader 53 v 44, 0x00CD25E8 43 v 40 (header copy-ctor shape differs: needs
+  a header opt-in or a different _Construct path). Compile errors: 0x00513500 (CLevelLoader header has no CObject::CLevelFiles),
+  0x005790C3 (CTCInventoryExperience has no ExperienceSpendInfo), 0x00B31A30 (CEngineCamera has no CDebugScriptElement), 0x007770C0
+  (CTCShop.h error at line 18), 0x00786E40 (CSkeletalMorph private), 0x0050D600 (C2DBoxF.h: FABLE_FASTCALL undefined before fable_containers;
+  try including fable_containers.h first). These need header rounds (claims) -> LEFT for now.
+- 10 caller-binder rows (self already right; touch = caller): 0x0045BCC1->0x0045BCF2, 0x00462F1F->0x00462F50, 0x005654B0->0x00568D40,
+  0x006D3770->0x006D4750, 0x006FB1C0->0x006FC130, 0x0085DB50->0x0085E570, 0x0086D530->0x0086E4B0, 0x009CA190->0x009CAD20,
+  0x009E11A0->0x009E1750, 0x009EE0A0->0x009EFA50 (0x00AD1990->0x00AD54F0 too). Each caller row declares the callee under a local
+  stand-in (e.g. `?CActiveFile_CopyRange@@YIPAXHHPAXPBX@Z`, local Element structs): hand edit the caller's declaration to the std template
+  (namespace std, `__fastcall`, real T model / engine header), prove by objeq_rename (respell_batch K line side binder, owner = caller).
 
 ## Exact next steps
-1. Brief item 2: C6 by container class. Scoped only: `__uninitialized_copy<>()` has 111 rows in assign/b C6 parts
-   (r17/c6_uc.tsv; column 13 = target spelling with the real T). HEAD sources are generated placeholder bodies
-   (`UninitCopy_SElementN` / `Uninit_copy` / `__uninitialized_copy` with SElementN structs, `__fastcall`, Dinkumware-style
-   `_Uninit_copy` with a by-value allocator). The landed pattern to copy is 0x00AD1990: `#include "stlport/fable_containers.h"`, the T model
-   (engine/<T>.h when it exists, never a local struct then), and `template T* std::__uninitialized_copy<T*,T*>(T*,T*,T*,std::__false_type const&);`
-   (`__true_type` for POD T: check fable_containers.h line ~574..620 for the POD path and the per-TU opt-ins). Needs a generator (gen per
-   element kind) and one pilot kit; report if the first three C6 kits stay under 30 moves each.
-2. Then the brief's item 3 list (0x006F5C10 STL-R2, C6 leftovers, `_M_create_node` 0x005F9E60 / 0x005F9EA5, R16A follow-on Reset rows
-   0x006B0780 / 0x00780D20 / 0x007A0630 then retire the AddRef opt-in; D5b, C5, D7, B8).
+1. Kit P4B_R18C: the 3 EQ `hdr` rows + as many of the 10 caller-binder rows as prove (>= 5 moves). Then the C6 pair<> group
+   (pair<CCharString,...>, pair<K,V> with enums) with a `pair` generator kind.
+2. Brief item 3 list unchanged: 0x006F5C10 STL-R2, `_M_create_node` 0x005F9E60 / 0x005F9EA5, AddRef opt-in follow-on rows 0x006B0780 /
+   0x00780D20 / 0x007A0630; then D5b, C5, D7, B8.
