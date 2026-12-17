@@ -1,0 +1,9 @@
+old	new	address	note
+??4CIntelligentPointer_CThingCreatureBase@@AAEPAV0@PAV0@@Z	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z	0050f3d0	the self (respell_batch)
+??4CIntelligentPointer@@QAEPAV0@PAV0@@Z	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180	the self (respell_batch)
+??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	0065ee66	the call / reference to 0x0065E0F8 (respell_batch)
+??1CIntelligentPointerTrackNode@@UAE@XZ	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ	0065ee66	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??4CIntelligentPointer@@QAEPAV0@PAV0@@Z	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	007b82c0	the self (respell_batch)
+??4CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAEAAU012@ABU012@@Z	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	00967650	the call / reference to 0x007B82C0 (respell_batch)
+??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z	00967650	the call / reference to 0x0065E133 (respell_batch)
+??1CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@UAE@XZ	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ	00967650	a definition inside the object with no retail target (HAND, map only) (respell_batch)
