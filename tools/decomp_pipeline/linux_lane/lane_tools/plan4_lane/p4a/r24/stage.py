@@ -33,6 +33,8 @@ W('SELF_SYMBOLS.tsv', '', [(r[0], r[3], GR.get(r[0], RA.get(r[0], 'MATCH')), r[3
 W('OPTION_S.tsv', 'thin\tparent\n', rd('option_s.tsv'))
 W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', rd('tables.tsv'))
 W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', rd('t3.tsv'))
+W('PK_DEBT.tsv', 'address\tsymbol\temitter\n', rd('pk_debt.tsv'))
+W('VT_ACCEPT.tsv', 'address\tverdict\n', rd('vt_accept.tsv'))
 W('RESIDUAL_OK.tsv', 'symbol\treason\n', rd('residual_ok.tsv'))
 W('DESCRIPTIVE.tsv', 'action\taddress\tsymbol\tbasis\tnote\n', rd('desc.tsv'))
 open(KD + '/rows.txt', 'w').write(''.join(r[0] + '\n' for r in ROWS))
@@ -41,8 +43,8 @@ open(KD + '/HDR_AS_HEAD.txt', 'w').write(open(hah).read() if os.path.exists(hah)
 for fn, h in (('BOUNDS.tsv', 'start\tlength\tname\tevidence\n'),
               ('GAPS.tsv', 'host_addr\thost_name\thost_len_raw\thost_len_trimmed\tgap_addr\tgap_len\tgap_bytes\n'), ('LABELS.tsv', 'address\tname\tevidence\n'),
               ('NEW_ROWS.tsv', 'address\tmodule\tname\tlength\tbytes\tsource\ttest\tpass\tflags\tcompiler\tmanifest\n'),
-              ('PK_DEBT.tsv', 'address\tsymbol\temitter\n'), ('CATALOG_EDITS.tsv', 'address\tfield\told\tnew\n'), ('ORACLE_EDITS.tsv', 'address\tfield\told\tnew\n'),
-              ('MANIFEST_RELABEL.tsv', 'address\tmodule\tname\tmanifest_name_now\tmanifest_module_now\n'), ('VT_ACCEPT.tsv', 'address\tverdict\n'),
+              ('CATALOG_EDITS.tsv', 'address\tfield\told\tnew\n'), ('ORACLE_EDITS.tsv', 'address\tfield\told\tnew\n'),
+              ('MANIFEST_RELABEL.tsv', 'address\tmodule\tname\tmanifest_name_now\tmanifest_module_now\n'), 
               ('RENAMED.tsv', 'old_symbol\ttarget\n')):
     open(os.path.join(KD, fn), 'w').write(h)
 for fn in ('DEFINERS.txt', 'ROWS.txt', 'BOOK_EXTRA.txt', 'OWNER_DEFINERS.txt', 'NOHOME_BOOK.tsv', 'CATALOG_REINDENT.txt'):
