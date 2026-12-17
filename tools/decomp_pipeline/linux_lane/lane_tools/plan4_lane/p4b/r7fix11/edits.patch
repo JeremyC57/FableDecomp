@@ -1,0 +1,897 @@
+diff --git a/rebuild/include/stlport/fable_map.h b/rebuild/include/stlport/fable_map.h
+index f8fdeefb23..49633da9db 100644
+--- a/rebuild/include/stlport/fable_map.h
++++ b/rebuild/include/stlport/fable_map.h
+@@ -632,36 +632,33 @@ public:
+     size_t erase(const K& key);
+ #endif
+ #ifdef FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+-    // Per-TU opt-in (wf4, row 0x004B3CE0 CQuestManager::ActivateQuests): STLport 4.6 _tree.h spelling -- lower_bound / upper_bound /
+-    // equal_range are inline wrappers over the out-of-line `_Base_ptr _M_lower_bound(const key_type&) const` / `_M_upper_bound`
++    // Per-TU opt-in (wf4, row 0x004B3CE0 CQuestManager::ActivateQuests): STLport 4.6.2 _tree.h spelling -- lower_bound / upper_bound /
++    // equal_range are inline wrappers over the out-of-line private `_Link_type _M_lower_bound(const key_type&) const` / `_M_upper_bound`
++    // (P4B_R7FIX, PLAN4 rulings R7d / R7e: STLport-4.6.2/stlport/stl/_tree.h lines 482 and 495 declare both `_Link_type`, the typed
++    // node pointer, as do 4.5.1 / 4.5.3 / 4.6 / 4.6.1; only 5.0.x, whose header node is embedded rather than allocated, returns `_Base_ptr`)
+     // (retail 0x004B9D00 / 0x004B9D50 for the CCharString-keyed trees, both landed), erase(iterator, iterator) is the out-of-line
+     // 0x004B9C10 (landed) and erase(const key_type&) is `equal_range ; distance ; erase(first, last)`. Replaces the expanded walks
+     // of the default path and of FABLE_RETAIL_STLP_TREE_ERASE_KEY for this TU (do not define both).
+ private:
+ #ifdef FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+     // Retail opt-in (Codex pass22): original STLport _tree.c lower/upper walks, same visible bodies as the native TU.
+-    _Rb_tree_node_base* _M_lower_bound(const K& key) const {
++    _Link_type _M_lower_bound(const K& key) const {
+         _Link_type y=this->_M_header._M_data,x=_M_root();
+         while(x!=0) { if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }
+         return y;
+     }
+-    _Rb_tree_node_base* _M_upper_bound(const K& key) const {
++    _Link_type _M_upper_bound(const K& key) const {
+         _Link_type y=this->_M_header._M_data,x=_M_root();
+         while(x!=0) { if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);} else x=_S_right(x); }
+         return y;
+     }
+ #else
+-#ifdef FABLE_RETAIL_INVENTORY_TYPED_LOWER_BOUND_PASS29
+-    // STLport 4.6.2 _tree.h returns the typed node. The inventory map consumes its pair at the native lower bound.
+-    _Link_type _M_lower_bound(const K& key) const;
+-#else
+-    _Rb_tree_node_base* _M_lower_bound(const K& key) const;
+-#endif
++    _Link_type _M_lower_bound(const K& key) const;   // STLport-4.6.2/stlport/stl/_tree.h:482 (P4B_R7FIX: the PASS29 typed opt-in is now the only spelling)
+ #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+ #ifdef FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+-    // wfm4 TFM opt-in: the private `_Base_ptr _M_upper_bound(const key_type&) const` spelling of this map's out-of-line upper
+-    // bound (owner 0x0098FCA0, binder 0x00990CD0; every _M_upper_bound table line binds it). Declaration only.
+-    _Rb_tree_node_base* _M_upper_bound(const K& key) const;
++    // wfm4 TFM opt-in: the private `_Link_type _M_upper_bound(const key_type&) const` of this map's out-of-line upper bound
++    // (owner 0x0098FCA0, binder 0x00990CD0; STLport-4.6.2/stlport/stl/_tree.h:495, P4B_R7FIX). Declaration only.
++    _Link_type _M_upper_bound(const K& key) const;
+ #else
+     // Original STLport 4.6.2 _tree.h, private _Link_type return.
+ #ifdef FABLE_RETAIL_CTHREADEDFILE_UPPER_OWNER_PASS30
+@@ -680,7 +677,7 @@ private:
+ #endif
+ #endif
+ #else
+-    _Rb_tree_node_base* _M_upper_bound(const K& key) const;
++    _Link_type _M_upper_bound(const K& key) const;   // STLport-4.6.2/stlport/stl/_tree.h:495 (P4B_R7FIX)
+ #endif
+ #endif
+ public:
+@@ -1547,7 +1544,7 @@ typedef _Rb_tree<unsigned long, CUIStatePair, _Select1st<CUIStatePair>, less<uns
+ typedef map<unsigned long, NUISystem::CUIState> CUIStateMap;
+ 
+ template<> __declspec(noinline) inline
+-_Rb_tree_node_base* CUIStateTree::_M_lower_bound(const unsigned long& __k) const
++CUIStateTree::_Link_type CUIStateTree::_M_lower_bound(const unsigned long& __k) const   // STLport-4.6.2 _tree.h:482 return (P4B_R7FIX)
+ {
+     _Link_type y = this->_M_header._M_data;
+     _Link_type x = _M_root();
+diff --git a/rebuild/src/compiled/00/42/global_BinaryTreeFind_0042ae33.cpp b/rebuild/src/compiled/00/42/global_BinaryTreeFind_0042ae33.cpp
+index bcf480a88f..25177a397e 100644
+--- a/rebuild/src/compiled/00/42/global_BinaryTreeFind_0042ae33.cpp
++++ b/rebuild/src/compiled/00/42/global_BinaryTreeFind_0042ae33.cpp
+@@ -13,4 +13,4 @@
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #pragma optimize("s", on)
+ #include "engine/NUISystem_CManager.h"
+-template std::_Rb_tree_node_base* std::_Rb_tree<long, std::pair<const long, EEngine2DLayer >, std::_Select1st<std::pair<const long, EEngine2DLayer > >, std::less<long>, std::allocator<std::pair<const long, EEngine2DLayer > > >::_M_lower_bound(const long&) const;
++template std::_Rb_tree<long, std::pair<const long, EEngine2DLayer >, std::_Select1st<std::pair<const long, EEngine2DLayer > >, std::less<long>, std::allocator<std::pair<const long, EEngine2DLayer > > >::_Link_type std::_Rb_tree<long, std::pair<const long, EEngine2DLayer >, std::_Select1st<std::pair<const long, EEngine2DLayer > >, std::less<long>, std::allocator<std::pair<const long, EEngine2DLayer > > >::_M_lower_bound(const long&) const;
+diff --git a/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCComponent_Mlowerbound_0042ae90.cpp b/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCComponent_Mlowerbound_0042ae90.cpp
+index 2623b269ac..23c858e4f4 100644
+--- a/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCComponent_Mlowerbound_0042ae90.cpp
++++ b/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCComponent_Mlowerbound_0042ae90.cpp
+@@ -60,12 +60,12 @@ public:
+     public:
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+     private:
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;
++    _Link_type _M_lower_bound(const _Key& __k) const;
+     public:
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+ {
+     _Base_ptr __y = this->_M_header._M_data;        // last node which is not less than __k
+     _Base_ptr __x = _M_root();                      // current node
+@@ -74,10 +74,10 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
+             __y = __x, __x = __x->_M_left;
+         else
+             __x = __x->_M_right;
+-    return __y;
++    return static_cast<_Link_type>(__y);
+ }
+ 
+ typedef NUISystem::CComponent* _Key;
+ typedef pair<NUISystem::CComponent* const, NUISystem::CComponent* > _Val;
+-template _Rb_tree_node_base* _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
++template _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_Link_type _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstlong_Mlowerbound_0042ad91.cpp b/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstlong_Mlowerbound_0042ad91.cpp
+index acd765be35..d5611aca23 100644
+--- a/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstlong_Mlowerbound_0042ad91.cpp
++++ b/rebuild/src/compiled/00/42/stdRbtreeNUISystemCComponentpairCComponentconstlong_Mlowerbound_0042ad91.cpp
+@@ -60,12 +60,12 @@ public:
+     public:
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+     private:
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;
++    _Link_type _M_lower_bound(const _Key& __k) const;
+     public:
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+ {
+     _Base_ptr __y = this->_M_header._M_data;        // last node which is not less than __k
+     _Base_ptr __x = _M_root();                      // current node
+@@ -74,10 +74,10 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
+             __y = __x, __x = __x->_M_left;
+         else
+             __x = __x->_M_right;
+-    return __y;
++    return static_cast<_Link_type>(__y);
+ }
+ 
+ typedef NUISystem::CComponent* _Key;
+ typedef pair<NUISystem::CComponent* const, long > _Val;
+-template _Rb_tree_node_base* _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
++template _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_Link_type _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp b/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp
+index da3016f17f..5e9424e62d 100644
+--- a/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp
++++ b/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad34.cpp
+@@ -62,11 +62,11 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+     private:
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;
++    _Link_type _M_lower_bound(const _Key& __k) const;
+     public:
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;              // last node which is not less than __k
+     _Link_type __x = _M_root();                            // current node
+@@ -79,5 +79,5 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
+ }
+ typedef pair<const CCharString, unsigned long > _MapValue;
+ typedef _Rb_tree<CCharString, _MapValue, _Select1st<_MapValue>, less<CCharString>, allocator<_MapValue> > _MapTree;
+-template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
++template _MapTree::_Link_type _MapTree::_M_lower_bound(const CCharString&) const;
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad6c.cpp b/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad6c.cpp
+index 07c1abcb64..0e2de6f291 100644
+--- a/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad6c.cpp
++++ b/rebuild/src/compiled/00/42/stdRbtree_Mlowerbound_0042ad6c.cpp
+@@ -13,7 +13,9 @@
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* _Rb_tree<unsigned long, pair<const unsigned long, NUISystem::CUIState>,
++template _Rb_tree<unsigned long, pair<const unsigned long, NUISystem::CUIState>,
++    _Select1st<pair<const unsigned long, NUISystem::CUIState> >, less<unsigned long>,
++    allocator<pair<const unsigned long, NUISystem::CUIState> > >::_Link_type _Rb_tree<unsigned long, pair<const unsigned long, NUISystem::CUIState>,
+     _Select1st<pair<const unsigned long, NUISystem::CUIState> >, less<unsigned long>,
+     allocator<pair<const unsigned long, NUISystem::CUIState> > >::_M_lower_bound(const unsigned long&) const;
+ }
+diff --git a/rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp b/rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp
+index cd0d207310..dbfe200c33 100644
+--- a/rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp
++++ b/rebuild/src/compiled/00/42/stdRbtree_Mupperbound_0042aeb5.cpp
+@@ -58,10 +58,10 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+ private:                                               // STLport 4.6.2 _tree.h: _M_upper_bound is private (P4B_STL3, R7 port class)
+-    _Base_ptr _M_upper_bound(const _Key& __k) const;
++    _Link_type _M_upper_bound(const _Key& __k) const;
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;              // last node which is greater than __k
+     _Link_type __x = _M_root();                            // current node
+@@ -75,5 +75,5 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
+ typedef NUISystem::CComponent* _MapKey;
+ typedef pair<const _MapKey, NUISystem::CComponent* > _MapValue;
+ typedef _Rb_tree<_MapKey, _MapValue, _Select1st<_MapValue>, less<_MapKey>, allocator<_MapValue> > _MapTree;
+-template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
++template _MapTree::_Link_type _MapTree::_M_upper_bound(const _MapKey&) const;
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_ActivateMultipleQuests_004b4260.cpp b/rebuild/src/compiled/00/4b/CQuestManager_ActivateMultipleQuests_004b4260.cpp
+index 435c95c599..7040441218 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_ActivateMultipleQuests_004b4260.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_ActivateMultipleQuests_004b4260.cpp
+@@ -1,2 +1,3 @@
+ // Leaf: ?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z
++// P4B_R7FIX: an Option S thin row of 0x004B5500's TU, so it reaches stlport/fable_map.h, whose _M_lower_bound / _M_upper_bound now return _Link_type.
+ #include "../src/compiled/00/4b/CQuestManager_LoadGameState_004b5500.cpp"
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuest_004b4a10.cpp b/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuest_004b4a10.cpp
+index ef9bbe6821..c281fcd19d 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuest_004b4a10.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuest_004b4a10.cpp
+@@ -1,2 +1,3 @@
+ // Leaf: ?ActivateQuest@CQuestManager@@QAE_NABVCCharString@@_N1@Z
++// P4B_R7FIX: an Option S thin row of 0x004B5500's TU, so it reaches stlport/fable_map.h, whose _M_lower_bound / _M_upper_bound now return _Link_type.
+ #include "../src/compiled/00/4b/CQuestManager_LoadGameState_004b5500.cpp"
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuests_004b3ce0.cpp b/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuests_004b3ce0.cpp
+index 43a19448fd..3d89ebcb76 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuests_004b3ce0.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_ActivateQuests_004b3ce0.cpp
+@@ -1,2 +1,3 @@
+ // Leaf: ?ActivateQuests@CQuestManager@@AAEXABV?$CArray@VCActivateQuestInfo@CQuestManager@@@@@Z
++// P4B_R7FIX: an Option S thin row of 0x004B5500's TU, so it reaches stlport/fable_map.h, whose _M_lower_bound / _M_upper_bound now return _Link_type.
+ #include "../src/compiled/00/4b/CQuestManager_LoadGameState_004b5500.cpp"
+diff --git a/rebuild/src/compiled/00/4b/CQuestManager_LoadResourcesForQuests_004b2510.cpp b/rebuild/src/compiled/00/4b/CQuestManager_LoadResourcesForQuests_004b2510.cpp
+index ff7517b347..7056b7f5bb 100644
+--- a/rebuild/src/compiled/00/4b/CQuestManager_LoadResourcesForQuests_004b2510.cpp
++++ b/rebuild/src/compiled/00/4b/CQuestManager_LoadResourcesForQuests_004b2510.cpp
+@@ -1,2 +1,3 @@
+ // Leaf: ?LoadResourcesForQuests@CQuestManager@@AAEXABV?$CArray@VCCharString@@@@@Z
++// P4B_R7FIX: an Option S thin row of 0x004B5500's TU, so it reaches stlport/fable_map.h, whose _M_lower_bound / _M_upper_bound now return _Link_type.
+ #include "../src/compiled/00/4b/CQuestManager_LoadGameState_004b5500.cpp"
+diff --git a/rebuild/src/compiled/00/4b/stdRbtree_Mlowerbound_004b9d00.cpp b/rebuild/src/compiled/00/4b/stdRbtree_Mlowerbound_004b9d00.cpp
+index cd1e7555c4..42dd26f7fa 100644
+--- a/rebuild/src/compiled/00/4b/stdRbtree_Mlowerbound_004b9d00.cpp
++++ b/rebuild/src/compiled/00/4b/stdRbtree_Mlowerbound_004b9d00.cpp
+@@ -18,4 +18,4 @@
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+-template std::_Rb_tree_node_base* std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_Link_type std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_lower_bound(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/4b/stdRbtree_Mupperbound_004b9d50.cpp b/rebuild/src/compiled/00/4b/stdRbtree_Mupperbound_004b9d50.cpp
+index 45666710ea..09f8f418c9 100644
+--- a/rebuild/src/compiled/00/4b/stdRbtree_Mupperbound_004b9d50.cpp
++++ b/rebuild/src/compiled/00/4b/stdRbtree_Mupperbound_004b9d50.cpp
+@@ -18,4 +18,4 @@
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+-template std::_Rb_tree_node_base* std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_upper_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_Link_type std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> >::_M_upper_bound(const CCharString&) const;
+diff --git a/rebuild/src/compiled/00/58/stdRbtree_equalrange_00580b2f.cpp b/rebuild/src/compiled/00/58/stdRbtree_equalrange_00580b2f.cpp
+index 7dc93ade24..c86cba4214 100644
+--- a/rebuild/src/compiled/00/58/stdRbtree_equalrange_00580b2f.cpp
++++ b/rebuild/src/compiled/00/58/stdRbtree_equalrange_00580b2f.cpp
+@@ -66,10 +66,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x0057FEB1 (own COMDAT)
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x0057FEB1 (own COMDAT)
+     public:
+     private:
+-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x0057FED6 (own COMDAT)
++    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x0057FED6 (own COMDAT)
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
+index 8ef0441503..1be800a602 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualBuyInventoryPC_005ac10e.cpp
+@@ -16,7 +16,6 @@
+ #define FABLE_RETAIL_STLP_COMPONENT_OVERFLOW_ALLOCATE_INLINE_PASS26
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+-#define FABLE_RETAIL_INVENTORY_TYPED_LOWER_BOUND_PASS29
+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualInventoryPC_005aceda.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualInventoryPC_005aceda.cpp
+index c49f2e66c8..8af242541f 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualInventoryPC_005aceda.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructActualInventoryPC_005aceda.cpp
+@@ -1,5 +1,4 @@
+ // 005aceda CTCInventoryTrade::ConstructActualInventoryPC
+-#define FABLE_RETAIL_INVENTORY_TYPED_LOWER_BOUND_PASS29
+ #define FABLE_RETAIL_HEAD_DEED_PASS29
+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+ #define FABLE_RETAIL_TRADE_CATEGORY_IDENT_PASS29
+diff --git a/rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp
+index dd3122a5dd..5af9137bab 100644
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_SellItem_005aecc0.cpp
+@@ -144,24 +144,24 @@ template<> std::_Rb_tree_node_base* std::_Rb_global<bool>::_M_increment(std::_Rb
+     return node;
+ }
+ typedef std::_Rb_tree<NUISystem::CComponent*,std::pair<NUISystem::CComponent* const,std::pair<long,long> >,std::_Select1st<std::pair<NUISystem::CComponent* const,std::pair<long,long> > >,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent* const,std::pair<long,long> > > > ItemsTree;
+-template<> std::_Rb_tree_node_base* ItemsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
++template<> ItemsTree::_Link_type ItemsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
+ }
+-template<> std::_Rb_tree_node_base* ItemsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
++template<> ItemsTree::_Link_type ItemsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
+ }
+ typedef std::_Rb_tree<NUISystem::CComponent*,std::pair<NUISystem::CComponent* const,std::pair<CWideString,long> >,std::_Select1st<std::pair<NUISystem::CComponent* const,std::pair<CWideString,long> > >,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent* const,std::pair<CWideString,long> > > > TitlesTree;
+-template<> std::_Rb_tree_node_base* TitlesTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
++template<> TitlesTree::_Link_type TitlesTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
+ }
+-template<> std::_Rb_tree_node_base* TitlesTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
++template<> TitlesTree::_Link_type TitlesTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
+ }
+ typedef std::_Rb_tree<NUISystem::CComponent*,std::pair<NUISystem::CComponent* const,NUISystem::CList* >,std::_Select1st<std::pair<NUISystem::CComponent* const,NUISystem::CList* > >,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent* const,NUISystem::CList* > > > ListsTree;
+-template<> std::_Rb_tree_node_base* ListsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
++template<> ListsTree::_Link_type ListsTree::_M_lower_bound(NUISystem::CComponent* const& key)const {
+ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
+ }
+-template<> std::_Rb_tree_node_base* ListsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
++template<> ListsTree::_Link_type ListsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
+ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
+ }
+ template<> template<> std::_Rb_tree_node<std::pair<NUISystem::CComponent* const,NUISystem::CList* > >* ListsTree::_M_find<NUISystem::CComponent*>(NUISystem::CComponent* const& key)const {
+diff --git a/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCList_Mlowerbound_005b1da0.cpp b/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCList_Mlowerbound_005b1da0.cpp
+index 27d867bff8..2df30df0dd 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCList_Mlowerbound_005b1da0.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconstNUISystemCList_Mlowerbound_005b1da0.cpp
+@@ -60,12 +60,12 @@ public:
+     public:
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+     private:
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;
++    _Link_type _M_lower_bound(const _Key& __k) const;
+     public:
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+ {
+     _Base_ptr __y = this->_M_header._M_data;        // last node which is not less than __k
+     _Base_ptr __x = _M_root();                      // current node
+@@ -74,10 +74,10 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
+             __y = __x, __x = __x->_M_left;
+         else
+             __x = __x->_M_right;
+-    return __y;
++    return static_cast<_Link_type>(__y);
+ }
+ 
+ typedef NUISystem::CComponent* _Key;
+ typedef pair<NUISystem::CComponent* const, NUISystem::CList* > _Val;
+-template _Rb_tree_node_base* _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
++template _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_Link_type _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconststdpairlonglong_Mlowerbound_005b1d38.cpp b/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconststdpairlonglong_Mlowerbound_005b1d38.cpp
+index 1e4f78a22e..81a7319b63 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconststdpairlonglong_Mlowerbound_005b1d38.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtreeNUISystemCComponentpairCComponentconststdpairlonglong_Mlowerbound_005b1d38.cpp
+@@ -60,12 +60,12 @@ public:
+     public:
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
+     private:
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;
++    _Link_type _M_lower_bound(const _Key& __k) const;
+     public:
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+ {
+     _Base_ptr __y = this->_M_header._M_data;        // last node which is not less than __k
+     _Base_ptr __x = _M_root();                      // current node
+@@ -74,10 +74,10 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
+             __y = __x, __x = __x->_M_left;
+         else
+             __x = __x->_M_right;
+-    return __y;
++    return static_cast<_Link_type>(__y);
+ }
+ 
+ typedef NUISystem::CComponent* _Key;
+ typedef pair<NUISystem::CComponent* const, std::pair<long, long> > _Val;
+-template _Rb_tree_node_base* _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
++template _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_Link_type _Rb_tree<_Key, _Val, _Select1st<_Val>, less<_Key>, allocator<_Val> >::_M_lower_bound(const _Key&) const;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5b/stdRbtree_Mlowerbound_005b1dfe.cpp b/rebuild/src/compiled/00/5b/stdRbtree_Mlowerbound_005b1dfe.cpp
+index 4686c3c55a..bcb301adc9 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtree_Mlowerbound_005b1dfe.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtree_Mlowerbound_005b1dfe.cpp
+@@ -15,7 +15,9 @@
+ #include "stlport/fable_map.h"
+ namespace NUISystem { class CComponent; }
+ namespace std {
+-template _Rb_tree_node_base* _Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, pair<CWideString, long> >,
++template _Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, pair<CWideString, long> >,
++    _Select1st<pair<NUISystem::CComponent* const, pair<CWideString, long> > >, less<NUISystem::CComponent*>,
++    allocator<pair<NUISystem::CComponent* const, pair<CWideString, long> > > >::_Link_type _Rb_tree<NUISystem::CComponent*, pair<NUISystem::CComponent* const, pair<CWideString, long> >,
+     _Select1st<pair<NUISystem::CComponent* const, pair<CWideString, long> > >, less<NUISystem::CComponent*>,
+     allocator<pair<NUISystem::CComponent* const, pair<CWideString, long> > > >::_M_lower_bound(NUISystem::CComponent* const&) const;
+ }
+diff --git a/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp b/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp
+index 42bb785562..1af8b89775 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18aa.cpp
+@@ -56,11 +56,11 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+ private:   // STLport 4.6.2 _tree.h declares _M_upper_bound private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
+-    _Base_ptr _M_upper_bound(const _Key& __k) const;
++    _Link_type _M_upper_bound(const _Key& __k) const;
+ public:
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;              // last node which is greater than __k
+     _Link_type __x = _M_root();                            // current node
+@@ -74,5 +74,5 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
+ typedef NUISystem::CComponent* _MapKey;
+ typedef pair<const _MapKey, pair<long, long> > _MapValue;
+ typedef _Rb_tree<_MapKey, _MapValue, _Select1st<_MapValue>, less<_MapKey>, allocator<_MapValue> > _MapTree;
+-template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
++template _MapTree::_Link_type _MapTree::_M_upper_bound(const _MapKey&) const;
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp b/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp
+index 033fd2fa9e..6c104ff441 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtree_Mupperbound_005b18d7.cpp
+@@ -56,11 +56,11 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+ private:   // STLport 4.6.2 _tree.h declares _M_upper_bound private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
+-    _Base_ptr _M_upper_bound(const _Key& __k) const;
++    _Link_type _M_upper_bound(const _Key& __k) const;
+ public:
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;              // last node which is greater than __k
+     _Link_type __x = _M_root();                            // current node
+@@ -74,5 +74,5 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
+ typedef NUISystem::CComponent* _MapKey;
+ typedef pair<const _MapKey, NUISystem::CList* > _MapValue;
+ typedef _Rb_tree<_MapKey, _MapValue, _Select1st<_MapValue>, less<_MapKey>, allocator<_MapValue> > _MapTree;
+-template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
++template _MapTree::_Link_type _MapTree::_M_upper_bound(const _MapKey&) const;
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b2263.cpp b/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b2263.cpp
+index 1ba5194706..df464fbbc7 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b2263.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b2263.cpp
+@@ -66,10 +66,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005B1D38 (own COMDAT)
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x005B1D38 (own COMDAT)
+     public:
+     private:
+-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005B18AA (own COMDAT)
++    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x005B18AA (own COMDAT)
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b22e5.cpp b/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b22e5.cpp
+index 64075e7c55..a9cee41f31 100644
+--- a/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b22e5.cpp
++++ b/rebuild/src/compiled/00/5b/stdRbtree_equalrange_005b22e5.cpp
+@@ -66,10 +66,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005B1DA0 (own COMDAT)
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x005B1DA0 (own COMDAT)
+     public:
+     private:
+-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005B18D7 (own COMDAT)
++    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x005B18D7 (own COMDAT)
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp b/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp
+index f08eb794ef..1c184255d6 100644
+--- a/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp
++++ b/rebuild/src/compiled/00/5b/stdmapNUISystemCComponentNUISystemCComponent_operator_005b3167.cpp
+@@ -43,7 +43,8 @@ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Al
+ public:
+     typedef _Rb_tree_node_base* _Base_ptr;
+     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;      // 0x0042AE90
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const _Key& __k) const;      // 0x0042AE90
+     iterator lower_bound(const _Key& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator end() { return iterator(_M_header._M_data); }
+     _STLP_alloc_proxy<_Base_ptr, allocator<_Rb_tree_node<_Value> > > _M_header;
+diff --git a/rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp b/rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp
+index 545768b5fb..40d47648f3 100644
+--- a/rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp
++++ b/rebuild/src/compiled/00/5c/stdRbtree_Mupperbound_005cbf72.cpp
+@@ -56,11 +56,11 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+ private:   // STLport 4.6.2 _tree.h declares _M_upper_bound private (retail spelling: VC7.1 access letter A; STL1, ruling R7)
+-    _Base_ptr _M_upper_bound(const _Key& __k) const;
++    _Link_type _M_upper_bound(const _Key& __k) const;
+ public:
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;              // last node which is greater than __k
+     _Link_type __x = _M_root();                            // current node
+@@ -74,5 +74,5 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
+ typedef NUISystem::CComponent* _MapKey;
+ typedef pair<const _MapKey, long > _MapValue;
+ typedef _Rb_tree<_MapKey, _MapValue, _Select1st<_MapValue>, less<_MapKey>, allocator<_MapValue> > _MapTree;
+-template _Rb_tree_node_base* _MapTree::_M_upper_bound(const _MapKey&) const;
++template _MapTree::_Link_type _MapTree::_M_upper_bound(const _MapKey&) const;
+ } // namespace std
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5c/stdRbtree_equalrange_005cc2d6.cpp b/rebuild/src/compiled/00/5c/stdRbtree_equalrange_005cc2d6.cpp
+index 810671f32c..8daca6915a 100644
+--- a/rebuild/src/compiled/00/5c/stdRbtree_equalrange_005cc2d6.cpp
++++ b/rebuild/src/compiled/00/5c/stdRbtree_equalrange_005cc2d6.cpp
+@@ -68,10 +68,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x0042AD91 (own COMDAT)
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x0042AD91 (own COMDAT)
+     public:
+     private:
+-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005CBF72 (own COMDAT)
++    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x005CBF72 (own COMDAT)
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/6b/stdRbtree_Mlowerbound_006bcec0.cpp b/rebuild/src/compiled/00/6b/stdRbtree_Mlowerbound_006bcec0.cpp
+index 787c5c1d93..170884f047 100644
+--- a/rebuild/src/compiled/00/6b/stdRbtree_Mlowerbound_006bcec0.cpp
++++ b/rebuild/src/compiled/00/6b/stdRbtree_Mlowerbound_006bcec0.cpp
+@@ -20,5 +20,5 @@
+ #include "stlport/fable_map.h"
+ #include "engine/C2DVector.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, C2DVector >, _Select1st<pair<CCharString const, C2DVector > >, less<CCharString>, allocator<pair<CCharString const, C2DVector > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, C2DVector >, _Select1st<pair<CCharString const, C2DVector > >, less<CCharString>, allocator<pair<CCharString const, C2DVector > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, C2DVector >, _Select1st<pair<CCharString const, C2DVector > >, less<CCharString>, allocator<pair<CCharString const, C2DVector > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/71/stdRbtree_Mlowerbound_0071f890.cpp b/rebuild/src/compiled/00/71/stdRbtree_Mlowerbound_0071f890.cpp
+index 8c6a8aab57..d02facf2b6 100644
+--- a/rebuild/src/compiled/00/71/stdRbtree_Mlowerbound_0071f890.cpp
++++ b/rebuild/src/compiled/00/71/stdRbtree_Mlowerbound_0071f890.cpp
+@@ -19,5 +19,5 @@
+ #include "stlport/fable_map.h"
+ #include "engine/CDateAndTime.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, pair<long, CDateAndTime> >, _Select1st<pair<CCharString const, pair<long, CDateAndTime> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, CDateAndTime> > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, pair<long, CDateAndTime> >, _Select1st<pair<CCharString const, pair<long, CDateAndTime> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, CDateAndTime> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, pair<long, CDateAndTime> >, _Select1st<pair<CCharString const, pair<long, CDateAndTime> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, CDateAndTime> > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/75/stdRbtree_Mlowerbound_00756100.cpp b/rebuild/src/compiled/00/75/stdRbtree_Mlowerbound_00756100.cpp
+index b533a8b536..2d74c0d7ee 100644
+--- a/rebuild/src/compiled/00/75/stdRbtree_Mlowerbound_00756100.cpp
++++ b/rebuild/src/compiled/00/75/stdRbtree_Mlowerbound_00756100.cpp
+@@ -18,5 +18,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/75/stdRbtree_Mupperbound_007564f0.cpp b/rebuild/src/compiled/00/75/stdRbtree_Mupperbound_007564f0.cpp
+index a3ee45f665..958c645ddc 100644
+--- a/rebuild/src/compiled/00/75/stdRbtree_Mupperbound_007564f0.cpp
++++ b/rebuild/src/compiled/00/75/stdRbtree_Mupperbound_007564f0.cpp
+@@ -22,5 +22,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_M_upper_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, pair<long, long> >, _Select1st<pair<CCharString const, pair<long, long> > >, less<CCharString>, allocator<pair<CCharString const, pair<long, long> > > >::_M_upper_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/7a/stdRbtreeCCharStringpairconstCCharStringbool_erase_007ade60.cpp b/rebuild/src/compiled/00/7a/stdRbtreeCCharStringpairconstCCharStringbool_erase_007ade60.cpp
+index 1d2bb8964b..fadbeb083c 100644
+--- a/rebuild/src/compiled/00/7a/stdRbtreeCCharStringpairconstCCharStringbool_erase_007ade60.cpp
++++ b/rebuild/src/compiled/00/7a/stdRbtreeCCharStringpairconstCCharStringbool_erase_007ade60.cpp
+@@ -102,10 +102,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x007ACBB0
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;        // 0x007ACBB0
+     public:
+     private:
+-    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x007ACD30
++    _Link_type _M_upper_bound(const key_type& __k) const;        // 0x007ACD30
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acbb0.cpp b/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acbb0.cpp
+index fc84ff1136..df8a5687c1 100644
+--- a/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acbb0.cpp
++++ b/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acbb0.cpp
+@@ -18,5 +18,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, bool >, _Select1st<pair<CCharString const, bool > >, less<CCharString>, allocator<pair<CCharString const, bool > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, bool >, _Select1st<pair<CCharString const, bool > >, less<CCharString>, allocator<pair<CCharString const, bool > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, bool >, _Select1st<pair<CCharString const, bool > >, less<CCharString>, allocator<pair<CCharString const, bool > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acc00.cpp b/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acc00.cpp
+index 5c1d6ae368..ef95382d5d 100644
+--- a/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acc00.cpp
++++ b/rebuild/src/compiled/00/7a/stdRbtree_Mlowerbound_007acc00.cpp
+@@ -18,5 +18,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, vector<CCharString> >, _Select1st<pair<CCharString const, vector<CCharString> > >, less<CCharString>, allocator<pair<CCharString const, vector<CCharString> > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, vector<CCharString> >, _Select1st<pair<CCharString const, vector<CCharString> > >, less<CCharString>, allocator<pair<CCharString const, vector<CCharString> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, vector<CCharString> >, _Select1st<pair<CCharString const, vector<CCharString> > >, less<CCharString>, allocator<pair<CCharString const, vector<CCharString> > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/7a/stdRbtree_Mupperbound_007acd30.cpp b/rebuild/src/compiled/00/7a/stdRbtree_Mupperbound_007acd30.cpp
+index c00c8510a5..3c30b66c25 100644
+--- a/rebuild/src/compiled/00/7a/stdRbtree_Mupperbound_007acd30.cpp
++++ b/rebuild/src/compiled/00/7a/stdRbtree_Mupperbound_007acd30.cpp
+@@ -15,5 +15,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, std::pair<CCharString const, bool >, std::_Select1st<std::pair<CCharString const, bool > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool > > >::_M_upper_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, std::pair<CCharString const, bool >, std::_Select1st<std::pair<CCharString const, bool > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool > > >::_Link_type std::_Rb_tree<CCharString, std::pair<CCharString const, bool >, std::_Select1st<std::pair<CCharString const, bool > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool > > >::_M_upper_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp b/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp
+index 2368a868f2..9e51b3dae1 100644
+--- a/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp
++++ b/rebuild/src/compiled/00/8a/stdRbtreeCCharStringpairconstCCharStringvectorCCharString_erase_008ae420.cpp
+@@ -31,7 +31,11 @@ template <class _T1, class _T2> struct pair {
+ template <class _Tp> struct less { };
+ template <class _Pair> struct _Select1st { };
+ template <class _Tp> struct _Nonconst_traits { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector;
++template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport-4.6.2 _vector.h _Vector_base members (P4B_R7FIX: the
++    _Tp* _M_start;                                        //   bounds' typed node holds the value, so the type is complete)
++    _Tp* _M_finish;
++    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
++};
+ struct input_iterator_tag { input_iterator_tag() { } };
+ struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
+ struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
+@@ -102,10 +106,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x007ACC00
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;        // 0x007ACC00
+     public:
+     private:
+-    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x008ABD80
++    _Link_type _M_upper_bound(const key_type& __k) const;        // 0x008ABD80
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/8a/stdRbtree_Mupperbound_008abd80.cpp b/rebuild/src/compiled/00/8a/stdRbtree_Mupperbound_008abd80.cpp
+index 037f25e955..a744e8f6ed 100644
+--- a/rebuild/src/compiled/00/8a/stdRbtree_Mupperbound_008abd80.cpp
++++ b/rebuild/src/compiled/00/8a/stdRbtree_Mupperbound_008abd80.cpp
+@@ -15,5 +15,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > >, std::_Select1st<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > > > >::_M_upper_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > >, std::_Select1st<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > > > >::_Link_type std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > >, std::_Select1st<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString> > > > >::_M_upper_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp b/rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp
+index 26aedc155d..eadd9d6721 100644
+--- a/rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp
++++ b/rebuild/src/compiled/00/98/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mupperbound_0098fca0.cpp
+@@ -120,12 +120,12 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+     private:
+-    _Base_ptr _M_upper_bound(const _Key& __k) const;
++    _Link_type _M_upper_bound(const _Key& __k) const;
+     public:
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;  // last node which is greater than __k
+     _Link_type __x = _M_root();                // current node
+@@ -140,6 +140,6 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
+ typedef pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> _PendingValue;
+ typedef _Rb_tree<CThreadedFileManager::CPendingObjectSortKey, _PendingValue, _Select1st<_PendingValue>,
+                  less<CThreadedFileManager::CPendingObjectSortKey>, allocator<_PendingValue> > _PendingTree;
+-template _Rb_tree_node_base* _PendingTree::_M_upper_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
++template _PendingTree::_Link_type _PendingTree::_M_upper_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
+ 
+ } // namespace std
+diff --git a/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp b/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp
+index 27aaab0a6b..98a4c1e95e 100644
+--- a/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp
+@@ -10,8 +10,11 @@
+ //   iterators in registers across the call, as retail does.
+ class CThreadedFileManager {
+ public:
+-    class CPendingObjectSortKey;
+     class CFileObject;
++    class CPendingObjectSortKey {                          // Ego_r.pdb, 4 bytes (P4B_R7FIX: complete for the bounds' typed node)
++    public:
++        CFileObject* Object;                              // +0x00
++    };
+ };
+ namespace std {
+ template <class _Tp> class allocator {
+@@ -102,10 +105,11 @@ public:
+     unsigned int _M_node_count;
+     _Compare _M_key_compare;
+     private:
+-    _Base_ptr _M_lower_bound(const key_type& __k) const;        // 0x009901D0
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;        // 0x009901D0
+     public:
+     private:
+-    _Base_ptr _M_upper_bound(const key_type& __k) const;        // 0x0098FCA0
++    _Link_type _M_upper_bound(const key_type& __k) const;        // 0x0098FCA0
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp b/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp
+index 57b04e7aae..4cfb43adc7 100644
+--- a/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairCThreadedFileManagerCPe_Mlowerbound_009901d0.cpp
+@@ -121,12 +121,12 @@ public:
+     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+     private:
+-    _Base_ptr _M_lower_bound(const _Key& __k) const;
++    _Link_type _M_lower_bound(const _Key& __k) const;
+     public:
+ };
+ 
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+ {
+     _Link_type __y = this->_M_header._M_data;  // last node which is not less than __k
+     _Link_type __x = _M_root();                // current node
+@@ -141,6 +141,6 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
+ typedef pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> _PendingValue;
+ typedef _Rb_tree<CThreadedFileManager::CPendingObjectSortKey, _PendingValue, _Select1st<_PendingValue>,
+                  less<CThreadedFileManager::CPendingObjectSortKey>, allocator<_PendingValue> > _PendingTree;
+-template _Rb_tree_node_base* _PendingTree::_M_lower_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
++template _PendingTree::_Link_type _PendingTree::_M_lower_bound(const CThreadedFileManager::CPendingObjectSortKey&) const;
+ 
+ } // namespace std
+diff --git a/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp b/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp
+index 5639003779..586951dfbd 100644
+--- a/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeystdpairconstCThreadedFileManag_equalrange_009906b0.cpp
+@@ -32,6 +32,9 @@ struct _Rb_tree_node_base {
+     _Rb_tree_node_base* _M_left;                          // +0x08
+     _Rb_tree_node_base* _M_right;                         // +0x0C
+ };
++template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {   // STLport-4.6.2 _tree.h (P4B_R7FIX: the bounds return it)
++    _Value _M_value_field;                                // +0x10
++};
+ template <class _Tp> struct _Nonconst_traits { };
+ template <class _Value, class _Traits> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+@@ -47,8 +50,9 @@ public:
+     unsigned int _M_node_count;                           // +0x04
+     _Compare _M_key_compare;                              // +0x08
+     private:
+-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x009901D0
+-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x0098FCA0
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x009901D0
++    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x0098FCA0
+     public:
+     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
+     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
+diff --git a/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aad60.cpp b/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aad60.cpp
+index c310c6c585..9077d914f9 100644
+--- a/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aad60.cpp
++++ b/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aad60.cpp
+@@ -21,5 +21,5 @@
+ #include "stlport/fable_map.h"
+ #include "fable_retail_banks.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, NBankFileManager::CContainedBank >, _Select1st<pair<CCharString const, NBankFileManager::CContainedBank > >, less<CCharString>, allocator<pair<CCharString const, NBankFileManager::CContainedBank > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, NBankFileManager::CContainedBank >, _Select1st<pair<CCharString const, NBankFileManager::CContainedBank > >, less<CCharString>, allocator<pair<CCharString const, NBankFileManager::CContainedBank > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, NBankFileManager::CContainedBank >, _Select1st<pair<CCharString const, NBankFileManager::CContainedBank > >, less<CCharString>, allocator<pair<CCharString const, NBankFileManager::CContainedBank > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aadb0.cpp b/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aadb0.cpp
+index 35941e6141..47baa3d3e9 100644
+--- a/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aadb0.cpp
++++ b/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aadb0.cpp
+@@ -23,5 +23,5 @@
+ #include "fable_string.h"
+ #include "fable_retail_banks.h"
+ namespace std {
+-template _Rb_tree_node_base* _Rb_tree<CCharString, pair<CCharString const, CBankFileManager::CBankInfo>, _Select1st<pair<CCharString const, CBankFileManager::CBankInfo> >, less<CCharString>, allocator<pair<CCharString const, CBankFileManager::CBankInfo> > >::_M_lower_bound(const CCharString&) const;
++template _Rb_tree<CCharString, pair<CCharString const, CBankFileManager::CBankInfo>, _Select1st<pair<CCharString const, CBankFileManager::CBankInfo> >, less<CCharString>, allocator<pair<CCharString const, CBankFileManager::CBankInfo> > >::_Link_type _Rb_tree<CCharString, pair<CCharString const, CBankFileManager::CBankInfo>, _Select1st<pair<CCharString const, CBankFileManager::CBankInfo> >, less<CCharString>, allocator<pair<CCharString const, CBankFileManager::CBankInfo> > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aae00.cpp b/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aae00.cpp
+index 2ce6ee46a7..67930d7bb5 100644
+--- a/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aae00.cpp
++++ b/rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aae00.cpp
+@@ -18,5 +18,5 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, CCharString >, _Select1st<pair<CCharString const, CCharString > >, less<CCharString>, allocator<pair<CCharString const, CCharString > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, CCharString >, _Select1st<pair<CCharString const, CCharString > >, less<CCharString>, allocator<pair<CCharString const, CCharString > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, CCharString >, _Select1st<pair<CCharString const, CCharString > >, less<CCharString>, allocator<pair<CCharString const, CCharString > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/9d/stdRbtree_Mupperbound_009d2b50.cpp b/rebuild/src/compiled/00/9d/stdRbtree_Mupperbound_009d2b50.cpp
+index ae5752627c..6ef2701ad4 100644
+--- a/rebuild/src/compiled/00/9d/stdRbtree_Mupperbound_009d2b50.cpp
++++ b/rebuild/src/compiled/00/9d/stdRbtree_Mupperbound_009d2b50.cpp
+@@ -80,10 +80,11 @@ public:
+     static _Base_ptr& _S_left(_Base_ptr __x) { return __x->_M_left; }
+     static _Base_ptr& _S_right(_Base_ptr __x) { return __x->_M_right; }
+     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Node*)__x)->_M_value_field); }
+-    _Base_ptr _M_upper_bound(const _Key& __k) const;
++    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
++    _Link_type _M_upper_bound(const _Key& __k) const;
+ };
+ template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
++typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_upper_bound(const _Key& __k) const
+ {
+     _Rb_tree_node_base* __y = this->_M_header._M_data;
+     _Rb_tree_node_base* __x = _M_root();
+@@ -92,7 +93,7 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_up
+             __y = __x, __x = _S_left(__x);
+         else
+             __x = _S_right(__x);
+-    return __y;
++    return static_cast<_Link_type>(__y);
+ }
+ typedef pair<const CCharString, unsigned long > _V;
+ template class _Rb_tree<CCharString, _V, _Select1st<_V>, less<CCharString>, allocator<_V> >;
+diff --git a/rebuild/src/compiled/00/9e/stdRbtree_Mlowerbound_009eec10.cpp b/rebuild/src/compiled/00/9e/stdRbtree_Mlowerbound_009eec10.cpp
+index 6df077901b..9718907615 100644
+--- a/rebuild/src/compiled/00/9e/stdRbtree_Mlowerbound_009eec10.cpp
++++ b/rebuild/src/compiled/00/9e/stdRbtree_Mlowerbound_009eec10.cpp
+@@ -20,5 +20,5 @@
+ #include "engine/CCountedPointer.h"
+ class CConsoleInputBase;
+ namespace std {
+-template _Rb_tree_node_base* std::_Rb_tree<CCharString, pair<CCharString const, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<CCharString const, CCountedPointer<CConsoleInputBase> > >, less<CCharString>, allocator<pair<CCharString const, CCountedPointer<CConsoleInputBase> > > >::_M_lower_bound(const CCharString&) const;
++template std::_Rb_tree<CCharString, pair<CCharString const, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<CCharString const, CCountedPointer<CConsoleInputBase> > >, less<CCharString>, allocator<pair<CCharString const, CCountedPointer<CConsoleInputBase> > > >::_Link_type std::_Rb_tree<CCharString, pair<CCharString const, CCountedPointer<CConsoleInputBase> >, _Select1st<pair<CCharString const, CCountedPointer<CConsoleInputBase> > >, less<CCharString>, allocator<pair<CCharString const, CCountedPointer<CConsoleInputBase> > > >::_M_lower_bound(const CCharString&) const;
+ }
+diff --git a/rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28f4.cpp b/rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28f4.cpp
+index 8b28fdaf7e..4881cfb8f4 100644
+--- a/rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28f4.cpp
++++ b/rebuild/src/compiled/00/cd/stdRbtree_Mlowerbound_00cd28f4.cpp
+@@ -16,6 +16,7 @@
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ namespace std {
+-template _Rb_tree_node_base* _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>,
++template _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>,
++    allocator<pair<const int, CCharString> > >::_Link_type _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharString> >, less<int>,
+     allocator<pair<const int, CCharString> > >::_M_lower_bound(const int&) const;
+ }

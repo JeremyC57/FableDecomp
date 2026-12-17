@@ -1,0 +1,11 @@
+rebuild/include/engine/CTCBattleCharge.h
+rebuild/include/engine/CTCBulletTime.h
+rebuild/include/engine/CTCBurntEffect.h
+rebuild/include/engine/CTCCreatureTintEffect.h
+rebuild/include/engine/CTCFireballSpell.h
+rebuild/include/engine/CTCHealLife.h
+rebuild/include/engine/CTCWillLightning.h
+rebuild/oracles/auto-re-candidates.tsv
+rebuild/oracles/descriptive_names.tsv
+rebuild/oracles/reloc_bindings.tsv
+rebuild/oracles/self_symbols.tsv
