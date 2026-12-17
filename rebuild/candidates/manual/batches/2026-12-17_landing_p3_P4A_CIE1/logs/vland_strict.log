@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00b232d0   RELOCATION_MATCH PASS   Initialise
+00b23380   MATCH            PASS   ClipSphere
+00b23390   MATCH            PASS   ClipBox
+0099a350   MATCH            PASS   Initialise
+00739a50   MATCH            PASS   IsToFaceTargetAtStart
+008e4540   MATCH            PASS   IsStrikeAction
+
+WINS: 6
+  00b232d0 RELOCATION_MATCH CIEngine::?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
+  00b23380 MATCH CIEngine::?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+  00b23390 MATCH CIEngine::?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
+  0099a350 MATCH CInitBaseClass::?Initialise@CInitBaseClass@@IAE_NXZ
+  00739a50 MATCH CCreatureAction_BlockBroken::?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+  008e4540 MATCH CCreatureAction_IceTrollIcicleAssaultLoop::?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ

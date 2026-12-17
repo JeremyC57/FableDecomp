@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15934 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 36 landed candidate objects
+orphan check: symbol cache 36 hits, 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_UnsheatheWeapons@@QAE@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitGraphics_0099a350@CFrontendGameComponent_00495610@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CFrontendGameComponent_00495610@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00b23380@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C00b23390@@QAE_NH@Z: 0 landed objects define or reference it, 0 not cleared

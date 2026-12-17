@@ -12697,7 +12697,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??RCThingFindNavigationLayerAt@@QAE_NPAVCThing@@@Z	0063efb0	006ea770
 ?_M_insert_overflow@CProngVectorVector@@QAEXPAU?$pair@VC3DVector@@_N@@ABU2@ABU__false_type@@I_N@Z	006f3260	006eb8a0
 ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ	00666d10	006eba60
-??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@J@Z	008b85d0	006ebdd0
+??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z	008b85d0	006ebdd0
 ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z	00662210	006ebdd0
 ?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z	0085f010	006ebdd0
 ?SetPOccupyingAttacker@CProng@@QAEXPAVCThingCreatureBase@@@Z	006f17a0	006ebee0
@@ -43816,7 +43816,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Helper_00c43000@C@@QAEXPAX@Z	00c43000	00c35b30
 ?Helper_00cd2d61@map_T_00cd365e@std@@QAEXPAD0@Z	00cd2d61	00cd365e
 ?IS_THING_ALIVE@@YI_NABQAVCBaseObject@@@Z	0040dce0	005840a6
-?InitGraphics_0099a350@CFrontendGameComponent_00495610@@QAE_NXZ	0099a350	00b232d0
 ?InitGraphics_00b3b870@CFrontendGameComponent_00495610@@QAE_NXZ	00b3b870	00b3ec90
 ?InitialiseBase@CZoomingComponent@@QAEXXZ	0052c730	00546690
 ?InitializeCBaseObject@ScriptResource@@QAEXXZ	0099a380	00d408b0

@@ -1,0 +1,6 @@
+??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@J@Z	008b85d0
+??0CCreatureAction_UnsheatheWeapons@@QAE@PAVCThingCreatureBase@@J@Z	008b85d0
+?InitGraphics_0099a350@CFrontendGameComponent_00495610@@QAE_NXZ	0099a350
+?Initialise@CFrontendGameComponent_00495610@@QAEXJ@Z	00b232d0
+?M@C00b23380@@QAE_NH@Z	00b23380
+?M@C00b23390@@QAE_NH@Z	00b23390

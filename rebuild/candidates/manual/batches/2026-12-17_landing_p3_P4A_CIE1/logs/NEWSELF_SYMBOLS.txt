@@ -1,0 +1,6 @@
+??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
+?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
+?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ

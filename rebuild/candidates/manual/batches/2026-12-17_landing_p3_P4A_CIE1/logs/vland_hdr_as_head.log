@@ -1,0 +1,18 @@
+addr       parity           behav  name
+008b85d0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008b85d0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b85d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnsheatheWeapons (engine/CCreatureAction_UnsheatheWeapons.h)
+008b85d0   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheWeapons
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnsheatheWeapons (engine/CCreatureAction_UnsheatheWeapons.h)
+006ebdd0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006ebdd0   RELOCATION_MATCH PASS   CreatureUnsheathWeapon
+
+WINS: 2
+  008b85d0 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+  006ebdd0 RELOCATION_MATCH CCombatManager::?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z

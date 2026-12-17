@@ -20,6 +20,13 @@ protected:
 void Uninitialise();                                                     // 0x0099A360
 public:
 #endif
+#ifdef FABLE_RETAIL_CINITBASECLASS_INITIALISE
+// Retail opt-in (PLAN5 agent A, CIEngine unit): Ego_r.pdb + FableWin.pdb ?Initialise@CInitBaseClass@@IAE_NXZ (protected, non-virtual),
+// out of line at 0x0099A350 (`mov al,1 ; mov [ecx+4],al ; ret`: sets Valid). CIEngine::Initialise 0x00B232D0 is a call to it.
+protected:
+bool Initialise();                                                       // 0x0099A350
+public:
+#endif
 };
 
 #ifdef FABLE_RETAIL_CINITBASECLASS_INLINE_UNINITIALISE_PASS32

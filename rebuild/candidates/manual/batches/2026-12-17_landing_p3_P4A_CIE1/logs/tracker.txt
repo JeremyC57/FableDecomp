@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00739a50	rtti_identified	->	agree_pdb	1	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+MOVE	008b85d0	split_unknown	->	agree_pdb	1	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+MOVE	008e4540	rtti_identified	->	agree_pdb	1	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ
+MOVE	0099a350	split_fixable	->	agree_pdb	1	?Initialise@CInitBaseClass@@IAE_NXZ
+MOVE	00b232d0	rtti_identified	->	agree_pdb	1	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
+MOVE	00b23380	rtti_identified	->	agree_pdb	1	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+MOVE	00b23390	rtti_identified	->	agree_pdb	1	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

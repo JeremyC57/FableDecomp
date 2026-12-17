@@ -14014,7 +14014,7 @@ address	symbol	status	leaf_given
 008b8500	??0CCreatureAction_ChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_ChargeStrike@
 008b8540	??0CCreatureAction_ChargeStrike@@QAE@XZ	RELOCATION_MATCH	??0CCreatureAction_ChargeStrike@
 008b8560	??0CCreatureAction_UnsheatheWeapons@@QAE@XZ	RELOCATION_MATCH	??0CCreatureAction_UnsheatheWeapons@
-008b85d0	??0CCreatureAction_UnsheatheWeapons@@QAE@PAVCThingCreatureBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_UnsheatheWeapons@
+008b85d0	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z	RELOCATION_MATCH	??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
 008b8660	?IsToFaceTarget@CCreatureAction_PlayCombatAnimation@@UBE_NXZ	MATCH	?IsToFaceTarget@CCreatureAction_PlayCombatAnimation@@UBE_NXZ
 008b8670	?IsMovementUsingPhysics@CCreatureAction_PlayCombatAnimation@@UBE_NXZ	MATCH	?IsMovementUsingPhysics@CCreatureAction_PlayCombatAnimation@@UBE_NXZ
 008b8680	?IsAlwaysUseAnimationMovement@CCreatureAction_PlayCombatAnimation@@UBE_NXZ	MATCH	?IsAlwaysUseAnimationMovement@CCreatureAction_PlayCombatAnimation@@UBE_NXZ
@@ -20622,7 +20622,7 @@ address	symbol	status	leaf_given
 00b23170	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z
 00b231e0	?DeleteSplineRandomOffsetData@@YIXPAUCSplineRandomOffsetData@@@Z	RELOCATION_MATCH	DeleteSplineRandomOffsetData
 00b23240	?Reset@CCountedPointer_00b231e0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
-00b232d0	?Initialise@CFrontendGameComponent_00495610@@QAEXJ@Z	RELOCATION_MATCH	Initialise
+00b232d0	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	RELOCATION_MATCH	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z
 00b232e0	?CIEngine_Release@@YIXPAUCIEngine_Deletable@@@Z	MATCH	Release
 00b232f0	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z	MATCH	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z
 00b23300	?SetWorld@CIEngine@@UAEXPBVCIDrawWorld@@@Z	MATCH	?SetWorld@CIEngine@@UAEXPBVCIDrawWorld@@@Z
@@ -20630,8 +20630,8 @@ address	symbol	status	leaf_given
 00b23330	?SetVideoOptions@CIEngine@@UAE_NABVCEngineVideoOptions@@@Z	MATCH	?SetVideoOptions@CIEngine@@UAE_NABVCEngineVideoOptions@@@Z
 00b23360	?GetPrimitiveDrawDistanceFactor@CIEngine@@UBEMXZ	RELOCATION_MATCH	?GetPrimitiveDrawDistanceFactor@CIEngine@@UBEMXZ
 00b23370	?AddPrimitive@CIEngine@@UAEXABVCEnginePrimitive@@@Z	MATCH	?AddPrimitive@CIEngine@@UAEXABVCEnginePrimitive@@@Z
-00b23380	?M@C00b23380@@QAE_NH@Z	MATCH	ClipSphere
-00b23390	?M@C00b23390@@QAE_NH@Z	MATCH	ClipBox
+00b23380	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z	RELOCATION_MATCH	?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z
+00b23390	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z	RELOCATION_MATCH	?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z
 00b233a0	?SetPrimitiveAnimation@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitiveAnimation@@@Z	MATCH	?SetPrimitiveAnimation@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitiveAnimation@@@Z
 00b233b0	?SetPrimitivePosition@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitivePosition@@@Z	MATCH	?SetPrimitivePosition@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitivePosition@@@Z
 00b233d0	?CIEngine_SetChildPrimitive@@YGXHHHH@Z	MATCH	SetChildPrimitive
@@ -31004,3 +31004,5 @@ address	symbol	status	leaf_given
 00592f12	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
 00592f41	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
 006557a0	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00739a50	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTargetAtStart@CCreatureAction_BlockBroken@@UBE_NXZ
+008e4540	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ	RELOCATION_MATCH	?IsStrikeAction@CCreatureAction_IceTrollIcicleAssaultLoop@@UBE_NXZ

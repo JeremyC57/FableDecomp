@@ -8,18 +8,10 @@
 // reloc_bindings already has ?Initialise@CInitBaseClass@@QAE_NXZ (public; the PDB says protected, IAE).
 // Label correction: catalog "CXMVPlaybackInfo" (module CXMVPlaybackInfo).
 // Callees: none.
-// Layout: no engine header for CInitBaseClass: local model (vptr, Valid +4).
+// Layout: engine/CInitBaseClass.h (vptr, Valid +4) with the declaration opt-in FABLE_RETAIL_CINITBASECLASS_INITIALISE (was a local model).
 // Shape: `mov al,1 ; mov [ecx+4],al` -- the stored constant is reused as the result.
-class CInitBaseClass {
-public:
-    virtual ~CInitBaseClass();
-    bool IsValid() const;
-protected:
-    bool Initialise();
-    void Uninitialise();
-
-    bool Valid;                                             // +0x04
-};
+#define FABLE_RETAIL_CINITBASECLASS_INITIALISE
+#include "engine/CInitBaseClass.h"
 
 bool CInitBaseClass::Initialise()
 {
