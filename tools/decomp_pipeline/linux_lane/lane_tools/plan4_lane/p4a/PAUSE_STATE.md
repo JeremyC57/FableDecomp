@@ -1,34 +1,40 @@
-# PLAN5 agent A: state, round 19 (2026-12-17; handback)
+# PLAN5 agent A: state, round 20 (2026-12-17; handback)
 
-S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round18.md .. _round2.
-Worktree wt_p4a19 was removed at handback. To resume: fetch; `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a20 origin/FullDecomp`;
-`sed s/wt_p4a19/wt_p4a20/g` gate19.sh -> gate20.sh, vft2/env19.sh -> env20.sh, and the W= lines in r11b2/proof.py and r11b5/proof.py.
-The gate leaves the kit applied: run `git checkout -- .` before staging. The kit must sit at pending/2026-12-15_plan3/<KIT> in the worktree for the gate.
+S=/tmp/claude-0/s/998039617953/scratchpad. Lane: $S/p4a. Earlier rounds: PAUSE_STATE_round19.md .. _round2.
+Worktree wt_p4a20 was removed at handback. To resume: fetch; `git -C /home/user/FableDecomp worktree add --detach $S/wt_p4a21 origin/FullDecomp`;
+`sed s/wt_p4a20/wt_p4a21/g` gate20.sh -> gate21.sh, vft2/env20.sh -> env21.sh, the W= lines of r11b2/proof.py and r11b5/proof.py, and the
+env line of e3t/cmpall.sh, e3f/cmpall.sh, e3g/cmpall.sh (they source vft2/env20.sh). The gate leaves the kit applied: `git checkout -- .` after.
 
-## Round 19 kits (both handed to main, gated on 1a35b27ec0)
-- P4A_E1_1 PASS (g4): 5 moves (008b8820 008fe62d 009e2b20 009ffb80 00b9c6f0 rtti_identified -> agree_pdb), E1 thin rows.
-  T3_ADD lines: 007e3820/007e3930, 004b85d0, 0045228f (rulings); 00b8b600/00bb1df0 (vtgate2); 0054e4f0 (its global CCountedPointer
-  ReleaseData 0x00429160 / ShareData 0x0053CEAE copies are NEQ: agent B's header bodies first). FINDINGS.md holds the E1 breakdown.
-- P4A_E3_1 PASS (g3): 10 moves (004df477 004df47b 006b7310 006b7330 006b7340 00987ee0 00a19b00 00b38810 00b38820 00bb18d0).
-  T3_ADD: 009d50f0 (pick-any definers 00be8e60 / 00bfbd80).
+## Round 20 kits (all handed to main)
+- P4A_CIE1 (gated 5bf322957d, g4 PASS, committed + queued by main): 7 moves. CIEngine Initialise/ClipSphere/ClipBox, 0099a350 (C's record riding),
+  00739a50, 008e4540, 008b85d0 (full PDB spelling AAV + W4EUnsheatheWeaponType; binder 006ebdd0 owner port). CInitBaseClass.h opt-in
+  FABLE_RETAIL_CINITBASECLASS_INITIALISE.
+- P4A_E3_2 (gated a78406c6c9, g1 PASS, committed + queued): 7 moves, constant-return predicates on local models (no headers).
+- P4A_E3_3 (gated a78406c6c9, g4 PASS, handed over): 8 moves (0074db90 008b76a0 0074dd70 0066a6d0 008c3910 009ff580 009ff440 008b7640);
+  four header opt-ins (RiseUp, UndeadIdleUnderground, GenericResponseToDrain [STATIC_ASSERT_AT(9) pin], WillForcePushInto).
 
-## Lane tools (round 19)
-- E1: $S/p4a/e1t: elig.tsv (290 rows, emitter from plan3/out/E1_EMITTER_GRADES.tsv), elig_e.tsv (the ??_E targets screened as ??_G),
-  scrall/all.json (the merged screen at 1a35b27ec0), member.tsv, tools/ (the e1r2 tools; member13 reads pending_rows_real.tsv;
-  maptgt has the RELOC_SHAPE fix), vt/ (vtgate2 per parent). Only 7 CLEAN+map_ok rows exist; the rest need emitter ports (coordinator: not this round).
-- E3: $S/p4a/e3t: E3.tsv (assign copy), scr0.tsv (header / declaration screen), new/ (the landed kit sources), new2/ (00739a50, 008e4540: the
-  compile timed out at 150 s under load; rerun cmpall2.sh list4.txt when the box is quiet), build.py ROWS KIT (self-respell kit builder:
-  FILES, OWNERS, SELF_SYMBOLS, RENAMED, LEAFEQ, DECISIONS, EXPECTED_MOVES), cmpall.sh LIST ("addr old new": cc + cmpc + vtgate2).
+## Lessons (gate)
+- Rows with no `// Leaf:` line fail strict leaf: add one. Rows keeping HEAD's local models where headers exist: HDR_AS_HEAD.txt.
+- Self-contained host tests (own copy of the model) are census text hits: RESIDUAL_OK.
+- A header opt-in block placed above a plain FABLE_STATIC_ASSERT shifts its __LINE__ typedef: pin it with FABLE_STATIC_ASSERT_AT(old line).
+- Removing a ForwardTarget alias line can move the target's B3 binder-alias record: check assign for the target address.
+- Row sources that include CCombatActionBase-derived headers compile with the define/include prefix of 0x00739D80 (BlockBroken Clone).
+
+## Lane tools
+- e3t/build20.py (kit builder with EVID / TO / custom table lines / HDRS / LEAFEQ maps), e3g/build.py (the latest variant; edit its HDRS,
+  EVID, tch, MAP), e3f/build.py (plain). cmpall.sh in each of e3t / e3f / e3g (LIST "addr old new"; sources in <dir>/new).
 
 ## Next items
-1. E3 continues (82 records that are not t3, 10 landed, 1 T3):
-   - the CIEngine unit, 00b23380 / 00b23390 (EQ, sources in e3t/new) plus 00b232d0 Initialise: it needs `bool Initialise();` (IAE,
-     0x0099A350) in engine/CInitBaseClass.h under a new guarded opt-in. Ask main for the header claim. One kit.
-   - 00739a50 / 008e4540: re-measure.
-   - forwarders 00900216 / 009ff580 / 00a17590 / 00a39dc0 (tail jumps: name the target from reloc_bindings);
-   - 00a5ee40 / 00a632f0 (the opaque State needs fields), and the rest of scr0.tsv rows marked H/D.
-2. Then F1, C7 (includes 008b85d0, a ctor PAV->AAV in the unit of 008b8820), B2 / B6a. D4 waits for assign/a/PILOT_D4.tsv.
-3. 0x0040FE60 / 0x00452335 not attempted (pick-any home route + copy census); 0x0040EFB0 / 0x00464D23 / 0x005CC6C0 stay T3.
+1. E3 remainder (scr0.tsv; open list e3t/open2.txt minus the 21 landed this round):
+   - Def Transfer / Copy family: 00453178 CExplosiveTrailDef::Transfer (HDI), 004de0bd CStealthDef::Transfer, 00463bdb / 00456244 Copy.
+     004de772 / 004e39a2 are 3-byte thin fragments (Option S).
+   - state-block Set 00a5ee40 / 00a632f0 (opaque State), 009ff8b0 NotifyBankSize (opaque StateBlock +0x1E0).
+   - engine primitive Update / bounding rows (00bd2d50 00bd2b70 00b9e570 00bb6980 00b98d70 00baa430 00bbbe10 00ba80e0 00ba8010 00b8fd90).
+   - mesh / anim chunk rows (00aa49d0 00aaeab0 00aaa0c0 00ac29c0 00abd150 00aa5b30 00aa6a60 00aa59c0), CGameScriptInterface rows,
+     memory allocator rows, 0085baf0 HeroJump::FinishAction, 0090313b, 00731aa0, 00433fd0.
+   - LEFT with reasons (see P4A_E3_3 README): 008ec210, 00900216, 00a39dc0, 00a17590, 008b6520, 0085b8a0 (CCreatureActionBase round).
+2. 006ebdd0 self respell (B6b, CCombatManager unit): AAV + W4EUnsheatheWeaponType with binders 00890ba0 / 0092b3e0, in that unit's kit.
+3. Then F1, C7, B2 / B6a by unit size. 0x0040EFB0 / 0x00464D23 / 0x005CC6C0 stay T3. D4 waits for assign/a/PILOT_D4.tsv.
 
 ## Open questions
-- None pending. 0x0054E4F0 moved to lane A (1a35b27ec0); it is T3 in P4A_E1_1 until CCountedPointer.h's bodies match retail.
+- None pending.
