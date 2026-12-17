@@ -1,19 +1,17 @@
-// CIVCountedPointer<T>::Release — drop the held ref, then clear the slot.
-// Leaf: ?Release@CIVCP@@QAEXXZ
-// __fastcall this=ecx, no args. this+0 = ctl block; block [0]=vptr, [4]=refcount.
-struct Obj {
-    virtual void v0();
-    virtual void v1();      // slot 1 -> `mov eax,[ecx]; call [eax+4]`, this in ecx
-    long rc;
-};
-struct CIVCP {
-    Obj* p;
-    void Release();
-};
-void CIVCP::Release() {
-    Obj* cur = this->p;
-    if (cur) {
-        if (--cur->rc == 0) cur->v1();
-        this->p = 0;
-    }
-}
+// CDefPointer::~CDefPointer() -- destroy the def handle: its inline Release() expanded (count down, pointee self-delete at zero, empty)
+// Leaf: ??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004B7D40, 27 bytes, no retail caller: the unreferenced out-of-line COMDAT copy of the
+// inline CDefPointer<const CQuestCardDef>::~CDefPointer() (Release() forced inline, the header's FABLE_DEFPTR_INLINE) that the quest_manager TU emits (retail links without /OPT:REF).
+// Identity (one PDB, owner rule 2026-11-30; P4B_R13A): T from FableWin.pdb's debug\quest_manager.obj module stream, whose only CDefPointer /
+// CIVCountedPointer copies are ?Release@ and ??1 of CDefPointer<const CQuestCardDef> (the retail TU holds exactly two such copies; NF426
+// FAMILY_TABLE: single T, count-equal). Ego_r.pdb has no object instantiating it (NF426 held it for that second source).
+// Member: the higher of the two retail copies (0x004B7D40) is the destructor, the lower (0x004B6B30) Release: VC7.1 /O1 and /O2 emit an inline's out-of-line Release copy before the ~CDefPointer copy
+// that inlines it, /Od the other way round (NF426 toy TUs; /Od reproduces FableWin.pdb's dtor-first module order).
+// Was the shared stand-in ?Release@CIVCP@@QAEXXZ (one name at many addresses).
+// Emitted by explicit instantiation of the shared header's member (a select-any COMDAT, as retail's inline copy).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+
+class CQuestCardDef;
+
+template CDefPointer<const CQuestCardDef>::~CDefPointer();

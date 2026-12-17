@@ -1,20 +1,19 @@
+// CDefPointer::~CDefPointer() -- destroy the def handle: its inline Release() expanded (count down, pointee self-delete at zero, empty)
+// Leaf: ??1?$CDefPointer@$$CBVCArmourDef@@@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D9BD4, 24 bytes, no retail caller: the unreferenced out-of-line COMDAT copy of the
+// inline CDefPointer<const CArmourDef>::~CDefPointer() (Release() forced inline, the header's FABLE_DEFPTR_INLINE) that the tc_register TU emits (retail links without /OPT:REF).
+// Name (one PDB, owner rule 2026-11-30): FableWin.pdb's debug\tc_register.obj module stream lists ?Release@ / ??1 of CDefPointer<const CArmourDef>;
+// the retail TU holds exactly as many byte-identical copies as the module lists names (NF426 FAMILY_TABLE: count-equal multi-T).
+// Placement (best guess, rebuild/oracles/placement_guesses.tsv; coordinator ruling 2026-12-17): copy 56 of 56 in address order. The
+// copies are byte-identical with no relocations, so the bytes cannot place them. VC7.1 /O1-/O2 emits a TU's out-of-line Release
+// copies as one group before the ~CDefPointer group (NF426 toy TUs; retail tc_register's two runs of 28), and the T order inside
+// each group is taken from the module's listing order of that member.
+// Was the shared stand-in ?Release@CIVCP@@QAEXXZ (one name at many addresses).
+// Emitted by explicit instantiation of the shared header's member (a select-any COMDAT, as retail's inline copy).
 #pragma optimize("s",on)
-// Leaf: ?Release@CIVCP@@QAEXXZ
-// CIVCountedPointer<T>::Release — drop the held ref, then clear the slot.
-// __fastcall this=ecx, no args. this+0 = ctl block; block [0]=vptr, [4]=refcount.
-struct Obj {
-    virtual void v0();
-    virtual void v1();      // slot 1 -> `mov eax,[ecx]; call [eax+4]`, this in ecx
-    long rc;
-};
-struct CIVCP {
-    Obj* p;
-    void Release();
-};
-void CIVCP::Release() {
-    Obj* cur = this->p;
-    if (cur) {
-        if (--cur->rc == 0) cur->v1();
-        this->p = 0;
-    }
-}
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+
+class CArmourDef;
+
+template CDefPointer<const CArmourDef>::~CDefPointer();

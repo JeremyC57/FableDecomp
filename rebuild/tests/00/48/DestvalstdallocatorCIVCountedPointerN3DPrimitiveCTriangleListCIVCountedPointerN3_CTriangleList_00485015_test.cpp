@@ -1,47 +1,35 @@
+// Behaviour model of inline CDefPointer<const CCreatureDef>::Release() (row 0x00485015, ?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ): the def handle's inline Release drops one
+// counted reference, the pointee deletes itself (vtable slot 1) on the last one, and the handle is left empty. Self-contained model of
+// the shape (the row object is an explicit instantiation of engine/CDefPointer.h; its leaf bytes are graded against retail).
 #include <cstdio>
-
-struct CountedObject {
-    virtual void v0() {}
-    virtual void v1();   // release
-    int refcount;
+static int g_deletes = 0;
+static const void* g_deleted = 0;
+struct PointeeModel {                      // the pointee layout the row relies on: vptr, then IVRefCount at +4; slot 1 = Delete
+    virtual ~PointeeModel() { }
+    virtual void Delete() const { ++g_deletes; g_deleted = this; }
+    unsigned long IVRefCount;
 };
-
-struct CIVCountedPointer {
-    CountedObject* p;
+struct DefHandleModel {                    // CDefPointer<T>: one pointee pointer at +0
+    PointeeModel* Object;
+    void Release() { PointeeModel* o = Object; if (o) { if (--o->IVRefCount == 0) o->Delete(); Object = 0; } }
 };
-
-void __fastcall CIVCountedPointer_Dest_val(CIVCountedPointer* self);
-
-static int g_released = 0;
-void CountedObject::v1() { g_released = 1; }
-
+static int Run(PointeeModel& obj, unsigned long count)
+{
+    obj.IVRefCount = count;
+    DefHandleModel p;
+    p.Object = &obj;
+    p.Release();
+    return p.Object == 0 ? 1 : 0;
+}
 int main()
 {
-    // Case 1: refcount > 1 -> just decrement, no release, pointer nulled.
-    CountedObject a;
-    a.refcount = 3;
-    CIVCountedPointer pa; pa.p = &a;
-    g_released = 0;
-    CIVCountedPointer_Dest_val(&pa);
-    if (a.refcount != 2) { printf("FAIL refcount %d\n", a.refcount); return 1; }
-    if (g_released != 0) { printf("FAIL released early\n"); return 1; }
-    if (pa.p != 0) { printf("FAIL not nulled\n"); return 1; }
-
-    // Case 2: refcount == 1 -> decrement to 0, release called.
-    CountedObject b;
-    b.refcount = 1;
-    CIVCountedPointer pb; pb.p = &b;
-    g_released = 0;
-    CIVCountedPointer_Dest_val(&pb);
-    if (b.refcount != 0) { printf("FAIL b refcount %d\n", b.refcount); return 1; }
-    if (g_released != 1) { printf("FAIL b not released\n"); return 1; }
-    if (pb.p != 0) { printf("FAIL b not nulled\n"); return 1; }
-
-    // Case 3: null pointer -> no crash, stays null.
-    CIVCountedPointer pc; pc.p = 0;
-    CIVCountedPointer_Dest_val(&pc);
-    if (pc.p != 0) { printf("FAIL c not null\n"); return 1; }
-
-    printf("DESTVAL_OK\n");
+    PointeeModel last, shared;
+    if (!Run(last, 1) || last.IVRefCount != 0 || g_deletes != 1 || g_deleted != &last) return 1;
+    if (!Run(shared, 2) || shared.IVRefCount != 1 || g_deletes != 1) return 2;
+    DefHandleModel empty;
+    empty.Object = 0;
+    empty.Release();
+    if (g_deletes != 1) return 3;
+    std::printf("DESTVAL_OK\n");
     return 0;
 }

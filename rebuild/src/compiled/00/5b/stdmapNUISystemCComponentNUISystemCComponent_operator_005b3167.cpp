@@ -44,7 +44,9 @@ public:
     typedef _Rb_tree_node_base* _Base_ptr;
     typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
     typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX)
+private:                                               // STLport 4.6.2 _tree.h: _M_lower_bound is private (P4B_R13A)
     _Link_type _M_lower_bound(const _Key& __k) const;      // 0x0042AE90
+public:
     iterator lower_bound(const _Key& __x) { return iterator(_M_lower_bound(__x)); }
     iterator end() { return iterator(_M_header._M_data); }
     _STLP_alloc_proxy<_Base_ptr, allocator<_Rb_tree_node<_Value> > > _M_header;

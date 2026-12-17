@@ -23670,70 +23670,70 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0050bf70'
-        Module = '_global'
+        Module = 'CDefPointer<const CSoundThemeDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050bf70.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050bf70_test.cpp'
         PassPattern = 'AUTO_TINY_0050bf70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0050bff0'
-        Module = '_global'
+        Module = 'CDefPointer<const CVillagePeopleDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050bff0.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050bff0_test.cpp'
         PassPattern = 'AUTO_TINY_0050bff0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0050c060'
-        Module = '_global'
+        Module = 'CDefPointer<const CSimBuildingDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050c060.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050c060_test.cpp'
         PassPattern = 'AUTO_TINY_0050c060_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0050c0b0'
-        Module = '_global'
+        Module = 'CDefPointer<const CShopDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050c0b0.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050c0b0_test.cpp'
         PassPattern = 'AUTO_TINY_0050c0b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0050f360'
-        Module = '_global'
+        Module = 'CDefPointer<const CThingCreatureDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f360.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f360_test.cpp'
         PassPattern = 'AUTO_TINY_0050f360_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0050f890'
-        Module = '_global'
+        Module = 'CDefPointer<const CSimBuildingDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f890.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f890_test.cpp'
         PassPattern = 'AUTO_TINY_0050f890_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0050f8f0'
-        Module = '_global'
+        Module = 'CDefPointer<const CShopDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f8f0.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f8f0_test.cpp'
         PassPattern = 'AUTO_TINY_0050f8f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00526210'
-        Module = '_global'
+        Module = 'CDefPointer<const CPlayerMovementDef>'
         Source = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00526210.cpp'
         TestSource = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00526210_test.cpp'
         PassPattern = 'AUTO_TINY_00526210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00526230'
-        Module = '_global'
+        Module = 'CDefPointer<const CThingHolySiteDef>'
         Source = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00526230.cpp'
         TestSource = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00526230_test.cpp'
         PassPattern = 'AUTO_TINY_00526230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00527430'
-        Module = '_global'
+        Module = 'CDefPointer<const CPlayerMovementDef>'
         Source = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00527430.cpp'
         TestSource = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00527430_test.cpp'
         PassPattern = 'AUTO_TINY_00527430_TEST PASS'
@@ -23894,28 +23894,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a2770'
-        Module = '_global'
+        Module = 'CDefPointer<const CCarryingDef>'
         Source = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2770.cpp'
         TestSource = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2770_test.cpp'
         PassPattern = 'AUTO_TINY_006a2770_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006a2790'
-        Module = '_global'
+        Module = 'CDefPointer<const CCarrySlotDef>'
         Source = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2790.cpp'
         TestSource = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2790_test.cpp'
         PassPattern = 'AUTO_TINY_006a2790_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006a2970'
-        Module = '_global'
+        Module = 'CDefPointer<const CCarryingDef>'
         Source = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2970.cpp'
         TestSource = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2970_test.cpp'
         PassPattern = 'AUTO_TINY_006a2970_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006a2990'
-        Module = '_global'
+        Module = 'CDefPointer<const CCarrySlotDef>'
         Source = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2990.cpp'
         TestSource = '00/6a/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006a2990_test.cpp'
         PassPattern = 'AUTO_TINY_006a2990_TEST PASS'
@@ -24013,35 +24013,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ee200'
-        Module = '_global'
+        Module = 'CDefPointer<const CCombatSequenceDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee200.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee200_test.cpp'
         PassPattern = 'AUTO_TINY_006ee200_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006ee420'
-        Module = '_global'
+        Module = 'CDefPointer<const CCombatAbilityStrafeDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee420.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee420_test.cpp'
         PassPattern = 'AUTO_TINY_006ee420_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006ef3d0'
-        Module = '_global'
+        Module = 'CDefPointer<const CCombatSequenceDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef3d0.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef3d0_test.cpp'
         PassPattern = 'AUTO_TINY_006ef3d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006ef3f0'
-        Module = '_global'
+        Module = 'CDefPointer<const CCombatDialogueDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef3f0.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef3f0_test.cpp'
         PassPattern = 'AUTO_TINY_006ef3f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '006ef460'
-        Module = '_global'
+        Module = 'CDefPointer<const CAttackPatternDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef460.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef460_test.cpp'
         PassPattern = 'AUTO_TINY_006ef460_TEST PASS'
@@ -24321,56 +24321,56 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0074c8c0'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureGeneratorDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074c8c0.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074c8c0_test.cpp'
         PassPattern = 'AUTO_TINY_0074c8c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074c8e0'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureGenerationFamilyDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074c8e0.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074c8e0_test.cpp'
         PassPattern = 'AUTO_TINY_0074c8e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074cc00'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureGeneratorDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074cc00.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074cc00_test.cpp'
         PassPattern = 'AUTO_TINY_0074cc00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074f210'
-        Module = '_global'
+        Module = 'CDefPointer<const CContainerRewardHeroDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f210.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f210_test.cpp'
         PassPattern = 'AUTO_TINY_0074f210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074f230'
-        Module = '_global'
+        Module = 'CDefPointer<const CObjectFamilyDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f230.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f230_test.cpp'
         PassPattern = 'AUTO_TINY_0074f230_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074f250'
-        Module = '_global'
+        Module = 'CDefPointer<const CChestDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f250.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f250_test.cpp'
         PassPattern = 'AUTO_TINY_0074f250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074f440'
-        Module = '_global'
+        Module = 'CDefPointer<const CContainerRewardHeroDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f440.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f440_test.cpp'
         PassPattern = 'AUTO_TINY_0074f440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0074f460'
-        Module = '_global'
+        Module = 'CDefPointer<const CObjectFamilyDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f460.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f460_test.cpp'
         PassPattern = 'AUTO_TINY_0074f460_TEST PASS'
@@ -24622,35 +24622,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b23a0'
-        Module = '_global'
+        Module = 'CDefPointer<const CFishingDef>'
         Source = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b23a0.cpp'
         TestSource = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b23a0_test.cpp'
         PassPattern = 'AUTO_TINY_007b23a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007b23c0'
-        Module = '_global'
+        Module = 'CDefPointer<const CFishDef>'
         Source = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b23c0.cpp'
         TestSource = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b23c0_test.cpp'
         PassPattern = 'AUTO_TINY_007b23c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007b2420'
-        Module = '_global'
+        Module = 'CDefPointer<const CFishingDef>'
         Source = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b2420.cpp'
         TestSource = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b2420_test.cpp'
         PassPattern = 'AUTO_TINY_007b2420_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007b2440'
-        Module = '_global'
+        Module = 'CDefPointer<const CFishDef>'
         Source = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b2440.cpp'
         TestSource = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b2440_test.cpp'
         PassPattern = 'AUTO_TINY_007b2440_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007b2460'
-        Module = '_global'
+        Module = 'CDefPointer<const CFishingRodDef>'
         Source = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b2460.cpp'
         TestSource = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b2460_test.cpp'
         PassPattern = 'AUTO_TINY_007b2460_TEST PASS'
@@ -24706,21 +24706,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007c3940'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpecialAbilitiesDrainLifeDef>'
         Source = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c3940.cpp'
         TestSource = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c3940_test.cpp'
         PassPattern = 'AUTO_TINY_007c3940_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007c39a0'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpecialAbilitiesDrainLifeDef>'
         Source = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c39a0.cpp'
         TestSource = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c39a0_test.cpp'
         PassPattern = 'AUTO_TINY_007c39a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007c39c0'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpecialAbilitiesDrainLifeDataDef>'
         Source = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c39c0.cpp'
         TestSource = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c39c0_test.cpp'
         PassPattern = 'AUTO_TINY_007c39c0_TEST PASS'
@@ -24804,7 +24804,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007d5ca0'
-        Module = '_global'
+        Module = 'CDefPointer<const CTavernGameCardBaseDef>'
         Source = '00/7d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007d5ca0.cpp'
         TestSource = '00/7d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007d5ca0_test.cpp'
         PassPattern = 'AUTO_TINY_007d5ca0_TEST PASS'
@@ -25070,21 +25070,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008c7780'
-        Module = '_global'
+        Module = 'CDefPointer<const CTrollBattleDef>'
         Source = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c7780.cpp'
         TestSource = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c7780_test.cpp'
         PassPattern = 'AUTO_TINY_008c7780_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008c77f0'
-        Module = '_global'
+        Module = 'CDefPointer<const CTrollBattleDef>'
         Source = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c77f0.cpp'
         TestSource = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c77f0_test.cpp'
         PassPattern = 'AUTO_TINY_008c77f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008c7810'
-        Module = '_global'
+        Module = 'CDefPointer<const CAreaOfEffectAttackDef>'
         Source = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c7810.cpp'
         TestSource = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c7810_test.cpp'
         PassPattern = 'AUTO_TINY_008c7810_TEST PASS'
@@ -25133,14 +25133,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008efdc0'
-        Module = '_global'
+        Module = 'CDefPointer<const CTavernGameCoinBaseDef>'
         Source = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008efdc0.cpp'
         TestSource = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008efdc0_test.cpp'
         PassPattern = 'AUTO_TINY_008efdc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008efee0'
-        Module = '_global'
+        Module = 'CDefPointer<const CTavernGameCoinBaseDef>'
         Source = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008efee0.cpp'
         TestSource = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008efee0_test.cpp'
         PassPattern = 'AUTO_TINY_008efee0_TEST PASS'
@@ -25336,14 +25336,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b66b90'
-        Module = '_global'
+        Module = 'CDefPointer<const CSkyDef>'
         Source = '00/b6/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00b66b90.cpp'
         TestSource = '00/b6/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00b66b90_test.cpp'
         PassPattern = 'AUTO_TINY_00b66b90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00b66bf0'
-        Module = '_global'
+        Module = 'CDefPointer<const CSkyDef>'
         Source = '00/b6/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00b66bf0.cpp'
         TestSource = '00/b6/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00b66bf0_test.cpp'
         PassPattern = 'AUTO_TINY_00b66bf0_TEST PASS'
@@ -25371,14 +25371,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048ad60'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroCombatDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048ad60.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048ad60_test.cpp'
         PassPattern = 'AUTO_TINY_0048ad60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0048c5a0'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroCombatDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048c5a0.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048c5a0_test.cpp'
         PassPattern = 'AUTO_TINY_0048c5a0_TEST PASS'
@@ -25427,7 +25427,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b6b30'
-        Module = '_global'
+        Module = 'CDefPointer<const CQuestCardDef>'
         Source = '00/4b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004b6b30.cpp'
         TestSource = '00/4b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004b6b30_test.cpp'
         PassPattern = 'AUTO_TINY_004b6b30_TEST PASS'
@@ -25644,427 +25644,427 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd202e'
-        Module = '_global'
+        Module = 'CDefPointer<const CScriptDef>'
         Source = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd202e.cpp'
         TestSource = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd202e_test.cpp'
         PassPattern = 'AUTO_TINY_00cd202e_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cd23c2'
-        Module = '_global'
+        Module = 'CDefPointer<const CCutsceneDef>'
         Source = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd23c2.cpp'
         TestSource = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd23c2_test.cpp'
         PassPattern = 'AUTO_TINY_00cd23c2_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00484ff9'
-        Module = '_global'
+        Module = 'CDefPointer<const CInventoryDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00484ff9.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00484ff9_test.cpp'
         PassPattern = 'AUTO_TINY_00484ff9_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00485033'
-        Module = '_global'
+        Module = 'CDefPointer<CDefClassBase>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00485033.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00485033_test.cpp'
         PassPattern = 'AUTO_TINY_00485033_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004854af'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004854af.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004854af_test.cpp'
         PassPattern = 'AUTO_TINY_004854af_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004854c7'
-        Module = '_global'
+        Module = 'CDefPointer<const NUISystem::CUILocaleGraphicsDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004854c7.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004854c7_test.cpp'
         PassPattern = 'AUTO_TINY_004854c7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0048550c'
-        Module = '_global'
+        Module = 'CDefPointer<CDefClassBase>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048550c.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048550c_test.cpp'
         PassPattern = 'AUTO_TINY_0048550c_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6954'
-        Module = '_global'
+        Module = 'CDefPointer<const CTargetingDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6954.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6954_test.cpp'
         PassPattern = 'AUTO_TINY_004d6954_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d696c'
-        Module = '_global'
+        Module = 'CDefPointer<const CActionUseDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d696c.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d696c_test.cpp'
         PassPattern = 'AUTO_TINY_004d696c_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6984'
-        Module = '_global'
+        Module = 'CDefPointer<const CReadableDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6984.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6984_test.cpp'
         PassPattern = 'AUTO_TINY_004d6984_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d69bc'
-        Module = '_global'
+        Module = 'CDefPointer<const CInventoryItemDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d69bc.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d69bc_test.cpp'
         PassPattern = 'AUTO_TINY_004d69bc_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d69d4'
-        Module = '_global'
+        Module = 'CDefPointer<const CVillageMemberDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d69d4.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d69d4_test.cpp'
         PassPattern = 'AUTO_TINY_004d69d4_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d69ec'
-        Module = '_global'
+        Module = 'CDefPointer<const CExpressionDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d69ec.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d69ec_test.cpp'
         PassPattern = 'AUTO_TINY_004d69ec_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6a18'
-        Module = '_global'
+        Module = 'CDefPointer<const CSmashableDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a18.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a18_test.cpp'
         PassPattern = 'AUTO_TINY_004d6a18_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6a34'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroSuitDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a34.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a34_test.cpp'
         PassPattern = 'AUTO_TINY_004d6a34_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6a54'
-        Module = '_global'
+        Module = 'CDefPointer<const CBoastingPodiumDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a54.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a54_test.cpp'
         PassPattern = 'AUTO_TINY_004d6a54_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6a70'
-        Module = '_global'
+        Module = 'CDefPointer<const CHitLocationsDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a70.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a70_test.cpp'
         PassPattern = 'AUTO_TINY_004d6a70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6a88'
-        Module = '_global'
+        Module = 'CDefPointer<const CParticleAttacherDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a88.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6a88_test.cpp'
         PassPattern = 'AUTO_TINY_004d6a88_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6aa0'
-        Module = '_global'
+        Module = 'CDefPointer<const CInterestingToVillagersDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6aa0.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6aa0_test.cpp'
         PassPattern = 'AUTO_TINY_004d6aa0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6ab8'
-        Module = '_global'
+        Module = 'CDefPointer<const CDecapitationDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6ab8.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6ab8_test.cpp'
         PassPattern = 'AUTO_TINY_004d6ab8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6ad8'
-        Module = '_global'
+        Module = 'CDefPointer<const CExplosionDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6ad8.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6ad8_test.cpp'
         PassPattern = 'AUTO_TINY_004d6ad8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6af0'
-        Module = '_global'
+        Module = 'CDefPointer<const CResurrectionItemDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6af0.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6af0_test.cpp'
         PassPattern = 'AUTO_TINY_004d6af0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6b08'
-        Module = '_global'
+        Module = 'CDefPointer<const CKrakenDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b08.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b08_test.cpp'
         PassPattern = 'AUTO_TINY_004d6b08_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6b20'
-        Module = '_global'
+        Module = 'CDefPointer<const CKrakenTentacleDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b20.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b20_test.cpp'
         PassPattern = 'AUTO_TINY_004d6b20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6b38'
-        Module = '_global'
+        Module = 'CDefPointer<const CCarriedReadableDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b38.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b38_test.cpp'
         PassPattern = 'AUTO_TINY_004d6b38_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6b50'
-        Module = '_global'
+        Module = 'CDefPointer<const CRumbleDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b50.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b50_test.cpp'
         PassPattern = 'AUTO_TINY_004d6b50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6b70'
-        Module = '_global'
+        Module = 'CDefPointer<const CSoundAtmospheresDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b70.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b70_test.cpp'
         PassPattern = 'AUTO_TINY_004d6b70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6b90'
-        Module = '_global'
+        Module = 'CDefPointer<const CNymphDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b90.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6b90_test.cpp'
         PassPattern = 'AUTO_TINY_004d6b90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6ba8'
-        Module = '_global'
+        Module = 'CDefPointer<const CSummonDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6ba8.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6ba8_test.cpp'
         PassPattern = 'AUTO_TINY_004d6ba8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6bc0'
-        Module = '_global'
+        Module = 'CDefPointer<const CLightningDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6bc0.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6bc0_test.cpp'
         PassPattern = 'AUTO_TINY_004d6bc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6bd8'
-        Module = '_global'
+        Module = 'CDefPointer<const CLightningOrbDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6bd8.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6bd8_test.cpp'
         PassPattern = 'AUTO_TINY_004d6bd8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6bf0'
-        Module = '_global'
+        Module = 'CDefPointer<const CHasNameDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6bf0.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6bf0_test.cpp'
         PassPattern = 'AUTO_TINY_004d6bf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6c08'
-        Module = '_global'
+        Module = 'CDefPointer<const CExplosiveTrailDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6c08.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6c08_test.cpp'
         PassPattern = 'AUTO_TINY_004d6c08_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6c20'
-        Module = '_global'
+        Module = 'CDefPointer<const CHitLocationDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6c20.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6c20_test.cpp'
         PassPattern = 'AUTO_TINY_004d6c20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d6c38'
-        Module = '_global'
+        Module = 'CDefPointer<const CArmourDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6c38.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d6c38_test.cpp'
         PassPattern = 'AUTO_TINY_004d6c38_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9947'
-        Module = '_global'
+        Module = 'CDefPointer<const CTargetingDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9947.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9947_test.cpp'
         PassPattern = 'AUTO_TINY_004d9947_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d995f'
-        Module = '_global'
+        Module = 'CDefPointer<const CActionUseDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d995f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d995f_test.cpp'
         PassPattern = 'AUTO_TINY_004d995f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9977'
-        Module = '_global'
+        Module = 'CDefPointer<const CReadableDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9977.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9977_test.cpp'
         PassPattern = 'AUTO_TINY_004d9977_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d998f'
-        Module = '_global'
+        Module = 'CDefPointer<const CInventoryItemDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d998f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d998f_test.cpp'
         PassPattern = 'AUTO_TINY_004d998f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d99a7'
-        Module = '_global'
+        Module = 'CDefPointer<const CVillageMemberDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99a7.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99a7_test.cpp'
         PassPattern = 'AUTO_TINY_004d99a7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d99bf'
-        Module = '_global'
+        Module = 'CDefPointer<const CExpressionDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99bf.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99bf_test.cpp'
         PassPattern = 'AUTO_TINY_004d99bf_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d99d7'
-        Module = '_global'
+        Module = 'CDefPointer<const CSmashableDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99d7.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99d7_test.cpp'
         PassPattern = 'AUTO_TINY_004d99d7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d99ef'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroSuitDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99ef.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d99ef_test.cpp'
         PassPattern = 'AUTO_TINY_004d99ef_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a07'
-        Module = '_global'
+        Module = 'CDefPointer<const CBoastingPodiumDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a07.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a07_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a07_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a1f'
-        Module = '_global'
+        Module = 'CDefPointer<const CHitLocationsDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a1f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a1f_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a1f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a37'
-        Module = '_global'
+        Module = 'CDefPointer<const CParticleAttacherDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a37.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a37_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a37_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a4f'
-        Module = '_global'
+        Module = 'CDefPointer<const CInterestingToVillagersDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a4f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a4f_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a4f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a67'
-        Module = '_global'
+        Module = 'CDefPointer<const CDecapitationDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a67.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a67_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a67_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a7f'
-        Module = '_global'
+        Module = 'CDefPointer<const CExplosionDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a7f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a7f_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a7f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9a97'
-        Module = '_global'
+        Module = 'CDefPointer<const CResurrectionItemDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a97.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9a97_test.cpp'
         PassPattern = 'AUTO_TINY_004d9a97_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9aaf'
-        Module = '_global'
+        Module = 'CDefPointer<const CKrakenDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9aaf.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9aaf_test.cpp'
         PassPattern = 'AUTO_TINY_004d9aaf_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9ac7'
-        Module = '_global'
+        Module = 'CDefPointer<const CKrakenTentacleDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9ac7.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9ac7_test.cpp'
         PassPattern = 'AUTO_TINY_004d9ac7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9adf'
-        Module = '_global'
+        Module = 'CDefPointer<const CCarriedReadableDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9adf.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9adf_test.cpp'
         PassPattern = 'AUTO_TINY_004d9adf_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9af7'
-        Module = '_global'
+        Module = 'CDefPointer<const CRumbleDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9af7.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9af7_test.cpp'
         PassPattern = 'AUTO_TINY_004d9af7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9b0f'
-        Module = '_global'
+        Module = 'CDefPointer<const CSoundAtmospheresDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b0f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b0f_test.cpp'
         PassPattern = 'AUTO_TINY_004d9b0f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9b27'
-        Module = '_global'
+        Module = 'CDefPointer<const CNymphDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b27.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b27_test.cpp'
         PassPattern = 'AUTO_TINY_004d9b27_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9b3f'
-        Module = '_global'
+        Module = 'CDefPointer<const CSummonDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b3f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b3f_test.cpp'
         PassPattern = 'AUTO_TINY_004d9b3f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9b57'
-        Module = '_global'
+        Module = 'CDefPointer<const CLightningDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b57.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b57_test.cpp'
         PassPattern = 'AUTO_TINY_004d9b57_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9b6f'
-        Module = '_global'
+        Module = 'CDefPointer<const CLightningOrbDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b6f.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b6f_test.cpp'
         PassPattern = 'AUTO_TINY_004d9b6f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9b87'
-        Module = '_global'
+        Module = 'CDefPointer<const CHasNameDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b87.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9b87_test.cpp'
         PassPattern = 'AUTO_TINY_004d9b87_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004d9bbc'
-        Module = '_global'
+        Module = 'CDefPointer<const CHitLocationDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9bbc.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9bbc_test.cpp'
         PassPattern = 'AUTO_TINY_004d9bbc_TEST PASS'
@@ -49569,7 +49569,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00485015'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00485015.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00485015_test.cpp'
         PassPattern = 'DESTVAL_OK'
@@ -77942,14 +77942,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048548b'
-        Module = '_global'
+        Module = 'CDefPointer<const CInventoryDef>'
         Source = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048548b.cpp'
         TestSource = '00/48/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048548b_test.cpp'
         PassPattern = 'PASS_0048548b'
     }
     [pscustomobject]@{
         Address = '004d9bd4'
-        Module = '_global'
+        Module = 'CDefPointer<const CArmourDef>'
         Source = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9bd4.cpp'
         TestSource = '00/4d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004d9bd4_test.cpp'
         PassPattern = 'PASS_004d9bd4'
@@ -78103,14 +78103,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd20eb'
-        Module = '_global'
+        Module = 'CDefPointer<const CCutsceneDef>'
         Source = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd20eb.cpp'
         TestSource = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd20eb_test.cpp'
         PassPattern = 'PASS_00cd20eb'
     }
     [pscustomobject]@{
         Address = '00cd2427'
-        Module = '_global'
+        Module = 'CDefPointer<const CScriptDef>'
         Source = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd2427.cpp'
         TestSource = '00/cd/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00cd2427_test.cpp'
         PassPattern = 'PASS_00cd2427'
@@ -78264,7 +78264,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b7d40'
-        Module = '_global'
+        Module = 'CDefPointer<const CQuestCardDef>'
         Source = '00/4b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004b7d40.cpp'
         TestSource = '00/4b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004b7d40_test.cpp'
         PassPattern = 'PASS_004b7d40'
@@ -78292,42 +78292,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0050bd90'
-        Module = '_global'
+        Module = 'CDefPointer<const CThingCreatureDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050bd90.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050bd90_test.cpp'
         PassPattern = 'PASS_0050bd90'
     }
     [pscustomobject]@{
         Address = '0050be90'
-        Module = '_global'
+        Module = 'CDefPointer<const CBuyableHouseDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050be90.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050be90_test.cpp'
         PassPattern = 'PASS_0050be90'
     }
     [pscustomobject]@{
         Address = '0050f620'
-        Module = '_global'
+        Module = 'CDefPointer<const CBuyableHouseDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f620.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f620_test.cpp'
         PassPattern = 'PASS_0050f620'
     }
     [pscustomobject]@{
         Address = '0050f790'
-        Module = '_global'
+        Module = 'CDefPointer<const CSoundThemeDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f790.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f790_test.cpp'
         PassPattern = 'PASS_0050f790'
     }
     [pscustomobject]@{
         Address = '0050f820'
-        Module = '_global'
+        Module = 'CDefPointer<const CVillagePeopleDef>'
         Source = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f820.cpp'
         TestSource = '00/50/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0050f820_test.cpp'
         PassPattern = 'PASS_0050f820'
     }
     [pscustomobject]@{
         Address = '00527450'
-        Module = '_global'
+        Module = 'CDefPointer<const CThingHolySiteDef>'
         Source = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00527450.cpp'
         TestSource = '00/52/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00527450_test.cpp'
         PassPattern = 'PASS_00527450'
@@ -78488,21 +78488,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ee220'
-        Module = '_global'
+        Module = 'CDefPointer<const CCombatDialogueDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee220.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee220_test.cpp'
         PassPattern = 'PASS_006ee220'
     }
     [pscustomobject]@{
         Address = '006ee280'
-        Module = '_global'
+        Module = 'CDefPointer<const CAttackPatternDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee280.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ee280_test.cpp'
         PassPattern = 'PASS_006ee280'
     }
     [pscustomobject]@{
         Address = '006ef810'
-        Module = '_global'
+        Module = 'CDefPointer<const CCombatAbilityStrafeDef>'
         Source = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef810.cpp'
         TestSource = '00/6e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006ef810_test.cpp'
         PassPattern = 'PASS_006ef810'
@@ -78600,14 +78600,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0074cc20'
-        Module = '_global'
+        Module = 'CDefPointer<const CCreatureGenerationFamilyDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074cc20.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074cc20_test.cpp'
         PassPattern = 'PASS_0074cc20'
     }
     [pscustomobject]@{
         Address = '0074f480'
-        Module = '_global'
+        Module = 'CDefPointer<const CChestDef>'
         Source = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f480.cpp'
         TestSource = '00/74/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0074f480_test.cpp'
         PassPattern = 'PASS_0074f480'
@@ -78747,7 +78747,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b23e0'
-        Module = '_global'
+        Module = 'CDefPointer<const CFishingRodDef>'
         Source = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b23e0.cpp'
         TestSource = '00/7b/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007b23e0_test.cpp'
         PassPattern = 'PASS_007b23e0'
@@ -78775,7 +78775,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007c3960'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpecialAbilitiesDrainLifeDataDef>'
         Source = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c3960.cpp'
         TestSource = '00/7c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007c3960_test.cpp'
         PassPattern = 'PASS_007c3960'
@@ -78866,7 +78866,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007d5c00'
-        Module = '_global'
+        Module = 'CDefPointer<const CTavernGameCardBaseDef>'
         Source = '00/7d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007d5c00.cpp'
         TestSource = '00/7d/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007d5c00_test.cpp'
         PassPattern = 'PASS_007d5c00'
@@ -78971,7 +78971,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008c77a0'
-        Module = '_global'
+        Module = 'CDefPointer<const CAreaOfEffectAttackDef>'
         Source = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c77a0.cpp'
         TestSource = '00/8c/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c77a0_test.cpp'
         PassPattern = 'PASS_008c77a0'
@@ -78992,14 +78992,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008efdf0'
-        Module = '_global'
+        Module = 'CDefPointer<const CCoinGameObstacleDef>'
         Source = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008efdf0.cpp'
         TestSource = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008efdf0_test.cpp'
         PassPattern = 'PASS_008efdf0'
     }
     [pscustomobject]@{
         Address = '008eff00'
-        Module = '_global'
+        Module = 'CDefPointer<const CCoinGameObstacleDef>'
         Source = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008eff00.cpp'
         TestSource = '00/8e/DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008eff00_test.cpp'
         PassPattern = 'PASS_008eff00'

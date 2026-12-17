@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_lower_bound(const CWideString& k) const -- map<CWideString, CChecksumCacheFile::CEntry> lower bound: the first node whose key does not sort before k, the header when none (node pointer in eax)
-// Leaf: ?_M_lower_bound@
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@2@ABVCWideString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A609C0, 51 bytes (+13 int3), `ret 4`.
 // Callees: CWideString::operator<(const CWideString&) const @ 0x0099AF70 (less<CWideString> inline).
 // Caller: map<CWideString, CEntry>::operator[] @ 0x00A617E0 (lower_bound).
@@ -21,8 +21,7 @@ namespace std {
 template <class _Tp> struct less {
     bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
 };
-template <class _T1, class _T2> class pair {
-public:
+template <class _T1, class _T2> struct pair {               // STLport 4.6.2 _pair.h: a struct (P4B_R13A)
     _T1 first;                                              // +0x00
     _T2 second;                                             // +0x04
 };
@@ -54,6 +53,7 @@ public:
     static _Link_type _S_left(_Link_type __x) { return (_Link_type)__x->_M_left; }
     static _Link_type _S_right(_Link_type __x) { return (_Link_type)__x->_M_right; }
     _Link_type _M_root() const { return (_Link_type)this->_M_header._M_data->_M_parent; }
+private:                                                    // STLport 4.6.2 _tree.h: _M_lower_bound is private (P4B_R13A)
     _Link_type _M_lower_bound(const _Key& __k) const;
 };
 
