@@ -60,6 +60,7 @@ inline void CombatTrace(const CCharString&) {}     // the trace output, compiled
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
+#include "engine/EUnsheatheWeaponType.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 struct CDefVirtual {
     virtual void v00();
@@ -250,7 +251,7 @@ public:
     void IncrementDefenderAttackPattern(CCombatantInfo& info);
     public:
                     // 0x006E8600
-    void CreatureUnsheathWeapon(CThingCreatureBase* creature, long weapon);        // 0x006EBDD0
+    void CreatureUnsheathWeapon(CThingCreatureBase& creature, EUnsheatheWeaponType weapon);        // 0x006EBDD0
     private: void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force); public:         // 0x006ED030
     void DeregisterAttackedCombatant(CThingCreatureBase* attacked);               // 0x006ED8C0
     private: void DeregisterAttackingCombatant(CThingCreatureBase& attacker); public:   // Ego_r.pdb 0x00716DB0 + FableWin.pdb 0x024145F0 (private, by reference)
@@ -294,7 +295,7 @@ void CCombatManager::DeregisterAttackingCombatant(CThingCreatureBase& attacker)
         }
         CCreatureDef* def = CDefPointer<CCreatureDef>(attacker.m_pDef).Get();
         if (def->Flags148 & 0x20)
-            CreatureUnsheathWeapon(&attacker, 3);
+            CreatureUnsheathWeapon(attacker, UNSHEATHE_DEFAULT_WEAPON);
     }
     if (attacked->HasTC(0x36))
         attacked->GetTC<CTCStealth>(0x36)->SetAsInDanger(attacker, NStealth::DANGER_STATUS_NULL);

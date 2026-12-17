@@ -1,0 +1,2 @@
+?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	006ebdd0
+?CreatureUnsheathWeapon@CCombatManager_Retail@@QAEXPAUCThing_Retail@@J@Z	006ebdd0

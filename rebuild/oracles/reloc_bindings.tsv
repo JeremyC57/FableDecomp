@@ -2681,7 +2681,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?IsConversationActive@CScriptConversationManager@@QBE_NJ@Z	006e5660	008907d0
 ?g_OpinionAttitudeGraph@@3PAHA	01264b00	00890960
 ?AttachOpinionSource@COpinionReactionManager_Retail@@QAE_NPAUCThing_Retail@@JPAPAUCTCOpinionSource_Retail@@@Z	00700820	00890a50
-?CreatureUnsheathWeapon@CCombatManager_Retail@@QAEXPAUCThing_Retail@@J@Z	006ebdd0	00890ba0
 ?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z	006bdf40	00891220
 ?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z	006bdea0	00891220
 ?CacheMusicSet@CMusicManager@@QAEXJ@Z	006bd890	00891310
@@ -23992,7 +23991,6 @@ __aullrem	00bfebb0	00770e80
 ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@QAE_NJ@Z	00929f70	0092a8a0
 ?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a220	0092a8a0
 ?g_LookAtTurnSpeed@@3MA	0138cba8	0092a8a0
-?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	006ebdd0	0092b3e0
 ?IsDummyTypeLegal@CAIStateGroup_SkillPractice@@QAE_NJ@Z	00929f70	0092b3e0
 ?MoveToAppropriateDummy@CAIStateGroup_SkillPractice@@QAE_NXZ	0092a220	0092b3e0
 ?GetPBestLeafThing@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@UCThingFilter_IsBurning@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	00936070	00935ad0

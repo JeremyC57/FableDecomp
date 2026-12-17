@@ -8619,7 +8619,7 @@ address	symbol	status	leaf_given
 006eb8a0	?DebugGetAllProngVectors@CCombatRing@@QAEXAAUCProngVectorVector@@M@Z	RELOCATION_MATCH	?DebugGetAllProngVectors@CCombatRing
 006eb9f0	?HasSequenceAgainstAttacked@CCombatManager_Retail@@QAE_NABUCThingCreatureBase_Retail@@@Z	RELOCATION_MATCH	HasSequenceAgainstAttacked
 006eba60	?CCombatManager_RebuildCombatLists@CombatLists@@YIXPAU_Rb_tree@1@ABUC3DVector@1@PAUlist@1@2@Z	RELOCATION_MATCH	CCombatManager_RebuildCombatLists
-006ebdd0	?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z	RELOCATION_MATCH	CreatureUnsheathWeapon
+006ebdd0	?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z	RELOCATION_MATCH	?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
 006ebee0	?AssignAttackerToProng@CCombatRing@@QAEXPAUCProng@@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z	RELOCATION_MATCH	AssignAttackerToProng
 006ec380	??0CCombatRing@CDefendingCombatantInfo@@QAE@JABVCCombatTypeDef@@@Z	RELOCATION_MATCH	??0CCombatRing
 006ec4f0	?FillCombatSequenceList@CCombatManager@@QAEXAAVCThingCreatureBase@@0AAUCSequenceVector@@@Z	RELOCATION_MATCH	FillCombatSequenceList

@@ -23,6 +23,7 @@
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
 #include "fable_compiler.h"
 #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
+#include "engine/EUnsheatheWeaponType.h"
 class CThing;
 class CCharString { public:
     void* PStringData;
@@ -46,7 +47,7 @@ struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntellig
 };
 class CThingCreatureBase;
 class CCombatManager { public:
-    void CreatureUnsheathWeapon(CThingCreatureBase* creature, long mode);   // 0x006EBDD0
+    void CreatureUnsheathWeapon(CThingCreatureBase& creature, EUnsheatheWeaponType weapon);   // 0x006EBDD0
 };
 class CThingCreatureBase { public:
     CCombatManager& GetCombatManager();         // 0x00661ED0
@@ -123,12 +124,12 @@ bool CAIStateGroup_SkillPractice::PracticeSkills()
     switch (DummyType) {
     case 0:
         firstAnim = "ST_TRAINEE_STRIKE_DUMMY";
-        GetCreature()->GetCombatManager().CreatureUnsheathWeapon(GetCreature(), 4);
+        GetCreature()->GetCombatManager().CreatureUnsheathWeapon(*GetCreature(), UNSHEATHE_MELEE_WEAPON);
         break;
     case 1:
         firstAnim = "ST_TRAINEE_FIRE_BOW_LOAD";
         secondAnim = "ST_TRAINEE_FIRE_BOW_RELEASE";
-        GetCreature()->GetCombatManager().CreatureUnsheathWeapon(GetCreature(), 5);
+        GetCreature()->GetCombatManager().CreatureUnsheathWeapon(*GetCreature(), UNSHEATHE_RANGED_WEAPON);
         break;
     case 2:
         firstAnim = "ST_TRAINEE_SPELLS";
@@ -175,6 +176,6 @@ failed:
     success = false;
 done:
     if (DummyType >= 0 && DummyType <= 1)
-        GetCreature()->GetCombatManager().CreatureUnsheathWeapon(GetCreature(), 1);
+        GetCreature()->GetCombatManager().CreatureUnsheathWeapon(*GetCreature(), UNSHEATHE_NO_WEAPON);
     return success;
 }

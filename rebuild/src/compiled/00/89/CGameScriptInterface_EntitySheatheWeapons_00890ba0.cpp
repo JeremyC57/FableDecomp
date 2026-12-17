@@ -2,41 +2,15 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00890BA0, length 112 bytes.
 // Callees: CScriptThing virtual slots 75 (+0x12c, IsValid) and 11 (+0x2c, GetThing), CThing virtual slot 77 (+0x134, IsPlayer), CGameScriptInterface virtual slot 130 (+0x208, SheatheHeroWeapons),
 // CThingCreatureBase::FinishCurrentAction @ 0x00662650, SheatheAllWeapons @ 0x006647F0, CCombatManager::CreatureUnsheathWeapon @ 0x006EBDD0 (CWorld+0x4c).
-// Leaf: EntitySheatheWeapons
+// Leaf: ?EntitySheatheWeapons@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include "fable_compiler.h"
 #include <string.h>
 struct CThing_Retail;
 class CScriptThing;
-// CCharString (Ego_r.pdb layout, as the landed CCharString::operator!= 0x0099E960): a 4-byte handle on a 17-byte block.
-#pragma pack(push, 1)
-struct CBasicStringChar {                   // CBasicString<char>, 13 bytes
-    char*         PData;                    // +0x00
-    unsigned long StringLength;             // +0x04
-    unsigned long DataLength : 31;          // +0x08
-    bool          UseFastExtend : 1;        // +0x0c
-    bool operator==(const char* text) const;    // 0x004115A0
-};
-class CCharStringData { public:                    // 17 bytes
-    CBasicStringChar Data;                  // +0x00
-    long             NoRefs;                // +0x0d
-};
-#pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;           // +0x00
-    CCharString(const char* text, long length);         // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0)
-            return strcmp(text, "") == 0;
-        return PStringData->Data == text;
-    }
-    bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 struct CThing_Retail;
 struct CBase {
     CBase();                                        // 0x0099A2D0
@@ -151,9 +125,12 @@ struct CWorldMap_Retail {
     CRegion_Retail& GetRegionEntry(long region);    // 0x004FB490 (same body as GetRegion; the label "CTCInventoryBase::GetCategoryWithIndex" is propagated)
     long GetRegionNumberFromName(const CCharString& name);   // 0x004FC210
 };
-struct CCombatManager_Retail {
-    void CreatureUnsheathWeapon(CThing_Retail* creature, long mode);   // 0x006EBDD0
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOMBATMANAGER_UNSHEATH
+#include "engine/EUnsheatheWeaponType.h"
+class CThingCreatureBase;
+#include "engine/CCombatManager.h"
 struct CMessageEvent_Retail;
 #include "engine/C3DVector.h"
 struct CMessageEventManager_Retail {
@@ -165,7 +142,7 @@ class CWorld { public:
     virtual CWorldMap_Retail* GetWorldMap();   // slot 12 (+0x30)
     virtual CWorldMap_Retail* PeekWorldMap();   // slot 13 (+0x34)
     unsigned char                _pad04[0x48];
-    CCombatManager_Retail*       m_pCombatManager;  // +0x4c
+    CCombatManager*              m_pCombatManager;  // +0x4c
     unsigned char                _pad50[0x10];
     CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
     unsigned char                _pad64[0x70];
@@ -196,7 +173,7 @@ void CGameScriptInterface::EntitySheatheWeapons(const CScriptThing& thing, bool 
             if (!flag)
                 reinterpret_cast<CThingCreatureBase*>(creature)->SheatheAllWeapons();
             else
-                World->m_pCombatManager->CreatureUnsheathWeapon(creature, 1);
+                World->m_pCombatManager->CreatureUnsheathWeapon(*reinterpret_cast<CThingCreatureBase*>(creature), UNSHEATHE_NO_WEAPON);
         }
     }
 }

@@ -1,5 +1,8 @@
-// CCombatManager::CreatureUnsheathWeapon(CThingCreatureBase*,long) -- choose immediate or animated unsheathing after action eligibility checks.
-// Leaf: ?CreatureUnsheathWeapon@CCombatManager@@QAEXPAVCThingCreatureBase@@J@Z
+// CCombatManager::CreatureUnsheathWeapon(CThingCreatureBase&,EUnsheatheWeaponType) -- choose immediate or animated unsheathing after action eligibility checks.
+// Leaf: ?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+// Naming (PLAN5 agent A, B6b, CCombatManager unit): the self takes the Ego_r.pdb + FableWin.pdb parameter spelling (CThingCreatureBase&,
+//   EUnsheatheWeaponType), which 0x00979F70 already binds; was (CThingCreatureBase*, long). Its binders 0x00890BA0, 0x0092B3E0 and
+//   0x006ED510 are respelled in the same kit.
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members first/last are the header CArray base's begin() / end() (STLport vector start +0 / finish +4).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail0x006EBDD0,268bytes. Native temporary is UnsheatheWeapons0x118; base dtor0062E900;
@@ -174,25 +177,25 @@ FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UnsheatheWeapons)==0x118);
  //008B7CF0
 namespace NCreatureMode { bool __fastcall IsIncapacitated(CThing const &); }  /* NF481: PDB declaration (bodiless, r3) */ //0085F0C0
 namespace NCreatureMode { bool FABLE_FASTCALL IsKnockedDown(const CThing&); } //0085F010
-class CCombatManager { public:void CreatureUnsheathWeapon(CThingCreatureBase*,long);};
-void CCombatManager::CreatureUnsheathWeapon(CThingCreatureBase* creature,long weapon)
+class CCombatManager { public:void CreatureUnsheathWeapon(CThingCreatureBase&,EUnsheatheWeaponType);};
+void CCombatManager::CreatureUnsheathWeapon(CThingCreatureBase& creature,EUnsheatheWeaponType weapon)
 {
     bool animate;
     bool secondary=false;
-    if(!CCreatureAction_UnsheatheWeapons::ShouldPlayUnsheatheWeaponAction(*(creature),(EUnsheatheWeaponType)(weapon),*(&animate),*(&secondary))) return;
-    if(NCreatureMode::IsIncapacitated(*reinterpret_cast<CThing const*>(creature))) return;
-    if(((signed char)creature->UsingComponents[4] & 0x80) != 0) return;
-    if(NCreatureMode::IsKnockedDown(*creature)) return;
-    if(!(creature->UsingComponents[1]&0x10000)) return;
-    CInterfaceMap* map=&creature->Components;
+    if(!CCreatureAction_UnsheatheWeapons::ShouldPlayUnsheatheWeaponAction(creature,weapon,*(&animate),*(&secondary))) return;
+    if(NCreatureMode::IsIncapacitated(*reinterpret_cast<CThing const*>(&creature))) return;
+    if(((signed char)creature.UsingComponents[4] & 0x80) != 0) return;
+    if(NCreatureMode::IsKnockedDown(creature)) return;
+    if(!(creature.UsingComponents[1]&0x10000)) return;
+    CInterfaceMap* map=&creature.Components;
     ETCInterfaceType type = (ETCInterfaceType)(0x30);
     CInterfaceMap::value_type* found=map->LowerBound(type);
     if(found==map->end() || found->first>0x30) found=map->end();
     CTCCombat* combat=((CTCCombat*)found->second);
-    CCreatureAction_UnsheatheWeapons action(*creature,(EUnsheatheWeaponType)(weapon));
-    if(creature->IsFreeToPerformAction(action)) {
+    CCreatureAction_UnsheatheWeapons action(creature,weapon);
+    if(creature.IsFreeToPerformAction(action)) {
         if(!animate) {combat->UnsheathingWeaponType=weapon;action.PerformAction();}
-        else if(!creature->SetCurrentAction(action)) {
+        else if(!creature.SetCurrentAction(action)) {
             if(!combat->UnsheathingWeaponType) {combat->UnsheathingWeaponType=weapon;action.PerformAction();}
             else if(combat->UnsheathingWeaponType!=weapon) combat->UnsheathingWeaponType=weapon;
         }
