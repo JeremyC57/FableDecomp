@@ -1,0 +1,8 @@
+??$_Destroy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0@Z
+??$_Destroy@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@@Z
+??$__copy_ptrs@PAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@@std@@YAPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@00ABU__false_type@0@@Z
+?begin@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@XZ
+?end@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@XZ
+?erase@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU34@0@Z
+?insert@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEXPAUCOccluderFlareEntry@CEngineOcclusionManager@@IABU34@@Z
+?size@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QBEIXZ

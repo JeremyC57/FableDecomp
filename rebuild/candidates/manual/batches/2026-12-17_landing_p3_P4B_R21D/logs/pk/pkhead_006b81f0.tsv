@@ -1,0 +1,10 @@
+# leaf ?resize@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEXIABVCGameMapCell@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEPAVCGameMapCell@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEPAVCGameMapCell@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEXPAVCGameMapCell@@IABV3@@Z
+EQ	EQ	006b7920	a,b	pickany	81	81	y	y	??$__copy@PAVCGameMapCell@@PAV1@H@std@@YIPAVCGameMapCell@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCGameMapCell@@@std@@YAXPAVCGameMapCell@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVCGameMapCell@@PAV1@@std@@YAPAVCGameMapCell@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEPAVCGameMapCell@@PAV3@0@Z

@@ -77,7 +77,9 @@ public:
             insert(end(), __new_size - size(), __x);
     }
 protected:
+public:
     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x0086FD20
+protected:
 };
 }   // namespace std
 template void std::vector<std::pair<EExpressionType, CExpressionSet::CEntry> >::resize(unsigned int, const std::pair<EExpressionType, CExpressionSet::CEntry>&);

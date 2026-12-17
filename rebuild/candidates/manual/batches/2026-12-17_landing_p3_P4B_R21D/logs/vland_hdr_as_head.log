@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0086d900   WARN SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+0086d900   RELOCATION_MATCH PASS   resize
+00870040   WARN SHARED_HEADER_AVAILABLE CExpressionSet (engine/CExpressionSet.h)
+00870040   RELOCATION_MATCH PASS   resize
+00b4a4c0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b4a4c0   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00b4a4c0   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b4a4c0   RELOCATION_MATCH PASS   resize
+00b8f780   WARN SHARED_HEADER_AVAILABLE CEngineOcclusionManager (engine/CEngineOcclusionManager.h)
+00b8f780   RELOCATION_MATCH PASS   resize
+
+WINS: 4
+  0086d900 RELOCATION_MATCH std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>>::?resize@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXIABU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@@Z
+  00870040 RELOCATION_MATCH std::vector<std::pair<EExpressionType, CExpressionSet::CEntry>>::?resize@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEXIABU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@2@@Z
+  00b4a4c0 RELOCATION_MATCH std::vector<CEngineLightingManager::CThemeChannel>::?resize@?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAEXIABUCThemeChannel@CEngineLightingManager@@@Z
+  00b8f780 RELOCATION_MATCH std::vector<CEngineOcclusionManager::COccluderFlareEntry>::?resize@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEXIABUCOccluderFlareEntry@CEngineOcclusionManager@@@Z

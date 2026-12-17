@@ -1,0 +1,10 @@
+# leaf ?resize@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEXIABUCOccluderFlareEntry@CEngineOcclusionManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEXPAUCOccluderFlareEntry@CEngineOcclusionManager@@IABU34@@Z
+EQ	EQ	00b8e8b0	a,b	pickany	72	72	y	y	??$__copy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@H@std@@YIPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@@std@@YAPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAUCOccluderFlareEntry@CEngineOcclusionManager@@@std@@YAXPAUCOccluderFlareEntry@CEngineOcclusionManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@?$vector@UCOccluderFlareEntry@CEngineOcclusionManager@@V?$allocator@UCOccluderFlareEntry@CEngineOcclusionManager@@@std@@@std@@QAEPAUCOccluderFlareEntry@CEngineOcclusionManager@@PAU34@0@Z

@@ -1,0 +1,12 @@
+# leaf ?resize@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXIABU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@IABU32@@Z
+EQ	EQ	0086a530	a,b	pickany	74	74	y	y	??$__copy@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@PAU12@H@std@@YIPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@YAPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	?erase@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@PAU32@0@Z

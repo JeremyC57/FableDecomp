@@ -1,0 +1,8 @@
+??$_Destroy@PAUCThemeChannel@CEngineLightingManager@@@std@@YAXPAUCThemeChannel@CEngineLightingManager@@0@Z
+??$_Destroy@UCThemeChannel@CEngineLightingManager@@@std@@YAXPAUCThemeChannel@CEngineLightingManager@@@Z
+??$__copy_ptrs@PAUCThemeChannel@CEngineLightingManager@@PAU12@@std@@YAPAUCThemeChannel@CEngineLightingManager@@PAU12@00ABU__false_type@0@@Z
+?begin@?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAEPAUCThemeChannel@CEngineLightingManager@@XZ
+?end@?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAEPAUCThemeChannel@CEngineLightingManager@@XZ
+?erase@?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAEPAUCThemeChannel@CEngineLightingManager@@PAU34@0@Z
+?insert@?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QAEXPAUCThemeChannel@CEngineLightingManager@@IABU34@@Z
+?size@?$vector@UCThemeChannel@CEngineLightingManager@@V?$allocator@UCThemeChannel@CEngineLightingManager@@@std@@@std@@QBEIXZ

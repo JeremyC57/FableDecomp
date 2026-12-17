@@ -1,0 +1,10 @@
+??$_Destroy@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0@Z
+??$_Destroy@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@YAXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@@Z
+??$__copy_ptrs@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@YAPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@PAU10@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@XZ
+?end@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@XZ
+?erase@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@PAU32@0@Z
+?insert@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@IABU32@@Z
+?size@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ

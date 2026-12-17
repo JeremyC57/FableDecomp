@@ -36,7 +36,9 @@ public:
     }
     void resize(size_type __new_size) { resize(__new_size, _Tp()); }
 protected:
+public:
     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x009B6460
+protected:
 };
 }
 template void std::vector<std::pair<unsigned long, unsigned long> >::resize(unsigned int);

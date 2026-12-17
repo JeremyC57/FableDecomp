@@ -1,0 +1,10 @@
+??$_Destroy@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@std@@YAXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0@Z
+??$_Destroy@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@std@@YAXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@@Z
+??$__copy_ptrs@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@std@@YAPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@PAU10@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@2@XZ
+?end@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@2@XZ
+?erase@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@2@PAU32@0@Z
+?insert@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QAEXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@2@IABU32@@Z
+?size@?$vector@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@V?$allocator@U?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@@2@@std@@QBEIXZ

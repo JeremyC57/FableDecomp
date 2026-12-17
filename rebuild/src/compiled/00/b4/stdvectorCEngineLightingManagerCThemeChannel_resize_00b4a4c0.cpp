@@ -78,7 +78,9 @@ public:
     void insert(iterator __pos, size_type __n, const _Tp& __x) { _M_fill_insert(__pos, __n, __x); }
     void resize(size_type __new_size, const _Tp& __x);
 protected:
+public:
     void _M_fill_insert(iterator __pos, size_type __n, const _Tp& __x);   // 0x00B4A2C0
+protected:
 };
 template <class _Tp, class _Alloc>
 void vector<_Tp, _Alloc>::resize(size_type __new_size, const _Tp& __x)

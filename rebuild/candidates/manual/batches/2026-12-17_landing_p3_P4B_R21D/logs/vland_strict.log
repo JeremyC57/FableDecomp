@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00681340   RELOCATION_MATCH PASS   resize
+006b81f0   RELOCATION_MATCH PASS   resize
+009b8350   RELOCATION_MATCH PASS   resize
+00a39ae0   RELOCATION_MATCH PASS   resize
+
+WINS: 4
+  00681340 RELOCATION_MATCH std::vector<std::pair<EReactionSpeechType, long>>::?resize@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEXI@Z
+  006b81f0 RELOCATION_MATCH std::vector<CGameMapCell>::?resize@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAEXIABVCGameMapCell@@@Z
+  009b8350 RELOCATION_MATCH std::vector<std::pair<unsigned long, unsigned long>>::?resize@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXI@Z
+  00a39ae0 RELOCATION_MATCH std::vector<std::pair<unsigned long, long>>::?resize@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXI@Z
