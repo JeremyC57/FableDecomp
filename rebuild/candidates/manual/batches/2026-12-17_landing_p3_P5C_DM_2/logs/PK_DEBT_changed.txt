@@ -1,0 +1,6 @@
+008edff0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+008edff0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+008edff0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+008edff0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0078c000 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+007c6e50 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

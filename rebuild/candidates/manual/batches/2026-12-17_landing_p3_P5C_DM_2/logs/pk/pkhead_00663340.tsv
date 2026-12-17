@@ -1,0 +1,6 @@
+# leaf ?GetPHeroCombatDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@ABV0@@Z
+NEQ	NEQ	0048c5a0	b,c	pickany	24	27	n	n	??1?$CDefPointer@$$CBVCHeroCombatDef@@@@QAE@XZ
+NEQ	NEQ	006697e0	a,b,c	pickany	25	108	y	y	??$GetDef@VCHeroCombatDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z

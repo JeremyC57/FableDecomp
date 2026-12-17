@@ -2,6 +2,7 @@
 // Leaf: ?GetNumFramesBeforeCrazyIdle@CTCBerserk@@SIJXZ
 // Flags:
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // P5C_DM_2: the GetDef<T> copies this TU emits = their homes (the re-reading SetDynamicCast)
 #include "engine/CDefPointer.h"
 #include "engine/CDefClassBase.h"
 #include "engine/_quarantine/CSpecialAbilitiesBerserkDef.h"
@@ -25,8 +26,10 @@ class CTCBerserk:public CTCBerserkLayout{public:static long __fastcall GetNumFra
 template<class T>__declspec(noinline)bool CDefinitionManager::GetDef(long index,CDefPointer<const T>*out)const{
  if(index<=0)return false;
  CDefPointer<const CDefClassBase>value=GetPDefFromGlobalIndex(index);
- if(value.IsNull())return false;
- out->SetDynamicCast(value);return true;
+ if(!value.IsNull()){
+  out->SetDynamicCast(value);return true;
+ }
+ return false;
 }
 long __fastcall CTCBerserk::GetNumFramesBeforeCrazyIdle(){
  long index=CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("SPECIAL_ABILITIES_BERSERK_DEF",1);

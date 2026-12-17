@@ -1,0 +1,52 @@
+addr       parity           behav  name
+004ab990   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004ab990   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004ab990   RELOCATION_MATCH PASS   GetDef<CCameraManagerSetDef>
+00637650   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00637650   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00637650   RELOCATION_MATCH PASS   GetDef<CCameraModeDef>
+006697e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006697e0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+006697e0   RELOCATION_MATCH PASS   GetDef<CHeroCombatDef>
+0069adc0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0069adc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0069adc0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0069adc0   RELOCATION_MATCH PASS   SetUpMainCameraManagerSetDef
+0078c000   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0078c000   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0078c000   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0078c000   WARN SHARED_HEADER_AVAILABLE CTCBerserk (engine/CTCBerserk.h)
+0078c000   RELOCATION_MATCH PASS   GetNumFramesBeforeCrazyIdle
+0078da50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0078da50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0078da50   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesBerserkDef>
+00792350   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00792350   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00792350   RELOCATION_MATCH PASS   GetDef<CHeroAbilityDef>
+00798c10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00798c10   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00798c10   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesForcePushDef>
+0079dbb0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0079dbb0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0079dbb0   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesBulletTimeDef>
+007a5080   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007a5080   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+007a5080   RELOCATION_MATCH PASS   GetDef<CSpecialAbilitiesEnflameDef>
+0082d3b0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0082d3b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0082d3b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0082d3b0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0082d3b0   RELOCATION_MATCH PASS   PeekPCameraManagerSetDefinition
+
+WINS: 11
+  004ab990 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+  00637650 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+  006697e0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCHeroCombatDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z
+  0069adc0 RELOCATION_MATCH CGameCameraManager::?SetUpMainCameraManagerSetDef@CGameCameraManager@@AAEXXZ
+  0078c000 RELOCATION_MATCH CTCBerserk::?GetNumFramesBeforeCrazyIdle@CTCBerserk@@SIJXZ
+  0078da50 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesBerserkDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@@Z
+  00792350 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+  00798c10 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesForcePushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@@Z
+  0079dbb0 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesBulletTimeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBulletTimeDef@@@@@Z
+  007a5080 RELOCATION_MATCH CDefinitionManager::??$GetDef@VCSpecialAbilitiesEnflameDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesEnflameDef@@@@@Z
+  0082d3b0 RELOCATION_MATCH CThingBuilding::?PeekPCameraManagerSetDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@XZ

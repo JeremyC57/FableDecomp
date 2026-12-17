@@ -1,0 +1,15 @@
+SAME	0x004AB990 new self (pickany) v 0x0069ADC0 (pickany): ??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraManage [comdat_cmp IDENTICAL]
+SAME	0x004AB990 new self (pickany) v 0x0069AE80 (pickany): ??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraManage [comdat_cmp IDENTICAL]
+SAME	0x004AB990 new self (pickany) v 0x0082D3B0 (pickany): ??$GetDef@VCCameraManagerSetDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraManage [comdat_cmp IDENTICAL]
+SAME	0x00637650 new self (pickany) v 0x0069AE80 (pickany): ??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@ [comdat_cmp IDENTICAL]
+SAME	0x006697E0 new self (pickany) v 0x00663340 (pickany): ??$GetDef@VCHeroCombatDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCHeroCombatDef@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0078DA50 new self (pickany) v 0x0078C000 (pickany): ??$GetDef@VCSpecialAbilitiesBerserkDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBers [comdat_cmp IDENTICAL]
+SAME	0x0078DA50 new self (pickany) v 0x008EDFF0 (pickany): ??$GetDef@VCSpecialAbilitiesBerserkDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBers [comdat_cmp IDENTICAL]
+SAME	0x00792350 new self (pickany) v 0x0078FD60 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@ [comdat_cmp IDENTICAL]
+SAME	0x00792350 new self (pickany) v 0x00795300 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@ [comdat_cmp IDENTICAL]
+SAME	0x00792350 new self (pickany) v 0x007C6E50 (pickany): ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@ [comdat_cmp IDENTICAL]
+SAME	0x00798C10 new self (pickany) v 0x008EDFF0 (pickany): ??$GetDef@VCSpecialAbilitiesForcePushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFo [comdat_cmp IDENTICAL]
+SAME	0x0079DBB0 new self (pickany) v 0x008EDFF0 (pickany): ??$GetDef@VCSpecialAbilitiesBulletTimeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesB [comdat_cmp IDENTICAL]
+SAME	0x007A5080 new self (pickany) v 0x008EDFF0 (pickany): ??$GetDef@VCSpecialAbilitiesEnflameDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesEnfl [comdat_cmp IDENTICAL]
+HEAD	0069adc0 (pickany) v 0x00419650 (strong): ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ
+HEAD	0082d3b0 (pickany) v 0x00419650 (strong): ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ

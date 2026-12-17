@@ -1,0 +1,2 @@
+008edff0 GATE2 OK
+0069ae80 GATE2 OK (owner: HEAD verdict unchanged)

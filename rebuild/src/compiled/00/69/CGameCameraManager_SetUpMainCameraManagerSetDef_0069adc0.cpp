@@ -6,6 +6,7 @@
 // the region's def handle is CRegion::GetPRegionDef() (engine/CRegion.h; engine/CRegionDef.h CameraManagerSetIndex +0x48) and the camera
 // manager's setter takes const CDefPointer<const CCameraManagerSetDef>& (Ego_r.pdb / FableWin.pdb, retail 0x0069AC90; its
 // same-TU stand-in body is the row's own, kept).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26 // P5C_DM_2: the by-name GetDef<T> copy this TU emits = its home (FableWin 0x01D7D8F0 order: Get, then SetDynamicCast)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER

@@ -1,0 +1,1 @@
+0069ae80.obj : error LNK2005: "public: void __thiscall CGameCameraManager::SetCameraManagerSetDef(class CDefPointer<class CCameraManagerSetDef const> const &)" (?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z) already defined in 0069adc0.obj

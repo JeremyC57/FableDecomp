@@ -1,5 +1,5 @@
 // CThingBuilding::PeekPCameraManagerSetDefinition() const -- camera set
-// Leaf: PeekPCameraManagerSetDefinition
+// Leaf: ?PeekPCameraManagerSetDefinition@CThingBuilding@@QBE?AV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@XZ
 #include "fable_compiler.h"
 // NF49 (round 7): the def, region and manager classes come from the shared headers (were local CThingBuildingDef / CCameraManagerSetDef / CDefClassBase / CRegionDef / CCharString / CDefPointer / CDefinitionManager / CRegion models
 // with same-TU stand-in GetDef bodies over made-up FindDef_CDefinitionManager_GetDef_0/1/2 callees): GetDef 0x004AB990 is the member
@@ -9,6 +9,7 @@
 // region def's +0x4C are CameraManagerSetIndex / CameraManagerSetBuildingIndex (engine/CThingBuildingDef.h, CRegionDef.h); the
 // region's def comes from the inline CRegion::GetPRegionDef (FableWin.pdb). The row's own return type is now the PDB's
 // CDefPointer<const CCameraManagerSetDef> (Ego_r.pdb / FableWin.pdb, RENAMES section 1).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26 // P5C_DM_2: the by-name GetDef<T> copy this TU emits = its home (FableWin 0x01D7D8F0 order: Get, then SetDynamicCast)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER

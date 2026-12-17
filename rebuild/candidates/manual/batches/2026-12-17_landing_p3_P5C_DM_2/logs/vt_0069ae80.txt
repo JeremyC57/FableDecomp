@@ -1,0 +1,15 @@
+0069ae80.obj ??_7?$CIntelligentPointer@$$CBVCThingGameObject@@@@6B@ retail 0125c29c slots 1 OK notes 0
+  0 OK 0069baf0 ??_E?$CIntelligentPointer@$$CBVCThingGameObject@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0069ae80.obj ??_7CAIGameCameraBase@@6B@ retail 0125c1f4 slots 25 OK notes 0
+  24 OK 006971a0 ??_ECAIGameCameraBase@@UAEPAXI@Z ??_G bytes EQ (31)
+0069ae80.obj ??_7CBaseInit@NCameraModes@@6B@ retail 0125c25c slots 1 OK notes 0
+0069ae80.obj ??_7CFirstPersonInit@CFirstPerson@NCameraModes@@6B@ retail 0125c274 slots 1 OK notes 0
+0069ae80.obj ??_7CGameCameraManager@@6B@ retail 0125c754 slots 29 BAD notes 0
+  24 OK 0069e790 ??_ECGameCameraManager@@UAEPAXI@Z ??_G bytes EQ (30)
+  27 BAD 00697c10 ?SetMainThing@CGameCameraManager@@UAEXPBVCThingCreatureBase@@@Z want ?AssignTarget_00697c10@CGameCameraManager@@QAEXPAVCBaseObject@@@Z
+0069ae80.obj ??_7CLookAtFrontInit@CLookAtFront@NCameraModes@@6B@ retail 0125c27c slots 1 OK notes 0
+0069ae80.obj ??_7CPCMouseLookInit@CPCMouseLook@NCameraModes@@6B@ retail 0125c284 slots 1 OK notes 0
+0069ae80.obj ??_7CSACCombatInit@CSACCombat@NCameraModes@@6B@ retail 0125c26c slots 1 OK notes 0
+0069ae80.obj ??_7CStringAndCageInit@CStringAndCage@NCameraModes@@6B@ retail 0125c2a4 slots 1 OK notes 0
+??_7CZTargetNewInit@CZTargetNew@NCameraModes@@6B@ retail vftable ambiguous 00e6c5cb,0125c264
+GATE2 BAD

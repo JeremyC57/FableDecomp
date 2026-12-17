@@ -1,0 +1,12 @@
+addr       parity           behav  name
+008edff0   RELOCATION_MATCH PASS   CWillButtonHelperTimer
+0069ae80   WARN RELOC_NAME: ??0CTools@NCameraModes@@QAE@ABVCGameCameraManager@@@Z -> 00877160 labelled 'CGameflowAssistanceScript::CGameflowAssistanceScript'
+0069ae80   RELOCATION_MATCH PASS   CGameCameraManager
+007c6e50   RELOCATION_MATCH PASS   FrameUpdate
+00663340   RELOCATION_MATCH PASS   GetPHeroCombatDef
+
+WINS: 4
+  008edff0 RELOCATION_MATCH CWillButtonHelperTimer::??0CWillButtonHelperTimer@@QAE@W4EHeroAbility@@AAVCThing@@@Z
+  0069ae80 RELOCATION_MATCH CGameCameraManager::??0CGameCameraManager@@QAE@ABVCWorld@@@Z
+  007c6e50 RELOCATION_MATCH CTCTurncoatSpell::?FrameUpdate@CTCTurncoatSpell@@UAEXXZ
+  00663340 RELOCATION_MATCH CThingCreatureBase::?GetPHeroCombatDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ

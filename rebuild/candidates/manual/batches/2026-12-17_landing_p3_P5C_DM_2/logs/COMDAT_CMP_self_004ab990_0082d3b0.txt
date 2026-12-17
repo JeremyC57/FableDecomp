@@ -1,0 +1,7 @@
+selection	2	2	same
+size	104	104	same
+value	0	0	same
+bytes	54fecfb938e3d04d624fb269101f11e973a6a0ef	54fecfb938e3d04d624fb269101f11e973a6a0ef	same
+relocs	1	1	same
+  reloc	+b	type 20	?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z
+IDENTICAL

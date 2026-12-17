@@ -1,6 +1,7 @@
 // CWillButtonHelperTimer::CWillButtonHelperTimer(EHeroAbility,CThing&) -- initialize ability charging levels and cumulative frame thresholds.
 // Leaf: ??0CWillButtonHelperTimer@@QAE@W4EHeroAbility@@AAVCThing@@@Z
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // P5C_DM_2: the GetDef<T> copies this TU emits = their homes (the re-reading SetDynamicCast)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST

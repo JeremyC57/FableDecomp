@@ -20,6 +20,8 @@
 //   dead zero stores per mode), the by-name GetDef<T> body and the same-TU SetCameraManagerSetDef (without them the set-def local gets
 //   its own frame word, the frame is 0x28, and its release takes the temporary shape). CamZoomMinHeightFactor is 1.0f / 3.0f
 //   (0x3EAAAAAB; 0.333333f gives 0x3EAAAA9F). Matched at grade 3 of pass 1.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26 // P5C_DM_2: the by-name GetDef<T> copy this TU emits = its home (FableWin 0x01D7D8F0 order: Get, then SetDynamicCast)
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // P5C_DM_2: the GetDef<T> copies this TU emits = their homes (the re-reading SetDynamicCast)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY

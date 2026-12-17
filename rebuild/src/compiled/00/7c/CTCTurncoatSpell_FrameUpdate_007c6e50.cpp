@@ -34,6 +34,8 @@
 //   flag its map block is a split boundary and the caster is loaded into a codegen temp hoisted above the store (`mov edx,[esp+14h]`
 //   ... `mov eax,[edx+2Ch]` ... `mov esi,edx`, 0x007C741C..0x007C7432) as in retail. About twenty other XP-block / arm-order spellings and a
 //   what-if trace (only that piece kept in memory = 551/551) are logged in the chunk 3009 NOTES.md.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26 // P5C_DM_2: the by-name GetDef<T> copy this TU emits = its home (FableWin 0x01D7D8F0 order: Get, then SetDynamicCast)
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // P5C_DM_2: the GetDef<T> copies this TU emits = their homes (the re-reading SetDynamicCast)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
