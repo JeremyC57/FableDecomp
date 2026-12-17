@@ -1,0 +1,1 @@
+0122acb0.obj : error LNK2005: "void __fastcall ClearCachedDefs(void)" (?ClearCachedDefs@@YIXXZ) already defined in 0122ac70.obj

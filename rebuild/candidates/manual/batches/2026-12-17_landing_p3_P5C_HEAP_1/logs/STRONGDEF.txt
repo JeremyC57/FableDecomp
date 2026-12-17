@@ -1,0 +1,8 @@
+HEAD	0122ac70 (strong) v 0x0122AC90 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122ac70 (strong) v 0x0122AD00 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122ac70 (strong) v 0x0122AD20 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122ac70 (strong) v 0x0122AD40 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122acb0 (strong) v 0x0122AC90 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122acb0 (strong) v 0x0122AD00 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122acb0 (strong) v 0x0122AD20 (strong): ?ClearCachedDefs@@YIXXZ
+HEAD	0122acb0 (strong) v 0x0122AD40 (strong): ?ClearCachedDefs@@YIXXZ

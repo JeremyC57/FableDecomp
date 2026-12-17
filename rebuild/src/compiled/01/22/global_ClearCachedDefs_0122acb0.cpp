@@ -9,9 +9,9 @@
 #define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
 #include "engine/CDynamicObjectHeap.h"
 
-extern CDynamicObjectHeap<116, 529> DecalHeap;                         // 0x01427E20
+extern CDynamicObjectHeap<116, 529> LOCAL_HEAP_CDecal;                         // 0x01427E20
 
 void __fastcall ClearCachedDefs()
 {
-    DecalHeap.~CDynamicObjectHeap<116, 529>();
+    LOCAL_HEAP_CDecal.~CDynamicObjectHeap<116, 529>();
 }

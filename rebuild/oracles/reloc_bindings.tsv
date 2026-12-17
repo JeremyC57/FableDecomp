@@ -6325,7 +6325,6 @@ __CIacos	00bfeba2	0084cdf0
 __imp__WaitMessage@0	01440380	009a6370
 ?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	00b49010	00b480e0
 ?_M_insert_overflow@?$CPointerVector@UCManagerShadowedSpotLight@@@@QAEXPAPAUCManagerShadowedSpotLight@@ABQAU2@ABU__true_type@@I_N@Z	00b49ed0	00b480e0
-?g_ShadowedSpotLightHeap@@3U?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450	00b480e0
 ?GetGainSendFaders@CSoundPlayParameterOverride@@QBEGG@Z	00c27bc0	00c44ab0
 ?resize@CFloatVector@@QAEXKABM@Z	00442770	0043a380
 ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
@@ -14793,9 +14792,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__copy@PAVCParticleEmitterInfo@NParticleEngine@@PAV12@H@std@@YIPAVCParticleEmitterInfo@NParticleEngine@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00af1ce0	00af2170
 ??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z	00af1d90	00af2170
 ?_M_fill_insert@?$vector@VCParticleEmitterInfo@NParticleEngine@@V?$allocator@VCParticleEmitterInfo@NParticleEngine@@@std@@@std@@QAEXPAVCParticleEmitterInfo@NParticleEngine@@IABV34@@Z	00af2010	00af2170
-?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	00af8620
-?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	013d7e50	00af8650
-?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	00af8ad0
 ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z	00454886	00afe660
 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@U?$_Select1st@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJUCFileBlock@CEngineStaticMapFileBlockManager@@@std@@@2@@Z	00b441f0	00b441f0
 ??$__copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00b82ec0	00b840c0
@@ -16631,8 +16627,6 @@ _IID_IEnumMediaTypes	012a9ae4	00ca7bb0
 ?_M_clear@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@IAEXXZ	00f26110	00f25f90
 ?_M_allocate_and_copy@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEPAVCArenaWaveDef@@IPBV3@0@Z	00f26ae0	00f26920
 ?_M_clear@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@IAEXXZ	00f26aa0	00f26920
-?g_UnprovenDynamicHeap_013D2E38@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	012244f0
-?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	01224590
 ?Audio_RenderMultichannelData@@YAXPBUSUnprovenImpulse52@@KPAFK@Z	00c78970	00c705b0
 ?Audio_RenderMultichannelData_Alt@@YAXPBUSUnprovenImpulse52@@KPAFK@Z	00c7ba00	00c70f80
 ??$_M_allocate_and_copy@PBVCBrainUpdateZone@@@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@IAEPAVCBrainUpdateZone@@IPBV2@0@Z	00462dc1	00462cb0
@@ -46163,3 +46157,5 @@ __real@3b360b61	01238e00	00878b60
 __real@40c90fdb	0128f608	00b4ac10
 ?mult_to_stay_off_table@?BG@??DealCard@CTCTavernGameCardBlackjack@@QAEXXZ@4MA	01383c98	007daef0
 ?Transfer@CPersistContext@@QAEXAAW4EReverbEnvironmentType@@@Z	00454cfa	004715ab
+?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38	012244f0
+?LOCAL_HEAP_CDecal@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20	01224590

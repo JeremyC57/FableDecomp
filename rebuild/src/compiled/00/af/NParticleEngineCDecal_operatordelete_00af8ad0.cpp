@@ -9,7 +9,7 @@
 // Layout: CDynamicObjectHeapBase (Ego_r.pdb, 0x14): vptr, AllocCount +4, TotalAllocatorBlocks +8, RefCountReleaseEnabled +0xC,
 //   HeapNext +0x10; CDynamicObjectHeap<N,M>::FreeList +0x14 (the landed heap constructors 0x00AF8700 / 0x00AF8B40). The heap is
 //   a static object at 0x01427E20 (CDynamicObjectHeap<116, 529>, built by the static initialiser 0x01224590 that stores vtable 0x0129F650); no PDB
-//   data symbol names it, so its identifier `DecalHeap` is descriptive.
+//   data symbol names it, so its identifier `LOCAL_HEAP_CDecal` is descriptive.
 // Shape: CDynamicObjectHeap::Free (FableWin.pdb ?Free@?$CDynamicObjectHeap@...@@QAEXPAX@Z) inline: AllocCount decremented, the
 //   block pushed on the free list, RefCountedRelease tail-called when the count reaches 0 and release is enabled; the out-of-line static `__fastcall` operator delete takes the block in ecx (the deleting destructor 0x00AF7CA0 calls it with `mov ecx, esi`).
 struct CObjectEntry { CObjectEntry* NextEntry; };
@@ -37,7 +37,7 @@ public:
     }
 };
 
-extern CDynamicObjectHeap<116, 529> DecalHeap;                     // 0x01427E20
+extern CDynamicObjectHeap<116, 529> LOCAL_HEAP_CDecal;                     // 0x01427E20
 
 namespace NParticleEngine {
 
@@ -48,7 +48,7 @@ public:
 
 void __fastcall CDecal::operator delete(void* object)
 {
-    DecalHeap.Free(object);
+    LOCAL_HEAP_CDecal.Free(object);
 }
 
 } // namespace NParticleEngine

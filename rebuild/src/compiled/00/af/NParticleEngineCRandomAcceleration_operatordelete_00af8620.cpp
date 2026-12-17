@@ -9,7 +9,7 @@
 // Layout: CDynamicObjectHeapBase (Ego_r.pdb, 0x14): vptr, AllocCount +4, TotalAllocatorBlocks +8, RefCountReleaseEnabled +0xC,
 //   HeapNext +0x10; CDynamicObjectHeap<N,M>::FreeList +0x14 (the landed heap constructors 0x00AF8700 / 0x00AF8B40). The heap is
 //   a static object at 0x013D2E38 (CDynamicObjectHeap<24, 853>, built by the static initialiser 0x012244F0 that stores vtable 0x0129F638); no PDB
-//   data symbol names it, so its identifier `RandomAccelerationHeap` is descriptive.
+//   data symbol names it, so its identifier `LOCAL_HEAP_CRandomAcceleration` is descriptive.
 // Shape: CDynamicObjectHeap::Free (FableWin.pdb ?Free@?$CDynamicObjectHeap@...@@QAEXPAX@Z) inline: AllocCount decremented, the
 //   block pushed on the free list, RefCountedRelease tail-called when the count reaches 0 and release is enabled; the out-of-line static `__fastcall` operator delete takes the block in ecx (the deleting destructor 0x00B0F3A0 calls it with `mov ecx, esi`).
 struct CObjectEntry { CObjectEntry* NextEntry; };
@@ -37,7 +37,7 @@ public:
     }
 };
 
-extern CDynamicObjectHeap<24, 853> RandomAccelerationHeap;                     // 0x013D2E38
+extern CDynamicObjectHeap<24, 853> LOCAL_HEAP_CRandomAcceleration;                     // 0x013D2E38
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CBaseClassNonCopyable : public CBaseClass {
@@ -54,7 +54,7 @@ public:
 
 void __fastcall CRandomAcceleration::operator delete(void* object)
 {
-    RandomAccelerationHeap.Free(object);
+    LOCAL_HEAP_CRandomAcceleration.Free(object);
 }
 
 } // namespace NParticleEngine

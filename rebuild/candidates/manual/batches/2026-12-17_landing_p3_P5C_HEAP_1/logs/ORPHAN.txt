@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15977 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_ShadowedSpotLightHeap@@3U?$CDynamicObjectHeap@$0DI@$0BA@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_UnprovenDynamicHeap_013D2E38@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A: 0 landed objects define or reference it, 0 not cleared

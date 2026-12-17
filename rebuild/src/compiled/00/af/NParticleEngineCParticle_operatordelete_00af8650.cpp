@@ -9,7 +9,7 @@
 // Layout: CDynamicObjectHeapBase (Ego_r.pdb, 0x14): vptr, AllocCount +4, TotalAllocatorBlocks +8, RefCountReleaseEnabled +0xC,
 //   HeapNext +0x10; CDynamicObjectHeap<N,M>::FreeList +0x14 (the landed heap constructors 0x00AF8700 / 0x00AF8B40). The heap is
 //   a static object at 0x013D7E50 (CDynamicObjectHeap<156, 2100>, built by the static initialiser 0x01224540 that stores vtable 0x0129F644); no PDB
-//   data symbol names it, so its identifier `ParticleHeap` is descriptive.
+//   data symbol names it, so its identifier `LOCAL_HEAP_CParticle` is descriptive.
 // Shape: CDynamicObjectHeap::Free (FableWin.pdb ?Free@?$CDynamicObjectHeap@...@@QAEXPAX@Z) inline: AllocCount decremented, the
 //   block pushed on the free list, RefCountedRelease tail-called when the count reaches 0 and release is enabled; the out-of-line static `__fastcall` operator delete takes the block in ecx (the deleting destructor 0x00AF7B40 calls it with `mov ecx, esi`).
 struct CObjectEntry { CObjectEntry* NextEntry; };
@@ -37,7 +37,7 @@ public:
     }
 };
 
-extern CDynamicObjectHeap<156, 2100> ParticleHeap;                     // 0x013D7E50
+extern CDynamicObjectHeap<156, 2100> LOCAL_HEAP_CParticle;                     // 0x013D7E50
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CBaseClassNonCopyable : public CBaseClass {
@@ -54,7 +54,7 @@ public:
 
 void __fastcall CParticle::operator delete(void* object)
 {
-    ParticleHeap.Free(object);
+    LOCAL_HEAP_CParticle.Free(object);
 }
 
 } // namespace NParticleEngine

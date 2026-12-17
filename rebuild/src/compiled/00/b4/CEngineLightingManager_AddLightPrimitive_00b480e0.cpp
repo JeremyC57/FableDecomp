@@ -1,3 +1,4 @@
+// Leaf: ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
 // CEngineLightingManager::AddLightPrimitive(const CEngineInternalPrimitiveShadowedSpotLight&) -- queue a shadowed spot light for this frame: skipped when its radius or cone radius is below 0.1 or its colour is black (every channel below 1/255); otherwise a CManagerShadowedSpotLight from the object heap is appended to ShadowedSpotLightList
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B480E0, length 253 bytes (`ret 4`; called from RenderPrimitive 0x00B481E0 for type 16).
@@ -24,7 +25,7 @@ struct CDynamicObjectHeapBase {
     CDynamicObjectHeapBase* HeapNext;              // +0x10
 };
 
-template <int SIZE, int COUNT> struct CDynamicObjectHeap : CDynamicObjectHeapBase {
+template <int SIZE, int COUNT> class CDynamicObjectHeap : public CDynamicObjectHeapBase { public:   // class: retail mangles ?$CDynamicObjectHeap with V
     CObjectEntry* FreeList;                        // +0x14
     unsigned char StartBlock[4 + SIZE * COUNT];    // +0x18 CObjectAllocatorBlockEntry
     bool          AllowHeapToGrow;
@@ -44,13 +45,13 @@ template <int SIZE, int COUNT> struct CDynamicObjectHeap : CDynamicObjectHeapBas
 };
 
 struct CManagerShadowedSpotLight;
-extern CDynamicObjectHeap<56, 16> g_ShadowedSpotLightHeap;   // 0x01437450 (CreateMoreBlocks 0x00B49010)
+extern CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;   // 0x01437450 (CreateMoreBlocks 0x00B49010)
 
 struct CManagerShadowedSpotLight {
     unsigned char _body[56];
     CManagerShadowedSpotLight(const C3DVector& position, const C3DVector& direction, float radius, float spotRadius,
                               float coneRadius, const CRGBFloatColour& colour);   // 0x00B493C0
-    static void* operator new(unsigned int) { return g_ShadowedSpotLightHeap.Alloc(); }
+    static void* operator new(unsigned int) { return LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.Alloc(); }
     static void operator delete(void*) { }
 };
 

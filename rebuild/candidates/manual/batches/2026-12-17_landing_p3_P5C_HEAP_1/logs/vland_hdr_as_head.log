@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00af8620   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af8620   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af8620   WARN SHARED_HEADER_AVAILABLE CRandomAcceleration (engine/CRandomAcceleration.h)
+00af8620   RELOCATION_MATCH PASS   operator delete
+00af8650   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af8650   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af8650   WARN SHARED_HEADER_AVAILABLE CParticle (engine/CParticle.h)
+00af8650   RELOCATION_MATCH PASS   operator delete
+00af8680   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af8680   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00af8680   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af8680   WARN SHARED_HEADER_AVAILABLE CRandomAcceleration (engine/CRandomAcceleration.h)
+00af8680   RELOCATION_MATCH PASS   operator new
+00af86c0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af86c0   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00af86c0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af86c0   WARN SHARED_HEADER_AVAILABLE CParticle (engine/CParticle.h)
+00af86c0   RELOCATION_MATCH PASS   operator new
+00af8ad0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af8ad0   WARN SHARED_HEADER_AVAILABLE CDecal (engine/CDecal.h)
+00af8ad0   RELOCATION_MATCH PASS   operator delete
+00af8b00   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00af8b00   WARN SHARED_HEADER_AVAILABLE CBaseClass (engine/CBaseClass.h)
+00af8b00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00af8b00   WARN SHARED_HEADER_AVAILABLE CDecal (engine/CDecal.h)
+00af8b00   RELOCATION_MATCH PASS   operator new
+00b480e0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveShadowedSpotLight (engine/CEngineInternalPrimitiveShadowedSpotLight.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b480e0   RELOCATION_MATCH PASS   AddLightPrimitive
+012244f0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+012244f0   WARN RELOC_NAME: _$E2 -> 0122ac70 labelled 'CTCInventoryItem::ClearCachedDefs'
+012244f0   RELOCATION_MATCH PASS   sub_012244f0
+01224590   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+01224590   WARN RELOC_NAME: _$E2 -> 0122acb0 labelled 'CTCInventoryItem::ClearCachedDefs'
+01224590   RELOCATION_MATCH PASS   sub_01224590
+
+WINS: 9
+  00af8620 RELOCATION_MATCH NParticleEngine::CRandomAcceleration::??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z
+  00af8650 RELOCATION_MATCH NParticleEngine::CParticle::??3CParticle@NParticleEngine@@SIXPAX@Z
+  00af8680 RELOCATION_MATCH NParticleEngine::CRandomAcceleration::??2CRandomAcceleration@NParticleEngine@@SIPAXI@Z
+  00af86c0 RELOCATION_MATCH NParticleEngine::CParticle::??2CParticle@NParticleEngine@@SIPAXI@Z
+  00af8ad0 RELOCATION_MATCH NParticleEngine::CDecal::??3CDecal@NParticleEngine@@SIXPAX@Z
+  00af8b00 RELOCATION_MATCH NParticleEngine::CDecal::??2CDecal@NParticleEngine@@SIPAXI@Z
+  00b480e0 RELOCATION_MATCH CEngineLightingManager::?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
+  012244f0 RELOCATION_MATCH StaticInitialization::_$E1
+  01224590 RELOCATION_MATCH StaticInitialization::_$E1

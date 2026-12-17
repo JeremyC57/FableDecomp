@@ -7,13 +7,13 @@
 //   The vftable is ??_7?$CDynamicObjectHeap@$0BI@$0DFF@@@6B@ (Ego_d name set).
 // wfb1 / wfh4 F-WB1-HEAP (2026-12-01): was AutoTinyFieldMethodsTarget methods on a stand-in object with the vftable typed in as a number;
 //   now the engine header's class and its inline destructor (FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE), expanded on the global.
-//   The heap is bound by its landed spelling RandomAccelerationHeap (the operator delete row 0x00AF8620). Its Ego_d name is
+//   The heap is bound by its landed spelling LOCAL_HEAP_CRandomAcceleration (the operator delete row 0x00AF8620). Its Ego_d name is
 //   LOCAL_HEAP_CRandomAcceleration (?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A): the datum's binders respell together
 //   (NAME_FIXES, PRIORITY).
 #define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
 #include "engine/CDynamicObjectHeap.h"
-extern CDynamicObjectHeap<24, 853> RandomAccelerationHeap;   // 0x013D2E38
+extern CDynamicObjectHeap<24, 853> LOCAL_HEAP_CRandomAcceleration;   // 0x013D2E38
 void __fastcall ClearCachedDefs()
 {
-    RandomAccelerationHeap.~CDynamicObjectHeap();
+    LOCAL_HEAP_CRandomAcceleration.~CDynamicObjectHeap();
 }

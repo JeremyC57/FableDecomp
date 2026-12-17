@@ -8,4 +8,4 @@
 #endif
 class CDynamicObjectHeapBase{public:long AllocCount,TotalAllocatorBlocks;bool RefCountReleaseEnabled;CDynamicObjectHeapBase* HeapNext;CDynamicObjectHeapBase();virtual ~CDynamicObjectHeapBase();private:virtual void Release()=0;};
 template<int ObjectSize,int NumObjects>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry Blocks[NumObjects];CObjectAllocatorBlockEntry* NextEntry;};CObjectEntry* FreeList;CObjectAllocatorBlockEntry StartBlock;bool AllowHeapToGrow;FABLE_FORCEINLINE CDynamicObjectHeap(bool grow):AllowHeapToGrow(grow){StartBlock.NextEntry=0;CObjectEntry* last=0;for(long i=0;i<NumObjects;++i){StartBlock.Blocks[i].NextEntry=last;last=&StartBlock.Blocks[i];}FreeList=last;}virtual ~CDynamicObjectHeap(){Release();}private:virtual void Release();};
-CDynamicObjectHeap<116,529> g_UnprovenDynamicHeap_01427E20(false);
+CDynamicObjectHeap<116,529> LOCAL_HEAP_CDecal(false);

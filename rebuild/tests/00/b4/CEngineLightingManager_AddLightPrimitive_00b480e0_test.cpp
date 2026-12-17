@@ -30,7 +30,7 @@ struct CDynamicObjectHeapBase {
     CDynamicObjectHeapBase* HeapNext;              // +0x10
 };
 
-template <int SIZE, int COUNT> struct CDynamicObjectHeap : CDynamicObjectHeapBase {
+template <int SIZE, int COUNT> class CDynamicObjectHeap : public CDynamicObjectHeapBase { public:   // class: retail mangles ?$CDynamicObjectHeap with V
     CObjectEntry* FreeList;                        // +0x14
     unsigned char StartBlock[4 + SIZE * COUNT];    // +0x18 CObjectAllocatorBlockEntry
     bool          AllowHeapToGrow;
@@ -50,13 +50,13 @@ template <int SIZE, int COUNT> struct CDynamicObjectHeap : CDynamicObjectHeapBas
 };
 
 struct CManagerShadowedSpotLight;
-extern CDynamicObjectHeap<56, 16> g_ShadowedSpotLightHeap;   // 0x01437450 (CreateMoreBlocks 0x00B49010)
+extern CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;   // 0x01437450 (CreateMoreBlocks 0x00B49010)
 
 struct CManagerShadowedSpotLight {
     unsigned char _body[56];
     CManagerShadowedSpotLight(const C3DVector& position, const C3DVector& direction, float radius, float spotRadius,
                               float coneRadius, const CRGBFloatColour& colour);   // 0x00B493C0
-    static void* operator new(unsigned int) { return g_ShadowedSpotLightHeap.Alloc(); }
+    static void* operator new(unsigned int) { return LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.Alloc(); }
     static void operator delete(void*) { }
 };
 
@@ -121,7 +121,7 @@ void CEngineLightingManager::AddLightPrimitive(const CEngineInternalPrimitiveSha
 
 // ---- stubs and driver ----
 void CDynamicObjectHeapBase::v00() {}
-CDynamicObjectHeap<56, 16> g_ShadowedSpotLightHeap;
+CDynamicObjectHeap<56, 16> LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight;
 static unsigned char g_blocks[4][56]; static int g_more = 0;
 template <> void CDynamicObjectHeap<56, 16>::CreateMoreBlocks()
 {
@@ -144,7 +144,7 @@ int main()
     CPointerVector<CManagerShadowedSpotLight>& list = mgr.ShadowedSpotLightList;
     list._M_start = list._M_finish = g_store; list._M_end_of_storage = g_store + 1;
     CObjectEntry* e0 = (CObjectEntry*)g_blocks[0]; CObjectEntry* e1 = (CObjectEntry*)g_blocks[1]; e0->Next = e1; e1->Next = 0;
-    g_ShadowedSpotLightHeap.FreeList = e0; g_ShadowedSpotLightHeap.AllocCount = 0; g_ShadowedSpotLightHeap.AllowHeapToGrow = false;
+    LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.FreeList = e0; LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllocCount = 0; LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllowHeapToGrow = false;
     light.Radius = 0.05f; light.ConeRadius = 1.0f; light.SpotRadius = 2.0f; light.Colour.R = light.Colour.G = light.Colour.B = 1.0f;
     mgr.AddLightPrimitive(light); CHECK(g_ctor == 0);                                   // radius too small
     light.Radius = 4.0f; light.ConeRadius = 0.01f;
@@ -155,13 +155,13 @@ int main()
     mgr.AddLightPrimitive(light);
     CHECK(g_ctor == 1); CHECK(g_this == (CManagerShadowedSpotLight*)e0); CHECK(g_pos == &light.WorldPos); CHECK(g_dir == &light.Direction);
     CHECK(g_rad == 4.0f); CHECK(g_spot == 2.0f); CHECK(g_cone == 1.0f); CHECK(g_col == &light.Colour);
-    CHECK(g_store[0] == (CManagerShadowedSpotLight*)e0); CHECK(g_grow == 0); CHECK(g_ShadowedSpotLightHeap.AllocCount == 1); CHECK(g_ShadowedSpotLightHeap.FreeList == e1);
+    CHECK(g_store[0] == (CManagerShadowedSpotLight*)e0); CHECK(g_grow == 0); CHECK(LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllocCount == 1); CHECK(LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.FreeList == e1);
     light.Colour.B = 0.0f; light.Colour.R = 0.25f;
     mgr.AddLightPrimitive(light); CHECK(g_grow == 1); CHECK(g_store[1] == (CManagerShadowedSpotLight*)e1); CHECK(g_ctor == 2);
     mgr.AddLightPrimitive(light); CHECK(g_ctor == 2); CHECK(g_store[2] == 0); CHECK(g_more == 0);   // empty heap, no growth
-    g_ShadowedSpotLightHeap.AllowHeapToGrow = true;
+    LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllowHeapToGrow = true;
     mgr.AddLightPrimitive(light); CHECK(g_more == 1); CHECK(g_store[3] == (CManagerShadowedSpotLight*)g_blocks[2]); CHECK(g_ctor == 3);
-    CHECK(g_ShadowedSpotLightHeap.AllocCount == 3); CHECK(g_ShadowedSpotLightHeap.FreeList == (CObjectEntry*)g_blocks[3]);
+    CHECK(LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.AllocCount == 3); CHECK(LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight.FreeList == (CObjectEntry*)g_blocks[3]);
     if (fails == 0) printf("00b480e0_TEST PASS\n"); else printf("00b480e0_TEST FAIL\n");
     return fails;
 }

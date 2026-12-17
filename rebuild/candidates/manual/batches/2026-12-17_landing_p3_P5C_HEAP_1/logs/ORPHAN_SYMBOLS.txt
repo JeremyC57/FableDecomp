@@ -1,0 +1,6 @@
+?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20
+?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A	013d7e50
+?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38
+?g_ShadowedSpotLightHeap@@3U?$CDynamicObjectHeap@$0DI@$0BA@@@A	01437450
+?g_UnprovenDynamicHeap_013D2E38@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A	013d2e38
+?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A	01427e20
