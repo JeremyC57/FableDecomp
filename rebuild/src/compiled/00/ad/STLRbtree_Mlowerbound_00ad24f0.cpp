@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_lower_bound(const key_type& k) const -- STLport lower-bound walk for map<pair<long,long>,CCountedPointer<CVertexPairContraction> >: the last node whose key is not less than k (signed lexicographic pair compare), else the header
-// Leaf: ?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@
+// Leaf: ?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@ABU?$pair@JJ@2@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD24F0, 53 bytes (+11 int3), thiscall `ret 4`.
 // Identity: callers 0x00AD3210 / 0x00AD3D30 (the non-const and const `lower_bound(k)` wrappers: `iterator(_M_lower_bound(k))`
@@ -169,7 +169,9 @@ public:
     iterator _M_insert(_Base_ptr __x, _Base_ptr __y, const value_type& __v, _Base_ptr __w = 0);
     _Link_type _M_copy(_Link_type __x, _Link_type __p);
     pair<iterator, bool> insert_unique(const value_type& __x);
-    _Base_ptr _M_lower_bound(const key_type& __k) const;
+private:                                               // STLport 4.6.2 _tree.h: _M_lower_bound is private (P4B_R7FIX2)
+    _Link_type _M_lower_bound(const key_type& __k) const;
+public:
     void erase(iterator __position)
     {
         _Link_type __y = (_Link_type)_Rb_global_inst::_Rebalance_for_erase(__position._M_node,
@@ -184,8 +186,7 @@ public:
 
 namespace std {
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Base_ptr
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const key_type& __k) const
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const key_type& __k) const
 {
     _Link_type __y = _M_header._M_data;   // last node which is not less than __k
     _Link_type __x = _M_root();           // current node
@@ -202,4 +203,4 @@ typedef std::pair<long, long> TVertexPairKey;
 typedef std::pair<const TVertexPairKey, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > TPairContractionValue;
 typedef std::_Rb_tree<TVertexPairKey, TPairContractionValue, std::_Select1st<TPairContractionValue>,
                        std::less<TVertexPairKey>, std::allocator<TPairContractionValue> > TPairContractionMapTree;
-template TPairContractionMapTree::_Base_ptr TPairContractionMapTree::_M_lower_bound(const TVertexPairKey&) const;
+template TPairContractionMapTree::_Link_type TPairContractionMapTree::_M_lower_bound(const TVertexPairKey&) const;

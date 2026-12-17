@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0057fe4a   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057fe4a   RELOCATION_MATCH PASS   _M_lower_bound
+0059339a   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+0059339a   RELOCATION_MATCH PASS   _M_lower_bound
+006f27b0   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006f27b0   RELOCATION_MATCH PASS   equal_range
+00813530   WARN SHARED_HEADER_AVAILABLE CGroupMemberData (engine/CGroupMemberData.h)
+00813530   RELOCATION_MATCH PASS   equal_range
+0082fb90   WARN SHARED_HEADER_AVAILABLE C3DAngles (engine/C3DAngles.h)
+0082fb90   WARN SHARED_HEADER_AVAILABLE CScriptedMapBrush (engine/CScriptedMapBrush.h)
+0082fb90   RELOCATION_MATCH PASS   operator[]
+00a617e0   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+00a617e0   WARN SHARED_HEADER_AVAILABLE CChecksumCacheFile (engine/CChecksumCacheFile.h)
+00a617e0   RELOCATION_MATCH PASS   operator[]
+00cd3d2e   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00cd3d2e   RELOCATION_MATCH PASS   operator[]
+
+WINS: 7
+  0057fe4a RELOCATION_MATCH std::_Rb_tree::?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@ABVCCharString@@@Z
+  0059339a RELOCATION_MATCH std::_Rb_tree<CDateAndTime, CDateWideStringPair, less<CDateAndTime>>::?_M_lower_bound@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$less@VCDateAndTime@@@3@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@ABVCDateAndTime@@@Z
+  006f27b0 RELOCATION_MATCH std::_Rb_tree::?equal_range@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@U12@@2@AB_K@Z
+  00813530 RELOCATION_MATCH std::_Rb_tree<unsigned __int64,std::pair<const unsigned __int64,CGroupMemberData>,...>::?equal_range@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@U12@@2@AB_K@Z
+  0082fb90 RELOCATION_MATCH map::??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAEAAVCThingPosAndOrientation@CScriptedMapBrush@@AB_K@Z
+  00a617e0 RELOCATION_MATCH std::map::??A?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@5@@std@@QAEAAUCEntry@CChecksumCacheFile@@ABVCWideString@@@Z
+  00cd3d2e RELOCATION_MATCH std::map::??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z

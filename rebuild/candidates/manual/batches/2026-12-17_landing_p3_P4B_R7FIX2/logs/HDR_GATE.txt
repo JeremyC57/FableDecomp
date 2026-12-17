@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/6f/stdRbtree_equalrange_006f2760.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/src/compiled/00/6f/stdRbtree_equalrange_006f27b0.cpp: new local class _Nonconst_traits (no shared header)
+NOTE	rebuild/src/compiled/00/81/stdRbtreeunsignedint64stdpairconstunsignedint64CGroupMemberData_equalrange_00813530.cpp: new local class _Nonconst_traits (no shared header)

@@ -98,7 +98,8 @@ public:
     unsigned int        _M_node_count;                   // +0x04
     C                   _M_key_compare;                  // +0x08
 private:
-    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x00CD28BC (STLport 4.6 _tree.h: private)
+    typedef _Rb_tree_node<V>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX2)
+    _Link_type _M_lower_bound(const K& k) const;              // 0x00CD28BC (STLport 4.6 _tree.h: private)
     template <class K2, class T2, class C2, class A2> friend class map;
 };
 template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {

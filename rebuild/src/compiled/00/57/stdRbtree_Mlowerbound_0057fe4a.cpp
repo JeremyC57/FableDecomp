@@ -1,5 +1,5 @@
 // std::_Rb_tree::_M_lower_bound(const CCharString& k) const -- (map<CCharString, CTCHeroStats::MirroredCriminalStatus >) STLport lower bound: the first node whose key does not sort before k, the header when none; the key compare is the out-of-line less<CCharString>
-// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@ABEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@2@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057FE4A, 56 bytes, thiscall `ret 4`, the node pointer in eax (a size-optimised /Os module: unaligned entry).
 // Identity (proven): std::_Rb_tree<CCharString, pair<const CCharString, CTCHeroStats::MirroredCriminalStatus>, _Select1st<...>, less<CCharString>, allocator<...> >::_M_lower_bound(const CCharString&) const; evidence: its callers are the map's operator[] 0x005812DF (0x005812EF; called by CTCHeroStats::UpdateOutstandingCrimes / GetOutstandingFineAndFramesLeft / GetCrimeReport / OnSerialise and CTCVillage::UpdateMirroredCrimeData, the landed callers naming it map<CCharString, MirroredCriminalStatus>::operator[]; its T() is the 0x44-byte zeroing constructor 0x0057A5DD) and the lower_bound wrappers 0x00580636 / 0x00580A50; Ego_r.pdb CTCHeroStats::OutstandingCrimes is map<CCharString, CTCHeroStats::MirroredCriminalStatus> (68-byte value)
 // Label: the manifest's "CCharString_RBTreeFind" is a descriptive placeholder (family J042: five byte-identical lower bounds over CCharString keys, each its
@@ -77,11 +77,11 @@ public:
     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
     private:
-    _Base_ptr _M_lower_bound(const _Key& __k) const;
+    _Link_type _M_lower_bound(const _Key& __k) const;
     public:
 };
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
 {
     _Link_type __y = this->_M_header._M_data;              // last node which is not less than __k
     _Link_type __x = _M_root();                            // current node
@@ -94,5 +94,5 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
 }
 typedef pair<const CCharString, CTCHeroStats::MirroredCriminalStatus > _MapValue;
 typedef _Rb_tree<CCharString, _MapValue, _Select1st<_MapValue>, less<CCharString>, allocator<_MapValue> > _MapTree;
-template _Rb_tree_node_base* _MapTree::_M_lower_bound(const CCharString&) const;
+template _MapTree::_Link_type _MapTree::_M_lower_bound(const CCharString&) const;
 } // namespace std

@@ -1,5 +1,10 @@
 // std::_Rb_tree::equal_range(const unsigned __int64& k) -- STLport equal_range of the UID -> CCombatantInfo tree: the upper bound walk inlined, the lower bound called
-// Leaf: ?equal_range@
+// Leaf: ?equal_range@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@U12@@2@AB_K@Z
+// Widened in place (P4B_R7FIX2; PLAN4 rulings C5-R1, R7f follow-on; P4B_STL3's measured text, held on R7b until P4B_R7FIX): the port
+//   onto the shared stlport/fable_map.h was measured NEQ (lower_bound out of line (0x006F0CF0) with upper_bound expanded (as 0x006F2760; BOUNDS_OUTOFLINE: LEAFEQ FAIL)), so the row-local model keeps its body and takes
+//   STLport 4.6.2's spelling: _Rb_tree_iterator<V, _Nonconst_traits<V> > and a private _M_lower_bound returning _Link_type
+//   (STLport-4.6.2/stlport/stl/_tree.h:482). LEAFEQ PASS against HEAD.
+//   Was ?equal_range@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@std@@U12@@2@AB_K@Z.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006F27B0, 70 bytes, `ret 8`.
 // Label correction: catalog "BinaryTree_LowerBoundPair_Helper" is propagated; this is the equal_range of the
 //   UID -> CCombatantInfo map (the combat manager's combatant map; node 0x88 bytes).
@@ -40,7 +45,8 @@ template<class Value> struct _Rb_tree_node : public _Rb_tree_node_base {
     Value _M_value_field;                                 // +0x10
 };
 
-template<class Value> struct _Rb_tree_iterator {
+template <class Value> struct _Nonconst_traits { };
+template <class Value, class _Traits> struct _Rb_tree_iterator {
     _Rb_tree_node_base* _M_node;
     _Rb_tree_iterator(_Rb_tree_node<Value>* x) : _M_node(x) {}
 };
@@ -49,7 +55,7 @@ template<class Key, class Value, class KeyOfValue, class Compare, class Alloc = 
 class _Rb_tree {
 public:
     typedef _Rb_tree_node<Value>* _Link_type;
-    typedef _Rb_tree_iterator<Value> iterator;
+    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
     _Link_type _M_header;                                 // +0x00
     unsigned int _M_node_count;                           // +0x04
     Compare _M_key_compare;                               // +0x08
@@ -59,7 +65,9 @@ public:
     static _Link_type& _S_right(_Link_type x) { return (_Link_type&)(x->_M_right); }
     static const Key& _S_key(_Link_type x) { return KeyOfValue()(x->_M_value_field); }
 
+private:                                                  // STLport 4.6.2 _tree.h: _M_lower_bound is private (P4B_R7FIX2)
     _Link_type _M_lower_bound(const Key& k) const;        // out of line (this tree: 0x006F0CF0)
+public:
     _Link_type _M_upper_bound(const Key& k) const
     {
         _Link_type y = _M_header;

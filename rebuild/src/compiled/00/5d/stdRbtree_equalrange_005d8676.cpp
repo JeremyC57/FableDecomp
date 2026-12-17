@@ -1,5 +1,5 @@
 // std::_Rb_tree::equal_range(const key_type& k) -- (map<unsigned long, long>) STLport equal_range: the [lower_bound(k), upper_bound(k)) iterator pair from the out-of-line node searches, returned through the hidden result
-// Leaf: ?equal_range@?$_Rb_tree@
+// Leaf: ?equal_range@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@U12@@2@ABK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005D8676, 42 bytes, thiscall, `ret 8` (hidden result, key), returns the result.
 // Identity: map<unsigned long, long> -- proven; it is called by the tree's erase(const key&) 0x005D8730 (`pair p = equal_range(k);
 //   n = distance(p.first, p.second); erase(p.first, p.second)`), whose erase(first, last) 0x005D8561 is this chunk's G014 row
@@ -66,10 +66,11 @@ public:
     unsigned int _M_node_count;
     _Compare _M_key_compare;
     private:
-    _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x005D84F2 (own COMDAT)
+    typedef _Rb_tree_node<_Value>* _Link_type;   // STLport-4.6.2 _tree.h (P4B_R7FIX2)
+    _Link_type _M_lower_bound(const key_type& __k) const;   // 0x005D84F2 (own COMDAT)
     public:
     private:
-    _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x005D8446 (own COMDAT)
+    _Link_type _M_upper_bound(const key_type& __k) const;   // 0x005D8446 (own COMDAT)
     public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }

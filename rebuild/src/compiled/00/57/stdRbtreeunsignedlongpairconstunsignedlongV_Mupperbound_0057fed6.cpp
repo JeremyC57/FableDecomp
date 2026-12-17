@@ -1,5 +1,5 @@
 // std::_Rb_tree<unsigned long, pair<const unsigned long, V>, ...>::_M_upper_bound(const unsigned long&) const -- first node whose key is greater than k
-// Leaf: _M_upper_bound
+// Leaf: ?_M_upper_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@ABK@Z
 // Retail: Fable.exe @ 0x0057FED6, 37 bytes, `ret 4`. Catalog label UInt_RBTreeFindLess describes it; the STLport name is
 // _M_upper_bound: start from the header (+0x00 of the tree), walk from the root (header->_M_parent +0x04), go left (+0x08)
 // remembering the node while k < key (+0x10, unsigned compare), else right (+0x0c). Its only callers are the map's
@@ -39,7 +39,7 @@ public:
     C         _M_key_compare;
     _Base_ptr _M_root() const { return _M_header->_M_parent; }
     static const K& _S_key(_Base_ptr x) { return KoV()(((_Link_type)x)->_M_value_field); }
-    _Base_ptr _M_upper_bound(const K& k) const
+    _Link_type _M_upper_bound(const K& k) const
     {
         _Base_ptr y = _M_header;
         _Base_ptr x = _M_root();
@@ -48,7 +48,7 @@ public:
                 y = x, x = x->_M_left;
             else
                 x = x->_M_right;
-        return y;
+        return static_cast<_Link_type>(y);
     }
 };
 }

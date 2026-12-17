@@ -1,5 +1,10 @@
 // std::_Rb_tree<unsigned __int64,std::pair<const unsigned __int64,CGroupMemberData>,...>::equal_range(const unsigned __int64& k) -- STLport equal_range on the creature group's member map: (lower_bound(k), upper_bound(k))
-// Leaf: ?equal_range@?$_Rb_tree@
+// Leaf: ?equal_range@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@U12@@2@AB_K@Z
+// Widened in place (P4B_R7FIX2; PLAN4 rulings C5-R1, R7f follow-on; P4B_STL3's measured text, held on R7b until P4B_R7FIX): the port
+//   onto the shared stlport/fable_map.h was measured NEQ (lower_bound out of line (0x00813200) with upper_bound expanded (BOUNDS_OUTOFLINE calls both: LEAFEQ FAIL)), so the row-local model keeps its body and takes
+//   STLport 4.6.2's spelling: _Rb_tree_iterator<V, _Nonconst_traits<V> > and a private _M_lower_bound returning _Link_type
+//   (STLport-4.6.2/stlport/stl/_tree.h:482). LEAFEQ PASS against HEAD.
+//   Was ?equal_range@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@std@@U12@@2@AB_K@Z.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe @ 0x00813530, 70 bytes (+ int3 padding), `ret 8`: __fastcall (the tree in ecx, passed through to
 //   lower_bound), the hidden pair result and the key reference on the stack.
@@ -27,6 +32,7 @@ public:
 };
 
 namespace std {
+template <class _Tp> class allocator;
 template <class T1, class T2> struct pair {
     typedef T1 first_type;
     typedef T2 second_type;
@@ -70,18 +76,19 @@ struct _Rb_tree_base_iterator {
         }
     }
 };
-template <class V> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+template <class V> struct _Nonconst_traits { };
+template <class V, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
     _Rb_tree_iterator() { }
     _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    _Rb_tree_iterator<V> operator++(int) { _Rb_tree_iterator<V> tmp = *this; _M_increment(); return tmp; }
-    bool operator==(const _Rb_tree_iterator<V>& y) const { return _M_node == y._M_node; }
-    bool operator!=(const _Rb_tree_iterator<V>& y) const { return _M_node != y._M_node; }
+    _Rb_tree_iterator<V, _Nonconst_traits<V> > operator++(int) { _Rb_tree_iterator<V, _Nonconst_traits<V> > tmp = *this; _M_increment(); return tmp; }
+    bool operator==(const _Rb_tree_iterator<V, _Nonconst_traits<V> >& y) const { return _M_node == y._M_node; }
+    bool operator!=(const _Rb_tree_iterator<V, _Nonconst_traits<V> >& y) const { return _M_node != y._M_node; }
 };
-template <class Key, class Value, class KeyOfValue, class Compare>
+template <class Key, class Value, class KeyOfValue, class Compare, class _Alloc = allocator<Value> >
 class _Rb_tree {
 public:
     typedef _Rb_tree_node<Value>* _Link_type;
-    typedef _Rb_tree_iterator<Value> iterator;
+    typedef _Rb_tree_iterator<Value, _Nonconst_traits<Value> > iterator;
     _Rb_tree_node_base* _M_header;                           // +0x00 (heap-allocated header node)
     unsigned int _M_node_count;                              // +0x04
     Compare _M_key_compare;
@@ -112,8 +119,10 @@ public:
     }
     void erase(iterator first, iterator last);
     static const Key& _S_key(_Rb_tree_node_base* x) { return KeyOfValue()(((_Link_type)x)->_M_value_field); }
-    _Rb_tree_node_base* _M_lower_bound(const Key& k) const;  // 0x00813200
-    _Rb_tree_node_base* _M_upper_bound(const Key& k) const
+private:
+    _Link_type _M_lower_bound(const Key& k) const;  // 0x00813200
+public:
+    _Link_type _M_upper_bound(const Key& k) const
     {
         _Rb_tree_node_base* y = _M_header;
         _Rb_tree_node_base* x = _M_root();
@@ -122,7 +131,7 @@ public:
                 y = x, x = x->_M_left;
             else
                 x = x->_M_right;
-        return y;
+        return static_cast<_Link_type>(y);
     }
     iterator lower_bound(const Key& k) { return iterator(_M_lower_bound(k)); }
     iterator upper_bound(const Key& k) { return iterator(_M_upper_bound(k)); }
@@ -133,9 +142,9 @@ template <class Pair> struct _Select1st { const typename Pair::first_type& opera
 typedef std::pair<const unsigned __int64, CGroupMemberData> SMemberValue;
 typedef std::_Rb_tree<unsigned __int64, SMemberValue, std::_Select1st<SMemberValue>, std::less<unsigned __int64> > CMemberTree;
 
-template <class Key, class Value, class KeyOfValue, class Compare>
-std::pair<typename std::_Rb_tree<Key, Value, KeyOfValue, Compare>::iterator, typename std::_Rb_tree<Key, Value, KeyOfValue, Compare>::iterator>
-std::_Rb_tree<Key, Value, KeyOfValue, Compare>::equal_range(const Key& k)
+template <class Key, class Value, class KeyOfValue, class Compare, class _Alloc>
+std::pair<typename std::_Rb_tree<Key, Value, KeyOfValue, Compare, _Alloc>::iterator, typename std::_Rb_tree<Key, Value, KeyOfValue, Compare, _Alloc>::iterator>
+std::_Rb_tree<Key, Value, KeyOfValue, Compare, _Alloc>::equal_range(const Key& k)
 {
     return pair<iterator, iterator>(lower_bound(k), upper_bound(k));
 }

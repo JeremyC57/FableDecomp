@@ -1,5 +1,5 @@
 // map::operator[](const unsigned __int64& k) -- STLport map<unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation> subscript: find the key's slot, inserting a default-constructed movement when it is missing
-// Leaf: ??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@
+// Leaf: ??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAEAAVCThingPosAndOrientation@CScriptedMapBrush@@AB_K@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: RELOCATION_MATCH -- chunk-422 recipe: insert_unique(hint, v) 0x0082F930 receives the pair temporary's address; a same-TU noinline stand-in that READS v but never keeps its address lets VC7.1 schedule the default value's stores as retail (the parked "pair zero-store scheduling" residue). A stand-in that ignores v lets VC drop the pair stores (101 bytes).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0082FB90, 192 bytes (+2 int3), thiscall `ret 4`, 0x50-byte frame.
@@ -57,7 +57,7 @@ public:
     _Compare     _M_key_compare;                        // +0x08
     _Compare key_comp() const { return _M_key_compare; }
     iterator end() { return iterator(_M_header); }
-    _Rb_tree_node_base* _M_lower_bound(const _Key& k) const;   // 0x0082F0D0
+    _Link_type _M_lower_bound(const _Key& k) const;   // 0x0082F0D0
     iterator lower_bound(const _Key& k) { return iterator(_M_lower_bound(k)); }
     iterator insert_unique(iterator position, const _Value& v);   // 0x0082F930
 };

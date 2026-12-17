@@ -1,5 +1,5 @@
 // std::_Rb_tree<CDateAndTime, CDateWideStringPair, less<CDateAndTime>>::_M_lower_bound(const CDateAndTime& k) const -- first node whose date is not less than k (the header when none)
-// Leaf: _M_lower_bound
+// Leaf: ?_M_lower_bound@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$less@VCDateAndTime@@@3@@std@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@ABVCDateAndTime@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0059339A, 46 bytes, `ret 4` (thiscall; returns the node pointer in eax).
 // Tree: map<CDateAndTime, CWideString> (Ego_r.pdb / FableWin.pdb `??A?$map@VCDateAndTime@@VCWideString@@...`); the key
 // sits at node + 0x10 and the CWideString value at node + 0x2C. Callee: CDateAndTime::operator<(const CDateAndTime&)
@@ -54,7 +54,7 @@ public:
     static _Base_ptr& _S_right(_Base_ptr __x) { return __x->_M_right; }
     static const _Key& _S_key(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field.first; }
 
-    _Base_ptr _M_lower_bound(const _Key& __k) const
+    _Link_type _M_lower_bound(const _Key& __k) const
     {
         _Base_ptr __y = _M_header;                   // last node which is not less than __k
         _Base_ptr __x = _M_root();                   // current node
@@ -63,7 +63,7 @@ public:
                 __y = __x, __x = _S_left(__x);
             else
                 __x = _S_right(__x);
-        return __y;
+        return static_cast<_Link_type>(__y);
     }
 };
 

@@ -1,7 +1,7 @@
 // std::_Rb_tree<unsigned long, pair<const unsigned long, long>, _Select1st<...>, less<unsigned long>, allocator<...> >
 //   ::_M_lower_bound(const unsigned long& k) const -- STLport: walk down from the root keeping the last node whose key is
 //   not less than k (the header when none)
-// Leaf: ?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@
+// Leaf: ?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@ABK@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005D84F2, 35 bytes, thiscall `ret 4` (the key by reference; returns the node).
 // Identity: the tree of CVertexGroupBlock::GroupToIndexMap (Ego_r.pdb: map<unsigned long, long>). Its equal_range
 //   0x005D8676 calls 0x005D8446 then this (right-to-left evaluation of `pair(lower_bound(k), upper_bound(k))`), and that
@@ -68,12 +68,12 @@ public:
     public:
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
     private:
-    _Base_ptr _M_lower_bound(const _Key& __k) const;
+    _Link_type _M_lower_bound(const _Key& __k) const;
     public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-_Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
+typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lower_bound(const _Key& __k) const
 {
     _Base_ptr __y = this->_M_header._M_data;        // last node which is not less than __k
     _Base_ptr __x = _M_root();                      // current node
@@ -82,11 +82,12 @@ _Rb_tree_node_base* _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_lo
             __y = __x, __x = __x->_M_left;
         else
             __x = __x->_M_right;
-    return __y;
+    return static_cast<_Link_type>(__y);
 }
 
 typedef pair<const unsigned long, long> _ULongLongPair;
-template _Rb_tree_node_base* _Rb_tree<unsigned long, _ULongLongPair, _Select1st<_ULongLongPair>, less<unsigned long>,
+template _Rb_tree<unsigned long, _ULongLongPair, _Select1st<_ULongLongPair>, less<unsigned long>,
+                                      allocator<_ULongLongPair> >::_Link_type _Rb_tree<unsigned long, _ULongLongPair, _Select1st<_ULongLongPair>, less<unsigned long>,
                                       allocator<_ULongLongPair> >::_M_lower_bound(const unsigned long&) const;
 
 } // namespace std
