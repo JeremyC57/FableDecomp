@@ -1,0 +1,6 @@
+old_symbol	target
+?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z	00661e70
+?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@QAEMXZ	00662030
+?CTCWeapon_GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	006625c0
+?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	006625e0
+?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	00662600
