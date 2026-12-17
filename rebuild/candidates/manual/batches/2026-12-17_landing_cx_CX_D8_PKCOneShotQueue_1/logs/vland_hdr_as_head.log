@@ -1,0 +1,53 @@
+addr       parity           behav  name
+00c39d50   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c39d50   RELOCATION_MATCH PASS   Take
+00c39e20   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c39e20   RELOCATION_MATCH PASS   Put
+00c39f30   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c39f30   RELOCATION_MATCH PASS   Take
+00c3a010   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a010   RELOCATION_MATCH PASS   Put
+00c3a130   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a130   RELOCATION_MATCH PASS   Take
+00c3a210   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a210   RELOCATION_MATCH PASS   Put
+00c3a330   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a330   RELOCATION_MATCH PASS   Pop
+00c3a420   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a420   RELOCATION_MATCH PASS   Push
+00c3a540   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a540   RELOCATION_MATCH PASS   Take
+00c3a610   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c3a610   RELOCATION_MATCH PASS   Put
+01214bd0   RELOCATION_MATCH PASS   Unwind@01214bd0
+01214bf0   RELOCATION_MATCH PASS   Unwind@01214bf0
+01214c10   RELOCATION_MATCH PASS   Unwind@01214c10
+01214c30   RELOCATION_MATCH PASS   Unwind@01214c30
+01214c50   RELOCATION_MATCH PASS   Unwind@01214c50
+01214c70   RELOCATION_MATCH PASS   Unwind@01214c70
+01214c90   RELOCATION_MATCH PASS   Unwind@01214c90
+01214cb0   RELOCATION_MATCH PASS   Unwind@01214cb0
+01214cd0   RELOCATION_MATCH PASS   Unwind@01214cd0
+01214cf0   RELOCATION_MATCH PASS   Unwind@01214cf0
+
+WINS: 20
+  00c39d50 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C39D50>::?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ
+  00c39e20 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C39D50>::?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z
+  00c39f30 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C39F30>::?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ
+  00c3a010 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C39F30>::?Put@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEXABVCInstanceFormatMessage@@@Z
+  00c3a130 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C3A130>::?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ
+  00c3a210 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C3A130>::?Put@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEXABVCInstanceFrameMessage@@@Z
+  00c3a330 RELOCATION_MATCH PKCOneShotQueue<CUnprovenItem_012b54b4>::?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z
+  00c3a420 RELOCATION_MATCH PKCOneShotQueue<CUnprovenItem_012b54b4>::?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z
+  00c3a540 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C3A540>::?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ
+  00c3a610 RELOCATION_MATCH PKCOneShotQueue<CUnprovenOneShotValue_00C3A540>::?Put@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEXABVCInstanceStopMessage@@@Z
+  01214bd0 RELOCATION_MATCH _global::Unwind@01214bd0
+  01214bf0 RELOCATION_MATCH _global::Unwind@01214bf0
+  01214c10 RELOCATION_MATCH _global::Unwind@01214c10
+  01214c30 RELOCATION_MATCH _global::Unwind@01214c30
+  01214c50 RELOCATION_MATCH _global::Unwind@01214c50
+  01214c70 RELOCATION_MATCH _global::Unwind@01214c70
+  01214c90 RELOCATION_MATCH _global::Unwind@01214c90
+  01214cb0 RELOCATION_MATCH _global::Unwind@01214cb0
+  01214cd0 RELOCATION_MATCH _global::Unwind@01214cd0
+  01214cf0 RELOCATION_MATCH _global::Unwind@01214cf0

@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	00c39d50	standin	->	agree_descriptive	1	?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ
+MOVE	00c39e20	standin	->	agree_descriptive	1	?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z
+MOVE	00c39f30	standin	->	agree_descriptive	1	?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ
+MOVE	00c3a010	standin	->	agree_descriptive	1	?Put@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEXABVCInstanceFormatMessage@@@Z
+MOVE	00c3a130	standin	->	agree_descriptive	1	?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ
+MOVE	00c3a210	standin	->	agree_descriptive	1	?Put@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEXABVCInstanceFrameMessage@@@Z
+MOVE	00c3a330	standin	->	agree_descriptive	1	?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z
+MOVE	00c3a420	standin	->	agree_descriptive	1	?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z
+MOVE	00c3a540	standin	->	agree_descriptive	1	?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ
+MOVE	00c3a610	standin	->	agree_descriptive	1	?Put@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEXABVCInstanceStopMessage@@@Z
+MOVE	01214bd0	standin	->	agree_std	1	?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ
+MOVE	01214bf0	standin	->	agree_std	1	?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z
+MOVE	01214c10	standin	->	agree_std	1	?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ
+MOVE	01214c30	standin	->	agree_std	1	?Put@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEXABVCInstanceFormatMessage@@@Z
+MOVE	01214c50	standin	->	agree_std	1	?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ
+MOVE	01214c70	standin	->	agree_std	1	?Put@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEXABVCInstanceFrameMessage@@@Z
+MOVE	01214c90	standin	->	agree_std	1	?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z
+MOVE	01214cb0	standin	->	agree_std	1	?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z
+MOVE	01214cd0	standin	->	agree_std	1	?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ
+MOVE	01214cf0	standin	->	agree_std	1	?Put@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEXABVCInstanceStopMessage@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

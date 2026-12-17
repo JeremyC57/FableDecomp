@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 12 landed candidate objects
+orphan check: symbol cache 12 hits, 0 compiled ($S/orphan_cache)
+  ?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEXABVCInstanceFormatMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEXABVCInstanceFrameMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEXABVCInstanceStopMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ: 0 landed objects define or reference it, 0 not cleared

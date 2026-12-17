@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16214 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 12 landed candidate objects
+orphan check: symbol cache 0 hits, 12 compiled ($S/orphan_cache)
+  ?Pop@?$PKCOneShotQueue@UCUnprovenItem_012b54b4@@@@UAEPAUCUnprovenItem_012b54b4@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@?$PKCOneShotQueue@UCUnprovenItem_012b54b4@@@@UAEXPBUCUnprovenItem_012b54b4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C39D50@@@@UAEXABVCUnprovenOneShotValue_00C39D50@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C39F30@@@@UAEXABVCUnprovenOneShotValue_00C39F30@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C3A130@@@@UAEXABVCUnprovenOneShotValue_00C3A130@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Put@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C3A540@@@@UAEXABVCUnprovenOneShotValue_00C3A540@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C39D50@@@@UAE?AVCUnprovenOneShotValue_00C39D50@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C39F30@@@@UAE?AVCUnprovenOneShotValue_00C39F30@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C3A130@@@@UAE?AVCUnprovenOneShotValue_00C3A130@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Take@?$PKCOneShotQueue@VCUnprovenOneShotValue_00C3A540@@@@UAE?AVCUnprovenOneShotValue_00C3A540@@XZ: 0 landed objects define or reference it, 0 not cleared

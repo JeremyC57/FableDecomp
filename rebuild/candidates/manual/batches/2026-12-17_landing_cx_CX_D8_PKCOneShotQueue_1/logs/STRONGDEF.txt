@@ -1,0 +1,16 @@
+HEAD	00c39d50 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c39e20 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c39f30 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c3a010 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c3a130 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c3a210 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c3a540 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c3a610 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214bd0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214bf0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214c10 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214c30 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214c50 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214c70 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214cd0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214cf0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ

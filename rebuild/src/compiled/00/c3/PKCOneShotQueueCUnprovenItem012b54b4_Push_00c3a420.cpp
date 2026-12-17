@@ -1,5 +1,5 @@
-// PKCOneShotQueue<CUnprovenItem_012b54b4>::Push(const CUnprovenItem_012b54b4* item) -- store the single 16-byte item: trace "Already filled this queue!" (PKCOneShotQueue.h line 35) and break when the queue already holds one, then copy the item in and set the filled flag
-// Leaf: ?Push@?$PKCOneShotQueue@UCUnprovenItem_012b54b4@@@@UAEXPBUCUnprovenItem_012b54b4@@@Z
+// PKCOneShotQueue<SInstanceStartMessage>::Push(const SInstanceStartMessage* item) -- store the single 16-byte item: trace "Already filled this queue!" (PKCOneShotQueue.h line 35) and break when the queue already holds one, then copy the item in and set the filled flag
+// Leaf: ?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3A420, 224 bytes, thiscall `ret 4`, EH-framed (the trace string, state 0).
 // Identity: slot 1 of the one-shot queue vtable 0x012B54B4 (its only reference, 0x012B54B8), next to Pop 0x00C3A330;
@@ -18,7 +18,7 @@ struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
 extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
 
-struct CUnprovenItem_012b54b4 {               // 16 bytes, copied as four words (item type unproven: no PDB covers libpk)
+struct SInstanceStartMessage {               // 16 bytes, copied as four words (item type unproven: no PDB covers libpk)
     long m_a;
     long m_b;
     long m_c;
@@ -59,4 +59,4 @@ template<class T> void PKCOneShotQueue<T>::Push(const T* item)
     m_bFilled = 1;
 }
 
-template void PKCOneShotQueue<CUnprovenItem_012b54b4>::Push(const CUnprovenItem_012b54b4*);
+template void PKCOneShotQueue<SInstanceStartMessage>::Push(const SInstanceStartMessage*);

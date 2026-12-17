@@ -1,0 +1,10 @@
+?Pop@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEPAUSInstanceStartMessage@@PAU2@@Z
+?Push@?$PKCOneShotQueue@USInstanceStartMessage@@@@UAEXPBUSInstanceStartMessage@@@Z
+?Put@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAEXABVCInstanceFinalMessage@@@Z
+?Put@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAEXABVCInstanceFormatMessage@@@Z
+?Put@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAEXABVCInstanceFrameMessage@@@Z
+?Put@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAEXABVCInstanceStopMessage@@@Z
+?Take@?$PKCOneShotQueue@VCInstanceFinalMessage@@@@UAE?AVCInstanceFinalMessage@@XZ
+?Take@?$PKCOneShotQueue@VCInstanceFormatMessage@@@@UAE?AVCInstanceFormatMessage@@XZ
+?Take@?$PKCOneShotQueue@VCInstanceFrameMessage@@@@UAE?AVCInstanceFrameMessage@@XZ
+?Take@?$PKCOneShotQueue@VCInstanceStopMessage@@@@UAE?AVCInstanceStopMessage@@XZ
