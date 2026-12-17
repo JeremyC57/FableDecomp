@@ -1,0 +1,2 @@
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	unit	note
+005d9430	agree_unverified	F1_unverified_pdb_hint	CTCInventoryItem	prove_hint	self	game	CTCInventoryItem::GetHairCardDef	?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ (self)	00/5d/CTCInventoryItem_GetHairCardDef_005d9430.cpp	005d9430	?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	t3	class:CTCInventoryItem	

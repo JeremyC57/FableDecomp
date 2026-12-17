@@ -1,0 +1,2 @@
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	unit	note
+009aa440	standin	D7_standin_std_shaped	pair<>	stl_instance	self	game	std::pair<const CCharString,CBankInfo_009aa210>::~pair	??1?$pair@$$CBVCCharString@@UCBankInfo_009aa210@@@std@@QAE@XZ	??1?$pair@$$CBVCCharString@@UCBankInfo_009aa210@@@std@@QAE@XZ (self)	00/9a/stdpairconstCCharStringCBankInfo009aa210_pair_009aa440.cpp	009aa440	??1?$pair@$$CBVCCharString@@UCBankInfo_009aa210@@@std@@QAE@XZ		group:pair<>	

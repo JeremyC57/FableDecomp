@@ -1,152 +1,152 @@
-address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	note
-0122f854	standin	D2_standin_vftable	NUISystem::CYesNo	vft	no_row	data			??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@ (0041cadc)		0041cadc	??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@		
-0122f85c	standin	D2_standin_vftable	NUISystem::CYesNo	vft	no_row	data			??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@ (0041cadc)		0041cadc	??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@		
-0122f884	standin	D2_standin_vftable	NUISystem::CYesNo	vft	no_row	data			??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@ (0041cadc)		0041cadc	??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@		
-0122fac8	standin	D2_standin_vftable	NUISystem::COk	vft	no_row	data			??_7COk@NUISystem@@6BCComponentBase3_Retail@1@@ (0041cb70)		0041cb70	??_7COk@NUISystem@@6BCComponentBase3_Retail@1@@		
-0122fad0	standin	D2_standin_vftable	NUISystem::COk	vft	no_row	data			??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@ (0041cb70)		0041cb70	??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@		
-0122faf4	standin	D2_standin_vftable	NUISystem::COk	vft	no_row	data			??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@ (0041cb70)		0041cb70	??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@		
-0122fd34	standin	D2_standin_vftable	NUISystem::CControllerDisconnect	vft	no_row	data			??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@ (0041cbe4)		0041cbe4	??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@		
-0122fd3c	standin	D2_standin_vftable	NUISystem::CControllerDisconnect	vft	no_row	data			??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@ (0041cbe4)		0041cbe4	??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@		
-0122fd64	standin	D2_standin_vftable	NUISystem::CControllerDisconnect	vft	no_row	data			??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@ (0041cbe4)		0041cbe4	??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@		
-012b1b40	standin	D2_standin_vftable	CVtable_012b1b40	vft	no_row	data			??_7CVtable_012b1b40@@6B@ (00c08d20)		00c08d20	??_7CVtable_012b1b40@@6B@		
-012b1b70	standin	D2_standin_vftable	CParam_012b1b70	vft	no_row	data			??_7CParam_012b1b70@@6B@ (00c091a0)		00c091a0	??_7CParam_012b1b70@@6B@		
-012b1c88	standin	D2_standin_vftable	CParam_012b1c88	vft	no_row	data			??_7CParam_012b1c88@@6B@ (00c0a0a0)		00c0a0a0	??_7CParam_012b1c88@@6B@		
-012b1d44	standin	D2_standin_vftable	CParam_012b1d44	vft	no_row	data			??_7CParam_012b1d44@@6B@ (00c0a3b0)		00c0a3b0	??_7CParam_012b1d44@@6B@		
-012b2240	standin	D2_standin_vftable	CTorrentVisitor_00c0ea70	vft	no_row	data			??_7CTorrentVisitor_00c0ea70@@6B@ (00c0ea70)		00c0ea70	??_7CTorrentVisitor_00c0ea70@@6B@		
-012b2348	standin	D2_standin_vftable	CParam_012b2348	vft	no_row	data			??_7CParam_012b2348@@6B@ (00c0f4e0)		00c0f4e0	??_7CParam_012b2348@@6B@		
-012b2398	standin	D2_standin_vftable	CParam_012b2398	vft	no_row	data			??_7CParam_012b2398@@6B@ (00c0f6e0)		00c0f6e0	??_7CParam_012b2398@@6B@		
-012b23e8	standin	D2_standin_vftable	CParam_012b23e8	vft	no_row	data			??_7CParam_012b23e8@@6B@ (00c0f8e0)		00c0f8e0	??_7CParam_012b23e8@@6B@		
-012b2438	standin	D2_standin_vftable	CParam_012b2438	vft	no_row	data			??_7CParam_012b2438@@6B@ (00c0fae0)		00c0fae0	??_7CParam_012b2438@@6B@		
-012b262c	standin	D2_standin_vftable	CClickVisitor_00c102b0	vft	no_row	data			??_7CClickVisitor_00c102b0@@6B@ (00c102b0)		00c102b0	??_7CClickVisitor_00c102b0@@6B@		
-012b2634	standin	D2_standin_vftable	CReleaseVisitor_00c102b0	vft	no_row	data			??_7CReleaseVisitor_00c102b0@@6B@ (00c102b0)		00c102b0	??_7CReleaseVisitor_00c102b0@@6B@		
-012b283c	standin	D2_standin_vftable	CParam_012b283c	vft	no_row	data			??_7CParam_012b283c@@6B@ (00c14d80)		00c14d80	??_7CParam_012b283c@@6B@		
-012b28c8	standin	D2_standin_vftable	CParam_012b28c8	vft	no_row	data			??_7CParam_012b28c8@@6B@ (00c153a0)		00c153a0	??_7CParam_012b28c8@@6B@		
-012b28d0	standin	D2_standin_vftable	CParam_012b28d0	vft	no_row	data			??_7CParam_012b28d0@@6B@ (00c15450)		00c15450	??_7CParam_012b28d0@@6B@		
-012b2ab8	standin	D2_standin_vftable	CDefaultAllocator_00c166f0	vft	no_row	data			??_7CDefaultAllocator_00c166f0@@6B@ (00c166f0)		00c166f0	??_7CDefaultAllocator_00c166f0@@6B@		
-012b2f88	standin	D2_standin_vftable	CPartVisitor_00c19d90	vft	no_row	data			??_7CPartVisitor_00c19d90@@6B@ (00c19d90)		00c19d90	??_7CPartVisitor_00c19d90@@6B@		
-012b2f90	standin	D2_standin_vftable	CNodeVisitor_00c19d90	vft	no_row	data			??_7CNodeVisitor_00c19d90@@6B@ (00c19d90)		00c19d90	??_7CNodeVisitor_00c19d90@@6B@		
-012b2f98	standin	D2_standin_vftable	CVtable_012b2f98	vft	no_row	data			??_7CVtable_012b2f98@@6B@ (00c19e40)		00c19e40	??_7CVtable_012b2f98@@6B@		
-012b3224	standin	D2_standin_vftable	CVtable_012b3224	vft	no_row	data			??_7CVtable_012b3224@@6B@ (00c1b950)		00c1b950	??_7CVtable_012b3224@@6B@		
-012b3498	standin	D2_standin_vftable	CVtable_012b3498	vft	no_row	data			??_7CVtable_012b3498@@6B@ (00c1f720)		00c1f720	??_7CVtable_012b3498@@6B@		
-012b34bc	standin	D2_standin_vftable	CVtable_012b34bc	vft	no_row	data			??_7CVtable_012b34bc@@6B@ (00c1f7e0)		00c1f7e0	??_7CVtable_012b34bc@@6B@		
-012b34e0	standin	D2_standin_vftable	CVtable_012b34e0	vft	no_row	data			??_7CVtable_012b34e0@@6B@ (00c1f8a0)		00c1f8a0	??_7CVtable_012b34e0@@6B@		
-012b3504	standin	D2_standin_vftable	CVtable_012b3504	vft	no_row	data			??_7CVtable_012b3504@@6B@ (00c1f960)		00c1f960	??_7CVtable_012b3504@@6B@		
-012b3594	standin	D2_standin_vftable	CIntelligentPointer_00c1fcc0	vft	no_row	data			??_7CIntelligentPointer_00c1fcc0@@6B@ (00c1fcc0)		00c1fcc0	??_7CIntelligentPointer_00c1fcc0@@6B@		
-012b35b8	standin	D2_standin_vftable	CIntelligentPointer_00c1fd60	vft	no_row	data			??_7CIntelligentPointer_00c1fd60@@6B@ (00c1fd60)		00c1fd60	??_7CIntelligentPointer_00c1fd60@@6B@		
-012b35dc	standin	D2_standin_vftable	CIntelligentPointer_00c1fe00	vft	no_row	data			??_7CIntelligentPointer_00c1fe00@@6B@ (00c1fe00)		00c1fe00	??_7CIntelligentPointer_00c1fe00@@6B@		
-012b37dc	standin	D2_standin_vftable	CListener_00c21ba0	vft	no_row	data			??_7CListener_00c21ba0@@6B@ (00c21ba0)		00c21ba0	??_7CListener_00c21ba0@@6B@		
-012b3840	standin	D2_standin_vftable	CFileVisitor	vft	no_row	data			??_7CFileVisitor@@6B@ (00c21f50)		00c21f50	??_7CFileVisitor@@6B@		
-012b3848	standin	D2_standin_vftable	CFileVisitor	vft	no_row	data			??_7CFileVisitor@@6B@ (00c21fa0)		00c21fa0,00c21ff0	??_7CFileVisitor@@6B@		
-012b3850	standin	D2_standin_vftable	CVtable_012b3850	vft	no_row	data			??_7CVtable_012b3850@@6B@ (00c22060)		00c22060	??_7CVtable_012b3850@@6B@		
-012b3858	standin	D2_standin_vftable	CVtable_012b3858	vft	no_row	data			??_7CVtable_012b3858@@6B@ (00c22240)		00c22240	??_7CVtable_012b3858@@6B@		
-012b3aac	standin	D2_standin_vftable	CParam_012b3aac	vft	no_row	data			??_7CParam_012b3aac@@6B@ (00c24320)		00c24320	??_7CParam_012b3aac@@6B@		
-012b3ab4	standin	D2_standin_vftable	CParam_012b3ab4	vft	no_row	data			??_7CParam_012b3ab4@@6B@ (00c243d0)		00c243d0	??_7CParam_012b3ab4@@6B@		
-012b3abc	standin	D2_standin_vftable	CParam_012b3abc	vft	no_row	data			??_7CParam_012b3abc@@6B@ (00c24480)		00c24480	??_7CParam_012b3abc@@6B@		
-012b3ba0	standin	D2_standin_vftable	CParam_012b3ba0	vft	no_row	data			??_7CParam_012b3ba0@@6B@ (00c24940)		00c24940	??_7CParam_012b3ba0@@6B@		
-012b3bf0	standin	D2_standin_vftable	CParam_012b3bf0	vft	no_row	data			??_7CParam_012b3bf0@@6B@ (00c24b40)		00c24b40	??_7CParam_012b3bf0@@6B@		
-012b3fa0	standin	D2_standin_vftable	(global)	vft	no_row	data			?g_vtbl_c25a20@@3HA (00c25a20)		00c25a20	?g_vtbl_c25a20@@3HA		
-012b4010	standin	D2_standin_vftable	CChainNode_00c26c10	vft	no_row	data			??_7CChainNode_00c26c10@@6B@ (00c26c10)		00c26c10	??_7CChainNode_00c26c10@@6B@		
-012b4018	standin	D2_standin_vftable	CLink_012b4018	vft	no_row	data			??_7CLink_012b4018@@6B@ (00c26a30)		00c26a30	??_7CLink_012b4018@@6B@		
-012b401c	standin	D2_standin_vftable	CVtable_012b401c	vft	no_row	data			??_7CVtable_012b401c@@6B@ (00c26a30)		00c26a30	??_7CVtable_012b401c@@6B@		
-012b4024	standin	D2_standin_vftable	CChainNode_00c27070	vft	no_row	data			??_7CChainNode_00c27070@@6B@ (00c27070)		00c27070	??_7CChainNode_00c27070@@6B@		
-012b402c	standin	D2_standin_vftable	CLink_012b402c	vft	no_row	data			??_7CLink_012b402c@@6B@ (00c26e90)		00c26e90	??_7CLink_012b402c@@6B@		
-012b4030	standin	D2_standin_vftable	CVtable_012b4030	vft	no_row	data			??_7CVtable_012b4030@@6B@ (00c26e90)		00c26e90	??_7CVtable_012b4030@@6B@		
-012b4168	standin	D2_standin_vftable	CParam_012b4168	vft	no_row	data			??_7CParam_012b4168@@6B@ (00c2a700)		00c2a700	??_7CParam_012b4168@@6B@		
-012b4170	standin	D2_standin_vftable	CParam_012b4170	vft	no_row	data			??_7CParam_012b4170@@6B@ (00c2a750)		00c2a750	??_7CParam_012b4170@@6B@		
-012b4180	standin	D2_standin_vftable	CVtable_012b4180	vft	no_row	data			??_7CVtable_012b4180@@6B@ (00c2a690)		00c2a690	??_7CVtable_012b4180@@6B@		
-012b4188	standin	D2_standin_vftable	CVtable_012b4188	vft	no_row	data			??_7CVtable_012b4188@@6B@ (00c2a6b0)		00c2a6b0	??_7CVtable_012b4188@@6B@		
-012b4250	standin	D2_standin_vftable	CParam_012b4250	vft	no_row	data			??_7CParam_012b4250@@6B@ (00c2b030)		00c2b030	??_7CParam_012b4250@@6B@		
-012b4258	standin	D2_standin_vftable	CParam_012b4258	vft	no_row	data			??_7CParam_012b4258@@6B@ (00c2b0d0)		00c2b0d0	??_7CParam_012b4258@@6B@		
-012b4260	standin	D2_standin_vftable	CParam_012b4260	vft	no_row	data			??_7CParam_012b4260@@6B@ (00c2b180)		00c2b180	??_7CParam_012b4260@@6B@		
-012b44b0	standin	D2_standin_vftable	CParam_012b44b0	vft	no_row	data			??_7CParam_012b44b0@@6B@ (00c2bca0)		00c2bca0	??_7CParam_012b44b0@@6B@		
-012b44b8	standin	D2_standin_vftable	CVtable_012b44b8	vft	no_row	data			??_7CVtable_012b44b8@@6B@ (00c2bc60)		00c2bc60	??_7CVtable_012b44b8@@6B@		
-012b44c0	standin	D2_standin_vftable	CVtable_012b44c0	vft	no_row	data			??_7CVtable_012b44c0@@6B@ (00c2bc80)		00c2bc80	??_7CVtable_012b44c0@@6B@		
-012b4508	standin	D2_standin_vftable	CParam_012b4508	vft	no_row	data			??_7CParam_012b4508@@6B@ (00c2c0d0)		00c2c0d0	??_7CParam_012b4508@@6B@		
-012b4664	standin	D2_standin_vftable	CParam_012b4664	vft	no_row	data			??_7CParam_012b4664@@6B@ (00c2cb80)		00c2cb80	??_7CParam_012b4664@@6B@		
-012b4780	standin	D2_standin_vftable	CParam_012b4780	vft	no_row	data			??_7CParam_012b4780@@6B@ (00c2ddf0)		00c2ddf0	??_7CParam_012b4780@@6B@		
-012b497c	standin	D2_standin_vftable	CUnprovenTransferVisitor_00C2ED90	vft	no_row	data			??_7CUnprovenTransferVisitor_00C2ED90@@6B@ (00c2ee20)		00c2ee20	??_7CUnprovenTransferVisitor_00C2ED90@@6B@		
-012b4984	standin	D2_standin_vftable	CUnprovenTransferVisitor_00C2EDC0	vft	no_row	data			??_7CUnprovenTransferVisitor_00C2EDC0@@6B@ (00c2ee40)		00c2ee40	??_7CUnprovenTransferVisitor_00C2EDC0@@6B@		
-012b498c	standin	D2_standin_vftable	CUnprovenTransferVisitor_00C2EDF0	vft	no_row	data			??_7CUnprovenTransferVisitor_00C2EDF0@@6B@ (00c2ee60)		00c2ee60	??_7CUnprovenTransferVisitor_00C2EDF0@@6B@		
-012b4a58	standin	D2_standin_vftable	CParam_012b4a58	vft	no_row	data			??_7CParam_012b4a58@@6B@ (00c2f980)		00c2f980	??_7CParam_012b4a58@@6B@		
-012b4a60	standin	D2_standin_vftable	CParam_012b4a60	vft	no_row	data			??_7CParam_012b4a60@@6B@ (00c2fbd0)		00c2fbd0	??_7CParam_012b4a60@@6B@		
-012b4a68	standin	D2_standin_vftable	CParam_012b4a68	vft	no_row	data			??_7CParam_012b4a68@@6B@ (00c2fe20)		00c2fe20	??_7CParam_012b4a68@@6B@		
-012b4c28	standin	D2_standin_vftable	CScriptVisitor_00c308a0	vft	no_row	data			??_7CScriptVisitor_00c308a0@@6B@ (00c308a0)		00c308a0	??_7CScriptVisitor_00c308a0@@6B@		
-012b4c70	standin	D2_standin_vftable	CParam_012b4c70	vft	no_row	data			??_7CParam_012b4c70@@6B@ (00c30be0)		00c30be0	??_7CParam_012b4c70@@6B@		
-012b4d40	standin	D2_standin_vftable	CSampleTableReader_012b4d40	vft	no_row	data			??_7CSampleTableReader_012b4d40@@6B@ (00c30f60)		00c30f60	??_7CSampleTableReader_012b4d40@@6B@		
-012b4f4c	standin	D2_standin_vftable	CVtable_012b4f4c	vft	no_row	data			??_7CVtable_012b4f4c@@6B@ (00c32fc0)		00c32fc0	??_7CVtable_012b4f4c@@6B@		
-012b4f60	standin	D2_standin_vftable	CVtable_012b4f60	vft	no_row	data			??_7CVtable_012b4f60@@6B@ (00c330a0)		00c330a0	??_7CVtable_012b4f60@@6B@		
-012b4f74	standin	D2_standin_vftable	CVtable_012b4f74	vft	no_row	data			??_7CVtable_012b4f74@@6B@ (00c3c3b0)		00c33120,00c3c3b0	??_7CVtable_012b4f74@@6B@		
-012b4fac	standin	D2_standin_vftable	CChunkedFileChunk_00c347b0	vft	no_row	data			??_7CChunkedFileChunk_00c347b0@@6B@ (00c347b0)		00c347b0	??_7CChunkedFileChunk_00c347b0@@6B@		
-012b50d4	standin	D2_standin_vftable	CParam_012b50d4	vft	no_row	data			??_7CParam_012b50d4@@6B@ (00c36340)		00c36340	??_7CParam_012b50d4@@6B@		
-012b50dc	standin	D2_standin_vftable	CParam_012b50dc	vft	no_row	data			??_7CParam_012b50dc@@6B@ (00c36390)		00c36390	??_7CParam_012b50dc@@6B@		
-012b50e4	standin	D2_standin_vftable	CVtable_012b50e4	vft	no_row	data			??_7CVtable_012b50e4@@6B@ (00c362d0)		00c362d0	??_7CVtable_012b50e4@@6B@		
-012b5130	standin	D2_standin_vftable	CParam_012b5130	vft	no_row	data			??_7CParam_012b5130@@6B@ (00c368c0)		00c368c0	??_7CParam_012b5130@@6B@		
-012b51c8	standin	D2_standin_vftable	CParam_012b51c8	vft	no_row	data			??_7CParam_012b51c8@@6B@ (00c36db0)		00c36db0	??_7CParam_012b51c8@@6B@		
-012b51d0	standin	D2_standin_vftable	CVtable_012b51d0	vft	no_row	data			??_7CVtable_012b51d0@@6B@ (00c36d60)		00c36d60	??_7CVtable_012b51d0@@6B@		
-012b51d8	standin	D2_standin_vftable	CParam_012b51d8	vft	no_row	data			??_7CParam_012b51d8@@6B@ (00c36e50)		00c36e50	??_7CParam_012b51d8@@6B@		
-012b5284	standin	D2_standin_vftable	CSliderVisitor_00c37bf0	vft	no_row	data			??_7CSliderVisitor_00c37bf0@@6B@ (00c37bf0)		00c37bf0	??_7CSliderVisitor_00c37bf0@@6B@		
-012b528c	standin	D2_standin_vftable	CVtable_012b528c	vft	no_row	data			??_7CVtable_012b528c@@6B@ (00c37bd0)		00c37bd0	??_7CVtable_012b528c@@6B@		
-012b52d8	standin	D2_standin_vftable	CParam_012b52d8	vft	no_row	data			??_7CParam_012b52d8@@6B@ (00c38070)		00c38070	??_7CParam_012b52d8@@6B@		
-012b53b0	standin	D2_standin_vftable	CConstraintRepeat_00c38470	vft	no_row	data			??_7CConstraintRepeat_00c38470@@6B@ (00c38470)		00c38470,00c38570	??_7CConstraintRepeat_00c38470@@6B@		
-012b5484	standin	D2_standin_vftable	CUnprovenBase_00c39d30	vft	no_row	data			??_7CUnprovenBase_00c39d30@@6B@ (00c39d30)		00c39d30	??_7CUnprovenBase_00c39d30@@6B@		
-012b5494	standin	D2_standin_vftable	CSlotTable_00c39f10	vft	no_row	data			??_7CSlotTable_00c39f10@@6B@ (00c39f10)		00c39f10	??_7CSlotTable_00c39f10@@6B@		
-012b54a4	standin	D2_standin_vftable	CSlotTable_00c3a110	vft	no_row	data			??_7CSlotTable_00c3a110@@6B@ (00c3a110)		00c3a110	??_7CSlotTable_00c3a110@@6B@		
-012b54b4	standin	D2_standin_vftable	CSlotTable_00c3a310	vft	no_row	data			??_7CSlotTable_00c3a310@@6B@ (00c3a310)		00c3a310	??_7CSlotTable_00c3a310@@6B@		
-012b54c4	standin	D2_standin_vftable	CUnprovenBase_00c3a520	vft	no_row	data			??_7CUnprovenBase_00c3a520@@6B@ (00c3a520)		00c3a520	??_7CUnprovenBase_00c3a520@@6B@		
-012b5528	standin	D2_standin_vftable	CParam_012b5528	vft	no_row	data			??_7CParam_012b5528@@6B@ (00c3adf0)		00c3adf0	??_7CParam_012b5528@@6B@		
-012b5600	standin	D2_standin_vftable	CParam_012b5600	vft	no_row	data			??_7CParam_012b5600@@6B@ (00c3b380)		00c3b380	??_7CParam_012b5600@@6B@		
-012b5860	standin	D2_standin_vftable	CVtable_012b5860	vft	no_row	data			??_7CVtable_012b5860@@6B@ (00c3c590)		00c3c590,00c3c5c0	??_7CVtable_012b5860@@6B@		
-012b7b88	standin	D2_standin_vftable	CAIStateGroup_Derived_00c44580	vft	no_row	data			??_7CAIStateGroup_Derived_00c44580@@6B@ (00c44580)		00c44580	??_7CAIStateGroup_Derived_00c44580@@6B@		
-012b7bbc	standin	D2_standin_vftable	CVtable_012b7bbc	vft	no_row	data			??_7CVtable_012b7bbc@@6B@ (00c44da0)		00c44da0	??_7CVtable_012b7bbc@@6B@		
-012b7c08	standin	D2_standin_vftable	CParam_012b7c08	vft	no_row	data			??_7CParam_012b7c08@@6B@ (00c45220)		00c45220	??_7CParam_012b7c08@@6B@		
-012b7da8	standin	D2_standin_vftable	CParam_012b7da8	vft	no_row	data			??_7CParam_012b7da8@@6B@ (00c46af0)		00c46af0	??_7CParam_012b7da8@@6B@		
-012b7e50	standin	D2_standin_vftable	CVtable_012b7e50	vft	no_row	data			??_7CVtable_012b7e50@@6B@ (00c46ff0)		00c46ff0	??_7CVtable_012b7e50@@6B@		
-012b7e58	standin	D2_standin_vftable	CVtable_012b7e58	vft	no_row	data			??_7CVtable_012b7e58@@6B@ (00c47010)		00c47010	??_7CVtable_012b7e58@@6B@		
-012b7e60	standin	D2_standin_vftable	CVtable_012b7e60	vft	no_row	data			??_7CVtable_012b7e60@@6B@ (00c47030)		00c47030	??_7CVtable_012b7e60@@6B@		
-012b7ee8	standin	D2_standin_vftable	CParam_012b7ee8	vft	no_row	data			??_7CParam_012b7ee8@@6B@ (00c47830)		00c47830	??_7CParam_012b7ee8@@6B@		
-012b7ef0	standin	D2_standin_vftable	CParam_012b7ef0	vft	no_row	data			??_7CParam_012b7ef0@@6B@ (00c478e0)		00c478e0	??_7CParam_012b7ef0@@6B@		
-012b8138	standin	D2_standin_vftable	CCodaFrameStreamer_00c49650	vft	no_row	data			??_7CCodaFrameStreamer_00c49650@@6B@ (00c49650)		00c49650,00c49820	??_7CCodaFrameStreamer_00c49650@@6B@		
-012b9584	standin	D2_standin_vftable	CVtable_012b9584	vft	no_row	data			??_7CVtable_012b9584@@6B@ (00c6afc0)		00c6a650,00c6afc0	??_7CVtable_012b9584@@6B@		
-012b95c4	standin	D2_standin_vftable	(global)	vft	no_row	data			?CSimpleMemoryPool_vtbl@@3QAXA (00c6ad70)		00c6ad70	?CSimpleMemoryPool_vtbl@@3QAXA		
-012bedcc	standin	D2_standin_vftable	CVtable_012bedcc	vft	no_row	data			??_7CVtable_012bedcc@@6B@ (00c701d0)		00c70120,00c701d0	??_7CVtable_012bedcc@@6B@		
-012bede0	standin	D2_standin_vftable	CVtable_012bede0	vft	no_row	data			??_7CVtable_012bede0@@6B@ (00c70bb0)		00c70b00,00c70bb0	??_7CVtable_012bede0@@6B@		
-012bf014	standin	D2_standin_vftable	CVtable_012bf014	vft	no_row	data			??_7CVtable_012bf014@@6B@ (00c73ef0)		00c73ef0	??_7CVtable_012bf014@@6B@		
-012bf0c8	standin	D2_standin_vftable	CVtable_012bf0c8	vft	no_row	data			??_7CVtable_012bf0c8@@6B@ (00c77440)		00c77440,00c775a0	??_7CVtable_012bf0c8@@6B@		
-012bf1dc	standin	D2_standin_vftable	CVtable_012bf1dc	vft	no_row	data			??_7CVtable_012bf1dc@@6B@ (00c888f0)		00c888f0	??_7CVtable_012bf1dc@@6B@		
-012bf1f4	standin	D2_standin_vftable	CVtable_012bf1f4	vft	no_row	data			??_7CVtable_012bf1f4@@6B@ (00c88a30)		00c88a30	??_7CVtable_012bf1f4@@6B@		
-012bf388	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType3@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType3@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType3@@@		census_status=standin
-012bf3ac	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType2@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType2@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType2@@@		census_status=standin
-012bf3c0	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType1@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType1@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType1@@@		census_status=standin
-012bf408	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType0@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType0@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType0@@@		census_status=standin
-012c3578	standin	D2_standin_vftable	ExternalRetry_00ce0ef0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@ExternalRetry_00ce0ef0@@6B@ (00ce0ef0)		00ce0ef0	??_7CActiveEntityScript@ExternalRetry_00ce0ef0@@6B@		
-012d3978	standin	D2_standin_vftable	EntityScriptBinding_00d7c2e0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d7c2e0@@6B@ (00d7c2e0)		00d7c2e0	??_7CActiveEntityScript@EntityScriptBinding_00d7c2e0@@6B@		
-012d3fe0	standin	D2_standin_vftable	EntityScriptBinding_00d7fab0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d7fab0@@6B@ (00d7fab0)		00d7fab0	??_7CActiveEntityScript@EntityScriptBinding_00d7fab0@@6B@		
-012d4428	standin	D2_standin_vftable	EntityScriptBinding_00d82210::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d82210@@6B@ (00d82210)		00d82210	??_7CActiveEntityScript@EntityScriptBinding_00d82210@@6B@		
-012d47c0	standin	D2_standin_vftable	EntityScriptBinding_00d844a0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@ (00d844a0)		00d844a0	??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@		
-012d4f84	standin	D2_standin_vftable	EntityScriptBinding_00d89580::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d89580@@6B@ (00d89580)		00d89580	??_7CActiveEntityScript@EntityScriptBinding_00d89580@@6B@		
-012d5114	standin	D2_standin_vftable	EntityScriptBinding_00d8a960::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d8a960@@6B@ (00d8a960)		00d8a960	??_7CActiveEntityScript@EntityScriptBinding_00d8a960@@6B@		
-012d5b70	standin	D2_standin_vftable	EntityScriptBinding_00d915b0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d915b0@@6B@ (00d915b0)		00d915b0	??_7CActiveEntityScript@EntityScriptBinding_00d915b0@@6B@		
-012d6c44	standin	D2_standin_vftable	EntityScriptBinding_00d9d930::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@ (00d9d930)		00d9d930	??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@		
-012d6e5c	standin	D2_standin_vftable	EntityScriptBinding_00d9ffd0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d9ffd0@@6B@ (00d9ffd0)		00d9ffd0	??_7CActiveEntityScript@EntityScriptBinding_00d9ffd0@@6B@		
-012d7844	standin	D2_standin_vftable	EntityScriptBinding_00da8320::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00da8320@@6B@ (00da8320)		00da8320	??_7CActiveEntityScript@EntityScriptBinding_00da8320@@6B@		
-012d95b0	standin	D2_standin_vftable	EntityScriptBinding_00db8520::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00db8520@@6B@ (00db8520)		00db8520	??_7CActiveEntityScript@EntityScriptBinding_00db8520@@6B@		
-012d9f9c	standin	D2_standin_vftable	EntityScriptBinding_00dc0170::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dc0170@@6B@ (00dc0170)		00dc0170	??_7CActiveEntityScript@EntityScriptBinding_00dc0170@@6B@		
-012daa38	standin	D2_standin_vftable	EntityScriptBinding_00dc8700::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dc8700@@6B@ (00dc8700)		00dc8700	??_7CActiveEntityScript@EntityScriptBinding_00dc8700@@6B@		
-012db50c	standin	D2_standin_vftable	EntityScriptBinding_00dcf790::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dcf790@@6B@ (00dcf790)		00dcf790	??_7CActiveEntityScript@EntityScriptBinding_00dcf790@@6B@		
-012dc584	standin	D2_standin_vftable	EntityScriptBinding_00dd9300::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dd9300@@6B@ (00dd9300)		00dd9300	??_7CActiveEntityScript@EntityScriptBinding_00dd9300@@6B@		
-012dca80	standin	D2_standin_vftable	EntityScriptBinding_00ddc7d0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00ddc7d0@@6B@ (00ddc7d0)		00ddc7d0	??_7CActiveEntityScript@EntityScriptBinding_00ddc7d0@@6B@		
-012dcd2c	standin	D2_standin_vftable	EntityScriptBinding_00ddeee0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00ddeee0@@6B@ (00ddeee0)		00ddeee0	??_7CActiveEntityScript@EntityScriptBinding_00ddeee0@@6B@		
-012ddc04	standin	D2_standin_vftable	EntityScriptBinding_00dec5b0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dec5b0@@6B@ (00dec5b0)		00dec5b0	??_7CActiveEntityScript@EntityScriptBinding_00dec5b0@@6B@		
-012ddf08	standin	D2_standin_vftable	EntityScriptBinding_00def220::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00def220@@6B@ (00def220)		00def220	??_7CActiveEntityScript@EntityScriptBinding_00def220@@6B@		
-012de350	standin	D2_standin_vftable	EntityScriptBinding_00df3550::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00df3550@@6B@ (00df3550)		00df3550	??_7CActiveEntityScript@EntityScriptBinding_00df3550@@6B@		
-012de5e4	standin	D2_standin_vftable	EntityScriptBinding_00df4a50::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00df4a50@@6B@ (00df4a50)		00df4a50	??_7CActiveEntityScript@EntityScriptBinding_00df4a50@@6B@		
-012dee4c	standin	D2_standin_vftable	EntityScriptBinding_00dfc100::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dfc100@@6B@ (00dfc100)		00dfc100	??_7CActiveEntityScript@EntityScriptBinding_00dfc100@@6B@		
-012df7d4	standin	D2_standin_vftable	EntityScriptBinding_00e05170::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00e05170@@6B@ (00e05170)		00e05170	??_7CActiveEntityScript@EntityScriptBinding_00e05170@@6B@		
-012f6a8c	standin	D2_standin_vftable	EntityScriptBinding_00efad80::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efad80@@6B@ (00efad80)		00efad80	??_7CActiveEntityScript@EntityScriptBinding_00efad80@@6B@		
-012f6bb8	standin	D2_standin_vftable	EntityScriptBinding_00efb9c0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efb9c0@@6B@ (00efb9c0)		00efb9c0	??_7CActiveEntityScript@EntityScriptBinding_00efb9c0@@6B@		
-012f6c3c	standin	D2_standin_vftable	EntityScriptBinding_00efbf80::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efbf80@@6B@ (00efbf80)		00efbf80	??_7CActiveEntityScript@EntityScriptBinding_00efbf80@@6B@		
-012f6e60	standin	D2_standin_vftable	EntityScriptBinding_00efda90::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efda90@@6B@ (00efda90)		00efda90	??_7CActiveEntityScript@EntityScriptBinding_00efda90@@6B@		
-012f7038	standin	D2_standin_vftable	EntityScriptBinding_00eff5c0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00eff5c0@@6B@ (00eff5c0)		00eff5c0	??_7CActiveEntityScript@EntityScriptBinding_00eff5c0@@6B@		
-012f72a8	standin	D2_standin_vftable	EntityScriptBinding_00f01150::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00f01150@@6B@ (00f01150)		00f01150	??_7CActiveEntityScript@EntityScriptBinding_00f01150@@6B@		
-012f7354	standin	D2_standin_vftable	EntityScriptBinding_00f01d20::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00f01d20@@6B@ (00f01d20)		00f01d20	??_7CActiveEntityScript@EntityScriptBinding_00f01d20@@6B@		
-012f8178	standin	D2_standin_vftable	EntityScriptBinding_00f09b10::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00f09b10@@6B@ (00f09b10)		00f09b10	??_7CActiveEntityScript@EntityScriptBinding_00f09b10@@6B@		
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	unit	note
+0122f854	standin	D2_standin_vftable	NUISystem::CYesNo	vft	no_row	data			??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@ (0041cadc)		0041cadc	??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@		group:NUISystem::CYesNo	
+0122f85c	standin	D2_standin_vftable	NUISystem::CYesNo	vft	no_row	data			??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@ (0041cadc)		0041cadc	??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@		group:NUISystem::CYesNo	
+0122f884	standin	D2_standin_vftable	NUISystem::CYesNo	vft	no_row	data			??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@ (0041cadc)		0041cadc	??_7CYesNo@NUISystem@@6BCComponentRoot_Retail@1@@		group:NUISystem::CYesNo	
+0122fac8	standin	D2_standin_vftable	NUISystem::COk	vft	no_row	data			??_7COk@NUISystem@@6BCComponentBase3_Retail@1@@ (0041cb70)		0041cb70	??_7COk@NUISystem@@6BCComponentBase3_Retail@1@@		group:NUISystem::COk	
+0122fad0	standin	D2_standin_vftable	NUISystem::COk	vft	no_row	data			??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@ (0041cb70)		0041cb70	??_7COk@NUISystem@@6BCComponentBase2_Retail@1@@		group:NUISystem::COk	
+0122faf4	standin	D2_standin_vftable	NUISystem::COk	vft	no_row	data			??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@ (0041cb70)		0041cb70	??_7COk@NUISystem@@6BCComponentRoot_Retail@1@@		group:NUISystem::COk	
+0122fd34	standin	D2_standin_vftable	NUISystem::CControllerDisconnect	vft	no_row	data			??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@ (0041cbe4)		0041cbe4	??_7CControllerDisconnect@NUISystem@@6BCComponentBase3_Retail@1@@		group:NUISystem::CControllerDisconnect	
+0122fd3c	standin	D2_standin_vftable	NUISystem::CControllerDisconnect	vft	no_row	data			??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@ (0041cbe4)		0041cbe4	??_7CControllerDisconnect@NUISystem@@6BCComponentBase2_Retail@1@@		group:NUISystem::CControllerDisconnect	
+0122fd64	standin	D2_standin_vftable	NUISystem::CControllerDisconnect	vft	no_row	data			??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@ (0041cbe4)		0041cbe4	??_7CControllerDisconnect@NUISystem@@6BCComponentRoot_Retail@1@@		group:NUISystem::CControllerDisconnect	
+012b1b40	standin	D2_standin_vftable	CVtable_012b1b40	vft	no_row	data			??_7CVtable_012b1b40@@6B@ (00c08d20)		00c08d20	??_7CVtable_012b1b40@@6B@		group:CVtable_012b1b40	
+012b1b70	standin	D2_standin_vftable	CParam_012b1b70	vft	no_row	data			??_7CParam_012b1b70@@6B@ (00c091a0)		00c091a0	??_7CParam_012b1b70@@6B@		group:CParam_012b1b70	
+012b1c88	standin	D2_standin_vftable	CParam_012b1c88	vft	no_row	data			??_7CParam_012b1c88@@6B@ (00c0a0a0)		00c0a0a0	??_7CParam_012b1c88@@6B@		group:CParam_012b1c88	
+012b1d44	standin	D2_standin_vftable	CParam_012b1d44	vft	no_row	data			??_7CParam_012b1d44@@6B@ (00c0a3b0)		00c0a3b0	??_7CParam_012b1d44@@6B@		group:CParam_012b1d44	
+012b2240	standin	D2_standin_vftable	CTorrentVisitor_00c0ea70	vft	no_row	data			??_7CTorrentVisitor_00c0ea70@@6B@ (00c0ea70)		00c0ea70	??_7CTorrentVisitor_00c0ea70@@6B@		group:CTorrentVisitor_00c0ea70	
+012b2348	standin	D2_standin_vftable	CParam_012b2348	vft	no_row	data			??_7CParam_012b2348@@6B@ (00c0f4e0)		00c0f4e0	??_7CParam_012b2348@@6B@		group:CParam_012b2348	
+012b2398	standin	D2_standin_vftable	CParam_012b2398	vft	no_row	data			??_7CParam_012b2398@@6B@ (00c0f6e0)		00c0f6e0	??_7CParam_012b2398@@6B@		group:CParam_012b2398	
+012b23e8	standin	D2_standin_vftable	CParam_012b23e8	vft	no_row	data			??_7CParam_012b23e8@@6B@ (00c0f8e0)		00c0f8e0	??_7CParam_012b23e8@@6B@		group:CParam_012b23e8	
+012b2438	standin	D2_standin_vftable	CParam_012b2438	vft	no_row	data			??_7CParam_012b2438@@6B@ (00c0fae0)		00c0fae0	??_7CParam_012b2438@@6B@		group:CParam_012b2438	
+012b262c	standin	D2_standin_vftable	CClickVisitor_00c102b0	vft	no_row	data			??_7CClickVisitor_00c102b0@@6B@ (00c102b0)		00c102b0	??_7CClickVisitor_00c102b0@@6B@		group:CClickVisitor_00c102b0	
+012b2634	standin	D2_standin_vftable	CReleaseVisitor_00c102b0	vft	no_row	data			??_7CReleaseVisitor_00c102b0@@6B@ (00c102b0)		00c102b0	??_7CReleaseVisitor_00c102b0@@6B@		group:CReleaseVisitor_00c102b0	
+012b283c	standin	D2_standin_vftable	CParam_012b283c	vft	no_row	data			??_7CParam_012b283c@@6B@ (00c14d80)		00c14d80	??_7CParam_012b283c@@6B@		group:CParam_012b283c	
+012b28c8	standin	D2_standin_vftable	CParam_012b28c8	vft	no_row	data			??_7CParam_012b28c8@@6B@ (00c153a0)		00c153a0	??_7CParam_012b28c8@@6B@		group:CParam_012b28c8	
+012b28d0	standin	D2_standin_vftable	CParam_012b28d0	vft	no_row	data			??_7CParam_012b28d0@@6B@ (00c15450)		00c15450	??_7CParam_012b28d0@@6B@		group:CParam_012b28d0	
+012b2ab8	standin	D2_standin_vftable	CDefaultAllocator_00c166f0	vft	no_row	data			??_7CDefaultAllocator_00c166f0@@6B@ (00c166f0)		00c166f0	??_7CDefaultAllocator_00c166f0@@6B@		group:CDefaultAllocator_00c166f0	
+012b2f88	standin	D2_standin_vftable	CPartVisitor_00c19d90	vft	no_row	data			??_7CPartVisitor_00c19d90@@6B@ (00c19d90)		00c19d90	??_7CPartVisitor_00c19d90@@6B@		group:CPartVisitor_00c19d90	
+012b2f90	standin	D2_standin_vftable	CNodeVisitor_00c19d90	vft	no_row	data			??_7CNodeVisitor_00c19d90@@6B@ (00c19d90)		00c19d90	??_7CNodeVisitor_00c19d90@@6B@		group:CNodeVisitor_00c19d90	
+012b2f98	standin	D2_standin_vftable	CVtable_012b2f98	vft	no_row	data			??_7CVtable_012b2f98@@6B@ (00c19e40)		00c19e40	??_7CVtable_012b2f98@@6B@		group:CVtable_012b2f98	
+012b3224	standin	D2_standin_vftable	CVtable_012b3224	vft	no_row	data			??_7CVtable_012b3224@@6B@ (00c1b950)		00c1b950	??_7CVtable_012b3224@@6B@		group:CVtable_012b3224	
+012b3498	standin	D2_standin_vftable	CVtable_012b3498	vft	no_row	data			??_7CVtable_012b3498@@6B@ (00c1f720)		00c1f720	??_7CVtable_012b3498@@6B@		group:CVtable_012b3498	
+012b34bc	standin	D2_standin_vftable	CVtable_012b34bc	vft	no_row	data			??_7CVtable_012b34bc@@6B@ (00c1f7e0)		00c1f7e0	??_7CVtable_012b34bc@@6B@		group:CVtable_012b34bc	
+012b34e0	standin	D2_standin_vftable	CVtable_012b34e0	vft	no_row	data			??_7CVtable_012b34e0@@6B@ (00c1f8a0)		00c1f8a0	??_7CVtable_012b34e0@@6B@		group:CVtable_012b34e0	
+012b3504	standin	D2_standin_vftable	CVtable_012b3504	vft	no_row	data			??_7CVtable_012b3504@@6B@ (00c1f960)		00c1f960	??_7CVtable_012b3504@@6B@		group:CVtable_012b3504	
+012b3594	standin	D2_standin_vftable	CIntelligentPointer_00c1fcc0	vft	no_row	data			??_7CIntelligentPointer_00c1fcc0@@6B@ (00c1fcc0)		00c1fcc0	??_7CIntelligentPointer_00c1fcc0@@6B@		group:CIntelligentPointer_00c1fcc0	
+012b35b8	standin	D2_standin_vftable	CIntelligentPointer_00c1fd60	vft	no_row	data			??_7CIntelligentPointer_00c1fd60@@6B@ (00c1fd60)		00c1fd60	??_7CIntelligentPointer_00c1fd60@@6B@		group:CIntelligentPointer_00c1fd60	
+012b35dc	standin	D2_standin_vftable	CIntelligentPointer_00c1fe00	vft	no_row	data			??_7CIntelligentPointer_00c1fe00@@6B@ (00c1fe00)		00c1fe00	??_7CIntelligentPointer_00c1fe00@@6B@		group:CIntelligentPointer_00c1fe00	
+012b37dc	standin	D2_standin_vftable	CListener_00c21ba0	vft	no_row	data			??_7CListener_00c21ba0@@6B@ (00c21ba0)		00c21ba0	??_7CListener_00c21ba0@@6B@		group:CListener_00c21ba0	
+012b3840	standin	D2_standin_vftable	CFileVisitor	vft	no_row	data			??_7CFileVisitor@@6B@ (00c21f50)		00c21f50	??_7CFileVisitor@@6B@		group:CFileVisitor	
+012b3848	standin	D2_standin_vftable	CFileVisitor	vft	no_row	data			??_7CFileVisitor@@6B@ (00c21fa0)		00c21fa0,00c21ff0	??_7CFileVisitor@@6B@		group:CFileVisitor	
+012b3850	standin	D2_standin_vftable	CVtable_012b3850	vft	no_row	data			??_7CVtable_012b3850@@6B@ (00c22060)		00c22060	??_7CVtable_012b3850@@6B@		group:CVtable_012b3850	
+012b3858	standin	D2_standin_vftable	CVtable_012b3858	vft	no_row	data			??_7CVtable_012b3858@@6B@ (00c22240)		00c22240	??_7CVtable_012b3858@@6B@		group:CVtable_012b3858	
+012b3aac	standin	D2_standin_vftable	CParam_012b3aac	vft	no_row	data			??_7CParam_012b3aac@@6B@ (00c24320)		00c24320	??_7CParam_012b3aac@@6B@		group:CParam_012b3aac	
+012b3ab4	standin	D2_standin_vftable	CParam_012b3ab4	vft	no_row	data			??_7CParam_012b3ab4@@6B@ (00c243d0)		00c243d0	??_7CParam_012b3ab4@@6B@		group:CParam_012b3ab4	
+012b3abc	standin	D2_standin_vftable	CParam_012b3abc	vft	no_row	data			??_7CParam_012b3abc@@6B@ (00c24480)		00c24480	??_7CParam_012b3abc@@6B@		group:CParam_012b3abc	
+012b3ba0	standin	D2_standin_vftable	CParam_012b3ba0	vft	no_row	data			??_7CParam_012b3ba0@@6B@ (00c24940)		00c24940	??_7CParam_012b3ba0@@6B@		group:CParam_012b3ba0	
+012b3bf0	standin	D2_standin_vftable	CParam_012b3bf0	vft	no_row	data			??_7CParam_012b3bf0@@6B@ (00c24b40)		00c24b40	??_7CParam_012b3bf0@@6B@		group:CParam_012b3bf0	
+012b3fa0	standin	D2_standin_vftable	(global)	vft	no_row	data			?g_vtbl_c25a20@@3HA (00c25a20)		00c25a20	?g_vtbl_c25a20@@3HA			
+012b4010	standin	D2_standin_vftable	CChainNode_00c26c10	vft	no_row	data			??_7CChainNode_00c26c10@@6B@ (00c26c10)		00c26c10	??_7CChainNode_00c26c10@@6B@		group:CChainNode_00c26c10	
+012b4018	standin	D2_standin_vftable	CLink_012b4018	vft	no_row	data			??_7CLink_012b4018@@6B@ (00c26a30)		00c26a30	??_7CLink_012b4018@@6B@		group:CLink_012b4018	
+012b401c	standin	D2_standin_vftable	CVtable_012b401c	vft	no_row	data			??_7CVtable_012b401c@@6B@ (00c26a30)		00c26a30	??_7CVtable_012b401c@@6B@		group:CVtable_012b401c	
+012b4024	standin	D2_standin_vftable	CChainNode_00c27070	vft	no_row	data			??_7CChainNode_00c27070@@6B@ (00c27070)		00c27070	??_7CChainNode_00c27070@@6B@		group:CChainNode_00c27070	
+012b402c	standin	D2_standin_vftable	CLink_012b402c	vft	no_row	data			??_7CLink_012b402c@@6B@ (00c26e90)		00c26e90	??_7CLink_012b402c@@6B@		group:CLink_012b402c	
+012b4030	standin	D2_standin_vftable	CVtable_012b4030	vft	no_row	data			??_7CVtable_012b4030@@6B@ (00c26e90)		00c26e90	??_7CVtable_012b4030@@6B@		group:CVtable_012b4030	
+012b4168	standin	D2_standin_vftable	CParam_012b4168	vft	no_row	data			??_7CParam_012b4168@@6B@ (00c2a700)		00c2a700	??_7CParam_012b4168@@6B@		group:CParam_012b4168	
+012b4170	standin	D2_standin_vftable	CParam_012b4170	vft	no_row	data			??_7CParam_012b4170@@6B@ (00c2a750)		00c2a750	??_7CParam_012b4170@@6B@		group:CParam_012b4170	
+012b4180	standin	D2_standin_vftable	CVtable_012b4180	vft	no_row	data			??_7CVtable_012b4180@@6B@ (00c2a690)		00c2a690	??_7CVtable_012b4180@@6B@		group:CVtable_012b4180	
+012b4188	standin	D2_standin_vftable	CVtable_012b4188	vft	no_row	data			??_7CVtable_012b4188@@6B@ (00c2a6b0)		00c2a6b0	??_7CVtable_012b4188@@6B@		group:CVtable_012b4188	
+012b4250	standin	D2_standin_vftable	CParam_012b4250	vft	no_row	data			??_7CParam_012b4250@@6B@ (00c2b030)		00c2b030	??_7CParam_012b4250@@6B@		group:CParam_012b4250	
+012b4258	standin	D2_standin_vftable	CParam_012b4258	vft	no_row	data			??_7CParam_012b4258@@6B@ (00c2b0d0)		00c2b0d0	??_7CParam_012b4258@@6B@		group:CParam_012b4258	
+012b4260	standin	D2_standin_vftable	CParam_012b4260	vft	no_row	data			??_7CParam_012b4260@@6B@ (00c2b180)		00c2b180	??_7CParam_012b4260@@6B@		group:CParam_012b4260	
+012b44b0	standin	D2_standin_vftable	CParam_012b44b0	vft	no_row	data			??_7CParam_012b44b0@@6B@ (00c2bca0)		00c2bca0	??_7CParam_012b44b0@@6B@		group:CParam_012b44b0	
+012b44b8	standin	D2_standin_vftable	CVtable_012b44b8	vft	no_row	data			??_7CVtable_012b44b8@@6B@ (00c2bc60)		00c2bc60	??_7CVtable_012b44b8@@6B@		group:CVtable_012b44b8	
+012b44c0	standin	D2_standin_vftable	CVtable_012b44c0	vft	no_row	data			??_7CVtable_012b44c0@@6B@ (00c2bc80)		00c2bc80	??_7CVtable_012b44c0@@6B@		group:CVtable_012b44c0	
+012b4508	standin	D2_standin_vftable	CParam_012b4508	vft	no_row	data			??_7CParam_012b4508@@6B@ (00c2c0d0)		00c2c0d0	??_7CParam_012b4508@@6B@		group:CParam_012b4508	
+012b4664	standin	D2_standin_vftable	CParam_012b4664	vft	no_row	data			??_7CParam_012b4664@@6B@ (00c2cb80)		00c2cb80	??_7CParam_012b4664@@6B@		group:CParam_012b4664	
+012b4780	standin	D2_standin_vftable	CParam_012b4780	vft	no_row	data			??_7CParam_012b4780@@6B@ (00c2ddf0)		00c2ddf0	??_7CParam_012b4780@@6B@		group:CParam_012b4780	
+012b497c	standin	D2_standin_vftable	CUnprovenTransferVisitor_00C2ED90	vft	no_row	data			??_7CUnprovenTransferVisitor_00C2ED90@@6B@ (00c2ee20)		00c2ee20	??_7CUnprovenTransferVisitor_00C2ED90@@6B@		group:CUnprovenTransferVisitor_00C2ED90	
+012b4984	standin	D2_standin_vftable	CUnprovenTransferVisitor_00C2EDC0	vft	no_row	data			??_7CUnprovenTransferVisitor_00C2EDC0@@6B@ (00c2ee40)		00c2ee40	??_7CUnprovenTransferVisitor_00C2EDC0@@6B@		group:CUnprovenTransferVisitor_00C2EDC0	
+012b498c	standin	D2_standin_vftable	CUnprovenTransferVisitor_00C2EDF0	vft	no_row	data			??_7CUnprovenTransferVisitor_00C2EDF0@@6B@ (00c2ee60)		00c2ee60	??_7CUnprovenTransferVisitor_00C2EDF0@@6B@		group:CUnprovenTransferVisitor_00C2EDF0	
+012b4a58	standin	D2_standin_vftable	CParam_012b4a58	vft	no_row	data			??_7CParam_012b4a58@@6B@ (00c2f980)		00c2f980	??_7CParam_012b4a58@@6B@		group:CParam_012b4a58	
+012b4a60	standin	D2_standin_vftable	CParam_012b4a60	vft	no_row	data			??_7CParam_012b4a60@@6B@ (00c2fbd0)		00c2fbd0	??_7CParam_012b4a60@@6B@		group:CParam_012b4a60	
+012b4a68	standin	D2_standin_vftable	CParam_012b4a68	vft	no_row	data			??_7CParam_012b4a68@@6B@ (00c2fe20)		00c2fe20	??_7CParam_012b4a68@@6B@		group:CParam_012b4a68	
+012b4c28	standin	D2_standin_vftable	CScriptVisitor_00c308a0	vft	no_row	data			??_7CScriptVisitor_00c308a0@@6B@ (00c308a0)		00c308a0	??_7CScriptVisitor_00c308a0@@6B@		group:CScriptVisitor_00c308a0	
+012b4c70	standin	D2_standin_vftable	CParam_012b4c70	vft	no_row	data			??_7CParam_012b4c70@@6B@ (00c30be0)		00c30be0	??_7CParam_012b4c70@@6B@		group:CParam_012b4c70	
+012b4d40	standin	D2_standin_vftable	CSampleTableReader_012b4d40	vft	no_row	data			??_7CSampleTableReader_012b4d40@@6B@ (00c30f60)		00c30f60	??_7CSampleTableReader_012b4d40@@6B@		group:CSampleTableReader_012b4d40	
+012b4f4c	standin	D2_standin_vftable	CVtable_012b4f4c	vft	no_row	data			??_7CVtable_012b4f4c@@6B@ (00c32fc0)		00c32fc0	??_7CVtable_012b4f4c@@6B@		group:CVtable_012b4f4c	
+012b4f60	standin	D2_standin_vftable	CVtable_012b4f60	vft	no_row	data			??_7CVtable_012b4f60@@6B@ (00c330a0)		00c330a0	??_7CVtable_012b4f60@@6B@		group:CVtable_012b4f60	
+012b4f74	standin	D2_standin_vftable	CVtable_012b4f74	vft	no_row	data			??_7CVtable_012b4f74@@6B@ (00c3c3b0)		00c33120,00c3c3b0	??_7CVtable_012b4f74@@6B@		group:CVtable_012b4f74	
+012b4fac	standin	D2_standin_vftable	CChunkedFileChunk_00c347b0	vft	no_row	data			??_7CChunkedFileChunk_00c347b0@@6B@ (00c347b0)		00c347b0	??_7CChunkedFileChunk_00c347b0@@6B@		group:CChunkedFileChunk_00c347b0	
+012b50d4	standin	D2_standin_vftable	CParam_012b50d4	vft	no_row	data			??_7CParam_012b50d4@@6B@ (00c36340)		00c36340	??_7CParam_012b50d4@@6B@		group:CParam_012b50d4	
+012b50dc	standin	D2_standin_vftable	CParam_012b50dc	vft	no_row	data			??_7CParam_012b50dc@@6B@ (00c36390)		00c36390	??_7CParam_012b50dc@@6B@		group:CParam_012b50dc	
+012b50e4	standin	D2_standin_vftable	CVtable_012b50e4	vft	no_row	data			??_7CVtable_012b50e4@@6B@ (00c362d0)		00c362d0	??_7CVtable_012b50e4@@6B@		group:CVtable_012b50e4	
+012b5130	standin	D2_standin_vftable	CParam_012b5130	vft	no_row	data			??_7CParam_012b5130@@6B@ (00c368c0)		00c368c0	??_7CParam_012b5130@@6B@		group:CParam_012b5130	
+012b51c8	standin	D2_standin_vftable	CParam_012b51c8	vft	no_row	data			??_7CParam_012b51c8@@6B@ (00c36db0)		00c36db0	??_7CParam_012b51c8@@6B@		group:CParam_012b51c8	
+012b51d0	standin	D2_standin_vftable	CVtable_012b51d0	vft	no_row	data			??_7CVtable_012b51d0@@6B@ (00c36d60)		00c36d60	??_7CVtable_012b51d0@@6B@		group:CVtable_012b51d0	
+012b51d8	standin	D2_standin_vftable	CParam_012b51d8	vft	no_row	data			??_7CParam_012b51d8@@6B@ (00c36e50)		00c36e50	??_7CParam_012b51d8@@6B@		group:CParam_012b51d8	
+012b5284	standin	D2_standin_vftable	CSliderVisitor_00c37bf0	vft	no_row	data			??_7CSliderVisitor_00c37bf0@@6B@ (00c37bf0)		00c37bf0	??_7CSliderVisitor_00c37bf0@@6B@		group:CSliderVisitor_00c37bf0	
+012b528c	standin	D2_standin_vftable	CVtable_012b528c	vft	no_row	data			??_7CVtable_012b528c@@6B@ (00c37bd0)		00c37bd0	??_7CVtable_012b528c@@6B@		group:CVtable_012b528c	
+012b52d8	standin	D2_standin_vftable	CParam_012b52d8	vft	no_row	data			??_7CParam_012b52d8@@6B@ (00c38070)		00c38070	??_7CParam_012b52d8@@6B@		group:CParam_012b52d8	
+012b53b0	standin	D2_standin_vftable	CConstraintRepeat_00c38470	vft	no_row	data			??_7CConstraintRepeat_00c38470@@6B@ (00c38470)		00c38470,00c38570	??_7CConstraintRepeat_00c38470@@6B@		group:CConstraintRepeat_00c38470	
+012b5484	standin	D2_standin_vftable	CUnprovenBase_00c39d30	vft	no_row	data			??_7CUnprovenBase_00c39d30@@6B@ (00c39d30)		00c39d30	??_7CUnprovenBase_00c39d30@@6B@		group:CUnprovenBase_00c39d30	
+012b5494	standin	D2_standin_vftable	CSlotTable_00c39f10	vft	no_row	data			??_7CSlotTable_00c39f10@@6B@ (00c39f10)		00c39f10	??_7CSlotTable_00c39f10@@6B@		group:CSlotTable_00c39f10	
+012b54a4	standin	D2_standin_vftable	CSlotTable_00c3a110	vft	no_row	data			??_7CSlotTable_00c3a110@@6B@ (00c3a110)		00c3a110	??_7CSlotTable_00c3a110@@6B@		group:CSlotTable_00c3a110	
+012b54b4	standin	D2_standin_vftable	CSlotTable_00c3a310	vft	no_row	data			??_7CSlotTable_00c3a310@@6B@ (00c3a310)		00c3a310	??_7CSlotTable_00c3a310@@6B@		group:CSlotTable_00c3a310	
+012b54c4	standin	D2_standin_vftable	CUnprovenBase_00c3a520	vft	no_row	data			??_7CUnprovenBase_00c3a520@@6B@ (00c3a520)		00c3a520	??_7CUnprovenBase_00c3a520@@6B@		group:CUnprovenBase_00c3a520	
+012b5528	standin	D2_standin_vftable	CParam_012b5528	vft	no_row	data			??_7CParam_012b5528@@6B@ (00c3adf0)		00c3adf0	??_7CParam_012b5528@@6B@		group:CParam_012b5528	
+012b5600	standin	D2_standin_vftable	CParam_012b5600	vft	no_row	data			??_7CParam_012b5600@@6B@ (00c3b380)		00c3b380	??_7CParam_012b5600@@6B@		group:CParam_012b5600	
+012b5860	standin	D2_standin_vftable	CVtable_012b5860	vft	no_row	data			??_7CVtable_012b5860@@6B@ (00c3c590)		00c3c590,00c3c5c0	??_7CVtable_012b5860@@6B@		group:CVtable_012b5860	
+012b7b88	standin	D2_standin_vftable	CAIStateGroup_Derived_00c44580	vft	no_row	data			??_7CAIStateGroup_Derived_00c44580@@6B@ (00c44580)		00c44580	??_7CAIStateGroup_Derived_00c44580@@6B@		group:CAIStateGroup_Derived_00c44580	
+012b7bbc	standin	D2_standin_vftable	CVtable_012b7bbc	vft	no_row	data			??_7CVtable_012b7bbc@@6B@ (00c44da0)		00c44da0	??_7CVtable_012b7bbc@@6B@		group:CVtable_012b7bbc	
+012b7c08	standin	D2_standin_vftable	CParam_012b7c08	vft	no_row	data			??_7CParam_012b7c08@@6B@ (00c45220)		00c45220	??_7CParam_012b7c08@@6B@		group:CParam_012b7c08	
+012b7da8	standin	D2_standin_vftable	CParam_012b7da8	vft	no_row	data			??_7CParam_012b7da8@@6B@ (00c46af0)		00c46af0	??_7CParam_012b7da8@@6B@		group:CParam_012b7da8	
+012b7e50	standin	D2_standin_vftable	CVtable_012b7e50	vft	no_row	data			??_7CVtable_012b7e50@@6B@ (00c46ff0)		00c46ff0	??_7CVtable_012b7e50@@6B@		group:CVtable_012b7e50	
+012b7e58	standin	D2_standin_vftable	CVtable_012b7e58	vft	no_row	data			??_7CVtable_012b7e58@@6B@ (00c47010)		00c47010	??_7CVtable_012b7e58@@6B@		group:CVtable_012b7e58	
+012b7e60	standin	D2_standin_vftable	CVtable_012b7e60	vft	no_row	data			??_7CVtable_012b7e60@@6B@ (00c47030)		00c47030	??_7CVtable_012b7e60@@6B@		group:CVtable_012b7e60	
+012b7ee8	standin	D2_standin_vftable	CParam_012b7ee8	vft	no_row	data			??_7CParam_012b7ee8@@6B@ (00c47830)		00c47830	??_7CParam_012b7ee8@@6B@		group:CParam_012b7ee8	
+012b7ef0	standin	D2_standin_vftable	CParam_012b7ef0	vft	no_row	data			??_7CParam_012b7ef0@@6B@ (00c478e0)		00c478e0	??_7CParam_012b7ef0@@6B@		group:CParam_012b7ef0	
+012b8138	standin	D2_standin_vftable	CCodaFrameStreamer_00c49650	vft	no_row	data			??_7CCodaFrameStreamer_00c49650@@6B@ (00c49650)		00c49650,00c49820	??_7CCodaFrameStreamer_00c49650@@6B@		group:CCodaFrameStreamer_00c49650	
+012b9584	standin	D2_standin_vftable	CVtable_012b9584	vft	no_row	data			??_7CVtable_012b9584@@6B@ (00c6afc0)		00c6a650,00c6afc0	??_7CVtable_012b9584@@6B@		group:CVtable_012b9584	
+012b95c4	standin	D2_standin_vftable	(global)	vft	no_row	data			?CSimpleMemoryPool_vtbl@@3QAXA (00c6ad70)		00c6ad70	?CSimpleMemoryPool_vtbl@@3QAXA			
+012bedcc	standin	D2_standin_vftable	CVtable_012bedcc	vft	no_row	data			??_7CVtable_012bedcc@@6B@ (00c701d0)		00c70120,00c701d0	??_7CVtable_012bedcc@@6B@		group:CVtable_012bedcc	
+012bede0	standin	D2_standin_vftable	CVtable_012bede0	vft	no_row	data			??_7CVtable_012bede0@@6B@ (00c70bb0)		00c70b00,00c70bb0	??_7CVtable_012bede0@@6B@		group:CVtable_012bede0	
+012bf014	standin	D2_standin_vftable	CVtable_012bf014	vft	no_row	data			??_7CVtable_012bf014@@6B@ (00c73ef0)		00c73ef0	??_7CVtable_012bf014@@6B@		group:CVtable_012bf014	
+012bf0c8	standin	D2_standin_vftable	CVtable_012bf0c8	vft	no_row	data			??_7CVtable_012bf0c8@@6B@ (00c77440)		00c77440,00c775a0	??_7CVtable_012bf0c8@@6B@		group:CVtable_012bf0c8	
+012bf1dc	standin	D2_standin_vftable	CVtable_012bf1dc	vft	no_row	data			??_7CVtable_012bf1dc@@6B@ (00c888f0)		00c888f0	??_7CVtable_012bf1dc@@6B@		group:CVtable_012bf1dc	
+012bf1f4	standin	D2_standin_vftable	CVtable_012bf1f4	vft	no_row	data			??_7CVtable_012bf1f4@@6B@ (00c88a30)		00c88a30	??_7CVtable_012bf1f4@@6B@		group:CVtable_012bf1f4	
+012bf388	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType3@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType3@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType3@@@		group:CEnginePrimitiveTypeInfoOwned_00ca4f40	census_status=standin
+012bf3ac	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType2@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType2@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType2@@@		group:CEnginePrimitiveTypeInfoOwned_00ca4f40	census_status=standin
+012bf3c0	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType1@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType1@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType1@@@		group:CEnginePrimitiveTypeInfoOwned_00ca4f40	census_status=standin
+012bf408	split_unknown	D2_standin_vftable	CEnginePrimitiveTypeInfoOwned_00ca4f40	vft	no_row	data			??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType0@@@ (00ca4f40) || ??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType0@@@ (00ca4f40)		00ca4f40	??_7CEnginePrimitiveTypeInfoOwned_00ca4f40@@6BIPrimitiveType0@@@		group:CEnginePrimitiveTypeInfoOwned_00ca4f40	census_status=standin
+012c3578	standin	D2_standin_vftable	ExternalRetry_00ce0ef0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@ExternalRetry_00ce0ef0@@6B@ (00ce0ef0)		00ce0ef0	??_7CActiveEntityScript@ExternalRetry_00ce0ef0@@6B@		group:ExternalRetry_00ce0ef0::CActiveEntityScript	
+012d3978	standin	D2_standin_vftable	EntityScriptBinding_00d7c2e0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d7c2e0@@6B@ (00d7c2e0)		00d7c2e0	??_7CActiveEntityScript@EntityScriptBinding_00d7c2e0@@6B@		group:EntityScriptBinding_00d7c2e0::CActiveEntityScript	
+012d3fe0	standin	D2_standin_vftable	EntityScriptBinding_00d7fab0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d7fab0@@6B@ (00d7fab0)		00d7fab0	??_7CActiveEntityScript@EntityScriptBinding_00d7fab0@@6B@		group:EntityScriptBinding_00d7fab0::CActiveEntityScript	
+012d4428	standin	D2_standin_vftable	EntityScriptBinding_00d82210::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d82210@@6B@ (00d82210)		00d82210	??_7CActiveEntityScript@EntityScriptBinding_00d82210@@6B@		group:EntityScriptBinding_00d82210::CActiveEntityScript	
+012d47c0	standin	D2_standin_vftable	EntityScriptBinding_00d844a0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@ (00d844a0)		00d844a0	??_7CActiveEntityScript@EntityScriptBinding_00d844a0@@6B@		group:EntityScriptBinding_00d844a0::CActiveEntityScript	
+012d4f84	standin	D2_standin_vftable	EntityScriptBinding_00d89580::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d89580@@6B@ (00d89580)		00d89580	??_7CActiveEntityScript@EntityScriptBinding_00d89580@@6B@		group:EntityScriptBinding_00d89580::CActiveEntityScript	
+012d5114	standin	D2_standin_vftable	EntityScriptBinding_00d8a960::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d8a960@@6B@ (00d8a960)		00d8a960	??_7CActiveEntityScript@EntityScriptBinding_00d8a960@@6B@		group:EntityScriptBinding_00d8a960::CActiveEntityScript	
+012d5b70	standin	D2_standin_vftable	EntityScriptBinding_00d915b0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d915b0@@6B@ (00d915b0)		00d915b0	??_7CActiveEntityScript@EntityScriptBinding_00d915b0@@6B@		group:EntityScriptBinding_00d915b0::CActiveEntityScript	
+012d6c44	standin	D2_standin_vftable	EntityScriptBinding_00d9d930::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@ (00d9d930)		00d9d930	??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@		group:EntityScriptBinding_00d9d930::CActiveEntityScript	
+012d6e5c	standin	D2_standin_vftable	EntityScriptBinding_00d9ffd0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00d9ffd0@@6B@ (00d9ffd0)		00d9ffd0	??_7CActiveEntityScript@EntityScriptBinding_00d9ffd0@@6B@		group:EntityScriptBinding_00d9ffd0::CActiveEntityScript	
+012d7844	standin	D2_standin_vftable	EntityScriptBinding_00da8320::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00da8320@@6B@ (00da8320)		00da8320	??_7CActiveEntityScript@EntityScriptBinding_00da8320@@6B@		group:EntityScriptBinding_00da8320::CActiveEntityScript	
+012d95b0	standin	D2_standin_vftable	EntityScriptBinding_00db8520::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00db8520@@6B@ (00db8520)		00db8520	??_7CActiveEntityScript@EntityScriptBinding_00db8520@@6B@		group:EntityScriptBinding_00db8520::CActiveEntityScript	
+012d9f9c	standin	D2_standin_vftable	EntityScriptBinding_00dc0170::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dc0170@@6B@ (00dc0170)		00dc0170	??_7CActiveEntityScript@EntityScriptBinding_00dc0170@@6B@		group:EntityScriptBinding_00dc0170::CActiveEntityScript	
+012daa38	standin	D2_standin_vftable	EntityScriptBinding_00dc8700::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dc8700@@6B@ (00dc8700)		00dc8700	??_7CActiveEntityScript@EntityScriptBinding_00dc8700@@6B@		group:EntityScriptBinding_00dc8700::CActiveEntityScript	
+012db50c	standin	D2_standin_vftable	EntityScriptBinding_00dcf790::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dcf790@@6B@ (00dcf790)		00dcf790	??_7CActiveEntityScript@EntityScriptBinding_00dcf790@@6B@		group:EntityScriptBinding_00dcf790::CActiveEntityScript	
+012dc584	standin	D2_standin_vftable	EntityScriptBinding_00dd9300::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dd9300@@6B@ (00dd9300)		00dd9300	??_7CActiveEntityScript@EntityScriptBinding_00dd9300@@6B@		group:EntityScriptBinding_00dd9300::CActiveEntityScript	
+012dca80	standin	D2_standin_vftable	EntityScriptBinding_00ddc7d0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00ddc7d0@@6B@ (00ddc7d0)		00ddc7d0	??_7CActiveEntityScript@EntityScriptBinding_00ddc7d0@@6B@		group:EntityScriptBinding_00ddc7d0::CActiveEntityScript	
+012dcd2c	standin	D2_standin_vftable	EntityScriptBinding_00ddeee0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00ddeee0@@6B@ (00ddeee0)		00ddeee0	??_7CActiveEntityScript@EntityScriptBinding_00ddeee0@@6B@		group:EntityScriptBinding_00ddeee0::CActiveEntityScript	
+012ddc04	standin	D2_standin_vftable	EntityScriptBinding_00dec5b0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dec5b0@@6B@ (00dec5b0)		00dec5b0	??_7CActiveEntityScript@EntityScriptBinding_00dec5b0@@6B@		group:EntityScriptBinding_00dec5b0::CActiveEntityScript	
+012ddf08	standin	D2_standin_vftable	EntityScriptBinding_00def220::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00def220@@6B@ (00def220)		00def220	??_7CActiveEntityScript@EntityScriptBinding_00def220@@6B@		group:EntityScriptBinding_00def220::CActiveEntityScript	
+012de350	standin	D2_standin_vftable	EntityScriptBinding_00df3550::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00df3550@@6B@ (00df3550)		00df3550	??_7CActiveEntityScript@EntityScriptBinding_00df3550@@6B@		group:EntityScriptBinding_00df3550::CActiveEntityScript	
+012de5e4	standin	D2_standin_vftable	EntityScriptBinding_00df4a50::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00df4a50@@6B@ (00df4a50)		00df4a50	??_7CActiveEntityScript@EntityScriptBinding_00df4a50@@6B@		group:EntityScriptBinding_00df4a50::CActiveEntityScript	
+012dee4c	standin	D2_standin_vftable	EntityScriptBinding_00dfc100::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00dfc100@@6B@ (00dfc100)		00dfc100	??_7CActiveEntityScript@EntityScriptBinding_00dfc100@@6B@		group:EntityScriptBinding_00dfc100::CActiveEntityScript	
+012df7d4	standin	D2_standin_vftable	EntityScriptBinding_00e05170::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00e05170@@6B@ (00e05170)		00e05170	??_7CActiveEntityScript@EntityScriptBinding_00e05170@@6B@		group:EntityScriptBinding_00e05170::CActiveEntityScript	
+012f6a8c	standin	D2_standin_vftable	EntityScriptBinding_00efad80::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efad80@@6B@ (00efad80)		00efad80	??_7CActiveEntityScript@EntityScriptBinding_00efad80@@6B@		group:EntityScriptBinding_00efad80::CActiveEntityScript	
+012f6bb8	standin	D2_standin_vftable	EntityScriptBinding_00efb9c0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efb9c0@@6B@ (00efb9c0)		00efb9c0	??_7CActiveEntityScript@EntityScriptBinding_00efb9c0@@6B@		group:EntityScriptBinding_00efb9c0::CActiveEntityScript	
+012f6c3c	standin	D2_standin_vftable	EntityScriptBinding_00efbf80::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efbf80@@6B@ (00efbf80)		00efbf80	??_7CActiveEntityScript@EntityScriptBinding_00efbf80@@6B@		group:EntityScriptBinding_00efbf80::CActiveEntityScript	
+012f6e60	standin	D2_standin_vftable	EntityScriptBinding_00efda90::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00efda90@@6B@ (00efda90)		00efda90	??_7CActiveEntityScript@EntityScriptBinding_00efda90@@6B@		group:EntityScriptBinding_00efda90::CActiveEntityScript	
+012f7038	standin	D2_standin_vftable	EntityScriptBinding_00eff5c0::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00eff5c0@@6B@ (00eff5c0)		00eff5c0	??_7CActiveEntityScript@EntityScriptBinding_00eff5c0@@6B@		group:EntityScriptBinding_00eff5c0::CActiveEntityScript	
+012f72a8	standin	D2_standin_vftable	EntityScriptBinding_00f01150::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00f01150@@6B@ (00f01150)		00f01150	??_7CActiveEntityScript@EntityScriptBinding_00f01150@@6B@		group:EntityScriptBinding_00f01150::CActiveEntityScript	
+012f7354	standin	D2_standin_vftable	EntityScriptBinding_00f01d20::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00f01d20@@6B@ (00f01d20)		00f01d20	??_7CActiveEntityScript@EntityScriptBinding_00f01d20@@6B@		group:EntityScriptBinding_00f01d20::CActiveEntityScript	
+012f8178	standin	D2_standin_vftable	EntityScriptBinding_00f09b10::CActiveEntityScript	vft	no_row	data			??_7CActiveEntityScript@EntityScriptBinding_00f09b10@@6B@ (00f09b10)		00f09b10	??_7CActiveEntityScript@EntityScriptBinding_00f09b10@@6B@		group:EntityScriptBinding_00f09b10::CActiveEntityScript	

@@ -1,0 +1,39 @@
+{
+ "counts": {
+  "A/open": 2575,
+  "B/open": 4853,
+  "C/open": 3905,
+  "CODEX/open": 4956,
+  "PARKED/open": 2071,
+  "TRUTH/check": 3374
+ },
+ "moves": {
+  "group A->C": 292,
+  "group C->A": 395,
+  "group B->A": 26,
+  "group CODEX->A": 78,
+  "group C->CODEX": 18,
+  "group B->CODEX": 7,
+  "group A->CODEX": 18,
+  "group C->B": 117,
+  "group A->B": 15,
+  "group CODEX->B": 65,
+  "group CODEX->C": 111,
+  "group B->C": 65,
+  "cls A->CODEX": 24,
+  "cls C->CODEX": 41,
+  "cls B->CODEX": 25,
+  "cls CODEX->C": 43,
+  "cls C->A": 50,
+  "cls A->C": 24,
+  "cls CODEX->A": 37,
+  "cls C->B": 1,
+  "cls B->C": 8,
+  "cls B->A": 4,
+  "cls CODEX->B": 1
+ },
+ "split_units": 0,
+ "codex_exclusive_rows": 3432,
+ "shared_rows": 1064,
+ "codex_headers": 38
+}

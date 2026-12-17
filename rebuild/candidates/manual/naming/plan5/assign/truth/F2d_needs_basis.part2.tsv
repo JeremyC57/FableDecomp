@@ -1,0 +1,1017 @@
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	unit	note
+00c63690	agree_unverified	F2d_needs_basis					CEAXListener::SetReflectionsDelay	?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z	?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z (00c677c0,self)	00/c6/CEAXListener_SetReflectionsDelay_00c63690.cpp				class:CEAXListener	
+00c63750	agree_unverified	F2d_needs_basis					CEAXListener::SetReflectionsPan	?SetReflectionsPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z	?SetReflectionsPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z (00c68a50,self)	00/c6/CEAXListener_SetReflectionsPan_00c63750.cpp				class:CEAXListener	
+00c63810	agree_unverified	F2d_needs_basis					CEAXListener::SetReverb	?SetReverb@CEAXListener@@QAEJKJ_N0@Z	?SetReverb@CEAXListener@@QAEJKJ_N0@Z (00c68a50,self)	00/c6/CEAXListener_SetReverb_00c63810.cpp				class:CEAXListener	
+00c638e0	agree_unverified	F2d_needs_basis					CEAXListener::SetReverbDelay	?SetReverbDelay@CEAXListener@@QAEJKM_N0@Z	?SetReverbDelay@CEAXListener@@QAEJKM_N0@Z (00c677c0,self)	00/c6/CEAXListener_SetReverbDelay_00c638e0.cpp				class:CEAXListener	
+00c639a0	agree_unverified	F2d_needs_basis					CEAXListener::SetReverbPan	?SetReverbPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z	?SetReverbPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z (00c68a50,self)	00/c6/CEAXListener_SetReverbPan_00c639a0.cpp				class:CEAXListener	
+00c63a60	agree_unverified	F2d_needs_basis					CEAXListener::SetEchoTime	?SetEchoTime@CEAXListener@@QAEJKM_N0@Z	?SetEchoTime@CEAXListener@@QAEJKM_N0@Z (00c677c0,self)	00/c6/CEAXListener_SetEchoTime_00c63a60.cpp				class:CEAXListener	
+00c63b20	agree_unverified	F2d_needs_basis					CEAXListener::SetEchoDepth	?SetEchoDepth@CEAXListener@@QAEJKM@Z	?SetEchoDepth@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetEchoDepth_00c63b20.cpp				class:CEAXListener	
+00c63bc0	agree_unverified	F2d_needs_basis					CEAXListener::SetModulationTime	?SetModulationTime@CEAXListener@@QAEJKM_N0@Z	?SetModulationTime@CEAXListener@@QAEJKM_N0@Z (00c677c0,self)	00/c6/CEAXListener_SetModulationTime_00c63bc0.cpp				class:CEAXListener	
+00c63c80	agree_unverified	F2d_needs_basis					CEAXListener::SetModulationDepth	?SetModulationDepth@CEAXListener@@QAEJKM@Z	?SetModulationDepth@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetModulationDepth_00c63c80.cpp				class:CEAXListener	
+00c63d20	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotAirAbsorptionHF	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetSlotAirAbsorptionHF_00c63d20.cpp				class:CEAXListener	
+00c63db0	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotHFReference	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	?SetSlotHFReference@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetSlotHFReference_00c63db0.cpp				class:CEAXListener	
+00c63e50	agree_unverified	F2d_needs_basis					CEAXListener::SetLFReference	?SetLFReference@CEAXListener@@QAEJKM@Z	?SetLFReference@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetLFReference_00c63e50.cpp				class:CEAXListener	
+00c63ef0	agree_unverified	F2d_needs_basis					CEAXListener::SetRoomRolloffFactor	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetRoomRolloffFactor_00c63ef0.cpp				class:CEAXListener	
+00c63f90	agree_unverified	F2d_needs_basis					CEAXListener::SetDecayTimeScale	?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z	?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetDecayTimeScale_00c63f90.cpp				class:CEAXListener	
+00c64020	agree_unverified	F2d_needs_basis					CEAXListener::SetReflectionsScale	?SetReflectionsScale@CEAXListener@@QAEJKJ@Z	?SetReflectionsScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetReflectionsScale_00c64020.cpp				class:CEAXListener	
+00c640b0	agree_unverified	F2d_needs_basis					CEAXListener::SetReflectionsDelayScale	?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z	?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetReflectionsDelayScale_00c640b0.cpp				class:CEAXListener	
+00c64140	agree_unverified	F2d_needs_basis					CEAXListener::SetReverbScale	?SetReverbScale@CEAXListener@@QAEJKJ@Z	?SetReverbScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetReverbScale_00c64140.cpp				class:CEAXListener	
+00c641d0	agree_unverified	F2d_needs_basis					CEAXListener::SetReverbDelayScale	?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z	?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetReverbDelayScale_00c641d0.cpp				class:CEAXListener	
+00c64260	agree_unverified	F2d_needs_basis					CEAXListener::SetDecayHFLimit	?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z	?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetDecayHFLimit_00c64260.cpp				class:CEAXListener	
+00c642f0	agree_unverified	F2d_needs_basis					CEAXListener::SetEchoTimeScale	?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z	?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetEchoTimeScale_00c642f0.cpp				class:CEAXListener	
+00c64380	agree_unverified	F2d_needs_basis					CEAXListener::SetModulationTimeScale	?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z	?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z (00c68a50,self)	00/c6/CEAXListener_SetModulationTimeScale_00c64380.cpp				class:CEAXListener	
+00c647b0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetObstructionParameters	?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z	?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z (00c68510,self)	00/c6/CEAXBuffer_SetObstructionParameters_00c647b0.cpp				class:CEAXBuffer	
+00c64840	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOcclusionParameters	?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z	?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z (00c68510,self)	00/c6/CEAXBuffer_SetOcclusionParameters_00c64840.cpp				class:CEAXBuffer	
+00c64940	agree_unverified	F2d_needs_basis					CEAXBuffer::SetExclusionParameters	?SetExclusionParameters@CEAXBuffer@@QAEJPBU_EAXEXCLUSIONPROPERTIES@@@Z	?SetExclusionParameters@CEAXBuffer@@QAEJPBU_EAXEXCLUSIONPROPERTIES@@@Z (00c68510,self)	00/c6/CEAXBuffer_SetExclusionParameters_00c64940.cpp				class:CEAXBuffer	
+00c649c0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetDirect	?SetDirect@CEAXBuffer@@QAEJJ@Z	?SetDirect@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetDirect_00c649c0.cpp				class:CEAXBuffer	
+00c64a00	agree_unverified	F2d_needs_basis					CEAXBuffer::SetDirectHF	?SetDirectHF@CEAXBuffer@@QAEJJ@Z	?SetDirectHF@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetDirectHF_00c64a00.cpp				class:CEAXBuffer	
+00c64a40	agree_unverified	F2d_needs_basis					CEAXBuffer::SetRoom	?SetRoom@CEAXBuffer@@QAEJJ@Z	?SetRoom@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetRoom_00c64a40.cpp				class:CEAXBuffer	
+00c64a80	agree_unverified	F2d_needs_basis					CEAXBuffer::SetRoomHF	?SetRoomHF@CEAXBuffer@@QAEJJ@Z	?SetRoomHF@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetRoomHF_00c64a80.cpp				class:CEAXBuffer	
+00c64ac0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetObstruction	?SetObstruction@CEAXBuffer@@QAEJJ@Z	?SetObstruction@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetObstruction_00c64ac0.cpp				class:CEAXBuffer	
+00c64b00	agree_unverified	F2d_needs_basis					CEAXBuffer::SetObstructionLFRatio	?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z	?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetObstructionLFRatio_00c64b00.cpp				class:CEAXBuffer	
+00c64b70	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOcclusion	?SetOcclusion@CEAXBuffer@@QAEJJ@Z	?SetOcclusion@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetOcclusion_00c64b70.cpp				class:CEAXBuffer	
+00c64bb0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOcclusionLFRatio	?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z	?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetOcclusionLFRatio_00c64bb0.cpp				class:CEAXBuffer	
+00c64c10	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOcclusionRoomRatio	?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z	?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetOcclusionRoomRatio_00c64c10.cpp				class:CEAXBuffer	
+00c64c70	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOcclusionDirectRatio	?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z	?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetOcclusionDirectRatio_00c64c70.cpp				class:CEAXBuffer	
+00c64cd0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetExclusion	?SetExclusion@CEAXBuffer@@QAEJJ@Z	?SetExclusion@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetExclusion_00c64cd0.cpp				class:CEAXBuffer	
+00c64d10	agree_unverified	F2d_needs_basis					CEAXBuffer::SetExclusionLFRatio	?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z	?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetExclusionLFRatio_00c64d10.cpp				class:CEAXBuffer	
+00c64d70	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOutsideVolumeHF	?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z	?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z (00c67c00,self)	00/c6/CEAXBuffer_SetOutsideVolumeHF_00c64d70.cpp				class:CEAXBuffer	
+00c64db0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetDopplerFactor	?SetDopplerFactor@CEAXBuffer@@QAEJM@Z	?SetDopplerFactor@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetDopplerFactor_00c64db0.cpp				class:CEAXBuffer	
+00c64e20	agree_unverified	F2d_needs_basis					CEAXBuffer::SetRolloffFactor	?SetRolloffFactor@CEAXBuffer@@QAEJM@Z	?SetRolloffFactor@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetRolloffFactor_00c64e20.cpp				class:CEAXBuffer	
+00c64e90	agree_unverified	F2d_needs_basis					CEAXBuffer::SetRoomRolloffFactor	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetRoomRolloffFactor_00c64e90.cpp				class:CEAXBuffer	
+00c64f00	agree_unverified	F2d_needs_basis					CEAXBuffer::SetAirAbsorptionFactor	?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z	?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z (00c67c00,self)	00/c6/CEAXBuffer_SetAirAbsorptionFactor_00c64f00.cpp				class:CEAXBuffer	
+00c64f70	agree_unverified	F2d_needs_basis					CEAXBuffer::SetFlags	?SetFlags@CEAXBuffer@@QAEJK@Z	?SetFlags@CEAXBuffer@@QAEJK@Z (00c67c00,self)	00/c6/CEAXBuffer_SetFlags_00c64f70.cpp				class:CEAXBuffer	
+00c64fb0	agree_unverified	F2d_needs_basis					CEAXBuffer::SetSendParameters	?SetSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCESENDPROPERTIES@@K@Z	?SetSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCESENDPROPERTIES@@K@Z (00c68510,self)	00/c6/CEAXBuffer_SetSendParameters_00c64fb0.cpp				class:CEAXBuffer	
+00c65170	agree_unverified	F2d_needs_basis					CEAXBuffer::SetAllSendParameters	?SetAllSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEALLSENDPROPERTIES@@K@Z	?SetAllSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEALLSENDPROPERTIES@@K@Z (00c68510,self)	00/c6/CEAXBuffer_SetAllSendParameters_00c65170.cpp				class:CEAXBuffer	
+00c65450	agree_unverified	F2d_needs_basis					CEAXBuffer::SetOcclusionSendParameters	?SetOcclusionSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEOCCLUSIONSENDPROPERTIES@@K@Z	?SetOcclusionSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEOCCLUSIONSENDPROPERTIES@@K@Z (00c68510,self)	00/c6/CEAXBuffer_SetOcclusionSendParameters_00c65450.cpp				class:CEAXBuffer	
+00c65690	agree_unverified	F2d_needs_basis					CEAXBuffer::SetExclusionSendParameters	?SetExclusionSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEEXCLUSIONSENDPROPERTIES@@K@Z	?SetExclusionSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEEXCLUSIONSENDPROPERTIES@@K@Z (00c68510,self)	00/c6/CEAXBuffer_SetExclusionSendParameters_00c65690.cpp				class:CEAXBuffer	
+00c65870	agree_unverified	F2d_needs_basis					CEAXBuffer::SetActiveFXSlotID	?SetActiveFXSlotID@CEAXBuffer@@QAEJPBU_GUID@@K@Z	?SetActiveFXSlotID@CEAXBuffer@@QAEJPBU_GUID@@K@Z (00c68510,self)	00/c6/CEAXBuffer_SetActiveFXSlotID_00c65870.cpp				class:CEAXBuffer	
+00c67430	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotFlags	?SetSlotFlags@CEAXListener@@QAEJKK@Z	?SetSlotFlags@CEAXListener@@QAEJKK@Z (00c689b0,self)	00/c6/CEAXListener_SetSlotFlags_00c67430.cpp				class:CEAXListener	
+00c67470	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotLock	?SetSlotLock@CEAXListener@@QAEJKJ@Z	?SetSlotLock@CEAXListener@@QAEJKJ@Z (00c68f90,self)	00/c6/CEAXListener_SetSlotLock_00c67470.cpp				class:CEAXListener	
+00c674b0	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotLoadEffect	?SetSlotLoadEffect@CEAXListener@@QAEJKU_GUID@@@Z	?SetSlotLoadEffect@CEAXListener@@QAEJKU_GUID@@@Z (00c689b0,self)	00/c6/CEAXListener_SetSlotLoadEffect_00c674b0.cpp				class:CEAXListener	
+00c67720	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotVolume	?SetSlotVolume@CEAXListener@@QAEJKJ@Z	?SetSlotVolume@CEAXListener@@QAEJKJ@Z (00c689b0,self)	00/c6/CEAXListener_SetSlotVolume_00c67720.cpp				class:CEAXListener	
+00c677c0	agree_unverified	F2d_needs_basis					CEAXListener::SetEnvironmentSize	?SetEnvironmentSize@CEAXListener@@QAEJKM@Z	?SetEnvironmentSize@CEAXListener@@QAEJKM@Z (00c68a50,self)	00/c6/CEAXListener_SetEnvironmentSize_00c677c0.cpp				class:CEAXListener	
+00c67a10	agree_unverified	F2d_needs_basis					CEAXListener::SetReverbFlags	?SetReverbFlags@CEAXListener@@QAEJKK@Z	?SetReverbFlags@CEAXListener@@QAEJKK@Z (00c68a50,self)	00/c6/CEAXListener_SetReverbFlags_00c67a10.cpp				class:CEAXListener	
+00c67c00	agree_unverified	F2d_needs_basis					CEAXBuffer::SetAllParameters	?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z (00c68510,self)	00/c6/CEAXBuffer_SetAllParameters_00c67c00.cpp				class:CEAXBuffer	
+00c689b0	agree_unverified	F2d_needs_basis					CEAXListener::SetSlotProperty	?SetSlotProperty@CEAXListener@@QAEJKABU_EAXFXSLOTPROPERTIES@@@Z	?SetSlotProperty@CEAXListener@@QAEJKABU_EAXFXSLOTPROPERTIES@@@Z (00c68f90,self)	00/c6/CEAXListener_SetSlotProperty_00c689b0.cpp				class:CEAXListener	
+00c68a50	agree_unverified	F2d_needs_basis					CEAXListener::SetEnvironment	?SetEnvironment@CEAXListener@@QAEJKK@Z	?SetEnvironment@CEAXListener@@QAEJKK@Z (00c68d70,self)	00/c6/CEAXListener_SetEnvironment_00c68a50.cpp				class:CEAXListener	
+00c68d70	agree_unverified	F2d_needs_basis					CEAXListener::SetReverbAllParameters	?SetReverbAllParameters@CEAXListener@@QAEJKPBU_EAXREVERBPROPERTIES@@@Z	?SetReverbAllParameters@CEAXListener@@QAEJKPBU_EAXREVERBPROPERTIES@@@Z (00c68f90,self)	00/c6/CEAXListener_SetReverbAllParameters_00c68d70.cpp				class:CEAXListener	
+00c69660	agree_unverified	F2d_needs_basis					CDspGain::CDspGain	??0CDspGain@@QAE@XZ	??0CDspGain@@QAE@XZ (00c75980,self)	00/c6/CDspGain_CDspGain_00c69660.cpp					
+00c698d0	agree_unverified	F2d_needs_basis					CReverbFilterTap::CReverbFilterTap	??0CReverbFilterTap@@QAE@XZ	??0CReverbFilterTap@@QAE@XZ (00c6a280,self)	00/c6/CReverbFilterTap_CReverbFilterTap_00c698d0.cpp					
+00c6a280	agree_unverified	F2d_needs_basis					CReverbTapBank::CReverbTapBank	??0CReverbTapBank@@QAE@XZ	??0CReverbTapBank@@QAE@XZ (00c6a650,self)	00/c6/CReverbTapBank_CReverbTapBank_00c6a280.cpp					
+00c6a650	agree_unverified	F2d_needs_basis					CReverbProcessor::CReverbProcessor	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (00c6afc0,self)	00/c6/CReverbProcessor_CReverbProcessor_00c6a650.cpp					
+00c72200	agree_unverified	F2d_needs_basis					CAudioSource::UpdateGain	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z	?UpdateGain@CAudioSource@@QAE_NPBUCFadeParams@@_N_J@Z (00c72e00,self)	00/c7/CAudioSource_UpdateGain_00c72200.cpp					
+00c74360	agree_unverified	F2d_needs_basis					CreateSharedOps	?CreateSharedOps@@YA_NXZ	?CreateSharedOps@@YA_NXZ (00c74420,self)	00/c7/global_CreateSharedOps_00c74360.cpp					
+00c75530	agree_unverified	F2d_needs_basis					CReverbDiffuserStage::CReverbDiffuserStage	??0CReverbDiffuserStage@@QAE@XZ	??0CReverbDiffuserStage@@QAE@XZ (00c75980,self)	00/c7/CReverbDiffuserStage_CReverbDiffuserStage_00c75530.cpp					
+00c75980	agree_unverified	F2d_needs_basis					CReverbDiffuser::CReverbDiffuser	??0CReverbDiffuser@@QAE@XZ	??0CReverbDiffuser@@QAE@XZ (00c6a650,self)	00/c7/CReverbDiffuser_CReverbDiffuser_00c75980.cpp					
+00c7b870	agree_unverified	F2d_needs_basis					Is32vec4::operator+=	??YIs32vec4@@QAEAAV0@ABVI32vec4@@@Z	??YIs32vec4@@QAEAAV0@ABVI32vec4@@@Z (00c7baf0,self)	00/c7/Is32vec4_operator_00c7b870.cpp					
+00c7b8b0	agree_unverified	F2d_needs_basis					Is32vec4::operator>>(int)	??5Is32vec4@@QAE?AV0@H@Z	??5Is32vec4@@QAE?AV0@H@Z (00c7baf0,self)	00/c7/Is32vec4_operator_00c7b8b0.cpp					
+00c885c0	agree_unverified	F2d_needs_basis					COggVorbisStream::~COggVorbisStream	??1COggVorbisStream@@UAE@XZ	??1COggVorbisStream@@UAE@XZ (00c88870,self)	00/c8/COggVorbisStream_COggVorbisStream_00c885c0.cpp					
+00c889f0	agree_unverified	F2d_needs_basis					QuadricOptimiserInternals::CQuadric::operator+=	??YCQuadric@@QAEAAU0@ABU0@@Z	??YCQuadric@@QAEAAU0@ABU0@@Z (self)	00/c8/CQuadric_operator_00c889f0.cpp					
+00c88a10	agree_unverified	F2d_needs_basis					NUISystem::CMovie::GetSize	?GetSize@CMovie@@QAEAAUV4@@ABU2@@Z	?GetSize@CMovie@@QAEAAUV4@@ABU2@@Z (self)	00/c8/CMovie_GetSize_00c88a10.cpp				class:CMovie	
+00c89e80	agree_unverified	F2d_needs_basis					global::_bisect_forward_serialno	@_bisect_forward_serialno@36	@_bisect_forward_serialno@36 (00c89e80,self)	00/c8/libvorbis_bisectforwardserialno_00c89e80.cpp					
+00c8a8b0	agree_unverified	F2d_needs_basis					libvorbis::ov_halfrate	@ov_halfrate@8	@ov_halfrate@8 (00c8a8b0,self)	00/c8/libvorbis_ovhalfrate_00c8a8b0.cpp					
+00c8a920	agree_unverified	F2d_needs_basis					libvorbis::ov_halfrate_p	@ov_halfrate_p@4	@ov_halfrate_p@4 (00c8c580,self)	00/c8/libvorbis_ovhalfratep_00c8a920.cpp					
+00c8a960	agree_unverified	F2d_needs_basis					libvorbis::ov_bitrate_instant	@ov_bitrate_instant@	@ov_bitrate_instant@ (self)	00/c8/libvorbis_ovbitrateinstant_00c8a960.cpp					
+00c8aa00	agree_unverified	F2d_needs_basis					libvorbis::ov_raw_total	@ov_raw_total@8	@ov_raw_total@8 (00c8aa00,self)	00/c8/libvorbis_ovrawtotal_00c8aa00.cpp					
+00c8aa80	agree_unverified	F2d_needs_basis					libvorbis::ov_pcm_total	@ov_pcm_total@8	@ov_pcm_total@8 (00c8b9d0,self)	00/c8/libvorbis_ovpcmtotal_00c8aa80.cpp					
+00c8aaf0	agree_unverified	F2d_needs_basis					libvorbis::ov_time_total	@ov_time_total@8	@ov_time_total@8 (00c8aaf0,self)	00/c8/libvorbis_ovtimetotal_00c8aaf0.cpp					
+00c8ab70	agree_unverified	F2d_needs_basis					libvorbis::ov_raw_seek	@ov_raw_seek@12	@ov_raw_seek@12 (00c8c8c0,self)	00/c8/libvorbis_ovrawseek_00c8ab70.cpp					
+00c8ae90	agree_unverified	F2d_needs_basis					libvorbis::ov_pcm_seek_page	@ov_pcm_seek_page@12	@ov_pcm_seek_page@12 (00c88640,self)	00/c8/libvorbis_ovpcmseekpage_00c8ae90.cpp					
+00c8b490	agree_unverified	F2d_needs_basis					libvorbis::ov_pcm_seek	@ov_pcm_seek@12	@ov_pcm_seek@12 (00c88640,self)	00/c8/libvorbis_ovpcmseek_00c8b490.cpp					
+00c8b770	agree_unverified	F2d_needs_basis					libvorbis::ov_time_seek	@ov_time_seek@12	@ov_time_seek@12 (self)	00/c8/libvorbis_ovtimeseek_00c8b770.cpp					
+00c8b880	agree_unverified	F2d_needs_basis					libvorbis::ov_time_seek_page	@ov_time_seek_page@12	@ov_time_seek_page@12 (self)	00/c8/libvorbis_ovtimeseekpage_00c8b880.cpp					
+00c8b9b0	agree_unverified	F2d_needs_basis					libvorbis::ov_pcm_tell	@ov_pcm_tell@4	@ov_pcm_tell@4 (00c88640,self)	00/c8/libvorbis_ovpcmtell_00c8b9b0.cpp					
+00c8b9d0	agree_unverified	F2d_needs_basis					libvorbis::ov_time_tell	@ov_time_tell@4	@ov_time_tell@4 (self)	00/c8/libvorbis_ovtimetell_00c8b9d0.cpp					
+00c8bb10	agree_unverified	F2d_needs_basis					libvorbis::host_is_big_endian	@host_is_big_endian@0	@host_is_big_endian@0 (00c8bb20,self)	00/c8/libvorbis_hostisbigendian_00c8bb10.cpp					
+00c8bb20	agree_unverified	F2d_needs_basis					libvorbis::ov_read	@ov_read@28	@ov_read@28 (00c886b0,self)	00/c8/libvorbis_ovread_00c8bb20.cpp					
+00c8bee0	agree_unverified	F2d_needs_basis					libvorbis::ov_read_float	@ov_read_float@16	@ov_read_float@16 (self)	00/c8/libvorbis_ovreadfloat_00c8bee0.cpp					
+00c8c3e0	agree_unverified	F2d_needs_basis					libvorbis::ov_crosslap	@ov_crosslap@8	@ov_crosslap@8 (self)	00/c8/libvorbis_ovcrosslap_00c8c3e0.cpp					
+00c8cb20	agree_unverified	F2d_needs_basis					libvorbis::ov_test_callbacks	@ov_test_callbacks@16	@ov_test_callbacks@16 (self)	00/c8/libvorbis_ovtestcallbacks_00c8cb20.cpp					
+00c8cb70	agree_unverified	F2d_needs_basis					libvorbis::ov_bitrate	@ov_bitrate@8	@ov_bitrate@8 (self)	00/c8/libvorbis_ovbitrate_00c8cb70.cpp					
+00c8ccf0	agree_unverified	F2d_needs_basis					libogg::ogg_page_version	@ogg_page_version@4	@ogg_page_version@4 (00c8d690,self)	00/c8/libogg_oggpageversion_00c8ccf0.cpp					
+00c91800	agree_unverified	F2d_needs_basis					libogg::oggpack_get_buffer	@oggpack_get_buffer@4	@oggpack_get_buffer@4 (00c90cb0,self)	00/c9/libogg_oggpackgetbuffer_00c91800.cpp					
+00c91820	agree_unverified	F2d_needs_basis					libvorbis::_vp_global_look	@_vp_global_look@4	@_vp_global_look@4 (00c8f5f0,self)	00/c9/libvorbis_vpgloballook_00c91820.cpp					
+00c91850	agree_unverified	F2d_needs_basis					libvorbis::_vp_global_free	@_vp_global_free@4	@_vp_global_free@4 (00c8f650,self)	00/c9/libvorbis_vpglobalfree_00c91850.cpp					
+00c918a0	agree_unverified	F2d_needs_basis					libvorbis::_vi_psy_free	@_vi_psy_free@4	@_vi_psy_free@4 (00c8dfb0,self)	00/c9/libvorbis_vipsyfree_00c918a0.cpp					
+00c92640	agree_unverified	F2d_needs_basis					libvorbis::unitnorm	@unitnorm@4	@unitnorm@4 (00c94810,self)	00/c9/libvorbis_unitnorm_00c92640.cpp					
+00c92660	agree_unverified	F2d_needs_basis					libvorbis::_vp_psy_init	@_vp_psy_init@20	@_vp_psy_init@20 (00c8f200,self)	00/c9/libvorbis_vppsyinit_00c92660.cpp					
+00c92bf0	agree_unverified	F2d_needs_basis					libvorbis::_vp_psy_clear	@_vp_psy_clear@4	@_vp_psy_clear@4 (00c8f650,self)	00/c9/libvorbis_vppsyclear_00c92bf0.cpp					
+00c93b30	agree_unverified	F2d_needs_basis					_global::vp_remove_floor	@_vp_remove_floor@20	@_vp_remove_floor@20 (00c9ef90,self)	00/c9/global_vpremovefloor_00c93b30.cpp					
+00c93c40	agree_unverified	F2d_needs_basis					_global::vp_noisemask	@_vp_noisemask@12	@_vp_noisemask@12 (00c9ef90,self)	00/c9/global_vpnoisemask_00c93c40.cpp					
+00c93e30	agree_unverified	F2d_needs_basis					libvorbis::_vp_tonemask	@_vp_tonemask@20	@_vp_tonemask@20 (00c9ef90,self)	00/c9/libvorbis_vptonemask_00c93e30.cpp					
+00c93f60	agree_unverified	F2d_needs_basis					_global::vp_offset_and_mix	@_vp_offset_and_mix@20	@_vp_offset_and_mix@20 (00c9ef90,self)	00/c9/global_vpoffsetandmix_00c93f60.cpp					
+00c94190	agree_unverified	F2d_needs_basis					libvorbis::_vp_ampmax_decay	@_vp_ampmax_decay@8	@_vp_ampmax_decay@8 (00c8fba0,self)	00/c9/libvorbis_vpampmaxdecay_00c94190.cpp					
+00c941e0	agree_unverified	F2d_needs_basis					_global::couple_lossless	@couple_lossless@16	@couple_lossless@16 (00c94ae0,self)	00/c9/global_couplelossless_00c941e0.cpp					
+00c94310	agree_unverified	F2d_needs_basis					libvorbis::dipole_hypot	@dipole_hypot@8	@dipole_hypot@8 (00c94490,self)	00/c9/libvorbis_dipolehypot_00c94310.cpp					
+00c943f0	agree_unverified	F2d_needs_basis					libvorbis::round_hypot	@round_hypot@8	@round_hypot@8 (00c94490,self)	00/c9/libvorbis_roundhypot_00c943f0.cpp					
+00c94490	agree_unverified	F2d_needs_basis					_global::vp_quantize_couple_memo	@_vp_quantize_couple_memo@20	@_vp_quantize_couple_memo@20 (00c9ef90,self)	00/c9/global_vpquantizecouplememo_00c94490.cpp					
+00c94600	agree_unverified	F2d_needs_basis					_global::vp_quantize_couple_sort	@_vp_quantize_couple_sort@16	@_vp_quantize_couple_sort@16 (00c9ef90,self)	00/c9/global_vpquantizecouplesort_00c94600.cpp					
+00c94750	agree_unverified	F2d_needs_basis					libvorbis::_vp_noise_normalize_sort	@_vp_noise_normalize_sort@12	@_vp_noise_normalize_sort@12 (00c9ef90,self)	00/c9/libvorbis_vpnoisenormalizesort_00c94750.cpp					
+00c94810	agree_unverified	F2d_needs_basis					_global::vp_noise_normalize	@_vp_noise_normalize@16	@_vp_noise_normalize@16 (00c9ef90,self)	00/c9/global_vpnoisenormalize_00c94810.cpp					
+00c94ae0	agree_unverified	F2d_needs_basis					libvorbis::_vp_couple	@_vp_couple@40	@_vp_couple@40 (00c9ef90,self)	00/c9/libvorbis_vpcouple_00c94ae0.cpp					
+00c94ee0	agree_unverified	F2d_needs_basis					libvorbis::_ilog	@_ilog@4	@_ilog@4 (00c95ca0,self)	00/c9/libvorbis_ilog_00c94ee0.cpp					
+00c94f90	agree_unverified	F2d_needs_basis					libvorbis::_float32_unpack	@_float32_unpack@4	@_float32_unpack@4 (00c951b0,self)	00/c9/libvorbis_float32unpack_00c94f90.cpp					
+00c94fd0	agree_unverified	F2d_needs_basis					_global::make_words	@_make_words@12	@_make_words@12 (00c95580,self)	00/c9/global_makewords_00c94fd0.cpp					
+00c95140	agree_unverified	F2d_needs_basis					libvorbis::_book_maptype1_quantvals	@_book_maptype1_quantvals@4	@_book_maptype1_quantvals@4 (00c951b0,self)	00/c9/libvorbis_bookmaptype1quantvals_00c95140.cpp					
+00c951b0	agree_unverified	F2d_needs_basis					_global::book_unquantize	@_book_unquantize@12	@_book_unquantize@12 (00c95580,self)	00/c9/global_bookunquantize_00c951b0.cpp					
+00c95370	agree_unverified	F2d_needs_basis					libvorbis::vorbis_staticbook_clear	@vorbis_staticbook_clear@4	@vorbis_staticbook_clear@4 (00c95ee0,self)	00/c9/libvorbis_vorbisstaticbookclear_00c95370.cpp					
+00c95420	agree_unverified	F2d_needs_basis					libvorbis::vorbis_staticbook_destroy	@vorbis_staticbook_destroy@4	@vorbis_staticbook_destroy@4 (00c8dfb0,self)	00/c9/libvorbis_vorbisstaticbookdestroy_00c95420.cpp					
+00c95440	agree_unverified	F2d_needs_basis					libvorbis::vorbis_book_clear	@vorbis_book_clear@4	@vorbis_book_clear@4 (00c8dfb0,self)	00/c9/libvorbis_vorbisbookclear_00c95440.cpp					
+00c954a0	agree_unverified	F2d_needs_basis					libvorbis::vorbis_book_init_encode	@vorbis_book_init_encode@8	@vorbis_book_init_encode@8 (00c8f200,self)	00/c9/libvorbis_vorbisbookinitencode_00c954a0.cpp					
+00c95580	agree_unverified	F2d_needs_basis					_global::vorbis_book_init_decode	@vorbis_book_init_decode@8	@vorbis_book_init_decode@8 (00c8f200,self)	00/c9/global_vorbisbookinitdecode_00c95580.cpp					
+00c95a10	agree_unverified	F2d_needs_basis					libvorbis::_best	@_best@12	@_best@12 (00c96170,self)	00/c9/libvorbis_best_00c95a10.cpp					
+00c95c60	agree_unverified	F2d_needs_basis					libvorbis::vorbis_book_codeword	@vorbis_book_codeword@8	@vorbis_book_codeword@8 (self)	00/c9/libvorbis_vorbisbookcodeword_00c95c60.cpp					
+00c95c80	agree_unverified	F2d_needs_basis					libvorbis::vorbis_book_codelen	@vorbis_book_codelen@8	@vorbis_book_codelen@8 (self)	00/c9/libvorbis_vorbisbookcodelen_00c95c80.cpp					
+00c9ea70	agree_unverified	F2d_needs_basis					libvorbis::_vorbis_window_get	@_vorbis_window_get@4	@_vorbis_window_get@4 (00c8ff30,self)	00/c9/libvorbis_vorbiswindowget_00c9ea70.cpp					
+00ca0680	agree_unverified	F2d_needs_basis					_global::01class	__01class@16	__01class@16 (00ca1250,self)	00/ca/global_01class_00ca0680.cpp					
+00ca0890	agree_unverified	F2d_needs_basis					libvorbis::_2class	__2class@16	__2class@16 (00ca1310,self)	00/ca/libvorbis_2class_00ca0890.cpp					
+00ca0ba0	agree_unverified	F2d_needs_basis					libvorbis::_01forward	__01forward@24	__01forward@24 (00ca1060,self)	00/ca/libvorbis_01forward_00ca0ba0.cpp					
+00ca0df0	agree_unverified	F2d_needs_basis					_global::01inverse	__01inverse@20	__01inverse@20 (00ca1000,self)	00/ca/global_01inverse_00ca0df0.cpp					
+00ca1750	agree_unverified	F2d_needs_basis					libvorbis::floor1_free_info	@floor1_free_info@4	@floor1_free_info@4 (00ca1970,self)	00/ca/libvorbis_floor1freeinfo_00ca1750.cpp					
+00ca1770	agree_unverified	F2d_needs_basis					libvorbis::floor1_free_look	@floor1_free_look@4	@floor1_free_look@4 (self)	00/ca/libvorbis_floor1freelook_00ca1770.cpp					
+00ca17c0	agree_unverified	F2d_needs_basis					_global::floor1_pack	@floor1_pack@8	@floor1_pack@8 (self)	00/ca/global_floor1pack_00ca17c0.cpp					
+00ca1970	agree_unverified	F2d_needs_basis					_global::floor1_unpack	@floor1_unpack@8	@floor1_unpack@8 (self)	00/ca/global_floor1unpack_00ca1970.cpp					
+00ca1be0	agree_unverified	F2d_needs_basis					_global::floor1_look	@floor1_look@8	@floor1_look@8 (self)	00/ca/global_floor1look_00ca1be0.cpp					
+00ca1e80	agree_unverified	F2d_needs_basis					libvorbis::render_line	@render_line@20	@render_line@20 (00ca3420,self)	00/ca/libvorbis_renderline_00ca1e80.cpp					
+00ca26c0	agree_unverified	F2d_needs_basis					floor1_fit	@floor1_fit@16	@floor1_fit@16 (00c9ef90,self)	00/ca/global_00ca26c0_00ca26c0.cpp					
+00ca2b00	agree_unverified	F2d_needs_basis					libvorbis::floor1_interpolate_fit	@floor1_interpolate_fit@20	@floor1_interpolate_fit@20 (00c9ef90,self)	00/ca/libvorbis_floor1interpolatefit_00ca2b00.cpp					
+00ca2bb0	agree_unverified	F2d_needs_basis					floor1_encode	@floor1_encode@16	@floor1_encode@16 (00c9ef90,self)	00/ca/global_floor1encode_00ca2bb0.cpp					
+00ca3420	agree_unverified	F2d_needs_basis					libvorbis::floor1_inverse2	@floor1_inverse2@16	@floor1_inverse2@16 (self)	00/ca/libvorbis_floor1inverse2_00ca3420.cpp					
+00ca3e50	agree_unverified	F2d_needs_basis					libvorbis::vorbis_coslook	@vorbis_coslook@4	@vorbis_coslook@4 (00ca4570,self)	00/ca/libvorbis_vorbiscoslook_00ca3e50.cpp					
+00ca3ea0	agree_unverified	F2d_needs_basis					libvorbis::vorbis_invsqlook	@vorbis_invsqlook@4	@vorbis_invsqlook@4 (00ca4570,self)	00/ca/libvorbis_vorbisinvsqlook_00ca3ea0.cpp					
+00ca3ef0	agree_unverified	F2d_needs_basis					libvorbis::vorbis_invsq2explook	@vorbis_invsq2explook@4	@vorbis_invsq2explook@4 (00ca4570,self)	00/ca/libvorbis_vorbisinvsq2explook_00ca3ef0.cpp					
+00ca3f00	agree_unverified	F2d_needs_basis					libvorbis::vorbis_fromdBlook	@vorbis_fromdBlook@4	@vorbis_fromdBlook@4 (00ca4570,self)	00/ca/libvorbis_vorbisfromdBlook_00ca3f00.cpp					
+00ca4160	agree_unverified	F2d_needs_basis					vorbis_lpc_to_lsp	@vorbis_lpc_to_lsp@12	@vorbis_lpc_to_lsp@12 (self)	00/ca/global_vorbislpctolsp_00ca4160.cpp					
+00ca4570	agree_unverified	F2d_needs_basis					libvorbis::vorbis_lsp_to_curve	@vorbis_lsp_to_curve@32	@vorbis_lsp_to_curve@32 (00ca39c0,self)	00/ca/libvorbis_vorbislsptocurve_00ca4570.cpp					
+00ca4860	agree_unverified	F2d_needs_basis					NScript::operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	?op_and@@YIPAXPAX@Z	?op_and@@YIPAXPAX@Z (self)	00/ca/global_opand_00ca4860.cpp					
+00ca48f0	agree_unverified	F2d_needs_basis					CBaseRenderer::GetPinCount	?GetPinCount@CBaseRenderer@@UAEHXZ	?GetPinCount@CBaseRenderer@@UAEHXZ (00ca48f0,self)	00/ca/CBaseRenderer_GetPinCount_00ca48f0.cpp					
+00ca49b0	agree_unverified	F2d_needs_basis					CBaseRenderer::Active	?Active@CBaseRenderer@@UAEJXZ	?Active@CBaseRenderer@@UAEJXZ (00ca49b0,self)	00/ca/CBaseRenderer_Active_00ca49b0.cpp					
+00ca49e0	agree_unverified	F2d_needs_basis					CBaseRenderer::SetMediaType	?SetMediaType@CBaseRenderer@@UAEJPBVCMediaType@@@Z	?SetMediaType@CBaseRenderer@@UAEJPBVCMediaType@@@Z (00ca49e0,self)	00/ca/CBaseRenderer_SetMediaType_00ca49e0.cpp					
+00ca4a50	agree_unverified	F2d_needs_basis					CBaseRenderer::ShouldDrawSampleNow	?ShouldDrawSampleNow@CBaseRenderer@@UAEJPAUIMediaSample@@PA_J1@Z	?ShouldDrawSampleNow@CBaseRenderer@@UAEJPAUIMediaSample@@PA_J1@Z (00ca4a50,self)	00/ca/CBaseRenderer_ShouldDrawSampleNow_00ca4a50.cpp					
+00ca4d60	agree_unverified	F2d_needs_basis					CLandscapeBackgroundPatch::ClearTextures	?ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z	?ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z (self)	00/ca/CLandscapeBackgroundPatch_ClearTextures_00ca4d60.cpp					
+00ca4f20	agree_unverified	F2d_needs_basis					CBaseRenderer::OnRenderStart	?OnRenderStart@CBaseRenderer@@UAEXPAUIMediaSample@@@Z	?OnRenderStart@CBaseRenderer@@UAEXPAUIMediaSample@@@Z (00ca4f20,self)	00/ca/CBaseRenderer_OnRenderStart_00ca4f20.cpp					
+00ca4f30	agree_unverified	F2d_needs_basis					CBaseRenderer::OnRenderEnd	?OnRenderEnd@CBaseRenderer@@UAEXPAUIMediaSample@@@Z	?OnRenderEnd@CBaseRenderer@@UAEXPAUIMediaSample@@@Z (00ca4f30,self)	00/ca/CBaseRenderer_OnRenderEnd_00ca4f30.cpp					
+00ca5190	agree_unverified	F2d_needs_basis					CRendererInputPin::CompleteConnect	?CompleteConnect@CRendererInputPin@@UAEJPAUIPin@@@Z	?CompleteConnect@CRendererInputPin@@UAEJPAUIPin@@@Z (self)	00/ca/CRendererInputPin_CompleteConnect_00ca5190.cpp					
+00ca5200	agree_unverified	F2d_needs_basis					CRendererInputPin::CheckMediaType	?CheckMediaType@CRendererInputPin@@UAEJPBVCMediaType@@@Z	?CheckMediaType@CRendererInputPin@@UAEJPBVCMediaType@@@Z (self)	00/ca/CRendererInputPin_CheckMediaType_00ca5200.cpp					
+00ca5360	agree_unverified	F2d_needs_basis					CBaseVideoRenderer::OnStartStreaming	?OnStartStreaming@CBaseVideoRenderer@@UAEJXZ	?OnStartStreaming@CBaseVideoRenderer@@UAEJXZ (self)	00/ca/CBaseVideoRenderer_OnStartStreaming_00ca5360.cpp				class:CBaseVideoRenderer	
+00ca53a0	agree_unverified	F2d_needs_basis					CBaseVideoRenderer::OnWaitStart	?OnWaitStart@CBaseVideoRenderer@@UAEXXZ	?OnWaitStart@CBaseVideoRenderer@@UAEXXZ (00ca53a0,self)	00/ca/CBaseVideoRenderer_OnWaitStart_00ca53a0.cpp				class:CBaseVideoRenderer	
+00ca53b0	agree_unverified	F2d_needs_basis					CBaseVideoRenderer::OnWaitEnd	?OnWaitEnd@CBaseVideoRenderer@@UAEXXZ	?OnWaitEnd@CBaseVideoRenderer@@UAEXXZ (00ca53b0,self)	00/ca/CBaseVideoRenderer_OnWaitEnd_00ca53b0.cpp				class:CBaseVideoRenderer	
+00ca56e0	agree_unverified	F2d_needs_basis					CBaseVideoRenderer::SendQuality	?SendQuality@CBaseVideoRenderer@@UAEJ_J0@Z	?SendQuality@CBaseVideoRenderer@@UAEJ_J0@Z (self)	00/ca/CBaseVideoRenderer_SendQuality_00ca56e0.cpp				class:CBaseVideoRenderer	
+00ca6080	agree_unverified	F2d_needs_basis					CBaseVideoRenderer::NonDelegatingQueryInterface	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABUGUID@@PAPAX@Z	?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABUGUID@@PAPAX@Z (self)	00/ca/CBaseVideoRenderer_NonDelegatingQueryInterface_00ca6080.cpp				class:CBaseVideoRenderer	
+00ca6170	agree_unverified	F2d_needs_basis					CBaseInputPin::QueryInterface`adjustor{4}'	?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z	?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z (self)	00/ca/CBaseInputPin_QueryInterfaceadjustor4_00ca6170.cpp					
+00ca6180	agree_unverified	F2d_needs_basis					CBaseInputPin::AddRef`adjustor{4}'	?AddRef@CBaseInputPin@@W3AGKXZ	?AddRef@CBaseInputPin@@W3AGKXZ (self)	00/ca/CBaseInputPin_AddRefadjustor4_00ca6180.cpp					
+00ca6190	agree_unverified	F2d_needs_basis					CBaseInputPin::Release`adjustor{4}'	?Release@CBaseInputPin@@W3AGKXZ	?Release@CBaseInputPin@@W3AGKXZ (self)	00/ca/CBaseInputPin_Releaseadjustor4_00ca6190.cpp					
+00ca61a0	agree_unverified	F2d_needs_basis					CBaseInputPin::QueryInterface`adjustor{140}'	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z	?QueryInterface@CBaseInputPin@@WIM@AGJABU_GUID@@PAPAX@Z (self)	00/ca/CBaseInputPin_QueryInterfaceadjustor140_00ca61a0.cpp					
+00ca61b0	agree_unverified	F2d_needs_basis					CBaseInputPin::AddRef`adjustor{140}'	?AddRef@CBaseInputPin@@WIM@AGKXZ	?AddRef@CBaseInputPin@@WIM@AGKXZ (self)	00/ca/CBaseInputPin_AddRefadjustor140_00ca61b0.cpp					
+00ca61c0	agree_unverified	F2d_needs_basis					CBaseInputPin::Release`adjustor{140}'	?Release@CBaseInputPin@@WIM@AGKXZ	?Release@CBaseInputPin@@WIM@AGKXZ (self)	00/ca/CBaseInputPin_Releaseadjustor140_00ca61c0.cpp					
+00ca61d0	agree_unverified	F2d_needs_basis					CBaseRenderer::CBaseRenderer	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z (00ca7360,self)	00/ca/CBaseRenderer_CBaseRenderer_00ca61d0.cpp					
+00ca62d0	agree_unverified	F2d_needs_basis					CBaseFilter::QueryInterface	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z (self)	00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp					
+00ca6620	agree_unverified	F2d_needs_basis					CBaseRenderer::GetState	?GetState@CBaseRenderer@@UAGJKPAJ@Z	?GetState@CBaseRenderer@@UAGJKPAJ@Z (self)	00/ca/CBaseRenderer_GetState_00ca6620.cpp					
+00ca7360	agree_unverified	F2d_needs_basis					CBaseVideoRenderer::CBaseVideoRenderer	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z (00a3b510,self)	00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7360.cpp					
+00ca7620	agree_unverified	F2d_needs_basis					CBaseFilter::GetClassID	?GetClassID@CBaseFilter@@UAGJPAUGUID@@@Z	?GetClassID@CBaseFilter@@UAGJPAUGUID@@@Z (self)	00/ca/CBaseFilter_GetClassID_00ca7620.cpp					
+00ca77f0	agree_unverified	F2d_needs_basis					CBaseFilter::QueryFilterInfo	?QueryFilterInfo@CBaseFilter@@UAGJPAUFILTER_INFO_Local@@@Z	?QueryFilterInfo@CBaseFilter@@UAGJPAUFILTER_INFO_Local@@@Z (self)	00/ca/CBaseFilter_QueryFilterInfo_00ca77f0.cpp					
+00ca7920	agree_unverified	F2d_needs_basis					CBaseFilter::QueryVendorInfo	?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z	?QueryVendorInfo@CBaseFilter@@UAGJPAPAG@Z (self)	00/ca/CBaseFilter_QueryVendorInfo_00ca7920.cpp					
+00ca79f0	agree_unverified	F2d_needs_basis					CBaseFilter::GetPinVersion	?GetPinVersion@CBaseFilter@@UAEJXZ	?GetPinVersion@CBaseFilter@@UAEJXZ (00ca79f0,self)	00/ca/CBaseFilter_GetPinVersion_00ca79f0.cpp					
+00ca7d60	agree_unverified	F2d_needs_basis					CBasePin::NonDelegatingAddRef	?NonDelegatingAddRef@CBasePin@@UAGKXZ	?NonDelegatingAddRef@CBasePin@@UAGKXZ (self)	00/ca/CBasePin_NonDelegatingAddRef_00ca7d60.cpp				class:CBasePin	
+00ca7f90	agree_unverified	F2d_needs_basis					CGameCameraManager::HasCameraMode	?CGameCameraManager_HasCameraMode@@YIHPAVCGameCameraManager@@W4EMode@@@Z	?CGameCameraManager_HasCameraMode@@YIHPAVCGameCameraManager@@W4EMode@@@Z (self)	00/ca/CGameCameraManager_HasCameraMode_00ca7f90.cpp				class:CGameCameraManager	
+00ca80a0	agree_unverified	F2d_needs_basis					CBasePin::SetMediaType	?SetMediaType@CBasePin@@UAEJPBVCMediaType@@@Z	?SetMediaType@CBasePin@@UAEJPBVCMediaType@@@Z (self)	00/ca/CBasePin_SetMediaType_00ca80a0.cpp				class:CBasePin	
+00ca8370	agree_unverified	F2d_needs_basis					CBasePin::ConnectionMediaType	?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z	?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z (self)	00/ca/CBasePin_ConnectionMediaType_00ca8370.cpp				class:CBasePin	
+00ca8420	agree_unverified	F2d_needs_basis					CBasePin::QueryPinInfo	?QueryPinInfo@CBasePin@@UAGJPAUPIN_INFO@@@Z	?QueryPinInfo@CBasePin@@UAGJPAUPIN_INFO@@@Z (self)	00/ca/CBasePin_QueryPinInfo_00ca8420.cpp				class:CBasePin	
+00ca84f0	agree_unverified	F2d_needs_basis					CBasePin::GetMediaType	?GetMediaType@CBasePin@@UAEJHPAVCMediaType@@@Z	?GetMediaType@CBasePin@@UAEJHPAVCMediaType@@@Z (self)	00/ca/CBasePin_GetMediaType_00ca84f0.cpp				class:CBasePin	
+00ca8500	agree_unverified	F2d_needs_basis					CBasePin::GetMediaTypeVersion	?GetMediaTypeVersion@CBasePin@@UAEJXZ	?GetMediaTypeVersion@CBasePin@@UAEJXZ (self)	00/ca/CBasePin_GetMediaTypeVersion_00ca8500.cpp				class:CBasePin	
+00ca8530	agree_unverified	F2d_needs_basis					CBasePin::Run	?Run@CBasePin@@UAEJ_J@Z	?Run@CBasePin@@UAEJ_J@Z (self)	00/ca/CBasePin_Run_00ca8530.cpp				class:CBasePin	
+00ca8550	agree_unverified	F2d_needs_basis					CBaseInputPin::EndOfStream	?EndOfStream@CBaseInputPin@@UAGJXZ	?EndOfStream@CBaseInputPin@@UAGJXZ (00ca4f90,self)	00/ca/CBaseInputPin_EndOfStream_00ca8550.cpp					
+00ca8610	agree_unverified	F2d_needs_basis					CBaseOutputPin::CheckConnect	?CheckConnect@CBaseOutputPin@@UAEJPAUIPin@@@Z	?CheckConnect@CBaseOutputPin@@UAEJPAUIPin@@@Z (self)	00/ca/CBaseOutputPin_CheckConnect_00ca8610.cpp				class:CBaseOutputPin	
+00ca8820	agree_unverified	F2d_needs_basis					CBaseOutputPin::DeliverEndOfStream	?DeliverEndOfStream@CBaseOutputPin@@UAEJXZ	?DeliverEndOfStream@CBaseOutputPin@@UAEJXZ (self)	00/ca/CBaseOutputPin_DeliverEndOfStream_00ca8820.cpp				class:CBaseOutputPin	
+00ca8b90	agree_unverified	F2d_needs_basis					CBaseInputPin::Receive	?Receive@CBaseInputPin@@UAGJPAUIMediaSample@@@Z	?Receive@CBaseInputPin@@UAGJPAUIMediaSample@@@Z (00ca6c40,self)	00/ca/CBaseInputPin_Receive_00ca8b90.cpp					
+00ca8d50	agree_unverified	F2d_needs_basis					CBaseInputPin::ReceiveCanBlock	?ReceiveCanBlock@CBaseInputPin@@UAGJXZ	?ReceiveCanBlock@CBaseInputPin@@UAGJXZ (self)	00/ca/CBaseInputPin_ReceiveCanBlock_00ca8d50.cpp					
+00ca8e70	agree_unverified	F2d_needs_basis					CBaseInputPin::Notify	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UQuality@@@Z	?Notify@CBaseInputPin@@UAGJPAUIBaseFilter@@UQuality@@@Z (self)	00/ca/CBaseInputPin_Notify_00ca8e70.cpp					
+00ca9100	agree_unverified	F2d_needs_basis					CMediaSample::GetPointer	?GetPointer@CMediaSample@@UAGJPAPAE@Z	?GetPointer@CMediaSample@@UAGJPAPAE@Z (self)	00/ca/CMediaSample_GetPointer_00ca9100.cpp					
+00ca9290	agree_unverified	F2d_needs_basis					CMediaSample::IsSyncPoint	?IsSyncPoint@CMediaSample@@UAGJXZ	?IsSyncPoint@CMediaSample@@UAGJXZ (self)	00/ca/CMediaSample_IsSyncPoint_00ca9290.cpp					
+00ca92e0	agree_unverified	F2d_needs_basis					CMediaSample::IsDiscontinuity	?IsDiscontinuity@CMediaSample@@UAGJXZ	?IsDiscontinuity@CMediaSample@@UAGJXZ (self)	00/ca/CMediaSample_IsDiscontinuity_00ca92e0.cpp					
+00ca9330	agree_unverified	F2d_needs_basis					CMediaSample::IsPreroll	?IsPreroll@CMediaSample@@UAGJXZ	?IsPreroll@CMediaSample@@UAGJXZ (self)	00/ca/CMediaSample_IsPreroll_00ca9330.cpp					
+00ca96f0	agree_unverified	F2d_needs_basis					CDynamicOutputPin::QueryInterface	?QueryInterface@CDynamicOutputPin@@UAGJABU_GUID@@PAPAX@Z	?QueryInterface@CDynamicOutputPin@@UAGJABU_GUID@@PAPAX@Z (00caa720,self)	00/ca/CDynamicOutputPin_QueryInterface_00ca96f0.cpp				class:CDynamicOutputPin	
+00ca9700	agree_unverified	F2d_needs_basis					CDynamicOutputPin::AddRef	?AddRef@CDynamicOutputPin@@UAGKXZ	?AddRef@CDynamicOutputPin@@UAGKXZ (00caa730,self)	00/ca/CDynamicOutputPin_AddRef_00ca9700.cpp				class:CDynamicOutputPin	
+00ca9710	agree_unverified	F2d_needs_basis					CDynamicOutputPin::Release	?Release@CDynamicOutputPin@@UAGKXZ	?Release@CDynamicOutputPin@@UAGKXZ (00caa770,self)	00/ca/CDynamicOutputPin_Release_00ca9710.cpp				class:CDynamicOutputPin	
+00ca9ec0	agree_unverified	F2d_needs_basis					CBaseAllocator::GetProperties	?GetProperties@CBaseAllocator@@UAGJPAUALLOCATOR_PROPERTIES@@@Z	?GetProperties@CBaseAllocator@@UAGJPAUALLOCATOR_PROPERTIES@@@Z (self)	00/ca/CBaseAllocator_GetProperties_00ca9ec0.cpp					
+00caa290	agree_unverified	F2d_needs_basis					CMemAllocator::SetProperties	?SetProperties@CMemAllocator@@UAGJPAUALLOCATOR_PROPERTIES@@0@Z	?SetProperties@CMemAllocator@@UAGJPAUALLOCATOR_PROPERTIES@@0@Z (self)	00/ca/CMemAllocator_SetProperties_00caa290.cpp					
+00caa470	agree_unverified	F2d_needs_basis					CBaseAllocator::QueryInterface	?QueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z	?QueryInterface@CBaseAllocator@@UAGJABU_GUID@@PAPAX@Z (self)	00/ca/CBaseAllocator_QueryInterface_00caa470.cpp					
+00caa720	agree_unverified	F2d_needs_basis					CDynamicOutputPin::QueryInterface`adjustor{4}'	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z	?QueryInterface@CDynamicOutputPin@@W3AGJABU_GUID@@PAPAX@Z (self)	00/ca/CDynamicOutputPin_QueryInterfaceadjustor4_00caa720.cpp				class:CDynamicOutputPin	
+00caa730	agree_unverified	F2d_needs_basis					CDynamicOutputPin::AddRef`adjustor{4}'	?AddRef@CDynamicOutputPin@@W3AGKXZ	?AddRef@CDynamicOutputPin@@W3AGKXZ (self)	00/ca/CDynamicOutputPin_AddRefadjustor4_00caa730.cpp				class:CDynamicOutputPin	
+00caa740	agree_unverified	F2d_needs_basis					CDynamicOutputPin::Release`adjustor{4}'	?Release@CDynamicOutputPin@@W3AGKXZ	?Release@CDynamicOutputPin@@W3AGKXZ (self)	00/ca/CDynamicOutputPin_Releaseadjustor4_00caa740.cpp				class:CDynamicOutputPin	
+00caa750	agree_unverified	F2d_needs_basis					CDynamicOutputPin::QueryInterface`adjustor{148}'	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z	?QueryInterface@CDynamicOutputPin@@WJE@AGJABU_GUID@@PAPAX@Z (self)	00/ca/CDynamicOutputPin_QueryInterfaceadjustor148_00caa750.cpp				class:CDynamicOutputPin	
+00caa760	agree_unverified	F2d_needs_basis					CDynamicOutputPin::AddRef`adjustor{148}'	?AddRef@CDynamicOutputPin@@WJE@AGKXZ	?AddRef@CDynamicOutputPin@@WJE@AGKXZ (self)	00/ca/CDynamicOutputPin_AddRefadjustor148_00caa760.cpp				class:CDynamicOutputPin	
+00caa770	agree_unverified	F2d_needs_basis					CDynamicOutputPin::Release`adjustor{148}'	?Release@CDynamicOutputPin@@WJE@AGKXZ	?Release@CDynamicOutputPin@@WJE@AGKXZ (self)	00/ca/CDynamicOutputPin_Releaseadjustor148_00caa770.cpp				class:CDynamicOutputPin	
+00cab370	agree_unverified	F2d_needs_basis					CParticleMorphs::CEntry_Constructor	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z (00cab770,self)	00/ca/CBasePin_CEntryConstructor_00cab370.cpp					
+00cab770	agree_unverified	F2d_needs_basis					CDynamicOutputPin::CDynamicOutputPin	??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z	??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z (self)	00/ca/CDynamicOutputPin_CDynamicOutputPin_00cab770.cpp					
+00cabae0	agree_unverified	F2d_needs_basis					CBaseAllocator::CBaseAllocator	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z (self)	00/ca/CBaseAllocator_CBaseAllocator_00cabae0.cpp					
+00cabf70	agree_unverified	F2d_needs_basis					CEnumMediaTypes::CEnumMediaTypes	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z (00cabfd0,self)	00/ca/CEnumMediaTypes_CEnumMediaTypes_00cabf70.cpp					
+00cac300	agree_unverified	F2d_needs_basis					CEngineScreenEffectRenderer::Initialize	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z (self)	00/ca/CDynamicOutputPin_Initialize_00cac300.cpp			t3		
+00cac4a0	agree_unverified	F2d_needs_basis					CEngineScreenEffectRenderer::CEngineScreenEffectRenderer::OnRenderEffect	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z (self)	00/ca/global_GradeRELOCATIONMATCHwithcl13103077_00cac4a0.cpp					
+00cac570	agree_unverified	F2d_needs_basis					CBaseAllocator::CBaseAllocator	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z	??0CBaseAllocator@@QAE@PADPAUIUnknown@@PAJHH@Z (self)	00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp					
+00cac890	agree_unverified	F2d_needs_basis					CBaseFilter::EnumPins	?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z	?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z (self)	00/ca/CBaseFilter_EnumPins_00cac890.cpp					
+00cacaf0	agree_unverified	F2d_needs_basis					CMyBaseObject::~CMyBaseObject	??1CMyBaseObject@@QAE@XZ	??1CMyBaseObject@@QAE@XZ (00ca7780,self)	00/ca/CMyBaseObject_CMyBaseObject_00cacaf0.cpp					
+00cacb20	agree_unverified	F2d_needs_basis					_global::LoadOLEAut32	?LoadOLEAut32@@YAPAUHINSTANCE__@@XZ	?LoadOLEAut32@@YAPAUHINSTANCE__@@XZ (00cacd90,self)	00/ca/global_LoadOLEAut32_00cacb20.cpp					
+00caccb0	agree_unverified	F2d_needs_basis					CUnknown::NonDelegatingQueryInterface	?NonDelegatingQueryInterface@CUnknown@@UAGJABU_GUID@@PAPAX@Z	?NonDelegatingQueryInterface@CUnknown@@UAGJABU_GUID@@PAPAX@Z (00ca7500,self)	00/ca/CUnknown_NonDelegatingQueryInterface_00caccb0.cpp					
+00cad300	agree_unverified	F2d_needs_basis					CMediaPosition::Invoke	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z (self)	00/ca/CMediaPosition_Invoke_00cad300.cpp					
+00cad400	agree_unverified	F2d_needs_basis					CPosPassThru::GetPeer	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z (00cad870,self)	00/ca/CPosPassThru_GetPeer_00cad400.cpp					
+00cad460	agree_unverified	F2d_needs_basis					CPosPassThru::GetPeerSeeking	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z (00caf090,self)	00/ca/CPosPassThru_GetPeerSeeking_00cad460.cpp					
+00cad600	agree_unverified	F2d_needs_basis					CPosPassThru::GetTimeFormat	?GetTimeFormat@CPosPassThru@@UAGJPAU_GUID@@@Z	?GetTimeFormat@CPosPassThru@@UAGJPAU_GUID@@@Z (self)	00/ca/CPosPassThru_GetTimeFormat_00cad600.cpp					
+00caecb0	agree_unverified	F2d_needs_basis					CDeferredCommand::Confidence	?Confidence@CDeferredCommand@@UAGJPAJ@Z	?Confidence@CDeferredCommand@@UAGJPAJ@Z (self)	00/ca/CDeferredCommand_Confidence_00caecb0.cpp					
+00caf430	agree_unverified	F2d_needs_basis					CDeferredCommand::QueryInterface	?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z	?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z (self)	00/ca/CDeferredCommand_QueryInterface_00caf430.cpp					
+00cafc40	agree_unverified	F2d_needs_basis					CPosPassThru::QueryInterface	?QueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z	?QueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z (self)	00/ca/CPosPassThru_QueryInterface_00cafc40.cpp					
+00cafe90	agree_unverified	F2d_needs_basis					CEditControlCentre::InsertTrackNodeSorted	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z (self)	00/ca/CEditControlCentre_InsertTrackNodeSorted_00cafe90.cpp				class:CEditControlCentre	
+00cb0310	agree_unverified	F2d_needs_basis					_global::memmoveInternal	?memmoveInternal@@YGPAXPAXPBXI@Z	?memmoveInternal@@YGPAXPAXPBXI@Z (self)	00/cb/global_memmoveInternal_00cb0310.cpp					
+00cb0370	agree_unverified	F2d_needs_basis					llMulDiv	?llMulDiv@@YG_J_J000@Z	?llMulDiv@@YG_J_J000@Z (00ca5f50,self)	00/cb/global_llMulDiv_00cb0370.cpp					
+00cb0700	agree_unverified	F2d_needs_basis					Int64x32Div32	?Int64x32Div32@@YG_J_JJJJ@Z	?Int64x32Div32@@YG_J_JJJJ@Z (self)	00/cb/global_Int64x32Div32_00cb0700.cpp					
+00cb0e30	agree_unverified	F2d_needs_basis					CThreadMessage::Send	?Send@CThreadMessage@@QAEJK@Z	?Send@CThreadMessage@@QAEJK@Z (self)	00/cb/CThreadMessage_Send_00cb0e30.cpp					
+00cb0eb0	agree_unverified	F2d_needs_basis					CThreadMessage::TryReceive	?TryReceive@CThreadMessage@@QAEHPAK@Z	?TryReceive@CThreadMessage@@QAEHPAK@Z (self)	00/cb/CThreadMessage_TryReceive_00cb0eb0.cpp					
+00cb13c0	agree_unverified	F2d_needs_basis					CBaseList::FindI	?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z	?FindI@CBaseList@@QBEPAU__POSITION@@PAX@Z (00caafc0,self)	00/cb/CBaseList_FindI_00cb13c0.cpp					
+00cb14d0	agree_unverified	F2d_needs_basis					CBaseList::AddHeadI	?AddHeadI@CBaseList@@QAEPAU__POSITION@@PAX@Z	?AddHeadI@CBaseList@@QAEPAU__POSITION@@PAX@Z (00cb16a0,self)	00/cb/CBaseList_AddHeadI_00cb14d0.cpp					
+00cb15d0	agree_unverified	F2d_needs_basis					CBaseList::AddAfterI	?AddAfterI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z	?AddAfterI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z (self)	00/cb/CBaseList_AddAfterI_00cb15d0.cpp					
+00cb1920	agree_unverified	F2d_needs_basis					CMediaType::IsValid	?IsValid@CMediaType@@QBEHXZ	?IsValid@CMediaType@@QBEHXZ (self)	00/cb/CMediaType_IsValid_00cb1920.cpp				class:CMediaType	
+00cb1ae0	agree_unverified	F2d_needs_basis					CMediaType::IsPartiallySpecified	?IsPartiallySpecified@CMediaType@@QBEHXZ	?IsPartiallySpecified@CMediaType@@QBEHXZ (00ca7fb0,self)	00/cb/CMediaType_IsPartiallySpecified_00cb1ae0.cpp				class:CMediaType	
+00cb1b20	agree_unverified	F2d_needs_basis					CMediaType::MatchesPartial	?MatchesPartial@CMediaType@@QBEHPBV1@@Z	?MatchesPartial@CMediaType@@QBEHPBV1@@Z (00ca7e90,self)	00/cb/CMediaType_MatchesPartial_00cb1b20.cpp				class:CMediaType	
+00cb1bd0	agree_unverified	F2d_needs_basis					_global::CopyMediaType	?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z (00cb1e50,self)	00/cb/global_CopyMediaType_00cb1bd0.cpp					
+00cb1d60	agree_unverified	F2d_needs_basis					CMediaType::CMediaType	??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z (00cac4a0,self)	00/cb/CMediaType_CMediaType_00cb1d60.cpp					
+00cb21a0	agree_unverified	F2d_needs_basis					_global::_strtoul	?_strtoul@@YAKPBDPAPADH@Z	?_strtoul@@YAKPBDPAPADH@Z (00cb37a0,self)	00/cb/global_strtoul_00cb21a0.cpp					
+00cb2230	agree_unverified	F2d_needs_basis							?SendCompString_Ansi@@YIXXZ (00cb5180)						
+00cb2310	agree_unverified	F2d_needs_basis					_global::WA_GetCandidateList	?WA_GetCandidateList@@YIKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z	?WA_GetCandidateList@@YIKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z (00cb5180,self)	00/cb/global_WAGetCandidateList_00cb2310.cpp					
+00cb2440	agree_unverified	F2d_needs_basis							?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z (00cb5180)						
+00cb2590	agree_unverified	F2d_needs_basis					_global::ComposeCandidateLine	?ComposeCandidateLine@@YIXPAGHPBG@Z	?ComposeCandidateLine@@YIXPAGHPBG@Z (00cb48a0,self)	00/cb/global_ComposeCandidateLine_00cb2590.cpp					
+00cb25f0	agree_unverified	F2d_needs_basis							?SendCompString@@YIXXZ (00cb5180)						
+00cb2670	agree_unverified	F2d_needs_basis					_global::GetCandidateList	?GetCandidateList@@YIKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z	?GetCandidateList@@YIKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z (00cb5180,self)	00/cb/global_GetCandidateList_00cb2670.cpp					
+00cb26b0	agree_unverified	F2d_needs_basis					SendControlKeys	?SendControlKeys@@YIXII@Z	?SendControlKeys@@YIXII@Z (00cb2710,self)	00/cb/global_SendControlKeys_00cb26b0.cpp					
+00cb28f0	agree_unverified	F2d_needs_basis					GetImeId	?GetImeId@@YGKI@Z	?GetImeId@@YGKI@Z (00cb37a0,self)	00/cb/global_GetImeId_00cb28f0.cpp					
+00cb2d20	agree_unverified	F2d_needs_basis					_global::SetCompStringColor	?SetCompStringColor@@YIXXZ	?SetCompStringColor@@YIXXZ (00cb2e20,self)	00/cb/global_SetCompStringColor_00cb2d20.cpp					
+00cb2f00	agree_unverified	F2d_needs_basis					_global::_PumpMessage	?_PumpMessage@@YIXXZ	?_PumpMessage@@YIXXZ (self)	00/cb/global_PumpMessage_00cb2f00.cpp					
+00cb2f80	agree_unverified	F2d_needs_basis					DrawImeIndicator	?DrawImeIndicator@@YIXXZ	?DrawImeIndicator@@YIXXZ (00cb38e0,self)	00/cb/global_00cb2f80_00cb2f80.cpp					
+00cb3420	agree_unverified	F2d_needs_basis					_global::GetReadingWindowOrientation	?GetReadingWindowOrientation@@YGXK@Z	?GetReadingWindowOrientation@@YGXK@Z (00cb4340,self)	00/cb/global_GetReadingWindowOrientation_00cb3420.cpp					
+00cb36e0	agree_unverified	F2d_needs_basis					_global::SetImeApi	?SetImeApi@@YIXXZ	?SetImeApi@@YIXXZ (00cb5180,self)	00/cb/global_SetImeApi_00cb36e0.cpp					
+00cb37a0	agree_unverified	F2d_needs_basis					_global::CheckInputLocale	?CheckInputLocale@@YIXXZ	?CheckInputLocale@@YIXXZ (00cb47c0,self)	00/cb/global_CheckInputLocale_00cb37a0.cpp					
+00cb4340	agree_unverified	F2d_needs_basis					GetReadingString	?GetReadingString@@YGXPAUHWND__@@@Z	?GetReadingString@@YGXPAUHWND__@@@Z (00cb48a0,self)	00/cb/global_00cb4340_00cb4340.cpp					
+00cb47c0	agree_unverified	F2d_needs_basis					_global::CheckToggleState	?CheckToggleState@@YIXXZ	?CheckToggleState@@YIXXZ (00cb5130,self)	00/cb/global_CheckToggleState_00cb47c0.cpp					
+00cb80f0	agree_unverified	F2d_needs_basis					_global::Dtor_ClearBase_00cb80f0	?SetStaticCast@Holder@@QAEXXZ	?SetStaticCast@Holder@@QAEXXZ (self)	00/cb/SetStaticCastNUISystem_CComponent_00cb80f0.cpp					
+00cba750	agree_unverified	F2d_needs_basis					_global::__pop_heap	?__pop_heap@@YIXPAUSPersistPair@@00U1@UCKeyPairCompareLess@@PAJ@Z	?__pop_heap@@YIXPAUSPersistPair@@00U1@UCKeyPairCompareLess@@PAJ@Z (00cbbeb0,self)	00/cb/global_popheap_00cba750.cpp					
+00cbb9d0	agree_unverified	F2d_needs_basis					std::sort_heap	?sort_heap@@YIXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z	?sort_heap@@YIXPAUSPersistPair@@0UCKeyPairCompareLess@@@Z (00cbbeb0,self)	00/cb/std_sortheap_00cbb9d0.cpp					
+00cbd5d0	agree_unverified	F2d_needs_basis					CEntryScriptVectorMap::InsertEntry	?InsertEntry@CEntryScriptVectorMap@@QAEXABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z	?InsertEntry@CEntryScriptVectorMap@@QAEXABUCEntryKey@@ABUCCountedPointer_CEntryScriptBase@@@Z (self)	00/cb/CEntryScriptVectorMap_InsertEntry_00cbd5d0.cpp					
+00cbe010	agree_unverified	F2d_needs_basis					_global::CVectorMap_SortIfDirty_00cbe010	?CTCVillage_OnInitialActivate@@YIXPAVCTCVillage@@@Z	?CTCVillage_OnInitialActivate@@YIXPAVCTCVillage@@@Z (self)	00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp				class:CTCVillage	
+00cd4600	agree_unverified	F2d_needs_basis					_global::Dtor_CCharStringBase_00cd4600	?_Dest_val@AllocDestVal_pair_CCharString_CSymbolInfo@@QAEXXZ	?_Dest_val@AllocDestVal_pair_CCharString_CSymbolInfo@@QAEXXZ (self)	00/cd/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00cd4600.cpp					
+00cdff50	agree_unverified	F2d_needs_basis					NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::OnPredicateFail	?OnPredicateFail@CEndGameBarrier@@QAEXXZ	?OnPredicateFail@CEndGameBarrier@@QAEXXZ (self)	00/cd/CEndGameBarrier_OnPredicateFail_00cdff50.cpp					
+00d00050	agree_unverified	F2d_needs_basis					NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::Main	?Main@CNecropolisGate@@QAEXXZ	?Main@CNecropolisGate@@QAEXXZ (self)	00/d0/NScriptCQAwakeningTheOracleScriptCNecropolisGate_Main_00d00050.cpp					
+00d16af0	agree_unverified	F2d_needs_basis							?WatchForDeputy2Killed@CQ_AmbushTradersScript@@QAEXUCScriptThingRuntime@@@Z (00d169e0)						
+00d68cd0	agree_unverified	F2d_needs_basis					CQ_GuildTrainingWoodsWillScript::EndMission	?EndMission@CQ_GuildTrainingWoodsWillScript@@QAEXXZ	?EndMission@CQ_GuildTrainingWoodsWillScript@@QAEXXZ (self)	00/d6/CQGuildTrainingWoodsWillScript_EndMission_00d68cd0.cpp				class:CQ_GuildTrainingWoodsWillScript	
+00d732a0	agree_unverified	F2d_needs_basis					NScript::CQ_HangingTreeGoodScript::CHTG_Executioner::OnPredicateFail	?CHTG_Executioner_OnPredicateFail@@YIXPAUCHTG_Executioner@@@Z	?CHTG_Executioner_OnPredicateFail@@YIXPAUCHTG_Executioner@@@Z (self)	00/d7/CHTGExecutioner_OnPredicateFail_00d732a0.cpp					
+00d83f20	agree_unverified	F2d_needs_basis					NScript::CQ_HeroSoulsMotherScript::CHS_Screamer::OnPredicateFail	?OnPredicateFail@CHS_Screamer@@QAEXXZ	?OnPredicateFail@CHS_Screamer@@QAEXXZ (self)	00/d8/CHSScreamer_OnPredicateFail_00d83f20.cpp					
+00d8f6d0	agree_unverified	F2d_needs_basis					NScript::CQ_HobbeCaveScript::CHobbeLarder::Main	?Main@CHobbeLarder@@QAEXXZ	?Main@CHobbeLarder@@QAEXXZ (self)	00/d8/NScriptCQHobbeCaveScriptCHobbeLarder_Main_00d8f6d0.cpp					
+00d8fa30	agree_unverified	F2d_needs_basis					NScript::CQ_HobbeCaveScript::CHobbeLeader::Main	?Main@CHobbeLeader@@QAEXXZ	?Main@CHobbeLeader@@QAEXXZ (self)	00/d8/NScriptCQHobbeCaveScriptCHobbeLeader_Main_00d8fa30.cpp					
+00d907b0	agree_unverified	F2d_needs_basis					NScript::CQ_HobbeCaveScript::CJamesCommentMarker::Main	?Main@CJamesCommentMarker@@QAEXXZ	?Main@CJamesCommentMarker@@QAEXXZ (self)	00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0.cpp					
+00d90b30	agree_unverified	F2d_needs_basis					NScript::CQ_HobbeCaveScript::CJamesCommentMarkerAdv::Main	?Main@CJamesCommentMarkerAdv@@QAEXXZ	?Main@CJamesCommentMarkerAdv@@QAEXXZ (self)	00/d9/NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30.cpp					
+00d9ee20	agree_unverified	F2d_needs_basis					NScript::CQ_MinionCampScript::CMC_SpawnPoint::Main	?Main@CMC_SpawnPoint@NScript@@QAEXXZ	?Main@CMC_SpawnPoint@NScript@@QAEXXZ (self)	00/d9/NScriptCQMinionCampScriptCMCSpawnPoint_Main_00d9ee20.cpp					
+00d9fe40	agree_unverified	F2d_needs_basis					CFadeinSummoner::GetAlphaChange	?GetAlphaChange@CFadeinSummoner@@QAEMXZ	?GetAlphaChange@CFadeinSummoner@@QAEMXZ (00d9fd80,self)	00/d9/CFadeinSummoner_GetAlphaChange_00d9fe40.cpp					
+00db7db0	agree_unverified	F2d_needs_basis					NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel::OnPredicateFail	?OnPredicateFail@CNOVI_Barrel@@QAEXXZ	?OnPredicateFail@CNOVI_Barrel@@QAEXXZ (self)	00/db/CNOVIBarrel_OnPredicateFail_00db7db0.cpp					
+00dbff80	agree_unverified	F2d_needs_basis					NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit::OnPredicateFail	?OnPredicateFail@COakValeBanditRaidBandit@@UAEXXZ	?OnPredicateFail@COakValeBanditRaidBandit@@UAEXXZ (self)	00/db/COakValeBanditRaidBandit_OnPredicateFail_00dbff80.cpp					
+00df9710	agree_unverified	F2d_needs_basis					NScript::CQ_TraderConflictEvilScript::CIsAGuard::Main	?Main@CIsAGuard@@QAEXXZ	?Main@CIsAGuard@@QAEXXZ (self)	00/df/NScriptCQTraderConflictEvilScriptCIsAGuard_Main_00df9710.cpp					
+00dfb100	agree_unverified	F2d_needs_basis					NScript::CQ_TraderConflictGoodScript::CTraderToRescue::OnPredicateFail	?OnPredicateFail@CTraderToRescue@@QAEXXZ	?OnPredicateFail@CTraderToRescue@@QAEXXZ (self)	00/df/CTraderToRescue_OnPredicateFail_00dfb100.cpp					
+00e02950	agree_unverified	F2d_needs_basis					NScript::CQ_TraderEscortScript::CInfectedBalverine::Main	?Main@CInfectedBalverine@@QAEXXZ	?Main@CInfectedBalverine@@QAEXXZ (self)	00/e0/NScriptCQTraderEscortScriptCInfectedBalverine_Main_00e02950.cpp					
+00e03b00	agree_unverified	F2d_needs_basis					NScript::CQ_TraderEscortScript::CDarkwoodRockTroll::OnPredicateFail	?OnPredicateFail@CDarkwoodRockTroll@@QAEXXZ	?OnPredicateFail@CDarkwoodRockTroll@@QAEXXZ (self)	00/e0/CDarkwoodRockTroll_OnPredicateFail_00e03b00.cpp					
+00e0d6a0	agree_unverified	F2d_needs_basis					NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::OnPredicateFail	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ (self)	00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp			t3		
+00e0de90	agree_unverified	F2d_needs_basis					NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::OnPredicateFail	?OnPredicateFail@CUndeadRisingZombieAttacker@@QAEXXZ	?OnPredicateFail@CUndeadRisingZombieAttacker@@QAEXXZ (self)	00/e0/CUndeadRisingZombieAttacker_OnPredicateFail_00e0de90.cpp					
+00e11d80	agree_unverified	F2d_needs_basis					NScript::CQ_WaspBossScript::CHornetDrone::Init	?CHornetDrone_Init@@YIXPAUCHornetDrone@@@Z	?CHornetDrone_Init@@YIXPAUCHornetDrone@@@Z (self)	00/e1/CHornetDrone_Init_00e11d80.cpp				class:CHornetDrone	
+00e1bc70	agree_unverified	F2d_needs_basis					NScript::CQ_WizardBattleScript::CInitialScreamerPoint::Main	?Main@CInitialScreamerPoint@@QAEXXZ	?Main@CInitialScreamerPoint@@QAEXXZ (self)	00/e1/NScriptCQWizardBattleScriptCInitialScreamerPoint_Main_00e1bc70.cpp					
+00e33660	agree_unverified	F2d_needs_basis					NScript::CV_ArcheryCompetitionScript::CAC_Owner::OnPredicateFail	?OnPredicateFail@CAC_Owner@@QAEXXZ	?OnPredicateFail@CAC_Owner@@QAEXXZ (self)	00/e3/CACOwner_OnPredicateFail_00e33660.cpp					
+00e80cd0	agree_unverified	F2d_needs_basis					CGuiWindow::OnResize	?CGuiWindow_OnResize@@YIXPAVCGuiWindow@@@Z	?CGuiWindow_OnResize@@YIXPAVCGuiWindow@@@Z (self)	00/e8/CGuiWindow_OnResize_00e80cd0.cpp					
+00e80cf0	agree_unverified	F2d_needs_basis					CFishCompOrganiser::SpeakConversationLine	?SpeakConversationLine@CFishCompOrganiser@@QAEXVCCharString@@@Z	?SpeakConversationLine@CFishCompOrganiser@@QAEXVCCharString@@@Z (self)	00/e8/CFishCompOrganiser_SpeakConversationLine_00e80cf0.cpp					
+00e81d10	agree_unverified	F2d_needs_basis					CFishCompOrganiser::Initialize	?Initialize@CFishCompOrganiser@@QAEXXZ	?Initialize@CFishCompOrganiser@@QAEXXZ (self)	00/e8/CFishCompOrganiser_Initialize_00e81d10.cpp					
+00e83840	agree_unverified	F2d_needs_basis					NScript::CV_FisticuffsClubScript::CRingFighter::OnPredicateFail	?OnPredicateFail@CFisticuffsMember@@QAEXXZ	?OnPredicateFail@CFisticuffsMember@@QAEXXZ (self)	00/e8/CFisticuffsMember_OnPredicateFail_00e83840.cpp					
+00e93020	agree_unverified	F2d_needs_basis					NScript::CV_HiddenBootyScript::CM_HiddenBooty::OnPredicateFail	?OnPredicateFail@CM_HiddenBooty@@QAEXXZ	?OnPredicateFail@CM_HiddenBooty@@QAEXXZ (self)	00/e9/CMHiddenBooty_OnPredicateFail_00e93020.cpp					
+00e96660	agree_unverified	F2d_needs_basis					CM_HeroInsideHouse::Main	?Main@CM_HeroInsideHouse@@QAEXXZ	?Main@CM_HeroInsideHouse@@QAEXXZ (self)	00/e9/CMHeroInsideHouse_Main_00e96660.cpp					
+00ea0b10	agree_unverified	F2d_needs_basis					NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine::Main	?Main@CKGG_SurpriseBalverine@@QAEXXZ	?Main@CKGG_SurpriseBalverine@@QAEXXZ (self)	00/ea/NScriptCVKnotholeGladeGatesScriptCKGGSurpriseBalverine_Main_00ea0b10.cpp					
+00ea7b40	agree_unverified	F2d_needs_basis					NScript::CV_MazeResearchScript::CHistoryBookcase::Main	?Main@CHistoryBookcase@@QAEXXZ	?Main@CHistoryBookcase@@QAEXXZ (self)	00/ea/NScriptCVMazeResearchScriptCHistoryBookcase_Main_00ea7b40.cpp					
+00eb3d10	agree_unverified	F2d_needs_basis					NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::OnPredicateFail	?OnPredicateFail@CMurderTwistAssassin@@UAEXXZ	?OnPredicateFail@CMurderTwistAssassin@@UAEXXZ (self)	00/eb/CMurderTwistAssassin_OnPredicateFail_00eb3d10.cpp					
+00ebfc10	agree_unverified	F2d_needs_basis					NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::OnPredicateFail	?OnPredicateFail@CSecretWhisperingMan@@QAEXXZ	?OnPredicateFail@CSecretWhisperingMan@@QAEXXZ (self)	00/eb/CSecretWhisperingMan_OnPredicateFail_00ebfc10.cpp					
+00ec80c0	agree_unverified	F2d_needs_basis					NScript::CV_SickChildScript::CWitch::Init	?Init@CWitch@@QAEXXZ	?Init@CWitch@@QAEXXZ (self)	00/ec/NScriptCVSickChildScriptCWitch_Init_00ec80c0.cpp					
+00ef3f00	agree_unverified	F2d_needs_basis					NScript::CPersonalScript_EmptyScript::CLeader::Main	?Main@CLeader@@QAEXXZ	?Main@CLeader@@QAEXXZ (self)	00/ef/NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00.cpp					
+00f27d50	agree_unverified	F2d_needs_basis					N00f27bc0::vector<N00f27bc0::CHeroSoulsWaveDef>::_M_allocate_and_copy	?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z	?_M_allocate_and_copy@?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEPAUCHeroSoulsWaveDef@2@IPAU32@0@Z (00f27bc0,self)	00/f2/N00f27bc0vectorCHeroSoulsWaveDef_Mallocateandcopy_00f27d50.cpp					
+00f334c0	agree_unverified	F2d_needs_basis					std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUVecBase@@PAXPAU1@@Z	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUVecBase@@PAXPAU1@@Z (self)	00/f3/vectorEWeaponClass_UmoveEWeaponClass_00f334c0.cpp					
+00f36d10	agree_unverified	F2d_needs_basis					SHeapCounterPair::SHeapCounterPair	??0SHeapCounterPair@@QAE@XZ	??0SHeapCounterPair@@QAE@XZ (self)	00/f3/SHeapCounterPair_SHeapCounterPair_00f36d10.cpp					
+00f3f780	agree_unverified	F2d_needs_basis					CRetailVector_SBufferEntry12::~CRetailVector_SBufferEntry12	??1CRetailVector_SBufferEntry12@@QAE@XZ	??1CRetailVector_SBufferEntry12@@QAE@XZ (self)	00/f3/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00f3f780.cpp					
+01210a48	agree_unverified	F2d_needs_basis					_global::Unwind@01210a48	?WaitForSprite@CSoundSystem@@QAEXXZ	?WaitForSprite@CSoundSystem@@QAEXXZ (self)	01/21/global_Unwind01210a48_01210a48.cpp					
+01210b48	agree_unverified	F2d_needs_basis					_global::Unwind@01210b48	?Update@CSoundSystem@@QAEXXZ	?Update@CSoundSystem@@QAEXXZ (self)	01/21/global_Unwind01210b48_01210b48.cpp					
+01210b7e	agree_unverified	F2d_needs_basis					_global::Unwind@01210b7e	??1CSoundSystem@@UAE@XZ	??1CSoundSystem@@UAE@XZ (self)	01/21/global_Unwind01210b7e_01210b7e.cpp					
+01210b86	agree_unverified	F2d_needs_basis					_global::Unwind@01210b86	??1CSoundSystem@@UAE@XZ	??1CSoundSystem@@UAE@XZ (self)	01/21/global_Unwind01210b86_01210b86.cpp					
+01210b91	agree_unverified	F2d_needs_basis					_global::Unwind@01210b91	??1CSoundSystem@@UAE@XZ	??1CSoundSystem@@UAE@XZ (self)	01/21/global_Unwind01210b91_01210b91.cpp					
+01210b9c	agree_unverified	F2d_needs_basis					_global::Unwind@01210b9c	??1CSoundSystem@@UAE@XZ	??1CSoundSystem@@UAE@XZ (self)	01/21/global_Unwind01210b9c_01210b9c.cpp					
+01210bae	agree_unverified	F2d_needs_basis					_global::Unwind@01210bae	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bae_01210bae.cpp					
+01210bb6	agree_unverified	F2d_needs_basis					_global::Unwind@01210bb6	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bb6_01210bb6.cpp					
+01210bbe	agree_unverified	F2d_needs_basis					_global::Unwind@01210bbe	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bbe_01210bbe.cpp					
+01210bc9	agree_unverified	F2d_needs_basis					_global::Unwind@01210bc9	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bc9_01210bc9.cpp					
+01210bd4	agree_unverified	F2d_needs_basis					_global::Unwind@01210bd4	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bd4_01210bd4.cpp					
+01210bdc	agree_unverified	F2d_needs_basis					_global::Unwind@01210bdc	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bdc_01210bdc.cpp					
+01210be7	agree_unverified	F2d_needs_basis					_global::Unwind@01210be7	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210be7_01210be7.cpp					
+01210bf2	agree_unverified	F2d_needs_basis					_global::Unwind@01210bf2	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bf2_01210bf2.cpp					
+01210bfd	agree_unverified	F2d_needs_basis					_global::Unwind@01210bfd	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210bfd_01210bfd.cpp					
+01210c08	agree_unverified	F2d_needs_basis					_global::Unwind@01210c08	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210c08_01210c08.cpp					
+01210c13	agree_unverified	F2d_needs_basis					_global::Unwind@01210c13	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01210c13_01210c13.cpp					
+01210c80	agree_unverified	F2d_needs_basis					_global::Unwind@01210c80	??1CItemList@@QAE@XZ	??1CItemList@@QAE@XZ (self)	01/21/global_Unwind01210c80_01210c80.cpp					
+01210d80	agree_unverified	F2d_needs_basis					_global::Unwind@01210d80	??0CItemList@@QAE@J@Z	??0CItemList@@QAE@J@Z (self)	01/21/global_Unwind01210d80_01210d80.cpp					
+01210df0	agree_unverified	F2d_needs_basis					_global::Unwind@01210df0	??1CAudioParamBlock@@QAE@XZ	??1CAudioParamBlock@@QAE@XZ (self)	01/21/global_Unwind01210df0_01210df0.cpp					
+01210eb9	agree_unverified	F2d_needs_basis					_global::Unwind@01210eb9	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z (self)	01/21/global_Unwind01210eb9_01210eb9.cpp					
+01210ed1	agree_unverified	F2d_needs_basis					_global::Unwind@01210ed1	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z (self)	01/21/global_Unwind01210ed1_01210ed1.cpp					
+01210ee9	agree_unverified	F2d_needs_basis					_global::Unwind@01210ee9	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z (self)	01/21/global_Unwind01210ee9_01210ee9.cpp					
+01210ef1	agree_unverified	F2d_needs_basis					_global::Unwind@01210ef1	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z (self)	01/21/global_Unwind01210ef1_01210ef1.cpp					
+01210f03	agree_unverified	F2d_needs_basis					_global::Unwind@01210f03	?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z	?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z (self)	01/21/global_Unwind01210f03_01210f03.cpp					
+01210f20	agree_unverified	F2d_needs_basis					_global::Unwind@01210f20	?Mid@CString@@QBE?AV1@HH@Z	?Mid@CString@@QBE?AV1@HH@Z (self)	01/21/global_Unwind01210f20_01210f20.cpp				class:CString	
+01210f39	agree_unverified	F2d_needs_basis					_global::Unwind@01210f39	?Mid@CString@@QBE?AV1@HH@Z	?Mid@CString@@QBE?AV1@HH@Z (self)	01/21/global_Unwind01210f39_01210f39.cpp				class:CString	
+01210f4b	agree_unverified	F2d_needs_basis					_global::Unwind@01210f4b	?Right@CString@@QBE?AV1@H@Z	?Right@CString@@QBE?AV1@H@Z (self)	01/21/global_Unwind01210f4b_01210f4b.cpp				class:CString	
+01210f64	agree_unverified	F2d_needs_basis					_global::Unwind@01210f64	?Right@CString@@QBE?AV1@H@Z	?Right@CString@@QBE?AV1@H@Z (self)	01/21/global_Unwind01210f64_01210f64.cpp				class:CString	
+01210f76	agree_unverified	F2d_needs_basis					_global::Unwind@01210f76	?Left@CString@@QBE?AV1@H@Z	?Left@CString@@QBE?AV1@H@Z (self)	01/21/global_Unwind01210f76_01210f76.cpp				class:CString	
+01210f8f	agree_unverified	F2d_needs_basis					_global::Unwind@01210f8f	?Left@CString@@QBE?AV1@H@Z	?Left@CString@@QBE?AV1@H@Z (self)	01/21/global_Unwind01210f8f_01210f8f.cpp				class:CString	
+01210fa1	agree_unverified	F2d_needs_basis					_global::Unwind@01210fa1	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ (self)	01/21/global_Unwind01210fa1_01210fa1.cpp				class:CString	
+01210fa9	agree_unverified	F2d_needs_basis					_global::Unwind@01210fa9	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ (self)	01/21/global_Unwind01210fa9_01210fa9.cpp				class:CString	
+01210fb1	agree_unverified	F2d_needs_basis					_global::Unwind@01210fb1	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ (self)	01/21/global_Unwind01210fb1_01210fb1.cpp				class:CString	
+01210ff2	agree_unverified	F2d_needs_basis					_global::Unwind@01210ff2	?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z	?CreateSample@CScriptHost@@QAEPAUCSample@@PBUCAudioFormat@@K@Z (self)	01/21/global_Unwind01210ff2_01210ff2.cpp					
+01211031	agree_unverified	F2d_needs_basis					_global::Unwind@01211031	?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z	?CreateDriver@CScriptHost@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z (self)	01/21/global_Unwind01211031_01211031.cpp					
+01211046	agree_unverified	F2d_needs_basis					_global::Unwind@01211046	?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z	?CreateGroup@CScriptHost@@QAEPAUCDriverGroup@@K@Z (self)	01/21/global_Unwind01211046_01211046.cpp					
+0121106d	agree_unverified	F2d_needs_basis					_global::Unwind@0121106d	?Init@CHobbeTorrent@@QAEJPAX@Z	?Init@CHobbeTorrent@@QAEJPAX@Z (self)	01/21/global_Unwind0121106d_0121106d.cpp					
+01211300	agree_unverified	F2d_needs_basis					_global::Unwind@01211300	??1PKCProtectionInstance@@QAE@XZ	??1PKCProtectionInstance@@QAE@XZ (self)	01/21/global_Unwind01211300_01211300.cpp					
+01211320	agree_unverified	F2d_needs_basis					_global::Unwind@01211320	?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z	?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z (self)	01/21/global_Unwind01211320_01211320.cpp					
+01211343	agree_unverified	F2d_needs_basis					_global::Unwind@01211343	?OnRightUnclicked@CClickable@@QAEXXZ	?OnRightUnclicked@CClickable@@QAEXXZ (self)	01/21/global_Unwind01211343_01211343.cpp					
+0121134b	agree_unverified	F2d_needs_basis					_global::Unwind@0121134b	?OnRightUnclicked@CClickable@@QAEXXZ	?OnRightUnclicked@CClickable@@QAEXXZ (self)	01/21/global_Unwind0121134b_0121134b.cpp					
+0121138a	agree_unverified	F2d_needs_basis					_global::Unwind@0121138a	?RunAllItems@CItemDispatcher@@QAEXXZ	?RunAllItems@CItemDispatcher@@QAEXXZ (self)	01/21/global_Unwind0121138a_0121138a.cpp					
+01211392	agree_unverified	F2d_needs_basis					_global::Unwind@01211392	?RunAllItems@CItemDispatcher@@QAEXXZ	?RunAllItems@CItemDispatcher@@QAEXXZ (self)	01/21/global_Unwind01211392_01211392.cpp					
+0121139a	agree_unverified	F2d_needs_basis					_global::Unwind@0121139a	?RunAllItems@CItemDispatcher@@QAEXXZ	?RunAllItems@CItemDispatcher@@QAEXXZ (self)	01/21/global_Unwind0121139a_0121139a.cpp					
+012113a2	agree_unverified	F2d_needs_basis					_global::Unwind@012113a2	?RunAllItems@CItemDispatcher@@QAEXXZ	?RunAllItems@CItemDispatcher@@QAEXXZ (self)	01/21/global_Unwind012113a2_012113a2.cpp					
+012114f4	agree_unverified	F2d_needs_basis					_global::Unwind@012114f4	?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z	?CheckExisting@CSoundEventManager@@QAEHPAVCSoundSample@@JJJJK@Z (self)	01/21/global_Unwind012114f4_012114f4.cpp					
+0121162e	agree_unverified	F2d_needs_basis					_global::Unwind@0121162e	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind0121162e_0121162e.cpp					
+01211639	agree_unverified	F2d_needs_basis					_global::Unwind@01211639	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01211639_01211639.cpp					
+01211647	agree_unverified	F2d_needs_basis					_global::Unwind@01211647	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01211647_01211647.cpp					
+01211652	agree_unverified	F2d_needs_basis					_global::Unwind@01211652	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01211652_01211652.cpp					
+0121165d	agree_unverified	F2d_needs_basis					_global::Unwind@0121165d	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind0121165d_0121165d.cpp					
+01211668	agree_unverified	F2d_needs_basis					_global::Unwind@01211668	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z	??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z (self)	01/21/global_Unwind01211668_01211668.cpp					
+0121167d	agree_unverified	F2d_needs_basis					_global::Unwind@0121167d	?UpdatePlaybacks@CSoundEventManager@@QAEXXZ	?UpdatePlaybacks@CSoundEventManager@@QAEXXZ (self)	01/21/global_Unwind0121167d_0121167d.cpp					
+0121168f	agree_unverified	F2d_needs_basis					_global::Unwind@0121168f	?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z	?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z (self)	01/21/global_Unwind0121168f_0121168f.cpp					
+012116c5	agree_unverified	F2d_needs_basis					_global::Unwind@012116c5	?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z	?GetItemStatistics@CPanel@@QAEXPAUCPanelItemStats@@@Z (self)	01/21/global_Unwind012116c5_012116c5.cpp					
+012116d7	agree_unverified	F2d_needs_basis					_global::Unwind@012116d7	?Shutdown@CSoundEventManager@@QAEXXZ	?Shutdown@CSoundEventManager@@QAEXXZ (self)	01/21/global_Unwind012116d7_012116d7.cpp					
+012116e9	agree_unverified	F2d_needs_basis					_global::Unwind@012116e9	?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z	?StopEventsWithField10@CSoundEventManager@@UAEXPAX@Z (self)	01/21/global_Unwind012116e9_012116e9.cpp					
+012116fb	agree_unverified	F2d_needs_basis					_global::Unwind@012116fb	?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z	?StopEventsWithField24@CSoundEventManager@@UAEXPAX@Z (self)	01/21/global_Unwind012116fb_012116fb.cpp					
+0121170d	agree_unverified	F2d_needs_basis					_global::Unwind@0121170d	?CountWaitingEvents@CSoundEventManager@@QAEKXZ	?CountWaitingEvents@CSoundEventManager@@QAEKXZ (self)	01/21/global_Unwind0121170d_0121170d.cpp					
+0121171f	agree_unverified	F2d_needs_basis					_global::Unwind@0121171f	?CountPlayingEvents@CSoundEventManager@@QAEJXZ	?CountPlayingEvents@CSoundEventManager@@QAEJXZ (self)	01/21/global_Unwind0121171f_0121171f.cpp					
+01211731	agree_unverified	F2d_needs_basis					_global::Unwind@01211731	?TraceEvents@CSoundEventManager@@QAEXXZ	?TraceEvents@CSoundEventManager@@QAEXXZ (self)	01/21/global_Unwind01211731_01211731.cpp					
+01211743	agree_unverified	F2d_needs_basis					_global::Unwind@01211743	?TracePlaybacks@CSoundEventManager@@QAEXXZ	?TracePlaybacks@CSoundEventManager@@QAEXXZ (self)	01/21/global_Unwind01211743_01211743.cpp					
+0121174b	agree_unverified	F2d_needs_basis					_global::Unwind@0121174b	?TracePlaybacks@CSoundEventManager@@QAEXXZ	?TracePlaybacks@CSoundEventManager@@QAEXXZ (self)	01/21/global_Unwind0121174b_0121174b.cpp					
+0121175d	agree_unverified	F2d_needs_basis					_global::Unwind@0121175d	?Update@CSoundEventManager@@QAEXXZ	?Update@CSoundEventManager@@QAEXXZ (self)	01/21/global_Unwind0121175d_0121175d.cpp					
+0121176f	agree_unverified	F2d_needs_basis					_global::Unwind@0121176f	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z (self)	01/21/global_Unwind0121176f_0121176f.cpp					
+01211781	agree_unverified	F2d_needs_basis					_global::Unwind@01211781	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z (self)	01/21/global_Unwind01211781_01211781.cpp					
+012117c2	agree_unverified	F2d_needs_basis					_global::Unwind@012117c2	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z (self)	01/21/global_Unwind012117c2_012117c2.cpp					
+0121180a	agree_unverified	F2d_needs_basis					_global::Unwind@0121180a	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ (self)	01/21/global_Unwind0121180a_0121180a.cpp					
+01211815	agree_unverified	F2d_needs_basis					_global::Unwind@01211815	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ (self)	01/21/global_Unwind01211815_01211815.cpp					
+01211823	agree_unverified	F2d_needs_basis					_global::Unwind@01211823	??1CSoundEventManager@@QAE@XZ	??1CSoundEventManager@@QAE@XZ (self)	01/21/global_Unwind01211823_01211823.cpp					
+01211840	agree_unverified	F2d_needs_basis					_global::Unwind@01211840	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z (self)	01/21/global_Unwind01211840_01211840.cpp					
+01211860	agree_unverified	F2d_needs_basis					_global::Unwind@01211860	?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z	?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z (self)	01/21/global_Unwind01211860_01211860.cpp					
+01211976	agree_unverified	F2d_needs_basis					_global::Unwind@01211976	?SetOptionCC@PKCDeferredBank@@UAEX_N@Z	?SetOptionCC@PKCDeferredBank@@UAEX_N@Z (self)	01/21/global_Unwind01211976_01211976.cpp					
+01211988	agree_unverified	F2d_needs_basis					_global::Unwind@01211988	?SetOptionCD@PKCDeferredBank@@UAEX_N@Z	?SetOptionCD@PKCDeferredBank@@UAEX_N@Z (self)	01/21/global_Unwind01211988_01211988.cpp					
+012119f7	agree_unverified	F2d_needs_basis					_global::Unwind@012119f7	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind012119f7_012119f7.cpp					
+012119ff	agree_unverified	F2d_needs_basis					_global::Unwind@012119ff	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind012119ff_012119ff.cpp					
+01211a07	agree_unverified	F2d_needs_basis					_global::Unwind@01211a07	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a07_01211a07.cpp					
+01211a12	agree_unverified	F2d_needs_basis					_global::Unwind@01211a12	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a12_01211a12.cpp					
+01211a1a	agree_unverified	F2d_needs_basis					_global::Unwind@01211a1a	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a1a_01211a1a.cpp					
+01211a25	agree_unverified	F2d_needs_basis					_global::Unwind@01211a25	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a25_01211a25.cpp					
+01211a30	agree_unverified	F2d_needs_basis					_global::Unwind@01211a30	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a30_01211a30.cpp					
+01211a3e	agree_unverified	F2d_needs_basis					_global::Unwind@01211a3e	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a3e_01211a3e.cpp					
+01211a4c	agree_unverified	F2d_needs_basis					_global::Unwind@01211a4c	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a4c_01211a4c.cpp					
+01211a57	agree_unverified	F2d_needs_basis					_global::Unwind@01211a57	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z	??0PKCDeferredBank@@QAE@PAVCThing@@PBUCDiceGameSetup@@J@Z (self)	01/21/global_Unwind01211a57_01211a57.cpp					
+01211a6c	agree_unverified	F2d_needs_basis					_global::Unwind@01211a6c	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211a6c_01211a6c.cpp					
+01211a74	agree_unverified	F2d_needs_basis					_global::Unwind@01211a74	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211a74_01211a74.cpp					
+01211a7f	agree_unverified	F2d_needs_basis					_global::Unwind@01211a7f	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211a7f_01211a7f.cpp					
+01211a8a	agree_unverified	F2d_needs_basis					_global::Unwind@01211a8a	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211a8a_01211a8a.cpp					
+01211a95	agree_unverified	F2d_needs_basis					_global::Unwind@01211a95	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211a95_01211a95.cpp					
+01211aa3	agree_unverified	F2d_needs_basis					_global::Unwind@01211aa3	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211aa3_01211aa3.cpp					
+01211ab1	agree_unverified	F2d_needs_basis					_global::Unwind@01211ab1	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211ab1_01211ab1.cpp					
+01211ab9	agree_unverified	F2d_needs_basis					_global::Unwind@01211ab9	??1PKCDeferredBank@@UAE@XZ	??1PKCDeferredBank@@UAE@XZ (self)	01/21/global_Unwind01211ab9_01211ab9.cpp					
+01211d70	agree_unverified	F2d_needs_basis					_global::Unwind@01211d70	?HasBankSegments@@YA_NPAVCSegmentFile@@@Z	?HasBankSegments@@YA_NPAVCSegmentFile@@@Z (self)	01/21/global_Unwind01211d70_01211d70.cpp					
+01211d89	agree_unverified	F2d_needs_basis					_global::Unwind@01211d89	?HasBankSegments@@YA_NPAVCSegmentFile@@@Z	?HasBankSegments@@YA_NPAVCSegmentFile@@@Z (self)	01/21/global_Unwind01211d89_01211d89.cpp					
+01211dac	agree_unverified	F2d_needs_basis					_global::Unwind@01211dac	?GetChecked@CAutoDeletePointer@@QAEPAXXZ	?GetChecked@CAutoDeletePointer@@QAEPAXXZ (self)	01/21/global_Unwind01211dac_01211dac.cpp					
+01211dc1	agree_unverified	F2d_needs_basis					_global::Unwind@01211dc1	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z (self)	01/21/global_Unwind01211dc1_01211dc1.cpp					
+01211dd3	agree_unverified	F2d_needs_basis					_global::Unwind@01211dd3	?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z	?ReadBankInfoCount@@YIJPAVCSegmentFile@@@Z (self)	01/21/global_Unwind01211dd3_01211dd3.cpp					
+01211de8	agree_unverified	F2d_needs_basis					_global::Unwind@01211de8	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z (self)	01/21/global_Unwind01211de8_01211de8.cpp					
+01211df3	agree_unverified	F2d_needs_basis					_global::Unwind@01211df3	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z (self)	01/21/global_Unwind01211df3_01211df3.cpp					
+01211dfe	agree_unverified	F2d_needs_basis					_global::Unwind@01211dfe	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z (self)	01/21/global_Unwind01211dfe_01211dfe.cpp					
+01211e45	agree_unverified	F2d_needs_basis					_global::Unwind@01211e45	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z	?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z (self)	01/21/global_Unwind01211e45_01211e45.cpp					
+01211e82	agree_unverified	F2d_needs_basis					_global::Unwind@01211e82	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z (self)	01/21/global_Unwind01211e82_01211e82.cpp					
+01211ea0	agree_unverified	F2d_needs_basis					_global::Unwind@01211ea0	?GetChecked@CAutoDeletePointer@@QAEPAXXZ	?GetChecked@CAutoDeletePointer@@QAEPAXXZ (self)	01/21/global_Unwind01211ea0_01211ea0.cpp					
+01211ee0	agree_unverified	F2d_needs_basis					_global::Unwind@01211ee0	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z (self)	01/21/global_Unwind01211ee0_01211ee0.cpp					
+01211ee8	agree_unverified	F2d_needs_basis					_global::Unwind@01211ee8	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z (self)	01/21/global_Unwind01211ee8_01211ee8.cpp					
+01211ef3	agree_unverified	F2d_needs_basis					_global::Unwind@01211ef3	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z (self)	01/21/global_Unwind01211ef3_01211ef3.cpp					
+01211efb	agree_unverified	F2d_needs_basis					_global::Unwind@01211efb	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z	??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z (self)	01/21/global_Unwind01211efb_01211efb.cpp					
+01211f10	agree_unverified	F2d_needs_basis					_global::Unwind@01211f10	??1CPixelShaderData@@QAE@XZ	??1CPixelShaderData@@QAE@XZ (self)	01/21/global_Unwind01211f10_01211f10.cpp					
+01211f22	agree_unverified	F2d_needs_basis					_global::Unwind@01211f22	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z (self)	01/21/global_Unwind01211f22_01211f22.cpp					
+01211f2a	agree_unverified	F2d_needs_basis					_global::Unwind@01211f2a	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z (self)	01/21/global_Unwind01211f2a_01211f2a.cpp					
+01211f35	agree_unverified	F2d_needs_basis					_global::Unwind@01211f35	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z	?MorphToTree@PKCTRMorphable@@UAEXPAX@Z (self)	01/21/global_Unwind01211f35_01211f35.cpp					
+0121204f	agree_unverified	F2d_needs_basis					_global::Unwind@0121204f	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z (self)	01/21/global_Unwind0121204f_0121204f.cpp					
+01212057	agree_unverified	F2d_needs_basis					_global::Unwind@01212057	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z (self)	01/21/global_Unwind01212057_01212057.cpp					
+01212062	agree_unverified	F2d_needs_basis					_global::Unwind@01212062	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z	?MorphToArray@PKCTRMorphable@@UAEXPAX@Z (self)	01/21/global_Unwind01212062_01212062.cpp					
+012120ac	agree_unverified	F2d_needs_basis					_global::Unwind@012120ac	??1PKCTRRedblackTree@@UAE@XZ	??1PKCTRRedblackTree@@UAE@XZ (self)	01/21/global_Unwind012120ac_012120ac.cpp					
+012120b4	agree_unverified	F2d_needs_basis					_global::Unwind@012120b4	??1PKCTRRedblackTree@@UAE@XZ	??1PKCTRRedblackTree@@UAE@XZ (self)	01/21/global_Unwind012120b4_012120b4.cpp					
+01212200	agree_unverified	F2d_needs_basis					_global::Unwind@01212200	?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z	?Push@?$PKCStaticQueue@USFileRequest@@@@UAEJPBUSFileRequest@@@Z (self)	01/21/global_Unwind01212200_01212200.cpp					
+01212220	agree_unverified	F2d_needs_basis					_global::Unwind@01212220	??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z	??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue@USFileRequest@@@@J@Z (self)	01/21/global_Unwind01212220_01212220.cpp					
+01212240	agree_unverified	F2d_needs_basis					_global::Unwind@01212240	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z (self)	01/21/global_Unwind01212240_01212240.cpp					
+01212248	agree_unverified	F2d_needs_basis					_global::Unwind@01212248	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z	?Receive@?$PKCMailbox@USFileRequest@@@@QAEPAUSFileRequest@@PAU2@@Z (self)	01/21/global_Unwind01212248_01212248.cpp					
+01212260	agree_unverified	F2d_needs_basis					_global::Unwind@01212260	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z	?Send@?$PKCMailbox@USFileRequest@@@@QAEJPBUSFileRequest@@@Z (self)	01/21/global_Unwind01212260_01212260.cpp					
+01212280	agree_unverified	F2d_needs_basis					_global::Unwind@01212280	?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z	?ReleaseFileObject@PKCDefaultFileManager@@QAEXPAVCAudioFile@@@Z (self)	01/21/global_Unwind01212280_01212280.cpp					
+01212292	agree_unverified	F2d_needs_basis					_global::Unwind@01212292	?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z	?GetFileSize@PKCDefaultFileManager@@QAE_NKPAK@Z (self)	01/21/global_Unwind01212292_01212292.cpp					
+012122a4	agree_unverified	F2d_needs_basis					_global::Unwind@012122a4	?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z	?QueueRead@PKCDefaultFileManager@@QAE_NKKPAX000@Z (self)	01/21/global_Unwind012122a4_012122a4.cpp					
+012122b6	agree_unverified	F2d_needs_basis					_global::Unwind@012122b6	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ (self)	01/21/global_Unwind012122b6_012122b6.cpp					
+012122be	agree_unverified	F2d_needs_basis					_global::Unwind@012122be	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ (self)	01/21/global_Unwind012122be_012122be.cpp					
+012122c9	agree_unverified	F2d_needs_basis					_global::Unwind@012122c9	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ (self)	01/21/global_Unwind012122c9_012122c9.cpp					
+012122d4	agree_unverified	F2d_needs_basis					_global::Unwind@012122d4	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ (self)	01/21/global_Unwind012122d4_012122d4.cpp					
+012122df	agree_unverified	F2d_needs_basis					_global::Unwind@012122df	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ (self)	01/21/global_Unwind012122df_012122df.cpp					
+012122f1	agree_unverified	F2d_needs_basis					_global::Unwind@012122f1	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z (self)	01/21/global_Unwind012122f1_012122f1.cpp					
+012122f9	agree_unverified	F2d_needs_basis					_global::Unwind@012122f9	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z (self)	01/21/global_Unwind012122f9_012122f9.cpp					
+01212301	agree_unverified	F2d_needs_basis					_global::Unwind@01212301	?CloseFile@PKCDefaultFileManager@@QAEXK@Z	?CloseFile@PKCDefaultFileManager@@QAEXK@Z (self)	01/21/global_Unwind01212301_01212301.cpp					
+01212313	agree_unverified	F2d_needs_basis					_global::Unwind@01212313	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z (self)	01/21/global_Unwind01212313_01212313.cpp					
+0121231b	agree_unverified	F2d_needs_basis					_global::Unwind@0121231b	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z (self)	01/21/global_Unwind0121231b_0121231b.cpp					
+01212323	agree_unverified	F2d_needs_basis					_global::Unwind@01212323	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z (self)	01/21/global_Unwind01212323_01212323.cpp					
+0121232b	agree_unverified	F2d_needs_basis					_global::Unwind@0121232b	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z (self)	01/21/global_Unwind0121232b_0121232b.cpp					
+01212333	agree_unverified	F2d_needs_basis					_global::Unwind@01212333	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z	?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z (self)	01/21/global_Unwind01212333_01212333.cpp					
+01212345	agree_unverified	F2d_needs_basis					_global::Unwind@01212345	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z (self)	01/21/global_Unwind01212345_01212345.cpp					
+0121234d	agree_unverified	F2d_needs_basis					_global::Unwind@0121234d	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z	?ReleaseFile@PKCDefaultFileManager@@QAE_NK@Z (self)	01/21/global_Unwind0121234d_0121234d.cpp					
+0121235f	agree_unverified	F2d_needs_basis					_global::Unwind@0121235f	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ (self)	01/21/global_Unwind0121235f_0121235f.cpp					
+01212367	agree_unverified	F2d_needs_basis					_global::Unwind@01212367	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ	?AsyncReadThread@PKCDefaultFileManager@@QAEXXZ (self)	01/21/global_Unwind01212367_01212367.cpp					
+0121238e	agree_unverified	F2d_needs_basis					_global::Unwind@0121238e	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z (self)	01/21/global_Unwind0121238e_0121238e.cpp					
+01212396	agree_unverified	F2d_needs_basis					_global::Unwind@01212396	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z (self)	01/21/global_Unwind01212396_01212396.cpp					
+012123a1	agree_unverified	F2d_needs_basis					_global::Unwind@012123a1	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z (self)	01/21/global_Unwind012123a1_012123a1.cpp					
+012123a9	agree_unverified	F2d_needs_basis					_global::Unwind@012123a9	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z (self)	01/21/global_Unwind012123a9_012123a9.cpp					
+012123b4	agree_unverified	F2d_needs_basis					_global::Unwind@012123b4	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z (self)	01/21/global_Unwind012123b4_012123b4.cpp					
+012123bf	agree_unverified	F2d_needs_basis					_global::Unwind@012123bf	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z (self)	01/21/global_Unwind012123bf_012123bf.cpp					
+012123e0	agree_unverified	F2d_needs_basis					_global::Unwind@012123e0	??1CRequestQueue@@QAE@XZ	??1CRequestQueue@@QAE@XZ (self)	01/21/global_Unwind012123e0_012123e0.cpp					
+012123e8	agree_unverified	F2d_needs_basis					_global::Unwind@012123e8	??1CRequestQueue@@QAE@XZ	??1CRequestQueue@@QAE@XZ (self)	01/21/global_Unwind012123e8_012123e8.cpp					
+01212400	agree_unverified	F2d_needs_basis					_global::Unwind@01212400	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAEPAUSFileRequest@@PAU2@@Z	?Pop@?$PKCStaticQueue@USFileRequest@@@@UAEPAUSFileRequest@@PAU2@@Z (self)	01/21/global_Unwind01212400_01212400.cpp					
+01212420	agree_unverified	F2d_needs_basis					_global::Unwind@01212420	??0CRequestQueue@@QAE@J@Z	??0CRequestQueue@@QAE@J@Z (self)	01/21/global_Unwind01212420_01212420.cpp					
+012124d0	agree_unverified	F2d_needs_basis					_global::Unwind@012124d0	??0?$PKCMailbox@USFileReply@@@@QAE@PAV?$PKCQueue@USFileReply@@@@J@Z	??0?$PKCMailbox@USFileReply@@@@QAE@PAV?$PKCQueue@USFileReply@@@@J@Z (self)	01/21/global_Unwind012124d0_012124d0.cpp					
+012124f0	agree_unverified	F2d_needs_basis					_global::Unwind@012124f0	?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z	?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z (self)	01/21/global_Unwind012124f0_012124f0.cpp					
+012124f8	agree_unverified	F2d_needs_basis					_global::Unwind@012124f8	?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z	?Receive@?$PKCMailbox@USFileReply@@@@QAEPAUSFileReply@@PAU2@@Z (self)	01/21/global_Unwind012124f8_012124f8.cpp					
+01212530	agree_unverified	F2d_needs_basis					_global::Unwind@01212530	?Send@?$PKCMailbox@USFileReply@@@@QAEJPBUSFileReply@@@Z	?Send@?$PKCMailbox@USFileReply@@@@QAEJPBUSFileReply@@@Z (self)	01/21/global_Unwind01212530_01212530.cpp					
+01212550	agree_unverified	F2d_needs_basis					_global::Unwind@01212550	??1CReplyMailbox@@QAE@XZ	??1CReplyMailbox@@QAE@XZ (self)	01/21/global_Unwind01212550_01212550.cpp					
+01212570	agree_unverified	F2d_needs_basis					_global::Unwind@01212570	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEPAUSFileReply@@PAU2@@Z	?Pop@?$PKCOneShotQueue@USFileReply@@@@UAEPAUSFileReply@@PAU2@@Z (self)	01/21/global_Unwind01212570_01212570.cpp					
+01212590	agree_unverified	F2d_needs_basis					_global::Unwind@01212590	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEXPBUSFileReply@@@Z	?Push@?$PKCOneShotQueue@USFileReply@@@@UAEXPBUSFileReply@@@Z (self)	01/21/global_Unwind01212590_01212590.cpp					
+012126e0	agree_unverified	F2d_needs_basis					_global::Unwind@012126e0	??0CHashedItem@@QAE@K@Z	??0CHashedItem@@QAE@K@Z (self)	01/21/global_Unwind012126e0_012126e0.cpp					
+01212900	agree_unverified	F2d_needs_basis					_global::Unwind@01212900	??0CItemAction@@QAE@PAUCItemDispatcher@@J@Z	??0CItemAction@@QAE@PAUCItemDispatcher@@J@Z (self)	01/21/global_Unwind01212900_01212900.cpp					
+01212915	agree_unverified	F2d_needs_basis					_global::Unwind@01212915	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z (self)	01/21/global_Unwind01212915_01212915.cpp					
+0121291d	agree_unverified	F2d_needs_basis					_global::Unwind@0121291d	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z (self)	01/21/global_Unwind0121291d_0121291d.cpp					
+01212928	agree_unverified	F2d_needs_basis					_global::Unwind@01212928	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z	??0CEventTriggerRef@@QAE@PAVCNamedSet@@VCString@@_N@Z (self)	01/21/global_Unwind01212928_01212928.cpp					
+0121293d	agree_unverified	F2d_needs_basis					_global::Unwind@0121293d	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind0121293d_0121293d.cpp					
+01212948	agree_unverified	F2d_needs_basis					_global::Unwind@01212948	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind01212948_01212948.cpp					
+01212953	agree_unverified	F2d_needs_basis					_global::Unwind@01212953	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind01212953_01212953.cpp					
+0121295e	agree_unverified	F2d_needs_basis					_global::Unwind@0121295e	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind0121295e_0121295e.cpp					
+01212969	agree_unverified	F2d_needs_basis					_global::Unwind@01212969	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind01212969_01212969.cpp					
+01212974	agree_unverified	F2d_needs_basis					_global::Unwind@01212974	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind01212974_01212974.cpp					
+0121297f	agree_unverified	F2d_needs_basis					_global::Unwind@0121297f	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind0121297f_0121297f.cpp					
+0121298a	agree_unverified	F2d_needs_basis					_global::Unwind@0121298a	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind0121298a_0121298a.cpp					
+01212995	agree_unverified	F2d_needs_basis					_global::Unwind@01212995	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind01212995_01212995.cpp					
+012129a0	agree_unverified	F2d_needs_basis					_global::Unwind@012129a0	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind012129a0_012129a0.cpp					
+012129ab	agree_unverified	F2d_needs_basis					_global::Unwind@012129ab	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind012129ab_012129ab.cpp					
+012129b6	agree_unverified	F2d_needs_basis					_global::Unwind@012129b6	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z	?Create@CFactory@@SIPAUCFactoryProduct@@KPAUCFactorySource@@@Z (self)	01/21/global_Unwind012129b6_012129b6.cpp					
+012129d0	agree_unverified	F2d_needs_basis					_global::Unwind@012129d0	??0CNamedItem@@QAE@ABVCString@@K@Z	??0CNamedItem@@QAE@ABVCString@@K@Z (self)	01/21/global_Unwind012129d0_012129d0.cpp					
+012129d8	agree_unverified	F2d_needs_basis					_global::Unwind@012129d8	??0CNamedItem@@QAE@ABVCString@@K@Z	??0CNamedItem@@QAE@ABVCString@@K@Z (self)	01/21/global_Unwind012129d8_012129d8.cpp					
+01212a70	agree_unverified	F2d_needs_basis					_global::Unwind@01212a70	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z	?Return@?$PKCFrallocStatic@VCSoundEvent@@@@UAEXPAVCSoundEvent@@@Z (self)	01/21/global_Unwind01212a70_01212a70.cpp					
+01212ad0	agree_unverified	F2d_needs_basis					_global::Unwind@01212ad0	?Push@PKCFrallocStatic@@UAEXPAX@Z	?Push@PKCFrallocStatic@@UAEXPAX@Z (self)	01/21/global_Unwind01212ad0_01212ad0.cpp					
+01212b26	agree_unverified	F2d_needs_basis					_global::Unwind@01212b26	?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z	?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z (self)	01/21/global_Unwind01212b26_01212b26.cpp					
+01212b4a	agree_unverified	F2d_needs_basis					_global::Unwind@01212b4a	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b4a_01212b4a.cpp					
+01212b52	agree_unverified	F2d_needs_basis					_global::Unwind@01212b52	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b52_01212b52.cpp					
+01212b5a	agree_unverified	F2d_needs_basis					_global::Unwind@01212b5a	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b5a_01212b5a.cpp					
+01212b65	agree_unverified	F2d_needs_basis					_global::Unwind@01212b65	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b65_01212b65.cpp					
+01212b70	agree_unverified	F2d_needs_basis					_global::Unwind@01212b70	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b70_01212b70.cpp					
+01212b7b	agree_unverified	F2d_needs_basis					_global::Unwind@01212b7b	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b7b_01212b7b.cpp					
+01212b86	agree_unverified	F2d_needs_basis					_global::Unwind@01212b86	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b86_01212b86.cpp					
+01212b94	agree_unverified	F2d_needs_basis					_global::Unwind@01212b94	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212b94_01212b94.cpp					
+01212ba2	agree_unverified	F2d_needs_basis					_global::Unwind@01212ba2	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212ba2_01212ba2.cpp					
+01212bb0	agree_unverified	F2d_needs_basis					_global::Unwind@01212bb0	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212bb0_01212bb0.cpp					
+01212bbe	agree_unverified	F2d_needs_basis					_global::Unwind@01212bbe	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212bbe_01212bbe.cpp					
+01212bcc	agree_unverified	F2d_needs_basis					_global::Unwind@01212bcc	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212bcc_01212bcc.cpp					
+01212bda	agree_unverified	F2d_needs_basis					_global::Unwind@01212bda	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212bda_01212bda.cpp					
+01212be8	agree_unverified	F2d_needs_basis					_global::Unwind@01212be8	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212be8_01212be8.cpp					
+01212bf6	agree_unverified	F2d_needs_basis					_global::Unwind@01212bf6	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212bf6_01212bf6.cpp					
+01212c04	agree_unverified	F2d_needs_basis					_global::Unwind@01212c04	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c04_01212c04.cpp					
+01212c12	agree_unverified	F2d_needs_basis					_global::Unwind@01212c12	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c12_01212c12.cpp					
+01212c20	agree_unverified	F2d_needs_basis					_global::Unwind@01212c20	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c20_01212c20.cpp					
+01212c2e	agree_unverified	F2d_needs_basis					_global::Unwind@01212c2e	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c2e_01212c2e.cpp					
+01212c36	agree_unverified	F2d_needs_basis					_global::Unwind@01212c36	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c36_01212c36.cpp					
+01212c44	agree_unverified	F2d_needs_basis					_global::Unwind@01212c44	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c44_01212c44.cpp					
+01212c4c	agree_unverified	F2d_needs_basis					_global::Unwind@01212c4c	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c4c_01212c4c.cpp					
+01212c5a	agree_unverified	F2d_needs_basis					_global::Unwind@01212c5a	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c5a_01212c5a.cpp					
+01212c62	agree_unverified	F2d_needs_basis					_global::Unwind@01212c62	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c62_01212c62.cpp					
+01212c70	agree_unverified	F2d_needs_basis					_global::Unwind@01212c70	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c70_01212c70.cpp					
+01212c78	agree_unverified	F2d_needs_basis					_global::Unwind@01212c78	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c78_01212c78.cpp					
+01212c86	agree_unverified	F2d_needs_basis					_global::Unwind@01212c86	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c86_01212c86.cpp					
+01212c94	agree_unverified	F2d_needs_basis					_global::Unwind@01212c94	??0CSoundEventSet@@QAE@JJJ@Z	??0CSoundEventSet@@QAE@JJJ@Z (self)	01/21/global_Unwind01212c94_01212c94.cpp					
+01212cac	agree_unverified	F2d_needs_basis					_global::Unwind@01212cac	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cac_01212cac.cpp					
+01212cb4	agree_unverified	F2d_needs_basis					_global::Unwind@01212cb4	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cb4_01212cb4.cpp					
+01212cbf	agree_unverified	F2d_needs_basis					_global::Unwind@01212cbf	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cbf_01212cbf.cpp					
+01212cca	agree_unverified	F2d_needs_basis					_global::Unwind@01212cca	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cca_01212cca.cpp					
+01212cd5	agree_unverified	F2d_needs_basis					_global::Unwind@01212cd5	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cd5_01212cd5.cpp					
+01212ce0	agree_unverified	F2d_needs_basis					_global::Unwind@01212ce0	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212ce0_01212ce0.cpp					
+01212cee	agree_unverified	F2d_needs_basis					_global::Unwind@01212cee	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cee_01212cee.cpp					
+01212cfc	agree_unverified	F2d_needs_basis					_global::Unwind@01212cfc	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212cfc_01212cfc.cpp					
+01212d0a	agree_unverified	F2d_needs_basis					_global::Unwind@01212d0a	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d0a_01212d0a.cpp					
+01212d18	agree_unverified	F2d_needs_basis					_global::Unwind@01212d18	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d18_01212d18.cpp					
+01212d26	agree_unverified	F2d_needs_basis					_global::Unwind@01212d26	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d26_01212d26.cpp					
+01212d34	agree_unverified	F2d_needs_basis					_global::Unwind@01212d34	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d34_01212d34.cpp					
+01212d42	agree_unverified	F2d_needs_basis					_global::Unwind@01212d42	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d42_01212d42.cpp					
+01212d50	agree_unverified	F2d_needs_basis					_global::Unwind@01212d50	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d50_01212d50.cpp					
+01212d5e	agree_unverified	F2d_needs_basis					_global::Unwind@01212d5e	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d5e_01212d5e.cpp					
+01212d6c	agree_unverified	F2d_needs_basis					_global::Unwind@01212d6c	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d6c_01212d6c.cpp					
+01212d7a	agree_unverified	F2d_needs_basis					_global::Unwind@01212d7a	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d7a_01212d7a.cpp					
+01212d88	agree_unverified	F2d_needs_basis					_global::Unwind@01212d88	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d88_01212d88.cpp					
+01212d96	agree_unverified	F2d_needs_basis					_global::Unwind@01212d96	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212d96_01212d96.cpp					
+01212da4	agree_unverified	F2d_needs_basis					_global::Unwind@01212da4	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212da4_01212da4.cpp					
+01212db2	agree_unverified	F2d_needs_basis					_global::Unwind@01212db2	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212db2_01212db2.cpp					
+01212dc0	agree_unverified	F2d_needs_basis					_global::Unwind@01212dc0	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212dc0_01212dc0.cpp					
+01212dce	agree_unverified	F2d_needs_basis					_global::Unwind@01212dce	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212dce_01212dce.cpp					
+01212dd6	agree_unverified	F2d_needs_basis					_global::Unwind@01212dd6	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212dd6_01212dd6.cpp					
+01212dde	agree_unverified	F2d_needs_basis					_global::Unwind@01212dde	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212dde_01212dde.cpp					
+01212de6	agree_unverified	F2d_needs_basis					_global::Unwind@01212de6	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212de6_01212de6.cpp					
+01212dee	agree_unverified	F2d_needs_basis					_global::Unwind@01212dee	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212dee_01212dee.cpp					
+01212df6	agree_unverified	F2d_needs_basis					_global::Unwind@01212df6	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212df6_01212df6.cpp					
+01212dfe	agree_unverified	F2d_needs_basis					_global::Unwind@01212dfe	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212dfe_01212dfe.cpp					
+01212e06	agree_unverified	F2d_needs_basis					_global::Unwind@01212e06	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212e06_01212e06.cpp					
+01212e0e	agree_unverified	F2d_needs_basis					_global::Unwind@01212e0e	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212e0e_01212e0e.cpp					
+01212e16	agree_unverified	F2d_needs_basis					_global::Unwind@01212e16	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212e16_01212e16.cpp					
+01212e1e	agree_unverified	F2d_needs_basis					_global::Unwind@01212e1e	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212e1e_01212e1e.cpp					
+01212e26	agree_unverified	F2d_needs_basis					_global::Unwind@01212e26	??1CSoundEventSet@@QAE@XZ	??1CSoundEventSet@@QAE@XZ (self)	01/21/global_Unwind01212e26_01212e26.cpp					
+01212f10	agree_unverified	F2d_needs_basis					_global::Unwind@01212f10	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z (self)	01/21/global_Unwind01212f10_01212f10.cpp					
+01212f18	agree_unverified	F2d_needs_basis					_global::Unwind@01212f18	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z	??0?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@K@Z (self)	01/21/global_Unwind01212f18_01212f18.cpp					
+01213250	agree_unverified	F2d_needs_basis					_global::Unwind@01213250	?InitiateShutdown@PKCTimerManager@@QAEXXZ	?InitiateShutdown@PKCTimerManager@@QAEXXZ (self)	01/21/global_Unwind01213250_01213250.cpp					
+01213280	agree_unverified	F2d_needs_basis					_global::Unwind@01213280	?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z	?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z (self)	01/21/global_Unwind01213280_01213280.cpp					
+01213288	agree_unverified	F2d_needs_basis					_global::Unwind@01213288	?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z	?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z (self)	01/21/global_Unwind01213288_01213288.cpp					
+012132a0	agree_unverified	F2d_needs_basis					_global::Unwind@012132a0	?ProcessNextRequest@PKCWorkerThread@@UAEJXZ	?ProcessNextRequest@PKCWorkerThread@@UAEJXZ (self)	01/21/global_Unwind012132a0_012132a0.cpp					
+01213340	agree_unverified	F2d_needs_basis					_global::Unwind@01213340	?ProcessNextRequest@PKCStreamWorkerThread@@UAEJXZ	?ProcessNextRequest@PKCStreamWorkerThread@@UAEJXZ (self)	01/21/global_Unwind01213340_01213340.cpp					
+012133c0	agree_unverified	F2d_needs_basis					_global::Unwind@012133c0	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z (self)	01/21/global_Unwind012133c0_012133c0.cpp					
+012133d2	agree_unverified	F2d_needs_basis					_global::Unwind@012133d2	?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z	?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z (self)	01/21/global_Unwind012133d2_012133d2.cpp					
+012133e4	agree_unverified	F2d_needs_basis					_global::Unwind@012133e4	?Update@CCodaPlayback@@QAEXXZ	?Update@CCodaPlayback@@QAEXXZ (self)	01/21/global_Unwind012133e4_012133e4.cpp					
+01213429	agree_unverified	F2d_needs_basis					_global::Unwind@01213429	?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z	?GetPlayProgress@CCodaPlayback@@UAEXPAUCPanel@@PAUSPlayProgress@@@Z (self)	01/21/global_Unwind01213429_01213429.cpp					
+01213500	agree_unverified	F2d_needs_basis					_global::Unwind@01213500	??0PKCSemaphore@@QAE@JJ@Z	??0PKCSemaphore@@QAE@JJ@Z (self)	01/21/global_Unwind01213500_01213500.cpp					
+01213512	agree_unverified	F2d_needs_basis					_global::Unwind@01213512	?Wait@PKCSemaphore@@QAEXXZ	?Wait@PKCSemaphore@@QAEXXZ (self)	01/21/global_Unwind01213512_01213512.cpp					
+01213524	agree_unverified	F2d_needs_basis					_global::Unwind@01213524	?Release@PKCSemaphore@@QAEXXZ	?Release@PKCSemaphore@@QAEXXZ (self)	01/21/global_Unwind01213524_01213524.cpp					
+01213540	agree_unverified	F2d_needs_basis					_global::Unwind@01213540	?Acquire@CSharedEntryTable@@QAEPAVCSharedEntry@@PAX@Z	?Acquire@CSharedEntryTable@@QAEPAVCSharedEntry@@PAX@Z (self)	01/21/global_Unwind01213540_01213540.cpp					
+01213599	agree_unverified	F2d_needs_basis					_global::Unwind@01213599	?SendState@CNavigatorSwitch@@QAEXE@Z	?SendState@CNavigatorSwitch@@QAEXE@Z (self)	01/21/global_Unwind01213599_01213599.cpp					
+01213b22	agree_unverified	F2d_needs_basis					_global::Unwind@01213b22	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z (self)	01/21/global_Unwind01213b22_01213b22.cpp					
+01213b60	agree_unverified	F2d_needs_basis					_global::Unwind@01213b60	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z	??0CSegmentList@@QAE@PAUPKCTRAllocator@@@Z (self)	01/21/global_Unwind01213b60_01213b60.cpp					
+01213b80	agree_unverified	F2d_needs_basis					_global::Unwind@01213b80	??1CSegmentList@@UAE@XZ	??1CSegmentList@@UAE@XZ (self)	01/21/global_Unwind01213b80_01213b80.cpp					
+01213bc8	agree_unverified	F2d_needs_basis					_global::Unwind@01213bc8	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ (self)	01/21/global_Unwind01213bc8_01213bc8.cpp					
+01213bd0	agree_unverified	F2d_needs_basis					_global::Unwind@01213bd0	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ (self)	01/21/global_Unwind01213bd0_01213bd0.cpp					
+01213bde	agree_unverified	F2d_needs_basis					_global::Unwind@01213bde	??1CSegmentFile@@QAE@XZ	??1CSegmentFile@@QAE@XZ (self)	01/21/global_Unwind01213bde_01213bde.cpp					
+01213bf0	agree_unverified	F2d_needs_basis					_global::Unwind@01213bf0	??0CBankProcessor@@QAE@PAVCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z	??0CBankProcessor@@QAE@PAVCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z (self)	01/21/global_Unwind01213bf0_01213bf0.cpp					
+01213c05	agree_unverified	F2d_needs_basis					_global::Unwind@01213c05	??1CBankProcessor@@QAE@XZ	??1CBankProcessor@@QAE@XZ (self)	01/21/global_Unwind01213c05_01213c05.cpp					
+01213c2c	agree_unverified	F2d_needs_basis					_global::Unwind@01213c2c	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z (self)	01/21/global_Unwind01213c2c_01213c2c.cpp					
+01213c3e	agree_unverified	F2d_needs_basis					_global::Unwind@01213c3e	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z (self)	01/21/global_Unwind01213c3e_01213c3e.cpp					
+01213c46	agree_unverified	F2d_needs_basis					_global::Unwind@01213c46	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z	?AddSubEvent@CBankProcessor@@QAEXABUCEventRecord@@@Z (self)	01/21/global_Unwind01213c46_01213c46.cpp					
+01213f50	agree_unverified	F2d_needs_basis					_global::Unwind@01213f50	??0CBankData@@QAE@XZ	??0CBankData@@QAE@XZ (self)	01/21/global_Unwind01213f50_01213f50.cpp					
+01213f58	agree_unverified	F2d_needs_basis					_global::Unwind@01213f58	??0CBankData@@QAE@XZ	??0CBankData@@QAE@XZ (self)	01/21/global_Unwind01213f58_01213f58.cpp					
+01213f6d	agree_unverified	F2d_needs_basis					_global::Unwind@01213f6d	??1CBankData@@QAE@XZ	??1CBankData@@QAE@XZ (self)	01/21/global_Unwind01213f6d_01213f6d.cpp					
+01213f75	agree_unverified	F2d_needs_basis					_global::Unwind@01213f75	??1CBankData@@QAE@XZ	??1CBankData@@QAE@XZ (self)	01/21/global_Unwind01213f75_01213f75.cpp					
+01213f90	agree_unverified	F2d_needs_basis					_global::Unwind@01213f90	?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z	?EntitySetAsOpinionSource@CGameScriptInterface@@QAEXJ@Z (self)	01/21/global_Unwind01213f90_01213f90.cpp				class:CGameScriptInterface	
+01213fa2	agree_unverified	F2d_needs_basis					_global::Unwind@01213fa2	??0CThingGraphicByPassFlagState@@QAE@XZ	??0CThingGraphicByPassFlagState@@QAE@XZ (self)	01/21/global_Unwind01213fa2_01213fa2.cpp					
+01214030	agree_unverified	F2d_needs_basis					_global::Unwind@01214030	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z (self)	01/21/global_Unwind01214030_01214030.cpp					
+01214049	agree_unverified	F2d_needs_basis					_global::Unwind@01214049	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z	?HasWaveBankSegments@@YAJPAVCSegmentFile@@@Z (self)	01/21/global_Unwind01214049_01214049.cpp					
+0121406c	agree_unverified	F2d_needs_basis					_global::Unwind@0121406c	?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z (self)	01/21/global_Unwind0121406c_0121406c.cpp					
+01214077	agree_unverified	F2d_needs_basis					_global::Unwind@01214077	?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z	?ReadBankData@@YIXPAXPAUCBankData@@KPAVCLoadLog@@@Z (self)	01/21/global_Unwind01214077_01214077.cpp					
+01214142	agree_unverified	F2d_needs_basis					_global::Unwind@01214142	?ValidateWriter@PKSerialiseCParser@@QAEPAVPKSerialiseCWriter@@XZ	?ValidateWriter@PKSerialiseCParser@@QAEPAVPKSerialiseCWriter@@XZ (self)	01/21/global_Unwind01214142_01214142.cpp				class:PKSerialiseCParser	
+01214154	agree_unverified	F2d_needs_basis					_global::Unwind@01214154	?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z	?TransferString@PKSerialiseCParser@@QAE_NAAVCString@@@Z (self)	01/21/global_Unwind01214154_01214154.cpp				class:PKSerialiseCParser	
+01214170	agree_unverified	F2d_needs_basis					_global::Unwind@01214170	?GetChecked@PKCAutoFile@@QAEPAXXZ	?GetChecked@PKCAutoFile@@QAEPAXXZ (self)	01/21/global_Unwind01214170_01214170.cpp					
+01214190	agree_unverified	F2d_needs_basis					_global::Unwind@01214190	??1CMemoryStream@@UAE@XZ	??1CMemoryStream@@UAE@XZ (self)	01/21/global_Unwind01214190_01214190.cpp					
+012141a2	agree_unverified	F2d_needs_basis					_global::Unwind@012141a2	??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z	??0CMemoryStream@@QAE@PAUIRemoteSource@@@Z (self)	01/21/global_Unwind012141a2_012141a2.cpp					
+012141c0	agree_unverified	F2d_needs_basis					_global::Unwind@012141c0	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z	?LoadDataFromRemote@CRemoteLoader@@QAE_NKKPAX@Z (self)	01/21/global_Unwind012141c0_012141c0.cpp					
+0121420c	agree_unverified	F2d_needs_basis					_global::Unwind@0121420c	?GetFirst@PKCTRArray@@UAEPAXXZ	?GetFirst@PKCTRArray@@UAEPAXXZ (self)	01/21/global_Unwind0121420c_0121420c.cpp					
+0121421e	agree_unverified	F2d_needs_basis					_global::Unwind@0121421e	?GetLast@PKCTRArray@@UAEPAXXZ	?GetLast@PKCTRArray@@UAEPAXXZ (self)	01/21/global_Unwind0121421e_0121421e.cpp					
+01214254	agree_unverified	F2d_needs_basis					_global::Unwind@01214254	?ResizeAllocation@PKCTRArray@@QAEXK@Z	?ResizeAllocation@PKCTRArray@@QAEXK@Z (self)	01/21/global_Unwind01214254_01214254.cpp					
+0121425c	agree_unverified	F2d_needs_basis					_global::Unwind@0121425c	?ResizeAllocation@PKCTRArray@@QAEXK@Z	?ResizeAllocation@PKCTRArray@@QAEXK@Z (self)	01/21/global_Unwind0121425c_0121425c.cpp					
+01214264	agree_unverified	F2d_needs_basis					_global::Unwind@01214264	?ResizeAllocation@PKCTRArray@@QAEXK@Z	?ResizeAllocation@PKCTRArray@@QAEXK@Z (self)	01/21/global_Unwind01214264_01214264.cpp					
+01214276	agree_unverified	F2d_needs_basis					_global::Unwind@01214276	??0CActionParamString@@QAE@PBD@Z	??0CActionParamString@@QAE@PBD@Z (self)	01/21/global_Unwind01214276_01214276.cpp					
+012142f0	agree_unverified	F2d_needs_basis					_global::Unwind@012142f0	??1CScriptDefinitionManager@@QAE@XZ	??1CScriptDefinitionManager@@QAE@XZ (self)	01/21/global_Unwind012142f0_012142f0.cpp					
+01214360	agree_unverified	F2d_needs_basis					_global::Unwind@01214360	??1CEntryList@@UAE@XZ	??1CEntryList@@UAE@XZ (self)	01/21/global_Unwind01214360_01214360.cpp					
+01214380	agree_unverified	F2d_needs_basis					_global::Unwind@01214380	??1CRowTable@@UAE@XZ	??1CRowTable@@UAE@XZ (self)	01/21/global_Unwind01214380_01214380.cpp					
+01214388	agree_unverified	F2d_needs_basis					_global::Unwind@01214388	??1CRowTable@@UAE@XZ	??1CRowTable@@UAE@XZ (self)	01/21/global_Unwind01214388_01214388.cpp					
+01214410	agree_unverified	F2d_needs_basis					_global::Unwind@01214410	?AllocateFor@CResourceWorld@@QAEXPAX@Z	?AllocateFor@CResourceWorld@@QAEXPAX@Z (self)	01/21/global_Unwind01214410_01214410.cpp					
+01214425	agree_unverified	F2d_needs_basis					_global::Unwind@01214425	?AllocateForAll@CResourceWorld@@QAEXXZ	?AllocateForAll@CResourceWorld@@QAEXXZ (self)	01/21/global_Unwind01214425_01214425.cpp					
+01214675	agree_unverified	F2d_needs_basis					_global::Unwind@01214675	?OnDeactivate@CTextSlider@@QAEXXZ	?OnDeactivate@CTextSlider@@QAEXXZ (self)	01/21/global_Unwind01214675_01214675.cpp					
+0121479c	agree_unverified	F2d_needs_basis					_global::Unwind@0121479c	?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z	?SelectNextEntryByName@CGuiControlTree@@QAEXPAX0@Z (self)	01/21/global_Unwind0121479c_0121479c.cpp					
+01214890	agree_unverified	F2d_needs_basis					_global::Unwind@01214890	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ (self)	01/21/global_Unwind01214890_01214890.cpp				class:CV_StatueMasterScript	
+012148f0	agree_unverified	F2d_needs_basis					_global::Unwind@012148f0	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ (self)	01/21/global_Unwind012148f0_012148f0.cpp				class:CV_StatueMasterScript	
+01214950	agree_unverified	F2d_needs_basis					_global::Unwind@01214950	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ (self)	01/21/global_Unwind01214950_01214950.cpp				class:CV_StatueMasterScript	
+012149b0	agree_unverified	F2d_needs_basis					_global::Unwind@012149b0	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ (self)	01/21/global_Unwind012149b0_012149b0.cpp				class:CV_StatueMasterScript	
+01214aaa	agree_unverified	F2d_needs_basis					_global::Unwind@01214aaa	?Update@CInstance@@QAEXKKK@Z	?Update@CInstance@@QAEXKKK@Z (self)	01/21/global_Unwind01214aaa_01214aaa.cpp					
+01214ab5	agree_unverified	F2d_needs_basis					_global::Unwind@01214ab5	?Update@CInstance@@QAEXKKK@Z	?Update@CInstance@@QAEXKKK@Z (self)	01/21/global_Unwind01214ab5_01214ab5.cpp					
+01214abd	agree_unverified	F2d_needs_basis					_global::Unwind@01214abd	?Update@CInstance@@QAEXKKK@Z	?Update@CInstance@@QAEXKKK@Z (self)	01/21/global_Unwind01214abd_01214abd.cpp					
+01214e42	agree_unverified	F2d_needs_basis					_global::Unwind@01214e42	??0CEventRecord@@QAE@ABU0@@Z	??0CEventRecord@@QAE@ABU0@@Z (self)	01/21/global_Unwind01214e42_01214e42.cpp					
+01214e4a	agree_unverified	F2d_needs_basis					_global::Unwind@01214e4a	??0CEventRecord@@QAE@ABU0@@Z	??0CEventRecord@@QAE@ABU0@@Z (self)	01/21/global_Unwind01214e4a_01214e4a.cpp					
+01214e60	agree_unverified	F2d_needs_basis					_global::Unwind@01214e60	?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z	?Load@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCallback@@@Z (self)	01/21/global_Unwind01214e60_01214e60.cpp					
+01214e75	agree_unverified	F2d_needs_basis					_global::Unwind@01214e75	?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z	?LoadCriteria@CAudioBankTableReader@@QAEXPAVCLoadLog@@PAUCriteriaCallback@@@Z (self)	01/21/global_Unwind01214e75_01214e75.cpp					
+01214e90	agree_unverified	F2d_needs_basis					_global::Unwind@01214e90	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z (self)	01/21/global_Unwind01214e90_01214e90.cpp					
+01214e98	agree_unverified	F2d_needs_basis					_global::Unwind@01214e98	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z (self)	01/21/global_Unwind01214e98_01214e98.cpp					
+01214ea0	agree_unverified	F2d_needs_basis					_global::Unwind@01214ea0	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z (self)	01/21/global_Unwind01214ea0_01214ea0.cpp					
+01214ea8	agree_unverified	F2d_needs_basis					_global::Unwind@01214ea8	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z	?ReadRemote@CAsyncFileReader@@QAE_NKKPAXKPAUIUserCallback@@@Z (self)	01/21/global_Unwind01214ea8_01214ea8.cpp					
+01214ee0	agree_unverified	F2d_needs_basis					_global::Unwind@01214ee0	??1CNodePool@@UAE@XZ	??1CNodePool@@UAE@XZ (self)	01/21/global_Unwind01214ee0_01214ee0.cpp					
+01214f00	agree_unverified	F2d_needs_basis					_global::Unwind@01214f00	??1CTCFishingSpot@@QAE@XZ	??1CTCFishingSpot@@QAE@XZ (self)	01/21/global_Unwind01214f00_01214f00.cpp					
+01214f08	agree_unverified	F2d_needs_basis					_global::Unwind@01214f08	??1CTCFishingSpot@@QAE@XZ	??1CTCFishingSpot@@QAE@XZ (self)	01/21/global_Unwind01214f08_01214f08.cpp					
+01214f13	agree_unverified	F2d_needs_basis					_global::Unwind@01214f13	??1CTCFishingSpot@@QAE@XZ	??1CTCFishingSpot@@QAE@XZ (self)	01/21/global_Unwind01214f13_01214f13.cpp					
+01214f1e	agree_unverified	F2d_needs_basis					_global::Unwind@01214f1e	??1CTCFishingSpot@@QAE@XZ	??1CTCFishingSpot@@QAE@XZ (self)	01/21/global_Unwind01214f1e_01214f1e.cpp					
+01214f29	agree_unverified	F2d_needs_basis					_global::Unwind@01214f29	??1CTCFishingSpot@@QAE@XZ	??1CTCFishingSpot@@QAE@XZ (self)	01/21/global_Unwind01214f29_01214f29.cpp					
+01214f60	agree_unverified	F2d_needs_basis					_global::Unwind@01214f60	??1CScriptDefinitionManager@@QAE@XZ	??1CScriptDefinitionManager@@QAE@XZ (self)	01/21/global_Unwind01214f60_01214f60.cpp					
+01214f80	agree_unverified	F2d_needs_basis					_global::Unwind@01214f80	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ (self)	01/21/global_Unwind01214f80_01214f80.cpp					
+01214f88	agree_unverified	F2d_needs_basis					_global::Unwind@01214f88	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ (self)	01/21/global_Unwind01214f88_01214f88.cpp					
+01215040	agree_unverified	F2d_needs_basis					_global::Unwind@01215040	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ	?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ (self)	01/21/global_Unwind01215040_01215040.cpp					
+012150c0	agree_unverified	F2d_needs_basis					_global::Unwind@012150c0	??1CAudioPlatform@@UAE@XZ	??1CAudioPlatform@@UAE@XZ (self)	01/21/global_Unwind012150c0_012150c0.cpp					
+012150c8	agree_unverified	F2d_needs_basis					_global::Unwind@012150c8	??1CAudioPlatform@@UAE@XZ	??1CAudioPlatform@@UAE@XZ (self)	01/21/global_Unwind012150c8_012150c8.cpp					
+012150d3	agree_unverified	F2d_needs_basis					_global::Unwind@012150d3	??1CAudioPlatform@@UAE@XZ	??1CAudioPlatform@@UAE@XZ (self)	01/21/global_Unwind012150d3_012150d3.cpp					
+012150de	agree_unverified	F2d_needs_basis					_global::Unwind@012150de	??1CAudioPlatform@@UAE@XZ	??1CAudioPlatform@@UAE@XZ (self)	01/21/global_Unwind012150de_012150de.cpp					
+012150e9	agree_unverified	F2d_needs_basis					_global::Unwind@012150e9	??1CAudioPlatform@@UAE@XZ	??1CAudioPlatform@@UAE@XZ (self)	01/21/global_Unwind012150e9_012150e9.cpp					
+01215180	agree_unverified	F2d_needs_basis					_global::Unwind@01215180	??0CLimitedMixBuffer@@QAE@XZ	??0CLimitedMixBuffer@@QAE@XZ (self)	01/21/global_Unwind01215180_01215180.cpp					
+012151a0	agree_unverified	F2d_needs_basis					_global::Unwind@012151a0	??0CLimitedMixBuffer@@QAE@XZ	??0CLimitedMixBuffer@@QAE@XZ (self)	01/21/global_Unwind012151a0_012151a0.cpp					
+012151c0	agree_unverified	F2d_needs_basis					_global::Unwind@012151c0	??1CScriptDefinitionManager@@QAE@XZ	??1CScriptDefinitionManager@@QAE@XZ (self)	01/21/global_Unwind012151c0_012151c0.cpp					
+01215240	agree_unverified	F2d_needs_basis					_global::Unwind@01215240	?CreateSwVoices@CSalPlatform@@AAE_NXZ	?CreateSwVoices@CSalPlatform@@AAE_NXZ (self)	01/21/global_Unwind01215240_01215240.cpp				class:CSalPlatform	
+0121524b	agree_unverified	F2d_needs_basis					_global::Unwind@0121524b	?CreateSwVoices@CSalPlatform@@AAE_NXZ	?CreateSwVoices@CSalPlatform@@AAE_NXZ (self)	01/21/global_Unwind0121524b_0121524b.cpp				class:CSalPlatform	
+01215280	agree_unverified	F2d_needs_basis					_global::Unwind@01215280	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (self)	01/21/global_Unwind01215280_01215280.cpp				class:CSalPlatform	
+0121528e	agree_unverified	F2d_needs_basis					_global::Unwind@0121528e	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (self)	01/21/global_Unwind0121528e_0121528e.cpp				class:CSalPlatform	
+0121529c	agree_unverified	F2d_needs_basis					_global::Unwind@0121529c	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (self)	01/21/global_Unwind0121529c_0121529c.cpp				class:CSalPlatform	
+012152aa	agree_unverified	F2d_needs_basis					_global::Unwind@012152aa	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (self)	01/21/global_Unwind012152aa_012152aa.cpp				class:CSalPlatform	
+012152b8	agree_unverified	F2d_needs_basis					_global::Unwind@012152b8	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z (self)	01/21/global_Unwind012152b8_012152b8.cpp				class:CSalPlatform	
+012152d0	agree_unverified	F2d_needs_basis					_global::Unwind@012152d0	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z	?DecodeXboxAdpcm@@YIJPBXKKPAXK@Z (self)	01/21/global_Unwind012152d0_012152d0.cpp					
+01215310	agree_unverified	F2d_needs_basis					_global::Unwind@01215310	?Open@CAudioObject@@UAE_NK@Z	?Open@CAudioObject@@UAE_NK@Z (self)	01/21/global_Unwind01215310_01215310.cpp					
+01215330	agree_unverified	F2d_needs_basis					_global::Unwind@01215330	?InitializeThingFilters@CAmbientEmitter@@QAEXXZ	?InitializeThingFilters@CAmbientEmitter@@QAEXXZ (self)	01/21/global_Unwind01215330_01215330.cpp					
+01215357	agree_unverified	F2d_needs_basis					_global::Unwind@01215357	?Finish@CAmbientEmitter@@QAEXXZ	?Finish@CAmbientEmitter@@QAEXXZ (self)	01/21/global_Unwind01215357_01215357.cpp					
+01215369	agree_unverified	F2d_needs_basis					_global::Unwind@01215369	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z (self)	01/21/global_Unwind01215369_01215369.cpp					
+01215374	agree_unverified	F2d_needs_basis					_global::Unwind@01215374	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z (self)	01/21/global_Unwind01215374_01215374.cpp					
+0121537f	agree_unverified	F2d_needs_basis					_global::Unwind@0121537f	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z (self)	01/21/global_Unwind0121537f_0121537f.cpp					
+01215387	agree_unverified	F2d_needs_basis					_global::Unwind@01215387	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z (self)	01/21/global_Unwind01215387_01215387.cpp					
+01215392	agree_unverified	F2d_needs_basis					_global::Unwind@01215392	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z	??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z (self)	01/21/global_Unwind01215392_01215392.cpp					
+012153aa	agree_unverified	F2d_needs_basis					_global::Unwind@012153aa	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ (self)	01/21/global_Unwind012153aa_012153aa.cpp					
+012153b5	agree_unverified	F2d_needs_basis					_global::Unwind@012153b5	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ (self)	01/21/global_Unwind012153b5_012153b5.cpp					
+012153c0	agree_unverified	F2d_needs_basis					_global::Unwind@012153c0	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ (self)	01/21/global_Unwind012153c0_012153c0.cpp					
+012153cb	agree_unverified	F2d_needs_basis					_global::Unwind@012153cb	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ (self)	01/21/global_Unwind012153cb_012153cb.cpp					
+012153d9	agree_unverified	F2d_needs_basis					_global::Unwind@012153d9	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ (self)	01/21/global_Unwind012153d9_012153d9.cpp					
+012153e1	agree_unverified	F2d_needs_basis					_global::Unwind@012153e1	??1CAmbientEmitter@@QAE@XZ	??1CAmbientEmitter@@QAE@XZ (self)	01/21/global_Unwind012153e1_012153e1.cpp					
+012154e0	agree_unverified	F2d_needs_basis					_global::Unwind@012154e0	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind012154e0_012154e0.cpp				class:CAmbientCube	
+012154e8	agree_unverified	F2d_needs_basis					_global::Unwind@012154e8	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind012154e8_012154e8.cpp				class:CAmbientCube	
+012154f0	agree_unverified	F2d_needs_basis					_global::Unwind@012154f0	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind012154f0_012154f0.cpp				class:CAmbientCube	
+012154f8	agree_unverified	F2d_needs_basis					_global::Unwind@012154f8	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind012154f8_012154f8.cpp				class:CAmbientCube	
+01215500	agree_unverified	F2d_needs_basis					_global::Unwind@01215500	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind01215500_01215500.cpp				class:CAmbientCube	
+01215508	agree_unverified	F2d_needs_basis					_global::Unwind@01215508	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind01215508_01215508.cpp				class:CAmbientCube	
+01215510	agree_unverified	F2d_needs_basis					_global::Unwind@01215510	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind01215510_01215510.cpp				class:CAmbientCube	
+01215518	agree_unverified	F2d_needs_basis					_global::Unwind@01215518	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind01215518_01215518.cpp				class:CAmbientCube	
+01215520	agree_unverified	F2d_needs_basis					_global::Unwind@01215520	?Dump@CAmbientCube@@QAEXXZ	?Dump@CAmbientCube@@QAEXXZ (self)	01/21/global_Unwind01215520_01215520.cpp				class:CAmbientCube	
+01215540	agree_unverified	F2d_needs_basis					_global::Unwind@01215540	??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z	??0CRegionSnapshot@@QAE@ABVCRegionMap@@@Z (self)	01/21/global_Unwind01215540_01215540.cpp					
+01215575	agree_unverified	F2d_needs_basis					_global::Unwind@01215575	??0CRegionMap@@QAE@MM@Z	??0CRegionMap@@QAE@MM@Z (self)	01/21/global_Unwind01215575_01215575.cpp					
+01215610	agree_unverified	F2d_needs_basis					_global::Unwind@01215610	?CreateTriggers@CAmbientSource@@QAEXXZ	?CreateTriggers@CAmbientSource@@QAEXXZ (self)	01/21/global_Unwind01215610_01215610.cpp					
+01215625	agree_unverified	F2d_needs_basis					_global::Unwind@01215625	?CreateChannels@CAmbientSource@@QAEXXZ	?CreateChannels@CAmbientSource@@QAEXXZ (self)	01/21/global_Unwind01215625_01215625.cpp					
+0121563a	agree_unverified	F2d_needs_basis					_global::Unwind@0121563a	?UpdateChannels@CAmbientSource@@QAEXXZ	?UpdateChannels@CAmbientSource@@QAEXXZ (self)	01/21/global_Unwind0121563a_0121563a.cpp					
+0121564c	agree_unverified	F2d_needs_basis					_global::Unwind@0121564c	?UpdateTriggers@CAmbientSource@@QAEXXZ	?UpdateTriggers@CAmbientSource@@QAEXXZ (self)	01/21/global_Unwind0121564c_0121564c.cpp					
+0121565e	agree_unverified	F2d_needs_basis					_global::Unwind@0121565e	?Finish@CAmbientSource@@QAEXXZ	?Finish@CAmbientSource@@QAEXXZ (self)	01/21/global_Unwind0121565e_0121565e.cpp					
+01215a10	agree_unverified	F2d_needs_basis					_global::Unwind@01215a10	?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ	?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ (self)	01/21/global_Unwind01215a10_01215a10.cpp					
+01215a30	agree_unverified	F2d_needs_basis					_global::Unwind@01215a30	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z (self)	01/21/global_Unwind01215a30_01215a30.cpp					
+01215a50	agree_unverified	F2d_needs_basis					_global::Unwind@01215a50	?Push@?$PKCStaticQueue@USDecoderMessage@@@@UAEJPBUSDecoderMessage@@@Z	?Push@?$PKCStaticQueue@USDecoderMessage@@@@UAEJPBUSDecoderMessage@@@Z (self)	01/21/global_Unwind01215a50_01215a50.cpp					
+01215a70	agree_unverified	F2d_needs_basis					_global::Unwind@01215a70	??0CCodaFrame@@QAE@KK@Z	??0CCodaFrame@@QAE@KK@Z (self)	01/21/global_Unwind01215a70_01215a70.cpp					
+01215a78	agree_unverified	F2d_needs_basis					_global::Unwind@01215a78	??0CCodaFrame@@QAE@KK@Z	??0CCodaFrame@@QAE@KK@Z (self)	01/21/global_Unwind01215a78_01215a78.cpp					
+01215a80	agree_unverified	F2d_needs_basis					_global::Unwind@01215a80	??0CCodaFrame@@QAE@KK@Z	??0CCodaFrame@@QAE@KK@Z (self)	01/21/global_Unwind01215a80_01215a80.cpp					
+01215ae0	agree_unverified	F2d_needs_basis					_global::Unwind@01215ae0	?ProcessMessage@CMailboxQueue@@QAEJPAX@Z	?ProcessMessage@CMailboxQueue@@QAEJPAX@Z (self)	01/21/global_Unwind01215ae0_01215ae0.cpp					
+01215b00	agree_unverified	F2d_needs_basis					_global::Unwind@01215b00	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@@QAEJXZ (self)	01/21/global_Unwind01215b00_01215b00.cpp				class:CV_StatueMasterScript	
+01215b20	agree_unverified	F2d_needs_basis					_global::Unwind@01215b20	??0CFrameStack@@QAE@J@Z	??0CFrameStack@@QAE@J@Z (self)	01/21/global_Unwind01215b20_01215b20.cpp					
+01215b60	agree_unverified	F2d_needs_basis					_global::Unwind@01215b60	?Push@CLockedRingBuffer@@QAEXPAVCCodaFrame@@@Z	?Push@CLockedRingBuffer@@QAEXPAVCCodaFrame@@@Z (self)	01/21/global_Unwind01215b60_01215b60.cpp					
+01215c90	agree_unverified	F2d_needs_basis					_global::Unwind@01215c90	?Pop@CLockedRingBuffer@@QAEPAVCCodaFrame@@XZ	?Pop@CLockedRingBuffer@@QAEPAVCCodaFrame@@XZ (self)	01/21/global_Unwind01215c90_01215c90.cpp					
+01215cd0	agree_unverified	F2d_needs_basis					_global::Unwind@01215cd0	?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z	?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z (self)	01/21/global_Unwind01215cd0_01215cd0.cpp					
+01215cd8	agree_unverified	F2d_needs_basis					_global::Unwind@01215cd8	?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z	?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z (self)	01/21/global_Unwind01215cd8_01215cd8.cpp					
+01215ce0	agree_unverified	F2d_needs_basis					_global::Unwind@01215ce0	?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z	?GetAvailableReadSize@PKCBufferedReader@@QAEJKJ@Z (self)	01/21/global_Unwind01215ce0_01215ce0.cpp					
+01215cf2	agree_unverified	F2d_needs_basis					_global::Unwind@01215cf2	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215cf2_01215cf2.cpp					
+01215cfa	agree_unverified	F2d_needs_basis					_global::Unwind@01215cfa	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215cfa_01215cfa.cpp					
+01215d02	agree_unverified	F2d_needs_basis					_global::Unwind@01215d02	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215d02_01215d02.cpp					
+01215d0a	agree_unverified	F2d_needs_basis					_global::Unwind@01215d0a	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215d0a_01215d0a.cpp					
+01215d12	agree_unverified	F2d_needs_basis					_global::Unwind@01215d12	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215d12_01215d12.cpp					
+01215d1a	agree_unverified	F2d_needs_basis					_global::Unwind@01215d1a	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215d1a_01215d1a.cpp					
+01215d22	agree_unverified	F2d_needs_basis					_global::Unwind@01215d22	?Refill@PKCBufferedReader@@QAEXXZ	?Refill@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215d22_01215d22.cpp					
+01215d34	agree_unverified	F2d_needs_basis					_global::Unwind@01215d34	?Seek@PKCBufferedReader@@QAE_NK@Z	?Seek@PKCBufferedReader@@QAE_NK@Z (self)	01/21/global_Unwind01215d34_01215d34.cpp					
+01215d46	agree_unverified	F2d_needs_basis					_global::Unwind@01215d46	?OnReadComplete@PKCBufferedReader@@UAEX_NPAE@Z	?OnReadComplete@PKCBufferedReader@@UAEX_NPAE@Z (self)	01/21/global_Unwind01215d46_01215d46.cpp					
+01215d58	agree_unverified	F2d_needs_basis					_global::Unwind@01215d58	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z (self)	01/21/global_Unwind01215d58_01215d58.cpp					
+01215d60	agree_unverified	F2d_needs_basis					_global::Unwind@01215d60	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z (self)	01/21/global_Unwind01215d60_01215d60.cpp					
+01215d68	agree_unverified	F2d_needs_basis					_global::Unwind@01215d68	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z (self)	01/21/global_Unwind01215d68_01215d68.cpp					
+01215d8c	agree_unverified	F2d_needs_basis					_global::Unwind@01215d8c	?ReturnCompletedBuffers@PKCBufferedReader@@QAEXXZ	?ReturnCompletedBuffers@PKCBufferedReader@@QAEXXZ (self)	01/21/global_Unwind01215d8c_01215d8c.cpp					
+01215db0	agree_unverified	F2d_needs_basis					_global::Unwind@01215db0	??1PKCBufferedReader@@QAE@XZ	??1PKCBufferedReader@@QAE@XZ (self)	01/21/global_Unwind01215db0_01215db0.cpp					
+01215dbb	agree_unverified	F2d_needs_basis					_global::Unwind@01215dbb	??1PKCBufferedReader@@QAE@XZ	??1PKCBufferedReader@@QAE@XZ (self)	01/21/global_Unwind01215dbb_01215dbb.cpp					
+01215dc6	agree_unverified	F2d_needs_basis					_global::Unwind@01215dc6	??1PKCBufferedReader@@QAE@XZ	??1PKCBufferedReader@@QAE@XZ (self)	01/21/global_Unwind01215dc6_01215dc6.cpp					
+01215dd8	agree_unverified	F2d_needs_basis					_global::Unwind@01215dd8	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01215dd8_01215dd8.cpp					
+01215de3	agree_unverified	F2d_needs_basis					_global::Unwind@01215de3	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01215de3_01215de3.cpp					
+01215dee	agree_unverified	F2d_needs_basis					_global::Unwind@01215dee	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01215dee_01215dee.cpp					
+01215df6	agree_unverified	F2d_needs_basis					_global::Unwind@01215df6	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01215df6_01215df6.cpp					
+01215dfe	agree_unverified	F2d_needs_basis					_global::Unwind@01215dfe	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01215dfe_01215dfe.cpp					
+01215e06	agree_unverified	F2d_needs_basis					_global::Unwind@01215e06	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01215e06_01215e06.cpp					
+01215e18	agree_unverified	F2d_needs_basis					_global::Unwind@01215e18	?CopyOutOfBuffers@PKCBufferedReader@@QAEKPAXK@Z	?CopyOutOfBuffers@PKCBufferedReader@@QAEKPAXK@Z (self)	01/21/global_Unwind01215e18_01215e18.cpp					
+01215e20	agree_unverified	F2d_needs_basis					_global::Unwind@01215e20	?CopyOutOfBuffers@PKCBufferedReader@@QAEKPAXK@Z	?CopyOutOfBuffers@PKCBufferedReader@@QAEKPAXK@Z (self)	01/21/global_Unwind01215e20_01215e20.cpp					
+01215e32	agree_unverified	F2d_needs_basis					_global::Unwind@01215e32	?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z	?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z (self)	01/21/global_Unwind01215e32_01215e32.cpp					
+01215e3a	agree_unverified	F2d_needs_basis					_global::Unwind@01215e3a	?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z	?ReadBlock@PKCBufferedReader@@QAE_NPAXK@Z (self)	01/21/global_Unwind01215e3a_01215e3a.cpp					
+01215e90	agree_unverified	F2d_needs_basis					_global::Unwind@01215e90	?GetResult@PKCMailbox@@QAEKXZ	?GetResult@PKCMailbox@@QAEKXZ (self)	01/21/global_Unwind01215e90_01215e90.cpp					
+01215e98	agree_unverified	F2d_needs_basis					_global::Unwind@01215e98	?GetResult@PKCMailbox@@QAEKXZ	?GetResult@PKCMailbox@@QAEKXZ (self)	01/21/global_Unwind01215e98_01215e98.cpp					
+01215ed0	agree_unverified	F2d_needs_basis					_global::Unwind@01215ed0	?GetCount@PKCMailbox@@QAEJXZ	?GetCount@PKCMailbox@@QAEJXZ (self)	01/21/global_Unwind01215ed0_01215ed0.cpp					
+01215f10	agree_unverified	F2d_needs_basis					_global::Unwind@01215f10	??0CRACBuffer@@QAE@PAEKKK@Z	??0CRACBuffer@@QAE@PAEKKK@Z (self)	01/21/global_Unwind01215f10_01215f10.cpp					
+01216060	agree_unverified	F2d_needs_basis					_global::Unwind@01216060	??0CAudioPlatform@@QAE@XZ	??0CAudioPlatform@@QAE@XZ (self)	01/21/global_Unwind01216060_01216060.cpp					
+01216068	agree_unverified	F2d_needs_basis					_global::Unwind@01216068	??0CAudioPlatform@@QAE@XZ	??0CAudioPlatform@@QAE@XZ (self)	01/21/global_Unwind01216068_01216068.cpp					
+01216073	agree_unverified	F2d_needs_basis					_global::Unwind@01216073	??0CAudioPlatform@@QAE@XZ	??0CAudioPlatform@@QAE@XZ (self)	01/21/global_Unwind01216073_01216073.cpp					
+0121607e	agree_unverified	F2d_needs_basis					_global::Unwind@0121607e	??0CAudioPlatform@@QAE@XZ	??0CAudioPlatform@@QAE@XZ (self)	01/21/global_Unwind0121607e_0121607e.cpp					
+012160e0	agree_unverified	F2d_needs_basis					_global::Unwind@012160e0	??1CBankFile@@QAE@XZ	??1CBankFile@@QAE@XZ (self)	01/21/global_Unwind012160e0_012160e0.cpp					
+01216140	agree_unverified	F2d_needs_basis					_global::Unwind@01216140	?Initialise@CDecodedStream@@QAE_NXZ	?Initialise@CDecodedStream@@QAE_NXZ (self)	01/21/global_Unwind01216140_01216140.cpp					
+01216160	agree_unverified	F2d_needs_basis					_global::Unwind@01216160	??1CSalSw3DVoice@@UAE@XZ	??1CSalSw3DVoice@@UAE@XZ (self)	01/21/global_Unwind01216160_01216160.cpp					
+01216168	agree_unverified	F2d_needs_basis					_global::Unwind@01216168	??1CSalSw3DVoice@@UAE@XZ	??1CSalSw3DVoice@@UAE@XZ (self)	01/21/global_Unwind01216168_01216168.cpp					
+01216250	agree_unverified	F2d_needs_basis					_global::Unwind@01216250	??1CAudioContext@@UAE@XZ	??1CAudioContext@@UAE@XZ (self)	01/21/global_Unwind01216250_01216250.cpp					
+01216258	agree_unverified	F2d_needs_basis					_global::Unwind@01216258	??1CAudioContext@@UAE@XZ	??1CAudioContext@@UAE@XZ (self)	01/21/global_Unwind01216258_01216258.cpp					
+01216310	agree_unverified	F2d_needs_basis					_global::Unwind@01216310	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ (self)	01/21/global_Unwind01216310_01216310.cpp					
+01216318	agree_unverified	F2d_needs_basis					_global::Unwind@01216318	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	??1CCreatureAction_SummonerFlameSlice@@QAE@XZ (self)	01/21/global_Unwind01216318_01216318.cpp					
+01216330	agree_unverified	F2d_needs_basis					_global::Unwind@01216330	?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z	?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z (self)	01/21/global_Unwind01216330_01216330.cpp				class:CDSoundAccelerationQuery	
+01216338	agree_unverified	F2d_needs_basis					_global::Unwind@01216338	?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z	?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z (self)	01/21/global_Unwind01216338_01216338.cpp				class:CDSoundAccelerationQuery	
+01216340	agree_unverified	F2d_needs_basis					_global::Unwind@01216340	?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z	?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z (self)	01/21/global_Unwind01216340_01216340.cpp				class:CDSoundAccelerationQuery	
+012163d0	agree_unverified	F2d_needs_basis					_global::Unwind@012163d0	??1CEAXListener@@UAE@XZ	??1CEAXListener@@UAE@XZ (self)	01/21/global_Unwind012163d0_012163d0.cpp					
+012163f0	agree_unverified	F2d_needs_basis					_global::Unwind@012163f0	??1CEAXBuffer@@UAE@XZ	??1CEAXBuffer@@UAE@XZ (self)	01/21/global_Unwind012163f0_012163f0.cpp					
+01216430	agree_unverified	F2d_needs_basis					_global::Unwind@01216430	?Read@CPKDecompressedStream@@QAEJABVC16BitSamplePtr@@J@Z	?Read@CPKDecompressedStream@@QAEJABVC16BitSamplePtr@@J@Z (self)	01/21/global_Unwind01216430_01216430.cpp					
+01216442	agree_unverified	F2d_needs_basis					_global::Unwind@01216442	??0CPKDecompressedStream@@QAE@PAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@@Z	??0CPKDecompressedStream@@QAE@PAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@@Z (self)	01/21/global_Unwind01216442_01216442.cpp					
+01216460	agree_unverified	F2d_needs_basis					_global::Unwind@01216460	??0C16BitSamplePtr@@QAE@PAFJ@Z	??0C16BitSamplePtr@@QAE@PAFJ@Z (self)	01/21/global_Unwind01216460_01216460.cpp					
+01216468	agree_unverified	F2d_needs_basis					_global::Unwind@01216468	??0C16BitSamplePtr@@QAE@PAFJ@Z	??0C16BitSamplePtr@@QAE@PAFJ@Z (self)	01/21/global_Unwind01216468_01216468.cpp					
+012164c0	agree_unverified	F2d_needs_basis					_global::Unwind@012164c0	?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z	?PassToSlave@PKRASlaveObject@@UAEXPAXPAV1@@Z (self)	01/21/global_Unwind012164c0_012164c0.cpp					
+012164e0	agree_unverified	F2d_needs_basis					_global::Unwind@012164e0	??0CReverbFilterTap@@QAE@XZ	??0CReverbFilterTap@@QAE@XZ (self)	01/21/global_Unwind012164e0_012164e0.cpp					
+01216500	agree_unverified	F2d_needs_basis					_global::Unwind@01216500	?Create_CReverbFilterTap@@YAPAVCReverbFilterTap@@XZ	?Create_CReverbFilterTap@@YAPAVCReverbFilterTap@@XZ (self)	01/21/global_Unwind01216500_01216500.cpp					
+01216520	agree_unverified	F2d_needs_basis					_global::Unwind@01216520	?Create_CReverbDiffuserStage@@YAPAVCReverbDiffuserStage@@XZ	?Create_CReverbDiffuserStage@@YAPAVCReverbDiffuserStage@@XZ (self)	01/21/global_Unwind01216520_01216520.cpp					
+01216540	agree_unverified	F2d_needs_basis					_global::Unwind@01216540	??0CReverbTapBank@@QAE@XZ	??0CReverbTapBank@@QAE@XZ (self)	01/21/global_Unwind01216540_01216540.cpp					
+01216560	agree_unverified	F2d_needs_basis					_global::Unwind@01216560	??0CReverbTapBank@@QAE@XZ	??0CReverbTapBank@@QAE@XZ (self)	01/21/global_Unwind01216560_01216560.cpp					
+01216580	agree_unverified	F2d_needs_basis					_global::Unwind@01216580	??0CReverbDiffuser@@QAE@XZ	??0CReverbDiffuser@@QAE@XZ (self)	01/21/global_Unwind01216580_01216580.cpp					
+01216588	agree_unverified	F2d_needs_basis					_global::Unwind@01216588	??0CReverbDiffuser@@QAE@XZ	??0CReverbDiffuser@@QAE@XZ (self)	01/21/global_Unwind01216588_01216588.cpp					
+012165b0	agree_unverified	F2d_needs_basis					_global::Unwind@012165b0	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165b0_012165b0.cpp					
+012165b8	agree_unverified	F2d_needs_basis					_global::Unwind@012165b8	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165b8_012165b8.cpp					
+012165c3	agree_unverified	F2d_needs_basis					_global::Unwind@012165c3	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165c3_012165c3.cpp					
+012165ce	agree_unverified	F2d_needs_basis					_global::Unwind@012165ce	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165ce_012165ce.cpp					
+012165dc	agree_unverified	F2d_needs_basis					_global::Unwind@012165dc	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165dc_012165dc.cpp					
+012165ea	agree_unverified	F2d_needs_basis					_global::Unwind@012165ea	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165ea_012165ea.cpp					
+012165f8	agree_unverified	F2d_needs_basis					_global::Unwind@012165f8	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind012165f8_012165f8.cpp					
+01216606	agree_unverified	F2d_needs_basis					_global::Unwind@01216606	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind01216606_01216606.cpp					
+0121661e	agree_unverified	F2d_needs_basis					_global::Unwind@0121661e	??0CReverbProcessor@@QAE@XZ	??0CReverbProcessor@@QAE@XZ (self)	01/21/global_Unwind0121661e_0121661e.cpp					
+01216640	agree_unverified	F2d_needs_basis					_global::Unwind@01216640	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind01216640_01216640.cpp					
+01216648	agree_unverified	F2d_needs_basis					_global::Unwind@01216648	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind01216648_01216648.cpp					
+01216653	agree_unverified	F2d_needs_basis					_global::Unwind@01216653	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind01216653_01216653.cpp					
+0121665e	agree_unverified	F2d_needs_basis					_global::Unwind@0121665e	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind0121665e_0121665e.cpp					
+0121666c	agree_unverified	F2d_needs_basis					_global::Unwind@0121666c	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind0121666c_0121666c.cpp					
+0121667a	agree_unverified	F2d_needs_basis					_global::Unwind@0121667a	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind0121667a_0121667a.cpp					
+01216688	agree_unverified	F2d_needs_basis					_global::Unwind@01216688	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind01216688_01216688.cpp					
+01216696	agree_unverified	F2d_needs_basis					_global::Unwind@01216696	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind01216696_01216696.cpp					
+012166ae	agree_unverified	F2d_needs_basis					_global::Unwind@012166ae	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind012166ae_012166ae.cpp					
+012166bc	agree_unverified	F2d_needs_basis					_global::Unwind@012166bc	??1CReverbProcessor@@UAE@XZ	??1CReverbProcessor@@UAE@XZ (self)	01/21/global_Unwind012166bc_012166bc.cpp					
+01216710	agree_unverified	F2d_needs_basis					_global::Unwind@01216710	??0CSoundOutput00c6afc0@@QAE@XZ	??0CSoundOutput00c6afc0@@QAE@XZ (self)	01/21/global_Unwind01216710_01216710.cpp					
+01216730	agree_unverified	F2d_needs_basis					_global::Unwind@01216730	??1CAudioContextEAX@@QAE@XZ	??1CAudioContextEAX@@QAE@XZ (self)	01/21/global_Unwind01216730_01216730.cpp					
+012167b7	agree_unverified	F2d_needs_basis					_global::Unwind@012167b7	?DestroyDecompressor@@YIXPAVCDecompressor@@@Z	?DestroyDecompressor@@YIXPAVCDecompressor@@@Z (self)	01/21/global_Unwind012167b7_012167b7.cpp					
+012167d0	agree_unverified	F2d_needs_basis					_global::Unwind@012167d0	?CreateSharedOps@@YA_NXZ	?CreateSharedOps@@YA_NXZ (self)	01/21/global_Unwind012167d0_012167d0.cpp					
+012167f0	agree_unverified	F2d_needs_basis					_global::Unwind@012167f0	??0CReverbDiffuserStage@@QAE@XZ	??0CReverbDiffuserStage@@QAE@XZ (self)	01/21/global_Unwind012167f0_012167f0.cpp					
+01216810	agree_unverified	F2d_needs_basis					_global::Unwind@01216810	??0CReverbDiffuser@@QAE@XZ	??0CReverbDiffuser@@QAE@XZ (self)	01/21/global_Unwind01216810_01216810.cpp					
+01216818	agree_unverified	F2d_needs_basis					_global::Unwind@01216818	??0CReverbDiffuser@@QAE@XZ	??0CReverbDiffuser@@QAE@XZ (self)	01/21/global_Unwind01216818_01216818.cpp					
+01216840	agree_unverified	F2d_needs_basis					_global::Unwind@01216840	??1COggVorbisStream@@UAE@XZ	??1COggVorbisStream@@UAE@XZ (self)	01/21/global_Unwind01216840_01216840.cpp					
+01216848	agree_unverified	F2d_needs_basis					_global::Unwind@01216848	??1COggVorbisStream@@UAE@XZ	??1COggVorbisStream@@UAE@XZ (self)	01/21/global_Unwind01216848_01216848.cpp					
+0121685d	agree_unverified	F2d_needs_basis					_global::Unwind@0121685d	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind0121685d_0121685d.cpp					
+01216865	agree_unverified	F2d_needs_basis					_global::Unwind@01216865	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z (self)	01/21/global_Unwind01216865_01216865.cpp					
+012169c0	agree_unverified	F2d_needs_basis					_global::Unwind@012169c0	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z (self)	01/21/global_Unwind012169c0_012169c0.cpp					
+012169c8	agree_unverified	F2d_needs_basis					_global::Unwind@012169c8	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z (self)	01/21/global_Unwind012169c8_012169c8.cpp					
+012169d3	agree_unverified	F2d_needs_basis					_global::Unwind@012169d3	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z (self)	01/21/global_Unwind012169d3_012169d3.cpp					
+012169f0	agree_unverified	F2d_needs_basis					_global::Unwind@012169f0	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind012169f0_012169f0.cpp					
+012169f8	agree_unverified	F2d_needs_basis					_global::Unwind@012169f8	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind012169f8_012169f8.cpp					
+01216a03	agree_unverified	F2d_needs_basis					_global::Unwind@01216a03	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind01216a03_01216a03.cpp					
+01216a0e	agree_unverified	F2d_needs_basis					_global::Unwind@01216a0e	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind01216a0e_01216a0e.cpp					
+01216a19	agree_unverified	F2d_needs_basis					_global::Unwind@01216a19	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind01216a19_01216a19.cpp					
+01216a24	agree_unverified	F2d_needs_basis					_global::Unwind@01216a24	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind01216a24_01216a24.cpp					
+01216a32	agree_unverified	F2d_needs_basis					_global::Unwind@01216a32	??1CBaseRenderer@@UAE@XZ	??1CBaseRenderer@@UAE@XZ (self)	01/21/global_Unwind01216a32_01216a32.cpp					
+01216c20	agree_unverified	F2d_needs_basis					_global::Unwind@01216c20	??1CBasePin@@UAE@XZ	??1CBasePin@@UAE@XZ (self)	01/21/global_Unwind01216c20_01216c20.cpp					
+01216c28	agree_unverified	F2d_needs_basis					_global::Unwind@01216c28	??1CBasePin@@UAE@XZ	??1CBasePin@@UAE@XZ (self)	01/21/global_Unwind01216c28_01216c28.cpp					
+01216c60	agree_unverified	F2d_needs_basis					_global::Unwind@01216c60	?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z	?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z (self)	01/21/global_Unwind01216c60_01216c60.cpp				class:CBasePin	
+01216dc0	agree_unverified	F2d_needs_basis					_global::Unwind@01216dc0	??1CMemAllocator@@UAE@XZ	??1CMemAllocator@@UAE@XZ (self)	01/21/global_Unwind01216dc0_01216dc0.cpp					
+01216f40	agree_unverified	F2d_needs_basis					_global::Unwind@01216f40	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z (self)	01/21/global_Unwind01216f40_01216f40.cpp					
+01216f48	agree_unverified	F2d_needs_basis					_global::Unwind@01216f48	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z	??0CBasePin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0W4PIN_DIRECTION@@@Z (self)	01/21/global_Unwind01216f48_01216f48.cpp					
+01216fa0	agree_unverified	F2d_needs_basis					_global::Unwind@01216fa0	??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z	??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z (self)	01/21/global_Unwind01216fa0_01216fa0.cpp					
+01216fa8	agree_unverified	F2d_needs_basis					_global::Unwind@01216fa8	??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z	??0CDynamicOutputPin@@QAE@PBGPAUCBaseFilter@@PAUCCritSec@@PAJ0@Z (self)	01/21/global_Unwind01216fa8_01216fa8.cpp					
+01216fe0	agree_unverified	F2d_needs_basis					_global::Unwind@01216fe0	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z (self)	01/21/global_Unwind01216fe0_01216fe0.cpp				class:CDynamicOutputPin	
+01217080	agree_unverified	F2d_needs_basis					_global::Unwind@01217080	??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z (self)	01/21/global_Unwind01217080_01217080.cpp					
+01217088	agree_unverified	F2d_needs_basis					_global::Unwind@01217088	??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z	??0CBasePin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBGW4PIN_DIRECTION@@@Z (self)	01/21/global_Unwind01217088_01217088.cpp					
+012170c0	agree_unverified	F2d_needs_basis					_global::Unwind@012170c0	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z (self)	01/21/global_Unwind012170c0_012170c0.cpp					
+012170c8	agree_unverified	F2d_needs_basis					_global::Unwind@012170c8	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z	??0CDynamicOutputPin@@QAE@PBDPAUCBaseFilter@@PAUCCritSec@@PAJPBG@Z (self)	01/21/global_Unwind012170c8_012170c8.cpp					
+012170e0	agree_unverified	F2d_needs_basis					_global::Unwind@012170e0	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z (self)	01/21/global_Unwind012170e0_012170e0.cpp					
+01217120	agree_unverified	F2d_needs_basis					_global::Unwind@01217120	?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z	?EnumPins@CBaseFilter@@UAGJPAPAUIEnumPins@@@Z (self)	01/21/global_Unwind01217120_01217120.cpp					
+012171a0	agree_unverified	F2d_needs_basis					_global::Unwind@012171a0	??1CAudioObjectBase00caefb0@@UAE@XZ	??1CAudioObjectBase00caefb0@@UAE@XZ (self)	01/21/global_Unwind012171a0_012171a0.cpp					
+012171e0	agree_unverified	F2d_needs_basis					_global::Unwind@012171e0	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z (self)	01/21/global_Unwind012171e0_012171e0.cpp					
+012171e8	agree_unverified	F2d_needs_basis					_global::Unwind@012171e8	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z (self)	01/21/global_Unwind012171e8_012171e8.cpp					
+012171f3	agree_unverified	F2d_needs_basis					_global::Unwind@012171f3	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z	??0CDeferredCommand@@QAE@PAVCCmdQueue@@PAUIUnknown@@PAJ1NPAU_GUID@@JFJPAUtagVARIANT@@4PAFH@Z (self)	01/21/global_Unwind012171f3_012171f3.cpp					
+012172e0	agree_unverified	F2d_needs_basis					_global::Unwind@012172e0	?Open@CEngineProfileLog@@QAEJXZ	?Open@CEngineProfileLog@@QAEJXZ (self)	01/21/global_Unwind012172e0_012172e0.cpp					
+01217340	agree_unverified	F2d_needs_basis					_global::Unwind@01217340	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z (self)	01/21/global_Unwind01217340_01217340.cpp				class:CEditControlCentre	
+012173e0	agree_unverified	F2d_needs_basis					_global::Unwind@012173e0	??1CBaseList@@QAE@XZ	??1CBaseList@@QAE@XZ (self)	01/21/global_Unwind012173e0_012173e0.cpp					
+0121f7a0	agree_unverified	F2d_needs_basis					_global::$E_JACK_GLOW_START_FRAME	_$E3	_$E3 (self)	01/21/global_EJACKGLOWSTARTFRAME_0121f7a0.cpp					
+01223f00	agree_unverified	F2d_needs_basis					_global::`dynamic initializer for 'g_StreamingFontCacheBufferData''	_$E7	_$E7 (self)	01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f00.cpp					
+01223f60	agree_unverified	F2d_needs_basis					_global::`dynamic initializer for 'g_StreamingFontCacheBufferData2''	_$E9	_$E9 (self)	01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f60.cpp					
+0122ae50	agree_unverified	F2d_needs_basis					_global::`dynamic atexit destructor for 'CSalSwBaseVoice::m_ProcessBuffer''	_$E5	_$E5 (01224c00,self)	01/22/global_GlobalMethodTailThunk0122ae50_0122ae50.cpp					
+0122ded4	agree_unverified	F2d_needs_basis							?g_three@@3MA (0092b800)						
+0122ded8	agree_unverified	F2d_needs_basis							?g_FloatOne@@3MA (008ca950)						
+012305a0	agree_unverified	F2d_needs_basis							?g_shopLikesThreshold@@3MB (00799350)						
+01230a08	agree_unverified	F2d_needs_basis							?CGSI_Rumble_Hundred@@3MB (0088ed20)						
+01252370	agree_unverified	F2d_needs_basis							?g_const@@3MB (00c38550)						
+0125b24c	agree_unverified	F2d_needs_basis							?g_MouseMovementScale@@3MB (0066f8b0)						
+012670d8	agree_unverified	F2d_needs_basis							?g_someFactor@@3MA (007331c0)						
+0126bf2c	agree_unverified	F2d_needs_basis							?GUMPH@?JK@??FrameUpdate@CTCDivineWrath@@UAEXXZ@4MB (0078fd60)						
+0126c04c	agree_unverified	F2d_needs_basis							?GUMPH@?JK@??FrameUpdate@CTCUnholyPower@@UAEXXZ@4MB (00795300)						
+01293344	agree_unverified	F2d_needs_basis							?g_bias@@3MA (0094ef70)						
+0129cb48	agree_unverified	F2d_needs_basis							?MIN_HEIGHT_TO_KEEP_ABOVE_GROUND_IN_FLIGHT@@3MB (00a18fc0)						
+0129cff0	agree_unverified	F2d_needs_basis							??_7CTextureRenderer@@6BIQualityControl@@@ (00a3b510)						
+0129d008	agree_unverified	F2d_needs_basis							??_7CTextureRenderer@@6BIQualProp@@@ (00a3b510)						
+0129d030	agree_unverified	F2d_needs_basis							??_7CTextureRenderer@@6BIAMovieSetup@@@ (00a3b510)						
+0129d04c	agree_unverified	F2d_needs_basis							??_7CTextureRenderer@@6BIBaseFilter@@@ (00a3b510)						
+0129d08c	agree_unverified	F2d_needs_basis							??_7CTextureRenderer@@6BCUnknown@@@ (00a3b510)						
+012b1858	agree_unverified	F2d_needs_basis							?lbase@?1??inflate_table@@9@4QBGB (00c064d0)						
+012b1898	agree_unverified	F2d_needs_basis							?lext@?1??inflate_table@@9@4QBGB (00c064d0)						
+012b18d8	agree_unverified	F2d_needs_basis							?dbase@?1??inflate_table@@9@4QBGB (00c064d0)						
+012b1918	agree_unverified	F2d_needs_basis							?dext@?1??inflate_table@@9@4QBGB (00c064d0)						
+012b2614	agree_unverified	F2d_needs_basis							??_7CCollectFreeMatchesA@@6B@ (00c104f0)						
+012b261c	agree_unverified	F2d_needs_basis							??_7CCollectFreeMatchesB@@6B@ (00c104f0)						
+012b2fc8	agree_unverified	F2d_needs_basis							??_7?$PKCStaticQueue@USFileRequest@@@@6B@ (00c1aea0)						
+012b30e4	agree_unverified	F2d_needs_basis							??_7PKCDefaultFileManager@@6B@ (00c1a230)						
+012b3230	agree_unverified	F2d_needs_basis							?kTexScale_c1bb00@@3MB (00c1bb00)						
+012b332c	agree_unverified	F2d_needs_basis							??_7?$PKCOneShotQueue@USFileReply@@@@6B@ (00c1dd50)						
+012b4178	agree_unverified	F2d_needs_basis							??_7CNavigatorStateMessage@@6B@ (00c2a620)						
+012b47d0	agree_unverified	F2d_needs_basis							??_7CSegmentList@@6B@ (00c2da20)						
+012b4e08	agree_unverified	F2d_needs_basis							??_7CMemoryStream@@6B@ (00c31f60)						
+012b5b80	agree_unverified	F2d_needs_basis							??_7CAudioPlatform@@6B@ (00c3e2a0)						
+012b5bb0	agree_unverified	F2d_needs_basis							??_7CSystemDevice@@6B@ (00c3fd20)						
+012b7d58	agree_unverified	F2d_needs_basis							??_7CRegionCopier@@6B@ (00c46400)						
+012b7d64	agree_unverified	F2d_needs_basis							??_7CRegionCollector@@6B@ (00c467d0)						
+012b8024	agree_unverified	F2d_needs_basis							??_7?$PKCStaticQueue@USDecoderMessage@@@@6B@ (00c48f80)						
+012b80c8	agree_unverified	F2d_needs_basis							??_7?$PKCStaticQueue@PAVCCodaFrame@@@@6B@ (00c49af0)						
+012b8364	agree_unverified	F2d_needs_basis							??_7?$PKCStaticQueue@USReadRequest@@@@6B@ (00c4bb00)						
+012b9578	agree_unverified	F2d_needs_basis							??_7CDspGain@@6B@ (00c6a650)						
+012b9594	agree_unverified	F2d_needs_basis							??_7CReverbProcessor@@6B@ (00c6a650)						
+012b9d78	agree_unverified	F2d_needs_basis							?g_directionGainsA@@3QAY0FA@$$CBMA (00c6be60)						
+012bc578	agree_unverified	F2d_needs_basis							?g_directionGainsB@@3QAY0FA@$$CBMA (00c6be60)						
+012beea0	agree_unverified	F2d_needs_basis							?SAL_EAX30_BufferProperties@@3U_GUID@@B (00c880a0)						
+012bf07c	agree_unverified	F2d_needs_basis							??_7CReverbDiffuserStage@@6B@ (00c75530)						
+012bf080	agree_unverified	F2d_needs_basis							??_7CReverbDiffuser@@6B@ (00c75980)						
+012bf444	agree_unverified	F2d_needs_basis							??_7CBaseRenderer@@6BIAMovieSetup@@@ (00ca61d0)						
+012bf458	agree_unverified	F2d_needs_basis							??_7CBaseRenderer@@6BIBaseFilter@@@ (00ca61d0)						
+012bf498	agree_unverified	F2d_needs_basis							??_7CBaseRenderer@@6BCUnknown@@@ (00ca61d0)						
+012bf54c	agree_unverified	F2d_needs_basis							??_7CBaseVideoRenderer@@6BIQualityControl@@@ (00ca7310)						
+012bf560	agree_unverified	F2d_needs_basis							??_7CBaseVideoRenderer@@6BIQualProp@@@ (00ca7310)						
+012bf584	agree_unverified	F2d_needs_basis							??_7CBaseVideoRenderer@@6BIAMovieSetup@@@ (00ca7310)						
+012bf598	agree_unverified	F2d_needs_basis							??_7CBaseVideoRenderer@@6BIBaseFilter@@@ (00ca7310)						
+012bf5d8	agree_unverified	F2d_needs_basis							??_7CBaseVideoRenderer@@6BCUnknown@@@ (00ca7310)						
+012bf738	agree_unverified	F2d_needs_basis							??_7CDynamicOutputPin@@6B@ (00cab770)						
+012bf748	agree_unverified	F2d_needs_basis							??_7CDynamicOutputPin@@6BIQualityControl@@@ (00cab770)						
+012bf760	agree_unverified	F2d_needs_basis							??_7CDynamicOutputPin@@6BIPin@@@ (00cab770)						
+012bf7a8	agree_unverified	F2d_needs_basis							??_7CDynamicOutputPin@@6BCUnknown@@@ (00cab770)						
+012bf810	agree_unverified	F2d_needs_basis							??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ (00caa410)						
+012bf83c	agree_unverified	F2d_needs_basis							??_7CMemAllocator@@6BCUnknown@@@ (00caa410)						
+012bf870	agree_unverified	F2d_needs_basis							?szControl@?N@??GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z@4QBGB (00cacd90)						
+012bf888	agree_unverified	F2d_needs_basis							?szTypeLib@?N@??GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z@4QBDB (00cacd90)						
+012bf894	agree_unverified	F2d_needs_basis							?szRegTypeLib@?N@??GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z@4QBDB (00cacd90)						
+012bf8b8	agree_unverified	F2d_needs_basis							??_7CDeferredCommand@@6BIDeferredCommand@@@ (00caf230)						
+012bf8d4	agree_unverified	F2d_needs_basis							??_7CDeferredCommand@@6BCUnknown@@@ (00caf230)						
+012bf8e4	agree_unverified	F2d_needs_basis							??_7CPosPassThru@@6BCUnknown@@@ (00cafce0)						
+012bf8f8	agree_unverified	F2d_needs_basis							??_7CPosPassThru@@6BIMediaPosition@@@ (00cafce0)						
+012bf940	agree_unverified	F2d_needs_basis							??_7CPosPassThru@@6B@ (00cafce0)						
+012bf994	agree_unverified	F2d_needs_basis							??_7CRendererPosPassThru@@6BCUnknown@@@ (00cafce0)						
+012bf9a8	agree_unverified	F2d_needs_basis							??_7CRendererPosPassThru@@6BIMediaPosition@@@ (00cafce0)						
+012bf9f0	agree_unverified	F2d_needs_basis							??_7CRendererPosPassThru@@6B@ (00cafce0)						
+012d6bf0	agree_unverified	F2d_needs_basis							??_7CSpawnedFuncWhisper@@6B@ (00d9d4f0)						
+012e1da4	agree_unverified	F2d_needs_basis							??_7?$CPersistContext_TransferableComponent@W4EOrchardFarmTraderEscortPhase@@@@6B@ (00e257c0)						
+012e37bc	agree_unverified	F2d_needs_basis							??_7CSpawnedFuncPhase3@@6B@ (00e38f80)						
+012e9764	agree_unverified	F2d_needs_basis							??_7?$CPersistContext_TransferableComponent@W4EStageNumber@@@@6B@ (00e75840)						
+012e976c	agree_unverified	F2d_needs_basis							??_7?$CPersistContext_TransferableComponent@W4EPath@@@@6B@ (00e759f0)						
+012f0474	agree_unverified	F2d_needs_basis							??_7?$CPersistContext_TransferableComponent@W4ESheriffState@@@@6B@ (00eb65a0)						
+012f047c	agree_unverified	F2d_needs_basis							??_7?$CPersistContext_TransferableComponent@W4EAssassinState@@@@6B@ (00eb6750)						
+012f69cc	agree_unverified	F2d_needs_basis							??_7CActiveEntityScript@HenchmenBinding@@6B@ (00efa210)						
+012f9ec0	agree_unverified	F2d_needs_basis							??_7CActiveEntityScript@ArenaBinding@@6B@ (00f1cb50)						
+01368e58	agree_unverified	F2d_needs_basis							___rtc_iaa (004012ce)						
+01368f58	agree_unverified	F2d_needs_basis							___rtc_izz (004012ce)						
+01369060	agree_unverified	F2d_needs_basis							___rtc_taa (00401312)						
+01369160	agree_unverified	F2d_needs_basis							___rtc_tzz (00401312)						
+01374000	agree_unverified	F2d_needs_basis							___xc_a (00401067)						
+01374c38	agree_unverified	F2d_needs_basis							___xc_z (00401067)						
+01374d3c	agree_unverified	F2d_needs_basis							___xi_a (00401067)						
+01374e40	agree_unverified	F2d_needs_basis							___xi_z (00401067)						
+01374f50	agree_unverified	F2d_needs_basis							___defaultmatherr (00401067)						
+01375070	agree_unverified	F2d_needs_basis							?g_MaxDetailC@@3JA (004017b0)						
+01375074	agree_unverified	F2d_needs_basis							?g_MaxDetailD@@3JA (004017b0)						
+01375078	agree_unverified	F2d_needs_basis							?g_MaxDetailB@@3JA (004017b0)						
+0137507c	agree_unverified	F2d_needs_basis							?g_MaxDetailA@@3JA (004017b0)						
+0137508c	agree_unverified	F2d_needs_basis							?g_DetailC@@3JA (004017b0)						
+01375090	agree_unverified	F2d_needs_basis							?g_DetailD@@3JA (004017b0)						
+01375094	agree_unverified	F2d_needs_basis							?g_DetailB@@3JA (004017b0)						
+01375098	agree_unverified	F2d_needs_basis							?g_DetailA@@3JA (004017b0)						
+0137509c	agree_unverified	F2d_needs_basis							?g_MemoryA@@3JA (004093e0)						
+013750a0	agree_unverified	F2d_needs_basis							?g_MemoryB@@3JA (004093e0)						
+013750a4	agree_unverified	F2d_needs_basis							?g_FeatureA@@3_NA (004017b0)						
+013750a5	agree_unverified	F2d_needs_basis							?g_FeatureB@@3_NA (004017b0)						
+013750a6	agree_unverified	F2d_needs_basis							?g_FeatureD@@3_NA (004017b0)						
+013750a8	agree_unverified	F2d_needs_basis							?GEnableEngineInitFlag8@@3_NA (00435190)						
+013750a9	agree_unverified	F2d_needs_basis							?g_FeatureE@@3_NA (004017b0)						
+013750aa	agree_unverified	F2d_needs_basis							?g_FeatureF@@3_NA (004017b0)						
+013750ab	agree_unverified	F2d_needs_basis							?g_FeatureG@@3_NA (004017b0)						
+0137fe44	agree_unverified	F2d_needs_basis							?vertical_offset@?1??DrawPreparePrimitivesForRendering@CTCCreatureNavigation@@UAEXABVCEnginePrimitivePrepareInfo@@@Z@4MA (006cc270)						
+01384374	agree_unverified	F2d_needs_basis							?MISSING_DUMMY_OBJECT_BODGE_VECTOR@?A0x18886107@@3VC3DVector@@A (007ef710)						
+01385ae8	agree_unverified	F2d_needs_basis							?MAX_DOT_FOR_ANGLE_YZ_CHANGE@?A0xf7dd25b0@@3MA (008633b0)						
+0138c460	agree_unverified	F2d_needs_basis							?dist@?4??Update@CAIStateGroup_MinionListenToStory@@MAEXXZ@4MA (009101c0)						
+0138c464	agree_unverified	F2d_needs_basis							?max_angle@?4??Update@CAIStateGroup_MinionListenToStory@@MAEXXZ@4MA (009101c0)						
+0138cbac	agree_unverified	F2d_needs_basis							?num_seconds_to_wait@?5??PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ@4JA (0092a3f0)						
+0138cc98	agree_unverified	F2d_needs_basis							?dist_to_attack_from@?BH@??Update@CAIStateGroup_SeekEnemy@@UAEXXZ@4MA (0093b9f0)						
+0138d2d4	agree_unverified	F2d_needs_basis							?FRAMES_BETWEEN_CHECKING_IS_STILL_VALID@?A0x698164ee@@3JA (009580e0,009582d0)						
+013971f8	agree_unverified	F2d_needs_basis							?mult@?1??Process@CSteeringAgent@@QAEXXZ@4MA (00a1aff0)						
+013971fc	agree_unverified	F2d_needs_basis							?stop_if_slow@?1??Process@CSteeringAgent@@QAEXXZ@4_NA (00a1aff0)						
+0139c8a8	agree_unverified	F2d_needs_basis							___security_cookie (0055d770)						
+0139c98c	agree_unverified	F2d_needs_basis							?g_slotStateA@@3JA (00c4d440)						
+0139c9a4	agree_unverified	F2d_needs_basis							?g_slotStateB@@3JA (00c4d440)						
+0139ca08	agree_unverified	F2d_needs_basis							?g_speakerMask@@3KA (00c448d0)						
+0139ca10	agree_unverified	F2d_needs_basis							?g_sharedSlotState@@3JA (00c4d440)						
+0139ca20	agree_unverified	F2d_needs_basis							?g_AudioClockRate@@3_JA (00c72200)						
+0139d9b0	agree_unverified	F2d_needs_basis							?crc_lookup@@3QBIB (00c8cf60)						
+0139ddb8	agree_unverified	F2d_needs_basis							?mask@@3QBKB (00c910c0)						
+013a3d48	agree_unverified	F2d_needs_basis							?hypot_lookup@@3QBMB (00c942b0)						
+013a3de0	agree_unverified	F2d_needs_basis							?ntryh@?1??drfti1@@9@12@4PAHA (00c96800)						
+013a3df0	agree_unverified	F2d_needs_basis							?tpi@?1??drfti1@@9@12@4MA (00c96800)						
+013a3df4	agree_unverified	F2d_needs_basis							?hsqt2@?1??dradf4@@9@28@4MA (00c96d20)						
+013a3df8	agree_unverified	F2d_needs_basis							?tpi@?1??dradfg@@9@40@4MA (00c97600)						
+013a3dfc	agree_unverified	F2d_needs_basis							?taur@?1??dradb3@@9@24@4MA (00c99400)						
+013a3e00	agree_unverified	F2d_needs_basis							?taui@?1??dradb3@@9@24@4MA (00c99400)						
+013a3e04	agree_unverified	F2d_needs_basis							?sqrt2@?1??dradb4@@9@28@4MA (00c998b0)						
+013a3e08	agree_unverified	F2d_needs_basis							?tpi@?1??dradbg@@9@40@4MA (00c9a230)						
+013ac708	agree_unverified	F2d_needs_basis							?gSkinIME@@3UIMEUI_APPEARANCE@@A (00cb2880)						
+013ac749	agree_unverified	F2d_needs_basis							?g_bInsertMode@@3_NA (00cb2710)						
+013ac760	agree_unverified	F2d_needs_basis							?aHotKeys@@3PAUSImeHotKey@@A (00cb2b90)						
+013ac810	agree_unverified	F2d_needs_basis							?iShowStatusWindow@?3??ImeUi_ToggleLanguageBar@@YIXH@Z@4HA (00cb3570)						
+013ac814	agree_unverified	F2d_needs_basis							?prevRestore@?1??ImeUi_ToggleLanguageBar@@YIXH@Z@4HA (00cb3570)						
+013ac818	agree_unverified	F2d_needs_basis							?lShift@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA (00cb48a0)						
+013ac81c	agree_unverified	F2d_needs_basis							?lCtrl@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA (00cb48a0)						
+013ac820	agree_unverified	F2d_needs_basis							?lAlt@?1??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4JA (00cb48a0)						
+013b85f7	agree_unverified	F2d_needs_basis							?g_flag2@@3EA (0041735a)						
+013b85f8	agree_unverified	F2d_needs_basis							?g_flag1@@3EA (0041735a)						
+013baf44	agree_unverified	F2d_needs_basis							?hit_pos@?A0x04e16aae@@3VCEnginePrimitiveHandle@@A (00839940,0121f590,01229fc0)						
+013baf4c	agree_unverified	F2d_needs_basis							?hit_dir@?A0xcbcdafed@@3VCEnginePrimitiveHandle@@A (00839940,0121f5c0,0122a010)						
+013bafd8	agree_unverified	F2d_needs_basis							?JACK_TOTAL_DURATION@?A0xea283783@@3JA (008d7f10,0121f780,0121f7a0)						
+013bafdc	agree_unverified	F2d_needs_basis							?JACK_GLOW_START_FRAME@?A0x49475d5d@@3JA (008d7f10,008dec80,0121f7a0)						
+013bafe0	agree_unverified	F2d_needs_basis							?JACK_FADE_DOWN_TIME@?A0x49012ec8@@3JA (008d7f10,0121f7c0)						
+013bb6a0	agree_unverified	F2d_needs_basis							?num_fights@?CD@??PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ@4JA (0092a3f0)						
+013bb6a4	agree_unverified	F2d_needs_basis							?interaction@?CD@??PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ@4VCCharString@@A (0092a3f0)						
+013bb6a8	agree_unverified	F2d_needs_basis							?$S1@?CD@??PracticeAgainstApprentice@CAIStateGroup_ApprenticeHero@@IAE_NXZ@4IA (0092a3f0)						
+013bd808	agree_unverified	F2d_needs_basis							?GFontTextureCacheUpdateMask@?A0xf7be5942@@3PAEA (009a2000,009a23e0)						
+013bda24	agree_unverified	F2d_needs_basis							?textureCacheMem@?A0x837960d0@@3PAEA (009a1660,009a2000,009a23e0,009a3640)						
+013bda34	agree_unverified	F2d_needs_basis							?glyphTextureCacheGlyphDataIndices@?A0x837960d0@@3PAKA (009a1140,009a1660,009a3640)						
+013bda38	agree_unverified	F2d_needs_basis							?glyphTextureCacheGlyphData@?A0x837960d0@@3PAXA (009a1140,009a1660,009a3640)						
+013bda3c	agree_unverified	F2d_needs_basis							?glyphTextureCacheGlyphDataCache@?A0x837960d0@@3PAVCStreamingGlyphData@@A (009a1140,009a1660,009a3640)						
+013bda40	agree_unverified	F2d_needs_basis							?glyphTextureCacheGlyphAdjustment@?A0x837960d0@@3PAVCStreamingGlyphAdjustment@@A (009a14e0,009a1660,009a25d0,009a3640)						
+013bda50	agree_unverified	F2d_needs_basis							?streamingFontBankList@?A0x7cfdf043@@3PAPAVCStreamingFontBank@@A (009a1090,009a3c20)						
+013c5a80	agree_unverified	F2d_needs_basis							?GFontTextureCache@?A0x837960d0@@3VCTexture@@A (009a23e0,009a25d0,009a3640,0122a600)						
+013d27d0	agree_unverified	F2d_needs_basis							?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x6f9f172e@@3VC3DVector@@A (00a1ad40,00a1b5a0,00a1ba10,00a1e110)						
+013d2d58	agree_unverified	F2d_needs_basis							?error_dist@?7??Process@CSBCCorridor@@UAE_NPBVCSteeringAgent@@@Z@4MA (00a880c0)						
+013d2d5c	agree_unverified	F2d_needs_basis							?$S1@?7??Process@CSBCCorridor@@UAE_NPBVCSteeringAgent@@@Z@4IA (00a880c0)						
+013d2d60	agree_unverified	F2d_needs_basis							?dont_use@?1??Process@CSBCCorridor@@UAE_NPBVCSteeringAgent@@@Z@4_NA (00a880c0)						
+0143b934	agree_unverified	F2d_needs_basis							?g_interpolationTimes@@3PAUSInterpolationTime@@A (00bcebe0)						
+0143b954	agree_unverified	F2d_needs_basis							?aa@@3HA (00b99300)						
+0143b958	agree_unverified	F2d_needs_basis							?bb@@3HA (00b99300)						
+0143ccec	agree_unverified	F2d_needs_basis							?seq@?1??floor1_encode@@9@9 (00ca2bb0)						
+0143ccf0	agree_unverified	F2d_needs_basis							?hlibOLEAut32@@3PAUHINSTANCE__@@A (00cacaf0)						
+0143ccf4	agree_unverified	F2d_needs_basis							?m_cObjects@CMyBaseObject@@0JA (00cacaf0)						
+0143ccf8	agree_unverified	F2d_needs_basis							?uMsgId@?1??WaitDispatchingMessages@@YGKPAXKPAUHWND__@@I0@Z@4IA (00cb09a0)						
+0143cd1c	agree_unverified	F2d_needs_basis							?g_dwIMELevel@@3KA (00cb2c60)						
+0143cd24	agree_unverified	F2d_needs_basis							?g_dwPrevFloat@@3KA (00cb3570)						
+0143cd28	agree_unverified	F2d_needs_basis							?g_bIme@@3_NA (00cb47c0)						
+0143cd29	agree_unverified	F2d_needs_basis							?g_bChineseIME@@3_NA (00cb47c0)						
+0143cd2c	agree_unverified	F2d_needs_basis							?g_CaretInfo@@3UCompStringAttribute@@A (00cb2880)						
+0143cd54	agree_unverified	F2d_needs_basis							?g_screenWidth@@3IA (00cb2f80)						
+0143cd58	agree_unverified	F2d_needs_basis							?g_iReadingError@@3HA (00cb4340)						
+0143cd5c	agree_unverified	F2d_needs_basis							?_ImmGetCandidateList@@3P6GKPAUHIMC__@@KPAUtagCANDIDATELIST@@K@ZA (00cb2670)						
+0143cd60	agree_unverified	F2d_needs_basis							?g_screenHeight@@3IA (00cb2f80)						
+0143ce08	agree_unverified	F2d_needs_basis							?LeadByteTable@@3PAEA (00cb37a0)						
+0143cf0c	agree_unverified	F2d_needs_basis							?g_hwndCurr@@3PAUHWND__@@A (00cb2c60)						
+0143cf10	agree_unverified	F2d_needs_basis							?g_szCompositionString@@3PAGA (00cb27f0)						
+0143d110	agree_unverified	F2d_needs_basis							?g_szCandidate@@3PAY0BAA@GA (00cb4340)						
+0143e518	agree_unverified	F2d_needs_basis							?g_szCompAttrString@@3PAEA (00cb27f0)						
+0143e61c	agree_unverified	F2d_needs_basis							?_SendCompString@@3P6IXXZA (00cb2c60)						
+0143e628	agree_unverified	F2d_needs_basis							?lastSwirl@@3NA (00cb2f80)						
+0143e640	agree_unverified	F2d_needs_basis							?g_szReadingString@@3PAGA (00cb4340)						
+0143e690	agree_unverified	F2d_needs_basis							?g_szMultiLineCompString@@3PAGA (00cb38e0)						
+0143e894	agree_unverified	F2d_needs_basis							?g_IMECursorBytes@@3KA (00cb27f0)						
+0143e898	agree_unverified	F2d_needs_basis							?g_IMECursorChars@@3KA (00cb27f0)						
+0143e8a0	agree_unverified	F2d_needs_basis							?g_bReadingWindow@@3_NA (00cb4340)						
+0143e8a1	agree_unverified	F2d_needs_basis							?g_bHorizontalReading@@3_NA (00cb3420)						
+0143e8a8	agree_unverified	F2d_needs_basis							?g_uCaretBlinkLast@@3IA (00cb38e0)						
+0143e8ac	agree_unverified	F2d_needs_basis							?g_bCaretDraw@@3_NA (00cb2820)						
+0143e8ad	agree_unverified	F2d_needs_basis							?bIsSendingKeyMessage@@3_NA (00cb26b0)						
+0143e8ae	agree_unverified	F2d_needs_basis							?g_bInitialized@@3_NA (00cb2880)						
+0143e8b0	agree_unverified	F2d_needs_basis							?g_dwState@@3KA (00cb47c0)						
+0143e8b4	agree_unverified	F2d_needs_basis							?swirl@@3KA (00cb2f80)						
+0143e8bc	agree_unverified	F2d_needs_basis							?g_uCodePage@@3IA (00cb37a0)						
+0143e8c8	agree_unverified	F2d_needs_basis							?dwRet@?1??GetImeId@@YGKI@Z@4PAKA (00cb28f0)						
+0143e8d0	agree_unverified	F2d_needs_basis							?hklPrev@?1??GetImeId@@YGKI@Z@4PAUHKL__@@A (00cb28f0)						
+0143e8d4	agree_unverified	F2d_needs_basis							?g_bFinalizeProcessing@@3_NA (00cb2c60)						
+0143e8d8	agree_unverified	F2d_needs_basis							?hklPrev@?1??CheckInputLocale@@YIXXZ@4PAUHKL__@@A (00cb37a0)						
+0143e8dc	agree_unverified	F2d_needs_basis							?bNoReentrance@?DB@??ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z@4_NA (00cb48a0)						
+0143e940	agree_unverified	F2d_needs_basis							?barSpacing@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VC2DVector@@B (00e99470)						
+0143e948	agree_unverified	F2d_needs_basis							?barPosition@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VC2DVector@@B (00e99470)						
+0143e950	agree_unverified	F2d_needs_basis							?healthLow@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B (00e99470)						
+0143e954	agree_unverified	F2d_needs_basis							?healthMedium@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B (00e99470)						
+0143e958	agree_unverified	F2d_needs_basis							?healthHigh@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B (00e99470)						
+0143e95c	agree_unverified	F2d_needs_basis							?$S1@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4IA (00e99470)						
+014400c0	agree_unverified	F2d_needs_basis							___imp__wgetcwd (00bfed40)						

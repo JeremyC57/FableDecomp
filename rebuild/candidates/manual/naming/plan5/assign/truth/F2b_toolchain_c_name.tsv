@@ -1,0 +1,165 @@
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	unit	note
+00000000	agree_unverified	F2b_toolchain_c_name							__except_list (00c088d0)				t3		
+00540e20	agree_unverified	F2b_toolchain_c_name					NUISystem::CDynamicList::ChangeState	_CDynamicList_ChangeState	_CDynamicList_ChangeState (self)	00/54/NUISystemCDynamicList_ChangeState_00540e20.cpp					
+005419c0	agree_unverified	F2b_toolchain_c_name					NUISystem::CIconText::Initialise	_CIconText_Initialise	_CIconText_Initialise (self)	00/54/NUISystemCIconText_Initialise_005419c0.cpp					
+005419d0	agree_unverified	F2b_toolchain_c_name					NUISystem::CIconText::Update	_CIconText_Update	_CIconText_Update (self)	00/54/NUISystemCIconText_Update_005419d0.cpp					
+005419e0	agree_unverified	F2b_toolchain_c_name					NUISystem::CIconText::ChangeState	_CIconText_ChangeState	_CIconText_ChangeState (self)	00/54/NUISystemCIconText_ChangeState_005419e0.cpp					
+00543ed0	agree_unverified	F2b_toolchain_c_name					NUISystem::CParticleEffect::Update	_CParticleEffect_Update	_CParticleEffect_Update (self)	00/54/NUISystemCParticleEffect_Update_00543ed0.cpp					
+00547bd0	agree_unverified	F2b_toolchain_c_name					NUISystem::CMovie::Initialise	_CMovie_Initialise	_CMovie_Initialise (self)	00/54/NUISystemCMovie_Initialise_00547bd0.cpp					
+0054ec90	agree_unverified	F2b_toolchain_c_name					NUISystem::CText::Initialise	_CText_Initialise	_CText_Initialise (self)	00/54/NUISystemCText_Initialise_0054ec90.cpp					
+0054eca0	agree_unverified	F2b_toolchain_c_name					NUISystem::CText::Update	_CText_Update	_CText_Update (self)	00/54/NUISystemCText_Update_0054eca0.cpp					
+00550060	agree_unverified	F2b_toolchain_c_name					NUISystem::CMesh::Initialise	_CMesh_Initialise	_CMesh_Initialise (self)	00/55/NUISystemCMesh_Initialise_00550060.cpp					
+00550c50	agree_unverified	F2b_toolchain_c_name					NUISystem::CTable::Update	_CTable_Update	_CTable_Update (self)	00/55/NUISystemCTable_Update_00550c50.cpp					
+00558d80	agree_unverified	F2b_toolchain_c_name					NUISystem::CDraggableInto::Initialise	_CDraggableInto_Initialise	_CDraggableInto_Initialise (self)	00/55/NUISystemCDraggableInto_Initialise_00558d80.cpp					
+005590a0	agree_unverified	F2b_toolchain_c_name					NUISystem::CScrollBarOutside::Initialise	_CScrollBarOutside_Initialise	_CScrollBarOutside_Initialise (self)	00/55/NUISystemCScrollBarOutside_Initialise_005590a0.cpp					
+005595f0	agree_unverified	F2b_toolchain_c_name					NUISystem::CScrollBar::Initialise	_CScrollBar_Initialise	_CScrollBar_Initialise (self)	00/55/NUISystemCScrollBar_Initialise_005595f0.cpp					
+00567e90	agree_unverified	F2b_toolchain_c_name					CRetailString::_M_deallocate_block	_M_deallocate_block	_M_deallocate_block (self)	00/56/CRetailString_Mdeallocateblock_00567e90.cpp					
+005c2dfd	agree_unverified	F2b_toolchain_c_name					CTCInventoryWeapons::GlobalUpdate	_CTCInventoryWeapons_GlobalUpdate	_CTCInventoryWeapons_GlobalUpdate (self)	00/5c/CTCInventoryWeapons_GlobalUpdate_005c2dfd.cpp					
+005c2e25	agree_unverified	F2b_toolchain_c_name					CTCInventoryWeapons::ProcessButtonAHeld	_CTCInventoryWeapons_ProcessButtonAHeld	_CTCInventoryWeapons_ProcessButtonAHeld (self)	00/5c/CTCInventoryWeapons_ProcessButtonAHeld_005c2e25.cpp					
+005c2e63	agree_unverified	F2b_toolchain_c_name					CTCInventoryWeapons::ProcessButtonBReleased	_CTCInventoryWeapons_ProcessButtonBReleased	_CTCInventoryWeapons_ProcessButtonBReleased (self)	00/5c/CTCInventoryWeapons_ProcessButtonBReleased_005c2e63.cpp					
+00619950	agree_unverified	F2b_toolchain_c_name					CLongToVectorMap::_M_clone_node	_M_clone_node	_M_clone_node (self)	00/61/CLongToVectorMap_Mclonenode_00619950.cpp					
+006199a0	agree_unverified	F2b_toolchain_c_name					CLongToRegionMap::_M_create_node	_M_create_node	_M_create_node (self)	00/61/CLongToRegionMap_Mcreatenode_006199a0.cpp					
+0061a0b0	agree_unverified	F2b_toolchain_c_name					CTCInventoryQuests::GetInventoryGuildValidity	_CTCInventoryQuests_GetInventoryGuildValidity	_CTCInventoryQuests_GetInventoryGuildValidity (self)	00/61/CTCInventoryQuests_GetInventoryGuildValidity_0061a0b0.cpp					
+00657220	agree_unverified	F2b_toolchain_c_name					NPlayerGui::CDrawAbilityButtonsPC::DrawAbilityList	_CDrawAbilityButtonsPC_DrawAbilityList	_CDrawAbilityButtonsPC_DrawAbilityList (self)	00/65/NPlayerGuiCDrawAbilityButtonsPC_DrawAbilityList_00657220.cpp					
+0073b110	agree_unverified	F2b_toolchain_c_name					CTCCreatureModeManager::OnCreate	_CTCCreatureModeManager_OnCreate	_CTCCreatureModeManager_OnCreate (self)	00/73/CTCCreatureModeManager_OnCreate_0073b110.cpp					
+0073b120	agree_unverified	F2b_toolchain_c_name					CTCCreatureModeManager::InitialActivate	_CTCCreatureModeManager_InitialActivate	_CTCCreatureModeManager_InitialActivate (self)	00/73/CTCCreatureModeManager_InitialActivate_0073b120.cpp					
+00750e20	agree_unverified	F2b_toolchain_c_name					CTCExplodingObject::OnDie	_CTCExplodingObject_OnDie	_CTCExplodingObject_OnDie (self)	00/75/CTCExplodingObject_OnDie_00750e20.cpp					
+007b5530	agree_unverified	F2b_toolchain_c_name					_global::__copy_aux<const SPair8*, back_insert_iterator<deque<SPair8> > >	__copy_aux	__copy_aux (self)	00/7b/global_copyauxconstSPair8backinsertiteratordequeSPair8_007b5530.cpp					
+008d6770	agree_unverified	F2b_toolchain_c_name					NCreatureMode::CModeExplosiveForcePushed::FrameUpdate	_CModeExplosiveForcePushed_FrameUpdate	_CModeExplosiveForcePushed_FrameUpdate (self)	00/8d/NCreatureModeCModeExplosiveForcePushed_FrameUpdate_008d6770.cpp					
+00a3d5b0	agree_unverified	F2b_toolchain_c_name					md5_process	_md5_process@8	_md5_process@8 (00a3df30,self)	00/a3/global_00a3d5b0_00a3d5b0.cpp					
+00a42fb0	agree_unverified	F2b_toolchain_c_name					CLipSyncDataBankEntry::CData::OnResourceLoaded	_CData_OnResourceLoaded	_CData_OnResourceLoaded (self)	00/a4/CLipSyncDataBankEntryCData_OnResourceLoaded_00a42fb0.cpp					
+00b1af40	agree_unverified	F2b_toolchain_c_name					NParticleEngine::CPSCSpline::GetComponentCost	_CPSCSpline_GetComponentCost	_CPSCSpline_GetComponentCost (self)	00/b1/NParticleEngineCPSCSpline_GetComponentCost_00b1af40.cpp					
+00bfefb6	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXSaveSurfaceToFileW	_D3DXSaveSurfaceToFileW@20	_D3DXSaveSurfaceToFileW@20 (0055d180,self)	00/bf/global_D3DXSaveSurfaceToFileW_00bfefb6.cpp					
+00bfefbc	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXLoadSurfaceFromFileW	_D3DXLoadSurfaceFromFileW@32	_D3DXLoadSurfaceFromFileW@32 (009f2dd0,self)	00/bf/global_D3DXLoadSurfaceFromFileW_00bfefbc.cpp					
+00bfefc2	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXLoadSurfaceFromSurface	_D3DXLoadSurfaceFromSurface@32	_D3DXLoadSurfaceFromSurface@32 (009f37e0,self)	00/bf/global_D3DXLoadSurfaceFromSurface_00bfefc2.cpp					
+00bfefc8	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXLoadSurfaceFromMemory	_D3DXLoadSurfaceFromMemory@40	_D3DXLoadSurfaceFromMemory@40 (009f4390,self)	00/bf/global_D3DXLoadSurfaceFromMemory_00bfefc8.cpp					
+00bfefce	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXFilterTexture	_D3DXFilterTexture@16	_D3DXFilterTexture@16 (009f9e60,self)	00/bf/global_D3DXFilterTexture_00bfefce.cpp					
+00bfefd4	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXCreateTextureFromFileExW	_D3DXCreateTextureFromFileExW@56	_D3DXCreateTextureFromFileExW@56 (009fa340,self)	00/bf/global_D3DXCreateTextureFromFileExW_00bfefd4.cpp					
+00bfefda	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXVec3Hermite	_D3DXVec3Hermite@24	_D3DXVec3Hermite@24 (00a565c0,self)	00/bf/global_D3DXVec3Hermite_00bfefda.cpp					
+00bfefe0	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXMatrixInverse	_D3DXMatrixInverse@12	_D3DXMatrixInverse@12 (00a5cb00,self)	00/bf/global_D3DXMatrixInverse_00bfefe0.cpp					
+00bfefec	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXLoadVolumeFromVolume	_D3DXLoadVolumeFromVolume@32	_D3DXLoadVolumeFromVolume@32 (00a67670,self)	00/bf/global_D3DXLoadVolumeFromVolume_00bfefec.cpp					
+00bfeff2	agree_unverified	F2b_toolchain_c_name					D3DX9_25.DLL::D3DXCreateVolumeTexture	_D3DXCreateVolumeTexture@36	_D3DXCreateVolumeTexture@36 (00a68250,self)	00/bf/global_D3DXCreateVolumeTexture_00bfeff2.cpp					
+00c069d0	agree_unverified	F2b_toolchain_c_name					_lzo1x_decompress_asm_fast	_lzo1x_decompress_asm_fast	_lzo1x_decompress_asm_fast (00be8920,self)	00/c0/global_lzo1x_decompress_asm_fast_00c069d0.cpp					
+00c35af0	agree_unverified	F2b_toolchain_c_name					CODA_SetSourceVolume	_CODA_SetSourceVolume@8	_CODA_SetSourceVolume@8 (00c27620,self)	00/c3/global_CODASetSourceVolume_00c35af0.cpp					
+00c89c10	agree_unverified	F2b_toolchain_c_name					libvorbis::_get_data	__get_data	__get_data (00c89cb0,self)	00/c8/libvorbis_getdata_00c89c10.cpp					
+00c89c80	agree_unverified	F2b_toolchain_c_name					libvorbis::_seek_helper	__seek_helper@12	__seek_helper@12 (00c89d70,self)	00/c8/libvorbis_seekhelper_00c89c80.cpp					
+00c89cb0	agree_unverified	F2b_toolchain_c_name					libvorbis::_get_next_page	__get_next_page@16	__get_next_page@16 (00c89d70,self)	00/c8/libvorbis_getnextpage_00c89cb0.cpp					
+00c89d70	agree_unverified	F2b_toolchain_c_name					libvorbis::_get_prev_page	__get_prev_page@8	__get_prev_page@8 (00c8a1d0,self)	00/c8/libvorbis_getprevpage_00c89d70.cpp					
+00c8a0a0	agree_unverified	F2b_toolchain_c_name					libvorbis::_fetch_headers	__fetch_headers@20	__fetch_headers@20 (00c8a1d0,self)	00/c8/libvorbis_fetchheaders_00c8a0a0.cpp					
+00c8a1d0	agree_unverified	F2b_toolchain_c_name					global::_prefetch_all_headers	__prefetch_all_headers@12	__prefetch_all_headers@12 (00c8c8c0,self)	00/c8/libvorbis_prefetchallheaders_00c8a1d0.cpp					
+00c8a4b0	agree_unverified	F2b_toolchain_c_name					global::_make_decode_ready	__make_decode_ready	__make_decode_ready (00c8a540,self)	00/c8/libvorbis_makedecodeready_00c8a4b0.cpp					
+00c8a520	agree_unverified	F2b_toolchain_c_name					global::_decode_clear	__decode_clear	__decode_clear (00c8a540,self)	00/c8/libvorbis_decodeclear_00c8a520.cpp					
+00c8a540	agree_unverified	F2b_toolchain_c_name					global::_fetch_and_process_packet	__fetch_and_process_packet@16	__fetch_and_process_packet@16 (00c8c1d0,self)	00/c8/libvorbis_fetchandprocesspacket_00c8a540.cpp					
+00c8bf90	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_splice	__ov_splice@32	__ov_splice@32 (00c8c580,self)	00/c8/libvorbis_ovsplice_00c8bf90.cpp					
+00c8c1d0	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_initset	__ov_initset	__ov_initset (00c8c580,self)	00/c8/libvorbis_ovinitset_00c8c1d0.cpp					
+00c8c200	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_initprime	__ov_initprime	__ov_initprime (00c8c580,self)	00/c8/libvorbis_ovinitprime_00c8c200.cpp					
+00c8c240	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_getlap	__ov_getlap@20	__ov_getlap@20 (00c8c580,self)	00/c8/libvorbis_ovgetlap_00c8c240.cpp					
+00c8c580	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_64_seek_lap	__ov_64_seek_lap@16	__ov_64_seek_lap@16 (self)	00/c8/libvorbis_ov64seeklap_00c8c580.cpp					
+00c8c730	agree_unverified	F2b_toolchain_c_name					_ov_d_seek_lap	__ov_d_seek_lap@16	__ov_d_seek_lap@16 (self)	00/c8/global_BatchInvokeWithStackArgsc8c730_00c8c730.cpp					
+00c8c8c0	agree_unverified	F2b_toolchain_c_name					libvorbis::_open_seekable2	__open_seekable2	__open_seekable2 (00c8ca90,self)	00/c8/libvorbis_openseekable2_00c8c8c0.cpp					
+00c8c9a0	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_open1	__ov_open1@16	__ov_open1@16 (00c8cae0,self)	00/c8/libvorbis_ovopen1_00c8c9a0.cpp					
+00c8ca90	agree_unverified	F2b_toolchain_c_name					libvorbis::_ov_open2	__ov_open2	__ov_open2 (00c8cae0,self)	00/c8/libvorbis_ovopen2_00c8ca90.cpp					
+00c8cef0	agree_unverified	F2b_toolchain_c_name					_global::_os_body_expand	__os_body_expand	__os_body_expand (00c8d690,self)	00/c8/global_osbodyexpand_00c8cef0.cpp					
+00c8cf20	agree_unverified	F2b_toolchain_c_name					_global::_os_lacing_expand	__os_lacing_expand	__os_lacing_expand (00c8d690,self)	00/c8/global_oslacingexpand_00c8cf20.cpp					
+00c8dd30	agree_unverified	F2b_toolchain_c_name					_global::tagcompare	_tagcompare@12	_tagcompare@12 (00c8dd90,self)	00/c8/global_tagcompare_00c8dd30.cpp					
+00c8e200	agree_unverified	F2b_toolchain_c_name					_global::_vorbis_unpack_comment	__vorbis_unpack_comment@8	__vorbis_unpack_comment@8 (00c8e580,self)	00/c8/global_vorbisunpackcomment_00c8e200.cpp					
+00c8e2e0	agree_unverified	F2b_toolchain_c_name					libvorbis::_vorbis_unpack_books	__vorbis_unpack_books@8	__vorbis_unpack_books@8 (00c8e580,self)	00/c8/libvorbis_vorbisunpackbooks_00c8e2e0.cpp					
+00c8e6e0	agree_unverified	F2b_toolchain_c_name					libvorbis::_vorbis_pack_info	__vorbis_pack_info	__vorbis_pack_info (self)	00/c8/libvorbis_vorbispackinfo_00c8e6e0.cpp					
+00c8e880	agree_unverified	F2b_toolchain_c_name					libvorbis::_vorbis_pack_books	__vorbis_pack_books@8	__vorbis_pack_books@8 (self)	00/c8/libvorbis_vorbispackbooks_00c8e880.cpp					
+00c8f200	agree_unverified	F2b_toolchain_c_name					libvorbis::_vds_shared_init	__vds_shared_init@12	__vds_shared_init@12 (00c8f5f0,self)	00/c8/libvorbis_vdssharedinit_00c8f200.cpp					
+00c8f960	agree_unverified	F2b_toolchain_c_name					libvorbis::_preextrapolate_helper	__preextrapolate_helper	__preextrapolate_helper (00c8fa60,self)	00/c8/libvorbis_preextrapolatehelper_00c8f960.cpp					
+00c911f0	agree_unverified	F2b_toolchain_c_name					libogg::oggpack_writecopy_helper	_oggpack_writecopy_helper	_oggpack_writecopy_helper (self)	00/c9/libogg_oggpackwritecopyhelper_00c911f0.cpp					
+00c91a40	agree_unverified	F2b_toolchain_c_name					libvorbis::attenuate_curve	_attenuate_curve@8	_attenuate_curve@8 (00c91ab0,self)	00/c9/libvorbis_attenuatecurve_00c91a40.cpp					
+00c91ab0	agree_unverified	F2b_toolchain_c_name					libvorbis::setup_tone_curves	_setup_tone_curves@20	_setup_tone_curves@20 (00c92660,self)	00/c9/libvorbis_setuptonecurves_00c91ab0.cpp					
+00c92ca0	agree_unverified	F2b_toolchain_c_name					libvorbis::seed_curve	_seed_curve@28	_seed_curve@28 (00c92e20,self)	00/c9/libvorbis_seedcurve_00c92ca0.cpp					
+00c92e20	agree_unverified	F2b_toolchain_c_name					libvorbis::seed_loop	_seed_loop@24	_seed_loop@24 (00c93e30,self)	00/c9/libvorbis_seedloop_00c92e20.cpp					
+00c92f10	agree_unverified	F2b_toolchain_c_name					_global::seed_chase	_seed_chase@12	_seed_chase@12 (00c93080,self)	00/c9/global_seedchase_00c92f10.cpp					
+00c93080	agree_unverified	F2b_toolchain_c_name					libvorbis::max_seeds	_max_seeds@12	_max_seeds@12 (00c93e30,self)	00/c9/libvorbis_maxseeds_00c93080.cpp					
+00c931d0	agree_unverified	F2b_toolchain_c_name					libvorbis::bark_noise_hybridmp	_bark_noise_hybridmp@24	_bark_noise_hybridmp@24 (00c93c40,self)	00/c9/libvorbis_barknoisehybridmp_00c931d0.cpp					
+00c942b0	agree_unverified	F2b_toolchain_c_name					libvorbis::precomputed_couple_point	_precomputed_couple_point@20	_precomputed_couple_point@20 (00c94ae0,self)	00/c9/libvorbis_precomputedcouplepoint_00c942b0.cpp					
+00c945b0	agree_unverified	F2b_toolchain_c_name					libvorbis::apsort	_apsort	_apsort (00c94750,self)	00/c9/libvorbis_apsort_00c945b0.cpp					
+00c95560	agree_unverified	F2b_toolchain_c_name					libvorbis::sort32a	_sort32a	_sort32a (00c95580,self)	00/c9/libvorbis_sort32a_00c95560.cpp					
+00c95910	agree_unverified	F2b_toolchain_c_name					libvorbis::_dist	__dist@16	__dist@16 (00c95a10,self)	00/c9/libvorbis_dist_00c95910.cpp					
+00c962b0	agree_unverified	F2b_toolchain_c_name					libvorbis::bitreverse	_bitreverse	_bitreverse (00c96320,self)	00/c9/libvorbis_bitreverse_00c962b0.cpp					
+00c96320	agree_unverified	F2b_toolchain_c_name					_global::decode_packed_entry_number	_decode_packed_entry_number@8	_decode_packed_entry_number@8 (00c96700,self)	00/c9/global_decodepackedentrynumber_00c96320.cpp					
+00c96800	agree_unverified	F2b_toolchain_c_name					_global::drfti1	_drfti1@12	_drfti1@12 (00c969b0,self)	00/c9/global_drfti1_00c96800.cpp					
+00c969d0	agree_unverified	F2b_toolchain_c_name					libvorbis::dradf2	_dradf2@20	_dradf2@20 (00c98e80,self)	00/c9/libvorbis_dradf2_00c969d0.cpp					
+00c96d20	agree_unverified	F2b_toolchain_c_name					libvorbis::dradf4	_dradf4@28	_dradf4@28 (00c98e80,self)	00/c9/libvorbis_dradf4_00c96d20.cpp					
+00c97600	agree_unverified	F2b_toolchain_c_name					libvorbis::dradfg	_dradfg@40	_dradfg@40 (00c98e80,self)	00/c9/libvorbis_dradfg_00c97600.cpp					
+00c98e80	agree_unverified	F2b_toolchain_c_name					libvorbis::drftf1	_drftf1@20	_drftf1@20 (00c9bc10,self)	00/c9/libvorbis_drftf1_00c98e80.cpp					
+00c99060	agree_unverified	F2b_toolchain_c_name					libvorbis::dradb2	_dradb2@20	_dradb2@20 (00c9b9f0,self)	00/c9/libvorbis_dradb2_00c99060.cpp					
+00c99400	agree_unverified	F2b_toolchain_c_name					libvorbis::dradb3	_dradb3@24	_dradb3@24 (00c9b9f0,self)	00/c9/libvorbis_dradb3_00c99400.cpp					
+00c998b0	agree_unverified	F2b_toolchain_c_name					libvorbis::dradb4	_dradb4@28	_dradb4@28 (00c9b9f0,self)	00/c9/libvorbis_dradb4_00c998b0.cpp					
+00c9a230	agree_unverified	F2b_toolchain_c_name					libvorbis::dradbg	_dradbg@40	_dradbg@40 (00c9b9f0,self)	00/c9/libvorbis_dradbg_00c9a230.cpp					
+00c9b9f0	agree_unverified	F2b_toolchain_c_name					libvorbis::drftb1	_drftb1@20	_drftb1@20 (00c9bc30,self)	00/c9/libvorbis_drftb1_00c9b9f0.cpp					
+00c9beb0	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_butterfly_8	_mdct_butterfly_8	_mdct_butterfly_8 (00c9bf30,self)	00/c9/libvorbis_mdctbutterfly8_00c9beb0.cpp					
+00c9bf30	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_butterfly_16	_mdct_butterfly_16	_mdct_butterfly_16 (00c9c000,self)	00/c9/libvorbis_mdctbutterfly16_00c9bf30.cpp					
+00c9c000	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_butterfly_32	_mdct_butterfly_32	_mdct_butterfly_32 (00c9c400,self)	00/c9/libvorbis_mdctbutterfly32_00c9c000.cpp					
+00c9c1e0	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_butterfly_first	_mdct_butterfly_first	_mdct_butterfly_first (00c9c400,self)	00/c9/libvorbis_mdctbutterflyfirst_00c9c1e0.cpp					
+00c9c2f0	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_butterfly_generic	_mdct_butterfly_generic@16	_mdct_butterfly_generic@16 (00c9c400,self)	00/c9/libvorbis_mdctbutterflygeneric_00c9c2f0.cpp					
+00c9c400	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_butterflies	_mdct_butterflies@12	_mdct_butterflies@12 (00c9c620,self)	00/c9/libvorbis_mdctbutterflies_00c9c400.cpp					
+00c9c500	agree_unverified	F2b_toolchain_c_name					libvorbis::mdct_bitreverse	_mdct_bitreverse	_mdct_bitreverse (00c9c620,self)	00/c9/libvorbis_mdctbitreverse_00c9c500.cpp					
+00c9cb80	agree_unverified	F2b_toolchain_c_name					libvorbis::floater_interpolate	_floater_interpolate@16	_floater_interpolate@16 (00c9cff0,self)	00/c9/libvorbis_floaterinterpolate_00c9cb80.cpp					
+00c9cc60	agree_unverified	F2b_toolchain_c_name					libvorbis::limit_sum	_limit_sum@8	_limit_sum@8 (00c9cff0,self)	00/c9/libvorbis_limitsum_00c9cc60.cpp					
+00ca02b0	agree_unverified	F2b_toolchain_c_name					libvorbis::local_book_besterror	_local_book_besterror@8	_local_book_besterror@8 (00ca0620,self)	00/ca/libvorbis_localbookbesterror_00ca02b0.cpp					
+00ca1bc0	agree_unverified	F2b_toolchain_c_name					libvorbis::icomp	_icomp	_icomp (00ca1be0,self)	00/ca/libvorbis_icomp_00ca1bc0.cpp					
+00ca1e50	agree_unverified	F2b_toolchain_c_name					libvorbis::vorbis_dBquant	_vorbis_dBquant	_vorbis_dBquant (00ca20a0,self)	00/ca/libvorbis_vorbisdBquant_00ca1e50.cpp					
+00ca20a0	agree_unverified	F2b_toolchain_c_name					accumulate_fit	_accumulate_fit@28	_accumulate_fit@28 (00ca26c0,self)	00/ca/libvorbis_accumulatefit_00ca20a0.cpp					
+00ca2280	agree_unverified	F2b_toolchain_c_name					_global::fit_line	_fit_line@16	_fit_line@16 (00ca26c0,self)	00/ca/global_fitline_00ca2280.cpp					
+00ca2480	agree_unverified	F2b_toolchain_c_name					libvorbis::inspect_error	_inspect_error@28	_inspect_error@28 (00ca26c0,self)	00/ca/libvorbis_inspecterror_00ca2480.cpp					
+00ca26a0	agree_unverified	F2b_toolchain_c_name					libvorbis::post_Y	_post_Y	_post_Y (00ca26c0,self)	00/ca/libvorbis_postY_00ca26a0.cpp					
+00ca3b10	agree_unverified	F2b_toolchain_c_name					libvorbis::vorbis_ftoi	_vorbis_ftoi@8	_vorbis_ftoi@8 (00ca3e50,self)	00/ca/global_FtoL_00ca3b10.cpp					
+00ca3b30	agree_unverified	F2b_toolchain_c_name					libvorbis::comp	_comp	_comp (00ca4160,self)	00/ca/libvorbis_comp_00ca3b30.cpp					
+00ca3b80	agree_unverified	F2b_toolchain_c_name					libvorbis::Laguerre_With_Deflation	_Laguerre_With_Deflation@12	_Laguerre_With_Deflation@12 (00ca4160,self)	00/ca/libvorbis_LaguerreWithDeflation_00ca3b80.cpp					
+00ca3f60	agree_unverified	F2b_toolchain_c_name					Newton_Raphson	_Newton_Raphson@12	_Newton_Raphson@12 (00ca4160,self)	00/ca/libvorbis_NewtonRaphson_00ca3f60.cpp					
+0122ed70	agree_unverified	F2b_toolchain_c_name							__real@0000000000000000 (00b260b0)						
+0123088c	agree_unverified	F2b_toolchain_c_name							_FLEE_MIN_DURATION_SECS (00984f60)						
+012718e0	agree_unverified	F2b_toolchain_c_name							_INITIAL_HEAD_ACCELERATION_MAGNITUDE (007ef710)						
+012777f0	agree_unverified	F2b_toolchain_c_name							_HEIGHT_OFFSET (00879070)						
+012777f8	agree_unverified	F2b_toolchain_c_name							_HEIGHT_MIN (00879070)						
+01296360	agree_unverified	F2b_toolchain_c_name							_ROCK_TROLL_SAFE_DISTANCE (00962d50)						
+01296370	agree_unverified	F2b_toolchain_c_name							_ARENA_RADIUS (00963a50)						
+012ae260	agree_unverified	F2b_toolchain_c_name							_configuration_table (00c00dd0)						
+012aed48	agree_unverified	F2b_toolchain_c_name							_extra_lbits (00c04b70)						
+012aedc0	agree_unverified	F2b_toolchain_c_name							_extra_dbits (00c04b70)						
+012aee84	agree_unverified	F2b_toolchain_c_name							_bl_order (00c054c0)						
+012aee98	agree_unverified	F2b_toolchain_c_name							_static_ltree (00c057d0)						
+012af318	agree_unverified	F2b_toolchain_c_name							_static_dtree (00c057d0)						
+012af390	agree_unverified	F2b_toolchain_c_name							__dist_code (00c013c0)						
+012af590	agree_unverified	F2b_toolchain_c_name							__length_code (00c013c0)						
+012af690	agree_unverified	F2b_toolchain_c_name							_base_length (00c04b70)						
+012af708	agree_unverified	F2b_toolchain_c_name							_base_dist (00c04b70)						
+012af780	agree_unverified	F2b_toolchain_c_name							_crc_table (00c059d0)						
+012b1780	agree_unverified	F2b_toolchain_c_name							_z_errmsg (00c01f90)						
+012bf854	agree_unverified	F2b_toolchain_c_name							_szOle32Aut (00cacb20)						
+01369470	agree_unverified	F2b_toolchain_c_name							__TI2?AVCBankFileException@@ (009d0880)						
+01382a68	agree_unverified	F2b_toolchain_c_name							_VELOCITY_TO_START_MOVING_AT (0077a890)						
+0139c8b0	agree_unverified	F2b_toolchain_c_name							_static_l_desc (00c051c0)						
+0139c8c4	agree_unverified	F2b_toolchain_c_name							_static_d_desc (00c051c0)						
+0139c8d8	agree_unverified	F2b_toolchain_c_name							_static_bl_desc (00c051c0)						
+0139de60	agree_unverified	F2b_toolchain_c_name							_ATH (00c92660)						
+0139dfc0	agree_unverified	F2b_toolchain_c_name							_tonemasks (00c91ab0)						
+013a3900	agree_unverified	F2b_toolchain_c_name							_stereo_threshholds (00c94ae0)						
+013a3dc8	agree_unverified	F2b_toolchain_c_name							__floor_P (00c8dfb0)						
+013a3dd0	agree_unverified	F2b_toolchain_c_name							__residue_P (00c8dfb0)						
+013a3ddc	agree_unverified	F2b_toolchain_c_name							__mapping_P (00c8dfb0)						
+013abd90	agree_unverified	F2b_toolchain_c_name							_vwin (00c9ea70)						
+013abe28	agree_unverified	F2b_toolchain_c_name							_FLOOR1_fromdB_LOOKUP (00ca3420)						
+013ac260	agree_unverified	F2b_toolchain_c_name							_COS_LOOKUP (00ca3e50)						
+013ac468	agree_unverified	F2b_toolchain_c_name							_INVSQ_LOOKUP (00ca3ea0)						
+013ac4f0	agree_unverified	F2b_toolchain_c_name							_INVSQ2EXP_LOOKUP (00ca3ef0)						
+013ac5f8	agree_unverified	F2b_toolchain_c_name							_FROMdB_LOOKUP (00ca3f00)						
+013ac688	agree_unverified	F2b_toolchain_c_name							_FROMdB2_LOOKUP (00ca3f00)						
+013ac748	agree_unverified	F2b_toolchain_c_name							_g_bVerticalCand (00cb37a0)						
+013b7c70	agree_unverified	F2b_toolchain_c_name							__dowildcard (00401067)						
+013b7c74	agree_unverified	F2b_toolchain_c_name							__newmode (00401067)						
+013b7c78	agree_unverified	F2b_toolchain_c_name							__commode (00401067)						
+013b7c7c	agree_unverified	F2b_toolchain_c_name							__fmode (00401067)						
+013bc3ac	agree_unverified	F2b_toolchain_c_name							_POINT_CALL_FRIEND_DISTANCE (009866c0)						
+013ca894	agree_unverified	F2b_toolchain_c_name							_PActiveScript (009d87f0)						
+0143cd50	agree_unverified	F2b_toolchain_c_name							_g_uCandPageSize (00cb4340)						
+0143e618	agree_unverified	F2b_toolchain_c_name							_g_dwSelection (00cb4340)						
+0143e688	agree_unverified	F2b_toolchain_c_name							_g_dwCount (00cb4340)						
+0143e8af	agree_unverified	F2b_toolchain_c_name							_g_bCandList (00cb2b90)						
+0143e8b8	agree_unverified	F2b_toolchain_c_name							_g_hklCurrent (00cb36e0)						
+0143e984	agree_unverified	F2b_toolchain_c_name							__adjust_fdiv (00401067)						
