@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/45/global_CActiveFileAllocateAndCopy_0045bcf2.cpp: new local class __true_type (no shared header)
+NOTE	rebuild/src/compiled/00/46/global_AllocateTypechar_00462f50.cpp: new local class __true_type (no shared header)
+NOTE	rebuild/tests/00/46/global_AllocateTypechar_00462f50_test.cpp: new local class __true_type (no shared header)

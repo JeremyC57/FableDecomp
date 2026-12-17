@@ -1,0 +1,6 @@
+address	leaf
+0045bcf2	?CActiveFile_AllocateAndCopy@@YGPAXHHH@Z
+00462f50	_AllocateType_char_462f50@12
+008b24f0	??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z
+00b82df0	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
+00b83c30	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV3@ABU__false_type@2@I_N@Z

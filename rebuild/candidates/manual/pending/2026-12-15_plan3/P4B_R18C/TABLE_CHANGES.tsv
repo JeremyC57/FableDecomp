@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@0ABU__false_type@0@@Z	00b83580	00b83c30	respell_batch P4B_R18C: every binder of this spelling is respelt (00b83c30)
+delete	??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@00ABU__false_type@0@@Z	00b82df0	00b83c30	respell_batch P4B_R18C: every binder of this spelling is respelt (00b83c30)
+delete	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00b83c30@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860	00b83c30	respell_batch P4B_R18C: every binder of this spelling is respelt (00b83c30)
+delete	?CActiveFile_CopyRange@@YIPAXHHPAXPBX@Z	0045bcc1	0045bcf2	respell_batch P4B_R18C: every binder of this spelling is respelt (0045bcf2)
+delete	?fable_init_462f50@@YIXPAX00PAD@Z	00462f1f	00462f50	respell_batch P4B_R18C: every binder of this spelling is respelt (00462f50)
+add	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCEngineSimulationBase@@@@IV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@IABV1@ABU__false_type@0@@Z	00b82860	00b83c30	respell_batch P4B_R18C: the PDB spelling, bound by 00b83c30

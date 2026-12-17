@@ -1,0 +1,16 @@
+008b24f0	??$_Construct@VCCombatAction@@V1@@std@@YAXPAVCCombatAction@@ABV1@@Z	listed: unbooked, unreached
+008b24f0	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+008b24f0	??0CCombatAction@@QAE@ABV0@@Z	listed: unbooked, unreached
+00b82df0	??$_Construct@V?$CCountedPointer@VCEngineSimulationBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV1@@Z	listed: unbooked, unreached
+00b82df0	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+00b83c30	??$_Construct@V?$CCountedPointer@VCEngineSimulationBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@ABV1@@Z	listed: unbooked, unreached
+00b83c30	??$_Destroy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@0@Z	listed: unbooked, unreached
+00b83c30	??$_Destroy@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@YAXPAV?$CCountedPointer@VCEngineSimulationBase@@@@@Z	listed: unbooked, unreached
+00b83c30	??0?$CCountedPointer@VCEngineSimulationBase@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+00b83c30	??1?$CCountedPointer@VCEngineSimulationBase@@@@QAE@XZ	listed: unbooked, unreached
+00b83c30	??_G?$CCountedPointer@VCEngineSimulationBase@@@@QAEPAXI@Z	listed: unbooked, unreached
+00b83c30	?_M_clear@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXXZ	listed: unbooked, unreached
+00b83c30	?_M_set@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@00@Z	listed: unbooked, unreached
+00b83c30	?allocate@?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAEPAV?$CCountedPointer@VCEngineSimulationBase@@@@I@Z	listed: unbooked, unreached
+00b83c30	?deallocate@?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@QAEXPAV?$CCountedPointer@VCEngineSimulationBase@@@@I@Z	listed: unbooked, unreached
+00b83c30	?size@?$vector@V?$CCountedPointer@VCEngineSimulationBase@@@@V?$allocator@V?$CCountedPointer@VCEngineSimulationBase@@@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

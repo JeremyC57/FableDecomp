@@ -1,0 +1,2 @@
+symbol	reason
+?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	respell_batch: the text hits are the comment line "Was the generated stand-in ?Uninit_copy@@..." of the 8 P4B_R18B rows (0x0054A140 0x00695B90 0x00763E70 0x00764550 0x00A45E60 0x00AA8E40 0x00AD1AE0 0x00B384C0); their objects define std::__uninitialized_copy over their own T (agree_std), and the census (r18 rec.json) shows no binder of this spelling at 0x008B24F0 / 0x00B82DF0 other than the selves this kit respells

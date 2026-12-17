@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+0045bcf2	?CActiveFile_AllocateAndCopy@@YGPAXHHH@Z	?CActiveFile_AllocateAndCopy@@YGPAXHHH@Z	?CActiveFile_CopyRange@@YIPAXHHPAXPBX@Z	??$__uninitialized_copy@PBKPAK@std@@YIPAKPBK0PAKABU__true_type@0@@Z
+00462f50	_AllocateType_char_462f50@12	_AllocateType_char_462f50@12	?fable_init_462f50@@YIXPAX00PAD@Z	??$__uninitialized_copy@PB_NPA_N@std@@YIPA_NPB_N0PA_NABU__true_type@0@@Z
+008b24f0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z
+00b82df0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	??$__uninitialized_copy@PAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCEngineSimulationBase@@@@PAV1@00ABU__false_type@0@@Z
