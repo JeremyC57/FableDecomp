@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00bb18d0   MATCH            PASS   RenderPrimitive
+00b38820   MATCH            PASS   PreloadPrimitive
+00b38810   MATCH            PASS   RenderPrimitiveToShadowBuffer
+00a19b00   MATCH            PASS   GetCurrentDestination
+004df477   MATCH            PASS   GetNavigatorObstacles
+004df47b   MATCH            PASS   GetNavigatorObstacles
+00987ee0   MATCH            PASS   CountReferences
+006b7310   MATCH            PASS   PeekWindDirection
+006b7330   MATCH            PASS   PeekSunVector
+006b7340   MATCH            PASS   PeekMoonVector
+
+WINS: 10
+  00bb18d0 MATCH CEnginePrimitiveManager2DSprites::?RenderPrimitive@CEnginePrimitiveManager2DSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00b38820 MATCH CEnginePrimitiveManager::?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
+  00b38810 MATCH CEnginePrimitiveManager::?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z
+  00a19b00 MATCH CNavigatorFlyer::?GetCurrentDestination@CNavigatorFlyer@@UBEABVC3DVector@@XZ
+  004df477 MATCH CObstacleNavigatorExternalInterface::?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+  004df47b MATCH CObstacleNavigatorExternalInterface::?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+  00987ee0 MATCH CPixelShader::?CountReferences@CPixelShader@@EAEKXZ
+  006b7310 MATCH CEnvironment::?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ
+  006b7330 MATCH CEnvironment::?PeekSunVector@CEnvironment@@UBEABVC3DVector@@XZ
+  006b7340 MATCH CEnvironment::?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ

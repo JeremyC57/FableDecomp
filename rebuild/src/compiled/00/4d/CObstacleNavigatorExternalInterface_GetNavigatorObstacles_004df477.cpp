@@ -1,3 +1,5 @@
-struct S004df477;
-struct C004df477 { char pad[0x8]; char sub; void* M(); };
-void* C004df477::M(){ return &this->sub; }
+// CObstacleNavigatorExternalInterface::GetNavigatorObstacles() const: vftable slot of CObstacleNavigatorExternalInterface (retail RTTI).
+// Leaf: ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+// Naming (PLAN5 agent A, E3): was a local stand-in class returning &this[+0x08]; the member is DummyAgentList (+0x08, engine header).
+#include "engine/CObstacleNavigatorExternalInterface.h"
+const std::vector<CSteeringAgent const *,std::allocator<CSteeringAgent const *> >& CObstacleNavigatorExternalInterface::GetNavigatorObstacles() const { return DummyAgentList; }

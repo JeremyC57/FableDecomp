@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 914 landed candidate objects
+orphan check: symbol cache 913 hits, 1 compiled ($S/orphan_cache)
+  ?CountReferences@CPixelShader@@EAEKXZ: 28 landed objects define or reference it, 28 not cleared
+  ?GetCurrentDestination@CNavigatorFlyer@@UBEABVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekSunVector@CEnvironment@@UBEABVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z: 9 landed objects define or reference it, 9 not cleared
+  ?RenderPrimitive@CEnginePrimitiveManager2DSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z: 9 landed objects define or reference it, 9 not cleared

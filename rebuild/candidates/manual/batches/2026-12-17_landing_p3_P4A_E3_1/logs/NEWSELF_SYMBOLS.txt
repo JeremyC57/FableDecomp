@@ -1,0 +1,10 @@
+?CountReferences@CPixelShader@@EAEKXZ
+?GetCurrentDestination@CNavigatorFlyer@@UBEABVC3DVector@@XZ
+?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+?PeekMoonVector@CEnvironment@@UBEABVC3DVector@@XZ
+?PeekSunVector@CEnvironment@@UBEABVC3DVector@@XZ
+?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ
+?PreloadPrimitive@CEnginePrimitiveManager@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
+?RenderPrimitive@CEnginePrimitiveManager2DSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z

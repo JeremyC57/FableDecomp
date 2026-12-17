@@ -1,3 +1,5 @@
-struct I00987ee0 { char pad[0x8]; unsigned long f; };
-struct C00987ee0 { char pad[0x4]; I00987ee0* p; unsigned long M(); };
-unsigned long C00987ee0::M(){ return this->p->f; }
+// CPixelShader::CountReferences(): slot 2 of CPixelShader's vftable (retail RTTI); returns the shared data's reference count.
+// Leaf: ?CountReferences@CPixelShader@@EAEKXZ
+// Naming (PLAN5 agent A, E3): was a local stand-in class reading [[this+4]+8]; Data (+0x04) -> ReferenceCount (+0x08), engine header.
+#include "engine/CPixelShader.h"
+unsigned long CPixelShader::CountReferences() { return Data->ReferenceCount; }
