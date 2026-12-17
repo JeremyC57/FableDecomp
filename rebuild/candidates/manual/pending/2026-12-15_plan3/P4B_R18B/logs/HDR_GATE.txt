@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/65/CEngineInternalPrimitiveMeshBase_GetMeshEffect_006557a0_test.cpp: new local class DefPointerModel (no shared header)
+NOTE	rebuild/tests/00/65/CEngineInternalPrimitiveMeshBase_GetMeshEffect_006557a0_test.cpp: new local class PointeeModel (no shared header)
