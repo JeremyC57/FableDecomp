@@ -681,6 +681,11 @@ def resolve_leaf(lf, sp):
     if not lf: return "", "none"
     lf = norm(lf)
     if lf in sp: return lf, "full"
+    # a Leaf cut short inside the signature can still pass complete() (`...@@QAEXPAW4EWeaponClass@@IAB`): a `?` leaf that does not end in
+    # `Z` and is a strict prefix of exactly one table spelling is that spelling's prefix (a complete data symbol is no other's prefix)
+    if lf.startswith("?") and complete(lf) and not lf.endswith("Z"):
+        m = [s for s in sp if s.startswith(lf) and s != lf]
+        if len(m) == 1: return m[0], "prefix"
     if lf.startswith("?") and not complete(lf):
         m = [s for s in sp if s.startswith(lf)]
         return (m[0], "prefix") if len(m) == 1 else ("", "prefix_unmatched")
