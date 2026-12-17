@@ -43,6 +43,7 @@ never_in_table	?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAUCTextTreeNode@@@Z	00
 never_in_table	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	0042fe07	0042fe07	0042fe07	-
 never_in_table	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	004da4c2	004da4c2	004da4c2	-
 never_in_table	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	0059ad64	0059ad64	0059ad64	-
+never_in_table	?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z	0072e4c0	0072e560	0072e560	-
 never_in_table	?CopyCtor@CCharString@@QAEXABV1@@Z	0099ec30	005e0f40	005e0f40	-
 removed_earlier	?CopyFrom@CCharString@@QAEXPAV1@@Z	0099ec30	00a48650	00a48650	bfb4aaeaa4
 never_in_table	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	006bcc10	006d7e10	006d7e10	-

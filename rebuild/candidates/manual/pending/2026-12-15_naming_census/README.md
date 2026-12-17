@@ -559,3 +559,25 @@ Tracker changes since d08e568148:
 | P4A_R11B4H | 14 (the last 7 OnRemove forwarders; family 17 / 17) |
 
 fix4: no table change. Never-recorded addresses: 320 (unchanged). `TRACKER_DIFF.tsv`: 247 lines, unchanged.
+
+## Delta at d1ba59b072 (2026-12-17, after P4A_R11B2, P4B_R7FIX and P4A_R11B5)
+
+The files in this folder are now the census at **d1ba59b072**.
+
+How it was run: `final.sh`, census worktree moved from 3ceb0f613b. `inv.py` marked 13,385 cached rows stale, all by a changed include: P4B_R7FIX edited `stlport/fable_map.h`, so every includer was re-graded (90 changed files, 14,291 with includers).
+
+**Grades: unchanged** (58,633 rows: MATCH 12,062, RELOCATION_MATCH 46,119, LIBRARY 451, DIFFER 1). The full re-grade of `fable_map.h`'s includers confirms that the R7FIX header fix (the `_M_lower_bound` / `_M_upper_bound` return spelled `_Link_type`, as STLport 4.6.2 declares it) changes no code bytes.
+
+Tracker changes since 3ceb0f613b: agree_pdb +36, split_unknown −1, agree_unverified −35.
+
+**The kits add up exactly** (37 EXPECTED_MOVES lines, same net change per status):
+
+| kit | moves |
+|---|---:|
+| P4A_R11B2 | 18 |
+| P4B_R7FIX | 0 (pure rename: 99 owners, 37 table lines renamed) |
+| P4A_R11B5 | 19 |
+
+**fix4: 29 rewitness lines applied, 0 status moves.** They move the witnesses of the bound symbols R7FIX renamed, and of their tree neighbours, onto current binders. Multi-target 44 → 44.
+
+**Never-recorded addresses: 321 (+1).** 0x0072E4C0 `?CatchMessage@CTCMeshAutomaticEntityCreator@@QAEXABUCMessageOnMeshReplaced@@@Z`: under P4A_R11B2, binder 0x0072E560 calls that row's self spelling, and the symbol has no reloc_bindings line yet. The census simulates the add; no status moves. `TRACKER_DIFF.tsv`: 247 lines, unchanged.

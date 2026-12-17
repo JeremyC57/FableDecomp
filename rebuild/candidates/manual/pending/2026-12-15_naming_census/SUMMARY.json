@@ -7,11 +7,11 @@
   "LIBRARY_UNPROVEN_LANE": 101
  },
  "object_status": {
-  "agree_unverified": 3016,
+  "agree_unverified": 2981,
   "agree_std": 5709,
-  "agree_pdb": 36191,
+  "agree_pdb": 36227,
   "split_fixable": 3347,
-  "split_unknown": 6141,
+  "split_unknown": 6140,
   "rtti_identified": 1059,
   "agree_descriptive": 2383,
   "standin": 7183,
@@ -21,11 +21,11 @@
   "agree_proc": 17
  },
  "tracker_status": {
-  "agree_unverified": 3017,
+  "agree_unverified": 2982,
   "agree_std": 5705,
-  "agree_pdb": 36212,
+  "agree_pdb": 36248,
   "split_fixable": 3360,
-  "split_unknown": 6086,
+  "split_unknown": 6085,
   "rtti_identified": 1056,
   "agree_descriptive": 2388,
   "standin": 7251,
@@ -35,20 +35,20 @@
   "agree_proc": 17
  },
  "spelling_classes": {
-  "unverified": 14602,
-  "pdb": 39776,
+  "unverified": 14563,
+  "pdb": 39812,
   "compiler_std": 8834,
   "placeholder": 10980,
   "descriptive": 2331
  },
  "never_recorded_spellings": {
   "pdb": 33,
-  "unverified": 141,
+  "unverified": 142,
   "compiler_std": 22,
   "placeholder": 338,
   "descriptive": 8
  },
- "never_recorded_addresses": 320,
+ "never_recorded_addresses": 321,
  "tracker_diff": [
   [
    "standin",
@@ -206,7 +206,7 @@
    1
   ]
  ],
- "pairs": 42038,
+ "pairs": 42036,
  "selfs": 56815,
  "anon_mapped": 1317,
  "anon_census_hash": 22
