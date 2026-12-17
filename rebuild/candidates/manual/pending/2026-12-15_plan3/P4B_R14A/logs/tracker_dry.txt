@@ -1,0 +1,74 @@
+FABLE_ROOT=/tmp/claude-0/s/998039617953/scratchpad/wt_p4b15 AT=0e02a11982
+[step 0] 14:00:31 +2s
+[step 0b] 14:00:44 +15s
+[step 0e] 14:00:49 +20s
+header snapshot: 42 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 14:00:49 +20s
+include_gate: 42 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 42 file(s)
+[step 1e] 14:00:55 +26s
+header policy: 42 staged sources / tests, 0 gained warnings, 42 notes (HDR_GATE.txt)
+[step 1b] 14:00:56 +27s
+catalog edits 21
+oracle edits 21
+rows: 0; owners: 21
+[step 2] 14:00:56 +27s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 14:00:58 +29s
+table lines 21 to apply; 0 adds already in the table
+{'add': 21} misses 0
+multi-target before 44 after 44 new []
+self_symbols lines added 21 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1019, now 1019; widened or new 0
+respelt selves 21; descriptive lines left on an old spelling 0
+[step dry4o] 14:00:59 +30s
+[step dry8] 14:00:59 +30s
+moves 21
+MOVE	005dfaa0	standin	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ
+MOVE	005e00d0	standin	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXPAVCAnimComponentMap@@@Z
+MOVE	005e0110	standin	->	agree_descriptive	1	??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ
+MOVE	005e0130	standin	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXPAVCAnimComponentBase@@@Z
+MOVE	00a281f0	standin	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXXZ
+MOVE	00a28230	standin	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXXZ
+MOVE	00a28260	standin	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ
+MOVE	00a28290	standin	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXXZ
+MOVE	00a28300	standin	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXXZ
+MOVE	00a29a30	standin	->	agree_descriptive	1	??1?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@XZ
+MOVE	00a29a90	standin	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXPAVC3DMeshLODInfo@@@Z
+MOVE	00a29ac0	standin	->	agree_descriptive	1	??1?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@XZ
+MOVE	00a29b10	standin	->	agree_descriptive	1	??1?$CIVCountedPointer@VCPhysicsMesh@@@@QAE@XZ
+MOVE	00a29b30	standin	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXPAVCPhysicsMesh@@@Z
+MOVE	00a29b60	standin	->	agree_descriptive	1	??1?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAE@XZ
+MOVE	00a29cc0	standin	->	agree_descriptive	1	??1?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAE@XZ
+MOVE	00a29ce0	standin	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXPAVCAnimationData@C3DAnimationInfo@@@Z
+MOVE	00a3c900	standin	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAEXPAVC3DAnimationStateBase@@@Z
+MOVE	00a6af40	standin	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z
+MOVE	00a94f70	standin	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z
+MOVE	00ac6240	standin	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z
+gain_spelling 0
+REC	00ac6240	standin	1	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCMapFilenames@C3DMeshFileEngineMaterialChunk@@@@QAEXPAVCMapFilenames@C3DMeshFileEngineMaterialChunk@@@Z (00ac6240,self)
+REC	00a6af40	standin	1	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z (00a6af40,self)
+REC	00a94f70	standin	1	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@@QAEXPAVCDeviceIndependent@CAnimatedBlock@N3DPrimitive@@@Z (00a94f70,self)
+REC	005e00d0	standin	1	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXPAVCAnimComponentMap@@@Z (005e00d0,self)
+REC	005e0130	standin	1	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXPAVCAnimComponentBase@@@Z (005e0130,self)
+REC	00a3c900	standin	1	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VC3DAnimationStateBase@@@@QAEXPAVC3DAnimationStateBase@@@Z (00a3c900,self)
+REC	00a29a90	standin	1	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXPAVC3DMeshLODInfo@@@Z (00a29a90,self)
+REC	00a29b30	standin	1	->	agree_descriptive	1	?Reset@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXPAVCPhysicsMesh@@@Z (00a29b30,self)
+REC	00a29ce0	standin	1	->	agree_pdb	1	?Reset@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXPAVCAnimationData@C3DAnimationInfo@@@Z (00a29ce0,self)
+REC	00a281f0	standin	1	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAEXXZ (00a281f0,self)
+REC	00a28230	standin	1	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAEXXZ (00a28230,self)
+REC	00a28260	standin	1	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCPhysicsMesh@@@@QAEXXZ (00a28260,self)
+REC	00a28290	standin	1	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEXXZ (00a28290,self)
+REC	00a28300	standin	1	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAEXXZ (00a28300,self)
+REC	00a29a30	standin	1	->	agree_descriptive	1	??1?$CIVCountedPointer@VC3DMeshLODInfo@@@@QAE@XZ (00a29a30,self)
+REC	00a29ac0	standin	1	->	agree_descriptive	1	??1?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QAE@XZ (00a29ac0,self)
+REC	00a29b10	standin	1	->	agree_descriptive	1	??1?$CIVCountedPointer@VCPhysicsMesh@@@@QAE@XZ (00a29b10,self)
+REC	00a29b60	standin	1	->	agree_descriptive	1	??1?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAE@XZ (00a29b60,self)
+REC	00a29cc0	standin	1	->	agree_descriptive	1	??1?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QAE@XZ (00a29cc0,self)
+REC	005dfaa0	standin	1	->	agree_descriptive	1	?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ (005dfaa0,self)
+REC	005e0110	standin	1	->	agree_descriptive	1	??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ (005e0110,self)
+DRY_DONE
