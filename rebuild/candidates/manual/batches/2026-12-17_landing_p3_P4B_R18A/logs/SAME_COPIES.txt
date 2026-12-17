@@ -1,0 +1,8 @@
+SAME	0x00592E9E new self (pickany) v 0x0058578B (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x0058807D (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x00589402 (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x005B3AEF (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x005B4795 (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x005B48A2 (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x005B76D1 (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]
+SAME	0x00592E9E new self (pickany) v 0x005B8743 (pickany): ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBV [comdat_cmp IDENTICAL]

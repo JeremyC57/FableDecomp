@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 8867 landed candidate objects
+orphan check: symbol cache 8854 hits, 13 compiled ($S/orphan_cache)
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 17 landed objects define or reference it, 17 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCGiftDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 9 landed objects define or reference it, 9 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCLightDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared

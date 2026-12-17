@@ -23502,42 +23502,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f846'
-        Module = '_global'
+        Module = 'CDefPointer<const CSpecialAbilitiesDrunkennessDef>'
         Source = '00/57/CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f846.cpp'
         TestSource = '00/57/CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f846_test.cpp'
         PassPattern = 'AUTO_TINY_0057f846_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0057f8d1'
-        Module = '_global'
+        Module = 'CDefPointer<const CInterestingToVillagersDef>'
         Source = '00/57/CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f8d1.cpp'
         TestSource = '00/57/CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f8d1_test.cpp'
         PassPattern = 'AUTO_TINY_0057f8d1_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00592e40'
-        Module = '_global'
+        Module = 'CDefPointer<const CLightDef>'
         Source = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592e40.cpp'
         TestSource = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592e40_test.cpp'
         PassPattern = 'AUTO_TINY_00592e40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00592e6f'
-        Module = '_global'
+        Module = 'CDefPointer<const CGiftDef>'
         Source = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592e6f.cpp'
         TestSource = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592e6f_test.cpp'
         PassPattern = 'AUTO_TINY_00592e6f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00592ee3'
-        Module = '_global'
+        Module = 'CDefPointer<const CBonusItemDef>'
         Source = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592ee3.cpp'
         TestSource = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592ee3_test.cpp'
         PassPattern = 'AUTO_TINY_00592ee3_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00592f12'
-        Module = '_global'
+        Module = 'CDefPointer<const CContextSensitiveItemDef>'
         Source = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592f12.cpp'
         TestSource = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592f12_test.cpp'
         PassPattern = 'AUTO_TINY_00592f12_TEST PASS'
@@ -84482,21 +84482,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f875'
-        Module = '_global'
+        Module = 'CDefPointer<const CHeroDef>'
         Source = '00/57/CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f875.cpp'
         TestSource = '00/57/CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f875_test.cpp'
         PassPattern = 'PASS_0057f875'
     }
     [pscustomobject]@{
         Address = '00592e9e'
-        Module = '_global'
+        Module = 'CDefPointer<const CAppearanceModifierDef>'
         Source = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592e9e.cpp'
         TestSource = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592e9e_test.cpp'
         PassPattern = 'PASS_00592e9e'
     }
     [pscustomobject]@{
         Address = '00592f41'
-        Module = '_global'
+        Module = 'CDefPointer<const COpinionOfHeroDef>'
         Source = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592f41.cpp'
         TestSource = '00/59/CEngineInternalPrimitiveMeshBase_GetMeshEffect_00592f41_test.cpp'
         PassPattern = 'PASS_00592f41'

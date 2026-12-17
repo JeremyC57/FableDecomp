@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0057f846   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+0057f875   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+0057f8d1   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00592e40   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00592e6f   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00592e9e   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00592ee3   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00592f12   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+00592f41   MATCH            PASS   SetDynamicCast<const CDefClassBase>
+
+WINS: 9
+  0057f846 MATCH CDefPointer<const CSpecialAbilitiesDrunkennessDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  0057f875 MATCH CDefPointer<const CHeroDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  0057f8d1 MATCH CDefPointer<const CInterestingToVillagersDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00592e40 MATCH CDefPointer<const CLightDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCLightDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00592e6f MATCH CDefPointer<const CGiftDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCGiftDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00592e9e MATCH CDefPointer<const CAppearanceModifierDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00592ee3 MATCH CDefPointer<const CBonusItemDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00592f12 MATCH CDefPointer<const CContextSensitiveItemDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+  00592f41 MATCH CDefPointer<const COpinionOfHeroDef>::??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

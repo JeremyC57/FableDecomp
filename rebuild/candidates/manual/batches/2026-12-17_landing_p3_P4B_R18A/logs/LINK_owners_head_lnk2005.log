@@ -1,0 +1,7 @@
+0057f8d1.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 0057f846.obj
+00592e40.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 0057f846.obj
+00592e6f.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 0057f846.obj
+00592e9e.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0057f875.obj
+00592ee3.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 0057f846.obj
+00592f12.obj : error LNK2005: "public: void __thiscall AutoTinyCountedHandle::Assign(struct AutoTinyCountedHandle *)" (?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z) already defined in 0057f846.obj
+00592f41.obj : error LNK2005: "public: void __thiscall CIVCP::Assign(struct CIVCP const *)" (?Assign@CIVCP@@QAEXPBU1@@Z) already defined in 0057f875.obj
