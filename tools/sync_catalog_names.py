@@ -20,6 +20,7 @@ The report is a labels file (address, name, evidence) for ghidra_out/ and LabelA
 """
 import argparse, csv, io, re, subprocess, sys
 from pathlib import Path
+csv.field_size_limit(10 ** 9)   # catalog rows carry long byte fields
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "rebuild" / "oracles" / "auto-re-candidates.tsv"
