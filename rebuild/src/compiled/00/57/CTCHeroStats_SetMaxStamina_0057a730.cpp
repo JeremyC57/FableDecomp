@@ -1,4 +1,4 @@
-#pragma optimize("s",on)
+// Leaf: ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z
 // CTCHeroStats::SetMaxStamina(long)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A730, oracle length 35 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -16,30 +16,31 @@
 // VC7.1 forwarding the fresh store into the compare (retail re-reads MaxStamina through the
 // `lea eax,[ecx+5Ch]` pointer), and the size pragma is what makes it address every access through
 // that pointer. Writing the clamp inline on the members forwards the store and differs. MATCH["s"].
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
+#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CTCHeroStats.h"
 
-// Retail CTCHeroStats view (PDB offsets are +8: the two container members ahead of these fields
-// are 4 bytes smaller each in retail -- see the batch README container-size rule).
-struct CTCHeroStats_Retail {
-    unsigned char _pad_0x00[0x58];
-    long          Stamina;           // +0x58 (PDB +0x60)
-    long          MaxStamina;        // +0x5C (PDB +0x64)
-    unsigned char _pad_0x60[0x30];
-    long          ExtraMaxStamina;   // +0x90 (PDB +0x98)
-    void SetMaxStamina(long maxStamina);
-};
-
-// Raise `value` to at least `minimum` (an inline helper the hero-stats code shares).
 static inline void ClampMin(long& value, long minimum)
 {
     if (value < minimum)
         value = minimum;
 }
 
-void CTCHeroStats_Retail::SetMaxStamina(long maxStamina)
+void CTCHeroStats::SetMaxStamina(long max_stamina)
 {
     // New ceiling, never below the bonus stamina + 1, and the current stamina is cut to fit.
-    this->MaxStamina = maxStamina;
-    ClampMin(this->MaxStamina, this->ExtraMaxStamina + 1);
-    if (this->Stamina > this->MaxStamina)
-        this->Stamina = this->MaxStamina;
+    MaxStamina = max_stamina;
+    ClampMin(MaxStamina, ExtraMaxStamina + 1);
+    if (Stamina > MaxStamina)
+        Stamina = MaxStamina;
 }

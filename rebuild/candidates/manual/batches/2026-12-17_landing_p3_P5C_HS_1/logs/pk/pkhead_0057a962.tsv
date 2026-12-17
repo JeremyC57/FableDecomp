@@ -1,0 +1,7 @@
+# leaf ?GetMaxExtraMaxStamina@CTCHeroStats_Retail@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CHeroStatsDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CHeroStatsDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CHeroStatsDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1CHeroStatsDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCHeroStatsDefPointer@@QBEPAVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetHeroStatsDef@CGameDefinitionManager@@QBE?AUCHeroStatsDefPointer@@XZ

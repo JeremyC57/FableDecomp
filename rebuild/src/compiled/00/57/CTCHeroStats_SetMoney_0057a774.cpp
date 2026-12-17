@@ -1,3 +1,4 @@
+// Leaf: ?SetMoney@CTCHeroStats@@QAEXJ_N@Z
 // CTCHeroStats::SetMoney(long, bool) -- sets the purse (optionally booking the difference as earned or spent), raises the high-water mark and floors the purse at 0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A774, 69 bytes. Called by SetMoneyAsConfiscated (0x0057C999, landed)
 // with `false`.
@@ -11,6 +12,18 @@
 // Layout: retail CTCHeroStats sits 8 bytes below the PDB from here on (the OutstandingCrimes map and the
 // ExperienceSpentOn vector are 12 bytes, not 16): Money +0x3C (PDB +0x44) .. TotalMoneySpent +0x4C (PDB +0x54).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
+#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CTCHeroStats.h"
 
 template <class T> inline const T& Max(const T& left, const T& right)
 {
@@ -23,20 +36,9 @@ static inline void ClampMin(long& value, long minimum)
         value = minimum;
 }
 
-struct CTCHeroStats_Retail {
-    unsigned char _pad_0x00[0x3C];
-    long          Money;                       // +0x3C (PDB +0x44)
-    long          MaxMoney;                    // +0x40 (PDB +0x48)
-    long          ConfiscatedMoney;            // +0x44 (PDB +0x4C)
-    long          TotalMoneyEarned;            // +0x48 (PDB +0x50)
-    long          TotalMoneySpent;             // +0x4C (PDB +0x54)
-
-    void SetMoney(long amount, bool countTransaction);
-};
-
-void CTCHeroStats_Retail::SetMoney(long amount, bool countTransaction)
+void CTCHeroStats::SetMoney(long amount, bool count_transaction)
 {
-    if (countTransaction) {
+    if (count_transaction) {
         if (amount > Money)
             TotalMoneyEarned += amount - Money;
         else if (amount < Money)

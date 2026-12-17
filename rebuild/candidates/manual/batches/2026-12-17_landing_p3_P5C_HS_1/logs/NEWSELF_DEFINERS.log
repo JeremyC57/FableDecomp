@@ -1,0 +1,15 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 221 landed candidate objects
+orphan check: symbol cache 221 hits, 0 compiled ($S/orphan_cache)
+  ?Drink@CTCHeroStats@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetFavouriteAbility@CTCHeroStats@@QBEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetMoney@CTCHeroStats@@QAEXJ_N@Z: 4 landed objects define or reference it, 4 not cleared

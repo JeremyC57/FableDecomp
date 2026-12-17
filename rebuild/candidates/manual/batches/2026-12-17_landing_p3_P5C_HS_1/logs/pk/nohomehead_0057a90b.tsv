@@ -1,0 +1,6 @@
+??0CHeroStatsDefPointer@@QAE@ABU0@@Z
+??1CHeroStatsDefPointer@@QAE@XZ
+??CCHeroStatsDefPointer@@QBEPAVCHeroStatsDef@@XZ
+?AddRef@CHeroStatsDef@@QAEXXZ
+?GetHeroStatsDef@CGameDefinitionManager@@QBE?AUCHeroStatsDefPointer@@XZ
+?Release@CHeroStatsDef@@QAEXXZ

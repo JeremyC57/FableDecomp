@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0057a82a   RELOCATION_MATCH PASS   Drink
+0057a90b   RELOCATION_MATCH PASS   GetMaxExtraMaxHealth
+0057a962   RELOCATION_MATCH PASS   GetMaxExtraMaxStamina
+00897b70   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00897b70   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00897b70   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00897b70   RELOCATION_MATCH PASS   GetHeroHasDivorcedMarriage
+00897bd0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00897bd0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00897bd0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00897bd0   RELOCATION_MATCH PASS   GetHeroHasChildren
+00897c30   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00897c30   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00897c30   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00897c30   RELOCATION_MATCH PASS   GetHeroHasMurderedWife
+
+WINS: 6
+  0057a82a RELOCATION_MATCH CTCHeroStats::?Drink@CTCHeroStats@@QAEXM@Z
+  0057a90b RELOCATION_MATCH CTCHeroStats::?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ
+  0057a962 RELOCATION_MATCH CTCHeroStats::?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ
+  00897b70 RELOCATION_MATCH CGameScriptInterface::?GetHeroHasDivorcedMarriage@CGameScriptInterface@@UBE_NXZ
+  00897bd0 RELOCATION_MATCH CGameScriptInterface::?GetHeroHasChildren@CGameScriptInterface@@UBE_NXZ
+  00897c30 RELOCATION_MATCH CGameScriptInterface::?GetHeroHasMurderedWife@CGameScriptInterface@@UBE_NXZ

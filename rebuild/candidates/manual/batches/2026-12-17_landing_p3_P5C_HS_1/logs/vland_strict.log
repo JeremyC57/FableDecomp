@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0057a730   MATCH            PASS   SetMaxStamina
+0057a774   MATCH            PASS   SetMoney
+0057a8af   MATCH            PASS   GetHeroStatExperience
+0057aa5b   MATCH            PASS   GetFavouriteAbility
+0057aaa8   MATCH            PASS   GetNumberOfAbilityCasts
+0057ac29   MATCH            PASS   HasMarriageInState
+0057ac4b   RELOCATION_MATCH PASS   HasCurrentMarriage
+0057acc4   MATCH            PASS   GetHeroSexuality
+0057ad1d   MATCH            PASS   GetNumberOfCurrentSpouses
+
+WINS: 9
+  0057a730 MATCH CTCHeroStats::?SetMaxStamina@CTCHeroStats@@QAEXJ@Z
+  0057a774 MATCH CTCHeroStats::?SetMoney@CTCHeroStats@@QAEXJ_N@Z
+  0057a8af MATCH CTCHeroStats::?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z
+  0057aa5b MATCH CTCHeroStats::?GetFavouriteAbility@CTCHeroStats@@QBEJXZ
+  0057aaa8 MATCH CTCHeroStats::?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ
+  0057ac29 MATCH CTCHeroStats::?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z
+  0057ac4b RELOCATION_MATCH CTCHeroStats::?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ
+  0057acc4 MATCH CTCHeroStats::?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ
+  0057ad1d MATCH CTCHeroStats::?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ

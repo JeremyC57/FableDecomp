@@ -1,0 +1,8 @@
+# leaf ?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroStatsDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPHeroStatsDef@CGameDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCHeroStatsDef@@@@XZ

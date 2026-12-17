@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15802 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 197 landed candidate objects
+orphan check: symbol cache 197 hits, 0 compiled ($S/orphan_cache)
+  ?Drink@CTCHeroStats_Retail@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFavouriteAbility@CTCHeroStats_Retail@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHeroSexuality@CTCHeroStats_Retail@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetHeroStatExperience@CTCHeroStats_Retail@@QBEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaxExtraMaxHealth@CTCHeroStats_Retail@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaxExtraMaxStamina@CTCHeroStats_Retail@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNumberOfAbilityCasts@CTCHeroStats_Retail@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNumberOfCurrentSpouses@CTCHeroStats_Retail@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasCurrentMarriage@CTCHeroStats_Retail@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasMarriageInState@CTCHeroStats@@QBE_NW4EMarriageState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasMarriageInState@CTCHeroStats_Retail@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasMarriageInState@CTCHeroStats_Retail@@QBE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMaxStamina@CTCHeroStats_Retail@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMoney@CTCHeroStats_Retail@@QAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared

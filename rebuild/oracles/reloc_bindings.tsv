@@ -1241,7 +1241,6 @@ _puts	00bfeaf2	00565360
 ?helper@@YGPAUEWeaponClass@@PAUVec@@PAUTemp@@@Z	00579ef5	00579f8a
 ??_7CEventBase@@6B@	0124f2c4	0057a502
 ?GetMoralityPercentage@CTCHeroStats@@QBEMXZ	0057a690	0057a6b8
-?HasMarriageInState@CTCHeroStats_Retail@@QBE_NJ@Z	0057ac29	0057ac4b
 ?erase@CHousePositionVector@@QAEPAUCHousePosition@@PAU2@@Z	0057fd32	0057adf7
 ?clear_0057f5e1@CThingList@@QAEXXZ	0057f5e1	0057ae53
 ??$GFLimitReturn@M@@YIABMABM00@Z	0057ef86	0057b05f
@@ -6633,7 +6632,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z	00852d10	008924b0
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00896ee0
 ?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ	0057ac4b	00897b10
-?HasMarriageInState@CTCHeroStats@@QBE_NW4EMarriageState@@@Z	0057ac29	00897b70
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	00899140
 ?GetTrainableStatLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z	006d6520	00899290
 ?GetTrainableStatMaxLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z	006d6770	00899310
@@ -46184,3 +46182,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	00680460	00680750
 ??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a580
 ??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	0065e0f8	0065ee66
+?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z	0057ac29	0057ac29

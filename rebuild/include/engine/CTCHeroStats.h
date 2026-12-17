@@ -26,6 +26,9 @@ class CPersistContext;
 enum EHeroSexuality;                                         // MS forward enum
 #endif
 #endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
+enum EMarriageState;                                         // MS forward enum (HasMarriageInState)
+#endif
 #ifdef FABLE_RETAIL_CTCHEROSTATS_MARRIAGE
 #ifdef FABLE_RETAIL_CTCWIFE_MARRY
 class CThingBuilding;
@@ -543,6 +546,21 @@ public:
     // (0x01E6E164), inline in retail (absent from Ego_r.pdb's out-of-line set; the row reads RenownLevel +0x70 in place, `cmp [ecx+70h],edi`
     // 0x00620481).
     long GetRenownLevel() const { return RenownLevel; }
+#endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
+    // P5C round 10 opt-in (the CTCHeroStats self rows 0x0057A730..0x0057AC4B; needs FABLE_RETAIL_CTCHEROSTATS_SERIALISE): out-of-line
+    // retail members the declarations above lack, declaration only (no layout change). Ego_r.pdb ?SetMaxStamina@CTCHeroStats@@QAEXJ@Z,
+    // ?SetMoney@CTCHeroStats@@QAEXJ_N@Z, ?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z, ?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ,
+    // ?ResetTrainingStatus@CTCHeroStats@@QAEXXZ and the private ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z.
+public:
+    void SetMaxStamina(long max_stamina);                                // 0x0057A730
+    void SetMoney(long amount, bool count_transaction);                  // 0x0057A774
+    long GetMaxBoastingCrowdForRenownLevel(long renown_level) const;     // 0x0057AB6A
+    bool HasCurrentMarriage() const;                                     // 0x0057AC4B
+    void ResetTrainingStatus();                                          // 0x0057ADB8
+private:
+    bool HasMarriageInState(EMarriageState state) const;                 // 0x0057AC29
+public:
 #endif
 #elif defined(FABLE_RETAIL_CTCHEROSTATS_FINEPAID)
     // Retail opt-in (wf17, row 0x007E2A60 CTCFineDialogue::GlobalUpdate): Ego_r.pdb ?AddMoney@CTCHeroStats@@QAEXJ_N@Z (0x0057B327),

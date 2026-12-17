@@ -1,5 +1,5 @@
 // CGameScriptInterface::GetHeroHasDivorcedMarriage() const -- whether the hero has a divorced marriage; false when there is no live hero
-// Leaf: GetHeroHasDivorcedMarriage@CGameScriptInterface
+// Leaf: ?GetHeroHasDivorcedMarriage@CGameScriptInterface@@UBE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe @ 0x00897B70, 92 bytes. Calls CPlayerManager::GetMainPlayer 0x00449970, CPlayer::GetPControlledCreature 0x00487DC0,
 // then CThing::PeekTC<CTCHeroStats> (Ego_r.pdb bool/out-pointer form; const Components lower_bound 0x004365B0).
@@ -71,9 +71,13 @@ public:
     float GetBestTimeSorting() const { return BestTimeSorting; }
     float GetBestTimeGuessTheAddition() const { return BestTimeGuessTheAddition; }
     const CCharString& GetDeathRecoveryMarkerName() const { return DeathRecoveryMarkerName; }
-    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
     bool  HasCurrentMarriage() const;                              // 0x0057AC4B
     float GetPercentageThroughRenownLevel() const;                 // 0x0057AAD9
+private:
+    // Private in both PDBs (Ego_r / FableWin ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z); the script interface reaches it
+    // as a friend.
+    friend class CGameScriptInterface;
+    bool  HasMarriageInState(EMarriageState state) const;          // 0x0057AC29
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

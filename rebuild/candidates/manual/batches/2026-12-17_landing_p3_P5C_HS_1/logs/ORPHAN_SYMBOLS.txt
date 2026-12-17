@@ -1,0 +1,14 @@
+?Drink@CTCHeroStats_Retail@@QAEXM@Z	0057a82a
+?GetFavouriteAbility@CTCHeroStats_Retail@@QBEJXZ	0057aa5b
+?GetHeroSexuality@CTCHeroStats_Retail@@QBEJXZ	0057acc4
+?GetHeroStatExperience@CTCHeroStats_Retail@@QBEJJ@Z	0057a8af
+?GetMaxExtraMaxHealth@CTCHeroStats_Retail@@QBEMXZ	0057a90b
+?GetMaxExtraMaxStamina@CTCHeroStats_Retail@@QBEJXZ	0057a962
+?GetNumberOfAbilityCasts@CTCHeroStats_Retail@@QBEJXZ	0057aaa8
+?GetNumberOfCurrentSpouses@CTCHeroStats_Retail@@QAEJXZ	0057ad1d
+?HasCurrentMarriage@CTCHeroStats_Retail@@QBEJXZ	0057ac4b
+?HasMarriageInState@CTCHeroStats@@QBE_NW4EMarriageState@@@Z	0057ac29
+?HasMarriageInState@CTCHeroStats_Retail@@QAE_NJ@Z	0057ac29
+?HasMarriageInState@CTCHeroStats_Retail@@QBE_NJ@Z	0057ac29
+?SetMaxStamina@CTCHeroStats_Retail@@QAEXJ@Z	0057a730
+?SetMoney@CTCHeroStats_Retail@@QAEXJ_N@Z	0057a774

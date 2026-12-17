@@ -1,0 +1,7 @@
+??0?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetPHeroStatsDef@CGameDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCHeroStatsDef@@@@XZ
+?Release@?$CDefPointer@$$CBVCHeroStatsDef@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

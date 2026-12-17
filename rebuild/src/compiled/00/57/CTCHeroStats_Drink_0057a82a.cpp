@@ -1,3 +1,4 @@
+// Leaf: ?Drink@CTCHeroStats@@QAEXM@Z
 // CTCHeroStats::Drink(float) -- pours a drink into the beer reservoir (scaled by the current drink multiplier), counts it, and makes the next drink count for less
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A82A, 74 bytes.
 // Callee: CTCBase::GetDefinitionManager() @ 0x006869D0 (ParentThing's definition holder; +0xDC its CDefPointer<CHeroStatsDef>).
@@ -15,39 +16,29 @@
 // not 16): NumberOfDrinks +0xF0 (PDB +0xF8), BeerReservoir +0x1A0 (PDB +0x1B8), DrinkAffectMultiplier +0x1A4
 // (PDB +0x1BC); CHeroStatsDef::DrinkAffectMultiplierMultiplier +0x88 (PDB +0x90).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_APPLYBONUSITEMEFFECTS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CHeroStatsDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCHeroStats.h"
 
-class CHeroStatsDef { public:
-    unsigned char _pad_0x00[0x88];
-    float         DrinkAffectMultiplierMultiplier;     // +0x88 (PDB +0x90)
-};
-
-class CGameDefinitionManager { public:
-    unsigned char  _pad_0x00[0xDC];
-    CHeroStatsDef* PHeroStatsDef;              // +0xDC CDefPointer<const CHeroStatsDef>::Object
-};
-
-class CTCBase
+void CTCHeroStats::Drink(float drink)
 {
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-
-struct CTCHeroStats_Retail : public CTCBase {
-    void*         __vftable;                   // +0x00
-    void*         ParentThing;                 // +0x04 CTCBase
-    unsigned char _pad_0x08[0xE8];
-    long          NumberOfDrinks;              // +0xF0 (PDB +0xF8)
-    unsigned char _pad_0xf4[0xAC];
-    float         BeerReservoir;               // +0x1A0 (PDB +0x1B8)
-    float         DrinkAffectMultiplier;       // +0x1A4 (PDB +0x1BC)
-
-    void Drink(float amount);
-};
-
-void CTCHeroStats_Retail::Drink(float amount)
-{
-    BeerReservoir += DrinkAffectMultiplier * amount;
+    BeerReservoir += DrinkAffectMultiplier * drink;
     float sobering = 1.0f - GetDefinitionManager().PHeroStatsDef->DrinkAffectMultiplierMultiplier;
     ++NumberOfDrinks;
-    DrinkAffectMultiplier *= 1.0f - sobering * amount;
+    DrinkAffectMultiplier *= 1.0f - sobering * drink;
 }

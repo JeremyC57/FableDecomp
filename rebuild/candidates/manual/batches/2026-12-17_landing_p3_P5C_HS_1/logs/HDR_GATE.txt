@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasDivorcedMarriage_00897b70.cpp: 1 declarations added to the local model of CTCHeroStats, which has a shared header
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasChildren_00897bd0.cpp: 1 declarations added to the local model of CTCHeroStats, which has a shared header
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_GetHeroHasMurderedWife_00897c30.cpp: 1 declarations added to the local model of CTCHeroStats, which has a shared header

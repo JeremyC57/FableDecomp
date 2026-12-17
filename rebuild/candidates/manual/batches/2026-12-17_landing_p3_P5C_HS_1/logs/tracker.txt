@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	0057a730	split_fixable	->	agree_pdb	1	?SetMaxStamina@CTCHeroStats@@QAEXJ@Z
+MOVE	0057a774	split_fixable	->	agree_pdb	1	?SetMoney@CTCHeroStats@@QAEXJ_N@Z
+MOVE	0057a82a	split_fixable	->	agree_pdb	1	?Drink@CTCHeroStats@@QAEXM@Z
+MOVE	0057a8af	split_fixable	->	agree_pdb	1	?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z
+MOVE	0057a90b	split_fixable	->	agree_pdb	1	?GetMaxExtraMaxHealth@CTCHeroStats@@QBEMXZ
+MOVE	0057a962	split_fixable	->	agree_pdb	1	?GetMaxExtraMaxStamina@CTCHeroStats@@QBEJXZ
+MOVE	0057aa5b	split_fixable	->	agree_pdb	1	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ
+MOVE	0057aaa8	split_fixable	->	agree_pdb	1	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ
+MOVE	0057ac29	split_unknown	->	agree_pdb	1	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z
+MOVE	0057ac4b	split_fixable	->	agree_pdb	1	?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ
+MOVE	0057acc4	split_fixable	->	agree_pdb	1	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ
+MOVE	0057ad1d	split_fixable	->	agree_pdb	1	?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,3 +1,4 @@
+// Leaf: ?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z
 // CTCHeroStats::GetHeroStatExperience(EHeroStat) const -- experience banked in one of the four hero stats
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A8AF, 43 bytes.
 //
@@ -9,8 +10,19 @@
 // Layout: retail CTCHeroStats sits 8 bytes below the PDB here (map and vector ahead are 12 bytes, not 16):
 // HeroStatsExperience +0x118 (PDB +0x120).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CTCHeroStats.h"
 
-static inline long GetHeroStatIndex(long stat)
+static inline long GetHeroStatIndex(EHeroExperienceStatCategory stat)
 {
     long index = 0;
     switch (stat) {
@@ -22,14 +34,7 @@ static inline long GetHeroStatIndex(long stat)
     return index;
 }
 
-struct CTCHeroStats_Retail {
-    unsigned char _pad_0x00[0x118];
-    long*         HeroStatsExperience;         // +0x118 vector<long>::_First (PDB +0x120)
-
-    long GetHeroStatExperience(long stat) const;
-};
-
-long CTCHeroStats_Retail::GetHeroStatExperience(long stat) const
+long CTCHeroStats::GetHeroStatExperience(EHeroExperienceStatCategory stat) const
 {
     return HeroStatsExperience[GetHeroStatIndex(stat)];
 }
