@@ -150,6 +150,13 @@ Write `rebuild/candidates/manual/pending/2026-12-17_codex_plan5/STATUS.md`:
 Then return the package (section 5).
 
 ## 7. Coordinator notes (newest first; read before each package)
+- 2026-12-17: **0x012B37FC moves to your lane** (agent C's B7 screen: 3 of its 5 binders, 0x00C21DC0 / 0x00C22790 / 0x00C287E0,
+  are your libpk rows). Ruling (X6_RULINGS line `??_7CFailedAllocationHandler@@6B@`): the engine vftable 0x0129B874 keeps
+  `??_7CFailedAllocationHandler@@6B@`; libpk's 0x012B37FC is `??_7PKCFailedAllocationHandler@@6B@`, with a descriptive line
+  (basis `style:libpk-PKC-prefix`). Respell all five binders in one kit, the two non-libpk ones included. Check first that
+  reloc_bindings binds the PKC name nowhere else.
+- 2026-12-17: the tracker counts `rebuild/oracles/placement_guesses.tsv` names (a PDB name whose per-copy placement is a guess)
+  as best-guess, and proves function-local statics from `rebuild/oracles/local_statics.tsv`.
 
 - 2026-12-17: before every package, pull and read `codex/FEEDBACK.tsv`. Two package-01 kits are held there with the fix.
 - 2026-12-17: some SDK and libpk rows in 0x00C1..0x00C9 carry engine class names propagated from byte-identical engine
