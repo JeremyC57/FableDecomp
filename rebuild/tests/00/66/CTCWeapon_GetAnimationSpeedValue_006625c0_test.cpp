@@ -1,68 +1,12 @@
 #include <cstdio>
-
-struct Referenced {
-    void** vtbl;
-    int    refcount;
-    char   pad[0x58];
-    float  animSpeed;
-};
-
-class CTCWeapon { public:
-    char        pad[0x70];
-    Referenced* target;
-};
-
-typedef void (__fastcall *rel_t)(Referenced*);
-
-static int g_released = 0;
-
-static void __fastcall fake_release(Referenced* p) {
-    (void)p;
-    g_released = 1;
-}
-
-float __fastcall CTCWeapon_GetAnimationSpeedValue(CTCWeapon* self)
-{
-    Referenced* p = self->target;
-    if (p != 0)
-        p->refcount++;
-    float v = p->animSpeed;
-    if (--p->refcount == 0)
-        ((rel_t)p->vtbl[1])(p);
-    return v;
-}
-
-int main()
-{
-    void* vt[2];
-    vt[1] = (void*)&fake_release;
-
-    Referenced ref;
-    ref.vtbl = (void**)vt;
-    ref.refcount = 5;      // held elsewhere -> no release
-    ref.animSpeed = 2.5f;
-
-    CTCWeapon w;
-    w.target = &ref;
-
-    float r = CTCWeapon_GetAnimationSpeedValue(&w);
-    bool ok1 = (r == 2.5f) && (ref.refcount == 5) && (g_released == 0);
-
-    // last-ref case: refcount 1 -> inc to 2 -> dec to 1 (not zero)?
-    // scoped hold: inc then dec => net zero. Start at 0 so dec goes to 0 -> release.
-    Referenced ref2;
-    ref2.vtbl = (void**)vt;
-    ref2.refcount = 0;     // inc->1, read, dec->0 -> release
-    ref2.animSpeed = 7.0f;
-    CTCWeapon w2;
-    w2.target = &ref2;
-    g_released = 0;
-    float r2 = CTCWeapon_GetAnimationSpeedValue(&w2);
-    bool ok2 = (r2 == 7.0f) && (g_released == 1);
-
-    if (ok1 && ok2)
-        printf("PARITY_OK_006625c0\n");
-    else
-        printf("FAIL r=%f rc=%d rel=%d r2=%f rel2=%d\n", r, ref.refcount, g_released, r2, g_released);
-    return 0;
+// Behaviour test for 0x006625C0: CThingCreatureBase::GetNominalMeshRadius() const holds a counted copy of the base def pointer (+0x70) around the read
+// of the base def's MeshRadius (CThingBaseDef +0x60); the copy's release runs the def's slot 1 when the count reaches zero.
+struct Def { virtual void v0() {} virtual void Release() { released = 1; } int ref; char pad[0x60 - 8]; float MeshRadius; int released; };
+struct Ptr { Def* p; Ptr(Def* q) : p(q) { if (p) ++p->ref; } ~Ptr() { if (--p->ref == 0) p->Release(); } Def* operator->() const { return p; } };
+struct Creature { char pad[0x70]; Def* PBaseDef; Ptr GetPBaseDef() const { return Ptr(PBaseDef); } float GetNominalMeshRadius() const { return GetPBaseDef()->MeshRadius; } };
+int main() {
+ Def d; d.ref = 1; d.released = 0; d.MeshRadius = 1.5f; Creature c; c.PBaseDef = &d;
+ if (c.GetNominalMeshRadius() != 1.5f || d.ref != 1 || d.released) { std::printf("FAIL\n"); return 1; }
+ d.ref = 0; if (c.GetNominalMeshRadius() != 1.5f || !d.released) { std::printf("FAIL\n"); return 1; }
+ std::printf("PARITY_OK_006625c0\n"); return 0;
 }

@@ -13,7 +13,7 @@ class CCharString { public:
 };
 class CCreatureActionBase;
 class CThingCreatureBase { public:
-    bool IsBusy() const;                              // 0x00661E70 (manifest: CanCollideWithLandscape)
+    bool IsAbortingCurrentAction() const;             // 0x00661E70 (Ego_r.pdb / FableWin.pdb; was the stand-in IsBusy)
     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
 };
 class CWorld {
@@ -66,7 +66,7 @@ private: CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, c
 void CCreatureAction_PlayIntoLoopOutOfAnimation::FinishAction()
 {
     CCreatureActionBase::FinishAction();
-    if (GetCreature()->IsBusy())
+    if (GetCreature()->IsAbortingCurrentAction())
         return;
     switch (Stage) {
     case 0:

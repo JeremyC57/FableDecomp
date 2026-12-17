@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00661e70   MATCH            PASS   IsAbortingCurrentAction
+006625c0   MATCH            PASS   GetNominalMeshRadius
+006625e0   MATCH            PASS   GetNominalMeshHeight
+00662600   MATCH            PASS   GetApproxMaxMeshHeight
+00843c10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayIntoLoopOutOfAnimation (engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h)
+00843c10   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 5
+  00661e70 MATCH CTCPhysicsStandard::?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+  006625c0 MATCH CTCWeapon::?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+  006625e0 MATCH CTCWeapon::?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+  00662600 MATCH CTCWeapon::?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ
+  00843c10 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ

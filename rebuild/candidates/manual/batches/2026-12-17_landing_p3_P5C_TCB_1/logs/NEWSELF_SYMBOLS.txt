@@ -1,0 +1,5 @@
+?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ
+?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
+?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ

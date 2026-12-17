@@ -1,27 +1,30 @@
-// _unattributed::GetFloatThrough_0xe0_0x78_00662030() -- returns the float at +0x78 of the object pointed to by this+0xe0; owner class unknown
-// Leaf: ?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@
-// Renamed (fistp pass, 2026-10-24) from CTCPhysicsBase::GetAirResistance @ 00/66/CTCPhysicsBase_GetAirResistance_00662030.cpp: not in any vtable; this+0xe0 is not CTCPhysicsBase::PhysicsDef (+0x38), so the propagated GetAirResistance label is wrong; caller(s): an unlabelled function at 0x00865AF6; descriptive name until the owning TC is identified
-// (was: _unattributed::GetFloatThrough_0xe0_0x78_00662030() -- returns the float at +0x78 of the object at +0xe0)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00662030, oracle length 10 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax, dword ptr [ecx + 0xe0] ; fld dword ptr [eax + 0x78] ; ret 
-// Tiny-body shape `GetFloatThrough` synthesised from the instruction pattern (the class comes from the
-// vtable-slot/manifest label when it is a plain class name, else the method is landed under a
-// descriptive placeholder); member names are descriptive. 
-struct CTarget {
-    unsigned char _pad[0x78];
-    float m_value;                         // +0x78
-};
+// CThingCreatureBase::GetStunnedHealthThreshold() const -- returns the creature def's StunHealthThreshold (CThingCreatureDef +0x78; Ego_r +0x7C)
+// Leaf: ?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00662030, 10 bytes, thiscall: `mov eax,[ecx+0E0h] ; fld dword [eax+78h] ; ret`.
+// Names (PLAN5 P5C_TCB_1; was the stand-in ?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@QAEMXZ): Ego_r.pdb / FableWin.pdb ?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ, declared in engine/CThingCreatureBase.h's
+//   retail branch; the landed binders already bind this spelling at 0x00662030.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDHEALTHTHRESHOLD
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/EMovementType.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingCreatureDef.h"
 
-struct _unattributed {
-    unsigned char _pad[0xe0];
-    CTarget* m_object;                     // +0xe0
-    float GetFloatThrough_0xe0_0x78_00662030();
-};
-
-float _unattributed::GetFloatThrough_0xe0_0x78_00662030()
+float CThingCreatureBase::GetStunnedHealthThreshold() const
 {
-    return m_object->m_value;
+    return PDef->StunHealthThreshold;
 }

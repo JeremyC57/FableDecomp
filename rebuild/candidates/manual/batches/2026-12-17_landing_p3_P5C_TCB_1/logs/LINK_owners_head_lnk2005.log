@@ -1,0 +1,1 @@
+00662600.obj : error LNK2005: "float __fastcall GetAnimationSpeedValue(class CTCWeapon *)" (?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z) already defined in 006625e0.obj

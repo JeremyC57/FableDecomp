@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00661e70	split_fixable	->	agree_pdb	1	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+MOVE	00662030	split_fixable	->	agree_pdb	1	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
+MOVE	006625c0	split_fixable	->	agree_pdb	1	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+MOVE	006625e0	split_fixable	->	agree_pdb	1	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+MOVE	00662600	split_fixable	->	agree_pdb	1	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

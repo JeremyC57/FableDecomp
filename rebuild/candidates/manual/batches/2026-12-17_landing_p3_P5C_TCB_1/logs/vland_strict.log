@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00662030   MATCH            PASS   GetStunnedHealthThreshold
+
+WINS: 1
+  00662030 MATCH CThingCreatureBase::?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ

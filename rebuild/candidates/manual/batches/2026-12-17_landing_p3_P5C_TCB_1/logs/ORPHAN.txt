@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15806 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 611 landed candidate objects
+orphan check: symbol cache 611 hits, 0 compiled ($S/orphan_cache)
+  ?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCWeapon_GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsBusy@CThingCreatureBase@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared

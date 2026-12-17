@@ -1,4 +1,9 @@
 #include <cstdio>
-struct CTarget { unsigned char _pad[0x78]; float value; };
-struct _unattributed { unsigned char _pad[0xe0]; CTarget* target; float GetFloatThrough_0xe0_0x78_00662030() { return target->value; } };
-int main() { CTarget t; t.value = 2.5f; _unattributed o; o.target = &t; bool ok = o.GetFloatThrough_0xe0_0x78_00662030() == 2.5f; t.value = -1.0f; ok = ok && o.GetFloatThrough_0xe0_0x78_00662030() == -1.0f; std::printf(ok ? "00662030_TEST PASS\n" : "00662030_TEST FAIL\n"); return ok ? 0 : 1; }
+// Behaviour test for 0x00662030: CThingCreatureBase::GetStunnedHealthThreshold() const reads the creature def's StunHealthThreshold (CThingCreatureDef +0x78; Ego_r +0x7C) through the def pointer at +0xE0.
+struct Def { char pad[0x78]; float StunHealthThreshold; };
+struct Creature { char pad[0xE0]; Def* PDef; float GetStunnedHealthThreshold() const { return PDef->StunHealthThreshold; } };
+int main() {
+ Def d; d.StunHealthThreshold = 2.5f; Creature c; c.PDef = &d;
+ if (c.GetStunnedHealthThreshold() != 2.5f) { std::printf("FAIL\n"); return 1; }
+ std::printf("00662030_TEST PASS\n"); return 0;
+}

@@ -1,26 +1,10 @@
 #include <cstdio>
-
-struct CTCPhysicsStandard { char pad[0x15d]; unsigned char flags; };
-
-unsigned char __fastcall CTCPhysicsStandard_CanCollideWithLandscape(const CTCPhysicsStandard* self)
-{
-    unsigned char v = self->flags;
-    v = (unsigned char)(v >> 2);
-    v = (unsigned char)(v & 1);
-    return v;
-}
-
-int main()
-{
-    CTCPhysicsStandard o;
-    o.flags = 0x04;
-    if (CTCPhysicsStandard_CanCollideWithLandscape(&o) != 1) { std::printf("FAIL bit set\n"); return 1; }
-    o.flags = 0x00;
-    if (CTCPhysicsStandard_CanCollideWithLandscape(&o) != 0) { std::printf("FAIL bit clear\n"); return 1; }
-    o.flags = 0xFB;
-    if (CTCPhysicsStandard_CanCollideWithLandscape(&o) != 0) { std::printf("FAIL masked other bits\n"); return 1; }
-    o.flags = 0xFF;
-    if (CTCPhysicsStandard_CanCollideWithLandscape(&o) != 1) { std::printf("FAIL all bits\n"); return 1; }
-    std::printf("CTCPhysicsStandard_00661e70_TEST PASS\n");
-    return 0;
+// Behaviour test for 0x00661E70: CThingCreatureBase::IsAbortingCurrentAction() const returns bit 2 of the +0x15D flag byte.
+struct Creature { unsigned char pad[0x15D]; bool UseMovementInActions:1, UpdateMovementVectorThisFrame:1, AbortingCurrentAction:1, DemonDoor:1;
+  bool IsAbortingCurrentAction() const { return AbortingCurrentAction; } };
+int main() {
+ Creature c; c.UseMovementInActions = 1; c.UpdateMovementVectorThisFrame = 1; c.AbortingCurrentAction = 0; c.DemonDoor = 1;
+ if (c.IsAbortingCurrentAction()) { std::printf("FAIL\n"); return 1; }
+ c.AbortingCurrentAction = 1; if (!c.IsAbortingCurrentAction()) { std::printf("FAIL\n"); return 1; }
+ std::printf("CTCPhysicsStandard_00661e70_TEST PASS\n"); return 0;
 }

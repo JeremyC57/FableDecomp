@@ -1,34 +1,30 @@
-// CTCWeapon::GetAnimationSpeedValue @ 0x006625e0
-// Reads a refcounted object ptr at self+0x70, scoped add-ref/release around
-// a float read at obj+0x5c, returns the float.
+// CThingCreatureBase::GetNominalMeshHeight() const -- returns the base def's MeshHeight (CThingBaseDef +0x5C)
+// Leaf: ?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006625E0, 32 bytes, thiscall: the 0x006625C0 shape with MeshHeight (+0x5C).
+// Names (PLAN5 P5C_TCB_1; was the stand-in ?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z): Ego_r.pdb / FableWin.pdb ?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ, declared in engine/CThingCreatureBase.h's
+//   retail branch; the landed binders already bind this spelling at 0x006625E0.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/EMovementType.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingBaseDef.h"
 
-struct RefObj {
-    void** vtbl;   // +0x00
-    int    refcnt; // +0x04
-    char   pad[0x54];
-    float  speed;  // +0x5c
-};
-
-class CTCWeapon { public:
-    char    pad[0x70];
-    RefObj* obj;   // +0x70
-};
-
-// Scoped smart pointer that inlines: copy => inc refcnt; dtor => dec refcnt,
-// if zero call virtual slot 1 (vtbl[1]).
-struct SmartPtr {
-    RefObj* p;
-    SmartPtr(RefObj* q) : p(q) {
-        if (p) p->refcnt++;
-    }
-    ~SmartPtr() {
-        if (p && --p->refcnt == 0) {
-            ((void (__fastcall*)(RefObj*))p->vtbl[1])(p);
-        }
-    }
-};
-
-float __fastcall GetAnimationSpeedValue(CTCWeapon* self) {
-    SmartPtr sp(self->obj);
-    return sp.p->speed;
+float CThingCreatureBase::GetNominalMeshHeight() const
+{
+    return GetPBaseDef()->MeshHeight;
 }

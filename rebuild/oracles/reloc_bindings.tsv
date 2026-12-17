@@ -6460,7 +6460,6 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 ?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	006bb940	006bbc30
 ?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	006bb860	006bbc30
 ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ	0057a545	00843c10
-?IsBusy@CThingCreatureBase@@QBE_NXZ	00661e70	00843c10
 ?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z	0080cbf0	008c6b20
 ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z	004ad520	008f5060
 ??_7CTCQuestCompletionUI@@6B@	0125589c	005e4030

@@ -7058,7 +7058,7 @@ address	symbol	status	leaf_given
 00661aa0	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ
 00661cc0	_GetGlobal	RELOCATION_MATCH	_GetGlobal
 00661d70	?IsThingInFrontCone@CThingCreatureBase@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	?IsThingInFrontCone@
-00661e70	?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z	MATCH	CanCollideWithLandscape
+00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	MATCH	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
 00661ea0	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	MATCH	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z
 00661ec0	?CThingCreatureBase__GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	GetCombatManager
 00661ed0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ
@@ -7068,7 +7068,7 @@ address	symbol	status	leaf_given
 00661f90	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	GetCombatRadius
 00661ff0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	GetSex
 00662020	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z	MATCH	Getter_FieldE0_FC
-00662030	?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@QAEMXZ	MATCH	?GetFloatThrough_0xe0_0x78_00662030@_unattributed@@
+00662030	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ	MATCH	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
 00662040	?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ
 00662090	?GetDazedHealthThreshold@CThingCreatureBase@@QBEMXZ	MATCH	?GetDazedHealthThreshold@CThingCreatureBase@@QBEMXZ
 006620a0	?GetDazedTimeSeconds@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	GetDazedTimeSeconds
@@ -7081,9 +7081,9 @@ address	symbol	status	leaf_given
 006622d0	?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ	RELOCATION_MATCH	?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ
 006624f0	?SetAttackedByCreature@CThingCreatureBase@@QAEXPAV1@@Z	RELOCATION_MATCH	SetAttackedByCreature
 00662550	?AddToCreatureInteraction@CThingCreatureBase@@QAEXAAV?$CCountedPointer@VCCreatureInteraction@@@@@Z	RELOCATION_MATCH	AddToCreatureInteraction
-006625c0	?CTCWeapon_GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	MATCH	GetAnimationSpeedValue
-006625e0	?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	MATCH	GetAnimationSpeedValue
-00662600	?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z	MATCH	GetAnimationSpeedValue
+006625c0	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ	MATCH	?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+006625e0	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ	MATCH	?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ
+00662600	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ	MATCH	?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ
 00662620	?IsPerformingASneakingIncompatibleAction@CThingCreatureBase@@QAEJXZ	MATCH	IsPerformingASneakingIncompatibleAction
 00662650	?FinishCurrentAction@CThingCreatureBase@@QAEXXZ	RELOCATION_MATCH	FinishCurrentAction
 006626a0	?SetHiddenOnMiniMap@CThingCreatureBase@@QAEX_N@Z	RELOCATION_MATCH	SetHiddenOnMiniMap

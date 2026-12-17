@@ -1,36 +1,31 @@
-// Byte-exact reconstruction of CTCWeapon::GetAnimationSpeedValue @ 0x00662600
-// Pattern: a scoped smart-pointer copy of the object at +0x70 wraps the read of
-// its float at +0x64. Copy AddRefs (++[+4]); dtor Releases (--[+4]) and if the
-// count hit zero calls the virtual dtor slot [edx+4].
+// CThingCreatureBase::GetApproxMaxMeshHeight() const -- returns the base def's ApproxMaxMeshHeight (CThingBaseDef +0x64)
+// Leaf: ?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00662600, 32 bytes, thiscall: the 0x006625C0 shape with ApproxMaxMeshHeight (+0x64).
+// Names (PLAN5 P5C_TCB_1; was the stand-in ?GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z): Ego_r.pdb / FableWin.pdb ?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ, declared in engine/CThingCreatureBase.h's
+//   retail branch; the landed binders already bind this spelling at 0x00662600.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_APPROXMAXMESHHEIGHT
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/EMovementType.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingBaseDef.h"
 
-struct RefObj {
-    void** vtbl;   // +0x00
-    int    ref;    // +0x04
-    char   pad[0x64 - 8];
-    float  value;  // +0x64
-};
-
-class CTCWeapon { public:
-    char   pad[0x70];
-    RefObj* obj;   // +0x70
-};
-
-// Smart pointer whose copy-ctor AddRefs and dtor Releases.
-struct Ptr {
-    RefObj* p;
-    Ptr(RefObj* q) : p(q) {
-        if (p) ++p->ref;
-    }
-    ~Ptr() {
-        if (--p->ref == 0) {
-            // virtual dtor: vtbl slot 1 ([edx+4])
-            typedef void (__fastcall *Fn)(RefObj*);
-            ((Fn)(p->vtbl[1]))(p);
-        }
-    }
-};
-
-float __fastcall GetAnimationSpeedValue(CTCWeapon* self) {
-    Ptr h(self->obj);
-    return h.p->value;
+float CThingCreatureBase::GetApproxMaxMeshHeight() const
+{
+    return GetPBaseDef()->ApproxMaxMeshHeight;
 }

@@ -337,6 +337,21 @@ public:
     // 0x00661ED0). Declaration only: no layout change.
     void SetUpdateMovementVectorThisFrame(bool);                     // 0x00661EA0
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISABORTINGCURRENTACTION
+    // Opt-in (PLAN5 P5C_TCB_1, row 0x00661E70): Ego_r.pdb / FableWin.pdb ?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ, out of line in
+    // retail at 0x00661E70 (`mov al,[ecx+15Dh] ; shr al,2 ; and al,1`: bit 2 of the +0x15D flag byte). Declaration only: no layout change.
+    bool IsAbortingCurrentAction() const;                            // 0x00661E70
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDHEALTHTHRESHOLD
+    // Opt-in (PLAN5 P5C_TCB_1, row 0x00662030): Ego_r.pdb / FableWin.pdb ?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ, out of line in
+    // retail at 0x00662030 (`mov eax,[ecx+0E0h] ; fld [eax+78h]`: the def's StunHealthThreshold). Declaration only: no layout change.
+    float GetStunnedHealthThreshold() const;                         // 0x00662030
+#endif
+#if defined(FABLE_RETAIL_CTHINGCREATUREBASE_APPROXMAXMESHHEIGHT) && !defined(FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26)
+    // Opt-in (PLAN5 P5C_TCB_1, row 0x00662600): Ego_r.pdb / FableWin.pdb ?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ, out of line in
+    // retail at 0x00662600 (the base def's ApproxMaxMeshHeight +0x64), for a TU without the PASS26 opt-in. Declaration only: no layout change.
+    float GetApproxMaxMeshHeight() const;                            // 0x00662600
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEACTION
     // Opt-in (agent BEH32, 2026-12-06, row 0x00834760 CThingAICreature::WorldUpdate): Ego_r.pdb 0x00542720 / FableWin.pdb 0x01D93650
     // ?UpdateAction@CThingCreatureBase@@IAEXXZ (protected), out of line in retail at 0x006643C0. Declaration only: no layout change.

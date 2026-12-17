@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 2184 landed candidate objects
+orphan check: symbol cache 2184 hits, 0 compiled ($S/orphan_cache)
+  ?GetApproxMaxMeshHeight@CThingCreatureBase@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetNominalMeshHeight@CThingCreatureBase@@QBEMXZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ: 3 landed objects define or reference it, 3 not cleared

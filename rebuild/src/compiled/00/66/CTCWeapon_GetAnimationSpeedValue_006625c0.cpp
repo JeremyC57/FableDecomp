@@ -1,28 +1,30 @@
-// Byte-exact reconstruction of CTCWeapon::GetAnimationSpeedValue @ 0x006625c0
-// Pattern: scoped intrusive-refcount hold on a smart-pointer member (+0x70),
-// read a float member (+0x60), release (virtual slot 1 on last ref), return float.
+// CThingCreatureBase::GetNominalMeshRadius() const -- returns the base def's MeshRadius (CThingBaseDef +0x60)
+// Leaf: ?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006625C0, 32 bytes, thiscall: a CDefPointer copy of CThing::PBaseDef (+0x70; AddRef `inc [ecx+4]`), MeshRadius (+0x60) read, then the copy's release (`dec [ecx+4]`, slot 1 on zero).
+// Names (PLAN5 P5C_TCB_1; was the stand-in ?CTCWeapon_GetAnimationSpeedValue@@YIMPAVCTCWeapon@@@Z): Ego_r.pdb / FableWin.pdb ?GetNominalMeshRadius@CThingCreatureBase@@QBEMXZ, declared in engine/CThingCreatureBase.h's
+//   retail branch; the landed binders already bind this spelling at 0x006625C0.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/EMovementType.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingBaseDef.h"
 
-struct Referenced {
-    void** vtbl;      // +0x00
-    int    refcount;  // +0x04
-    char   pad[0x58]; // +0x08 .. +0x5F
-    float  animSpeed; // +0x60
-};
-
-class CTCWeapon { public:
-    char       pad[0x70];  // +0x00 .. +0x6F
-    Referenced* target;    // +0x70
-};
-
-typedef void (__fastcall *rel_t)(Referenced*);
-
-float __fastcall CTCWeapon_GetAnimationSpeedValue(CTCWeapon* self)
+float CThingCreatureBase::GetNominalMeshRadius() const
 {
-    Referenced* p = self->target;
-    if (p != 0)
-        p->refcount++;
-    float v = p->animSpeed;
-    if (--p->refcount == 0)
-        ((rel_t)p->vtbl[1])(p);
-    return v;
+    return GetPBaseDef()->MeshRadius;
 }
