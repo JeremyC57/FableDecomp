@@ -40,7 +40,11 @@ elif cmd == "bsname":
     if n: wr(BS, "\n".join(L))
     print("boundary-starts respelt", n)
 elif cmd == "flags":
-    bc = rd(BC); bad = []
+    bc = rd(BC); bad = []; pre = []
+    staged = {q[0] for q in tsv(f"{R}/FILES.tsv")[1:] if q and q[0]} if os.path.exists(f"{R}/FILES.tsv") else set()
+    edited = set()
+    for fn in ("CATALOG_EDITS.tsv", "NEW_ROWS.tsv"):
+        if os.path.exists(f"{R}/{fn}"): edited |= {q[0].lower() for q in tsv(f"{R}/{fn}")[1:] if q and q[0]}
     for a in rows(R):
         blk = catalog_block(bc, a)
         if blk is None: bad.append((a, "no catalog entry")); continue
@@ -50,7 +54,12 @@ elif cmd == "flags":
         # catalog = BASE_FLAGS + extra (verify_and_land.py:740); /W3 sets only the warning level (36 landed `// Flags: /O2 /Oy` rows carry no catalog flags)
         strip = lambda x: " ".join(t for t in x.split() if t not in ("/O2", "/Oy", "/W3", "none"))   # the gate's reading (respell_batch._flagstrip)
         fs = strip(fs); cs = strip(cs)
-        if fs != cs: bad.append((a, f"source '{fs}' catalog '{cs}'"))
+        if fs != cs:
+            # (PLAN5, 2026-12-17) a row whose source the kit does not stage and whose catalog block it does not edit carries a HEAD
+            # state the kit did not make (1,317 of 1,366 landed unwind thin rows have no `// Flags:` line): reported, not a stop
+            if src not in staged and a not in edited: pre.append((a, f"source '{fs}' catalog '{cs}'"))
+            else: bad.append((a, f"source '{fs}' catalog '{cs}'"))
+    if pre: print("flags pre-existing (not staged, not edited)", len(pre), *pre[:20], sep="\n  ")
     print("flags bad", len(bad), *bad, sep="\n  " if bad else " "); sys.exit(1 if bad else 0)
 elif cmd == "manifest":
     want = {q[0]: (q[1], q[2]) for q in tsv(f"{R}/MANIFEST_RELABEL.tsv")[1:] if len(q) >= 3}
