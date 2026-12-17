@@ -1,0 +1,27 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 28960 landed candidate objects
+orphan check: symbol cache 28952 hits, 8 compiled ($S/orphan_cache)
+  ??1?$CCountedPointer@VCEngineClothRenderer@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitive2DViewportManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveChangerManager@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManager2DAnimatedMeshes@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManager2DParticleGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManager2DSprites@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerAnimatedMeshes@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerDecal@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerFlareSprites@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerLines@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerParticleDecalGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerParticleGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerParticleLineGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerParticleMeshGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerParticleSpriteGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerParticleSpriteTrailGroup@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerRepeatedStaticMeshes@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerRepeatedZSprites@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerSpriteTrails@@@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerSprites@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerStaticMeshes@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerText@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerWeaponTrails@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CCountedPointer@VCEnginePrimitiveManagerWeatherMask@@@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
