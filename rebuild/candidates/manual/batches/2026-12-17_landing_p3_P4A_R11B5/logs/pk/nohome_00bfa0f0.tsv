@@ -1,0 +1,6 @@
+??$Read@M@CDataInputStream@@QAEXAAM@Z
+??$Read@VC3DBoundingBox@@@CDataInputStream@@QAEXAAVC3DBoundingBox@@@Z
+??$Read@VC3DBoundingSphere@@@CDataInputStream@@QAEXAAVC3DBoundingSphere@@@Z
+??$Read@VCMatrix3x4@@@CDataInputStream@@QAEXAAVCMatrix3x4@@@Z
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z

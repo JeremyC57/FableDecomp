@@ -1,5 +1,8 @@
 // NParticleEngine::CPSCUpdateNormal::GetComponentCost(CParticleSystemCost& cost, ...) -- add the cost of every live, initialised decal emitter this component spawned, counting each one's render/setup/light cost twice
-// Leaf: GetComponentCost
+// Leaf: ?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+// P4A_R11B5: the PDB signature (Ego_r + FableWin; R11b + R11c: vftable 0x0129FC1C slot 20, common base NParticleEngine::CPSCBase slot 20 =
+//   _purecall, sibling anchor 0x00AF90C0 ?GetComponentCost@CPSCRenderSprite@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z):
+//   (CParticleSystemCost&, const CParticleSystem&, float, float), was three longs after the cost; the 0x9C-byte head is a polymorphic local base.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0C7B0, length 123 bytes (padded to 128). Virtual: slot 20 of
 // NParticleEngine::CPSCUpdateNormal's vtable 0x0129FC1C (`ret 10h`: four stack arguments, only the first is used).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (up to four times per element), CParticleEmitter::GetEmitterCost
@@ -89,13 +92,17 @@ template <class T> struct CRetailList {     // STLport list (4 bytes: the head n
 typedef CIntelligentPointer<NParticleEngine::CParticleEmitter> CEmitterPointer;
 
 namespace NParticleEngine {
-class CPSCUpdateNormal { public:
-    unsigned char                _pad00[0x9c];
+class CParticleSystem;
+struct CPSCUpdateNormalBase_00b0c7b0 {                 // CPSCBase block and the update fields up to +0x9c
+    virtual ~CPSCUpdateNormalBase_00b0c7b0();
+    unsigned char _pad04[0x98];
+};
+class CPSCUpdateNormal : public CPSCUpdateNormalBase_00b0c7b0 { public:
     CRetailList<CEmitterPointer> DecalEmitterList;     // +0x9c
-    void GetComponentCost(CParticleSystemCost& cost, long unused1, long unused2, long unused3);
+    virtual void GetComponentCost(CParticleSystemCost& cost, const CParticleSystem& system, float time, float scale);
 };
 
-void CPSCUpdateNormal::GetComponentCost(CParticleSystemCost& cost, long, long, long)
+void CPSCUpdateNormal::GetComponentCost(CParticleSystemCost& cost, const CParticleSystem&, float, float)
 {
     for (CRetailList<CEmitterPointer>::iterator it = DecalEmitterList.begin(); it != DecalEmitterList.end(); ++it)
     {

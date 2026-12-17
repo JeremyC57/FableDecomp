@@ -1,0 +1,23 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 16280 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 18110 landed candidate objects
+orphan check: symbol cache 18036 hits, 74 compiled ($S/orphan_cache)
+  ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventShot@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CActionEventSound@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CTCRandomAppearanceMorph@@QAEXABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DatabaseCopy@CPSCUpdateNormal@NParticleEngine@@QAEXPBVCPSCBase@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispatch@CActionEventSound@NCreatureAction@@QAEXABUCActionEventContext@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Draw@CParticleEffect@NUISystem@@UAEXJJJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@QAEXAAVCParticleSystemCost@2@JJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsPosInShape@CBasicShape@NShape@@UAEEABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Load@CLocalDetailPrimitiveMesh@@QAE_NPAVCDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSetInLimbo@CTCFlammable@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadBinary@CPSCOrbit@NParticleEngine@@QAEXPAVCDataInputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCAttractor@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCLight@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCOrbit@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCRenderSprite@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteBinary@CPSCUpdateNormal@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z: 0 landed objects define or reference it, 0 not cleared

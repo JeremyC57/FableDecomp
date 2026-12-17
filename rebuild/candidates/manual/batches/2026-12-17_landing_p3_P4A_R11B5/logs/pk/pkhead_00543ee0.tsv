@@ -1,0 +1,4 @@
+# leaf ?Draw@CParticleEffect@NUISystem@@UAEXJJJJJ@Z  source_a=yes  
+EQ	EQ	0052e470	b	pickany	35	35	n	n	?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+EQ	EQ	0052e4d0	b	pickany	35	35	n	n	?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z

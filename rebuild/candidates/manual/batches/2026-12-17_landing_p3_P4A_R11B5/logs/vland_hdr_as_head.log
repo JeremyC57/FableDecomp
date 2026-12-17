@@ -1,0 +1,71 @@
+addr       parity           behav  name
+00543ee0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00543ee0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00543ee0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00543ee0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00543ee0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00543ee0   RELOCATION_MATCH PASS   Draw
+00695480   RELOCATION_MATCH PASS   Alloc
+006954f0   RELOCATION_MATCH PASS   Alloc
+00695560   RELOCATION_MATCH PASS   Alloc
+00695710   RELOCATION_MATCH PASS   Alloc
+00728400   WARN SHARED_HEADER_AVAILABLE CTCRandomAppearanceMorph (engine/CTCRandomAppearanceMorph.h)
+00728400   RELOCATION_MATCH PASS   Copy
+007611c0   MATCH            PASS   IsPosInShape
+007803f0   WARN SHARED_HEADER_AVAILABLE CTCFlammable (engine/CTCFlammable.h)
+007803f0   MATCH            PASS   OnSetInLimbo
+00870c50   RELOCATION_MATCH PASS   Dispatch
+00af9620   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00af9620   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00af9620   WARN SHARED_HEADER_AVAILABLE CPSCRenderSprite (engine/CPSCRenderSprite.h)
+00af9620   RELOCATION_MATCH PASS   WriteBinary
+00b0b370   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b0b370   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00b0b370   RELOCATION_MATCH PASS   DatabaseCopy
+00b0b5c0   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00b0b5c0   RELOCATION_MATCH PASS   WriteBinary
+00b0c7b0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00b0c7b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00b0c7b0   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00b0c7b0   RELOCATION_MATCH PASS   GetComponentCost
+00b12ef0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b12ef0   WARN SHARED_HEADER_AVAILABLE CPSCEmitterGeneric (engine/CPSCEmitterGeneric.h)
+00b12ef0   WARN RELOC_NAME: ??0CPointVector@@QAE@ABU0@@Z -> 006f0810 labelled 'std::vector<C3DVector>::vector'
+00b12ef0   RELOCATION_MATCH PASS   WriteBinary
+00b163e0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00b163e0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b163e0   RELOCATION_MATCH PASS   WriteBinary
+00b16f60   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00b16f60   RELOCATION_MATCH PASS   ReadBinary
+00b17f70   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b17f70   WARN SHARED_HEADER_AVAILABLE CPSCAttractor (engine/CPSCAttractor.h)
+00b17f70   RELOCATION_MATCH PASS   WriteBinary
+00b18950   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00b18950   WARN SHARED_HEADER_AVAILABLE CPSCLight (engine/CPSCLight.h)
+00b18950   RELOCATION_MATCH PASS   WriteBinary
+00bfa0f0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00bfa0f0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00bfa0f0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bfa0f0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00bfa0f0   RELOCATION_MATCH PASS   Load
+
+WINS: 19
+  00543ee0 RELOCATION_MATCH NUISystem::CParticleEffect::?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  00695480 RELOCATION_MATCH NCreatureAction::CActionEventCameraShake::?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  006954f0 RELOCATION_MATCH NCreatureAction::CActionEventSound::?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695560 RELOCATION_MATCH NCreatureAction::CActionEventShot::?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00695710 RELOCATION_MATCH NCreatureAction::CActionEventRemoveObject::?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  00728400 RELOCATION_MATCH CTCRandomAppearanceMorph::?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z
+  007611c0 MATCH NShape::CBasicShape::?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z
+  007803f0 MATCH CTCFlammable::?OnSetInLimbo@CTCFlammable@@UAEX_N@Z
+  00870c50 RELOCATION_MATCH NCreatureAction::CActionEventSound::?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+  00af9620 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b0b370 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?DatabaseCopy@CPSCUpdateNormal@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+  00b0b5c0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?WriteBinary@CPSCUpdateNormal@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b0c7b0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+  00b12ef0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b163e0 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?WriteBinary@CPSCOrbit@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b16f60 RELOCATION_MATCH NParticleEngine::CPSCOrbit::?ReadBinary@CPSCOrbit@NParticleEngine@@UAEXAAVCDataInputStream@@@Z
+  00b17f70 RELOCATION_MATCH NParticleEngine::CPSCAttractor::?WriteBinary@CPSCAttractor@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b18950 RELOCATION_MATCH NParticleEngine::CPSCLight::?WriteBinary@CPSCLight@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00bfa0f0 RELOCATION_MATCH CLocalDetailPrimitiveMesh::?Load@CLocalDetailPrimitiveMesh@@UAE_NAAVCDataInputStream@@@Z

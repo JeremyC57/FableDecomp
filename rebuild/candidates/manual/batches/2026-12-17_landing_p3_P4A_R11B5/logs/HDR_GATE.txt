@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/af/NParticleEngineCPSCRenderSprite_WriteBinary_00af9620.cpp: new local class CPSCBase_00af9620 (no shared header)
+NOTE	rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_WriteBinary_00b0b5c0.cpp: new local class CPSCBase_00b0b5c0 (no shared header)
+NOTE	rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_GetComponentCost_00b0c7b0.cpp: new local class CPSCUpdateNormalBase_00b0c7b0 (no shared header)
+NOTE	rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_WriteBinary_00b12ef0.cpp: new local class CPSCBase_00b12ef0 (no shared header)
+NOTE	rebuild/src/compiled/00/b1/NParticleEngineCPSCOrbit_ReadBinary_00b16f60.cpp: new local class CPSCBase_00b16f60 (no shared header)
+NOTE	rebuild/src/compiled/00/b1/NParticleEngineCPSCAttractor_WriteBinary_00b17f70.cpp: new local class CPSCBase_00b17f70 (no shared header)
+NOTE	rebuild/src/compiled/00/b1/NParticleEngineCPSCLight_WriteBinary_00b18950.cpp: new local class CPSCBase_00b18950 (no shared header)

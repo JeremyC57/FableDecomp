@@ -1,0 +1,5 @@
+# leaf ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CPointVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CPointVector@@QBEKXZ
+NEQ	NEQ	006f0810	a,b	strong	25	137	y	y	??0CPointVector@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCCardinalSpline@@@@QBEPAVCCardinalSpline@@XZ

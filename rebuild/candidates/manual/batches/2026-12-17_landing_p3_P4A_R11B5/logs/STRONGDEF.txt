@@ -1,0 +1,2 @@
+HEAD	00543ee0 (pickany) v 0x0052E470 (strong): ?ConvertX@CUIScreenUnitConverter@NUISystem@@SIMM@Z
+HEAD	00543ee0 (pickany) v 0x0052E4D0 (strong): ?ConvertY@CUIScreenUnitConverter@NUISystem@@SIMM@Z

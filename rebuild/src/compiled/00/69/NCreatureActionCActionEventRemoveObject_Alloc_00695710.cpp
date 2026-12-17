@@ -1,5 +1,5 @@
 // NCreatureAction::CActionEventRemoveObject::Alloc(long, CThingCreatureBase&, CGameCameraManager&) const -- allocate a new remove-object event for an action instance
-// Leaf: ?Alloc@CActionEventRemoveObject
+// Leaf: ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00695710, length 75 bytes (+ int3 padding), `ret 0Ch`, vtable 0x0125C1A0 slot 3.
 // Callees: operator new @ 0x00BFEA1A (0x18 bytes), CBaseClass::CBaseClass @ 0x0099A2D0, CCharString::CCharString() @ 0x0099E4B0. Vtable 0x0125C1A0.
 // Name: FableWin.pdb `?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z`
@@ -10,6 +10,9 @@
 //   model 0x006955F0); after the vtable store the Hand string is default-constructed out of line (landed default ctor 0x006922C0).
 #include "fable_string.h"
 
+// P4A_R11B5: the return type is the PDB's class CActionEventBase* (PAV; was the struct PAU), so the self is the two-PDB
+//   ?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z (R11b + R11c: vftable 0x0125C1A0 slot 3, common base
+//   NCreatureAction::CActionEventBase slot 3 = _purecall, sibling anchor 0x006955D0 ?Alloc@CActionEventExplosion@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z).
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 
 class CThingCreatureBase;
@@ -17,7 +20,8 @@ class CGameCameraManager;
 void* __cdecl operator new(unsigned int size);     // 0x00BFEA1A
 
 namespace NCreatureAction {
-struct __declspec(novtable) CActionEventBase : CBaseClass {
+class __declspec(novtable) CActionEventBase : public CBaseClass {
+public:
     bool Finished;                                 // +0x04
     long ActivationFrame;                          // +0x08
     CThingCreatureBase* PThing;                    // +0x0c

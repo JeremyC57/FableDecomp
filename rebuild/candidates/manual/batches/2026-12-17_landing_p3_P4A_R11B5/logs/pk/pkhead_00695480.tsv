@@ -1,0 +1,5 @@
+# leaf ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CActionEventBase@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CActionEventBase@NCreatureAction@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CActionEventCameraShake@NCreatureAction@@QAE@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCActionEventCameraShake@NCreatureAction@@UAEPAXI@Z

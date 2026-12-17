@@ -1,0 +1,8 @@
+00695480.obj ??_7CActionEventCameraShake@NCreatureAction@@6B@ retail 0125c0fc slots 4 BAD notes 0
+  0 OK 006954d0 ??_ECActionEventCameraShake@NCreatureAction@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00871250 ?v01@CActionEventBase@NCreatureAction@@UAEXXZ want ?Dispatch@CActionEventCameraShake@@QAEXABUCActionEventContext@@@Z
+  2 BAD 00692190 ?v02@CActionEventBase@NCreatureAction@@UAEXXZ want ?GetHook@CActionEventCameraShake@NCreatureAction@@UBE?AVCCharString@@XZ
+  3 BAD 00695480 ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAUCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z want ?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+  RETAIL_LONGER next dword 00870fc0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 4 emitted (our table is short)
+GATE2 BAD

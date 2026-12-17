@@ -1,4 +1,4 @@
-// NParticleEngine::CPSCRenderSprite::WriteBinary(CDataOutputStream*) -- serialize the sprite renderer: bank indices, the three colours, the packed bit-field integers/flags and the four fade/flicker flags
+// NParticleEngine::CPSCRenderSprite::WriteBinary(CDataOutputStream&) const -- serialize the sprite renderer: bank indices, the three colours, the packed bit-field integers/flags and the four fade/flicker flags
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF9620, 538 bytes (vtable slot 16 of CPSCRenderSprite, 0x0129F67C).
 // Callees (lane names, as in the landed CPSCAttractor/CPSCLight WriteBinary): WriteLong 0x00993EB0, WriteColour
@@ -6,14 +6,21 @@
 // Layout: PDB (Ego_r) CPSCRenderSprite names/types; retail offsets equal the PDB: unsigned long bit-field words
 //   +0x20..+0x34, unsigned char flag bits at +0x38.
 // Shape: one stream call per member in declaration order.
+// Leaf: ?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+// P4A_R11B5: the PDB's const virtual with a stream reference (Ego_r + FableWin ?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z; R11b + R11c: vftable 0x0129F67C slot 16,
+//   common base NParticleEngine::CPSCBase slot 16 = _purecall, sibling anchor 0x00AFEE00 ?WriteBinary@CPSCRenderMesh@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z); was the stand-in QAEXPAV. The 12-byte
+//   CPSCBase block is a polymorphic local base (retail's vptr at +0x00).
 #include "engine/CDataOutputStream.h"
 #include "engine/C3DVector.h"
 class CCharString { public: void* PStringData; };
 class CRGBColour { public: union { struct { unsigned char B, G, R, A; }; unsigned long Colour; }; };
 class CEnginePrimitiveHandle { public: long Index; long Generation; };
 namespace NParticleEngine {
-class CPSCRenderSprite { public:
-    unsigned char _base[0xc];                           // CPSCBase
+struct CPSCBase_00af9620 {                       // CPSCBase block (vptr, ParticleSystem, flags), 12 bytes
+    virtual ~CPSCBase_00af9620();
+    unsigned char _pad04[8];
+};
+class CPSCRenderSprite : public CPSCBase_00af9620 { public:
     long SpriteBankIndex;                               // +0x0c
     long TrailBankIndex;                                // +0x10
     CRGBColour StartColour;                             // +0x14
@@ -49,11 +56,11 @@ class CPSCRenderSprite { public:
     long ChildPrimIndex;                                // +0x44
     CEnginePrimitiveHandle TrailPrimHandle;             // +0x48
     long ChildTrailPrimIndex;                           // +0x50
-    void WriteBinary(CDataOutputStream* out);
+    virtual void WriteBinary(CDataOutputStream& destination) const;
 };
-void CPSCRenderSprite::WriteBinary(CDataOutputStream* destination)
+void CPSCRenderSprite::WriteBinary(CDataOutputStream& destination) const
 {
-    CDataOutputStream* out = (CDataOutputStream*)destination;
+    CDataOutputStream* out = &destination;
     out->WriteSLONG(SpriteBankIndex);
     out->WriteSLONG(TrailBankIndex);
     out->WriteColour(StartColour);

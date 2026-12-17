@@ -1,0 +1,22 @@
+moves 19 expected 19
+
+MOVE	00543ee0	agree_unverified	->	agree_pdb	1	?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+MOVE	00695480	agree_unverified	->	agree_pdb	1	?Alloc@CActionEventCameraShake@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+MOVE	006954f0	agree_unverified	->	agree_pdb	1	?Alloc@CActionEventSound@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+MOVE	00695560	agree_unverified	->	agree_pdb	1	?Alloc@CActionEventShot@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+MOVE	00695710	agree_unverified	->	agree_pdb	1	?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
+MOVE	00728400	agree_unverified	->	agree_pdb	1	?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z
+MOVE	007611c0	agree_unverified	->	agree_pdb	1	?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z
+MOVE	007803f0	agree_unverified	->	agree_pdb	1	?OnSetInLimbo@CTCFlammable@@UAEX_N@Z
+MOVE	00870c50	agree_unverified	->	agree_pdb	1	?Dispatch@CActionEventSound@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z
+MOVE	00af9620	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b0b370	agree_unverified	->	agree_pdb	1	?DatabaseCopy@CPSCUpdateNormal@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+MOVE	00b0b5c0	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCUpdateNormal@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b0c7b0	agree_unverified	->	agree_pdb	1	?GetComponentCost@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystemCost@2@ABVCParticleSystem@2@MM@Z
+MOVE	00b12ef0	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b163e0	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCOrbit@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b16f60	agree_unverified	->	agree_pdb	1	?ReadBinary@CPSCOrbit@NParticleEngine@@UAEXAAVCDataInputStream@@@Z
+MOVE	00b17f70	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCAttractor@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00b18950	agree_unverified	->	agree_pdb	1	?WriteBinary@CPSCLight@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+MOVE	00bfa0f0	agree_unverified	->	agree_pdb	1	?Load@CLocalDetailPrimitiveMesh@@UAE_NAAVCDataInputStream@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

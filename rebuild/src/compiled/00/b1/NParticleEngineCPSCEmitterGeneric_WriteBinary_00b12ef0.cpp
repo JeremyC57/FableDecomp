@@ -1,4 +1,4 @@
-// NParticleEngine::CPSCEmitterGeneric::WriteBinary(CDataOutputStream*) -- serialize the generic emitter: its params, the packed bit-field integers/flags, then the optional cardinal spline (tension, point count, points)
+// NParticleEngine::CPSCEmitterGeneric::WriteBinary(CDataOutputStream&) const -- serialize the generic emitter: its params, the packed bit-field integers/flags, then the optional cardinal spline (tension, point count, points)
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B12EF0, 742 bytes (vtable slot 16 of CPSCEmitterGeneric, 0x012A002C).
@@ -13,6 +13,10 @@
 // Shape: the copy constructor needs a same-TU auto_inline(off) stand-in (VC7.1 then keeps the copy's _M_start in ebp
 //   across the loop and the free); one stream call per member; the spline flag is a named bool (kept in bl, stored to the dead argument slot
 //   for the push); the points are written from a local copy of the control-point vector over the count read first.
+// Leaf: ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+// P4A_R11B5: the PDB's const virtual with a stream reference (Ego_r + FableWin ?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z; R11b + R11c: vftable 0x012A002C slot 16,
+//   common base NParticleEngine::CPSCBase slot 16 = _purecall, sibling anchor 0x00AFEE00 ?WriteBinary@CPSCRenderMesh@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z); was the stand-in QAEXPAV. The 12-byte
+//   CPSCBase block is a polymorphic local base (retail's vptr at +0x00).
 #include "engine/CDataOutputStream.h"
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 #include "engine/C3DVector.h"
@@ -38,8 +42,11 @@ CPointVector::CPointVector(const CPointVector& other)   // same-TU stand-in for 
 #pragma auto_inline(on)
 namespace NParticleEngine {
 struct CParticleUpdateParamDesc { unsigned long Param; unsigned long Name; unsigned long Type; };
-class CPSCEmitterGeneric { public:
-    unsigned char _base[0xc];                           // CPSCBase
+struct CPSCBase_00b12ef0 {                       // CPSCBase block (vptr, ParticleSystem, flags), 12 bytes
+    virtual ~CPSCBase_00b12ef0();
+    unsigned char _pad04[8];
+};
+class CPSCEmitterGeneric : public CPSCBase_00b12ef0 { public:
     CParticleUpdateParamDesc EmitterPosParamDesc;       // +0x0c
     CCountedPointer<CCardinalSpline> Spline;            // +0x18
     unsigned long EmitterPosParam;                      // +0x20
@@ -79,11 +86,11 @@ class CPSCEmitterGeneric { public:
     unsigned short NonUniformScalingZ : 11;             // +0x48
     unsigned long StartedTimer : 1;                     // +0x4c
     unsigned long FinishedGenerating : 1;
-    void WriteBinary(CDataOutputStream* out);
+    virtual void WriteBinary(CDataOutputStream& destination) const;
 };
-void CPSCEmitterGeneric::WriteBinary(CDataOutputStream* destination)
+void CPSCEmitterGeneric::WriteBinary(CDataOutputStream& destination) const
 {
-    CDataOutputStream* out = (CDataOutputStream*)destination;
+    CDataOutputStream* out = &destination;
     out->WriteULONG(EmitterPosParam);
     out->WriteULONG(DirectionParamName);
     out->WriteULONG(NoParticlesToStart);

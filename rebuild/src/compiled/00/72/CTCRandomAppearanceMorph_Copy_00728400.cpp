@@ -1,4 +1,4 @@
-// CTCRandomAppearanceMorph::Copy(const CTCRandomAppearanceMorph& other) -- adopt the other morph's mesh-morph set (counted pointer) and seed, then rebuild the morph set
+// CTCRandomAppearanceMorph::Copy(const CTCBase& other) -- adopt the other morph's mesh-morph set (counted pointer) and seed, then rebuild the morph set
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00728400, length 87 bytes.
 // Callees: the counted block's destroy function (`mov ecx,[eax+8] ; call [eax+4]`), operator delete @ 0x00BFE9BC,
 // CTCRandomAppearanceMorph::UpdateMorphSet() @ 0x007280C0.
@@ -9,6 +9,13 @@
 // Layout = Ego_r.pdb CTCRandomAppearanceMorph (0x30): CTCAppearanceMorphBase 0x10, PMeshMorphSet
 // (CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>, object + block) +0x10, Seed +0x18, PrimHandles +0x1c,
 // PTCSkeletalMorph +0x2c (PDB vector 16 bytes). No engine header; modelled locally.
+// Leaf: ?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z
+// P4A_R11B5: the virtual override of CTCBase slot 12 at vftable 0x0126653C (Ego_r + FableWin ?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z;
+//   R11b + R11c: common base CTCBase slot 12 = 0x006868D0, sibling anchor 0x0071CD90 ?Copy@CTCHeroMorph@@UAEXABVCTCBase@@@Z); was the stand-in
+//   ?Copy@CTCRandomAppearanceMorph@@QAEXABV1@@Z. CTCBase comes from the header's retail branch (FABLE_RETAIL_CTCBASE: vptr, ParentThing, flags,
+//   12 bytes); the source is the same class (static_cast, no adjustment).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
 struct SCountBlock {
     long m_references;                                      // +0
     void (__fastcall* m_pfnDestroy)(void*);                 // +4
@@ -40,18 +47,18 @@ struct CCountedPointer_MeshMorphSet {
     }
 };
 
-class CTCRandomAppearanceMorph { public:
-    virtual void v00();
-    unsigned char                _base[0x0c];               // +0x04 CTCAppearanceMorphBase body
+class CTCRandomAppearanceMorph : public CTCBase { public:
+    unsigned char                _base0c[0x04];             // +0x0c CTCAppearanceMorphBase body
     CCountedPointer_MeshMorphSet PMeshMorphSet;             // +0x10
     unsigned long                Seed;                      // +0x18
     private: void UpdateMorphSet(); public:                                  // 0x007280C0
-    void Copy(const CTCRandomAppearanceMorph& other);
+    virtual void Copy(const CTCBase& other);
 };
 
-void CTCRandomAppearanceMorph::Copy(const CTCRandomAppearanceMorph& other)
+void CTCRandomAppearanceMorph::Copy(const CTCBase& other)
 {
-    PMeshMorphSet = other.PMeshMorphSet;
-    Seed = other.Seed;
+    const CTCRandomAppearanceMorph& source = static_cast<const CTCRandomAppearanceMorph&>(other);
+    PMeshMorphSet = source.PMeshMorphSet;
+    Seed = source.Seed;
     UpdateMorphSet();
 }

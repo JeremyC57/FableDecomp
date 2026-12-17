@@ -1,5 +1,7 @@
-// NParticleEngine::CPSCUpdateNormal::DatabaseCopy(const CPSCBase* source) -- refresh this update component from its database template: every parameter field and flag bit, in the editor's field order, then the decal emitter name
-// Leaf: DatabaseCopy
+// NParticleEngine::CPSCUpdateNormal::DatabaseCopy(const CPSCBase& source) -- refresh this update component from its database template: every parameter field and flag bit, in the editor's field order, then the decal emitter name
+// Leaf: ?DatabaseCopy@CPSCUpdateNormal@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+// P4A_R11B5: the PDB's virtual taking a const reference (Ego_r + FableWin; R11b + R11c: vftable 0x0129FC1C slot 18, common base
+//   NParticleEngine::CPSCBase slot 18 = _purecall, sibling anchor 0x00B163A0 ?DatabaseCopy@CPSCOrbit@NParticleEngine@@UAEXABVCPSCBase@2@@Z); was QAEXPBV.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B0B370, length 592 bytes (`ret 4`); slot 18 of vtable 0x0129FC1C.
 // Callees: CCharString::operator= @ 0x0099EFB0 (DecalEmitterName, a sibling call).
@@ -65,12 +67,12 @@ class CPSCUpdateNormal : public CPSCBase { public:
     unsigned long OrientFromGameParam;                                 // +0x94
     long LifeTimer;                                                    // +0x98
     void* DecalEmitterList;                                            // +0x9c STLport list (head node)
-    void DatabaseCopy(const CPSCBase* base);
+    virtual void DatabaseCopy(const CPSCBase& base);
 };
 
-void CPSCUpdateNormal::DatabaseCopy(const CPSCBase* base)
+void CPSCUpdateNormal::DatabaseCopy(const CPSCBase& base)
 {
-    const CPSCUpdateNormal* source = (const CPSCUpdateNormal*)base;
+    const CPSCUpdateNormal* source = (const CPSCUpdateNormal*)&base;
     UseParticleLifeSecs = source->UseParticleLifeSecs;
     ParticleLifeSecs = source->ParticleLifeSecs;
     UseSystemLifeSecs = source->UseSystemLifeSecs;

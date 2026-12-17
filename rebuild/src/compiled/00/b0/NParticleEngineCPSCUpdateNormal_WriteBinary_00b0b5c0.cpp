@@ -1,4 +1,4 @@
-// NParticleEngine::CPSCUpdateNormal::WriteBinary(CDataOutputStream*) -- serialize the normal-update component: fade integers, the flag bits, the decal emitter name, fifteen floats, five vectors and two params
+// NParticleEngine::CPSCUpdateNormal::WriteBinary(CDataOutputStream&) const -- serialize the normal-update component: fade integers, the flag bits, the decal emitter name, fifteen floats, five vectors and two params
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B0B5C0, 670 bytes. Label correction: the catalog row says
 //   CPSCDecalRenderer::WriteBinary, but the only reference is vtable slot 16 of NParticleEngine::CPSCUpdateNormal
@@ -12,12 +12,19 @@
 // Shape: one stream call per member in the order the original wrote them (ParticleCollideWithAnything sits between
 //   ParticleCollideWithGround and ParticleDieOnCollision); a 1-bit flag passed as bool extracts as
 //   `shr ; and r,0xffffff01`, bit 24 is read as the byte +0x0f.
+// Leaf: ?WriteBinary@CPSCUpdateNormal@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+// P4A_R11B5: the PDB's const virtual with a stream reference (Ego_r + FableWin ?WriteBinary@CPSCUpdateNormal@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z; R11b + R11c: vftable 0x0129FC1C slot 16,
+//   common base NParticleEngine::CPSCBase slot 16 = _purecall, sibling anchor 0x00AFEE00 ?WriteBinary@CPSCRenderMesh@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z); was the stand-in QAEXPAV. The 12-byte
+//   CPSCBase block is a polymorphic local base (retail's vptr at +0x00).
 #include "engine/CDataOutputStream.h"
 #include "engine/C3DVector.h"
 class CCharString { public: void* PStringData; };
 namespace NParticleEngine {
-class CPSCUpdateNormal { public:
-    unsigned char _base[0xc];                           // CPSCBase
+struct CPSCBase_00b0b5c0 {                       // CPSCBase block (vptr, ParticleSystem, flags), 12 bytes
+    virtual ~CPSCBase_00b0b5c0();
+    unsigned char _pad04[8];
+};
+class CPSCUpdateNormal : public CPSCBase_00b0b5c0 { public:
     unsigned long FadeInEndInteger : 10;                // +0x0c
     unsigned long FadeOutBeginInteger : 10;
     unsigned long UseParticleLifeSecs : 1;              // bit 20
@@ -61,11 +68,11 @@ class CPSCUpdateNormal { public:
     C3DVector RandomisePosScale;                        // +0x84
     unsigned long AccelerationParam;                    // +0x90
     unsigned long OrientFromGameParam;                  // +0x94
-    void WriteBinary(CDataOutputStream* out);
+    virtual void WriteBinary(CDataOutputStream& destination) const;
 };
-void CPSCUpdateNormal::WriteBinary(CDataOutputStream* destination)
+void CPSCUpdateNormal::WriteBinary(CDataOutputStream& destination) const
 {
-    CDataOutputStream* out = (CDataOutputStream*)destination;
+    CDataOutputStream* out = &destination;
     out->WriteULONG(FadeInEndInteger);
     out->WriteULONG(FadeOutBeginInteger);
     out->WriteEBOOL(UseParticleLifeSecs);

@@ -8,6 +8,10 @@
 // CCountedPointer<CSubdivisionTriangle> {object, count block}; the loop walks first..last and
 // re-reads `last` after each virtual call (the callee may touch the container). The result is
 // `unsigned char` (retail `xor al,al` / `mov al,1`, no `xor eax,eax`).
+// Leaf: ?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z
+// P4A_R11B5: the PDB's const bool virtual (Ego_r + FableWin ?IsPosInShape@CBasicShape@NShape@@UBE_NABVC3DVector@@@Z; R11b + R11c: vftable
+//   0x0126A31C slot 4, common base NShape::CShape slot 4 = _purecall, sibling anchor 0x007610D0 ?IsPosInShape@CCircleShape@NShape@@UBE_NABVC3DVector@@@Z);
+//   was the stand-in UAEE (non-const, unsigned char). A bool return is the same `xor al,al` / `mov al,1`.
 #include "engine/C3DVector.h"
 
 namespace NShape {
@@ -17,7 +21,7 @@ class CSubdivisionTriangle { public:
     virtual void v01();
     virtual void v02();
     virtual void v03();
-    virtual unsigned char IsPosInShape(const C3DVector& pos);   // slot 4
+    virtual bool IsPosInShape(const C3DVector& pos) const;      // slot 4
 };
 
 #include "engine/CCountedPointer.h"
@@ -34,12 +38,12 @@ struct CBasicShape {
     virtual void v01();
     virtual void v02();
     virtual void v03();
-    virtual unsigned char IsPosInShape(const C3DVector& pos);   // slot 4
+    virtual bool IsPosInShape(const C3DVector& pos) const;      // slot 4
     unsigned char _pad[0x1c];                                   // +0x04..+0x1f (CShape body, points)
     CRetailVector< CCountedPointer<CSubdivisionTriangle> > Subdivisions;   // +0x20
 };
 
-unsigned char CBasicShape::IsPosInShape(const C3DVector& pos)
+bool CBasicShape::IsPosInShape(const C3DVector& pos) const
 {
     for (CCountedPointer<CSubdivisionTriangle>* p = Subdivisions.first; p != Subdivisions.last; ++p) {
         if (p->Data->IsPosInShape(pos))

@@ -1,4 +1,5 @@
-// NUISystem::CParticleEffect::Draw(long, long, long, long, long) -- keep the running emitter on the component: pick the front-end layer for its depth (offset by the draw depth unless the component is independent or suppressed) and move the emitter to its position, rescaled from the display to the virtual screen size when that override is on
+// NUISystem::CParticleEffect::Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*) -- keep the running emitter on the component: pick the front-end layer for its depth (offset by the draw depth unless the component is independent or suppressed) and move the emitter to its position, rescaled from the display to the virtual screen size when that override is on
+// Leaf: ?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
 // Naming (NF173, 2026-11-20): q11968: 0x00AED090 is Ego_r.pdb 0x00AB1EE0 / FableWin.pdb 0x02F072A0 ?Set2DPosition@CParticleEmitter@NParticleEngine@@QAEXABVC2DVector@@W4EEngine2DLayer@@@Z (position by const reference); respelled in place, bytes unchanged.
 // NF114 (2026-11-20, q11634..q11638): the five CUIScreenUnitConverter statics were invented globals here (g_bScreenSizeOverride /
 //   g_OverrideScreenWidth / Height / g_DisplayWidth / Height, read by local ScaleScreenX / ScaleScreenY helpers); they are the class's private
@@ -53,7 +54,14 @@ public:
                                       bool start, const CRightHandedSet* axes);                 // 0x00AEB790
 };
 
+// P4A_R11B5: the PDB signature (Ego_r + FableWin ?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z;
+//   R11b + R11c: vftable 0x0124735C slot 2, common base NUISystem::CUIInterface slot 2 = 0x00530260, sibling anchor 0x005502E0
+//   ?Draw@CMesh@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z, as the landed CMesh::Draw); was five longs.
+//   Only the layer offset (third argument) is read.
+class CIEngine;
+class CEnginePrimitiveHandle;
 namespace NUISystem {
+class CComponent;
 class CManager {
 public:
     static CManager* __fastcall GetInstance();                                           // 0x0041E5F2
@@ -105,7 +113,7 @@ class CChangingStateComponent {                    // polymorphic root (retail v
 public:
     virtual void v000();
     virtual void v001();
-    virtual void Draw(long target, long a, long layerOffset, long c, long component);            // slot 2
+    virtual void Draw(CIEngine& engine, CEnginePrimitiveHandle* handle, long layerOffset, long* primitiveIndex, CComponent* parent);            // slot 2
     virtual void v003();
     virtual void v004();
     virtual void v005();
@@ -260,12 +268,12 @@ public:
     }
     virtual void Initialise();
     virtual void ChangeState(long state);
-    virtual void Draw(long target, long a, long layerOffset, long c, long component);
+    virtual void Draw(CIEngine& engine, CEnginePrimitiveHandle* handle, long layerOffset, long* primitiveIndex, CComponent* parent);
 };
 
 
 
-void CParticleEffect::Draw(long target, long a, long layerOffset, long c, long component)
+void CParticleEffect::Draw(CIEngine&, CEnginePrimitiveHandle*, long layerOffset, long*, CComponent*)
 {
     if (Emitter) {
         bool independent = IsIndependent();

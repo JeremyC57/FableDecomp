@@ -1,4 +1,4 @@
-// CLocalDetailPrimitiveMesh::Load(CDataInputStream* in) -- read the primitive's bounding box (+0x08), bounding sphere (+0x20), placement matrix (+0x38) and scale (+0x68) from the binary stream; always succeeds
+// CLocalDetailPrimitiveMesh::Load(CDataInputStream& in) -- read the primitive's bounding box (+0x08), bounding sphere (+0x20), placement matrix (+0x38) and scale (+0x68) from the binary stream; always succeeds
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BFA0F0, length 432 bytes (`ret 4`).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) @ 0x00993CA0 (the slow path of the inline read).
@@ -29,28 +29,31 @@ class CDataInputStream { public:
 private:
     void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
 };
+// Leaf: ?Load@CLocalDetailPrimitiveMesh@@UAE_NAAVCDataInputStream@@@Z
+// P4A_R11B5: the PDB's virtual with a stream reference (Ego_r + FableWin; R11b + R11c: vftable 0x012A7E04 slot 8, common base
+//   CLocalDetailPrimitiveBase slot 8 = _purecall, sibling anchor 0x00BFB210 ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z); was QAE_NPAV.
+//   The model's `void* __vftable` word becomes the class's own vptr (the virtual declaration).
 #include "engine/C3DVector.h"
 class C3DBoundingBox { public: C3DVector MinCoord, MaxCoord; };             // 0x18
 class C3DBoundingSphere { public: C3DVector Centre; float Radius; };        // 0x10
 class CMatrix3x4 { public: float E[12]; };                                  // 0x30
 struct CLocalDetailPrimitiveMesh {
-    void*             __vftable;                    // +0x00
     unsigned char     _pad04[4];
     C3DBoundingBox    BBox;                         // +0x08
     C3DBoundingSphere BSphere;                      // +0x20
     unsigned char     _pad30[8];
     CMatrix3x4        Matrix;                       // +0x38
     float             Scale;                        // +0x68
-    bool Load(CDataInputStream* stream);
+    virtual bool Load(CDataInputStream& stream);
 };
 
-bool CLocalDetailPrimitiveMesh::Load(CDataInputStream* stream)
+bool CLocalDetailPrimitiveMesh::Load(CDataInputStream& stream)
 {
-    stream->Read(BBox);
-    stream->Read(BSphere);
-    stream->Read(Matrix);
+    stream.Read(BBox);
+    stream.Read(BSphere);
+    stream.Read(Matrix);
     float scale;
-    stream->Read(scale);
+    stream.Read(scale);
     Scale = scale;
     return true;
 }
