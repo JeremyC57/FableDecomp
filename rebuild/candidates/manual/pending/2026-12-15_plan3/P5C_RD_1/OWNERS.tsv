@@ -1,0 +1,17 @@
+address	leaf
+004df485	?GetProximityForDirectApproach@CObstacleNavigatorExternalInterface@@UBEMXZ
+004df492	?GetMinPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ
+004df499	?GetMaxPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ
+00878b60	?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z
+00878ce0	?SetUpParams@CProjectileWeapon@NCameraModes@@AAEXXZ
+0089d340	?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z
+00b4ac10	??0CEnginePrimitiveRenderer2D@@QAE@XZ
+00c0b4c0	?WrapAngle@@YGMM@Z
+00c0b510	?SetImmediate@CRampedParam@@QAEXM@Z
+00c25ea0	?Update@CView_00c11860@@QAEXXZ
+00c25f00	?GetOutput@CFader@@QBEMXZ
+00c2d520	?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ
+00c38510	?GetValue@CRampedParamOwner_00c38510@@QBEMXZ
+00c3a7d0	?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z
+00c3a8f0	?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ
+00c45940	?GetLevel@CAmbientCube@@QBEMXZ

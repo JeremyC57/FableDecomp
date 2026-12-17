@@ -1,0 +1,17 @@
+address	head_leaf	new_leaf	map_old	map_new
+004df485	?GetProximityForDirectApproach@CObstacleNavigatorExternalInterface@@UBEMXZ	?GetProximityForDirectApproach@CObstacleNavigatorExternalInterface@@UBEMXZ	?g_CombatMinDistance@@3MA	__real@00000000
+004df492	?GetMinPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ	?GetMinPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ	?g_CombatMinDistance@@3MA	__real@00000000
+004df499	?GetMaxPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ	?GetMaxPathCost@CObstacleNavigatorExternalInterface@@UBEMXZ	?g_CombatMinDistance@@3MA	__real@00000000
+00878b60	?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	?GetLookDirectionXYFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	_ONE_OVER_360	__real@3b360b61
+00878ce0	?SetUpParams@CProjectileWeapon@NCameraModes@@AAEXXZ	?SetUpParams@CProjectileWeapon@NCameraModes@@AAEXXZ	_s_oneOver360	__real@3b360b61
+0089d340	?EntityGetHearingRadius@CGameScriptInterface@@QBEMABVCScriptThing@@@Z	?EntityGetHearingRadius@CGameScriptInterface@@UBEMABVCScriptThing@@@Z	?g_zero_0122dedc@@3MB	__real@00000000
+00b4ac10	??0CEnginePrimitiveRenderer2D@@QAE@XZ	??0CEnginePrimitiveRenderer2D@@QAE@XZ	?g_TwoPi@@3MB	__real@40c90fdb
+00c0b4c0	?WrapAngle@@YGMM@Z	?WrapAngle@@YGMM@Z	_kTwoPi	__real@40c90fdb
+00c0b510	?SetImmediate@CRampedParam@@QAEXM@Z	?SetImmediate@CRampedParam@@QAEXM@Z	_kTwoPi	__real@40c90fdb
+00c25ea0	?Update@CView_00c11860@@QAEXXZ	?Update@CView_00c11860@@QAEXXZ	_kTwoPi	__real@40c90fdb
+00c25f00	?GetOutput@CFader@@QBEMXZ	?GetOutput@CFader@@QBEMXZ	_kTwoPi	__real@40c90fdb
+00c2d520	?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ	?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ	?kTwoPi@CRampedParam@@2MB	__real@40c90fdb
+00c38510	?GetValue@CRampedParamOwner_00c38510@@QBEMXZ	?GetValue@CRampedParamOwner_00c38510@@QBEMXZ	_kTwoPi	__real@40c90fdb
+00c3a7d0	?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z	?ApplyGainToFrame@CRampedParam@@QAEXAAVCCodaFrame@@K@Z	_kTwoPi	__real@40c90fdb
+00c3a8f0	?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ	?IsSettledAtZero@CRampedParam_00c3a8f0@@QBEJXZ	_kTwoPi	__real@40c90fdb
+00c45940	?GetLevel@CAmbientCube@@QBEMXZ	?GetLevel@CAmbientCube@@QBEMXZ	_kTwoPi	__real@40c90fdb

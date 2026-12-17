@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?g_CombatMinDistance@@3MA	0122dedc	004df485	respell_batch P5C_RD_1: every binder of this spelling is respelt (004df485,004df492,004df499)
+delete	?g_zero_0122dedc@@3MB	0122dedc	0089d340	respell_batch P5C_RD_1: every binder of this spelling is respelt (0089d340)
+delete	?kTwoPi@CRampedParam@@2MB	0128f608	00c2d520	respell_batch P5C_RD_1: every binder of this spelling is respelt (00c2d520)
+delete	_ONE_OVER_360	01238e00	00878b60	respell_batch P5C_RD_1: every binder of this spelling is respelt (00878b60)
+rewitness	_kTwoPi	0128f608	00c25e20	respell_batch: 0x00C25E20 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	_s_oneOver360	01238e00	00878ce0	respell_batch P5C_RD_1: every binder of this spelling is respelt (00878ce0)
+add	__real@00000000	0122dedc	004df485	respell_batch P5C_RD_1: the PDB spelling, bound by 004df485
+add	__real@3b360b61	01238e00	00878b60	respell_batch P5C_RD_1: the PDB spelling, bound by 00878b60
+add	__real@40c90fdb	0128f608	00b4ac10	respell_batch P5C_RD_1: the PDB spelling, bound by 00b4ac10

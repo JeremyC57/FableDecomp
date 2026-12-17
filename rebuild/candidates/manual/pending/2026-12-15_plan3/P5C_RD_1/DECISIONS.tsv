@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+0122dedc	__real@00000000	compiler	retail .rdata bytes 00000000 (0.0f); one address shared by game and libpk TUs (COMDAT literal pool); no PDB data / public name; VC7.1 probe: return 0.0f -> fld [__real@00000000]	C
+01238e00	__real@3b360b61	compiler	retail .rdata bytes 610b363b (1/360 as float); shared by unrelated TUs; no PDB name	C
+0128f608	__real@40c90fdb	compiler	retail .rdata bytes db0fc940 (2*pi as float); shared by game (00b4ac10) and libpk (00c0b4c0, 00c2d520) TUs; no PDB name	C
