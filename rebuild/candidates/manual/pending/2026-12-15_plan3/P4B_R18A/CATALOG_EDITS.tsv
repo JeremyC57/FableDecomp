@@ -1,0 +1,10 @@
+address	field	old	new
+0057f846	Module	_global	CDefPointer<const CSpecialAbilitiesDrunkennessDef>
+0057f875	Module	_global	CDefPointer<const CHeroDef>
+0057f8d1	Module	_global	CDefPointer<const CInterestingToVillagersDef>
+00592e40	Module	_global	CDefPointer<const CLightDef>
+00592e6f	Module	_global	CDefPointer<const CGiftDef>
+00592e9e	Module	_global	CDefPointer<const CAppearanceModifierDef>
+00592ee3	Module	_global	CDefPointer<const CBonusItemDef>
+00592f12	Module	_global	CDefPointer<const CContextSensitiveItemDef>
+00592f41	Module	_global	CDefPointer<const COpinionOfHeroDef>

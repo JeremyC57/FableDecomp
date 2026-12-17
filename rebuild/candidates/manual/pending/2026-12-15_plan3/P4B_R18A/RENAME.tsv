@@ -1,0 +1,10 @@
+old	new	address	note
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSpecialAbilitiesDrunkennessDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0057f846	the self (respell_batch)
+?Assign@CIVCP@@QAEXPBU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0057f875	the self (respell_batch)
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCInterestingToVillagersDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	0057f8d1	the self (respell_batch)
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCLightDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592e40	the self (respell_batch)
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCGiftDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592e6f	the self (respell_batch)
+?Assign@CIVCP@@QAEXPBU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592e9e	the self (respell_batch)
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCBonusItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592ee3	the self (respell_batch)
+?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592f12	the self (respell_batch)
+?Assign@CIVCP@@QAEXPBU1@@Z	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionOfHeroDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	00592f41	the self (respell_batch)
