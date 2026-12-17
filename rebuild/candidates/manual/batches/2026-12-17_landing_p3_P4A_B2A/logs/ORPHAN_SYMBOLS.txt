@@ -1,0 +1,5 @@
+?AddEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	0076d1b0
+?LoadAllEventPackages@CInputManager@@QAEXABVCVersion@@AAVCDiskFileWin32@@@Z	009f5d70
+?Sizeof@CManagedTexture@@QAEJXZ	00a69e60
+?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QBEXAAVCMemoryDataInputStream@@PAW4EWeaponClass@@@Z	00464030
+?UpdateForeground@CEngineLandscapeMap@@QAEHXZ	00bdc510

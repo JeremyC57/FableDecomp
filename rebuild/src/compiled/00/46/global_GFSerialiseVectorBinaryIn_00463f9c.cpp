@@ -1,5 +1,6 @@
 // GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<EWeaponClass>& out) -- read the count, resize, read every element
 // Leaf: ??$GFSerialiseVectorBinaryIn@W4EWeaponClass@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
+// Naming (PLAN5 agent A, P4A_B2A): the callee 0x00464030 binds its self spelling ?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWeaponClass@@@Z (the callee row's own leaf; was ?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QBEXAAVCMemoryDataInputStream@@PAW4EWeaponClass@@@Z).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00463F9C, 148 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
 // Identity (proven): its only caller is CPersistContext::TransferBinary 0x00463F3C (load arm), which CMeleeCombatAbilityDef::Transfer 0x00463BFF applies to its member at +0x50: Ego_r.pdb CMeleeCombatAbilityDef::ValidWeaponClasses (+84, the only vector after the 61-byte CParentDefClassBase) is vector<EWeaponClass>; CCombatAbilityBlockDefBase::Transfer 0x00465C54 also calls it.
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (the count read's slow path), vector<EWeaponClass>::resize(n, const
@@ -52,7 +53,7 @@ template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<EWeaponClass> {
     EWeaponClass DefaultVal;
     CPersistTraits() : DefaultVal(EWeaponClass(0)) { }
-    void TransferBinaryIn(CMemoryDataInputStream& stream, EWeaponClass* out) const;   // 0x00464030
+    void TransferBinaryIn(CMemoryDataInputStream& stream, EWeaponClass& out);   // 0x00464030
 };
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
 {
@@ -68,6 +69,6 @@ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::v
     ReadCount(static_cast<CMemoryDataInputStreamReader&>(stream), &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
+        traits.TransferBinaryIn(stream, out[i]);
 }
 template void __fastcall GFSerialiseVectorBinaryIn<EWeaponClass>(CMemoryDataInputStream& stream, std::vector<EWeaponClass>& out);

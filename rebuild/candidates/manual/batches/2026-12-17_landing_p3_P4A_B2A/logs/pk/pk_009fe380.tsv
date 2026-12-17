@@ -1,0 +1,5 @@
+# leaf ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z  source_a=yes  
+EQ	EQ	00a00600	c	pickany	25	25	n	n	??0CManagedTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?Sizeof@CFrameMember@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CFrameMember@@QAE@PAVCResource@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?Sizeof@CFrameData@CGraphicInfoFrame@@QAEJXZ

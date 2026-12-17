@@ -1,0 +1,1 @@
+HEAD	009fe380 (pickany) v 0x00A00600 (strong): ??0CManagedTexture@@QAE@XZ

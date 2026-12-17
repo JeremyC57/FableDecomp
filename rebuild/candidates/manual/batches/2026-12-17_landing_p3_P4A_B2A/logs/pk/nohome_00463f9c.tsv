@@ -1,0 +1,7 @@
+??0?$CPersistTraits@W4EWeaponClass@@@@QAE@XZ
+??A?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAW4EWeaponClass@@I@Z
+?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?begin@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEPAW4EWeaponClass@@XZ
+?resize@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEXI@Z

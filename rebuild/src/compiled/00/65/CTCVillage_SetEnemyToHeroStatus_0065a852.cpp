@@ -1,4 +1,5 @@
 #pragma optimize("s", on)
+// Naming (PLAN5 agent A, P4A_B2A): the callee 0x0076D1B0 binds its self spelling ?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z (the callee row's own leaf; was ?AddEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z).
 // CTCVillage::SetEnemyToHeroStatus() -- through the village thing's enemy component (interface 73): add the hero as an enemy while the village stance is hostile (1) and the hero is alive, else remove the hero from its enemies
 // Leaf: ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
@@ -38,7 +39,7 @@ class CPlayer { public:
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
 class CTCEnemy { public:
-    void AddEnemyThing(CThing* enemy);          // 0x0076D1B0
+    void AddEnemyThing(const CThing* enemy);    // 0x0076D1B0
     void RemoveEnemyThing(CThing* enemy);       // 0x0076CC00
 };
 

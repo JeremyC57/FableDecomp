@@ -1,5 +1,6 @@
 // CGraphicInfoFrame::CFrameData::CFrameData(const CGraphicInfoFrame*) -- construct frame resources and register resource size with the graphic bank
 // Leaf: ??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+// Naming (PLAN5 agent A, P4A_B2A): the callee 0x00A69E60 binds its self spelling ?Sizeof@CManagedTexture@@QBEKXZ (the callee row's own leaf; was ?Sizeof@CManagedTexture@@QAEJXZ).
 // Retail009fe380181bytes. Actual flattened CResource/CResourceList/CGraphicFrame headers; absent CFrameData/CManagedTexture headers modeled from PDB.
 // Bank native ResourceBank+164, CurrentFrame+194; donor bank base shrinks by STL layout differences.
 // Callees CResource ctor009fbec0,CBase ctor0099a2d0,GraphicFrameData::Sizeof009fcbf0,ManagedTexture::Sizeof00a69e60,SetResourceSize009fbf20,ResourceBank::AddResource009fc380.
@@ -17,7 +18,7 @@ struct CBaseNative {void* Vtable;CBaseNative();}; //0099a2d0
 class CManagedTexture : public CBaseNative { public:
  void* Data;
  CManagedTexture(){Vtable=g_ManagedTextureVtable;Data=0;}
- long Sizeof(); //00a69e60
+ unsigned long Sizeof() const; //00a69e60
 };
 struct CResourceNative : CResource {CResourceNative();void SetResourceSize(unsigned long);}; //009fbec0,009fbf20
 class CResourceBank { public:void* Vtable;CResourceList ResourceList;void AddResource_009fc380(CResource*);}; //009fc380

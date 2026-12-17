@@ -13411,7 +13411,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z	009f3230	009f37e0
 ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	009f33e0	009f4120
 ?IsEventInQueue@CInputManager@@QBE_NABVCInputEvent@@@Z	009f4d40	009f50a0
-?LoadAllEventPackages@CInputManager@@QAEXABVCVersion@@AAVCDiskFileWin32@@@Z	009f5d70	009f5e10
+?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z	009f5d70	009f5e10
 ?InsertGrow@CRetailVector_CInputEvent@@QAEXPAVCInputEvent@@ABV2@ABUSScalarTag@@K_N@Z	009f6ac0	009f6d50
 ??0CInputEventPackage@@QAE@ABV0@@Z	009f69b0	009f6ed0
 ?__destroy_aux@@YIXPAVCInputEventPackage@@0ABU__false_type@@@Z	009f6e00	009f6ed0
@@ -15393,7 +15393,7 @@ _s_NoGroupAnimFilter_01382438	01382438	01229a10
 ??4?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAV01@ABV01@@Z	00432ee9	0045d2fc
 ??$_M_allocate_and_copy@PBM@?$vector@MV?$allocator@M@std@@@std@@IAEPAMIPBM0@Z	0045f008	0045ef2d
 ?_M_clear@?$vector@MV?$allocator@M@std@@@std@@IAEXXZ	00440070	0045ef2d
-?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QBEXAAVCMemoryDataInputStream@@PAW4EWeaponClass@@@Z	00464030	00463f9c
+?TransferBinaryIn@?$CPersistTraits@W4EWeaponClass@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWeaponClass@@@Z	00464030	00463f9c
 ?resize@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEXIABW4EWeaponClass@@@Z	00464093	00463f9c
 ??$uninitialized_fill_n@PAVCBrainUpdateZone@@IV1@@std@@YIPAVCBrainUpdateZone@@PAV1@IABV1@@Z	00466f54	00466e1e
 ?_M_insert_overflow@?$vector@VCBrainUpdateZone@@V?$allocator@VCBrainUpdateZone@@@std@@@std@@IAEXPAVCBrainUpdateZone@@ABV3@ABU__false_type@2@I_N@Z	00466f74	00466e1e
@@ -33804,7 +33804,7 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?AreThingsAllies@@YI_NPBVCThing@@0@Z	0076d4f0	0064a1ae
 ?AreThingsEnemies@@YI_NPBVCThing@@0@Z	0076d2f0	0064a1ae
 ?erase@CRetailThingPointerList@@QAE?AUiterator@1@U21@@Z	006550e2	0064a1ae
-?AddEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	0076d1b0	0065a852
+?AddEnemyThing@CTCEnemy@@QAEXPBVCThing@@@Z	0076d1b0	0065a852
 ?RemoveEnemyThing@CTCEnemy@@QAEXPAVCThing@@@Z	0076cc00	0065a852
 ?Evict@CTCDummyVillager@@QAEXXZ	0065f01d	0065b2c4
 ??$IS_THING_DEAD@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z	0065d639	0065b349
@@ -35910,7 +35910,7 @@ _output_nav_data	013d277d	00a16050
 ?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ	00bd9ac0	00b68610
 ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	00bdc180	00b68610
 ?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ	00bdc020	00b68610
-?UpdateForeground@CEngineLandscapeMap@@QAEHXZ	00bdc510	00b68610
+?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	00bdc510	00b68610
 ?RenderSpriteTrail@CEnginePrimitiveManagerSpriteTrails@@QAEXABVCEngineInternalPrimitiveSpriteTrail@@_N@Z	00bca950	00bcb800
 ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A	01436e98	00bcb800
 ?g_renderStateDefault_01396fb8@@3KA	01396fb8	00bcb800
@@ -44034,7 +44034,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Shutdown@CScriptDefinitionManager@@QAEXXZ	00c3e580	00c3f380
 ?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ	00c3c720	00c331a0
 ?Shutdown_00c40800@CScriptDefinitionManager@@QAEXXZ	00c40800	00c3cec0
-?Sizeof@CManagedTexture@@QAEJXZ	00a69e60	009fe380
+?Sizeof@CManagedTexture@@QBEKXZ	00a69e60	009fe380
 ?Sizeof@CTextEntry@NGameText@@QBEKXZ	009c7d90	009c8de0
 ?Sizeof_00a43960@C3DMesh2@@QBEKXZ	00a43960	00a42af0
 ?StartCountdownTimer@CWorld@@QAEXJ@Z	0049d8b0	0088f8d0

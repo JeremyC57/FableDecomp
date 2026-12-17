@@ -1,0 +1,11 @@
+# leaf ?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekRenderingTechnique@CEngineShadowRenderer@@QBE?AW4EShadowRenderingTechnique@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_List_iterator@@QAE@PAU_List_node@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D_List_iterator@@QBEAAPAVCEngineMap@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E_List_iterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_List_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CEngineMapList@@QAE?AU_List_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CEngineMapList@@QAE?AU_List_iterator@@XZ

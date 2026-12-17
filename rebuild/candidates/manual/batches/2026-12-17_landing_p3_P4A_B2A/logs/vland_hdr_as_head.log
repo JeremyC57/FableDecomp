@@ -1,0 +1,36 @@
+addr       parity           behav  name
+0065a852   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065a852   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065a852   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+0065a852   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065a852   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a852   RELOCATION_MATCH PASS   SetEnemyToHeroStatus
+009fe380   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+009fe380   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+009fe380   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009fe380   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+009fe380   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+009fe380   WARN RELOC_NAME: ??0CResourceNative@@QAE@XZ -> 009fbec0 labelled 'CResource::CResource'
+009fe380   WARN RELOC_NAME: ??0CBaseNative@@QAE@XZ -> 0099a2d0 labelled 'CBaseClass::CBaseClass'
+009fe380   RELOCATION_MATCH PASS   CFrameData
+00b68610   WARN SHARED_HEADER_AVAILABLE CLandscapeGPUUpdateQueue (engine/CLandscapeGPUUpdateQueue.h)
+00b68610   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00b68610   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b68610   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b68610   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00b68610   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00b68610   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b68610   RELOCATION_MATCH PASS   FrameStart
+009f5e10   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009f5e10   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009f5e10   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5e10   RELOCATION_MATCH PASS   StreamInputsFromFile
+00463f9c   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00463f9c   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<EWeaponClass>
+
+WINS: 5
+  0065a852 RELOCATION_MATCH CTCVillage::?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ
+  009fe380 RELOCATION_MATCH CGraphicInfoFrame::CFrameData::??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z
+  00b68610 RELOCATION_MATCH CEngineLandscapeRenderer::?FrameStart@CEngineLandscapeRenderer@@UAEXABVCEngineComponentParams@@@Z
+  009f5e10 RELOCATION_MATCH CInputManager::?StreamInputsFromFile@CInputManager@@QAEXABVCVersion@@ABVCWideString@@@Z
+  00463f9c RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@W4EWeaponClass@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z

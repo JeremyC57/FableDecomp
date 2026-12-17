@@ -1,4 +1,5 @@
 // Flags: 
+// Naming (PLAN5 agent A, P4A_B2A): the callee 0x00BDC510 binds its self spelling ?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ (the callee row's own leaf; was ?UpdateForeground@CEngineLandscapeMap@@QAEHXZ).
 // CEngineLandscapeRenderer::FrameStart(const CEngineComponentParams& params) -- per-frame landscape update: pick the current
 //   vertex-buffer / shader set by the render settings' mode (2 = alternate set), then (if the params ask for a landscape update)
 //   run the memory manager's FrameStart, open two render-state capture blocks, take the sub-frame time plus the renderer's
@@ -38,7 +39,7 @@ class CEngineLandscapeMap { public:
     // Naming (NF439 gen, 2026-11-25): callee 0x00BDC180 binds its PDB spelling ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z (T1 target; was ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAEHPAVCLandscapeGPUUpdateQueue@@N_N@Z).
     LS_LOADING_STATUS UpdateBackgroundLOD(CLandscapeGPUUpdateQueue& queue, double time, bool force);
     void UpdateBackgroundTesselation();                                                   // 0x00BDC020
-    int  UpdateForeground();                                                              // 0x00BDC510
+    LS_LOADING_STATUS UpdateForeground();                                                 // 0x00BDC510
 };
 class CEngineMap { public: CEngineLandscapeMap* LandscapeMap; };
 
