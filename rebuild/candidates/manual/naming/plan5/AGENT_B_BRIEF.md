@@ -71,7 +71,20 @@ You resume exactly where round 19 stopped (2026-12-17). The rules, the gate, and
    lane sections of the PLAN4 brief. Then build straight from your pause note, with no new survey.
 
 ## Work order
-**Round 22 (2026-12-17): template-group units moved from lane C.** Round 21 handed over P4B_R21B (11 moves, landed 88c30542cf) and
+**Round 23 (2026-12-17): continue the template-group units.** Round 22 handed over P4B_R22A (landed 1498524be1, 8 moves), P4B_R22B
+(3e2cea7568, 5 moves) and P4B_R22C (e288fbdb6f, 5 moves). `$S/p4b/PAUSE_STATE.md` and `$S/p4b/r22/` are the exact state. Worktree
+`$S/wt_p4b23` (absolute path, `sed s/wt_p4b22/wt_p4b23/g`); base it on origin/FullDecomp after R22C has landed (`$S/landq.done`).
+Stale-list rule, orphan cl.exe check and disk rule as before (delete your own gate/dry/out folders after each hand-off; under 3 GB
+free, clean your own lane and tell main).
+1. **Coordinator ruling, 0x004CBED0:** drop it again (LEFT, FINDINGS line). land_check does not get a gain-only EXPECTED_MOVES mode for one
+   row. Build the small kit from your `r22/c/probe/` bodies: 0x00680750 with the Codex `_Push_heap` records 0x00680460 / 0x004CFD80 as
+   listed riders (no Codex source changed; mark them riders in the README), plus 0x00A5A580 and 0x00A20750.
+2. **Then the units largest first:** `CIntelligentPointer<>` (36), `NInventory::CTCInventoryBase` (33), `GFSerialiseMapBinaryOut<>()` (27),
+   the `__pop_heap<>()` / `pair<>` sort TUs, `NGraphicAppearance::CTCGraphicAppearance` (16), `CCharString` (15),
+   `FindMostRecentMessage<>()` (14), then the rest by size (`r22/scope.tsv`). The round-22 header rules, B-family-first order and
+   one-failed-round skip rule hold.
+
+**Round 22 (2026-12-17), done. Template-group units moved from lane C.** Round 21 handed over P4B_R21B (11 moves, landed 88c30542cf) and
 P4B_R21D (8 moves). Lane B's own families are spent or closed: D5b and D7 placeholder-T instances stay documented stand-ins, C5's 359
 folded variants stay open without a build, C6 stays paused. Lane C had 1,370 open records in template `group:` units; 1,288 of them
 (every `group:` unit except the CDefinitionManager GetDef / GetSubDef, `_$E` initializer and CDynamicObjectHeap groups) are now yours:
