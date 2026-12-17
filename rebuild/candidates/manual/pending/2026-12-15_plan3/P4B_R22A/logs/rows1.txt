@@ -1,0 +1,6 @@
+004cd130|0|engine/CVectorMap.h;engine/ETCInterfaceType.h|class CTCBase;|ETCInterfaceType|CTCBase*|CKeyPairCompareLess
+00680e00|0|engine/CVectorMap.h;engine/EReactionSpeechType.h||EReactionSpeechType|long|CKeyPairCompareLess
+0088cea0|0|D:FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26;engine/CKeyPairCompareGreater.h|class CAIStateGroupBase;|long|CAIStateGroupBase*|CKeyPairCompareGreater
+009b5bb0|0|engine/CVectorMap.h||unsigned long|long|CKeyPairCompareLess
+009b5c10|0|engine/CVectorMap.h||unsigned long|unsigned long|CKeyPairCompareLess
+00a83600|1|engine/CCountedPointer.h;engine/CVectorMap.h|class CNavConnectorNode;|long|CCountedPointer<CNavConnectorNode>|CKeyPairCompareLess
