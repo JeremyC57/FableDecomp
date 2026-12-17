@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00741370	?CModeScreamerAggressive_scalar_deleting_destructor@@YIPAXPAUCModeScreamerAggressive@@HI@Z	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	?CModeScreamerAggressive_dtor@@YIXPAUCModeScreamerAggressive@@@Z	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ
+008ac4b0	?CModeScreamerSuperAttack_scalar_deleting_destructor@@YIPAXPAUCModeScreamerSuperAttack@@HI@Z	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	?CModeScreamerSuperAttack_dtor@@YIXPAUCModeScreamerSuperAttack@@@Z	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ

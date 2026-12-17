@@ -1,0 +1,6 @@
+old	new	address	note
+?CModeScreamerAggressive_scalar_deleting_destructor@@YIPAXPAUCModeScreamerAggressive@@HI@Z	??_GCModeScreamerAggressive@NCreatureMode@@UAEPAXI@Z	00741370	the self (respell_batch)
+?CModeScreamerAggressive_dtor@@YIXPAUCModeScreamerAggressive@@@Z	??1CModeScreamerAggressive@NCreatureMode@@UAE@XZ	00741370	the call / reference to 0x00741390 (respell_batch)
+?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z	?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z	007e0750	the call / reference to 0x0085F470 (respell_batch)
+?CModeScreamerSuperAttack_scalar_deleting_destructor@@YIPAXPAUCModeScreamerSuperAttack@@HI@Z	??_GCModeScreamerSuperAttack@NCreatureMode@@UAEPAXI@Z	008ac4b0	the self (respell_batch)
+?CModeScreamerSuperAttack_dtor@@YIXPAUCModeScreamerSuperAttack@@@Z	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ	008ac4b0	the call / reference to 0x008AC4D0 (respell_batch)
