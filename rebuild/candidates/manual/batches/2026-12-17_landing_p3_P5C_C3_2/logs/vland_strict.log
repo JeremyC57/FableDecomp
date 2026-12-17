@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0088fa80   RELOCATION_MATCH PASS   SetPlayerUsingMeleeDummies
+0088fa90   RELOCATION_MATCH PASS   GetPlayerUsingMeleeDummies
+0088faa0   RELOCATION_MATCH PASS   SetPlayerUsingRangedDummies
+0088fab0   RELOCATION_MATCH PASS   GetPlayerUsingRangedDummies
+0088fac0   RELOCATION_MATCH PASS   SetPlayerUsingWillDummies
+0088fad0   RELOCATION_MATCH PASS   GetPlayerUsingWillDummies
+0088fb20   RELOCATION_MATCH PASS   SetPrizeTavernTable
+0088fb30   RELOCATION_MATCH PASS   GetPrizeTavernTable
+0088fbc0   RELOCATION_MATCH PASS   SetSpotTheAdditionBeaten
+0088fbd0   RELOCATION_MATCH PASS   GetSpotTheAdditionBeaten
+
+WINS: 10
+  0088fa80 RELOCATION_MATCH CGameScriptInterface::?CGameScriptInterface_SetPlayerUsingMeleeDummies@@YGXE@Z
+  0088fa90 RELOCATION_MATCH CGameScriptInterface::?GetPlayerUsingMeleeDummies@CGameScriptInterface@@UAE_NXZ
+  0088faa0 RELOCATION_MATCH CGameScriptInterface::?CGameScriptInterface_SetPlayerUsingRangedDummies@@YIXPAVCGameScriptInterface@@HE@Z
+  0088fab0 RELOCATION_MATCH CGameScriptInterface::?GetPlayerUsingRangedDummies@CGameScriptInterface@@UAE_NXZ
+  0088fac0 RELOCATION_MATCH CGameScriptInterface::?SetPlayerUsingWillDummies@CGameScriptInterface@@UAEX_N@Z
+  0088fad0 RELOCATION_MATCH CGameScriptInterface::?CGameScriptInterface_GetPlayerUsingWillDummies@@YA_NPAX@Z
+  0088fb20 RELOCATION_MATCH CGameScriptInterface::?SetPrizeTavernTable@CGameScriptInterface@@UAEX_N@Z
+  0088fb30 RELOCATION_MATCH CGameScriptInterface::?GetPrizeTavernTable@CGameScriptInterface@@UAE_NXZ
+  0088fbc0 RELOCATION_MATCH CGameScriptInterface::?CGameScriptInterface_SetSpotTheAdditionBeaten@@YIXPAVCGameScriptInterface@@HE@Z
+  0088fbd0 RELOCATION_MATCH CGameScriptInterface::?GetSpotTheAdditionBeaten@CGameScriptInterface@@UAE_NXZ

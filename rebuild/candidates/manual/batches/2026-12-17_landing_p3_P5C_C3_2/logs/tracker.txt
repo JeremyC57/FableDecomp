@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	013833d0	split_unknown	->	agree_pdb	1	
+MOVE	013bae18	split_unknown	->	agree_pdb	1	
+MOVE	013bae19	split_unknown	->	agree_pdb	1	
+MOVE	013bae1a	split_unknown	->	agree_pdb	1	
+MOVE	013bae25	split_unknown	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,19 @@
+orphan check: 15 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15936 live self addresses added)
+orphan check: 15 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?g_PlayerUsingMeleeDummies@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_PlayerUsingRangedDummies@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_PlayerUsingWillDummies@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_PrizeTavernTable@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_SpotTheAdditionBeaten@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bTavernPrizesEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bTavernScoreReported@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_dummyTypeInUse0@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_dummyTypeInUse1@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_dummyTypeInUse2@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_playerUsingMeleeDummies@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_playerUsingRangedDummies@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_playerUsingWillDummies@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_prizeTavernTable@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_spotTheAdditionBeaten@@3EA: 0 landed objects define or reference it, 0 not cleared

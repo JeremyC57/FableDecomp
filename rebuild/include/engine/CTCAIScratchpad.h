@@ -96,6 +96,18 @@ public:
  static long BettingAmount;
  static bool CountBetMoneyDown;
 #endif
+#ifdef FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+ // Ego_d.pdb S_PUB32 static members (one PDB set: ghidra_out/egod_carved_names.tsv ?<Name>@CTCAIScratchpad@@2_NA). Native bytes pinned by
+ // the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 (Ego_d ?Set<Name>/?Get<Name>@CGameScriptInterface) that write / read them.
+ static bool PlayerUsingMeleeDummies;   // 0x013BAE18
+ static bool PlayerUsingRangedDummies;  // 0x013BAE19
+ static bool PlayerUsingWillDummies;    // 0x013BAE1A
+ static bool CheapHeadLooking;          // 0x013BAE1B
+ static bool QuitTavernGame;            // 0x013BAE1C
+ static bool SpotTheAdditionBeaten;     // 0x013BAE25
+ static bool PrizeTavernTable;          // 0x013833D0
+ static bool BoastingEnabled;           // 0x013833D8
+#endif
 #ifdef FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
  void SetTargetingDistanceOffset(float distance){TargetingDistanceOffset=distance;}
 #endif

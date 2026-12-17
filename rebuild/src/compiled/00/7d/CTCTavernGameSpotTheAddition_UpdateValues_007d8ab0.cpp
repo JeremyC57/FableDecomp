@@ -21,7 +21,7 @@
 #undef CTCHeroStats
 class CTCBase;
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/ETCInterfaceType.h"                         // CTCBase interface type (the shared enum; was a local empty enum)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
@@ -66,8 +66,11 @@ private: public:
     CPlayerManager* PlayerManager;           // +0x1c
     const CPlayerManager& PeekPlayerManager() const { return *PlayerManager; }   // FableWin.pdb ?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ
 };
-extern bool g_bTavernPrizesEnabled;                // 0x013833D0
-extern bool g_bTavernScoreReported;                // 0x013BAE25
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+// PrizeTavernTable: was extern bool g_bTavernPrizesEnabled;                // 0x013833D0
+// SpotTheAdditionBeaten: was extern bool g_bTavernScoreReported;                // 0x013BAE25
 
 class CPrizeScoreDef { public:
     unsigned char _pad_0x00[0x28];
@@ -121,7 +124,7 @@ bool CTCTavernGameSpotTheAddition::UpdateValues()
     CDefPointer<const CTavernGameDef> def;
     GetDef(&def);
     if (GameWon) {
-        if (g_bTavernPrizesEnabled && !stats->PrizeGivenGuessTheAddition && Score <= def->PrizeScores[0].Score) {
+        if (CTCAIScratchpad::PrizeTavernTable && !stats->PrizeGivenGuessTheAddition && Score <= def->PrizeScores[0].Score) {
             stats->PrizeGivenGuessTheAddition = true;
             GivePrize();
         }
@@ -130,7 +133,7 @@ bool CTCTavernGameSpotTheAddition::UpdateValues()
         hero->GetInterface(&scoreboard, 0x10d);
         scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0x14, Score, true);
         scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0x1c, (float)NumConsecutiveRoundsWon, false);
-        g_bTavernScoreReported = true;
+        CTCAIScratchpad::SpotTheAdditionBeaten = true;
         if (stats->BestTimeGuessTheAddition == 0.0f || Score < stats->BestTimeGuessTheAddition) {
             stats->BestTimeGuessTheAddition = Score;
             return true;

@@ -1,0 +1,28 @@
+addr       parity           behav  name
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameSpotTheAddition (engine/CTCTavernGameSpotTheAddition.h)
+007d8ab0   RELOCATION_MATCH PASS   UpdateValues
+00929f70   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ApprenticeHero (engine/CAIStateGroup_ApprenticeHero.h)
+00929f70   RELOCATION_MATCH PASS   IsDummyTypeLegal
+0092a0c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0092a0c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092a0c0   WARN RELOC_NAME: ?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z -> 00929fc0 labelled 'CAIStateGroup_ApprenticeHero::GetObjectWithScriptName'
+0092a0c0   RELOCATION_MATCH PASS   GetDummy
+0092a220   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0092a220   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0092a220   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092a220   RELOCATION_MATCH PASS   MoveToAppropriateDummy
+
+WINS: 4
+  007d8ab0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ
+  00929f70 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@SG_NJ@Z
+  0092a0c0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ
+  0092a220 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?MoveToAppropriateDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ

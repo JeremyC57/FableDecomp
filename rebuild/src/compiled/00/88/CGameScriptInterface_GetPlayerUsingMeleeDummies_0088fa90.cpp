@@ -3,8 +3,12 @@
 //   free stand-in ?CGameScriptInterface_GetPlayerUsingMeleeDummies@@YI_NPBUCGameScriptInterface@@@Z); the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names this PDB member here.
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"   // switch route: the real class model
-extern bool g_PlayerUsingMeleeDummies;
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+// PlayerUsingMeleeDummies: was extern bool g_PlayerUsingMeleeDummies;
 bool CGameScriptInterface::GetPlayerUsingMeleeDummies()
 {
-    return g_PlayerUsingMeleeDummies;
+    return CTCAIScratchpad::PlayerUsingMeleeDummies;
 }

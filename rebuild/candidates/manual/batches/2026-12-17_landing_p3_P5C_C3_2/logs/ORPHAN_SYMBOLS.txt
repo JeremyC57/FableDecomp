@@ -1,0 +1,15 @@
+?g_PlayerUsingMeleeDummies@@3_NA	013bae18
+?g_PlayerUsingRangedDummies@@3EA	013bae19
+?g_PlayerUsingWillDummies@@3_NA	013bae1a
+?g_PrizeTavernTable@@3_NA	013833d0
+?g_SpotTheAdditionBeaten@@3_NA	013bae25
+?g_bTavernPrizesEnabled@@3_NA	013833d0
+?g_bTavernScoreReported@@3_NA	013bae25
+?g_dummyTypeInUse0@@3_NA	013bae18
+?g_dummyTypeInUse1@@3_NA	013bae19
+?g_dummyTypeInUse2@@3_NA	013bae1a
+?g_playerUsingMeleeDummies@@3EA	013bae18
+?g_playerUsingRangedDummies@@3_NA	013bae19
+?g_playerUsingWillDummies@@3EA	013bae1a
+?g_prizeTavernTable@@3EA	013833d0
+?g_spotTheAdditionBeaten@@3EA	013bae25

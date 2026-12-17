@@ -1,3 +1,4 @@
+// Leaf: ?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ
 // CAIStateGroup_ApprenticeHero::GetDummy() -- starting from a random dummy type, pick the first free type whose dummy can be found
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092A0C0, length 346 bytes.
 // Callees: GetPWorldSeed @ 0x008FCFD0, GFROR13 @ 0x00497890, the vector-map lower_bound inlined (interface 0xAA, bit 10 of
@@ -69,9 +70,13 @@ class CAIBrain { public:
 };
 long __fastcall GFROR13(unsigned long);   // 0x00497890
 
-extern bool g_dummyTypeInUse0;                  // 0x013BAE18
-extern bool g_dummyTypeInUse1;                  // 0x013BAE19
-extern bool g_dummyTypeInUse2;                  // 0x013BAE1A
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+// PlayerUsingMeleeDummies: was extern bool g_dummyTypeInUse0;                  // 0x013BAE18
+// PlayerUsingRangedDummies: was extern bool g_dummyTypeInUse1;                  // 0x013BAE19
+// PlayerUsingWillDummies: was extern bool g_dummyTypeInUse2;                  // 0x013BAE1A
 
 inline CCharString GetDummyName(long type)
 {
@@ -97,9 +102,9 @@ struct CAIStateGroupApprenticeHeroMethods : CAIStateGroup_ApprenticeHero {
     static bool IsDummyTypeLegal(long dummyType)
     {
         switch (dummyType) {
-        case 0: return !g_dummyTypeInUse0;
-        case 1: return !g_dummyTypeInUse1;
-        case 2: return !g_dummyTypeInUse2;
+        case 0: return !CTCAIScratchpad::PlayerUsingMeleeDummies;
+        case 1: return !CTCAIScratchpad::PlayerUsingRangedDummies;
+        case 2: return !CTCAIScratchpad::PlayerUsingWillDummies;
         }
         return false;
     }

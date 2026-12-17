@@ -75,16 +75,20 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
-extern bool g_dummyTypeInUse0;                  // 0x013BAE18
-extern bool g_dummyTypeInUse1;                  // 0x013BAE19
-extern bool g_dummyTypeInUse2;                  // 0x013BAE1A
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+// PlayerUsingMeleeDummies: was extern bool g_dummyTypeInUse0;                  // 0x013BAE18
+// PlayerUsingRangedDummies: was extern bool g_dummyTypeInUse1;                  // 0x013BAE19
+// PlayerUsingWillDummies: was extern bool g_dummyTypeInUse2;                  // 0x013BAE1A
 struct CAIStateGroupApprenticeHeroMethods : CAIStateGroup_ApprenticeHero {
     static bool IsDummyTypeLegal(long dummyType)
     {
         switch (dummyType) {
-        case 0: return !g_dummyTypeInUse0;
-        case 1: return !g_dummyTypeInUse1;
-        case 2: return !g_dummyTypeInUse2;
+        case 0: return !CTCAIScratchpad::PlayerUsingMeleeDummies;
+        case 1: return !CTCAIScratchpad::PlayerUsingRangedDummies;
+        case 2: return !CTCAIScratchpad::PlayerUsingWillDummies;
         }
         return false;
     }
