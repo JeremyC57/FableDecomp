@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004bbfc0	split_fixable	->	agree_pdb	1	?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z
+MOVE	004bbfd0	split_fixable	->	agree_pdb	1	?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z
+MOVE	013b8a08	agree_descriptive	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

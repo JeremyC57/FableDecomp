@@ -1,0 +1,3 @@
+?fn_004bbfd0@@YIXPAX@Z	004bbfd0
+?g_CurrentThingManager@@3PAXA	013b8a08
+?g_thingmgr@@3PAXA	013b8a04

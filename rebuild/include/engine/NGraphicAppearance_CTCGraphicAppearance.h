@@ -76,6 +76,9 @@ class CEngineMeshEffect; class C3DAnimationInterpolator; class C3DPositionInterp
 #include "engine/CIVCountedPointer.h"
 class CEngineMeshEffect;
 #endif
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS
+class CGraphicDataBank; class CMeshDataBank;
+#endif
 namespace NGraphicAppearance {
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PASS23
 // Both original enum records; full entry permits normal empty-map lifetimes.
@@ -443,6 +446,22 @@ public:
 public:
     virtual void BulletTimeFrameUpdate();                    // slot 10, 0x004C5D70
 #endif // FABLE_RETAIL_CTCGRAPHICAPPEARANCE_VSLOTS3
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS
+    // Opt-in (PLAN6 producer P3, kit P3_TCGA_1; add-only, off by default, static members only: no layout change, no vftable slot).
+    // The two bank setters and the banks they store, PDB spellings:
+    //   ?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z 0x004BBFC0 (Ego_r.pdb)
+    //   ?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z       0x004BBFD0 (Ego_r.pdb)
+    //   ?PGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCGraphicDataBank@@A      0x013B8A08 (Ego_d name set, one PDB)
+    //   ?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A            0x013B8A04
+public:
+    static void FABLE_FASTCALL SetGraphicBank(CGraphicDataBank& bank);
+    static void FABLE_FASTCALL SetMeshBank(CMeshDataBank& bank);
+protected:
+    static CGraphicDataBank* PGraphicBank;
+#if !(defined(FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY) && defined(FABLE_RETAIL_GRAPHIC_DUMMY_PASS29))
+    static CMeshDataBank* PMeshBank;
+#endif
+#endif // FABLE_RETAIL_CTCGRAPHICAPPEARANCE_BANKS
 };
 }
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT

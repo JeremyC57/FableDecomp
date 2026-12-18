@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004bbfc0   RELOCATION_MATCH PASS   SetGraphicBank
+004bbfd0   RELOCATION_MATCH PASS   SetMeshBank
+
+WINS: 2
+  004bbfc0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z
+  004bbfd0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z

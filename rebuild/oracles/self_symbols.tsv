@@ -2537,8 +2537,8 @@ address	symbol	status	leaf_given
 004bbba0	??_GCQuestManager@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004bbe10	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z	MATCH	Init
 004bbf00	?GetRenderPositionForThing@?A0xf1fed120@@YI?AVC3DVector@@ABVCThing@@M@Z	RELOCATION_MATCH	?GetRenderPositionForThing@?A0x
-004bbfc0	?SetCurrentThingManager@@YIXPAX@Z	RELOCATION_MATCH	SetCurrentThingManager
-004bbfd0	?fn_004bbfd0@@YIXPAX@Z	RELOCATION_MATCH	SetMeshBank
+004bbfc0	?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z	RELOCATION_MATCH	?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z
+004bbfd0	?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z	RELOCATION_MATCH	?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z
 004bc0e0	?GetRenderPositionInterpolateForThing@@YI?AVC3DPositionInterpolator@@ABVCThing@@@Z	RELOCATION_MATCH	GetRenderPositionInterpolateForThing
 004bc410	?GetFirstPrimitiveWithDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBEPBVCPrimitive@2@ABVCCharString@@@Z	RELOCATION_MATCH	GetFirstPrimitiveWithDummyObject
 004bc4f0	?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z	RELOCATION_MATCH	?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@
