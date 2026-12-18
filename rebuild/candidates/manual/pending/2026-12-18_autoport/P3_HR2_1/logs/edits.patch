@@ -1,0 +1,166 @@
+diff --git a/rebuild/include/engine/CEngineTextureMorph.h b/rebuild/include/engine/CEngineTextureMorph.h
+index e476be3881..7ea33820b9 100644
+--- a/rebuild/include/engine/CEngineTextureMorph.h
++++ b/rebuild/include/engine/CEngineTextureMorph.h
+@@ -156,6 +156,11 @@ protected:
+     CEngineTextureMorph* AddEngineMorph(long original_texture);
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z).
++public:
++    void AddTextureMorph(long, CCompositeBlendDesc const&);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(30, sizeof(CEngineTextureMorphSet) == 0xC);
+ #endif
+diff --git a/rebuild/include/engine/NUISystem_CIME.h b/rebuild/include/engine/NUISystem_CIME.h
+index a9067a1897..0e138c2fe6 100644
+--- a/rebuild/include/engine/NUISystem_CIME.h
++++ b/rebuild/include/engine/NUISystem_CIME.h
+@@ -26,6 +26,12 @@ private:
+     IMEUI_APPEARANCE Appearance;                            // +0x0c
+     CEditBox* PEditBox;                                     // +0x4c
+     bool CancelOnOKClick;                                   // +0x50
++#ifdef FABLE_RETAIL_CIME_SELFROWS_P3_HR2_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00404F40: ?Enable@CIME@NUISystem@@QAEX_N@Z
++public:
++    void Enable(bool enable);
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT(sizeof(NUISystem::CIME) == 84);
+diff --git a/rebuild/include/fable_ime.h b/rebuild/include/fable_ime.h
+index 0a984a739f..c367bc1f28 100644
+--- a/rebuild/include/fable_ime.h
++++ b/rebuild/include/fable_ime.h
+@@ -111,6 +111,11 @@ namespace NUISystem
+         void* editBox_;
+         bool cancelOnOkClick_;
+         fable_u8 padding51_[3];
++#ifdef FABLE_RETAIL_CIME_HPORT_004051C0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Shutdown@CIME@NUISystem@@QAEXXZ).
++public:
++    void Shutdown();
++#endif
+     };
+ }
+ 
+diff --git a/rebuild/src/compiled/00/40/CIME_Enable_00404f40.cpp b/rebuild/src/compiled/00/40/CIME_Enable_00404f40.cpp
+index fe33bc543d..af18d0b718 100644
+--- a/rebuild/src/compiled/00/40/CIME_Enable_00404f40.cpp
++++ b/rebuild/src/compiled/00/40/CIME_Enable_00404f40.cpp
+@@ -8,20 +8,17 @@
+ //
+ // Matching: `enable` is the stack argument after the unused edx register; the two helpers take their
+ // bool in cl, the first as a literal 0, the second as `enable != 0` (`setne`).
+-struct CIME {
+-    unsigned char _pad_0x0[0x8];
+-    char enabled;               // IsInitialised
+-    unsigned char _pad_0x9[0x47];
+-    char CancelOnOKClick;                // CancelOnOKClick (not read here)
+-};
++#define FABLE_RETAIL_CIME_SELFROWS_P3_HR2_1
++#include "engine/NUISystem_CIME.h"
++
+ 
+ // IME UI: clear the composition state / set the enabled state.
+ void __fastcall ImeUi_FinalizeString(bool);   // 0x00CB2C60
+ void __fastcall ImeUi_EnableIme(bool);   // 0x00CB5130
+ 
+-void __fastcall CIME_Enable(CIME* ime, int edx, char enable)
++void NUISystem::CIME::Enable(bool enable)
+ {
+-    if (ime->enabled) {
++    if (IsInitialised) {
+         ImeUi_FinalizeString(0);
+         ImeUi_EnableIme(enable != 0);
+     }
+diff --git a/rebuild/src/compiled/00/40/CIME_Initialise_00405650.cpp b/rebuild/src/compiled/00/40/CIME_Initialise_00405650.cpp
+index 9a59296b03..36212b4aee 100644
+--- a/rebuild/src/compiled/00/40/CIME_Initialise_00405650.cpp
++++ b/rebuild/src/compiled/00/40/CIME_Initialise_00405650.cpp
+@@ -6,6 +6,7 @@
+ // Naming (NF142, 2026-11-20, q4291): the CSystemManagerNative / CDisplayManagerNative stand-ins and the local C2DExtentsI model replaced by
+ //   engine/CSystemManager.h, engine/CDisplayManager.h and engine/C2DExtentsI.h: GetRenderTargetDimensions 0x009BEDC0 is Ego_r.pdb 0x00B242A0 +
+ //   FableWin.pdb 0x03022ED0 ?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ (hidden C2DExtentsI result, `ret 4`), reached through the inline CSystemManager::GetDisplayManager (PDisplayManager Data word +0x60), as GFABoxToVBox 0x009E2020.
++#define FABLE_RETAIL_CIME_HPORT_004051C0
+ #define FABLE_RETAIL_CDISPLAYMANAGER
+ #define FABLE_RETAIL_CSYSTEMMANAGER
+ #define FABLE_RETAIL_SCOPED_PTR
+@@ -79,7 +80,7 @@ FABLE_STATIC_ASSERT(offsetof(IMEUI_APPEARANCE,symbolFont)==0x10);
+ #endif
+ namespace NUISystem {
+ void CIME::Initialise(HWND__* window) {
+- static_cast<NativeCIME*>(this)->Reset();
++ reinterpret_cast<NUISystem::CIME*>((static_cast<NativeCIME*>(this)))->NUISystem::CIME::Shutdown();
+  if(enableIme_) {
+   ImeUiCallback_DrawRect=Callback_DrawRect;
+   ImeUiCallback_Malloc=Callback_malloc;
+diff --git a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp
+index d61ef5f2da..9144761008 100644
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_UpdateTextureMorphs_0071de80.cpp
+@@ -1,6 +1,14 @@
+ // Leaf: ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
+ // CTCHeroMorph::UpdateTextureMorphs() -- rebuilds the hero's texture morphs and composite textures from the current morph strengths, sorts them by priority and pushes them to the hero's texture-morph component
+ // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
++#define FABLE_RETAIL_CARRAY_PUSHBACK
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDENGINEMORPH
++#include "engine/CEngineTextureMorph.h"
+ #include "fable_compiler.h"
+ #include <stdlib.h>
+ class CCharString {
+@@ -246,7 +254,7 @@ void CTCHeroMorph::UpdateTextureMorphs()
+     unsigned count = last - composites.Entries._M_start;
+     CCompositeTextureEntry* entry = composites.Entries._M_start;
+     for (unsigned i = 0; i < count; ++i, ++entry)
+-        maps.Set(entry->Key, entry->Data);
++        reinterpret_cast<CEngineTextureMorphSet*>(&(maps))->CEngineTextureMorphSet::AddTextureMorph(entry->Key, *reinterpret_cast<CCompositeBlendDesc const*>(entry->Data));
+     CThing* thing = Thing;
+     if (thing->HasTC(0x78)) {
+         CTCTextureMorphs* textureMorphs = (CTCTextureMorphs*)thing->GetTC(0x78);
+diff --git a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+index e63385360e..fa5be7236c 100644
+--- a/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
++++ b/rebuild/src/compiled/00/81/CPhysicalPrimitiveCylinder_GetFirstIntersectionWithFiniteLine_00815ba0.cpp
+@@ -58,11 +58,12 @@ struct CPhysicalPrimitiveCylinder {
+     bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
+ };
+ 
++namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
+ bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const
+ {
+     C3DVector bottom;
+     C3DVector top;
+-    GetDummyObjectOriginTransformed(thing, bottom, top);
++    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+     CCylinder cylinder(GetRadius(thing), bottom, top);
+     return cylinder.GetFirstIntersectionWithFiniteLine(start, end, point, normal);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+index c177aa9293..6af8217b60 100644
+--- a/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
++++ b/rebuild/src/compiled/00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetFirstIntersectionWithTriangle_00815c40.cpp
+@@ -58,11 +58,12 @@ struct CPhysicalPrimitiveCylinder {
+     bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
+ };
+ 
++namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
+ bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const
+ {
+     C3DVector bottom;
+     C3DVector top;
+-    GetDummyObjectOriginTransformed(thing, bottom, top);
++    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
+     CCylinder cylinder(GetRadius(thing), bottom, top);
+     return cylinder.GetFirstIntersectionWithTriangle(triangle, point, normal);
+ }
+\ No newline at end of file

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z	008158d0	00815ba0	respell_batch P3_HR2_1: every binder of this spelling is respelt (00815ba0,00815c40)
+delete	?Reset@NativeCIME@NUISystem@@QAEXXZ	004051c0	00405650	respell_batch P3_HR2_1: every binder of this spelling is respelt (00405650)
+delete	?Set@CTextureMapSet@@QAEXJPBE@Z	006ca950	0071de80	respell_batch P3_HR2_1: every binder of this spelling is respelt (0071de80)

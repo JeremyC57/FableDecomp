@@ -1,0 +1,6 @@
+old	new	address	note
+?CIME_Enable@@YIXPAUCIME@@HD@Z	?Enable@CIME@NUISystem@@QAEX_N@Z	00404f40	the self (respell_batch)
+?Reset@NativeCIME@NUISystem@@QAEXXZ	?Shutdown@CIME@NUISystem@@QAEXXZ	00405650	the call / reference to 0x004051C0 (respell_batch)
+?Set@CTextureMapSet@@QAEXJPBE@Z	?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z	0071de80	the call / reference to 0x006CA950 (respell_batch)
+?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	00815ba0	the call / reference to 0x008158D0 (respell_batch)
+?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	00815c40	the call / reference to 0x008158D0 (respell_batch)

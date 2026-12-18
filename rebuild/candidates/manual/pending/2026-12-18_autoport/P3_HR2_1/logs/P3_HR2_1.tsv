@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00404f40	E3	respell	X_self	self_other	?Enable@CIME@NUISystem@@QAEX_N@Z	00404f40	
+004051c0	B5	respell	P_self		?Shutdown@CIME@NUISystem@@QAEXXZ	00405650	
+006ca950	B5	respell	P_self		?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z	0071de80	
+008158d0	B5	respell	P_self		?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	00815ba0,00815c40	
+00888260	B4	respell	P_self		?GetBlendedTheme@CEnvironmentThemeSetDay@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@M@Z	006b4900	

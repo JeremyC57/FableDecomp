@@ -1,0 +1,9 @@
+address	leaf
+00402510	?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+00404c70	?ProcessWinMessage@CIME@NUISystem@@SI_NPAUHWND__@@IIJAAJ@Z
+00404ce0	?FilterMessage@CIME@NUISystem@@SI_NPAUtagMSG@@@Z
+00404f40	?Enable@CIME@NUISystem@@QAEX_N@Z
+00405650	?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z
+0071de80	?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
+00815ba0	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
+00815c40	?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z
