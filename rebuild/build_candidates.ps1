@@ -415412,6 +415412,13 @@ $catalog = @(
         TestSource = '00/90/NCombatSequenceOnStartModules_OnStartContinueAiming_00905c30_test.cpp'
         PassPattern = '00905c30_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00548f40'
+        Module = 'NUISystem::CTextSlider'
+        Source = '00/54/NUISystemCTextSlider_ChangeState_00548f40.cpp'
+        TestSource = '00/54/NUISystemCTextSlider_ChangeState_00548f40_test.cpp'
+        PassPattern = '00548f40_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

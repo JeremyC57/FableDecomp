@@ -1,0 +1,11 @@
+00548f40	??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+00548f40	??A?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCAction@NUISystem@@@@I@Z	listed: unbooked, unreached
+00548f40	??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z	listed: unbooked, unreached
+00548f40	??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ	listed: unbooked, unreached
+00548f40	??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+00548f40	??D?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QBEAAPAVCActionParam@NUISystem@@XZ	listed: unbooked, unreached
+00548f40	?begin@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCAction@NUISystem@@@@XZ	listed: unbooked, unreached
+00548f40	?begin@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@XZ	listed: unbooked, unreached
+00548f40	?front@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEAAPAVCActionParam@NUISystem@@XZ	listed: unbooked, unreached
+00548f40	?size@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00548f40	?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ	listed: unbooked, unreached

@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00548f40	-	->	agree_pdb	1	?ChangeState@CTextSlider@NUISystem@@UAEXK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 25459 landed candidate objects
+orphan check: symbol cache 25458 hits, 1 compiled ($S/orphan_cache)
+  ?ChangeState@CTextSlider@NUISystem@@UAEXK@Z: 2 landed objects define or reference it, 2 not cleared

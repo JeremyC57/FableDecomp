@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00548f40   RELOCATION_MATCH PASS   ChangeState
+
+WINS: 1
+  00548f40 RELOCATION_MATCH NUISystem::CTextSlider::?ChangeState@CTextSlider@NUISystem@@UAEXK@Z

@@ -58765,3 +58765,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ab6b10	CJoystickDX::EnumAndInit	CJoystickDX	unknown	undefined	0		0			discovered	function_partition							
 00905690	NCombatSequenceIsValidModules::IsToLoadRangedWeapon	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
 00905c30	NCombatSequenceOnStartModules::OnStartContinueAiming	NCombatSequenceOnStartModules	unknown	undefined	0		0			discovered	function_partition							
+00548f40	NUISystem::CTextSlider::ChangeState	NUISystem::CTextSlider	unknown	undefined	0		0			discovered	function_partition							
