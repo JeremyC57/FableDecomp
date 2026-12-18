@@ -107,6 +107,8 @@ public:
  static bool SpotTheAdditionBeaten;     // 0x013BAE25
  static bool PrizeTavernTable;          // 0x013833D0
  static bool BoastingEnabled;           // 0x013833D8
+ // Ego_d.pdb S_PUB32 ?TradingPriceMult@CTCAIScratchpad@@2MA (a float; GetTradingPriceMult 0x0088FC10 returns it with fld).
+ static float TradingPriceMult;         // 0x013833D4
 #endif
 #ifdef FABLE_RETAIL_AVOID_REGION_FRAME_PASS29
  void SetTargetingDistanceOffset(float distance){TargetingDistanceOffset=distance;}

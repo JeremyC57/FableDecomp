@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+005eb180.obj : error LNK2005: "public: void __thiscall CTCTavernGame::SetState(enum CTCTavernGame::ETavernGameStates)" (?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z) already defined in 005e9b20.obj
+005eb9e0.obj : error LNK2005: "public: void __thiscall CTCTavernGame::SetState(enum CTCTavernGame::ETavernGameStates)" (?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z) already defined in 005e9b20.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_ap_P2_AIS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

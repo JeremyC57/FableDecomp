@@ -13,8 +13,8 @@
 // Name fix (agentNF8 2026-11-11): moved off the local CDefinitionManager / CDefClassBase / CTCShop stand-ins onto the shared
 // headers: GetDefinitionManager / GetDef<CThingBaseDef> / GetSubDef<CShopDef> bind the PDB spellings (were
 // ?GetDefinitionManager@CTCShop@@QBEPAVCDefinitionManager@@XZ, GetDef_0042af3c, GetSubDef_005130a0), GetCurrentBasicPrice binds the
-// PDB const QBEMJJ and the row's own symbol is the PDB const QBEJJJ (was QAEJJJ). The 0x013833D4 global keeps the row's
-// spelling (its name is unproven; other rows spell it g_TradingPriceMult / g_tradingPriceMult).
+// PDB const QBEMJJ and the row's own symbol is the PDB const QBEJJJ (was QAEJJJ). The 0x013833D4 global is the static
+// CTCAIScratchpad::TradingPriceMult (Ego_d.pdb data symbol, see the naming line below).
 #define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
@@ -41,7 +41,13 @@
 #include "engine/CTCShop.h"
 #include "engine/CGameDefinitionManager.h"
 
-extern const float g_sellPriceScale_013833d4;           // 0x013833D4
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013833D4 binds ?TradingPriceMult@CTCAIScratchpad@@2MA (was the descriptive g_sellPriceScale_013833d4): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FC00 / 0x0088FC10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 
 long CTCShop::GetCurrentSellPrice(long itemDefIndex, long count) const
 {
@@ -52,7 +58,7 @@ long CTCShop::GetCurrentSellPrice(long itemDefIndex, long count) const
         return 0;
     float multiplier = shopDef->SellPriceMultiplier;
     multiplier = multiplier * GetAttitudeSellPriceMultiplier();
-    multiplier = g_sellPriceScale_013833d4 * multiplier;
+    multiplier = CTCAIScratchpad::TradingPriceMult * multiplier;
     long total = 0;
     for (long i = count; i > 0; --i)
         total += (long)(GetCurrentBasicPrice(itemDefIndex, 0) * multiplier);

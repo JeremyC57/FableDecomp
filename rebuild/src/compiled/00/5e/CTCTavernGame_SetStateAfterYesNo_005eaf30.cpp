@@ -59,7 +59,17 @@ private: public:
 };
 struct CSubtitleOwner { unsigned char _pad[0x18]; CSubtitleRenderer Renderer; };
 extern CSubtitleOwner* g_pSubtitleOwner;                       // 0x013B8790
-extern bool g_bTavernSkipYesNo;                                // 0x013BAE1C
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernSkipYesNo): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define CWideString CWideStringHdr   // the row keeps its own model below
+#define CCharString CCharStringHdr
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef CWideString
+#undef CCharString
 // Naming (N3 S1_SIG3): Ego_r + FableWin ?SetStateAfterYesNo@CTCTavernGame@@IAEX...W4ETavernGameStates@1@...: protected, the enum nested.
 class CTCTavernGame {
 public:
@@ -89,8 +99,8 @@ public:
 void CTCTavernGame::SetStateAfterYesNo(CWideString title, CWideString text, ETavernGameStates yesState, CWideString altText,
                                        ETavernGameStates noState)
 {
-    if (g_bTavernSkipYesNo) {
-        g_bTavernSkipYesNo = false;
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
         OnYesNoSkipped();
     } else {
         PlaySoundW("TAVERN_GAME_OBJECT_SELECTION_CHANGE");
@@ -101,8 +111,8 @@ void CTCTavernGame::SetStateAfterYesNo(CWideString title, CWideString text, ETav
         YesState = yesState;
         NoState = noState;
         AltState = (ETavernGameStates)0;
-        if (g_bTavernSkipYesNo) {
-            g_bTavernSkipYesNo = false;
+        if (CTCAIScratchpad::QuitTavernGame) {
+            CTCAIScratchpad::QuitTavernGame = false;
             OnYesNoSkipped();
         } else {
             PreviousState = State;

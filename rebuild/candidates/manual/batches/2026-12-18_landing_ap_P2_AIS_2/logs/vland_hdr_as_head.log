@@ -1,0 +1,123 @@
+addr       parity           behav  name
+005e9c50   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005e9c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005e9c50   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005e9c50   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005e9c50   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005e9c50   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005e9c50   RELOCATION_MATCH PASS   CallFuncAfterYesNo
+005e9d60   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005e9d60   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005e9d60   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005e9d60   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005e9d60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005e9d60   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005e9d60   RELOCATION_MATCH PASS   CallFuncAfterOK
+005eadc0   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eadc0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eadc0   WARN RELOC_NAME: ?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+005eadc0   RELOCATION_MATCH PASS   SetStateAfterYesNoAlt
+005eaf30   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eaf30   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eaf30   WARN RELOC_NAME: ?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+005eaf30   RELOCATION_MATCH PASS   SetStateAfterYesNo
+005eb080   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005eb080   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005eb080   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005eb080   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eb080   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eb080   RELOCATION_MATCH PASS   SetStateAfterOK
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005ec0f0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ec0f0   WARN RELOC_NAME: ?OpenGameUI@CPlayerGui@@QAEXXZ -> 00437ff0 labelled '_global::Forward_Clear_via0x1f0_00437ff0'
+005ec0f0   RELOCATION_MATCH PASS   EnterGame
+005ec650   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CTCGamePlayer (engine/CTCGamePlayer.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005ec650   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ec650   RELOCATION_MATCH PASS   LeaveGame
+00751b30   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00751b30   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00751b30   RELOCATION_MATCH PASS   GetHeadPos
+00751c70   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00751c70   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00751c70   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00751c70   RELOCATION_MATCH PASS   GetAnglesFromBodyToPos
+00752930   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00752930   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00752930   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00752930   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+00752930   RELOCATION_MATCH PASS   SetEyesLooking
+00783850   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingMarker (engine/CThingMarker.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingVillage (engine/CThingVillage.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00783850   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+00783850   RELOCATION_MATCH PASS   Startup
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d8ab0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameSpotTheAddition (engine/CTCTavernGameSpotTheAddition.h)
+007d8ab0   RELOCATION_MATCH PASS   UpdateValues
+00929f70   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ApprenticeHero (engine/CAIStateGroup_ApprenticeHero.h)
+00929f70   RELOCATION_MATCH PASS   IsDummyTypeLegal
+0092a0c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0092a0c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092a0c0   WARN RELOC_NAME: ?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z -> 00929fc0 labelled 'CAIStateGroup_ApprenticeHero::GetObjectWithScriptName'
+0092a0c0   RELOCATION_MATCH PASS   GetDummy
+0092a220   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0092a220   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0092a220   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092a220   RELOCATION_MATCH PASS   MoveToAppropriateDummy
+
+WINS: 15
+  005e9c50 RELOCATION_MATCH CTCTavernGame::?CallFuncAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ01@Z
+  005e9d60 RELOCATION_MATCH CTCTavernGame::?CallFuncAfterOK@CTCTavernGame@@IAEXVCWideString@@0P6IXXZ@Z
+  005eadc0 RELOCATION_MATCH CTCTavernGame::?SetStateAfterYesNoAlt@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@0101@Z
+  005eaf30 RELOCATION_MATCH CTCTavernGame::?SetStateAfterYesNo@CTCTavernGame@@IAEXVCWideString@@0W4ETavernGameStates@1@01@Z
+  005eb080 RELOCATION_MATCH CTCTavernGame::?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z
+  005ec0f0 RELOCATION_MATCH CTCTavernGame::?EnterGame@CTCTavernGame@@QAEXXZ
+  005ec650 RELOCATION_MATCH CTCTavernGame::?LeaveGame@CTCTavernGame@@UAEXXZ
+  00751b30 RELOCATION_MATCH CTCLook::?GetHeadPos@CTCLook@@ABE?AVC3DVector@@XZ
+  00751c70 RELOCATION_MATCH CTCLook::?GetAnglesFromBodyToPos@CTCLook@@ABEXABVC3DVector@@_NAAM2@Z
+  00752930 RELOCATION_MATCH CTCLook::?SetEyesLooking@CTCLook@@AAEXABVC3DVector@@@Z
+  00783850 RELOCATION_MATCH CTCBoastingCrowdControl::?Startup@CTCBoastingCrowdControl@@QAEXXZ
+  007d8ab0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ
+  00929f70 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@SG_NJ@Z
+  0092a0c0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?GetDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ
+  0092a220 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?MoveToAppropriateDummy@CAIStateGroupApprenticeHeroMethods@@QAE_NXZ

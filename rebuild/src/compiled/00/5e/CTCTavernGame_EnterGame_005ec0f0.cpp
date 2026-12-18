@@ -1,5 +1,5 @@
 // CTCTavernGame::EnterGame() -- start playing: enter (or leave on a pending quit) the game state, hide the hero in limbo, bind the hero's game player, close the hero's menu, open the game UI, and seed the bets and money from the hero's purse and the def's minimum bet
-// Leaf: ?EnterGame@CTCTavernGame
+// Leaf: ?EnterGame@CTCTavernGame@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -42,7 +42,6 @@
 class CTCBase;
 typedef long ETavernGameStates;
 
-extern bool g_bTavernGameQuitRequested;         // 0x013BAE1C
 
 #include "engine/ETCInterfaceType.h"                        // NF64: the shared enum (CTCQuickAccessMenu.h DEACTIVATE includes it; was a local empty enum)
 #include "engine/CVectorMap.h"
@@ -126,6 +125,13 @@ private: public:
 #define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE
 class CEnginePrimitivePrepareInfo;
 #include "engine/CTCQuickAccessMenu.h"
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
     static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
 public:
@@ -165,8 +171,8 @@ class CTCTavernGame { public:
     bool              GamePlayed;               // +0xd8
     void SetState(ETavernGameStates state)
     {
-        if (g_bTavernGameQuitRequested) {
-            g_bTavernGameQuitRequested = false;
+        if (CTCAIScratchpad::QuitTavernGame) {
+            CTCAIScratchpad::QuitTavernGame = false;
             LeaveGame();
             return;
         }

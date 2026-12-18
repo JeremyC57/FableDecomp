@@ -1,0 +1,9 @@
+?g_QuitTavernGame@@3_NA	013bae1c
+?g_TradingPriceMult@@3MA	013833d4
+?g_bTavernGameQuitRequested@@3_NA	013bae1c
+?g_bTavernSkipYesNo@@3_NA	013bae1c
+?g_boastingEnabled@@3EA	013833d8
+?g_boastingEnabled@@3_NA	013833d8
+?g_quitTavernGame@@3EA	013bae1c
+?g_sellPriceScale_013833d4@@3MB	013833d4
+?g_tradingPriceMult@@3HA	013833d4

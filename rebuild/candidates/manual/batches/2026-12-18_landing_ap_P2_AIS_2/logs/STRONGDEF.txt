@@ -1,0 +1,6 @@
+HEAD	005e9c50 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	005e9d60 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	005eadc0 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	005eaf30 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	007743b0 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z
+HEAD	00783850 (pickany) v 0x006A80A0 (strong): ??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z

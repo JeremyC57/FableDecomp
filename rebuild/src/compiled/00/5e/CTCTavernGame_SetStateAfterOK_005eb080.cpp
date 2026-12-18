@@ -1,5 +1,5 @@
 // CTCTavernGame::SetStateAfterOK(CWideString text, CWideString okText, ETavernGameStates state) -- play the selection-change sound, show an OK subtitle prompt, remember the state to enter on OK and enter the OK wait state 44 (or leave the game when a quit is pending)
-// Leaf: SetStateAfterOK
+// Leaf: ?SetStateAfterOK@CTCTavernGame@@QAEXVCWideString@@0J@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -18,7 +18,17 @@
 //   SetStateAfterTime body) or an if/else; two plain early-return copies put the merged block at the second site.
 #include <stddef.h>
 typedef long ETavernGameStates;
-extern bool g_bTavernGameQuitRequested;                 // 0x013BAE1C
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define CWideString CWideStringHdr   // the row keeps its own model below
+#define CCharString CCharStringHdr
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef CWideString
+#undef CCharString
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length);         // 0x0099EBF0
@@ -79,8 +89,8 @@ protected:
     unsigned long PlaySoundW(const CCharString& name);   // 0x005EA950
 public:
     void SetState(ETavernGameStates s) {
-        if (g_bTavernGameQuitRequested) {
-            g_bTavernGameQuitRequested = false;
+        if (CTCAIScratchpad::QuitTavernGame) {
+            CTCAIScratchpad::QuitTavernGame = false;
             LeaveGame();
             return;
         }
@@ -92,8 +102,8 @@ public:
 
 void CTCTavernGame::SetStateAfterOK(CWideString text, CWideString okText, ETavernGameStates state)
 {
-    if (g_bTavernGameQuitRequested) {
-        g_bTavernGameQuitRequested = false;
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
         LeaveGame();
         return;
     }

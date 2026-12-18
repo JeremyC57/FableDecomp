@@ -23,8 +23,8 @@
 //   it; the case 5 sound name is a named block local (GOTCHAS 313).
 // Names: IS_THING_ALIVE<T> is the Ego_r template (`thing && !thing->IsDead()`, landed 0x008C6DB0 / 0x00836AD0). The state
 //   numbers (1..14, 47) are the jump table's and the call sites' constants; their ETavernGameStates enumerator names are not
-//   in the PDBs we have, so they stay numeric. EPlayerMode 26 likewise (no enumerator name proven). g_bTavernGameQuitRequested
-//   is the descriptive spelling six landed rows already bind to 0x013BAE1C (no PDB data name).
+//   in the PDBs we have, so they stay numeric. EPlayerMode 26 likewise (no enumerator name proven). The quit flag
+//   0x013BAE1C is CTCAIScratchpad::QuitTavernGame (Ego_d.pdb data symbol, see the naming line below).
 // Coordinator fix (C32X, ruling R-LNK2005-HEADER, C32W form, 2026-12-11): the row defined GetSubDef<CTavernGameDef> as a strong
 //   explicit specialization (COMDAT selection 1), so the includers that emit the shared header body as a pick-any COMDAT (landed
 //   0x007D2FF0 CoinGolf FrameUpdate, Codex pass 32 row 0x007D00F0 ShoveHaPenny FrameUpdate, the owner 0x005ED4A0) gave LNK2005 in the
@@ -67,7 +67,13 @@
 #include "engine/CPlayerGui.h"
 #include "fable_game.h"
 
-extern bool g_bTavernGameQuitRequested;                  // 0x013BAE1C
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 
 template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
 {
@@ -76,8 +82,8 @@ template <class T> inline bool __fastcall IS_THING_ALIVE(const T& thing)
 
 void CTCTavernGame::SetState(ETavernGameStates state)
 {
-    if (g_bTavernGameQuitRequested) {
-        g_bTavernGameQuitRequested = false;
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
         state = (ETavernGameStates)47;
     }
     if (state == 5)

@@ -19,7 +19,15 @@
 //   /GS frame; then the quit test as SetStateAfterTime.
 #include <stddef.h>
 typedef long ETavernGameStates;
-extern bool g_bTavernGameQuitRequested;                 // 0x013BAE1C
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define CWideString CWideStringHdr   // the row keeps its own model below
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef CWideString
 class CWideString {
 public:
     void* PStringData;
@@ -100,8 +108,8 @@ void CTCTavernGame::CallFuncAfterYesNo(CWideString text, CWideString yesText, TT
     }
     YesFunc = yesFunc;
     NoFunc = noFunc;
-    if (g_bTavernGameQuitRequested) {
-        g_bTavernGameQuitRequested = false;
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
         LeaveGame();
         return;
     }

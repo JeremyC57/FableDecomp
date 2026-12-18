@@ -1,5 +1,5 @@
 // CTCTavernGame::LeaveGame() -- stop playing: leave (or record) the state, announce the game master's departure, hand the hero back (mode, visibility, game player), close the game UI, pay out the money held, clear the text box, bet and subtitles
-// Leaf: ?LeaveGame@CTCTavernGame
+// Leaf: ?LeaveGame@CTCTavernGame@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
@@ -38,7 +38,17 @@ class CBaseObject;
 #include "engine/C3DVector.h"
 typedef long ETavernGameStates;
 
-extern bool g_bTavernGameQuitRequested;         // 0x013BAE1C
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define ETCInterfaceType ETCInterfaceTypeHdr   // the row keeps its own model below
+#define CTCBase CTCBaseHdr
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef ETCInterfaceType
+#undef CTCBase
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -164,8 +174,8 @@ public:
     CIntelligentPointer<CThing> PGameMaster; // +0xd0
     void SetState(ETavernGameStates state)
     {
-        if (g_bTavernGameQuitRequested) {
-            g_bTavernGameQuitRequested = false;
+        if (CTCAIScratchpad::QuitTavernGame) {
+            CTCAIScratchpad::QuitTavernGame = false;
             LeaveGame();
             return;
         }

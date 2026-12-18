@@ -12,7 +12,7 @@
 //   0x0099EAE0, CThing::GetPos 0x004C73D0, CVectorMap::LowerBound 0x004365B0 (inline GetTC<CTCHeroStats>, type 4),
 //   CTCHeroStats::GetMaxBoastingCrowdForRenownLevel 0x0057AB6A (landed), __ftol2 0x00BFEA70, SpawnCrowdMember 0x00783380.
 // Globals: the boasting-enabled flag 0x013833D8 (written by the landed CGameScriptInterface::SetBoastingEnabled 0x0088FC20, read by
-//   GetBoastingEnabled 0x0088FC30; no PDB data symbol: descriptive `g_boastingEnabled` as that landing), g_pQuestManager 0x013B89FC
+//   GetBoastingEnabled 0x0088FC30; the static CTCAIScratchpad::BoastingEnabled, Ego_d.pdb data symbol), g_pQuestManager 0x013B89FC
 //   (Boasts list at +0x68, the landed CTCBoastUI::BoastTaken 0x0056A980 model), the anonymous-namespace
 //   BOASTING_CROWD_MARKER_SCRIPT_NAME 0x013BADEC ("MK_BoastingCrowd", landed initializer 0x0121EFE0). Constants 1.0f / 0.5f.
 // Shape: three early returns before the search objects; the filters are stack temporaries (CThingFilter_HasTC {0x72}, the string
@@ -197,7 +197,17 @@ class CQuestManager { public:
 };
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
 // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
-extern bool g_boastingEnabled;                              // 0x013833D8 (descriptive: set by CGameScriptInterface::SetBoastingEnabled)
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013833D8 binds ?BoastingEnabled@CTCAIScratchpad@@2_NA (was the descriptive g_boastingEnabled): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FC20 / 0x0088FC30 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define CTCBase CTCBaseHdr   // the row keeps its own model below
+#define CCharString CCharStringHdr
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef CTCBase
+#undef CCharString
 namespace { extern CCharString BOASTING_CROWD_MARKER_SCRIPT_NAME; }   // 0x013BADEC "MK_BoastingCrowd"
 
 class CTCBase { public:
@@ -226,7 +236,7 @@ private:
 
 void CTCBoastingCrowdControl::Startup()
 {
-    if (!g_boastingEnabled)
+    if (!CTCAIScratchpad::BoastingEnabled)
         return;
     if (CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().Boasts.empty())
         return;

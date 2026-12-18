@@ -1401,7 +1401,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?IntrosortLoop_005e3b50@@YIXPAUSElement20@@00JUSCompare@@@Z	005e3b50	005e3cd0
 ?GuiSetBool@@YIXPAUGuiTarget@@H_N@Z	005e3cd0	005e3d50
 ?Erase@CRetailTree_erase005e8c00@@QAEXPAUnode@1@@Z	005e8c00	005e9030
-?g_bTavernGameQuitRequested@@3_NA	013bae1c	005e9b70
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	005eb510
 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	005c47d5
 ??_7CScriptModuleBase@NCameraModes@@6B@	01255f74	005ed070
@@ -2643,12 +2642,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?AutoSaveCheckPoint@CWorld@@QAE_NXZ	004a0bb0	0088f910
 ?AutoSave@CWorld@@QAE_N_N@Z	004a0ae0	0088f930
 ?ResetToFrontEnd@CWorld@@QAEXXZ	0049dcc0	0088f970
-?g_quitTavernGame@@3EA	013bae1c	0088fb00
-?g_QuitTavernGame@@3_NA	013bae1c	0088fb10
-?g_tradingPriceMult@@3HA	013833d4	0088fc00
-?g_TradingPriceMult@@3MA	013833d4	0088fc10
-?g_boastingEnabled@@3EA	013833d8	0088fc20
-?g_boastingEnabled@@3_NA	013833d8	0088fc30
 ?LearnExpression@CThingPlayerCreature@@QAE_NABVCCharString@@J_N@Z	006ac430	0088fc60
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0088fc60
 ?IsExpressionAvailable@CThingPlayerCreature@@QBE_NABVCCharString@@@Z	006ac390	0088fc90
@@ -22703,7 +22696,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?ChangeEyeAngles@CTCLook@@AAEXMM@Z	00752200	00753040
 ?GetCurrentBasicPrice@CTCShop@@QBEMJJ@Z	007727e0	007742c0
 ?GetAttitudeSellPriceMultiplier@CTCShop@@QBEMXZ	00773790	007743b0
-?g_sellPriceScale_013833d4@@3MB	013833d4	007743b0
 ??$GetSubDef@VCVillageMemberDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillageMemberDef@@@@@Z	007ee6e0	007ee370
 ??$GetSubDef@VCSmashableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmashableDef@@@@@Z	007eeea0	007eec90
 ??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	0083cfa0	0083c1e0
@@ -32944,7 +32936,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	009f2f60	004163b7
 ?PostChangeResolution@CMainGameComponent@@QAEXKKK@Z	00416365	004163b7
 ?SetExclusiveMode@CSystemManager@@QAE_N_N@Z	009a59a0	004163b7
-?g_bTavernSkipYesNo@@3_NA	013bae1c	005eadc0
 ?g_pSubtitleOwner@@3PAUCSubtitleOwner@@A	013b8790	005eadc0
 _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ??0CCharString@X_006e11f0@@QAE@PBDH@Z	0099ebf0	006e11f0
@@ -46183,3 +46174,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	0064db2b	00657220
 ??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	0079c4b0	0079c240
 ?CheapHeadLooking@CTCAIScratchpad@@2_NA	013bae1b	00751b30
+?QuitTavernGame@CTCAIScratchpad@@2_NA	013bae1c	005e9b20
+?TradingPriceMult@CTCAIScratchpad@@2MA	013833d4	007743b0
+?BoastingEnabled@CTCAIScratchpad@@2_NA	013833d8	00783850

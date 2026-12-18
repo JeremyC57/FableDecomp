@@ -1,0 +1,13 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15730 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?g_QuitTavernGame@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_TradingPriceMult@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bTavernGameQuitRequested@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bTavernSkipYesNo@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_boastingEnabled@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_boastingEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_quitTavernGame@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_sellPriceScale_013833d4@@3MB: 0 landed objects define or reference it, 0 not cleared
+  ?g_tradingPriceMult@@3HA: 0 landed objects define or reference it, 0 not cleared

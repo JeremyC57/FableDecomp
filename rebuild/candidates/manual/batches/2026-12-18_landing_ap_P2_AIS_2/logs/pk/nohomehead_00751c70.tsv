@@ -1,0 +1,5 @@
+??$IS_THING_ALIVE@VCThingCreatureBase@@@@YA_NABQAVCThingCreatureBase@@@Z
+??0C3DVector@@QAE@ABV0@@Z
+?GetHeadPos@CTCLook@@QBE?AVC3DVector@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+_fabsf

@@ -1,0 +1,2 @@
+005eb180.obj : error LNK2005: "public: void __thiscall CTCTavernGame::SetState(enum CTCTavernGame::ETavernGameStates)" (?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z) already defined in 005e9b20.obj
+005eb9e0.obj : error LNK2005: "public: void __thiscall CTCTavernGame::SetState(enum CTCTavernGame::ETavernGameStates)" (?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z) already defined in 005e9b20.obj

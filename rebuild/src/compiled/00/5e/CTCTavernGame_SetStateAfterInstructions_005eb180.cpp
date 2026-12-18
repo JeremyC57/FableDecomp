@@ -37,12 +37,18 @@
 #include "engine/NGameText_CDataBank.h"
 #include "fable_game.h"
 
-extern bool g_bTavernGameQuitRequested;                  // 0x013BAE1C
+// Naming (kit P2_AIS_2, 2026-12-18): 0x013BAE1C binds ?QuitTavernGame@CTCAIScratchpad@@2_NA (was the descriptive g_bTavernGameQuitRequested): Ego_d.pdb data symbol (one PDB name set,
+//   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FB00 / 0x0088FB10 write and read it); engine/CTCAIScratchpad.h declares
+//   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 
 void CTCTavernGame::SetState(ETavernGameStates state)
 {
-    if (g_bTavernGameQuitRequested) {
-        g_bTavernGameQuitRequested = false;
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
         state = (ETavernGameStates)47;
     }
     if (state == 5)
@@ -57,8 +63,8 @@ void CTCTavernGame::SetState(ETavernGameStates state)
 
 void CTCTavernGame::SetStateAfterInstructions(unsigned long instructions, CWideString okText, ETavernGameStates state)
 {
-    if (g_bTavernGameQuitRequested) {
-        g_bTavernGameQuitRequested = false;
+    if (CTCAIScratchpad::QuitTavernGame) {
+        CTCAIScratchpad::QuitTavernGame = false;
         LeaveGame();
         return;
     }
