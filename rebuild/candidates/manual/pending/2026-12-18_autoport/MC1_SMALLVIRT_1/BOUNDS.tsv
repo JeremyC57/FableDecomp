@@ -1,0 +1,9 @@
+start	length	name	evidence
+0087bbd0	11	NCameraModes::CScriptedControl::IsShortenOnOcclusion	MC1_SMALLVIRT_1: CScriptedControl vtable 0x0125C58C slot 6 points here; 11 byte(s) to the final ret/jmp, int3 padding or the next row after
+0087bbe0	11	NCameraModes::CScriptedControl::IsStretchAroundHero	MC1_SMALLVIRT_1: CScriptedControl vtable 0x0125C58C slot 8 points here; 11 byte(s) to the final ret/jmp, int3 padding or the next row after
+0064427c	25	NPlayerGui::CDrawRenown::ClearPrimitivesIfNecessary	MC1_SMALLVIRT_1: CDrawRenown vtable 0x0125A550 slot 0 points here; 25 byte(s) to the final ret/jmp, int3 padding or the next row after
+00644295	25	NPlayerGui::CDrawMorality::ClearPrimitivesIfNecessary	MC1_SMALLVIRT_1: CDrawMorality vtable 0x0125A55C slot 0 points here; 25 byte(s) to the final ret/jmp, int3 padding or the next row after
+00733200	3	CTCCombat::DrawPreparePrimitivesForRendering	MC1_SMALLVIRT_1: CTCCombat vtable slot at 0x01267278 points here; 3 byte(s) to the final ret/jmp, int3 padding or the next row after
+007f4e70	3	CTCStockItem::DrawPreparePrimitivesForRendering	MC1_SMALLVIRT_1: CTCStockItem vtable slot at 0x01240C48 points here; 3 byte(s) to the final ret/jmp, int3 padding or the next row after
+0097c730	6	NEntityEvents::CEventCreatureCharging::GetType	MC1_SMALLVIRT_1: CEventCreatureCharging vtable 0x012989D4 slot 1 points here; 6 byte(s) to the final ret/jmp, int3 padding or the next row after
+00a42810	29	CLipSyncDataBankEntry::CData::IsResourceLoaded	MC1_SMALLVIRT_1: CLipSyncDataBankEntry::CData vtable slot at 0x0129D3B4 points here; 29 byte(s) to the final ret/jmp, int3 padding or the next row after
