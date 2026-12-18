@@ -44,7 +44,8 @@ spelling and the callers' spelling differ, and the callers' spelling is defined 
 
 These need code or build work, not names (probe section 7):
 - 2,976 strong local copies of another row's function (the D2 class: one row carries another row's function). This needs a TU merge or the
-  "make the copy a declaration" edit, which waits on the owner's D2 ruling. Most group 1/2 renames also hit this wall: after a rename the new
+  "make the copy a declaration" edit. The owner approved that edit (EXTRA_RULES, "strong local copies", rules 1, 4 and 5) as long as the row
+  stays clean portable C++ whose leaf byte-matches retail. Most group 1/2 renames also hit this wall: after a rename the new
   name is often already defined as a copy in a caller row (`link_chunk` report: 620 of 802 best-guess renames clash).
 - 1,641 globals no row defines (a data TU), about 113 functions not in the catalog, 1,327 references from deleting dtors / vftables / static
   initializers whose targets were never recorded, 1,311 vftable placeholder slots, 268 anonymous-namespace names across TUs, 102 library symbols

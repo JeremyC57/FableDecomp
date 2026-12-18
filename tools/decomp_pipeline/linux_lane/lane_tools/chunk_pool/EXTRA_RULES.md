@@ -1056,6 +1056,10 @@ Measured on the full link probe (`docs/journal/2026-12/2026-12-18_full_link_prob
    a pick-any copy against a pick-any home stays as it is, and an edit inside a shared `#define` is refused (rewrite only the class's
    own use, as the homes 0x00CA96F0 / 0x00CA9700 do with DECLARE_IUNKNOWN). The retail-faithful alternative (the home back to an
    in-class body) remains the rule 3 route.
+5. **Confirmed for the link-first round** (owner, 2026-12-18: "As long as it doesn't affect the code bearing clean portable c++ that
+   byte matches retail, it should be good"). Rules 1 and 4 apply to the link-breaking queue (`naming/link_first/`). The condition is
+   absolute: the edited row stays plain portable C++ (no `__asm` / `naked` / `_emit`, no new `volatile`), and its graded leaf stays
+   byte- and relocation-identical to retail (rule 1 (a)). A row that would lose its match keeps its copy and goes back as a hold.
 
 ## 2026-12-18 owner decision: proven new virtuals on a shared header (header-port tool, "Allow proven virtuals")
 Amends C7-H1 ("a new virtual is never an add-only claim") and extends F1-H1 to a slot the class introduces. A row whose self is a
