@@ -1,0 +1,3 @@
+old	new	address	note
+_CTable_Update	?Update@CTable@NUISystem@@UAEXM@Z	00550c50	the self (respell_batch)
+_ForwardTarget_0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	00550c50	the call / reference to 0x0052C7E0 (respell_batch)
