@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	0067f6e0	standin	->	agree_pdb	1	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
+MOVE	00b0a110	standin	->	agree_pdb	1	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b0f8c0	standin	->	agree_pdb	1	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b15ad0	standin	->	agree_pdb	1	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00b1ff50	standin	->	agree_pdb	1	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ
+MOVE	00bb8090	standin	->	agree_pdb	1	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
+MOVE	00be5d20	standin	->	agree_pdb	1	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

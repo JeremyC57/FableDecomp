@@ -96,6 +96,12 @@ public:
     unsigned char LandscapeDecalIndexBuffer[0x14];           // +0xc8 CIndexBuffer
     unsigned char MeshDecalVertexBuffer[0x34];               // +0xdc CVertexBufferWin32
     unsigned char MeshDecalIndexBuffer[0x14];                // +0x110 CIndexBuffer
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_SELFROWS_CX_C10_GameMembers_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00BB8090: ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
+private:
+    void RenderMeshDecalStencilClear(class C3DVector const & minimum, class C3DVector const & maximum);
+#endif
 };
 #pragma pack(pop)
 

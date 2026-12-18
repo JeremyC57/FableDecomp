@@ -1,0 +1,7 @@
+?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ
+?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
+?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ
+?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z

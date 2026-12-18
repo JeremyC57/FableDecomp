@@ -1,3 +1,4 @@
+// Leaf: ?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
 // CPhysicalPrimitiveSphere::GetTypeAsString() -- returns "CPhysicalPrimitiveSphere" as a CCharString
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F6E0, oracle length 25 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -9,13 +10,27 @@
 // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is a class name, so this is that class's override of the virtual that returns the type as a string
 // (the same shape as the PDB-named CConsoleVariable::GetTypeAsString @ 0x00413700); the manifest's
 // `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
-#include "fable_string.h"
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/C3DVector.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
 
-struct CPhysicalPrimitiveSphere_Methods {
-    CCharString GetTypeAsString();
-};
 
-CCharString CPhysicalPrimitiveSphere_Methods::GetTypeAsString()
+class CCharString NHitLocations::CPhysicalPrimitiveSphere::GetToken() const
 {
     return CCharString("CPhysicalPrimitiveSphere", -1);
 }

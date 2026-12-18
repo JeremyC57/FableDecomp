@@ -145,6 +145,12 @@ public:
     bool                            SharedIndexBuffer;       // +0x119
     bool                            WaterOnlyPatch;          // +0x11a
     bool                            IsDefaultSection;        // +0x11b
+#ifdef FABLE_RETAIL_CLANDSCAPEBACKGROUNDPATCH_SELFROWS_CX_C10_GameMembers_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00BE5D20: ?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ
+public:
+    void RegisterForZSorting();
+#endif
 };
 #pragma pack(pop)
 

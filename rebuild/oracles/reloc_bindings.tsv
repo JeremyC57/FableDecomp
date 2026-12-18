@@ -46180,3 +46180,10 @@ __real@40c90fdb	0128f608	00b4ac10
 ?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	00e2bd50	00e2bd50
 ?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z	00e46d00	00e46d00
 ?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ	00ecb080	00ecb080
+?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	0067f6e0	0067f6e0
+?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00b0a110	00b0a110
+?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	00b0f8c0	00b0f8c0
+?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	00b15ad0	00b15ad0
+?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ff50	00b1ff50
+?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	00bb8090	00bb8090
+?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	00be5d20	00be5d20

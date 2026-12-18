@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 301 landed candidate objects
+orphan check: symbol cache 301 hits, 0 compiled ($S/orphan_cache)
+  ?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared

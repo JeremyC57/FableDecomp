@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15685 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ?GetName_DecalRenderer@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_GenericEmitter@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_GenericParticleSystem@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetName_SingleSprite@global_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTypeAsString@CPhysicalPrimitiveSphere_Methods@@QAE?AVCCharString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterForZSorting@CLandscapeBackgroundPatchMethods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared

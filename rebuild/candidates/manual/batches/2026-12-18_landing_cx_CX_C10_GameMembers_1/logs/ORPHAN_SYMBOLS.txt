@@ -1,0 +1,7 @@
+?GetName_DecalRenderer@global_Methods@@QAE?AVCCharString@@XZ	00b1ff50
+?GetName_GenericEmitter@global_Methods@@QAE?AVCCharString@@XZ	00b15ad0
+?GetName_GenericParticleSystem@global_Methods@@QAE?AVCCharString@@XZ	00b0f8c0
+?GetName_SingleSprite@global_Methods@@QAE?AVCCharString@@XZ	00b0a110
+?GetTypeAsString@CPhysicalPrimitiveSphere_Methods@@QAE?AVCCharString@@XZ	0067f6e0
+?RegisterForZSorting@CLandscapeBackgroundPatchMethods@@QAEXXZ	00be5d20
+?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z	00bb8090

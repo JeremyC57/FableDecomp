@@ -7412,7 +7412,7 @@ address	symbol	status	leaf_given
 0067f560	??1T@@QAE@XZ	RELOCATION_MATCH	sub_0067f560
 0067f5b0	?GetTypeAsString@CPhysicalPrimitiveMesh_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString
 0067f650	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
-0067f6e0	?GetTypeAsString@CPhysicalPrimitiveSphere_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString
+0067f6e0	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
 0067f710	??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0067f740	?GetTypeAsString@CPhysicalPrimitiveCylinder_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString
 0067f770	??_GCPhysicalPrimitiveBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
@@ -20522,7 +20522,7 @@ address	symbol	status	leaf_given
 00b09ed0	??0list_T_0x10_00b09ed0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_00b09ed0@std@@
 00b09f90	??0CEnginePrimitiveSpriteTrail@@QAE@XZ	RELOCATION_MATCH	??0CEnginePrimitiveSpriteTrail
 00b0a0d0	?GetClassTypeName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
-00b0a110	?GetName_SingleSprite@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_SingleSprite
+00b0a110	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
 00b0a140	?CPSCSingleSprite_scalar_deleting_destructor@@YIPAXPAUCPSCSingleSprite@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b0a210	??0CRandomAcceleration@NParticleEngine@@QAE@AAK@Z	RELOCATION_MATCH	??0CRandomAcceleration
 00b0a750	?GetCurrentFadeValue@CPSCUpdateNormal@NParticleEngine@@IBEMXZ	RELOCATION_MATCH	?GetCurrentFadeValue@CPSCUpdateNormal@NParticleEngine@@IBEMXZ
@@ -20541,7 +20541,7 @@ address	symbol	status	leaf_given
 00b0f7f0	??0list_T_0x8_00b0f7f0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00b0f7f0@std@@
 00b0f810	??1list_T_00b0f810@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00b0f810@std@@
 00b0f880	?GetClassTypeName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
-00b0f8c0	?GetName_GenericParticleSystem@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_GenericParticleSystem
+00b0f8c0	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
 00b0f8e0	?GetParticleLifeSecs@CPSCUpdateNormal@NParticleEngine@@UAE_NAAM@Z	RELOCATION_MATCH	GetParticleLifeSecs
 00b0f970	?DatabaseClone@CPSCUpdateNormal@NParticleEngine@@UBEPAVCPSCBase@2@XZ	RELOCATION_MATCH	?DatabaseClone@CPSCUpdateNormal@NParticleEngine@@
 00b0f9f0	?_M_insert_overflow@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@
@@ -20552,7 +20552,7 @@ address	symbol	status	leaf_given
 00b109b0	?GetApproximateSplineLength@CPSCEmitterGeneric@NParticleEngine@@UAEMXZ	RELOCATION_MATCH	vfunc_31
 00b12ef0	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
 00b15a90	?GetClassTypeName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
-00b15ad0	?GetName_GenericEmitter@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_GenericEmitter
+00b15ad0	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
 00b15b00	?DatabaseClone@CPSCEmitterGeneric@NParticleEngine@@UBEPAVCPSCBase@2@XZ	RELOCATION_MATCH	?DatabaseClone@CPSCEmitterGeneric@NParticleEngine@@
 00b15b20	?CPSCEmitterGeneric_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b161a0	?Initialise@COrbitState@@QAEXABUCOrbitSettings@@PAK@Z	RELOCATION_MATCH	Initialise
@@ -20597,7 +20597,7 @@ address	symbol	status	leaf_given
 00b1db00	?Update@CPSCDecalRenderer@@QAEXPAVCParticleSystem@@MAA_N@Z	RELOCATION_MATCH	?Update@CPSCDecalRenderer
 00b1fe80	??0CEnginePrimitiveParticleDecal@@QAE@JABVC3DVector@@ABVC2DVector@@ABVCRGBColour@@ABVCRightHandedSet@@@Z	MATCH	??0CEnginePrimitiveParticleDecal@
 00b1ff10	?GetClassTypeName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ
-00b1ff50	?GetName_DecalRenderer@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_DecalRenderer
+00b1ff50	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ
 00b1ff80	?DatabaseClone@CPSCDecalRenderer@NParticleEngine@@UBEPAVCPSCBase@2@XZ	RELOCATION_MATCH	?DatabaseClone@CPSCDecalRenderer@NParticleEngine@@
 00b1ffa0	?CPSCDecalRenderer_scalar_deleting_destructor@@YIPAXPAUCPSCDecalRenderer@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b1ffc0	??1CPSCDecalRenderer@@UAE@XZ	RELOCATION_MATCH	??1CPSCDecalRenderer
@@ -21426,7 +21426,7 @@ address	symbol	status	leaf_given
 00bb6d50	?GetWorldPosition@CEngineInternalPrimitiveParticleDecal@@UAE_NAAVC3DVector@@@Z	MATCH	?GetWorldPosition@CEngineInternalPrimitiveParticleDecal@@UAE_NAAVC3DVector@@@Z
 00bb6de0	?RenderPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	MATCH	?RenderPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
 00bb6e00	??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerParticleDecalGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
-00bb8090	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z	RELOCATION_MATCH	RenderMeshDecalStencilClear
+00bb8090	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	RELOCATION_MATCH	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
 00bb9960	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineInternalPrimitiveParticleDecal@@UAEPAXI@Z
 00bb9980	??_GCEnginePrimitiveManagerParticleDecalGroup@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bb99a0	??1CEnginePrimitiveManagerParticleDecalGroup@@UAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveManagerParticleDecalGroup
@@ -21750,7 +21750,7 @@ address	symbol	status	leaf_given
 00be5bb0	??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CLandscapeBackgroundPatch
 00be5ca0	?InvalidateEdge@CLandscapeBackgroundPatchMethods@@QAEXJ@Z	RELOCATION_MATCH	InvalidateEdge
 00be5d10	?FUN_00be5d10@@YIMJ@Z	RELOCATION_MATCH	FUN_00be5d10
-00be5d20	?RegisterForZSorting@CLandscapeBackgroundPatchMethods@@QAEXXZ	RELOCATION_MATCH	RegisterForZSorting
+00be5d20	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	RELOCATION_MATCH	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ
 00be5d40	?GetWorldMapX@CLandscapeBackgroundPatchMethods@@QAEJXZ	MATCH	GetWorldMapX
 00be5d60	?GetWorldMapY@CLandscapeBackgroundPatchMethods@@QAEJXZ	MATCH	GetWorldMapY
 00be5d80	?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ	RELOCATION_MATCH	OnPostRelocation

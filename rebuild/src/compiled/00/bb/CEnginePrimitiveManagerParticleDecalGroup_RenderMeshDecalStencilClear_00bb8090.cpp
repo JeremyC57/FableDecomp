@@ -2,7 +2,7 @@
 // Name fix (PLAN3 S2_SIG1), signature on the existing model; bytes unchanged:
 //   the call to 0x00988140: ?ApplyPixelShader@CShaderRenderManager@@QAEXPAVCPixelShader@@@Z -> ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z (Ego_r + FableWin)
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
-// Leaf: ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z
+// Leaf: ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB8090, length 1408 bytes, `ret 8`.
 // Callees: CShaderRenderManager::ApplyVertexShader @ 0x00988020, ApplyPixelShader @ 0x00988140, the inlined
 //   PrepareForRender of the landed CEngineWeatherRenderer::RenderSnowBox 0x00B54210 (SetVSConstants @ 0x0098B930,
@@ -15,9 +15,9 @@
 //   block later.
 // Layout: engine/CEnginePrimitiveManagerParticleDecalGroup.h (MeshDecalStencilClearVertexShader +0x64,
 //   MeshDecalStencilClearPixelShader +0x8c).
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_SELFROWS_CX_C10_GameMembers_1
 #include "fable_compiler.h"
 #include "engine/CEnginePrimitiveManagerParticleDecalGroup.h"
-
 class C3DVector { public: float X, Y, Z; };
 class C4DVector { public: float X, Y, Z, W; };
 class CVertexShader;
@@ -185,16 +185,13 @@ static FABLE_FORCEINLINE void SetState(CTrackedRenderState& state, unsigned long
 
 extern unsigned short g_boxTriangleIndices[];        // 0x0139B488
 
-struct CEnginePrimitiveManagerParticleDecalGroupMethods : CEnginePrimitiveManagerParticleDecalGroup {
-    void RenderMeshDecalStencilClear(const C3DVector& minimum, const C3DVector& maximum);
-};
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00A0AF40 ?DrawAsIndexedTris@CRenderManagerCore@@QAEXPBXJJPAXJ@Z (was ?DrawAsIndexedTris@CRenderManagerCoreView@@QAEXPBXJJ0J@Z)
 class CRenderManagerCore { public: void DrawAsIndexedTris(void const*, long, long, void*, long); };
-void CEnginePrimitiveManagerParticleDecalGroupMethods::RenderMeshDecalStencilClear(const C3DVector& minimum,
-                                                                                const C3DVector& maximum)
+
+void CEnginePrimitiveManagerParticleDecalGroup::RenderMeshDecalStencilClear(class C3DVector const & minimum, class C3DVector const & maximum)
 {
     NEngineInternal::GPShaderRenderManager->ApplyVertexShader(*(CVertexShader*)MeshDecalStencilClearVertexShader, false);
     NEngineInternal::GPShaderRenderManager->ApplyPixelShader(*(const CPixelShader*)MeshDecalStencilClearPixelShader);
