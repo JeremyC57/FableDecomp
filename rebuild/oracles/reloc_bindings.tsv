@@ -46183,3 +46183,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$__push_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a586d0	00a5a580
 ??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z	0065e0f8	0065ee66
 ?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z	0057ac29	0057ac29
+??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cdf160	00eb55d0

@@ -414762,6 +414762,13 @@ $catalog = @(
         TestSource = '00/69/CTCParamsPhysicsBase_CTCParamsPhysicsBase_0069eec0_test.cpp'
         PassPattern = '0069eec0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00eb55d0'
+        Module = 'NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard'
+        Source = '00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0.cpp'
+        TestSource = '00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp'
+        PassPattern = '00eb55d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

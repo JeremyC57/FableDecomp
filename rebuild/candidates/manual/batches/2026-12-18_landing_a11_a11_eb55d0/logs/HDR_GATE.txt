@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: gains SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: gains SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: gains SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: new local class CMurderTwistAssassinGuard (no shared header)
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: new local class GameInterface (no shared header)
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: new local class Handle (no shared header)
+NOTE	rebuild/tests/00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_Main_00eb55d0_test.cpp: new local class Scenario (no shared header)

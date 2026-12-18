@@ -31072,3 +31072,4 @@ address	symbol	status	leaf_given
 0050f3d0	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z
 00655180	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
 007b82c0	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
+00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ

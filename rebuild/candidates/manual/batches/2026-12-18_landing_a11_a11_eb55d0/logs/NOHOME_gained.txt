@@ -1,0 +1,4 @@
+00eb55d0	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00eb55d0	??0CPredicateBase@NScript@@QAE@XZ	listed: unbooked, unreached
+00eb55d0	??1CPredicateBase@NScript@@UAE@XZ	listed: unbooked, unreached
+00eb55d0	??_GCPredicateBase@NScript@@UAEPAXI@Z	listed: unbooked, unreached
