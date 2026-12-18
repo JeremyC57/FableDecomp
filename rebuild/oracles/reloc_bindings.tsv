@@ -46198,3 +46198,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00b3aa90	00b3aa90
 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	00b8fda0	00b8fda0
 ?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	00b8fdb0	00b8fdb0
+?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ	00a7d920	00a7d920
+?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ	00a7d930	00a7d930
+?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	00a7d940	00a7d940
+?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ	00a7d970	00a7d970
+?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	00a7d980	00a7d980

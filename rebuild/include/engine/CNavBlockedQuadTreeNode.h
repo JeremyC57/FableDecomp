@@ -76,6 +76,21 @@ protected:
     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);   // 0x00A7D960
 public:
 #endif
+#ifdef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00A7D920: ?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ
+public:
+    virtual bool HasNeighbours() const;
+    // row 0x00A7D930: ?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ
+public:
+    virtual long GetRegionID() const;
+    // row 0x00A7D940: ?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+public:
+    virtual enum ENavQuadTreeNodeType GetNodeType() const;
+    // row 0x00A7D970: ?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ
+protected:
+    virtual bool RemoveRegionZero();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(21, sizeof(CNavBlockedQuadTreeNode) == 0x10);
 #else // flattened Ego_r layout (the landed default, unchanged)

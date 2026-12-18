@@ -1,0 +1,5 @@
+?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z
+?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ
+?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ
+?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 68 landed candidate objects
+orphan check: symbol cache 68 hits, 0 compiled ($S/orphan_cache)
+  ?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ: 0 landed objects define or reference it, 0 not cleared

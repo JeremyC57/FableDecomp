@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15799 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?CNavBlockedQuadTreeNode_ConvertIndexesToPointers@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavBlockedQuadTreeNode_GetNodeType@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CNavBlockedQuadTreeNode_GetRegionID@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CNavBlockedQuadTreeNode_HasNeighbours@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CNavBlockedQuadTreeNode_RemoveRegionZero@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+?CNavBlockedQuadTreeNode_ConvertIndexesToPointers@@YGXH@Z	00a7d980
+?CNavBlockedQuadTreeNode_GetNodeType@@YIHXZ	00a7d940
+?CNavBlockedQuadTreeNode_GetRegionID@@YIHXZ	00a7d930
+?CNavBlockedQuadTreeNode_HasNeighbours@@YI_NXZ	00a7d920
+?CNavBlockedQuadTreeNode_RemoveRegionZero@@YI_NXZ	00a7d970
