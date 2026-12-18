@@ -28,7 +28,7 @@ public:
 #ifdef FABLE_RETAIL_CCODESECTIONMANAGER_SETENABLESECTIONLOADING
     // Add-only opt-in (missing-code kit MC1_GCONSOLE_1, row 0x00413880 GConsoleEnableCodeSectionLoading): Ego_r.pdb + FableWin.pdb
     // ?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z, out of line in retail at 0x009F0140 (`mov al,[esp+4] ; mov [ecx+28h],al ;
-    // ret 4`: stores SectionLoadingEnabled +0x28; the landed row there still carries a placeholder spelling, see the kit's NAME_FIXES.tsv).
+    // ret 4`: stores SectionLoadingEnabled +0x28; the row there defines this spelling since kit MC1_GCONSOLE_1).
     // Declaration only.
     void SetEnableSectionLoading(bool enable);                          // 0x009F0140
 #endif
