@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004d341e   MATCH            PASS   GetSizeofClass
+004d458a   MATCH            PASS   GetSizeofClass
+
+WINS: 2
+  004d341e MATCH CSpotLightDef::?GetSizeofClass@CSpotLightDef@@UAEKXZ
+  004d458a MATCH CHighlightItemDef::?GetSizeofClass@CHighlightItemDef@@UAEKXZ

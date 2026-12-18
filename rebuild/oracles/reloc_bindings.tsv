@@ -46177,3 +46177,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	00ab78e0	00ab78e0
 ?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	00b2ad60	00b2ad60
 ?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	00bacec0	00bacec0
+?GetSizeofClass@CSpotLightDef@@UAEKXZ	004d341e	004d341e
+?GetSizeofClass@CHighlightItemDef@@UAEKXZ	004d458a	004d458a

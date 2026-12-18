@@ -39,6 +39,12 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CHIGHLIGHTITEMDEF_SELFROWS_HP_HOLD2P1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x004D458A: ?GetSizeofClass@CHighlightItemDef@@UAEKXZ
+public:
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 #pragma pack(push, 1)

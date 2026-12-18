@@ -2846,7 +2846,7 @@ address	symbol	status	leaf_given
 004d33c6	??0CLightDef@@QAE@XZ	RELOCATION_MATCH	??0CLightDef@
 004d33d8	?CLightDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 004d340c	??0CSpotLightDef@@QAE@XZ	RELOCATION_MATCH	??0CSpotLightDef@
-004d341e	?CSpotLightDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
+004d341e	?GetSizeofClass@CSpotLightDef@@UAEKXZ	MATCH	?GetSizeofClass@CSpotLightDef@@UAEKXZ
 004d3422	?CTCClock_Alloc@@YIPAVCTCClock@@J@Z	RELOCATION_MATCH	Alloc
 004d3452	??0CHeroDef@@QAE@XZ	RELOCATION_MATCH	??0CHeroDef@
 004d3464	?GetSizeofClass@CHeroDef@@UAEKXZ	MATCH	?GetSizeofClass@CHeroDef@@UAEKXZ
@@ -2922,7 +2922,7 @@ address	symbol	status	leaf_given
 004d4488	?CTCGraphicAppearanceSprite_Alloc@@YIPAUCTCGraphicAppearanceSprite@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
 004d44b8	?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCAnimationComplex@@SIPAVCTCBase@@AAVCThing@@@Z
 004d4578	??0CHighlightItemDef@@QAE@XZ	RELOCATION_MATCH	??0CHighlightItemDef@
-004d458a	?CHighlightItemDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
+004d458a	?GetSizeofClass@CHighlightItemDef@@UAEKXZ	MATCH	?GetSizeofClass@CHighlightItemDef@@UAEKXZ
 004d45e7	?GetClassTypeName@CTCCreatureHive@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureHive@@UBE?AVCCharString@@XZ
 004d462a	??0CHeroCentreDef@@QAE@XZ	RELOCATION_MATCH	??0CHeroCentreDef@
 004d463c	?GetSizeofClass@CHeroCentreDef@@UAEKXZ	MATCH	?GetSizeofClass@CHeroCentreDef@@UAEKXZ

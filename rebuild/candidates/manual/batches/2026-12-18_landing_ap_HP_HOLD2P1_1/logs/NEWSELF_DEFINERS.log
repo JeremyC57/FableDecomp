@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 19 landed candidate objects
+orphan check: symbol cache 19 hits, 0 compiled ($S/orphan_cache)
+  ?GetSizeofClass@CHighlightItemDef@@UAEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetSizeofClass@CSpotLightDef@@UAEKXZ: 1 landed objects define or reference it, 1 not cleared

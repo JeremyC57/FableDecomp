@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004d341e	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CSpotLightDef@@UAEKXZ
+MOVE	004d458a	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CHighlightItemDef@@UAEKXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

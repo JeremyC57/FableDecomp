@@ -1,0 +1,2 @@
+?CHighlightItemDef_GetSizeofClass@@YIHXZ	004d458a
+?CSpotLightDef_GetSizeofClass@@YIHXZ	004d341e

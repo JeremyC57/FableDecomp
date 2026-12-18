@@ -26,6 +26,12 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSPOTLIGHTDEF_SELFROWS_HP_HOLD2P1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x004D341E: ?GetSizeofClass@CSpotLightDef@@UAEKXZ
+public:
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CSpotLightDef)==0x44);
 #endif
