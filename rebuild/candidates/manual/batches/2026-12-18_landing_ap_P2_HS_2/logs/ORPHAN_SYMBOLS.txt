@@ -1,0 +1,11 @@
+?AddNewMarriage@CTCHeroStats@@QAEXPAVCThingCreatureBase@@PAVCThing@@W4EMarriageState@@@Z	0057bb8d
+?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats_Retail@@QBEJJ@Z	0057ab6a
+?GetMoralityCategory@CTCHeroStats@@QAEJXZ	0057a6b8
+?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMoralityCategory@@XZ	0057a6b8
+?GetPercentageThroughRenownLevel@CTCHeroStats_Retail@@QBEMXZ	0057aad9
+?GetSex@CThingCreatureBase@@QAEJXZ	00661ff0
+?ResetTrainingStatus_0057a5be@CTCHeroStats@@QAEXXZ	0057a5be
+?SetAge_0057b26f@CTCHeroStats@@QAEXM@Z	0057b26f
+?SetMarriageState@CTCHeroStats@@QAEXPAVCThing@@J@Z	0057bc6e
+?SetMarriageState@CTCHeroStats@@QAEXPAVCThingAICreature@@W4EMarriageState@@@Z	0057bc6e
+?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	0057c999

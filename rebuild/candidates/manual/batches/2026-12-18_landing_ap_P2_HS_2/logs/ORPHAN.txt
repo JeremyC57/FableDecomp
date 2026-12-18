@@ -1,0 +1,15 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15800 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 2350 landed candidate objects
+orphan check: symbol cache 2350 hits, 0 compiled ($S/orphan_cache)
+  ?AddNewMarriage@CTCHeroStats@@QAEXPAVCThingCreatureBase@@PAVCThing@@W4EMarriageState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats_Retail@@QBEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMoralityCategory@CTCHeroStats@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMoralityCategory@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPercentageThroughRenownLevel@CTCHeroStats_Retail@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSex@CThingCreatureBase@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResetTrainingStatus_0057a5be@CTCHeroStats@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAge_0057b26f@CTCHeroStats@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMarriageState@CTCHeroStats@@QAEXPAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMarriageState@CTCHeroStats@@QAEXPAVCThingAICreature@@W4EMarriageState@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

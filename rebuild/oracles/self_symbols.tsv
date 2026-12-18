@@ -5171,7 +5171,7 @@ address	symbol	status	leaf_given
 0057a56c	?InformOfEvent@CTCHeroStats@@QAEXABVCBase@NHeroStatModifierEvent@@@Z	MATCH	InformOfEvent
 0057a5dd	??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	MATCH	??0MirroredCriminalStatus
 0057a60a	?GetFatnessReducingFrequencyInFrames@CTCHeroStats@@ABEJXZ	RELOCATION_MATCH	?GetFatnessReducingFrequencyInFrames@CTCHeroStats@@ABEJXZ
-0057a6b8	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMoralityCategory@@XZ	RELOCATION_MATCH	GetMoralityCategory
+0057a6b8	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ	RELOCATION_MATCH	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ
 0057a730	?SetMaxStamina@CTCHeroStats@@QAEXJ@Z	MATCH	?SetMaxStamina@CTCHeroStats@@QAEXJ@Z
 0057a774	?SetMoney@CTCHeroStats@@QAEXJ_N@Z	MATCH	?SetMoney@CTCHeroStats@@QAEXJ_N@Z
 0057a7b9	?GetDrinkResistance@CTCHeroStats@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetDrinkResistance
@@ -5183,8 +5183,8 @@ address	symbol	status	leaf_given
 0057a989	?GetFavouriteRegion@CTCHeroStats@@QBE?AVCWideString@@AAJ@Z	RELOCATION_MATCH	GetFavouriteRegion
 0057aa5b	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ	MATCH	?GetFavouriteAbility@CTCHeroStats@@QBEJXZ
 0057aaa8	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ	MATCH	?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ
-0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats_Retail@@QBEMXZ	RELOCATION_MATCH	GetPercentageThroughRenownLevel
-0057ab6a	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats_Retail@@QBEJJ@Z	RELOCATION_MATCH	GetMaxBoastingCrowdForRenownLevel
+0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	RELOCATION_MATCH	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ
+0057ab6a	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z	RELOCATION_MATCH	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
 0057ac29	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z	MATCH	?HasMarriageInState@CTCHeroStats@@ABE_NW4EMarriageState@@@Z
 0057ac4b	?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ	RELOCATION_MATCH	?HasCurrentMarriage@CTCHeroStats@@QBE_NXZ
 0057acc4	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ	MATCH	?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ
@@ -5202,8 +5202,8 @@ address	symbol	status	leaf_given
 0057b9d7	?GetRandomBeardName@CTCHeroStats@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	GetRandomBeardName
 0057ba5c	?GetRandomHairName@CTCHeroStats@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	GetRandomHairName
 0057bad4	?GetRandomSuitName@CTCHeroStats@@QBE?AVCCharString@@XZ	RELOCATION_MATCH	GetRandomSuitName
-0057bb8d	?AddNewMarriage@CTCHeroStats@@QAEXPAVCThingCreatureBase@@PAVCThing@@W4EMarriageState@@@Z	RELOCATION_MATCH	AddNewMarriage
-0057bc6e	?SetMarriageState@CTCHeroStats@@QAEXPAVCThingAICreature@@W4EMarriageState@@@Z	RELOCATION_MATCH	SetMarriageState
+0057bb8d	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z	RELOCATION_MATCH	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+0057bc6e	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z	RELOCATION_MATCH	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z
 0057be71	?CheckForNewExpressions@CTCHeroStats@@QAEXXZ	RELOCATION_MATCH	CheckForNewExpressions
 0057c239	?GetTradeSkill@CTCHeroStats@@QBEMXZ	RELOCATION_MATCH	GetTradeSkill
 0057c2e6	?SetMorality@CTCHeroStats@@QAEXJ@Z	RELOCATION_MATCH	SetMorality
@@ -31081,3 +31081,4 @@ address	symbol	status	leaf_given
 00a75c10	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	RELOCATION_MATCH	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
 00a84e20	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 004fc150	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z	MATCH	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+0057a5be	?SoberUp@CTCHeroStats@@QAEXXZ	RELOCATION_MATCH	?SoberUp@CTCHeroStats@@QAEXXZ

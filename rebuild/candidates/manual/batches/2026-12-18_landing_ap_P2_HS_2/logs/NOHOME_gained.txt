@@ -1,0 +1,6 @@
+0057aad9	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	listed: unbooked, unreached
+0057aad9	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	listed: unbooked, unreached
+0057ab6a	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ	listed: unbooked, unreached
+0057ab6a	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	listed: unbooked, unreached
+008986d0	??$GetComponent@$03VCTCHeroStats@@@@YAPAVCTCHeroStats@@PAUCThingNative@@@Z	listed: unbooked, unreached
+00898940	??$GetComponent@$03VCTCHeroStats@@@@YAPAVCTCHeroStats@@PAUCThingNative@@@Z	listed: unbooked, unreached

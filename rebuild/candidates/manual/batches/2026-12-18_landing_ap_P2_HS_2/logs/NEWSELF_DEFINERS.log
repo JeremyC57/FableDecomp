@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 313 landed candidate objects
+orphan check: symbol cache 313 hits, 0 compiled ($S/orphan_cache)
+  ?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ: 4 landed objects define or reference it, 4 not cleared
+  ?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?SoberUp@CTCHeroStats@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

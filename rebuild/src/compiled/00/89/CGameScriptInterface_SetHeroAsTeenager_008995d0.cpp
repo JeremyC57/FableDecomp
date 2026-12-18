@@ -5,10 +5,9 @@
 // Body: hero = PlayerManager (+0x14)->GetMainPlayer() (0x00449970).GetPControlledCreature() (0x00487DC0); if hero and not
 // Dead: GetTC<interface 3>(&morph) (LowerBound 0x0040F020; the result is used unchecked -- when the bit is clear retail
 // reads the uninitialised local, which shares the argument slot) ->SetAsTeenager(teenager) (0x0071BA40); if
-// GetTC<interface 4>(&stats): stats->SetAge(1.0f) (0x0057B26F) and stats->ResetTrainingStatus() (0x0057A5BE).
-// Names: CTCHeroMorph::SetAsTeenager(bool) is an Ego_r.pdb symbol; interface 4 is modelled as CTCHeroStats (its code sits
-// beside CTCHeroStats::GetMoralityCategory 0x0057A6B8) and both of its method names are guesses among the PDB's
-// CTCHeroStats QAEXM / QAEXXZ members.
+// GetTC<interface 4>(&stats): stats->ForceStaminaTo(1.0f) (0x0057B26F) and stats->SoberUp() (0x0057A5BE).
+// Names: CTCHeroMorph::SetAsTeenager(bool) is an Ego_r.pdb symbol; interface 4 is CTCHeroStats (TCI_HERO_STATS), and both callees
+// carry the Ego_r.pdb / FableWin.pdb names of their own rows (ForceStaminaTo 0x0057B26F, SoberUp 0x0057A5BE).
 // Layout: CThing as the matched 0x00899B10 row (UsingComponents +0x20, Components +0x44, Dead +0x91 bit 0).
 // Shape: /O2 (16-aligned entry); GetTC uses the one-ternary component store (the 0x00899B10 idiom).
 #define CPlayer CPlayerPdb
@@ -25,12 +24,14 @@ public:
     enum { INTERFACE_TYPE = 3 };
     void SetAsTeenager(bool teenager);                   // 0x0071BA40 (Ego_r.pdb ?SetAsTeenager@CTCHeroMorph@@QAEX_N@Z)
 };
-class CTCHeroStats {                                    // interface 4
-public:
-    enum { INTERFACE_TYPE = 4 };
-    void SetAge_0057b26f(float age);                              // 0x0057B26F (clamped to [0, 1]; name not confirmed)
-    void ResetTrainingStatus_0057a5be();                          // 0x0057A5BE (name not confirmed)
-};
+// CTCHeroStats (interface 4): the shared engine/CTCHeroStats.h (STAMINA + BED_GLOBAL_UPDATE_PASS29 opt-ins declare Ego_r.pdb / FableWin.pdb
+//   ?ForceStaminaTo@CTCHeroStats@@QAEXM@Z 0x0057B26F and ?SoberUp@CTCHeroStats@@QAEXXZ 0x0057A5BE; kit P2_HS_2, was the local stand-ins
+//   SetAge_0057b26f / ResetTrainingStatus_0057a5be).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_STAMINA
+#define FABLE_RETAIL_BED_GLOBAL_UPDATE_PASS29
+#include "engine/CTCHeroStats.h"
 class CThingPlayerCreature : public CThing { };
 class CPlayer : public CPlayerPdb { public:
     CThingPlayerCreature* GetPControlledCreature() const; // 0x00487DC0
@@ -54,8 +55,8 @@ void CGameScriptInterface::SetHeroAsTeenager(bool teenager) const
         CTCHeroStats* stats;
         if (hero->GetTC(TCI_HERO_STATS, &stats))
         {
-            stats->SetAge_0057b26f(1.0f);
-            stats->ResetTrainingStatus_0057a5be();
+            stats->ForceStaminaTo(1.0f);
+            stats->SoberUp();
         }
     }
 }

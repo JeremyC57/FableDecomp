@@ -1,3 +1,4 @@
+// Leaf: ?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
 // CTCHeroStats::GetMaxBoastingCrowdForRenownLevel(long) const -- the largest boasting crowd allowed at the hero's renown level (the table's last entry past its end, 0 for an empty table)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057AB6A, 86 bytes. The stack argument is not read (`ret 4`); the level
 // used is the RenownLevel member.
@@ -11,41 +12,27 @@
 // Layout: RenownLevel +0x70 in retail (PDB +0x78); CHeroStatsDef::RenownLevelMaxBoastingCrowd +0xC4 (PDB +0xD4: the
 // definition head is 4 bytes smaller and three 12-byte vectors precede it).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
+#define FABLE_RETAIL_CHEROSTATSDEF_RENOWNLEVELS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CHeroStatsDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCHeroStats.h"
 
-struct CLongVector {                           // retail std::vector<long>: first, last, end
-    long* m_pFirst;
-    long* m_pLast;
-    long* m_pEnd;
-    unsigned long size() const { return m_pLast - m_pFirst; }
-    const long& operator[](unsigned long index) const { return m_pFirst[index]; }
-};
-
-class CHeroStatsDef { public:
-    unsigned char _pad_0x00[0xC4];
-    CLongVector   RenownLevelMaxBoastingCrowd; // +0xC4 (PDB +0xD4)
-};
-
-class CGameDefinitionManager { public:
-    unsigned char  _pad_0x00[0xDC];
-    CHeroStatsDef* PHeroStatsDef;              // +0xDC CDefPointer<const CHeroStatsDef>::Object
-};
-
-class CTCBase
-{
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-
-struct CTCHeroStats_Retail : public CTCBase {
-    void*         __vftable;                   // +0x00
-    void*         ParentThing;                 // +0x04 CTCBase
-    unsigned char _pad_0x08[0x68];
-    long          RenownLevel;                 // +0x70 (PDB +0x78)
-
-    long GetMaxBoastingCrowdForRenownLevel(long unused) const;
-};
-
-long CTCHeroStats_Retail::GetMaxBoastingCrowdForRenownLevel(long unused) const
+long CTCHeroStats::GetMaxBoastingCrowdForRenownLevel(long renown_level) const
 {
     const CHeroStatsDef* def = GetDefinitionManager().PHeroStatsDef;
     if (def->RenownLevelMaxBoastingCrowd.size() > 0) {

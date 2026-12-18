@@ -1,0 +1,5 @@
+# leaf ?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$GetComponent@$0BB@UInventoryMethods@@@@YAPAUInventoryMethods@@PAUCThingNative@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$GetComponent@$0BD@UInventoryMethods@@@@YAPAUInventoryMethods@@PAUCThingNative@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??$GetComponent@$0BC@UInventoryMethods@@@@YAPAUInventoryMethods@@PAUCThingNative@@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??$GetComponent@$03UHeroStatsMethods@@@@YAPAUHeroStatsMethods@@PAUCThingNative@@@Z

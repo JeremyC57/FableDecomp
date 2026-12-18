@@ -1,0 +1,6 @@
+?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
+?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ
+?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ
+?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z
+?SoberUp@CTCHeroStats@@QAEXXZ

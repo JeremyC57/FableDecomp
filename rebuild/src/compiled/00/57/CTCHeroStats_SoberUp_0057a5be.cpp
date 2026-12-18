@@ -1,19 +1,28 @@
-// Leaf: ?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z
-#pragma optimize("s",on)
-class CTCHeroStats { public:
-    char pad[0x19c];
-    float f19c;   // +0x19c
-    float f1a0;   // +0x1a0
-    char pad2[0x1ac - 0x1a4];
-    int   i1ac;   // +0x1ac
-    char pad3[0x1b8 - 0x1b0];
-    unsigned char b1b8; // +0x1b8
-};
+// Leaf: ?SoberUp@CTCHeroStats@@QAEXXZ
+// CTCHeroStats::SoberUp() -- cancels any pending vomit, empties the drunkenness meter and the beer reservoir, and flags the drunkenness display for an update
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A5BE, thiscall, no arguments; Ego_r.pdb / FableWin.pdb ?SoberUp@CTCHeroStats@@QAEXXZ
+// (callers: CTCActionUseBed::GlobalUpdate 0x007EC710, CGameScriptInterface::SetHeroAsTeenager 0x008995D0).
+// Shape: four stores in source order (FrameToVomit = -1, Drunkenness = 0, UpdateDrunkenness = true, BeerReservoir = 0) on the
+// shared header's retail layout (FrameToVomit +0x1AC, Drunkenness +0x19C, UpdateDrunkenness +0x1B8, BeerReservoir +0x1A0).
+// Was the free `__fastcall CTCHeroStats_SoberUp(CTCHeroStats*)` stand-in on a local padded class (kit P2_HS_2).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_STAMINA
+#define FABLE_RETAIL_BED_GLOBAL_UPDATE_PASS29
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CTCHeroStats.h"
 
-void __fastcall CTCHeroStats_SoberUp(CTCHeroStats* self)
+void CTCHeroStats::SoberUp()
 {
-    self->i1ac = -1;
-    self->f19c = 0.0f;
-    self->b1b8 = 1;
-    self->f1a0 = 0.0f;
+    FrameToVomit = -1;
+    Drunkenness = 0.0f;
+    UpdateDrunkenness = true;
+    BeerReservoir = 0.0f;
 }

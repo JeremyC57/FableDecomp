@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	0057a5be	split_fixable	->	agree_pdb	1	?SoberUp@CTCHeroStats@@QAEXXZ
+MOVE	0057a6b8	split_fixable	->	agree_pdb	1	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ
+MOVE	0057aad9	split_fixable	->	agree_pdb	1	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ
+MOVE	0057ab6a	split_fixable	->	agree_pdb	1	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
+MOVE	0057b26f	split_fixable	->	agree_pdb	1	?ForceStaminaTo@CTCHeroStats@@QAEXM@Z
+MOVE	0057bb8d	split_fixable	->	agree_pdb	1	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+MOVE	0057bc6e	split_fixable	->	agree_pdb	1	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z
+MOVE	0057c999	split_fixable	->	agree_pdb	1	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

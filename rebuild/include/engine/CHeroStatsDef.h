@@ -17,6 +17,9 @@ class CAppearanceModifierScalingDef;
 #ifdef FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
 #include "engine/CAbilityTrackDef.h"
 #endif
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_RENOWNLEVELS
+#include "stlport/fable_containers.h"
+#endif
 class CHeroStatsDef : public CParentDefClassBase {
 public:
     long          MaximumStamina;                                // +0x3c
@@ -49,9 +52,17 @@ public:
     float         PintsToDrunk;                                  // +0xa0
     float         PintsToVomit;                                  // +0xa4
     float         AlcoholAbsorbtionPerSecond;                    // +0xa8
+#ifdef FABLE_RETAIL_CHEROSTATSDEF_RENOWNLEVELS
+    // Opt-in (kit P2_HS_2, rows 0x0057AAD9 CTCHeroStats::GetPercentageThroughRenownLevel / 0x0057AB6A GetMaxBoastingCrowdForRenownLevel):
+    // the renown tables as Ego_r.pdb types them (STLport vector<long>, 0xC: size() at 0x0057AAEE `mov edx,[eax+0B0h] ; add eax,0ACh ; sub edx,[eax] ; sar edx,2`). No layout change.
+    std::vector<long> RenownLevelCosts;                          // +0xac
+    unsigned char RenownLevelMaxFollowers[0xc];                  // +0xb8 vector<long>
+    std::vector<long> RenownLevelMaxBoastingCrowd;               // +0xc4
+#else
     unsigned char RenownLevelCosts[0xc];                         // +0xac vector<long>
     unsigned char RenownLevelMaxFollowers[0xc];                  // +0xb8 vector<long>
     unsigned char RenownLevelMaxBoastingCrowd[0xc];              // +0xc4 vector<long>
+#endif
     long          MaxMorality;                                   // +0xd0
     long          MaxMoralityAsChild;                            // +0xd4
     float         MaxExtraMaxHitPoints;                          // +0xd8

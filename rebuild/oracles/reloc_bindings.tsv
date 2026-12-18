@@ -23384,7 +23384,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?RemoveContextSensitivePreferredItem@Inventory896e60@@QAEXABUCharString896e60@@@Z	005829cd	00896e60
 @FinalizeNode@4	0057a5a5	00896fd0
 ?ConfiscateAllItems@InventoryMethods@@QAEXXZ	005bfa8e	008986d0
-?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	0057c999	008986d0
 ?ConfiscateAllItemsOfType@InventoryMethods@@QAEXJ@Z	005bfac6	00898840
 ?Add@Mapped@@QAEXPAVCThing@@@Z	007352d0	0089dff0
 ?Remove@Mapped@@QAEXPAVCThing@@@Z	00734190	0089dff0
@@ -28245,7 +28244,6 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	00686a80	004bc670
 ?HasHelperPoint@C3DMeshStats@@QBE_NK@Z	00a2ea20	004be170
 ??0CHeroMarriageInfo@@QAE@_K0W4EMarriageState@@_N@Z	0057a376	0057bb8d
-?GetSex@CThingCreatureBase@@QAEJXZ	00661ff0	0057bb8d
 ?push_back@CHeroMarriageList@@QAEXABVCHeroMarriageInfo@@@Z	0058056f	0057bb8d
 ??9CCharString@@QBE_NABV0@@Z	0099e900	00595a06
 ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	0041db1d	00595a06
@@ -32101,7 +32099,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?ForceTrainableStatExperienceTo@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	006d6830	0056f4ba
 ?pop_back@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	005791b5	0056f4ba
 ?UpdateExternalExperienceSpendStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z	00572672	005746f7
-?GetMoralityCategory@CTCHeroStats@@QAEJXZ	0057a6b8	0057be71
 ?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	005ee02e	005ee887
 ?SetWill@CTCHeroMorph@@QAEXM@Z	0071be80	005ee887
 ?_M_insert_overflow@?$vector@FV?$allocator@F@std@@@std@@IAEXPAFABFABU__true_type@2@I_N@Z	00710980	0070d1a0
@@ -33013,7 +33010,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?SetupSimulation@CParticleProgram@@QBE_NAAVCParticleSimulation@@ABVC3DAnimationBlendState@@AAVC3DAnimationManager@@PBVC3DVector@@ABVC3DMesh2@@AAVCMovableResourceMemoryPool@@ABVCParticleContext@@@Z	00ae29d0	00b82100
 ?SimulationStep@CParticleProgram@@QBEXAAVCParticleSimulation@@ABVCParticleContext@@ABVC3DAnimationBlendState@@AAVC3DAnimationManager@@PBVC3DVector@@ABVC3DMesh2@@@Z	00ae2d20	00b82100
 ?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ	00a99110	00a99610
-?SetMarriageState@CTCHeroStats@@QAEXPAVCThing@@J@Z	0057bc6e	006d0180
 ?SetPTarget@CTCTurncoatSpell@@QAEXPAVCThingCreatureBase@@@Z	007c6940	0072b160
 ?NO_FRAMES_BEFORE_PLAYING_IDLE_ANIMS@CModeBase@CTCCreatureModeManager@@0JB	013bafe8	0073a760
 ?SetExperiencePoints@CTCDExperienceOrb@@QAEXJ@Z	00779e10	0077a130
@@ -43910,7 +43906,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Reset@CCountedPointer_CAFile@@QAEXPAVCAFile@@@Z	0050f550	00a5b260
 ?Reset@CCountedPointer_CConsole@@QAEXPAVCConsole@@@Z	00413520	00687fd0
 ?Reset@CItem_00c12140@@QAEXPAUCSoundEventManager@@@Z	00c26580	00c12140
-?ResetTrainingStatus_0057a5be@CTCHeroStats@@QAEXXZ	0057a5be	008995d0
 ?Resize@?$CArray@H@@QAEXKABH@Z	004428f0	00abcf10
 ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z	00c28290	00c28580
 ?ResourceVTable@@3QBEB	0127094c	00d408b0
@@ -43956,7 +43951,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SelectNextCategory@CTCInventoryBase@NInventory@@QAEXXZ	005bdb94	005bddb8
 ?SelectPreviousCategory@CTCInventoryBase@NInventory@@QAEXXZ	005bdc08	005bdd8c
 ?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ	008405f0	0055fb80
-?SetAge_0057b26f@CTCHeroStats@@QAEXM@Z	0057b26f	008995d0
 ?SetAsFrameUpdated@CThingCalls@@QAEXXZ	004c7c40	007f5070
 ?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c41380	00c34010
 ?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c413e0	00c34140
@@ -46212,3 +46206,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	00a75c10	00a75c10
 ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a84e20	00a84e20
 ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	004de0bd	004de0bd
+?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z	0057c999	008986d0

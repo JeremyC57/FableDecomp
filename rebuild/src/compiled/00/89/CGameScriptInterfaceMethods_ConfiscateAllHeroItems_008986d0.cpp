@@ -6,6 +6,7 @@
 //   Was ?ConfiscateAllHeroItems@CGameScriptInterfaceMethods@@QBEXXZ (the local stand-in `struct CGameScriptInterfaceMethods:CGameScriptInterface{void...`).
 //   Body unchanged.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCHEROSTATS_CONFISCATE   // P2_HS_2: CTCHeroStats::SetMoneyAsConfiscated 0x0057C999 (Ego_r.pdb / FableWin.pdb), was the local HeroStatsMethods stand-in
 #include "fable_compiler.h"
 #include "engine/CGameScriptInterface.h"
 #include "engine/CPlayerManager.h"
@@ -33,7 +34,6 @@ struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComp
 class CThingPlayerCreature : public CThingNative { };
 class CPlayer : public CPlayerPdb { public: CThingPlayerCreature* GetPControlledCreature() const; }; //00487DC0
 struct InventoryMethods:CTCInventoryBase{void ConfiscateAllItems();void ConfiscateAllItemsOfType(long);}; //005BFA8E,005BFAC6; actual quarantined donor header; this leaf uses no discrepant inventory fields
-struct HeroStatsMethods:CTCHeroStats{void SetMoneyAsConfiscated(bool);}; //0057C999
 class CGameDefinitionManager{ public:static CGameDefinitionManager& __fastcall Get();long GetDefGlobalIndexFromName(const CCharString&);}; //0044C6B0,009AD410
 template<int Key,class T> FABLE_FORCEINLINE T* GetComponent(CThingNative* thing){T* result;if(thing->UsingComponents[0]&(1u<<Key)){ComponentMap* map=&thing->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)Key);ComponentEntry* end=map->_M_finish;result=(T*)((it==end||it->first>Key?end:it)->second);}return result;}
 void CGameScriptInterface::ConfiscateAllHeroItems()const{
@@ -41,5 +41,5 @@ void CGameScriptInterface::ConfiscateAllHeroItems()const{
 if(hero->UsingComponents[0]&0x20000){GetComponent<17,InventoryMethods>(hero)->ConfiscateAllItems();}
 if(hero->UsingComponents[0]&0x80000){GetComponent<19,InventoryMethods>(hero)->ConfiscateAllItems();}
 if(hero->UsingComponents[0]&0x40000){GetComponent<18,InventoryMethods>(hero)->ConfiscateAllItems();}
-if(hero->UsingComponents[0]&0x10){GetComponent<4,HeroStatsMethods>(hero)->SetMoneyAsConfiscated(true);}
+if(hero->UsingComponents[0]&0x10){GetComponent<4,CTCHeroStats>(hero)->SetMoneyAsConfiscated(true);}
 }}

@@ -1,5 +1,5 @@
-// CTCHeroStats::AddNewMarriage(CThingCreatureBase*, CThing*, EMarriageState) -- records a marriage, counts the wedding and reports both wedding scores
-// Leaf: AddNewMarriage
+// CTCHeroStats::AddNewMarriage(const CThingAICreature*, const CThingBuilding*, EMarriageState) -- records a marriage, counts the wedding and reports both wedding scores
+// Leaf: ?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057BB8D, 225 bytes; frame-pointer size TU
@@ -16,6 +16,8 @@
 // unchecked out-parameter GetInterface (key homed in the dead home-pointer slot); activity 12 gets the wedding
 // count, activity 9 the weddings minus the dead and murdered spouses (an int spilled into the same dead slot
 // for the `fild`).
+// Names (kit P2_HS_2): Ego_r.pdb / FableWin.pdb ?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+// (private; CTCWife::Marry 0x006D18A0 calls it as a friend, engine/CTCHeroStats.h CTCWIFE_MARRY opt-in) and the const GetSex.
 // Layout: retail CTCHeroStats sits below the PDB (engine/CTCHeroStats.h): NumWeddings +0x144 (PDB +0x158),
 // NumSpousesMurdered +0x148, NumSpousesDied +0x14C, Marriages (a 4-byte list head) +0x1D8 (PDB +0x1F0).
 #pragma optimize("y", off)
@@ -30,9 +32,12 @@ class CTCBase;
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+enum ESex;                                           // MS forward enum
 class CThingCreatureBase : public CThing { public:
-    long GetSex();                                   // 0x00661FF0
+    ESex GetSex() const;                             // 0x00661FF0 Ego_r.pdb / FableWin.pdb ?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ
 };
+class CThingAICreature;                              // a CThingCreatureBase (the wife); reached through the base below
+class CThingBuilding;                                // a CThing (the marital home)
 
 enum EMarriageState { MARRIAGE_STATE_NONE };
 
@@ -64,18 +69,20 @@ class CTCHeroStats { public:
     unsigned char     _pad_0x150[0x88];
     CHeroMarriageList Marriages;                     // +0x1D8 (PDB +0x1F0)
 
-    void AddNewMarriage(CThingCreatureBase* wife, CThing* home, EMarriageState state);
+private:
+    friend class CTCWife;
+    void AddNewMarriage(const CThingAICreature* wife, const CThingBuilding* home, EMarriageState state);   // private (AAE), const pointers
 };
 
-void CTCHeroStats::AddNewMarriage(CThingCreatureBase* wife, CThing* home, EMarriageState state)
+void CTCHeroStats::AddNewMarriage(const CThingAICreature* wife, const CThingBuilding* home, EMarriageState state)
 {
     unsigned __int64 homeUID;
     if (home)
-        homeUID = home->GetUniqueID();
+        homeUID = ((const CThing*)home)->GetUniqueID();
     else
         homeUID = 0;
-    unsigned __int64 wifeUID = wife->GetUniqueID();
-    Marriages.push_back(CHeroMarriageInfo(wifeUID, homeUID, state, wife->GetSex() == 1));
+    unsigned __int64 wifeUID = ((const CThingCreatureBase*)wife)->GetUniqueID();
+    Marriages.push_back(CHeroMarriageInfo(wifeUID, homeUID, state, ((const CThingCreatureBase*)wife)->GetSex() == 1));
     ++NumWeddings;
     CTCHeroOnlineScoreboard* scoreboard;
     ParentThing->GetTC(TCI_HERO_ONLINE_SCOREBOARD, &scoreboard);

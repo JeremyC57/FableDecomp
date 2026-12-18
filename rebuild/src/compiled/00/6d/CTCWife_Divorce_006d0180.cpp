@@ -85,10 +85,17 @@ class CTCCreatureOpinionOfHero : public CTCBase { public:
 private:
     void ClearAllKnownDeeds();                  // 0x00681A70 Ego_r/FableWin ?ClearAllKnownDeeds@CTCCreatureOpinionOfHero@@AAEXXZ (private)
 };
+class CThingAICreature;
+enum EMarriageState;                            // MS forward enum
 class CTCHeroStats { public:
     unsigned char _pad00[0x28];
     long Morality;                              // +0x28
-    void SetMarriageState(CThing* spouse, long state);   // 0x0057BC6E
+private:
+    friend class CTCWife;
+    // 0x0057BC6E Ego_r.pdb / FableWin.pdb ?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z (private, CTCWife a
+    // friend; kit P2_HS_2, was a public `(CThing*, long)` spelling)
+    void SetMarriageState(const CThingAICreature* wife, EMarriageState state);
+public:
     long GetMoralityMax() const;                // 0x0057A67E ?GetMoralityMax@CTCHeroStats@@QBEJXZ (Ego_r / FableWin: const; NF167 q6155)
     void SetMorality(long morality);            // 0x0057C2E6
 };
@@ -164,7 +171,7 @@ void CTCWife::Divorce()
     if (hero && !(hero->Flags91 & 1)) {
         CTCHeroStats* stats;
         hero->GetInterface(&stats, 4);
-        stats->SetMarriageState(ParentThing, 5);
+        stats->SetMarriageState((const CThingAICreature*)ParentThing, (EMarriageState)5);
         long morality = stats->Morality;
         const CHeroMarriageDef* def = PHeroMarriageDef;
         stats->SetMorality((long)(stats->GetMoralityMax() * def->HeroStatMoralityInOpinionFormChangePerDivorce + morality));

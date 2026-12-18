@@ -29,6 +29,9 @@ enum EHeroSexuality;                                         // MS forward enum
 #ifdef FABLE_RETAIL_CTCHEROSTATS_SELFSTATS
 enum EMarriageState;                                         // MS forward enum (HasMarriageInState)
 #endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_MORALITYCATEGORY
+enum EMorality;                                              // MS forward enum (GetMoralityCategory)
+#endif
 #ifdef FABLE_RETAIL_CTCHEROSTATS_MARRIAGE
 #ifdef FABLE_RETAIL_CTCWIFE_MARRY
 class CThingBuilding;
@@ -182,6 +185,19 @@ public:
     void SoberUp();
 #endif
 
+#endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_MORALITYCATEGORY
+    // Opt-in (kit P2_HS_2, row 0x0057A6B8 and its caller 0x0057BE71 CheckForNewExpressions): Ego_r.pdb / FableWin.pdb
+    // ?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ, out of line at retail 0x0057A6B8. Declaration only: no layout change.
+public:
+    EMorality GetMoralityCategory() const;                               // 0x0057A6B8
+#endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_CONFISCATE
+    // Opt-in (kit P2_HS_2, binders 0x008986D0 ConfiscateAllHeroItems / 0x00898840 ConfiscateItemsOfTypeFromHero / 0x00898940
+    // ReturnAllConfiscatedItemsToHero): Ego_r.pdb / FableWin.pdb ?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z, out of line at retail
+    // 0x0057C999. Declaration only: no layout change.
+public:
+    void SetMoneyAsConfiscated(bool confiscated);                        // 0x0057C999
 #endif
 #ifdef FABLE_RETAIL_CTCHEROSTATS_MODIFYSTAMINA
     // Nested opt-in (w22 agent2027, row 0x007C6E50 CTCTurncoatSpell::FrameUpdate; needs FABLE_RETAIL_CTCHEROSTATS_STAMINA): Ego_r.pdb /
@@ -803,6 +819,11 @@ public:
     unsigned char    _pad_0x1d5[0x1];                        // +0x1d5
     unsigned char    _pad_0x1d6[0x2];                        // +0x1d6
     unsigned char    Marriages[0x4];                         // +0x1d8 list<CHeroMarriageInfo,std::allocator<CHeroMarriageInfo>_>
+#ifdef FABLE_RETAIL_CTCHEROSTATS_CONFISCATE
+    // Opt-in (kit P2_HS_2): the retail branch's CONFISCATE declaration for the script-interface binders that include this generated
+    // model (no FABLE_RETAIL_CTCHEROSTATS). Ego_r.pdb / FableWin.pdb ?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z. No layout change.
+    void SetMoneyAsConfiscated(bool confiscated);                        // 0x0057C999
+#endif
 };
 #pragma pack(pop)
 

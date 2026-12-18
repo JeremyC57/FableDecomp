@@ -6,6 +6,7 @@
 //   Was ?ReturnAllConfiscatedItemsToHero@CGameScriptInterfaceMethods@@QBEXXZ (the local stand-in `struct CGameScriptInterfaceMethods:CGameScriptInterface{void...`).
 //   Body unchanged.
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCHEROSTATS_CONFISCATE   // P2_HS_2: CTCHeroStats::SetMoneyAsConfiscated 0x0057C999 (Ego_r.pdb / FableWin.pdb), was the local HeroStatsMethods stand-in
 #include "fable_compiler.h"
 #include "engine/CGameScriptInterface.h"
 #include "engine/CPlayerManager.h"
@@ -35,7 +36,6 @@ class CPlayer : public CPlayerPdb { public: CThingPlayerCreature* GetPControlled
 // Native inventory slot73 (+0x124): ReturnAllConfiscatedItems, base005BF91A.
 struct InventoryMethods:CTCInventory{typedef void(InventoryMethods::*ReturnMethod)();void ReturnAll(){(this->*static_cast<ReturnMethod*>(__vftable)[73])();}};
 FABLE_STATIC_ASSERT(sizeof(InventoryMethods::ReturnMethod)==4);
-struct HeroStatsMethods:CTCHeroStats{void SetMoneyAsConfiscated(bool);}; //0057C999
 class CGameDefinitionManager{ public:static CGameDefinitionManager& __fastcall Get();long GetDefGlobalIndexFromName(const CCharString&);}; //0044C6B0,009AD410
 template<int Key,class T> FABLE_FORCEINLINE T* GetComponent(CThingNative* thing){T* result;if(thing->UsingComponents[0]&(1u<<Key)){ComponentMap* map=&thing->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)Key);ComponentEntry* end=map->_M_finish;result=(T*)((it==end||it->first>Key?end:it)->second);}return result;}
 void CGameScriptInterface::ReturnAllConfiscatedItemsToHero()const{
@@ -43,5 +43,5 @@ void CGameScriptInterface::ReturnAllConfiscatedItemsToHero()const{
 if(hero->UsingComponents[0]&0x20000){GetComponent<17,InventoryMethods>(hero)->ReturnAll();}
 if(hero->UsingComponents[0]&0x80000){GetComponent<19,InventoryMethods>(hero)->ReturnAll();}
 if(hero->UsingComponents[0]&0x40000){GetComponent<18,InventoryMethods>(hero)->ReturnAll();}
-if(hero->UsingComponents[0]&0x10){GetComponent<4,HeroStatsMethods>(hero)->SetMoneyAsConfiscated(false);}
+if(hero->UsingComponents[0]&0x10){GetComponent<4,CTCHeroStats>(hero)->SetMoneyAsConfiscated(false);}
 }}
