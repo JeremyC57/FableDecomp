@@ -414797,6 +414797,153 @@ $catalog = @(
         TestSource = '00/cf/NScriptCQAwakeningTheOracleScriptCNecropolisGhost_Main_00cfbdf0_test.cpp'
         PassPattern = '00cfbdf0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0052f1c0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsLayerIndependent_0052f1c0.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsLayerIndependent_0052f1c0_test.cpp'
+        PassPattern = '0052f1c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f1d0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsDrawFromViewport_0052f1d0.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsDrawFromViewport_0052f1d0_test.cpp'
+        PassPattern = '0052f1d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f1e0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsPositionIsCenter_0052f1e0.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsPositionIsCenter_0052f1e0_test.cpp'
+        PassPattern = '0052f1e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f1f0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_GetDefIndex_0052f1f0.cpp'
+        TestSource = '00/52/NUISystemCComponent_GetDefIndex_0052f1f0_test.cpp'
+        PassPattern = '0052f1f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f200'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_OnObserverRemove_0052f200.cpp'
+        TestSource = '00/52/NUISystemCComponent_OnObserverRemove_0052f200_test.cpp'
+        PassPattern = '0052f200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f210'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_CanMove_0052f210.cpp'
+        TestSource = '00/52/NUISystemCComponent_CanMove_0052f210_test.cpp'
+        PassPattern = '0052f210_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f230'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_SetRelativeParentPosition_0052f230.cpp'
+        TestSource = '00/52/NUISystemCComponent_SetRelativeParentPosition_0052f230_test.cpp'
+        PassPattern = '0052f230_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f250'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_SetRelativeParentZoom_0052f250.cpp'
+        TestSource = '00/52/NUISystemCComponent_SetRelativeParentZoom_0052f250_test.cpp'
+        PassPattern = '0052f250_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f270'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_GetRelativeRenderPosition_0052f270.cpp'
+        TestSource = '00/52/NUISystemCComponent_GetRelativeRenderPosition_0052f270_test.cpp'
+        PassPattern = '0052f270_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f290'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_GetRelativeRenderZoom_0052f290.cpp'
+        TestSource = '00/52/NUISystemCComponent_GetRelativeRenderZoom_0052f290_test.cpp'
+        PassPattern = '0052f290_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f2b0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_SetRelativeRenderPosition_0052f2b0.cpp'
+        TestSource = '00/52/NUISystemCComponent_SetRelativeRenderPosition_0052f2b0_test.cpp'
+        PassPattern = '0052f2b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f2d0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_SetRelativeRenderZoom_0052f2d0.cpp'
+        TestSource = '00/52/NUISystemCComponent_SetRelativeRenderZoom_0052f2d0_test.cpp'
+        PassPattern = '0052f2d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f300'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_SetPositionParent_0052f300.cpp'
+        TestSource = '00/52/NUISystemCComponent_SetPositionParent_0052f300_test.cpp'
+        PassPattern = '0052f300_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f310'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_GetPositionParent_0052f310.cpp'
+        TestSource = '00/52/NUISystemCComponent_GetPositionParent_0052f310_test.cpp'
+        PassPattern = '0052f310_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f320'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsClickable_0052f320.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsClickable_0052f320_test.cpp'
+        PassPattern = '0052f320_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f330'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_SetParent_0052f330.cpp'
+        TestSource = '00/52/NUISystemCComponent_SetParent_0052f330_test.cpp'
+        PassPattern = '0052f330_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f340'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_HasState_0052f340.cpp'
+        TestSource = '00/52/NUISystemCComponent_HasState_0052f340_test.cpp'
+        PassPattern = '0052f340_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f350'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsAllowedToScroll_0052f350.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsAllowedToScroll_0052f350_test.cpp'
+        PassPattern = '0052f350_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f3a0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsUsingRelativeZoom_0052f3a0.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsUsingRelativeZoom_0052f3a0_test.cpp'
+        PassPattern = '0052f3a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f3b0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_IsUsingRelativePosition_0052f3b0.cpp'
+        TestSource = '00/52/NUISystemCComponent_IsUsingRelativePosition_0052f3b0_test.cpp'
+        PassPattern = '0052f3b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052f3c0'
+        Module = 'NUISystem::CComponent'
+        Source = '00/52/NUISystemCComponent_PositionParentDying_0052f3c0.cpp'
+        TestSource = '00/52/NUISystemCComponent_PositionParentDying_0052f3c0_test.cpp'
+        PassPattern = '0052f3c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,24 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 1934 landed candidate objects
+orphan check: symbol cache 1933 hits, 1 compiled ($S/orphan_cache)
+  ?CanMove@CComponent@NUISystem@@UAE?AVC2DVector@@ABV3@@Z: 101 landed objects define or reference it, 101 not cleared
+  ?GetDefIndex@CComponent@NUISystem@@UBEJXZ: 112 landed objects define or reference it, 112 not cleared
+  ?GetPositionParent@CComponent@NUISystem@@UAEPAV12@XZ: 112 landed objects define or reference it, 112 not cleared
+  ?GetRelativeRenderPosition@CComponent@NUISystem@@UAE?AVC2DVector@@XZ: 112 landed objects define or reference it, 112 not cleared
+  ?GetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@XZ: 112 landed objects define or reference it, 112 not cleared
+  ?HasState@CComponent@NUISystem@@UAE_NK@Z: 5 landed objects define or reference it, 5 not cleared
+  ?IsAllowedToScroll@CComponent@NUISystem@@UBE_NXZ: 112 landed objects define or reference it, 112 not cleared
+  ?IsClickable@CComponent@NUISystem@@UBE_NXZ: 90 landed objects define or reference it, 90 not cleared
+  ?IsDrawFromViewport@CComponent@NUISystem@@UBE_NXZ: 112 landed objects define or reference it, 112 not cleared
+  ?IsLayerIndependent@CComponent@NUISystem@@UBE_NXZ: 112 landed objects define or reference it, 112 not cleared
+  ?IsPositionIsCenter@CComponent@NUISystem@@UBE_NXZ: 112 landed objects define or reference it, 112 not cleared
+  ?IsUsingRelativePosition@CComponent@NUISystem@@UBE_NXZ: 112 landed objects define or reference it, 112 not cleared
+  ?IsUsingRelativeZoom@CComponent@NUISystem@@UBE_NXZ: 112 landed objects define or reference it, 112 not cleared
+  ?OnObserverRemove@CComponent@NUISystem@@UAEXXZ: 112 landed objects define or reference it, 112 not cleared
+  ?PositionParentDying@CComponent@NUISystem@@UAEXPAV12@@Z: 112 landed objects define or reference it, 112 not cleared
+  ?SetParent@CComponent@NUISystem@@UAEXPAV12@@Z: 112 landed objects define or reference it, 112 not cleared
+  ?SetPositionParent@CComponent@NUISystem@@UAEXPAV12@@Z: 112 landed objects define or reference it, 112 not cleared
+  ?SetRelativeParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z: 112 landed objects define or reference it, 112 not cleared
+  ?SetRelativeParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z: 112 landed objects define or reference it, 112 not cleared
+  ?SetRelativeRenderPosition@CComponent@NUISystem@@UAEXVC2DVector@@@Z: 112 landed objects define or reference it, 112 not cleared
+  ?SetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@V3@@Z: 112 landed objects define or reference it, 112 not cleared
