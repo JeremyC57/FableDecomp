@@ -1,0 +1,26 @@
+orphan check: 22 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15760 live self addresses added)
+orphan check: 22 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c0f680@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c23220@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c24620@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c248e0@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c24ff0@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c2b5e0@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c30d50@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c15540@CItemCollectionOwner_00c15540@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c24570@CItemCollectionOwner_00c24570@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c246d0@CItemCollectionOwner_00c246d0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c24830@CItemCollectionOwner_00c24830@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c24a30@CItemCollectionOwner_00c24a30@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c24c80@CItemCollectionOwner_00c24c80@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c24de0@CItemCollectionOwner_00c24de0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c24f40@CItemCollectionOwner_00c24f40@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c2b270@CItemCollectionOwner_00c2b270@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c2b3d0@CItemCollectionOwner_00c2b3d0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c2b530@CItemCollectionOwner_00c2b530@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c2fee0@CItemCollectionOwner_00c2fee0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c30030@CItemCollectionOwner_00c30030@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared

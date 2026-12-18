@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	00c0f680	standin	->	agree_descriptive	1	?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z
+MOVE	00c15540	standin	->	agree_descriptive	1	?TransferAllFrom@CEventIndex@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z
+MOVE	00c23220	standin	->	agree_descriptive	1	?LessByUsersThenAddress@CBusyBufferList@@SG_NPBUSKeyed@@0@Z
+MOVE	00c24480	standin	->	agree_descriptive	1	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z
+MOVE	00c24570	standin	->	agree_descriptive	1	?TransferAllFrom@CEventPriorityList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+MOVE	00c24620	standin	->	agree_descriptive	1	?LessByPriorityThenAddress@CEventPriorityList@@SG_NPBUSKeyed@@0@Z
+MOVE	00c246d0	standin	->	agree_descriptive	1	?TransferAllFrom@CListeningEventList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+MOVE	00c24830	standin	->	agree_descriptive	1	?TransferAllFrom@CSoundEventEntryQueue@@UAEXPAV?$PKCTRList@UCSoundEventEntry@@@@@Z
+MOVE	00c248e0	standin	->	agree_descriptive	1	?LessByEntryKeyThenAddress@CSoundEventEntryQueue@@SG_NPBUSKeyed@@0@Z
+MOVE	00c24940	standin	->	agree_descriptive	1	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+MOVE	00c24a30	standin	->	agree_descriptive	1	?TransferAllFrom@CCachedBufferList@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z
+MOVE	00c24c80	standin	->	agree_descriptive	1	?TransferAllFrom@CPooledResourceList@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z
+MOVE	00c24de0	standin	->	agree_descriptive	1	?TransferAllFrom@CSoundControlList@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z
+MOVE	00c24f40	standin	->	agree_descriptive	1	?TransferAllFrom@CEventSampleList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z
+MOVE	00c24ff0	standin	->	agree_descriptive	1	?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z
+MOVE	00c2b270	standin	->	agree_descriptive	1	?TransferAllFrom@CResourceSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+MOVE	00c2b3d0	standin	->	agree_descriptive	1	?TransferAllFrom@CResourceKeyIndex@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z
+MOVE	00c2b530	standin	->	agree_descriptive	1	?TransferAllFrom@CResourceOwnerIndex@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z
+MOVE	00c2b5e0	standin	->	agree_descriptive	1	?LessByOwnerThenAddress@CResourceOwnerIndex@@SG_NPBUSKeyed@@0@Z
+MOVE	00c2fee0	standin	->	agree_descriptive	1	?TransferAllFrom@?$CRecordList@USSampleHeader@@@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z
+MOVE	00c30030	standin	->	agree_descriptive	1	?TransferAllFrom@?$CRecordList@USDriverRecord@@@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z
+MOVE	00c30d50	standin	->	agree_descriptive	1	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z
+MOVE	01212fd0	standin	->	agree_std	1	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z
+MOVE	01213050	standin	->	agree_std	1	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

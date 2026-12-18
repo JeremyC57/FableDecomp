@@ -1,19 +1,16 @@
-// bool __stdcall LessByKeyThenAddress(const SKeyed*, const SKeyed*) -- a->m_18 != b->m_18 ? a->m_18 < b->m_18 : a < b
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C24FF0, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov edx,[esp+4] ; mov eax,[edx+0x18] ; push esi ; mov esi,[esp+0Ch] ; mov ecx,[esi+0x18] ; cmp eax,ecx ; jne S ; cmp edx,esi ; S: sbb eax,eax ; neg eax ; pop esi ; ret 8
-// Strict weak ordering helper (__stdcall, two object pointers): compares the unsigned dword at
-// +0x18; equal keys fall back to the objects' addresses. Both branches end in the same
-// `sbb/neg` materialisation of the carry flag, so the compiler shares it. The manifest has no
-// label for this gap-scan body; it is named descriptively. One of 10 bodies.
+// Leaf: ?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z
+// Retail 0x00C24FF0. Slot 1 at 012b3c88 and 012b3f58 compares unsigned keys and breaks ties by address. CSoundEventSet.h places WaitingForData at +0x108, built at 00c222d0. The comparator uses the sample pointer at event +0x18 and StopWaitingForData 00c20920 removes the event.
 struct SKeyed {
     unsigned char _pad[0x18];
     unsigned long m_key;                   // +0x18
 };
 
-bool __stdcall LessByKeyThenAddress_00c24ff0(const SKeyed* a, const SKeyed* b)
+class CEventSampleList {
+public:
+    static bool __stdcall LessBySampleThenAddress(const SKeyed* a, const SKeyed* b);
+};
+
+bool __stdcall CEventSampleList::LessBySampleThenAddress(const SKeyed* a, const SKeyed* b)
 {
     if (a->m_key != b->m_key)
         return a->m_key < b->m_key;

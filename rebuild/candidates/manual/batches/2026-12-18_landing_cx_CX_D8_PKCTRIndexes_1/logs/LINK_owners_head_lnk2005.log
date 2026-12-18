@@ -1,0 +1,2 @@
+01212fd0.obj : error LNK2005: "public: void __thiscall CCaller_00c24480::Call_00c24480(void *)" (?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z) already defined in 00c24480.obj
+01213050.obj : error LNK2005: "public: void __thiscall CCaller_00c24940::Call_00c24940(void *)" (?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z) already defined in 00c24940.obj
