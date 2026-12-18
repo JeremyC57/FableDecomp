@@ -1,0 +1,17 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15755 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Call_00c45220@CCaller_00c45220@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Call_00c47830@CCaller_00c47830@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Call_00c478e0@CCaller_00c478e0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c453a0@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c47a50@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c454e0@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c45590@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c47b90@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c47c40@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c452f0@CItemCollectionOwner_00c452f0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c45440@CItemCollectionOwner_00c45440@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c479a0@CItemCollectionOwner_00c479a0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c47af0@CItemCollectionOwner_00c47af0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared

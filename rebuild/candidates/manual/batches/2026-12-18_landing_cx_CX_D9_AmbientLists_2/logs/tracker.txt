@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	00c45220	standin	->	agree_descriptive	1	?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z
+MOVE	00c452f0	standin	->	agree_descriptive	1	?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
+MOVE	00c453a0	standin	->	agree_descriptive	1	?IsLess@CAmbientEventList@@UBEHPBX0@Z
+MOVE	00c45440	standin	->	agree_descriptive	1	?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+MOVE	00c454e0	standin	->	agree_descriptive	1	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+MOVE	00c45590	standin	->	agree_descriptive	1	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+MOVE	00c47830	standin	->	agree_descriptive	1	?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z
+MOVE	00c478e0	standin	->	agree_descriptive	1	?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z
+MOVE	00c479a0	standin	->	agree_descriptive	1	?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z
+MOVE	00c47a50	standin	->	agree_descriptive	1	?IsLess@CAmbientTriggerList@@UBEHPBX0@Z
+MOVE	00c47af0	standin	->	agree_descriptive	1	?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+MOVE	00c47b90	standin	->	agree_descriptive	1	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z
+MOVE	00c47c40	standin	->	agree_descriptive	1	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z
+MOVE	01215400	standin	->	agree_std	1	?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z
+MOVE	01215420	standin	->	agree_std	1	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+MOVE	01215440	standin	->	agree_std	1	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+MOVE	012156d0	standin	->	agree_std	1	?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z
+MOVE	012156f0	standin	->	agree_std	1	?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z
+MOVE	01215710	standin	->	agree_std	1	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z
+MOVE	01215730	standin	->	agree_std	1	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

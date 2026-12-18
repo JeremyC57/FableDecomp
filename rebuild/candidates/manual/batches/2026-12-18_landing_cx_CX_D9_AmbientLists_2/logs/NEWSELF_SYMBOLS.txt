@@ -1,0 +1,13 @@
+?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z
+?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z
+?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z
+?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z
+?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z
+?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+?IsLess@CAmbientEventList@@UBEHPBX0@Z
+?IsLess@CAmbientTriggerList@@UBEHPBX0@Z
+?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
+?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z

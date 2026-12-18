@@ -2806,3 +2806,16 @@ address	symbol	basis	note
 00cb0d20	??1CAMThread@@UAE@XZ	sdk:DirectShow BaseClasses/wxutil.cpp ??1CAMThread@@UAE@XZ	no PDB / RTTI name found; insufficient naming evidence
 00cb0f10	??1CMsgThread@@QAE@XZ	sdk:DirectShow BaseClasses/wxutil.cpp ??1CMsgThread@@QAE@XZ	no PDB / RTTI name found; insufficient naming evidence
 00cb1030	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	sdk:DirectShow BaseClasses/wxutil.cpp ?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	no PDB / RTTI name found; insufficient naming evidence
+00c45220	?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c452f0	?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c453a0	?IsLess@CAmbientEventList@@UBEHPBX0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c45440	?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c454e0	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c45590	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c47830	?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c478e0	?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c479a0	?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c47a50	?IsLess@CAmbientTriggerList@@UBEHPBX0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c47af0	?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c47b90	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c47c40	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence

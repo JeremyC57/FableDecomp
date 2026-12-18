@@ -1,0 +1,5 @@
+# leaf ?Call_00c47830@CCaller_00c47830@@QAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CParam_012b7ee8@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CParam_012b7ee8@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L346
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Call_00c47830@CCaller_00c47830@@QAEXPAX@Z

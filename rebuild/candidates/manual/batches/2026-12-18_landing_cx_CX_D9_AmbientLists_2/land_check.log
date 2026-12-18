@@ -1,0 +1,129 @@
+[step 0] 08:45:11 +0s
+[step 0b] 08:45:22 +11s
+[step 0e] 08:45:26 +15s
+header snapshot: 13 staged sources / tests (0 new); HDR_AS_HEAD 4 rows
+[step 1] 08:45:26 +15s
+include_gate: 13 changed path(s), 7 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 40 file(s)
+placeholder_gate: 13 staged files, 0 new placeholder identifiers
+[step 1e] 08:45:29 +18s
+header policy: 13 staged sources / tests, 0 gained warnings, 10 notes (HDR_GATE.txt)
+[step 1b] 08:45:30 +19s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 20
+[step 2] 08:45:30 +19s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags pre-existing (Flags line as at HEAD, catalog not edited)
+  7
+  ('01215400', "source '' catalog '/EHsc'")
+  ('01215420', "source '' catalog '/EHsc'")
+  ('01215440', "source '' catalog '/EHsc'")
+  ('012156d0', "source '' catalog '/EHsc'")
+  ('012156f0', "source '' catalog '/EHsc'")
+  ('01215710', "source '' catalog '/EHsc'")
+  ('01215730', "source '' catalog '/EHsc'")
+flags bad 0
+manifest bad []
+[step 3] 08:45:31 +20s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 20
+descriptive lines added/replaced 13 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1016, now 1016; widened or new 0
+respelt selves 20; descriptive lines left on an old spelling 0
+[step 3d] 08:45:31 +20s
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15755 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled (/tmp/claude-0/s/998039617953/scratchpad/orphan_cache)
+  ?Call_00c45220@CCaller_00c45220@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Call_00c47830@CCaller_00c47830@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Call_00c478e0@CCaller_00c478e0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c453a0@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessByKeyThenAddress_00c47a50@@YG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c454e0@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c45590@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c47b90@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Script_OnListAccessError_00c47c40@@YGJPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c452f0@CItemCollectionOwner_00c452f0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c45440@CItemCollectionOwner_00c45440@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c479a0@CItemCollectionOwner_00c479a0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom_CItemCollectionOwner_00c47af0@CItemCollectionOwner_00c47af0@@QAEXPAUCItemSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 08:45:42 +31s
+# residual binders: 0
+[step 4] 08:45:52 +41s
+regrade 24 / 24 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 08:46:09 +58s
+[step 4w] 08:46:09 +58s
+datum witnesses: none
+[step 4p] 08:46:09 +58s
+einit proc anchors: none; einit thunks: none
+[step 5] 08:46:09 +58s
+00c45220 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c452f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c453a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c45440 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c454e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c45590 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c47830 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c478e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c479a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47a50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47af0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c47b90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+00c47c40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01215400 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01215420 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01215440 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+012156d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+012156f0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01215710 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+01215730 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 2)
+pk_all EQ 0 NOADDR 45 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 08:46:46 +95s
+vtgate2: 6 objects with a vftable, 6 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 08:46:55 +104s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 13 new selves (orphan cache census)
+strong-definition pre-check: 20 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 20 new selves (0 homes define no copy, 0 anonymous-namespace), 366 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 08:47:19 +128s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 08:47:19 +128s
+rename equality 00c452f0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c453a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c45440: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c479a0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c47a50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00c47af0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 08:47:21 +130s
+leaf equality 00c45220: LEAFEQ PASS (76 bytes, 5 relocations, map 5 lines)
+leaf equality 00c454e0: LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+leaf equality 00c45590: LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+leaf equality 00c47830: LEAFEQ PASS (76 bytes, 5 relocations, map 5 lines)
+leaf equality 00c478e0: LEAFEQ PASS (76 bytes, 5 relocations, map 5 lines)
+leaf equality 00c47b90: LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+leaf equality 00c47c40: LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+leaf equality 01215400: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+leaf equality 01215420: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+leaf equality 01215440: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+leaf equality 012156d0: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+leaf equality 012156f0: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+leaf equality 01215710: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+leaf equality 01215730: LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+[step 7b] 08:47:24 +133s
+owner link: 20 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=8; LNK2005 symbols or definers gained 0
+[step 8] 08:47:25 +134s
+moves 20 expected 20
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 0
+[step 9] 08:47:35 +144s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 08:47:35 +144s
+[step end] 08:47:35 +144s
+steps (s): 0=11 0b=4 0e=0 1=3 1e=1 1b=0 2=1 3=0 3d=11 3b=10 4=17 4b=0 4w=0 4p=0 5=37 6=9 6b=24 7=0 7c=2 7d=3 7b=1 8=10 9=0 10=0 total=144
+KIT_CX_D9_AMBIENTLISTS_2_GATES_PASS

@@ -1,0 +1,13 @@
+?Call_00c45220@CCaller_00c45220@@QAEXPAX@Z	00c45220,01215400
+?Call_00c47830@CCaller_00c47830@@QAEXPAX@Z	00c47830,012156d0
+?Call_00c478e0@CCaller_00c478e0@@QAEXPAX@Z	00c478e0,012156f0
+?LessByKeyThenAddress_00c453a0@@YG_NPBUSKeyed@@0@Z	00c453a0
+?LessByKeyThenAddress_00c47a50@@YG_NPBUSKeyed@@0@Z	00c47a50
+?Script_OnListAccessError_00c454e0@@YGJPAX0@Z	00c454e0,01215420
+?Script_OnListAccessError_00c45590@@YGJPAX0@Z	00c45590,01215440
+?Script_OnListAccessError_00c47b90@@YGJPAX0@Z	00c47b90,01215710
+?Script_OnListAccessError_00c47c40@@YGJPAX0@Z	00c47c40,01215730
+?TransferAllFrom_CItemCollectionOwner_00c452f0@CItemCollectionOwner_00c452f0@@QAEXPAUCItemSource@@@Z	00c452f0
+?TransferAllFrom_CItemCollectionOwner_00c45440@CItemCollectionOwner_00c45440@@QAEXPAUCItemSource@@@Z	00c45440
+?TransferAllFrom_CItemCollectionOwner_00c479a0@CItemCollectionOwner_00c479a0@@QAEXPAUCItemSource@@@Z	00c479a0
+?TransferAllFrom_CItemCollectionOwner_00c47af0@CItemCollectionOwner_00c47af0@@QAEXPAUCItemSource@@@Z	00c47af0

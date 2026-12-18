@@ -1,0 +1,7 @@
+01215400.obj : error LNK2005: "public: void __thiscall CCaller_00c45220::Call_00c45220(void *)" (?Call_00c45220@CCaller_00c45220@@QAEXPAX@Z) already defined in 00c45220.obj
+01215420.obj : error LNK2005: "long __stdcall Script_OnListAccessError_00c454e0(void *,void *)" (?Script_OnListAccessError_00c454e0@@YGJPAX0@Z) already defined in 00c454e0.obj
+01215440.obj : error LNK2005: "long __stdcall Script_OnListAccessError_00c45590(void *,void *)" (?Script_OnListAccessError_00c45590@@YGJPAX0@Z) already defined in 00c45590.obj
+012156d0.obj : error LNK2005: "public: void __thiscall CCaller_00c47830::Call_00c47830(void *)" (?Call_00c47830@CCaller_00c47830@@QAEXPAX@Z) already defined in 00c47830.obj
+012156f0.obj : error LNK2005: "public: void __thiscall CCaller_00c478e0::Call_00c478e0(void *)" (?Call_00c478e0@CCaller_00c478e0@@QAEXPAX@Z) already defined in 00c478e0.obj
+01215710.obj : error LNK2005: "long __stdcall Script_OnListAccessError_00c47b90(void *,void *)" (?Script_OnListAccessError_00c47b90@@YGJPAX0@Z) already defined in 00c47b90.obj
+01215730.obj : error LNK2005: "long __stdcall Script_OnListAccessError_00c47c40(void *,void *)" (?Script_OnListAccessError_00c47c40@@YGJPAX0@Z) already defined in 00c47c40.obj
