@@ -82,7 +82,7 @@ def triage():
         if not q or not q['cls']: H('not_a_class_member'); continue
         if '<' in q['cls'] or sym.startswith('??$'): H('template'); continue
         if '`' in q['und'] or q['name'].startswith('operator'): H('compiler_generated_or_operator'); continue
-        if not os.path.exists('%s/rebuild/include/engine/%s.h' % (W, q['cls'].split('::')[-1])): H('no_shared_header'); continue
+        if not any(os.path.exists('%s/rebuild/include/engine/%s.h' % (W, n)) for n in (q['cls'].split('::')[-1], q['cls'].replace('::', '_'))): H('no_shared_header'); continue   # (P3) namespaced headers: engine/NInventory_CTCInventoryBase.h
         r['route'] = 'A'
     save(s); print('triage:', dict(collections.Counter(r['route'] for r in s['rows'].values())))
 

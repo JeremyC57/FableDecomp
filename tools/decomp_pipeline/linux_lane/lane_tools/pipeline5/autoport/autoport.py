@@ -387,6 +387,7 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
     info['fields'] = len(soff)
     # --- preludes
     hdr = 'engine/%s.h' % simple
+    if not os.path.exists(f'{W}/rebuild/include/{hdr}') and '::' in tcls and os.path.exists(f'{W}/rebuild/include/engine/' + tcls.replace('::', '_') + '.h'): hdr = 'engine/' + tcls.replace('::', '_') + '.h'   # (P3) namespaced headers
     if not os.path.exists(f'{W}/rebuild/include/{hdr}'): raise Left('no_shared_header', hdr)
     top, rest = top_block(head)
     pragmas = [l for l in top if re.match(r'\s*#\s*pragma\s+optimize', l)]
