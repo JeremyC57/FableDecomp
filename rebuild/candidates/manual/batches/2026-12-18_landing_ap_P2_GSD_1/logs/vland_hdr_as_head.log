@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0079c240   WARN SHARED_HEADER_AVAILABLE CTCSummonableCreature (engine/CTCSummonableCreature.h)
+0079c240   RELOCATION_MATCH PASS   CTCSummonableCreature
+
+WINS: 1
+  0079c240 RELOCATION_MATCH CTCSummonableCreature::??0CTCSummonableCreature@@QAE@AAVCThing@@@Z

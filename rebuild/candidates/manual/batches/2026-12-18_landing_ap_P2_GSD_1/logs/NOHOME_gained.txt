@@ -1,0 +1,10 @@
+0079c240	??0?$CDefPointer@$$CBVCSummonableCreatureDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+0079c240	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+0079c240	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	listed: unbooked, unreached
+0079c240	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+007e1df0	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+007e1df0	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	listed: unbooked, unreached
+007e1df0	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+007f04b0	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+007f04b0	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	listed: unbooked, unreached
+007f04b0	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached

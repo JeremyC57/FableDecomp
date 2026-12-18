@@ -13,26 +13,24 @@
 // def pointer is at +0x70 (as CTCAISummon::OnInitialActivate 0x007FDE70).
 // Shape: vtable first, then the member constructors in order (the def pointer's inline constructor stores an immediate
 // zero, the bool initialiser, the intelligent pointer's base call + vtable), then the body's GetSubDef into PDef.
+// Name fix (PLAN6 P2_GSD_1): the callee was the row-local stand-in ?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z on local CThing /
+//   CThingDef / CDefPointerSummonable models; it is now the shared CDefClassBase::GetSubDef<CSummonableCreatureDef> template (engine/CDefClassBase.h,
+//   declaration only) on CThing::PeekBaseDef (engine/CThing.h, engine/CThingBaseDef.h), with PDef the shared CDefPointer<const CSummonableCreatureDef>
+//   (Ego_r.pdb). The class itself stays row-local (unchanged debt: engine/CTCSummonableCreature.h models Summoner as opaque bytes and declares no
+//   constructor).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#include "fable_string.h"
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefPointer.h"
 class CBaseObject;
 
 class CSummonableCreatureDef;
-
-struct CDefPointerSummonable {                              // CDefPointer<CSummonableCreatureDef const>
-    const CSummonableCreatureDef* Object;
-    CDefPointerSummonable() : Object(0) { }
-};
-
-struct CThingDef {
-    bool GetSubDef(CDefPointerSummonable* out) const;       // 0x0079C4B0
-};
-
-class CThing { public:
-    unsigned char _pad[0x70];
-    CThingDef*    PDef;                                     // +0x70 (counted def pointer: object word)
-};
 
 #pragma pack(push, 1)
 class CBaseObjectPointer;
@@ -42,10 +40,11 @@ class CBaseObjectPointer;
 class CThingCreatureBase;
 
 class CTCSummonableCreature : public CTCBase { public:
-    CDefPointerSummonable PDef;                             // +0x0c
+    CDefPointer<const CSummonableCreatureDef> PDef;         // +0x0c
     bool                  HasBeenSummoned;                  // +0x10
     CIntelligentPointer<CThingCreatureBase>   Summoner;                         // +0x11
     CTCSummonableCreature(CThing& parent);
+    FABLE_FORCEINLINE virtual ~CTCSummonableCreature() {}   // inline into the vftable's ??_G, as retail 0x0079C570 (the landed row's form)
 };
 #pragma pack(pop)
 
@@ -53,5 +52,5 @@ CTCSummonableCreature::CTCSummonableCreature(CThing& parent)
     : CTCBase(parent)
     , HasBeenSummoned(false)
 {
-    ParentThing->PDef->GetSubDef(&PDef);
+    ParentThing->PeekBaseDef().GetSubDef(&PDef);
 }

@@ -1,0 +1,3 @@
+?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	0079c4b0
+?Register@CRegistry@@QAEXPAUSEntry@@@Z	005c0cfb
+?Register_005da3c0@CRegistry@@QAEXPAUSEntry@@@Z	005da3c0

@@ -1,0 +1,9 @@
+0079c240.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 1
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0079c240.obj ??_7CTCSummonableCreature@@6B@ retail 0126c41c slots 28 BAD notes 1
+  0 BAD 0079c570 ??_ECTCSummonableCreature@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  8 BAD 0079c4a0 ?HasFrameUpdate@CTCBase@@UBE_NXZ want ?HasFrameUpdate@CTCSummonableCreature@@UBE_NXZ
+  13 BAD 0079c290 ?OnDie@CTCBase@@UAEXXZ want ?OnDie@CTCSummonableCreature@@UAEXXZ
+  21 BAD 0079c470 __purecall want ?GetInterfaceType@CTCSummonableCreature@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 0079c480 __purecall want ?GetClassTypeName@CTCSummonableCreature@@UBE?AVCCharString@@XZ
+GATE2 BAD

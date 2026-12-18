@@ -2225,7 +2225,6 @@ __CIfmod	00bfeb28	006f99b0
 ?CalcAreOtherPeopleInShop@CTCShopKeeper@@AAE_NXZ	00799140	00799a60
 ??_7CTCSummonSpell@@6B@	0126c2b4	0079bdf0
 ??_7CTCSummonableCreature@@6B@	0126c41c	0079c240
-?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	0079c4b0	0079c240
 ?m@That@@QAEXH@Z	004c9840	0079c640
 ?StopSound@CTCPhysicalShieldSpell@@IAEXK@Z	0079ddb0	0079e3a0
 ?FreeTree_CTreeOwner_0079eec0@CTreeOwner_0079eec0@@QAEXPAUSNode@@@Z	0079eec0	0079eec0
@@ -43843,11 +43842,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Receive_00c62460@CTarget@@QAEXJ@Z	00c62460	00c46f70
 ?Receive_00c624c0@CTarget@@QAEXJ@Z	00c624c0	00c46f80
 ?Redefine@CKeyRedefiner@NUISystem@@QAEXABUCActionInputControl@2@_N@Z	00557d20	00557eb0
-?Register@CRegistry@@QAEXPAUSEntry@@@Z	005c0cfb	007f04b0
 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	00f35b10	00d7dd80
 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	00f35b10	00d83dc0
 ?RegisterFilter@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@QAEXAAVCIsThingAlive@3@@Z	00f35b10	00d88540
-?Register_005da3c0@CRegistry@@QAEXPAUSEntry@@@Z	005da3c0	007e1df0
 ??$GetSubDef@VCTCVolumeContainmentTrackerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTCVolumeContainmentTrackerDef@@@@@Z	00785010	00785150
 ??$GetSubDef@VCDecapitationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCDecapitationDef@@@@@Z	007efc50	007ef700
 ??$GetSubDef@VCHasNameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHasNameDef@@@@@Z	007f4c90	007f4c80
@@ -46201,3 +46198,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ	005590a0	005590a0
 ?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	00657220
 ?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	0064db2b	00657220
+??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	0079c4b0	0079c240

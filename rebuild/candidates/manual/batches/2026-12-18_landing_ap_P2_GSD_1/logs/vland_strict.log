@@ -1,0 +1,7 @@
+addr       parity           behav  name
+007e1df0   RELOCATION_MATCH PASS   OnCreate
+007f04b0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 2
+  007e1df0 RELOCATION_MATCH CTCCarriedActionUseRead::?OnCreate@CTCCarriedActionUseRead@@UAEXXZ
+  007f04b0 RELOCATION_MATCH CTCResurrectionItem::?OnCreate@CTCResurrectionItem@@UAEXXZ
