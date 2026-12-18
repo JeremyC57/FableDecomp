@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	006cda90	006cda90	respell_batch PL_A2_1: the PDB spelling, bound by 006cda90
+add	?GetAngleXY@CGameScriptThing@@UBEMXZ	008cff10	008cff10	respell_batch PL_A2_1: the PDB spelling, bound by 008cff10
+add	?IsUnconscious@CGameScriptThing@@UBE_NXZ	008cff30	008cff30	respell_batch PL_A2_1: the PDB spelling, bound by 008cff30
+add	?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ	00a75c00	00a75c00	respell_batch PL_A2_1: the PDB spelling, bound by 00a75c00
+add	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	00a75c10	00a75c10	respell_batch PL_A2_1: the PDB spelling, bound by 00a75c10
+add	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a84e20	00a84e20	respell_batch PL_A2_1: the PDB spelling, bound by 00a84e20

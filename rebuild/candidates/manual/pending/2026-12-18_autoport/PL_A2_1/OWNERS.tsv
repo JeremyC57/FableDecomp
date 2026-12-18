@@ -1,0 +1,8 @@
+address	leaf
+006cda90	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
+008cff10	?GetAngleXY@CGameScriptThing@@UBEMXZ
+008cff30	?IsUnconscious@CGameScriptThing@@UBE_NXZ
+00a026b0	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z
+00a75c00	?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+00a75c10	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
+00a84e20	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z

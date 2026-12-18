@@ -1,0 +1,8 @@
+old_symbol	target
+?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface_Methods@@QAE?AVC2DVector@@XZ	006cda90
+?CGameScriptThing__GetAngleXY@@YIMPBVCGameScriptThing@@@Z	008cff10
+?CGameScriptThing_IsUnconscious@@YI_NPBVCGameScriptThing@@@Z	008cff30
+?GetPointerFromHandle@FablePool_00a026b0@@QAEPAXH@Z	00a026b0
+?CNavSwitchableLeafNode_GetRegion@@YIPBVCNavRegion@@PAUS@@@Z	00a75c00
+?CNavSwitchableLeafNode_GetPreferabilityCost@@YIEPAVCNavSwitchableLeafNode@@@Z	00a75c10
+?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode_Methods@@QAE_NHH@Z	00a84e20
