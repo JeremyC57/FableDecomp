@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00c32cd0.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CUnprovenArrayComparator *,void const *,int *)" (?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z) already defined in 00c322e0.obj
+00c32470.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CUnprovenArrayComparator *,void const *,int *)" (?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z) already defined in 00c322e0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D8_PKCTROperations_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

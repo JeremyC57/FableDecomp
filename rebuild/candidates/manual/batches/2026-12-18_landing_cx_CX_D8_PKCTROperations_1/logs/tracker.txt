@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	00c18e20	standin	->	agree_descriptive	1	?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+MOVE	00c19340	standin	->	agree_descriptive	1	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z
+MOVE	00c19640	standin	->	agree_descriptive	1	?Free@PKCTRAllocator@@UAEXPAX@Z
+MOVE	00c19650	standin	->	agree_descriptive	1	?Allocate@PKCTRAllocator@@UAEPAXXZ
+MOVE	00c322e0	standin	->	agree_descriptive	1	?Remove@PKCTRArray@@UAEXPAX0@Z
+MOVE	00c32470	standin	->	agree_descriptive	1	?Find@PKCTRArray@@UAEPAXPAXPBX@Z
+MOVE	00c324b0	standin	->	agree_descriptive	1	?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z
+MOVE	00c32cd0	standin	->	agree_descriptive	1	?Add@PKCTRArray@@UAEXPAX0@Z
+MOVE	01212080	standin	->	agree_std	1	?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+MOVE	01212088	standin	->	agree_std	1	?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+MOVE	012120c6	standin	->	agree_std	1	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z
+MOVE	012141e0	standin	->	agree_std	1	?Remove@PKCTRArray@@UAEXPAX0@Z
+MOVE	012141e8	standin	->	agree_std	1	?Remove@PKCTRArray@@UAEXPAX0@Z
+MOVE	012142a2	standin	->	agree_std	1	?Add@PKCTRArray@@UAEXPAX0@Z
+MOVE	012142aa	standin	->	agree_std	1	?Add@PKCTRArray@@UAEXPAX0@Z
+MOVE	012142b2	standin	->	agree_std	1	?Add@PKCTRArray@@UAEXPAX0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

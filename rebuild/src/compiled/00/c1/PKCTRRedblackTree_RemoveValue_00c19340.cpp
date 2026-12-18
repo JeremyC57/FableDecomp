@@ -1,25 +1,6 @@
-// PKCTRRedblackTree::RemoveValue(CUnprovenArrayComparator* comparator, const void* value) -- remove an item from the libpk red-black tree: take the remembered node (+0x24) when the comparator calls it equal, else binary-search from the root with the comparator's value slots (0 Equal / 1 Less); a miss traces "Error: Key not found" (PKCTRRedblackTree.cpp line 368) and breaks; then unlink the node (textbook deleteNode: successor splice, key copy, DeleteFixup for a black splice), free the spliced node through the allocator and forget the remembered node
-// Leaf: ?RemoveValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PBX@Z
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19340, 419 bytes, thiscall `ret 8`, EH-framed (the trace string, state 0).
-// Identity (class proven, method name descriptive; libpk has no PDB or RTTI): slot 6 of the tree vtable 0x012B2F0C (its only
-//   reference), between slot 5 0x00C18E20 and Find (slot 7, 0x00C19080, comparator slots 0/1) / FindByKey (slot 8, 0x00C19010);
-//   slot 6 of the PKCTRArray vtable 0x012B4E80 is the landed PKCTRArray::RemoveValue 0x00C322E0 with the same (comparator, value)
-//   arguments and trace macro, so the same name; the trace names ".\PKCTRRedblackTree.cpp" (0x012B2E98) with
-//   "Error: Key not found" (0x012B2F48). Layout of the landed ctor 0x00C194F0 / DeleteFixup 0x00C18C00 (allocator +4, nil
-//   sentinel +0x0C, root +0x20, remembered node +0x24, which Find / FindByKey set and the ctor clears). Manifest label
-//   "RedBlackTree_RemoveByKey" (a guess: it removes by value, the by-key twin is PKCTRRedblackMap's 0x00C1B7D0).
-// Callees: PKCTRRedblackTree::DeleteFixup 0x00C18C00 (landed leaf), the allocator's free-and-clear helper 0x00C19610 (thiscall on
-//   the allocator: slot 0 Free(*pp), then *pp = 0; descriptive), the libpk trace stream (CDebugStream 0x00C0DEC0 / 0x00C0DF00 /
-//   ~0x00C0BA40, _afxPchNil 0x0139C900, g_pfnErrorReport 0x0143BB2C, CDebugBreak 0x00C16750: the spellings of the landed
-//   PKCTRArray::RemoveValue).
-// Shape: the spliced node `y` lives in memory (its address goes to the free helper) and shares the dead `comparator` argument
-//   slot with the trace string; the trace does not return (retail goes on to unlink the sentinel). `y` is declared with `z` at
-//   the top of the function: declared inside the unlink block, VC7.1 packs the trace string, the break temporary and `y` all
-//   into the `value` slot ([esp+28h]); declared at function scope it gives retail's split (string and y in [esp+24h]).
-// Layout: local model (no engine header; libpk is not in the PDB type set).
-// The libpk trace stream is the MFC-style CString of engine/CString.h (name-fix NF38; was the local CDebugStream stand-in):
-// inline default ctor (Init: m_pchData = _afxPchNil), operator<< 0x00C0DEC0 / 0x00C0DF00, ~CString 0x00C0BA40.
+// Leaf: ?Remove@PKCTRRedblackTree@@UAEXPAX0@Z
+// Retail 0x00C19340. PKCTRRedblackTree::Remove. Slot 6 at 012b2f0c. Searches by value and removes the matching entry. The declaration follows libpk/PKCTRList.h.
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
@@ -27,7 +8,7 @@
 // CDebugBreak 0x00C16750 comes from engine/CString.h.
 extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
 
-class CUnprovenArrayComparator {          // the libpk container comparator (landed PKCTRArray::RemoveValue model)
+class CUnprovenArrayComparator {          // the libpk container comparator (landed PKCTRArray::Remove model)
 public:
     virtual int EqualValue(const void*, const void*) = 0;
     virtual int LessValue(const void*, const void*) = 0;
@@ -62,7 +43,7 @@ public:
     PKCTRRedblackNode* LastFound;                              // +0x24
 
     void DeleteFixup(PKCTRRedblackNode* x);                    // 0x00C18C00
-    virtual void RemoveValue(CUnprovenArrayComparator* comparator, const void* value);   // slot 6 (0x00C19340)
+    virtual void Remove(void* owner, void* value);   // slot 6 (0x00C19340)
 };
 
 // Same-TU body of the free-and-clear helper 0x00C19610 (retail compiles it into this TU, right after the ctor; context only):
@@ -75,8 +56,9 @@ void PKCTRAllocator::FreeAndClear(PKCTRRedblackNode** pp)
 }
 #pragma auto_inline(on)
 
-void PKCTRRedblackTree::RemoveValue(CUnprovenArrayComparator* comparator, const void* value)
+void PKCTRRedblackTree::Remove(void* owner, void* value)
 {
+    CUnprovenArrayComparator* comparator = static_cast<CUnprovenArrayComparator*>(owner);
     PKCTRRedblackNode* z;
     PKCTRRedblackNode* y;
     if (LastFound && comparator->EqualValue(value, LastFound->Key))

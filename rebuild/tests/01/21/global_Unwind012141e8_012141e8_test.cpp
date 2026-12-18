@@ -1,4 +1,4 @@
-// Behaviour test for PKCTRArray::RemoveValue (0x00C322E0): binary search by value, trace on null / missing objects,
+// Behaviour test for PKCTRArray::Remove (0x00C322E0): binary search by value, trace on null / missing objects,
 // close the gap and drop the count.
 #include <cstdio>
 
@@ -29,7 +29,7 @@ public:
         int mid = (low + high) / 2;
         return cmp->LessValue(key, Entries[mid]) ? mid : mid + 1;
     }
-    void RemoveValue(CUnprovenArrayComparator* comparator, const void* value)
+    void Remove(CUnprovenArrayComparator* comparator, const void* value)
     {
         if (value == 0) { Trace(154); CDebugBreak(); }
         int found;
@@ -50,16 +50,16 @@ int main()
     PKCTRArray a; a.Entries = slots; a.Capacity = 6; a.Count = 6;
     CUnprovenArrayComparator cmp;
     int key = 30;
-    a.RemoveValue(&cmp, &key);
+    a.Remove(&cmp, &key);
     if (a.Count != 5 || *(int*)a.Entries[2] != 40 || *(int*)a.Entries[4] != 60 || g_traces != 0) { std::printf("00c322e0_TEST FAIL\n"); return 1; }
     key = 60;
-    a.RemoveValue(&cmp, &key);                       // last element: no shift
+    a.Remove(&cmp, &key);                       // last element: no shift
     if (a.Count != 4 || *(int*)a.Entries[3] != 50 || g_traces != 0) { std::printf("00c322e0_TEST FAIL\n"); return 1; }
     key = 10;
-    a.RemoveValue(&cmp, &key);                       // first element
+    a.Remove(&cmp, &key);                       // first element
     if (a.Count != 3 || *(int*)a.Entries[0] != 20 || *(int*)a.Entries[2] != 50) { std::printf("00c322e0_TEST FAIL\n"); return 1; }
     key = 45;                                        // missing: traced, still removes at the insertion point
-    a.RemoveValue(&cmp, &key);
+    a.Remove(&cmp, &key);
     if (g_traces != 1 || g_breaks != 1 || a.Count != 2) { std::printf("00c322e0_TEST FAIL\n"); return 1; }
     std::printf("012141e8_TEST PASS\n");
     return 0;

@@ -1,4 +1,4 @@
-// Behaviour test for PKCTRRedblackTree::RemoveValue (0x00C19340): the remembered node shortcut, search by value, splice of
+// Behaviour test for PKCTRRedblackTree::Remove (0x00C19340): the remembered node shortcut, search by value, splice of
 // a leaf / one-child node, successor copy for a two-child node, DeleteFixup only for a black spliced node, the node freed
 // through the allocator and LastFound cleared.
 #include <cstdio>
@@ -16,7 +16,7 @@ struct Alloc {
 struct Tree {
     Alloc* PAllocator; Node Sentinel; Node* Root; Node* LastFound; Node* fixup; int fixups;
     void DeleteFixup(Node* x) { fixup = x; ++fixups; }
-    void RemoveValue(Cmp* comparator, const void* value)
+    void Remove(Cmp* comparator, const void* value)
     {
         Node* z;
         Node* y;
@@ -59,13 +59,13 @@ int main()
     t.Root = &n[0]; t.LastFound = &n[3];
     bool ok = true;
     int v8 = 8;                          // two children: successor 9 is spliced, its key copied into node 8
-    t.RemoveValue(&c, &v8);
+    t.Remove(&c, &v8);
     ok = ok && *(int*)n[2].Key == 9 && n[2].Right == S && g_freed == &n[4] && t.fixups == 1 && t.fixup == S && t.LastFound == 0;
     int v7 = 7; t.LastFound = &n[3];    // remembered node
-    t.RemoveValue(&c, &v7);
+    t.Remove(&c, &v7);
     ok = ok && n[2].Left == S && g_freed == &n[3] && t.fixups == 2;
     n[2].Colour = 1; int v9 = 9;        // red leaf: no fixup
-    t.RemoveValue(&c, &v9);
+    t.Remove(&c, &v9);
     ok = ok && n[0].Right == S && g_freed == &n[2] && t.fixups == 2 && g_frees == 3;
     if (!ok) { std::printf("00c19340_TEST FAIL\n"); return 1; }
     std::printf("012120c6_TEST PASS\n");

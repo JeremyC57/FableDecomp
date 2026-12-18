@@ -1,4 +1,4 @@
-// Behaviour test for PKCTRArray::AddValue (0x00C32CD0): the value goes in at its sorted index (the tail shifted up one),
+// Behaviour test for PKCTRArray::Add (0x00C32CD0): the value goes in at its sorted index (the tail shifted up one),
 // the array grows by one slot when full, and a null object / a duplicate trace lines 131 / 134.
 #include <cstdio>
 #include <cstring>
@@ -29,7 +29,7 @@ struct PKCTRArray {
     }
     void ResizeAllocation(unsigned int extra)
     { ++grows; Entries = (void**)std::realloc(Entries, (Capacity + extra) * sizeof(void*)); Capacity += extra; }
-    void AddValue(Cmp* comparator, void* value)
+    void Add(Cmp* comparator, void* value)
     {
         if (value == 0) {
             { CString line; line << ".\\PKCTRArray.cpp" << "(" << 131L << ") : " << "Error: NULL object" << "\n"; if (g_pfnAssertHook) g_pfnAssertHook(line.buf); }
@@ -58,11 +58,11 @@ int main()
 {
     int v[] = { 5, 1, 9, 3 };
     PKCTRArray a = { 0, 0, 0, 0 }; Cmp c;
-    for (int i = 0; i < 4; ++i) a.AddValue(&c, &v[i]);
+    for (int i = 0; i < 4; ++i) a.Add(&c, &v[i]);
     bool ok = a.Count == 4 && a.Capacity == 4 && a.grows == 4 && g_traces == 0
            && *(int*)a.Entries[0] == 1 && *(int*)a.Entries[1] == 3 && *(int*)a.Entries[2] == 5 && *(int*)a.Entries[3] == 9;
     int dup = 3;
-    a.AddValue(&c, &dup);
+    a.Add(&c, &dup);
     ok = ok && g_traces == 1 && g_breaks == 1 && std::strcmp(g_last, ".\\PKCTRArray.cpp(134) : Error: this object already exists...\n") == 0 && a.Count == 5;
     std::free(a.Entries);
     if (!ok) { std::printf("00c32cd0_TEST FAIL\n"); return 1; }

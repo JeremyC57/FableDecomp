@@ -1,20 +1,6 @@
-// PKCTRRedblackTree::AddValue(CUnprovenArrayComparator* comparator, void* value) -- insert a value into the libpk red-black tree: walk from the root with the comparator's value slots (0 Equal / 1 Less), tracing "Error: Duplicate key" (PKCTRRedblackTree.cpp line 298) and breaking when the value is already there; take a node from the allocator (tracing "Error: memory exhausted", line 309, and breaking when it has none), fill it red with the value and both children on the sentinel, hang it under the last node visited (left when the value compares less) or make it the root, rebalance with InsertFixup and forget the remembered node
-// Leaf: ?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C18E20, 486 bytes, thiscall `ret 8`, EH-framed (the two trace strings, states 0 / 1).
-// Identity (class proven, method name descriptive; libpk has no PDB or RTTI): slot 5 of the tree vtable 0x012B2F0C (its only
-//   reference, 0x012B2F20), the slot the landed PKCTRMorphable::MorphToTree / MorphToArray 0x00C17BE0 / 0x00C18870 call "Add"
-//   when they move items between the containers, next to slot 6 RemoveValue 0x00C19340 and slot 7 Find 0x00C19080 (comparator
-//   slots 0 / 1); slot 5 of the PKCTRArray vtable 0x012B4E80 is 0x00C32CD0 (this chunk, the same name). The traces name
-//   ".\PKCTRRedblackTree.cpp" (0x012B2E98) with "Error: Duplicate key" (0x012B2E80) and "Error: memory exhausted" (0x012B2E68).
-//   Layout of the landed ctor 0x00C194F0 / Find 0x00C19080 / DeleteFixup 0x00C18C00 (allocator +4, nil sentinel +0x0C, root
-//   +0x20, remembered node +0x24, node {Left, Right, Parent, Colour, Key}); the catalog's gap-scan name is a placeholder.
-// Callees: the allocator's virtual slot 1 Allocate() (vtable 0x012B2F60: slot 0 Free 0x00C19640, slot 1 0x00C19650),
-//   PKCTRRedblackTree::InsertFixup 0x00C18B20 (thiscall `ret 4`; landed under the address-suffixed class, NAME_FIXES), the libpk
-//   trace stream (CString operator<< 0x00C0DEC0 text / 0x00C0DF00 long, ~CString 0x00C0BA40, _afxPchNil 0x0139C900,
-//   g_pfnAssertHook 0x0143BB2C) and CDebugBreak 0x00C16750.
-// Shape: the comparator is re-read from its argument slot at every virtual call; the two CDebugBreak temporaries take the
-//   dead bytes of the 8-byte frame below the trace string; the node's fields are stored Parent, Left, Right, Colour, Key.
+// Leaf: ?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+// Retail 0x00C18E20. PKCTRRedblackTree::Add. Slot 5 at 012b2f0c. Inserts a new value at its sorted position. The declaration follows libpk/PKCTRList.h.
 extern char* _afxPchNil;                          // 0x0139C900 (the shared empty string data)
 typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
 extern PFNASSERTHOOK g_pfnAssertHook;           // 0x0143BB2C
@@ -31,7 +17,7 @@ struct CDebugBreak {                            // empty temporary whose constru
     CDebugBreak();                              // 0x00C16750
 };
 
-class CUnprovenArrayComparator {          // the libpk container comparator (landed PKCTRArray::RemoveValue / FindValue model)
+class CUnprovenArrayComparator {          // the libpk container comparator (landed PKCTRArray::Remove / Find model)
 public:
     virtual int EqualValue(const void*, const void*) = 0;
     virtual int LessValue(const void*, const void*) = 0;
@@ -66,11 +52,12 @@ public:
     PKCTRRedblackNode* LastFound;                              // +0x24
 
     void InsertFixup(PKCTRRedblackNode* x);                    // 0x00C18B20
-    virtual void AddValue(CUnprovenArrayComparator* comparator, void* value);   // slot 5 (0x00C18E20)
+    virtual void Add(void* owner, void* value);   // slot 5 (0x00C18E20)
 };
 
-void PKCTRRedblackTree::AddValue(CUnprovenArrayComparator* comparator, void* value)
+void PKCTRRedblackTree::Add(void* owner, void* value)
 {
+    CUnprovenArrayComparator* comparator = static_cast<CUnprovenArrayComparator*>(owner);
     PKCTRRedblackNode* parent = 0;
     PKCTRRedblackNode* node = Root;
     while (node != &Sentinel) {

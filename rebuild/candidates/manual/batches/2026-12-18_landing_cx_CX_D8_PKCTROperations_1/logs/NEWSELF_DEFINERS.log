@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 577 landed candidate objects
+orphan check: symbol cache 573 hits, 4 compiled ($S/orphan_cache)
+  ?Add@PKCTRArray@@UAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@PKCTRRedblackTree@@UAEXPAX0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Allocate@PKCTRAllocator@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Find@PKCTRArray@@UAEPAXPAXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Free@PKCTRAllocator@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@PKCTRArray@@UAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@PKCTRRedblackTree@@UAEXPAX0@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1,4 +1,4 @@
-// Behaviour test for PKCTRRedblackTree::AddValue (0x00C18E20): BST insert below the right parent, red node with sentinel
+// Behaviour test for PKCTRRedblackTree::Add (0x00C18E20): BST insert below the right parent, red node with sentinel
 // children, root on an empty tree, the duplicate-key trace, InsertFixup on the new node and LastFound cleared.
 #include <cstdio>
 #include <cstring>
@@ -25,7 +25,7 @@ struct Alloc { void* Allocate() { return &g_pool[g_used++]; } };
 struct Tree {
     Alloc* PAllocator; Node Sentinel; Node* Root; Node* LastFound; Node* fixed;
     void InsertFixup(Node* x) { fixed = x; }
-    void AddValue(Cmp* comparator, void* value)
+    void Add(Cmp* comparator, void* value)
     {
         Node* parent = 0;
         Node* node = Root;
@@ -55,12 +55,12 @@ int main()
 {
     Alloc al; Cmp c; Tree t; t.PAllocator = &al; t.Root = &t.Sentinel; t.LastFound = &t.Sentinel; t.fixed = 0;
     int k5 = 5, k3 = 3, k8 = 8, k4 = 4, d5 = 5;
-    t.AddValue(&c, &k5);
+    t.Add(&c, &k5);
     bool ok = t.Root == &g_pool[0] && t.Root->Parent == 0 && t.Root->Colour == 1 && t.Root->Left == &t.Sentinel && t.fixed == &g_pool[0] && t.LastFound == 0;
-    t.AddValue(&c, &k3); t.AddValue(&c, &k8); t.AddValue(&c, &k4);
+    t.Add(&c, &k3); t.Add(&c, &k8); t.Add(&c, &k4);
     ok = ok && t.Root->Left == &g_pool[1] && t.Root->Right == &g_pool[2] && g_pool[1].Right == &g_pool[3] && g_pool[3].Parent == &g_pool[1];
     ok = ok && g_traces == 0 && g_breaks == 0;
-    t.AddValue(&c, &d5);
+    t.Add(&c, &d5);
     ok = ok && g_traces == 1 && g_breaks == 1 && std::strcmp(g_last, ".\\PKCTRRedblackTree.cpp(298) : Error: Duplicate key\n") == 0 && g_pool[2].Left == &g_pool[4];
     if (!ok) { std::printf("00c18e20_TEST FAIL\n"); return 1; }
     std::printf("00c18e20_TEST PASS\n");

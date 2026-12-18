@@ -1,0 +1,2 @@
+00c32cd0.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CUnprovenArrayComparator *,void const *,int *)" (?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z) already defined in 00c322e0.obj
+00c32470.obj : error LNK2005: "public: int __thiscall PKCTRArray::FindValueIndex(class CUnprovenArrayComparator *,void const *,int *)" (?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z) already defined in 00c322e0.obj

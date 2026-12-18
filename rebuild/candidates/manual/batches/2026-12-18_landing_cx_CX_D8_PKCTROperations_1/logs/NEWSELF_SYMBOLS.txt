@@ -1,0 +1,8 @@
+?Add@PKCTRArray@@UAEXPAX0@Z
+?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+?Allocate@PKCTRAllocator@@UAEPAXXZ
+?Find@PKCTRArray@@UAEPAXPAXPBX@Z
+?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z
+?Free@PKCTRAllocator@@UAEXPAX@Z
+?Remove@PKCTRArray@@UAEXPAX0@Z
+?Remove@PKCTRRedblackTree@@UAEXPAX0@Z

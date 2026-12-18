@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/c1/global_FreeBlock00c19640_00c19640.cpp: new local class PKCTRAllocator (no shared header)
+NOTE	rebuild/src/compiled/00/c1/unattributed_AllocateConstant00c19650_00c19650.cpp: new local class PKCTRAllocator (no shared header)

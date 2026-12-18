@@ -1,0 +1,9 @@
+HEAD	00c18e20 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c19340 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c32cd0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01212080 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01212088 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	012120c6 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	012142a2 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	012142aa (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	012142b2 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
