@@ -36,6 +36,13 @@ public:
     }
     void WatchForTermination();                                          // 00D68600
     void DoMission();                                                    // 00D68AE0
+#ifdef FABLE_RETAIL_GUILD_WOODS_WILL_DOMISSION_PASS34
+    // Opt-in (MC2, row 0x00D68AE0 DoMission): the two members DoMission spawns / calls. Ego_r.pdb + FableWin.pdb
+    // ?WatchForLeaving@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ (FableWin 0x03775340) and ?EndMission@..@@QAEXXZ
+    // (Ego_r 0x00D82D00, FableWin 0x03775450). Declarations only; no layout change.
+    void WatchForLeaving();                                              // 0x00D68C50
+    void EndMission();                                                   // 0x00D68CD0
+#endif
     class CWillWhisper : public CEntityScriptBase {
     public:
         typedef CQ_GuildTrainingWoodsWillScript TParentClass;

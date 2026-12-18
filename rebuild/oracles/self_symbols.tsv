@@ -24794,7 +24794,7 @@ address	symbol	status	leaf_given
 00d670e0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d67240	??_G?$CActiveEntityScript@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@UAEPAXI@Z
 00d67270	?Main@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@EAEXXZ
-00d68cd0	?EndMission@CQ_GuildTrainingWoodsWillScript@@QAEXXZ	RELOCATION_MATCH	EndMission
+00d68cd0	?EndMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	RELOCATION_MATCH	EndMission
 00d68d10	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_GuildTrainingWoodsWillScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d68e70	??_G?$CActiveEntityScript@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEPAXI@Z
 00d68f00	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CQ_HangingTreeEvilScript
@@ -31277,3 +31277,7 @@ address	symbol	status	leaf_given
 00413880	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 009f0140	?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z	RELOCATION_MATCH	?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z
 00462fb1	??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z
+00f09830	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+00d2d410	?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z
+00cb2440	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z	RELOCATION_MATCH	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z
+00d68ae0	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ

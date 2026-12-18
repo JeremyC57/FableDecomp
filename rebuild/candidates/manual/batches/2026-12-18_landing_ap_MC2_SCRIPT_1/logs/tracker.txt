@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00d68cd0	agree_unverified	->	agree_pdb	1	?EndMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ
+MOVE	00f09830	agree_unverified	->	split_fixable	2	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

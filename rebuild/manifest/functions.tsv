@@ -58754,3 +58754,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00413840	_global::GConsoleSetStartingHolySite	_global	unknown	undefined	0		0			discovered	function_partition							
 00413880	_global::GConsoleEnableCodeSectionLoading	_global	unknown	undefined	0		0			discovered	function_partition							
 00462fb1	NUISystem::CUILocaleGraphicsDef::operator=	NUISystem::CUILocaleGraphicsDef	unknown	undefined	0		0			discovered	function_partition							
+00f09830	NScript::CQ_AmbushTradersScript::WatchForContactDeath	NScript::CQ_AmbushTradersScript	unknown	undefined	0		0			discovered	function_partition							
+00d2d410	NScript::CQ_EndGameFocalSitesScript::FadeCreatureUp	NScript::CQ_EndGameFocalSitesScript	unknown	undefined	0		0			discovered	function_partition							
+00cb2440	_global::WA_ImmGetCompositionString	_global	unknown	undefined	0		0			discovered	function_partition							
+00d68ae0	NScript::CQ_GuildTrainingWoodsWillScript::DoMission	NScript::CQ_GuildTrainingWoodsWillScript	unknown	undefined	0		0			discovered	function_partition							

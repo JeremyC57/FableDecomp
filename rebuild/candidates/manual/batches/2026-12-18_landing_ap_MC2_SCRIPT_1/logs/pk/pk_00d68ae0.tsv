@@ -1,0 +1,5 @@
+# leaf ?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	00e95380	c	pickany	1	1	n	n	?Return@TRetVoid@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@QAE@ABVCCharString@@KPAVCQ_GuildTrainingWoodsWillScript@NScript@@P823@AEXXZ@Z
+NOHOME_EQ	NOHOME_EQ	00d67860	nohome	pickany	15	15	n	y	?SuspendableProcess@?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEXXZ
+NOHOME_EQ	NOHOME_EQ	00d67870	nohome	pickany	30	30	n	y	??_G?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEPAXI@Z

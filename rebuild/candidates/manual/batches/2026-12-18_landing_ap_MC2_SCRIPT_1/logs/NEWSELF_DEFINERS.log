@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 36 landed candidate objects
+orphan check: symbol cache 36 hits, 0 compiled ($S/orphan_cache)
+  ?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?EndMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ
+?EndMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ
+?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z
+?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z
+?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z

@@ -415334,6 +415334,35 @@ $catalog = @(
         TestSource = '00/46/NUISystemCUILocaleGraphicsDef_operator_00462fb1_test.cpp'
         PassPattern = '00462fb1_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00f09830'
+        Module = 'NScript::CQ_AmbushTradersScript'
+        Source = '00/f0/NScriptCQAmbushTradersScript_WatchForContactDeath_00f09830.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScript_WatchForContactDeath_00f09830_test.cpp'
+        PassPattern = '00f09830_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d2d410'
+        Module = 'NScript::CQ_EndGameFocalSitesScript'
+        Source = '00/d2/NScriptCQEndGameFocalSitesScript_FadeCreatureUp_00d2d410.cpp'
+        TestSource = '00/d2/NScriptCQEndGameFocalSitesScript_FadeCreatureUp_00d2d410_test.cpp'
+        PassPattern = '00d2d410_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cb2440'
+        Module = '_global'
+        Source = '00/cb/global_WAImmGetCompositionString_00cb2440.cpp'
+        TestSource = '00/cb/global_WAImmGetCompositionString_00cb2440_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00cb2440_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d68ae0'
+        Module = 'NScript::CQ_GuildTrainingWoodsWillScript'
+        Source = '00/d6/NScriptCQGuildTrainingWoodsWillScript_DoMission_00d68ae0.cpp'
+        TestSource = '00/d6/NScriptCQGuildTrainingWoodsWillScript_DoMission_00d68ae0_test.cpp'
+        PassPattern = '00d68ae0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
