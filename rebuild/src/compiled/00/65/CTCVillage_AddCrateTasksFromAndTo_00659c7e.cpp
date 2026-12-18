@@ -2,7 +2,7 @@
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 // CTCVillage::AddCrateTasksFromAndTo(const vector<long>&, const vector<long>&) -- rebuild the crate tasks: for every crate stack whose def type is a destination, queue a put-down task per missing crate (up to 2); then for every stack whose type is a source, queue a pick-up task per crate it holds
-// Leaf: ?AddCrateTasksFromAndTo@CTCVillage
+// Leaf: ?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x44 - 0x24] removed. Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00659C7E, 555 bytes, `ret 8`, ebp frame (size TU, `optimize("s",on)`).
@@ -87,14 +87,11 @@ template<class T> struct CRetailList {
     iterator begin() { return iterator(head->next); }
     iterator end() { return iterator(head); }
 };
-struct CLongVector {
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-};
-FABLE_FORCEINLINE bool Contains(const CLongVector& v, long value)
+// Kit P2_VIL_1: the def-type lists are Ego_r.pdb / FableWin.pdb std::vector<long> (STLport 4.6; was a local CLongVector model).
+#include "stlport/fable_containers.h"
+FABLE_FORCEINLINE bool Contains(const std::vector<long>& v, long value)
 {
-    for (const long* p = v._M_start; p != v._M_finish; ++p)
+    for (std::vector<long>::const_iterator p = v.begin(); p != v.end(); ++p)
         if (value == *p)
             return true;
     return false;
@@ -120,10 +117,10 @@ class CTCVillage { public:
     CCrateTaskList CrateTasks;                  // +0x60
     unsigned char _pad64[0x70 - 0x64];
     CRetailList<CBaseIntelligentPointer> CrateStacks;   // +0x70
-    void AddCrateTasksFromAndTo(const CLongVector& from, const CLongVector& to);
+    void AddCrateTasksFromAndTo(const std::vector<long>& from, const std::vector<long>& to);
 };
 
-void CTCVillage::AddCrateTasksFromAndTo(const CLongVector& from, const CLongVector& to)
+void CTCVillage::AddCrateTasksFromAndTo(const std::vector<long>& from, const std::vector<long>& to)
 {
     CrateTasks.Clear();
     CRetailList<CBaseIntelligentPointer>::iterator end = CrateStacks.end();

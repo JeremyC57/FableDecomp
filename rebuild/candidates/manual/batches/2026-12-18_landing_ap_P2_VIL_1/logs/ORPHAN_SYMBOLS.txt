@@ -1,0 +1,2 @@
+?AddCrateTasksFromAndTo@CTCVillage@@QAEXABUCLongVector@@0@Z	00659c7e
+?IsCookTime_00658b6b@CTCVillage@@QAE_NXZ	00658b6b

@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 155 landed candidate objects
+orphan check: symbol cache 155 hits, 0 compiled ($S/orphan_cache)
+  ?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z: 1 landed objects define or reference it, 1 not cleared

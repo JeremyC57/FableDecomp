@@ -1,0 +1,1 @@
+HEAD	00659c7e (strong) v 0x0065F7B4 (pickany): ??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z

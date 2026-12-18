@@ -118,7 +118,7 @@ struct CTCVillager;
 class CTCVillage { public:
     unsigned char _pad[0x94];
     CDefPointer PDef;                           // +0x94 the village's counted def
-    bool IsCookTime_00658b6b();                          // 0x00658B6B
+    bool IsCookTime() const;                             // 0x00658B6B (Ego_r.pdb / FableWin.pdb ?IsCookTime@CTCVillage@@QBE_NXZ; was IsCookTime_00658b6b)
 };
 class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
 
@@ -155,7 +155,7 @@ bool CAIStateGroup_PrepareMeal::IsTimeToPrepareMeal() const
     ((CThingB*)PBrain->PCreature)->GetInterface(&villager, 0x23);
     if (((CTCVillageMember*)villager)->GetPVillage() != 0) {
         CDefPointer def(((CTCVillageMember*)villager)->GetPVillage()->PDef.m_p);
-        return ((CTCVillageMember*)villager)->GetPVillage()->IsCookTime_00658b6b();
+        return ((CTCVillageMember*)villager)->GetPVillage()->IsCookTime();
     }
     return false;
 }

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00658b6b	split_fixable	->	agree_pdb	1	?IsCookTime@CTCVillage@@QBE_NXZ
+MOVE	00659c7e	split_fixable	->	agree_pdb	1	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

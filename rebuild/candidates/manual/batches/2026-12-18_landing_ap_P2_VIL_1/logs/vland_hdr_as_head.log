@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00659c7e   WARN SHARED_HEADER_AVAILABLE CCrateStackDef (engine/CCrateStackDef.h)
+00659c7e   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00659c7e   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00659c7e   WARN SHARED_HEADER_AVAILABLE CTCCrateStack (engine/CTCCrateStack.h)
+00659c7e   WARN SHARED_HEADER_AVAILABLE CVillageTaskCarryCrate (engine/CVillageTaskCarryCrate.h)
+00659c7e   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00659c7e   RELOCATION_MATCH PASS   AddCrateTasksFromAndTo
+009462a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CVillageDef (engine/CVillageDef.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+009462a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_PrepareMeal (engine/CAIStateGroup_PrepareMeal.h)
+009462a0   RELOCATION_MATCH PASS   IsTimeToPrepareMeal
+
+WINS: 2
+  00659c7e RELOCATION_MATCH CTCVillage::?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
+  009462a0 RELOCATION_MATCH CAIStateGroup_PrepareMeal::?IsTimeToPrepareMeal@CAIStateGroup_PrepareMeal@@ABE_NXZ

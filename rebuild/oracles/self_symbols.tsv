@@ -6904,7 +6904,7 @@ address	symbol	status	leaf_given
 0065935e	?OnHeroSlept@CTCVillage@@QAEXXZ	RELOCATION_MATCH	OnHeroSlept
 006594bb	?UpdateCrowds@CTCVillage@@AAEXXZ	RELOCATION_MATCH	?UpdateCrowds@CTCVillage@@AAEXXZ
 00659c32	?StartSecuritySweep@CTCVillage@@QAEX_N@Z	RELOCATION_MATCH	StartSecuritySweep
-00659c7e	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABUCLongVector@@0@Z	RELOCATION_MATCH	?AddCrateTasksFromAndTo@CTCVillage
+00659c7e	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z	RELOCATION_MATCH	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
 00659ea9	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z	RELOCATION_MATCH	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z
 0065a1fd	?IsHeroMurderer@CTCVillage@@QAE_NXZ	RELOCATION_MATCH	IsHeroMurderer
 0065a5bb	?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ	RELOCATION_MATCH	?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ

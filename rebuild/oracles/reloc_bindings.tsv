@@ -43809,7 +43809,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?IsAttacked@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	006e9270	00662430
 ?IsClosing@CTCQuickAccessMenu@@QBE_NXZ	00625940	00584a73
 ?IsCompressed@CPixelFormatMethods@@QBE_NXZ	009e3940	009fd2b0
-?IsCookTime_00658b6b@CTCVillage@@QAE_NXZ	00658b6b	009462a0
 ?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z	009c4440	009c53a0
 ?IsGameActionEventInQueue@CInputProcessGameBase@@QAE_NJJ@Z	00687d50	0068e330
 ?IsIncapacitated@@YI_NPAVCThing@@@Z	0085f0c0	006622d0
@@ -46200,3 +46199,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z	0057c999	008986d0
 ?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	009cbbf0	009cbbf0
 ?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	009cbc10	009cbc10
+?IsCookTime@CTCVillage@@QBE_NXZ	00658b6b	009462a0
