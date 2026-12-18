@@ -48,10 +48,7 @@ public:
 };
 };
 
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy1(parent, data, me));
-}
+
 }
 
 CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangDeputy1::GetParentScript() const

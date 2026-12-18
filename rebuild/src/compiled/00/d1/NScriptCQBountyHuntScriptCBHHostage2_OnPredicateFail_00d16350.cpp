@@ -50,10 +50,7 @@ private:
 };
 };
 
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage2(parent, data, me));
-}
+
 }
 
 void NScript::CQ_BountyHuntScript::CBH_Hostage2::OnPredicateFail()

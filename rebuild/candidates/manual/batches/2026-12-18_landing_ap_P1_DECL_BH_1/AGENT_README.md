@@ -1,0 +1,17 @@
+# Kit P1_DECL_BH_1: 20 CQ_BountyHuntScript rows stop defining their own strong copy of a same-class Alloc (declaration edit, 0 tracker moves)
+
+Gated at ba029e2631 (BASE moved from 184e8cd590 by gd_gate: no staged path or included header changed): `KIT_P1_DECL_BH_1_GATES_PASS`, 98 s (`logs/gate_P1_DECL_BH_1.log`). Built by pipeline5 `pl_decl.sh` with the review fixes (respell_batch `build --decl`, naming_batch/decl_check.py). Owner rule: EXTRA_RULES "2026-12-18 owner decisions: strong local copies" rule 1. Gate step 7b (owner link): LNK2005/LNK1169 lines 14 at HEAD, 0 with the kit.
+
+Rows proven: 20; lines left: 0 (LEFT.tsv); predicted moves: 0; tracker check: matches (0 moves).
+
+**Declaration edits (owner 2026-12-18, strong local copies rule 1).** 20 copy rows (20 copies) delete their own strong copy and use the shared declaration. Per row: the leaf is byte- and relocation-identical (LEAFEQ.tsv); the rest of the object is unchanged apart from the deleted copies (decl_check.rest_equal); the home object defines the symbol and links with the row without LNK2005 or an unresolved symbol (rule b, no /FORCE:MULTIPLE); the census reference calls the home or the copy is comdat_cmp IDENTICAL (rule c, DECL.tsv columns); no Option S row includes the source and no emitter booking names it (rule d).
+
+strong duplicates cleared: 0 (symbols). The kit removes 20 of the 27 extra strong copies of 7 same-class Alloc symbols (27 = every definer but the home). Each symbol keeps one extra strong copy in its class's `??_G` row (home / `??_G` row: 00d153f0/00d154e0, 00d15940/00d15a20, 00d15fc0/00d16090, 00d160b0/00d16180, 00d161a0/00d16270, 00d16290/00d16360, 00d16380/00d16440), whose leaf needs the Alloc to emit the class vftable, so a declaration there changes the leaf; those clear by the `??_G` thin-row route.
+
+**Rule (b) and (c) evidence (`logs/checks/`).** `lnk_<copy>_<home>.log`: the new row object linked with its home's HEAD object (c32x/work/lnk.py: link.exe /DLL /NOENTRY /FORCE:UNRESOLVED, no /FORCE:MULTIPLE): no LNK2005/LNK1169, the Alloc resolved. `comdat_<copy>_<home>.txt`: comdat_cmp.py --norm-anon of the copy's HEAD COMDAT against the home's (selection 1 both, bytes and relocations equal: IDENTICAL for all 20; DECL.tsv column comdat_cmp_vs_home). Each object is compiled with its own catalog flags by c32x/fx/cc.py, the same reading the gate uses; homes and copies here share one flag set.
+
+**Addresses taken.** None claimed (no rename, no move). Copy rows 00d15490 00d154c0 00d154d0 00d159e0 00d15a00 00d15a10 00d16060 00d16070 00d16080 00d16150 00d16160 00d16170 00d16240 00d16250 00d16260 00d16330 00d16340 00d16350 00d16420 00d16430: no producer owns them (plan6/queue, plan5/assign; reserved.py), none in hp_samples/active.txt.
+
+## Landing
+- Queue subject: `land: 20 CQ_BountyHuntScript rows drop their own strong copy of a same-class Alloc and use its declaration, leaves unchanged, 0 tracker moves (pipeline kit P1_DECL_BH_1)`
+- Body: `Declaration edit (owner 2026-12-18, strong local copies rule 1): each row's leaf is byte- and relocation-identical (gate 7d, LEAFEQ.tsv) and the rest of its object is unchanged apart from the pick-any COMDATs only the Alloc used (10 per row); the home defines the Alloc (selection 1) and links with the row clean; gate 7b owner link LNK2005 lines 14 -> 0. 20 of 27 extra strong copies of 7 symbols removed; the 7 left are the classes' ??_G rows.`

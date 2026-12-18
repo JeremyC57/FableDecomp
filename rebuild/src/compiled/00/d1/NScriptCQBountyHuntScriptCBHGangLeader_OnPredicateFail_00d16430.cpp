@@ -56,10 +56,7 @@ private:
 };
 };
 
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangLeader::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CBH_GangLeader(parent, data, me));
-}
+
 }
 
 void NScript::CQ_BountyHuntScript::CBH_GangLeader::OnPredicateFail()

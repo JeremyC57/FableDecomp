@@ -51,10 +51,7 @@ public:
 };
 };
 
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGruntSpawn::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGruntSpawn(parent, data, me));
-}
+
 }
 
 CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::GetParentScript() const

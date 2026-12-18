@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00d15490   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15490   MATCH            PASS   GetParentScript
+00d154c0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d154c0   MATCH            PASS   OnPersist
+00d154d0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d154d0   MATCH            PASS   OnPredicateFail
+00d159e0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d159e0   MATCH            PASS   GetParentScript
+00d15a00   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15a00   MATCH            PASS   OnPersist
+00d15a10   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15a10   MATCH            PASS   OnPredicateFail
+00d16060   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16060   MATCH            PASS   GetParentScript
+00d16070   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16070   MATCH            PASS   OnPersist
+00d16080   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16080   MATCH            PASS   OnPredicateFail
+00d16150   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16150   MATCH            PASS   GetParentScript
+00d16160   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16160   MATCH            PASS   OnPersist
+00d16170   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16170   MATCH            PASS   OnPredicateFail
+00d16240   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16240   MATCH            PASS   GetParentScript
+00d16250   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16250   MATCH            PASS   OnPersist
+00d16260   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16260   MATCH            PASS   OnPredicateFail
+00d16330   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16330   MATCH            PASS   GetParentScript
+00d16340   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16340   MATCH            PASS   OnPersist
+00d16350   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16350   MATCH            PASS   OnPredicateFail
+00d16420   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16420   MATCH            PASS   GetParentScript
+00d16430   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16430   MATCH            PASS   OnPredicateFail
+
+WINS: 20
+  00d15490 MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::?GetParentScript@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d154c0 MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::?OnPersist@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d154d0 MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::?OnPredicateFail@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d159e0 MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::?GetParentScript@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d15a00 MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::?OnPersist@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d15a10 MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::?OnPredicateFail@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d16060 MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?GetParentScript@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d16070 MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?OnPersist@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d16080 MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?OnPredicateFail@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d16150 MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?GetParentScript@CBH_Hostage1@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d16160 MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?OnPersist@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d16170 MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?OnPredicateFail@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d16240 MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?GetParentScript@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d16250 MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?OnPersist@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d16260 MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?OnPredicateFail@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d16330 MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?GetParentScript@CBH_Hostage2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d16340 MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?OnPersist@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00d16350 MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?OnPredicateFail@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00d16420 MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::?GetParentScript@CBH_GangLeader@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d16430 MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::?OnPredicateFail@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ
