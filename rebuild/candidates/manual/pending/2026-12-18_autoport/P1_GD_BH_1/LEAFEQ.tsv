@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d153f0	?Alloc@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d15940	?Alloc@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d15fc0	?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d160b0	?Alloc@CBH_Hostage1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_Hostage1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d161a0	?Alloc@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d16290	?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d16380	?Alloc@CBH_GangLeader@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	?Alloc@CBH_GangLeader@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d154e0	??_GCBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d15a20	??_GCBH_GangGrunt@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_GangGrunt@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16090	??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16180	??_GCBH_Hostage1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_Hostage1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16270	??_GCBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16360	??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16440	??_GCBH_GangLeader@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	??_GCBH_GangLeader@CQ_BountyHuntScript@NScript@@UAEPAXI@Z

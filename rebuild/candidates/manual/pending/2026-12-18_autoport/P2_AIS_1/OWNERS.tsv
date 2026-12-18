@@ -1,0 +1,17 @@
+address	leaf
+0069e980	?Render@CView3DBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z
+00751b30	?GetHeadPos@CTCLook@@ABE?AVC3DVector@@XZ
+00751c70	?GetAnglesFromBodyToPos@CTCLook@@ABEXABVC3DVector@@_NAAM2@Z
+00752930	?SetEyesLooking@CTCLook@@AAEXABVC3DVector@@@Z
+007e4e30	?FrameUpdate@CTCBetting@@UAEXXZ
+007e50c0	?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ
+007e5680	?DrawPreparePrimitivesForRendering@CTCBetting@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+007e9250	?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ
+0088fae0	?SetCheapHeadLooking@CGameScriptInterface@@UAEX_N@Z
+0088faf0	?GetCheapHeadLooking@CGameScriptInterface@@UAE_NXZ
+0088fb60	?SetBettingAccept@CGameScriptInterface@@UAEX_N@Z
+0088fb70	?GetBettingAccept@CGameScriptInterface@@UAE_NXZ
+0088fb80	?SetBettingAmount@CGameScriptInterface@@UAEXJ@Z
+0088fb90	?GetBettingAmount@CGameScriptInterface@@UAEJXZ
+0088fbe0	?SetGlobalTargetingDistanceOffset@CGameScriptInterface@@UAEXM@Z
+0088fbf0	?GetGlobalTargetingDistanceOffset@CGameScriptInterface@@UAEMXZ

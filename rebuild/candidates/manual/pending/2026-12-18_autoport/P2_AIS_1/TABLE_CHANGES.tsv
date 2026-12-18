@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?BestDist@CTCAvoidRegionExit@@2MA	013bae28	007e9250	respell_batch P2_AIS_1: every binder of this spelling is respelt (007e9250)
+delete	?g_BettingHudEnabled_013bae1d@@3EA	013bae1d	0069e980	respell_batch P2_AIS_1: every binder of this spelling is respelt (0069e980)
+delete	?g_CheapHeadLooking@@3EA	013bae1b	0088faf0	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088faf0)
+delete	?g_GlobalTargetingDistanceOffset@@3MA	013bae28	0088fbf0	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088fbf0)
+delete	?g_bBettingInputEnabled@@3_NA	013bae1d	007e5680	respell_batch P2_AIS_1: every binder of this spelling is respelt (007e5680)
+delete	?g_bQueryCreatureHeadPos@@3_NA	013bae1b	00751b30	respell_batch P2_AIS_1: every binder of this spelling is respelt (00751b30,00751c70,00752930)
+delete	?g_bettingAccept@@3EA	013bae1e	0088fb60	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088fb60)
+delete	?g_bettingAccept@@3_NA	013bae1e	0088fb70	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088fb70)
+delete	?g_bettingActive@@3_NA	013bae1d	007e50c0	respell_batch P2_AIS_1: every binder of this spelling is respelt (007e50c0)
+delete	?g_bettingAmount@@3HA	013bae20	0088fb80	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088fb80)
+delete	?g_bettingAmount@@3JA	013bae20	007e50c0	respell_batch P2_AIS_1: every binder of this spelling is respelt (007e4e30,007e50c0,0088fb90)
+delete	?g_cheapHeadLooking@@3EA	013bae1b	0088fae0	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088fae0)
+delete	?g_globalTargetingDistanceOffset@@3MA	013bae28	0088fbe0	respell_batch P2_AIS_1: every binder of this spelling is respelt (0088fbe0)
+add	?CheapHeadLooking@CTCAIScratchpad@@2_NA	013bae1b	00751b30	respell_batch P2_AIS_1: the PDB spelling, bound by 00751b30
