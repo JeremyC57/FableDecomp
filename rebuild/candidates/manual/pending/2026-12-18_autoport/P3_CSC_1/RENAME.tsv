@@ -1,0 +1,7 @@
+old	new	address	note
+?InitialiseBase@CZoomingComponent@@QAEXXZ	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	00546690	the call / reference to 0x0052C730 (respell_batch)
+?Initialise@CChangingStateComponent@@QAEXXZ	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	00547360	the call / reference to 0x0052C730 (respell_batch)
+?ChangeState@CChangingStateComponent@@QAEXK@Z	?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z	0054a990	the call / reference to 0x0052CF40 (respell_batch)
+?Update@CChangingStateComponent@@QAEXM@Z	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	00555220	the call / reference to 0x0052C7E0 (respell_batch)
+?ProcessButtonAHeld@CTCInventoryBase@@QAEXXZ	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ	00574647	the call / reference to 0x005BC65B (respell_batch)
+?ProcessButtonXHeld@CTCInventoryBase@@QAEXXZ	?ProcessButtonXHeld@CTCInventoryBase@NInventory@@UAEXXZ	0057469f	the call / reference to 0x005BC68E (respell_batch)

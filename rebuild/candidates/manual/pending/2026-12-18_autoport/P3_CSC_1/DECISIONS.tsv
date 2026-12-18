@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+0052cf40	?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z	pdb	Ego_r.pdb + FableWin.pdb ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z; landed self 0x0052CF40; slot 48 of the NUISystem component vtables (e.g. NUISystem::CSprite 0x0122F5D4); last stand-in binder 0x0054A990	B
+0052c730	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ; landed self 0x0052C730; slot 43 of the NUISystem component vtables; last stand-in binders 0x00547360, 0x00546690	B
+005bc65b	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ; landed self 0x005BC65B; slot 54 of the inventory screen vtables (e.g. CTCInventoryClothing 0x0124356C); last stand-in binder 0x00574647	B
+005bc68e	?ProcessButtonXHeld@CTCInventoryBase@NInventory@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonXHeld@CTCInventoryBase@NInventory@@UAEXXZ; landed self 0x005BC68E; slot 56 of the inventory screen vtables (e.g. CTCInventoryClothing 0x0124356C); last stand-in binder 0x0057469F	B

@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?ChangeState@CChangingStateComponent@@QAEXK@Z	0052cf40	0054a990	respell_batch P3_CSC_1: every binder of this spelling is respelt (0054a990)
+delete	?Initialise@CChangingStateComponent@@QAEXXZ	0052c730	00547360	respell_batch P3_CSC_1: every binder of this spelling is respelt (00547360)
+delete	?InitialiseBase@CZoomingComponent@@QAEXXZ	0052c730	00546690	respell_batch P3_CSC_1: every binder of this spelling is respelt (00546690)
+delete	?ProcessButtonAHeld@CTCInventoryBase@@QAEXXZ	005bc65b	00574647	respell_batch P3_CSC_1: every binder of this spelling is respelt (00574647)
+delete	?ProcessButtonXHeld@CTCInventoryBase@@QAEXXZ	005bc68e	0057469f	respell_batch P3_CSC_1: every binder of this spelling is respelt (0057469f)
+delete	?Update@CChangingStateComponent@@QAEXM@Z	0052c7e0	00555220	respell_batch P3_CSC_1: every binder of this spelling is respelt (00555220)

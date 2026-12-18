@@ -1,0 +1,7 @@
+address	leaf
+00546690	?Initialise@CZoomingComponent@@QAEXXZ
+00547360	?Initialise@CSwappingStateComponent@@QAEXXZ
+0054a990	?ChangeState@CSlider@NUISystem@@UAEXK@Z
+00555220	?Update@CScrollableList@NUISystem@@UAEXM@Z
+00574647	?ProcessButtonAHeld@CTCInventoryExperience@@UAEXXZ
+0057469f	?ProcessButtonXHeld@CTCInventoryExperience@@UAEXXZ

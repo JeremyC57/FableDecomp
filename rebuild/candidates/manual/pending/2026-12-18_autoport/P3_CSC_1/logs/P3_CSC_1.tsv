@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0052cf40	B4	respell	P_self	csc	?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z	0054a990	
+0052c730	B5	respell	P_self	csc	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	00546690,00547360	
+0052c7e0	B4	respell	P_self	csc	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	00555220	
+005bc65b	B4	respell	P_self	csc	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ	00574647	
+005bc68e	B4	respell	P_self	csc	?ProcessButtonXHeld@CTCInventoryBase@NInventory@@UAEXXZ	0057469f	
