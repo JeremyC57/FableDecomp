@@ -1,0 +1,10 @@
+??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+?CopyPtrs@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@SAPAV?$CIntelligentPointer@VCThing@@@@PAV2@00@Z
+?Destroy@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@SAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+?GetPItem@?$CIntelligentPointer@UCEffect@@@@QBEPAUCEffect@@XZ
+?GetTC@CThing@@QAEPAVCTCSoundPlayer@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QBEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?clear@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXXZ
+?erase@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z
+?size@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QBEKXZ

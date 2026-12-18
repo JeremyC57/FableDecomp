@@ -1,0 +1,20 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15683 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 15767 landed candidate objects
+orphan check: symbol cache 15767 hits, 0 compiled ($S/orphan_cache)
+  ??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeBriarRoseTeleportInvulnerable@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonRearUp@@QAE@PAVCThing@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonRearUp@NCreatureMode@@QAE@PAVCThing@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeSitTavernStool@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeSummonerLightningOrb@NCreatureMode@@QAE@PAVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeThunderLightningStorm@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeThunderLightningStorm@NCreatureMode@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CModeSitTavernStool@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CModeThunderLightningStorm@@QAEPAUundefined@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsIncapacitated@@YI_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CModeThunderLightningStorm@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

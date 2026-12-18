@@ -1,7 +1,10 @@
 // Flags: 
-// Leaf: ?OnDeactivate@CModeThunderLightningStorm@@UAEXXZ
+// Leaf: ?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ
 // NCreatureMode::CModeThunderLightningStorm::OnDeactivate, retail 0x008DF680.
 // PDB identity: egor 200?? / debug address pending; assigned RTTI slot 6.
+// Naming (PLAN7 Q2, 2026-12-18): the row-local mode class now sits in NCreatureMode, so the self is the PDB spelling
+//   ?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ (Ego_r 0x00821E90 + FableWin 0x0285D7F0; retail vftable 0x01267DF4 slot 6, which the
+//   header-built ??_7 of the constructor 0x00740640 now binds). Was ?OnDeactivate@CModeThunderLightningStorm@@UAEXXZ (no namespace). Rename only.
 #include "fable_compiler.h"
 class CThing;
 class CThingCreatureBase;
@@ -112,9 +115,11 @@ struct CModeStandBase {
     long LoopingSound; // +c4
     virtual void OnDeactivate(); // CModeStandBase::OnDeactivate, 0x00861D00 ?OnDeactivate@CModeStandBase@@UAEXXZ (Ego_r/FableWin; vtable 0x01276D8C slot 6)
 };
+namespace NCreatureMode {
 struct CModeThunderLightningStorm : CModeStandBase {
     void OnDeactivate();
 };
+}
 class CTCSoundPlayer { public:
     void StopAttachedSound(unsigned long); // 0x0066ADD0
 };
@@ -126,7 +131,7 @@ template<class T> static void KillLive(CIntelligentPointer<T>& item)
         item.GetPItem()->Kill(true);
 }
 
-void CModeThunderLightningStorm::OnDeactivate()
+void NCreatureMode::CModeThunderLightningStorm::OnDeactivate()
 {
     long count = (long)LightningBeamParticleEmitters.size();
     for (long i = 0; i < count; ++i) {

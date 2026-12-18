@@ -6,7 +6,7 @@
 // Callees: CCharString ctor 0x0099EBF0 / dtor 0x0099EAE0 ("INVULNERABLE_INTO" @ 0x0128033C), SetCombatAnimation 0x008574D0,
 // CCombatActionBase::Initialise 0x00857520 (direct), CBaseIntelligentPointer::GetPItem 0x00A01B50, CVectorMap::LowerBound 0x0040F020
 // (inlined GetInterface 0x31 = CTCCreatureModeManager, bit 17 of +0x24), operator new 0x00BFEA1A (0x88 bytes),
-// CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing*, CThingCreatureBase*) 0x008C35D0,
+// NCreatureMode::CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing&, CThingCreatureBase&) 0x008C35D0,
 // CCountedPointer<CModeBase>::CCountedPointer(CModeBase*) 0x00718A00 (out of line here: built in the argument area, `sub esp,8 ;
 // mov ecx,esp`), CTCCreatureModeManager::AddMode(CCountedPointer<CModeBase>) 0x0073ACC0.
 // Shape: as the landed CCombatAction_FallStunned::Initialise 0x008ED950; the owner argument goes through the intelligent pointer's
@@ -19,6 +19,8 @@
 //   0x00718A00 the FableWin.pdb ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z (was
 //   ??0?$CCountedPointer@UCModeBase@@@@QAE@PAUCModeBase@@@Z). The header-less mode class keeps its token and its constructor spelling, now on
 //   the shared CModeBase (the landed 0x0096DBC0 shape), its pad resized so sizeof stays the retail allocation.
+// Naming (PLAN7 Q2, 2026-12-18): the mode class now sits in NCreatureMode and its constructor takes references, the PDB spelling
+//   ??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z of 0x008C35D0 (was the global pointer form).
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 class CTCBase;
 #define FABLE_RETAIL_CCHARSTRING
@@ -42,11 +44,13 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CCountedPointer.h"
+namespace NCreatureMode {
 struct CModeBriarRoseTeleportInvulnerable : CTCCreatureModeManager::CModeBase {
     unsigned char _pad[0x88 - 0x1c];
-    CModeBriarRoseTeleportInvulnerable(CThing* owner, CThingCreatureBase* enemy);   // 0x008C35D0
+    CModeBriarRoseTeleportInvulnerable(CThing& owner, CThingCreatureBase& enemy);   // 0x008C35D0
     virtual unsigned long GetType() const;
 };
+}
 
 class CCombatActionBase {
 public:
@@ -72,5 +76,5 @@ void CCreatureAction_BriarRoseIntoInvulnerable::Initialise()
     CCombatActionBase::Initialise();
     CTCCreatureModeManager* modeManager;
     if (((CThing*)PCreature.GetPItem())->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager) && PEnemy.GetPItem() && !PEnemy.GetPItem()->IsDead())
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeBriarRoseTeleportInvulnerable(PCreature, PEnemy.GetPItem())));
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeBriarRoseTeleportInvulnerable(*(CThing*)PCreature, *PEnemy.GetPItem())));
 }

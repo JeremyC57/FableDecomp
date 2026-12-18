@@ -1,3 +1,4 @@
+// Leaf: ??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x008D7CA0 ??0CModeSitBase@NCreatureMode@@QAE@AAVCThing@@@Z (was ??0CModeSitBase@@QAE@PAVCThing@@@Z); the model class is wrapped in namespace NCreatureMode (PDB scope) with a using-declaration
@@ -63,14 +64,16 @@ namespace NCreatureMode { struct CModeSitBase {
     CModeSitBase(CThing& thing);              // 0x008D7CA0
 }; } using NCreatureMode::CModeSitBase;
 
+namespace NCreatureMode {
 struct CModeSitTavernStool : CModeSitBase {
     CAnimFilterOfGroup m_name;                         // +0x2c
     virtual void v00();
-    CModeSitTavernStool(CThing* thing);
+    CModeSitTavernStool(CThing& thing);
 };
 
-CModeSitTavernStool::CModeSitTavernStool(CThing* thing)
-    : CModeSitBase(*thing)
+CModeSitTavernStool::CModeSitTavernStool(CThing& thing)
+    : CModeSitBase(thing)
     , m_name("SIT_TAVERN_STOOL")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
 {
+}
 }

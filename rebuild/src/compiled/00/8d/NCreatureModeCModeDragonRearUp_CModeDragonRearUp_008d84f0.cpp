@@ -1,5 +1,7 @@
-// NCreatureMode::CModeDragonRearUp::CModeDragonRearUp(CThing* thing, float seconds) -- CModeStandBase(thing), own vtable, the "REAR_UP" filter, Timer = seconds converted to frames
-// Leaf: ??0CModeDragonRearUp
+// NCreatureMode::CModeDragonRearUp::CModeDragonRearUp(CThing& thing, float seconds) -- CModeStandBase(thing), own vtable, the "REAR_UP" filter, Timer = seconds converted to frames
+// Leaf: ??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z
+// Naming (PLAN7 Q2, 2026-12-18): the self is now the PDB reference form ??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z (Ego_r + FableWin;
+//   was the pointer form ...@@QAE@PAVCThing@@M@Z). Signature only: the bytes are the same.
 // Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -70,11 +72,11 @@ struct CModeDragonRearUp : CModeStandBase {   // vtable 0x01268420
     CAnimFilterOfGroup  Filter;            // +0x68
     long                Timer;             // +0x74
     virtual void v00();
-    CModeDragonRearUp(CThing* thing, float seconds);
+    CModeDragonRearUp(CThing& thing, float seconds);
 };
 
-CModeDragonRearUp::CModeDragonRearUp(CThing* thing, float seconds)
-    : CModeStandBase(*thing)
+CModeDragonRearUp::CModeDragonRearUp(CThing& thing, float seconds)
+    : CModeStandBase(thing)
     , Filter("REAR_UP")
     , Timer((long)(CMainGameComponent::GetConstantFPS() * seconds))
 {

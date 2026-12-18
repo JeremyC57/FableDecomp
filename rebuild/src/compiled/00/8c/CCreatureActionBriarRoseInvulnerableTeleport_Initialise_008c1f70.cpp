@@ -1,5 +1,7 @@
 // CCreatureAction_BriarRoseInvulnerableTeleport::Initialise() -- animation "INVULNERABLE_OUT_OF", base Initialise; push a teleport-intangible mode (living enemy); pop the TELEPORT_POP special effect at the creature and play its TELEPORT_AWAY_WANK sound
 // Leaf: ?Initialise@CCreatureAction_BriarRoseInvulnerableTeleport@@UAEXXZ
+// Naming (PLAN7 Q2, 2026-12-18): the mode class now sits in NCreatureMode and its constructor takes references, the PDB spelling
+//   ??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z of 0x008C3700 (was the global pointer form).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -8,7 +10,7 @@
 //   0x008574D0, CCombatActionBase::Initialise 0x00857520 (direct), CBaseIntelligentPointer::GetPItem 0x00A01B50 (PCreature
 //   +8, PEnemy +0x114), CVectorMap::LowerBound 0x0040F020 (inlined GetInterface: 0x31 CTCCreatureModeManager bit 17 of
 //   +0x24, 0x10 CTCSoundPlayer bit 16 of +0x20), operator new 0x00BFEA1A (0x80 bytes), CModeBriarRoseTeleportIntangible
-//   (CThing* owner, CThingCreatureBase* enemy) 0x008C3700, CCountedPointer<CModeBase>(CModeBase*) 0x00718A00,
+//   (CThing& owner, CThingCreatureBase& enemy) 0x008C3700, CCountedPointer<CModeBase>(CModeBase*) 0x00718A00,
 //   CTCCreatureModeManager::AddMode 0x0073ACC0, CDefClassBase::GetSubDef<CSpecialEffectsDef> 0x00669580 and
 //   <CEntitySoundDef> 0x0065F604, CSpecialEffectsDef::CalcAndLookup 0x00669D30, CThing::GetPos 0x004C73D0,
 //   CreateSpecialEffect 0x006E0880 (__fastcall), CSoundMap::GetPSound(Pair) 0x0065FBA4 (manifest
@@ -158,11 +160,13 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {
 };
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CCountedPointer.h"
+namespace NCreatureMode {
 struct CModeBriarRoseTeleportIntangible : CTCCreatureModeManager::CModeBase {
     unsigned char _pad[0x80 - 0x1c];
-    CModeBriarRoseTeleportIntangible(CThing* owner, CThingCreatureBase* enemy);   // 0x008C3700
+    CModeBriarRoseTeleportIntangible(CThing& owner, CThingCreatureBase& enemy);   // 0x008C3700
     virtual unsigned long GetType() const;
 };
+}
 class CCombatActionBase {
 public:
     virtual void Initialise();                          // 0x00857520
@@ -187,7 +191,7 @@ void CCreatureAction_BriarRoseInvulnerableTeleport::Initialise()
     CCombatActionBase::Initialise();
     CTCCreatureModeManager* modeManager;
     if (((CThing*)PCreature.GetPItem())->GetInterface(&modeManager, 0x31) && PEnemy.GetPItem() && !(PEnemy.GetPItem()->m_flags91 & 1))
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeBriarRoseTeleportIntangible(PCreature, PEnemy.GetPItem())));
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeBriarRoseTeleportIntangible(*(CThing*)PCreature, *PEnemy.GetPItem())));
     CDefPointer<CSpecialEffectsDef> effects;
     long effect = 0;
     if (CDefClassReference(((CThing*)PCreature.GetPItem())->m_pDef)->GetSubDef(&effects) && effects->GetEffectFromString("TELEPORT_POP", effect))

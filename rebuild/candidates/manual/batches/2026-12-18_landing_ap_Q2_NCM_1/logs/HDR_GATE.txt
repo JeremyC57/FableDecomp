@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/74/NCreatureModeCModeThunderLightningStorm_Alloc_007428e0_test.cpp: new local class Mode (no shared header)
+NOTE	rebuild/tests/00/74/NCreatureModeCModeThunderLightningStorm_Alloc_007428e0_test.cpp: new local class Thing (no shared header)

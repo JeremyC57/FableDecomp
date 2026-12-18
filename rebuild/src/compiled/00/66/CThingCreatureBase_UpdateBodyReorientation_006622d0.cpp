@@ -62,7 +62,9 @@ class CThing { public:
 extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
 // Naming (NF439 gen, 2026-11-25): callee 0x0085F2B0 binds its PDB spelling ?IsLyingDown@NCreatureMode@@YI_NABVCThing@@@Z (T1 target; was the free stand-in ?IsLyingDown@@YI_NPAVCThing@@@Z).
 namespace NCreatureMode { bool __fastcall IsLyingDown(CThing const& thing); }
-bool __fastcall IsIncapacitated(CThing* thing);         // 0x0085F0C0
+// Naming (PLAN7 Q2, 2026-12-18): callee 0x0085F0C0 binds its PDB spelling ?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z (symbol map P1 ref;
+//   was the free stand-in ?IsIncapacitated@@YI_NPAVCThing@@@Z), the IsLyingDown form above.
+namespace NCreatureMode { bool __fastcall IsIncapacitated(CThing const& thing); }   // 0x0085F0C0
 
 class CThingCreatureBase : public CThing { public:
     unsigned char _pad94[0x100 - 0x94];
@@ -102,7 +104,7 @@ void CThingCreatureBase::UpdateBodyReorientation()
     }
     if (IsAlive() && HadFacingAngleYZSetByBodyOrientation) {
         if (fabs(PhysicsTC->GetFacingAngleYZ()) > DELTA_NOTIONAL_ZERO) {
-            if (!IsPerformingAnyAction() && !NCreatureMode::IsLyingDown(*this) && !IsIncapacitated(this)) {
+            if (!IsPerformingAnyAction() && !NCreatureMode::IsLyingDown(*this) && !NCreatureMode::IsIncapacitated(*this)) {
                 PhysicsTC->SetFacingAngleYZ(0.0f);
                 HadFacingAngleYZSetByBodyOrientation = false;
             }

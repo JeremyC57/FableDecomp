@@ -1,0 +1,16 @@
+??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700
+??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700
+??0CModeBriarRoseTeleportInvulnerable@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c35d0
+??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c35d0
+??0CModeDragonRearUp@@QAE@PAVCThing@@M@Z	008d84f0
+??0CModeDragonRearUp@NCreatureMode@@QAE@PAVCThing@@M@Z	008d84f0
+??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0
+??0CModeSitTavernStool@@QAE@PAVCThing@@@Z	0094b530
+??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	008cc180
+??0CModeSummonerLightningOrb@NCreatureMode@@QAE@PAVCThing@@0@Z	008cc180
+??0CModeThunderLightningStorm@@QAE@ABU0@@Z	00740640
+??0CModeThunderLightningStorm@NCreatureMode@@QAE@PAVCThing@@@Z	00740640
+??_7CModeSitTavernStool@@6B@	01292ff8
+?Alloc@CModeThunderLightningStorm@@QAEPAUundefined@@XZ	007428e0
+?IsIncapacitated@@YI_NPAVCThing@@@Z	0085f0c0
+?OnDeactivate@CModeThunderLightningStorm@@UAEXXZ	008df680

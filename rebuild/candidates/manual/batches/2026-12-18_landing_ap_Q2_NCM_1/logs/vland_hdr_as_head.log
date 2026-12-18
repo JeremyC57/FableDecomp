@@ -1,0 +1,81 @@
+addr       parity           behav  name
+006622d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006622d0   WARN SHARED_HEADER_AVAILABLE CThingBodyReorienter (engine/CThingBodyReorienter.h)
+006622d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006622d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006622d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006622d0   WARN RELOC_NAME: ?SetFlag_00863260@CThingBodyReorienter@@QAEX_N@Z -> 00863260 labelled '_global::SetMember_byte0x8_00863260'
+006622d0   RELOCATION_MATCH PASS   UpdateBodyReorientation
+00740640   RELOCATION_MATCH PASS   CModeThunderLightningStorm
+008c1e80   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c1e80   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c1e80   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BriarRoseIntoInvulnerable (engine/CCreatureAction_BriarRoseIntoInvulnerable.h)
+008c1e80   RELOCATION_MATCH PASS   Initialise
+008c1f70   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CEntitySoundDef (engine/CEntitySoundDef.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008c1f70   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c1f70   RELOCATION_MATCH PASS   Initialise
+008c35d0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008c35d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008c35d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c35d0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008c35d0   RELOCATION_MATCH PASS   CModeBriarRoseTeleportInvulnerable
+008c3700   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008c3700   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008c3700   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c3700   WARN RELOC_NAME: ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z -> 00861e00 labelled 'CModeStandBase::CModeStandBase'
+008c3700   RELOCATION_MATCH PASS   CModeBriarRoseTeleportIntangible
+008cb1a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cb1a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SummonerLightningOrbInto (engine/CCreatureAction_SummonerLightningOrbInto.h)
+008cb1a0   RELOCATION_MATCH PASS   PerformAction
+008cc180   RELOCATION_MATCH PASS   CModeSummonerLightningOrb
+008d82b0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d82b0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d82b0   WARN RELOC_NAME: ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z -> 00861e00 labelled 'CModeStandBase::CModeStandBase'
+008d82b0   RELOCATION_MATCH PASS   CModeScorpionKingExhausted
+008d84f0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d84f0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d84f0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d84f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008d84f0   RELOCATION_MATCH PASS   CModeDragonRearUp
+008df680   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008df680   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008df680   RELOCATION_MATCH PASS   OnDeactivate
+008f39a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008f39a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008f39a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonRearUpInto (engine/CCreatureAction_DragonRearUpInto.h)
+008f39a0   RELOCATION_MATCH PASS   Initialise
+0094b530   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+0094b530   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+0094b530   RELOCATION_MATCH PASS   CModeSitTavernStool
+
+WINS: 13
+  006622d0 RELOCATION_MATCH CThingCreatureBase::?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ
+  00740640 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z
+  008c1e80 RELOCATION_MATCH CCreatureAction_BriarRoseIntoInvulnerable::?Initialise@CCreatureAction_BriarRoseIntoInvulnerable@@UAEXXZ
+  008c1f70 RELOCATION_MATCH CCreatureAction_BriarRoseInvulnerableTeleport::?Initialise@CCreatureAction_BriarRoseInvulnerableTeleport@@UAEXXZ
+  008c35d0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseTeleportInvulnerable::??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+  008c3700 RELOCATION_MATCH NCreatureMode::CModeBriarRoseTeleportIntangible::??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+  008cb1a0 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbInto::?PerformAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ
+  008cc180 RELOCATION_MATCH NCreatureMode::CModeSummonerLightningOrb::??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z
+  008d82b0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingExhausted::??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z
+  008d84f0 RELOCATION_MATCH NCreatureMode::CModeDragonRearUp::??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z
+  008df680 RELOCATION_MATCH CModeThunderLightningStorm::?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ
+  008f39a0 RELOCATION_MATCH CCreatureAction_DragonRearUpInto::?Initialise@CCreatureAction_DragonRearUpInto@@UAEXXZ
+  0094b530 RELOCATION_MATCH CModeSitTavernStool::??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z

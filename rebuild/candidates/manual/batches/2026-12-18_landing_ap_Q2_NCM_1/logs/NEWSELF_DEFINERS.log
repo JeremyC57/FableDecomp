@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 11266 landed candidate objects
+orphan check: symbol cache 11266 hits, 0 compiled ($S/orphan_cache)
+  ??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,6 +1,8 @@
-// NCreatureMode::CModeScorpionKingExhausted::CModeScorpionKingExhausted(CThing*) -- creature-mode ctor: filter at +0x6c, owner at +0x78
+// NCreatureMode::CModeScorpionKingExhausted::CModeScorpionKingExhausted(CThing&) -- creature-mode ctor: filter at +0x6c, owner at +0x78
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D82B0.
-// Leaf: CModeScorpionKingExhausted
+// Leaf: ??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z
+// Naming (PLAN7 Q2, 2026-12-18): the self is now the PDB reference form ??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r + FableWin;
+//   was the pointer form ...@@QAE@PAVCThing@@@Z, which the Alloc 0x0073A290 now also leaves). Signature only: the bytes are the same.
 // Label correction: the catalog row says CModeCreatureIsProjectile, but the vtable store 0x012858A0 is NCreatureMode::CModeScorpionKingExhausted (rtti-vtables.tsv).
 // Shared shape (same family as the landed CModeBerserk ctor @ 0x007409C0): the base constructor
 // @ 0x00861E00 runs with the owner, the class vtable (0x012858A0) is installed, then the
@@ -64,13 +66,13 @@ struct CModeScorpionKingExhausted : CModeBase_00861e00 {
     CAnimFilterOfGroup m_animFilter;       // +0x6c
     CThing* m_pOwner;                      // +0x78
     virtual void v00();
-    CModeScorpionKingExhausted(CThing* thing);
+    CModeScorpionKingExhausted(CThing& thing);
 };
 
-CModeScorpionKingExhausted::CModeScorpionKingExhausted(CThing* thing)
-    : CModeBase_00861e00(thing)
+CModeScorpionKingExhausted::CModeScorpionKingExhausted(CThing& thing)
+    : CModeBase_00861e00(&thing)
     , m_animFilter("EXHAUSTED")            // literal @ 0x012858D0 (masked)
-    , m_pOwner(thing)
+    , m_pOwner(&thing)
 {
 }
 

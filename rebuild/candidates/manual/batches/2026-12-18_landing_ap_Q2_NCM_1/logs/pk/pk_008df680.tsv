@@ -1,0 +1,15 @@
+# leaf ?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	?GetTC@CThing@@QAEPAVCTCSoundPlayer@@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QBEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QBEKXZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Destroy@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@SAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	static	44	-	n	n	??$KillLive@VCThing@@@@YAXAAV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@UCEffect@@@@QBEPAUCEffect@@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?CopyPtrs@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@SAPAV?$CIntelligentPointer@VCThing@@@@PAV2@00@Z
+NOADDR	NOADDR	-	-	static	44	-	n	n	??$KillLive@UCEffect@@@@YAXAAV?$CIntelligentPointer@UCEffect@@@@@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?erase@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?clear@?$CVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXXZ

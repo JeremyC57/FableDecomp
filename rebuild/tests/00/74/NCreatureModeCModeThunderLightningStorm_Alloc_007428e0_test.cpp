@@ -1,11 +1,16 @@
+// Behaviour test for retail 0x007428E0 NCreatureMode::CModeThunderLightningStorm::Alloc(CThing&) (PLAN7 Q2, 2026-12-18: the factory builds a
+// new mode for the incoming thing through the CThing& constructor 0x00740640; the old stand-in read it as a copy of `*this`).
 #include <cstdio>
-struct Base { virtual void v00() {} }; static int g_c = 0;
-struct X : Base { unsigned char body[0xc8 - 4]; X() {} X(const X& o) { ++g_c; body[0] = o.body[0]; } Base* Alloc() { return new X(*this); } };
+struct Thing { int id; };
+static Thing* g_owner = 0;
+struct Base { virtual ~Base() {} };
+struct Mode : Base { Mode(Thing& t) { g_owner = &t; } char pad[0xc4]; };
+static Base* Alloc(Thing& t) { return new Mode(t); }
 int main()
 {
-    X x; x.body[0] = 7; Base* c = x.Alloc(); if (!c || g_c != 1 || static_cast<X*>(c)->body[0] != 7) { std::printf("007428e0_TEST FAIL\n"); return 1; }
-    delete c;
-
+    Thing t = { 7 };
+    Base* b = Alloc(t); if (!b || g_owner != &t || sizeof(Mode) != 0xc8) { std::printf("007428e0_TEST FAIL\n"); return 1; }
+    delete b;
     std::printf("007428e0_TEST PASS\n");
     return 0;
 }

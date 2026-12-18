@@ -1,0 +1,37 @@
+00740640	??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z	listed: unbooked, unreached
+00740640	??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+00740640	??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00@Z	listed: unbooked, unreached
+00740640	??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00740640	??0?$CDefPointer@$$CBVCSpecialAbilitiesThunderLightningStormDef@@@@QAE@W4ENullDef@@@Z	listed: unbooked, unreached
+00740640	??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@PAV?$CIntelligentPointer@VCThing@@@@@Z	listed: unbooked, unreached
+00740640	??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+00740640	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00740640	??0?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+00740640	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThing@@@@@1@@Z	listed: unbooked, unreached
+00740640	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+00740640	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00740640	??1?$CDefPointer@$$CBVCSpecialAbilitiesThunderLightningStormDef@@@@QAE@XZ	listed: unbooked, unreached
+00740640	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+00740640	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00740640	??1?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00740640	??1?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ	listed: unbooked, unreached
+00740640	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+00740640	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	booked addr EQ (004a9710, reached)
+00740640	??_GCAnimFilterOfGroup@@UAEPAXI@Z	booked addr EQ (0073e970, reached)
+00740640	??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z	booked addr EQ (00742910, reached)
+00740640	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+00740640	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00740640	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesThunderLightningStormDef@@@@QAEXXZ	listed: unbooked, unreached
+00740640	?deallocate@?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@VCThing@@@@I@Z	listed: unbooked, unreached
+008cb1a0	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ	listed: unbooked, unreached
+008cb1a0	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	listed: unbooked, unreached
+008cc180	??0CAnimFilterBase@@QAE@XZ	listed: unbooked, unreached
+008cc180	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+008cc180	??1CAnimFilterBase@@UAE@XZ	listed: unbooked, unreached
+008cc180	??1CModeSummonerLightningOrb@NCreatureMode@@UAE@XZ	booked addr EQ (008cc280, reached)
+008cc180	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	booked addr EQ (004a9710, reached)
+008cc180	??_GCAnimFilterOfGroup@@UAEPAXI@Z	booked addr EQ (0073e970, reached)
+008cc180	??_GCModeSummonerLightningOrb@NCreatureMode@@UAEPAXI@Z	booked addr EQ (008cc260, reached)
+008cc180	?GetLength@?$CBasicString@D@@QBEKXZ	listed: unbooked, unreached
+008cc180	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+008cc180	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z	listed: unbooked, unreached

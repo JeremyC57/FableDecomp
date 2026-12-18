@@ -2066,7 +2066,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeDragonHover@NCreatureMode@@6B@	0126845c	00741b60
 ??_7CModeHitByEpicSpell@NCreatureMode@@6B@	01268498	00741c40
 ??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	00740160	007427f0
-??0CModeThunderLightningStorm@@QAE@ABU0@@Z	00740640	007428e0
 ??0CModeKnockedDown@@QAE@PAVCThing@@@Z	00740820	00742a40
 ??0CModeBerserk@@QAE@PAVCThing@@@Z	007409c0	00742a80
 ??0CModeDragonHover@@QAE@ABU0@@Z	00741b60	00742fa0
@@ -3272,7 +3271,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?FreeBarPoint@CTCBarPoints@@QAEXJ@Z	007ba4f0	00949320
 ?GetPayPoint@CAIStateGroup_GoToPub@@IAE_NXZ	009492a0	0094aac0
 ?PayMoney@CAIStateGroup_GoToPub@@IAE_NXZ	0094a840	0094aac0
-??_7CModeSitTavernStool@@6B@	01292ff8	0094b530
 ?InitStateGroup@CAIStateGroup_GoToPub@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00947db0	0094c7e0
 ?GameMasterPlacementRadius@@3MA	0138cec8	0094c850
 ?OnReplace@CAIStateGroup_SeatBase@@UAEXXZ	009498b0	0094ca80
@@ -32435,13 +32433,9 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?Compare@N006d41f0@@YIHPBD0@Z	00411570	006d41f0
 ?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z	004115a0	006d41f0
 ?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ	009ba790	006d41f0
-??0CModeBriarRoseTeleportInvulnerable@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c35d0	008c1e80
-??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700	008c1f70
 ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	008c7c00	008c7600
 ?IncrementBossPhase@CTCBoss@@QAEXXZ	007aed20	008c7600
 ??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	008cc0b0	008cb060
-??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	008cc180	008cb1a0
-??0CModeDragonRearUp@@QAE@PAVCThing@@M@Z	008d84f0	008f39a0
 ??0CModeDragonStrafeBurninate@@QAE@PAVCThing@@ABUCVectorC3DVector@@ABVC3DVector@@MM22@Z	008e1580	008f4320
 ??0CModeDragonStrafe@@QAE@PAVCThing@@MMMM@Z	008ddfb0	008f4480
 ??0CModeDragonFlying@@QAE@PAVCThing@@ABUC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z	008e1150	008f47e0
@@ -43718,7 +43712,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?IsCompressed@CPixelFormatMethods@@QBE_NXZ	009e3940	009fd2b0
 ?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z	009c4440	009c53a0
 ?IsGameActionEventInQueue@CInputProcessGameBase@@QAE_NJJ@Z	00687d50	0068e330
-?IsIncapacitated@@YI_NPAVCThing@@@Z	0085f0c0	006622d0
 ?IsPathFile@@YI_NABVCWideString@@@Z	00999a30	004a3200
 ?IsQuestPersistent@CItem_Methods@@QAE_NXZ	005bc729	005bf97d
 ?IsRenderingNormalScene@CDisplayEngine@@QBE_NXZ	00434d60	0062b070
@@ -45614,7 +45607,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?GetText@CScreenMessage@NPlayerGui@@QBE?AVCWideString@@XZ	004380a0	004380a0
 ?IsHardCoded@CScreenMessage@NPlayerGui@@QBE_NXZ	004381b0	004381b0
 ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z	007e14c0	004d5e44
-??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0	0073a290
 ??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z	008d8620	0073a540
 ??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z	00bbd660	00bbbf40
 ??_GCEnginePrimitiveChangerManager@@UAEPAXI@Z	00bc5e10	00bc5570
@@ -46161,3 +46153,11 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCTextSlider@NUISystem@@UAEPAXI@Z	0054a440	0054a440
 ?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z	00782390	007ebbc0
 ?PGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCGraphicDataBank@@A	013b8a08	004bbfc0
+??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	008d82b0	0073a290
+??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z	00740640	00740640
+??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	008c35d0	008c1e80
+??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	008c3700	008c1f70
+??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z	008cc180	008cb1a0
+??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z	008d84f0	008d84f0
+?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ	008df680	008df680
+??_7CModeSitTavernStool@NCreatureMode@@6B@	01292ff8	0094b530

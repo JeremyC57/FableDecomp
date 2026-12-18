@@ -1,0 +1,14 @@
+moves 11 expected 11
+
+MOVE	00740640	split_unknown	->	agree_pdb	1	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	007428e0	split_fixable	->	agree_pdb	1	?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+MOVE	0085f0c0	split_fixable	->	agree_pdb	1	?IsIncapacitated@NCreatureMode@@YI_NABVCThing@@@Z
+MOVE	008c35d0	split_unknown	->	agree_pdb	1	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+MOVE	008c3700	split_unknown	->	agree_pdb	1	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+MOVE	008cc180	split_unknown	->	agree_pdb	1	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z
+MOVE	008d82b0	agree_unverified	->	agree_pdb	1	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	008d84f0	split_unknown	->	agree_pdb	1	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z
+MOVE	008df680	agree_unverified	->	agree_pdb	1	?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ
+MOVE	0094b530	split_fixable	->	agree_pdb	1	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	01292ff8	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

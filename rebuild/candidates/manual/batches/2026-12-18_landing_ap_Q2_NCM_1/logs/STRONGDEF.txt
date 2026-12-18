@@ -1,0 +1,10 @@
+HEAD	006622d0 (pickany) v 0x006622A0 (strong): ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ
+HEAD	00740640 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	008c1f70 (pickany) v 0x0041C930 (strong): ??0CSoundInit@@QAE@XZ
+HEAD	008c1f70 (strong) v 0x00669D30 (pickany): ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+HEAD	008c35d0 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	008c3700 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	008cc180 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	008d82b0 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	008d84f0 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+HEAD	0094b530 (pickany) v 0x0073E8F0 (strong): ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z

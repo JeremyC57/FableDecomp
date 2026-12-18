@@ -1,0 +1,7 @@
+# leaf ?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsAlive@CThing@@QBE_NXZ
+NEQ	NEQ	006622a0	b	pickany	23	26	n	n	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$scoped_ptr@VCThingBodyReorienter@@@@QBEPAVCThingBodyReorienter@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCThingBodyReorienter@@@@QBEPAVCThingBodyReorienter@@XZ

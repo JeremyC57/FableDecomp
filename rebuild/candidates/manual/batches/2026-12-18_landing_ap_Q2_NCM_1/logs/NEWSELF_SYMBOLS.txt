@@ -1,0 +1,9 @@
+??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z
+??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z
+??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z
+??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z
+??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z
+?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ

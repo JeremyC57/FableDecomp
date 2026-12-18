@@ -1,5 +1,8 @@
-// NCreatureMode::CModeBriarRoseTeleportIntangible::CModeBriarRoseTeleportIntangible(CThing*, CThingCreatureBase*) -- mode ctor: filter at +0x68, intelligent pointer to the target creature at +0x78
+// NCreatureMode::CModeBriarRoseTeleportIntangible::CModeBriarRoseTeleportIntangible(CThing&, CThingCreatureBase&) -- mode ctor: filter at +0x68, intelligent pointer to the target creature at +0x78
+// Leaf: ??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C3700, 144 bytes (padding included).
+// Naming (PLAN7 Q2, 2026-12-18): the self is now the PDB reference form ??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+//   (Ego_r + FableWin; was the pointer form ...@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z). Signature only: the bytes are the same.
 // Shape: base mode ctor @ 0x00861E00, vtable 0x0128026C (rtti NCreatureMode::CModeBriarRoseTeleportIntangible),
 // CAnimFilterOfGroup at +0x68 from the literal @ 0x0128029C (inline ctor: default string 0x0099E4B0,
 // assign 0x0099EFB0, CRC 0x004014A0; temporary freed by 0x0099EAE0), then the
@@ -74,13 +77,13 @@ struct CModeBriarRoseTeleportIntangible : CModeBase_00861e00 {
     unsigned long Timer;             // +0x74 (not touched by the ctor)
     CIntelligentPointer<CThingCreatureBase> m_pTarget; // +0x78
     virtual void v00();
-    CModeBriarRoseTeleportIntangible(CThing* thing, CThingCreatureBase* target);
+    CModeBriarRoseTeleportIntangible(CThing& thing, CThingCreatureBase& target);
 };
 
-CModeBriarRoseTeleportIntangible::CModeBriarRoseTeleportIntangible(CThing* thing, CThingCreatureBase* target)
-    : CModeBase_00861e00(thing)
+CModeBriarRoseTeleportIntangible::CModeBriarRoseTeleportIntangible(CThing& thing, CThingCreatureBase& target)
+    : CModeBase_00861e00(&thing)
     , m_animFilter("INTANGIBLE")             // literal @ 0x0128029C (masked)
-    , m_pTarget(target)
+    , m_pTarget(&target)
 {
 }
 

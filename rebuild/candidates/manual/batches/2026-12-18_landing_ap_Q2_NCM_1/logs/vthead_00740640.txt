@@ -1,0 +1,10 @@
+00740640.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 1 BAD notes 0
+  0 BAD 0073e940 ?v00@CAnimFilterOfGroup@@UAEXXZ want ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 0073e9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+??_7CIntelligentPointerThing@@6B@ retail vftable not found
+00740640.obj ??_7CModeThunderLightningStorm@NCreatureMode@@6B@ retail 01267df4 slots 1 BAD notes 0
+  0 BAD 00742910 ?v00@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ want ?CModeThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAUCModeThunderLightningStorm@@HI@Z
+  RETAIL_LONGER next dword 00740730 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 6, 1 emitted (our table is short)
+GATE2 BAD

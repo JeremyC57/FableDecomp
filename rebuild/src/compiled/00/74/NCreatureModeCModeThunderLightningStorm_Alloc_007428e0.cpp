@@ -1,23 +1,24 @@
-// NCreatureMode::CModeThunderLightningStorm::Alloc(CThing&) -- factory: operator new(0xc8), then the out-of-line constructor @ 0x00740640 with the incoming CThing& (its last vtable store is CModeThunderLightningStorm's); the stand-in passes the incoming register as `*this`
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007428E0, oracle length 34 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0xc8 ; mov esi,ecx ; call operator new ; add esp,4 ; test eax,eax ; je N ; push esi ; mov ecx,eax ; call CModeThunderLightningStorm::CModeThunderLightningStorm(const CModeThunderLightningStorm&) ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// Virtual clone: allocates sizeof(CModeThunderLightningStorm) = 0xc8, null-checks and copy-constructs from
-// `*this` through the out-of-line copy constructor @ 0x00740640; the constructor's `this` return
-// is the result. One of 104 bodies of this shape (the copy constructor's label names the class).
-struct undefined {
-    virtual void v00();
-};
-
-struct CModeThunderLightningStorm : undefined {
-    unsigned char _body[0xc8 - 4];    // sizeof(CModeThunderLightningStorm) = 0xc8
-    CModeThunderLightningStorm(const CModeThunderLightningStorm& other);             // 0x00740640
-    undefined* Alloc();
-};
-
-undefined* CModeThunderLightningStorm::Alloc()
+// NCreatureMode::CModeThunderLightningStorm::Alloc(CThing& thing) -- the mode registry factory: a new CModeThunderLightningStorm for `thing` (operator
+//   new(0xc8) 0x00BFEA1A, null-checked, then the constructor 0x00740640), returned as its CTCCreatureModeManager::CModeBase
+// Leaf: ?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007428E0, 34 bytes: push esi ; push 0xc8 ; mov esi,ecx ; call operator new ; add esp,4 ; test eax,eax ; je N ;
+//   push esi ; mov ecx,eax ; call CModeThunderLightningStorm::CModeThunderLightningStorm(CThing&) ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+// Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z (public static
+//   __fastcall), referenced by the mode registry CTCCreatureModeManager::RegisterModes 0x0073B130 (landed, the census binder of this spelling).
+//   Constructor ??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r.pdb + FableWin.pdb), the row 0x00740640.
+// Naming (PLAN7 Q2, 2026-12-18): port onto the shared engine/NCreatureMode_CModeThunderLightningStorm.h (the 0x0073A210 Alloc form). Was the
+//   generated stand-in ?Alloc@CModeThunderLightningStorm@@QAEPAUundefined@@XZ that called a copy constructor ??0CModeThunderLightningStorm@@QAE@ABU0@@Z
+//   at 0x00740640 (the incoming register read as `*this`); 0x00740640 is the CThing& constructor.
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NCreatureMode_CModeThunderLightningStorm.h"
+namespace NCreatureMode {
+CTCCreatureModeManager::CModeBase* FABLE_FASTCALL CModeThunderLightningStorm::Alloc(CThing& thing)
 {
-    return new CModeThunderLightningStorm(*this);
+    return new CModeThunderLightningStorm(thing);
+}
 }

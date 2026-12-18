@@ -1,7 +1,9 @@
 // Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
-// NCreatureMode::CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing* thing, CThingCreatureBase* target)
+// NCreatureMode::CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target)
 //   -- CModeStandBase(thing), own vtable, the "INVULNERABLE" animation filter, PTarget = target, PEffect = null
-// Leaf: ??0CModeBriarRoseTeleportInvulnerable
+// Leaf: ??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+// Naming (PLAN7 Q2, 2026-12-18): the self is now the PDB reference form ??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+//   (symbol map P1 cf,ref1,cdxr; was the pointer form ...@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z). Signature only: the bytes are the same.
 // Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008C35D0 (`ret 8`); called from 0x008C1F3E. Vtable 0x01280228 =
 //   NCreatureMode::CModeBriarRoseTeleportInvulnerable (rtti-vtables.tsv).
@@ -75,13 +77,13 @@ struct CModeBriarRoseTeleportInvulnerable : CModeStandBase {
     CIntelligentPointer<CThingCreatureBase> PTarget;    // +0x78
     CIntelligentPointer<CThing> PEffect;                // +0x80
     virtual void v00();
-    CModeBriarRoseTeleportInvulnerable(CThing* thing, CThingCreatureBase* target);
+    CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target);
 };
 
-CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing* thing, CThingCreatureBase* target)
-    : CModeStandBase(*thing)
+CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing& thing, CThingCreatureBase& target)
+    : CModeStandBase(thing)
     , Filter("INVULNERABLE")
-    , PTarget(target)
+    , PTarget(&target)
     , PEffect()
 {
 }
