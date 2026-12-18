@@ -1,0 +1,10 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+004cd1f0	CThing	DrawGetPhysicsMesh	3	33c0c3	00/4c/CThing_DrawGetPhysicsMesh_004cd1f0.cpp	00/4c/CThing_DrawGetPhysicsMesh_004cd1f0_test.cpp	004cd1f0_TEST PASS			add
+004cd200	CThing	DrawIsShowingFacingDirection	3	32c0c3	00/4c/CThing_DrawIsShowingFacingDirection_004cd200.cpp	00/4c/CThing_DrawIsShowingFacingDirection_004cd200_test.cpp	004cd200_TEST PASS			add
+004cd210	CThing	DrawIsDisplayingInformation	3	32c0c3	00/4c/CThing_DrawIsDisplayingInformation_004cd210.cpp	00/4c/CThing_DrawIsDisplayingInformation_004cd210_test.cpp	004cd210_TEST PASS			add
+004cd240	CThing	SetThingStandingOn	3	c20400	00/4c/CThing_SetThingStandingOn_004cd240.cpp	00/4c/CThing_SetThingStandingOn_004cd240_test.cpp	004cd240_TEST PASS			add
+004cd250	CThing	GetThingStandingOn	3	33c0c3	00/4c/CThing_GetThingStandingOn_004cd250.cpp	00/4c/CThing_GetThingStandingOn_004cd250_test.cpp	004cd250_TEST PASS			add
+004cd260	CThing	GetThingStandingOn	3	33c0c3	00/4c/CThing_GetThingStandingOn_004cd260.cpp	00/4c/CThing_GetThingStandingOn_004cd260_test.cpp	004cd260_TEST PASS			add
+004cd270	CThing	GetFloorMaterial	3	33c0c3	00/4c/CThing_GetFloorMaterial_004cd270.cpp	00/4c/CThing_GetFloorMaterial_004cd270_test.cpp	004cd270_TEST PASS			add
+004cd280	CThing	OnNonKillingLevelUnload	1	c3	00/4c/CThing_OnNonKillingLevelUnload_004cd280.cpp	00/4c/CThing_OnNonKillingLevelUnload_004cd280_test.cpp	004cd280_TEST PASS			add
+004cd290	CThing	SetPositionUsingBrain	1	c3	00/4c/CThing_SetPositionUsingBrain_004cd290.cpp	00/4c/CThing_SetPositionUsingBrain_004cd290_test.cpp	004cd290_TEST PASS			add

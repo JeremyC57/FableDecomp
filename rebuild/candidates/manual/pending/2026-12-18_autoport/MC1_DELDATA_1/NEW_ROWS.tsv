@@ -1,0 +1,6 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0041901d	CCountedPointer<CLUA>	DeleteData	11	85c974068b016a01ff10c3	00/41/CCountedPointer_DeleteData_0041901d.cpp	00/41/CCountedPointer_DeleteData_0041901d_test.cpp	0041901d_TEST PASS			add
+008c2d70	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>	DeleteData	11	85c974068b016a01ff10c3	00/8c/CCountedPointer_DeleteData_008c2d70.cpp	00/8c/CCountedPointer_DeleteData_008c2d70_test.cpp	008c2d70_TEST PASS			add
+008c57e0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>	DeleteData	11	85c974068b016a01ff10c3	00/8c/CCountedPointer_DeleteData_008c57e0.cpp	00/8c/CCountedPointer_DeleteData_008c57e0_test.cpp	008c57e0_TEST PASS			add
+008c57f0	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>	DeleteData	11	85c974068b016a01ff10c3	00/8c/CCountedPointer_DeleteData_008c57f0.cpp	00/8c/CCountedPointer_DeleteData_008c57f0_test.cpp	008c57f0_TEST PASS			add
+00a3a2f0	CCountedPointer<CWADBankStateBlock>	DeleteData	11	85c974068b016a01ff10c3	00/a3/CCountedPointer_DeleteData_00a3a2f0.cpp	00/a3/CCountedPointer_DeleteData_00a3a2f0_test.cpp	00a3a2f0_TEST PASS			add

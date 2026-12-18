@@ -1,0 +1,10 @@
+start	length	name	evidence
+004cd1f0	3	CThing::DrawGetPhysicsMesh	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 31 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd200	3	CThing::DrawIsShowingFacingDirection	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 32 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd210	3	CThing::DrawIsDisplayingInformation	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 33 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd240	3	CThing::SetThingStandingOn	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 37 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd250	3	CThing::GetThingStandingOn	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 39 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd260	3	CThing::GetThingStandingOn	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 38 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd270	3	CThing::GetFloorMaterial	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 40 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd280	1	CThing::OnNonKillingLevelUnload	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 42 points here; 1 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd290	1	CThing::SetPositionUsingBrain	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 45 points here; 1 byte(s) to the ret, int3 padding to the next 16-byte start
