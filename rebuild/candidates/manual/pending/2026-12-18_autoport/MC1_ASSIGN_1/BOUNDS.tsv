@@ -1,0 +1,2 @@
+start	length	name	evidence
+00462fb1	51	NUISystem::CUILocaleGraphicsDef::operator=	MC1_ASSIGN_1: the tail-jump target of the landed Copy 0x00462FAC (reloc_bindings.tsv; missing109: unresolved at the full link); 51 bytes to the final ret 4

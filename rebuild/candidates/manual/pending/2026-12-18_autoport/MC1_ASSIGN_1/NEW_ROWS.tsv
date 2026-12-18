@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00462fb1	NUISystem::CUILocaleGraphicsDef	operator=	51	56578b7c240c578bf1e811effcff8d473c508d4e3ce8190000008d4748508d4e48e8328cffff8b47548946545f8bc65ec20400	00/46/NUISystemCUILocaleGraphicsDef_operator_00462fb1.cpp	00/46/NUISystemCUILocaleGraphicsDef_operator_00462fb1_test.cpp	00462fb1_TEST PASS			add
