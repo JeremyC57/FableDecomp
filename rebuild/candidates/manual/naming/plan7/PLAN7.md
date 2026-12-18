@@ -174,3 +174,8 @@ The two largest speed-ups left: a constructor and initializer-list path in autop
   T2 stays open as kits of about 10 moves on self-only and one-binder records, worked when the queue order reaches them.
 - 2026-12-18 20:43: Q1_GSI_2 landed (17 binder rows, 2 moves: 0x008ABED0 and 0x004AF3C0). Correction to the Q1_GSI_1 README:
   0x0089AC80 and 0x008A9AE0 call FindAllMessages (0x006178F0), not 0x008ABED0.
+- 2026-12-18: **PILOT-G closed, 0 of 40** (threshold 10). The family gets one T3 line (`PILOT-G` in T3_PORT_QUEUE.tsv) with the four
+  blockers. (a) Derived destructors missing from the landed constructor models: a bespoke two-row port per class. (b) Pick-any debt
+  in emitter units whose optimize pragma differs: a coordinator item. (c) CODEX-claimed callees. (d) STL `_Rb_tree` destructor pairs.
+  Route G gets no more kits. Ruling: `??_E` thin rows over a weak-alias emitter are out of scope until a gate proves the grader binds
+  the weak alias.
