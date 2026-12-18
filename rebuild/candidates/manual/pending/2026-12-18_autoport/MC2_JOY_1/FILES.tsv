@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/ab/CJoystickDX_EnumAndInit_00ab6b10.cpp	3f756522a0b5ca353968e004e8cc4306ccfca085	123	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_JOY_1/stage/rebuild/src/compiled/00/ab/CJoystickDX_EnumAndInit_00ab6b10.cpp	new row source	
+rebuild/tests/00/ab/CJoystickDX_EnumAndInit_00ab6b10_test.cpp	34c7dde07f5667330c0e988f5b46790159a9dffc	147	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_JOY_1/stage/rebuild/tests/00/ab/CJoystickDX_EnumAndInit_00ab6b10_test.cpp	new row test	
+rebuild/include/engine/CJoystickDX.h	67bed22680c9d26f99e403dd1d8939f2d8098042	1027	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_JOY_1/stage/rebuild/include/engine/CJoystickDX.h	replace	0d7b3b809d067b331a2058093fc110a8b2b7696f
+rebuild/src/compiled/00/ab/CJoystickDX_SetExclusiveMode_00ab6de0.cpp	3ae9ef53da06c1894949e2166707283f30d1ac23	40	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_JOY_1/stage/rebuild/src/compiled/00/ab/CJoystickDX_SetExclusiveMode_00ab6de0.cpp	replace	e48eb362d30075ccbf9e2d18590796767ab955bb

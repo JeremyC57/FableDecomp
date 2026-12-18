@@ -1,0 +1,2 @@
+start	length	name	evidence
+00ab6b10	506	CJoystickDX::EnumAndInit	MC2_JOY_1: the DirectInput EnumDevices callback (code pointer); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
