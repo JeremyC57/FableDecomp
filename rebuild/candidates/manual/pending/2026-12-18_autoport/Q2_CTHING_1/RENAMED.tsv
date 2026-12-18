@@ -1,0 +1,8 @@
+old_symbol	target
+?SaveSerialiseCreatableTCs@CThing@@QAEXAAVCCharString@@@Z	004c72d0
+?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	004c79a0
+?CThing_GetTypeName@@YIPADPAVCThing@@@Z	004c7e10
+?fn_0079c640@@YIXPAUCM@@@Z	0079c640
+?Dest_val@@YIXPAUS@@@Z	007c3e90
+?NotifyOwnerProperty136@CFlashPropertySender136@@QAEXXZ	007cbee0
+?Dest_val@@YIXPAUS@@@Z	007cc9b0

@@ -1,0 +1,7 @@
+004c72d0	?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z	RELOCATION_MATCH	?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z
+004c79a0	?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ	RELOCATION_MATCH	?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ
+004c7e10	?GetTypeName@CThing@@QBEABVCCharString@@XZ	RELOCATION_MATCH	?GetTypeName@CThing@@QBEABVCCharString@@XZ
+0079c640	?CancelMove@CTCBulletTime@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCBulletTime@@QAEXXZ
+007c3e90	?CancelMove@CTCHealLife@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCHealLife@@QAEXXZ
+007cbee0	?CancelMove@CTCMultiArrow@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCMultiArrow@@QAEXXZ
+007cc9b0	?CancelMove@CTCMultiStrike@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCMultiStrike@@QAEXXZ

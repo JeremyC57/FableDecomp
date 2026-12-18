@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?Dtor@Sub@@QAEXH@Z	004c9840	007c3e90	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (007c3e90,007cc9b0)
+delete	?GetWorldMap@CThingPhysical@@QAEPAVCWorldMap@@XZ	004c79d0	006a4d60	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (006a4d60)
+delete	?OnPropertyChanged@CBaseObject@@QAEXH@Z	004c9840	007cbee0	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (007cbee0)
+delete	?OnPropertyChanged@CThingCreature@@QAEXJ@Z	004c9840	0082fe00	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (0082fe00)
+delete	?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z	004c9840	008d79f0	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (008d79f0)
+delete	?SetAsFrameUpdated@CThingCalls@@QAEXXZ	004c7c40	007f5070	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (007f5070)
+delete	?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z	004c9c40	008d03a0	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (008d03a0)
+delete	?m@That@@QAEXH@Z	004c9840	0079c640	respell_batch Q2_CTHING_1: every binder of this spelling is respelt (0079c640)

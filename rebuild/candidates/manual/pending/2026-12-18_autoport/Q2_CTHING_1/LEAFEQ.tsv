@@ -1,0 +1,14 @@
+address	head_leaf	new_leaf	map_old	map_new
+004c72d0	?SaveSerialiseCreatableTCs@CThing@@QAEXAAVCCharString@@@Z	?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z
+004c79a0	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ
+004c7e10	?CThing_GetTypeName@@YIPADPAVCThing@@@Z	?GetTypeName@CThing@@QBEABVCCharString@@XZ
+006a4d60	?ValidateInitialisation@CThingPhysical@@IAE_NXZ	?ValidateInitialisation@CThingPhysical@@IAE_NXZ	?GetWorldMap@CThingPhysical@@QAEPAVCWorldMap@@XZ	?GetWorldMap@CThing@@IAEAAVCWorldMap@@XZ
+0079c640	?fn_0079c640@@YIXPAUCM@@@Z	?CancelMove@CTCBulletTime@@QAEXXZ	?m@That@@QAEXH@Z	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+007c3e90	?Dest_val@@YIXPAUS@@@Z	?CancelMove@CTCHealLife@@QAEXXZ	?Dtor@Sub@@QAEXH@Z	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+007cbee0	?NotifyOwnerProperty136@CFlashPropertySender136@@QAEXXZ	?CancelMove@CTCMultiArrow@@QAEXXZ	?OnPropertyChanged@CBaseObject@@QAEXH@Z	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+007cc9b0	?Dest_val@@YIXPAUS@@@Z	?CancelMove@CTCMultiStrike@@QAEXXZ	?Dtor@Sub@@QAEXH@Z	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+008d03a0	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z	?SetToKillOnLevelUnload@CThing@@QAEX_N@Z
+008d79f0	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+008d79f0	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?Kill@CThing@NCreatureMode@@QAEX_N@Z	?Kill@CThing@@QAEX_N@Z
+008d79f0	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008d79f0	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ	?OnDeactivate@CModeStandBase@@UAEXXZ

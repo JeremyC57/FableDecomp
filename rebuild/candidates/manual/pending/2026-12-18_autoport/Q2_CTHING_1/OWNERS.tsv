@@ -1,0 +1,13 @@
+address	leaf
+004c72d0	?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z
+004c79a0	?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ
+004c7e10	?GetTypeName@CThing@@QBEABVCCharString@@XZ
+006a4d60	?ValidateInitialisation@CThingPhysical@@IAE_NXZ
+0079c640	?CancelMove@CTCBulletTime@@QAEXXZ
+007c3e90	?CancelMove@CTCHealLife@@QAEXXZ
+007cbee0	?CancelMove@CTCMultiArrow@@QAEXXZ
+007cc9b0	?CancelMove@CTCMultiStrike@@QAEXXZ
+007f5070	?FrameUpdate@CTCStockItem_Methods@@QAEXXZ
+0082fe00	?EndCutFade@CThingCreature@@QAEXXZ
+008d03a0	?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z
+008d79f0	?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ
