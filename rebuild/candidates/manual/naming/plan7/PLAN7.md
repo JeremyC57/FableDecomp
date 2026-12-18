@@ -163,3 +163,12 @@ T3 lines with a named route, or held rows.
 
 The two largest speed-ups left: a constructor and initializer-list path in autoport and hport (98 refusals plus route A's
 `definition_not_found`), and the T2 recipe if its pilot passes.
+
+## 9. Results so far (appended as they come)
+
+- 2026-12-18 20:24: Q2_NCM_1 landed (15 rows, 11 moves) and Q1_GSI_1 landed (22 rows, 22 moves). The two first dense units gave 33 moves.
+- 2026-12-18: **PILOT-T2 passed, 13 of 40** (threshold 10; kit Q2_T2_1). The self rows define the member from the shared STLport
+  header (explicit instantiation for template members), and each T is taken from the landed caller's binding spelling. The other
+  27 records fall into two groups. Some have a T that is itself a stand-in (it waits for the element's own name). Others have
+  row-local list or tree binder models that need rewrites, and a list-find trio that needs the 0x0041E6D3 out-of-line recipe.
+  T2 stays open as kits of about 10 moves on self-only and one-binder records, worked when the queue order reaches them.
