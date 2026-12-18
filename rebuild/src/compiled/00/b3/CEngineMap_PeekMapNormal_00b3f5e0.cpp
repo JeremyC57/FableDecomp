@@ -18,47 +18,14 @@
 //   one Newton step with 3.0f / 0.5f).
 // Constants: 128.0f __real@43000000 (0x012571B0), 1/128 __real@3c000000 (0x012A1F34), 0.0f (0x0122DEDC), 3.0f (0x0122DED4),
 //   0.5f (0x0122F59C); the 2.0f slope run is the immediate 0x40000000.
-// Shape: matched on the first grade with the shared header's PeekLandscapeHeight body (hdr/engine/CEngineMap.h
-//   FABLE_RETAIL_CENGINEMAP_PEEK_BODIES, plain inline, g_pEngineWorldMap read at each use: the first copy keeps the world map in
-//   edx from the prologue, 0x00B3F5E7); 3 grades in all (forced-inline bodies, then plain inline at T444 and at T576). The fourth
-//   height stays on the x87 stack for `fsub st(1)` (0x00B3FB79); the normal's X and Y are read straight from the two 2D vectors
-//   and only its Z is stored (0x00B3FB9E).
 // Retail-asm: 0x00B3F735 `fld dword ptr [esp+20h]` + 0x00B3F739 `fistp dword ptr [esp+1Ch]`, 0x00B3F899 / 0x00B3F89D (same),
 //   0x00B3F9F6 `fld dword ptr [esp+4Ch]` + 0x00B3F9FA `fistp dword ptr [esp+20h]`, 0x00B3FB3B `fld dword ptr [esp+4Ch]` +
 //   0x00B3FB3F `fistp dword ptr [esp+48h]`: the four expanded QuantiseLandscapeHeight roundings, the shared
 //   engine/GFFloatToLongNear.h helper (its header proof rules out every plain C++ / intrinsic spelling at a bare dword fistp:
 //   `(long)x` / `(int)x` give __ftol2, /QIfist gives `fistp qword`, /arch:SSE2 gives cvttss2si; VC7.1 RTM has no x87 fistp
 //   intrinsic). The out-of-line copy's site is 0x00B43B00 (row 0x00B439C0).
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_C2DVECTOR
-#define FABLE_RETAIL_C2DVECTOR_NORMALISE
-#define FABLE_RETAIL_CENGINEMAP_PEEK
-#define FABLE_RETAIL_CENGINEMAP_PEEKNORMAL
-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
-#define FABLE_RETAIL_CIDRAWMAP
-#define FABLE_RETAIL_CIDRAWMAP_DRAW
-#define FABLE_RETAIL_CENGINEWORLDMAP
-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
-#include "engine/C3DVector.h"
-#include "engine/C2DVector.h"
-// NF44 (round 6): the world-map global 0x01436E8C is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
-// ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A), through the engine/CEngineMap.h opt-in (was g_pEngineWorldMap).
-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
-#include "engine/CEngineMap.h"
-#include "engine/CEngineWorldMap.h"
-#include "engine/CIDrawMap.h"
-
-C3DVector CEngineMap::PeekMapNormal(long x, long y) const
-{
-    float left = PeekLandscapeHeight(x - 1, y);
-    float right = PeekLandscapeHeight(x + 1, y);
-    float down = PeekLandscapeHeight(x, y - 1);
-    float up = PeekLandscapeHeight(x, y + 1);
-    C2DVector dx(left - right, 2.0f);
-    C2DVector dy(down - up, 2.0f);
-    dx.Normalise();
-    dy.Normalise();
-    C3DVector normal(dx.X, dy.X, dx.Y * dy.Y);
-    normal.Normalise();
-    return normal;
-}
+// TU: VC7.1 emits ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z as a pick-any COMDAT in the landed row 0x00B3FC40 (CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp), whose own TU
+//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
+//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
+//   retail compiland.
+#include "../src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp"

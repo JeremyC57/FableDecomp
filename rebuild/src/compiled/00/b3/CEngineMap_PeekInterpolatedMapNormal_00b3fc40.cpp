@@ -38,7 +38,7 @@
 
 #include "engine/GFFloatToLongFloor.h"
 
-C3DVector CEngineMap::PeekMapNormal(long x, long y) const
+inline C3DVector CEngineMap::PeekMapNormal(long x, long y) const
 {
     float left = PeekLandscapeHeight(x - 1, y);
     float right = PeekLandscapeHeight(x + 1, y);

@@ -8,17 +8,8 @@
 //   0 of the allocator vtable 0x012B30EC is Free 0x00C1B320 (operator delete). Descriptive names (no PDB covers libpk).
 // Label correction: the landed row was a free `long __fastcall GetNoLevels(CTexture*, int, void*)` with a dummy edx
 //   (catalog "CTexture::GetNoLevels", propagated).
-struct PKCTRRedblackNode;
-
-class CMapNodeAllocator {                       // vtable 0x012B30EC
-public:
-    virtual void Free(void* node);              // slot 0 (0x00C1B320)
-    virtual void* Allocate();                   // slot 1 (0x00C1B330)
-    void Release(PKCTRRedblackNode** node);
-};
-
-void CMapNodeAllocator::Release(PKCTRRedblackNode** node)
-{
-    Free(*node);
-    *node = 0;
-}
+// TU: VC7.1 emits ?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z as a pick-any COMDAT in the landed row 0x00C1B7D0 (PKCTRRedblackMap_Remove_00c1b7d0.cpp), whose own TU
+//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
+//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
+//   retail compiland.
+#include "../src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp"

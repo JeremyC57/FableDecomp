@@ -9,45 +9,9 @@
 // Layout (Ego_r.pdb): the emitter's first bitfield dword at +0x30 = NoParticlesToStart:10, NoParticlesToStartRand:10,
 //   EmitterType:2, Solid:1, UseEmitterLifeSecs:1, UseEmitterTimelineSecs:1, OrientationXY:1, OrientationXZ:1 (bit 26,
 //   0x4000000), OrientationYZ:1 (bit 27, 0x8000000), ...
-// Shape: a named result: `C3DVector result; if (OrientationXZ) result = C3DVector(v.X, -v.Z, v.Y); else if
-//   (OrientationYZ) result = C3DVector(-v.Z, v.X, v.Y); else result = v; return result;` -- each remap built in a
-//   temporary (the negation by fchs), copied into the local, then copied out.  C3DVector's memberwise user copy
-//   constructor keeps the local in the frame (implicit copy: the result lives in ecx/edx/esi, DIFFER 113v136).
 // Label: catalog "CParticleDataSource_ApplyAxisRotation" is behavioural.
-#include "engine/C3DVector.h"
-
-namespace NParticleEngine {
-
-class CPSCEmitterGeneric {
-public:
-    unsigned char _pad_0x00[0x30];
-    unsigned long NoParticlesToStart : 10;                  // +0x30 bits 0..9
-    unsigned long NoParticlesToStartRand : 10;              //        bits 10..19
-    unsigned long EmitterType : 2;                          //        bits 20..21
-    unsigned long Solid : 1;                                //        bit 22
-    unsigned long UseEmitterLifeSecs : 1;                   //        bit 23
-    unsigned long UseEmitterTimelineSecs : 1;               //        bit 24
-    unsigned long OrientationXY : 1;                        //        bit 25
-    unsigned long OrientationXZ : 1;                        //        bit 26
-    unsigned long OrientationYZ : 1;                        //        bit 27
-    unsigned long UseCustomDirection : 1;                   //        bit 28
-    unsigned long UseOutwardDirection : 1;                  //        bit 29
-    unsigned long UseParamDirection : 1;                    //        bit 30
-    unsigned long OppositeDirection : 1;                    //        bit 31
-private:
-    C3DVector ChangeOrientation(const C3DVector& v);
-};
-
-C3DVector CPSCEmitterGeneric::ChangeOrientation(const C3DVector& v)
-{
-    C3DVector result;
-    if (OrientationXZ)
-        result = C3DVector(v.X, -v.Z, v.Y);
-    else if (OrientationYZ)
-        result = C3DVector(-v.Z, v.X, v.Y);
-    else
-        result = v;
-    return result;
-}
-
-} // namespace NParticleEngine
+// TU: VC7.1 emits ?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z as a pick-any COMDAT in the landed row 0x00B10B10 (NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp), whose own TU
+//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
+//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
+//   retail compiland.
+#include "../src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp"

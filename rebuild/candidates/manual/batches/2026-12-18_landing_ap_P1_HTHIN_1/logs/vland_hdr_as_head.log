@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00b10360   MATCH            PASS   ChangeOrientation
+
+WINS: 1
+  00b10360 MATCH NParticleEngine::CPSCEmitterGeneric::?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z

@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 90 landed candidate objects
+orphan check: symbol cache 90 hits, 0 compiled ($S/orphan_cache)
+  ?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z: 0 landed objects define or reference it, 0 not cleared

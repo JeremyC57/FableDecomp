@@ -1,0 +1,3 @@
+?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z
+?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00b10360.obj : error LNK2005: "private: class C3DVector __thiscall NParticleEngine::CPSCEmitterGeneric::ChangeOrientation(class C3DVector const &)" (?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z) already defined in 00b10b10.obj
+00b3f5e0.obj : error LNK2005: "public: class C3DVector __thiscall CEngineMap::PeekMapNormal(long,long)const " (?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z) already defined in 00b3fc40.obj
+00c1b1e0.obj : error LNK2005: "public: void __thiscall CMapNodeAllocator::Release(struct PKCTRRedblackNode * *)" (?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z) already defined in 00c1b7d0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_ap_P1_HTHIN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

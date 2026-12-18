@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00b10b10   RELOCATION_MATCH PASS   GenerateParticle
+00b3fc40   RELOCATION_MATCH PASS   PeekInterpolatedMapNormal
+00c1b7d0   RELOCATION_MATCH PASS   Remove
+00b3f5e0   RELOCATION_MATCH PASS   PeekMapNormal
+00c1b1e0   MATCH            PASS   Release
+00b10360   MATCH            PASS   ChangeOrientation
+
+WINS: 6
+  00b10b10 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GenerateParticle@CPSCEmitterGeneric@NParticleEngine@@AAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@M@Z
+  00b3fc40 RELOCATION_MATCH CEngineMap::?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z
+  00c1b7d0 RELOCATION_MATCH PKCTRRedblackMap::?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+  00b3f5e0 RELOCATION_MATCH CEngineMap::?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+  00c1b1e0 MATCH CMapNodeAllocator::?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z
+  00b10360 MATCH NParticleEngine::CPSCEmitterGeneric::?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z

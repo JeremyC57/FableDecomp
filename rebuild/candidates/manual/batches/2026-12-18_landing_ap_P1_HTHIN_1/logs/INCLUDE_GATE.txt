@@ -1,0 +1,4 @@
+includer	00b10360	rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_ChangeOrientation_00b10360.cpp	../src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp	rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp	carried
+includer	00b3f5e0	rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp	../src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp	rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp	carried
+includer	00c1b1e0	rebuild/src/compiled/00/c1/CMapNodeAllocator_Release_00c1b1e0.cpp	../src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp	rebuild/src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp	carried
+include_gate: 6 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 12 file(s)

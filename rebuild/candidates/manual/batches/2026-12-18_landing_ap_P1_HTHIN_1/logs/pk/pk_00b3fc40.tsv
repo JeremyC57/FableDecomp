@@ -1,0 +1,22 @@
+# leaf ?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	?GFFastOneOverSqrt@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	144	-	n	n	?Normalise@C3DVector@@QAEAAV1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWidth@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekHeight@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?QuantiseLandscapeHeight@CEngineMap@@ABEMM@Z
+EQ	EQ	0048d940	c	pickany	58	58	n	n	?GFFloatToLongFloor@@YIJM@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@J@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+NEQ	NEQ	00b439c0	a2,b	pickany	352	356	n	y	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+EQ	EQ	00b3f5e0	a,b	pickany	1624	1624	y	y	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z

@@ -35,7 +35,7 @@ public:
 };
 
 #pragma auto_inline(off)
-void CMapNodeAllocator::Release(PKCTRRedblackNode** node)   // same-TU stand-in for the landed body @ 0x00C1B1E0
+inline void CMapNodeAllocator::Release(PKCTRRedblackNode** node)   // same-TU stand-in for the landed body @ 0x00C1B1E0
 {
     Free(*node);
     *node = 0;

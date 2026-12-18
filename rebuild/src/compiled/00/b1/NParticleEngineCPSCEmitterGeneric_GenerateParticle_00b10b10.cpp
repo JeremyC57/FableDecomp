@@ -82,7 +82,7 @@ namespace NParticleEngine {
 unsigned long& FABLE_FASTCALL GetRandomSeed();                               // 0x00AEAAD0 ?GetRandomSeed@NParticleEngine@@YIAAKXZ
 static FABLE_FORCEINLINE float GetUnitFloat(const unsigned long& value, float oneOverMax) { return (float)value * oneOverMax; }
 
-C3DVector CPSCEmitterGeneric::ChangeOrientation(const C3DVector& v)
+inline C3DVector CPSCEmitterGeneric::ChangeOrientation(const C3DVector& v)
 {
     C3DVector result;
     if (OrientationXZ)

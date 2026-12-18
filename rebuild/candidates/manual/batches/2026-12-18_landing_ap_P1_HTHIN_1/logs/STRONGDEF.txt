@@ -1,0 +1,2 @@
+HEAD	00b3fc40 (pickany) v 0x00B439C0 (strong): ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+HEAD	00b3f5e0 (pickany) v 0x00B439C0 (strong): ?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z

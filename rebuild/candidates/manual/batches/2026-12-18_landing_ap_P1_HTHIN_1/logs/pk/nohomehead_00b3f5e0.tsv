@@ -1,0 +1,16 @@
+??0C2DVector@@QAE@MM@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??A?$CArray@PAVCEngineMap@@@@QBEABQAVCEngineMap@@I@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?GFFloatToLongNear@@YIJM@Z
+?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@J@Z
+?GetMap@CEngineWorldMap@@QBEPAVCEngineMap@@JJ@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?MapHasDataAtPoint@CEngineMap@@QBE_NJJ@Z
+?Normalise@C3DVector@@QAEAAV1@XZ
+?PeekHeight@CEngineMap@@QBEJXZ
+?PeekWidth@CEngineMap@@QBEJXZ
+?PeekWorldX@CEngineMap@@QBEJXZ
+?PeekWorldY@CEngineMap@@QBEJXZ
+?QuantiseLandscapeHeight@CEngineMap@@ABEMM@Z
