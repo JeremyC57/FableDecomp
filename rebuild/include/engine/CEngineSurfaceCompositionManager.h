@@ -127,6 +127,12 @@ private:
 private:
     unsigned char _pad_0x88[0x1054];            // +0x88 members not modelled yet (Ego_r.pdb names; retail STLport sizes)
 #endif
+#ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_SELFROWS_HP_DEV2P1_2
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00B2AD60: ?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+public:
+    virtual void OnReleaseDefaultPoolResources();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(114, sizeof(CEngineSurfaceCompositionManager) == 0x10dc);
 #else // generated flattened Ego_r layout (the landed default, unchanged)

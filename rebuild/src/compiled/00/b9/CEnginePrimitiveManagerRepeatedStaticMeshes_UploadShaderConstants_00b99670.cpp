@@ -1,3 +1,4 @@
+// Leaf: ?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
 // CEnginePrimitiveManagerRepeatedStaticMeshes::UploadShaderConstants(CEngineInternalPrimitiveRepeatedStaticMesh&, const C4DVector*, const C4DVector*, long) -- sets vertex-shader constants 1 (fade-scaled alpha transform) and 2 (1, -1, 1, 0), then uploads the object offsets and matrices to their constant registers
 // NF151 (2026-11-20, q4651): ported onto engine/CShaderRenderManager.h. The private SetVSConstants 0x0098B930 (Ego_r.pdb / FableWin.pdb
 //   ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z) is reached as retail's other outside callers reach it, through the public inline
@@ -15,9 +16,9 @@
 // Shape: the first constant's x is `AlphaTransformMult / fadeScale` (x87, stored into the reserved argument slot), its
 // w the offset re-pushed as a dword; the second constant is all immediates; the matrices pointer is passed with the
 // +0x3030 register first, the offsets pointer with +0x303c second, the count re-read once into esi.
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_SELFROWS_HP_DEV2P1_2
 #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
 #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
-
 struct SViewRecord_01436e80 {
     unsigned char _pad[0x88];
     float         m_fadeDistanceScale;                   // +0x88
@@ -43,13 +44,7 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } 
 #include "engine/CShaderRenderManager.h"
 namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }     // 0x01436E14
 
-struct CEnginePrimitiveManagerRepeatedStaticMeshes_Methods : CEnginePrimitiveManagerRepeatedStaticMeshes {
-    void UploadShaderConstants(CEngineInternalPrimitiveRepeatedStaticMesh& primitive, const C4DVector* offsets,
-                               const C4DVector* matrices, long count);
-};
-
-void CEnginePrimitiveManagerRepeatedStaticMeshes_Methods::UploadShaderConstants(
-    CEngineInternalPrimitiveRepeatedStaticMesh& primitive, const C4DVector* offsets, const C4DVector* matrices, long count)
+void CEnginePrimitiveManagerRepeatedStaticMeshes::UploadShaderConstants(class CEngineInternalPrimitiveRepeatedStaticMesh & primitive, class C4DVector const * offsets, class C4DVector const * matrices, long count)
 {
     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(
         1, primitive.AlphaTransformMult / ((SViewRecord_01436e80*)NEngineInternal::GPPrimitiveRenderer)->m_fadeDistanceScale, 0.0f, 0.0f,

@@ -1,0 +1,30 @@
+# HP_DEV2P1_2: 5 self rows move onto their shared class headers with their PDB spellings and 1 binder rows call the PDB member declaration instead of a stand-in, 6 rows, 6 tracker moves
+
+Built by the combined pipeline (tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/pipeline.py, lane P1; proven and assembled by `respell_batch.py prep / build --headers --hand`).
+Kit input `logs/HP_DEV2P1_2.tsv`, `logs/HAND.tsv`, thin-row plan `logs/PLAN.json`, source edits `logs/edits.patch`. Built at 3fdab94f55. Gated at f164ee5f52 (re-gated at the current FullDecomp tip; no staged file changed since the build): `KIT_HP_DEV2P1_2_GATES_PASS`, 99 s (`logs/gate_HP_DEV2P1_2.log`).
+
+**Autoport rows (5).** 0x00A18F30 `?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z`, 0x00AB78E0 `?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z`, 0x00B2AD60 `?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ`, 0x00B99670 `?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z`, 0x00BACEC0 `?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ`.
+
+**Binder declaration ports (1 records).** 0x00A42830 `?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z` (binder rows 0x006E2940). Edit (hport/brebind.py): each binder row calls the class member through its PDB declaration (shared header, a guarded add-only opt-in where the header lacked it, or the row's own class where no shared header exists) instead of a stand-in; whole object equal under the rename (objeq_rename), log `logs/brebind.jsonl`.
+
+**Header opt-ins (4): the proof of each added declaration** (full records: `logs/autoport/<address>.json`).
+- 0x00AB78E0 `?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z` in rebuild/include/engine/CJoystickDX.h: guarded `#ifdef`, add-only, off by default; sizeof with / without the opt-in 3396 / 3396 (unchanged); virtual: overrides base `CJoystick`, retail vftable slot 7 (a slot the base already has), base declaration as VC7.1 resolves it `?SetAxes@CJoystick@@UAEXABVC2DVector@@@Z` (same return type, convention, parameters, const).
+- 0x00B2AD60 `?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ` in rebuild/include/engine/CEngineSurfaceCompositionManager.h: guarded `#ifdef`, add-only, off by default; sizeof with / without the opt-in 4316 / 4316 (unchanged); virtual: overrides base `CEngineComponent`, retail vftable slot 11 (a slot the base already has), base declaration as VC7.1 resolves it `?OnReleaseDefaultPoolResources@CEngineComponent@@UAEXXZ` (same return type, convention, parameters, const).
+- 0x00B99670 `?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z` in rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h: guarded `#ifdef`, add-only, off by default; sizeof with / without the opt-in 148 / 148 (unchanged); non-virtual declaration: no vftable slot, no layout change.
+- 0x00BACEC0 `?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ` in rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h: guarded `#ifdef`, add-only, off by default; sizeof with / without the opt-in 148 / 148 (unchanged); a proven new virtual (EXTRA_RULES 2026-12-18): the class introduces the slot (the base GetRenderLayerMask is a non-virtual inline); retail vftable 0x012A5534 slot 28; both PDBs' TPI introduce it at vtable offset 112, slot 28; step 4b 118 includers, only kit rows differ; VIRTUAL_PROOF.tsv; no layout change.
+
+**Other owners (1).** 006e2940 (includers or binders respell_batch carried).
+
+**Headers.** Guarded add-only opt-in declarations added to rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h, rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h, rebuild/include/engine/CEngineSurfaceCompositionManager.h, rebuild/include/engine/CJoystickDX.h, rebuild/include/engine/CLipSyncDataBank.h.
+
+**Addresses taken.** 006e2940 00a18f30 00ab78e0 00b2ad60 00b99670 00bacec0.
+
+**Reservation check.** `reserved.py --kit` (producer P1): no address of the kit belongs to another producer (plan6/queue, else plan5/assign) or plan5/assign/parked, is a plan5 RESERVED.tsv line of another lane, a SHARED_ROWS.tsv row without this lane, or a row of an unlanded pending or gated kit.
+
+**Moves (6).** 00a18f30 rtti_identified -> agree_pdb; 00a42830 split_fixable -> agree_pdb; 00ab78e0 rtti_identified -> agree_pdb; 00b2ad60 rtti_identified -> agree_pdb; 00b99670 split_fixable -> agree_pdb; 00bacec0 rtti_identified -> agree_pdb.
+
+**Left.** 0 lines (LEFT.tsv).
+
+## Landing
+- Queue subject: `land: 5 self rows move onto their shared class headers with their PDB spellings and 1 binder rows call the PDB member declaration instead of a stand-in, 6 rows, 6 tracker moves (pipeline kit HP_DEV2P1_2)`
+- Body: `Combined naming pipeline (symbol map decisions, triage, autoport / ??_G recipe, respell_batch proof). Autoport self rows: 0x00A18F30 CNavigatorFlyer::InitialiseFromPreCalculatedRoute, 0x00AB78E0 CJoystickDX::SetAxes, 0x00B2AD60 CEngineSurfaceCompositionManager::OnReleaseDefaultPoolResources, 0x00B99670 CEnginePrimitiveManagerRepeatedStaticMeshes::UploadShaderConstants, 0x00BACEC0 CEngineInternalPrimitive2DClockSprite::GetRenderLayerMask. Opt-in declarations (each add-only, guarded, sizeof unchanged; overrides proven against their base slot, and 0x00BACEC0 a proven new virtual at slot 28 (VIRTUAL_PROOF.tsv)): 0x00AB78E0, 0x00B2AD60, 0x00B99670, 0x00BACEC0. Guarded add-only opt-in declarations added to rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h, rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h, rebuild/include/engine/CEngineSurfaceCompositionManager.h, rebuild/include/engine/CJoystickDX.h, rebuild/include/engine/CLipSyncDataBank.h. Built at 3fdab94f55: 6 moves expected (rtti_identified/split_fixable -> agree_pdb).`

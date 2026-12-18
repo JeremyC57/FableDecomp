@@ -135,6 +135,12 @@ public:
     virtual const CActiveRumble* PeekRumbleWithID(long id) const;       // 0x00AB7920
 public:
 #endif
+#ifdef FABLE_RETAIL_CJOYSTICKDX_SELFROWS_HP_DEV2P1_2
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00AB78E0: ?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
+public:
+    virtual void SetAxes(class C2DVector const & v);
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(114, sizeof(CJoystickDX) == 0xd44);

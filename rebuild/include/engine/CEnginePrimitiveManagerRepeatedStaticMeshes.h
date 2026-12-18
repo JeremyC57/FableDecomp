@@ -180,6 +180,12 @@ public:
     CPixelShader*       PixelShaderShadowedStippleAlpha;     // +0x88
     CVertexShader*      VertexShaderShadowedStippleAlpha;    // +0x8c
     CSIMDVariableBlock* SIMDVariableBlock;                   // +0x90
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_SELFROWS_HP_DEV2P1_2
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00B99670: ?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
+private:
+    void UploadShaderConstants(class CEngineInternalPrimitiveRepeatedStaticMesh & primitive, class C4DVector const * offsets, class C4DVector const * matrices, long count);
+#endif
 };
 #pragma pack(pop)
 

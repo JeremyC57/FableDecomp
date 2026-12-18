@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00a18f30	rtti_identified	->	agree_pdb	1	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+MOVE	00a42830	split_fixable	->	agree_pdb	1	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z
+MOVE	00ab78e0	rtti_identified	->	agree_pdb	1	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
+MOVE	00b2ad60	rtti_identified	->	agree_pdb	1	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+MOVE	00b99670	split_fixable	->	agree_pdb	1	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
+MOVE	00bacec0	rtti_identified	->	agree_pdb	1	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

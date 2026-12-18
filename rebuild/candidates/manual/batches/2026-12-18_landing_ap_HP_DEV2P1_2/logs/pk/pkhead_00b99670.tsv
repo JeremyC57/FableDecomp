@@ -1,0 +1,3 @@
+# leaf ?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekVSConstantLayoutRepeatedMesh@CEngineResourceManager@@QAEABVCEngineVSConstantLayoutRepeatedMesh@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetVertexShaderConstantsDirect@CShaderRenderManager@@QAEXKPBXK@Z

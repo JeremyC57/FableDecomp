@@ -18402,7 +18402,7 @@ address	symbol	status	leaf_given
 00a18f00	?MoveToNavLineOfSightProximity@CNavigatorFlyer_Methods@@QAEXXZ	MATCH	MoveToNavLineOfSightProximity
 00a18f10	?IsNewDestinationGoingToCauseRestart@CNavigatorFlyer@@UBE_NABVC3DVector@@M@Z	MATCH	?IsNewDestinationGoingToCauseRestart@CNavigatorFlyer@@UBE_NABVC3DVector@@M@Z
 00a18f20	?CNavigatorFlyer_CalculateRouteFromTo@@YGXHHH@Z	MATCH	CalculateRouteFromTo
-00a18f30	?CNavigatorFlyer_InitialiseFromPreCalculatedRoute@@YGXHHH@Z	MATCH	InitialiseFromPreCalculatedRoute
+00a18f30	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	MATCH	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
 00a19430	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z	RELOCATION_MATCH	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z
 00a198c0	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z	RELOCATION_MATCH	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z
 00a19ab0	?Save@CClass@@UAEXAAVCCharString@@@Z	MATCH	?Save@CClass@@UAEXAAVCCharString@@@Z
@@ -19933,7 +19933,7 @@ address	symbol	status	leaf_given
 00ab6de0	?SetExclusiveMode@CJoystickDX@@UAE_N_N@Z	RELOCATION_MATCH	SetExclusiveMode
 00ab7850	??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z	RELOCATION_MATCH	??0CJoystickDX
 00ab78d0	?Update@CJoystickDX@@UAEXXZ	RELOCATION_MATCH	?Update@CJoystickDX@@UAEXXZ
-00ab78e0	?CJoystickDX_SetAxes@@YIXPAUCJoystickDX@@HABVC2DVector@@@Z	MATCH	SetAxes
+00ab78e0	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	MATCH	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
 00ab7900	?CJoystickDX_GetJoystickDeviceNumber@@YIHXZ	MATCH	GetJoystickDeviceNumber
 00ab7910	?GetRumbleWithID@CJoystickDX@@UAEPAVCActiveRumble@CJoystick@@J@Z	MATCH	?GetRumbleWithID@CJoystickDX@@UAEPAVCActiveRumble@CJoystick@@J@Z
 00ab7920	?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z	MATCH	?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z
@@ -20743,7 +20743,7 @@ address	symbol	status	leaf_given
 00b2aa50	?OnDie@@YIXPAVCTCInventoryItem@@@Z	RELOCATION_MATCH	OnDie
 00b2aab0	?resize@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEXIABQAVCSurface@@@Z	RELOCATION_MATCH	?resize@?$vector@
 00b2ac80	?AddComponent@CEngineLayerRenderer@@QAEXPAVCEngineComponent@@@Z	RELOCATION_MATCH	AddComponent
-00b2ad60	?CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources@@YIXXZ	MATCH	OnReleaseDefaultPoolResources
+00b2ad60	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	MATCH	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
 00b2ad90	?ProcessLoading@CEngineSurfaceCompositionManager_Retail@@QAEX_NN@Z	RELOCATION_MATCH	ProcessLoading
 00b2ae60	?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z	RELOCATION_MATCH	?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
 00b2af50	?CalcColourDifference@CEngineSurfaceCompositionManager_Methods@@QAEMABVCRGBColour@@0@Z	MATCH	CalcColourDifference
@@ -21304,7 +21304,7 @@ address	symbol	status	leaf_given
 00b98e00	?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	MATCH	?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00b990b0	?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z	RELOCATION_MATCH	UpdateBoneMatrixForWindSheer
 00b991d0	?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	RELOCATION_MATCH	UpdateRepeatedStaticMesh
-00b99670	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	RELOCATION_MATCH	UploadShaderConstants
+00b99670	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	RELOCATION_MATCH	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
 00b99710	?ClipSubSections@CEnginePrimitiveManagerRepeatedStaticMeshes@@QAEXPBUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@KM_NAAPAUCClipListElement@3@@Z	RELOCATION_MATCH	?ClipSubSections@CEnginePrimitiveManagerRepeatedStaticMeshes
 00b99b50	?FrameStart@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAEXXZ	RELOCATION_MATCH	?FrameStart@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAEXXZ
 00b99bb0	?IsInsideFrustum@@YI_NPAVCEngineInternalPrimitiveRepeatedStaticMesh@@HABVCEngineCamera@@_N@Z	RELOCATION_MATCH	IsInsideFrustum
@@ -21390,7 +21390,7 @@ address	symbol	status	leaf_given
 00bacdd0	?Construct@AllocatorConsValPairMorphE@@QAEXXZ	RELOCATION_MATCH	CEntry>_const&>
 00bacde0	??_GCEnginePrimitiveManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnginePrimitiveManager@@UAEPAXI@Z
 00baceb0	?CEngineInternalPrimitive2DSprite_GetRenderLayerMask@@YIHPBE@Z	MATCH	GetRenderLayerMask
-00bacec0	?CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask@@YIHXZ	MATCH	GetRenderLayerMask
+00bacec0	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	MATCH	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ
 00baced0	?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	MATCH	?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
 00bacf00	?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DBoundingSphere@@@Z	MATCH	GetBoundingSphereWorldSpace
 00bacf70	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z

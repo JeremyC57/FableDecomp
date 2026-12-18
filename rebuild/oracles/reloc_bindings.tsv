@@ -24407,7 +24407,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?MAIN_RENT_SIGN_POST_DEF_NAME@?A0xb6f261e6@@3VCCharString@@B	013bab04	006c0f00
 ?MAIN_SIGN_POST_DEF_NAME@?A0xb6f261e6@@3VCCharString@@B	013baaf8	006c0f00
 ?DRESSING_SIGN_POST_DEF_NAME@?A0x8eaca71d@@3VCCharString@@B	013baafc	006c0f70
-?GetPEntry@CLipSyncDataBank@@QBEPBUCLipSyncEntry@@K@Z	00a42830	006e2940
 ?MIN_SPEECH_FRAMES@?A0x9dc24d45@@3JB	013bab90	006e2940
 ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKAAV4@AAV5@@Z	004c0c80	00705190
 ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0xf9f34f16@@3JB	013bad40	007332d0
@@ -46176,3 +46175,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	004d5de7	004d5de7
 ?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	008c4fd0	008c52b0
 ?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	008e6e20	008e6e20
+?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	00a18f30	00a18f30
+?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	00ab78e0	00ab78e0
+?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	00b2ad60	00b2ad60
+?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	00bacec0	00bacec0

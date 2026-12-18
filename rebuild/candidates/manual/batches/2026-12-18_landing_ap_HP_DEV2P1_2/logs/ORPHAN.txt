@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15728 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled ($S/orphan_cache)
+  ?CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CJoystickDX_SetAxes@@YIXPAUCJoystickDX@@HABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavigatorFlyer_InitialiseFromPreCalculatedRoute@@YGXHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPEntry@CLipSyncDataBank@@QBEPBUCLipSyncEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z: 0 landed objects define or reference it, 0 not cleared

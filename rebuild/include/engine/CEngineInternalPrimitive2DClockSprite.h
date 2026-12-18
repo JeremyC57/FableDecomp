@@ -35,6 +35,12 @@ public:
     bool                      WrapTexture;        // +0x8d
     unsigned char             _pad_0x8e[0x2];     // +0x8e
     EEnginePrimitiveBlendMode BlendMode;          // +0x90
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE_SELFROWS_HP_DEV2P1_2
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00BACEC0: ?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ
+public:
+    virtual unsigned long GetRenderLayerMask() const;
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(1000, sizeof(CEngineInternalPrimitive2DClockSprite) == 0x94);

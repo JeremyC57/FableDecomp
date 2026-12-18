@@ -1,0 +1,88 @@
+[step 0] 10:54:37 +1s
+[step 0b] 10:54:45 +9s
+[step 0e] 10:54:48 +12s
+header snapshot: 6 staged sources / tests (0 new); HDR_AS_HEAD 2 rows
+[step 1] 10:54:48 +12s
+include_gate: 6 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 17 file(s)
+placeholder_gate: 11 staged files, 0 new placeholder identifiers
+[step 1e] 10:54:50 +14s
+header policy: 6 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 10:54:50 +14s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 6
+[step 2] 10:54:51 +15s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 10:54:52 +16s
+table lines 5 to apply; 0 adds already in the table
+{'delete': 1, 'add': 4} misses 0
+multi-target before 43 after 43 new []
+self_symbols lines added 0 replaced (in-place rows) 5
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 5; descriptive lines left on an old spelling 0
+[step 3d] 10:54:52 +16s
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15728 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled (/tmp/claude-0/s/998039617953/scratchpad/orphan_cache)
+  ?CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CJoystickDX_SetAxes@@YIXPAUCJoystickDX@@HABVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavigatorFlyer_InitialiseFromPreCalculatedRoute@@YGXHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPEntry@CLipSyncDataBank@@QBEPBUCLipSyncEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 10:54:59 +22s
+# residual binders: 0
+[step 4] 10:55:02 +26s
+regrade 6 / 6 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 10:55:13 +37s
+header includers to check 118 via 7 headers
+header equivalence: 118 includers, 5 differ (kit rows only: yes)
+[step 4w] 10:55:16 +40s
+datum witnesses: none
+[step 4p] 10:55:16 +40s
+einit proc anchors: none; einit thunks: none
+[step 5] 10:55:16 +40s
+006e2940 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a18f30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ab78e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00b2ad60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00b99670 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00bacec0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 1 NOADDR 3 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 10:55:27 +51s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 10:55:27 +51s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 5 new selves (orphan cache census)
+strong-definition pre-check: 6 row objects, 1 self hits compiled, 0 clashes, 1 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 26 candidate objects read (1 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 10:55:57 +81s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 10:55:57 +81s
+rename equality 006e2940: OBJEQ_RENAME PASS (1 map lines, 4 sections, 12 symbols)
+rename equality 00a18f30: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00ab78e0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 2 symbols)
+rename equality 00b2ad60: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00b99670: OBJEQ_RENAME PASS (1 map lines, 4 sections, 9 symbols)
+rename equality 00bacec0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+[step 7d] 10:56:00 +84s
+[step 7b] 10:56:01 +84s
+owner link: 6 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 10:56:01 +85s
+moves 6 expected 6
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 10:56:11 +95s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 10:56:11 +95s
+[step end] 10:56:11 +95s
+steps (s): 0=8 0b=3 0e=0 1=2 1e=0 1b=1 2=1 3=0 3d=6 3b=4 4=11 4b=3 4w=0 4p=0 5=11 6=0 6b=30 7=0 7c=3 7d=0 7b=1 8=10 9=0 10=0 total=95
+KIT_HP_DEV2P1_2_GATES_PASS

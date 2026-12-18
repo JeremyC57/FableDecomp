@@ -1,0 +1,5 @@
+?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ
+?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
+?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z

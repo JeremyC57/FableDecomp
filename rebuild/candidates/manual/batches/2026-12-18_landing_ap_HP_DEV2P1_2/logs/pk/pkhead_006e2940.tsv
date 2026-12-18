@@ -1,0 +1,3 @@
+# leaf ?GetSpeechDurationInFrames@CTCTalk@@ABEJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+EQ	EQ	006e2860	b	pickany	52	52	n	n	?GetPLipSyncBank@CTCTalk@@ABEPBVCLipSyncDataBank@@XZ

@@ -87,6 +87,11 @@ protected:
     virtual bool IsDiskFile(unsigned long, unsigned long);            // 0x00A427C0
 public:
 #endif
+#ifdef FABLE_RETAIL_CLIPSYNCDATABANK_HPORT_00A42830
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z).
+public:
+    CLipSyncDataBankEntry const* PeekLipSyncInfo(unsigned long) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CLipSyncDataBank) == 0x180);
 FABLE_STATIC_ASSERT_AT(46, offsetof(CLipSyncDataBank, Entries) == 0x164);

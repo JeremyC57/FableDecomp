@@ -18,6 +18,12 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAB90 MIN_SPEECH_FRAMES (anonymous namespace, const; initializer 0x0121E3D0), was g_DefaultSpeechDurationFrames.
+#define FABLE_RETAIL_CLIPSYNCDATABANK_HPORT_00A42830
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
+#define FABLE_RETAIL_CLIPSYNCDATABANK_RTTI_DECLS
+#include "engine/CLipSyncDataBank.h"
+#include "rebuild_abi.h"
 class CASoundBank;
 class CThing;
 
@@ -26,10 +32,7 @@ struct CLipSyncEntry {                                      // 8 bytes
     float Duration;                                         // +0x04 seconds
 };
 
-class CLipSyncDataBank {
-public:
-    const CLipSyncEntry* GetPEntry(unsigned long index) const;   // 0x00A42830
-};
+
 
 #define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
 #include "engine/CASoundManager.h"
@@ -80,7 +83,7 @@ long CTCTalk::GetSpeechDurationInFrames(long sample) const
 {
     const CLipSyncDataBank* lipSync = GetPLipSyncBank();
     if (lipSync) {
-        const CLipSyncEntry* entry = lipSync->GetPEntry(sample);
+        const CLipSyncEntry* entry = reinterpret_cast<const CLipSyncEntry*>(reinterpret_cast<const CLipSyncDataBank*>(lipSync)->CLipSyncDataBank::PeekLipSyncInfo(sample));
         if (entry)
             return (long)(entry->Duration * CMainGameComponent::GetConstantFPS());
     }

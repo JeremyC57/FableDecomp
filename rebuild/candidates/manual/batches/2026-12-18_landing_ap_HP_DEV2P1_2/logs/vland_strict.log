@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a18f30   MATCH            PASS   InitialiseFromPreCalculatedRoute
+00b2ad60   MATCH            PASS   OnReleaseDefaultPoolResources
+00b99670   RELOCATION_MATCH PASS   UploadShaderConstants
+00bacec0   MATCH            PASS   GetRenderLayerMask
+
+WINS: 4
+  00a18f30 MATCH CNavigatorFlyer::?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+  00b2ad60 MATCH CEngineSurfaceCompositionManager::?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+  00b99670 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
+  00bacec0 MATCH CEngineInternalPrimitive2DClockSprite::?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ
