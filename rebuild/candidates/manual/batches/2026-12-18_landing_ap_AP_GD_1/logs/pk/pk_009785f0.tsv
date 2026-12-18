@@ -1,0 +1,3 @@
+# leaf ??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCombatAction_Guildmaster_HealFollowersInto@@QAE@ABV0@@Z
+EQ	EQ	00978650	c	strong	47	47	n	n	?Clone@CCombatAction_Guildmaster_HealFollowersInto@@EBEPAVCCreatureActionBase@@XZ

@@ -14384,7 +14384,7 @@ address	symbol	status	leaf_given
 008c3b10	?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008c3b30	??_GCCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@UAEPAXI@Z
 008c3b50	?CCombatAction_WillForcePushInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillForcePushInto@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008c3b70	?CCombatAction_WillHealRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillHealRelease@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008c3b70	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
 008c3b90	?CCreatureAction_BriarRoseShotFarOutof_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008c3bc0	?CCreatureAction_BriarRoseConcentrateOutof_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BriarRoseConcentrateOutof@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008c3be0	?Clone@CCreatureAction_JackGetUp@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
@@ -14938,9 +14938,9 @@ address	symbol	status	leaf_given
 008e4cc0	??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z
 008e4ce0	??_GCCreatureAction_ScorpionRecover@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ScorpionRecover@@UAEPAXI@Z
 008e4d00	?CCreatureAction_ForcePushOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ForcePushOutOf@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008e4d20	?CCombatAction_Guildmaster_HealFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersRelease@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008e4d40	?CCombatAction_Guildmaster_ShieldFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_ShieldFollowersRelease@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008e4d60	?CCombatAction_Guildmaster_SpeedUpFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_SpeedUpFollowersRelease@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008e4d20	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+008e4d40	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+008e4d60	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
 008e4d80	??_GCCreatureAction_SnapDragonOutOf@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_SnapDragonOutOf@@UAEPAXI@Z
 008e4da0	?CCreatureAction_DragonFireBeamOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFireBeamOutOf@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e4dc0	?CCreatureAction_DragonStrafeOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonStrafeOutOf@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -16783,9 +16783,9 @@ address	symbol	status	leaf_given
 00977770	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ
 00978100	?Release@?$CDefPointer@$$CBVCGuildMasterDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCGuildMasterDef@@@@QAEXXZ
 00978130	??1?$CDefPointer@$$CBVCGuildMasterDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCGuildMasterDef@@@@QAE@XZ
-009785f0	?CCombatAction_Guildmaster_HealFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersInto@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00978610	?CCombatAction_Guildmaster_ShieldFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_ShieldFollowersInto@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00978630	?CCombatAction_Guildmaster_SpeedUpFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_SpeedUpFollowersInto@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009785f0	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+00978610	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+00978630	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z
 00978650	?Clone@CCombatAction_Guildmaster_HealFollowersInto@@EBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 00978680	?Clone@CCombatAction_Guildmaster_ShieldFollowersInto@@EBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 009786b0	?Clone@CCombatAction_Guildmaster_SpeedUpFollowersInto@@EBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone

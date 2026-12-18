@@ -1,0 +1,14 @@
+008c3930 GATE2 OK (owner: HEAD verdict unchanged)
+008c3b70 GATE2 OK
+008e4860 GATE2 OK (owner: HEAD verdict unchanged)
+008e48d0 GATE2 OK (owner: HEAD verdict unchanged)
+008e4940 GATE2 OK (owner: HEAD verdict unchanged)
+008e4d20 GATE2 OK
+008e4d40 GATE2 OK
+008e4d60 GATE2 OK
+009784a0 GATE2 OK (owner: HEAD verdict unchanged)
+00978510 GATE2 OK (owner: HEAD verdict unchanged)
+00978580 GATE2 OK (owner: HEAD verdict unchanged)
+009785f0 GATE2 OK
+00978610 GATE2 OK
+00978630 GATE2 OK

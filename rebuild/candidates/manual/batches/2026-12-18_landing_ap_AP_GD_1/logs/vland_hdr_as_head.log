@@ -1,0 +1,66 @@
+addr       parity           behav  name
+008c3930   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008c3930   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c3930   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008c3930   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c3930   RELOCATION_MATCH PASS   CCombatAction_WillHealRelease
+008c3b70   WARN STANDIN_LEAF ??_GCCombatAction_WillHealRelease@@UAEPAXI@Z (catalog CCombatAction_WillHealRelease::`scalar_deleting_destructor'; names another function)
+008c3b70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4860   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4860   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e4860   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e4860   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4860   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_HealFollowersRelease
+008e48d0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e48d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e48d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e48d0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e48d0   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_ShieldFollowersRelease
+008e4940   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008e4940   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e4940   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008e4940   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008e4940   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_SpeedUpFollowersRelease
+008e4d20   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_HealFollowersRelease::`scalar_deleting_destructor'; names another function)
+008e4d20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4d40   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_ShieldFollowersRelease::`scalar_deleting_destructor'; names another function)
+008e4d40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4d60   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_SpeedUpFollowersRelease::`scalar_deleting_destructor'; names another function)
+008e4d60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009784a0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009784a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009784a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009784a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009784a0   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_HealFollowersInto
+00978510   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00978510   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00978510   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00978510   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00978510   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_ShieldFollowersInto
+00978580   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00978580   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00978580   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00978580   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00978580   RELOCATION_MATCH PASS   CCombatAction_Guildmaster_SpeedUpFollowersInto
+009785f0   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_HealFollowersInto::`scalar_deleting_destructor'; names another function)
+009785f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00978610   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_ShieldFollowersInto::`scalar_deleting_destructor'; names another function)
+00978610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00978630   WARN STANDIN_LEAF ??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z (catalog CCombatAction_Guildmaster_SpeedUpFollowersInto::`scalar_deleting_destructor'; names another function)
+00978630   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  008c3930 RELOCATION_MATCH CCombatAction_WillHealRelease::??0CCombatAction_WillHealRelease@@QAE@AAVCThingCreatureBase@@@Z
+  008c3b70 RELOCATION_MATCH CCombatAction_WillHealRelease::??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
+  008e4860 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersRelease::??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+  008e48d0 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersRelease::??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+  008e4940 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersRelease::??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z
+  008e4d20 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersRelease::??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+  008e4d40 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersRelease::??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+  008e4d60 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersRelease::??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
+  009784a0 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersInto::??0CCombatAction_Guildmaster_HealFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
+  00978510 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersInto::??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
+  00978580 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersInto::??0CCombatAction_Guildmaster_SpeedUpFollowersInto@@QAE@AAVCThingCreatureBase@@@Z
+  009785f0 RELOCATION_MATCH CCombatAction_Guildmaster_HealFollowersInto::??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+  00978610 RELOCATION_MATCH CCombatAction_Guildmaster_ShieldFollowersInto::??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+  00978630 RELOCATION_MATCH CCombatAction_Guildmaster_SpeedUpFollowersInto::??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z

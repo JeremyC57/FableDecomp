@@ -1,0 +1,5 @@
+009784a0.obj ??_7CCombatAction_Guildmaster_HealFollowersInto@@6B@ retail 0129846c slots 1 BAD notes 0
+  0 OK 009785f0 ??_ECCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

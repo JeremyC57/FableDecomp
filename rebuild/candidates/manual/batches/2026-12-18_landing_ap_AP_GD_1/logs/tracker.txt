@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	008c3b70	rtti_identified	->	agree_pdb	1	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
+MOVE	008e4d20	rtti_identified	->	agree_pdb	1	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+MOVE	008e4d40	rtti_identified	->	agree_pdb	1	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+MOVE	008e4d60	rtti_identified	->	agree_pdb	1	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
+MOVE	009785f0	rtti_identified	->	agree_pdb	1	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+MOVE	00978610	rtti_identified	->	agree_pdb	1	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+MOVE	00978630	rtti_identified	->	agree_pdb	1	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

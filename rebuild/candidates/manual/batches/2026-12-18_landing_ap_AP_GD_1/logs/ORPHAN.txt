@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15806 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?CCombatAction_Guildmaster_HealFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_Guildmaster_HealFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersRelease@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_Guildmaster_ShieldFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_ShieldFollowersInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_Guildmaster_ShieldFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_ShieldFollowersRelease@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_Guildmaster_SpeedUpFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_SpeedUpFollowersInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_Guildmaster_SpeedUpFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_SpeedUpFollowersRelease@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_WillHealRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillHealRelease@@HI@Z: 0 landed objects define or reference it, 0 not cleared

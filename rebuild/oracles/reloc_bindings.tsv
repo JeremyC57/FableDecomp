@@ -46203,3 +46203,10 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	00a7d940	00a7d940
 ?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ	00a7d970	00a7d970
 ?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	00a7d980	00a7d980
+??_GCCombatAction_WillHealRelease@@UAEPAXI@Z	008c3b70	008c3b70
+??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z	008e4d20	008e4d20
+??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z	008e4d40	008e4d40
+??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z	008e4d60	008e4d60
+??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z	009785f0	009785f0
+??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z	00978610	00978610
+??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z	00978630	00978630

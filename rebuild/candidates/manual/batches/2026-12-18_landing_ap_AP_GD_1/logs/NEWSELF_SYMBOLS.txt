@@ -1,0 +1,7 @@
+??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z
+??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
+??_GCCombatAction_WillHealRelease@@UAEPAXI@Z

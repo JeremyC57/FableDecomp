@@ -34,6 +34,7 @@ public:
 };
 class CCombatActionBase : public CCreatureActionBase {
 public:
+    virtual ~CCombatActionBase();                            // 0x0062E900 (Ego_r / FableWin ??1CCombatActionBase@@UAE@XZ): declared, so this unit's ??_G calls it as retail's does
     CCombatActionBase(CThingCreatureBase& creature, long value, const CSoundPair& sound);   // 0x00858030
 protected:
     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);  // 0x008561A0

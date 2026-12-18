@@ -1,0 +1,7 @@
+008c3b70	??0CCombatAction_WillHealRelease@@QAE@ABV0@@Z	listed: unbooked, unreached
+008e4d20	??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@ABV0@@Z	listed: unbooked, unreached
+008e4d40	??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@ABV0@@Z	listed: unbooked, unreached
+008e4d60	??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@ABV0@@Z	listed: unbooked, unreached
+009785f0	??0CCombatAction_Guildmaster_HealFollowersInto@@QAE@ABV0@@Z	listed: unbooked, unreached
+00978610	??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@ABV0@@Z	listed: unbooked, unreached
+00978630	??0CCombatAction_Guildmaster_SpeedUpFollowersInto@@QAE@ABV0@@Z	listed: unbooked, unreached

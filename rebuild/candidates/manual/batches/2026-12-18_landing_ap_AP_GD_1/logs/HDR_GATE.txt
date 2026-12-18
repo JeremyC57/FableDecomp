@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/8c/CCombatActionWillHealRelease_CCombatActionWillHealRelease_008c3930.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/CCombatActionGuildmasterHealFollowersRelease_CCombatActionGuildmasterHealFollowersRelease_008e4860.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/CCombatActionGuildmasterShieldFollowersRelease_CCombatActionGuildmasterShieldFollowersRelease_008e48d0.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/CCombatActionGuildmasterSpeedUpFollowersRelease_CCombatActionGuildmasterSpeedUpFollowersRelease_008e4940.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/97/CCombatActionGuildmasterHealFollowersInto_CCombatActionGuildmasterHealFollowersInto_009784a0.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/97/CCombatActionGuildmasterShieldFollowersInto_CCombatActionGuildmasterShieldFollowersInto_00978510.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/97/CCombatActionGuildmasterSpeedUpFollowersInto_CCombatActionGuildmasterSpeedUpFollowersInto_00978580.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header

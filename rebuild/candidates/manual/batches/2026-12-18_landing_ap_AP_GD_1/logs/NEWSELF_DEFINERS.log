@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 28 landed candidate objects
+orphan check: symbol cache 28 hits, 0 compiled ($S/orphan_cache)
+  ??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCCombatAction_WillHealRelease@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
