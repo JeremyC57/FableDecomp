@@ -99,32 +99,7 @@ float CUserProfileManager::GetMaxEffectsDetail() const
     return 0.0f;
 }
 
-float CUserProfileManager::GetMaxTextureDetail() const
-{
-    if (g_MaxDetailD != -1)
-        return (float)g_MaxDetailD;
-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
-    if (!def.IsNull())
-        return def->MaxTextureDetail;
-    return 0.0f;
-}
 
-float CUserProfileManager::GetMaxShadowDetail() const
-{
-    if (g_MaxDetailB != -1)
-        return (float)g_MaxDetailB;
-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
-    if (!def.IsNull())
-        return def->MaxShadowDetail;
-    return 0.0f;
-}
 
-float CUserProfileManager::GetMaxMeshDetail() const
-{
-    if (g_MaxDetailC != -1)
-        return (float)g_MaxDetailC;
-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
-    if (!def.IsNull())
-        return def->MaxMeshDetail;
-    return 0.0f;
-}
+
+

@@ -1,0 +1,15 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QAE@ABV0@@Z
+??0?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QBEPBVCConfigOptionsDefaultsDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QBEPBVCConfigOptionsDefaultsDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QBE_NXZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
