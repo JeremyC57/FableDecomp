@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00438000	?Run@T@@QAEXXZ	?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?Run_006541d1@Sub@@QAEXXZ	?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

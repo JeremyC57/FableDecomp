@@ -1,0 +1,2 @@
+address	field	old	new
+00438000	name	_global::Forward_Draw_via0x238_00438000	CPlayerGui::Draw2DText
