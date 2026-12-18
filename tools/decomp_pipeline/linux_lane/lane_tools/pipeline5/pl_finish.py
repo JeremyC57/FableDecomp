@@ -91,4 +91,8 @@ t += ['**Headers.** ' + hd + '.', '', '**Addresses taken.** ' + ' '.join(sorted(
       '**Moves (%d).** %s.' % (len(mv), '; '.join('%s %s -> %s' % tuple(r[:3]) for r in mv)), '', '**Left.** %d lines (LEFT.tsv).' % len(left), '',
       '## Landing', '- Queue subject: `%s`' % subj, '- Body: `%s`' % body, '']
 open(K + '/README.md', 'w').write('\n'.join(t))
-h = reserved.kit(K); print('\n'.join(h) if h else 'RESERVED_OK'); sys.exit(1 if h else 0)
+h, ok = reserved.kit_report(K)
+if ok:   # (P3, ruling 2026-12-18) unedited includers another lane holds: listed in the README, not hits; gate step 4b measures them
+    r = open(K + '/README.md').read().replace('\n## Landing', '**Reserved includers (%d).** %s: unedited includers of the replaced header that another lane holds (RESERVED_INCLUDER_OK, ruling 2026-12-18); land_check step 4b measures each equal to HEAD.\n\n## Landing' % (len(ok), ' '.join('%s (%s)' % (l.split('\t')[0], l.split('; ', 1)[-1].rstrip(')')) for l in ok)), 1)
+    open(K + '/README.md', 'w').write(r)
+print('\n'.join(ok + (h or ['RESERVED_OK']))); sys.exit(1 if h else 0)
