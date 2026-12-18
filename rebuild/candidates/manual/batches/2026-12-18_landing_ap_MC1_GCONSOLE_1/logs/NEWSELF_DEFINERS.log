@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 39 landed candidate objects
+orphan check: symbol cache 39 hits, 0 compiled ($S/orphan_cache)
+  ?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

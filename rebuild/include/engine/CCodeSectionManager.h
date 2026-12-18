@@ -25,6 +25,13 @@ public:
     // opt-in is kept only because header changes are add-only). Declaration only.
     void DeregisterSection(CCharString short_name);                     // 0x009F03B0
 #endif
+#ifdef FABLE_RETAIL_CCODESECTIONMANAGER_SETENABLESECTIONLOADING
+    // Add-only opt-in (missing-code kit MC1_GCONSOLE_1, row 0x00413880 GConsoleEnableCodeSectionLoading): Ego_r.pdb + FableWin.pdb
+    // ?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z, out of line in retail at 0x009F0140 (`mov al,[esp+4] ; mov [ecx+28h],al ;
+    // ret 4`: stores SectionLoadingEnabled +0x28; the landed row there still carries a placeholder spelling, see the kit's NAME_FIXES.tsv).
+    // Declaration only.
+    void SetEnableSectionLoading(bool enable);                          // 0x009F0140
+#endif
 private:
 #ifdef FABLE_RETAIL_CCODESECTIONMANAGER_GETSECTIONDESC
     // DEF73 opt-in (run dereg): CSectionDesc as the PDBs mangle it (a struct: UCSectionDesc@CCodeSectionManager@@ in every map instance and in

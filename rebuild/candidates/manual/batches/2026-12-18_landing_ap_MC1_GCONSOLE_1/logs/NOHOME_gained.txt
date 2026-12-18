@@ -1,0 +1,11 @@
+00413800	??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z	listed: unbooked, unreached
+00413800	?GetString@CGenericVar@@QBE?AVCCharString@@XZ	listed: unbooked, unreached
+00413800	?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ	listed: unbooked, unreached
+00413840	??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z	listed: unbooked, unreached
+00413840	?GetString@CGenericVar@@QBE?AVCCharString@@XZ	listed: unbooked, unreached
+00413840	?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ	listed: unbooked, unreached
+00413880	??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z	listed: unbooked, unreached
+00413880	??D?$CCountedPointer@VCCodeSectionManager@@@@QBEAAVCCodeSectionManager@@XZ	listed: unbooked, unreached
+00413880	?GetBool@CGenericVar@@QBE_NXZ	listed: unbooked, unreached
+00413880	?IsNull@?$CCountedPointer@VCCodeSectionManager@@@@QBE_NXZ	listed: unbooked, unreached
+00413880	?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ	listed: unbooked, unreached

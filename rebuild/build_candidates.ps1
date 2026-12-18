@@ -66673,7 +66673,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f0140'
-        Module = '_global'
+        Module = 'CCodeSectionManager'
         Source = '00/9f/EnableNavigator_EnableNavigator_009f0140.cpp'
         TestSource = '00/9f/EnableNavigator_EnableNavigator_009f0140_test.cpp'
         PassPattern = 'OK_009f0140'
@@ -415305,6 +415305,27 @@ $catalog = @(
         Source = '00/90/NCombatSequenceIsValidModules_IsAbleToSummon_009059d0.cpp'
         TestSource = '00/90/NCombatSequenceIsValidModules_IsAbleToSummon_009059d0_test.cpp'
         PassPattern = '009059d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00413800'
+        Module = '_global'
+        Source = '00/41/global_GConsoleSetLevel_00413800.cpp'
+        TestSource = '00/41/global_GConsoleSetLevel_00413800_test.cpp'
+        PassPattern = '00413800_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00413840'
+        Module = '_global'
+        Source = '00/41/global_GConsoleSetStartingHolySite_00413840.cpp'
+        TestSource = '00/41/global_GConsoleSetStartingHolySite_00413840_test.cpp'
+        PassPattern = '00413840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00413880'
+        Module = '_global'
+        Source = '00/41/global_GConsoleEnableCodeSectionLoading_00413880.cpp'
+        TestSource = '00/41/global_GConsoleEnableCodeSectionLoading_00413880_test.cpp'
+        PassPattern = '00413880_TEST PASS'
     }
 )
 

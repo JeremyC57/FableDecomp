@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00413800   RELOCATION_MATCH PASS   GConsoleSetLevel
+00413840   RELOCATION_MATCH PASS   GConsoleSetStartingHolySite
+00413880   RELOCATION_MATCH PASS   GConsoleEnableCodeSectionLoading
+009f0140   MATCH            PASS   SetEnableSectionLoading
+
+WINS: 4
+  00413800 RELOCATION_MATCH _global::?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00413840 RELOCATION_MATCH _global::?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00413880 RELOCATION_MATCH _global::?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  009f0140 MATCH CCodeSectionManager::?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z

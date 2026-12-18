@@ -35180,7 +35180,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f0080	Dtor_CCharStringBase_009f0080	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f0080.cpp
 009f00d0	CUnprovenRecord_009f00d0	CUnprovenRecord_009f00d0	__thiscall	undefined	1	QuestData *	0	yes	accepted									
 009f00f0	Dtor_CCharStringBase_009f00f0	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_009f00f0.cpp
-009f0140	SetMember_byte0x28_009f0140	_global	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\EnableNavigator_EnableNavigator_009f0140.cpp
+009f0140	SetEnableSectionLoading	CCodeSectionManager	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\EnableNavigator_EnableNavigator_009f0140.cpp
 009f0240	GetSectionDesc	CCodeSectionManager	__thiscall	CSectionDesc *	2	CCodeSectionManager *,ulong	1	yes	accepted									
 009f02c0	LoadSection	CCodeSectionManager	__thiscall	void	2	CCodeSectionManager *,ulong	1	yes	accepted									
 009f02f0	UnloadSection	CCodeSectionManager	__thiscall	void	2	CCodeSectionManager *,ulong	1	yes	accepted									
@@ -58750,3 +58750,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00905530	NCombatSequenceIsValidModules::IsMyHealthBelow30Percent	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
 009055e0	NCombatSequenceIsValidModules::IsBalverineAbleToLunge	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
 009059d0	NCombatSequenceIsValidModules::IsAbleToSummon	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
+00413800	_global::GConsoleSetLevel	_global	unknown	undefined	0		0			discovered	function_partition							
+00413840	_global::GConsoleSetStartingHolySite	_global	unknown	undefined	0		0			discovered	function_partition							
+00413880	_global::GConsoleEnableCodeSectionLoading	_global	unknown	undefined	0		0			discovered	function_partition							

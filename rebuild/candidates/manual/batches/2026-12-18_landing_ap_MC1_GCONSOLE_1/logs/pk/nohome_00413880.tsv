@@ -1,0 +1,5 @@
+??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z
+??D?$CCountedPointer@VCCodeSectionManager@@@@QBEAAVCCodeSectionManager@@XZ
+?GetBool@CGenericVar@@QBE_NXZ
+?IsNull@?$CCountedPointer@VCCodeSectionManager@@@@QBE_NXZ
+?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ

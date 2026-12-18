@@ -1,0 +1,5 @@
+address	name	evidence
+00413800	_global::GConsoleSetLevel	MC1_GCONSOLE_1: registered by the landed InitialiseConsoleVariables 0x00413C50 (CConsoleClasslessCommand, one string parameter; reloc_bindings.tsv binds this spelling here); Ego_r.pdb + FableWin.pdb GConsoleSetLevel
+00413840	_global::GConsoleSetStartingHolySite	MC1_GCONSOLE_1: registered by the landed InitialiseConsoleVariables 0x00413C50 (CConsoleClasslessCommand, one string parameter; reloc_bindings.tsv binds this spelling here); Ego_r.pdb + FableWin.pdb GConsoleSetStartingHolySite
+00413880	_global::GConsoleEnableCodeSectionLoading	MC1_GCONSOLE_1: registered by the landed InitialiseConsoleVariables 0x00413C50 (CConsoleClasslessCommand, one bool parameter; reloc_bindings.tsv binds this spelling here); Ego_r.pdb + FableWin.pdb GConsoleEnableCodeSectionLoading
+009f0140	CCodeSectionManager::SetEnableSectionLoading	MC1_GCONSOLE_1: self respell of the landed row (was the placeholder ?M@C_009f0140@@QAEXE@Z); Ego_r.pdb + FableWin.pdb ?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z; stores SectionLoadingEnabled +0x28

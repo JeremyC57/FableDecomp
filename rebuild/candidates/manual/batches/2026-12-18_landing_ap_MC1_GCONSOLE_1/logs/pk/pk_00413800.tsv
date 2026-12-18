@@ -1,0 +1,4 @@
+# leaf ?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetString@CGenericVar@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z

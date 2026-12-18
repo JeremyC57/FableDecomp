@@ -39,6 +39,12 @@ public:
     // (+8) in place (`add ecx,8 ; push ecx ; lea ecx,[local] ; call CCharString::operator= 0x0099EFB0`, 0x00419CFC). No layout change.
     void Get(CCharString& value) const { value = ValString; }
 #endif
+#ifdef FABLE_RETAIL_CGENERICVAR_GETBOOL
+    // Add-only opt-in (missing-code kit MC1_GCONSOLE_1, row 0x00413880 GConsoleEnableCodeSectionLoading): FableWin.pdb ?GetBool@CGenericVar@@QBE_NXZ
+    // (one PDB; inline in Ego_r.pdb and in retail): the row reads ValBool (+0x14) of the vector element in place (`mov cl,[eax+14h]`,
+    // 0x00413883). No layout change.
+    bool GetBool() const { return ValBool; }
+#endif
 protected:
     EGenericVarType Type;
     CCharString ValString;

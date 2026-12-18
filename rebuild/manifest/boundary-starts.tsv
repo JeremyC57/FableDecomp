@@ -621,3 +621,6 @@ address	module	name	length	evidence
 00905530	NCombatSequenceIsValidModules	IsMyHealthBelow30Percent	24	MC1_NCOMBAT_1: the module pointer stored at 0x008B097F in StatRegisterClass points here; 24 byte(s) to the final ret, int3 padding to the next 16-byte start
 009055e0	NCombatSequenceIsValidModules	IsBalverineAbleToLunge	31	MC1_NCOMBAT_1: the module pointer stored at 0x008B09A3 in StatRegisterClass points here; 31 byte(s) to the final ret, int3 padding to the next 16-byte start
 009059d0	NCombatSequenceIsValidModules	IsAbleToSummon	75	MC1_NCOMBAT_1: the module pointer stored at 0x008B09C7 in StatRegisterClass points here; 75 byte(s) to the final ret, int3 padding to the next 16-byte start
+00413800	_global	GConsoleSetLevel	64	MC1_GCONSOLE_1: the landed 0x00413C50 binds GConsoleSetLevel here; 64 bytes to the final ret, int3 padding / the next row after
+00413840	_global	GConsoleSetStartingHolySite	64	MC1_GCONSOLE_1: the landed 0x00413C50 binds GConsoleSetStartingHolySite here; 64 bytes to the final ret, int3 padding / the next row after
+00413880	_global	GConsoleEnableCodeSectionLoading	71	MC1_GCONSOLE_1: the landed 0x00413C50 binds GConsoleEnableCodeSectionLoading here; 71 bytes to the final ret, int3 padding / the next row after
