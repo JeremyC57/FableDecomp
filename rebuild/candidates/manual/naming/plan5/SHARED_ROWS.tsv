@@ -36,7 +36,7 @@ row	source	lanes
 00438460	00/43/CPlayerGui_PrepareForLoad_00438460.cpp	A,B
 00438570	00/43/CPlayerGui_PeekGuiDef_00438570.cpp	C,CODEX
 0043a380	00/43/CPlayerGui_InitialActivate_0043a380.cpp	B,C
-0043a570	00/43/CPlayerGui_CPlayerGui_0043a570.cpp	A,C
+0043a570	00/43/CPlayerGui_CPlayerGui_0043a570.cpp	A,B,C
 0043c3f0	00/43/unattributed_CStringOwner0043c3f0_0043c3f0.cpp	C,CODEX
 004406a0	00/44/std_list_T_004406a0_dtor_004406a0.cpp	B,CODEX
 00443f90	00/44/stdvector_resize_00443f90.cpp	A,B
