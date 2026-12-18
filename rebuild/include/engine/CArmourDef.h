@@ -64,6 +64,12 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CARMOURDEF_SELFROWS_HP_DEV2P1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x0045859D: ?GetSizeofClass@CArmourDef@@UAEKXZ
+public:
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(9, offsetof(CArmourDef,DamageTypeResponse)==0x48);
 FABLE_STATIC_ASSERT_AT(10, sizeof(CArmourDef)==0x6c);

@@ -1253,7 +1253,7 @@ address	symbol	status	leaf_given
 0045853a	?GetSizeofClass@CObjectFamilyDef@@UAEKXZ	MATCH	?GetSizeofClass@CObjectFamilyDef@@UAEKXZ
 0045853e	?CObjectFamilyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0045855a	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	RELOCATION_MATCH	OnDie
-0045859d	?CArmourDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
+0045859d	?GetSizeofClass@CArmourDef@@UAEKXZ	MATCH	?GetSizeofClass@CArmourDef@@UAEKXZ
 004585a1	?CArmourDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004585fa	?GetSizeofClass@CHitLocationDef@@UAEKXZ	MATCH	?GetSizeofClass@CHitLocationDef@@UAEKXZ
 004585fe	?Transfer@CHitLocationDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CHitLocationDef@@UAEXAAVCPersistContext@@@Z
@@ -1306,7 +1306,7 @@ address	symbol	status	leaf_given
 00459767	?CEngineThemeGroupDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00459795	?CEngineThemeDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 00459a53	?CEngineThemeDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00459a9e	?CBrainDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
+00459a9e	?GetSizeofClass@CBrainDef@@UAEKXZ	MATCH	?GetSizeofClass@CBrainDef@@UAEKXZ
 00459aa2	??_GCBrainDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCBrainDef@@UAEPAXI@Z
 00459b53	?CPlayerInventoryDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
 00459b57	?CPlayerInventoryDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -3031,7 +3031,7 @@ address	symbol	status	leaf_given
 004d5dac	??0CResurrectionItemDef@@QAE@XZ	RELOCATION_MATCH	??0CResurrectionItemDef@
 004d5dbe	?GetSizeofClass@CResurrectionItemDef@@UAEKXZ	MATCH	?GetSizeofClass@CResurrectionItemDef@@UAEKXZ
 004d5dd5	??0CKrakenTentacleDef@@QAE@XZ	RELOCATION_MATCH	??0CKrakenTentacleDef@
-004d5de7	?CKrakenTentacleDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
+004d5de7	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	MATCH	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ
 004d5dfe	??0CAICreatureWillPowerIndicatorDef@@QAE@XZ	RELOCATION_MATCH	??0CAICreatureWillPowerIndicatorDef@
 004d5e10	?GetSizeofClass@CAICreatureWillPowerIndicatorDef@@UAEKXZ	MATCH	?GetSizeofClass@CAICreatureWillPowerIndicatorDef@@UAEKXZ
 004d5e44	?Alloc@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
@@ -14983,7 +14983,7 @@ address	symbol	status	leaf_given
 008e6df0	?PerformAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
 008e6e00	?IsToCauseRecoil@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ	MATCH	?IsToCauseRecoil@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ
 008e6e10	?IsAbleToBeAttacked@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ	MATCH	?IsAbleToBeAttacked@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ
-008e6e20	?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ	MATCH	IsBlockable
+008e6e20	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	MATCH	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ
 008e6e30	??_GCCreatureAction_CastStrengthBerserk@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_CastStrengthBerserk@@UAEPAXI@Z
 008e6e50	??_GCCreatureAction_ReleaseStrengthBerserk@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e6e70	??_GCCreatureAction_CastStrengthMultiStrike@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_CastStrengthMultiStrike@@UAEPAXI@Z

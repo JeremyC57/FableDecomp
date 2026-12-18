@@ -1,0 +1,5 @@
+?CArmourDef_GetSizeofClass@@YIHXZ	0045859d
+?CBrainDef_GetSizeofClass@@YIHXZ	00459a9e
+?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ	008e6e20
+?CKrakenTentacleDef_GetSizeofClass@@YIHXZ	004d5de7
+?dv_h1_008c4fd0@@YIXPAX@Z	008c4fd0

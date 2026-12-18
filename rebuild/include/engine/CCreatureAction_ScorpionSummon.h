@@ -32,6 +32,11 @@ public:
 public:
     virtual void FinishAction();
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_HPORT_008C4FD0
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ).
+private:
+    void CreateBabies();
+#endif
 };
 #else
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_VIRTUAL_MODEL

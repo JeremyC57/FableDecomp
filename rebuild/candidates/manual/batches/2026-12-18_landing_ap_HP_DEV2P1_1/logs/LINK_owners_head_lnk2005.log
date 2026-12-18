@@ -1,0 +1,1 @@
+008e4fd0.obj : error LNK2005: "public: virtual class CCreatureActionBase * __thiscall CCreatureAction_ScorpionSummon::Clone(void)const " (?Clone@CCreatureAction_ScorpionSummon@@UBEPAVCCreatureActionBase@@XZ) already defined in 008e4cc0.obj

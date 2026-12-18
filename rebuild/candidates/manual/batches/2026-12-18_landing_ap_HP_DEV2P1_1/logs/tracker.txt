@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0045859d	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CArmourDef@@UAEKXZ
+MOVE	00459a9e	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CBrainDef@@UAEKXZ
+MOVE	004d5de7	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ
+MOVE	008c4fd0	split_fixable	->	agree_pdb	1	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ
+MOVE	008e6e20	rtti_identified	->	agree_pdb	1	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

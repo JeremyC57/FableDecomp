@@ -1,0 +1,4 @@
+?GetSizeofClass@CArmourDef@@UAEKXZ
+?GetSizeofClass@CBrainDef@@UAEKXZ
+?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ
+?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ

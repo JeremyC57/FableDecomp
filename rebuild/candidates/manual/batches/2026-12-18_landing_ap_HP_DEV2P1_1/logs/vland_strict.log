@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0045859d   MATCH            PASS   GetSizeofClass
+00459a9e   MATCH            PASS   GetSizeofClass
+004d5de7   MATCH            PASS   GetSizeofClass
+008c52b0   WARN RELOC_NAME: ?dv_h2_00859a20@@YIXPAX@Z -> 00859a20 labelled 'CCombatActionBase::FinishAction'
+008c52b0   RELOCATION_MATCH PASS   FinishAction
+008e4750   MATCH            PASS   IsToEvadeAllHits
+008e4cc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e4fd0   RELOCATION_MATCH PASS   Clone
+008e6e20   MATCH            PASS   IsBlockable
+
+WINS: 8
+  0045859d MATCH CArmourDef::?GetSizeofClass@CArmourDef@@UAEKXZ
+  00459a9e MATCH CBrainDef::?GetSizeofClass@CBrainDef@@UAEKXZ
+  004d5de7 MATCH CKrakenTentacleDef::?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ
+  008c52b0 RELOCATION_MATCH CCreatureAction_ScorpionSummon::?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ
+  008e4750 MATCH CCreatureAction_ScorpionSummon::?IsToEvadeAllHits@CCreatureAction_ScorpionSummon@@UBE_NXZ
+  008e4cc0 RELOCATION_MATCH CCreatureAction_ScorpionSummon::??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z
+  008e4fd0 RELOCATION_MATCH CCreatureAction_ScorpionSummon::?Clone@CCreatureAction_ScorpionSummon@@UBEPAVCCreatureActionBase@@XZ
+  008e6e20 MATCH CCreatureAction_CastStrengthMultiStrikeProper::?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ

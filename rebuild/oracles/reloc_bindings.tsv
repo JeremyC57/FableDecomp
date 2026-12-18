@@ -44257,7 +44257,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?destroy@Pair@@QAEXXZ	004db5bb	004e366b
 ?dv_h1_005fd0f0@@YIXPAX@Z	005fd0f0	005fe830
 ?dv_h1_007fb1c0@@YIXPAX@Z	007fb1c0	007fb230
-?dv_h1_008c4fd0@@YIXPAX@Z	008c4fd0	008c52b0
 ?dv_h2_005fd1d0@@YIXPAX@Z	005fd1d0	005fe830
 ?dv_h2_007fb150@@YIXPAX@Z	007fb150	007fb230
 ?dv_h2_00859a20@@YIXPAX@Z	00859a20	008c52b0
@@ -46172,3 +46171,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ?BoastingEnabled@CTCAIScratchpad@@2_NA	013833d8	00783850
 ?Close@CShaderDataBank@@UAEXXZ	00a62110	00a62110
 ?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ	005d9430	005d9430
+?GetSizeofClass@CArmourDef@@UAEKXZ	0045859d	0045859d
+?GetSizeofClass@CBrainDef@@UAEKXZ	00459a9e	00459a9e
+?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	004d5de7	004d5de7
+?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	008c4fd0	008c52b0
+?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	008e6e20	008e6e20

@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15728 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?CArmourDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CBrainDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CKrakenTentacleDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dv_h1_008c4fd0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
