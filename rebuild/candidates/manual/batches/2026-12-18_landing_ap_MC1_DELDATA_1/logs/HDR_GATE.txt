@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/41/CCountedPointer_DeleteData_0041901d.cpp: new local class CLUA (no shared header)
+NOTE	rebuild/tests/00/41/CCountedPointer_DeleteData_0041901d_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/8c/CCountedPointer_DeleteData_008c2d70_test.cpp: new local class T (no shared header)
+NOTE	rebuild/src/compiled/00/8c/CCountedPointer_DeleteData_008c57e0.cpp: new local class CModeScorpionKingTailPlunge (no shared header)
+NOTE	rebuild/tests/00/8c/CCountedPointer_DeleteData_008c57e0_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/8c/CCountedPointer_DeleteData_008c57f0_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/a3/CCountedPointer_DeleteData_00a3a2f0_test.cpp: new local class T (no shared header)

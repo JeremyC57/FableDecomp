@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 18610 landed candidate objects
+orphan check: symbol cache 18570 hits, 40 compiled ($S/orphan_cache)
+  ?DeleteData@?$CCountedPointer@VCLUA@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared

@@ -58718,3 +58718,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ce5c80	NScript::CHeroBoastsScript::BoastBountyHuntTimeLimit	NScript::CHeroBoastsScript	unknown	undefined	0		0			discovered	function_partition							
 00ce6090	NScript::CHeroBoastsScript::BoastHangingTreeProtectAllGuards	NScript::CHeroBoastsScript	unknown	undefined	0		0			discovered	function_partition							
 00ce61b0	NScript::CHeroBoastsScript::BoastHangingTreeProtectAllBandits	NScript::CHeroBoastsScript	unknown	undefined	0		0			discovered	function_partition							
+0041901d	CCountedPointer<CLUA>::DeleteData	CCountedPointer<CLUA>	unknown	undefined	0		0			discovered	function_partition							
+008c2d70	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::DeleteData	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>	unknown	undefined	0		0			discovered	function_partition							
+008c57e0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::DeleteData	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>	unknown	undefined	0		0			discovered	function_partition							
+008c57f0	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::DeleteData	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>	unknown	undefined	0		0			discovered	function_partition							
+00a3a2f0	CCountedPointer<CWADBankStateBlock>::DeleteData	CCountedPointer<CWADBankStateBlock>	unknown	undefined	0		0			discovered	function_partition							

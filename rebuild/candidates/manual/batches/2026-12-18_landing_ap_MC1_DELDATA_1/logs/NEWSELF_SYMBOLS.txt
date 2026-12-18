@@ -1,0 +1,5 @@
+?DeleteData@?$CCountedPointer@VCLUA@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z

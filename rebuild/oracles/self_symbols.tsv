@@ -31240,3 +31240,8 @@ address	symbol	status	leaf_given
 00ce5c80	?BoastBountyHuntTimeLimit@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	RELOCATION_MATCH	?BoastBountyHuntTimeLimit@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z
 00ce6090	?BoastHangingTreeProtectAllGuards@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	RELOCATION_MATCH	?BoastHangingTreeProtectAllGuards@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z
 00ce61b0	?BoastHangingTreeProtectAllBandits@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	RELOCATION_MATCH	?BoastHangingTreeProtectAllBandits@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z
+0041901d	?DeleteData@?$CCountedPointer@VCLUA@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCLUA@@@@SIXPAX@Z
+008c2d70	?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z
+008c57e0	?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z
+008c57f0	?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z
+00a3a2f0	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z

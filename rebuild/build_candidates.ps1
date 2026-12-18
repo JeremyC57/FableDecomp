@@ -415077,6 +415077,41 @@ $catalog = @(
         TestSource = '00/ce/NScriptCHeroBoastsScript_BoastHangingTreeProtectAllBandits_00ce61b0_test.cpp'
         PassPattern = '00ce61b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0041901d'
+        Module = 'CCountedPointer<CLUA>'
+        Source = '00/41/CCountedPointer_DeleteData_0041901d.cpp'
+        TestSource = '00/41/CCountedPointer_DeleteData_0041901d_test.cpp'
+        PassPattern = '0041901d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008c2d70'
+        Module = 'CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>'
+        Source = '00/8c/CCountedPointer_DeleteData_008c2d70.cpp'
+        TestSource = '00/8c/CCountedPointer_DeleteData_008c2d70_test.cpp'
+        PassPattern = '008c2d70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008c57e0'
+        Module = 'CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>'
+        Source = '00/8c/CCountedPointer_DeleteData_008c57e0.cpp'
+        TestSource = '00/8c/CCountedPointer_DeleteData_008c57e0_test.cpp'
+        PassPattern = '008c57e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008c57f0'
+        Module = 'CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>'
+        Source = '00/8c/CCountedPointer_DeleteData_008c57f0.cpp'
+        TestSource = '00/8c/CCountedPointer_DeleteData_008c57f0_test.cpp'
+        PassPattern = '008c57f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3a2f0'
+        Module = 'CCountedPointer<CWADBankStateBlock>'
+        Source = '00/a3/CCountedPointer_DeleteData_00a3a2f0.cpp'
+        TestSource = '00/a3/CCountedPointer_DeleteData_00a3a2f0_test.cpp'
+        PassPattern = '00a3a2f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

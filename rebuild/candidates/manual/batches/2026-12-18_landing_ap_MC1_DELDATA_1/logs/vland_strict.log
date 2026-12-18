@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0041901d   MATCH            PASS   DeleteData
+008c2d70   MATCH            PASS   DeleteData
+008c57e0   MATCH            PASS   DeleteData
+008c57f0   MATCH            PASS   DeleteData
+00a3a2f0   MATCH            PASS   DeleteData
+
+WINS: 5
+  0041901d MATCH CCountedPointer<CLUA>::?DeleteData@?$CCountedPointer@VCLUA@@@@SIXPAX@Z
+  008c2d70 MATCH CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z
+  008c57e0 MATCH CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z
+  008c57f0 MATCH CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z
+  00a3a2f0 MATCH CCountedPointer<CWADBankStateBlock>::?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z

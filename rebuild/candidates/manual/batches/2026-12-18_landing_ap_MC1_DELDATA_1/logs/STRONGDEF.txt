@@ -1,0 +1,5 @@
+SAME	0x008C2D70 new self (pickany) v 0x008C0C00 (pickany): ?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x008C57E0 new self (pickany) v 0x008C48A0 (pickany): ?DeleteData@?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x008C57F0 new self (pickany) v 0x008C4990 (pickany): ?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A3A2F0 new self (pickany) v 0x00A3A380 (pickany): ?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A3A2F0 new self (pickany) v 0x00A3A410 (pickany): ?DeleteData@?$CCountedPointer@VCWADBankStateBlock@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
