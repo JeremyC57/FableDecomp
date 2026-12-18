@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp	07483d6eeef504dea06e2263a8ebd01692bc734a	234	stage/rebuild/src/compiled/00/9c/CBankFile_CBankFile_009ce180.cpp	replace	fef9a9d28b64865940c53410ef50e19f74799d15
+rebuild/src/compiled/00/9c/CBankFile_Close_009ce360.cpp	2ae2c36ebfb3fccf32d878f5cf80b4d9365b36af	13	stage/rebuild/src/compiled/00/9c/CBankFile_Close_009ce360.cpp	replace	20826a91b65414481b44612e690613c28eb4cd3b
+rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp	09d20a1ea52cf239ca3143af5c6c81235eac3021	57	stage/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_Close_00af15b0.cpp	replace	275d6637f8fadceb0859afc3a0ed9e511a4409d5
+rebuild/include/engine/CBankFile.h	10b58b03eeed0595dbd6d808bb88223cf03d6359	551	stage/rebuild/include/engine/CBankFile.h	replace	32b4048f27ee6337c811fc7f2177e7398491deb0

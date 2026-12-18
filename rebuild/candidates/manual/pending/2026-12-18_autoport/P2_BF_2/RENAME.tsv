@@ -1,0 +1,5 @@
+old	new	address	note
+?Close@CBankFile@@UAEXXZ	?Close@CBankFile@@UAEXXZ	009ce180	the call / reference to 0x009CE360 (respell_batch)
+_CBankFile_Close	?Close@CBankFile@@UAEXXZ	009ce360	the self (respell_batch)
+_ForwardTarget_009cd850	?CloseEntries@CBankFile@@AAEXXZ	009ce360	the call / reference to 0x009CD850 (respell_batch)
+?Close_009ce360@CBankFile@@QAEXXZ	?Close@CBankFile@@UAEXXZ	00af15b0	the call / reference to 0x009CE360 (respell_batch)

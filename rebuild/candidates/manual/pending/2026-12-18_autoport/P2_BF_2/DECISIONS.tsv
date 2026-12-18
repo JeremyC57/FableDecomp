@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+009ce360	?Close@CBankFile@@UAEXXZ	pdb	Ego_r.pdb / FableWin.pdb ?Close@CBankFile@@UAEXXZ (virtual); RTTI vtable 0x0129B54C slot of CBankFile; the 5-byte body is `jmp 0x009CD850` (CloseEntries); landed callers 0x009D58A0 / 0x00A42DA0 bind the spelling; symbol map P2 ref,vt,cdx,rtti	C
+009cd850	?CloseEntries@CBankFile@@AAEXXZ	pdb	Ego_r.pdb / FableWin.pdb ?CloseEntries@CBankFile@@AAEXXZ (private); the landed row and ~CBankFile 0x009CE180 already carry it; its last stand-in binder alias _ForwardTarget_009cd850 (in 0x009CE360) goes; symbol map P1 ref	C
