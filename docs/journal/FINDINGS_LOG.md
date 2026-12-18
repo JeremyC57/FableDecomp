@@ -1851,3 +1851,10 @@ against CODAApi.lib, or stay compiled C++?
   - 0x004CBED0 / 0x00680750 (scalar `__adjust_heap`): proven, but each respell moves Codex C10/C11 records (binder spelling at
     0x004CB640; `_Push_heap` records 0x00680460 / 0x004CFD80). Coordinator ruling: lane B carries them as listed expected moves, with
     no Codex row source changed.
+
+## 2026-12-18 evening: census at 0678a6ce2f, one landed row grades DIFFER (pre-existing)
+- Full census (58,638 rows): RELOCATION_MATCH 46,124, MATCH 12,062, LIBRARY_MATCH 350, LIBRARY_UNPROVEN_LANE 101, **DIFFER 1**:
+  0x007E2A60 CTCFineDialogue::GlobalUpdate (707 v 707 bytes). The census grader gives the same DIFFER at f164ee5f52 and at the row's
+  only commit 79be397605 (2026-12-11), so the header ports of 2026-12-18 did not cause it. Open: rerun the row through
+  `verify_and_land.py --recheck-landed` to tell a census-grader artifact from a real regression; if real, find the byte and fix the row.
+- Tracker at the census root agrees with the main-clone tracker within 2 addresses (agree_std 5,927 v 5,925).
