@@ -1,0 +1,13 @@
+# leaf ??0CScriptGameResourceObjectMovieBase@@QAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7ab0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	006e7b80	b,c	pickany	66	66	n	n	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+EQ	EQ	006e7bd0	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??0MovieBasePair@?A0x0dd50cd3@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	14	-	n	n	?ReferenceScriptGameResourceObjectMovieBaseCtor@?A0x0dd50cd3@@YAXPAX@Z

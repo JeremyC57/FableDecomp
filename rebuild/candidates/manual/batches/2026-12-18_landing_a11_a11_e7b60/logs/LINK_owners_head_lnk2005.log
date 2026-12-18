@@ -1,0 +1,2 @@
+00cbf6dc.obj : error LNK2005: "public: __thiscall CScriptGameResourceObjectMovieBase::CScriptGameResourceObjectMovieBase(void)" (??0CScriptGameResourceObjectMovieBase@@QAE@XZ) already defined in 006e7b60.obj
+006e7bd0.obj : error LNK2005: "public: __thiscall CScriptGameResourceObjectMovieBase::CScriptGameResourceObjectMovieBase(void)" (??0CScriptGameResourceObjectMovieBase@@QAE@XZ) already defined in 006e7b60.obj

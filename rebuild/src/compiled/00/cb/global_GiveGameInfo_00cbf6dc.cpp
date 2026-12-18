@@ -30,6 +30,11 @@ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 #include "engine/CScriptGameResourceObjectBase.h"
+// MovieBase ctor / dtor declared, not defined, here (auth11 kit a11_e7b60, 2026-12-18): retail calls the COMDATs 0x006E7B60 /
+//   0x006E7B80 from this body, and this TU's size-mode implicit copies (`and [esi+8],0` form) differed from every other
+//   includer's once 0x006E7B60 became pick-any; with both declared the TU emits no MovieBase copy and the leaf is unchanged.
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

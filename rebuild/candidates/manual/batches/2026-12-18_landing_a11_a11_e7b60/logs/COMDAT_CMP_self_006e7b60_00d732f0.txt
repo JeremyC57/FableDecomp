@@ -1,0 +1,8 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	e3b644e3f6d458d4a739cf1ecb12d1e9660cd1a8	07f0fc90bed5b69cc912f3c1685f234e5eb2c2d4	DIFF
+relocs	2	2	DIFF
+  reloc	+4	type 20	??0CBaseObject@@IAE@XZ
+  reloc	+c	type 6	??_7CScriptGameResourceObjectMovieBase@@6B@
+DIFFERENT

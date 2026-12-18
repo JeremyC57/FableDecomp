@@ -1,0 +1,2 @@
+006e7b60	??0MovieBasePair@?A0x0dd50cd3@@QAE@XZ	listed: unbooked, unreached
+006e7b60	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached

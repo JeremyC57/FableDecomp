@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006e7b60   RELOCATION_MATCH PASS   CScriptGameResourceObjectMovieBase
+00cbf6dc   RELOCATION_MATCH PASS   GiveGameInfo
+
+WINS: 2
+  006e7b60 RELOCATION_MATCH CScriptGameResourceObjectMovieBase::??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+  00cbf6dc RELOCATION_MATCH _global::?GiveGameInfo@@YIXABV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

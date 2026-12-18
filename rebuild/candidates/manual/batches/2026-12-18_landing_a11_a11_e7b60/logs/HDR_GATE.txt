@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/6e/CScriptGameResourceObjectMovieBase_CScriptGameResourceObjectMovieBase_006e7b60.cpp: new local class MovieBasePair (no shared header)
