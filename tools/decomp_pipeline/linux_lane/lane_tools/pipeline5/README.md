@@ -171,6 +171,39 @@ For the producer in `FABLE_LANE`:
 Measured at d120534d97 over each producer's own records: P1 2,534 owned, 11 refused; P2 2,723, 9; P3 6,210, 52; CODEX 4,851, 29.
 The refusals are SHARED_ROWS rows of other lanes, RESERVED rows, the parked kit N1_K6O, and Codex's held kit CX_D9_GameCODAMath_1.
 
+## Declaration-edit kits (`pl_decl.sh`, owner 2026-12-18 strong local copies rules 1 and 4, coordinator ruling on the `??_G` rows)
+`bash pl_decl.sh KIT DECL.tsv [HAND.patch|-] [GTHIN.tsv]`. DECL.tsv columns: copy, symbol, home, then optional basis and `home_not_self`
+(why a home whose census self is not the symbol is still the right one). GTHIN.tsv columns: grow (a `??_G` row), home (the row that
+constructs the class). `FABLE_DECL_PICKANY=1` turns on rule 4. Both files are validated before any build (`decl_check.py validate`:
+field counts, empty fields, addresses, no scratch path). The script resets FABLE_ROOT and applies HAND.patch, then:
+- `pl_decledit.py` turns each copy into the declaration. A strong out-of-class copy is deleted. With rule 4, an in-class body becomes `;`
+  and an `inline` copy is deleted. It skips a copy inside a `#define`, a template, the wrong overload (parameter count) and a body
+  not in the source, and writes the reason to `DECL.tsv.skipped`.
+- `pl_gthin.py` removes the home model's stray `virtual ~C();` (refused when a shared header declares it) and makes the `??_G` row an
+  Option S thin row of the home (the 0x004FB310 form).
+- `respell_batch.py build --decl [--gthin] [--pickany]` proves each row with `naming_batch/decl_check.py`:
+  - plan: the home is another row, it is not itself a planned copy of the symbol, and its census self is the symbol or `home_not_self` says why;
+  - the HEAD copy is strong, or (rule 4) COMDAT selection 2 against a strong home;
+  - the new object no longer defines it, and the rest of the object is equal (`rest_equal`: only the copy, the pick-any COMDATs only it used and file-static data only it read go);
+  - (a) leafeq of the `// Leaf:`;
+  - (b) the home's HEAD object defines the symbol, and the row + home link (no `/FORCE:MULTIPLE`; fails closed when the link did not
+    run) has no LNK2005 or unresolved error on the mangled symbol and gains no LNK2005 over the HEAD row. Other clashes HEAD already had
+    stay; the link is not claimed clean;
+  - (c) the census reference calls the home, or the copy is comdat_cmp IDENTICAL;
+  - (d) no Option S includer and no `emitter:` booking;
+  - pk_all gains no NEQ.
+  A `??_G` pair proves together: the home's leaf is leafeq-equal, its object is equal except the `??_G` COMDAT, that `??_G` is comdat_cmp
+  IDENTICAL to the row's HEAD copy, and the thin row's `??_G` leaf is leafeq-equal.
+
+Gate step 4 (`pl_regrade.py`) failures leave the files by column name, and the kit is rebuilt at most twice. A pl_regrade error that is
+not a row's own retries without dropping rows. No rename, no reloc table line, no tracker move. A `--gthin` kit adds one
+`NOHOME_BOOK.tsv` line per pair: the home's `??_G` copy, reached through the vftable, is booked `addr:<the ??_G row>` in
+`nohome_copies.tsv` (the N1_E1FIX / P5C_HEAP_2 form), so gate step 5 grades it against retail (pilot: 7 BountyHunt pairs gated
+`GATES_PASS`, owner link LNK2005 8 -> 0, moves 0 expected 0). A row in both files is refused by `validate`. Gate with `autoport/gd_gate.sh KIT`, and copy
+`$FABLE_P5_WORK/gate/KIT.log` into the kit as `logs/gate_KIT.log` before the README names it. Pilot P1_DECL_BH_1 passed in 102 s
+(step 8 `moves 0 expected 0`; step 7b owner link LNK2005 14 -> 0). Tests: `python3 naming_batch/test_decl_route.py` (the plan, parser
+and editor tests need no compiler; the object and link tests need the compiler env and skip without it).
+
 ## Limits
 - **Route R** proves token respells only. Measured 2026-12-18 on all 200 lane A token / binder decisions: binders 139, 0 proven
   (each needs a declaration port); tokens 61, 1 proven by rename, 45 refused by the header policy (incl. all 37 `??_G` class

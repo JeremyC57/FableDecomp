@@ -37,4 +37,4 @@ for a in rows:
     elif not good(a): bad[a] = 'regrade %s %s' % res.get(a, ('no_line', '-'))
     else: ok.append(a)
 if others and len(rows) == 1 and rows[0] in ok: ok = []; bad[rows[0]] = 'includer regrade: ' + ' '.join('%s %s %s' % ((a,) + res.get(a, ('no_line', '-'))) for a in others)
-print(json.dumps(dict(ok=ok, bad=bad, includers_bad={a: res.get(a, ('no_line', '-')) for a in others}, n=len(auth), hdr_as_head=hah, secs=round(time.time() - t0, 1))))
+print(json.dumps(dict(ok=ok, bad=bad, err=err, includers_bad={a: res.get(a, ('no_line', '-')) for a in others}, n=len(auth), hdr_as_head=hah, secs=round(time.time() - t0, 1))))
