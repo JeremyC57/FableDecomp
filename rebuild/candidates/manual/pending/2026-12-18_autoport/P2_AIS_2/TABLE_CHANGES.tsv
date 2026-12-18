@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?g_QuitTavernGame@@3_NA	013bae1c	0088fb10	respell_batch P2_AIS_2: every binder of this spelling is respelt (0088fb10)
+delete	?g_TradingPriceMult@@3MA	013833d4	0088fc10	respell_batch P2_AIS_2: every binder of this spelling is respelt (0088fc10)
+delete	?g_bTavernGameQuitRequested@@3_NA	013bae1c	005e9b70	respell_batch P2_AIS_2: every binder of this spelling is respelt (005e9b20,005e9b70,005e9c50,005e9d60,005eb080,005eb180,005eb9e0,005ec0f0,005ec650)
+delete	?g_bTavernSkipYesNo@@3_NA	013bae1c	005eadc0	respell_batch P2_AIS_2: every binder of this spelling is respelt (005eadc0,005eaf30)
+delete	?g_boastingEnabled@@3EA	013833d8	0088fc20	respell_batch P2_AIS_2: every binder of this spelling is respelt (0088fc20)
+delete	?g_boastingEnabled@@3_NA	013833d8	0088fc30	respell_batch P2_AIS_2: every binder of this spelling is respelt (00783850,0088fc30)
+delete	?g_quitTavernGame@@3EA	013bae1c	0088fb00	respell_batch P2_AIS_2: every binder of this spelling is respelt (0088fb00)
+delete	?g_sellPriceScale_013833d4@@3MB	013833d4	007743b0	respell_batch P2_AIS_2: every binder of this spelling is respelt (007743b0)
+delete	?g_tradingPriceMult@@3HA	013833d4	0088fc00	respell_batch P2_AIS_2: every binder of this spelling is respelt (0088fc00)
+add	?QuitTavernGame@CTCAIScratchpad@@2_NA	013bae1c	005e9b20	respell_batch P2_AIS_2: the PDB spelling, bound by 005e9b20
+add	?TradingPriceMult@CTCAIScratchpad@@2MA	013833d4	007743b0	respell_batch P2_AIS_2: the PDB spelling, bound by 007743b0
+add	?BoastingEnabled@CTCAIScratchpad@@2_NA	013833d8	00783850	respell_batch P2_AIS_2: the PDB spelling, bound by 00783850
