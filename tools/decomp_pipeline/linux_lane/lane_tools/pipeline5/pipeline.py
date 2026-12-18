@@ -106,6 +106,32 @@ def binder_class(X, P):
     if px and pp and px.group(2) == pp.group(2): return 'member_name_differs'
     if not X.startswith('?') or re.match(r'\?\w+@@Y', X): return 'free_function_standin'
     return 'special_member_or_template_standin'
+def bport(rows, T):
+    """hport binder ports (hport/brebind.py): every binder row of a binder decision is rebound to the PDB spelling and proven on its
+    whole object (objeq_rename). The decision becomes route B only when every binder row ports (the tracker record moves only then);
+    else it stays handed back, with each row's reason. Nothing is kept in the worktree."""
+    todo = {a: r for a, r in rows.items() if r.get('binders')}
+    if not todo: return
+    import reserved
+    sh(['git', '-C', W, 'checkout', '-q', '--', '.'])
+    for a, r in sorted(todo.items()):
+        P = r['dec']['new_symbol']; res = []; t0 = time.time()
+        for o, xs in r['binders']:
+            rw = reserved.why(o) if o != a else None      # a binder row another producer owns or has in flight is not edited
+            if rw: res.append(dict(row=o, status='LEFT', reason='binder_row_reserved', detail=rw)); continue
+            q = sh([sys.executable, HERE + '/hport/brebind.py', o] + [y for x in xs for y in (x, P)] + ['--target', a, '--out', T + '/bp'])
+            try: res.append(json.loads(q.stdout.strip().splitlines()[-1]))
+            except Exception: res.append(dict(row=o, status='LEFT', reason='crash', detail=q.stderr[-200:]))
+        bad = [x for x in res if x.get('status') != 'PORTED']
+        if bad:
+            r['proof'] = dict(ok=False, reason='binder_port: ' + ','.join(sorted({x['reason'] for x in bad})), secs=round(time.time() - t0, 1),
+                              detail='%d of %d binder rows ported; left: %s' % (len(res) - len(bad), len(res), '; '.join('%s %s %s' % (x['row'], x['reason'], str(x.get('detail', ''))[:80]) for x in bad)[:400]))
+        else:
+            cls = P.split('@@')[0].split('@')[1:]; hd = sorted({h for x in res for h in x.get('headers', [])})
+            r['route'] = 'B'; r['proof'] = dict(ok=True, reason=None, cls='::'.join(reversed(cls)) if not P.startswith('??') else '', optin=bool(hd), header=hd,
+                                                 detail='%d binder rows rebound: %s' % (len(res), ' '.join('%s[%s]' % (x['row'], '+'.join(x.get('decls', []))) for x in res)), secs=round(time.time() - t0, 1))
+    sh(['rm', '-rf', T + '/bp'])
+
 def prove_r():
     """route R pre-proof, one throwaway batch: respell_batch prep, pl_redit.py (token renames in the row's own files), build, then the
     gate's step 4 on the proven rows. Token rows the header policy refuses (a shared header exists) go to route A; binder lines have no
@@ -130,7 +156,9 @@ def prove_r():
         if d['shape'] == 'binders':
             xs = [(l['owner'], l['X']) for l in L if l['target'] == a]; wrong = [x for x in xs if x[1] != '-']
             why = 'binder_no_wrong_spelling_at_head (table-only decision or already done)' if not wrong else 'binder_needs_declaration_port: ' + ','.join(sorted({binder_class(x, d['new_symbol']) for _, x in wrong}))
-            r['route'] = 'H'; r['proof'] = dict(ok=False, reason=why, detail='%d binder rows, %d with another spelling: %s' % (len(xs), len(wrong), ' '.join(sorted({x for _, x in wrong}))[:200])); continue
+            r['route'] = 'H'; r['proof'] = dict(ok=False, reason=why, detail='%d binder rows, %d with another spelling: %s' % (len(xs), len(wrong), ' '.join(sorted({x for _, x in wrong}))[:200]))
+            if wrong: r['binders'] = sorted((o, sorted({x for oo, x in wrong if oo == o})) for o in {o for o, _ in wrong})      # hport: the binder port engine tries these below
+            continue
         st = ed.get(a, ['SKIP no_edit_line'])
         if a in own and a in fnd: r['proof'] = dict(ok=False, reason='tracker_move_not_predicted', detail=fnd[a])
         elif a in own and a in g.get('ok', []): r['proof'] = dict(ok=True, reason=None, detail=' '.join(st[1:]), cls='', regrade=g.get('secs'))
@@ -142,6 +170,7 @@ def prove_r():
             why = left.get(a, 'not in OWNERS or LEFT')
             r['proof'] = dict(ok=False, reason='header_policy: a shared header exists (needs a header port; main\'s condition 3)' if 'SHARED_HEADER_AVAILABLE' in why else 'respell_batch: ' + re.sub(r'[?@][^ ]*|\b[0-9a-f]{8}\b|\d+', '', why)[:70].strip(), detail=why[:300])
         if r['proof']: r['proof']['secs'] = round((time.time() - t0) / max(1, len(rows)), 1)
+    bport(rows, T)
     clean(); s['log'].append('prove_r: %d rows, %d proven' % (len(rows), sum(1 for r in rows.values() if r['proof'] and r['proof'].get('ok')))); save(s)
     print('prove_r:', dict(collections.Counter((r['route'], (r['proof'] or {}).get('ok'), str((r['proof'] or {}).get('reason'))[:50]) for r in rows.values())))
 
@@ -179,7 +208,8 @@ def build(kit, s):
     rows = [a for a in k['rows'] if a not in k.get('dropped', [])]
     open(K + '/G.txt', 'w').write(''.join(a + '\n' for a in rows if s['rows'][a]['route'] == 'G'))
     open(K + '/A.tsv', 'w').write(''.join('%s\t%s\t%s\n' % (a, s['rows'][a]['dec']['new_symbol'], s['rows'][a]['proof']['cls'].split('::')[-1]) for a in rows if s['rows'][a]['route'] == 'A'))
-    open(K + '/R.tsv', 'w').write(''.join(kitline(a, s['rows'][a]['dec']) for a in rows if s['rows'][a]['route'] == 'R'))
+    open(K + '/R.tsv', 'w').write(''.join(kitline(a, s['rows'][a]['dec']) for a in rows if s['rows'][a]['route'] in ('R', 'B')))
+    open(K + '/B.tsv', 'w').write(''.join('%s\t%s\t%s\t%s\n' % (o, a, s['rows'][a]['dec']['new_symbol'], ' '.join(xs)) for a in rows if s['rows'][a]['route'] == 'B' for o, xs in s['rows'][a]['binders']))
     OUT = KITS + '/' + kit
     for attempt in (1, 2):
         open(K + '/AVOID.txt', 'w').write('\n'.join(sorted(k.get('avoid', []))) + '\n')
@@ -206,7 +236,13 @@ def build(kit, s):
         for a in badr: s['rows'][a]['proof'] = dict(ok=False, reason='regrade (kit)', detail=str(g['bad'][a])[:300]); s['rows'][a]['kit'] = None
         s['log'].append('%s: dropped %s (kit regrade)' % (kit, ' '.join(badr))); return build(kit, s)
     if g.get('bad') or g.get('includers_bad'): k['status'] = 'build_refused'; k['reserved'] = 'kit regrade not clean: %s' % str(dict(g.get('bad', {}), **g.get('includers_bad', {})))[:300]; return False
-    k['proven'] = [a for a in rows if a in own]; k['left'] = {l[0]: l[-1][:200] for l in left if l[0] in rows and l[0] not in own}
+    moved = {l.split('\t')[0] for l in open(OUT + '/EXPECTED_MOVES.tsv').read().splitlines()[1:]}
+    # a binder record (route B) is proven when its tracker record moves (every binder row respelt): its own row is not edited
+    k['proven'] = [a for a in rows if a in own or (s['rows'][a]['route'] == 'B' and a in moved)]
+    k['left'] = {l[0]: l[-1][:200] for l in left if l[0] in rows and l[0] not in k['proven']}
+    k['moved'] = sorted(moved & set(rows))
+    for a in rows:
+        if s['rows'][a]['route'] == 'B' and a not in k['proven'] and a not in k['left']: k['left'][a] = 'binder port: the tracker record does not move (a binder row left the kit)'
     for a, why in k['left'].items(): s['rows'][a]['proof'] = dict(ok=False, reason='respell_batch: ' + re.sub(r'[?@][^ ]*|\b[0-9a-f]{8}\b', '', why)[:80].strip(), detail=why); s['rows'][a]['kit'] = None
     k['base'] = open(WORK + '/kitwork/%s/BASE' % kit).read().strip(); k['moves'] = len(open(OUT + '/EXPECTED_MOVES.tsv').read().splitlines()) - 1
     q = sh([sys.executable, HERE + '/pl_finish.py', OUT, kit, k['base'], ST]); k['reserved'] = q.stdout.strip().splitlines()[-1] if q.stdout.strip() else q.stderr[-200:]
@@ -272,7 +308,7 @@ def gate():
                 if k['status'] != 'built': break
                 continue
             OUT = KITS + '/' + kit
-            if ('KIT_%s_GATES_PASS' % kit) in txt[-400:]:
+            if ('KIT_%s_GATES_PASS' % kit).upper() in txt[-400:].upper():
                 k['base'] = open(WORK + '/kitwork/%s/BASE' % kit).read().strip()   # (P3) gd_gate may have moved BASE to the tip
                 open(OUT + '/logs/gate_%s.log' % kit, 'w').write(txt)
                 r = OUT + '/README.md'; t = open(r).read().replace('GATE_LINE', 'Gated at %s: `KIT_%s_GATES_PASS`, %d s (`logs/gate_%s.log`).' % (k['base'], kit, k['gate_secs'], kit)); open(r, 'w').write(t)
@@ -280,6 +316,8 @@ def gate():
             tail = '\n'.join(txt.splitlines()[-25:]); own = set(k['proven']); plans = json.load(open(OUT + '/logs/PLAN.json'))['plans']
             back = {x: p['addr'] for p in plans for x in [p['addr'], p['parent']] + p['fixes']}; back.update({a: a for a in own})
             hit = [back[x] for x in re.findall(r'\b[0-9a-f]{8}\b', tail.lower()) if x in back and back[x] in own]
+            if 'CHAIN_STOP census' in tail:                # step 3b: only the lines the census flags RESIDUAL are at fault
+                hit = [back[m.group(1)] for m in re.finditer(r'(?m)^\S+\t([0-9a-f]{8})\t.*\tRESIDUAL$', txt) if back.get(m.group(1)) in own]
             if 'CHAIN_STOP regrade' in tail:               # step 4: the rows whose grade or behaviour test is not MATCH / RELOCATION_MATCH + PASS
                 for f in glob.glob(WORK + '/gate/%s/vland_*.log' % kit):
                     for m in re.finditer(r'(?m)^([0-9a-f]{8})\s+(\S+)\s+(\S+)\s', open(f).read()):

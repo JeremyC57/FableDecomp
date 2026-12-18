@@ -23,6 +23,9 @@ settings in place of scratch paths.
 | `autoport/gdtor_survey.py`, `gd_edit.py`, `vt_slot.py` | The `??_G` thin-row recipe (route G, closed by default). |
 | `autoport/gd_gate.sh` | Places a kit under `$FABLE_PENDING/<KIT>` and runs its `land_check.sh`. |
 | `autoport/selftest.sh` | The safety rules. `--reserved-only` needs no compiler. |
+| `hport/hport.py` | Unattended header ports for a list of open records: `plan` (decision or refusal per address), `run` (the stages above per producer), `report` (ported / refused / not ported). |
+| `hport/brebind.py` | The binder declaration port: a binder row's stand-in callee becomes the PDB member declaration (libclang finds the calls by decorated name; objeq_rename proves the object). Used by `prove_r` and `pl_kit.sh` (`B.tsv`). |
+| `hport/selftest.sh` | The binder port's safety rules and the refusal list. Needs libclang, no compiler. |
 
 ## Settings (environment variables)
 | Variable | Default | Meaning |
@@ -146,6 +149,36 @@ Then:
   - `touches_several_rows`, `no_shared_header`, `template`: a port on your own header in the same build round, or a `T3_ADD.tsv`
     line.
   - `claimed: ...`: decisions only (`CXD_`), never staged.
+
+## Header ports unattended (`hport/`)
+```bash
+export FABLE_PYLIB=<dir holding the python `clang` package>   # libclang 18; FABLE_LIBCLANG = the .so if not /usr/lib/llvm-18
+python3 $P/hport/hport.py plan OUT ADDRS.tsv --map <symbol map out dir>   # OUT/<P1|P2|P3>/PLAN.tsv, OUT/REFUSED.tsv
+python3 $P/hport/hport.py run  OUT [--min 6] [--max 12] [--only P2] [--until pack]
+python3 $P/hport/hport.py report OUT                                      # OUT/RESULT.tsv
+bash $P/hport/selftest.sh                                                 # HPORT_SELFTEST_PASS
+```
+`plan` takes each address's name from the symbol map's proven tier (P3 / P2 / P1 / LIB), else the tracker's `pdb_spelling`, and
+runs `decisions_check.py` on it. It makes no name up. An address with no such name, a datum, a held line or an unproven template
+instance is a refusal with one reason of the fixed list in `hport.py`'s docstring. Everything else is attempted, and what does
+not reach a passing gate is reported `not_ported` with the tool's reason: that is hand work, not a refusal.
+
+What `run` adds to the stages:
+- **Binder records** (the self row already has its name; other rows call it through a stand-in). `prove_r` runs `brebind.py` on
+  every binder row. The call becomes `reinterpret_cast<Q*>(obj)->Q::M(...)` (static and free forms: `::Q::M`), with the argument
+  and return fix-ups the two signatures need. The declaration is, in this order: one the row already sees; the class's shared
+  header, included under a prelude mined from landed includers, with the row's own model of that class dropped; a guarded add-only
+  opt-in `FABLE_RETAIL_<CLASS>_HPORT_<ADDR>` where the header lacks the member; the row's own class only where the class has no
+  shared header. A record is proven (route `B`) only when every binder row ports and the kit's tracker check shows the record move.
+- **A virtual the class introduces** (EXTRA_RULES "proven virtuals"). When autoport's override proof finds no base slot,
+  `prove_new_virtual` accepts the opt-in only if the row's address sits at slot N of the class's primary retail vftable, the name
+  is in a PDB name set, and a probe compiled with the opt-in on reads the same slot from the `??_9` vcall thunk. The kit carries
+  `VIRTUAL_PROOF.tsv`. Anything else stays refused `edit_kind_not_ruled`. The TPI introducing-slot comparison is not automated.
+- Kits pack by class, and a class is never split.
+
+Never done by the binder port: a declaration added to a row's local model of a class that has a shared header; a virtual or a
+non-public member with an outside caller put into a shared header; a cast to a local stand-in struct; a rewrite of a stand-in
+that has a body in the row.
 
 ## Reservations (PLAN6 TOOL-2, `autoport/reserved.py`)
 Ownership comes from `rebuild/candidates/manual/naming/plan6/queue/<producer>.tsv` (`P1.tsv`, `P2.tsv`, `P3.tsv`, `codex.tsv`):

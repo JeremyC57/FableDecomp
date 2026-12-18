@@ -35,6 +35,12 @@ with open(K + '/DECISIONS.tsv', 'w') as f:
     for a, s in rrows:
         d = R[a]['dec']
         if d['new_symbol'] == s: f.write('%s\t%s\t%s\t%s; plain token respell in the row\'s own source, whole object equal under the rename (respell_batch objeq_rename)\t%s\n' % (a, s, d['basis'], d['evidence'], d['lane']))
+    mvd = {r[0] for r in mv}
+    for a in sorted(R):
+        d = R[a]['dec']
+        if R[a]['route'] == 'B' and R[a].get('kit') == KIT and a in mvd:
+            f.write('%s\t%s\t%s\t%s; binder rows %s rebound to the class member declaration (hport brebind, whole object equal under the rename)\t%s\n' % (
+                a, d['new_symbol'], d['basis'], d['evidence'], ' '.join('0x' + o.upper() for o, _ in R[a].get('binders', [])), d['lane']))
 # a respelt self must leave no descriptive_names line on its old spelling (gate step 3c): a proven (pdb) decision deletes the best-guess line
 W_ = C.ROOT; dn = {}
 for l in subprocess.run(['git', '-C', W_, 'show', 'HEAD:rebuild/oracles/descriptive_names.tsv'], capture_output=True, text=True, errors='replace').stdout.splitlines()[1:]:
@@ -45,7 +51,7 @@ if dels:
     dp = K + '/DESCRIPTIVE.tsv'; cur = open(dp).read() if os.path.exists(dp) else 'action\taddress\tsymbol\tbasis\tnote\n'
     open(dp, 'w').write(cur.rstrip('\n') + '\n' + ''.join('delete\t%s\t%s\t-\twas:%s (the self takes its PDB spelling; the best-guess line goes)\n' % (a, s, o) for a, s, o in dels if ('delete\t' + a) not in cur))
 frm = sorted({r[1] for r in mv}); to = sorted({r[2] for r in mv})
-what = ' and '.join(x for x in ['%d scalar deleting destructors become Option S thin rows binding their ??_G spellings' % len(plans) if plans else '', '%d self rows move onto their shared class headers with their PDB spellings' % len(arows) if arows else '', '%d self rows take their PDB spellings by a plain token respell' % len(rrows) if rrows else ''] if x)
+what = ' and '.join(x for x in ['%d scalar deleting destructors become Option S thin rows binding their ??_G spellings' % len(plans) if plans else '', '%d self rows move onto their shared class headers with their PDB spellings' % len(arows) if arows else '', '%d binder rows call the PDB member declaration instead of a stand-in' % len(other) if (other and any(R[x]['route'] == 'B' and R[x].get('kit') == KIT for x in R)) else '', '%d self rows take their PDB spellings by a plain token respell' % len(rrows) if rrows else ''] if x)
 subj = 'land: %s, %d rows, %d tracker moves (pipeline kit %s)' % (what, len(own), len(mv), KIT)
 hd = ('Guarded add-only opt-in declarations added to ' + ', '.join(hdrs)) if hdrs else 'No shared header changes'
 body = ('Combined naming pipeline (symbol map decisions, triage, autoport / ??_G recipe, respell_batch proof). ' +
@@ -66,6 +72,9 @@ if fixes: t += ['**Emitter fixes (%d), local-model edit.** %s: the constructor r
      '`??_G` copy called `??1CCreatureActionBase` where retail calls 0x0062E900 `??1CCombatActionBase@@UAE@XZ`. One added declaration makes the copy',
      'IDENTICAL to the parent\'s; the constructor leaf is unchanged (LEAFEQ.tsv). This is the local-model edit, not a port onto engine/CCombatActionBase.h', '(the tool does not attempt that port).', '']
 if arows: t += ['**Autoport rows (%d).** ' % len(arows) + ', '.join('0x%s `%s`' % (a.upper(), s) for a, s in arows) + '.', '']
+brec = [a for a in sorted(R) if R[a]['route'] == 'B' and R[a].get('kit') == KIT and a in {r[0] for r in mv}]
+if brec: t += ['**Binder declaration ports (%d records).** ' % len(brec) + ', '.join('0x%s `%s` (binder rows %s)' % (a.upper(), R[a]['dec']['new_symbol'], ' '.join('0x' + o.upper() for o, _ in R[a].get('binders', []))) for a in brec) +
+               '. Edit (hport/brebind.py): each binder row calls the class member through its PDB declaration (shared header, a guarded add-only opt-in where the header lacked it, or the row\'s own class where no shared header exists) instead of a stand-in; whole object equal under the rename (objeq_rename), log `logs/brebind.jsonl`.', '']
 if rrows: t += ['**Plain token respells (%d).** ' % len(rrows) + ', '.join('0x%s `%s`' % (a.upper(), s) for a, s in rrows) + '. Edit: the differing name tokens renamed as whole identifiers in the row\'s own source and test only (`logs/redit.tsv`, plan5 apply_tokens.py); proof: objeq_rename of the whole object.', '']
 if opt:
     t += ['**Header opt-ins (%d): the proof of each added declaration** (full records: `logs/autoport/<address>.json`).' % len(opt)]

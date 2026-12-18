@@ -296,6 +296,41 @@ def prove_override(pp, d, addr, prel=None, flags=None, obj_base=None):
     if q and q['cls'] and q['name'] != d['name'] and 'purecall' not in bn: raise Left('virtual_slot_mismatch', 'base %s slot %d is %s' % (found, i, q['name']))
     return dict(base=found, slot=i, base_decl=based)
 
+def pdb_sets(sym):
+    """the PDB name sets (ghidra_out) that hold the decorated name"""
+    out = []
+    for k, f in (('Ego_r', 'egor_pdb_names.tsv'), ('FableWin', 'fablewin_pdb_names.tsv'), ('Ego_d', 'egod_carved_names.tsv')):
+        p = f'{W}/ghidra_out/{f}'
+        if os.path.exists(p) and subprocess.run(['grep', '-qF', '--', sym, p]).returncode == 0: out.append(k)
+    return out
+def prove_new_virtual(prel, flags, d, addr, sym, optin, obj_base):
+    """Owner rule 2026-12-18 (EXTRA_RULES, proven new virtuals), conditions (a) and (b): the row's address sits at slot N of the class's
+    primary retail vftable (RTTI COL offset 0), and with the opt-in on VC7.1 itself places the declaration at slot N: the member pointer
+    `&Class::Name` binds the vcall thunk ??_9Class@@$B<offset>AE, whose offset must be 4 * N (so the declaration, appended after the
+    header's virtuals, shifts no other slot). The name must be virtual in a PDB name set under this class. Raises Left (refused)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vt_slot
+    simple = d['cls'].split('::')[-1]
+    mine = [(va, fs.index(int(addr, 16))) for tn, off, va, fs in vt_slot._tables() if tn in ('.?AV%s@@' % simple, '.?AU%s@@' % simple) and off == 0 and int(addr, 16) in fs]
+    if len(mine) != 1: raise Left('virtual_slot_unproven', 'row address is in %d primary retail vftables of %s' % (len(mine), d['cls']))
+    vft, n = mine[0]
+    sets = pdb_sets(sym)
+    if not sets: raise Left('virtual_slot_unproven', 'the name is in no PDB name set')
+    ps = ', '.join(d['params']) or 'void'
+    tu = '\n'.join(['#define %s' % optin] + prel) + '\nstruct __ap_V : public %s { static const void* __ap_g(); };\ntypedef %s (%s::*__ap_pm)(%s)%s;\n' % (
+        d['cls'], d['ret'] or 'void', d['cls'], ps, ' const' if d['const'] else '') + 'static __ap_pm __ap_v;\nconst void* __ap_V::__ap_g() { __ap_v = &__ap_V::%s; return &__ap_v; }\n' % d['name']
+    src = obj_base + '_vnew.cpp'; obj = obj_base + '_vnew.obj'; open(src, 'w').write(tu)
+    ok, out = cc(src, obj, flags)
+    if not ok: raise Left('virtual_slot_unproven', 'slot probe does not compile: ' + '; '.join('%s %s' % e for e in allerrors(out)[:2])[:200])
+    th = [s['name'] for s in coff(obj)[1].values() if s['name'].startswith('??_9')]
+    und = [undname(x) or '' for x in dict.fromkeys(th)]
+    offs = [int(m.group(1)) for m in (re.search(r"`vcall'\{(\d+),", u) for u in und) if m]
+    if len(offs) != 1: raise Left('virtual_slot_unproven', 'slot probe binds %d vcall thunks' % len(offs))
+    if offs[0] != 4 * n: raise Left('virtual_slot_mismatch', 'the declaration lands at slot %d, retail has the row at slot %d of vftable 0x%08X' % (offs[0] // 4, n, vft))
+    if os.environ.get('HPORT_NEW_VIRTUAL') != '1':   # rule (b) also wants the TPI introducing slot compared; no reader on the lane yet
+        raise Left('virtual_tpi_check_not_automated', 'slot %d of vftable 0x%08X placed exactly; set HPORT_NEW_VIRTUAL=1 once the TPI introducing slot is checked' % (n, vft))
+    return dict(row=addr, cls=d['cls'], slot=n, vftable='0x%08X' % vft, pdb_sets=sets, symbol=sym,
+                evidence='retail RTTI vftable slot %d (COL offset 0) = row address; VC7.1 vcall thunk offset %d with the opt-in on; TPI introducing slot not read by the tool' % (n, offs[0]))
+
 def decl_text(d, pnames):
     ps = ', '.join('%s %s' % (t, n) if n else t for t, n in zip(d['params'], pnames))
     pre = 'static ' if d['static'] else 'virtual ' if d['virtual'] else ''
@@ -421,7 +456,12 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
         pp = cpp(ptu, flags); sp = class_span_in_cpp(pp, tcls)
         if not sp: raise Left('class_not_defined_under_prelude')
         f, ln, cbody, bases = sp
-        if d['virtual'] and not extra_decl: info['override'] = prove_override(pp, d, addr, prel, flags, o('x'))
+        introduce = False
+        if d['virtual'] and not extra_decl:
+            try: info['override'] = prove_override(pp, d, addr, prel, flags, o('x'))
+            except Left as e:
+                if e.reason != 'virtual_not_an_override': raise
+                introduce = True                       # no base declares it: the class introduces the slot (EXTRA_RULES 2026-12-18, proven virtuals)
         if any(q['virtual'] for _, q in sibdecl): raise Left('virtual_sibling_declaration_refused')
         f = f.replace('\\\\', '/').replace('\\', '/')
         if re.match(r'^[a-zA-Z]:', f): f = subprocess.run(['winepath', '-u', f], capture_output=True, text=True, env=V.env()).stdout.strip() or f
@@ -444,6 +484,9 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
         else:
             L[ln - 1:ln - 1] = ['#ifdef %s' % optin, '    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).'] + new + ['#endif']
         open(f, 'w').write('\n'.join(L))
+        if introduce:
+            try: info['virtual_proof'] = prove_new_virtual(prel, flags, d, addr, sym, optin, o('x'))
+            except Left: restore(); raise
         return f, member_names(pp, tcls)
     sig = '%s%s::%s(%s)%s' % (d['ret'] + ' ' if d['ret'] else '', tcls, d['name'], ', '.join(('%s %s' % (t, n)).strip() for t, n in zip(d['params'], pnames)), ' const' if d['const'] else '')
     if fd.get('init'): sig += '\n    ' + fd['init']      # kept as written: base and member names must be the shared header's, else the compile refuses the row
@@ -544,6 +587,8 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
                         except Left as e: reason = (e.reason, e.detail)
                         break
                 if not fixed:
+                    if os.environ.get('AP_ERRLOG') and not reason:
+                        with open(os.environ['AP_ERRLOG'], 'a') as _f: _f.write(json.dumps(dict(addr=addr, errors=es[:60])) + '\n')
                     reason = reason or ('compile', '; '.join('%s %s' % e for e in es[:3])[:300]); break
             else: reason = ('compile_fix_loop', '')
             if reason is None:
