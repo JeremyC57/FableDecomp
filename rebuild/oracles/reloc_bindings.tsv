@@ -2643,14 +2643,8 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?AutoSaveCheckPoint@CWorld@@QAE_NXZ	004a0bb0	0088f910
 ?AutoSave@CWorld@@QAE_N_N@Z	004a0ae0	0088f930
 ?ResetToFrontEnd@CWorld@@QAEXXZ	0049dcc0	0088f970
-?g_cheapHeadLooking@@3EA	013bae1b	0088fae0
-?g_CheapHeadLooking@@3EA	013bae1b	0088faf0
 ?g_quitTavernGame@@3EA	013bae1c	0088fb00
 ?g_QuitTavernGame@@3_NA	013bae1c	0088fb10
-?g_bettingAccept@@3EA	013bae1e	0088fb60
-?g_bettingAccept@@3_NA	013bae1e	0088fb70
-?g_bettingAmount@@3JA	013bae20	007e50c0
-?g_globalTargetingDistanceOffset@@3MA	013bae28	0088fbe0
 ?g_tradingPriceMult@@3HA	013833d4	0088fc00
 ?g_TradingPriceMult@@3MA	013833d4	0088fc10
 ?g_boastingEnabled@@3EA	013833d8	0088fc20
@@ -5970,7 +5964,6 @@ __imp__realloc	01440054	00c90fc0
 ?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z	0051ed80	00438ff0
 ?g_regionNameFadeTime@@3MB	0125a0e4	00639930
 ?GetQuickAccessItemDef@CTCInventory@@QAE?AUCDefPointer@@J@Z	00581ddb	0064b5c1
-?g_bBettingInputEnabled@@3_NA	013bae1d	007e5680
 ?IsSolidToThing@CTCSolidToThing@@QBE_NPBVCThing@@@Z	00770de0	006a8370
 ?find@COpinionDeedMap@@QAE?AUCDeedMapIterator@@ABJ@Z	006c77e0	006c5f80
 ??_7CModeDragonFlying@NCreatureMode@@6B@	0126868c	007437c0
@@ -8486,7 +8479,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??0CThingAICreature@@QAE@XZ	00831f80	00833800
 ?ConstructFromParams@CThingAICreature@@IAE_NJABVC3DVector@@JABVCThingAICreatureInit@@@Z	00830360	00833800
 ?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	0073a8a0	007e4430
-?BestDist@CTCAvoidRegionExit@@2MA	013bae28	007e9250
 ?DistMap@CTCAvoidRegionExit@@2UCDistMap@@A	013baf00	007e9250
 ?g_bMeleeHitsBestAttackTarget@@3_NA	0137574e	007f59f0
 ??$__find@PAPAVCThing@@PAV1@@@YIPAPAVCThing@@PAPAV0@0ABQAV0@ABUrandom_access_iterator_tag@@@Z	007f7970	007f7750
@@ -32016,7 +32008,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?CancelButtonPressed@CTCFishing@@QAEXXZ	007b0cc0	00690b20
 ?ReelInButtonPressed@CTCFishing@@QAEXXZ	007b0ba0	00690b20
 ??$Transfer@UCDefIndexArray@@@CPersistContext@@QAEXPBDAAUCDefIndexArray@@@Z	0074de50	0074b900
-?g_bQueryCreatureHeadPos@@3_NA	013bae1b	00751b30
 ?GetTurningAngles@CTCLook@@AAE_NAAM0@Z	00751e80	007525c0
 ?DeleteData@?$CCountedPointer@VCCardinalSpline@@@@SIXPAX@Z	0075f830	0075fa30
 ?GetTrackPosAtLengthFraction@CTrack@NShape@@QBE?AVC3DVector@@M@Z	00760c40	00760da0
@@ -35662,7 +35653,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?SetVWindow@CRenderManagerCore@@QAEXABVC2DBoxF@@@Z	00a0b560	0069e980
 ?SetVWindowForDeprecatedDrawInterface@CPlayerGui@@QAEXABVC2DBoxF@@@Z	004375f0	0069e980
 ?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@QAEXABVCCamera@@@Z	0069e870	0069e980
-?g_BettingHudEnabled_013bae1d@@3EA	013bae1d	0069e980
 ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A	013b8384	0069e980
 ?g_RenderThrottleEnabled_013b860c@@3EA	013b860c	0069e980
 ?g_RenderThrottlePaused_013b8629@@3EA	013b8629	0069e980
@@ -35913,9 +35903,7 @@ _COS_45	013bad6c	0121ee10
 ?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ	0061ac60	0061b5f0
 ??1CCodeSectionManager@@UAE@XZ	009f1560	009f1540
 ?g_RegistryKeyLocation@@3VCWideString@@A	013bca28	00401fe0
-?g_GlobalTargetingDistanceOffset@@3MA	013bae28	0088fbf0
 ?SetCombatAbility@CTCInterface30@@QAEXM_N@Z	00734210	0089aff0
-?g_bettingAmount@@3HA	013bae20	0088fb80
 ?g_DebugDrawStealth@@3_NA	013b8a80	006aa2e0
 ?Hud_Disable@@YIXPAUCHud@@@Z	00438440	00892050
 ?Hud_Enable@@YIXPAUCHud@@@Z	004374d0	00892050
@@ -44423,7 +44411,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_MouseMovementScale@@3MB	0125b24c	0066f8b0
 ?g_UIList@@3UCGlobalList@@A	013b8a98	0047d78b
 ?g_bCompileFrontendDefinitions@@3_NA	013b8648	00402510
-?g_bettingActive@@3_NA	013bae1d	007e50c0
 ?g_emptyString@@3PADA	0129aaf4	009ecb70
 ?g_flag_013ca7ea@@3_NA	013ca7ea	009bc890
 ?g_flag_013ca7eb@@3_NA	013ca7eb	009bc8a0
@@ -46195,3 +46182,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	00657220
 ?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	0064db2b	00657220
 ??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	0079c4b0	0079c240
+?CheapHeadLooking@CTCAIScratchpad@@2_NA	013bae1b	00751b30

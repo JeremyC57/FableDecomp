@@ -8,7 +8,7 @@
 // Callees: the physics TC's GetFacingAngleXY / GetFacingAngleYZ (virtual slots 63 / 64, +0xFC / +0x100),
 // CThingCreatureBase::GetHeadPos(bool) @ 0x00661B40 (C3DVector by hidden pointer), AngleBetweenPositions @ 0x00661540 and
 // the YZ twin @ 0x00754E70 (`__fastcall` (from, to), float), AngleDifference @ 0x00A441E0 (`__stdcall`, float).
-// Globals: g_bQueryCreatureHeadPos 0x013BAE1B, 1e-4f 0x0129BA3C.
+// Globals: CTCAIScratchpad::CheapHeadLooking 0x013BAE1B, 1e-4f 0x0129BA3C.
 // Shape: IS_THING_ALIVE is the template helper taking `T* const&` (retail tests the pointer in eax and re-reads the member
 // into ecx for the call; a macro or by-value helper keeps it in ecx), CTCLook::GetHeadPos (0x00751B30) is inlined
 // (__forceinline: creature query or the cached copy through the user copy ctor), the three-axis tolerance test is an
@@ -52,7 +52,11 @@ float __fastcall GFGetAngleXYTo(const C3DVector& from, const C3DVector& to);    
 //   and caller 0x00753E90 use it); was the stand-in AngleYZBetweenPositions.
 float __fastcall GFGetAngleYZTo(const C3DVector& from, const C3DVector& to);   // 0x00754E70
 float __fastcall GFGetSignedAngleDifference(float a, float b);                                      // 0x00A441E0; NF303: PDB name, was __stdcall AngleDifference
-extern bool g_bQueryCreatureHeadPos;                                                    // 0x013BAE1B
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE1B binds ?CheapHeadLooking@CTCAIScratchpad@@2_NA (was the descriptive g_bQueryCreatureHeadPos): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 extern const float DELTA_NOTIONAL_ZERO;     // 0x0129BA3C (1e-4f)
 
 #pragma pack(push, 1)
@@ -69,7 +73,7 @@ class CTCLook { public:
     C3DVector           CachedHeadPos;          // +0xa1 (PDB +0xa5)
     FABLE_FORCEINLINE C3DVector GetHeadPos() const
     {
-        if (g_bQueryCreatureHeadPos)
+        if (CTCAIScratchpad::CheapHeadLooking)
             return PParentCreature->GetHeadPos(false);
         return CachedHeadPos;
     }

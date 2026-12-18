@@ -1,0 +1,7 @@
+??$Get@VCTCGamePlayer@@@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBVCTCGamePlayer@@J@Z
+??$Get@VCTCInGameMenu@@@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCInGameMenu@@J@Z
+??0CEnginePrimitivePrepareInfo@@QAE@ABVCInterpolationInfo@@PAVCIEngine@@_NABVCCamera@@@Z
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?HasTC@CThingPlayerCreature@@QBEKJ@Z

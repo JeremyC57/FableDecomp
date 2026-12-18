@@ -97,6 +97,13 @@ struct CRenderManagerCore { void SetVWindow(const C2DBoxF&); };
 // Layout: CTCInGameMenu.h donor size0x118; only its primary vptr slot11
 // DrawPreparePrimitivesForRendering is accessed by this leaf.
 class CTCInGameMenu { public: virtual void v00(){};virtual void v01(){};virtual void v02(){};virtual void v03(){};virtual void v04(){};virtual void v05(){};virtual void v06(){};virtual void v07(){};virtual void v08(){};virtual void v09(){};virtual void v10(){};virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&); };
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE1D binds ?BettingActive@CTCAIScratchpad@@2_NA (was the descriptive g_BettingHudEnabled_013bae1d): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_BETTING.
+#define ETCInterfaceType ETCInterfaceTypeHdr   // the row keeps its own models below
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_BETTING
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef ETCInterfaceType
 // agentNF16: the stand-in CTCMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed 0x0074EE90
 //   idiom); 0x0040F020 / 0x004365B0 are its LowerBound and const LowerBound (NF14 / established spelling; Codex pass 20, both PDBs).
 class CTCBase;
@@ -194,7 +201,6 @@ extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputMa
 extern CRenderManagerCore* g_RenderManagerCore_013b8384;
 extern double VIRTUAL_SCREEN_WIDTH;
 extern double VIRTUAL_SCREEN_HEIGHT;
-extern unsigned char g_BettingHudEnabled_013bae1d;
 
 void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,bool finalPass)
 {
@@ -234,7 +240,7 @@ void NDisplayView::CView3DBase::Render(const CInterpolationInfo& interpolation,b
         if(creature && !creature->Killed && creature->HasTC(0x102)) {
             CTCInGameMenu* menu=creature->Interfaces.Get<CTCInGameMenu>(0x102);
             menu->DrawPreparePrimitivesForRendering(guiPrepare);
-            if(g_BettingHudEnabled_013bae1d) CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().DrawBettingHUD(guiPrepare);
+            if(CTCAIScratchpad::BettingActive) CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().DrawBettingHUD(guiPrepare);
         }
     } else {
         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ClearGui();

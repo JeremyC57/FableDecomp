@@ -8,7 +8,7 @@
 // Callees: the physics TC's GetFacingAngleXY / GetFacingAngleYZ (slots 63 / 64, +0xFC / +0x100), _CIfmod @ 0x00BFEB28 (the
 // intrinsic fmod of WrapAngle), CThingCreatureBase::GetHeadPos(bool) @ 0x00661B40, AngleBetweenPositions @ 0x00661540 and
 // the YZ twin @ 0x00754E70 (`__fastcall`), AngleDifference @ 0x00A441E0 (`__stdcall`), CTCLook::ChangeEyeAngles @ 0x00752200.
-// Globals: g_bQueryCreatureHeadPos 0x013BAE1B, 1e-4f 0x0129BA3C; 0.0f / 1.0f / double 1.0 of WrapAngle.
+// Globals: CTCAIScratchpad::CheapHeadLooking 0x013BAE1B, 1e-4f 0x0129BA3C; 0.0f / 1.0f / double 1.0 of WrapAngle.
 // Shape: the landed GetAnglesFromBodyToPos 0x00751C70 family: IS_THING_ALIVE `T* const&` template, the inline GetHeadPos
 // (creature query or the packed cached copy through the user copy ctor), head facing = WrapAngle(body + HeadAngleRelToBody);
 // the 1e-4 position test is an inline C3DVector::operator!= (written in place, VC lays the recovery arm first); both arms
@@ -22,6 +22,13 @@
 #define FILL10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); \
     virtual void v##n##4(); virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); \
     virtual void v##n##8(); virtual void v##n##9();
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE1B binds ?CheapHeadLooking@CTCAIScratchpad@@2_NA (was the descriptive g_bQueryCreatureHeadPos): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define C3DVector C3DVectorHdr                 // the row keeps its own C3DVector model below
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef C3DVector
 class C3DVector { public:
     float X, Y, Z;
     C3DVector() { }
@@ -63,7 +70,6 @@ FABLE_FORCEINLINE float WrapAngle(float angle)
 float __fastcall GFGetAngleXYTo(const C3DVector& from, const C3DVector& to);     // 0x00661540; NF296: PDB name, was AngleBetweenPositions
 float __fastcall GFGetAngleYZTo(const C3DVector& from, const C3DVector& to);   // 0x00754E70; NF296: PDB name, was AngleYZBetweenPositions
 float __fastcall GFGetSignedAngleDifference(float a, float b);                                      // 0x00A441E0; NF303: PDB name, was __stdcall AngleDifference
-extern bool g_bQueryCreatureHeadPos;                                                    // 0x013BAE1B
 extern const float DELTA_NOTIONAL_ZERO;     // 0x0129BA3C (1e-4f)
 
 FABLE_FORCEINLINE bool C3DVector::operator!=(const C3DVector& o) const
@@ -89,7 +95,7 @@ class CTCLook { public:
     C3DVector           CachedHeadPos;          // +0xa1 (PDB +0xa5)
     FABLE_FORCEINLINE C3DVector GetHeadPos() const
     {
-        if (g_bQueryCreatureHeadPos)
+        if (CTCAIScratchpad::CheapHeadLooking)
             return PParentCreature->GetHeadPos(false);
         return CachedHeadPos;
     }

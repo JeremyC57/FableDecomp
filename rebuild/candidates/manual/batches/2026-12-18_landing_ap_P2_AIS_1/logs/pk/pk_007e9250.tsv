@@ -1,0 +1,8 @@
+# leaf ?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CDistMapIterator@@QAE@PAUSRbNodeBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDistMapIterator@@QBEPAUSDistNode@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CDistMapIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@CDistMapIterator@@SAPAUSRbNodeBase@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??ECDistMapIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CDistMap@@QAE?AUCDistMapIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CDistMap@@QAE?AUCDistMapIterator@@XZ

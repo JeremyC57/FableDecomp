@@ -6,11 +6,16 @@
 //   Catalog label `TreeWalk_FindMaxValue` was an autoname guess.
 // Data: CTCAvoidRegionExit::DistMap (static STLport map<CThing*, float> @ 0x013BAF00: header-node pointer + count;
 //   node colour +0, parent +4, left +8, right +0xc, key +0x10, distance +0x14) and the static best distance float
-//   @ 0x013BAE28 (name not in the PDB lists on disk).
+//   @ 0x013BAE28 (CTCAIScratchpad::GlobalTargetingDistanceOffset, see the naming line below).
 // Shape: begin()..end() with STLport's iterator increment inlined (right subtree's leftmost, else climb while we are the
 //   parent's right child, then the header guard `if (node->right != y) node = y`) as a by-value static helper whose
 //   result is stored back (`mov eax,edx` .. `mov edx,eax`: the member form works on the node in place); `if (d > best) best = d` is
 //   `fcomp ; test ah,41h ; jne` and the float copy goes through eax.
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE28 binds ?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA (was the descriptive CTCAvoidRegionExit::BestDist): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 class CThing;
 
 struct SRbNodeBase {
@@ -59,15 +64,14 @@ struct CDistMap {                                               // STLport map<C
 class CTCAvoidRegionExit {
 public:
     static CDistMap DistMap;                                    // 0x013BAF00
-    static float    BestDist;                                   // 0x013BAE28
     void UpdateBestDist();
 };
 
 void CTCAvoidRegionExit::UpdateBestDist()
 {
-    BestDist = 0.0f;
+    CTCAIScratchpad::GlobalTargetingDistanceOffset = 0.0f;
     for (CDistMapIterator it = DistMap.begin(); it != DistMap.end(); ++it) {
-        if (it->second > BestDist)
-            BestDist = it->second;
+        if (it->second > CTCAIScratchpad::GlobalTargetingDistanceOffset)
+            CTCAIScratchpad::GlobalTargetingDistanceOffset = it->second;
     }
 }

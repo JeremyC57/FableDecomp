@@ -1,0 +1,21 @@
+addr       parity           behav  name
+007e4e30   RELOCATION_MATCH PASS   FrameUpdate
+0088fae0   RELOCATION_MATCH PASS   SetCheapHeadLooking
+0088faf0   RELOCATION_MATCH PASS   GetCheapHeadLooking
+0088fb60   RELOCATION_MATCH PASS   SetBettingAccept
+0088fb70   RELOCATION_MATCH PASS   GetBettingAccept
+0088fb80   RELOCATION_MATCH PASS   SetBettingAmount
+0088fb90   RELOCATION_MATCH PASS   GetBettingAmount
+0088fbe0   RELOCATION_MATCH PASS   SetGlobalTargetingDistanceOffset
+0088fbf0   RELOCATION_MATCH PASS   GetGlobalTargetingDistanceOffset
+
+WINS: 9
+  007e4e30 RELOCATION_MATCH CTCBetting::?FrameUpdate@CTCBetting@@UAEXXZ
+  0088fae0 RELOCATION_MATCH CGameScriptInterface::?SetCheapHeadLooking@CGameScriptInterface@@UAEX_N@Z
+  0088faf0 RELOCATION_MATCH CGameScriptInterface::?GetCheapHeadLooking@CGameScriptInterface@@UAE_NXZ
+  0088fb60 RELOCATION_MATCH CGameScriptInterface::?SetBettingAccept@CGameScriptInterface@@UAEX_N@Z
+  0088fb70 RELOCATION_MATCH CGameScriptInterface::?GetBettingAccept@CGameScriptInterface@@UAE_NXZ
+  0088fb80 RELOCATION_MATCH CGameScriptInterface::?SetBettingAmount@CGameScriptInterface@@UAEXJ@Z
+  0088fb90 RELOCATION_MATCH CGameScriptInterface::?GetBettingAmount@CGameScriptInterface@@UAEJXZ
+  0088fbe0 RELOCATION_MATCH CGameScriptInterface::?SetGlobalTargetingDistanceOffset@CGameScriptInterface@@UAEXM@Z
+  0088fbf0 RELOCATION_MATCH CGameScriptInterface::?GetGlobalTargetingDistanceOffset@CGameScriptInterface@@UAEMXZ

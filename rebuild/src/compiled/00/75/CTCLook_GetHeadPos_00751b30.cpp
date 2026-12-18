@@ -19,7 +19,11 @@ public:
     C3DVector GetHeadPos(bool) const;   // 0x00661B40
 };
 
-extern bool g_bQueryCreatureHeadPos;             // 0x013BAE1B
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE1B binds ?CheapHeadLooking@CTCAIScratchpad@@2_NA (was the descriptive g_bQueryCreatureHeadPos): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
 
 #pragma pack(push, 1)
 class CTCLook { public:
@@ -35,7 +39,7 @@ private:
 
 C3DVector CTCLook::GetHeadPos() const
 {
-    if (g_bQueryCreatureHeadPos)
+    if (CTCAIScratchpad::CheapHeadLooking)
         return PParentCreature->GetHeadPos(false);
     return CachedHeadPos;
 }

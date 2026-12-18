@@ -11,7 +11,7 @@
 //   CSubtitleRenderer::SetText (text + 3 buttons) 0x00492F69, CGameEvent::AddData 0x009F1760, CMainGameComponent::AddGameEvent
 //   0x0041649C / GetCurrentServerFrame 0x00416225; slots 1/3 of the def and of CEnginePersistentPrimitiveBase (Release / NotifyReleased).
 // Globals: PMainGameComponent 0x013B86A0, ConstantFPS 0x01375550, CPlayerGui PClass 0x013B8790, CTCAIScratchpad::BettingActive 0x013BAE1D,
-//   g_bettingAmount 0x013BAE20, g_bettingStartDelaySeconds 0x01384050 (descriptive: no name in any PDB / FSE / string).
+//   CTCAIScratchpad::BettingAmount 0x013BAE20, g_bettingStartDelaySeconds 0x01384050 (descriptive: no name in any PDB / FSE / string).
 // Shape: the L"" button caption is a named local in its own block, so it is built first (into the dead def slot) and destroyed
 //   right after SetText, before the event; the handle loops are the inline CEnginePrimitiveHandle::Clear() (notify at count 1, Reset(0)).
 // Leaf: ?FrameUpdate@CTCBetting@@UAEXXZ
@@ -77,7 +77,7 @@ bool CDefClassBase::GetSubDef<CBettingDef>(CDefPointer<const CBettingDef>* out) 
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCAIScratchpad.h"
 
-extern long g_bettingAmount;                            // 0x013BAE20
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE20 binds ?BettingAmount@CTCAIScratchpad@@2JA (was the descriptive g_bettingAmount): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_BETTING.
 extern long g_bettingStartDelaySeconds;                 // 0x01384050 (descriptive)
 
 void CTCBetting::FrameUpdate()
@@ -89,7 +89,7 @@ void CTCBetting::FrameUpdate()
     if (Active) {
         if (player.GetCurrentMode() != PLAYER_MODE_BETTING)
             player.AddMode(PLAYER_MODE_BETTING, false);
-        g_bettingAmount = 0;
+        CTCAIScratchpad::BettingAmount = 0;
         CDefPointer<const CBettingDef> def;
         if (ParentThing->PeekBaseDef().GetSubDef(&def)) {
             {

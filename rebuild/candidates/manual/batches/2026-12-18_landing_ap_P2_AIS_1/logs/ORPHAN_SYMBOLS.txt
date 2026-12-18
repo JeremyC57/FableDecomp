@@ -1,0 +1,13 @@
+?BestDist@CTCAvoidRegionExit@@2MA	013bae28
+?g_BettingHudEnabled_013bae1d@@3EA	013bae1d
+?g_CheapHeadLooking@@3EA	013bae1b
+?g_GlobalTargetingDistanceOffset@@3MA	013bae28
+?g_bBettingInputEnabled@@3_NA	013bae1d
+?g_bQueryCreatureHeadPos@@3_NA	013bae1b
+?g_bettingAccept@@3EA	013bae1e
+?g_bettingAccept@@3_NA	013bae1e
+?g_bettingActive@@3_NA	013bae1d
+?g_bettingAmount@@3HA	013bae20
+?g_bettingAmount@@3JA	013bae20
+?g_cheapHeadLooking@@3EA	013bae1b
+?g_globalTargetingDistanceOffset@@3MA	013bae28

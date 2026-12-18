@@ -1,0 +1,17 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15730 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ?BestDist@CTCAvoidRegionExit@@2MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_BettingHudEnabled_013bae1d@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CheapHeadLooking@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_GlobalTargetingDistanceOffset@@3MA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bBettingInputEnabled@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bQueryCreatureHeadPos@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bettingAccept@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bettingAccept@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bettingActive@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bettingAmount@@3HA: 0 landed objects define or reference it, 0 not cleared
+  ?g_bettingAmount@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?g_cheapHeadLooking@@3EA: 0 landed objects define or reference it, 0 not cleared
+  ?g_globalTargetingDistanceOffset@@3MA: 0 landed objects define or reference it, 0 not cleared

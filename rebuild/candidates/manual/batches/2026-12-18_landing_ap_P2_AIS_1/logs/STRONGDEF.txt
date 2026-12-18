@@ -1,0 +1,3 @@
+HEAD	007e4e30 (strong) v 0x007E5820 (pickany): ??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z
+HEAD	007e4e30 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	007e4e30 (pickany) v 0x004159E0 (strong): ?AddUBYTE@CGameEvent@@QAEXE@Z

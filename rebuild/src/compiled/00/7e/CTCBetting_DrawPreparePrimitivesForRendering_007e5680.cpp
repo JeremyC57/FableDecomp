@@ -9,7 +9,7 @@
 //   PeekGuiDef 0x00438570 (__fastcall), DrawStatBoxWithText(const CEnginePrimitivePrepareInfo&, vector<
 //   CEnginePrimitiveHandle>&, const C2DVector&, long, const CWideString&, long, unsigned char, bool) 0x00646A46
 //   (__fastcall), ~CWideString 0x0099B510; the def's virtual Destroy (slot 1) on release.
-// Globals: g_bBettingInputEnabled 0x013BAE1D.
+// Globals: CTCAIScratchpad::BettingActive 0x013BAE1D.
 // Layout = Ego_r.pdb CTCBetting with 12-byte retail vectors: BetHandles +0x10, MoneyHandles +0x1C; the betting def's bet
 //   box position +0x28, money box position +0x30 (descriptive); the GUI def's stat-box width +0x2E8 (descriptive).
 // Shape: the def pointer is a zeroed local released by its inline destructor (the null test folds on the path that read
@@ -48,8 +48,16 @@
 #include "engine/Direct3D9Types.h"
 #include "engine/CDisplayManager.h"
 extern CDisplayManager* GPDisplayManager;      // 0x013B8390
-extern bool g_bBettingInputEnabled;             // 0x013BAE1D
 
+// Naming (kit P2_AIS_1, 2026-12-18): 0x013BAE1D binds ?BettingActive@CTCAIScratchpad@@2_NA (was the descriptive g_bBettingInputEnabled): the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FA80..0x0088FC30 read and write it); engine/CTCAIScratchpad.h declares the static member under FABLE_RETAIL_CTCAISCRATCHPAD_BETTING.
+#define CDefPointer CDefPointerHdr   // the row keeps its own models below
+#define CDefClassBase CDefClassBaseHdr
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCAISCRATCHPAD_BETTING
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAIScratchpad.h"
+#undef CDefPointer
+#undef CDefClassBase
 class CEnginePrimitivePrepareInfo;
 
 
@@ -114,7 +122,7 @@ public:
 void CTCBetting::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     CDefPointer<CBettingDef> def;
-    if (g_bBettingInputEnabled) {
+    if (CTCAIScratchpad::BettingActive) {
         if (ParentThing->GetBaseDef()->GetSubDef(&def)) {
             CBettingDef* bettingDef = def.Object;
             NPlayerGui::CStatBar::DrawStatBoxWithText(info, BetHandles,
