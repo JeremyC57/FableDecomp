@@ -1,0 +1,2 @@
+old	new
+?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXPAVCThing@@@Z	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z

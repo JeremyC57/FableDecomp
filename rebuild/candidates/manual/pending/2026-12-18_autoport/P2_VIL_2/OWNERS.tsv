@@ -1,0 +1,5 @@
+address	leaf
+0065b6dd	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z
+0065ce88	?OnInitialActivate@CTCVillage@@UAEXXZ
+0066122a	?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ
+007ee4d0	?OnKill@CTCVillageMember@@UAEXXZ

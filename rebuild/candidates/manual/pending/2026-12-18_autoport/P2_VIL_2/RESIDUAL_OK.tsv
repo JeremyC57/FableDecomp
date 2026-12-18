@@ -1,0 +1,3 @@
+symbol	reason
+?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXPAVCThing@@@Z	respell_batch: the text census greps `CTCVillage::RemoveThingAndUpdateCameraPoints`, which also matches 12 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0065B6DD
+?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXABVCThing@@@Z	respell_batch: the text census greps `CTCVillage::RemoveThingAndUpdateCameraPoints`, which also matches 12 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0065B6DD

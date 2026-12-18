@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/65/CTCVillage_RemoveThingAndUpdateCameraPoints_0065b6dd.cpp	13b9951d4579c6badfb67919d6fe7dcbab90e0c4	128	stage/rebuild/src/compiled/00/65/CTCVillage_RemoveThingAndUpdateCameraPoints_0065b6dd.cpp	replace	38f7f2dce86e809865fc6f3f771554b4912f08e5
+rebuild/src/compiled/00/7e/CTCVillageMember_OnKill_007ee4d0.cpp	9b6ee57ddf9cd827366e217686b1772c1fdff186	26	stage/rebuild/src/compiled/00/7e/CTCVillageMember_OnKill_007ee4d0.cpp	replace	47f445e87bbd69ef47f93f4d6e8ddc05d532cb10
+rebuild/include/engine/CTCVillage.h	28906391500caf325eab9648e302e09eee6c208b	641	stage/rebuild/include/engine/CTCVillage.h	replace	2bede6da6f5cad7f54e4044339283dc4f621423e

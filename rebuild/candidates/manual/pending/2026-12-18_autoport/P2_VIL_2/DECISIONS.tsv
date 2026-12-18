@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0065b6dd	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	pdb	Ego_r.pdb 0x0069E309 / FableWin.pdb 0x0215C07F / Ego_d tc_village.obj; symbol map P1 cf (every name retail references is referenced by the Ego_r donor); the only Ego_r tc_village.obj member without a retail home; the stand-in RemoveThingAndUpdateCameraPoints is in no PDB name set	C
