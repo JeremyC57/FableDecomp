@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00782390	split_fixable	->	agree_pdb	1	?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z
+MOVE	0082e0e0	split_fixable	->	agree_pdb	1	?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ
+MOVE	008571c0	split_fixable	->	agree_pdb	1	?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

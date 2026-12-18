@@ -51,9 +51,9 @@ public:
     bool IsDoorBlockedBy(CThing*);
 #endif
 #ifdef FABLE_RETAIL_CTHINGBUILDING_RESIDENCY
-    // agent wfE10 (row 0x00502E90, chunk 879's SIMDEF text re-based): FableWin.pdb ?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ,
-    // the spelling bound to retail 0x0082E0E0 (rebuild/oracles/reloc_bindings.tsv; Ego_r spells it QAE). Declaration only.
-    bool GetIsAvailableForResidency() const;                             // 0x0082E0E0
+    // agent wfE10 (row 0x00502E90, chunk 879's SIMDEF text re-based); PLAN6 P2_HP_2: Ego_r.pdb (0x00559BB0) and FableWin.pdb (0x01D83E20)
+    // both spell it ?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ (non-const; the self row 0x0072F9E0 view binds it). Declaration only.
+    bool GetIsAvailableForResidency();                                   // 0x0082E0E0
 #endif
     bool IsPointInside(const C3DVector&) const;
 #ifdef FABLE_RETAIL_CTHINGBUILDING_DEFINITION

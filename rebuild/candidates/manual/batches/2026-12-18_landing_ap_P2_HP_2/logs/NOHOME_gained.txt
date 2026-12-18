@@ -1,0 +1,4 @@
+004fb310	??0RandFunc@?A0xcf10fd3f@@QAE@PAK@Z	listed: unbooked, unreached
+004fb310	??RRandFunc@?A0xcf10fd3f@@QAEJJ@Z	listed: unbooked, unreached
+00502e90	??0RandFunc@?A0x888e79b7@@QAE@PAK@Z	listed: unbooked, unreached
+00502e90	??RRandFunc@?A0x888e79b7@@QAEJJ@Z	listed: unbooked, unreached

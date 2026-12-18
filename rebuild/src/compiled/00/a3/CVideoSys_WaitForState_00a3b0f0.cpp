@@ -1,4 +1,5 @@
-// CVideoSys::WaitForState(long state) -- poll IMediaControl::GetState (10 ms timeout) up to 100 times until the graph reports the wanted state
+// Leaf: ?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z
+// CVideoSys::WaitForState(_FilterState state) -- poll IMediaControl::GetState (10 ms timeout) up to 100 times until the graph reports the wanted state
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3B0F0, length 64 bytes. No direct callees (one COM call).
 // Shape: the wanted state in ebx, the counter in esi, the out word in the frame (`lea edx,[esp+10h]`);
 // `do { GetState(10, &current); ++i; } while (current != state && i < 100)` gives the aligned loop head
@@ -8,6 +9,12 @@
 // at +0x20, PlayMode +0x24, State +0x28, RenderVideo +0x2c; the interfaces are modelled as COM vtables
 // (`virtual __stdcall`, `this` pushed) in IDispatch slot order (IMediaControl: Run 7, Pause 8, Stop 9,
 // GetState 10; IMediaPosition: get_Duration 7, get_CurrentPosition 9; IBasicAudio: put_Volume 7).
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CVIDEOSYS
+#define FABLE_RETAIL_CSUBTITLE_STRUCT
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "engine/CVideoSys.h"
+#include "engine/CTextureRenderer.h"
 struct IDispatchRetail {
     virtual long __stdcall QueryInterface(void* iid, void** out);
     virtual unsigned long __stdcall AddRef();
@@ -31,14 +38,8 @@ struct IMediaPosition : IDispatchRetail {
 struct IBasicAudio : IDispatchRetail {
     virtual long __stdcall put_Volume(long volume);                 // slot 7  (+0x1c)
 };
-struct CVideoSys {                            // engine/CVideoSys.h layout (no vptr)
-    void*           GBuilder;                 // +0x00
-    IMediaControl*  MControl;                 // +0x04
-    IMediaPosition* MPosition;                // +0x08
-    void WaitForState(long state);
-};
 
-void CVideoSys::WaitForState(long state)
+void CVideoSys::WaitForState(enum _FilterState state)
 {
     long current;
     long i = 0;

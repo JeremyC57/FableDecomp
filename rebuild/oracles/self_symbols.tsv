@@ -18731,7 +18731,7 @@ address	symbol	status	leaf_given
 00a3aef0	?IsEqualGUID@@YIHABU_GUID@@0@Z	MATCH	?IsEqualGUID@@
 00a3af10	??8@YIHABU_GUID@@0@Z	MATCH	??8@
 00a3af30	??9@YIHABU_GUID@@0@Z	MATCH	??9@
-00a3b0f0	?WaitForState@CVideoSys@@QAEXJ@Z	MATCH	WaitForState
+00a3b0f0	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	MATCH	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z
 00a3b1c0	?Pause@CVideoSys@@QAE_NXZ	RELOCATION_MATCH	?Pause@CVideoSys@@QAE_NXZ
 00a3b1f0	?Stop@CVideoSys@@QAE_NXZ	RELOCATION_MATCH	?Stop@CVideoSys@@QAE_NXZ
 00a3b220	?GetLength@CVideoSys@@QAEMXZ	RELOCATION_MATCH	GetLength

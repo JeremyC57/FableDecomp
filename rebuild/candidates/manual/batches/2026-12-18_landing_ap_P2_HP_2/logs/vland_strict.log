@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004fb310   RELOCATION_MATCH PASS   PeekDefinitionManager
+00502e90   RELOCATION_MATCH PASS   PopulateRegionWithVillagers
+
+WINS: 2
+  004fb310 RELOCATION_MATCH CWorldMap::?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ
+  00502e90 RELOCATION_MATCH CWorldMap::?PopulateRegionWithVillagers@CWorldMap@@QAEXAAVCThing@@@Z

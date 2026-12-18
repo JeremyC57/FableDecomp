@@ -1,5 +1,5 @@
 // CTCActionUseAcceptBoast::OnActionUse(CThing& user) [Ego_r.pdb; was vfunc_28(CThingCreatureBase*)] -- run the base slot, then tell the parent thing's boasting-position component (interface 0x71) that the creature accepted
-// Leaf: OnActionUse
+// Leaf: ?OnActionUse@CTCActionUseAcceptBoast@@UAEXAAVCThing@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007EBBC0, length 96 bytes. Slot 28 of the
 // CTCActionUseAcceptBoast vtable 0x0123F674 (rtti-vtables.tsv).
@@ -14,6 +14,8 @@
 // path's `mov eax,[esp+0Ch]`), so there is no frame of its own.
 // Header note: engine/CTCBoastingPosition.h holds the layout only; the callee is modelled as
 // CTCBoastingPosition_Calls.
+#define FABLE_RETAIL_CTCBOASTINGPOSITION_HPORT_00782390
+#include "engine/CTCBoastingPosition.h"
 class CTCBase;
 class CThingCreatureBase;
 
@@ -42,5 +44,5 @@ void CTCActionUseAcceptBoast::OnActionUse(CThing& thing)
     CTCActionUseBase::OnActionUse(thing);
     CTCBoastingPosition_Calls* position;
     ParentThing->GetTC(TCI_BOASTING_POSITION, &position);
-    position->OnBoastAccepted(creature);
+    reinterpret_cast<CTCBoastingPosition*>(position)->CTCBoastingPosition::OnBoastAccepted(*(creature));
 }

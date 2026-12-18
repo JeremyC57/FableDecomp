@@ -2926,7 +2926,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCombatAction_FallStunned@@6B@	012880e4	008edc10
 ??_7Mass@@6B@	01288230	008ee910
 ?_M_insert_overflow@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@IAEXPAVCoin@@ABV3@ABU__false_type@2@I_N@Z	008f0450	008f0570
-?gcf_helper@@YINPAUS@@@Z	008571c0	008f2c60
 ?g_DragonLandingHeightDrop@@3MB	0128838c	008f3ad0
 ??_7CCreatureAction_DragonRearUpInto@@6B@	0128891c	008f5850
 ?AddRenown@CTCHeroStats@@QAEXJ@Z	0057d8be	008f5bf0
@@ -3752,7 +3751,7 @@ __aulldiv	00bfee00	00a3add0
 ??_7CACompressor@@6B@	0129b424	00a3ae70
 ?resize@CByteVector@@QAEXIABE@Z	00486189	00a3aea0
 ?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	00a3b0f0	00a3b130
-?WaitForState@CVideoSys@@QAEXJ@Z	00a3b0f0	00a3b1c0
+?WaitForState@CVideoSys@@QAEXJ@Z	00a3b0f0	00a3b330
 ?GetProgress@CVideoSys@@QAEMXZ	00a3b2a0	00a3b330
 ?Play@CVideoSys@@QAE_NXZ	00a3b130	00a3b430
 ?Stop@CVideoSys@@QAE_NXZ	00a3b1f0	00a3b430
@@ -23049,7 +23048,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	0077d080	0077cb60
 ?ManualTrigger@CTCTrapBase@@QAEXXZ	00788388	007bdb66
 ?InitialActivate@CTCBase@@UAEXXZ	00686860	007e8820
-?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	00782390	007ebbc0
 ?SetLightDef@CTCLight@@QAEXABV?$CDefPointer@$$CBVCLightDef@@@@@Z	00640e60	007ecee0
 ??0CCreatureAction_GiveItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z	0062d9e0	007ed170
 ?OnUseFailed@CTCInterface1A@@QAEXXZ	005d8e50	007ed870
@@ -40613,7 +40611,6 @@ _fprintf	00bfedf4	00a15890
 ?AddToRelevantBuilding@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@3@PBVCDefinitionManager@@AAVCWorld@@@Z	00502b00	00502e90
 ?AddToWorkBuildingList@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@PAVCThingBuilding@@@Z	005003e0	00502e90
 ?CreateRelevantPersonAndUpdateStats@@YIPAVCThingAICreature@@MMJJAAJ0ABVC3DVector@@ABVCThingAICreatureInit@@PAVCTCVillage@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@4_N@Z	004ff750	00502e90
-?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ	0082e0e0	00502e90
 ?GetRelevantBuilding@@YIPAVCThingBuilding@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@W4ESimBuildingProperty@@_N2@Z	005029a0	00502e90
 ?PopDontPopulateNextLoadedRegion@CWorld@@QAE_NXZ	0049dbd0	00502e90
 ?SetFatherCreature@CThingAICreature@@QAEXPAV1@@Z	005122b0	00502e90
@@ -46176,3 +46173,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	00548790	00548790
 ??1CTextSlider@NUISystem@@UAE@XZ	00549a00	00549a00
 ??_GCTextSlider@NUISystem@@UAEPAXI@Z	0054a440	0054a440
+?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z	00782390	007ebbc0

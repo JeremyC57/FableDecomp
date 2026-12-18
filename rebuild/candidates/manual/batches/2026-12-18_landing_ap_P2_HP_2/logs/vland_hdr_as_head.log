@@ -1,0 +1,16 @@
+addr       parity           behav  name
+007ebbc0   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+007ebbc0   RELOCATION_MATCH PASS   OnActionUse
+008f2c60   WARN GENERIC_STRUCT module=CMainGameComponent (use engine/CMainGameComponent.h)
+008f2c60   WARN STANDIN_LEAF ?GetCurrentFrameFinishTimeApproximation@@YINPAUS@@@Z (catalog CMainGameComponent::GetCurrentFrameFinishTimeApproximation; free function lacks its class)
+008f2c60   RELOCATION_MATCH PASS   GetCurrentFrameFinishTimeApproximation
+00a3b0f0   MATCH            PASS   WaitForState
+00a3b1c0   RELOCATION_MATCH PASS   Pause
+00a3b1f0   RELOCATION_MATCH PASS   Stop
+
+WINS: 5
+  007ebbc0 RELOCATION_MATCH CTCActionUseAcceptBoast::?OnActionUse@CTCActionUseAcceptBoast@@UAEXAAVCThing@@@Z
+  008f2c60 RELOCATION_MATCH CMainGameComponent::?GetCurrentFrameFinishTimeApproximation@@YINPAUS@@@Z
+  00a3b0f0 MATCH CVideoSys::?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z
+  00a3b1c0 RELOCATION_MATCH CVideoSys::?Pause@CVideoSys@@QAE_NXZ
+  00a3b1f0 RELOCATION_MATCH CVideoSys::?Stop@CVideoSys@@QAE_NXZ

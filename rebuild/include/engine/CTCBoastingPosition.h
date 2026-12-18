@@ -45,6 +45,9 @@ FABLE_STATIC_ASSERT(sizeof(CTCBoastingPosition)==0x38);
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CTCBOASTINGPOSITION_HPORT_00782390
+class CThingCreatureBase;   // hport: types the opt-in declaration names
+#endif
 class CTCBoastingPosition {
 public:
 #ifndef FABLE_RETAIL_CTCBOASTINGPOSITION_VSLOTS
@@ -86,6 +89,11 @@ public:
 public:
     virtual bool IsComponentSerialisable() const;  // slot 23, 0x00782650
 public:
+#endif
+#ifdef FABLE_RETAIL_CTCBOASTINGPOSITION_HPORT_00782390
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z).
+public:
+    void OnBoastAccepted(CThingCreatureBase&);
 #endif
 };
 #pragma pack(pop)

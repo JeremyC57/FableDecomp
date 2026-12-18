@@ -1,0 +1,3 @@
+?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ	0082e0e0
+?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	00782390
+?gcf_helper@@YINPAUS@@@Z	008571c0

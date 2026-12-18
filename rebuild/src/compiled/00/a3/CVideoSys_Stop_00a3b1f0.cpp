@@ -8,6 +8,12 @@
 // at +0x20, PlayMode +0x24, State +0x28, RenderVideo +0x2c; the interfaces are modelled as COM vtables
 // (`virtual __stdcall`, `this` pushed) in IDispatch slot order (IMediaControl: Run 7, Pause 8, Stop 9,
 // GetState 10; IMediaPosition: get_Duration 7, get_CurrentPosition 9; IBasicAudio: put_Volume 7).
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CVIDEOSYS
+#define FABLE_RETAIL_CSUBTITLE_STRUCT
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "engine/CVideoSys.h"
+#include "engine/CTextureRenderer.h"
 struct IDispatchRetail {
     virtual long __stdcall QueryInterface(void* iid, void** out);
     virtual unsigned long __stdcall AddRef();
@@ -31,21 +37,14 @@ struct IMediaPosition : IDispatchRetail {
 struct IBasicAudio : IDispatchRetail {
     virtual long __stdcall put_Volume(long volume);                 // slot 7  (+0x1c)
 };
-struct CVideoSys {                            // engine/CVideoSys.h layout (no vptr)
-    void*           GBuilder;                 // +0x00
-    IMediaControl*  MControl;                 // +0x04
-    unsigned char   _pad08[0x20];             // +0x08..+0x27
-    long            State;                    // +0x28 (0 = nothing loaded, 1 playing, 2 paused, 3 stopped)
-    void WaitForState(long state);            // 0x00A3B0F0
-    bool Stop();
-};
+
 
 bool CVideoSys::Stop()
 {
     if (State == 0)
         return 0;
     MControl->Stop();
-    WaitForState(0);
+    WaitForState((_FilterState)0);
     State = 3;
     return 1;
 }
