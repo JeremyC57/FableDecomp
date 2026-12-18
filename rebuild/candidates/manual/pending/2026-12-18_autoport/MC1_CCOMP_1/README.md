@@ -42,3 +42,7 @@ Producer MC1 (missing-code inventory, 2026-12-18). Base commit 52cad2a275 (origi
   pick-any `??0C2DVector@@QAE@ABV0@@Z` copy, listed unbooked (NOHOME_gained.txt), as the landed sibling 0x0052E890 GetPosition does.
 - vtgate2: no row emits a vftable. Link: 0 LNK2005. GAPS.tsv adds nothing (the rows lie in the existing gap after 0x0052F100).
 - The tests are self-contained C++98 models of each body.
+
+## Landing
+- Queue subject: `land: MC1_CCOMP_1, 21 NUISystem::CComponent virtuals (0x0052F1C0..0x0052F3C0) get new manifest rows and byte-matching sources, 21 rows (missing-code kit MC1_CCOMP_1)`
+- Body: `The 21 virtuals sit in vftable 0x0124608C slots with no manifest line, so the full-link probe found their spellings unresolved. Each new row is plain C++ on engine/NUISystem_CComponent.h under its Ego_r + FableWin spelling, as the landed callers already reference it: 21 MATCH, tests PASS, 0 tracker moves (already agree_pdb), 0 LNK2005.`
