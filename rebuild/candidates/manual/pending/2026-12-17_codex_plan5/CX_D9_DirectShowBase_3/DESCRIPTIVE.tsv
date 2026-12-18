@@ -1,0 +1,10 @@
+action	address	symbol	basis	note
+add	00ca5170	?BreakConnect@CRendererInputPin@@UAEJXZ	sdk:DirectShow BaseClasses/renbase.cpp ?BreakConnect@CRendererInputPin@@UAEJXZ	no PDB / RTTI name found; insufficient naming evidence
+add	00ca8b50	?BreakConnect@CBaseInputPin@@UAEJXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?BreakConnect@CBaseInputPin@@UAEJXZ	no PDB / RTTI name found; insufficient naming evidence
+add	00ca9120	?GetSize@CMediaSample@@UAGJXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?GetSize@CMediaSample@@UAGJXZ	no PDB / RTTI name found; insufficient naming evidence
+add	00ca9380	?GetActualDataLength@CMediaSample@@UAGJXZ	sdk:DirectShow BaseClasses/amfilter.cpp ?GetActualDataLength@CMediaSample@@UAGJXZ	no PDB / RTTI name found; insufficient naming evidence
+add	00cadd00	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	sdk:DirectShow BaseClasses/ctlutil.cpp ?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	no PDB / RTTI name found; insufficient naming evidence
+add	00cb0ca0	??1?$CGenericList@VCMsg@@@@QAE@XZ	sdk:DirectShow BaseClasses/wxlist.h ??1?$CGenericList@VCMsg@@@@QAE@XZ	no PDB / RTTI name found; insufficient naming evidence
+add	00cb0d20	??1CAMThread@@UAE@XZ	sdk:DirectShow BaseClasses/wxutil.cpp ??1CAMThread@@UAE@XZ	no PDB / RTTI name found; insufficient naming evidence
+add	00cb0f10	??1CMsgThread@@QAE@XZ	sdk:DirectShow BaseClasses/wxutil.cpp ??1CMsgThread@@QAE@XZ	no PDB / RTTI name found; insufficient naming evidence
+add	00cb1030	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	sdk:DirectShow BaseClasses/wxutil.cpp ?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	no PDB / RTTI name found; insufficient naming evidence

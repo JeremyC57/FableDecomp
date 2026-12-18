@@ -1,0 +1,10 @@
+selection	1	1	same
+size	67	67	same
+value	0	0	same
+bytes	5a8dbec14dba8144f3cc97dc6356a636af33f64c	5a8dbec14dba8144f3cc97dc6356a636af33f64c	same
+relocs	4	4	same
+  reloc	+3	type 6	?g_MaxDetailD@@3JA
+  reloc	+c	type 6	?g_MaxDetailD@@3JA
+  reloc	+17	type 20	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ
+  reloc	+3d	type 6	__real@00000000
+IDENTICAL

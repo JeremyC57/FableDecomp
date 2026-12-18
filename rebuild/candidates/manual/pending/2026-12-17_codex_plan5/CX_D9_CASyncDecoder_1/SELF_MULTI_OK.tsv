@@ -1,0 +1,22 @@
+symbol	address	reason
+??0CASyncDecoder@@QAE@XZ	00c48640	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48640. The original set of addresses is unchanged.
+??0CASyncDecoder@@QAE@XZ	012159e1	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48640. The original set of addresses is unchanged.
+??0CASyncDecoder@@QAE@XZ	012159e9	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48640. The original set of addresses is unchanged.
+??0CASyncDecoder@@QAE@XZ	012159f4	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48640. The original set of addresses is unchanged.
+?Run@CASyncDecoder@@UAEXXZ	00c47f10	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c47f10. The original set of addresses is unchanged.
+?Run@CASyncDecoder@@UAEXXZ	01215910	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c47f10. The original set of addresses is unchanged.
+?Run@CASyncDecoder@@UAEXXZ	01215918	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c47f10. The original set of addresses is unchanged.
+?Run@CASyncDecoder@@UAEXXZ	01215920	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c47f10. The original set of addresses is unchanged.
+?Run@CASyncDecoder@@UAEXXZ	0121592b	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c47f10. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	00c48960	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48960. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	01215850	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48960. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	00c48a00	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48a00. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	01215870	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48a00. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	00c48aa0	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48aa0. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	01215890	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48aa0. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	00c48b40	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48b40. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	012158b0	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48b40. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	00c48be0	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48be0. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	012158d0	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48be0. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	00c48c80	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48c80. The original set of addresses is unchanged.
+?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	012158f0	PLAN5 section 0.4. The existing unwind entries share the leaf of 00c48c80. The original set of addresses is unchanged.

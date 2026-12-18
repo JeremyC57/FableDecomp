@@ -1,0 +1,8 @@
+symbol	address	reason
+??1CMsgThread@@QAE@XZ	00cb0f10	RP-1 and PLAN5 0.4. Same parent 00cb0f10 and existing EH slices at 00cb0f10, 012173a0, 012173ab. Identical set at HEAD.
+??1CMsgThread@@QAE@XZ	012173a0	RP-1 and PLAN5 0.4. Same parent 00cb0f10 and existing EH slices at 00cb0f10, 012173a0, 012173ab. Identical set at HEAD.
+??1CMsgThread@@QAE@XZ	012173ab	RP-1 and PLAN5 0.4. Same parent 00cb0f10 and existing EH slices at 00cb0f10, 012173a0, 012173ab. Identical set at HEAD.
+?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	00cadd00	RP-1 and PLAN5 0.4. Same parent 00cadd00 and existing EH slices at 00cadd00, 01217180. Identical set at HEAD.
+?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	01217180	RP-1 and PLAN5 0.4. Same parent 00cadd00 and existing EH slices at 00cadd00, 01217180. Identical set at HEAD.
+?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	00cb1030	RP-1 and PLAN5 0.4. Same parent 00cb1030 and existing EH slices at 00cb1030, 012173c0. Identical set at HEAD.
+?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	012173c0	RP-1 and PLAN5 0.4. Same parent 00cb1030 and existing EH slices at 00cb1030, 012173c0. Identical set at HEAD.

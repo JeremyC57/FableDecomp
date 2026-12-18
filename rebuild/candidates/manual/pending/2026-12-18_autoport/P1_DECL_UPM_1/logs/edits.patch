@@ -1,0 +1,175 @@
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxEffectsDetail_004084b0.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxEffectsDetail_004084b0.cpp
+index e42edf0665..5958af2df4 100644
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxEffectsDetail_004084b0.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxEffectsDetail_004084b0.cpp
+@@ -99,32 +99,7 @@ float CUserProfileManager::GetMaxEffectsDetail() const
+     return 0.0f;
+ }
+ 
+-float CUserProfileManager::GetMaxTextureDetail() const
+-{
+-    if (g_MaxDetailD != -1)
+-        return (float)g_MaxDetailD;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxTextureDetail;
+-    return 0.0f;
+-}
+ 
+-float CUserProfileManager::GetMaxShadowDetail() const
+-{
+-    if (g_MaxDetailB != -1)
+-        return (float)g_MaxDetailB;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxShadowDetail;
+-    return 0.0f;
+-}
+ 
+-float CUserProfileManager::GetMaxMeshDetail() const
+-{
+-    if (g_MaxDetailC != -1)
+-        return (float)g_MaxDetailC;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxMeshDetail;
+-    return 0.0f;
+-}
+\ No newline at end of file
++
++
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxMeshDetail_004085a0.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxMeshDetail_004085a0.cpp
+index 91f62be6b3..3afa3f5414 100644
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxMeshDetail_004085a0.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxMeshDetail_004085a0.cpp
+@@ -89,35 +89,11 @@ CDefPointer<const CConfigOptionsDefaultsDef> CUserProfileManager::GetConfigOptio
+     return result;
+ }
+ 
+-float CUserProfileManager::GetMaxEffectsDetail() const
+-{
+-    if (g_MaxDetailA != -1)
+-        return (float)g_MaxDetailA;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxEffectsDetail;
+-    return 0.0f;
+-}
+ 
+-float CUserProfileManager::GetMaxTextureDetail() const
+-{
+-    if (g_MaxDetailD != -1)
+-        return (float)g_MaxDetailD;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxTextureDetail;
+-    return 0.0f;
+-}
+ 
+-float CUserProfileManager::GetMaxShadowDetail() const
+-{
+-    if (g_MaxDetailB != -1)
+-        return (float)g_MaxDetailB;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxShadowDetail;
+-    return 0.0f;
+-}
++
++
++
+ 
+ float CUserProfileManager::GetMaxMeshDetail() const
+ {
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxShadowDetail_00408550.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxShadowDetail_00408550.cpp
+index 2b49b93063..ed56c0fa5c 100644
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxShadowDetail_00408550.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxShadowDetail_00408550.cpp
+@@ -89,25 +89,9 @@ CDefPointer<const CConfigOptionsDefaultsDef> CUserProfileManager::GetConfigOptio
+     return result;
+ }
+ 
+-float CUserProfileManager::GetMaxEffectsDetail() const
+-{
+-    if (g_MaxDetailA != -1)
+-        return (float)g_MaxDetailA;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxEffectsDetail;
+-    return 0.0f;
+-}
+ 
+-float CUserProfileManager::GetMaxTextureDetail() const
+-{
+-    if (g_MaxDetailD != -1)
+-        return (float)g_MaxDetailD;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxTextureDetail;
+-    return 0.0f;
+-}
++
++
+ 
+ float CUserProfileManager::GetMaxShadowDetail() const
+ {
+@@ -119,12 +103,3 @@ float CUserProfileManager::GetMaxShadowDetail() const
+     return 0.0f;
+ }
+ 
+-float CUserProfileManager::GetMaxMeshDetail() const
+-{
+-    if (g_MaxDetailC != -1)
+-        return (float)g_MaxDetailC;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxMeshDetail;
+-    return 0.0f;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxTextureDetail_00408500.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxTextureDetail_00408500.cpp
+index 887518dcad..8054b41b3b 100644
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxTextureDetail_00408500.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_GetMaxTextureDetail_00408500.cpp
+@@ -89,15 +89,7 @@ CDefPointer<const CConfigOptionsDefaultsDef> CUserProfileManager::GetConfigOptio
+     return result;
+ }
+ 
+-float CUserProfileManager::GetMaxEffectsDetail() const
+-{
+-    if (g_MaxDetailA != -1)
+-        return (float)g_MaxDetailA;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxEffectsDetail;
+-    return 0.0f;
+-}
++
+ 
+ float CUserProfileManager::GetMaxTextureDetail() const
+ {
+@@ -109,22 +101,5 @@ float CUserProfileManager::GetMaxTextureDetail() const
+     return 0.0f;
+ }
+ 
+-float CUserProfileManager::GetMaxShadowDetail() const
+-{
+-    if (g_MaxDetailB != -1)
+-        return (float)g_MaxDetailB;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxShadowDetail;
+-    return 0.0f;
+-}
+ 
+-float CUserProfileManager::GetMaxMeshDetail() const
+-{
+-    if (g_MaxDetailC != -1)
+-        return (float)g_MaxDetailC;
+-    CDefPointer<const CConfigOptionsDefaultsDef> def = GetConfigOptionsDefaultsDef();
+-    if (!def.IsNull())
+-        return def->MaxMeshDetail;
+-    return 0.0f;
+-}
+\ No newline at end of file
++

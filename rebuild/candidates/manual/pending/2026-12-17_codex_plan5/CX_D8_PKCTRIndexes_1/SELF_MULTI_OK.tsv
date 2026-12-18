@@ -1,0 +1,5 @@
+symbol	address	reason
+?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	00c24480	RP-1 and PLAN5 0.4. Same parent 00c24480 and existing EH slices at 00c24480, 01212fd0. Identical set at HEAD.
+?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	01212fd0	RP-1 and PLAN5 0.4. Same parent 00c24480 and existing EH slices at 00c24480, 01212fd0. Identical set at HEAD.
+?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	00c24940	RP-1 and PLAN5 0.4. Same parent 00c24940 and existing EH slices at 00c24940, 01213050. Identical set at HEAD.
+?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	01213050	RP-1 and PLAN5 0.4. Same parent 00c24940 and existing EH slices at 00c24940, 01213050. Identical set at HEAD.

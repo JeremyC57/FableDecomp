@@ -1,0 +1,10 @@
+address	unit	reason
+00c62bb0	group:CTCInventoryItem_00c62bb0	The D4 deleting wrapper at 00c62df0 calls this destructor under a stand-in. It cannot be staged here.
+00c62c20	group:CSBAgents_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c62bb0 has a parked D4 caller at 00c62df0.
+00c62c30	group:CVtable_012b938c	Port with the full receiver and its callers. The class destructor 00c62bb0 has a parked D4 caller at 00c62df0.
+00c62c70	group:CSBAgents_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c62bb0 has a parked D4 caller at 00c62df0.
+01216480	group:CTCInventoryItem_00c62bb0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01216492	group:CSBAgents_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+0121649a	group:CSBAgents_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+012164a2	group:CSBAgents_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+012b938c	group:CSBAgents_00c62c70	Both constructor and destructor write this vtable. Slot zero is the D4 deleting wrapper at 00c62df0.

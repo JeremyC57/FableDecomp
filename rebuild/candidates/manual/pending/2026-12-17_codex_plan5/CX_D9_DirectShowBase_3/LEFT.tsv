@@ -1,0 +1,10 @@
+address	unit	reason
+00ca4870	group:CCritSec	Step 6b pre-proof. Existing pick-any in 00ca61d0, 00ca6370, 00ca9690, 00ca9d00, 00cab770, 00cac300, 00caf500, 00caf580. New strong home would conflict. No source or binding changes.
+00ca53c0	class:CBasePin	Step 6b pre-proof. Existing pick-any in 00ca6170, 00ca6180, 00ca6190. New strong home would conflict. No source or binding changes.
+00ca53f0	class:CBasePin	Step 6b pre-proof. Existing pick-any in 00ca6170, 00ca6180, 00ca6190. New strong home would conflict. No source or binding changes.
+00ca5510	group:CBaseInputPin	Step 6b pre-proof. Existing pick-any in 00ca6170, 00ca6180, 00ca6190. New strong home would conflict. No source or binding changes.
+00ca5520	group:CLibraryObject_Retail	Step 6b pre-proof. Existing pick-any in 00ca7080, 00ca7210. New strong home would conflict. No source or binding changes.
+00ca5530	group:CLibraryObject_Retail	Step 6b pre-proof. Existing pick-any in 00ca6c40. New strong home would conflict. No source or binding changes.
+00caa080	group:CSemaphoreOwner_00caa080	Step 6b pre-proof. Strong at 00caa160 and pick-any at 00cabb70. New strong home would conflict. No source or binding changes.
+00ca5540	group:CLibraryObject_Retail	Header policy requires engine/CBaseVideoRenderer.h. The SDK's ThrottleWait sleeps for m_trThrottle / 10000 when positive. The existing header declares the field, but lane B owns the renderer group.
+00ca8090	class:CBasePin	Header policy requires the existing class in engine/CBasePin.h under FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23. Use CompleteConnect(IPin*) as called at 00ca5190. No change to the folded return-zero row.

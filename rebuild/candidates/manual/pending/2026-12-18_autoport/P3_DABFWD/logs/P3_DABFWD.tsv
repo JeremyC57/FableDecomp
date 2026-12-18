@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00657220	FWD	respell	X_self	dabfwd	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	
+0064db2b	FWD	respell	P_self	dabfwd	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	

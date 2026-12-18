@@ -1,0 +1,4 @@
+symbol	reason
+?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ	The qualified substring at 007122b0 belongs to NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate, a different virtual method with leaf ?OnActivate@CActionSummonerLightningAttackTarget@NTCScriptedControl@@UAEXXZ. The old global class member bound by 00c36430 at 00c36340 is absent.
+?sub_00c36240@CClass_00c36240@@UAEXPAUCObject_00c44b40@@@Z	The only outside hit is a comment on line 5 of the 00c44b40 callee identifying its former caller. The actual call runs from 00c36240 to 00c44b40.
+_Forward	The old generic C name belongs to 45 separate self rows at HEAD. No relocation binds _Forward to 00c36480. The only recorded caller of 00c36480 is 00c36c80, which uses ?Method_00c36480@CObject_00c36480@@QAEXXZ and is staged with its target. No outside _Forward text hit refers to this address.

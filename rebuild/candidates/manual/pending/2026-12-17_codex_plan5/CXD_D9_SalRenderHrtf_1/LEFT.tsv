@@ -1,0 +1,23 @@
+address	unit	reason
+012bedcc	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70120	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c701d0	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70a30	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them. The local 18-byte constructor copy differs from its strong home.
+00c701e0	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70480	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70840	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c708a0	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70750	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c705b0	CSalRenderHrtfMMX	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c78970	CSalRenderHrtfMMX	The FIR binder belongs to the renderer class and must change with it.
+012bede0	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70b00	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70bb0	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c71400	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them. The local 18-byte constructor copy differs from its strong home.
+00c70bc0	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70e50	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c71210	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c71270	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c71120	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c70f80	CSalRenderHrtfSSE2	Class-first rename changes the no-RTTI vtgate2 diagnostics without removing them.
+00c7ba00	CSalRenderHrtfSSE2	The FIR binder belongs to the renderer class and must change with it.

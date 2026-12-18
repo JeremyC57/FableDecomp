@@ -1,0 +1,28 @@
+address	unit	reason
+00c491b0	CCodaFrame	00c49ac0 is the parked D4 deleting destructor that calls this frame destructor.
+00c49420	group:CCodaPlayback_00c49420	The slot belongs to the shared streamer model. Port with the owner and its vtable.
+00c49610	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+00c49650	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+00c497e0	group:CCodaFrameStreamer	The binding at 00c49820 changes its context pointer from struct to class in the same unit.
+00c49820	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+00c49a70	group:CMailboxQueue	Both construction and teardown are in the same streamer, including the calls at +0x1c. Apply with the blocked streamer unit.
+00c49b30	group:CMailboxQueue	Both construction and teardown are in the same streamer, including the calls at +0x1c. Apply with the blocked streamer unit.
+00c49ff0	group:CMailbox_00c49ff0	Slot 3 caller 00c49640 is parked in D6. Its use of the return register must remain consistent with Pop.
+01215aa0	group:CMailboxQueue	Both construction and teardown are in the same streamer, including the calls at +0x1c. Apply with the blocked streamer unit.
+01215ac0	group:CMailboxQueue	Both construction and teardown are in the same streamer, including the calls at +0x1c. Apply with the blocked streamer unit.
+01215b9a	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215ba2	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bad	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bb8	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bc3	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bcb	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bdd	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215be5	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bf0	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215bfb	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215c06	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215c0e	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215c19	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.
+01215c70	group:CMailbox_00c49ff0	Slot 3 caller 00c49640 is parked in D6. Its use of the return register must remain consistent with Pop.
+01215c78	group:CMailbox_00c49ff0	Slot 3 caller 00c49640 is parked in D6. Its use of the return register must remain consistent with Pop.
+012b8138	group:CCodaFrameStreamer_00c49650	The deleting destructor 00c4a170 is parked in D4 and still binds the receiver under its old name.

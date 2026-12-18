@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_0064db2b	0064db2b	00657220	respell_batch P3_DABFWD: every binder of this spelling is respelt (00657220)
+add	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	00657220	respell_batch P3_DABFWD: the PDB spelling, bound by 00657220
+add	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	0064db2b	00657220	respell_batch P3_DABFWD: the PDB spelling, bound by 00657220

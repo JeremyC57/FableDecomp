@@ -1,0 +1,14 @@
+address	leaf
+00ca5170	?BreakConnect@CRendererInputPin@@UAEJXZ
+00ca8b50	?BreakConnect@CBaseInputPin@@UAEJXZ
+00ca9120	?GetSize@CMediaSample@@UAGJXZ
+00ca9380	?GetActualDataLength@CMediaSample@@UAGJXZ
+00cadd00	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+00cb0ca0	??1?$CGenericList@VCMsg@@@@QAE@XZ
+00cb0d20	??1CAMThread@@UAE@XZ
+00cb0f10	??1CMsgThread@@QAE@XZ
+00cb1030	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+01217180	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+012173a0	??1CMsgThread@@QAE@XZ
+012173ab	??1CMsgThread@@QAE@XZ
+012173c0	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z

@@ -1,0 +1,9 @@
+symbol	address	reason
+?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	RP-1 and PLAN5 0.4. Same parent 00c36390 and existing EH slices at 00c36390, 01214449. Identical set at HEAD.
+?ClearEmitterCells@CAmbientZone@@QAEXXZ	01214449	RP-1 and PLAN5 0.4. Same parent 00c36390 and existing EH slices at 00c36390, 01214449. Identical set at HEAD.
+?End@CGridCursor@@QAEXXZ	00c36e50	RP-1 and PLAN5 0.4. Same parent 00c36e50 and existing EH slices at 00c36e50, 01214546. Identical set at HEAD.
+?End@CGridCursor@@QAEXXZ	01214546	RP-1 and PLAN5 0.4. Same parent 00c36e50 and existing EH slices at 00c36e50, 01214546. Identical set at HEAD.
+?Restart@CGridCursor@@QAEXXZ	00c36db0	RP-1 and PLAN5 0.4. Same parent 00c36db0 and existing EH slices at 00c36db0, 01214522. Identical set at HEAD.
+?Restart@CGridCursor@@QAEXXZ	01214522	RP-1 and PLAN5 0.4. Same parent 00c36db0 and existing EH slices at 00c36db0, 01214522. Identical set at HEAD.
+?UpdateEmitters@CAmbientZone@@QAEXXZ	00c36340	RP-1 and PLAN5 0.4. Same parent 00c36340 and existing EH slices at 00c36340, 01214437. Identical set at HEAD.
+?UpdateEmitters@CAmbientZone@@QAEXXZ	01214437	RP-1 and PLAN5 0.4. Same parent 00c36340 and existing EH slices at 00c36340, 01214437. Identical set at HEAD.

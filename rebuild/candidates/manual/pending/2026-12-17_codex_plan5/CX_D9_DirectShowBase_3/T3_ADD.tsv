@@ -1,0 +1,3 @@
+source	address	unit	reason
+CX_D9_DirectShowBase_3	0x00CA5540	CBaseVideoRenderer::ThrottleWait	DirectShow renbase.cpp line 1996 and a 44-byte vendor match. The guarded class needs its ThrottleWait declaration beside m_trThrottle. Header-policy refusal on the local model.
+CX_D9_DirectShowBase_3	0x00CA8090	CBasePin::CompleteConnect	DirectShow amfilter.cpp line 1919, inherited call at 00ca5190. Use the declaration guarded by FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23 in engine/CBasePin.h. Header-policy refusal on the local model.

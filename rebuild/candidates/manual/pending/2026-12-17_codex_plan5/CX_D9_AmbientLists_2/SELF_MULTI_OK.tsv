@@ -1,0 +1,15 @@
+symbol	address	reason
+?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z	00c45220	RP-1 and PLAN5 0.4. Original parent 00c45220 and its unchanged cleanup block 01215400 share one source definition. Same pair at HEAD.
+?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z	01215400	RP-1 and PLAN5 0.4. Original parent 00c45220 and its unchanged cleanup block 01215400 share one source definition. Same pair at HEAD.
+?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	00c454e0	RP-1 and PLAN5 0.4. Original parent 00c454e0 and its unchanged cleanup block 01215420 share one source definition. Same pair at HEAD.
+?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	01215420	RP-1 and PLAN5 0.4. Original parent 00c454e0 and its unchanged cleanup block 01215420 share one source definition. Same pair at HEAD.
+?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	00c45590	RP-1 and PLAN5 0.4. Original parent 00c45590 and its unchanged cleanup block 01215440 share one source definition. Same pair at HEAD.
+?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	01215440	RP-1 and PLAN5 0.4. Original parent 00c45590 and its unchanged cleanup block 01215440 share one source definition. Same pair at HEAD.
+?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z	00c47830	RP-1 and PLAN5 0.4. Original parent 00c47830 and its unchanged cleanup block 012156d0 share one source definition. Same pair at HEAD.
+?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z	012156d0	RP-1 and PLAN5 0.4. Original parent 00c47830 and its unchanged cleanup block 012156d0 share one source definition. Same pair at HEAD.
+?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z	00c478e0	RP-1 and PLAN5 0.4. Original parent 00c478e0 and its unchanged cleanup block 012156f0 share one source definition. Same pair at HEAD.
+?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z	012156f0	RP-1 and PLAN5 0.4. Original parent 00c478e0 and its unchanged cleanup block 012156f0 share one source definition. Same pair at HEAD.
+?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	00c47b90	RP-1 and PLAN5 0.4. Original parent 00c47b90 and its unchanged cleanup block 01215710 share one source definition. Same pair at HEAD.
+?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	01215710	RP-1 and PLAN5 0.4. Original parent 00c47b90 and its unchanged cleanup block 01215710 share one source definition. Same pair at HEAD.
+?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	00c47c40	RP-1 and PLAN5 0.4. Original parent 00c47c40 and its unchanged cleanup block 01215730 share one source definition. Same pair at HEAD.
+?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	01215730	RP-1 and PLAN5 0.4. Original parent 00c47c40 and its unchanged cleanup block 01215730 share one source definition. Same pair at HEAD.

@@ -1,0 +1,13 @@
+copy	symbol	home	census	compare	rule_c	rule_d	census_calls_home	comdat_cmp_vs_home
+00408500	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ	004084b0	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x004084B0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+00408550	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ	004084b0	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x004084B0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+004085a0	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ	004084b0	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x004084B0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+004084b0	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ	004085a0	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x004085A0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+00408500	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ	004085a0	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x004085A0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+00408550	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ	004085a0	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x004085A0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+004084b0	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	00408550	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x00408550	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+00408500	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	00408550	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x00408550	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+004085a0	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	00408550	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x00408550	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+004084b0	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ	00408500	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x00408500	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+00408550	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ	00408500	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x00408500	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL
+004085a0	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ	00408500	leaf_no_ref	IDENTICAL SS	comdat_cmp IDENTICAL SS with the home 0x00408500	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking	no	IDENTICAL

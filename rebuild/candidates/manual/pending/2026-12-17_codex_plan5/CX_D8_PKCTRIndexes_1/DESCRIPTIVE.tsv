@@ -1,0 +1,23 @@
+action	address	symbol	basis	note
+add	00c0f680	?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c15540	?TransferAllFrom@CEventIndex@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c23220	?LessByUsersThenAddress@CBusyBufferList@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24480	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24570	?TransferAllFrom@CEventPriorityList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24620	?LessByPriorityThenAddress@CEventPriorityList@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c246d0	?TransferAllFrom@CListeningEventList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24830	?TransferAllFrom@CSoundEventEntryQueue@@UAEXPAV?$PKCTRList@UCSoundEventEntry@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c248e0	?LessByEntryKeyThenAddress@CSoundEventEntryQueue@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24940	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24a30	?TransferAllFrom@CCachedBufferList@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24c80	?TransferAllFrom@CPooledResourceList@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24de0	?TransferAllFrom@CSoundControlList@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24f40	?TransferAllFrom@CEventSampleList@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c24ff0	?LessBySampleThenAddress@CEventSampleList@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c2b270	?TransferAllFrom@CResourceSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c2b3d0	?TransferAllFrom@CResourceKeyIndex@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c2b530	?TransferAllFrom@CResourceOwnerIndex@@UAEXPAV?$PKCTRList@UCResourceEntry@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c2b5e0	?LessByOwnerThenAddress@CResourceOwnerIndex@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c2fee0	?TransferAllFrom@?$CRecordList@USSampleHeader@@@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c30030	?TransferAllFrom@?$CRecordList@USDriverRecord@@@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c30d50	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence

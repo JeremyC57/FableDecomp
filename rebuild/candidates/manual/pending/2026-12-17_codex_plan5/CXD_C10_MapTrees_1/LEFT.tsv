@@ -1,0 +1,7 @@
+address	unit	reason
+004db7be	SuitParts	004e7cc3 is restricted to B and C in SHARED_ROWS. Hold all three methods for a coordinated landing. The previous g08 split also needs 004dd12f, included here. The two outer constructors gained vtable failures in the prior respell. Preserve their own vtable definitions.
+004dd12f	SuitParts	004e7cc3 is restricted to B and C in SHARED_ROWS. Hold all three methods for a coordinated landing. The previous g08 split also needs 004dd12f, included here. The two outer constructors gained vtable failures in the prior respell. Preserve their own vtable definitions.
+004df7ff	SuitParts	004e7cc3 is restricted to B and C in SHARED_ROWS. Hold all three methods for a coordinated landing. The previous g08 split also needs 004dd12f, included here. The two outer constructors gained vtable failures in the prior respell. Preserve their own vtable definitions.
+004dbb49	ContainmentMap	004e0a05 is reserved to P3 under PLAN6 batch P3:R2:001. Return all three names together.
+004dd446	ContainmentMap	004e0a05 is reserved to P3 under PLAN6 batch P3:R2:001. Return all three names together.
+004df974	ContainmentMap	004e0a05 is reserved to P3 under PLAN6 batch P3:R2:001. Return all three names together.

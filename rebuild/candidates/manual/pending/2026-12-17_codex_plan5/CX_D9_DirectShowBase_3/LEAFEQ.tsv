@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cb1030	?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	__ehhandler$?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	__ehhandler$?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+00cb1030	?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	$L356	$L367
+00cb1030	?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	$T369	$T380
+00cb1030	?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	$T376	$T387
+012173c0	$L357	$L368	?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+012173c0	$L357	$L368	__ehhandler$?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	__ehhandler$?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+012173c0	$L357	$L368	$T370	$T381
+012173c0	$L357	$L368	$T377	$T388

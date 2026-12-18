@@ -1,0 +1,9 @@
+action	address	symbol	basis	note
+add	00c48640	??0CASyncDecoder@@QAE@XZ	string:0x012B8038 ".\CASyncDecoder.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c47f10	?Run@CASyncDecoder@@UAEXXZ	string:0x012B8038 ".\CASyncDecoder.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c48960	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+add	00c48a00	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+add	00c48aa0	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+add	00c48b40	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+add	00c48be0	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+add	00c48c80	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence

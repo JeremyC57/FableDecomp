@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?ReleaseInterface@CMediaGraphOwner_00ca5170@@QAEJXZ -> ?BreakConnect@CBaseInputPin@@UAEJXZ	00ca8b50	00ca5170	

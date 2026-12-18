@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00657220	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	pdb	Ego_r.pdb + FableWin.pdb; NPlayerGui::CDrawAbilityButtonsPC vtable 0x0125A7D8 slot 4 (primary); 5-byte jmp to 0x0064DB2B, the base slot 4	TRUTH
+0064db2b	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	pdb	Ego_r.pdb + FableWin.pdb; self already PDB-spelt; its last stand-in binder 0x00657220 (ForwardTarget_0064db2b) respelt	B

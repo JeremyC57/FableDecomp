@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c36340	?OnActivate@CActivator_00c36340@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36340@@QAEXXZ	__ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ
+00c36390	?OnActivate@CActivator_00c36390@@QAEXXZ	?ClearEmitterCells@CAmbientZone@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36390@@QAEXXZ	__ehhandler$?ClearEmitterCells@CAmbientZone@@QAEXXZ
+00c36db0	?OnActivate@CActivator_00c36db0@@QAEXXZ	?Restart@CGridCursor@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36db0@@QAEXXZ	__ehhandler$?Restart@CGridCursor@@QAEXXZ
+00c36e50	?OnActivate@CActivator_00c36e50@@QAEXXZ	?End@CGridCursor@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36e50@@QAEXXZ	__ehhandler$?End@CGridCursor@@QAEXXZ
+01214437	?OnActivate@CActivator_00c36340@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36340@@QAEXXZ	__ehhandler$?UpdateEmitters@CAmbientZone@@QAEXXZ
+01214449	?OnActivate@CActivator_00c36390@@QAEXXZ	?ClearEmitterCells@CAmbientZone@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36390@@QAEXXZ	__ehhandler$?ClearEmitterCells@CAmbientZone@@QAEXXZ
+01214522	?OnActivate@CActivator_00c36db0@@QAEXXZ	?Restart@CGridCursor@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36db0@@QAEXXZ	__ehhandler$?Restart@CGridCursor@@QAEXXZ
+01214546	?OnActivate@CActivator_00c36e50@@QAEXXZ	?End@CGridCursor@@QAEXXZ	__ehhandler$?OnActivate@CActivator_00c36e50@@QAEXXZ	__ehhandler$?End@CGridCursor@@QAEXXZ

@@ -1,0 +1,21 @@
+address	head_leaf	new_leaf	map_old	map_new
+00d15490	?GetParentScript@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d154c0	?OnPersist@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d154d0	?OnPredicateFail@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d159e0	?GetParentScript@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d15a00	?OnPersist@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d15a10	?OnPredicateFail@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16060	?GetParentScript@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d16070	?OnPersist@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d16080	?OnPredicateFail@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16150	?GetParentScript@CBH_Hostage1@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_Hostage1@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d16160	?OnPersist@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d16170	?OnPredicateFail@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16240	?GetParentScript@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d16250	?OnPersist@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d16260	?OnPredicateFail@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16330	?GetParentScript@CBH_Hostage2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_Hostage2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d16340	?OnPersist@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z	?OnPersist@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d16350	?OnPredicateFail@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ
+00d16420	?GetParentScript@CBH_GangLeader@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ	?GetParentScript@CBH_GangLeader@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ
+00d16430	?OnPredicateFail@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ	?OnPredicateFail@CBH_GangLeader@CQ_BountyHuntScript@NScript@@EAEXXZ

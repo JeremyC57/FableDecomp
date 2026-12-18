@@ -1,0 +1,16 @@
+The original 7c stopped because its regenerated label map was empty after the owning COMDAT changed names.
+rename equality 00cb0f10: OBJEQ_RENAME PASS (2 map lines, 6 sections, 16 symbols)
+  00cb1030: $L label lines: kit 1, regenerated 0
+SYMBOL only in HEAD (mapped): $L356 def
+SYMBOL only in new: $L367 def
+SECTION 5 .xdata$x relocations differ (2 v 2): +4 $L356 v $L367
+OBJEQ_RENAME FAIL (4 map lines, 7 sections, 14 symbols)
+[step stop] 05:41:19 +1288s
+CHAIN_STOP objeq_rename 00cb1030
+Whole-object equality under the complete RENAME maps, then 7d on the actual routine and its cleanup block
+00cb1030
+OBJEQ_RENAME PASS (5 map lines, 7 sections, 14 symbols)
+LEAFEQ PASS (197 bytes, 12 relocations, map 5 lines)
+012173c0
+OBJEQ_RENAME PASS (5 map lines, 7 sections, 14 symbols)
+LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)

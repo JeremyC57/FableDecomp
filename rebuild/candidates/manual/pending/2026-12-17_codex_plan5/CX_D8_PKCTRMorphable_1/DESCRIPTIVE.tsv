@@ -1,0 +1,13 @@
+action	address	symbol	basis	note
+add	00c186d0	?IsArray@PKCTRMorphable@@UAEHXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c187a0	?IsTree@PKCTRMorphable@@UAEHXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c17d90	?Reserve@PKCTRMorphable@@UAEXJ@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c17e60	?Add@PKCTRMorphable@@UAEXPAX0@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c17f30	?Remove@PKCTRMorphable@@UAEXPAX0@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c18000	?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c180d0	?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c181a0	?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c18270	?GetCount@PKCTRMorphable@@UAEJXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c18340	?GetFirst@PKCTRMorphable@@UAEPAXXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c18410	?GetLast@PKCTRMorphable@@UAEPAXXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+add	00c184e0	?ForEach@PKCTRMorphable@@UAEXPAX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence

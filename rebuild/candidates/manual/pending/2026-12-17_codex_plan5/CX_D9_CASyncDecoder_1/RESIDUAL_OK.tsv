@@ -1,0 +1,2 @@
+symbol	reason
+?Run@CAsyncDecoder_00c48640@@UAEXXZ	respell_batch: the text census greps `CAsyncDecoder_00c48640::Run`, which also matches 6 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C47F10

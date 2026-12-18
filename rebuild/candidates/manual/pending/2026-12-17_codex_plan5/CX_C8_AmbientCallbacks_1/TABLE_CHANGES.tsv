@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+replace	?Method_00c377a0@CObject_00c377a0@@QAEXXZ -> ?ResetPeak@CSoundResource@@QAEXXZ	00c377a0	00c2a450	
+replace	?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ -> ?UpdateEmitters@CAmbientZone@@QAEXXZ	00c36340	00c36430	
+replace	?Method_00c36480@CObject_00c36480@@QAEXXZ -> ?Restart@CAmbientZone@@QAEXXZ	00c36480	00c36c80	
+replace	?Receive_00c36430@CTarget@@QAEXJ@Z -> ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z	00c36430	00c36cb0	
+replace	_ForwardTarget_00c36390 -> ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480	

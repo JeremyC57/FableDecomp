@@ -1,0 +1,17 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c24480	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	$L346	$L445
+00c24480	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	$T356	$T455
+00c24480	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	$T359	$T458
+00c24480	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	__ehhandler$?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z
+00c24940	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	$L346	$L445
+00c24940	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	$T356	$T455
+00c24940	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	$T359	$T458
+00c24940	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	__ehhandler$?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z
+01212fd0	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	$L347	$L446
+01212fd0	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	$T357	$T456
+01212fd0	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	$T360	$T459
+01212fd0	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z	__ehhandler$?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCSoundEvent@@@@UAEXPAX@Z
+01213050	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	$L347	$L446
+01213050	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	$T357	$T456
+01213050	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	$T360	$T459
+01213050	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	__ehhandler$?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z

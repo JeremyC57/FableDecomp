@@ -1,0 +1,16 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 491 landed candidate objects
+orphan check: symbol cache 491 hits, 0 compiled (/tmp/n2/orphans)
+  ?ForEach@?$PKCTRList@VCAmbientChannel@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCAmbientEvent@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CAmbientEventList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CAmbientTriggerList@@UBEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,5 @@
+address	leaf
+004084b0	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ
+00408500	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ
+00408550	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ
+004085a0	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ

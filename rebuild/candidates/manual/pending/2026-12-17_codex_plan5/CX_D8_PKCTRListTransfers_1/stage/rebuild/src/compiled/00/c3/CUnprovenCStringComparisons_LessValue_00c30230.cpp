@@ -1,0 +1,8 @@
+// CEventCriteriaComparator::LessValue(const void*,const void*) -- Compare two stored strings through original CString comparison.
+// Leaf: ?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z
+// Descriptive. Slot 1 at 012b4b00 and 012b4bd8 tests strict ordering of two values. CBankData at 00c2eed0 builds the CBankRecordList<CEventRecord> in CBankProcessor.h at +0x20 through 00c306d0, which installs 012b4bd8. AddEvent 00c2e8d0 reads its leading criteria CString, compared through 00c0bce0.
+// The existing local CString declaration supplies Compare, absent from engine/CString.h.
+class CString{public:char* m_pchData;int Compare(const char*)const;operator const char*()const{return m_pchData;}};
+class CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*)=0;virtual int LessValue(const void*,const void*)=0;virtual int EqualKey(const void*,const void*)=0;virtual int LessKey(const void*,const void*)=0;virtual ~CUnprovenArrayComparator(){}};
+class CEventCriteriaComparator:public CUnprovenArrayComparator{public:virtual int EqualValue(const void*,const void*);virtual int LessValue(const void*,const void*);virtual int EqualKey(const void*,const void*);virtual int LessKey(const void*,const void*);};
+int CEventCriteriaComparator::LessValue(const void* left,const void* right){const CString* first=(const CString*)left;const CString* second=(const CString*)right;bool result=first->Compare(*second)<0;return result;}

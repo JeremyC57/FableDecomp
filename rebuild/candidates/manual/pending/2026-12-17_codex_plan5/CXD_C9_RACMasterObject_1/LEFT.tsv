@@ -1,0 +1,34 @@
+address	unit	reason
+00c4c2f0	group:CConsoleVariable_00c4cc90	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4c330	group:CMasterObject_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4c370	group:CMasterObject_00c4c370	The D4 deleting wrapper at 00c4ceb0 calls this destructor under a stand-in. It cannot be staged here.
+00c4c440	group:CMasterObject_00c4c7a0	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4c6c0	group:CMasterObject_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4c7a0	group:PKRACMasterObject	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4c8b0	group:CMasterObject_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4cab0	group:CMasterObject_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4cc90	module:C9:0x00C4xxxx	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+00c4cd80	group:CMasterObject_00c4c8b0	Port with the full receiver and its callers. The class destructor 00c4c370 has a parked D4 caller at 00c4ceb0.
+01215f40	group:CMasterObject_00c4c370	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f4b	group:CMasterObject_00c4c370	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f5d	group:CMasterObject_00c4c7a0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f65	group:CMasterObject_00c4c7a0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f6d	group:CMasterObject_00c4c7a0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f75	group:CMasterObject_00c4c7a0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f7d	group:CMasterObject_00c4c7a0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f8f	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215f97	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215fa9	group:PKRACMasterObject	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215fb1	group:PKRACMasterObject	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215fc3	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215fcb	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215fd3	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215fde	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215ff0	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01215ff8	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01216000	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+0121600b	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+0121601d	module:C9:0x0121xxxx	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01216028	module:C9:0x0121xxxx	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+0121603a	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.
+01216042	group:CMasterObject_00c4c8b0	Unwind record tied to the parent in this module. Rebuild its cleanup labels with the parent after D4 coordination.

@@ -1,0 +1,37 @@
+address	unit	reason
+00c2a8c0	group:CDiceGameState	Keep the receiver, callers and full registry lifetime together. The associated deleting wrappers are parked D4 rows.
+00c2a9b0	group:CDiceGameState	Parked D4 wrapper 00c150b0 binds this destructor through an old receiver. Coordinate both rows.
+00c2b220	group:CContainerB_00c2a8c0	Parked D4 wrapper 00c2b640 binds this destructor through an old receiver. Coordinate both rows.
+00c2b380	group:CContainerC_00c2a8c0	Parked D4 wrapper 00c2b660 binds this destructor through an old receiver. Coordinate both rows.
+00c2b4e0	group:CVtable_012b42f8	Parked D4 wrapper 00c2b680 binds this destructor through an old receiver. Coordinate both rows.
+00c2b8f0	group:CVtable_012b4460	Keep the receiver, callers and full registry lifetime together. The associated deleting wrappers are parked D4 rows.
+00c2b940	group:CContainerA_00c2a8c0	Parked D4 wrapper 00c2ba80 binds this destructor through an old receiver. Coordinate both rows.
+00c2b990	group:CVtable_012b4268	Keep the receiver, callers and full registry lifetime together. The associated deleting wrappers are parked D4 rows.
+00c2b9e0	group:CVtable_012b42b0	Keep the receiver, callers and full registry lifetime together. The associated deleting wrappers are parked D4 rows.
+00c2ba30	group:CVtable_012b42f8	Keep the receiver, callers and full registry lifetime together. The associated deleting wrappers are parked D4 rows.
+012135cf	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012135d7	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012135e2	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012135ea	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012135f5	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012135fd	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213608	group:CDiceGameState	Unwind child of 00c2a8c0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+0121361a	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213625	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213630	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+0121363b	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213643	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+0121364b	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213653	group:CDiceGameState	Unwind child of 00c2a9b0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012136d0	group:CContainerB_00c2a8c0	Unwind child of 00c2b220. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012136f0	group:CContainerC_00c2a8c0	Unwind child of 00c2b380. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213710	group:CVtable_012b42f8	Unwind child of 00c2b4e0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213730	group:CVtable_012b4460	Unwind child of 00c2b8f0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213750	group:CContainerA_00c2a8c0	Unwind child of 00c2b940. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213770	group:CVtable_012b4268	Unwind child of 00c2b990. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+01213790	group:CVtable_012b42b0	Unwind child of 00c2b9e0. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012137b0	group:CVtable_012b42f8	Unwind child of 00c2ba30. Regrade the exact cleanup label with its parent after resolving the D4 bindings.
+012b4268	group:CContainerB_00c2a8c0	The table is written in both lifetime paths. Resolve the deleting wrapper in slot 4 and the inline list destructors together.
+012b42b0	group:CContainerC_00c2a8c0	The table is written in both lifetime paths. Resolve the deleting wrapper in slot 4 and the inline list destructors together.
+012b42f8	group:CContainerD_00c2a8c0	The table is written in both lifetime paths. Resolve the deleting wrapper in slot 4 and the inline list destructors together.
+012b4460	group:CContainerA_00c2a8c0	The table is written in both lifetime paths. Resolve the deleting wrapper in slot 4 and the inline list destructors together.

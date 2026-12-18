@@ -1,0 +1,13 @@
+selection	1	1	same
+size	153	153	same
+value	0	0	same
+bytes	60e91b72f824941bdc755bbdee0fd85961fd8a7c	60e91b72f824941bdc755bbdee0fd85961fd8a7c	same
+relocs	7	7	same
+  reloc	+a	type 20	??2@YAPAXI@Z
+  reloc	+27	type 6	??_7CEntityScriptBase@@6B@
+  reloc	+2c	type 20	??0CScriptThing@@QAE@ABV0@@Z
+  reloc	+35	type 6	??_7CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@6B@
+  reloc	+3d	type 20	??0CTimer@@QAE@XZ
+  reloc	+55	type 20	??2@YAPAXI@Z
+  reloc	+6b	type 6	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
+IDENTICAL

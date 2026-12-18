@@ -1,0 +1,93 @@
+old	new	address	note
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	00c39130	the call / reference to 0x00C48640 (respell_batch)
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	00c39130	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	00c47f00	the call / reference to 0x00C48960 (respell_batch)
+?Run@CAsyncDecoder_00c48640@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	00c47f10	the self (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	00c47f10	the call / reference to 0x00C48A00 (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	00c47f10	the call / reference to 0x00C48AA0 (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	00c47f10	the call / reference to 0x00C48B40 (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	00c47f10	the call / reference to 0x00C48BE0 (respell_batch)
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	00c47f10	the call / reference to 0x00C48C80 (respell_batch)
+__ehhandler$?Run@CAsyncDecoder_00c48640@@UAEXXZ	__ehhandler$?Run@CASyncDecoder@@UAEXXZ	00c47f10	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	00c47f10	the call / reference to 0x00C47EC0 (respell_batch)
+?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	00c47f10	the call / reference to 0x00C47EF0 (respell_batch)
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	00c48640	the self (respell_batch)
+__ehhandler$??0CAsyncDecoder_00c48640@@QAE@XZ	__ehhandler$??0CASyncDecoder@@QAE@XZ	00c48640	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	00c48960	the self (respell_batch)
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	00c48960	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	00c48a00	the self (respell_batch)
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	00c48a00	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	00c48aa0	the self (respell_batch)
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	00c48aa0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	00c48b40	the self (respell_batch)
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	00c48b40	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	00c48be0	the self (respell_batch)
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	00c48be0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	00c48c80	the self (respell_batch)
+__ehhandler$?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	00c48c80	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	01214acf	Included parent 00c39130
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	01214acf	Included parent 00c39130
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	01214ad7	Included parent 00c39130
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	01214ad7	Included parent 00c39130
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	01214ae2	Included parent 00c39130
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	01214ae2	Included parent 00c39130
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	01214aed	Included parent 00c39130
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	01214aed	Included parent 00c39130
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	01214afb	Included parent 00c39130
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	01214afb	Included parent 00c39130
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	01214b09	Included parent 00c39130
+??1CAsyncDecoder_00c48640@@QAE@XZ	??1CASyncDecoder@@QAE@XZ	01214b09	Included parent 00c39130
+?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	01215850	Included parent 00c48960
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	01215850	Included parent 00c48960
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	01215870	Included parent 00c48a00
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	01215870	Included parent 00c48a00
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	01215890	Included parent 00c48aa0
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	01215890	Included parent 00c48aa0
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	012158b0	Included parent 00c48b40
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	012158b0	Included parent 00c48b40
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	012158d0	Included parent 00c48be0
+__ehhandler$?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	012158d0	Included parent 00c48be0
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	012158f0	Included parent 00c48c80
+__ehhandler$?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	__ehhandler$?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	012158f0	Included parent 00c48c80
+?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	01215910	Included parent 00c47f10
+?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	01215910	Included parent 00c47f10
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	01215910	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	01215910	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	01215910	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	01215910	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	01215910	Included parent 00c47f10
+?Run@CAsyncDecoder_00c48640@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	01215910	Included parent 00c47f10
+__ehhandler$?Run@CAsyncDecoder_00c48640@@UAEXXZ	__ehhandler$?Run@CASyncDecoder@@UAEXXZ	01215910	Included parent 00c47f10
+?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	01215918	Included parent 00c47f10
+?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	01215918	Included parent 00c47f10
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	01215918	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	01215918	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	01215918	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	01215918	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	01215918	Included parent 00c47f10
+?Run@CAsyncDecoder_00c48640@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	01215918	Included parent 00c47f10
+__ehhandler$?Run@CAsyncDecoder_00c48640@@UAEXXZ	__ehhandler$?Run@CASyncDecoder@@UAEXXZ	01215918	Included parent 00c47f10
+?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	01215920	Included parent 00c47f10
+?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	01215920	Included parent 00c47f10
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	01215920	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	01215920	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	01215920	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	01215920	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	01215920	Included parent 00c47f10
+?Run@CAsyncDecoder_00c48640@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	01215920	Included parent 00c47f10
+__ehhandler$?Run@CAsyncDecoder_00c48640@@UAEXXZ	__ehhandler$?Run@CASyncDecoder@@UAEXXZ	01215920	Included parent 00c47f10
+?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	0121592b	Included parent 00c47f10
+?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	0121592b	Included parent 00c47f10
+?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	0121592b	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	0121592b	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	0121592b	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	0121592b	Included parent 00c47f10
+?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	0121592b	Included parent 00c47f10
+?Run@CAsyncDecoder_00c48640@@UAEXXZ	?Run@CASyncDecoder@@UAEXXZ	0121592b	Included parent 00c47f10
+__ehhandler$?Run@CAsyncDecoder_00c48640@@UAEXXZ	__ehhandler$?Run@CASyncDecoder@@UAEXXZ	0121592b	Included parent 00c47f10
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	012159e1	Included parent 00c48640
+__ehhandler$??0CAsyncDecoder_00c48640@@QAE@XZ	__ehhandler$??0CASyncDecoder@@QAE@XZ	012159e1	Included parent 00c48640
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	012159e9	Included parent 00c48640
+__ehhandler$??0CAsyncDecoder_00c48640@@QAE@XZ	__ehhandler$??0CASyncDecoder@@QAE@XZ	012159e9	Included parent 00c48640
+??0CAsyncDecoder_00c48640@@QAE@XZ	??0CASyncDecoder@@QAE@XZ	012159f4	Included parent 00c48640
+__ehhandler$??0CAsyncDecoder_00c48640@@QAE@XZ	__ehhandler$??0CASyncDecoder@@QAE@XZ	012159f4	Included parent 00c48640

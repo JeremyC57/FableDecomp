@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+004084b0	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ	?GetMaxEffectsDetail@CUserProfileManager@@QBEMXZ
+00408500	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ	?GetMaxTextureDetail@CUserProfileManager@@QBEMXZ
+00408550	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ
+004085a0	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ	?GetMaxMeshDetail@CUserProfileManager@@QBEMXZ

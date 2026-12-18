@@ -1,0 +1,320 @@
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_GetParentScript_00d16060.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_GetParentScript_00d16060.cpp
+index b4bd6f3f07..e58890d9f6 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_GetParentScript_00d16060.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_GetParentScript_00d16060.cpp
+@@ -48,10 +48,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy1(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangDeputy1::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPersist_00d16070.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPersist_00d16070.cpp
+index 8ca25bf06b..0e591db8c5 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPersist_00d16070.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPersist_00d16070.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy1(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangDeputy1::OnPersist(CPersistContext&)
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPredicateFail_00d16080.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPredicateFail_00d16080.cpp
+index 1bb487e998..161d9e5fc3 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPredicateFail_00d16080.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy1_OnPredicateFail_00d16080.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy1(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangDeputy1::OnPredicateFail()
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_GetParentScript_00d16240.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_GetParentScript_00d16240.cpp
+index 8d53636748..43174825c2 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_GetParentScript_00d16240.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_GetParentScript_00d16240.cpp
+@@ -48,10 +48,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy2(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangDeputy2::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPersist_00d16250.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPersist_00d16250.cpp
+index 9c39c24d0f..b1111f60c4 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPersist_00d16250.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPersist_00d16250.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy2(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangDeputy2::OnPersist(CPersistContext&)
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPredicateFail_00d16260.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPredicateFail_00d16260.cpp
+index 861fe08e07..7bd34f57a8 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPredicateFail_00d16260.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangDeputy2_OnPredicateFail_00d16260.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangDeputy2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangDeputy2(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangDeputy2::OnPredicateFail()
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_GetParentScript_00d15490.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_GetParentScript_00d15490.cpp
+index 79d60dc75a..d7f738210a 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_GetParentScript_00d15490.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_GetParentScript_00d15490.cpp
+@@ -51,10 +51,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGruntSpawn::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGruntSpawn(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPersist_00d154c0.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPersist_00d154c0.cpp
+index 6ac1c3d427..2479135a55 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPersist_00d154c0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPersist_00d154c0.cpp
+@@ -53,10 +53,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGruntSpawn::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGruntSpawn(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::OnPersist(CPersistContext&)
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPredicateFail_00d154d0.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPredicateFail_00d154d0.cpp
+index 3d8136b2df..cabcdeae90 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPredicateFail_00d154d0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGruntSpawn_OnPredicateFail_00d154d0.cpp
+@@ -53,10 +53,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGruntSpawn::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGruntSpawn(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::OnPredicateFail()
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_GetParentScript_00d159e0.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_GetParentScript_00d159e0.cpp
+index 46009fed55..cbffbf188c 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_GetParentScript_00d159e0.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_GetParentScript_00d159e0.cpp
+@@ -48,10 +48,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGrunt::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGrunt(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangGrunt::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPersist_00d15a00.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPersist_00d15a00.cpp
+index a0950dd84b..5a7e116065 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPersist_00d15a00.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPersist_00d15a00.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGrunt::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGrunt(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangGrunt::OnPersist(CPersistContext&)
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPredicateFail_00d15a10.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPredicateFail_00d15a10.cpp
+index bd25a0318d..791527f920 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPredicateFail_00d15a10.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangGrunt_OnPredicateFail_00d15a10.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangGrunt::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangGrunt(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangGrunt::OnPredicateFail()
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_GetParentScript_00d16420.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_GetParentScript_00d16420.cpp
+index 8d3f49fa86..d09cc299cc 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_GetParentScript_00d16420.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_GetParentScript_00d16420.cpp
+@@ -54,10 +54,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangLeader::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangLeader(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_GangLeader::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_OnPredicateFail_00d16430.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_OnPredicateFail_00d16430.cpp
+index 83f3d6ee3d..435d0ef8e4 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_OnPredicateFail_00d16430.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHGangLeader_OnPredicateFail_00d16430.cpp
+@@ -56,10 +56,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_GangLeader::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_GangLeader(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_GangLeader::OnPredicateFail()
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_GetParentScript_00d16150.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_GetParentScript_00d16150.cpp
+index 8c1754ab31..87ae728c82 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_GetParentScript_00d16150.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_GetParentScript_00d16150.cpp
+@@ -48,10 +48,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage1(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_Hostage1::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPersist_00d16160.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPersist_00d16160.cpp
+index b89a2e7a5e..a57ab16119 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPersist_00d16160.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPersist_00d16160.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage1(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_Hostage1::OnPersist(CPersistContext&)
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPredicateFail_00d16170.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPredicateFail_00d16170.cpp
+index 3951f4b1f2..5023abbc34 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPredicateFail_00d16170.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage1_OnPredicateFail_00d16170.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage1::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage1(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_Hostage1::OnPredicateFail()
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_GetParentScript_00d16330.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_GetParentScript_00d16330.cpp
+index b31d5bbcc7..cac8cbba22 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_GetParentScript_00d16330.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_GetParentScript_00d16330.cpp
+@@ -48,10 +48,7 @@ public:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage2(parent, data, me));
+-}
++
+ }
+ 
+ CScriptBase* NScript::CQ_BountyHuntScript::CBH_Hostage2::GetParentScript() const
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPersist_00d16340.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPersist_00d16340.cpp
+index 360785c74f..6f58ecbd56 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPersist_00d16340.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPersist_00d16340.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage2(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_Hostage2::OnPersist(CPersistContext&)
+diff --git a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPredicateFail_00d16350.cpp b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPredicateFail_00d16350.cpp
+index e425f02125..ad6004af4e 100644
+--- a/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPredicateFail_00d16350.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBountyHuntScriptCBHHostage2_OnPredicateFail_00d16350.cpp
+@@ -50,10 +50,7 @@ private:
+ };
+ };
+ 
+-CCountedPointer<CEntityScriptBase> __fastcall CQ_BountyHuntScript::CBH_Hostage2::Alloc(CQ_BountyHuntScript& parent, CScriptDataBase* data, const CScriptThing& me)
+-{
+-    return CCountedPointer<CEntityScriptBase>(new CBH_Hostage2(parent, data, me));
+-}
++
+ }
+ 
+ void NScript::CQ_BountyHuntScript::CBH_Hostage2::OnPredicateFail()

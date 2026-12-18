@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00657220	_CDrawAbilityButtonsPC_DrawAbilityList	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	_ForwardTarget_0064db2b	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z

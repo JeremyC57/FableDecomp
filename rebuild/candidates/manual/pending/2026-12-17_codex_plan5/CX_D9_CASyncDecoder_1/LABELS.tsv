@@ -1,0 +1,9 @@
+address	name	evidence
+00c48640	CASyncDecoder::CASyncDecoder	The constructor passes this to the worker thread at 00c355e0. The allocation warning cites CASyncDecoder.cpp line 193 at 00c486b8.
+00c47f10	CASyncDecoder::Run	The worker enters the request loop at 00c47f10 via slot zero at 012b8034. It serves requests posted to the mailbox at decoder offset 0x18.
+00c48960	CDecoderRequestMailbox::ProcessMessage	The stub at 00c47f00 forwards the 64-byte request to the mailbox at decoder offset 0x18.
+00c48a00	CDecoderCloseReplyMailbox::ProcessMessage	Case 2 deletes the stream and sends a four-byte close acknowledgement through the pointer at request offset 0x20.
+00c48aa0	CDecoderSeekReplyMailbox::ProcessMessage	Case 3 posts status, stream position and user data through the seek reply pointer.
+00c48b40	CDecoderReadReplyMailbox::ProcessMessage	Case 4 posts the filled frame, position and user data through the read reply pointer.
+00c48be0	CDecoderOpenReplyMailbox::ProcessMessage	Case 1 posts status, channel count, rate and unit size through the open reply pointer.
+00c48c80	CDecoderExitReplyMailbox::ProcessMessage	Case 5 saves the reply pointer at request offset 0x3c. After the loop it posts a four-byte exit acknowledgement.

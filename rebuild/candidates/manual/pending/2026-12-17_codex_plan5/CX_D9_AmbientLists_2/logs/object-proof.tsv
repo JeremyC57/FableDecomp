@@ -1,0 +1,21 @@
+address	object	leaf
+00c45220	OBJEQ_RENAME PASS (5 map lines, 8 sections, 11 symbols)	LEAFEQ PASS (76 bytes, 5 relocations, map 5 lines)
+00c452f0	OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)	-
+00c453a0	OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)	-
+00c45440	OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)	-
+00c454e0	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+00c45590	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+00c47830	OBJEQ_RENAME PASS (5 map lines, 8 sections, 11 symbols)	LEAFEQ PASS (76 bytes, 5 relocations, map 5 lines)
+00c478e0	OBJEQ_RENAME PASS (5 map lines, 8 sections, 11 symbols)	LEAFEQ PASS (76 bytes, 5 relocations, map 5 lines)
+00c479a0	OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)	-
+00c47a50	OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)	-
+00c47af0	OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)	-
+00c47b90	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+00c47c40	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (175 bytes, 19 relocations, map 5 lines)
+01215400	OBJEQ_RENAME PASS (5 map lines, 8 sections, 11 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+01215420	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+01215440	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+012156d0	OBJEQ_RENAME PASS (5 map lines, 8 sections, 11 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+012156f0	OBJEQ_RENAME PASS (5 map lines, 8 sections, 11 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+01215710	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)
+01215730	OBJEQ_RENAME PASS (5 map lines, 11 sections, 19 symbols)	LEAFEQ PASS (18 bytes, 3 relocations, map 5 lines)

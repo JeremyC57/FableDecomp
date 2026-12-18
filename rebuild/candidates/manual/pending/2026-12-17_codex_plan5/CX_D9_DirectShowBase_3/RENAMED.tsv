@@ -1,0 +1,10 @@
+old_symbol	target
+?DetachTarget@CMediaGraphOwner_00ca5170@@QAEJXZ	00ca5170
+?BreakConnect@CBaseInputPin@@QAEJXZ	00ca8b50
+?GetArgField_00ca9120@CClass_00ca9120@@QAEPAXPBUCTarget@@@Z	00ca9120
+?GetArgField_00ca9380@CClass_00ca9380@@QAEPAXPBUCTarget@@@Z	00ca9380
+?ExecuteTask@CThreadedManager_00cadd00@@QAEJPAX0@Z	00cadd00
+_Forward	00cb0ca0
+??1CWorkerThread_00cb0d20@@QAE@XZ	00cb0d20
+??1CAudioWorker_00cb0f10@@QAE@XZ	00cb0f10
+?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	00cb1030

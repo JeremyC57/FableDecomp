@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c2df40	?Equal@CVtable_012b4788@@UBEHPBUCUnprovenItem_012b4788@@0@Z	?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
+00c2df60	?Less@CVtable_012b4788@@UBEHPBUCUnprovenItem_012b4788@@0@Z	?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
+00c2df80	?EqualToKey@CVtable_012b4788@@UBEHABVCString@@PBUCUnprovenItem_012b4788@@@Z	?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z
+00c2dfa0	?LessThanKey@CVtable_012b4788@@UBEHABVCString@@PBUCUnprovenItem_012b4788@@@Z	?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z

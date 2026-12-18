@@ -1,0 +1,3 @@
+old	new	address	note
+_CDrawAbilityButtonsPC_DrawAbilityList	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	the self (respell_batch)
+_ForwardTarget_0064db2b	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	the call / reference to 0x0064DB2B (respell_batch)

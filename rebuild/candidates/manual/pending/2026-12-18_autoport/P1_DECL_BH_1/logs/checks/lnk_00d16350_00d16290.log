@@ -1,0 +1,14 @@
+00d16290.home.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CEntityScriptBase::OnInterrupted(void)" (?OnInterrupted@CEntityScriptBase@@UAEXXZ)
+00d16290.home.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CEntityScriptBase::OnPredicateFail(void)" (?OnPredicateFail@CEntityScriptBase@@UAEXXZ)
+00d16290.home.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CEntityScriptBase::OnPersist(class CPersistContext &)" (?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z)
+00d16290.home.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CEntityScriptBase::Init(void)" (?Init@CEntityScriptBase@@UAEXXZ)
+00d16290.home.obj : error LNK2019: unresolved external symbol "public: __thiscall CScriptThing::CScriptThing(class CScriptThing const &)" (??0CScriptThing@@QAE@ABV0@@Z) referenced in function "public: __thiscall CEntityScriptBase::CEntityScriptBase(class CGameScriptInterfaceBase &,class CScriptThing const &)" (??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z)
+00d16290.home.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall CEntityScriptBase::~CEntityScriptBase(void)" (??1CEntityScriptBase@@UAE@XZ) referenced in function "public: virtual void * __thiscall CEntityScriptBase::`scalar deleting destructor'(unsigned int)" (??_GCEntityScriptBase@@UAEPAXI@Z)
+00d16290.home.obj : error LNK2001: unresolved external symbol "public: virtual class CScriptBase * __thiscall NScript::CQ_BountyHuntScript::CBH_Hostage2::GetParentScript(void)const " (?GetParentScript@CBH_Hostage2@CQ_BountyHuntScript@NScript@@UBEPAVCScriptBase@@XZ)
+00d16290.home.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_BountyHuntScript::CBH_Hostage2::Main(void)" (?Main@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ)
+00d16290.home.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NScript::CQ_BountyHuntScript::CBH_Hostage2::~CBH_Hostage2(void)" (??1CBH_Hostage2@CQ_BountyHuntScript@NScript@@UAE@XZ) referenced in function "public: virtual void * __thiscall NScript::CQ_BountyHuntScript::CBH_Hostage2::`scalar deleting destructor'(unsigned int)" (??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z)
+LIBC.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function _mainCRTStartup
+LIBC.lib(mbctype.obj) : error LNK2019: unresolved external symbol @__security_check_cookie@4 referenced in function _setSBUpLow
+LIBC.lib(convrtcp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+Z:\tmp\claude-0\s\998039617953\scratchpad\codex_review\kits\P1_DECL_BH_1\_work\obj\lnk_00d16350_00d16290\lnk.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
