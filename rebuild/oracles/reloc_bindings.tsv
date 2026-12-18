@@ -3745,7 +3745,6 @@ _vsprintf	00bfedd0	00a381d0
 ?GetAlignment@CBankFile@@QBEKXZ	009cbb80	00a39c70
 ?Alloc@CCompressorZlib@@CAPAXPAXII@Z	00a3a9c0	00a3aa10
 ?Free@CCompressorZlib@@CAXPAX0@Z	00a3aa00	00a3aa10
-?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	00a3aa40	00a3add0
 ?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ	009b5db0	00a3add0
 __aulldiv	00bfee00	00a3add0
 ??_7CACompressor@@6B@	0129b424	00a3ae70

@@ -1,3 +1,4 @@
+// Leaf: ?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKAAV?$CArray@E@@@Z
 // CCompressorZlib::InternalCompress(const void* source, unsigned long sourceSize, CArray<unsigned char>& out) -- deflate into a byte array sized to the zlib worst case (size + size/100 + 16, refused when that overflows 32 bits), then shrink it to the produced size
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3ADD0, 155 bytes (160 with padding).
 // Callees: __aulldiv 0x00BFEE00 (the 64-bit bound), CArray<unsigned char>::resize(n, const unsigned char&)
@@ -10,6 +11,7 @@
 // 0x51EB851F, shr 5 = / 100). The output buffer is the retail 12-byte CArray {first, last, end}; its data
 // pointer goes through an inline accessor that yields the array object itself when empty (`size ?
 // first : this`, sharing the size subtraction with the size argument).
+#define FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3AA40
 #include "engine/CCompressorZlib.h"
 
 template<class T> class CArray { public:
@@ -37,7 +39,7 @@ unsigned long CCompressorZlib_Retail::InternalCompress(const void* source, unsig
     if (bound > 0xFFFFFFFF)
         return 0;
     out.resize(sourceSize / 100 + sourceSize + 16, 0);
-    unsigned long produced = InternalCompress(source, sourceSize, out.GetData(), out.GetSize());
+    unsigned long produced = reinterpret_cast<CCompressorZlib*>(this)->CCompressorZlib::InternalCompress(reinterpret_cast<void const*>(source), sourceSize, out.GetData(), out.GetSize());
     out.resize(produced, 0);
     out.DeallocateUnusedMemory();
     return produced;

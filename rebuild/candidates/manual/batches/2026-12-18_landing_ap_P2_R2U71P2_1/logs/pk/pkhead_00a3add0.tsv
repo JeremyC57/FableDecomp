@@ -1,0 +1,3 @@
+# leaf ?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKAAV?$CArray@E@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetSize@?$CArray@E@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@?$CArray@E@@QAEPAEXZ

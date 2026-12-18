@@ -82,6 +82,12 @@ public:
     bool          InvalidateOcclusion;                       // +0x34
     bool          NewSceneFlag;                              // +0x35
     unsigned char _pad_0x36[0x2];                            // +0x36
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SELFROWS_P2_R2U71P2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00B2F8E0: ?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z
+public:
+    void CheckVisibilityResult(class CEnginePrimitiveOcclusionInfo & info);
+#endif
 };
 #pragma pack(pop)
 

@@ -133,6 +133,11 @@ public:
     bool                                       Compressing;  // +0x55
     bool                                       ErrorFlag;    // +0x56
     unsigned char                              _pad_0x57[0x1]; // +0x57
+#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3AA40
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z).
+public:
+    unsigned long InternalCompress(void const*, unsigned long, void*, unsigned long);
+#endif
 };
 #pragma pack(pop)
 

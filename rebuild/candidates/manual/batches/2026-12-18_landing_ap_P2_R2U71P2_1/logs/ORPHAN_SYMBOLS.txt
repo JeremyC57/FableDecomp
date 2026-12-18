@@ -1,0 +1,2 @@
+?CheckVisibilityResult@CEnginePrimitiveOcclusionManager_Methods@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2f8e0
+?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	00a3aa40

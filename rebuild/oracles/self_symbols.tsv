@@ -20779,7 +20779,7 @@ address	symbol	status	leaf_given
 00b2f5e0	??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QAEAAVCEngineTextureMorph@@ABU?$pair@JJ@1@@Z	RELOCATION_MATCH	??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@
 00b2f730	?FrameEnd@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	MATCH	?FrameEnd@CEnginePrimitiveOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
 00b2f7c0	?FrameStart@CEnginePrimitiveOcclusionManager_Methods@@QAEXABVCEngineComponentParams@@@Z	RELOCATION_MATCH	FrameStart
-00b2f8e0	?CheckVisibilityResult@CEnginePrimitiveOcclusionManager_Methods@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	RELOCATION_MATCH	CheckVisibilityResult
+00b2f8e0	?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	RELOCATION_MATCH	?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z
 00b2fa40	?Init@CV_BanditTollScript@@QAEXPAUSOcclusionRecord@@@Z	RELOCATION_MATCH	Init
 00b2fac0	?fn_00b2fac0@@YIHPAXHPAUOF@@@Z	RELOCATION_MATCH	GetOccludedFrames
 00b2fae0	?PeekSceneFilterFlags@CEnginePrimitiveOcclusionManager@@EBEKXZ	MATCH	?PeekSceneFilterFlags@CEnginePrimitiveOcclusionManager@@EBEKXZ

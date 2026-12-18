@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00a3add0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a3add0   RELOCATION_MATCH PASS   InternalCompress
+00b2f8e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionInfo (engine/CEnginePrimitiveOcclusionInfo.h)
+00b2f8e0   WARN RELOC_NAME: ?GetResult@CEngineOcclusionManager@@QAEKK_N@Z -> 00b8d0b0 labelled '_global::ReturnZero_ret8_00b8d0b0'
+00b2f8e0   RELOCATION_MATCH PASS   CheckVisibilityResult
+
+WINS: 2
+  00a3add0 RELOCATION_MATCH CCompressorZlib::?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKAAV?$CArray@E@@@Z
+  00b2f8e0 RELOCATION_MATCH CEnginePrimitiveOcclusionManager::?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z
