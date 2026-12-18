@@ -415215,6 +415215,62 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006433d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0087bbd0'
+        Module = 'NCameraModes::CScriptedControl'
+        Source = '00/87/NCameraModesCScriptedControl_IsShortenOnOcclusion_0087bbd0.cpp'
+        TestSource = '00/87/NCameraModesCScriptedControl_IsShortenOnOcclusion_0087bbd0_test.cpp'
+        PassPattern = '0087bbd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0087bbe0'
+        Module = 'NCameraModes::CScriptedControl'
+        Source = '00/87/NCameraModesCScriptedControl_IsStretchAroundHero_0087bbe0.cpp'
+        TestSource = '00/87/NCameraModesCScriptedControl_IsStretchAroundHero_0087bbe0_test.cpp'
+        PassPattern = '0087bbe0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0064427c'
+        Module = 'NPlayerGui::CDrawRenown'
+        Source = '00/64/NPlayerGuiCDrawRenown_ClearPrimitivesIfNecessary_0064427c.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawRenown_ClearPrimitivesIfNecessary_0064427c_test.cpp'
+        PassPattern = '0064427c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00644295'
+        Module = 'NPlayerGui::CDrawMorality'
+        Source = '00/64/NPlayerGuiCDrawMorality_ClearPrimitivesIfNecessary_00644295.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawMorality_ClearPrimitivesIfNecessary_00644295_test.cpp'
+        PassPattern = '00644295_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00733200'
+        Module = 'CTCCombat'
+        Source = '00/73/CTCCombat_DrawPreparePrimitivesForRendering_00733200.cpp'
+        TestSource = '00/73/CTCCombat_DrawPreparePrimitivesForRendering_00733200_test.cpp'
+        PassPattern = '00733200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007f4e70'
+        Module = 'CTCStockItem'
+        Source = '00/7f/CTCStockItem_DrawPreparePrimitivesForRendering_007f4e70.cpp'
+        TestSource = '00/7f/CTCStockItem_DrawPreparePrimitivesForRendering_007f4e70_test.cpp'
+        PassPattern = '007f4e70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0097c730'
+        Module = 'NEntityEvents::CEventCreatureCharging'
+        Source = '00/97/NEntityEventsCEventCreatureCharging_GetType_0097c730.cpp'
+        TestSource = '00/97/NEntityEventsCEventCreatureCharging_GetType_0097c730_test.cpp'
+        PassPattern = '0097c730_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a42810'
+        Module = 'CLipSyncDataBankEntry::CData'
+        Source = '00/a4/CLipSyncDataBankEntryCData_IsResourceLoaded_00a42810.cpp'
+        TestSource = '00/a4/CLipSyncDataBankEntryCData_IsResourceLoaded_00a42810_test.cpp'
+        PassPattern = '00a42810_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

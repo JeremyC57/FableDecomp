@@ -67,6 +67,12 @@ protected:
     virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007F4ED0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_DRAWPREPARE
+    // Add-only opt-in (missing-code kit MC1_SMALLVIRT_1, row 0x007F4E70): Ego_r.pdb / FableWin.pdb
+    // ?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot 11 override (retail
+    // vtable 0x01240C1C slot 11 = 0x007F4E70). Declaration only: no layout change, no new slot.
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&); // 11 0x007F4E70
+#endif
 private:
     bool          ForSale;                                   // +0x0c
     bool          Stealable;                                 // +0x0d

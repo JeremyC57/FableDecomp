@@ -1,0 +1,8 @@
+?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ
+?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ
+?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ
+?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ
+?IsShortenOnOcclusion@CScriptedControl@NCameraModes@@UBE_NXZ
+?IsStretchAroundHero@CScriptedControl@NCameraModes@@UBE_NXZ
