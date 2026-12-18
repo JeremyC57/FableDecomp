@@ -1,0 +1,2 @@
+start	length	name	evidence
+00548f40	599	NUISystem::CTextSlider::ChangeState	MC2_TSL_1: CTextSlider vtable 0x01248A8C slot 48 (0x01248B4C, CComponent::ChangeState(unsigned long)); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start

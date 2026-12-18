@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/54/NUISystemCTextSlider_ChangeState_00548f40.cpp	b9e70e0dc82b4480b352e9e93d60167cde310e9a	83	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_TSL_1/stage/rebuild/src/compiled/00/54/NUISystemCTextSlider_ChangeState_00548f40.cpp	new row source	
+rebuild/tests/00/54/NUISystemCTextSlider_ChangeState_00548f40_test.cpp	50cd078d73a6673a1f9bee3e418814a46340540e	143	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_TSL_1/stage/rebuild/tests/00/54/NUISystemCTextSlider_ChangeState_00548f40_test.cpp	new row test	
