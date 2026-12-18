@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/46/NUISystemCUILocaleGraphicsDef_operator_00462fb1_test.cpp: new local class D (no shared header)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00462fb1   RELOCATION_MATCH PASS   operator=
+
+WINS: 1
+  00462fb1 RELOCATION_MATCH NUISystem::CUILocaleGraphicsDef::??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z

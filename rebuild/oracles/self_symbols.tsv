@@ -31276,3 +31276,4 @@ address	symbol	status	leaf_given
 00413840	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 00413880	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 009f0140	?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z	RELOCATION_MATCH	?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z
+00462fb1	??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z

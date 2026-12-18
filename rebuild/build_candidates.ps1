@@ -415327,6 +415327,13 @@ $catalog = @(
         TestSource = '00/41/global_GConsoleEnableCodeSectionLoading_00413880_test.cpp'
         PassPattern = '00413880_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00462fb1'
+        Module = 'NUISystem::CUILocaleGraphicsDef'
+        Source = '00/46/NUISystemCUILocaleGraphicsDef_operator_00462fb1.cpp'
+        TestSource = '00/46/NUISystemCUILocaleGraphicsDef_operator_00462fb1_test.cpp'
+        PassPattern = '00462fb1_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
