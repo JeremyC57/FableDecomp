@@ -1,5 +1,5 @@
 // NUISystem::CTextSlider::GetValueFromProfile() -- sets the slider's selected / previously selected / start child from the user-profile option its def action names (camera inversion, vibration, tooltips, resolution, refresh rate, antialiasing, ...), and for the display modes also the child count
-// Leaf: ?GetValueFromProfile@CTextSlider@NUISystem@@
+// Leaf: ?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ
 // Names (NF237): the CUserProfileManager getters take the FableWin.pdb public spellings the landed sibling 0x00548B50 binds (each body
 //   reads Ego_r.pdb member offsets, with 12-byte retail vectors): 0x00548630 IsUsingHeadPhones (+0x30), 0x00548650 IsShowingBuddyNames (+0x32),
 //   0x00548670 GetAntialiasing, 0x00548690 IsCameraResetting, 0x005486B0 GetResolution, 0x005486D0 GetRefreshRate, 0x005486F0
@@ -26,6 +26,8 @@
 //   three-store tail, the long options store their value and return (the display modes also set MaxChild). VC7.1 lowers
 //   it to a 0x2B..0x2F table, the 0x53 compare and a byte-indexed table for 0x54..0x143.
 // Naming (NF489 sr489): callee ?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ (int ret; unit with the self 0x00408900)
+
+#include "engine/NUISystem_CTextSlider.h"
 
 class CUserProfileManager {
 public:
@@ -67,18 +69,6 @@ public:
 };
 
 namespace NUISystem {
-class CTextSlider {
-public:
-    unsigned char _pad_0x00[0x15c];
-    unsigned long SelectedChild;                          // +0x15c
-    unsigned long PreviouslySelectedChild;                // +0x160
-    unsigned long StartSelectedChild;                     // +0x164
-    unsigned char _pad_0x168[0x188 - 0x168];
-    long          PDefAction;                             // +0x188 (EActionType)
-    unsigned char _pad_0x18c[0x19c - 0x18c];
-    unsigned long MaxChild;                               // +0x19c
-    void GetValueFromProfile();
-};
 
 void CTextSlider::GetValueFromProfile()
 {

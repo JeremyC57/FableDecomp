@@ -4701,7 +4701,7 @@ address	symbol	status	leaf_given
 005486f0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
 00548710	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ
 00548740	?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ	MATCH	IsCameraResetting
-00548790	?GetValueFromProfile@CTextSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	?GetValueFromProfile@CTextSlider@NUISystem@@
+00548790	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ
 00548b50	?AdjustValueToProfile@CTextSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	AdjustValueToProfile
 005491a0	?RevertValue@CTextSlider@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RevertValue@CTextSlider@NUISystem@@UAEXXZ
 00549a00	??1CTextSlider@NUISystem@@QAE@XZ	RELOCATION_MATCH	??1CTextSlider@NUISystem

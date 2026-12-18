@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00548790   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00548790   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+00548790   WARN RELOC_NAME: ?IsUsingHeadPhones@CUserProfileManager@@QBE_NXZ -> 00548630 labelled 'CUserProfileManager::IsCameraResetting'
+00548790   WARN RELOC_NAME: ?IsShowingBuddyNames@CUserProfileManager@@QBE_NXZ -> 00548650 labelled 'CUserProfileManager::IsCameraResetting'
+00548790   WARN RELOC_NAME: ?GetResolution@CUserProfileManager@@QBEKXZ -> 005486b0 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetRefreshRate@CUserProfileManager@@QBEKXZ -> 005486d0 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetAntialiasing@CUserProfileManager@@QBEKXZ -> 00548670 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ -> 005486f0 labelled 'CEditControlCentre::PeekConnectedToTrackNode'
+00548790   WARN RELOC_NAME: ?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ -> 00548740 labelled 'IsCameraResetting'
+00548790   RELOCATION_MATCH PASS   GetValueFromProfile
+
+WINS: 1
+  00548790 RELOCATION_MATCH NUISystem::CTextSlider::?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ

@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00548790	agree_unverified	->	agree_pdb	1	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

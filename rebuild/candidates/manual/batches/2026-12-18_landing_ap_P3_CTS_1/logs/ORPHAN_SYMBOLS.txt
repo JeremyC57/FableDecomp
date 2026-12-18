@@ -1,0 +1,1 @@
+?GetValueFromProfile@CTextSlider@NUISystem@@QAEXXZ	00548790

@@ -46187,3 +46187,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	00be5d20	00be5d20
 ?Update@CTable@NUISystem@@UAEXM@Z	00550c50	00550c50
 ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ	00557850	00557850
+?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	00548790	00548790
