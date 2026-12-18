@@ -1,0 +1,2 @@
+004fb310 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 00502e90's copy
+004fb310 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 00502e90's copy

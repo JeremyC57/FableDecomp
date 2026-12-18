@@ -1,0 +1,50 @@
+[gate_slot] slot 1 04:40:22 bash /tmp/claude-0/s/998039617953/scratchpad/wt_fable_ap/rebuild/candidates/manual/pending/2026-12-15_plan3/P1_FB310/land_check.sh /tmp/claude-0/s/998039617953/scratchpad/p4a/fb310/g1
+[step 0] 04:40:23 +1s
+[step 0b] 04:40:31 +9s
+[step 0e] 04:40:33 +11s
+header snapshot: 1 staged sources / tests (0 new); HDR_AS_HEAD 0 rows
+[step 1] 04:40:33 +11s
+include_gate: 1 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 2 file(s)
+placeholder_gate: 1 staged files, 0 new placeholder identifiers
+[step 1e] 04:40:35 +13s
+header policy: 1 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 04:40:35 +13s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 1
+[step 2] 04:40:35 +13s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 04:40:36 +14s
+table lines 1 to apply; 0 adds already in the table
+{'delete': 1} misses 0
+multi-target before 43 after 43 new []
+self_symbols lines added 0 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1016, now 1016; widened or new 0
+respelt selves 1; descriptive lines left on an old spelling 0
+[step 3d] 04:40:37 +15s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15803 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled (/tmp/claude-0/s/998039617953/scratchpad/orphan_cache)
+  ?Run_00415fbc@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 04:40:40 +18s
+# residual binders: 0
+[step 4] 04:40:40 +18s
+regrade 1 / 1 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 04:40:45 +23s
+[step 4w] 04:40:45 +23s
+datum witnesses: none
+[step 4p] 04:40:45 +23s
+einit proc anchors: none; einit thunks: none
+[step 5] 04:40:45 +23s
+004fb310 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 00502e90's copy
+004fb310 no-home pick-any copies gained 275: booked and graded EQ 0, listed (unbooked, unreached) 275, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 84 NOADDR 275 NEQ 1 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 1; PK_DEBT copies object-identical to the landed emitter's: 1)
+no-home pick-any copies gained: 0 stopping, 275 listed (unbooked, unreached; NOHOME_gained.txt)
+[step stop] 04:40:50 +28s
+CHAIN_STOP pk NEQ 1; no-home pick-any copies gained that stop: 0

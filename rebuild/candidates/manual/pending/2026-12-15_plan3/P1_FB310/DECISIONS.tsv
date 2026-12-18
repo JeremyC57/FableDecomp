@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+004fb310	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ		Ego_r.pdb + FableWin.pdb name sets; FableWin calls it at the three AddToRelevantBuilding sites of CWorldMap::PopulateRegionWithVillagers; retail body mov ecx,[ecx+0Ch] ; jmp 0x00415FBC = the inline accessor of engine/CWorldMap.h; Option S thin row of 0x00502E90 (leafeq)	A

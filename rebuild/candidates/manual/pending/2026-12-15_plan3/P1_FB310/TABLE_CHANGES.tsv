@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Run_00415fbc@Sub@@QAEXXZ	00415fbc	004fb310	P1_FB310: CWorldMap::PeekDefinitionManager calls the PDB spelling of CMainGameComponent::PeekDefinitionManager, already bound at 00415fbc
