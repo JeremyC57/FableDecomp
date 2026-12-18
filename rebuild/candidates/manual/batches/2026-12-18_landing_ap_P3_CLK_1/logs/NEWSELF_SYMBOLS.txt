@@ -1,0 +1,3 @@
+?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z
+?OnLeftClicked@CClickable@NUISystem@@UAEXXZ
+?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ

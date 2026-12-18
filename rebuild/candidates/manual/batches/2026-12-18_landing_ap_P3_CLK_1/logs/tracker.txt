@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0055acf0	split_fixable	->	agree_pdb	1	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ
+MOVE	0055b8f0	agree_unverified	->	agree_pdb	1	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

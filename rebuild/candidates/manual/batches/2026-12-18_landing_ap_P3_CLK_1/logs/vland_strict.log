@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0055acf0   MATCH            PASS   OnLeftUnclicked
+
+WINS: 1
+  0055acf0 MATCH NUISystem::CClickable::?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ

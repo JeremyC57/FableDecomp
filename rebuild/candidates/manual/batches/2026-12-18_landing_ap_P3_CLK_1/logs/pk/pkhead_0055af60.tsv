@@ -1,0 +1,6 @@
+# leaf ?OnLeftClicked@CClickable_Retail@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CClickableDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@@QBEPAUCClickableDef@@XZ

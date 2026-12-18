@@ -46173,3 +46173,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	00bacec0	00bacec0
 ?GetSizeofClass@CSpotLightDef@@UAEKXZ	004d341e	004d341e
 ?GetSizeofClass@CHighlightItemDef@@UAEKXZ	004d458a	004d458a
+?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z	0055b8f0	0055b8f0

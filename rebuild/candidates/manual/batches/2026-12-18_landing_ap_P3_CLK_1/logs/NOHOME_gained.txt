@@ -1,0 +1,5 @@
+0055af60	??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ	listed: unbooked, unreached
+0055af60	??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ	listed: unbooked, unreached
+0055af60	?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ	listed: unbooked, unreached
+0055af60	?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ	listed: unbooked, unreached
+0055b8f0	??0C2DCoordI@@QAE@JJ@Z	listed: unbooked, unreached

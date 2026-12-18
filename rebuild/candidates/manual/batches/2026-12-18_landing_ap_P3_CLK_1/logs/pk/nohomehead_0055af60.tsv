@@ -1,0 +1,5 @@
+??1CDefPointer@@QAE@XZ
+??CCDefPointer@@QBEPAUCClickableDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CClickableDef@@QAEXXZ

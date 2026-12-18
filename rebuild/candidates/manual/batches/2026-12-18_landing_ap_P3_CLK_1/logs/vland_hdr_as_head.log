@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0055af60   MATCH            PASS   OnLeftClicked
+0055b8f0   RELOCATION_MATCH PASS   IsHovered
+
+WINS: 2
+  0055af60 MATCH NUISystem::CClickable::?OnLeftClicked@CClickable@NUISystem@@UAEXXZ
+  0055b8f0 RELOCATION_MATCH NUISystem::CHoverable::?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z
