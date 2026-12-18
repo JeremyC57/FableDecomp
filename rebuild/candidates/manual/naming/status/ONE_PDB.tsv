@@ -1871,7 +1871,7 @@ address	set	witnessed_by_other_row	symbol
 00654c8f	fablewin	y	??$?0VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@@@Z
 00654cb9	fablewin	y	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
 00654e67	fablewin	y	??$fill@PAVC2DCoordI@@V1@@std@@YIXPAVC2DCoordI@@0ABV1@@Z
-00655180	fablewin	y	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
+00655180	fablewin	y	??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
 0065533c	fablewin	y	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
 0065572d	fablewin	y	??$fill@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABV1@@Z
 006557a0	fablewin	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCDoorDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
@@ -4644,6 +4644,7 @@ address	set	witnessed_by_other_row	symbol
 00a84500	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXABJABV?$CCountedPointer@VCNavConnectorNode@@@@@Z
 00a84e00	fablewin	n	?GetNodeType@CNavSwitchableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
 00a84e10	fablewin	n	?IsSwitchable@CNavSwitchableLeafNode@@UBE_NXZ
+00a84e20	fablewin	n	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a84e30	fablewin	n	?RemoveRegionZero@CNavSwitchableLeafNode@@MAE_NXZ
 00a84f00	fablewin	y	??1CNavSwitchableLeafNode@@UAE@XZ
 00a85010	fablewin	n	??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z
@@ -7546,8 +7547,10 @@ address	set	witnessed_by_other_row	symbol
 0124390c	egod	y	??_7CHeroExperienceDef@@6B@
 01243974	egod	y	??_7CObjectAugmentationsDef@@6B@
 01243a44	egod	y	??_7CCardDef@@6B@
+01244284	egod	y	??_7CIDrawWorldMap@@6B@
 012442dc	egod	y	??_7CWADBank@@6B@
 01244678	egod	y	??_7CThingMapManager@NThingMap@@6B@
+01244ab4	egod	y	??_7CWorldMap@@6BCIDrawWorldMap@@@
 01244aec	egod	y	??_7CWorldMap@@6BCBaseClassNonCopyable@@@
 01244dcc	egod	y	??_7?$CIntelligentPointer@VCThingPhysical@@@@6B@
 01244e84	egod	y	??_7CThingPhysical@@6B@
