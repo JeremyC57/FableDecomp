@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?DestroyDeed@CDeedOwner_006c6010@@QAEXJ@Z	006c59e0	006c6010	respell_batch P2_R2U68P2_1: every binder of this spelling is respelt (006c6010)
+delete	?RemoveCrimeFromVillage@CDeedOwner_006c6010@@QAEXJ@Z	006c5f80	006c6010	respell_batch P2_R2U68P2_1: every binder of this spelling is respelt (006c6010)

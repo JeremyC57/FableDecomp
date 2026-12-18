@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+006c59e0	?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z	pdb	tracker pdb_spelling (naming/status OPEN.tsv); binder rows 0x006C6010 rebound to the class member declaration (hport brebind, whole object equal under the rename)	C
+006c5f80	?RemoveCrimeFromVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z	pdb	tracker pdb_spelling (naming/status OPEN.tsv); binder rows 0x006C6010 rebound to the class member declaration (hport brebind, whole object equal under the rename)	C
