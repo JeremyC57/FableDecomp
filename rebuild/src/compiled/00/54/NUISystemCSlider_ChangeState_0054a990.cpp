@@ -23,6 +23,11 @@ class CRGBColour { public:
     CRGBColour(const CRGBColour& c) : B(c.B), G(c.G), R(c.R), A(c.A) {}
 };
 #include "engine/CCountedPointer.h"
+#define C2DVector C2DVectorHdr
+#define CRGBColour CRGBColourHdr
+#include "engine/NUISystem_CChangingStateComponent.h"
+#undef C2DVector
+#undef CRGBColour
 template <class T> struct CRetailVector {        // STLport vector (12 bytes)
     T* _M_start;
     T* _M_finish;
@@ -56,14 +61,13 @@ struct CChangingStateComponent : IPrimary_0054a990, CObserver, ISecondaryB_0054a
     unsigned char _pad1c[0x87 - 0x1c];
     bool Selectable;                                     // +0x87
     unsigned char _pad88[0x188 - 0x88];
-    void ChangeState(unsigned long state);               // 0x0052CF40
 };
 namespace NUISystem { class CAction; }
 namespace NUISystem { class CManager { public:
     virtual void v000(); virtual void v001();
-    virtual void AddObserver(CObserver* observer);       // slot 2 (+0x08)
+    virtual void AddObserver(::CObserver* observer);       // slot 2 (+0x08)
     virtual void v003(); virtual void v004();
-    virtual void RemoveObserver(CObserver* observer);    // slot 5 (+0x14)
+    virtual void RemoveObserver(::CObserver* observer);    // slot 5 (+0x14)
     virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010();
     virtual void v011(); virtual void v012(); virtual void v013();
     virtual void ExecuteAction(const CCountedPointer<NUISystem::CAction>& action);   // slot 14 (+0x38)
@@ -87,7 +91,7 @@ static FABLE_FORCEINLINE bool Differs(const C2DVector& a, const C2DVector& b)
     return !(fabs(a.X - b.X) <= 0.0001f) || !(fabs(a.Y - b.Y) <= 0.0001f);
 }
 #pragma pack(push, 1)
-class CSlider : public CChangingStateComponent { public:
+class CSlider : public ::CChangingStateComponent { public:
     unsigned char _pad188[0x18c - 0x188];
     C2DVector     Min;                           // +0x18c
     C2DVector     Max;                           // +0x194
@@ -100,7 +104,7 @@ class CSlider : public CChangingStateComponent { public:
     CRetailVector<CCountedPointer<CAction> > Actions;   // +0x1c0
     unsigned char _pad1cc[0x1e0 - 0x1cc];
     C2DVector     PreviousValue;                 // +0x1e0
-    CComponent*   PAcceptButton;                 // +0x1e8
+    ::CComponent* PAcceptButton;                 // +0x1e8
     virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04(); virtual void d05();
     virtual void d06(); virtual void d07(); virtual void d08(); virtual void d09(); virtual void d10(); virtual void d11();
     virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17();
@@ -148,7 +152,7 @@ void CSlider::ChangeState(unsigned long state)
         }
         UpdateValue();
         StartValue = Value;
-        CChangingStateComponent::ChangeState(state);
+        reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::ChangeState(state);
         break;
     case 3:
         CManager::GetInstance()->AddObserver(this);
@@ -156,7 +160,7 @@ void CSlider::ChangeState(unsigned long state)
         ObserveEvent(4);
         ObserveEvent(0x14);
         ObserveEvent(0x15);
-        CChangingStateComponent::ChangeState(state);
+        reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::ChangeState(state);
         break;
     case 5:
         UpdateValue();
@@ -166,11 +170,11 @@ void CSlider::ChangeState(unsigned long state)
             colour.A = 0x80;
             PAcceptButton->ChangeColour(colour, 0.2f, false);
         }
-        CChangingStateComponent::ChangeState(state);
+        reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::ChangeState(state);
         break;
     default:
         CManager::GetInstance()->RemoveObserver(this);
-        CChangingStateComponent::ChangeState(state);
+        reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::ChangeState(state);
         break;
     }
     if (Max.X == Min.X)

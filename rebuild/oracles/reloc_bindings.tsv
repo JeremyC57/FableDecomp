@@ -1091,7 +1091,6 @@ __stricmp	00bfeba8	004fb880
 ??_7CTextContainer@NUISystem@@6BCEventSinkInterface@1@@	01248034	00546d30
 ??_7CTextContainer@NUISystem@@6BCObserver_Retail@1@@	0124803c	00546d30
 ?GetDataFromDef@CTextContainer@NUISystem@@QAEXXZ	00546cd0	00546d30
-?Initialise@CChangingStateComponent@@QAEXXZ	0052c730	00547360
 ??_7CSwappingStateComponent@NUISystem@@6BCComponentInterface@1@@	012485ac	00547600
 ??_7CSwappingStateComponent@NUISystem@@6BCEventSinkInterface@1@@	0124857c	00547600
 ??_7CSwappingStateComponent@NUISystem@@6BCObserver_Retail@1@@	01248584	00547600
@@ -1228,8 +1227,6 @@ _puts	00bfeaf2	00565360
 ?vb_helper@@YIXPAX@Z	00572636	0057462c
 @FableVectorBool_BaseDtor_00572636@4	00572636	0057463b
 ?AddExperienceSpend@CTCInventoryExperience@@QAEXXZ	0057462c	00574647
-?ProcessButtonAHeld@CTCInventoryBase@@QAEXXZ	005bc65b	00574647
-?ProcessButtonXHeld@CTCInventoryBase@@QAEXXZ	005bc68e	0057469f
 ?RemoveExperienceSpend@CTCInventoryExperience@@QAEXXZ	0057463b	0057469f
 ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	005747a3	00576c0b
 ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	005746f7	00576c0b
@@ -6296,7 +6293,6 @@ __imp__WaitMessage@0	01440380	009a6370
 ??2CLandscapeBackgroundPatch@@SIPAXIPAVCLandscapeBackgroundTreeNode@@@Z	00be5bb0	00bf6f80
 ?BuildDefaultSection@CLandscapeBackgroundPatch@@QAEXXZ	00be6880	00bf6f80
 ?resize@?$CRetailVector@UCPaletteEntry@CEngineTexturePalette@@@@QAEXI@Z	00bf97a0	00bf9290
-?ChangeState@CChangingStateComponent@@QAEXK@Z	0052cf40	0054a990
 ?GFAYToVY@@YIMM@Z	009e1dd0	009de140
 __CIasin	00bfedc4	009de2a0
 ?g_MinGoalDistance@@3MA	013d2d64	00a87580
@@ -43677,7 +43673,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Helper_00cd2d61@map_T_00cd365e@std@@QAEXPAD0@Z	00cd2d61	00cd365e
 ?IS_THING_ALIVE@@YI_NABQAVCBaseObject@@@Z	0040dce0	005840a6
 ?InitGraphics_00b3b870@CFrontendGameComponent_00495610@@QAE_NXZ	00b3b870	00b3ec90
-?InitialiseBase@CZoomingComponent@@QAEXXZ	0052c730	00546690
 ?InitializeCBaseObject@ScriptResource@@QAEXXZ	0099a380	00d408b0
 ?InnerActivate_005e3ad0@@YIXPAUCInner@@PAXE@Z	005e3ad0	005e3d30
 ?InnerActivate_005e3cd0@@YIXPAUCInner@@PAXE@Z	005e3cd0	005e3d70
@@ -43927,7 +43922,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Transfer_00c3a520@CThingNoiseDef_Base@@QAIXPAVCPersistContext@@@Z	00c3a520	00c3a780
 ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	0045da9a
 ?UninitFillN@CWideBasicString@@SIPAGPAGIABG@Z	005123a0	0099b9a0
-?Update@CChangingStateComponent@@QAEXM@Z	0052c7e0	00555220
 ?UpdateIndicatorSlider@CTCInventoryBase@NInventory@@QAEXPAUSLongVector@@JJ@Z	005bc58c	0056ec8c
 ?UpdateIndicatorSlider@CTCInventoryBase@NInventory@@SGXPAUSLongVector@@JJ@Z	005bc58c	0056eccb
 ?UpdateNavMaps@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z	00501990	004b2510

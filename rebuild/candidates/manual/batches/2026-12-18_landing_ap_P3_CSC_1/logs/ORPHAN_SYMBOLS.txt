@@ -1,0 +1,6 @@
+?ChangeState@CChangingStateComponent@@QAEXK@Z	0052cf40
+?Initialise@CChangingStateComponent@@QAEXXZ	0052c730
+?InitialiseBase@CZoomingComponent@@QAEXXZ	0052c730
+?ProcessButtonAHeld@CTCInventoryBase@@QAEXXZ	005bc65b
+?ProcessButtonXHeld@CTCInventoryBase@@QAEXXZ	005bc68e
+?Update@CChangingStateComponent@@QAEXM@Z	0052c7e0

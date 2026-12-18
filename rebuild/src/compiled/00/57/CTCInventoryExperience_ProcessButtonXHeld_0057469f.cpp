@@ -13,6 +13,15 @@
 // Naming wave 18: the global stand-in g_ExperienceSpendTimeScale (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTHING
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
 struct ExperienceSpendEvent {
     bool enable;            // +0x0
@@ -47,7 +56,6 @@ public:
 
 struct CTCInventoryBase {
     virtual void v00();
-    void ProcessButtonXHeld();                     // 0x005BC68E
 };
 
 class CTCInventoryExperience : public CTCInventoryBase { public:
@@ -64,7 +72,7 @@ class CTCInventoryExperience : public CTCInventoryBase { public:
 
 void CTCInventoryExperience::ProcessButtonXHeld()
 {
-    CTCInventoryBase::ProcessButtonXHeld();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ProcessButtonXHeld();
     if (InventorySelectionState == 1) {
         if (ExperienceSpendRemove.enable) {
             RemoveExperienceSpend();

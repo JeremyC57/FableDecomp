@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00546690   RELOCATION_MATCH PASS   Initialise
+00547360   RELOCATION_MATCH PASS   Initialise
+
+WINS: 2
+  00546690 RELOCATION_MATCH NUISystem::CZoomingComponent::?Initialise@CZoomingComponent@@QAEXXZ
+  00547360 RELOCATION_MATCH NUISystem::CSwappingStateComponent::?Initialise@CSwappingStateComponent@@QAEXXZ

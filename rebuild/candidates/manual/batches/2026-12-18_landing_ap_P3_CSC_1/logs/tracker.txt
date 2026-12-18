@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0052c730	split_fixable	->	agree_pdb	1	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ
+MOVE	0052cf40	split_fixable	->	agree_pdb	1	?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z
+MOVE	005bc65b	split_fixable	->	agree_pdb	1	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ
+MOVE	005bc68e	split_fixable	->	agree_pdb	1	?ProcessButtonXHeld@CTCInventoryBase@NInventory@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

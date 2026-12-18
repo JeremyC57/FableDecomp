@@ -29,12 +29,17 @@ struct IComponentSecondaryB {
 };
 namespace NUISystem { class CManager { public:
     virtual void v000(); virtual void v001();
-    virtual void AddObserver(CObserver* observer);       // slot 2 (+0x08)
+    virtual void AddObserver(::CObserver* observer);       // slot 2 (+0x08)
     static CManager* __fastcall GetInstance();   // 0x0041E5F2
 }; }
 struct CComponent : IComponentPrimary, CObserver, IComponentSecondaryB {
 };
 #include "engine/CCountedPointer.h"
+#define C2DVector C2DVectorHdr
+#define CRGBColour CRGBColourHdr
+#include "engine/NUISystem_CChangingStateComponent.h"
+#undef C2DVector
+#undef CRGBColour
 template <class T> struct CRetailVector {
     T* _M_start; T* _M_finish; T* _M_end_of_storage;
     unsigned long size() const { return _M_finish - _M_start; }
@@ -43,17 +48,16 @@ template <class T> struct CRetailVector {
 struct CChangingStateComponent : CComponent {
     unsigned char _pad1c[0xb0 - 0x1c];
     CRetailVector<CCountedPointer<CComponent> > Children;   // +0xb0
-    void Update(float dt);                                  // 0x0052C7E0
 };
 namespace NUISystem {
-class CScrollableList : public CChangingStateComponent { public:
+class CScrollableList : public ::CChangingStateComponent { public:
     unsigned char _padbc[0x15c - 0xbc];
     unsigned long FirstVisible;          // +0x15c
     unsigned long VisibleCount;          // +0x160
     unsigned char _pad164[8];
     float         ArrowDelay;            // +0x16c
-    CComponent*   PUpArrow;              // +0x170
-    CComponent*   PDownArrow;            // +0x174
+    ::CComponent* PUpArrow;              // +0x170
+    ::CComponent* PDownArrow;            // +0x174
     bool          ShowUpArrow;           // +0x178
     bool          ShowDownArrow;         // +0x179
     virtual void Update(float dt);       // primary vftable slot 1: rtti-vtables NUISystem::CScrollableList slot 1; PDB UAE
@@ -61,7 +65,7 @@ class CScrollableList : public CChangingStateComponent { public:
 
 void CScrollableList::Update(float dt)
 {
-    CChangingStateComponent::Update(dt);
+    reinterpret_cast<NUISystem::CChangingStateComponent*>(this)->NUISystem::CChangingStateComponent::Update(dt);
     if (ArrowDelay > 0.0f) {
         ArrowDelay -= dt;
         if (ArrowDelay <= 0.0f) {

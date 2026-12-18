@@ -1,0 +1,25 @@
+addr       parity           behav  name
+0054a990   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0054a990   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0054a990   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054a990   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0054a990   RELOCATION_MATCH PASS   ChangeState
+00555220   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00555220   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00555220   RELOCATION_MATCH PASS   Update
+00574647   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+00574647   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00574647   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+00574647   WARN RELOC_NAME: ?AddExperienceSpend@CTCInventoryExperience@@QAEXXZ -> 0057462c labelled 'std::vector<bool,std::allocator<bool>_>::~vector<bool,std::allocator<bool>_>'
+00574647   RELOCATION_MATCH PASS   ProcessButtonAHeld
+0057469f   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+0057469f   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0057469f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057469f   WARN RELOC_NAME: ?RemoveExperienceSpend@CTCInventoryExperience@@QAEXXZ -> 0057463b labelled 'std::vector<bool,std::allocator<bool>_>::~vector<bool,std::allocator<bool>_>'
+0057469f   RELOCATION_MATCH PASS   ProcessButtonXHeld
+
+WINS: 4
+  0054a990 RELOCATION_MATCH NUISystem::CSlider::?ChangeState@CSlider@NUISystem@@UAEXK@Z
+  00555220 RELOCATION_MATCH NUISystem::CScrollableList::?Update@CScrollableList@NUISystem@@UAEXM@Z
+  00574647 RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonAHeld@CTCInventoryExperience@@UAEXXZ
+  0057469f RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonXHeld@CTCInventoryExperience@@UAEXXZ

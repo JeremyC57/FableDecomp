@@ -12,6 +12,15 @@
 // test, `if (--refCount == 0) Destroy()` through vtable slot 1 with no null test, tail-jumped).
 // Retail offsets (the PDB header is 0x44 bytes wider ahead of the events), local model.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTHING
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
 struct ExperienceSpendEvent {
     bool enable;            // +0x0
@@ -46,7 +55,6 @@ public:
 
 struct CTCInventoryBase {
     virtual void v00();
-    void ProcessButtonAHeld();                     // 0x005BC65B
 };
 
 class CTCInventoryExperience : public CTCInventoryBase { public:
@@ -63,7 +71,7 @@ class CTCInventoryExperience : public CTCInventoryBase { public:
 
 void CTCInventoryExperience::ProcessButtonAHeld()
 {
-    CTCInventoryBase::ProcessButtonAHeld();
+    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ProcessButtonAHeld();
     if (InventorySelectionState == 1) {
         if (ExperienceSpendAdd.enable) {
             AddExperienceSpend();
