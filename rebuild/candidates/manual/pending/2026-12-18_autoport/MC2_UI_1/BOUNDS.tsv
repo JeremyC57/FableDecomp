@@ -1,0 +1,2 @@
+start	length	name	evidence
+005453d0	456	NUISystem::CSpellContainerList::AddChildAndSetOffsets	MC2_UI_1: CSpellContainerList vtable 0x012475C4 slot 147 (0x01247810), between HideSpellSelectionChild and InitialiseOffsets; Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start

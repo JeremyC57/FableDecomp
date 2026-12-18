@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0.cpp	820674715e48aa30a8ca95808b4197bfac0b4ca1	51	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_UI_1/stage/rebuild/src/compiled/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0.cpp	new row source	
+rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp	c4700332cd715071ec34b054965fc20b9d7842b9	71	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_UI_1/stage/rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp	new row test	
