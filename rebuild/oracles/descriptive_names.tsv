@@ -2871,3 +2871,8 @@ address	symbol	basis	note
 00c88930	??0F32vec4@@QAE@MMMM@Z	sdk:GameCODA 2.10 CODAApi.lib ReverbFns_SSE.obj ??0F32vec4@@QAE@MMMM@Z	no PDB / RTTI name found; insufficient naming evidence
 00c88990	??H@YA?AVF32vec4@@ABV0@0@Z	sdk:GameCODA 2.10 CODAApi.lib ReverbFns_SSE.obj ??H@YA?AVF32vec4@@ABV0@0@Z	no PDB / RTTI name found; insufficient naming evidence
 00c889b0	??D@YA?AVF32vec4@@ABV0@0@Z	sdk:GameCODA 2.10 CODAApi.lib ReverbFns_SSE.obj ??D@YA?AVF32vec4@@ABV0@0@Z	no PDB / RTTI name found; insufficient naming evidence
+00c58630	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z	style:CSalMixer::MixFrameDiscreteQuad and SDK MixFrameDiscreteStereo integer overload	no PDB / RTTI name found; insufficient naming evidence
+00c5e2b0	?FrameLock@CSalOutputKS@@UAEPAXXZ	sdk:GameCODA 2.10 CODAApi.lib SalOutputKS.obj FrameLock	no PDB / RTTI name found; insufficient naming evidence
+00c5ee20	?Release@CSalOutputNull@@UAEXXZ	sdk:GameCODA 2.10 CODAApi.lib SalOutputNull.obj Release	no PDB / RTTI name found; insufficient naming evidence
+00c5ee60	?FrameIsReady@CSalOutputNull@@UAE_NXZ	sdk:GameCODA 2.10 CODAApi.lib SalOutputNull.obj FrameIsReady	no PDB / RTTI name found; insufficient naming evidence
+00c5eeb0	?FrameUnlock@CSalOutputNull@@UAEXPAX@Z	sdk:GameCODA 2.10 CODAApi.lib SalOutputNull.obj FrameUnlock	no PDB / RTTI name found; insufficient naming evidence

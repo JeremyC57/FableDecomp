@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00c58630   WARN STANDIN_LEAF ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z (catalog CUnprovenAudioBuffer_00C591F0::RouteInt4; names another function)
+00c58630   MATCH            PASS   RouteInt4
+00c5e2b0   WARN STANDIN_LEAF ?FrameLock@CSalOutputKS@@UAEPAXXZ (catalog CWound_00c5eca0::LockChunk; names another function)
+00c5e2b0   MATCH            PASS   LockChunk
+00c5ee20   WARN STANDIN_LEAF ?Release@CSalOutputNull@@UAEXXZ (catalog CVtable_012b9174::Uninitialize; names another function)
+00c5ee20   MATCH            PASS   Uninitialize
+00c5ee60   WARN STANDIN_LEAF ?FrameIsReady@CSalOutputNull@@UAE_NXZ (catalog CVtable_012b9174::IsChunkReady; names another function)
+00c5ee60   MATCH            PASS   IsChunkReady
+00c5eeb0   WARN STANDIN_LEAF ?FrameUnlock@CSalOutputNull@@UAEXPAX@Z (catalog CVtable_012b9174::WriteBuffer; names another function)
+00c5eeb0   MATCH            PASS   WriteBuffer
+
+WINS: 5
+  00c58630 MATCH CUnprovenAudioBuffer_00C591F0::?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z
+  00c5e2b0 MATCH CWound_00c5eca0::?FrameLock@CSalOutputKS@@UAEPAXXZ
+  00c5ee20 MATCH CVtable_012b9174::?Release@CSalOutputNull@@UAEXXZ
+  00c5ee60 MATCH CVtable_012b9174::?FrameIsReady@CSalOutputNull@@UAE_NXZ
+  00c5eeb0 MATCH CVtable_012b9174::?FrameUnlock@CSalOutputNull@@UAEXPAX@Z

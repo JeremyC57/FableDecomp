@@ -1,0 +1,5 @@
+?FrameIsReady@CSalOutputNull@@UAE_NXZ
+?FrameLock@CSalOutputKS@@UAEPAXXZ
+?FrameUnlock@CSalOutputNull@@UAEXPAX@Z
+?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z
+?Release@CSalOutputNull@@UAEXXZ

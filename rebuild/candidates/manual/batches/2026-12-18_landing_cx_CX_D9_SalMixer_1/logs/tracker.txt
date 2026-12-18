@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00c58630	standin	->	agree_descriptive	1	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z
+MOVE	00c5e2b0	standin	->	agree_descriptive	1	?FrameLock@CSalOutputKS@@UAEPAXXZ
+MOVE	00c5ee20	standin	->	agree_descriptive	1	?Release@CSalOutputNull@@UAEXXZ
+MOVE	00c5ee60	standin	->	agree_descriptive	1	?FrameIsReady@CSalOutputNull@@UAE_NXZ
+MOVE	00c5eeb0	standin	->	agree_descriptive	1	?FrameUnlock@CSalOutputNull@@UAEXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

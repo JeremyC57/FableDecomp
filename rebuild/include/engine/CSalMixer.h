@@ -23,6 +23,10 @@ private:
 class CSalMixer:public CCodaObjectBase {
 public:
  CSalMixer();virtual ~CSalMixer();
+#ifdef FABLE_RETAIL_CSALMIXER_DISCRETE_QUAD
+ // Four 128-sample integer planes at 00c58630.
+ void MixFrameDiscreteQuad(const int*);
+#endif
  virtual void Reset();virtual void MixFrameClear();
  virtual void MixFrame(const float*,int*);
  virtual void MixFrame(const float*,int*,unsigned short);
@@ -84,8 +88,8 @@ public:
  virtual void MixFrame(const short*,int*,unsigned short);
  virtual void MixFrameFade(const short*,int*,unsigned short,short);
 };
-FABLE_STATIC_ASSERT(sizeof(CSalLimiter)==380);
-FABLE_STATIC_ASSERT(sizeof(CSalMixer)==0xc34);
-FABLE_STATIC_ASSERT(sizeof(CSalMixerLimiter)==0x151c);
+FABLE_STATIC_ASSERT_AT(87, sizeof(CSalLimiter)==380);
+FABLE_STATIC_ASSERT_AT(88, sizeof(CSalMixer)==0xc34);
+FABLE_STATIC_ASSERT_AT(89, sizeof(CSalMixerLimiter)==0x151c);
 #endif
 #endif

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 77 landed candidate objects
+orphan check: symbol cache 6 hits, 71 compiled ($S/orphan_cache)
+  ?FrameIsReady@CSalOutputNull@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FrameLock@CSalOutputKS@@UAEPAXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?FrameUnlock@CSalOutputNull@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@CSalOutputNull@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
