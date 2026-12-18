@@ -1,0 +1,4 @@
+start	length	name	evidence
+00413800	64	_global::GConsoleSetLevel	MC1_GCONSOLE_1: the landed 0x00413C50 binds GConsoleSetLevel here; 64 bytes to the final ret, int3 padding / the next row after
+00413840	64	_global::GConsoleSetStartingHolySite	MC1_GCONSOLE_1: the landed 0x00413C50 binds GConsoleSetStartingHolySite here; 64 bytes to the final ret, int3 padding / the next row after
+00413880	71	_global::GConsoleEnableCodeSectionLoading	MC1_GCONSOLE_1: the landed 0x00413C50 binds GConsoleEnableCodeSectionLoading here; 71 bytes to the final ret, int3 padding / the next row after

@@ -1,0 +1,4 @@
+00413800	?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+00413840	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+00413880	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+009f0140	?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z	RELOCATION_MATCH	?SetEnableSectionLoading@CCodeSectionManager@@QAEX_N@Z
