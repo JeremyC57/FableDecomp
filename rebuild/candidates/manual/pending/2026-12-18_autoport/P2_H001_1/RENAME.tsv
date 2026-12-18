@@ -1,0 +1,9 @@
+old	new	address	note
+?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	00438ff0	the call / reference to 0x0051ED80 (respell_batch)
+?GetThingWithUID@CThingManager@@QAEPAVCThingPlayerCreature@@_J@Z	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	006295c0	the call / reference to 0x0051ED80 (respell_batch)
+?GetTimeScale@CBulletTime@@QAEMXZ	?GetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QBEMXZ	007308f0	the call / reference to 0x004C5FA0 (respell_batch)
+?CThingGameObject_SetAsGivingHeroStatChangesOnBeingHit@@YIXPAVCThingGameObject@@H_N@Z	?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z	008389c0	the self (respell_batch)
+?GetProfileName@CVirtualKeyboard_Methods@@QAE?AVCWideString@@XZ	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ	00851890	the self (respell_batch)
+?GetProfileName@CVirtualKeyboard_Methods@@QBE?AVCWideString@@XZ	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ	00851920	the call / reference to 0x00851890 (respell_batch)
+?SetAsGivingHeroStatChangesOnBeingHit@CThing_Retail@@QAEX_N@Z	?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z	0088eb30	the call / reference to 0x008389C0 (respell_batch)
+?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_J@Z	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	008d0200	the call / reference to 0x0051ED80 (respell_batch)

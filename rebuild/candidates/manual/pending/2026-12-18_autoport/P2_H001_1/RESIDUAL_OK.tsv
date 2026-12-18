@@ -1,0 +1,4 @@
+symbol	reason
+?GetProfileName@CVirtualKeyboard_Methods@@QBE?AVCWideString@@XZ	respell_batch: the text census greps `CVirtualKeyboard_Methods::GetProfileName`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00851890
+?GetTimeScale@CBulletTime@@QAEMXZ	respell_batch: the text census greps `CBulletTime::GetTimeScale`, which also matches 6 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C5FA0
+?GetProfileName@CVirtualKeyboard_Methods@@QAE?AVCWideString@@XZ	respell_batch: the text census greps `CVirtualKeyboard_Methods::GetProfileName`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00851890

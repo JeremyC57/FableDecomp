@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?GetProfileName@CVirtualKeyboard_Methods@@QBE?AVCWideString@@XZ	00851890	00851920	respell_batch P2_H001_1: every binder of this spelling is respelt (00851920)
+delete	?GetThingWithUID@CThingManager@@QAEPAVCThingPlayerCreature@@_J@Z	0051ed80	006295c0	respell_batch P2_H001_1: every binder of this spelling is respelt (006295c0)
+delete	?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_J@Z	0051ed80	008d0200	respell_batch P2_H001_1: every binder of this spelling is respelt (008d0200)
+delete	?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z	0051ed80	00438ff0	respell_batch P2_H001_1: every binder of this spelling is respelt (00438ff0)
+delete	?GetTimeScale@CBulletTime@@QAEMXZ	004c5fa0	007308f0	respell_batch P2_H001_1: every binder of this spelling is respelt (007308f0)
+delete	?SetAsGivingHeroStatChangesOnBeingHit@CThing_Retail@@QAEX_N@Z	008389c0	0088eb30	respell_batch P2_H001_1: every binder of this spelling is respelt (0088eb30)

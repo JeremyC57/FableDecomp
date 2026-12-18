@@ -1,0 +1,9 @@
+address	leaf
+00438ff0	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+006295c0	?EAMoveCreature@CWorld@@QAEXPBVCGameEvent@@@Z
+007308f0	?UpdateAnimation@CTCDoor@@IAEXXZ
+008389c0	?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z
+00851890	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ
+00851920	?Confirm@CVirtualKeyboard_Methods@@QAEXXZ
+0088eb30	?EntitySetAsKillable@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
+008d0200	?UpdateThingAttachment@CGameScriptThing@@UAEXXZ
