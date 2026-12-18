@@ -137,3 +137,5 @@ order	unit	route	addresses_or_count	est_moves	depends_on	notes
 136	closed:P3:HELD:C5	HELD	1	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
 137	closed:P3:HELD:C6	HELD	3	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
 138	closed:P3:S:D6	S	158	0		no kits: parked D6 shared stand-in names riding in this producer's class units: wait for the D6 pilot
+139	addr:P3:CPlayerGui:G	G	00444f20	1		handoff from P2: ??_GCPlayerGui moves to P3 (batch:P3:R1:005); explicit listing overrides P2 class:CPlayerGui
+140	addr:P3:D6:PILOT1	D6	0056e60a 0056e62d 005c2e5e	2		D6 pilot kit P3_D6_1 (owner: run the pilot); explicit listing overrides plan5/assign/parked D6_shared_other
