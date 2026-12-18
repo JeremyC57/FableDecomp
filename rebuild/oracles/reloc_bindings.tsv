@@ -1177,7 +1177,6 @@ __stricmp	00bfeba8	004fb880
 ?Initialise@CSprite@@QAEXXZ	0041a8d0	0055c560
 ?g_mousePositionX@@3MA	013b8ad8	0055c560
 ?g_mousePositionY@@3MA	013b8adc	0055c560
-?GetDefaultGraphicIndex@CSprite@@QAEKXZ	0041ab00	0055c5b0
 ??_7CMouseCursor@NUISystem@@6BCObserver@@@	0124c208	0055c650
 ??_7CMouseCursor@NUISystem@@6BIPrimary_0055c650@@@	0124c22c	0055c650
 ??_7CMouseCursor@NUISystem@@6BISecondaryB_0055c650@@@	0124c200	0055c650

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0055c5b0   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0055c5b0   RELOCATION_MATCH PASS   vfunc_151
+
+WINS: 1
+  0055c5b0 RELOCATION_MATCH NUISystem::CMouseCursor::?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
