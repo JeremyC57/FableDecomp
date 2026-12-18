@@ -1,4 +1,4 @@
-// behaviour test for 0x00C2C250 CUnprovenKeyedList_00c2c250::IsEqual(CUnprovenItem_00c2c250* a, CUnprovenItem_00c2c250* b) const: equality of the two items' keys (the key member at +0x8), through the key's own operator==
+// behaviour test for 0x00C2C250 CEmitterKeyIndex::IsEqual(CSoundEmitter* a, CSoundEmitter* b) const: equality of the two items' keys (the key member at +0x8), through the key's own operator==
 #include <cstdio>
 struct KeyT { int v; };
 static int gEq = 0, gLt = 0;

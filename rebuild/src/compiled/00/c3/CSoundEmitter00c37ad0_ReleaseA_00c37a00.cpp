@@ -1,5 +1,5 @@
-// CSoundEmitter_00c37ad0::ReleaseA(long handle) -- slot 1 of the sound emitter: hand the emitter back to the registry that owns it (+4), which destroys it (CInstanceRegistry::DestroyInstance: ~CInstance 0x00C37DA0, then operator delete)
-// Leaf: ?ReleaseA@CSoundEmitter_00c37ad0@@UAEXJ@Z
+// CSoundEmitter::ReleaseA(long handle) -- slot 1 of the sound emitter: hand the emitter back to the registry that owns it (+4), which destroys it (CInstanceRegistry::DestroyInstance: ~CInstance 0x00C37DA0, then operator delete)
+// Leaf: ?ReleaseA@CSoundEmitter@@UAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C37A00, 12 bytes, thiscall `ret 4` through the tail call: `mov [esp+4],ecx ;
 //   mov ecx,[ecx+4] ; jmp 0x00C2BAF0` (the unused handle's stack slot is overwritten with `this`, the registry's argument).
 // Identity: slot 1 of the emitter vtable 0x012B5370 (the only reference, cell 0x012B5374): the vtable the emitter's destructor
@@ -16,17 +16,28 @@ public:
     void DestroyInstance(CInstance* instance);      // 0x00C2BAF0
 };
 
-class CSoundEmitter_00c37ad0 {                      // vtable 0x012B5370
-public:
-    virtual void* v00();                            // slot 0 (0x00C38320)
-    virtual void ReleaseA(long handle);              // slot 1 (0x00C37A00)
-    virtual void SetScalar(long handle, float value);                     // slot 2 (0x00C37A10)
-    virtual void v03(long handle, long value);      // slot 3 (0x00C37A20, empty)
-    virtual void ReleaseB(long handle);                 // slot 4 (0x00C37A30)
-    CInstanceRegistry* m_pOwner;                    // +0x04
+struct SEmitterPosition {
+    float x, y, z, w;
 };
 
-void CSoundEmitter_00c37ad0::ReleaseA(long handle)
+// 012B5370. The scalar at +0x10 and position at +0x14 are consumed by 00C37AD0.
+class CSoundEmitter {
+public:
+    virtual void* v00();
+    virtual void ReleaseA(long handle);
+    virtual void SetScalar(long handle, float value);
+    virtual void v03(long handle, long value);
+    virtual void ReleaseB(long handle);
+    virtual void SetPosition(long handle, const SEmitterPosition& position);
+    CInstanceRegistry* m_pOwner;
+    long m_key;
+    long m_handle;
+    float m_scalar;
+    SEmitterPosition m_position;
+    bool m_positionDirty;
+};
+
+void CSoundEmitter::ReleaseA(long handle)
 {
     m_pOwner->DestroyInstance((CInstance*)this);
 }

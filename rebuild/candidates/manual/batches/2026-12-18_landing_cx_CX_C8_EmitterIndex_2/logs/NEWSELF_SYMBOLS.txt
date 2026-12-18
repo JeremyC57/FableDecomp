@@ -1,0 +1,16 @@
+??8@YI_NABVCEmitterKey@@0@Z
+??M@YI_NABVCEmitterKey@@0@Z
+?GetDefaultResponse@CSoundEmitter@@UAEMPAXPAH@Z
+?Invoke@CEmitterCreateEntryVisitor@@UAEXPAX@Z
+?Invoke@CEmitterDeactivateVisitor@@UAEXPAX@Z
+?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z
+?IsEqual@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z
+?IsKeyEqual@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z
+?IsKeyLess@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z
+?IsLess@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z
+?PickDelay@CEmitterDelay@@QAEJM@Z
+?ReleaseA@CSoundEmitter@@UAEXJ@Z
+?ReleaseB@CSoundEmitter@@UAEXJ@Z
+?SetPosition@CSoundEmitter@@UAEXJABUSEmitterPosition@@@Z
+?SetScalar@CSoundEmitter@@UAEXJM@Z
+?SyncVoice3D@CSoundEmitter@@QAEXXZ

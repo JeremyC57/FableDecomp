@@ -1,4 +1,5 @@
-// CClass_00c2baa0::sub_00c2baa0(CTextSlider*) -- calls CTextSlider::OnDeactivate on the argument; this unused
+// Leaf: ?Invoke@CEmitterDeactivateVisitor@@UAEXPAX@Z
+// CEmitterDeactivateVisitor::Invoke(CTextSlider*) -- calls CTextSlider::OnDeactivate on the argument; this unused
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2BAA0, oracle length 12 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,12 +12,12 @@ struct CTextSlider {
     void OnDeactivate();                         // 0x00C37BF0
 };
 
-struct CClass_00c2baa0 {
-    virtual void v00();
-    virtual void sub_00c2baa0(CTextSlider* object);
+struct CEmitterDeactivateVisitor {
+    virtual void Invoke(void* item);
 };
 
-void CClass_00c2baa0::sub_00c2baa0(CTextSlider* object)
+void CEmitterDeactivateVisitor::Invoke(void* item)
 {
+    CTextSlider* object = static_cast<CTextSlider*>(item);
     object->OnDeactivate();
 }

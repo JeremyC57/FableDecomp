@@ -1,28 +1,26 @@
 #include <cstdio>
 
-struct CCategory;
-
-struct CTCInventoryBase {
-    CCategory* f0;
-    CCategory* ParentThing;
+class CEmitterKey {
+public:
+    unsigned long Low, High;
 };
 
-bool __fastcall CTCInventoryBase_GetSelectedCategory(CTCInventoryBase* self, CTCInventoryBase* other);
+bool __fastcall operator==(const CEmitterKey& self, const CEmitterKey& other);
 
 int main()
 {
-    CCategory* A = (CCategory*)0x1000;
-    CCategory* B = (CCategory*)0x2000;
+    unsigned long A = 0x1000;
+    unsigned long B = 0x2000;
 
-    CTCInventoryBase s0; s0.f0 = A; s0.ParentThing = B;
-    CTCInventoryBase o0; o0.f0 = A; o0.ParentThing = B;   // both equal -> true
-    CTCInventoryBase o1; o1.f0 = A; o1.ParentThing = A;   // f4 differ -> false
-    CTCInventoryBase o2; o2.f0 = B; o2.ParentThing = B;   // f4 same, f0 differ -> false
+    CEmitterKey s0; s0.Low = A; s0.High = B;
+    CEmitterKey o0; o0.Low = A; o0.High = B;   // both equal -> true
+    CEmitterKey o1; o1.Low = A; o1.High = A;   // f4 differ -> false
+    CEmitterKey o2; o2.Low = B; o2.High = B;   // f4 same, f0 differ -> false
 
     bool ok = true;
-    ok = ok && (CTCInventoryBase_GetSelectedCategory(&s0, &o0) == true);
-    ok = ok && (CTCInventoryBase_GetSelectedCategory(&s0, &o1) == false);
-    ok = ok && (CTCInventoryBase_GetSelectedCategory(&s0, &o2) == false);
+    ok = ok && ((s0 == o0) == true);
+    ok = ok && ((s0 == o1) == false);
+    ok = ok && ((s0 == o2) == false);
 
     if (ok) printf("GETSELCAT_OK\n");
     else    printf("GETSELCAT_FAIL\n");

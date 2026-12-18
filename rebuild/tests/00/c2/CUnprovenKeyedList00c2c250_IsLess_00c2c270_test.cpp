@@ -1,4 +1,4 @@
-// behaviour test for 0x00C2C270 CUnprovenKeyedList_00c2c250::IsLess(CUnprovenItem_00c2c250* a, CUnprovenItem_00c2c250* b) const: ordering of the two items' keys (the key member at +0x8), through the key's own operator<
+// behaviour test for 0x00C2C270 CEmitterKeyIndex::IsLess(CSoundEmitter* a, CSoundEmitter* b) const: ordering of the two items' keys (the key member at +0x8), through the key's own operator<
 #include <cstdio>
 struct KeyT { int v; };
 static int gEq = 0, gLt = 0;

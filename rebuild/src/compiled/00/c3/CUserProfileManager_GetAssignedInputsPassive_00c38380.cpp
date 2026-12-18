@@ -1,9 +1,14 @@
+// Leaf: ??M@YI_NABVCEmitterKey@@0@Z
 #pragma optimize("s",on)
-struct Pair { unsigned int a; unsigned int b; };
+class CEmitterKey {
+public:
+    unsigned long Low, High;
+};
 
-bool __fastcall GetAssignedInputsPassive(Pair* self, Pair* other)
+bool __fastcall operator<(const CEmitterKey& self, const CEmitterKey& other)
 {
-    if (self->b == other->b)
-        return self->a < other->a;
-    return self->b < other->b;
+    if (self.High == other.High)
+        return self.Low < other.Low;
+    return self.High < other.High;
 }
+

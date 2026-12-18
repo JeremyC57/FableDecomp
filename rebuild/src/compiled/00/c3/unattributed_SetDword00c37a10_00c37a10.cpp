@@ -1,19 +1,31 @@
-// CClass_00c37a10::SetDword_00c37a10(long unused0, long value) -- stores argument 2 into the dword member at +0x10
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C37A10, oracle length 10 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax, dword ptr [esp + 8] ; mov dword ptr [ecx + 0x10], eax ; ret 8
-// Tiny-body shape `SetDword` synthesised from the instruction pattern (the class comes from the
-// vtable-slot/manifest label when it is a plain class name, else the method is landed under a
-// descriptive placeholder); member names are descriptive. 
-struct CClass_00c37a10 {
-    unsigned char _pad[0x10];
-    long m_value;                          // +0x10
-    void SetDword_00c37a10(long unused0, long value);
+// CSoundEmitter::SetScalar stores the second argument at +0x10. The handle is unused.
+// Leaf: ?SetScalar@CSoundEmitter@@UAEXJM@Z
+// Retail 0x00C37A10, 10 bytes. The declarations in slots 1, 4 and 5 agree on slot 2.
+// SyncVoice3D passes the cached float to the device when flag 1 is set.
+class CInstanceRegistry;
+
+struct SEmitterPosition {
+    float x, y, z, w;
 };
 
-void CClass_00c37a10::SetDword_00c37a10(long unused0, long value)
+// 012B5370. The scalar at +0x10 and position at +0x14 are consumed by 00C37AD0.
+class CSoundEmitter {
+public:
+    virtual void* v00();
+    virtual void ReleaseA(long handle);
+    virtual void SetScalar(long handle, float value);
+    virtual void v03(long handle, long value);
+    virtual void ReleaseB(long handle);
+    virtual void SetPosition(long handle, const SEmitterPosition& position);
+    CInstanceRegistry* m_pOwner;
+    long m_key;
+    long m_handle;
+    float m_scalar;
+    SEmitterPosition m_position;
+    bool m_positionDirty;
+};
+
+void CSoundEmitter::SetScalar(long handle, float value)
 {
-    m_value = value;
+    m_scalar = value;
 }

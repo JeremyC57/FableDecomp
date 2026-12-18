@@ -2,7 +2,7 @@
 #include <cmath>
 static int g_next;
 static int FakeRand() { return g_next; }
-struct CRandomDelay_00c2d100 {
+struct CEmitterDelay {
     long m_base; float m_period;
     long PickDelay(float rate)
     {
@@ -13,7 +13,7 @@ struct CRandomDelay_00c2d100 {
 };
 int main()
 {
-    CRandomDelay_00c2d100 d; d.m_base = 100; d.m_period = 10.0f;
+    CEmitterDelay d; d.m_base = 100; d.m_period = 10.0f;
     g_next = 0;                       // log10(1) = 0 -> base + 1
     if (d.PickDelay(0.5f) != 101) { std::printf("00c2d100_TEST FAIL\n"); return 1; }
     g_next = 24575;                   // 1 - 0.75 = 0.25 = 0.5^2 with rate 0.5 -> 2

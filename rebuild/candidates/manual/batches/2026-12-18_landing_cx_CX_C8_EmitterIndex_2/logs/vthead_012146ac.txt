@@ -1,0 +1,4 @@
+??_7CContainerRoot_00c37c90@@6B@ retail vftable not found
+??_7CContainer_00c37c90@@6B@ retail vftable not found
+??_7COpinionState_00c37c90@@6B@ retail vftable not found
+GATE2 BAD

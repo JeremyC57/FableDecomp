@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00c62400.obj : error LNK2005: "public: void __thiscall CInitialiser::ResolveMovementBandType(struct SParticle *)" (?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z) already defined in 00c61ca0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_C8_EmitterIndex_2\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

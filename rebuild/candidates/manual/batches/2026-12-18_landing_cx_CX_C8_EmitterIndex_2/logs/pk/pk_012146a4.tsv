@@ -1,0 +1,9 @@
+# leaf ??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CContainerRoot_00c37c90@@QAE@PAUCNode_00c37c90@@@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CContainer_00c37c90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L469
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CContainer_00c37c90@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L486
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L489
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L487
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z

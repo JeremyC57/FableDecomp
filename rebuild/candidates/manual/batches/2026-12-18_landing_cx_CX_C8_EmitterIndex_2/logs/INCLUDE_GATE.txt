@@ -1,0 +1,5 @@
+includer	01214675	rebuild/src/compiled/01/21/global_Unwind01214675_01214675.cpp	../src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp	rebuild/src/compiled/00/c3/CTextSlider_OnDeactivate_00c37bf0.cpp	carried
+includer	01214699	rebuild/src/compiled/01/21/global_Unwind01214699_01214699.cpp	../src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	carried
+includer	012146a4	rebuild/src/compiled/01/21/global_Unwind012146a4_012146a4.cpp	../src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	carried
+includer	012146ac	rebuild/src/compiled/01/21/global_Unwind012146ac_012146ac.cpp	../src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	rebuild/src/compiled/00/c3/CreatureOpinionState_COpinionState00c37c90ctor_00c37c90.cpp	carried
+include_gate: 32 changed path(s), 4 includer line(s) (0 not carried, 0 flags_differ); 4 src/compiled include(s) checked in 48 file(s)

@@ -1,5 +1,5 @@
-// CSoundEmitter_00c37ad0::SyncVoice3D() -- when any parameter flag is set and the audio device exists: copy the flagged cached parameters (bit 1: the scalar at +0x10, bit 2: the 3-vector at +0x14) into locals, hand their addresses to the device's slot-0 update for the voice handle at +0xc, and copy the (possibly adjusted) values back
-// Leaf: ?SyncVoice3D@CSoundEmitter_00c37ad0@@
+// CSoundEmitter::SyncVoice3D() -- when any parameter flag is set and the audio device exists: copy the flagged cached parameters (bit 1: the scalar at +0x10, bit 2: the 3-vector at +0x14) into locals, hand their addresses to the device's slot-0 update for the voice handle at +0xc, and copy the (possibly adjusted) values back
+// Leaf: ?SyncVoice3D@CSoundEmitter@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C37AD0, 192 bytes, __fastcall, no arguments.
 // Library: libpk audio (no PDB/RTTI); descriptive names. The emitter is the class constructed at 0x00C37C90 (vtable
 //   0x012B5370): owner +4, voice handle +0xc, scalar +0x10, vector +0x14, parameter flags +0x5c (bit 0 from the
@@ -39,7 +39,8 @@ struct COwner_00c37ad0 {
     CVoiceDevice_00c37ad0* GetDevice() { return m_pSystem->m_pAudio->m_pMixer->m_pDevice; }
 };
 
-struct CSoundEmitter_00c37ad0 {
+class CSoundEmitter {
+public:
     void* _vtbl;                                        // +0 (vtable 0x012B5370)
     COwner_00c37ad0* m_pOwner;                          // +4
     long m_8;                                           // +8
@@ -51,7 +52,7 @@ struct CSoundEmitter_00c37ad0 {
     void SyncVoice3D();
 };
 
-void CSoundEmitter_00c37ad0::SyncVoice3D()
+void CSoundEmitter::SyncVoice3D()
 {
     if (m_flags == 0)
         return;

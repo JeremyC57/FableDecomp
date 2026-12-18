@@ -1,4 +1,4 @@
-// behaviour test for 0x00C2C290 CUnprovenKeyedList_00c2c250::IsKeyEqual(const CUnprovenKey_00c2c250* key, CUnprovenItem_00c2c250* item) const: equality of the probe key and the item's key (at +0x8), through the key's own operator==
+// behaviour test for 0x00C2C290 CEmitterKeyIndex::IsKeyEqual(const CEmitterKey* key, CSoundEmitter* item) const: equality of the probe key and the item's key (at +0x8), through the key's own operator==
 #include <cstdio>
 struct KeyT { int v; };
 static int gEq = 0, gLt = 0;

@@ -1,5 +1,6 @@
+// Leaf: ?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z
 // CThingPlayerCreature::ResolveMovementBandType(SParticle*) -- picks this initialiser's value from the emitter's random table at the owner's current time, then hands itself to the particle's slot-9 sink
-// Vendor naming wave V1 (one address, one name): 0x00C2D100 ?PickDelay@CRandomDelay_00c2d100@@QAEJM@Z (was ?Pick@CRandomTable@@QAEJM@Z)
+// Vendor naming wave V1 (one address, one name): 0x00C2D100 ?PickDelay@CEmitterDelay@@QAEJM@Z (was ?Pick@CRandomTable@@QAEJM@Z)
 // Retail: Fable.exe 0x00C61CA0, 55 bytes. The class/method label is a propagated manifest name: the body
 // sits in the 0x00C6xxxx particle-component code and uses no creature member (see NOTES label corrections);
 // the model below is descriptive.
@@ -18,13 +19,13 @@ struct COwner {
     CFrameData    m_frameData;                           // +0x08
 };
 
-struct CRandomDelay_00c2d100 {
+struct CEmitterDelay {
     long PickDelay(float time);                               // 0x00C2D100
 };
 
 struct CEmitterDef {
     unsigned char _pad00[0x70];
-    CRandomDelay_00c2d100  m_table;                               // +0x70
+    CEmitterDelay  m_table;                               // +0x70
 };
 
 struct CEmitterLink2 { CEmitterDef*   m_pDef; };

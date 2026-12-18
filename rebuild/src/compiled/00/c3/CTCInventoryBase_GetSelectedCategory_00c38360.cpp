@@ -1,15 +1,13 @@
-struct CCategory;
-
-struct CTCInventoryBase {
-    CCategory* f0;   // +0x00
-    CCategory* ParentThing;   // +0x04
+// Leaf: ??8@YI_NABVCEmitterKey@@0@Z
+class CEmitterKey {
+public:
+    unsigned long Low, High;
 };
 
-// __fastcall in sig; ecx=self, edx=other. Harness rewrites __fastcall->__fastcall.
-// Retail zeroes only AL on the mismatch path -> the real return is a byte (bool).
-bool __fastcall CTCInventoryBase_GetSelectedCategory(CTCInventoryBase* self, CTCInventoryBase* other)
+bool __fastcall operator==(const CEmitterKey& self, const CEmitterKey& other)
 {
-    if (self->ParentThing != other->ParentThing)
+    if (self.High != other.High)
         return false;
-    return self->f0 == other->f0;
+    return self.Low == other.Low;
 }
+

@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15712 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 231 landed candidate objects
+orphan check: symbol cache 229 hits, 2 compiled ($S/orphan_cache)
+  ??8@YI_NABVCUnprovenKey_00c2c250@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??M@YI_NABVCUnprovenKey_00c2c250@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCInventoryBase_GetSelectedCategory@@YI_NPAUCTCInventoryBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAssignedInputsPassive@@YI_NPAUPair@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init1@COpinionState_00c37c90@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PickDelay@CRandomDelay_00c2d100@@QAEJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDword_00c37a10@CClass_00c37a10@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Stop@CTextSlider@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SyncVoice3D@CSoundEmitter_00c37ad0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c2baa0@CClass_00c2baa0@@UAEXPAUCTextSlider@@@Z: 0 landed objects define or reference it, 0 not cleared

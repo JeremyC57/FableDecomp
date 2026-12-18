@@ -1,4 +1,4 @@
-// Test for 0x00C37A40 CSoundEmitter_00c37ad0::SetPosition: the 16-byte block is cached and marked dirty.
+// Test for 0x00C37A40 CSoundEmitter::SetPosition: the 16-byte block is cached and marked dirty.
 #include <cstdio>
 struct SPos { float x, y, z, w; };
 struct CEmitter { float m_scalar; SPos m_position; bool m_positionDirty;

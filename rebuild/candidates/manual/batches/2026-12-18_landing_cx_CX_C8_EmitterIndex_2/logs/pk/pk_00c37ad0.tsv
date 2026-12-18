@@ -1,0 +1,4 @@
+# leaf ?SyncVoice3D@CSoundEmitter@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CVector3_00c37ad0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??4CVector3_00c37ad0@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetDevice@COwner_00c37ad0@@QAEPAUCVoiceDevice_00c37ad0@@XZ
