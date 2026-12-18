@@ -887,6 +887,7 @@ address	set	witnessed_by_other_row	symbol
 004d4505	fablewin	y	?StatGetClassTypeName@CTCGraphicAppearance@NGraphicAppearance@@SI?AVCCharString@@XZ
 004d4535	fablewin	y	?StatGetClassTypeName@CTCHeroAttachableAppearanceModifiers@@SI?AVCCharString@@XZ
 004d4578	fablewin	n	??0CHighlightItemDef@@QAE@XZ
+004d458a	fablewin	n	?GetSizeofClass@CHighlightItemDef@@UAEKXZ
 004d458e	fablewin	y	?StatGetClassTypeName@CTCCreatureItemLevitationNymph@@SI?AVCCharString@@XZ
 004d45a1	fablewin	y	?StatGetClassTypeName@CTCCreatureItemLevitationHero@@SI?AVCCharString@@XZ
 004d45b4	fablewin	y	?StatGetClassTypeName@CTCCreatureHive@@SI?AVCCharString@@XZ
@@ -3585,6 +3586,7 @@ address	set	witnessed_by_other_row	symbol
 008e6df0	fablewin	n	?PerformAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ
 008e6e00	fablewin	n	?IsToCauseRecoil@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ
 008e6e10	fablewin	n	?IsAbleToBeAttacked@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ
+008e6e20	fablewin	n	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ
 008e8c10	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BriarRoseConcentrateInto@@UBE_NXZ
 008e8c20	fablewin	n	??1CCreatureAction_BriarRoseConcentrateInto@@UAE@XZ
 008e8cb0	fablewin	n	??1CCreatureAction_BriarRoseInvulnerableTeleport@@UAE@XZ
@@ -10585,6 +10587,8 @@ address	set	witnessed_by_other_row	symbol
 0138289c	egod	n	?TRAIL_EXISTENCE_TIME_SECONDS@?A0x22d77832@@3MA
 013828a4	egod	n	?MAX_PROJECTILE_TRAIL_SIZE@?A0x22d77832@@3JA
 013833d0	egod	y	?PrizeTavernTable@CTCAIScratchpad@@2_NA
+013833d4	egod	y	?TradingPriceMult@CTCAIScratchpad@@2MA
+013833d8	egod	y	?BoastingEnabled@CTCAIScratchpad@@2_NA
 01383c94	fablewin	y	_mult_to_stay_off_table
 01384040	egod	y	?BET_CHANGE_FIRST_DELAY@?A0x02ebff64@@3JA
 01384044	egod	y	?BET_CHANGE_REPEAT_DELAY_1@?A0x02ebff64@@3JA
@@ -10801,8 +10805,14 @@ address	set	witnessed_by_other_row	symbol
 013bae18	egod	y	?PlayerUsingMeleeDummies@CTCAIScratchpad@@2_NA
 013bae19	egod	y	?PlayerUsingRangedDummies@CTCAIScratchpad@@2_NA
 013bae1a	egod	y	?PlayerUsingWillDummies@CTCAIScratchpad@@2_NA
+013bae1b	egod	y	?CheapHeadLooking@CTCAIScratchpad@@2_NA
+013bae1c	egod	y	?QuitTavernGame@CTCAIScratchpad@@2_NA
+013bae1d	egod	y	?BettingActive@CTCAIScratchpad@@2_NA
+013bae1e	egod	y	?BettingAccept@CTCAIScratchpad@@2_NA
+013bae20	egod	y	?BettingAmount@CTCAIScratchpad@@2JA
 013bae24	egod	y	?CountBetMoneyDown@CTCAIScratchpad@@2_NA
 013bae25	egod	y	?SpotTheAdditionBeaten@CTCAIScratchpad@@2_NA
+013bae28	egod	y	?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA
 013bae70	egod	y	?DrunkennessDeltaPerFrameOfDrinking@CTCDrunkenness@@0MB
 013bae80	egod	y	?MostRecentFishWeight@CTCFish@@2MA
 013bae94	egod	y	?SymbolStrings@CTCOracleMinigame@@0QBVCCharString@@B
@@ -10906,6 +10916,7 @@ address	set	witnessed_by_other_row	symbol
 013d2e38	egod	y	?LOCAL_HEAP_CRandomAcceleration@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A
 01436e14	egod	y	?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
 01436e1c	egod	y	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A
+01436e24	egod	y	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B
 01436e28	egod	y	?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B
 01436e38	egod	y	?GPScreenEffectDisplacementRenderer@NEngineInternal@@3PAVCEngineScreenEffectDisplacementRenderer@@A
 01436e3c	egod	y	?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A
@@ -10914,10 +10925,13 @@ address	set	witnessed_by_other_row	symbol
 01436e5c	egod	y	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A
 01436e60	egod	y	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
 01436e70	egod	y	?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A
+01436e74	egod	y	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A
 01436e78	egod	y	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A
 01436e7c	egod	y	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A
 01436e80	egod	y	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
+01436e88	egod	y	?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A
 01436e8c	egod	y	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+01436e90	egod	y	?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A
 01436e9c	egod	y	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A
 01436ea0	egod	y	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
 01436ea4	egod	y	?GPEngine@NEngineInternal@@3PAVCEngine@@A

@@ -1408,7 +1408,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00437a30	?Run@T@@QAEXXZ	T::Run	split_unknown	T3		open	
 00437ae0	?UpdateStat@CPlayerGui@@ABEXMMMMMAAVCStatBase@NPlayerGui@@@Z	CPlayerGui::UpdateStat	agree_pdb		egor,fablewin	pdb	
 00437cd0	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	CPlayerGui::GetPHeroInfoScreensManager	agree_pdb		egor,fablewin	pdb	
-00437ce0	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	CPlayerGui::GetMiniMap	split_fixable	T1		open	
+00437ce0	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	CPlayerGui::GetMiniMap	agree_pdb		egor,fablewin	pdb	
 00437d00	?DrawBettingHUD@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	CPlayerGui::DrawBettingHUD	agree_pdb		egor,fablewin	pdb	
 00437d10	?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	CPlayerGui::FormatStringForArea	agree_pdb		egor,fablewin	pdb	
 00437ff0	?Run@T@@QAEXXZ	T::Run	split_unknown	T3		open	
@@ -2742,7 +2742,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0045853e	?CObjectFamilyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	CObjectFamilyDef_ScalarDeletingDestructor	rtti_identified	T3		open	
 0045855a	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	CTCInventoryItem_OnDie	split_unknown	T3		open	
 00458573	??0CArmourDef@@QAE@XZ	CArmourDef::CArmourDef	agree_pdb		egor,fablewin	pdb	
-0045859d	?CArmourDef_GetSizeofClass@@YIHXZ	CArmourDef_GetSizeofClass	rtti_identified	T3		open	
+0045859d	?GetSizeofClass@CArmourDef@@UAEKXZ	CArmourDef::GetSizeofClass	agree_pdb		egor,fablewin	pdb	
 004585a1	?CArmourDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	CArmourDef_ScalarDeletingDestructor	rtti_identified	T3		open	
 004585bd	??1CArmourDef@@UAE@XZ	CArmourDef::~CArmourDef	agree_pdb		egor,fablewin	pdb	
 004585e0	??0CHitLocationDef@@QAE@XZ	CHitLocationDef::CHitLocationDef	agree_pdb		egor,fablewin	pdb	
@@ -2838,7 +2838,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 004599f0	?TransferBinaryIn@?$CPersistTraits@W4EWaterType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWaterType@@@Z	CPersistTraits<enum EWaterType>::TransferBinaryIn	agree_pdb		fablewin	pdb	
 00459a53	?CEngineThemeDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	CEngineThemeDef_ScalarDeletingDestructor	rtti_identified	T3		open	
 00459a6f	??0CBrainDef@@QAE@XZ	CBrainDef::CBrainDef	agree_pdb		egor,fablewin	pdb	
-00459a9e	?CBrainDef_GetSizeofClass@@YIHXZ	CBrainDef_GetSizeofClass	rtti_identified	T3		open	
+00459a9e	?GetSizeofClass@CBrainDef@@UAEKXZ	CBrainDef::GetSizeofClass	agree_pdb		egor,fablewin	pdb	
 00459aa2	??_GCBrainDef@@UAEPAXI@Z	CBrainDef::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
 00459abe	??1CBrainDef@@UAE@XZ	CBrainDef::~CBrainDef	agree_pdb		fablewin	pdb	
 00459af3	??0CPlayerInventoryDef@@QAE@XZ	CPlayerInventoryDef::CPlayerInventoryDef	agree_pdb		egor,fablewin	pdb	
@@ -4106,7 +4106,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00488d10	?InitInterfaces@CPlayer@@AAEXXZ	CPlayer::InitInterfaces	agree_pdb		egor,fablewin	pdb	
 00489d40	?CreateCharacter@CPlayer@@AAE_NABVCCharString@@@Z	CPlayer::CreateCharacter	split_fixable	T1		open	
 0048a070	?InitCharacterAs@CPlayer@@QAEXABVCCharString@@@Z	CPlayer::InitCharacterAs	split_fixable	T3		open	
-0048a1a0	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	CPlayer::InitPlayerHeroLogBook	split_fixable	T3		open	
+0048a1a0	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	CPlayer::InitPlayerHeroLogBook	agree_pdb		egor,fablewin	pdb	
 0048a210	?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z	CPlayer::PlayerInit	agree_pdb		egor,fablewin	pdb	
 0048a3d0	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ	CIntelligentPointer<class CThingPlayerCreature const>::CIntelligentPointer	agree_pdb		fablewin	pdb	
 0048a400	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ	CIntelligentPointer<class CThing const>::CIntelligentPointer	agree_pdb		fablewin	pdb	
@@ -5760,7 +5760,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 004d33dc	?Alloc@CTCSpotLight@@SIPAVCTCBase@@AAVCThing@@@Z	CTCSpotLight::Alloc	agree_pdb		egor,fablewin	pdb	
 004d33f9	?StatGetClassTypeName@CTCSpotLight@@SI?AVCCharString@@XZ	CTCSpotLight::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d340c	??0CSpotLightDef@@QAE@XZ	CSpotLightDef::CSpotLightDef	agree_pdb		fablewin	pdb	
-004d341e	?CSpotLightDef_GetSizeofClass@@YIHXZ	CSpotLightDef_GetSizeofClass	rtti_identified	T3		open	
+004d341e	?GetSizeofClass@CSpotLightDef@@UAEKXZ	CSpotLightDef::GetSizeofClass	agree_pdb		egor,fablewin	pdb	
 004d3422	?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z	CTCClock::Alloc	split_fixable	T3		open	
 004d343f	?StatGetClassTypeName@CTCClock@@SI?AVCCharString@@XZ	CTCClock::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d3452	??0CHeroDef@@QAE@XZ	CHeroDef::CHeroDef	agree_pdb		fablewin	pdb	
@@ -5988,7 +5988,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 004d4535	?StatGetClassTypeName@CTCHeroAttachableAppearanceModifiers@@SI?AVCCharString@@XZ	CTCHeroAttachableAppearanceModifiers::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d4548	?Alloc@CTCHighlightItem@@SIPAVCTCBase@@AAVCThing@@@Z	CTCHighlightItem::Alloc	agree_pdb		egor,fablewin	pdb	
 004d4578	??0CHighlightItemDef@@QAE@XZ	CHighlightItemDef::CHighlightItemDef	agree_pdb		fablewin	pdb	
-004d458a	?CHighlightItemDef_GetSizeofClass@@YIHXZ	CHighlightItemDef_GetSizeofClass	rtti_identified	T3		open	
+004d458a	?GetSizeofClass@CHighlightItemDef@@UAEKXZ	CHighlightItemDef::GetSizeofClass	agree_pdb		fablewin	pdb	
 004d458e	?StatGetClassTypeName@CTCCreatureItemLevitationNymph@@SI?AVCCharString@@XZ	CTCCreatureItemLevitationNymph::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d45a1	?StatGetClassTypeName@CTCCreatureItemLevitationHero@@SI?AVCCharString@@XZ	CTCCreatureItemLevitationHero::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d45b4	?StatGetClassTypeName@CTCCreatureHive@@SI?AVCCharString@@XZ	CTCCreatureHive::StatGetClassTypeName	agree_pdb		fablewin	pdb	
@@ -6304,7 +6304,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 004d5dbe	?GetSizeofClass@CResurrectionItemDef@@UAEKXZ	CResurrectionItemDef::GetSizeofClass	agree_pdb		fablewin	pdb	
 004d5dc2	?StatGetClassTypeName@CTCKraken@@SI?AVCCharString@@XZ	CTCKraken::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d5dd5	??0CKrakenTentacleDef@@QAE@XZ	CKrakenTentacleDef::CKrakenTentacleDef	agree_pdb		fablewin	pdb	
-004d5de7	?CKrakenTentacleDef_GetSizeofClass@@YIHXZ	CKrakenTentacleDef_GetSizeofClass	rtti_identified	T3		open	
+004d5de7	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	CKrakenTentacleDef::GetSizeofClass	agree_pdb		egor,fablewin	pdb	
 004d5deb	?StatGetClassTypeName@CTCKrakenTentacle@@SI?AVCCharString@@XZ	CTCKrakenTentacle::StatGetClassTypeName	agree_pdb		fablewin	pdb	
 004d5dfe	??0CAICreatureWillPowerIndicatorDef@@QAE@XZ	CAICreatureWillPowerIndicatorDef::CAICreatureWillPowerIndicatorDef	agree_pdb		fablewin	pdb	
 004d5e10	?GetSizeofClass@CAICreatureWillPowerIndicatorDef@@UAEKXZ	CAICreatureWillPowerIndicatorDef::GetSizeofClass	agree_pdb		fablewin	pdb	
@@ -12185,7 +12185,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 005c0c24	??4CItem@NInventory@@QAEAAV01@ABV01@@Z	NInventory::CItem::operator=	split_fixable	T1		open	
 005c0c86	??$find_if@PBVCItem@NInventory@@V?$const_mem_fun_ref_t@_NVCItem@NInventory@@@std@@@std@@YIPBVCItem@NInventory@@PBV12@0V?$const_mem_fun_ref_t@_NVCItem@NInventory@@@0@@Z	std::find_if<class NInventory::CItem const*,class std::const_mem_fun_ref_t<bool,class NInventory::CItem>>	agree_std			std	
 005c0c99	??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z	CDefinitionManager::GetDef<class CInventoryCategoryDef>	split_fixable	T3		open	
-005c0cfb	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	CDefClassBase::GetSubDef<class CResurrectionItemDef>	split_fixable	T1		open	
+005c0cfb	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	CDefClassBase::GetSubDef<class CResurrectionItemDef>	agree_pdb		egor,fablewin	pdb	
 005c0d9d	??$GetPFirstLeafThing@VCThingFilter_HasTC@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_HasTC@@PAPAVCThingBuilding@@@Z	CThingSearchToolsMethods::GetPFirstLeafThing<class CThingFilter_HasTC,class CThingBuilding>	split_unknown	T3		open	
 005c0df0	??$__uninitialized_copy@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z	std::__uninitialized_copy<class NInventory::CItem*,class NInventory::CItem*>	agree_std			std	
 005c0e1b	??$__uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z	std::__uninitialized_fill_n<class NInventory::CItem*,unsigned int,class NInventory::CItem>	split_unknown	T3		open	
@@ -12457,7 +12457,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 005d9320	?ClearCachedDefs@CTCInventoryItem@@SIXXZ	CTCInventoryItem::ClearCachedDefs	agree_pdb		egor,fablewin	pdb	
 005d9380	?OnCreate@CTCInventoryItem_Methods@@QAEXXZ	CTCInventoryItem_Methods::OnCreate	standin	T3		open	
 005d93b0	?GetTattooCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCTattooDef@@@@XZ	CTCInventoryItem::GetTattooCardDef	agree_pdb		egor,fablewin	pdb	
-005d9430	?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	CTCInventoryItem::GetHairCardDef	agree_unverified			open	
+005d9430	?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ	CTCInventoryItem::GetHairCardDef	agree_pdb		egor,fablewin	pdb	
 005d94b0	?CacheDef@CTCInventoryItem@@CI_NJ@Z	CTCInventoryItem::CacheDef	agree_pdb		egor,fablewin	pdb	
 005d95c0	?GetDescription@CTCInventoryItem@@SI?AVCWideString@@J@Z	CTCInventoryItem::GetDescription	agree_pdb		egor,fablewin	pdb	
 005d9630	?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z	CTCInventoryItem::GetDetails	agree_pdb		egor,fablewin	pdb	
@@ -12494,10 +12494,10 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 005d9ff0	?Adopt@CIVCP@@QAEXPAUObj@@@Z	CIVCP::Adopt	standin	T3		open	
 005da020	?Reset@AutoTinyCountedHandle@@QAEXXZ	AutoTinyCountedHandle::Reset	standin	T3		open	
 005da040	?Reset@AutoTinyCountedHandle@@QAEXXZ	AutoTinyCountedHandle::Reset	standin	T3		open	
-005da180	??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z	CDefClassBase::GetSubDef<class CHairCardDef>	split_fixable	T1		open	
+005da180	??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z	CDefClassBase::GetSubDef<class CHairCardDef>	agree_pdb		egor,fablewin	pdb	
 005da240	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z	CDefClassBase::GetSubDef<class CExpressionSubDef>	agree_pdb		egor,fablewin	pdb	
 005da300	??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z	CDefClassBase::GetSubDef<class CTrophyDef>	agree_pdb		egor,fablewin	pdb	
-005da3c0	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z	CDefClassBase::GetSubDef<class CCarriedReadableDef>	split_fixable	T1		open	
+005da3c0	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z	CDefClassBase::GetSubDef<class CCarriedReadableDef>	agree_pdb		egor,fablewin	pdb	
 005da490	?IsAimedForLongEnough@CTCWeapon@@QBE_NM@Z	CTCWeapon::IsAimedForLongEnough	agree_pdb		egor,fablewin	pdb	
 005da4c0	?SetAimingTimeOverride@CTCWeapon@@QAEXXZ	CTCWeapon::SetAimingTimeOverride	agree_pdb		egor,fablewin	pdb	
 005da4d0	?SetAiming@CTCWeapon@@QAEXXZ	CTCWeapon::SetAiming	agree_pdb		egor,fablewin	pdb	
@@ -12522,7 +12522,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 005da950	?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ	CTCWeapon::IsProjectileWeaponAutoLoading	agree_pdb		egor,fablewin	pdb	
 005da980	?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ	CTCWeapon::IsProjectileWeaponLoaded	agree_pdb		egor,fablewin	pdb	
 005da9b0	?OnSerialise@CTCWeapon@@UAEXAAVCPersistContext@@_N@Z	CTCWeapon::OnSerialise	agree_pdb		egor,fablewin	pdb	
-005daa00	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	CTCWeapon::IsMeleeWeapon	split_fixable	T3		open	
+005daa00	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	CTCWeapon::IsMeleeWeapon	agree_pdb		egor,fablewin	pdb	
 005daa40	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	CTCWeapon::IsProjectileWeapon	agree_pdb		egor,fablewin	pdb	
 005daa70	?IsProjectile@CTCWeapon@@QBE_NXZ	CTCWeapon::IsProjectile	agree_pdb		egor,fablewin	pdb	
 005daaa0	?GetDamage@CTCWeapon@@QBEMXZ	CTCWeapon::GetDamage	agree_pdb		egor,fablewin	pdb	
@@ -22209,7 +22209,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0079c470	?GetInterfaceType@CTCSummonableCreature@@UBE?AW4ETCInterfaceType@@XZ	CTCSummonableCreature::GetInterfaceType	agree_pdb		egor,fablewin	pdb	
 0079c480	?GetClassTypeName@CTCSummonableCreature@@UBE?AVCCharString@@XZ	CTCSummonableCreature::GetClassTypeName	agree_pdb		egor,fablewin	pdb	
 0079c4a0	?HasFrameUpdate@CTCSummonableCreature@@UBE_NXZ	CTCSummonableCreature::HasFrameUpdate	agree_pdb		fablewin	pdb	
-0079c4b0	??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	CDefClassBase::GetSubDef<class CSummonableCreatureDef>	split_fixable	T1		open	
+0079c4b0	??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	CDefClassBase::GetSubDef<class CSummonableCreatureDef>	agree_pdb		egor,fablewin	pdb	
 0079c570	??_GCTCSummonableCreature@@UAEPAXI@Z	CTCSummonableCreature::`scalar deleting destructor'	agree_pdb		egor,fablewin	pdb	
 0079c5f0	?GetBulletTimeTicksFromAbilityLevel@CTCBulletTime@@ABEJXZ	CTCBulletTime::GetBulletTimeTicksFromAbilityLevel	agree_pdb		egor,fablewin	pdb	
 0079c640	?CancelMove@CTCBulletTime@@QAEXXZ	CTCBulletTime::CancelMove	split_fixable	T3		open	
@@ -27007,7 +27007,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 0088ba40	?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	CAIBrain::ForceReset	split_unknown	T3		open	
 0088bac0	?IsReadyToRunStateGroupWithHigherScriptPriorityThan@CAIBrain@@QAE_NJJ@Z	CAIBrain::IsReadyToRunStateGroupWithHigherScriptPriorityThan	agree_unverified			open	
 0088bb60	?ForceReset@CAIBrain@@QAEXXZ	CAIBrain::ForceReset	split_fixable	T3		open	
-0088bbb0	?InitCreaturePosition@CAIBrain@@QAEXXZ	CAIBrain::InitCreaturePosition	split_fixable	T3		open	
+0088bbb0	?InitCreaturePosition@CAIBrain@@QAEXXZ	CAIBrain::InitCreaturePosition	split_fixable	T1		open	
 0088bbe0	??1CAIBrain@@UAE@XZ	CAIBrain::~CAIBrain	split_fixable	T1		open	
 0088bcb0	?Update@CAIBrain@@QAE_NJAAVCBrainOutput@@@Z	CAIBrain::Update	split_fixable	T1		open	
 0088bf30	?InitStateGroups@CAIBrain@@AAEXV?$CDefPointer@$$CBVCBrainDef@@@@@Z	CAIBrain::InitStateGroups	agree_pdb		egor,fablewin	pdb	
@@ -29091,7 +29091,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 008c4e20	??0CCreatureAction_ScorpionChargeInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z	CCreatureAction_ScorpionChargeInto::CCreatureAction_ScorpionChargeInto	agree_pdb		egor,fablewin	pdb	
 008c4ea0	??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z	CCreatureAction_ScorpionCharge::CCreatureAction_ScorpionCharge	agree_pdb		egor,fablewin	pdb	
 008c4f50	??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	CCreatureAction_ScorpionChargeStrike::CCreatureAction_ScorpionChargeStrike	agree_pdb		egor,fablewin	pdb	
-008c4fd0	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	CCreatureAction_ScorpionSummon::CreateBabies	split_fixable	T1		open	
+008c4fd0	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	CCreatureAction_ScorpionSummon::CreateBabies	agree_pdb		egor,fablewin	pdb	
 008c52b0	?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ	CCreatureAction_ScorpionSummon::FinishAction	agree_pdb		egor,fablewin	pdb	
 008c52c0	?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ	CCreatureAction_WaspQueenDeath::FinishAction	agree_pdb		egor,fablewin	pdb	
 008c5370	?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ	CCreatureAction_WaspQueenDie::FinishAction	agree_pdb		egor,fablewin	pdb	
@@ -29962,7 +29962,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 008e6df0	?PerformAction@CCreatureAction_ReleaseStrengthBerserk@@UAEXXZ	CCreatureAction_ReleaseStrengthBerserk::PerformAction	agree_pdb		fablewin	pdb	
 008e6e00	?IsToCauseRecoil@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ	CCreatureAction_ReleaseStrengthBerserk::IsToCauseRecoil	agree_pdb		fablewin	pdb	
 008e6e10	?IsAbleToBeAttacked@CCreatureAction_ReleaseStrengthBerserk@@UBE_NXZ	CCreatureAction_ReleaseStrengthBerserk::IsAbleToBeAttacked	agree_pdb		fablewin	pdb	
-008e6e20	?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ	CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable	rtti_identified	T3		open	
+008e6e20	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	CCreatureAction_CastStrengthMultiStrikeProper::IsBlockable	agree_pdb		fablewin	pdb	
 008e6e30	??_GCCreatureAction_CastStrengthBerserk@@UAEPAXI@Z	CCreatureAction_CastStrengthBerserk::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
 008e6e50	??_GCCreatureAction_ReleaseStrengthBerserk@@UAEPAXI@Z	CCreatureAction_ReleaseStrengthBerserk::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
 008e6e70	??_GCCreatureAction_CastStrengthMultiStrike@@UAEPAXI@Z	CCreatureAction_CastStrengthMultiStrike::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
@@ -36829,7 +36829,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a18f00	?MoveToNavLineOfSightProximity@CNavigatorFlyer_Methods@@QAEXXZ	CNavigatorFlyer_Methods::MoveToNavLineOfSightProximity	rtti_identified	T3		open	
 00a18f10	?IsNewDestinationGoingToCauseRestart@CNavigatorFlyer@@UBE_NABVC3DVector@@M@Z	CNavigatorFlyer::IsNewDestinationGoingToCauseRestart	agree_pdb		egor,fablewin	pdb	
 00a18f20	?CNavigatorFlyer_CalculateRouteFromTo@@YGXHHH@Z	CNavigatorFlyer_CalculateRouteFromTo	rtti_identified	T3		open	
-00a18f30	?CNavigatorFlyer_InitialiseFromPreCalculatedRoute@@YGXHHH@Z	CNavigatorFlyer_InitialiseFromPreCalculatedRoute	rtti_identified	T3		open	
+00a18f30	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	CNavigatorFlyer::InitialiseFromPreCalculatedRoute	agree_pdb		egor,fablewin	pdb	
 00a18f70	?Create@CNavigatorFlyer@@SIPAV1@AAVCNavigatorManager@@ABVCNavigatorExternalInterface@@@Z	CNavigatorFlyer::Create	split_fixable	T1		open	
 00a18fc0	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z	CNavigatorFlyer::MoveToPosProximity	agree_pdb		egor,fablewin	pdb	
 00a19430	?GetRandomNavigablePos@CNavigatorFlyer@@UBE?AVC3DVector@@ABV2@M_N@Z	CNavigatorFlyer::GetRandomNavigablePos	agree_pdb		egor,fablewin	pdb	
@@ -37732,7 +37732,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a427a0	?Update@CLipSyncDataBank@@UAEXXZ	CLipSyncDataBank::Update	agree_pdb		egor,fablewin	pdb	
 00a427c0	?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z	CLipSyncDataBank::IsDiskFile	agree_pdb		egor,fablewin	pdb	
 00a427e0	?GetEnumerationType@CLipSyncDataBank@@MBE?AVCCharString@@K@Z	CLipSyncDataBank::GetEnumerationType	agree_pdb		egor,fablewin	pdb	
-00a42830	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	CLipSyncDataBank::PeekLipSyncInfo	split_fixable	T1		open	
+00a42830	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	CLipSyncDataBank::PeekLipSyncInfo	agree_pdb		egor,fablewin	pdb	
 00a42940	?CLipSyncDataBank_PrepareDataForInclusion@@YIXPAVCLipSyncDataBank@@HPAVCWorldMap@@JPAVCDataOutputStream@@HPAUCBankStateBlockRef@@HH@Z	CLipSyncDataBank_PrepareDataForInclusion	rtti_identified	T3		open	
 00a42960	?Reset@AutoTinyCountedHandle@@QAEXXZ	AutoTinyCountedHandle::Reset	standin	T3		open	
 00a42980	?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z	CLipSyncDataBankEntry::BeginLoading	agree_pdb		egor,fablewin	pdb	
@@ -38068,7 +38068,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a55670	?resize@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@@std@@QAEXIABVC3DVectorWord@C3DAnimationSequenceData@@@Z	std::vector<class C3DAnimationSequenceData::C3DVectorWord>::resize	agree_std			std	
 00a557e0	??$copy@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@0@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@0@0V10@@Z	std::copy<struct std::_Rb_tree_iterator<class CCharString,struct std::_Const_traits<class CCharString>>,class std::back_insert_iterator<class std::vector<class CCharString,class std::allocator<class CCharString>>>>	split_unknown	T3		open	
 00a55880	??$__copy@U?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@H@std@@U?$_Nonconst_traits@V?$pair@$$CBVCCharString@@H@std@@@2@@std@@V?$back_insert_iterator@V?$vector@V?$pair@VCCharString@@H@std@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@V?$pair@VCCharString@@H@std@@@std@@@0@U?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@H@std@@U?$_Nonconst_traits@V?$pair@$$CBVCCharString@@H@std@@@2@@0@0V10@ABUinput_iterator_tag@0@PAH@Z	std::__copy<struct std::_Rb_tree_iterator<class std::pair<class CCharString const,int>,struct std::_Nonconst_traits<class std::pair<class CCharString const,int>>>,class std::back_insert_iterator<class std::vector<class std::pair<class CCharString,int>>>,int>	split_unknown	T3		open	
-00a55a30	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	C2DBoxF::ToC2DBoxI	split_fixable	T1		open	
+00a55a30	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	C2DBoxF::ToC2DBoxI	agree_pdb		egor,fablewin	pdb	
 00a55a80	?ToC3DBoxI@C3DBoxF@@QBE?AVC3DBoxI@@XZ	C3DBoxF::ToC3DBoxI	agree_pdb		egor,fablewin	pdb	
 00a55c00	?InitOpened@COpenCloseHelper@@QAEXXZ	COpenCloseHelper::InitOpened	split_fixable	T3		open	
 00a55d80	?InitialiseSkewedSymmetric@CMatrix3x4@@QAEXABVC3DVector@@@Z	CMatrix3x4::InitialiseSkewedSymmetric	agree_pdb		egor,fablewin	pdb	
@@ -38228,7 +38228,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a5f230	?CanUnload@CStreamingFontDataBankEntry@@UBE_NXZ	CStreamingFontDataBankEntry::CanUnload	agree_pdb		egor,fablewin	pdb	
 00a5f250	?Unload@CStreamingFontDataBankEntry@@UAEXXZ	CStreamingFontDataBankEntry::Unload	agree_pdb		egor,fablewin	pdb	
 00a5f290	??0CStreamingFontDataBank@@QAE@XZ	CStreamingFontDataBank::CStreamingFontDataBank	agree_pdb		egor,fablewin	pdb	
-00a5f2f0	?CloseFonts@CStreamingFontDataBank@@AAEXXZ	CStreamingFontDataBank::CloseFonts	split_fixable	T1		open	
+00a5f2f0	?CloseFonts@CStreamingFontDataBank@@AAEXXZ	CStreamingFontDataBank::CloseFonts	agree_pdb		egor,fablewin	pdb	
 00a5f3a0	??1CStreamingFontDataBank@@UAE@XZ	CStreamingFontDataBank::~CStreamingFontDataBank	agree_pdb		egor,fablewin	pdb	
 00a5f420	?Close@CStreamingFontDataBank@@UAEXXZ	CStreamingFontDataBank::Close	agree_pdb		egor,fablewin	pdb	
 00a5f430	?NotifyEntryAdded@CStreamingFontDataBank@@MAEXKKABV?$CArray@D@@@Z	CStreamingFontDataBank::NotifyEntryAdded	agree_pdb		egor,fablewin	pdb	
@@ -38300,9 +38300,9 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a61fc0	?NotifyEntryRemoved@CShaderDataBank@@MAEXK@Z	CShaderDataBank::NotifyEntryRemoved	agree_pdb		egor,fablewin	pdb	
 00a62000	?CShaderDataBank_PrepareDataForInclusion@@YIXPAVCShaderDataBank@@PAXJ111PAURefBlock@@11@Z	CShaderDataBank_PrepareDataForInclusion	rtti_identified	T3		open	
 00a62020	??0CShaderDataBank@@QAE@XZ	CShaderDataBank::CShaderDataBank	agree_pdb		egor,fablewin	pdb	
-00a62050	?CloseShaders@CShaderDataBank@@AAEXXZ	CShaderDataBank::CloseShaders	split_fixable	T1		open	
+00a62050	?CloseShaders@CShaderDataBank@@AAEXXZ	CShaderDataBank::CloseShaders	agree_pdb		egor,fablewin	pdb	
 00a620d0	??1CShaderDataBank@@UAE@XZ	CShaderDataBank::~CShaderDataBank	agree_pdb		egor,fablewin	pdb	
-00a62110	?CShaderDataBank_Close@@YIXPAVCShaderDataBank@@@Z	CShaderDataBank_Close	rtti_identified	T3		open	
+00a62110	?Close@CShaderDataBank@@UAEXXZ	CShaderDataBank::Close	agree_pdb		egor,fablewin	pdb	
 00a62120	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	CShaderBankEntry::CShaderBankEntry	agree_pdb		egor,fablewin	pdb	
 00a623d0	?NotifyEntryAdded@CShaderDataBank@@MAEXKKABV?$CArray@D@@@Z	CShaderDataBank::NotifyEntryAdded	agree_pdb		egor,fablewin	pdb	
 00a62580	?CreateCRC@CShaderBankStateBlock@@UAEKXZ	CShaderBankStateBlock::CreateCRC	agree_pdb		egor,fablewin	pdb	
@@ -38346,7 +38346,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a63320	??_GCBankStateBlock@@UAEPAXI@Z	CBankStateBlock::`scalar deleting destructor'	rtti_conflict	T3		open	
 00a63340	?CFontDataBank_GetDataFormatVersion@@YIHXZ	CFontDataBank_GetDataFormatVersion	rtti_identified	T3		open	
 00a63380	?GetEnumerationType@CFontDataBank@@MBE?AVCCharString@@K@Z	CFontDataBank::GetEnumerationType	agree_pdb		egor,fablewin	pdb	
-00a633a0	?CloseFonts@CFontDataBank@@AAEXXZ	CFontDataBank::CloseFonts	split_fixable	T1		open	
+00a633a0	?CloseFonts@CFontDataBank@@AAEXXZ	CFontDataBank::CloseFonts	agree_pdb		egor,fablewin	pdb	
 00a63420	?CFontDataBank_PrepareDataForInclusion@@YIXPAVCFontDataBank@@HJJJJUCountedPtr@@JJ@Z	CFontDataBank_PrepareDataForInclusion	rtti_identified	T3		open	
 00a63440	??0CFontDataBankEntry@@QAE@JJJ@Z	CFontDataBankEntry::CFontDataBankEntry	agree_unverified			open	
 00a63480	??1CFontDataBankEntry@@UAE@XZ	CFontDataBankEntry::~CFontDataBankEntry	agree_pdb		egor,fablewin	pdb	
@@ -40020,7 +40020,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00ab6e40	?UpdateEvents@CJoystickDX@@IAE_NXZ	CJoystickDX::UpdateEvents	split_fixable	T1		open	
 00ab7850	??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z	CJoystickDX::CJoystickDX	agree_pdb		egor,fablewin	pdb	
 00ab78d0	?Update@CJoystickDX@@UAEXXZ	CJoystickDX::Update	agree_pdb		egor,fablewin	pdb	
-00ab78e0	?CJoystickDX_SetAxes@@YIXPAUCJoystickDX@@HABVC2DVector@@@Z	CJoystickDX_SetAxes	rtti_identified	T3		open	
+00ab78e0	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	CJoystickDX::SetAxes	agree_pdb		egor,fablewin	pdb	
 00ab7900	?CJoystickDX_GetJoystickDeviceNumber@@YIHXZ	CJoystickDX_GetJoystickDeviceNumber	rtti_identified	T3		open	
 00ab7910	?GetRumbleWithID@CJoystickDX@@UAEPAVCActiveRumble@CJoystick@@J@Z	CJoystickDX::GetRumbleWithID	agree_pdb		fablewin	pdb	
 00ab7920	?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z	CJoystickDX::PeekRumbleWithID	agree_pdb		fablewin	pdb	
@@ -41803,7 +41803,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b2ab10	??_GCEngine@@UAEPAXI@Z	CEngine::`scalar deleting destructor'	agree_pdb		egor,fablewin	pdb	
 00b2ab80	?Render@CEngineLayerRenderer@@UAEXABVCEngineComponentParams@@@Z	CEngineLayerRenderer::Render	agree_pdb		egor,fablewin	pdb	
 00b2ac80	?AddComponent@CEngineLayerRenderer@@QAEXPAVCEngineComponent@@@Z	CEngineLayerRenderer::AddComponent	agree_pdb		egor,fablewin	pdb	
-00b2ad60	?CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources@@YIXXZ	CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources	rtti_identified	T3		open	
+00b2ad60	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	CEngineSurfaceCompositionManager::OnReleaseDefaultPoolResources	agree_pdb		egor,fablewin	pdb	
 00b2ad80	?ChangeSceneForTextureBank@CEngineSurfaceCompositionManager@@QAEXXZ	CEngineSurfaceCompositionManager::ChangeSceneForTextureBank	agree_pdb		egor,fablewin	pdb	
 00b2ad90	?ProcessLoading@CEngineSurfaceCompositionManager@@QAEX_NN@Z	CEngineSurfaceCompositionManager::ProcessLoading	split_fixable	T3		open	
 00b2ae60	?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z	CEngineSurfaceCompositionManager::FindIndexInCompletedBank	agree_pdb		egor,fablewin	pdb	
@@ -43098,7 +43098,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b990b0	?UpdateBoneMatrixForWindSheer@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PAVC4DVector@@PBEJ@Z	CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateBoneMatrixForWindSheer	agree_pdb		egor,fablewin	pdb	
 00b991d0	?UpdateRepeatedStaticMesh@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	CEnginePrimitiveManagerRepeatedStaticMeshes_Methods::UpdateRepeatedStaticMesh	split_unknown	T3		open	
 00b99300	?ProcessLightingSW@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBM11PBVC4DVector@@J_N@Z	CEnginePrimitiveManagerRepeatedStaticMeshes::ProcessLightingSW	agree_pdb		egor,fablewin	pdb	
-00b99670	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	CEnginePrimitiveManagerRepeatedStaticMeshes::UploadShaderConstants	split_fixable	T3		open	
+00b99670	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	CEnginePrimitiveManagerRepeatedStaticMeshes::UploadShaderConstants	agree_pdb		egor,fablewin	pdb	
 00b99710	?ClipSubSections@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXPBUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@KM_NAAPAUCClipListElement@1@@Z	CEnginePrimitiveManagerRepeatedStaticMeshes::ClipSubSections	split_fixable	T3		open	
 00b99860	?CalcFrameConstantSIMDVars@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXXZ	CEnginePrimitiveManagerRepeatedStaticMeshes::CalcFrameConstantSIMDVars	agree_pdb		egor,fablewin	pdb	
 00b999f0	??1CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE@XZ	CEnginePrimitiveManagerRepeatedStaticMeshes::~CEnginePrimitiveManagerRepeatedStaticMeshes	agree_pdb		egor,fablewin	pdb	
@@ -43256,7 +43256,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00bace10	??0CEngineSubPrimitiveSprite@@QAE@PAVCEngineInternalPrimitiveSprite@@@Z	CEngineSubPrimitiveSprite::CEngineSubPrimitiveSprite	agree_pdb		fablewin	pdb	
 00bace50	??0CEngineSubPrimitive2DSprite@@QAE@PAVCEngineInternalPrimitive2DSprite@@@Z	CEngineSubPrimitive2DSprite::CEngineSubPrimitive2DSprite	agree_pdb		egor,fablewin	pdb	
 00baceb0	?CEngineInternalPrimitive2DSprite_GetRenderLayerMask@@YIHPBE@Z	CEngineInternalPrimitive2DSprite_GetRenderLayerMask	rtti_identified	T3		open	
-00bacec0	?CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask@@YIHXZ	CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask	rtti_identified	T3		open	
+00bacec0	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	CEngineInternalPrimitive2DClockSprite::GetRenderLayerMask	agree_pdb		egor,fablewin	pdb	
 00baced0	?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	CEnginePrimitiveManager2DSprites::Render2DPrimitive	agree_pdb		egor,fablewin	pdb	
 00bacf00	?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveSprite@@UAE_NAAVC3DBoundingSphere@@@Z	CEngineInternalPrimitiveSprite::GetBoundingSphereWorldSpace	agree_pdb		egor,fablewin	pdb	
 00bacf70	??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	CEnginePrimitiveManagerSprites::CEnginePrimitiveManagerSprites	split_fixable	T1		open	
@@ -63457,8 +63457,8 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 01382a68	_VELOCITY_TO_START_MOVING_AT	VELOCITY_TO_START_MOVING_AT	agree_unverified			open	
 0138306c	?CurrentCreatureGlobalDefNum@CTCSummonSpell@@0JA	CTCSummonSpell::CurrentCreatureGlobalDefNum	split_fixable	T1		open	
 013833d0	?PrizeTavernTable@CTCAIScratchpad@@2_NA	CTCAIScratchpad::PrizeTavernTable	agree_pdb		egod	pdb	
-013833d4			split_unknown	T3		open	
-013833d8			split_unknown	T3		open	
+013833d4	?TradingPriceMult@CTCAIScratchpad@@2MA	CTCAIScratchpad::TradingPriceMult	agree_pdb		egod	pdb	
+013833d8	?BoastingEnabled@CTCAIScratchpad@@2_NA	CTCAIScratchpad::BoastingEnabled	agree_pdb		egod	pdb	
 0138366c	?f@?6??FillStack@CTCCrateStack@@QAEXJABVC3DVector@@0@Z@4MA		agree_descriptive			style	
 01383744	?g_angryPushDistance@@3MA	g_angryPushDistance	agree_descriptive			style	
 01383a5c	?g_ItemUp@@3VC3DVector@@A	g_ItemUp	agree_descriptive			style	
@@ -64274,14 +64274,14 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 013bae18	?PlayerUsingMeleeDummies@CTCAIScratchpad@@2_NA	CTCAIScratchpad::PlayerUsingMeleeDummies	agree_pdb		egod	pdb	
 013bae19	?PlayerUsingRangedDummies@CTCAIScratchpad@@2_NA	CTCAIScratchpad::PlayerUsingRangedDummies	agree_pdb		egod	pdb	
 013bae1a	?PlayerUsingWillDummies@CTCAIScratchpad@@2_NA	CTCAIScratchpad::PlayerUsingWillDummies	agree_pdb		egod	pdb	
-013bae1b			split_unknown	T3		open	
-013bae1c			split_unknown	T3		open	
-013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	CTCAIScratchpad::BettingActive	split_fixable	T1		open	
-013bae1e	?BettingAccept@CTCAIScratchpad@@2_NA	CTCAIScratchpad::BettingAccept	split_fixable	T1		open	
-013bae20	?BettingAmount@CTCAIScratchpad@@2JA	CTCAIScratchpad::BettingAmount	split_fixable	T1		open	
+013bae1b	?CheapHeadLooking@CTCAIScratchpad@@2_NA	CTCAIScratchpad::CheapHeadLooking	agree_pdb		egod	pdb	
+013bae1c	?QuitTavernGame@CTCAIScratchpad@@2_NA	CTCAIScratchpad::QuitTavernGame	agree_pdb		egod	pdb	
+013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	CTCAIScratchpad::BettingActive	agree_pdb		egod	pdb	
+013bae1e	?BettingAccept@CTCAIScratchpad@@2_NA	CTCAIScratchpad::BettingAccept	agree_pdb		egod	pdb	
+013bae20	?BettingAmount@CTCAIScratchpad@@2JA	CTCAIScratchpad::BettingAmount	agree_pdb		egod	pdb	
 013bae24	?CountBetMoneyDown@CTCAIScratchpad@@2_NA	CTCAIScratchpad::CountBetMoneyDown	agree_pdb		egod	pdb	
 013bae25	?SpotTheAdditionBeaten@CTCAIScratchpad@@2_NA	CTCAIScratchpad::SpotTheAdditionBeaten	agree_pdb		egod	pdb	
-013bae28	?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA	CTCAIScratchpad::GlobalTargetingDistanceOffset	split_fixable	T1		open	
+013bae28	?GlobalTargetingDistanceOffset@CTCAIScratchpad@@2MA	CTCAIScratchpad::GlobalTargetingDistanceOffset	agree_pdb		egod	pdb	
 013bae2c	?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A	CTCAIScratchpad::ActiveGossipCategories	agree_std			std	
 013bae30	?g_ActiveGossipCategoriesSize@@3HA	g_ActiveGossipCategoriesSize	agree_descriptive			style	
 013bae38	?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A	CTCAIScratchpad::IsGossipForPlayer	agree_std			std	
@@ -64651,7 +64651,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 01436e18	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	NEngineInternal::GPRenderManager	split_fixable	T1		open	
 01436e1c	?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A	NEngineInternal::GPDisplayManager	agree_pdb		egod	pdb	
 01436e20	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	NEngineInternal::GPEngineDef	split_fixable	T1		open	
-01436e24	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	NEngineInternal::GPEnvironmentDef	split_fixable	T1		open	
+01436e24	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	NEngineInternal::GPEnvironmentDef	agree_pdb		egod	pdb	
 01436e28	?GPDefinitionManager@NEngineInternal@@3PBVCDefinitionManager@@B	NEngineInternal::GPDefinitionManager	agree_pdb		egod	pdb	
 01436e30	?g_pRadialBlurRenderer_01436e30@@3PAVCEngineScreenEffectRadialBlurRenderer@@A	g_pRadialBlurRenderer_01436e30	standin	T3		open	
 01436e34	?g_pGlowRenderer_01436e34@@3PAVCEngineScreenEffectGlowRenderer@@A	g_pGlowRenderer_01436e34	standin	T3		open	
@@ -64668,14 +64668,14 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 01436e60	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	NEngineInternal::GPShadowRenderer	agree_pdb		egod	pdb	
 01436e68			split_unknown	T3		open	
 01436e70	?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A	NEngineInternal::GPPrimitiveAttachmentManager	agree_pdb		egod	pdb	
-01436e74	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	NEngineInternal::GPSubPrimitiveRenderer	split_fixable	T1		open	
+01436e74	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	NEngineInternal::GPSubPrimitiveRenderer	agree_pdb		egod	pdb	
 01436e78	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A	NEngineInternal::GPPrimitiveRendererSharedData	agree_pdb		egod	pdb	
 01436e7c	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A	NEngineInternal::GPPrimitiveRenderer2D	agree_pdb		egod	pdb	
 01436e80	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A	NEngineInternal::GPPrimitiveRenderer	agree_pdb		egod	pdb	
 01436e84	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A	NEngineInternal::GPPrimitiveTypeInfo	split_fixable	T1		open	
-01436e88	?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A	NEngineInternal::GPLocalDetailGenerator	split_fixable	T1		open	
+01436e88	?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A	NEngineInternal::GPLocalDetailGenerator	agree_pdb		egod	pdb	
 01436e8c	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A	NEngineInternal::GPEngineWorldMap	agree_pdb		egod	pdb	
-01436e90	?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A	NEngineInternal::GPEngineStateBlocks	split_fixable	T1		open	
+01436e90	?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A	NEngineInternal::GPEngineStateBlocks	agree_pdb		egod	pdb	
 01436e98	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	NEngineInternal::GPResourceManager	split_fixable	T1		open	
 01436e9c	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A	NEngineInternal::GPLightingManager	agree_pdb		egod	pdb	
 01436ea0	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	NEngineInternal::GPCamera	agree_pdb		egod	pdb	
