@@ -1,0 +1,2 @@
+old	new	address	note
+?SetTimeToDie@CTCShotDefinitionBase_Retail@@QAEXM@Z	?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z	007bed90	the self (respell_batch)

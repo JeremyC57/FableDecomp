@@ -18,7 +18,7 @@ python3 $RB prep $K/w/KIT.tsv $OUT --cache "$FABLE_CENSUS_CACHE" 2>&1 | tail -4
 [ -n "$G" ] && { python3 $A/gd_edit.py $RUN/survey.jsonl $K/w $G > /dev/null || exit 1; }
 cp $K/w/KIT.full $K/w/KIT.tsv
 [ -s $K/A.tsv ] && while IFS=$'\t' read a sym cls; do
-  python3 $A/autoport.py $a "$sym" --keep --optin FABLE_RETAIL_$(echo $cls | tr a-z A-Z | tr -cd 'A-Z0-9_')_SELFROWS_$KIT --siblings $K/A.tsv --out $K/w/o 2>/dev/null | tail -1 > $K/w/ap/$a.json; cut -c1-200 $K/w/ap/$a.json; done < $K/A.tsv
+  python3 $A/autoport.py $a "$sym" --max-preludes 8 --keep --optin FABLE_RETAIL_$(echo $cls | tr a-z A-Z | tr -cd 'A-Z0-9_')_SELFROWS_$KIT --siblings $K/A.tsv --out $K/w/o 2>/dev/null | tail -1 > $K/w/ap/$a.json; cut -c1-200 $K/w/ap/$a.json; done < $K/A.tsv
 git status --short | wc -l; git diff > $K/w/edits.patch
 nice -n 5 python3 $RB build $K/w/KIT.tsv $OUT --hand $K/w/HAND.tsv --kit-id $KIT --headers --cache "$FABLE_CENSUS_CACHE" 2>&1 | tail -12
 echo BUILD_END

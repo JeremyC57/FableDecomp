@@ -273,6 +273,7 @@ def gate():
                 continue
             OUT = KITS + '/' + kit
             if ('KIT_%s_GATES_PASS' % kit) in txt[-400:]:
+                k['base'] = open(WORK + '/kitwork/%s/BASE' % kit).read().strip()   # (P3) gd_gate may have moved BASE to the tip
                 open(OUT + '/logs/gate_%s.log' % kit, 'w').write(txt)
                 r = OUT + '/README.md'; t = open(r).read().replace('GATE_LINE', 'Gated at %s: `KIT_%s_GATES_PASS`, %d s (`logs/gate_%s.log`).' % (k['base'], kit, k['gate_secs'], kit)); open(r, 'w').write(t)
                 k['status'] = 'GATES_PASS'; break
