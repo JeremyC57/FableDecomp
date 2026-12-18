@@ -1,0 +1,2 @@
+?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXABVCThing@@@Z	0065b6dd
+?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXPAVCThing@@@Z	0065b6dd

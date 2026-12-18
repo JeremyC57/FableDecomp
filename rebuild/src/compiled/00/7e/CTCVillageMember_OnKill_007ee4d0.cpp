@@ -1,4 +1,4 @@
-// CTCVillageMember::OnKill() -- a dying village member is removed from its village (through the village's TCI_VILLAGE component), updating the village camera points
+// CTCVillageMember::OnKill() -- a dying village member is removed from its village (through the village's TCI_VILLAGE component) (CTCVillage::RemoveVillageMember)
 // Leaf: ?OnKill@CTCVillageMember@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007EE4D0, thiscall, `ret`.
 // Identity (agentFAM03 proof, re-verified by agentFAM05): slot 14 of CTCVillageMember's vtable 0x0124007C (the slot holds this body in 1 vtable(s), owner CTCVillageMember); the Xbox 360 Test PDB virtual order (third source) aligned on 15 TLC-named slots of that vtable puts OnKill(void) at this slot [gap kind GS]; Ego_r/FableWin name set: ?OnKill@CTCVillageMember@@UAEXXZ; `ret` matches the signature.
@@ -21,6 +21,6 @@ void CTCVillageMember::OnKill()
     if (PVillage.Get()) {
         CTCVillage* village;
         PVillage.Get()->GetTC(TCI_VILLAGE, &village);
-        village->RemoveThingAndUpdateCameraPoints(ParentThing);
+        village->RemoveVillageMember(*ParentThing);
     }
 }

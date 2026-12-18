@@ -23514,7 +23514,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?CardsMoving@CTCTavernGameCardBase@@UAEXXZ	008f2280	007da070
 ?DrawBetAndMoney@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@MMMMMM@Z	005ea400	007da110
 ?Turn@CCard@@QAEXXZ	008f0620	007da120
-?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXPAVCThing@@@Z	0065b6dd	007ee4d0
 ?Reset@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ	00883ae0	00880f50
 ?OnInitialActivate@CTCTavernGame@@UAEXXZ	005ea650	008ef1a0
 ?OnSerialise@CTCTavernGame@@UAEXAAVCPersistContext@@_N@Z	005ea8e0	008f0920
@@ -46200,3 +46199,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	009cbbf0	009cbbf0
 ?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	009cbc10	009cbc10
 ?IsCookTime@CTCVillage@@QBE_NXZ	00658b6b	009462a0
+?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	0065b6dd	0065b6dd

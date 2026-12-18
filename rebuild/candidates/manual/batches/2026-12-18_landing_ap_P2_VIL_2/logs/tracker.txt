@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0065b6dd	split_unknown	->	agree_pdb	1	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -6916,7 +6916,7 @@ address	symbol	status	leaf_given
 0065b0b4	?OnKill@CTCVillage@@UAEXXZ	RELOCATION_MATCH	?OnKill@CTCVillage
 0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCVillage@@QAE@AAVCThing@@@Z
 0065b598	??1CTCVillage@@UAE@XZ	RELOCATION_MATCH	??1CTCVillage@@UAE@XZ
-0065b6dd	?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXABVCThing@@@Z	RELOCATION_MATCH	RemoveThingAndUpdateCameraPoints
+0065b6dd	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	RELOCATION_MATCH	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z
 0065be32	?ReleaseMembers@CGuiControlComboBox_0065be32@@QAEXXZ	RELOCATION_MATCH	ReleaseMembers
 0065bfbc	?fn_0065bfbc@@YIXPAUIF@@HH@Z	RELOCATION_MATCH	AddToInterface
 0065bfce	?IsHeroCriminal@CTCVillage@@QAE_NXZ	RELOCATION_MATCH	IsHeroCriminal

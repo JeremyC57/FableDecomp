@@ -1,4 +1,5 @@
-// CTCVillage::RemoveThingAndUpdateCameraPoints(const CThing& thing) -- drop the thing from every village task, then erase it from the first village list that holds it (people, torches, buildings, crops, patrols, markers)
+// CTCVillage::RemoveVillageMember(const CThing& thing) -- drop the thing from every village task, then erase it from the first village list that holds it (people, torches, buildings, crops, patrols, markers)
+// Leaf: ?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065B6DD, length 375 bytes (`leave`, `ret 4`): frame-pointer size TU,
 //   `#pragma optimize("y", off)` + `#pragma optimize("s", on)` as the landed CTCVillage siblings.
@@ -11,9 +12,11 @@
 // Layout: retail CTCVillage lists are bare STLport head-node pointers (4 bytes; landed ~CTCVillage 0x0065B598):
 //   VillageBuildings +0x28, VillagePeople +0x2c, VillageTorches +0x30, VillageCrops +0x3c, VillagePatrols +0x48,
 //   VillageMarkers +0x70 (PDB order with 4-byte lists and the 12-byte PlayersCrimes set at +0x64).
-// Identity: the PDB names no RemoveThingAndUpdateCameraPoints; the matching Ego_r.pdb member is
+// Identity: Ego_r.pdb (tc_village.obj 0x0069E309), FableWin.pdb (0x0215C07F) and Ego_d tc_village.obj name it
 //   `?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z` (const CThing&, as RemoveThingFromAllTasks
-//   `?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z`), so the find key is the rvalue `&thing`, a temporary homed
+//   `?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z`); every name this body references is referenced by that donor
+//   function (symbol map, confirm rule), and it is the only Ego_r tc_village.obj member left without a retail home; the
+//   earlier stand-in RemoveThingAndUpdateCameraPoints is in no PDB name set. Was: CTCVillage::RemoveThingAndUpdateCameraPoints. The find key is the rvalue `&thing`, a temporary homed
 //   in the dead argument slot [ebp+8] and re-stored before each find.
 // Shape: one scoped find/compare/erase per list in the order people, torches, buildings, crops, patrols, markers; each
 //   hit erases and returns. The same-TU noinline find body (STLport find instantiations follow this function in retail)
@@ -75,10 +78,10 @@ class CTCVillage { public:
     unsigned char                         _pad_0x4c[0x24];
     SList<CIntelligentPointer<CThingMarker> >     VillageMarkers;     // +0x70
     private: void RemoveThingFromAllTasks(const CThing& thing); public:              // 0x00659EA9
-    void RemoveThingAndUpdateCameraPoints(const CThing& thing);
+    void RemoveVillageMember(const CThing& thing);
 };
 
-void CTCVillage::RemoveThingAndUpdateCameraPoints(const CThing& thing)
+void CTCVillage::RemoveVillageMember(const CThing& thing)
 {
     RemoveThingFromAllTasks(thing);
     {

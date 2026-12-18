@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0065ce88   RELOCATION_MATCH PASS   OnInitialActivate
+0066122a   MATCH            PASS   GetInterfaceType
+007ee4d0   WARN RELOC_NAME: ?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z -> 0065b6dd labelled 'CTCVillage::RemoveThingAndUpdateCameraPoints'
+007ee4d0   RELOCATION_MATCH PASS   OnKill
+
+WINS: 3
+  0065ce88 RELOCATION_MATCH CTCVillage::?OnInitialActivate@CTCVillage@@UAEXXZ
+  0066122a MATCH CTCVillage::?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ
+  007ee4d0 RELOCATION_MATCH CTCVillageMember::?OnKill@CTCVillageMember@@UAEXXZ

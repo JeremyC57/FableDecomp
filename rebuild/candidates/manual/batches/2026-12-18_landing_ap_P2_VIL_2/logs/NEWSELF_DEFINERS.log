@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 156 landed candidate objects
+orphan check: symbol cache 156 hits, 0 compiled ($S/orphan_cache)
+  ?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

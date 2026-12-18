@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0065b6dd   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b6dd   WARN RELOC_NAME: ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingAICreature@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingAICreature@@@@@@U0@0ABQBVCThing@@@Z -> 0065f4e2 labelled '_unattributed::CVector_0065f4e2'
+0065b6dd   WARN RELOC_NAME: ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@U0@0ABQBVCThing@@@Z -> 0065f50a labelled '_unattributed::CVector_0065f50a'
+0065b6dd   WARN RELOC_NAME: ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingBuilding@@@@@@U0@0ABQBVCThing@@@Z -> 0065f532 labelled '_unattributed::CVector_0065f532'
+0065b6dd   WARN RELOC_NAME: ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingObject@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingObject@@@@@@U0@0ABQBVCThing@@@Z -> 0065f55a labelled '_unattributed::CVector_0065f55a'
+0065b6dd   WARN RELOC_NAME: ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingTrackNode@@@@@@U0@0ABQBVCThing@@@Z -> 0065f582 labelled '_unattributed::CVector_0065f582'
+0065b6dd   WARN RELOC_NAME: ??$find@U?$SListIterator@V?$CIntelligentPointer@VCThingMarker@@@@@@PBVCThing@@@@YI?AU?$SListIterator@V?$CIntelligentPointer@VCThingMarker@@@@@@U0@0ABQBVCThing@@@Z -> 0065f5aa labelled '_unattributed::CVector_0065f5aa'
+0065b6dd   WARN STANDIN_LEAF ?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z (catalog CTCVillage::RemoveThingAndUpdateCameraPoints; names another function)
+0065b6dd   RELOCATION_MATCH PASS   RemoveThingAndUpdateCameraPoints
+
+WINS: 1
+  0065b6dd RELOCATION_MATCH CTCVillage::?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z
