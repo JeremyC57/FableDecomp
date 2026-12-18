@@ -1,3 +1,4 @@
+// Leaf: ?WatchForSwordPickup@CV_SwordInTheStoneScript@NScript@@QAEXXZ
 // CV_SwordInTheStoneScript::WatchForSwordPickup() -- script thread loop: each frame, while the crowd is gathered, wait 0.2 s and run the sword-pull cutscene; ends when the active thread is terminating
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ED57E0, length 78 bytes.
 // Callees: CScriptBase::IsActiveThreadTerminating @ 0x00CB7940 (three calls), CV_SwordInTheStoneScript::
@@ -9,6 +10,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
 class CGameScriptInterface { public:                      // the script's interface at +0x40 (slot 7 = yield a frame)
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
     virtual void YieldFrame();                     // slot 7 (+0x1c)
@@ -69,9 +72,9 @@ using NScript::CV_SwordInTheStoneScript;
 
 void NScript::CV_SwordInTheStoneScript::WatchForSwordPickup()
 {
-    while (!IsActiveThreadTerminating()) {
+    while (!(unsigned char)(reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating())) {
         if (m_crowdGathered) {
-            if (IsActiveThreadTerminating())
+            if ((unsigned char)(reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()))
                 return;
             m_pInterface->Wait(0.2f);
             SwordPullCutscene();

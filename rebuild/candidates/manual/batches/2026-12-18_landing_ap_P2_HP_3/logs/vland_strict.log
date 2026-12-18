@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ed7c70   RELOCATION_MATCH PASS   GetQuestIndex
+
+WINS: 1
+  00ed7c70 RELOCATION_MATCH NScript::CV_TalentlessBardScript::?GetQuestIndex@CV_TalentlessBardScript@NScript@@QAEJVCCharString@@@Z

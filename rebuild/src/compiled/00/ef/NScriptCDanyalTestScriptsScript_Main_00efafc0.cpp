@@ -11,6 +11,8 @@
 // rotated into test + do/while with the `lea esp,[esp]` alignment pad.
 // Naming wave 35: identity CScriptInfoManager::RegisterScripts 00cd52d0 stores Alloc 00efb0b0 at 00cda3be with name "DanyalTestScripts"; Alloc news + stores script vtable 012f6aa8; PDB ?Alloc@CDanyalTestScriptsScript@NScript@@SIPAVCScriptBase@@; script vtable slot 2 (slot 1 pushes "Main" 0x012C2F94); PDB Main; refs=1; was CVtable_012f6aa8::PumpUntilTerminating_00efafc0 (wave3/labels_alloc.tsv); PDB ?Main@CDanyalTestScriptsScript@NScript@@UAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?PumpUntilTerminating_00efafc0@CVtable_012f6aa8@@QAEXXZ`; this source now defines the PDB member (class CVtable_012f6aa8 renamed CDanyalTestScriptsScript); same bytes.
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
 struct CGameScriptInterface_Calls {
     virtual void v000();
     virtual void v001();
@@ -40,6 +42,6 @@ using NScript::CDanyalTestScriptsScript;
 
 void NScript::CDanyalTestScriptsScript::Main()
 {
-    while (!IsActiveThreadTerminating())
+    while (!(unsigned char)(reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()))
         m_pInterface->Pump();
 }

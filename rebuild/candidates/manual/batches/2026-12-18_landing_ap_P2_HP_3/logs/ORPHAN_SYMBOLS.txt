@@ -1,0 +1,7 @@
+?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	00cb7940
+?IsActiveThreadTerminating@CQ_MinionCampScript@NScript@@QAE_NXZ	00cb7940
+?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	00cb7940
+?IsActiveThreadTerminating@CV_AssassinAttacksScript@NScript@@QAE_NXZ	00cb7940
+?IsActiveThreadTerminating@CV_SwordInTheStoneScript@NScript@@QAEEXZ	00cb7940
+?IsActiveThreadTerminating@CV_TalentlessBardScript@NScript@@QAEEXZ	00cb7940
+?IsActiveThreadTerminating@CV_TempleOfLightScript@NScript@@QAEEXZ	00cb7940

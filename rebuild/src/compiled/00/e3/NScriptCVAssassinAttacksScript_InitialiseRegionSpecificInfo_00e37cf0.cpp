@@ -1,3 +1,4 @@
+// Leaf: ?InitialiseRegionSpecificInfo@CV_AssassinAttacksScript@NScript@@QAEXXZ
 // CV_AssassinAttacksScript::InitialiseRegionSpecificInfo() -- for each of the five regions, either load its kill count from RegionKillCounts (once activated) or clear the saved count
 // Retail: Fable.exe @ 0x00E37CF0, 84 bytes (+ int3 padding). Called once (0x00E37A4C).
 // Callees: CScriptBase::IsActiveThreadTerminating @ 0x00CB7940 (the terminate check before each action).
@@ -9,6 +10,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
 class CCharString { public:
     void* m_pData;
 };
@@ -49,11 +52,11 @@ void NScript::CV_AssassinAttacksScript::InitialiseRegionSpecificInfo()
 {
     for (long i = 0; i < 5; ++i) {
         if (Activated) {
-            if (IsActiveThreadTerminating())
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating())
                 return;
             RegionInfo[i].count = RegionKillCounts[i];
         } else {
-            if (IsActiveThreadTerminating())
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating())
                 return;
             RegionKillCounts[i] = 0;
         }

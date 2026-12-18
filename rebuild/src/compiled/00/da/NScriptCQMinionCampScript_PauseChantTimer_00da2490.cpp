@@ -1,3 +1,4 @@
+// Leaf: ?PauseChantTimer@CQ_MinionCampScript@NScript@@QAEXXZ
 // CQ_MinionCampScript::PauseChantTimer() -- record the chant timer's time into PausedTime and raise ChantTimerPaused, then wait (one script frame at a time) while Briar Rose is in state 1; if the script thread is not being terminated afterwards, clear ChantTimerPaused
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
@@ -16,6 +17,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
 class CGameScriptInterfaceBase { public:             // retail vtable of the global @ 0x0143E8F8
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
     virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
@@ -59,10 +62,10 @@ void NScript::CQ_MinionCampScript::PauseChantTimer()
     ChantTimerPaused = true;
     while (BriarState == 1) {
         Game->NewScriptFrame();
-        if (IsActiveThreadTerminating())
+        if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating())
             return;
     }
-    if (IsActiveThreadTerminating())
+    if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating())
         return;
     ChantTimerPaused = false;
 }

@@ -5479,7 +5479,6 @@ _rand	00bfeb16	00d2c530
 ??_7CEvent_00de8300@@6B@	01238c8c	00de8300
 ??0CRetailVectorBase_CScriptThing_Retail@@QAE@KABUCRetailAllocator@@@Z	00dfde90	00dfde30
 ?ConstructCopy_CScriptThing_Retail@@YIXPAUCScriptThing_Retail@@ABU1@@Z	008ac120	00dfde30
-?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	00cb7940	00efafc0
 ??_7CEvent_00e39100@@6B@	01238c8c	00e39100
 ??1CIsThingAlive@NScript@@UAE@XZ	00e241b0	00e4a060
 ??4CRetailVector_CCharString@@QAEAAU0@ABU0@@Z	00432ee9	00e54c50
@@ -29729,7 +29728,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8	00cef3b0
 ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	008ac970	00cfe030
 ?RemoveCursedTablets@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@AAEXXZ	00cfee30	00cfe030
-?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	00cb7940	00d00fd0
 ?SetDragonState@CQ_DragonBossFightScript@NScript@@QAEXW4EDragonState@12@@Z	00d258c0	00d25880
 ?SpawnEnemies@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d25c20	00d25a00
 ?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	00d6d670	00d6bfa0
@@ -43716,11 +43714,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Invoke_00c3dcd0@AutoTinyThunkTarget@@QAEXXZ	00c3dcd0	00c33810
 ?Invoke_00c56370@AutoTinyThunkTarget@@QAEXXZ	00c56370	0122ae30
 ?IsAcceptButton@CNavButton@NUISystem@@QBE_NXZ	00558c10	00558c70
-?IsActiveThreadTerminating@CQ_MinionCampScript@NScript@@QAE_NXZ	00cb7940	00da2490
-?IsActiveThreadTerminating@CV_AssassinAttacksScript@NScript@@QAE_NXZ	00cb7940	00e37cf0
-?IsActiveThreadTerminating@CV_SwordInTheStoneScript@NScript@@QAEEXZ	00cb7940	00ed57e0
-?IsActiveThreadTerminating@CV_TalentlessBardScript@NScript@@QAEEXZ	00cb7940	00ed7c70
-?IsActiveThreadTerminating@CV_TempleOfLightScript@NScript@@QAEEXZ	00cb7940	00edbc30
 ?IsAttacked@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	006e9270	00662430
 ?IsClosing@CTCQuickAccessMenu@@QBE_NXZ	00625940	00584a73
 ?IsCompressed@CPixelFormatMethods@@QBE_NXZ	009e3940	009fd2b0

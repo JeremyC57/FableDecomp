@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15683 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 3705 landed candidate objects
+orphan check: symbol cache 3705 hits, 0 compiled ($S/orphan_cache)
+  ?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveThreadTerminating@CQ_MinionCampScript@NScript@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveThreadTerminating@CV_AssassinAttacksScript@NScript@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveThreadTerminating@CV_SwordInTheStoneScript@NScript@@QAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveThreadTerminating@CV_TalentlessBardScript@NScript@@QAEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActiveThreadTerminating@CV_TempleOfLightScript@NScript@@QAEEXZ: 0 landed objects define or reference it, 0 not cleared

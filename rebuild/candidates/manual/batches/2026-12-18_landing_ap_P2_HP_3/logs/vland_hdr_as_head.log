@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00d00fd0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampScript (engine/CQ_BanditCampScript.h)
+00d00fd0   RELOCATION_MATCH PASS   WatchForCostume
+00da2490   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00da2490   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da2490   RELOCATION_MATCH PASS   PauseChantTimer
+00e37cf0   WARN SHARED_HEADER_AVAILABLE CV_AssassinAttacksScript (engine/CV_AssassinAttacksScript.h)
+00e37cf0   RELOCATION_MATCH PASS   InitialiseRegionSpecificInfo
+00ed57e0   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00ed57e0   WARN SHARED_HEADER_AVAILABLE CV_SwordInTheStoneScript (engine/CV_SwordInTheStoneScript.h)
+00ed57e0   RELOCATION_MATCH PASS   WatchForSwordPickup
+00edbc30   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00edbc30   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edbc30   RELOCATION_MATCH PASS   WatchForDonationConditions
+00efafc0   WARN SHARED_HEADER_AVAILABLE CDanyalTestScriptsScript (engine/CDanyalTestScriptsScript.h)
+00efafc0   RELOCATION_MATCH PASS   Main
+
+WINS: 6
+  00d00fd0 RELOCATION_MATCH NScript::CQ_BanditCampScript::?WatchForCostume@CQ_BanditCampScript@NScript@@QAEXXZ
+  00da2490 RELOCATION_MATCH NScript::CQ_MinionCampScript::?PauseChantTimer@CQ_MinionCampScript@NScript@@QAEXXZ
+  00e37cf0 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::?InitialiseRegionSpecificInfo@CV_AssassinAttacksScript@NScript@@QAEXXZ
+  00ed57e0 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::?WatchForSwordPickup@CV_SwordInTheStoneScript@NScript@@QAEXXZ
+  00edbc30 RELOCATION_MATCH NScript::CV_TempleOfLightScript::?WatchForDonationConditions@CV_TempleOfLightScript@NScript@@QAEXXZ
+  00efafc0 RELOCATION_MATCH NScript::CDanyalTestScriptsScript::?Main@CDanyalTestScriptsScript@NScript@@UAEXXZ

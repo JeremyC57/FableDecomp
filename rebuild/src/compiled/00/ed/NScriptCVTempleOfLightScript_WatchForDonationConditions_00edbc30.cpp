@@ -1,3 +1,4 @@
+// Leaf: ?WatchForDonationConditions@CV_TempleOfLightScript@NScript@@QAEXXZ
 // CV_TempleOfLightScript::WatchForDonationConditions() -- script thread loop: each frame, once the interface reports the donation condition (slot 871) and it has not been noted yet, note it (+0x55); ends when the active thread is terminating
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00EDBC30, length 74 bytes.
 // Callees: CScriptBase::IsActiveThreadTerminating @ 0x00CB7940 (three calls), the interface's slot 871
@@ -8,6 +9,8 @@
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptBase.h"
 class CGameScriptInterface { public:                      // the script's interface at +0x40 (slot 7 = yield a frame)
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006();
     virtual void YieldFrame();                     // slot 7 (+0x1c)
@@ -117,10 +120,10 @@ using NScript::CV_TempleOfLightScript;
 
 void NScript::CV_TempleOfLightScript::WatchForDonationConditions()
 {
-    while (!IsActiveThreadTerminating()) {
+    while (!(unsigned char)(reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating())) {
         if (m_pInterface->IsDonationConditionMet()) {
             if (!m_donationNoted) {
-                if (IsActiveThreadTerminating())
+                if ((unsigned char)(reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()))
                     return;
                 m_donationNoted = 1;
             }

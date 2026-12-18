@@ -1,3 +1,4 @@
+// Leaf: ?WatchForCostume@CQ_BanditCampScript@NScript@@QAEXXZ
 // CQ_BanditCampScript::WatchForCostume() -- once the camp path level is loaded, show a 5-piece quest counter and track how many bandit-costume pieces the hero carries until he has all five
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D00FD0, length 702 bytes (padded to 704).
 // Callees: IsActiveThreadTerminating 0x00CB7940; CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0;
@@ -18,13 +19,13 @@ class CScriptThing;
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#include "engine/CScriptBase.h"
 
 namespace NScript {
 class CQ_BanditCampScript {
 public:
     unsigned char           _body[0x40];               // CQuestScriptBase / CScriptBase
     CGameScriptInterface*   Game;                      // +0x40
-    bool IsActiveThreadTerminating();                  // 0x00CB7940
     void WatchForCostume();
 };
 } // namespace NScript
@@ -34,39 +35,39 @@ void NScript::CQ_BanditCampScript::WatchForCostume()
 {
     while (!Game->IsLevelLoaded("BanditCampPath_1")) {
         Game->NewScriptFrame();
-        if (IsActiveThreadTerminating()) return;
+        if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
     }
-    if (IsActiveThreadTerminating()) return;
+    if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
     long counter = Game->AddQuestInfoCounter("HUD_BANDIT_CLOTHES_ICON", 5, 1.0f);
     Game->DisplayQuestInfo(true);
     long pieces;
     do {
         Game->NewScriptFrame();
-        if (IsActiveThreadTerminating()) return;
+        if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
         pieces = 0;
         if (Game->IsObjectInThingsPossession("OBJECT_HERO_HAT_BANDITCAMP", Game->GetHero())) {
-            if (IsActiveThreadTerminating()) return;
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
             ++pieces;
         }
         if (Game->IsObjectInThingsPossession("OBJECT_HERO_GLOVES_BANDITCAMP", Game->GetHero())) {
-            if (IsActiveThreadTerminating()) return;
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
             ++pieces;
         }
         if (Game->IsObjectInThingsPossession("OBJECT_HERO_BOOTS_BANDITCAMP", Game->GetHero())) {
-            if (IsActiveThreadTerminating()) return;
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
             ++pieces;
         }
         if (Game->IsObjectInThingsPossession("OBJECT_HERO_SHIRT_BANDITCAMP", Game->GetHero())) {
-            if (IsActiveThreadTerminating()) return;
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
             ++pieces;
         }
         if (Game->IsObjectInThingsPossession("OBJECT_HERO_TROUSERS_BANDITCAMP", Game->GetHero())) {
-            if (IsActiveThreadTerminating()) return;
+            if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
             ++pieces;
         }
         Game->UpdateQuestInfoCounter(counter, pieces, -1);
     } while (pieces != 5);
-    if (IsActiveThreadTerminating()) return;
+    if (reinterpret_cast<CScriptBase*>(this)->CScriptBase::IsActiveThreadTerminating()) return;
     Game->RemoveQuestInfoElement(counter);
     Game->DisplayQuestInfo(false);
 }
