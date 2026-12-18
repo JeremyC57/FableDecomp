@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	008fd0a0	split_fixable	->	agree_pdb	1	?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z
+MOVE	0097e200	split_fixable	->	agree_pdb	1	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

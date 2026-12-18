@@ -1,0 +1,2 @@
+?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z
+?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ

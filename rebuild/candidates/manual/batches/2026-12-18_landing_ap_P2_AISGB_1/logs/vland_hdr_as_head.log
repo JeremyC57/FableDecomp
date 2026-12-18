@@ -1,0 +1,107 @@
+addr       parity           behav  name
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008fd0a0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+008fd0a0   RELOCATION_MATCH PASS   CreateItem
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_AimMissileWeapon (engine/CCreatureAction_AimMissileWeapon.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ApprenticeHero (engine/CAIStateGroup_ApprenticeHero.h)
+0092a8a0   WARN RELOC_NAME: ??0CCreatureAction_AimMissileWeapon@@QAE@PAVCThingCreatureBase@@@Z -> 00718710 labelled 'CCreatureAction_ReloadMissileWeapon::CCreatureAction_ReloadMissileWeapon'
+0092a8a0   RELOCATION_MATCH PASS   PracticeSkills
+00942c70   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00942c70   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00942c70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00942c70   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00942c70   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00942c70   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkAtSchool (engine/CAIStateGroup_WorkAtSchool.h)
+00942c70   RELOCATION_MATCH PASS   StandAndTalk
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_UsesSeat (engine/CAIStateGroup_UsesSeat.h)
+0094b740   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_SitInPub (engine/CAIStateGroup_SitInPub.h)
+0094b740   WARN RELOC_NAME: ?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z -> 007ffdb0 labelled 'CTCGatherPointBase::RemoveAsUser'
+0094b740   RELOCATION_MATCH PASS   Update
+0094feb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094feb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094feb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackDragon (engine/CAIStateGroup_JackDragon.h)
+0094feb0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0094feb0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0094feb0   WARN STANDIN_LEAF ?StayIdleAndTurnToFace@DragonMethods@@QAEXMABVC3DVector@@@Z (catalog CAIStateGroup_JackDragon::StayIdleAndTurnToFace; names another function)
+0094feb0   RELOCATION_MATCH PASS   StayIdleAndTurnToFace
+0095aa60   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+0095aa60   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueenTakeDamage (engine/CAIStateGroup_HoverHornetQueenTakeDamage.h)
+0095aa60   RELOCATION_MATCH PASS   IsRunnable
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0095b5a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_HoverHornetQueen (engine/CAIStateGroup_HoverHornetQueen.h)
+0095b5a0   RELOCATION_MATCH PASS   IsRunnable
+00972280   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesBase (engine/CAIStateGroup_JackOfBladesBase.h)
+00972280   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesStage1 (engine/CAIStateGroup_JackOfBladesStage1.h)
+00972280   RELOCATION_MATCH PASS   IsRunnable
+009723d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesBase (engine/CAIStateGroup_JackOfBladesBase.h)
+009723d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesStage2 (engine/CAIStateGroup_JackOfBladesStage2.h)
+009723d0   RELOCATION_MATCH PASS   IsRunnable
+009725b0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesBase (engine/CAIStateGroup_JackOfBladesBase.h)
+009725b0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_JackOfBladesStage3 (engine/CAIStateGroup_JackOfBladesStage3.h)
+009725b0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 10
+  008fd0a0 RELOCATION_MATCH CAIStateGroupBase::?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z
+  0092a8a0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+  00942c70 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?StandAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z
+  0094b740 RELOCATION_MATCH CAIStateGroup_SitInPub::?Update@CAIStateGroup_SitInPub@@MAEXXZ
+  0094feb0 RELOCATION_MATCH CAIStateGroup_JackDragon::?StayIdleAndTurnToFace@DragonMethods@@QAEXMABVC3DVector@@@Z
+  0095aa60 RELOCATION_MATCH CAIStateGroup_HoverHornetQueenTakeDamage::?IsRunnable@CAIStateGroup_HoverHornetQueenTakeDamage@@UAE_NXZ
+  0095b5a0 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?IsRunnable@CAIStateGroup_HoverHornetQueen@@UAE_NXZ
+  00972280 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage1::?IsRunnable@CAIStateGroup_JackOfBladesStage1@@MAE_NXZ
+  009723d0 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage2::?IsRunnable@CAIStateGroup_JackOfBladesStage2@@MAE_NXZ
+  009725b0 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage3::?IsRunnable@CAIStateGroup_JackOfBladesStage3@@MAE_NXZ

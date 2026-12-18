@@ -1,0 +1,13 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15793 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 657 landed candidate objects
+orphan check: symbol cache 656 hits, 1 compiled ($S/orphan_cache)
+  ?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_DoNothing@DragonMethods@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateItem@CAIStateGroupBaseCreateItem@@QAEXPAVCCharString@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GiveCarriedObject@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@C008fcf90@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared

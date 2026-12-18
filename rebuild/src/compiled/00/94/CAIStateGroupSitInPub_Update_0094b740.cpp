@@ -67,6 +67,7 @@ class CAIBrain { public:
 class CWorld { public: static long __fastcall GetFrame(); };            // 0x0049D870
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();               // slot 0
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -87,6 +88,7 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
     protected:
     unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
+    EAIActionReturn AIAction_DoNothing();             // 0x0097E200 (Ego_r.pdb protected)
     public:
     // the landed GetRandomObject random step: seed = ror13(seed*0x24A1 + 0x24DF), r = seed % range
     unsigned long Random(unsigned long range)
@@ -117,8 +119,6 @@ struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
     unsigned char _pad1c[0x34 - 0x1c];
 protected:
     bool MoveToSeatAndSitDown(EMovementType movement);   // 0x009387C0
-public:
-    long AIAction_DoNothing();                  // 0x0097E200
 };
 struct CAIStateGroup_SitInPub : CAIStateGroup_UsesSeat {
     CBaseIntelligentPointer PBuilding;          // +0x34 CIntelligentPointer<CThing>

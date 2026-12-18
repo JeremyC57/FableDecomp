@@ -53,6 +53,7 @@ class CAIBrain { public:
 };
 
 class CAIStateGroupBase { public:
+    protected: CPlayerManager& GetPlayerManager() const; public:   // 0x008FCF90 (Ego_r.pdb / FableWin.pdb, IBE)
 protected:
     const CWorld& PeekWorld() const;    // 0x008FCFA0
 public:
@@ -154,14 +155,13 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 
 struct CAIStateGroup_HoverHornetQueenTakeDamage : CAIStateGroupBase {
     CIntelligentPointerCreature PTarget;        // +0x14
-    CPlayerManager* GetPPlayerManager();        // 0x008FCF90
     bool FindHitEvent();                        // 0x0095A7D0
     virtual bool IsRunnable();
 };
 
 bool CAIStateGroup_HoverHornetQueenTakeDamage::IsRunnable()
 {
-    PTarget = CIntelligentPointerCreature(GetPPlayerManager()->GetMainPlayer().GetPControlledCreature());
+    PTarget = CIntelligentPointerCreature(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
     CTCBoss* boss;
     PBrain->PCreature->GetTC(TCI_BOSS, &boss);
     long phase = boss->GetBossPhase();

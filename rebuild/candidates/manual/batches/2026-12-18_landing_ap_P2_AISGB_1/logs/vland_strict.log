@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008fcf90   MATCH            PASS   GetPlayerManager
+
+WINS: 1
+  008fcf90 MATCH CAIStateGroupBase::?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ

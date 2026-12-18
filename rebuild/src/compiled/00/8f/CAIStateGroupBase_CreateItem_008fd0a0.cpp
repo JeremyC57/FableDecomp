@@ -1,7 +1,13 @@
-// CAIStateGroupBase::CreateItem(CCharString&, CCharString&) -- look up the creature's carry slot, create the named thing at its position, then put it in the slot; retail 0x008fd0a0 (266 bytes), using CAIBrain/CThingAICreature headers and the opaque +0x44 map view.
+// CAIStateGroupBase::CreateItem(const CCharString& definitionName, const CCharString& itemName) -- look up the creature's carry slot, create the named thing at its position, then put it in the slot; retail 0x008fd0a0 (266 bytes), using CAIBrain/CThingAICreature headers and the opaque +0x44 map view.
+// Leaf: ?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z
+// Name (PLAN6 kit P2_AISGB_1; was the local CAIStateGroupBaseCreateItem::CreateItem(CCharString*, CCharString*)): Ego_r.pdb / FableWin.pdb
+//   ?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z, declared in engine/CAIStateGroupBase.h (FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29); 0x0092A3F0 binds it.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 #if defined(_MSC_VER)
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_APPRENTICE_PRACTICE_PASS29
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #define CThingAICreature CThingAICreaturePdb
@@ -43,9 +49,6 @@ class CTCCarrying { public:
     void PutThingInCarrySlot(CThing&, long, bool);       // 0x006a1f80 (Ego_r.pdb + FableWin.pdb: CThing&)
 };
 
-struct CAIStateGroupBaseCreateItem : CAIStateGroupBase {
-    void CreateItem(CCharString*, CCharString*);
-};
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -58,7 +61,7 @@ class CThingObject : public CThing { public:          // RTTI .?AVCThingObject@@
     static CThingObject* __fastcall Create(long a0, C3DVector const&a1, long a2, CRightHandedSet const*a3, unsigned long a4, CCharString const&a5);   // 0x00703210 (Ego_r.pdb ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
 };
 
-void CAIStateGroupBaseCreateItem::CreateItem(CCharString* definitionName, CCharString* itemName)
+void CAIStateGroupBase::CreateItem(const CCharString& definitionName, const CCharString& itemName)
 {
     CAIBrain* brain = PBrain;
     CThingAICreature* creature = brain->Creature;
@@ -75,7 +78,7 @@ void CAIStateGroupBaseCreateItem::CreateItem(CCharString* definitionName, CCharS
         C3DVector position = PBrain->Creature->GetPos();
         float orientation[6] = { 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f };
 
-        long definition = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(*definitionName);
+        long definition = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(definitionName);
         if (definition != 0)
         {
             CThingObject* thing;
@@ -83,7 +86,7 @@ void CAIStateGroupBaseCreateItem::CreateItem(CCharString* definitionName, CCharS
                 CCharString createName("", -1);
             thing = CThingObject::Create(definition, *(&position), playerID, (CRightHandedSet const*)orientation, 0, createName);
             }
-            long item = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(*itemName);
+            long item = CGameDefinitionManager::Get().GetDefGlobalIndexFromName(itemName);
             carry->PutThingInCarrySlot(*thing, item, true);
         }
     }

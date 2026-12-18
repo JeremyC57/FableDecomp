@@ -15210,12 +15210,12 @@ address	symbol	status	leaf_given
 008fcf30	?Run@T@@QAEXXZ	MATCH	??RCThingFilter_IsValid@
 008fcf60	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ	MATCH	?GetThingManager@CAIStateGroupBase@@IBEAAVCThingManager@@XZ
 008fcf80	?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	MATCH	PeekPlayerManager
-008fcf90	?M@C008fcf90@@QAEKXZ	MATCH	GetPlayerManager
+008fcf90	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	MATCH	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ
 008fcfe0	?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ	MATCH	GetDebugText
 008fcff0	?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ	MATCH	?PeekWorldMap@CAIStateGroupBase@@IBEABVCWorldMap@@XZ
 008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	MATCH	?IsStopping@CAIStateGroupBase@@IBE_NXZ
 008fd050	?CleanupMain@CAIStateGroupBase@@QAEXXZ	RELOCATION_MATCH	CleanupMain
-008fd0a0	?CreateItem@CAIStateGroupBaseCreateItem@@QAEXPAVCCharString@@0@Z	RELOCATION_MATCH	CreateItem
+008fd0a0	?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z	RELOCATION_MATCH	?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z
 008fd1b0	?DestroyItem@CAIStateGroupBase_Methods@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	DestroyItem
 008fd21f	??0CAIStateGroupInfo@@QAE@VCCharString@@P6IPAVCAIStateGroupBase@@XZ@Z	RELOCATION_MATCH	??0CAIStateGroupInfo
 008fd26f	?OnActivate@CAIStateGroupBase@@UAEXXZ	MATCH	?OnActivate@CAIStateGroupBase@@UAEXXZ

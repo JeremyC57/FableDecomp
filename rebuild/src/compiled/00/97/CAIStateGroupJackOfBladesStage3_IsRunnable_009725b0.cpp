@@ -54,6 +54,7 @@ class CAIBrain { public:
 };
 
 class CAIStateGroupBase { public:
+    protected: CPlayerManager& GetPlayerManager() const; public:   // 0x008FCF90 (Ego_r.pdb / FableWin.pdb, IBE)
 protected:
     const CWorld& PeekWorld() const;    // 0x008FCFA0
 public:
@@ -151,7 +152,6 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 struct CAIStateGroup_JackOfBladesBase : CAIStateGroupBase {
     unsigned char _pad14[0x10];
     CIntelligentPointerCreature PTarget;        // +0x24
-    CPlayerManager* GetPPlayerManager();        // 0x008FCF90
 };
 
 struct CAIStateGroup_JackOfBladesStage3 : CAIStateGroup_JackOfBladesBase {
@@ -165,7 +165,7 @@ bool CAIStateGroup_JackOfBladesStage3::IsRunnable()
     CTCBoss* boss;
     PBrain->PCreature->GetTC(TCI_BOSS, &boss);
     if (boss->GetBossPhase() == 4) {
-        CThing* player = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
+        CThing* player = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
         if (player) {
             PTarget = CIntelligentPointerCreature(player);
             SetupArena();

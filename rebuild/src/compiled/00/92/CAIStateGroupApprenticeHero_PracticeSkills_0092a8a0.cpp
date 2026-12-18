@@ -2,7 +2,7 @@
 // Grade: RELOCATION_MATCH -- the landed SkillPractice twin with const char* arguments for the carried-object calls (temporaries built before the pushes)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0092A8A0, 1088 bytes, plain ret.
 // Twin: the landed CAIStateGroup_SkillPractice::PracticeSkills 0x0092B3E0 (same callees and step shape); this one gives
-//   and destroys carried objects (0x008FD0A0 / DestroyItem 0x008FD1B0) instead of unsheathing, and looks with the shared
+//   and destroys carried objects (CreateItem 0x008FD0A0 / DestroyItem 0x008FD1B0) instead of unsheathing, and looks with the shared
 //   g_LookAtTurnSpeed 0x0138CBA8. Literals "OBJECT_IRON_LONGSWORD" 0x01291A50, "OBJECT_YEW_LONGBOW" 0x01291AF0,
 //   "CARRY_SLOT_RIGHT_HAND" 0x01265440, "CARRY_SLOT_LEFT_HAND" 0x01265428.
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
@@ -80,6 +80,7 @@ class CAIStateGroupBase { public:
     protected: EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
     long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   protected: // 0x0097D6F0
     EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
+    protected: void CreateItem(const CCharString& definitionName, const CCharString& itemName); public:   // 0x008FD0A0 (Ego_r.pdb / FableWin.pdb, IAE)
     protected: EAIActionReturn AIAction_MinionWander(EMovementType movementType, CThingBuilding* building); public:   // 0x0097F870 (NF313: IAE, both PDBs)
     FABLE_FORCEINLINE unsigned long Random()
     {
@@ -98,7 +99,6 @@ struct CAIStateGroup_ApprenticeHero : CAIStateGroupBase {
 protected:
     virtual bool PracticeSkills();
 public:
-    void GiveCarriedObject(const CCharString& object, const CCharString& slot);   // 0x008FD0A0
     void DestroyItem(const CCharString& slot);  // 0x008FD1B0
 };
 
@@ -115,12 +115,12 @@ bool CAIStateGroup_ApprenticeHero::PracticeSkills()
     switch (DummyType) {
     case 0:
         firstAnim = "ST_TRAINEE_STRIKE_DUMMY";
-        GiveCarriedObject("OBJECT_IRON_LONGSWORD", "CARRY_SLOT_RIGHT_HAND");
+        CreateItem("OBJECT_IRON_LONGSWORD", "CARRY_SLOT_RIGHT_HAND");
         break;
     case 1:
         firstAnim = "ST_TRAINEE_FIRE_BOW_LOAD";
         secondAnim = "ST_TRAINEE_FIRE_BOW_RELEASE";
-        GiveCarriedObject("OBJECT_YEW_LONGBOW", "CARRY_SLOT_LEFT_HAND");
+        CreateItem("OBJECT_YEW_LONGBOW", "CARRY_SLOT_LEFT_HAND");
         break;
     case 2:
         firstAnim = "ST_TRAINEE_SPELLS";

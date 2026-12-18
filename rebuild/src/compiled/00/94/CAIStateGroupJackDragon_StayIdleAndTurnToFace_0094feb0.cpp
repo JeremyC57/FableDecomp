@@ -1,3 +1,4 @@
+// Leaf: ?StayIdleAndTurnToFace@DragonMethods@@QAEXMABVC3DVector@@@Z
 // CAIStateGroup_JackDragon::StayIdleAndTurnToFace(float,const C3DVector&) -- interpolate facing while idling until the duration expires or the enemy becomes invalid.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -106,11 +107,13 @@ class CWorld { public: static long __fastcall GetFrame(); }; //0049d870
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x008FCF40 ?Terminate@CAIStateGroupBase@@QAEXXZ (was ?Terminate@DragonMethods@@QAEXXZ)
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { protected:   // engine/CAIStateGroupBase.h flattens the vptr: the getter only
     CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
- public: void Terminate(); };
+ public: void Terminate();
+ protected: EAIActionReturn AIAction_DoNothing(); };   // 0x0097E200 (Ego_r.pdb protected)
 struct DragonMethods : public CAIStateGroupBase, CAIStateGroup_JackDragon {
-void Terminate();bool IsStopping();long AIAction_DoNothing(); //008fcfc0,008fcf40,008fd010,0097e200
+void Terminate();bool IsStopping(); //008fcfc0,008fcf40,008fd010
 FABLE_FORCEINLINE CDragonThing* Creature(){return (CDragonThing*)((CAIStateGroupBaseLayout*)this)->PBrain->Creature;}
 FABLE_FORCEINLINE CDragonPointer& Enemy(){return *(CDragonPointer*)PEnemy;}
 void StayIdleAndTurnToFace(float,const C3DVector&);

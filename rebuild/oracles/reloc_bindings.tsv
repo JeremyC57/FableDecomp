@@ -3290,7 +3290,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_PlayHopscotch@@6B@	0129274c	00941cc0
 ?g_storyGestureIndex@@3JA	013bb718	00942920
 ?g_storyGestures@@3PAPBDA	0138ccf0	00942920
-?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ	0097e200	00942c70
 ??_7CAIFilter_ShouldStillBeWorkingInWarehouse@@6B@	01292a8c	00944470
 ??_7CIntelligentPointerCrate@@6B@	0128b0b0	00944470
 ??_7CCreatureAction_GetItemOutOfPocket@@6B@	01292bc4	00945410
@@ -13278,8 +13277,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsHitEventHitByMelee@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c720	0095a7d0
 ?GetEvent@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@UCIsHitEventHitByRanged@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	0095c680	0095a7d0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0095aa60
-?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	008fcf90	0095aa60
-?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	008fcf90	0095b5a0
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z	0095e6d0	0095e350
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0095e350
 ??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	006af3f0	0095e6d0
@@ -13298,7 +13295,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbcf0	0096e610
 ?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z	0096f260	0096f180
 ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	008afc40	00970610
-?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	008fcf90	00972280
 ?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z	008c33e0	00972340
 ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	006a8560	00982450
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z	004ab8b0	009825f0
@@ -23923,7 +23919,6 @@ __aullrem	00bfebb0	00770e80
 ?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z	0097d6f0	0092a8a0
 ?DestroyItem@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@@Z	008fd1b0	0092a8a0
 ?GetDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a0c0	0092a8a0
-?GiveCarriedObject@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@0@Z	008fd0a0	0092a8a0
 ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@QAE_NJ@Z	00929f70	0092a8a0
 ?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a220	0092a8a0
 ?g_LookAtTurnSpeed@@3MA	0138cba8	0092a8a0
@@ -24466,7 +24461,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	009107b0	00942d40
 ?FindThings@CThingSearchTools@@QBEXABUCThingFilter_And3@@AAUCThingPtrVector@@@Z	00943830	00942ee0
 ?StandAndAct@CAIStateGroup_TellStory@@QAEXM@Z	00942920	00942ee0
-?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ	0097e200	0094b740
 ?RemoveCustomer@CTCPub@@QAEXPAVCThing@@@Z	007ffdb0	0094b740
 ?TIME_TO_LEAVE_BETWEEN_SPEAKING@?A0x25c07bb4@@3JB	013bb730	0094b740
 ?TIME_TO_LEAVE_SHOUT_MESSAGE@?A0xaa8aeb7d@@3JB	013bc3a4	0096eb40
@@ -32981,7 +32975,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?AcquireSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IAEXXZ	0091a9b0	0091a390
 ?HasSeller@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@QBE_NXZ	0091a630	0091a390
 ?g_minSecondsBetweenBuys@@3KA	0138c694	0091a390
-?AIAction_DoNothing@DragonMethods@@QAEJXZ	0097e200	0094feb0
 ?IsStopping@DragonMethods@@QAE_NXZ	008fd010	0094feb0
 ?ReadCompressedFromFile@C3DAnimationSequenceData@@QAEXAAVCDataInputStream@@AAVCSimpleMemoryPool@@@Z	00a4c5e0	00a4cdd0
 ?FindFirstEvent@C3DAnimFileHelpersChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileTimingEventChunk@@@@XZ	00aae7b0	00a4ebb0

@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_StandAndTalk_00942c70.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/94/CAIStateGroupSitInPub_Update_0094b740.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueen_IsRunnable_0095b5a0.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage1_IsRunnable_00972280.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage2_IsRunnable_009723d0.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header
+NOTE	rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesStage3_IsRunnable_009725b0.cpp: 1 declarations added to the local model of CAIStateGroupBase, which has a shared header

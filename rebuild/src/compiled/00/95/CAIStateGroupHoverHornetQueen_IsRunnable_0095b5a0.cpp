@@ -59,6 +59,7 @@ class CAIBrain { public:
 };
 
 class CAIStateGroupBase { public:
+    protected: CPlayerManager& GetPlayerManager() const; public:   // 0x008FCF90 (Ego_r.pdb / FableWin.pdb, IBE)
 protected:
     const CWorld& PeekWorld() const;    // 0x008FCFA0
 public:
@@ -170,7 +171,6 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 
 struct CAIStateGroup_HoverHornetQueen : CAIStateGroupBase {
     CIntelligentPointerCreature PTargetThing;   // +0x14
-    CPlayerManager* GetPPlayerManager();        // 0x008FCF90
     protected:
     void SetupArena();
     public:
@@ -184,7 +184,7 @@ bool CAIStateGroup_HoverHornetQueen::IsRunnable()
     PBrain->PCreature->PeekTC(TCI_TARGETING, &combat);
     CThing* enemy = combat->GetEnemy();
     if (!enemy)
-        enemy = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
+        enemy = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (enemy) {
         PTargetThing = CIntelligentPointerCreature(enemy);
         CThing* creature = PBrain->PCreature;

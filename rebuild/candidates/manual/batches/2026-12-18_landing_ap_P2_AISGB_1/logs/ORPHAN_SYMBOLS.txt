@@ -1,0 +1,9 @@
+?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ	0097e200
+?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ	0097e200
+?AIAction_DoNothing@DragonMethods@@QAEJXZ	0097e200
+?CreateItem@CAIStateGroupBaseCreateItem@@QAEXPAVCCharString@@0@Z	008fd0a0
+?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	008fcf90
+?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	008fcf90
+?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	008fcf90
+?GiveCarriedObject@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@0@Z	008fd0a0
+?M@C008fcf90@@QAEKXZ	008fcf90

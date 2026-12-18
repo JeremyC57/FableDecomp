@@ -29,6 +29,7 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
     CAIBrain* PBrain;                           // +0x04
@@ -40,6 +41,7 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 protected:
     bool IsStopping() const;   // 0x008FD010 (Ego_r.pdb protected const)
+    EAIActionReturn AIAction_DoNothing();   // 0x0097E200 (Ego_r.pdb protected)
 };
 
 class CMainGameComponent {
@@ -59,7 +61,6 @@ class CTCCreatureModeManager { public:                 // interface 0x31
 };
 
 struct CAIStateGroupBaseA : CAIStateGroupBase {
-    long AIAction_DoNothing();                  // 0x0097E200
 };
 
 struct CAIStateGroup_WorkAtSchool : CAIStateGroupBaseA {
