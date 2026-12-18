@@ -1,4 +1,5 @@
-// CThingComponents_006564fe::GetInterface_0xdf(CTCBase**) -- interface lookup for type 0xdf: bitset test, then the CVectorMap lower bound
+// CThing::PeekTC<const CTCHeroSpecialMovement> checks TCI_HERO_SPECIAL_MOVEMENT and writes the component pointer on success.
+// Leaf: ??$PeekTC@$$CBVCTCHeroSpecialMovement@@@CThing@@QBE_NPAPBVCTCHeroSpecialMovement@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed; map pointer made const (the row grades the const LowerBound).
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006564FE, oracle length 76 bytes.
@@ -15,30 +16,23 @@
 #pragma optimize("y", off)              // frame pointer kept (`leave`), size-optimised TU
 #pragma optimize("s", on)
 
-class CTCBase;
-
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+class CTCHeroSpecialMovement;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CThingComponents_006564fe {
-    unsigned char _pad0[0x20];
-    std::bitset<274> m_present;               // +0x20
-    CInterfaceMap m_interfaces;            // +0x44
-    bool GetInterface_0xdf(CTCBase** out);
-};
-
-bool CThingComponents_006564fe::GetInterface_0xdf(CTCBase** out)
+template<>
+bool CThing::PeekTC<const CTCHeroSpecialMovement>(const CTCHeroSpecialMovement** out) const
 {
-    if (m_present.test(0xdf)) {
-        ETCInterfaceType type = (ETCInterfaceType)(0xdf);
-        const CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once (`add esi`)
+    if (UsingComponents.test(TCI_HERO_SPECIAL_MOVEMENT)) {
+        ETCInterfaceType type = TCI_HERO_SPECIAL_MOVEMENT;
+        const CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
         const CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || 0xdf < it->first)
+        if (it == map->end() || TCI_HERO_SPECIAL_MOVEMENT < it->first)
             it = map->end();
-        *out = it->second;
+        *out = reinterpret_cast<const CTCHeroSpecialMovement*>(it->second);
         return true;
     }
     return false;

@@ -1,4 +1,5 @@
-// CThingComponents_005b2df4::GetInterface_0x5e(CTCBase**) -- interface lookup for type 0x5e: bitset test, then the CVectorMap lower bound
+// CThing::GetTC<CTCHeroAttachableAppearanceModifiers> checks TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS and writes the component pointer on success.
+// Leaf: ??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NPAPAVCTCHeroAttachableAppearanceModifiers@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005B2DF4, oracle length 75 bytes.
@@ -10,36 +11,38 @@
 // (test @ 0x00410DE0) is consulted first, then the sorted vector map at +0x44 {first, last}
 // of {type, component} pairs is searched with LowerBound @ 0x0040F020 (key by address);
 // a miss (end, or a larger key) yields the end entry, whose value is handed out regardless. The
-// frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0x5e is the interface type. One of 40 bodies.
+// frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0x5e is the interface type.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
 
-class CTCBase;
-
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+class CTCHeroAttachableAppearanceModifiers;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CThingComponents_005b2df4 {
-    unsigned char _pad0[0x20];
-    std::bitset<274> m_present;               // +0x20
-    CInterfaceMap m_interfaces;            // +0x44
-    bool GetInterface_0x5e(CTCBase** out);
-};
-
-bool CThingComponents_005b2df4::GetInterface_0x5e(CTCBase** out)
+template<>
+inline bool CThing::GetTC<CTCHeroAttachableAppearanceModifiers>(CTCHeroAttachableAppearanceModifiers** out)
 {
-    if (m_present.test(0x5e)) {
-        ETCInterfaceType type = (ETCInterfaceType)(0x5e);
-        CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once (`add esi`)
+    if (UsingComponents.test(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS)) {
+        ETCInterfaceType type = TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS;
+        CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
         CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || 0x5e < it->first)
+        if (it == map->end() || TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS < it->first)
             it = map->end();
-        *out = it->second;
+        *out = reinterpret_cast<CTCHeroAttachableAppearanceModifiers*>(it->second);
         return true;
     }
     return false;
+}
+
+namespace {
+// Fidelity: scaffolding, not retail. Take the address of the inline specialization
+// so VC7.1 emits the same pick-any linkage as the other CThing query instances.
+bool (CThing::*EmitGetTC())(CTCHeroAttachableAppearanceModifiers**)
+{
+    return &CThing::GetTC<CTCHeroAttachableAppearanceModifiers>;
+}
 }

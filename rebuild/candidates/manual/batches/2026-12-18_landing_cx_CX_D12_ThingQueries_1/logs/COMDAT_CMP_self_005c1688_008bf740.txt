@@ -1,0 +1,8 @@
+selection	2	2	same
+size	75	69	DIFF
+value	0	0	same
+bytes	178022f914755bc14095bcca337a47f8d67121eb	230009909db68f52c7fb44c9d461ad9ebc5397ca	DIFF
+relocs	2	1	DIFF
+  reloc	+d	type 20	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+  reloc	+26	type 20	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+DIFFERENT

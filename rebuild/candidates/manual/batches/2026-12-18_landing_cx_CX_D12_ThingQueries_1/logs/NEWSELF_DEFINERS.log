@@ -1,0 +1,46 @@
+orphan check: 43 symbols to census (--symbols)
+orphan check: 18887 landed candidate objects
+orphan check: symbol cache 18632 hits, 255 compiled ($S/orphan_cache)
+  ??$GetTC@VCTCCarriedActionUseBase@@@CThing@@QAE_NPAPAVCTCCarriedActionUseBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z: 69 landed objects define or reference it, 69 not cleared
+  ??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NPAPAVCTCDrunkenness@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NPAPAVCTCFineDialogue@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetTC@VCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QAE_NPAPAVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NPAPAVCTCHeroAttachableAppearanceModifiers@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetTC@VCTCLight@@@CThing@@QAE_NPAPAVCTCLight@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$GetTC@VCTCMultiArrow@@@CThing@@QAE_NPAPAVCTCMultiArrow@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetTC@VCTCMultiStrike@@@CThing@@QAE_NPAPAVCTCMultiStrike@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetTC@VCTCObjectAugmentations@@@CThing@@QAE_NPAPAVCTCObjectAugmentations@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$GetTC@VCTCShop@@@CThing@@QAE_NPAPAVCTCShop@@@Z: 10 landed objects define or reference it, 10 not cleared
+  ??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetTC@VCTCTrapBase@@@CThing@@QAE_NPAPAVCTCTrapBase@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z: 15 landed objects define or reference it, 15 not cleared
+  ??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattleCharge@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z: 35 landed objects define or reference it, 35 not cleared
+  ??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z: 8 landed objects define or reference it, 8 not cleared
+  ??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z: 10 landed objects define or reference it, 10 not cleared
+  ??$PeekTC@$$CBVCTCEntityEvents@@@CThing@@QBE_NPAPBVCTCEntityEvents@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$PeekTC@$$CBVCTCGamePlayer@@@CThing@@QBE_NPAPBVCTCGamePlayer@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NPAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$PeekTC@$$CBVCTCHaste@@@CThing@@QBE_NPAPBVCTCHaste@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCHero@@@CThing@@QBE_NPAPBVCTCHero@@@Z: 11 landed objects define or reference it, 11 not cleared
+  ??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??$PeekTC@$$CBVCTCHeroReceiveItems@@@CThing@@QBE_NPAPBVCTCHeroReceiveItems@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$PeekTC@$$CBVCTCHeroSpecialMovement@@@CThing@@QBE_NPAPBVCTCHeroSpecialMovement@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NPAPBVCTCHeroStats@@@Z: 10 landed objects define or reference it, 10 not cleared
+  ??$PeekTC@$$CBVCTCInventoryExperience@@@CThing@@QBE_NPAPBVCTCInventoryExperience@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCInventoryItem@@@CThing@@QBE_NPAPBVCTCInventoryItem@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??$PeekTC@$$CBVCTCLight@@@CThing@@QBE_NPAPBVCTCLight@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCMultiArrow@@@CThing@@QBE_NPAPBVCTCMultiArrow@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z: 15 landed objects define or reference it, 15 not cleared
+  ??$PeekTC@$$CBVCTCShop@@@CThing@@QBE_NPAPBVCTCShop@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$PeekTC@$$CBVCTCSkeletalMorph@@@CThing@@QBE_NPAPBVCTCSkeletalMorph@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$PeekTC@$$CBVCTCSummonSpell@@@CThing@@QBE_NPAPBVCTCSummonSpell@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$PeekTC@$$CBVCTCTrophy@@@CThing@@QBE_NPAPBVCTCTrophy@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z: 35 landed objects define or reference it, 35 not cleared

@@ -1,4 +1,5 @@
-// CThingComponents_005bb80f::GetInterface_0x5c(CTCBase**) -- interface lookup for type 0x5c: bitset test, then the CVectorMap lower bound
+// CThing::PeekTC<const NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh> checks TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT and writes the component pointer on success.
+// Leaf: ??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NPAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed; map pointer made const (the row grades the const LowerBound).
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BB80F, oracle length 75 bytes.
@@ -10,36 +11,38 @@
 // (test @ 0x00410DE0) is consulted first, then the sorted vector map at +0x44 {first, last}
 // of {type, component} pairs is searched with LowerBound @ 0x004365B0 (key by address);
 // a miss (end, or a larger key) yields the end entry, whose value is handed out regardless. The
-// frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0x5c is the interface type. One of 40 bodies.
+// frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0x5c is the interface type.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
 
-class CTCBase;
-
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+namespace NGraphicAppearance { class CTCGraphicAppearanceAnimatedMesh; }
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CThingComponents_005bb80f {
-    unsigned char _pad0[0x20];
-    std::bitset<274> m_present;               // +0x20
-    CInterfaceMap m_interfaces;            // +0x44
-    bool GetInterface_0x5c(CTCBase** out);
-};
-
-bool CThingComponents_005bb80f::GetInterface_0x5c(CTCBase** out)
+template<>
+inline bool CThing::PeekTC<const NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh>(const NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh** out) const
 {
-    if (m_present.test(0x5c)) {
-        ETCInterfaceType type = (ETCInterfaceType)(0x5c);
-        const CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once (`add esi`)
+    if (UsingComponents.test(TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT)) {
+        ETCInterfaceType type = TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT;
+        const CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
         const CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || 0x5c < it->first)
+        if (it == map->end() || TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT < it->first)
             it = map->end();
-        *out = it->second;
+        *out = reinterpret_cast<const NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh*>(it->second);
         return true;
     }
     return false;
+}
+
+namespace {
+// Fidelity: scaffolding, not retail. Take the address of the inline specialization
+// so VC7.1 emits the same pick-any linkage as the other CThing query instances.
+bool (CThing::*EmitPeekTC())(const NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh**) const
+{
+    return &CThing::PeekTC<const NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh>;
+}
 }

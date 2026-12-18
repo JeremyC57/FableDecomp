@@ -1,0 +1,132 @@
+addr       parity           behav  name
+0059422b   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z (catalog _unattributed::GetInterface_0x46; names another function)
+0059422b   RELOCATION_MATCH PASS   GetInterface_0x46
+00594276   WARN STANDIN_LEAF ??$GetTC@VCTCLight@@@CThing@@QAE_NPAPAVCTCLight@@@Z (catalog _unattributed::GetInterface_0x27; names another function)
+00594276   RELOCATION_MATCH PASS   GetInterface_0x27
+005942c1   WARN STANDIN_LEAF ??$GetTC@VCTCCarriedActionUseBase@@@CThing@@QAE_NPAPAVCTCCarriedActionUseBase@@@Z (catalog _unattributed::GetInterface_0xe; names another function)
+005942c1   RELOCATION_MATCH PASS   GetInterface_0xe
+0059430c   WARN STANDIN_LEAF ??$GetTC@VCTCShop@@@CThing@@QAE_NPAPAVCTCShop@@@Z (catalog _unattributed::GetInterface_0x53; names another function)
+0059430c   RELOCATION_MATCH PASS   GetInterface_0x53
+00594357   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NPAPBVCTCHeroStats@@@Z (catalog _unattributed::GetInterface_0x4; names another function)
+00594357   RELOCATION_MATCH PASS   GetInterface_0x4
+005943eb   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHero@@@CThing@@QBE_NPAPBVCTCHero@@@Z (catalog _unattributed::GetInterface_0x29; names another function)
+005943eb   RELOCATION_MATCH PASS   GetInterface_0x29
+005b2df4   WARN STANDIN_LEAF ??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NPAPAVCTCHeroAttachableAppearanceModifiers@@@Z (catalog _unattributed::GetInterface_0x5e; names another function)
+005b2df4   RELOCATION_MATCH PASS   GetInterface_0x5e
+005bb72e   WARN STANDIN_LEAF ??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z (catalog _unattributed::GetInterface_0x78; names another function)
+005bb72e   RELOCATION_MATCH PASS   GetInterface_0x78
+005bb779   WARN STANDIN_LEAF ??$GetTC@VCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QAE_NPAPAVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z (catalog _unattributed::GetInterface_0x5c; names another function)
+005bb779   RELOCATION_MATCH PASS   GetInterface_0x5c
+005bb7c4   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCSkeletalMorph@@@CThing@@QBE_NPAPBVCTCSkeletalMorph@@@Z (catalog _unattributed::GetInterface_0x78; names another function)
+005bb7c4   RELOCATION_MATCH PASS   GetInterface_0x78
+005bb80f   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NPAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z (catalog _unattributed::GetInterface_0x5c; names another function)
+005bb80f   RELOCATION_MATCH PASS   GetInterface_0x5c
+005bb999   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCShop@@@CThing@@QBE_NPAPBVCTCShop@@@Z (catalog _unattributed::GetInterface_0x53; names another function)
+005bb999   RELOCATION_MATCH PASS   GetInterface_0x53
+005c155b   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z (catalog _unattributed::GetInterface_0x48; names another function)
+005c155b   RELOCATION_MATCH PASS   GetInterface_0x48
+005c15a6   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCTrophy@@@CThing@@QBE_NPAPBVCTCTrophy@@@Z (catalog _unattributed::GetInterface_0x39; names another function)
+005c15a6   RELOCATION_MATCH PASS   GetInterface_0x39
+005c15f1   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z (catalog _unattributed::GetInterface_0xdc; names another function)
+005c15f1   RELOCATION_MATCH PASS   GetInterface_0xdc
+005c163d   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCInventoryItem@@@CThing@@QBE_NPAPBVCTCInventoryItem@@@Z (catalog _unattributed::GetInterface_0x1a; names another function)
+005c163d   RELOCATION_MATCH PASS   GetInterface_0x1a
+005c1688   WARN STANDIN_LEAF ??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z (catalog _unattributed::GetInterface_0x48; names another function)
+005c1688   RELOCATION_MATCH PASS   GetInterface_0x48
+005c16d3   WARN STANDIN_LEAF ??$GetTC@VCTCObjectAugmentations@@@CThing@@QAE_NPAPAVCTCObjectAugmentations@@@Z (catalog _unattributed::GetInterface_0xbf; names another function)
+005c16d3   RELOCATION_MATCH PASS   GetInterface_0xbf
+005cc3af   WARN STANDIN_LEAF ??$GetTC@VCTCMultiStrike@@@CThing@@QAE_NPAPAVCTCMultiStrike@@@Z (catalog _unattributed::GetInterface_0x87; names another function)
+005cc3af   RELOCATION_MATCH PASS   GetInterface_0x87
+005cc3fb   WARN STANDIN_LEAF ??$GetTC@VCTCMultiArrow@@@CThing@@QAE_NPAPAVCTCMultiArrow@@@Z (catalog _unattributed::GetInterface_0x88; names another function)
+005cc3fb   RELOCATION_MATCH PASS   GetInterface_0x88
+005cc447   WARN STANDIN_LEAF ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z (catalog _unattributed::GetInterface_0x31; names another function)
+005cc447   RELOCATION_MATCH PASS   GetInterface_0x31
+005cc492   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCInventoryExperience@@@CThing@@QBE_NPAPBVCTCInventoryExperience@@@Z (catalog _unattributed::GetInterface_0x16; names another function)
+005cc492   RELOCATION_MATCH PASS   GetInterface_0x16
+005d86e5   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCEntityEvents@@@CThing@@QBE_NPAPBVCTCEntityEvents@@@Z (catalog _unattributed::GetInterface_0x42; names another function)
+005d86e5   RELOCATION_MATCH PASS   GetInterface_0x42
+005f9992   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCSummonSpell@@@CThing@@QBE_NPAPBVCTCSummonSpell@@@Z (catalog _unattributed::GetInterface_0x91; names another function)
+005f9992   RELOCATION_MATCH PASS   GetInterface_0x91
+006563cf   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHaste@@@CThing@@QBE_NPAPBVCTCHaste@@@Z (catalog _unattributed::GetInterface_0x8c; names another function)
+006563cf   RELOCATION_MATCH PASS   GetInterface_0x8c
+0065641b   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHeroReceiveItems@@@CThing@@QBE_NPAPBVCTCHeroReceiveItems@@@Z (catalog _unattributed::GetInterface_0xcb; names another function)
+0065641b   RELOCATION_MATCH PASS   GetInterface_0xcb
+00656467   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCGamePlayer@@@CThing@@QBE_NPAPBVCTCGamePlayer@@@Z (catalog _unattributed::GetInterface_0xd0; names another function)
+00656467   RELOCATION_MATCH PASS   GetInterface_0xd0
+006564b3   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z (catalog _unattributed::GetInterface_0x34; names another function)
+006564b3   RELOCATION_MATCH PASS   GetInterface_0x34
+006564fe   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHeroSpecialMovement@@@CThing@@QBE_NPAPBVCTCHeroSpecialMovement@@@Z (catalog _unattributed::GetInterface_0xdf; names another function)
+006564fe   RELOCATION_MATCH PASS   GetInterface_0xdf
+0065654a   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z (catalog _unattributed::GetInterface_0x30; names another function)
+0065654a   RELOCATION_MATCH PASS   GetInterface_0x30
+00656595   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCLight@@@CThing@@QBE_NPAPBVCTCLight@@@Z (catalog _unattributed::GetInterface_0x27; names another function)
+00656595   RELOCATION_MATCH PASS   GetInterface_0x27
+006565e0   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z (catalog _unattributed::GetInterface_0xd; names another function)
+006565e0   RELOCATION_MATCH PASS   GetInterface_0xd
+00656677   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattleCharge@@@Z (catalog _unattributed::GetInterface_0xa8; names another function)
+00656677   RELOCATION_MATCH PASS   GetInterface_0xa8
+006606f0   WARN STANDIN_LEAF ??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NPAPAVCTCDrunkenness@@@Z (catalog _unattributed::GetInterface_0xc3; names another function)
+006606f0   RELOCATION_MATCH PASS   GetInterface_0xc3
+0066073c   WARN STANDIN_LEAF ??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z (catalog _unattributed::GetInterface_0x1f; names another function)
+0066073c   RELOCATION_MATCH PASS   GetInterface_0x1f
+00660848   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z (catalog _unattributed::GetInterface_0xb5; names another function)
+00660848   RELOCATION_MATCH PASS   GetInterface_0xb5
+00660e23   WARN STANDIN_LEAF ??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z (catalog _unattributed::GetInterface_0x75; names another function)
+00660e23   RELOCATION_MATCH PASS   GetInterface_0x75
+00660e6e   WARN STANDIN_LEAF ??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z (catalog _unattributed::GetInterface_0xbd; names another function)
+00660e6e   RELOCATION_MATCH PASS   GetInterface_0xbd
+00660eba   WARN STANDIN_LEAF ??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NPAPAVCTCFineDialogue@@@Z (catalog _unattributed::GetInterface_0xf3; names another function)
+00660eba   RELOCATION_MATCH PASS   GetInterface_0xf3
+00660f06   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z (catalog _unattributed::GetInterface_0x4f; names another function)
+00660f06   RELOCATION_MATCH PASS   GetInterface_0x4f
+00660f6a   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z (catalog _unattributed::GetInterface_0x51; names another function)
+00660f6a   RELOCATION_MATCH PASS   GetInterface_0x51
+007bea08   WARN STANDIN_LEAF ??$GetTC@VCTCTrapBase@@@CThing@@QAE_NPAPAVCTCTrapBase@@@Z (catalog _unattributed::GetInterface_0x7d; names another function)
+007bea08   RELOCATION_MATCH PASS   GetInterface_0x7d
+007bea53   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCMultiArrow@@@CThing@@QBE_NPAPBVCTCMultiArrow@@@Z (catalog _unattributed::GetInterface_0x88; names another function)
+007bea53   RELOCATION_MATCH PASS   GetInterface_0x88
+
+WINS: 43
+  0059422b RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+  00594276 RELOCATION_MATCH _unattributed::??$GetTC@VCTCLight@@@CThing@@QAE_NPAPAVCTCLight@@@Z
+  005942c1 RELOCATION_MATCH _unattributed::??$GetTC@VCTCCarriedActionUseBase@@@CThing@@QAE_NPAPAVCTCCarriedActionUseBase@@@Z
+  0059430c RELOCATION_MATCH _unattributed::??$GetTC@VCTCShop@@@CThing@@QAE_NPAPAVCTCShop@@@Z
+  00594357 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NPAPBVCTCHeroStats@@@Z
+  005943eb RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCHero@@@CThing@@QBE_NPAPBVCTCHero@@@Z
+  005b2df4 RELOCATION_MATCH _unattributed::??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NPAPAVCTCHeroAttachableAppearanceModifiers@@@Z
+  005bb72e RELOCATION_MATCH _unattributed::??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z
+  005bb779 RELOCATION_MATCH _unattributed::??$GetTC@VCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QAE_NPAPAVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z
+  005bb7c4 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCSkeletalMorph@@@CThing@@QBE_NPAPBVCTCSkeletalMorph@@@Z
+  005bb80f RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NPAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z
+  005bb999 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCShop@@@CThing@@QBE_NPAPBVCTCShop@@@Z
+  005c155b RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+  005c15a6 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCTrophy@@@CThing@@QBE_NPAPBVCTCTrophy@@@Z
+  005c15f1 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z
+  005c163d RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCInventoryItem@@@CThing@@QBE_NPAPBVCTCInventoryItem@@@Z
+  005c1688 RELOCATION_MATCH _unattributed::??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z
+  005c16d3 RELOCATION_MATCH _unattributed::??$GetTC@VCTCObjectAugmentations@@@CThing@@QAE_NPAPAVCTCObjectAugmentations@@@Z
+  005cc3af RELOCATION_MATCH _unattributed::??$GetTC@VCTCMultiStrike@@@CThing@@QAE_NPAPAVCTCMultiStrike@@@Z
+  005cc3fb RELOCATION_MATCH _unattributed::??$GetTC@VCTCMultiArrow@@@CThing@@QAE_NPAPAVCTCMultiArrow@@@Z
+  005cc447 RELOCATION_MATCH _unattributed::??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+  005cc492 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCInventoryExperience@@@CThing@@QBE_NPAPBVCTCInventoryExperience@@@Z
+  005d86e5 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCEntityEvents@@@CThing@@QBE_NPAPBVCTCEntityEvents@@@Z
+  005f9992 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCSummonSpell@@@CThing@@QBE_NPAPBVCTCSummonSpell@@@Z
+  006563cf RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCHaste@@@CThing@@QBE_NPAPBVCTCHaste@@@Z
+  0065641b RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCHeroReceiveItems@@@CThing@@QBE_NPAPBVCTCHeroReceiveItems@@@Z
+  00656467 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCGamePlayer@@@CThing@@QBE_NPAPBVCTCGamePlayer@@@Z
+  006564b3 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z
+  006564fe RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCHeroSpecialMovement@@@CThing@@QBE_NPAPBVCTCHeroSpecialMovement@@@Z
+  0065654a RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z
+  00656595 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCLight@@@CThing@@QBE_NPAPBVCTCLight@@@Z
+  006565e0 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z
+  00656677 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattleCharge@@@Z
+  006606f0 RELOCATION_MATCH _unattributed::??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NPAPAVCTCDrunkenness@@@Z
+  0066073c RELOCATION_MATCH _unattributed::??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z
+  00660848 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+  00660e23 RELOCATION_MATCH _unattributed::??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z
+  00660e6e RELOCATION_MATCH _unattributed::??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z
+  00660eba RELOCATION_MATCH _unattributed::??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NPAPAVCTCFineDialogue@@@Z
+  00660f06 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z
+  00660f6a RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z
+  007bea08 RELOCATION_MATCH _unattributed::??$GetTC@VCTCTrapBase@@@CThing@@QAE_NPAPAVCTCTrapBase@@@Z
+  007bea53 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCMultiArrow@@@CThing@@QBE_NPAPBVCTCMultiArrow@@@Z

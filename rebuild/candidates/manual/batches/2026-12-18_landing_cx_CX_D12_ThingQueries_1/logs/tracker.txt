@@ -1,0 +1,46 @@
+moves 43 expected 43
+
+MOVE	0059422b	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+MOVE	00594276	standin	->	agree_pdb	1	??$GetTC@VCTCLight@@@CThing@@QAE_NPAPAVCTCLight@@@Z
+MOVE	005942c1	standin	->	agree_pdb	1	??$GetTC@VCTCCarriedActionUseBase@@@CThing@@QAE_NPAPAVCTCCarriedActionUseBase@@@Z
+MOVE	0059430c	standin	->	agree_pdb	1	??$GetTC@VCTCShop@@@CThing@@QAE_NPAPAVCTCShop@@@Z
+MOVE	00594357	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NPAPBVCTCHeroStats@@@Z
+MOVE	005943eb	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCHero@@@CThing@@QBE_NPAPBVCTCHero@@@Z
+MOVE	005b2df4	standin	->	agree_pdb	1	??$GetTC@VCTCHeroAttachableAppearanceModifiers@@@CThing@@QAE_NPAPAVCTCHeroAttachableAppearanceModifiers@@@Z
+MOVE	005bb72e	standin	->	agree_pdb	1	??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z
+MOVE	005bb779	standin	->	agree_pdb	1	??$GetTC@VCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QAE_NPAPAVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z
+MOVE	005bb7c4	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCSkeletalMorph@@@CThing@@QBE_NPAPBVCTCSkeletalMorph@@@Z
+MOVE	005bb80f	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@CThing@@QBE_NPAPBVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@@Z
+MOVE	005bb999	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCShop@@@CThing@@QBE_NPAPBVCTCShop@@@Z
+MOVE	005c155b	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+MOVE	005c15a6	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCTrophy@@@CThing@@QBE_NPAPBVCTCTrophy@@@Z
+MOVE	005c15f1	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z
+MOVE	005c163d	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCInventoryItem@@@CThing@@QBE_NPAPBVCTCInventoryItem@@@Z
+MOVE	005c1688	standin	->	agree_pdb	1	??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z
+MOVE	005c16d3	standin	->	agree_pdb	1	??$GetTC@VCTCObjectAugmentations@@@CThing@@QAE_NPAPAVCTCObjectAugmentations@@@Z
+MOVE	005cc3af	standin	->	agree_pdb	1	??$GetTC@VCTCMultiStrike@@@CThing@@QAE_NPAPAVCTCMultiStrike@@@Z
+MOVE	005cc3fb	standin	->	agree_pdb	1	??$GetTC@VCTCMultiArrow@@@CThing@@QAE_NPAPAVCTCMultiArrow@@@Z
+MOVE	005cc447	standin	->	agree_pdb	1	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+MOVE	005cc492	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCInventoryExperience@@@CThing@@QBE_NPAPBVCTCInventoryExperience@@@Z
+MOVE	005d86e5	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCEntityEvents@@@CThing@@QBE_NPAPBVCTCEntityEvents@@@Z
+MOVE	005f9992	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCSummonSpell@@@CThing@@QBE_NPAPBVCTCSummonSpell@@@Z
+MOVE	006563cf	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCHaste@@@CThing@@QBE_NPAPBVCTCHaste@@@Z
+MOVE	0065641b	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCHeroReceiveItems@@@CThing@@QBE_NPAPBVCTCHeroReceiveItems@@@Z
+MOVE	00656467	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCGamePlayer@@@CThing@@QBE_NPAPBVCTCGamePlayer@@@Z
+MOVE	006564b3	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z
+MOVE	006564fe	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCHeroSpecialMovement@@@CThing@@QBE_NPAPBVCTCHeroSpecialMovement@@@Z
+MOVE	0065654a	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NPAPBVCTCCombat@@@Z
+MOVE	00656595	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCLight@@@CThing@@QBE_NPAPBVCTCLight@@@Z
+MOVE	006565e0	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z
+MOVE	00656677	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattleCharge@@@Z
+MOVE	006606f0	standin	->	agree_pdb	1	??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NPAPAVCTCDrunkenness@@@Z
+MOVE	0066073c	standin	->	agree_pdb	1	??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z
+MOVE	00660848	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+MOVE	00660e23	standin	->	agree_pdb	1	??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z
+MOVE	00660e6e	standin	->	agree_pdb	1	??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z
+MOVE	00660eba	standin	->	agree_pdb	1	??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NPAPAVCTCFineDialogue@@@Z
+MOVE	00660f06	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z
+MOVE	00660f6a	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z
+MOVE	007bea08	standin	->	agree_pdb	1	??$GetTC@VCTCTrapBase@@@CThing@@QAE_NPAPAVCTCTrapBase@@@Z
+MOVE	007bea53	standin	->	agree_pdb	1	??$PeekTC@$$CBVCTCMultiArrow@@@CThing@@QBE_NPAPBVCTCMultiArrow@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
