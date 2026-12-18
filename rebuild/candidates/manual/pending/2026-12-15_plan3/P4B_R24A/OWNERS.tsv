@@ -1,0 +1,10 @@
+address	leaf
+005bc4c0	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
+005bc505	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
+006463ff	?Update@CQuestInfoElementBar@@QAE_NXZ
+0064a450	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z
+00655180	??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
+00656b1b	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z
+00931010	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ
+00966930	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z
+00968e00	?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ

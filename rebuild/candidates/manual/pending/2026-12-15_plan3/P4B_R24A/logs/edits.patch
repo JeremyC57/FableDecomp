@@ -1,0 +1,396 @@
+diff --git a/rebuild/include/engine/NInventory_CTCInventoryBase.h b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+index ce4dde90e2..336eff434b 100644
+--- a/rebuild/include/engine/NInventory_CTCInventoryBase.h
++++ b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+@@ -788,6 +788,12 @@ public:
+     virtual void SetInventorySelectionState(NInventory::CTCInventoryBase::EInventorySelectionState);  // slot 46, 0x005BC586
+ public:
+ #endif
++#ifdef FABLE_RETAIL_NINVENTORYCTCINVENTORYBASE_SELFROWS_P4B_R24A
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x005BC505: ?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
++protected:
++    void SetCanItemBeQuickAssigned(long defIndex);
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(392, sizeof(NInventory::CTCInventoryBase)==0x130);
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_SetCanItemBeQuickAssigned_005bc505.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_SetCanItemBeQuickAssigned_005bc505.cpp
+index d2e57b7319..00d7e66642 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_SetCanItemBeQuickAssigned_005bc505.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_SetCanItemBeQuickAssigned_005bc505.cpp
+@@ -1,5 +1,4 @@
+ // CTCInventoryBase::SetCanItemBeQuickAssigned(long) -- records whether the highlighted item (by def index) can be quick-assigned: true when the index is positive and the item def lookup finds a record
+-#pragma optimize("s", on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC505, length 34 bytes.
+ // Callees: the item-def lookup @ 0x005D9710 (`__fastcall`, the def index in ecx; returns the matching
+ //          inventory record or 0 -- manifest label "GetInventoryCategory").
+@@ -10,23 +9,18 @@
+ // Pragma: optimize("s", on) -- size TU (one shared epilogue; the speed build duplicates it).
+ // Shape: a non-positive index stores false directly; otherwise the lookup's non-null test is stored
+ //        (`test eax,eax ; setne al`).
+-
++#pragma optimize("s", on)
++#define FABLE_RETAIL_NINVENTORYCTCINVENTORYBASE_SELFROWS_P4B_R24A
++#define FABLE_RETAIL_NINVENTORY_CTCINVENTORYBASE_VSLOTS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#include "engine/NInventory_CTCInventoryBase.h"
+ long __fastcall LookUpInventoryItemDef(long defIndex);   // 0x005D9710
+ 
+-struct CTCInventoryBase_Retail {
+-    unsigned char _pad_0x00[0x2C];
+-    long          HighlightedItemNumOwned;        // +0x2C
+-    long          HighlightedItemMaxOwned;        // +0x30
+-    bool          CanItemBeQuickAssigned;         // +0x34
+-    bool          CanItemBeUsed;                  // +0x35
+-
+-    void SetCanItemBeQuickAssigned(long defIndex);
+-};
+-
+-void CTCInventoryBase_Retail::SetCanItemBeQuickAssigned(long defIndex)
++void NInventory::CTCInventoryBase::SetCanItemBeQuickAssigned(long defIndex)
+ {
+     if (defIndex > 0)
+         CanItemBeQuickAssigned = LookUpInventoryItemDef(defIndex) != 0;
+     else
+         CanItemBeQuickAssigned = false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemHighlighted_005bc4c0.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemHighlighted_005bc4c0.cpp
+index fb3f0912b6..3b68ee3e98 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemHighlighted_005bc4c0.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_OnItemHighlighted_005bc4c0.cpp
+@@ -1,3 +1,9 @@
+ // Empty member hook. __fastcall this=ecx.
+-struct CTCInventoryBase { void OnItemHighlighted(int a0); };
+-void CTCInventoryBase::OnItemHighlighted(int a0) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#include "engine/NInventory_CTCInventoryBase.h"
++
++
++void NInventory::CTCInventoryBase::OnItemHighlighted(long a0)
++{}
+diff --git a/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp b/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp
+index c71b686002..dad2653f44 100644
+--- a/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp
++++ b/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??0CQuestInfoElementBar
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064A450, length 153 bytes, `ret 10h`.
+ // Callees: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (catalog label "CVsyncCallbackTimerInfo" is
+-// propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(CThing*) @ 0x00655145.
++// propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(const CThingPhysical*) @ 0x00655145.
+ // Vtable 0x0125A444. Layout: as the landed-in-chunk twin 0x00656B1B (PThing byte-aligned at +0x39, ThingUID 8-aligned
+ // at +0x48); the thing's UID at +0x18 and its map number (a short) at +0x8e.
+ // Shape: size TU (`optimize("s", on)` + `("y", off)`): each zero float is its own `fldz ; fstp`, the zero Graphic2 is
+@@ -22,13 +22,9 @@ class CThingPhysical { public:
+     unsigned char      _pad20[0x8e - 0x20];
+     short              m_MapNumber;                // +0x8e
+ };
+-#pragma pack(push, 1)
+-struct CIntelligentPointer_CThingPhysical {        // CIntelligentPointer<const CThingPhysical> (8 bytes, byte-aligned in retail)
+-    void* __vftable;
+-    void* m_pItem;
+-    CIntelligentPointer_CThingPhysical(CThing* thing);   // 0x00655145
+-};
+-#pragma pack(pop)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#include "engine/CIntelligentPointer.h"   // CIntelligentPointer<const CThingPhysical> (byte-packed); ctor 0x00655145 out of line
+ struct CEnginePrimitiveHandleVector {             // STLport vector<CEnginePrimitiveHandle> (12 bytes)
+     void* _M_start;
+     void* _M_finish;
+@@ -51,7 +47,7 @@ struct CQuestInfoElementBar : CQuestInfoElement {  // vtable 0x0125A444
+     long          Graphic1;                        // +0x30
+     long          Graphic2;                        // +0x34
+     bool          ThingValid;                      // +0x38
+-    CIntelligentPointer_CThingPhysical PThing;     // +0x39
++    CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
+     unsigned __int64 ThingUID;                     // +0x48 (8-aligned)
+     long          ThingMapNumber;                  // +0x50
+     CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale);
+@@ -60,7 +56,7 @@ struct CQuestInfoElementBar : CQuestInfoElement {  // vtable 0x0125A444
+ };
+ CQuestInfoElementBar::CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale)
+     : CQuestInfoElement(scale), Value(0.0f), MaxValue(0.0f), MinValue(0.0f), Colour(colour), FadeColour(colour),
+-      Graphic1(graphic), Graphic2(0), ThingValid(true), PThing((CThing*)thing), ThingUID(thing->m_UID),
++      Graphic1(graphic), Graphic2(0), ThingValid(true), PThing(thing), ThingUID(thing->m_UID),
+       ThingMapNumber(thing->m_MapNumber)
+ {
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_Update_006463ff.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_Update_006463ff.cpp
+index 0745d88c53..dbce5aafc7 100644
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_Update_006463ff.cpp
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_Update_006463ff.cpp
+@@ -6,7 +6,7 @@
+ // Callees: IS_THING_ALIVE<CIntelligentPointer<CThingPhysical const> > 0x00655D04 (__fastcall), GetPItem 0x00A01B50,
+ // the game global 0x013B86A0 (+0x24 world: GetWorldMap slot 13, GetThingManager slot 3), CWorldMap::
+ // GetRegionNumberMapIsIn 0x004FC190, the current region 0x004FB150, CThingManager::GetPThingWithUID 0x0051ED80,
+-// IS_THING_ALIVE<CThing*> 0x0040DCE0 (__fastcall), CIntelligentPointer(CThing*) 0x00655145, operator= 0x00655180,
++// IS_THING_ALIVE<CThing*> 0x0040DCE0 (__fastcall), CIntelligentPointer(const CThingPhysical*) 0x00655145, operator= 0x00655180,
+ // ~CBaseIntelligentPointer 0x00A01C10. Pool: 1.0f 0x0122DED8, 255.0f 0x01230014.
+ // Layout: Ego_r.pdb CQuestInfoElementBar shifted by -4 up to ThingUID: Value +0x1C, MaxValue +0x20, MinValue +0x24,
+ // Colour +0x28 (B,G,R,A), ThingValid +0x38, PThing +0x39 (unaligned: pack(1)), ThingUID +0x48, ThingMapNumber +0x50.
+@@ -37,13 +37,14 @@ private:
+     CBaseObjectPointer* PData;                           // +0x04
+ };
+ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    CIntelligentPointer(CThing* thing);            // 0x00655145
++    CIntelligentPointer(T* item);                  // 0x00655145
+     CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x00655180
+ 
+     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+ };
+-bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThingPhysical>* p);   // 0x00655D04
++bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThingPhysical>* p);   // 0x00655D04 (stand-in: the template spelling
++// ??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z draws a /alternatename directive)
+ #pragma auto_inline(off)
+ bool __fastcall IS_THING_ALIVE_RAW(CThing* const* p)                            // 0x0040DCE0 (same-TU stand-in)
+ {
+@@ -85,7 +86,7 @@ struct CQuestInfoElementBar {
+     long          Graphic1;                        // +0x30
+     long          Graphic2;                        // +0x34
+     bool          ThingValid;                      // +0x38
+-    CIntelligentPointer<CThingPhysical> PThing;    // +0x39
++    CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
+     unsigned char _pad41[7];
+     unsigned __int64 ThingUID;                     // +0x48
+     long          ThingMapNumber;                  // +0x50
+@@ -95,7 +96,7 @@ struct CQuestInfoElementBar {
+ 
+ bool CQuestInfoElementBar::Update()
+ {
+-    if (IS_THING_ALIVE(&PThing)) {
++    if (IS_THING_ALIVE((const CIntelligentPointer<CThingPhysical>*)&PThing)) {
+         if (PThing.GetPItem()->Flags91 & 0x20)
+             return true;
+         ThingMapNumber = PThing.GetPItem()->MapNumber;
+@@ -116,7 +117,7 @@ bool CQuestInfoElementBar::Update()
+         if (map->GetLoadedRegion() == map->GetRegionNumberMapIsIn(ThingMapNumber)) {
+             CThing* thing = world->GetThingManager()->GetPThingWithUID(ThingUID);
+             if (IS_THING_ALIVE_RAW(&thing)) {
+-                CIntelligentPointer<CThingPhysical> found(thing);
++                CIntelligentPointer<const CThingPhysical> found((const CThingPhysical*)thing);
+                 PThing = found;
+             }
+         }
+diff --git a/rebuild/src/compiled/00/65/CIntelligentPointerCThingCreatureBase_operator_00655180.cpp b/rebuild/src/compiled/00/65/CIntelligentPointerCThingCreatureBase_operator_00655180.cpp
+index 517c60109b..406b7cae9f 100644
+--- a/rebuild/src/compiled/00/65/CIntelligentPointerCThingCreatureBase_operator_00655180.cpp
++++ b/rebuild/src/compiled/00/65/CIntelligentPointerCThingCreatureBase_operator_00655180.cpp
+@@ -1,13 +1,16 @@
+-// CIntelligentPointer<T>::operator= (pointee unproven; the row is one of 24 byte-identical instance bodies)
+-// Leaf: ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
++// CIntelligentPointer<const CThingPhysical>::operator= (the row is one of 24 byte-identical instance bodies)
++// Leaf: ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
+ // Smart-pointer copy assignment: SetPItem(rhs->GetPItem()); return this;
+ // PLAN5 round 23 (agent B, kit P4B_R23B): the row-local CIntelligentPointer stand-in is retired. The row is
+ //   CIntelligentPointer<CThingPhysical>::operator= of the shared engine/CIntelligentPointer.h (retail branch, ASSIGN / ASSIGN_DIRECT:
+ //   SetPItem(other.GetPItem()); return *this;) by explicit instantiation, the spelling its retail binder takes (census pairs;
+ //   FableWin.pdb names ??4?$CIntelligentPointer@V<T>@@@@QAEAAV0@ABV0@@Z for this family). Leaf COMDAT equal to HEAD (26 bytes).
++// PLAN6 (producer P3, kit P4B_R24A, correction of P4B_R23B): T is const CThingPhysical. The retail binder 0x006463FF assigns
++//   CQuestInfoElementBar::PThing, which Ego_r.pdb lays out as CIntelligentPointer<CThingPhysical const> (+61); FableWin.pdb names
++//   ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z. Leaf COMDAT equal to HEAD (26 bytes).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+ #include "engine/CIntelligentPointer.h"
+ class CThingPhysical;
+-template CIntelligentPointer<CThingPhysical>& CIntelligentPointer<CThingPhysical>::operator=(const CIntelligentPointer<CThingPhysical>&);
++template CIntelligentPointer<const CThingPhysical>& CIntelligentPointer<const CThingPhysical>::operator=(const CIntelligentPointer<const CThingPhysical>&);
+diff --git a/rebuild/src/compiled/00/65/CQuestInfoElementBar_CQuestInfoElementBar_00656b1b.cpp b/rebuild/src/compiled/00/65/CQuestInfoElementBar_CQuestInfoElementBar_00656b1b.cpp
+index 21f1368f6b..8302925fba 100644
+--- a/rebuild/src/compiled/00/65/CQuestInfoElementBar_CQuestInfoElementBar_00656b1b.cpp
++++ b/rebuild/src/compiled/00/65/CQuestInfoElementBar_CQuestInfoElementBar_00656b1b.cpp
+@@ -2,7 +2,7 @@
+ // Leaf: ??0CQuestInfoElementBar
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00656B1B, length 135 bytes, `ret 1Ch`.
+ // Callees: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (catalog label "CVsyncCallbackTimerInfo" is
+-// propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(CThing*) @ 0x00655145 (with 0).
++// propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(const CThingPhysical*) @ 0x00655145 (with 0).
+ // Vtable 0x0125A444. Layout: PDB CQuestInfoElementBar less 4 (the retail STLport vector of the base is 12 bytes); PThing
+ // is byte-aligned at +0x39 (its own class is packed) while the 64-bit ThingUID keeps its 8-byte alignment (+0x48).
+ // Shape: size TU (`optimize("s", on)` + `("y", off)`: ebp frame, `fld ; push ecx ; fstp [esp]` for the float base
+@@ -23,13 +23,9 @@ class CThingPhysical { public:
+     unsigned char      _pad20[0x8e - 0x20];
+     short              m_MapNumber;                // +0x8e
+ };
+-#pragma pack(push, 1)
+-struct CIntelligentPointer_CThingPhysical {        // CIntelligentPointer<const CThingPhysical> (8 bytes, byte-aligned in retail)
+-    void* __vftable;
+-    void* m_pItem;
+-    CIntelligentPointer_CThingPhysical(CThing* thing);   // 0x00655145
+-};
+-#pragma pack(pop)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#include "engine/CIntelligentPointer.h"   // CIntelligentPointer<const CThingPhysical> (byte-packed); ctor 0x00655145 out of line
+ struct CEnginePrimitiveHandleVector {             // STLport vector<CEnginePrimitiveHandle> (12 bytes)
+     void* _M_start;
+     void* _M_finish;
+@@ -52,7 +48,7 @@ struct CQuestInfoElementBar : CQuestInfoElement {  // vtable 0x0125A444
+     long          Graphic1;                        // +0x30
+     long          Graphic2;                        // +0x34
+     bool          ThingValid;                      // +0x38
+-    CIntelligentPointer_CThingPhysical PThing;     // +0x39
++    CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
+     unsigned __int64 ThingUID;                     // +0x48 (8-aligned)
+     long          ThingMapNumber;                  // +0x50
+     CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale);
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_IsRunnable_00931010.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_IsRunnable_00931010.cpp
+index c8f9305331..66ce36fc06 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_IsRunnable_00931010.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionReactToCriminal_IsRunnable_00931010.cpp
+@@ -46,20 +46,19 @@ class CThing { public:
+     }
+ };
+ class CThingPlayerCreature : public CThing { };
++class CThingBuilding;
+ 
+-class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
++// The (T*) constructor on the incomplete CThingBuilding (engine/CThingBuilding.h is not included here): the header's body static_casts
++// to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
++template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
+ struct CIntelligentPointerPlayer : CBaseIntelligentPointer {    // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
+     virtual void v00();
+     CIntelligentPointerPlayer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     CIntelligentPointerPlayer& operator=(const CIntelligentPointerPlayer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {  // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerBuilding(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }   // 0x0050F380 out of line
+-    CIntelligentPointerBuilding& operator=(const CIntelligentPointerBuilding& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+ 
+ class CThingAICreature : public CThing { public:
+     unsigned char _pad94[0x168 - 0x94];
+@@ -114,7 +113,7 @@ class CAIStateGroupBase { public:
+ 
+ struct CAIStateGroup_MinionReactToCriminal : CAIStateGroupBase {
+     CIntelligentPointerPlayer PHero;            // +0x14
+-    CIntelligentPointerBuilding PHome;          // +0x1c
++    CIntelligentPointer<CThingBuilding> PHome;  // +0x1c (vtable 0x01244344; ctor 0x0050F380 inline once, out of line once)
+     long FrameLastLeftStategroup;               // +0x24
+     private: bool IsValid() const; public:                       // 0x00930EE0
+     virtual bool IsRunnable();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
+@@ -124,7 +123,7 @@ bool CAIStateGroup_MinionReactToCriminal::IsRunnable()
+ {
+     PHero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+     const CThingAICreature* me = PBrain->PCreature;
+-    PHome = ((CThing*)me->HomeBuilding.GetPItem());
++    PHome = ((CThingBuilding*)me->HomeBuilding.GetPItem());
+     CThingAICreature* creature = PBrain->PCreature;
+     if (creature->HasTC(0x90)) {
+         CTCShopKeeper* keeper = creature->GetTC<CTCShopKeeper>(0x90);
+@@ -132,7 +131,7 @@ bool CAIStateGroup_MinionReactToCriminal::IsRunnable()
+             if (keeper->GetShopTC()->StallLike)
+                 return false;
+             const CThingAICreature* worker = PBrain->PCreature;
+-            PHome = ((CThing*)worker->WorkBuilding.GetPItem());
++            PHome = ((CThingBuilding*)worker->WorkBuilding.GetPItem());
+         }
+     }
+     if (((CThing*)PHome.GetPItem()) != 0 && !(((CThing*)PHome.GetPItem())->m_flags91 & 1) && ((CThing*)PHome.GetPItem())->HasTC(0xab))
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
+index 9007e2425f..1934120ff8 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_IsRunnable_00968e00.cpp
+@@ -21,18 +21,18 @@ class CTCBase;
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ class CThing;
+ class CBaseObject;
++class CThingBuilding;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
++// The (T*) constructor of CIntelligentPointer<CThingBuilding> (0x0050F380) on the incomplete CThingBuilding: the header's body
++// static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
++template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
+ 
+ class CThingAICreature { public:
+     unsigned char _pad[0x170];
+     CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+ };
+-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {     // CIntelligentPointer<CThingBuilding> (vtable 0x01244344)
+-    virtual void v00();
+-    CIntelligentPointerBuilding(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerBuilding& operator=(const CIntelligentPointerBuilding& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+ struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
+     virtual void v00();
+     CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+@@ -71,7 +71,7 @@ class CAIStateGroupBase { public:
+ struct CAIStateGroup_TavernKeeper : CAIStateGroupBase {
+     CBaseIntelligentPointer PJug;               // +0x14 CIntelligentPointer<CThingObject>
+     CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>
+-    CIntelligentPointerBuilding PPub;           // +0x24
++    CIntelligentPointer<CThingBuilding> PPub;   // +0x24 (vtable 0x01244344)
+     bool GetBar();                              // 0x00968650
+     protected:
+     virtual bool IsRunnable();
+@@ -84,7 +84,7 @@ bool CAIStateGroup_TavernKeeper::IsRunnable()
+     if (PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)) {
+         CTCVillage* village = ((CTCVillageMember*)villager)->GetPVillage();
+         if (!IS_THING_ALIVE(PPub))
+-            PPub = CIntelligentPointerBuilding(((CThing*)((CThingAICreature*)GetCreature())->PWorkplace.GetPItem()));
++            PPub = CIntelligentPointer<CThingBuilding>(((CThingBuilding*)((CThingAICreature*)GetCreature())->PWorkplace.GetPItem()));
+         if (IS_THING_ALIVE(PPub) && village != 0 && (IS_THING_ALIVE(PBar) || GetBar())) {
+             CTCTavernBar* bar;
+             ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
+index 1684c8e724..aea36c2e00 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_InitStateGroup_00966930.cpp
+@@ -31,18 +31,19 @@ struct CThingCreatureSpeed {                    // the brain's creature
+ };
+ 
+ class CBaseObject;
++class CThingBuilding;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
+ #include "engine/CIntelligentPointer.h"
++// The (T*) constructor of CIntelligentPointer<CThingBuilding> (ctor 0x0050F380, expanded in place here) on the incomplete CThingBuilding:
++// the header's body static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem).
++template<> FABLE_FORCEINLINE CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
+ struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
+     virtual void v00();
+     FABLE_FORCEINLINE CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+     FABLE_FORCEINLINE CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+ };
+-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {   // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerBuilding(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    FABLE_FORCEINLINE CIntelligentPointerBuilding& operator=(const CIntelligentPointerBuilding& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
+-};
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureSpeed* PCreature;             // +0x18
+@@ -54,7 +55,7 @@ struct CAIStateGroupTavernServerMethods : CAIStateGroup_TavernServer {
+     CIntelligentPointerObject& Bar() { return *(CIntelligentPointerObject*)PBar; }
+     CIntelligentPointerObject& Table() { return *(CIntelligentPointerObject*)PTable; }
+     CIntelligentPointerObject& Tankard() { return *(CIntelligentPointerObject*)PTankard; }
+-    CIntelligentPointerBuilding& Pub() { return *(CIntelligentPointerBuilding*)PPub; }
++    CIntelligentPointer<CThingBuilding>& Pub() { return *(CIntelligentPointer<CThingBuilding>*)PPub; }   // vtable 0x01244344
+     void InitStateGroup(const CWorld& world, CThingAICreature& creature);
+ };
+ 
+@@ -65,7 +66,7 @@ void CAIStateGroupTavernServerMethods::InitStateGroup(const CWorld& world, CThin
+     Jug() = CIntelligentPointerObject(0);
+     Bar() = CIntelligentPointerObject(0);
+     Table() = CIntelligentPointerObject(0);
+-    Pub() = CIntelligentPointerBuilding(0);
++    Pub() = CIntelligentPointer<CThingBuilding>(0);
+     Tankard() = CIntelligentPointerObject(0);
+     ServingActionPointIndex = -1;
+     BarActionPointIndex = -1;

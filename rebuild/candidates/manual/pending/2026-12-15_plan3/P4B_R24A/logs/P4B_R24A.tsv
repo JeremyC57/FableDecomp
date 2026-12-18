@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00655145	B5	respell	P_self	r24a	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z	006463ff,00656b1b,0064a450	
+0050f380	B4	respell	P_self	r24a	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z	00931010,00966930,00968e00	
+00655180	B6c	respell	X_self	r24a	??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180,006463ff	
+005bc505	E3	respell	X_self	self_other	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z	005bc505	
+005bc4c0	E3	respell	X_self	self_other	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z	005bc4c0	

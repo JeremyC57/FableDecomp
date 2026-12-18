@@ -1,0 +1,4 @@
+address	verdict
+00931010	GATE2 BAD: only the untouched local CIntelligentPointerPlayer stand-in vftable (retail vftable not found, as at HEAD); the ported CIntelligentPointer<CThingBuilding> table matches retail 0x01244344 (slot 0 0x0050F3A0 ??_G bytes EQ)
+00966930	GATE2 BAD: only the untouched local CIntelligentPointerObject stand-in vftable (retail vftable not found, as at HEAD); the ported CIntelligentPointer<CThingBuilding> table matches retail 0x01244344 (slot 0 0x0050F3A0 ??_G bytes EQ)
+00968e00	GATE2 BAD: only the untouched local CIntelligentPointerCreature stand-in vftable (retail vftable not found, as at HEAD); the ported CIntelligentPointer<CThingBuilding> table matches retail 0x01244344 (slot 0 0x0050F3A0 ??_G bytes EQ)

@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ	0097e200	00942c70	respell_batch P2_AISGB_1: every binder of this spelling is respelt (00942c70)
+delete	?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ	0097e200	0094b740	respell_batch P2_AISGB_1: every binder of this spelling is respelt (0094b740)
+delete	?AIAction_DoNothing@DragonMethods@@QAEJXZ	0097e200	0094feb0	respell_batch P2_AISGB_1: every binder of this spelling is respelt (0094feb0)
+delete	?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	008fcf90	0095b5a0	respell_batch P2_AISGB_1: every binder of this spelling is respelt (0095b5a0)
+delete	?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	008fcf90	0095aa60	respell_batch P2_AISGB_1: every binder of this spelling is respelt (0095aa60)
+delete	?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	008fcf90	00972280	respell_batch P2_AISGB_1: every binder of this spelling is respelt (00972280,009723d0,009725b0)
+delete	?GiveCarriedObject@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@0@Z	008fd0a0	0092a8a0	respell_batch P2_AISGB_1: every binder of this spelling is respelt (0092a8a0)

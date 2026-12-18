@@ -1,0 +1,6 @@
+owner	old	new	target
+006463ff	??1?$CIntelligentPointer@VCThingPhysical@@@@UAE@XZ	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ	-
+006463ff	?GetPItem@?$CIntelligentPointer@VCThingPhysical@@@@QBEPAVCThingPhysical@@XZ	?GetPItem@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ	-
+00931010	??_7CIntelligentPointerBuilding@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	-
+00966930	??_7CIntelligentPointerBuilding@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	-
+00968e00	??_7CIntelligentPointerBuilding@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	-

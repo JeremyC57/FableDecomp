@@ -1,0 +1,12 @@
+address	leaf
+008fcf90	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ
+008fd0a0	?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z
+0092a8a0	?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+00942c70	?StandAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z
+0094b740	?Update@CAIStateGroup_SitInPub@@MAEXXZ
+0094feb0	?StayIdleAndTurnToFace@DragonMethods@@QAEXMABVC3DVector@@@Z
+0095aa60	?IsRunnable@CAIStateGroup_HoverHornetQueenTakeDamage@@UAE_NXZ
+0095b5a0	?IsRunnable@CAIStateGroup_HoverHornetQueen@@UAE_NXZ
+00972280	?IsRunnable@CAIStateGroup_JackOfBladesStage1@@MAE_NXZ
+009723d0	?IsRunnable@CAIStateGroup_JackOfBladesStage2@@MAE_NXZ
+009725b0	?IsRunnable@CAIStateGroup_JackOfBladesStage3@@MAE_NXZ

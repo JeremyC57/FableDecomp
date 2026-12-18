@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+0064a450	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z
+00656b1b	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z	??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z
+00931010	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	??0CIntelligentPointerBuilding@@QAE@PAVCThing@@@Z	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z
+00931010	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	??_7CIntelligentPointerBuilding@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@
+00966930	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	??_7CIntelligentPointerBuilding@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@
+00968e00	?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ	?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ	??_7CIntelligentPointerBuilding@@6B@	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@

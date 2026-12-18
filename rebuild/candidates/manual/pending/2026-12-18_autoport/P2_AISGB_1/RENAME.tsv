@@ -1,0 +1,12 @@
+old	new	address	note
+?M@C008fcf90@@QAEKXZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	the self (respell_batch)
+?CreateItem@CAIStateGroupBaseCreateItem@@QAEXPAVCCharString@@0@Z	?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z	008fd0a0	the self (respell_batch)
+?GiveCarriedObject@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@0@Z	?CreateItem@CAIStateGroupBase@@IAEXABVCCharString@@0@Z	0092a8a0	the call / reference to 0x008FD0A0 (respell_batch)
+?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	00942c70	the call / reference to 0x0097E200 (respell_batch)
+?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0094b740	the call / reference to 0x0097E200 (respell_batch)
+?AIAction_DoNothing@DragonMethods@@QAEJXZ	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0094feb0	the call / reference to 0x0097E200 (respell_batch)
+?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	0095aa60	the call / reference to 0x008FCF90 (respell_batch)
+?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	0095b5a0	the call / reference to 0x008FCF90 (respell_batch)
+?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	00972280	the call / reference to 0x008FCF90 (respell_batch)
+?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	009723d0	the call / reference to 0x008FCF90 (respell_batch)
+?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	009725b0	the call / reference to 0x008FCF90 (respell_batch)

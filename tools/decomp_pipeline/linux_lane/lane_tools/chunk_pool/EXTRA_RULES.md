@@ -1036,3 +1036,17 @@ row's PK_DEBT copy `??_GCIsThingConscious` (0x00CDDB10, object-identical to land
   `debt-only`. It clears only by an `emitter:` booking graded IDENTICAL; unbooked it stops (it is never merely listed). A copy the leaf (or a
   non-debt copy) reaches still needs a binding or an `addr:` booking: a booking by name never clears a really reached copy.
 - **Scope.** First uses: a11_db1f00; 0x00CFBDF0 shows the same shape. Object mode removes the debt copy and with it the reach.
+
+## 2026-12-18 owner decisions: strong local copies (link-blocker chunk, D2 / D3)
+Measured on the full link probe (`docs/journal/2026-12/2026-12-18_full_link_probe.md`) and P1's prove-only runs at a512bf659f.
+1. **Declaration edit approved.** A row that defines its own strong copy of another row's function (or of a helper several rows define)
+   may delete that copy and use the shared declaration (header or one extern), when all hold:
+   (a) the row's own leaf is byte- and relocation-identical before and after (leafeq / objeq);
+   (b) a link without `/FORCE:MULTIPLE` of the row against the home is clean (gate step 6b strongdef and reloc_identity pass);
+   (c) the home is the retail address the copy row's census reference calls, or the copy is comdat_cmp IDENTICAL to the home;
+   (d) the row is not an Option S parent or `emitter:` booking whose copy another row relies on.
+   Owner guidance for classifying: same class -> one shared function; different classes, identical -> a shared function; different
+   classes, differing -> each class's own version: find its own retail address and name, never collapse it.
+2. **`inline` on a copy** is allowed only where the home is not strong (a strong self plus a pick-any copy is LNK2005).
+3. **Home change** (the body moves to the class header as an opt-in and the home becomes an Option S thin row, as for 0x004FB310):
+   pilot on 20 homes first, then the owner decides on the rest (about 430 homes).
