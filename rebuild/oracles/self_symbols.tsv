@@ -5880,7 +5880,7 @@ address	symbol	status	leaf_given
 005da850	?GetAnimationSpeedValue@CTCWeapon_Getters@@QBEMXZ	MATCH	GetAnimationSpeedValue
 005daa00	?IsMeleeWeapon@CTCWeapon_Getters@@QBE_NXZ	MATCH	IsMeleeWeapon
 005dabe0	?GetAnimationGroupName@CTCWeapon@@QBEABVCCharString@@XZ	RELOCATION_MATCH	GetAnimationGroupName
-005dad10	?IsBlockBrokenOnBlock@CTCWeapon_Getters@@QBE_NABVCThing@@PBV2@1@Z	RELOCATION_MATCH	IsBlockBrokenOnBlock
+005dad10	?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z	RELOCATION_MATCH	?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z
 005dad60	?IsCapableOfStealthAttackBy@CTCWeapon_Getters@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	IsCapableOfStealthAttackBy
 005dadf0	?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCWeapon@@UBE?AVCCharString@@XZ
 005dae20	?CTCWeapon_scalar_deleting_destructor@@YIPAXPAVCTCWeapon@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	005dad10	split_fixable	->	agree_pdb	1	?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

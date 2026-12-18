@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005dad10   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005dad10   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+005dad10   RELOCATION_MATCH PASS   IsBlockBrokenOnBlock
+
+WINS: 1
+  005dad10 RELOCATION_MATCH CTCWeapon::?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z

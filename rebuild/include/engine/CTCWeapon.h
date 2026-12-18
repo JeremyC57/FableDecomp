@@ -209,6 +209,12 @@ public:
     long             TimeWielded;                            // +0x20
     bool             Wielded;                                // +0x24
     unsigned char    _pad_0x25[0x3];                         // +0x25
+#ifdef FABLE_RETAIL_CTCWEAPON_SELFROWS_P2_R1B_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x005DAD10: ?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z
+public:
+    bool IsBlockBrokenOnBlock(class CThing const & attacker, class CThing const * blocker, class CThing const * other) const;
+#endif
 };
 #pragma pack(pop)
 

@@ -1,3 +1,4 @@
+// Leaf: ?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z
 // CTCWeapon::IsBlockBrokenOnBlock(const CThing&, const CThing*, const CThing*) -- a block is broken when the attacker can use this weapon, the weapon is of class 3 and a second (third-party) thing is given
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005DAD10, length 69 bytes (+ int3 padding).
 // Callees: CTCWeapon::IsUsableBy(const CThing&) @ 0x005DAB10, CWeaponDef virtual slot 1 (+0x04, destroy at count zero).
@@ -6,9 +7,9 @@
 // argument's null test last; shared `mov al,1` / `xor al,al` tails with `ret 0Ch`.
 // Callee respelled (NF177, PRIORITY q11929): 0x005DAB10 was the stand-in ?IsUsableBy@CTCWeapon_Getters@@QBE_NABVCThing@@@Z; now the
 //   inherited Ego_r.pdb 0x0063A950 / FableWin.pdb 0x0239AF10 ?IsUsableBy@CTCWeapon@@QBE_NABVCThing@@@Z (FABLE_RETAIL_CTCWEAPON_ISUSABLEBY).
+#define FABLE_RETAIL_CTCWEAPON_SELFROWS_P2_R1B_1
 #define FABLE_RETAIL_CTCWEAPON_ISUSABLEBY
 #include "engine/CTCWeapon.h"
-
 class CDefPointeeBase { public:                                    // completes the header's forward declaration
     virtual void v00();
     virtual void Destroy();                                 // slot 1 (+0x04): called when the count drops to zero
@@ -44,11 +45,7 @@ struct CWeaponDefPointer {                                  // CDefPointer<const
 
 class CThing;
 
-struct CTCWeapon_Getters : CTCWeapon {
-    bool IsBlockBrokenOnBlock(const CThing& attacker, const CThing* blocker, const CThing* other) const;
-};
-
-bool CTCWeapon_Getters::IsBlockBrokenOnBlock(const CThing& attacker, const CThing* blocker, const CThing* other) const
+bool CTCWeapon::IsBlockBrokenOnBlock(class CThing const & attacker, class CThing const * blocker, class CThing const * other) const
 {
     if (IsUsableBy(attacker)) {
         EWeaponClass weaponClass;
