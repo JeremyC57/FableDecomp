@@ -44486,7 +44486,6 @@ _ForwardTarget_004c7d50	004c7d50	006a4cf0
 _ForwardTarget_004d799a	004d799a	004da6f7
 ??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	004ead07	004ead02
 _ForwardTarget_0051d0a0	0051d0a0	0051d2d0
-_ForwardTarget_0052c7e0	0052c7e0	00550c50
 _ForwardTarget_00558aa0	00558aa0	00558b00
 _ForwardTarget_0055a3d0	0055a3d0	005595f0
 _ForwardTarget_0055ac90	0055ac90	0055a3d0
@@ -46187,3 +46186,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ff50	00b1ff50
 ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	00bb8090	00bb8090
 ?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	00be5d20	00be5d20
+?Update@CTable@NUISystem@@UAEXM@Z	00550c50	00550c50

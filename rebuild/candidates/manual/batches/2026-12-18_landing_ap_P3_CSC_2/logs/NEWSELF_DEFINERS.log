@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 13108 landed candidate objects
+orphan check: symbol cache 13107 hits, 1 compiled ($S/orphan_cache)
+  ?Update@CTable@NUISystem@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared

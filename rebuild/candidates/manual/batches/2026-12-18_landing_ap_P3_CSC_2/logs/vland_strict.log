@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0041d21b   RELOCATION_MATCH PASS   CreateComponent
+00550c50   RELOCATION_MATCH PASS   Update
+00550dc0   RELOCATION_MATCH PASS   Draw
+00551340   RELOCATION_MATCH PASS   GetDataFromDef
+00551ea0   WARN RELOC_NAME: ??$find@W4ETableSprites@NUISystem@@@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@1@ABW4ETableSprites@NUISystem@@@Z -> 00553520 labelled 'std::_Rb_tree<NUISystem::ETableSprites, std::pair<NUISystem::ETableSprites const, CCountedPointer<NUISystem::CComponent> >, std::_Select1st<std::pair<NUISystem::ETableSprites const, CCountedPointer<NUISystem::CComponent> > >, std::less<NUISystem::ETableSprites>, std::allocator<std::pair<NUISystem::ETableSprites const, CCountedPointer<NUISystem::CComponent> > > >::find<NUISystem::ETableSprites>'
+00551ea0   RELOCATION_MATCH PASS   ConstructSpritesToDraw
+00553520   MATCH            PASS   ETableSprites>
+00553fd0   WARN RELOC_NAME: ??_ECTable@NUISystem@@UAEPAXI@Z -> 005540d0 labelled 'NUISystem::CTable::`scalar deleting destructor''
+00553fd0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00553fe0   WARN RELOC_NAME: ??_ECTable@NUISystem@@UAEPAXI@Z -> 005540d0 labelled 'NUISystem::CTable::`scalar deleting destructor''
+00553fe0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00554030   RELOCATION_MATCH PASS   operator[]
+005540d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  0041d21b RELOCATION_MATCH NUISystem::CManager::?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+  00550c50 RELOCATION_MATCH NUISystem::CTable::?Update@CTable@NUISystem@@UAEXM@Z
+  00550dc0 RELOCATION_MATCH NUISystem::CTable::?Draw@CTable@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  00551340 RELOCATION_MATCH CTable::?GetDataFromDef@CTable@NUISystem@@QAEXXZ
+  00551ea0 RELOCATION_MATCH NUISystem::CTable::?ConstructSpritesToDraw@CTable@NUISystem@@MAEXXZ
+  00553520 MATCH std::_Rb_tree<NUISystem::ETableSprites, std::pair<NUISystem::ETableSprites const, CCountedPointer<NUISystem::CComponent> >, std::_Select1st<std::pair<NUISystem::ETableSprites const, CCountedPointer<NUISystem::CComponent> > >, std::less<NUISystem::ETableSprites>, std::allocator<std::pair<NUISystem::ETableSprites const, CCountedPointer<NUISystem::CComponent> > > >::??$find@W4ETableSprites@NUISystem@@@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@1@ABW4ETableSprites@NUISystem@@@Z
+  00553fd0 RELOCATION_MATCH NUISystem::CTable::??_ECTable@NUISystem@@W3AEPAXI@Z
+  00553fe0 RELOCATION_MATCH NUISystem::CTable::??_ECTable@NUISystem@@WBI@AEPAXI@Z
+  00554030 RELOCATION_MATCH std::map<NUISystem::ETableSprites,CCountedPointer<NUISystem::CComponent> >::??A?$map@W4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@5@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABW4ETableSprites@NUISystem@@@Z
+  005540d0 RELOCATION_MATCH NUISystem::CTable::??_GCTable@NUISystem@@UAEPAXI@Z

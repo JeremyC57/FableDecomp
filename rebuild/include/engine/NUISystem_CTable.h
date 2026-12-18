@@ -38,6 +38,12 @@ protected:
 public:
     virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);          // 0x00550DC0
 #endif
+#ifdef FABLE_RETAIL_CTABLE_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_CSC_2; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?Update@CTable@NUISystem@@UAEXM@Z: vtable 0x0124A224 slot 1 = 0x00550C50, a jmp to the base body 0x0052C7E0.
+public:
+    virtual void Update(float);                                     // 1 0x00550C50
+#endif
 protected:
     std::map<ETableSprites, CCountedPointer<CComponent> > Sprites;  // +0x15c
     std::vector<unsigned long>* PHorizontalSeparations;             // +0x168

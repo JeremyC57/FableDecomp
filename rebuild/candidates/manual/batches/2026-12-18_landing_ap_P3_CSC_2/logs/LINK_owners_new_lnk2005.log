@@ -1,0 +1,2 @@
+00553fe0.obj : error LNK2005: "public: __thiscall NUISystem::CTable::CTable(long)" (??0CTable@NUISystem@@QAE@J@Z) already defined in 00553fd0.obj
+005540d0.obj : error LNK2005: "public: __thiscall NUISystem::CTable::CTable(long)" (??0CTable@NUISystem@@QAE@J@Z) already defined in 00553fd0.obj

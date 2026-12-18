@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0052c7e0	split_fixable	->	agree_pdb	1	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z
+MOVE	00550c50	agree_unverified	->	agree_pdb	1	?Update@CTable@NUISystem@@UAEXM@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

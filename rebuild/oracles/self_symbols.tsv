@@ -4774,7 +4774,7 @@ address	symbol	status	leaf_given
 00550bd0	?Set@T@@QAEXH@Z	MATCH	SetMeshType
 00550be0	?SetOrientation@CMesh@NUISystem@@QAEXAAVCRightHandedSet@@@Z	MATCH	SetOrientation
 00550c30	?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00550c50	_CTable_Update	RELOCATION_MATCH	Update
+00550c50	?Update@CTable@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CTable@NUISystem@@UAEXM@Z
 005517e0	??0CTable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CTable
 005518e0	?ConstructHorizontalLine@Table@RetailUI@@QAEXUPointer@2@0ABVC2DVector@@KJ@Z	RELOCATION_MATCH	ConstructHorizontalLine
 00551bc0	?ConstructVerticalLine@Table@RetailUI@@QAEXUPointer@2@0ABVC2DVector@@KJ@Z	RELOCATION_MATCH	ConstructVerticalLine

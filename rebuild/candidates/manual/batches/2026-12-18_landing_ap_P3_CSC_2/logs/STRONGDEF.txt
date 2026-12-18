@@ -1,0 +1,6 @@
+HEAD	00550dc0 (pickany) v 0x00429880 (strong): ?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+HEAD	00551340 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	00551ea0 (pickany) v 0x00428B10 (strong): ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
+HEAD	00553fd0 (strong) v 0x005517E0 (strong): ??0CTable@NUISystem@@QAE@J@Z
+HEAD	00553fe0 (strong) v 0x005517E0 (strong): ??0CTable@NUISystem@@QAE@J@Z
+HEAD	005540d0 (strong) v 0x005517E0 (strong): ??0CTable@NUISystem@@QAE@J@Z
