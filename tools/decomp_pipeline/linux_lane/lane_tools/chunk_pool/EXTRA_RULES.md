@@ -1050,3 +1050,17 @@ Measured on the full link probe (`docs/journal/2026-12/2026-12-18_full_link_prob
 2. **`inline` on a copy** is allowed only where the home is not strong (a strong self plus a pick-any copy is LNK2005).
 3. **Home change** (the body moves to the class header as an opt-in and the home becomes an Option S thin row, as for 0x004FB310):
    pilot on 20 homes first, then the owner decides on the rest (about 430 homes).
+
+## 2026-12-18 owner decision: proven new virtuals on a shared header (header-port tool, "Allow proven virtuals")
+Amends C7-H1 ("a new virtual is never an add-only claim") and extends F1-H1 to a slot the class introduces. A row whose self is a
+virtual the class's shared header does not declare (no base declares it either, so the class introduces the slot) may be ported by a
+guarded opt-in that declares that virtual on the header, when all hold:
+  (a) the retail vftable of that class (RTTI COL) has the row's address at slot N, and N is the slot the declaration produces: the
+      header's virtuals, the bases' slot counts and the new declaration's position give exactly N (no other slot shifts);
+  (b) the name is virtual in a PDB name set with the same class, signature and access (one PDB set counts as proven, 2026-11-30);
+      where both PDBs carry a TPI introducing slot, it agrees with N (R11d);
+  (c) every vftable-emitting row of the class and of each derived class whose header includes it is in the kit or measured
+      unchanged: vtgate2 unchanged or improved, gate 4b covers the transitive includers, and no derived class's slots move;
+  (d) the opt-in is guarded like F1-H1 (off by default; only the kit's rows and includers measured with it on turn it on), and the
+      kit carries a proof TSV (row, class, slot N, vftable address, PDB set, introducing-slot evidence).
+A virtual whose slot (a) cannot place exactly, or that would move another slot, stays refused ("edit kind not yet ruled").
