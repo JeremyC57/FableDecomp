@@ -1,0 +1,6 @@
+owner	old	new	target
+0054a390	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	-
+0054a3a0	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	-
+00549a00	?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ	005356a0
+00549a00	??1CDraggableInto@NUISystem@@QAE@XZ	??1CChangingStateComponent@NUISystem@@UAE@XZ	0052ccf0
+0054a440	?Dtor@CTextSlider@@QAEXXZ	??1CTextSlider@NUISystem@@UAE@XZ	00549a00

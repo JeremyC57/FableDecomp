@@ -1,0 +1,9 @@
+address	head_leaf	new_leaf	map_old	map_new
+00549a00	??1CTextSlider@NUISystem@@QAE@XZ	??1CTextSlider@NUISystem@@UAE@XZ	??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@	??_7CTextSlider@NUISystem@@6BCActionParam@1@@
+00549a00	??1CTextSlider@NUISystem@@QAE@XZ	??1CTextSlider@NUISystem@@UAE@XZ	??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@	??_7CTextSlider@NUISystem@@6BCObserver@1@@
+00549a00	??1CTextSlider@NUISystem@@QAE@XZ	??1CTextSlider@NUISystem@@UAE@XZ	??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@	??_7CTextSlider@NUISystem@@6BCUIInterface@1@@
+00549a00	??1CTextSlider@NUISystem@@QAE@XZ	??1CTextSlider@NUISystem@@UAE@XZ	?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+00549a00	??1CTextSlider@NUISystem@@QAE@XZ	??1CTextSlider@NUISystem@@UAE@XZ	??1CDraggableInto@NUISystem@@QAE@XZ	??1CChangingStateComponent@NUISystem@@UAE@XZ
+0054a390	??_ECTextSlider@NUISystem@@W3AEPAXI@Z	??_ECTextSlider@NUISystem@@W3AEPAXI@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z
+0054a3a0	??_ECTextSlider@NUISystem@@WBI@AEPAXI@Z	??_ECTextSlider@NUISystem@@WBI@AEPAXI@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z
+0054a440	?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z	??_GCTextSlider@NUISystem@@UAEPAXI@Z	?Dtor@CTextSlider@@QAEXXZ	??1CTextSlider@NUISystem@@UAE@XZ

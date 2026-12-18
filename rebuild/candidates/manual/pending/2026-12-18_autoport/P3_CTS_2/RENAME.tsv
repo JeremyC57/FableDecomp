@@ -1,0 +1,11 @@
+old	new	address	note
+??1CTextSlider@NUISystem@@QAE@XZ	??1CTextSlider@NUISystem@@UAE@XZ	00549a00	the self (respell_batch)
+??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@	??_7CTextSlider@NUISystem@@6BCActionParam@1@@	00549a00	the call / reference to 0x01248A60 (respell_batch)
+??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@	??_7CTextSlider@NUISystem@@6BCObserver@1@@	00549a00	the call / reference to 0x01248A68 (respell_batch)
+??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@	??_7CTextSlider@NUISystem@@6BCUIInterface@1@@	00549a00	the call / reference to 0x01248A8C (respell_batch)
+?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ	00549a00	the call / reference to 0x005356A0 (respell_batch)
+??1CDraggableInto@NUISystem@@QAE@XZ	??1CChangingStateComponent@NUISystem@@UAE@XZ	00549a00	the call / reference to 0x0052CCF0 (respell_batch)
+??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	0054a390	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	??$__destroy_aux@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YIXPAV?$CCountedPointer@VCAction@NUISystem@@@@0ABU__false_type@0@@Z	0054a3a0	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z	??_GCTextSlider@NUISystem@@UAEPAXI@Z	0054a440	the self (respell_batch)
+?Dtor@CTextSlider@@QAEXXZ	??1CTextSlider@NUISystem@@UAE@XZ	0054a440	the call / reference to 0x00549A00 (respell_batch)

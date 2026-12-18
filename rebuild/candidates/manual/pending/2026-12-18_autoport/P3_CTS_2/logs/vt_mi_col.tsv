@@ -1,0 +1,4 @@
+retail_vftable	obj_name	col_address	col_offset	col_cdoffset	complete_type	subobject_base_at_offset
+01248a60	??_7CTextSlider@NUISystem@@6BCActionParam@1@@	0133a578	0x18	0	.?AVCTextSlider@NUISystem@@	.?AVCActionParam@NUISystem@@
+01248a68	??_7CTextSlider@NUISystem@@6BCObserver@1@@	0133a58c	0x4	0	.?AVCTextSlider@NUISystem@@	.?AVCObserver@NUISystem@@
+01248a8c	??_7CTextSlider@NUISystem@@6BCUIInterface@1@@	0133a5e4	0x0	0	.?AVCTextSlider@NUISystem@@	.?AVCChangingStateComponent@NUISystem@@ | .?AVCComponent@NUISystem@@ | .?AVCUIInterface@NUISystem@@

@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00549a00	C7	respell	X_self	cts	??1CTextSlider@NUISystem@@UAE@XZ	00549a00	
+0054a440	B6d	respell	X_self	cts	??_GCTextSlider@NUISystem@@UAEPAXI@Z	0054a440	
+01248a60	B7	respell	P_self	cts	??_7CTextSlider@NUISystem@@6BCActionParam@1@@	00549a00	
+01248a68	B7	respell	P_self	cts	??_7CTextSlider@NUISystem@@6BCObserver@1@@	00549a00	
+01248a8c	B7	respell	P_self	cts	??_7CTextSlider@NUISystem@@6BCUIInterface@1@@	00549a00	

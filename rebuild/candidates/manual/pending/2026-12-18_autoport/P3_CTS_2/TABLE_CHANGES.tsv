@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??1CDraggableInto@NUISystem@@QAE@XZ	0052ccf0	00549a00	respell_batch P3_CTS_2: every binder of this spelling is respelt (00549a00)
+delete	??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@	01248a8c	00549a00	respell_batch P3_CTS_2: every binder of this spelling is respelt (00549a00)
+delete	??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@	01248a60	00549a00	respell_batch P3_CTS_2: every binder of this spelling is respelt (00549a00)
+delete	??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@	01248a68	00549a00	respell_batch P3_CTS_2: every binder of this spelling is respelt (00549a00)
+delete	?Dtor@CTextSlider@@QAEXXZ	00549a00	0054a440	respell_batch P3_CTS_2: every binder of this spelling is respelt (0054a440)
+delete	?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ	005356a0	00549a00	respell_batch P3_CTS_2: every binder of this spelling is respelt (00549a00)
+add	??1CTextSlider@NUISystem@@UAE@XZ	00549a00	00549a00	respell_batch P3_CTS_2: the PDB spelling, bound by 00549a00
+add	??_GCTextSlider@NUISystem@@UAEPAXI@Z	0054a440	0054a440	respell_batch P3_CTS_2: the PDB spelling, bound by 0054a440
