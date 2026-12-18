@@ -26,7 +26,8 @@ struct SDelayTap {                        // 8 bytes: the landed tap mixers' vie
     short          m_step;                // +0x06 Q15 gain step (ramps)
 };
 void __cdecl ScaleAccumulate16MMX(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6F0F0
-static __declspec(noinline) void __cdecl CUnprovenMixKernel_00c6f1a0(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalRenderPanDelayMMX {
+static __declspec(noinline) void __cdecl mmxMixFadeUnaligned(const short* src,unsigned long count,long* dst,short initial,short step){
 __declspec(align(16)) short gains[4];__declspec(align(16)) short increments[4];
 gains[0]=(short)(initial+0*step);
 gains[1]=(short)(initial+1*step);
@@ -38,15 +39,16 @@ increments[2]=(short)(step*4);
 increments[3]=(short)(step*4);
 LIBPK_MMX_SCALE_ACCUMULATE16_RAMP(count, src, dst, gains, increments);
 }
+} // namespace SalRenderPanDelayMMX
 void MixDelayTapRampUpMMX(const short* source, const SDelayTap* tap, long* accumulator)
 {
     if (tap->m_step != 0)
-        CUnprovenMixKernel_00c6f1a0(source - tap->m_delay, 16, accumulator, 0, tap->m_step);
+        SalRenderPanDelayMMX::mmxMixFadeUnaligned(source - tap->m_delay, 16, accumulator, 0, tap->m_step);
 }
 void MixDelayTapRampDownMMX(const short* source, const SDelayTap* tap, long* accumulator)
 {
     if (tap->m_gain != 0)
-        CUnprovenMixKernel_00c6f1a0(source - tap->m_delay, 16, accumulator, tap->m_gain, -tap->m_step);
+        SalRenderPanDelayMMX::mmxMixFadeUnaligned(source - tap->m_delay, 16, accumulator, tap->m_gain, -tap->m_step);
 }
 void MixDelayTapMMX(const short* source, unsigned long count, const SDelayTap* tap, long* accumulator)
 {

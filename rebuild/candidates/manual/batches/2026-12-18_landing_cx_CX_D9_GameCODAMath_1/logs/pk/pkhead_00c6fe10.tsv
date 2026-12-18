@@ -1,0 +1,9 @@
+# leaf ?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Enter@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Leave@CSalMutex@@QAEXXZ
+EQ	EQ	00c6fc80	a	static	211	211	y	y	?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z
+NOADDR	NOADDR	-	-	strong	33	-	n	n	?MixQuadsMMX_00c6fc80@@YAXPBFKPAJFF@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?MixGainRampUpMMX@@YAXPBFPBUFilterPan@@PAJ@Z
+NOADDR	NOADDR	-	-	strong	41	-	n	n	?MixGainRampDownMMX@@YAXPBFPBUFilterPan@@PAJ@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?MixGainMMX@@YAXPBFKPBUFilterPan@@PAJ@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?AccumulatorOf@@YAPAJPAH@Z

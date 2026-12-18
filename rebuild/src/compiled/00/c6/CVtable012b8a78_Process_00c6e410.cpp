@@ -18,7 +18,6 @@
 //   the critical section +0x08), the SSE2 kernels Row00c6e290::ScaleAccumulate16Ramp 0x00C6E290 (a static of this TU, initial in ecx) and Row00c6e1f0::ScaleAccumulate16 0x00C6E1F0 (cdecl), g_pAudioMaster 0x0143BC2C (four or more output channels mix outputs 2 and 3; the landed local view of
 //   the SDK CSalPlatform::m_nSWOutputChannels at +0x1BC, kept as HEAD text: follow-up port onto engine/CSalPlatform.h).
 // CVtable_012b8a78::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's SSE2 four-record gain mixer: under the effect lock either cross-fade (ramp each current gain record down on its output, swap the current / previous record arrays, ramp the new records up) or mix the input at each record's constant Q15 gain into outputs 0-1 (and 2-3 with four or more output channels), through the SSE2 kernels
-// Leaf: ?Process@CVtable_012b8a78@@UAEXPBFPBQAJ@Z
 // Flags: /GS
 // Retail-asm: 0x00C6E334 `pmulhw xmm0,xmm7` (0x00C6E317..0x00C6E36F `movdqa xmm7,[gains] ; movdqa xmm6,[increments] ; movdqa xmm0,[eax] ; pmulhw xmm0,xmm7 ; paddsw xmm7,xmm6 ; ... ; dec ecx ; jne`) -- the hand SSE2 ramp kernel Row00c6e290::ScaleAccumulate16Ramp (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed SSE2 Process 0x00C6D630 and MMX Process 0x00C6FE10).
 // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
@@ -30,11 +29,11 @@
 #include "engine/CSalRenderPanSSE2.h"   // CSalRenderPanSSE2 : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
 struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
 extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
-namespace Row00c6e1f0 {
-void __cdecl ScaleAccumulate16(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6E1F0
+namespace SalRenderPanSSE2 {
+void __cdecl sse2Mix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6E1F0
 }
-namespace Row00c6e290 {
-static __declspec(noinline) void __cdecl ScaleAccumulate16Ramp(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalRenderPanSSE2 {
+static __declspec(noinline) void __cdecl sse2MixFade(const short* src,unsigned long count,long* dst,short initial,short step){
 __declspec(align(16)) short gains[8];__declspec(align(16)) short increments[8];
 gains[0]=(short)(initial+0*step);
 gains[1]=(short)(initial+1*step);
@@ -58,17 +57,17 @@ LIBPK_SSE2_SCALE_ACCUMULATE16_RAMP(count, src, dst, gains, increments);
 void MixGainRampUpSSE2(const short* source, const FilterPan* ramp, long* accumulator)          // 0x00C6E380 (no callers)
 {
     if (ramp->gainDelta != 0)
-        Row00c6e290::ScaleAccumulate16Ramp(source, 16, accumulator, 0, ramp->gainDelta);
+        SalRenderPanSSE2::sse2MixFade(source, 16, accumulator, 0, ramp->gainDelta);
 }
 void MixGainRampDownSSE2(const short* source, const FilterPan* ramp, long* accumulator)        // 0x00C6E3B0 (no callers)
 {
     if (ramp->gain != 0)
-        Row00c6e290::ScaleAccumulate16Ramp(source, 16, accumulator, ramp->gain, -ramp->gainDelta);
+        SalRenderPanSSE2::sse2MixFade(source, 16, accumulator, ramp->gain, -ramp->gainDelta);
 }
 void MixGainSSE2(const short* source, unsigned long count, const FilterPan* ramp, long* accumulator)   // 0x00C6E3E0 (no callers)
 {
     if (ramp->gain != 0)
-        Row00c6e1f0::ScaleAccumulate16(source, count, accumulator, ramp->gain);
+        SalRenderPanSSE2::sse2Mix(source, count, accumulator, ramp->gain);
 }
 // The mixers take a long accumulator (the landed kernels' signature); this view only renames the type.
 static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }

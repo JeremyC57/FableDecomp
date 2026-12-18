@@ -16,7 +16,8 @@
 #define __declspec(x)
 #endif
 // The kernel 0x00C5BEF0 exactly as its landed row spells it (not graded here).
-static __declspec(noinline) void __cdecl CUnprovenMixKernel_00c5bef0(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalMixerMMX {
+static __declspec(noinline) void __cdecl mmxMixFade(const short* src,unsigned long count,long* dst,short initial,short step){
 #ifdef _MSC_VER
 __declspec(align(16)) short gains[4];__declspec(align(16)) short increments[4];
 gains[0]=(short)(initial+0*step);
@@ -33,6 +34,7 @@ int gains[4];for(int i=0;i<4;++i)gains[i]=(short)(initial+i*step);
 for(unsigned long block=0;block<count*2;++block){for(int lane=0;lane<4;++lane){int product=(int)src[block*4+lane]*gains[lane];int high=product>>16;dst[block*4+lane]+=high*2;}for(int lane=0;lane<4;++lane){int next=gains[lane]+(short)(step*4);gains[lane]=next>32767?32767:(next<-32768?-32768:next);}}
 #endif
 }
+} // namespace SalMixerMMX
 
 class CMixBuffer {                                  // vtable 0x012B8F38 (the landed CMixBuffer model)
 public:
@@ -62,5 +64,5 @@ public:
 
 void CVtable_012b5d40::MixAdd16Ramp(const short* src, long* dst, short initial, short step)
 {
-    CUnprovenMixKernel_00c5bef0(src, 16, dst, initial, step);
+    SalMixerMMX::mmxMixFade(src, 16, dst, initial, step);
 }

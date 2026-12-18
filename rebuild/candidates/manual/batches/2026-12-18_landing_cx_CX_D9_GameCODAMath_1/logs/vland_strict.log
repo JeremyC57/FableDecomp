@@ -1,0 +1,70 @@
+addr       parity           behav  name
+00c40e60   MATCH            PASS   Pow10_00c40e60
+00c42c30   MATCH            PASS   Pow10_00c42c30
+00c54a80   MATCH            PASS   Pow10_00c54a80
+00c5bef0   RELOCATION_MATCH PASS   CUnprovenMixKernel_00c5bef0
+00c5c090   WARN RELOC_NAME: ?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z -> 00c5bef0 labelled '_global::CUnprovenMixKernel_00c5bef0'
+00c5c090   RELOCATION_MATCH PASS   MixAdd16Ramp
+00c5c0b0   MATCH            PASS   Pow10_00c5c0b0
+00c6bf60   MATCH            PASS   Pow10_00c6bf60
+00c6e1f0   WARN STANDIN_LEAF ?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z (catalog Row00c6e1f0::ScaleAccumulate16; names another function)
+00c6e1f0   RELOCATION_MATCH PASS   ScaleAccumulate16
+00c6e290   WARN STANDIN_LEAF ?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z (catalog ScaleAccumulate16Ramp; names another function)
+00c6e290   RELOCATION_MATCH PASS   ScaleAccumulate16Ramp
+00c6e410   WARN RELOC_NAME: ?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z -> 00c6e290 labelled 'ScaleAccumulate16Ramp'
+00c6e410   WARN RELOC_NAME: ?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z -> 00c6e1f0 labelled 'Row00c6e1f0::ScaleAccumulate16'
+00c6e410   RELOCATION_MATCH PASS   Process
+00c6ecd0   WARN STANDIN_LEAF ?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z (catalog Row00c6ecd0::ScaleAccumulate16; names another function)
+00c6ecd0   RELOCATION_MATCH PASS   ScaleAccumulate16
+00c6ed70   WARN STANDIN_LEAF ?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z (catalog ScaleAccumulate16Ramp; names another function)
+00c6ed70   RELOCATION_MATCH PASS   ScaleAccumulate16Ramp
+00c6eef0   WARN RELOC_NAME: ?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z -> 00c6ed70 labelled 'ScaleAccumulate16Ramp'
+00c6eef0   WARN RELOC_NAME: ?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z -> 00c6ecd0 labelled 'Row00c6ecd0::ScaleAccumulate16'
+00c6eef0   RELOCATION_MATCH PASS   Process
+00c6f1a0   RELOCATION_MATCH PASS   CUnprovenMixKernel_00c6f1a0
+00c6f3e0   WARN RELOC_NAME: ?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z -> 00c6f1a0 labelled '_global::CUnprovenMixKernel_00c6f1a0'
+00c6f3e0   RELOCATION_MATCH PASS   Process
+00c6f730   RELOCATION_MATCH PASS   ScaleAccumulate16MMX_00c6f730
+00c6f800   RELOCATION_MATCH PASS   CUnprovenMixKernel_00c6f800
+00c6f990   WARN RELOC_NAME: ?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z -> 00c6f800 labelled '_global::CUnprovenMixKernel_00c6f800'
+00c6f990   WARN RELOC_NAME: ?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z -> 00c6f730 labelled '_global::ScaleAccumulate16MMX_00c6f730'
+00c6f990   RELOCATION_MATCH PASS   Process
+00c6fbb0   RELOCATION_MATCH PASS   ScaleAccumulate16MMX_00c6fbb0
+00c6fc80   RELOCATION_MATCH PASS   CUnprovenMixKernel_00c6fc80
+00c6fe10   WARN RELOC_NAME: ?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z -> 00c6fc80 labelled '_global::CUnprovenMixKernel_00c6fc80'
+00c6fe10   WARN RELOC_NAME: ?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z -> 00c6fbb0 labelled '_global::ScaleAccumulate16MMX_00c6fbb0'
+00c6fe10   RELOCATION_MATCH PASS   Process
+00c700d0   MATCH            PASS   ZeroBlock128MMX_00c700d0
+00c77690   MATCH            PASS   Pow10_00c77690
+00c88930   WARN STANDIN_LEAF ??0F32vec4@@QAE@MMMM@Z (catalog CVector4SSE_00c88930::CVector4SSE_00c88930; names another function)
+00c88930   MATCH            PASS   CVector4SSE_00c88930
+00c88990   MATCH            PASS   AddPS_00c88990
+00c889b0   MATCH            PASS   MulPS_00c889b0
+
+WINS: 26
+  00c40e60 MATCH _global::?sal_alog@Coda3DSource@@YAMM@Z
+  00c42c30 MATCH _global::?sal_alog@CodaSource@@YAMM@Z
+  00c54a80 MATCH _global::?sal_alog@SalSw3DVoice@@YAMM@Z
+  00c5bef0 RELOCATION_MATCH _global::?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z
+  00c5c090 RELOCATION_MATCH CVtable_012b5d40::?MixAdd16Ramp@CVtable_012b5d40@@UAEXPBFPAJFF@Z
+  00c5c0b0 MATCH _global::?sal_alog@SalSw2DVoice@@YAMM@Z
+  00c6bf60 MATCH _global::?sal_alog@SalIIRFilter@@YAMM@Z
+  00c6e1f0 RELOCATION_MATCH Row00c6e1f0::?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z
+  00c6e290 RELOCATION_MATCH Row00c6e290::?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z
+  00c6e410 RELOCATION_MATCH CSalRenderPanSSE2::?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z
+  00c6ecd0 RELOCATION_MATCH Row00c6ecd0::?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z
+  00c6ed70 RELOCATION_MATCH Row00c6ed70::?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z
+  00c6eef0 RELOCATION_MATCH CSalRenderDisableSSE2::?Process@CSalRenderDisableSSE2@@UAEXPBFAAY03PAH@Z
+  00c6f1a0 RELOCATION_MATCH _global::?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z
+  00c6f3e0 RELOCATION_MATCH CSalRenderPanDelayMMX::?Process@CSalRenderPanDelayMMX@@UAEXPBFAAY03PAH@Z
+  00c6f730 RELOCATION_MATCH _global::?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z
+  00c6f800 RELOCATION_MATCH _global::?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z
+  00c6f990 RELOCATION_MATCH CSalRenderPanMMX::?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z
+  00c6fbb0 RELOCATION_MATCH _global::?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z
+  00c6fc80 RELOCATION_MATCH _global::?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z
+  00c6fe10 RELOCATION_MATCH CSalRenderDisableMMX::?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z
+  00c700d0 MATCH _global::?mmxMemclear128@@YAXPAX@Z
+  00c77690 MATCH _global::?ds_alog@FloatReverbParameterTranslator@@YAMM@Z
+  00c88930 MATCH CVector4SSE_00c88930::??0F32vec4@@QAE@MMMM@Z
+  00c88990 MATCH _global::??H@YA?AVF32vec4@@ABV0@0@Z
+  00c889b0 MATCH _global::??D@YA?AVF32vec4@@ABV0@0@Z

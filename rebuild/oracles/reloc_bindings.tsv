@@ -18532,8 +18532,8 @@ _longest_match_fast	00c00fd0	00c013c0
 ?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z	00c6cc10	00c6cc60
 ?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	00c6cb80	00c6cc60
 ?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	00c6caf0	00c6cc60
-?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	00c6fc80	00c6fe10
-?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	00c6fbb0	00c6fe10
+?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	00c6fc80	00c6fe10
+?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	00c6fbb0	00c6fe10
 ??_7?$CEntityScriptBinding@VCQ_ArenaHoldingScriptScript@NScript@@@@6B@	012c6130	00cf0790
 ?Alloc@CBowerstoneFan@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00cf2a90	00cf0790
 ?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00cf0c40	00cf0790
@@ -18572,10 +18572,10 @@ _longest_match_fast	00c00fd0	00c013c0
 ?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z	00a04000	00ab5420
 ?SetAsRightMouseButtonPressed@CInputEvent@@QAEXABVC2DVector@@N@Z	00a03e40	00ab5420
 ?SetAsRightMouseButtonReleased@CInputEvent@@QAEXABVC2DVector@@NN@Z	00a03ec0	00ab5420
-?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z	00c6e1f0	00c6e410
-?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	00c6e290	00c6e410
-?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	00c6f800	00c6f990
-?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	00c6f730	00c6f990
+?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	00c6e1f0	00c6e410
+?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	00c6e290	00c6e410
+?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	00c6f800	00c6f990
+?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	00c6f730	00c6f990
 ?GetI@CBaseList@@QBEPAXPAU__POSITION@@@Z	00cb13a0	00cafa10
 ??1CScriptModuleBase@NCameraModes@@UAE@XZ	005ed120	00718810
 ??1CScriptModuleSelfTerminateBase@NCameraModes@@UAE@XZ	00854310	00854500
@@ -21955,8 +21955,8 @@ _drftb1@20	00c9b9f0	00c9bc30
 ??1?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@XZ	009a9d60	009d06f0
 ?FindContainedBank@CBankFileManager@@QAE_NABVCCharString@@AAVCContainedBank@NBankFileManager@@AAV?$CCountedPointer@VCRetailBank@NBankFileManager@@@@@Z	009a7f80	009d06f0
 ?ReadEntryList@CBankFile@@AAE_NAAVCFileDataInputStream@@KK@Z	009cfbc0	009d06f0
-?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z	00c6ecd0	00c6eef0
-?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	00c6ed70	00c6eef0
+?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	00c6ecd0	00c6eef0
+?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	00c6ed70	00c6eef0
 ??$__copy_backward_ptrs@PAVCHeroSoulsWaveDef@@PAV1@@std@@YIPAVCHeroSoulsWaveDef@@PAV1@00ABU__false_type@0@@Z	00f28d30	00f28990
 ??0CHeroSoulsWaveDef@@QAE@ABV0@@Z	00f28ba0	00f28990
 ?_M_insert_overflow@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXPAVCHeroSoulsWaveDef@@ABV3@ABU__false_type@2@I_N@Z	00f28bd0	00f28990
@@ -23364,7 +23364,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z	00462fb1	00462fac
 ??$__uninitialized_copy@PBUCUnprovenElement_00ae5730@@PAU1@@std@@YIPAUCUnprovenElement_00ae5730@@PBU1@0PAU1@ABU__false_type@0@@Z	00ae5730	00ae5c60
 ?GetListenerProperty@CEAXManager@@QAEJKPAXK@Z	00c4e730	00c51a00
-?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	00c5bef0	00c5c090
+?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	00c5bef0	00c5c090
 ?ScaleAccumulate16Ramp@@YAXPBFKPAJFF@Z	00c5d1f0	00c5d530
 ??4CRegionScriptDef@@QAEAAV0@ABV0@@Z	00f29f70	00f29f60
 ?Serialise@CTCBase@@QAEXAAVCPersistContext@@_N@Z	00686aa0	004c84b0
@@ -27204,7 +27204,7 @@ _qsort	00bfedca	009d9c80
 ?HasHitCreationLimit@CTCCreatureGenerator@@QBE_NXZ	0074a190	0074af50
 ?IsCreatureGenerationEnabledForGroup@CWorld@@QBE_NK@Z	0049d910	0074af50
 ?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z	0074d0d0	0074af50
-?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	00c6f1a0	00c6f3e0
+?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	00c6f1a0	00c6f3e0
 ?ScaleAccumulate16MMX@@YAXPBFKPAJF@Z	00c6f0f0	00c6f3e0
 ?GetEvent@CKeyCamera@CTCCameraPointScriptedSpline@@QBE?AVCCharString@@XZ	0075c9b0	0075d580
 ?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z	0075cfe0	0075d580

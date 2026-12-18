@@ -5,21 +5,24 @@
 #include <cstdio>
 #include <math.h>
 // behaviour test of Pow10_00c40e60 (0x00c40e60): libpk's x87 2^(x*log2 10) block, i.e. 10^x in single precision
+namespace Coda3DSource {
 #ifdef _MSC_VER
-float __cdecl Pow10_00c40e60(float x)
+float __cdecl sal_alog(float x)
 {
     float scale; float result; float whole; float log2of10 = 3.32192802f; float one = 1.0f;
     LIBPK_POW10_BLOCK(log2of10, x, whole, scale, one, result);
     return result;
 }
 #else
-float Pow10_00c40e60(float x) { return (float)pow(10.0, (double)x); }   // the block computes 2^(whole) * 2^(frac) of x*log2(10)
+float sal_alog(float x) { return (float)pow(10.0, (double)x); }   // the block computes 2^(whole) * 2^(frac) of x*log2(10)
 #endif
+} // namespace Coda3DSource
+using Coda3DSource::sal_alog;
 static bool Near(float a, float b) { float d = a - b; if (d < 0) d = -d; return d <= 1e-4f * (b < 0 ? -b : b) + 1e-6f; }
 int main()
 {
-    bool ok = Near(Pow10_00c40e60(0.0f), 1.0f) && Near(Pow10_00c40e60(1.0f), 10.0f) && Near(Pow10_00c40e60(2.0f), 100.0f)
-           && Near(Pow10_00c40e60(-1.0f), 0.1f) && Near(Pow10_00c40e60(0.5f), 3.16227766f) && Near(Pow10_00c40e60(-2.5f), 0.00316227766f);
+    bool ok = Near(sal_alog(0.0f), 1.0f) && Near(sal_alog(1.0f), 10.0f) && Near(sal_alog(2.0f), 100.0f)
+           && Near(sal_alog(-1.0f), 0.1f) && Near(sal_alog(0.5f), 3.16227766f) && Near(sal_alog(-2.5f), 0.00316227766f);
     std::printf(ok ? "00c40e60_TEST PASS\n" : "00c40e60_TEST FAIL\n");
     return ok ? 0 : 1;
 }

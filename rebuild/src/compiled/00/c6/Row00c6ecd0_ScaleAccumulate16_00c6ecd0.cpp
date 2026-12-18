@@ -1,5 +1,6 @@
+// Leaf: ?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z
+// PLAN5: Caller 00c6eef0 selects the SalRenderDisableSSE2 copy. Eight signed PCM samples per block are scaled and accumulated into 32-bit outputs, the gain stays constant. The scope identifies the module and the landed integral types are retained.
 // Row00c6ecd0::ScaleAccumulate16(const short* src,unsigned long count,long* dst,short gain) -- Mix aligned eight-sample blocks into a signed accumulation buffer.
-// Leaf: ?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z
 // Flags: /GS
 // Retail-asm: 0x00c6ecd0 aligned hand SIMD loop fixes xmm7, uses pmulhw/punpcklwd/psrad/paddd and align16 loop. Intrinsics allocate different registers (existing verified sibling00c6d370); preserve original kernel and ordinary C++ local initialization.
 // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
@@ -9,8 +10,8 @@
 #ifndef _MSC_VER
 #define __cdecl
 #endif
-namespace Row00c6ecd0{
-void __cdecl ScaleAccumulate16(const short* src,unsigned long count,long* dst,short gain){
+namespace SalRenderDisableSSE2{
+void __cdecl sse2Mix(const short* src,unsigned long count,long* dst,short gain){
 #ifdef _MSC_VER
 __declspec(align(16)) short gains[8];
 gains[0]=gain;

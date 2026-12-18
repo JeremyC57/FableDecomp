@@ -23353,7 +23353,7 @@ address	symbol	status	leaf_given
 00c40800	?ClearErrorMessage@CTextureOwner_00c40800@@QAEXXZ	RELOCATION_MATCH	void ClearErrorMessage
 00c40830	?SetProjection@CProjectionOwner_00c40830@@QAEXPBUSProjectionBlock@@@Z	RELOCATION_MATCH	SetProjection
 00c40e20	?func_00c40e20@CAudioOwner7C_Retail@@QAEXXZ	MATCH	func_00c40e20
-00c40e60	?Pow10_00c40e60@@YAMM@Z	MATCH	?Pow10_00c40e60@@
+00c40e60	?sal_alog@Coda3DSource@@YAMM@Z	MATCH	?sal_alog@Coda3DSource@@YAMM@Z
 00c40ee0	?MillibelsToAmplitude_00c40ee0@@YAMJ@Z	RELOCATION_MATCH	?MillibelsToAmplitude_00c40ee0@@
 00c40f50	?AmplitudeToMillibels@@YAJM@Z	RELOCATION_MATCH	?AmplitudeToMillibels@@
 00c41310	?Set@T@@QAEXH@Z	MATCH	sub_00c41310
@@ -23369,7 +23369,7 @@ address	symbol	status	leaf_given
 00c42a70	?PickNext@CShuffleBag_00c42a70@@QAEJXZ	RELOCATION_MATCH	?PickNext@CShuffleBag_00c42a70@@
 00c42ab0	?CSmallVector_NavNode_index_a@@YIPAXPAUCSmallVector_NavNode@@PAXK@Z	MATCH	??A?$CSmallVector@
 00c42ac0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
-00c42c30	?Pow10_00c42c30@@YAMM@Z	MATCH	?Pow10_00c42c30@@
+00c42c30	?sal_alog@CodaSource@@YAMM@Z	MATCH	?sal_alog@CodaSource@@YAMM@Z
 00c42d60	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ
 00c43420	?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	MATCH	SetLoopPoints
 00c434a0	?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	MATCH	SetVolumeParams
@@ -23585,7 +23585,7 @@ address	symbol	status	leaf_given
 00c54110	??1CScriptDefinitionManager_00c54110@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager_00c54110@
 00c54170	?ChangeCameraAngle@CEngine2@@QAEXXZ	RELOCATION_MATCH	ChangeCameraAngle
 00c546e0	?PumpBlock@CDecodedStream@@QAEXXZ	RELOCATION_MATCH	?PumpBlock@CDecodedStream@@
-00c54a80	?Pow10_00c54a80@@YAMM@Z	MATCH	?Pow10_00c54a80@@
+00c54a80	?sal_alog@SalSw3DVoice@@YAMM@Z	MATCH	?sal_alog@SalSw3DVoice@@YAMM@Z
 00c54bd0	?Reset@CVoice_00c54bd0@@QAEXXZ	RELOCATION_MATCH	Reset
 00c54c00	?StartRunOut@CSalSw3DVoice@@UAEX_J@Z	MATCH	?StartRunOut@CSalSw3DVoice@@UAEX_J@Z
 00c54ea0	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z	RELOCATION_MATCH	?ProcessReverbMix@CSalSw3DVoice@@AAEXPBF@Z
@@ -23673,8 +23673,8 @@ address	symbol	status	leaf_given
 00c5afc0	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	RELOCATION_MATCH	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
 00c5b030	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z	RELOCATION_MATCH	?ConvertSampleRate@CSalSwBaseVoice@@AAEXAAVCSalSwBuffer@@0II@Z
 00c5bd00	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSwBaseVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
-00c5bef0	?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c5bef0
-00c5c0b0	?Pow10_00c5c0b0@@YAMM@Z	MATCH	?Pow10_00c5c0b0@@
+00c5bef0	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z
+00c5c0b0	?sal_alog@SalSw2DVoice@@YAMM@Z	MATCH	?sal_alog@SalSw2DVoice@@YAMM@Z
 00c5c290	?InitPlay@CSalSw2DVoice@@MAEXXZ	RELOCATION_MATCH	?InitPlay@CSalSw2DVoice@@MAEXXZ
 00c5c2d0	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z	RELOCATION_MATCH	?InitParams@CSalSw2DVoice@@MAEIPBVCCodaSource@@ABUCODASOURCE@@@Z
 00c5c800	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z	RELOCATION_MATCH	?ProcessReverbMixMono@CSalSw2DVoice@@AAEXPBF@Z
@@ -23786,7 +23786,7 @@ address	symbol	status	leaf_given
 00c6bae0	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	RELOCATION_MATCH	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z
 00c6bdc0	?GetFrequencyTableEntry@@YAKMM@Z	RELOCATION_MATCH	?GetFrequencyTableEntry@@
 00c6be60	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z	RELOCATION_MATCH	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
-00c6bf60	?Pow10_00c6bf60@@YAMM@Z	MATCH	?Pow10_00c6bf60@@
+00c6bf60	?sal_alog@SalIIRFilter@@YAMM@Z	MATCH	?sal_alog@SalIIRFilter@@YAMM@Z
 00c6ca20	??0CSalRenderPanDelay@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012bed7c
 00c6caf0	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	MATCH	?MixDelayTapRampUp@@
 00c6cb80	?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	MATCH	?MixDelayTapRampDown@@
@@ -23796,16 +23796,16 @@ address	symbol	status	leaf_given
 00c6d410	?MixSamplesRampSSE2@@YAXGPBFKPAJF@Z	RELOCATION_MATCH	MixSamplesRampSSE2
 00c6d9d0	??0CSalRenderPan@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012bed90
 00c6de60	?Params3DInit@CSalRenderPan@@AAEXPAUFilterPan@@M@Z	RELOCATION_MATCH	?ComputeGainRamp@CVtable_012bed90
-00c6e290	?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	ScaleAccumulate16Ramp
+00c6e290	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z
 00c6e660	?Initialize@CSalRender@@QAEXXZ	MATCH	Call
 00c6e690	?ClearFilterHistory@CSalRender@@UAEXXZ	MATCH	sub_00c6e690
 00c6e760	??0CSalRenderDisable@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012bedb8
 00c6eba0	?Params3DInit@CSalRenderDisable@@AAEXPAUFilterPan@@@Z	RELOCATION_MATCH	?ComputeGainRamp@CVtable_012bedb8
-00c6ed70	?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	ScaleAccumulate16Ramp
+00c6ed70	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z
 00c6f0f0	?ScaleAccumulate16MMX@@YAXPBFKPAJF@Z	RELOCATION_MATCH	?ScaleAccumulate16MMX@@
-00c6f1a0	?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c6f1a0
-00c6f800	?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c6f800
-00c6fc80	?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	CUnprovenMixKernel_00c6fc80
+00c6f1a0	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z
+00c6f800	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z
+00c6fc80	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	RELOCATION_MATCH	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z
 00c70040	?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z	MATCH	?Set@CPreTransposedBoneMatrix@@
 00c70240	?MixVoiceFadeIn@@YAXPBFPBUSResampleVoice@@PAJ2@Z	RELOCATION_MATCH	?MixVoiceFadeIn@@
 00c702e0	?MixVoiceFadeOut@@YAXPBFPBUSResampleVoice@@PAJ2@Z	RELOCATION_MATCH	?MixVoiceFadeOut@@
@@ -23868,7 +23868,7 @@ address	symbol	status	leaf_given
 00c774a0	?SetSettings@CVtable_012bf0c8@@UAEXPBX_N@Z	MATCH	?SetSettings@CVtable_012bf0c8@@
 00c77590	?Hook@T@@QAEXXZ	MATCH	sub_00c77590
 00c775e0	?AllocatePlanes@CMixerStream@@QAE_NXZ	RELOCATION_MATCH	?AllocatePlanes@CMixerStream@@
-00c77690	?Pow10_00c77690@@YAMM@Z	MATCH	?Pow10_00c77690@@
+00c77690	?ds_alog@FloatReverbParameterTranslator@@YAMM@Z	MATCH	?ds_alog@FloatReverbParameterTranslator@@YAMM@Z
 00c77770	?M@C_00c77770@@QAEPAU1@XZ	MATCH	Clear
 00c78590	??0M64@@QAE@T__m64@@@Z	RELOCATION_MATCH	??0M64@@
 00c78630	??YIs32vec2@@QAEAAV0@ABVI32vec2@@@Z	RELOCATION_MATCH	??YIs32vec2@@
@@ -23905,9 +23905,9 @@ address	symbol	status	leaf_given
 00c888d0	?Get@T@@QAEHXZ	MATCH	sub_00c888d0
 00c888e0	?Get@T@@QAEHXZ	MATCH	sub_00c888e0
 00c888f0	??0CVtable_012bf1dc@@QAE@PAXABUSStreamSegment@@@Z	RELOCATION_MATCH	??0CVtable_012bf1dc@@
-00c88930	??0CVector4SSE_00c88930@@QAE@MMMM@Z	MATCH	??0CVector4SSE_00c88930@
-00c88990	?AddPS_00c88990@@YA?AUSVector4_00c88990@@ABU1@0@Z	MATCH	AddPS_00c88990
-00c889b0	?MulPS_00c889b0@@YA?AUSVector4_00c889b0@@ABU1@0@Z	MATCH	MulPS_00c889b0
+00c88930	??0F32vec4@@QAE@MMMM@Z	MATCH	??0F32vec4@@QAE@MMMM@Z
+00c88990	??H@YA?AVF32vec4@@ABV0@0@Z	MATCH	??H@YA?AVF32vec4@@ABV0@0@Z
+00c889b0	??D@YA?AVF32vec4@@ABV0@0@Z	MATCH	??D@YA?AVF32vec4@@ABV0@0@Z
 00c889f0	??YCQuadric@@QAEAAU0@ABU0@@Z	MATCH	??YCQuadric@
 00c88a10	?GetSize@CMovie@@QAEAAUV4@@ABU2@@Z	MATCH	GetSize
 00c88a30	??0CVtable_012bf1f4@@QAE@XZ	RELOCATION_MATCH	??0CVtable_012bf1f4@
@@ -31144,3 +31144,8 @@ address	symbol	status	leaf_given
 00c186d0	?IsArray@PKCTRMorphable@@UAEHXZ	RELOCATION_MATCH	?IsArray@PKCTRMorphable@@UAEHXZ
 00c187a0	?IsTree@PKCTRMorphable@@UAEHXZ	RELOCATION_MATCH	?IsTree@PKCTRMorphable@@UAEHXZ
 00a62110	?Close@CShaderDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CShaderDataBank@@UAEXXZ
+00c6e1f0	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	RELOCATION_MATCH	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z
+00c6ecd0	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	RELOCATION_MATCH	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z
+00c6f730	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	RELOCATION_MATCH	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z
+00c6fbb0	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	RELOCATION_MATCH	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z
+00c700d0	?mmxMemclear128@@YAXPAX@Z	MATCH	?mmxMemclear128@@YAXPAX@Z

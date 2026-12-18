@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/c8/CVector4SSE00c88930_CVector4SSE00c88930_00c88930.cpp: new local class F32vec4 (no shared header)
+NOTE	rebuild/tests/00/c8/CVector4SSE00c88930_CVector4SSE00c88930_00c88930_test.cpp: new local class F32vec4 (no shared header)
+NOTE	rebuild/src/compiled/00/c8/global_AddPS00c88990_00c88990.cpp: new local class F32vec4 (no shared header)
+NOTE	rebuild/tests/00/c8/global_AddPS00c88990_00c88990_test.cpp: new local class F32vec4 (no shared header)
+NOTE	rebuild/src/compiled/00/c8/global_MulPS00c889b0_00c889b0.cpp: new local class F32vec4 (no shared header)

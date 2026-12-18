@@ -22,7 +22,6 @@
 //   the lock pointer is a local (retail homes it in the `push ecx` slot and reloads it for Leave); the tap-set swap loads the
 //   current record into a named local first (as the SSE2 sibling).
 // CVtable_012b8ac8::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's MMX gain-ramp mixer effect: under the effect lock either cross-fade (ramp the current gain record down on every output, swap the current / previous records, ramp the new one up) or mix the input at the record's constant Q15 gain, through the MMX kernels
-// Leaf: ?Process@CVtable_012b8ac8@@UAEXPBFPBQAJ@Z
 // Flags: /GS
 // Retail-asm: 0x00C6FCE3 `pmulhw mm0,mm7` (0x00C6FCD0..0x00C6FD4C `movq mm7,[gains] ; movq mm6,[increments] ; movq mm0,[eax] ; pmulhw mm0,mm7 ; paddsw mm7,mm6 ; ... ; emms`) -- the hand MMX ramp kernel CUnprovenMixKernel_00c6fc80 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (same precedent as the landed SSE2 Process 0x00C6D630 repeating MixSamplesRampSSE2).
 // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
@@ -47,8 +46,9 @@
 #include "engine/CSalRenderDisableMMX.h"   // CSalRenderDisableMMX : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
 struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
 extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
-void __cdecl ScaleAccumulate16MMX_00c6fbb0(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6FBB0
-static __declspec(noinline) void __cdecl CUnprovenMixKernel_00c6fc80(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalRenderDisableMMX {
+void __cdecl mmxMix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6FBB0
+static __declspec(noinline) void __cdecl mmxMixFade(const short* src,unsigned long count,long* dst,short initial,short step){
 __declspec(align(16)) short gains[4];__declspec(align(16)) short increments[4];
 gains[0]=(short)(initial+0*step);
 gains[1]=(short)(initial+1*step);
@@ -60,23 +60,24 @@ increments[2]=(short)(step*4);
 increments[3]=(short)(step*4);
 LIBPK_MMX_SCALE_ACCUMULATE16_RAMP(count, src, dst, gains, increments);
 }
+} // namespace SalRenderDisableMMX
 void __cdecl MixQuadsMMX_00c6fc80(const short* src,unsigned long count,long* dst,short initial,short step){
-CUnprovenMixKernel_00c6fc80(src,count,dst,initial,step);
+SalRenderDisableMMX::mmxMixFade(src,count,dst,initial,step);
 }
 void MixGainRampUpMMX(const short* source, const FilterPan* ramp, long* accumulator)
 {
     if (ramp->gainDelta != 0)
-        CUnprovenMixKernel_00c6fc80(source, 16, accumulator, 0, ramp->gainDelta);
+        SalRenderDisableMMX::mmxMixFade(source, 16, accumulator, 0, ramp->gainDelta);
 }
 void MixGainRampDownMMX(const short* source, const FilterPan* ramp, long* accumulator)
 {
     if (ramp->gain != 0)
-        CUnprovenMixKernel_00c6fc80(source, 16, accumulator, ramp->gain, -ramp->gainDelta);
+        SalRenderDisableMMX::mmxMixFade(source, 16, accumulator, ramp->gain, -ramp->gainDelta);
 }
 void MixGainMMX(const short* source, unsigned long count, const FilterPan* ramp, long* accumulator)
 {
     if (ramp->gain != 0)
-        ScaleAccumulate16MMX_00c6fbb0(source, count, accumulator, ramp->gain);
+        SalRenderDisableMMX::mmxMix(source, count, accumulator, ramp->gain);
 }
 // The mixers take a long accumulator (the landed kernels' signature); this view only renames the type.
 static inline long* AccumulatorOf(int* pDst) { return reinterpret_cast<long*>(pDst); }

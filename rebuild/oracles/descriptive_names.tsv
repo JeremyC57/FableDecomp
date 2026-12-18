@@ -2851,3 +2851,23 @@ address	symbol	basis	note
 00c18340	?GetFirst@PKCTRMorphable@@UAEPAXXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
 00c18410	?GetLast@PKCTRMorphable@@UAEPAXXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
 00c184e0	?ForEach@PKCTRMorphable@@UAEXPAX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c40e60	?sal_alog@Coda3DSource@@YAMM@Z	sdk:GameCODA 2.10 CODAApi.lib CodaSource.obj sal_alog	no PDB / RTTI name found; insufficient naming evidence
+00c42c30	?sal_alog@CodaSource@@YAMM@Z	sdk:GameCODA 2.10 CODAApi.lib CodaSource.obj sal_alog	no PDB / RTTI name found; insufficient naming evidence
+00c54a80	?sal_alog@SalSw3DVoice@@YAMM@Z	sdk:GameCODA 2.10 CODAApi.lib SalSw3DVoice.obj sal_alog	no PDB / RTTI name found; insufficient naming evidence
+00c5bef0	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	sdk:GameCODA 2.10 CODAApi.lib SalMixerMMX.obj mmxMixFade	no PDB / RTTI name found; insufficient naming evidence
+00c5c0b0	?sal_alog@SalSw2DVoice@@YAMM@Z	sdk:GameCODA 2.10 CODAApi.lib SalSw2DVoice.obj sal_alog	no PDB / RTTI name found; insufficient naming evidence
+00c6bf60	?sal_alog@SalIIRFilter@@YAMM@Z	sdk:GameCODA 2.10 CODAApi.lib SalIIRFilter.obj sal_alog	no PDB / RTTI name found; insufficient naming evidence
+00c6e1f0	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderPanSSE2.obj sse2Mix	no PDB / RTTI name found; insufficient naming evidence
+00c6e290	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderPanSSE2.obj sse2MixFade	no PDB / RTTI name found; insufficient naming evidence
+00c6ecd0	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderDisableSSE2.obj sse2Mix	no PDB / RTTI name found; insufficient naming evidence
+00c6ed70	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderDisableSSE2.obj sse2MixFade	no PDB / RTTI name found; insufficient naming evidence
+00c6f1a0	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderPanDelayMMX.obj mmxMixFadeUnaligned	no PDB / RTTI name found; insufficient naming evidence
+00c6f730	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderPanMMX.obj mmxMix	no PDB / RTTI name found; insufficient naming evidence
+00c6f800	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderPanMMX.obj mmxMixFade	no PDB / RTTI name found; insufficient naming evidence
+00c6fbb0	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderDisableMMX.obj mmxMix	no PDB / RTTI name found; insufficient naming evidence
+00c6fc80	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	sdk:GameCODA 2.10 CODAApi.lib SalRenderDisableMMX.obj mmxMixFade	no PDB / RTTI name found; insufficient naming evidence
+00c700d0	?mmxMemclear128@@YAXPAX@Z	style:GameCODA 2.10 CODAApi.lib mmxMemclear64 and mmxMemclear192	no PDB / RTTI name found; insufficient naming evidence
+00c77690	?ds_alog@FloatReverbParameterTranslator@@YAMM@Z	sdk:GameCODA 2.10 CODAApi.lib FloatReverbParameterTranslator.obj ds_alog	no PDB / RTTI name found; insufficient naming evidence
+00c88930	??0F32vec4@@QAE@MMMM@Z	sdk:GameCODA 2.10 CODAApi.lib ReverbFns_SSE.obj ??0F32vec4@@QAE@MMMM@Z	no PDB / RTTI name found; insufficient naming evidence
+00c88990	??H@YA?AVF32vec4@@ABV0@0@Z	sdk:GameCODA 2.10 CODAApi.lib ReverbFns_SSE.obj ??H@YA?AVF32vec4@@ABV0@0@Z	no PDB / RTTI name found; insufficient naming evidence
+00c889b0	??D@YA?AVF32vec4@@ABV0@0@Z	sdk:GameCODA 2.10 CODAApi.lib ReverbFns_SSE.obj ??D@YA?AVF32vec4@@ABV0@0@Z	no PDB / RTTI name found; insufficient naming evidence

@@ -21,7 +21,6 @@
 //   0x00C6EEC0 constant gain; descriptive names, in this copy's namespace as the family's kernels) are plain functions above Process and
 //   VC7.1 expands all twelve uses, as retail.
 // CVtable_012b8a8c::Process(const short* input, long* const* outputs) -- vtable slot 2 of libpk's SSE2 gain-ramp mixer effect: under the effect lock either cross-fade (ramp the current gain record down on every output, swap the current / previous records, ramp the new one up) or mix the input at the record's constant Q15 gain, through the SSE2 kernels
-// Leaf: ?Process@CVtable_012b8a8c@@UAEXPBFPBQAJ@Z
 // Flags: /GS
 // Retail-asm: 0x00C6EE14 `pmulhw xmm0,xmm7` -- the hand SSE2 ramp kernel Row00c6ed70::ScaleAccumulate16Ramp 0x00C6ED70 (landed retail_asm) is a static of this retail TU: VC7.1 passes its `initial` argument in ecx only to a same-TU caller (`mov cx,[eax]` / `xor ecx,ecx` before each call here), so its landed body is repeated verbatim; Process itself is plain C++ (precedent: the landed byte twin 0x00C6FE10 and SSE2 Process 0x00C6E410 / 0x00C6D630).
 // Helper (2026-11-05 asm migration): the retail inline-asm block is the shared libpk/MixKernelsSIMD.h (byte-matching path + FABLE_PORTABLE twin); the row has
@@ -45,11 +44,11 @@
 #include "engine/CSalRenderDisableSSE2.h"   // CSalRenderDisableSSE2 : CSalRenderDisable (m_pParamsCurrent +0x30, m_pParamsNew +0x34)
 struct CAudioMaster { unsigned char _pad[0x1bc]; unsigned long m_outputChannels; };
 extern CAudioMaster* g_pAudioMaster;                                        // 0x0143BC2C
-namespace Row00c6ecd0 {
-void __cdecl ScaleAccumulate16(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6ECD0
+namespace SalRenderDisableSSE2 {
+void __cdecl sse2Mix(const short* src, unsigned long count, long* dst, short gain);   // 0x00C6ECD0
 }
-namespace Row00c6ed70 {
-static __declspec(noinline) void __cdecl ScaleAccumulate16Ramp(const short* src,unsigned long count,long* dst,short initial,short step){
+namespace SalRenderDisableSSE2 {
+static __declspec(noinline) void __cdecl sse2MixFade(const short* src,unsigned long count,long* dst,short initial,short step){
 __declspec(align(16)) short gains[8];__declspec(align(16)) short increments[8];
 gains[0]=(short)(initial+0*step);
 gains[1]=(short)(initial+1*step);
@@ -74,17 +73,17 @@ namespace Row00c6eef0 {
 void MixGainRampUpSSE2(const short* source, const FilterPan* ramp, long* accumulator)          // 0x00C6EE60 (no callers)
 {
     if (ramp->gainDelta != 0)
-        Row00c6ed70::ScaleAccumulate16Ramp(source, 16, accumulator, 0, ramp->gainDelta);
+        SalRenderDisableSSE2::sse2MixFade(source, 16, accumulator, 0, ramp->gainDelta);
 }
 void MixGainRampDownSSE2(const short* source, const FilterPan* ramp, long* accumulator)        // 0x00C6EE90 (no callers)
 {
     if (ramp->gain != 0)
-        Row00c6ed70::ScaleAccumulate16Ramp(source, 16, accumulator, ramp->gain, -ramp->gainDelta);
+        SalRenderDisableSSE2::sse2MixFade(source, 16, accumulator, ramp->gain, -ramp->gainDelta);
 }
 void MixGainSSE2(const short* source, unsigned long count, const FilterPan* ramp, long* accumulator)   // 0x00C6EEC0 (no callers)
 {
     if (ramp->gain != 0)
-        Row00c6ecd0::ScaleAccumulate16(source, count, accumulator, ramp->gain);
+        SalRenderDisableSSE2::sse2Mix(source, count, accumulator, ramp->gain);
 }
 }
 using namespace Row00c6eef0;

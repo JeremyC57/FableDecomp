@@ -1,5 +1,6 @@
+// Leaf: ?sal_alog@SalIIRFilter@@YAMM@Z
+// PLAN5: All 75 bytes match the SDK base-10 antilog, also identical across seven retail copies. The module qualifier is inferred from CSalIIRFilter::CSalIIRFilter at 00c6bff0 and distinguishes the local copies.
 // Pow10_00c6bf60(float x) -- libpk: ten to the power x in single precision through the x87 base-2 instructions: 2^(x*log2 10) split into a rounded integer part (fscale) and a fractional part (f2xm1)
-// Leaf: ?Pow10_00c6bf60@@
 // Retail-asm: 0x00C6BF72..0x00C6BFA2 `fld [esp+4] ; fmul [esp+18h] ; frndint ; fst [esp+8] ; wait ; fld1 ; fscale ; fxch st(1) ; fstp [esp+10h] ; fld [esp+4] ; fmul [esp+18h] ; fsub [esp+8] ; f2xm1 ; fadd [esp] ; fmulp st(1),st ; fstp [esp+0Ch] ; wait` -- libpk's inline-assembly 2^x block over named float locals (17 instructions, no branch: rasm1 family (e)). frndint, fscale and f2xm1 have no VC7.1 intrinsic form and the `wait`s are asm-only (`#pragma intrinsic(exp)` gives fldl2e..fscale without fwait, `pow` becomes a `_CIpow` jump: rasm1 probe); the two constants are C++ stores and the result is read back by C++.
 // Helper (2026-11-05 asm migration): the 17-instruction x87 2^x block is the shared libpk/Pow10.h (LIBPK_POW10_BLOCK; byte-matching
 //   path + FABLE_PORTABLE twin); the row has no asm of its own. C++/intrinsic attempts: the batch ATTEMPTS.tsv, family POW10.
@@ -9,7 +10,8 @@
 // 0x00C77700 / 0x00C40EE0 (MillibelsToAmplitude) and 0x00C6C000. The catalog label "MathUtils_Pow2_v2" is wrong: the multiplier is
 // log2(10) = 3.3219280f (0x40549A78), so the base is 10.
 #include "libpk/Pow10.h"
-float __cdecl Pow10_00c6bf60(float x)
+namespace SalIIRFilter {
+float __cdecl sal_alog(float x)
 {
     float scale;
     float result;
@@ -19,3 +21,4 @@ float __cdecl Pow10_00c6bf60(float x)
     LIBPK_POW10_BLOCK(log2of10, x, whole, scale, one, result);
     return result;
 }
+} // namespace SalIIRFilter

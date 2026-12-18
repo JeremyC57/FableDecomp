@@ -1,0 +1,8 @@
+# leaf ?Process@CSalRenderPanSSE2@@UAEXPBFAAY03PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Enter@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Leave@CSalMutex@@QAEXXZ
+EQ	EQ	00c6e290	a	static	240	240	y	y	?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?MixGainRampUpSSE2@@YAXPBFPBUFilterPan@@PAJ@Z
+NOADDR	NOADDR	-	-	strong	41	-	n	n	?MixGainRampDownSSE2@@YAXPBFPBUFilterPan@@PAJ@Z
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?MixGainSSE2@@YAXPBFKPBUFilterPan@@PAJ@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?AccumulatorOf@@YAPAJPAH@Z

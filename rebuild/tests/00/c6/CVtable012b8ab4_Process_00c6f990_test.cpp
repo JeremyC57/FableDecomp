@@ -39,8 +39,10 @@ void CSalRenderPanSSE2::Process(const short*, int*(&)[4]) { g_called = 0xe410; }
 // What the hand ramp kernel adds per sample (measured on the row object): the high word of sample * gain (pmulhw), times two.
 static int Ramp(short sample, int gain0, int step, int i) { return ((sample * (short)(gain0 + step * i)) >> 16) * 2; }
 static int g_kernels = 0; static const short* g_src[4]; static long* g_dst[4]; static short g_gain[4]; static unsigned long g_count[4];
-void __cdecl ScaleAccumulate16MMX_00c6f730(const short* src, unsigned long count, long* dst, short gain)   // 0x00C6F730 (landed kernel, not linked): records the call
+namespace SalRenderPanMMX {
+void __cdecl mmxMix(const short* src, unsigned long count, long* dst, short gain)   // 0x00C6F730 (landed kernel, not linked): records the call
 { if (g_kernels < 4) { g_src[g_kernels] = src; g_dst[g_kernels] = dst; g_gain[g_kernels] = gain; g_count[g_kernels] = count; } ++g_kernels; }
+} // namespace SalRenderPanMMX
 int main()
 {
     bool ok = true;

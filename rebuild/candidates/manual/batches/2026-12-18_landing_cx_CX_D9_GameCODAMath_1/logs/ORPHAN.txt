@@ -1,0 +1,23 @@
+orphan check: 19 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15727 live self addresses added)
+orphan check: 19 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??0CVector4SSE_00c88930@@QAE@MMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddPS_00c88990@@YA?AUSVector4_00c88990@@ABU1@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MulPS_00c889b0@@YA?AUSVector4_00c889b0@@ABU1@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pow10_00c40e60@@YAMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pow10_00c42c30@@YAMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pow10_00c54a80@@YAMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pow10_00c5c0b0@@YAMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pow10_00c6bf60@@YAMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Pow10_00c77690@@YAMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z: 0 landed objects define or reference it, 0 not cleared
