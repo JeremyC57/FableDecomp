@@ -58732,3 +58732,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004cd270	CThing::GetFloorMaterial	CThing	unknown	undefined	0		0			discovered	function_partition							
 004cd280	CThing::OnNonKillingLevelUnload	CThing	unknown	undefined	0		0			discovered	function_partition							
 004cd290	CThing::SetPositionUsingBrain	CThing	unknown	undefined	0		0			discovered	function_partition							
+006436c0	std::vector<CMinimapData::MinimapTheme>::_M_fill_insert	std::vector<CMinimapData::MinimapTheme>	unknown	undefined	0		0			discovered	function_partition							
+006435a0	std::vector<CMinimapData::MinimapTheme>::_M_insert_overflow	std::vector<CMinimapData::MinimapTheme>	unknown	undefined	0		0			discovered	function_partition							
+006431e0	std::fill	std	unknown	undefined	0		0			discovered	function_partition							
+00643430	std::uninitialized_fill_n	std	unknown	undefined	0		0			discovered	function_partition							
+006433d0	std::__uninitialized_copy	std	unknown	undefined	0		0			discovered	function_partition							

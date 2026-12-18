@@ -415175,6 +415175,46 @@ $catalog = @(
         TestSource = '00/4c/CThing_SetPositionUsingBrain_004cd290_test.cpp'
         PassPattern = '004cd290_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '006436c0'
+        Module = 'std::vector<CMinimapData::MinimapTheme>'
+        Source = '00/64/stdvector_Mfillinsert_006436c0.cpp'
+        TestSource = '00/64/stdvector_Mfillinsert_006436c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '006436c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006435a0'
+        Module = 'std::vector<CMinimapData::MinimapTheme>'
+        Source = '00/64/stdvector_Minsertoverflow_006435a0.cpp'
+        TestSource = '00/64/stdvector_Minsertoverflow_006435a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '006435a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006431e0'
+        Module = 'std'
+        Source = '00/64/std_fillMinimapTheme_006431e0.cpp'
+        TestSource = '00/64/std_fillMinimapTheme_006431e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '006431e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00643430'
+        Module = 'std'
+        Source = '00/64/std_uninitializedfilln_00643430.cpp'
+        TestSource = '00/64/std_uninitializedfilln_00643430_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00643430_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006433d0'
+        Module = 'std'
+        Source = '00/64/std_uninitializedcopyMinimapTheme_006433d0.cpp'
+        TestSource = '00/64/std_uninitializedcopyMinimapTheme_006433d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '006433d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -603,3 +603,8 @@ address	module	name	length	evidence
 004cd270	CThing	GetFloorMaterial	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 40 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
 004cd280	CThing	OnNonKillingLevelUnload	1	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 42 points here; 1 byte(s) to the ret, int3 padding to the next 16-byte start
 004cd290	CThing	SetPositionUsingBrain	1	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 45 points here; 1 byte(s) to the ret, int3 padding to the next 16-byte start
+006436c0	std::vector<CMinimapData::MinimapTheme>	_M_fill_insert	272	MC2_MMVEC_1: the landed resize 0x00643890 (call 0x006438D2) binds this spelling; inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+006435a0	std::vector<CMinimapData::MinimapTheme>	_M_insert_overflow	227	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x006437C7, `push 0` = atend false); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+006431e0	std	fill	31	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x0064374D, 0x006437A7); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+00643430	std	uninitialized_fill_n	34	MC2_MMVEC_1: called from _M_fill_insert 0x006436C0 (0x00643766); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+006433d0	std	__uninitialized_copy	38	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x00643718, 0x00643786); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start

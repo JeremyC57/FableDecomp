@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/64/stdvector_Mfillinsert_006436c0_test.cpp: new local class Vec (no shared header)
+NOTE	rebuild/tests/00/64/stdvector_Minsertoverflow_006435a0_test.cpp: new local class Vec (no shared header)

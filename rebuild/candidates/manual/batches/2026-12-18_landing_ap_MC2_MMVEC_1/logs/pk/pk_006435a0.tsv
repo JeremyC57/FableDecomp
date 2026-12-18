@@ -1,0 +1,16 @@
+# leaf ?_M_insert_overflow@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEXPAW4MinimapTheme@CMinimapData@@ABW434@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEXPAW4MinimapTheme@CMinimapData@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@W4MinimapTheme@CMinimapData@@@std@@QAEPAW4MinimapTheme@CMinimapData@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4MinimapTheme@CMinimapData@@@std@@QAEXPAW4MinimapTheme@CMinimapData@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Construct@W4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@ABW412@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__uninitialized_fill_n@PAW4MinimapTheme@CMinimapData@@IW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@IABW412@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4MinimapTheme@CMinimapData@@@std@@YIXPAW4MinimapTheme@CMinimapData@@@Z
+EQ	EQ	006433d0	c	pickany	38	38	n	n	??$__uninitialized_copy@PAW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAW4MinimapTheme@CMinimapData@@@std@@YIXPAW4MinimapTheme@CMinimapData@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy@PAW4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4MinimapTheme@CMinimapData@@@std@@YIXPAW4MinimapTheme@CMinimapData@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@IAEXXZ
