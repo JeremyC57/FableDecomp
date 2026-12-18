@@ -1,0 +1,64 @@
+# Naming work: what the build needs and what is cosmetic
+
+2026-12-18. Joins the naming tracker (`naming_status.py` NAMES.tsv at `0678a6ce2f`) with the full-link probe
+(`docs/journal/2026-12/2026-12-18_full_link_probe.md`, tree `7d81a868`). Script: `classify.py S NAMES.tsv`.
+
+## The rule
+
+The linker does not care whether a name is right. It cares about two things:
+1. **One address, one spelling, one definition.** If several rows define the same spelling, link.exe reports a
+   duplicate (LNK2005) or silently keeps one body, and the other callers run the wrong code.
+2. **Every caller spelling has a definition.** If a caller uses a spelling that no row defines, the symbol is unresolved
+   (LNK2001/2019). A generated `/ALTERNATENAME` table can cover this without touching code (tested, 11,296 of 11,300 worked).
+
+A name that is consistent (definition and every caller agree, unique to one address) links and runs, even if it is a
+stand-in like `CFoo_00412340`. Making it the retail name is cosmetic for the build.
+
+## Groups (each address gets the first that fits)
+
+| group | what it is | build effect | open tier addresses (T1–T3) | + named, unproven | already-done names |
+|---|---|---|---:|---:|---:|
+| 1 collision | one spelling is defined by several rows at different addresses (strong duplicate, a pick-any copy whose bytes differ, or another row's self) | LNK2005, or callers run another function | **3,584** | 31 | 125 |
+| 2 wrong binding | the caller spelling resolves, but to a copy in another row or a header instance, not the target row | links, runs the wrong code | **1,662** | 22 | 39 |
+| 3 unresolved, alias cannot fix | caller spelling with several targets, or a target row whose own symbol is defined nowhere | unresolved | **71** | 12 | 9 |
+| 4 unresolved, alias fixes it | caller spelling differs from the row's spelling; the alias table maps it | unresolved without the alias table; fine with it | 5,584 | 225 | 825 (callers of a done row still use an old spelling) |
+| 6 cosmetic | consistent spelling, no link effect | none | 5,519 | 5,596 | 41,938 |
+| | **total** | | **16,420** | 5,886 | 42,936 |
+
+"Named, unproven" = agree_descriptive + agree_unverified + unmeasured (counted as named, not done, by the tracker).
+
+**For a game that links and runs correctly:** groups 1–3, about **5,300 open addresses** (3,584 + 1,662 + 71), plus 173 addresses the
+tracker already counts as done whose callers collide or bind wrong (`LINK_BREAKING_DONE_NAMES.tsv`).
+**For a link without the generated alias table:** add group 4 (5,584). **Cosmetic:** about 5,500 open-tier addresses and all
+5,600 best-guess or unverified names.
+
+The open-tier addresses split almost exactly into thirds: a third breaks the build (1–3), a third is covered by the alias table (4),
+and a third is cosmetic.
+
+Group 1 is mostly stand-in names shared by many rows: open stand-ins in group 1 number 3,630 (for example `?Get@T@@QAEHXZ` on
+136 addresses, `?VecDel@T@@QAEPAXI@Z` and `??1T@@QAE@XZ` on 174 each). Each such address needs its own name: the retail name if
+evidence allows, otherwise a best-guess one per address. Group 2 is mostly splits (split_unknown 1,008, split_fixable 567): the target row's
+spelling and the callers' spelling differ, and the callers' spelling is defined somewhere else.
+
+## Link breakers that are not naming
+
+These need code or build work, not names (probe section 7):
+- 2,976 strong local copies of another row's function (the D2 class: one row carries another row's function). This needs a TU merge or the
+  "make the copy a declaration" edit, which waits on the owner's D2 ruling. Most group 1/2 renames also hit this wall: after a rename the new
+  name is often already defined as a copy in a caller row (`link_chunk` report: 620 of 802 best-guess renames clash).
+- 1,641 globals no row defines (a data TU), about 113 functions not in the catalog, 1,327 references from deleting dtors / vftables / static
+  initializers whose targets were never recorded, 1,311 vftable placeholder slots, 268 anonymous-namespace names across TUs, 102 library symbols
+  (SDK import libs).
+
+## Caveats
+- The probe is one day older than the tracker. Rows landed since 7d81a868 (about 60 moves) are counted with the old link data.
+- Wrong bindings are a lower bound: 474 rows with a stale census cache were not checked, and 1,060 alias lines point at spellings
+  shared by several rows.
+- A further 2,051 open addresses share their tracker spelling with another address, but the COFF scan saw no collision (internal linkage
+  such as `_$E1` static initializers, or EH funclets). They are tagged `C_shared_spelling_head` and not counted in group 1.
+
+## Files
+- `LINK_BREAKING_OPEN.part1-3.tsv`: every open address in groups 1–4 (address, tracker status, tier, group, tags).
+- `LINK_BREAKING_DONE_NAMES.tsv`: done-status addresses in groups 1–3.
+- Tags: `C_strong`, `C_pickany_differ`, `C_pickany_same` (identical copies, harmless), `W_other_row_self`, `W_nonrow_copy_pickany`,
+  `W_nonrow_copy_strong`, `U_split_no_alias`, `U_split_alias_fixes`, `U_vslot_alias_fixes`, `C_shared_spelling_head`.
