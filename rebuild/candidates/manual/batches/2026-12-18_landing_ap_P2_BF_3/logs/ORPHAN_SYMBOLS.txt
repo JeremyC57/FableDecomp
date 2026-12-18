@@ -1,0 +1,6 @@
+?h1@@YIXPAVCFontDataBank@@@Z	00a633a0
+?h1@@YIXPAVCShaderDataBank@@@Z	00a62050
+?h1@@YIXPAVCStreamingFontDataBank@@@Z	00a5f2f0
+?h2@@YIXPAVCFontDataBank@@@Z	009ce360
+?h2@@YIXPAVCShaderDataBank@@@Z	009ce360
+?h2@@YIXPAVCStreamingFontDataBank@@@Z	009ce360

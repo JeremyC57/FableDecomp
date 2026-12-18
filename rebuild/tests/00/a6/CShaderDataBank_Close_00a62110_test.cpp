@@ -1,9 +1,19 @@
+// Behaviour test for 0x00A62110 CShaderDataBank::Close: the bank's own CloseShaders first, then the base bank's Close (qualified, direct).
 #include <cstdio>
-class CShaderDataBank;
-static int g_seq=0;
-class CShaderDataBank { public: int x; };
-void __fastcall h1(CShaderDataBank* bank){ g_seq=g_seq*10+1; }
-void __fastcall h2(CShaderDataBank* bank){ g_seq=g_seq*10+2; }
-void __fastcall CShaderDataBank_Close(CShaderDataBank* bank){ h1(bank); h2(bank); }
-int main(){ CShaderDataBank o; CShaderDataBank_Close(&o); if(g_seq!=12){ std::printf("00a62110_TEST FAIL\n"); return 1;}
- std::printf("00a62110_TEST PASS\n"); return 0;}
+static int g_seq = 0;
+class CBankFileStub { public: virtual ~CBankFileStub() {} virtual void Close() { g_seq = g_seq * 10 + 2; } };
+class CShaderDataBank : public CBankFileStub {
+public:
+    virtual void Close() { CloseShaders(); CBankFileStub::Close(); }
+private:
+    void CloseShaders() { g_seq = g_seq * 10 + 1; }
+};
+int main()
+{
+    CShaderDataBank o;
+    CBankFileStub* b = &o;
+    b->Close();
+    if (g_seq != 12) { std::printf("00a62110_TEST FAIL\n"); return 1; }
+    std::printf("00a62110_TEST PASS\n");
+    return 0;
+}

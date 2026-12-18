@@ -44434,15 +44434,9 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?guivar_bool_helper_006bf6a0@@YIXPAX0_N@Z	006bf6a0	006bf700
 ?h1@@YIXPAUCJoystickDX@@@Z	009e41b0	00ab78d0
 ?h1@@YIXPAUS@@@Z	00af56e0	00af5890
-?h1@@YIXPAVCFontDataBank@@@Z	00a633a0	00a635c0
-?h1@@YIXPAVCShaderDataBank@@@Z	00a62050	00a62110
-?h1@@YIXPAVCStreamingFontDataBank@@@Z	00a5f2f0	00a5f420
 ?h1_00b948e0@@YIXPAUS@@@Z	00b948e0	00b94a30
 ?h2@@YIXPAUCJoystickDX@@@Z	00ab6e40	00ab78d0
 ?h2@@YIXPAUS@@@Z	00af5770	00af5890
-?h2@@YIXPAVCFontDataBank@@@Z	009ce360	00a635c0
-?h2@@YIXPAVCShaderDataBank@@@Z	009ce360	00a62110
-?h2@@YIXPAVCStreamingFontDataBank@@@Z	009ce360	00a5f420
 ?h2_00b91980@@YIXPAUS@@@Z	00b91980	00b94a30
 ?h_00594de2_00594c77@@YGHHHH@Z	00594c77	00594de2
 ?healthHigh@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B	0143e958	00e99470
@@ -46177,3 +46171,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?QuitTavernGame@CTCAIScratchpad@@2_NA	013bae1c	005e9b20
 ?TradingPriceMult@CTCAIScratchpad@@2MA	013833d4	007743b0
 ?BoastingEnabled@CTCAIScratchpad@@2_NA	013833d8	00783850
+?Close@CShaderDataBank@@UAEXXZ	00a62110	00a62110

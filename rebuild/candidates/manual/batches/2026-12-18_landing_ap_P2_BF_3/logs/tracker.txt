@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00a5f2f0	split_fixable	->	agree_pdb	1	?CloseFonts@CStreamingFontDataBank@@AAEXXZ
+MOVE	00a62050	split_fixable	->	agree_pdb	1	?CloseShaders@CShaderDataBank@@AAEXXZ
+MOVE	00a62110	rtti_identified	->	agree_pdb	1	?Close@CShaderDataBank@@UAEXXZ
+MOVE	00a633a0	split_fixable	->	agree_pdb	1	?CloseFonts@CFontDataBank@@AAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/a5/CStreamingFontDataBank_Close_00a5f420.cpp: 1 declarations added to the local model of CStreamingFontDataBank, which has a shared header
+NOTE	rebuild/tests/00/a5/CStreamingFontDataBank_Close_00a5f420_test.cpp: new local class CBankFileStub (no shared header)
+NOTE	rebuild/src/compiled/00/a6/CShaderDataBank_Close_00a62110.cpp: 1 declarations added to the local model of CShaderDataBank, which has a shared header
+NOTE	rebuild/tests/00/a6/CShaderDataBank_Close_00a62110_test.cpp: new local class CBankFileStub (no shared header)
+NOTE	rebuild/src/compiled/00/a6/CFontDataBank_Close_00a635c0.cpp: 1 declarations added to the local model of CFontDataBank, which has a shared header
+NOTE	rebuild/tests/00/a6/CFontDataBank_Close_00a635c0_test.cpp: new local class CBankFileStub (no shared header)

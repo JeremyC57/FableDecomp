@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15729 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 18 landed candidate objects
+orphan check: symbol cache 18 hits, 0 compiled ($S/orphan_cache)
+  ?h1@@YIXPAVCFontDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h1@@YIXPAVCShaderDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h1@@YIXPAVCStreamingFontDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h2@@YIXPAVCFontDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h2@@YIXPAVCShaderDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h2@@YIXPAVCStreamingFontDataBank@@@Z: 0 landed objects define or reference it, 0 not cleared

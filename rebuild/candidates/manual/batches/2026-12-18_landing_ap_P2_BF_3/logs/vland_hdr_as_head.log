@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00a5f420   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBank (engine/CStreamingFontDataBank.h)
+00a5f420   RELOCATION_MATCH PASS   Close
+00a62110   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00a62110   RELOCATION_MATCH PASS   Close
+00a635c0   WARN SHARED_HEADER_AVAILABLE CFontDataBank (engine/CFontDataBank.h)
+00a635c0   RELOCATION_MATCH PASS   Close
+
+WINS: 3
+  00a5f420 RELOCATION_MATCH CStreamingFontDataBank::?Close@CStreamingFontDataBank@@UAEXXZ
+  00a62110 RELOCATION_MATCH CShaderDataBank::?Close@CShaderDataBank@@UAEXXZ
+  00a635c0 RELOCATION_MATCH CFontDataBank::?Close@CFontDataBank@@UAEXXZ

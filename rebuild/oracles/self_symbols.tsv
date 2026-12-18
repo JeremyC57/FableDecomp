@@ -31143,3 +31143,4 @@ address	symbol	status	leaf_given
 00c184e0	?ForEach@PKCTRMorphable@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@PKCTRMorphable@@UAEXPAX@Z
 00c186d0	?IsArray@PKCTRMorphable@@UAEHXZ	RELOCATION_MATCH	?IsArray@PKCTRMorphable@@UAEHXZ
 00c187a0	?IsTree@PKCTRMorphable@@UAEHXZ	RELOCATION_MATCH	?IsTree@PKCTRMorphable@@UAEHXZ
+00a62110	?Close@CShaderDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CShaderDataBank@@UAEXXZ
