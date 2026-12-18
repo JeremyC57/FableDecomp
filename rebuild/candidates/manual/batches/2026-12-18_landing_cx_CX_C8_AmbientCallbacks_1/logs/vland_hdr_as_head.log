@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c2a460   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00c2a460   RELOCATION_MATCH PASS   sub_00c2a460
+
+WINS: 1
+  00c2a460 RELOCATION_MATCH _unattributed::?Visit@CSoundResourceUpdateVisitor@@UAEXPAUCSoundResource@@@Z

@@ -1,0 +1,63 @@
+addr       parity           behav  name
+00c2a450   WARN RELOC_NAME: ?ResetPeak@CSoundResource@@QAEXXZ -> 00c377a0 labelled '_global::SetMemberConst_00c377a0'
+00c2a450   RELOCATION_MATCH PASS   sub_00c2a450
+00c2a470   WARN STANDIN_LEAF ?Visit@CGridCursorUpdateVisitor@@UAEXPAUCGridCursor@@@Z (catalog CVtable_012b4178::Invoke; names another function)
+00c2a470   RELOCATION_MATCH PASS   Invoke
+00c2a580   WARN STANDIN_LEAF ?Visit@CAllocateEmitterVisitor@@UAEXPAUCResourceWorld@@@Z (catalog CUnprovenCallback_00c2a580::Invoke; names another function)
+00c2a580   RELOCATION_MATCH PASS   Invoke
+00c2a5a0   WARN STANDIN_LEAF ?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z (catalog CUnprovenCallback_00c2a5a0::Invoke; names another function)
+00c2a5a0   RELOCATION_MATCH PASS   Invoke
+00c36230   RELOCATION_MATCH PASS   sub_00c36230
+00c36240   RELOCATION_MATCH PASS   sub_00c36240
+00c36250   WARN RELOC_NAME: ?Receive_00c44b50@CTarget@@QAEXJ@Z -> 00c44b50 labelled 'InputEvent_CheckKeyAndGetFrames'
+00c36250   RELOCATION_MATCH PASS   ForwardMember_00c36250
+00c36340   RELOCATION_MATCH PASS   OnActivate_00c36340
+00c36390   RELOCATION_MATCH PASS   OnActivate_00c36390
+00c36430   WARN RELOC_NAME: ?UpdateEmitters@CAmbientZone@@QAEXXZ -> 00c36340 labelled '_unattributed::OnActivate_00c36340'
+00c36430   WARN STANDIN_LEAF ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z (catalog CActionSummonerLightningAttackTarget::InitParticleMorphs; names another function)
+00c36430   RELOCATION_MATCH PASS   InitParticleMorphs
+00c36480   WARN RELOC_NAME: ?ClearEmitterCells@CAmbientZone@@QAEXXZ -> 00c36390 labelled '_unattributed::OnActivate_00c36390'
+00c36480   WARN STANDIN_LEAF ?Restart@CAmbientZone@@QAEXXZ (catalog NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate; names another function)
+00c36480   RELOCATION_MATCH PASS   OnActivate
+00c36c80   WARN RELOC_NAME: ?Restart@CAmbientZone@@QAEXXZ -> 00c36480 labelled 'NTCScriptedControl::CActionSummonerLightningAttackTarget::OnActivate'
+00c36c80   RELOCATION_MATCH PASS   sub_00c36c80
+00c36c90   WARN RELOC_NAME: ?Receive@CTarget@@QAEXJ@Z -> 00c361f0 labelled 'CPersistContext_TransferableVector<CHeroMarriageInfo>::Resize'
+00c36c90   RELOCATION_MATCH PASS   ForwardMember_00c36c90
+00c36ca0   WARN RELOC_NAME: ?Method_00c36210@CObject_00c36210@@QAEXXZ -> 00c36210 labelled '_global::Forward_ApplyFalloff_member0x4c_00c36210'
+00c36ca0   RELOCATION_MATCH PASS   sub_00c36ca0
+00c36cb0   WARN RELOC_NAME: ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z -> 00c36430 labelled 'CActionSummonerLightningAttackTarget::InitParticleMorphs'
+00c36cb0   RELOCATION_MATCH PASS   ForwardMember_00c36cb0
+00c36db0   RELOCATION_MATCH PASS   OnActivate_00c36db0
+00c36e50   RELOCATION_MATCH PASS   OnActivate_00c36e50
+00c377a0   MATCH            PASS   SetMemberConst_00c377a0
+00c37970   WARN RELOC_NAME: ?CTCOnHeroPush_ProcessStateTransition@CObject_00c47300@@QAEXXZ -> 00c47300 labelled 'CAmbientSource::Update'
+00c37970   RELOCATION_MATCH PASS   sub_00c37970
+01214437   RELOCATION_MATCH PASS   Unwind@01214437
+01214449   RELOCATION_MATCH PASS   Unwind@01214449
+01214522   RELOCATION_MATCH PASS   Unwind@01214522
+01214546   RELOCATION_MATCH PASS   Unwind@01214546
+
+WINS: 23
+  00c2a450 RELOCATION_MATCH _unattributed::?Visit@CSoundResourceResetVisitor@@UAEXPAUCSoundResource@@@Z
+  00c2a470 RELOCATION_MATCH CVtable_012b4178::?Visit@CGridCursorUpdateVisitor@@UAEXPAUCGridCursor@@@Z
+  00c2a580 RELOCATION_MATCH CUnprovenCallback_00c2a580::?Visit@CAllocateEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c2a5a0 RELOCATION_MATCH CUnprovenCallback_00c2a5a0::?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
+  00c36230 RELOCATION_MATCH _unattributed::?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z
+  00c36240 RELOCATION_MATCH _unattributed::?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+  00c36250 RELOCATION_MATCH _unattributed::?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z
+  00c36340 RELOCATION_MATCH _unattributed::?UpdateEmitters@CAmbientZone@@QAEXXZ
+  00c36390 RELOCATION_MATCH _unattributed::?ClearEmitterCells@CAmbientZone@@QAEXXZ
+  00c36430 RELOCATION_MATCH CActionSummonerLightningAttackTarget::?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z
+  00c36480 RELOCATION_MATCH CActionSummonerLightningAttackTarget::?Restart@CAmbientZone@@QAEXXZ
+  00c36c80 RELOCATION_MATCH _unattributed::?Visit@CGridRestartVisitor@@UAEXPAX@Z
+  00c36c90 RELOCATION_MATCH _unattributed::?Visit@CGridBeginVisitor@@UAEXPAX@Z
+  00c36ca0 RELOCATION_MATCH _unattributed::?Visit@CGridEndVisitor@@UAEXPAX@Z
+  00c36cb0 RELOCATION_MATCH _unattributed::?Visit@CGridFractionVisitor@@UAEXPAX@Z
+  00c36db0 RELOCATION_MATCH _unattributed::?Restart@CGridCursor@@QAEXXZ
+  00c36e50 RELOCATION_MATCH _unattributed::?End@CGridCursor@@QAEXXZ
+  00c377a0 MATCH _global::?ResetPeak@CSoundResource@@QAEXXZ
+  00c37970 RELOCATION_MATCH _unattributed::?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z
+  01214437 RELOCATION_MATCH _global::Unwind@01214437
+  01214449 RELOCATION_MATCH _global::Unwind@01214449
+  01214522 RELOCATION_MATCH _global::Unwind@01214522
+  01214546 RELOCATION_MATCH _global::Unwind@01214546

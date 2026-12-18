@@ -1,23 +1,14 @@
-// CClass_00c36250::ForwardMember_00c36250(CTarget*) -- calls the target's method @ 0x00C44B50 with the member at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36250, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov ecx, dword ptr [esp + 4] ; push eax ; call 0xc44b50 ; ret 4
-// Tiny-body shape `ForwardMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTarget {
-    void Receive_00c44b50(long value);              // 0x00C44B50
+// Leaf: ?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z
+// 0x00C36250. Slot 0 at 012b50e4 is followed by the deleting destructor. Sends the index at +4 to 00c44b50, which checks capacity and appends to the cell array at emitter +0x80 through 00c61be0.
+class CAmbientEmitter;
+struct CTarget { void Receive_00c44b50(long); }; // 00C44B50 link spelling
+
+struct CEmitterAddCellVisitor {
+    virtual void Visit(CAmbientEmitter* emitter);
+    long Index;
 };
 
-struct CClass_00c36250 {
-    unsigned char _pad[0x4];
-    long m_value;                          // +0x4
-    void ForwardMember_00c36250(CTarget* target);
-};
-
-void CClass_00c36250::ForwardMember_00c36250(CTarget* target)
+void CEmitterAddCellVisitor::Visit(CAmbientEmitter* emitter)
 {
-    target->Receive_00c44b50(m_value);
+    reinterpret_cast<CTarget*>(emitter)->Receive_00c44b50(Index);
 }

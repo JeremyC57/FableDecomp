@@ -53,6 +53,10 @@ struct CAmbientZone {
     CAmbientEmitterCollection Emitters;
     void UpdateLevel(const C3DVector& factors);       // 00C36430
     void UpdateEmitters();                            // 00C36340
+#ifdef FABLE_RETAIL_AMBIENT_ZONE_RESTART
+    void ClearEmitterCells();                         // 00C36390
+    void Restart();                                   // 00C36480
+#endif
 #else
     unsigned char Unrecovered14[0x30];
 #endif

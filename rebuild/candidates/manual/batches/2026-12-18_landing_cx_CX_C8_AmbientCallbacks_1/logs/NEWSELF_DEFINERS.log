@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 29 landed candidate objects
+orphan check: symbol cache 29 hits, 0 compiled ($S/orphan_cache)
+  ?ClearEmitterCells@CAmbientZone@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?End@CGridCursor@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ResetPeak@CSoundResource@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Restart@CAmbientZone@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Restart@CGridCursor@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?UpdateEmitters@CAmbientZone@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAllocateEmitterVisitor@@UAEXPAUCResourceWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CGridBeginVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CGridCursorUpdateVisitor@@UAEXPAUCGridCursor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CGridEndVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CGridFractionVisitor@@UAEXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Visit@CGridRestartVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CSoundResourceResetVisitor@@UAEXPAUCSoundResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Visit@CSoundResourceUpdateVisitor@@UAEXPAUCSoundResource@@@Z: 0 landed objects define or reference it, 0 not cleared

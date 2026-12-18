@@ -1,0 +1,21 @@
+address	name	evidence
+00c2a450	CSoundResourceResetVisitor::Visit	Slot 0 at 012b4168 is followed by the deleting destructor. Clears the resource peak at +0xc through 00c377a0 before accumulation by 00c377b0.
+00c2a460	CSoundResourceUpdateVisitor::Visit	Slot 0 at 012b4170 is followed by the deleting destructor. Immediately after the 012b4168 reset, the same +0x38 list receives this visitor at 00c2a750. It calls 00c37840 to start, stop or adjust the loop voice from the resource volume at +0xc.
+00c2a470	CGridCursorUpdateVisitor::Visit	Slot 0 at 012b4178 is followed by the deleting destructor. Passes its flag at +4 into CGridCursor::Update at 00c371c0.
+00c2a580	CAllocateEmitterVisitor::Visit	Slot 0 at 012b4180 is followed by the deleting destructor. Compares the held owner key against the resource world key, then calls AllocateFor 00c36180 on a match.
+00c2a5a0	CReleaseEmitterVisitor::Visit	Slot 0 at 012b4188 is followed by the deleting destructor. Compares the same owner and world keys, calling FreeAllocation 00c36290 on a match.
+00c36230	CAmbientEmitterUpdateVisitor::Visit	Slot 0 at 012b50d4 is followed by the deleting destructor. Forwards to CAmbientEmitter::Update at 00c44e80. The type and signature follow CAmbientEvent.h.
+00c36240	CEmitterClearCellsVisitor::Visit	Slot 0 at 012b50dc is followed by the deleting destructor. Calls 00c44b40, clearing the count of the cell array at emitter +0x80 via 00c61c50.
+00c36250	CEmitterAddCellVisitor::Visit	Slot 0 at 012b50e4 is followed by the deleting destructor. Sends the index at +4 to 00c44b50, which checks capacity and appends to the cell array at emitter +0x80 through 00c61be0.
+00c36340	CAmbientZone::UpdateEmitters	Hands the 012b50d4 visitor to list slot 10 at zone +0x14, calling Update on each emitter.
+00c36390	CAmbientZone::ClearEmitterCells	The 012b50dc visitor goes to slot 10 of the same collection as UpdateEmitters. Its Visit at 00c36240 clears the cell array at emitter +0x80.
+00c36430	CAmbientZone::UpdateLevel	Uses UpdateRate at +0x70, InterpolationTime at +0xc8 and the cube at +0x4c. After interpolating the level, calls UpdateEmitters at 00c36340.
+00c36480	CAmbientZone::Restart	Called on the zone in the restart pass. Preserves the receiver in ECX and transfers directly to ClearEmitterCells at 00c36390.
+00c36c80	CGridRestartVisitor::Visit	Slot 0 at 012b51c8 is followed by the deleting destructor. CGridCursor::Restart at 00c36db0 dispatches this through slot 10 of Items. It calls 00c36480 to clear the emitter cells.
+00c36c90	CGridBeginVisitor::Visit	Slot 0 at 012b51d0 is followed by the deleting destructor. CGridCursor::Begin at 00c36e00 wraps the origin argument in this visitor. It passes the origin at +4 to 00c361f0.
+00c36ca0	CGridEndVisitor::Visit	Slot 0 at 012b51d8 is followed by the deleting destructor. CGridCursor::End at 00c36e50 dispatches this through Items. It forwards to 00c36210, applying the distance range at +0x44 to the cube at +0x4c.
+00c36cb0	CGridFractionVisitor::Visit	Slot 0 at 012b51e0 is followed by the deleting destructor. Constructor 00c36d80 stores the fraction vector and this vtable. The visitor sends the vector to CAmbientZone::UpdateLevel at 00c36430, matching CGridCursorOwners.h.
+00c36db0	CGridCursor::Restart	When rebuilding, UpdateCell calls this before Begin. The 012b51c8 visitor goes to Items at +0x10.
+00c36e50	CGridCursor::End	UpdateCell ends the walk with this call. The 012b51d8 visitor goes to Items at +0x10.
+00c377a0	CSoundResource::ResetPeak	Clears the float peak to zero at the same offset where Accumulate raises the maximum. Called by the resource visitor at 00c2a450.
+00c37970	CAmbientSourceUpdateVisitor::Visit	Slot 0 at 012b5284 is followed by the deleting destructor. Emitted by 00c37bf0 for the list at emitter +0x28. Dispatches to CAmbientSource::Update at 00c47300.

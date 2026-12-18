@@ -1,22 +1,13 @@
-// CClass_00c36240::sub_00c36240(CObject_00c44b40*) -- calls CObject_00c44b40::Method_00c44b40 on the argument; this unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36240, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx,[esp+4] ; call CObject_00c44b40::Method_00c44b40 ; ret 4
-// Virtual forwarder: the one argument becomes `this` of a __fastcall call @ 0x00C44B40 with no
-// further arguments; this object is not read. Callee names are kept from the manifest only when the
-// label is unique. One of 11 bodies of this shape.
-struct CObject_00c44b40 {
-    void Method_00c44b40();                         // 0x00C44B40
+// Leaf: ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+// 0x00C36240. Slot 0 at 012b50dc is followed by the deleting destructor. Calls 00c44b40, clearing the count of the cell array at emitter +0x80 via 00c61c50.
+class CAmbientEmitter;
+struct CObject_00c44b40 { void Method_00c44b40(); }; // 00C44B40 link spelling
+
+struct CEmitterClearCellsVisitor {
+    virtual void Visit(CAmbientEmitter* emitter);
 };
 
-struct CClass_00c36240 {
-    virtual void v00();
-    virtual void sub_00c36240(CObject_00c44b40* object);
-};
-
-void CClass_00c36240::sub_00c36240(CObject_00c44b40* object)
+void CEmitterClearCellsVisitor::Visit(CAmbientEmitter* emitter)
 {
-    object->Method_00c44b40();
+    reinterpret_cast<CObject_00c44b40*>(emitter)->Method_00c44b40();
 }

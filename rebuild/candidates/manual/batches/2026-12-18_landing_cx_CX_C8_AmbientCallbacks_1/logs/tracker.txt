@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	00c2a450	standin	->	agree_descriptive	1	?Visit@CSoundResourceResetVisitor@@UAEXPAUCSoundResource@@@Z
+MOVE	00c2a460	standin	->	agree_descriptive	1	?Visit@CSoundResourceUpdateVisitor@@UAEXPAUCSoundResource@@@Z
+MOVE	00c2a470	standin	->	agree_descriptive	1	?Visit@CGridCursorUpdateVisitor@@UAEXPAUCGridCursor@@@Z
+MOVE	00c2a580	standin	->	agree_descriptive	1	?Visit@CAllocateEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
+MOVE	00c2a5a0	standin	->	agree_descriptive	1	?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
+MOVE	00c36230	standin	->	agree_descriptive	1	?Visit@CAmbientEmitterUpdateVisitor@@UAEXPAVCAmbientEmitter@@@Z
+MOVE	00c36240	standin	->	agree_descriptive	1	?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+MOVE	00c36250	standin	->	agree_descriptive	1	?Visit@CEmitterAddCellVisitor@@UAEXPAVCAmbientEmitter@@@Z
+MOVE	00c36340	split_unknown	->	agree_descriptive	1	?UpdateEmitters@CAmbientZone@@QAEXXZ
+MOVE	00c36390	split_unknown	->	agree_descriptive	1	?ClearEmitterCells@CAmbientZone@@QAEXXZ
+MOVE	00c36430	split_unknown	->	agree_descriptive	1	?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z
+MOVE	00c36480	split_unknown	->	agree_descriptive	1	?Restart@CAmbientZone@@QAEXXZ
+MOVE	00c36c80	standin	->	agree_descriptive	1	?Visit@CGridRestartVisitor@@UAEXPAX@Z
+MOVE	00c36c90	standin	->	agree_descriptive	1	?Visit@CGridBeginVisitor@@UAEXPAX@Z
+MOVE	00c36ca0	standin	->	agree_descriptive	1	?Visit@CGridEndVisitor@@UAEXPAX@Z
+MOVE	00c36cb0	standin	->	agree_descriptive	1	?Visit@CGridFractionVisitor@@UAEXPAX@Z
+MOVE	00c36db0	split_unknown	->	agree_descriptive	1	?Restart@CGridCursor@@QAEXXZ
+MOVE	00c36e50	split_unknown	->	agree_descriptive	1	?End@CGridCursor@@QAEXXZ
+MOVE	00c377a0	split_unknown	->	agree_descriptive	1	?ResetPeak@CSoundResource@@QAEXXZ
+MOVE	00c37970	standin	->	agree_descriptive	1	?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z
+MOVE	01214437	standin	->	agree_std	1	?UpdateEmitters@CAmbientZone@@QAEXXZ
+MOVE	01214449	standin	->	agree_std	1	?ClearEmitterCells@CAmbientZone@@QAEXXZ
+MOVE	01214522	standin	->	agree_std	1	?Restart@CGridCursor@@QAEXXZ
+MOVE	01214546	standin	->	agree_std	1	?End@CGridCursor@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

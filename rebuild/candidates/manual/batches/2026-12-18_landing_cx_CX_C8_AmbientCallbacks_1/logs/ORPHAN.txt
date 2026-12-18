@@ -1,0 +1,25 @@
+orphan check: 21 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15756 live self addresses added)
+orphan check: 21 symbols lose their last address
+orphan check: 16 landed candidate objects
+orphan check: symbol cache 15 hits, 1 compiled ($S/orphan_cache)
+  ?ForwardMember_00c36250@CClass_00c36250@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardMember_00c36c90@CClass_00c36c90@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForwardMember_00c36cb0@CClass_00c36cb0@@QAEXPAUCTarget@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke@CVtable_012b4178@@UAEXPAUCGridCursor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Method_00c36480@CObject_00c36480@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Method_00c377a0@CObject_00c377a0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CActivator_00c36340@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CActivator_00c36390@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CActivator_00c36db0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CActivator_00c36e50@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Receive_00c36430@CTarget@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c2a450@CClass_00c2a450@@UAEXPAUCObject_00c377a0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c2a460@CClass_00c2a460@@UAEXPAVCPlayer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c36230@CClass_00c36230@@UAEXPAVCAmbientEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c36240@CClass_00c36240@@UAEXPAUCObject_00c44b40@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c36c80@CClass_00c36c80@@UAEXPAUCObject_00c36480@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c36ca0@CClass_00c36ca0@@UAEXPAUCObject_00c36210@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sub_00c37970@CClass_00c37970@@UAEXPAUCObject_00c47300@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00c36390: 0 landed objects define or reference it, 0 not cleared

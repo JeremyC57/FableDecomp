@@ -4787,7 +4787,7 @@ _CodaSource_SetPropertyFCUnlessAccepted@8	00c35f20	00c27670
 ?Wait@CWaitableHandle@@QAEJK@Z	00c36150	00c2a2a0
 ?BaseDtor@Base@@QAEXXZ	00c36140	00c2a2d0
 ?g_vtbl@@3PADA	012b4148	00c2a2d0
-?Method_00c377a0@CObject_00c377a0@@QAEXXZ	00c377a0	00c2a450
+?ResetPeak@CSoundResource@@QAEXXZ	00c377a0	00c2a450
 ?OnModeActivityUpdate@CPlayer@@QAEXXZ	00c37840	00c2a460
 ??0CProperty_00c2a490@@QAE@PAUCRecord_00c2a490@@PAXJ1111@Z	00c364a0	00c2a490
 ??0CRecord_00c2a490@@QAE@PAUCTCPropertyContainer_00c2a490@@J@Z	00c372c0	00c2a490
@@ -4965,7 +4965,7 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CVtable_012b50e4@@6B@	012b50e4	00c362d0
 ??_7CParam_012b50d4@@6B@	012b50d4	00c36340
 ??_7CParam_012b50dc@@6B@	012b50dc	00c36390
-?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ	00c36340	00c36430
+?UpdateEmitters@CAmbientZone@@QAEXXZ	00c36340	00c36430
 ??0CNode_00c364a0@@QAE@J@Z	00c194f0	00c364a0
 ??0CPair_00c364a0@@QAE@MM@Z	00c1bd20	00c364a0
 ??0CPart_00c364a0@@QAE@PAX@Z	00c45f30	00c364a0
@@ -4977,7 +4977,7 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CVtable_012b50c4@@6B@	012b50c4	00c36700
 ??_7CParam_012b5130@@6B@	012b5130	00c368c0
 ??_7CVtable_012b5180@@6B@	012b5180	00c36ab0
-?Method_00c36480@CObject_00c36480@@QAEXXZ	00c36480	00c36c80
+?Restart@CAmbientZone@@QAEXXZ	00c36480	00c36c80
 ?Method_00c36210@CObject_00c36210@@QAEXXZ	00c36210	00c36ca0
 ??0CAliveHelper_00c36cf0@@QAE@PAX0@Z	00c467d0	00c36cf0
 ??1CAliveHelper_00c36cf0@@QAE@XZ	00c46860	00c36cf0
@@ -43837,7 +43837,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Receive@CTarget@@QAEXJ@Z	00c361f0	00c36c90
 ?ReceiveDocumentAsync@LHHttp2@LHNetworkLib@@QAEJXZ	0083efe0	0055fb80
 ?ReceiveResponseHeaders@LHHttp2@LHNetworkLib@@QAEJXZ	00840740	0055fb80
-?Receive_00c36430@CTarget@@QAEXJ@Z	00c36430	00c36cb0
+?UpdateLevel@CAmbientZone@@QAEXABVC3DVector@@@Z	00c36430	00c36cb0
 ?Receive_00c61f60@CTarget@@QAEXJ@Z	00c61f60	00c44c40
 ?Receive_00c621b0@CTarget@@QAEXJ@Z	00c621b0	00c46f60
 ?Receive_00c62460@CTarget@@QAEXJ@Z	00c62460	00c46f70
@@ -44575,7 +44575,7 @@ _ForwardTarget_00c167e0	00c167e0	00c168a0
 _ForwardTarget_00c16800	00c16800	00c16890
 _ForwardTarget_00c271e0	00c271e0	00c27540
 _ForwardTarget_00c2a2d0	00c2a2d0	00c26aa0
-_ForwardTarget_00c36390	00c36390	00c36480
+?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c363e0	00c363e0	00c36490
 _ForwardTarget_00c3aa40	00c3aa40	00c2da10
 _ForwardTarget_00c3cf40	00c3cf40	00c3d0d0

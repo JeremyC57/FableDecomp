@@ -1,0 +1,4 @@
+01214437.obj : error LNK2005: "public: void __thiscall CActivator_00c36340::OnActivate(void)" (?OnActivate@CActivator_00c36340@@QAEXXZ) already defined in 00c36340.obj
+01214449.obj : error LNK2005: "public: void __thiscall CActivator_00c36390::OnActivate(void)" (?OnActivate@CActivator_00c36390@@QAEXXZ) already defined in 00c36390.obj
+01214522.obj : error LNK2005: "public: void __thiscall CActivator_00c36db0::OnActivate(void)" (?OnActivate@CActivator_00c36db0@@QAEXXZ) already defined in 00c36db0.obj
+01214546.obj : error LNK2005: "public: void __thiscall CActivator_00c36e50::OnActivate(void)" (?OnActivate@CActivator_00c36e50@@QAEXXZ) already defined in 00c36e50.obj

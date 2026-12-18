@@ -1,23 +1,20 @@
-// CClass_00c36cb0::ForwardMember_00c36cb0(CTarget*) -- calls the target's method @ 0x00C36430 with the member at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36CB0, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov ecx, dword ptr [esp + 4] ; push eax ; call 0xc36430 ; ret 4
-// Tiny-body shape `ForwardMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTarget {
-    void Receive_00c36430(long value);              // 0x00C36430
-};
+// Leaf: ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+// 0x00C36CB0. Slot 0 at 012b51e0 is followed by the deleting destructor. Constructor 00c36d80 stores the fraction vector and this vtable. The visitor sends the vector to CAmbientZone::UpdateLevel at 00c36430, matching CGridCursorOwners.h.
+#define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#define FABLE_RETAIL_AMBIENT_EVENT_PASS32
+#define FABLE_RETAIL_AMBIENT_ZONE_PASS32
+#define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+#define FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+#include "libpk/CAmbientEvent.h"
 
-struct CClass_00c36cb0 {
-    unsigned char _pad[0x4];
-    long m_value;                          // +0x4
-    void ForwardMember_00c36cb0(CTarget* target);
-};
-
-void CClass_00c36cb0::ForwardMember_00c36cb0(CTarget* target)
+void CGridFractionVisitor::Visit(void* item)
 {
-    target->Receive_00c36430(m_value);
+    static_cast<CAmbientZone*>(item)->UpdateLevel(Fraction->Coordinates);
 }
