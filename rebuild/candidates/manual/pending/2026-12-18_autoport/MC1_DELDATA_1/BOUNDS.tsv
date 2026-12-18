@@ -1,0 +1,6 @@
+start	length	name	evidence
+0041901d	11	CCountedPointer<CLUA>::DeleteData	MC1_DELDATA_1: count-block delete function stored by the landed 0x00419428 CCountedPointer<CLUA>::Reset (code pointer); 11 bytes to the ret, then padding / the next start
+008c2d70	11	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::DeleteData	MC1_DELDATA_1: count-block delete function stored by the landed 0x008C3260 CCountedPointer<CModeJackOfBladesFlash>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
+008c57e0	11	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::DeleteData	MC1_DELDATA_1: count-block delete function stored by the landed 0x008C58F0 CCountedPointer<CModeScorpionKingTailPlunge>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
+008c57f0	11	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::DeleteData	MC1_DELDATA_1: count-block delete function stored by the landed 0x008C5980 CCountedPointer<CModeScorpionKingVulnerable>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
+00a3a2f0	11	CCountedPointer<CWADBankStateBlock>::DeleteData	MC1_DELDATA_1: count-block delete function stored by the landed 0x00A3A380 CCountedPointer<CWADBankStateBlock>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
