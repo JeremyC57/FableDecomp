@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_005bc66e	005bc66e	0056e60a	respell_batch P3_D6_1: every binder of this spelling is respelt (0056e60a,005c2e5e)
+delete	_ForwardTarget_005bc691	005bc691	0056e62d	respell_batch P3_D6_1: every binder of this spelling is respelt (0056e62d)
+add	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	0056e60a	0056e60a	respell_batch P3_D6_1: the PDB spelling, bound by 0056e60a
+add	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	0056e62d	0056e62d	respell_batch P3_D6_1: the PDB spelling, bound by 0056e62d
+add	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	005c2e5e	005c2e5e	respell_batch P3_D6_1: the PDB spelling, bound by 005c2e5e

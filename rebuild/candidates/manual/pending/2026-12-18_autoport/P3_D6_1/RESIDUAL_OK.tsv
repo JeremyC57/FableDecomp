@@ -1,0 +1,2 @@
+symbol	reason
+_Forward	D6 shared stand-in name: every text hit outside the kit is another function (35 other rows whose own self at their own address is `_Forward`, i.e. the rest of D6; STLport `_ForwardIter*` / `_ForwardIterator` template parameters matched without a word boundary; history comments). No reloc_bindings line binds `_Forward` at 0x0056E60A / 0x0056E62D / 0x005C2E5E (table_lines_left 0).

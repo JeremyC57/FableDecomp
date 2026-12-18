@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/56/gapscan_sub0056e60a_0056e60a.cpp	da03c56c20a8bf5e19e0c42582719cfdb4af23ed	18	stage/rebuild/src/compiled/00/56/gapscan_sub0056e60a_0056e60a.cpp	replace	e9778fd55c1cfce3420f22ccc7ccff2e0e4e8502
+rebuild/src/compiled/00/56/gapscan_sub0056e62d_0056e62d.cpp	b439cb1de1c14715ec21ebb364ad5c99e0c9946f	18	stage/rebuild/src/compiled/00/56/gapscan_sub0056e62d_0056e62d.cpp	replace	42f9359b09ed67007401afda030a84372501a0f1
+rebuild/src/compiled/00/5c/gapscan_sub005c2e5e_005c2e5e.cpp	ed4132810aec5f5ef003c62b68e0c3263e2a635c	21	stage/rebuild/src/compiled/00/5c/gapscan_sub005c2e5e_005c2e5e.cpp	replace	e9778fd55c1cfce3420f22ccc7ccff2e0e4e8502
+rebuild/include/engine/CTCInventoryExperience.h	a841586219ce3d1d5e6d54f8072d0fa87ef73216	468	stage/rebuild/include/engine/CTCInventoryExperience.h	replace	e45ca8c6a1bfba6ac955962568559da44c196534

@@ -1,0 +1,7 @@
+old	new	address	note
+_Forward	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	0056e60a	the self (respell_batch)
+_ForwardTarget_005bc66e	?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ	0056e60a	the call / reference to 0x005BC66E (respell_batch)
+_Forward	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	0056e62d	the self (respell_batch)
+_ForwardTarget_005bc691	?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ	0056e62d	the call / reference to 0x005BC691 (respell_batch)
+_Forward	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	005c2e5e	the self (respell_batch)
+_ForwardTarget_005bc66e	?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ	005c2e5e	the call / reference to 0x005BC66E (respell_batch)

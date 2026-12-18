@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+0056e60a	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ; CTCInventoryExperience vtable 0x0124F11C slot 55; 5-byte jmp to 0x005BC66E	PARKED
+0056e62d	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ; CTCInventoryExperience vtable 0x0124F11C slot 57; 5-byte jmp to 0x005BC691	PARKED
+005c2e5e	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ; CTCInventoryWeapons vtable 0x01253FF4 slot 55; 5-byte jmp to 0x005BC66E	PARKED
+005bc66e	?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ; self already PDB-spelt; its last stand-in binders 0x0056E60A / 0x005C2E5E (ForwardTarget_005bc66e) respelt	B
+005bc691	?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ; self already PDB-spelt; its last stand-in binder 0x0056E62D (ForwardTarget_005bc691) respelt	B

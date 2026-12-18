@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0056e60a	D6	respell	X_self	d6	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	0056e60a	
+0056e62d	D6	respell	X_self	d6	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	0056e62d	
+005c2e5e	D6	respell	X_self	d6	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	005c2e5e	
+005bc66e	D6	respell	P_self	d6	?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ	0056e60a,005c2e5e	
+005bc691	D6	respell	P_self	d6	?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ	0056e62d	

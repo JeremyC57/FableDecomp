@@ -1,0 +1,103 @@
+diff --git a/rebuild/include/engine/CTCInventoryExperience.h b/rebuild/include/engine/CTCInventoryExperience.h
+index 4ab3b26fc0..c5d3aad771 100644
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -138,6 +138,14 @@ public:
+     // Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+     virtual void ProcessButtonBReleased();                                 // 59 0x00576C39
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HELDFORWARDS
++    // Opt-in (PLAN6 producer P3, rows 0x0056E60A / 0x0056E62D): Ego_r.pdb + FableWin.pdb ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
++    // and ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ, the overrides of NInventory::CTCInventoryBase slots 55 / 57 (vtable 0x0124F11C
++    // slot 55 = 0x0056E60A, slot 57 = 0x0056E62D; each a jmp to the base body). Declaration only, no layout change.
++    // Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
++    virtual void ProcessButtonBHeld();                                     // 55 0x0056E60A
++    virtual void ProcessButtonYHeld();                                     // 57 0x0056E62D
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDVALUES
+     // NF79 opt-in (round 7, row 0x00574576 OpenInventoryOld): Ego_r.pdb + FableWin.pdb ?InitialiseExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+     // (0x005724CD) and ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ (0x0056F03D), public, out of line. Declarations only.
+diff --git a/rebuild/src/compiled/00/56/gapscan_sub0056e60a_0056e60a.cpp b/rebuild/src/compiled/00/56/gapscan_sub0056e60a_0056e60a.cpp
+index 2100c257ba..268b0bcd10 100644
+--- a/rebuild/src/compiled/00/56/gapscan_sub0056e60a_0056e60a.cpp
++++ b/rebuild/src/compiled/00/56/gapscan_sub0056e60a_0056e60a.cpp
+@@ -1,3 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_005bc66e();
+-extern "C" void Forward() { ForwardTarget_005bc66e(); }
+\ No newline at end of file
++// CTCInventoryExperience::ProcessButtonBHeld() -- the experience screen's override: forwards to NInventory::CTCInventoryBase::ProcessButtonBHeld (0x005BC66E), compiled as a tail call
++// Leaf: ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056E60A, 5 bytes (`jmp rel32` to 0x005BC66E). Virtual slot 55 of the CTCInventoryExperience vtable 0x0124F11C; the base body
++//   0x005BC66E is slot 55 of the CTCInventoryBase vtables (rebuild/include/engine/NInventory_CTCInventoryBase.h slot list).
++// Names (PLAN6 producer P3): Ego_r.pdb / FableWin.pdb ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ; the callee binds the base member's PDB spelling. Was the free extern "C" `Forward`
++//   forwarder to the placeholder ForwardTarget_005bc66e.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HELDFORWARDS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryExperience.h"
++
++void CTCInventoryExperience::ProcessButtonBHeld()
++{
++    NInventory::CTCInventoryBase::ProcessButtonBHeld();
++}
+diff --git a/rebuild/src/compiled/00/56/gapscan_sub0056e62d_0056e62d.cpp b/rebuild/src/compiled/00/56/gapscan_sub0056e62d_0056e62d.cpp
+index 7268c7d6d7..ddd2565f68 100644
+--- a/rebuild/src/compiled/00/56/gapscan_sub0056e62d_0056e62d.cpp
++++ b/rebuild/src/compiled/00/56/gapscan_sub0056e62d_0056e62d.cpp
+@@ -1,3 +1,18 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_005bc691();
+-extern "C" void Forward() { ForwardTarget_005bc691(); }
+\ No newline at end of file
++// CTCInventoryExperience::ProcessButtonYHeld() -- the experience screen's override: forwards to NInventory::CTCInventoryBase::ProcessButtonYHeld (0x005BC691), compiled as a tail call
++// Leaf: ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056E62D, 5 bytes (`jmp rel32` to 0x005BC691). Virtual slot 57 of the CTCInventoryExperience vtable 0x0124F11C; the base body
++//   0x005BC691 is slot 57 of the CTCInventoryBase vtables (rebuild/include/engine/NInventory_CTCInventoryBase.h slot list).
++// Names (PLAN6 producer P3): Ego_r.pdb / FableWin.pdb ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ; the callee binds the base member's PDB spelling. Was the free extern "C" `Forward`
++//   forwarder to the placeholder ForwardTarget_005bc691.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HELDFORWARDS
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryExperience.h"
++
++void CTCInventoryExperience::ProcessButtonYHeld()
++{
++    NInventory::CTCInventoryBase::ProcessButtonYHeld();
++}
+diff --git a/rebuild/src/compiled/00/5c/gapscan_sub005c2e5e_005c2e5e.cpp b/rebuild/src/compiled/00/5c/gapscan_sub005c2e5e_005c2e5e.cpp
+index 2100c257ba..61f245f43d 100644
+--- a/rebuild/src/compiled/00/5c/gapscan_sub005c2e5e_005c2e5e.cpp
++++ b/rebuild/src/compiled/00/5c/gapscan_sub005c2e5e_005c2e5e.cpp
+@@ -1,3 +1,21 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_005bc66e();
+-extern "C" void Forward() { ForwardTarget_005bc66e(); }
+\ No newline at end of file
++// CTCInventoryWeapons::ProcessButtonBHeld() -- the weapons screen's override: forwards to NInventory::CTCInventoryBase::ProcessButtonBHeld (0x005BC66E), compiled as a tail call
++// Leaf: ?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2E5E, 5 bytes (`jmp rel32` to 0x005BC66E). Virtual slot 55 of the CTCInventoryWeapons vtable 0x01253FF4
++// (rebuild/manifest/rtti-vtables.tsv); the base body 0x005BC66E is slot 55 of the CTCInventoryBase vtables.
++// Names (PLAN6 producer P3): Ego_r.pdb / FableWin.pdb ?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ; the callee binds the base member's PDB spelling. Was the free extern "C" `Forward`
++//   forwarder to the placeholder ForwardTarget_005bc66e.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_INVENTORY_WEAPONS_LIFETIME_PASS33
++#include "engine/ETCInterfaceType.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/CTCInventoryWeapons.h"
++
++void CTCInventoryWeapons::ProcessButtonBHeld()
++{
++    NInventory::CTCInventoryBase::ProcessButtonBHeld();
++}
