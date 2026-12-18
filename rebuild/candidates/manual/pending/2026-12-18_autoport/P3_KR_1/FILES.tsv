@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp	90d4227c1d3a8b55e81fc7d4f8be00f859480abe	13	stage/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp	replace	8cf97925521da412351cafed6e9cfe116b7b96f2
+rebuild/include/engine/NUISystem_CKeyRedefiner.h	8191f9aa907061843b07818f2d557a30901d4125	51	stage/rebuild/include/engine/NUISystem_CKeyRedefiner.h	replace	6bdca0c8b827f835a5c9f5d6d34ebcf80ed59c81
