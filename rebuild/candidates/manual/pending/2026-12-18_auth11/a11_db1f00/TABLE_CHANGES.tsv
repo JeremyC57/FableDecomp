@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_GCIsThingConscious@NScript@@UAEPAXI@Z	00cddb10	00db1f00	auth11 a11_db1f00: slot 2 of the CIsThingConscious vftable 0x012C2FE8 that the row stores; the landed self 0x00CDDB10 (Leaf ??_GCIsThingConscious@NScript@@UAEPAXI@Z)
+add	??_GCPredicateBase@NScript@@UAEPAXI@Z	00cddb40	00db1f00	auth11 a11_db1f00: slot 2 of the CPredicateBase vftable 0x012C2FF4; the landed self 0x00CDDB40 (Leaf ??_GCPredicateBase@NScript@@UAEPAXI@Z)

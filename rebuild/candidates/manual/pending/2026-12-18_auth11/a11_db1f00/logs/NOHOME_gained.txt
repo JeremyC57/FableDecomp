@@ -1,0 +1,10 @@
+00db1f00	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00db1f00	??0C3DVector@@QAE@ABV0@@Z	listed: unbooked, unreached
+00db1f00	??0CIsThingConscious@NScript@@QAE@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00db1f00	??0CPredicateBase@NScript@@QAE@XZ	listed: unbooked, unreached
+00db1f00	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00db1f00	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00db1f00	??1CPredicateBase@NScript@@UAE@XZ	STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)
+00db1f00	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00db1f00	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00db1f00	?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	listed: unbooked, unreached

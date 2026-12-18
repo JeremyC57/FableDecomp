@@ -1,0 +1,10 @@
+auth11 probes on the pass 32 text of 0x00DB1F00 (HEAD 7d81a86893), q.py + pk_all on the row object (copies: ??1 / ??_G CIsThingConscious, ??_G ScriptedThingBase):
+pass32 text                                  Main RELOCATION_MATCH; ??1CIsThingConscious 84 EQ; ??_GCIsThingConscious 46 (retail 45); ??_GScriptedThingBase 30 NEQ
+p3 drop SCRIPTEDTHINGBASE_OUTOFLINE_DTOR     Main RELOCATION_MATCH; ??1 84 EQ; ??_G 46; ??_GScriptedThingBase 87 EQ   <- the kit text
+p1 forced dtor without the depth(1) region   Main DIFFER(2778v2714); ??_G 104
+p2 plain inline ~CIsThingConscious           Main DIFFER(2714v2714); ??_G 30
+p4 no row-local destructor body              Main DIFFER(2714v2714); ??_G 30
+p5 + FABLE_RETAIL_CPREDICATEBASE_NOVTABLE    Main RELOCATION_MATCH; ??1 73 NEQ; ??_G 39
+p6 (on p3) depth 0 / 2 / 3                   0: Main RELOCATION_MATCH, ??1 25 NEQ, ??_G 46; 2 and 3: Main DIFFER(2778v2714), ??_G 104
+No text measured gives the 45-byte ??_GCIsThingConscious with Main unchanged.
+comdat_cmp ??_GCIsThingConscious (p3 object) v landed HEAD objects: 00e799f0 IDENTICAL, 00db3fa0 IDENTICAL (27 other CIsThingConscious(Me) users DIFFERENT)
