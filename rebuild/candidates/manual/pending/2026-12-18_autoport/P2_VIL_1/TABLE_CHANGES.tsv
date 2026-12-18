@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?IsCookTime_00658b6b@CTCVillage@@QAE_NXZ	00658b6b	009462a0	respell_batch P2_VIL_1: every binder of this spelling is respelt (009462a0)
+add	?IsCookTime@CTCVillage@@QBE_NXZ	00658b6b	009462a0	respell_batch P2_VIL_1: the PDB spelling, bound by 009462a0
