@@ -47,7 +47,9 @@ Per edited row (build):
      pairs whose X the HEAD object has and whose P the new object has, plus HAND lines, plus the compiler-local `$L` map (kit/lmap.py; the
      landing regenerates it, so RENAME.tsv carries none);
   3. proof: objeq_rename (whole object, 7c). For a self respell whose class model changes, the leaf COMDAT compare (leafeq, 7d) instead,
-     with at most two callee pairs (one LEAFEQ.tsv line each; N1_TOOLS5);
+     with any number of callee pairs (one LEAFEQ.tsv line each; gate step 7d reads every line; N1_TOOLS5's two-pair cap lifted by the
+     coordinator ruling 2026-12-18, P3 tools patch). The `$L` map keys each leaf by its full mangled symbol read through the row's rename
+     map (kit/lmap.py MAP), so a self respell of a row with a jump table pairs its labels;
   4. second-target refusal (tools01 A3.4 semantics): an external, non-placeholder P already bound at another target reverts the row;
      an X the row binds at two targets reverts it (the rename would move both).
 A failed row is restored to HEAD (source and test) and each of its lines goes to LEFT.tsv with the reason.
@@ -138,7 +140,8 @@ def auto_letters(ln, ent, left):
     for i, new in enumerate(cands):
         open(src, 'w', newline='').write(new); no = os.path.join(W, '%s.%d.obj' % (o, i)); mf = os.path.join(W, '%s.%d.map' % (o, i))
         if cc(src, no, ent[o]):
-            open(mf, 'w').write('old\tnew\n%s\t%s\n' % (X, P) + sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout)
+            open(mf, 'w').write('old\tnew\n%s\t%s\n' % (X, P)); lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout
+            open(mf, 'a').write(lm)
             if sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]).returncode == 0: return True
     open(src, 'w', newline='').write(txt); left.append((ln, '%d overloads of %s in the local class %s; no single edit passes objeq: hand' % (len(cands), name, cls))); return False
 
@@ -469,17 +472,15 @@ def build(a):
         if bad: revert(bad); continue
         # 3. proof
         mf = O + '/%s.map' % o
-        lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout
-        open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp) + lm)
+        open(mf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % (x, p) for x, p, _ in mp))
+        lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no, mf]).stdout   # leaf keys read through the rename map (a respelt self's labels)
+        open(mf, 'a').write(lm)
         r = sh(['python3', os.path.join(CO, 'objeq_rename.py'), ho, no, mf]); proof = 'objeq'
         if r.returncode != 0:
-            selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
-            hs = P_.get(o + '#self') or ''
-            if not selfm and len(calls) in (1, 2) and hs and hs not in {x for x, _ in calls}:
-                selfm = [(hs, hs)]   # (N1_IDB; PLAN4 tools, P4B_STL2 / P4B_R7FIX2) a binder whose class model changes: the unchanged self's COMDAT under one or two call pairs
-            if len(selfm) == 1 and len(calls) <= 2:   # (N1_TOOLS5, N1_K6P) up to two callee pairs: gate step 7d reads every LEAFEQ line
+            selfm, calls = leafeq_plan(mp, P_.get(o + '#self') or '')
+            if selfm is not None:   # (N1_TOOLS5, N1_K6P; cap lifted 2026-12-18) any number of callee pairs: gate step 7d reads every LEAFEQ line
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('%s\t%s\n' % c for c in calls) + lm)
-                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0][0], selfm[0][1], lf])
+                r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, selfm[0], selfm[1], lf])
                 if r2.returncode == 0: proof = 'leafeq'
                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
@@ -719,6 +720,15 @@ def definer_check(tch, ok, out):
         f.write('symbol\ttarget\tlanded rows (row:use:verdict)\n'); [f.write('\t'.join(k) + '\n') for k in kept]
     print('definer_check: %d deletes, %d kept because a landed row outside the kit still defines or references the spelling' % (len(dels), len(kept)))
     return new
+
+def leafeq_plan(mp, hs):
+    """(self pair, callee pairs) for the leafeq proof of one row, or (None, calls) when it does not apply. mp: (X, P, line) of the row's
+    respelt names; hs: the row's census self at HEAD. A self respell: exactly one self pair. A binder whose class model changes (N1_IDB;
+    PLAN4 tools, P4B_STL2 / P4B_R7FIX2): the unchanged self's COMDAT under its call pairs. Callee pairs are not capped (coordinator ruling
+    2026-12-18 lifting N1_TOOLS5's two-pair cap: gate step 7d proves every LEAFEQ line, one per pair)."""
+    selfm = [(x, p) for x, p, ln in mp if ln.get('self') == 'y']; calls = [(x, p) for x, p, ln in mp if ln.get('self') != 'y']
+    if not selfm and calls and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
+    return (selfm[0] if len(selfm) == 1 else None), calls
 
 def residual_ok(tch, ent, files, P_, left, L, renamed=()):
     """land_check 3b greps `Class::member` of every deleted symbol in landed sources and tests outside the kit. A hit is answered (RESIDUAL_OK)

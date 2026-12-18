@@ -1,0 +1,39 @@
+diff --git a/rebuild/include/engine/NUISystem_CKeyRedefiner.h b/rebuild/include/engine/NUISystem_CKeyRedefiner.h
+index e3f43addc5..7e09e7b94a 100644
+--- a/rebuild/include/engine/NUISystem_CKeyRedefiner.h
++++ b/rebuild/include/engine/NUISystem_CKeyRedefiner.h
+@@ -32,6 +32,12 @@ public:
+ #else
+     void AddAlias(EGameAction);
+ #endif
++#ifdef FABLE_RETAIL_CKEYREDEFINER_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_KR_1; F1-H1, override of an existing NUISystem::CClickable slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ: vtable 0x0124ADBC slot 146 = 0x00557850, a jmp to the base body 0x0055AF60.
++protected:
++    virtual void OnLeftClicked();                                   // 146 0x00557850
++#endif
+ protected:
+     CText* PActionText;                                     // +0x194
+     CText* PKeyText;                                        // +0x198
+diff --git a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp
+index baf420ccb6..ef9f65f11a 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp
+@@ -1,3 +1,13 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0055af60();
+-extern "C" void Forward() { ForwardTarget_0055af60(); }
+\ No newline at end of file
++// NUISystem::CKeyRedefiner::OnLeftClicked() -- the CKeyRedefiner override: forwards to NUISystem::CClickable::OnLeftClicked (0x0055AF60), compiled as a tail call
++// Leaf: ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00557850, 5 bytes (`jmp rel32` to 0x0055AF60). Virtual slot 146 of the NUISystem::CKeyRedefiner vtable 0x0124ADBC;
++//   the base body 0x0055AF60 is slot 146 of the NUISystem::CClickable vtable 0x0124BD2C.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ (protected virtual); the callee binds the base member's
++//   PDB spelling. Was a free extern "C" forwarder `Forward` (a shared stand-in name) to the placeholder ForwardTarget_0055af60.
++#define FABLE_RETAIL_CKEYREDEFINER_FORWARDS
++#include "engine/NUISystem_CKeyRedefiner.h"
++
++void NUISystem::CKeyRedefiner::OnLeftClicked()
++{
++    NUISystem::CClickable::OnLeftClicked();
++}

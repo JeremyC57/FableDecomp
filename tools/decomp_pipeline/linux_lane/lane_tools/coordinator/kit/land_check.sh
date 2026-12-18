@@ -522,7 +522,7 @@ if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/
     # (tools02) the kit's `$L` lines are dropped and the compiler-local label map is regenerated from the two objects (same section and
     # value, storage class 3): numbers pinned when the kit was built go stale when an included header lands first (n10)
     awk -F'\t' -v a=$a '(NR==1 || $3=="" || $3""==a"") && $1 !~ /^\$L/' $NR/RENAME.tsv > $L/own_new/RENAME_$a.tsv
-    python3 $KT/lmap.py $L/own_head/$a.obj $L/own_new/$a.obj | awk -F'\t' -v a=$a '{print $1"\t"$2"\t"a"\tcompiler-local label (regenerated at landing)"}' > $L/own_new/LMAP_$a.tsv || stop "lmap $a"
+    python3 $KT/lmap.py $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv | awk -F'\t' -v a=$a '{print $1"\t"$2"\t"a"\tcompiler-local label (regenerated at landing)"}' > $L/own_new/LMAP_$a.tsv || stop "lmap $a"
     cat $L/own_new/LMAP_$a.tsv >> $L/own_new/RENAME_$a.tsv; nl=$(grep -c . $L/own_new/LMAP_$a.tsv); kl=$(awk -F'\t' -v a=$a '($3=="" || $3""==a"") && $1 ~ /^\$L/' $NR/RENAME.tsv | grep -c .)
     [ "$nl$kl" = 00 ] || echo "  $a: \$L label lines: kit $kl, regenerated $nl"
     python3 $OBJEQ $L/own_head/$a.obj $L/own_new/$a.obj $L/own_new/RENAME_$a.tsv > $L/OBJEQ_$a.txt 2>&1 || { cat $L/OBJEQ_$a.txt; stop "objeq_rename $a"; }
@@ -530,7 +530,7 @@ if [ -s $NR/RENAME.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_new; plan $L/
 step 7d
 # 7d. (naming kits n02+) LEAFEQ.tsv (address head_leaf new_leaf [map_old map_new]): for a port whose class model changes (so 7c's whole-object
 #     equality does not apply), the graded function's own COMDAT recompiled from the new text equals HEAD's: size, characteristics, raw bytes and
-#     relocations under the map (the leaf pair plus the optional callee pair), tools/leafeq.py. The rest of the object is covered by 4-7b.
+#     relocations under the map (the leaf pair plus every callee pair of its LEAFEQ lines), tools/leafeq.py. The rest of the object is covered by 4-7b.
 #     (P4B_TOOLS_AL, ruling R1c) leafeq.py gets the row address as --retail-addr: a difference in the section alignment bits alone is
 #     accepted only when bytes, relocations and every other characteristic bit are equal, the retail address is a multiple of the new
 #     alignment and not of HEAD's, and the row's step-4 grade equals HEAD's (reloc_audit.tsv); each accept prints a verdict line
@@ -539,8 +539,10 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; plan $L/
   while IFS=$'\t' read a src fl; do grep -qP "^$a\t" $NR/LEAFEQ.tsv || continue
     python3 -I $LT/c32x/fx/cc.py rebuild/src/compiled/$src $L/own_leq/$a.obj $fl > $L/own_leq/$a.log 2>&1 || stop "new owner $a does not compile (7d)"
     awk -F'\t' -v a=$a 'BEGIN{print "old\tnew"} $1""==a"" && NF>4{print $4"\t"$5}' $NR/LEAFEQ.tsv > $L/own_leq/map_$a.tsv
-    python3 $KT/lmap.py $L/own_head/$a.obj $L/own_leq/$a.obj >> $L/own_leq/map_$a.tsv || stop "lmap $a (7d)"   # (tools02) `$L` labels the leaf may relocate against
     hl=$(awk -F'\t' -v a=$a '$1""==a""{print $2}' $NR/LEAFEQ.tsv | head -1); nl=$(awk -F'\t' -v a=$a '$1""==a""{print $3}' $NR/LEAFEQ.tsv | head -1)
+    # (P3 tools patch 2026-12-18) lmap reads HEAD's leaf keys through the leaf pair and the callee pairs, so a respelt self keeps its `$L` map
+    { cat $L/own_leq/map_$a.tsv; printf '%s\t%s\n' "$hl" "$nl"; } > $L/own_leq/lkey_$a.tsv
+    python3 $KT/lmap.py $L/own_head/$a.obj $L/own_leq/$a.obj $L/own_leq/lkey_$a.tsv >> $L/own_leq/map_$a.tsv || stop "lmap $a (7d)"   # (tools02) `$L` labels the leaf may relocate against
     python3 $KT/leafeq.py --retail-addr $a $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
     # (P4B_TOOLS_AL, ruling R1c) an alignment-only accept also needs the row's step-4 grade unchanged against HEAD's (reloc_audit.tsv at HEAD)
     if grep -q '^LEAFEQ_R1C ALIGN_ACCEPT' $L/LEAFEQ_$a.txt; then

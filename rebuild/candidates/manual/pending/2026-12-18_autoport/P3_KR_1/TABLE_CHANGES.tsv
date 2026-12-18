@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_0055af60	0055af60	00557850	respell_batch P3_KR_1: every binder of this spelling is respelt (00557850)
+add	?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ	00557850	00557850	respell_batch P3_KR_1: the PDB spelling, bound by 00557850
