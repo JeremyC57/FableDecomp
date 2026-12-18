@@ -1,0 +1,20 @@
+copy	symbol	home	census	compare	rule_c	rule_d
+00c67c00	?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z	00c64f00	calls_home	IDENTICAL SS	census reference calls the home 0x00C64F00	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetDirectHF@CEAXBuffer@@QAEJJ@Z	00c64a00	calls_home	IDENTICAL SS	census reference calls the home 0x00C64A00	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetDopplerFactor@CEAXBuffer@@QAEJM@Z	00c64db0	calls_home	IDENTICAL SS	census reference calls the home 0x00C64DB0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetExclusion@CEAXBuffer@@QAEJJ@Z	00c64cd0	calls_home	IDENTICAL SS	census reference calls the home 0x00C64CD0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z	00c64d10	calls_home	IDENTICAL SS	census reference calls the home 0x00C64D10	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetFlags@CEAXBuffer@@QAEJK@Z	00c64f70	calls_home	IDENTICAL SS	census reference calls the home 0x00C64F70	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetObstruction@CEAXBuffer@@QAEJJ@Z	00c64ac0	calls_home	IDENTICAL SS	census reference calls the home 0x00C64AC0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z	00c64c70	calls_home	IDENTICAL SS	census reference calls the home 0x00C64C70	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z	00c64bb0	calls_home	IDENTICAL SS	census reference calls the home 0x00C64BB0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c67c00	?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z	00c64c10	calls_home	IDENTICAL SS	census reference calls the home 0x00C64C10	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetDecayTime@CEAXListener@@QAEJKM_N0@Z	00c633c0	calls_home	IDENTICAL SS	census reference calls the home 0x00C633C0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetEchoTime@CEAXListener@@QAEJKM_N0@Z	00c63a60	calls_home	IDENTICAL SS	census reference calls the home 0x00C63A60	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetEnvironmentSize@CEAXListener@@QAEJKM@Z	00c677c0	calls_home	IDENTICAL SS	census reference calls the home 0x00C677C0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetModulationTime@CEAXListener@@QAEJKM_N0@Z	00c63bc0	calls_home	IDENTICAL SS	census reference calls the home 0x00C63BC0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z	00c63690	calls_home	IDENTICAL SS	census reference calls the home 0x00C63690	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetReflectionsPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z	00c63750	calls_home	IDENTICAL SS	census reference calls the home 0x00C63750	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetReverbDelay@CEAXListener@@QAEJKM_N0@Z	00c638e0	calls_home	IDENTICAL SS	census reference calls the home 0x00C638E0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+00c68a50	?SetReverbPan@CEAXListener@@QAEJKU_EAXVECTOR@@@Z	00c639a0	calls_home	IDENTICAL SS	census reference calls the home 0x00C639A0	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking
+0069e2e0	??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	0069de30	calls_home	DIFFER SS	census reference calls the home 0x0069DE30	not an Option S parent (rows.tsv) and no PK_DEBT emitter booking

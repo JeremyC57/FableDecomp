@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+0069e2e0	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ
+00c67c00	?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z	?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z
+00c68a50	?SetEnvironment@CEAXListener@@QAEJKK@Z	?SetEnvironment@CEAXListener@@QAEJKK@Z
