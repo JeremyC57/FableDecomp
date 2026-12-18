@@ -594,3 +594,12 @@ address	module	name	length	evidence
 008c57e0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>	DeleteData	11	MC1_DELDATA_1: count-block delete function stored by the landed 0x008C58F0 CCountedPointer<CModeScorpionKingTailPlunge>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
 008c57f0	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>	DeleteData	11	MC1_DELDATA_1: count-block delete function stored by the landed 0x008C5980 CCountedPointer<CModeScorpionKingVulnerable>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
 00a3a2f0	CCountedPointer<CWADBankStateBlock>	DeleteData	11	MC1_DELDATA_1: count-block delete function stored by the landed 0x00A3A380 CCountedPointer<CWADBankStateBlock>(T*) (code pointer); 11 bytes to the ret, then padding / the next start
+004cd1f0	CThing	DrawGetPhysicsMesh	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 31 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd200	CThing	DrawIsShowingFacingDirection	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 32 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd210	CThing	DrawIsDisplayingInformation	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 33 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd240	CThing	SetThingStandingOn	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 37 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd250	CThing	GetThingStandingOn	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 39 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd260	CThing	GetThingStandingOn	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 38 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd270	CThing	GetFloorMaterial	3	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 40 points here; 3 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd280	CThing	OnNonKillingLevelUnload	1	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 42 points here; 1 byte(s) to the ret, int3 padding to the next 16-byte start
+004cd290	CThing	SetPositionUsingBrain	1	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 45 points here; 1 byte(s) to the ret, int3 padding to the next 16-byte start

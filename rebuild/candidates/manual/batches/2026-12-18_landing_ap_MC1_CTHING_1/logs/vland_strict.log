@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004cd1f0   MATCH            PASS   DrawGetPhysicsMesh
+004cd200   MATCH            PASS   DrawIsShowingFacingDirection
+004cd210   MATCH            PASS   DrawIsDisplayingInformation
+004cd240   MATCH            PASS   SetThingStandingOn
+004cd250   MATCH            PASS   GetThingStandingOn
+004cd260   MATCH            PASS   GetThingStandingOn
+004cd270   MATCH            PASS   GetFloorMaterial
+004cd280   MATCH            PASS   OnNonKillingLevelUnload
+004cd290   MATCH            PASS   SetPositionUsingBrain
+
+WINS: 9
+  004cd1f0 MATCH CThing::?DrawGetPhysicsMesh@CThing@@UBEKXZ
+  004cd200 MATCH CThing::?DrawIsShowingFacingDirection@CThing@@UBE_NXZ
+  004cd210 MATCH CThing::?DrawIsDisplayingInformation@CThing@@UBE_NXZ
+  004cd240 MATCH CThing::?SetThingStandingOn@CThing@@UAEXPAV1@@Z
+  004cd250 MATCH CThing::?GetThingStandingOn@CThing@@UBEPBV1@XZ
+  004cd260 MATCH CThing::?GetThingStandingOn@CThing@@UAEPAV1@XZ
+  004cd270 MATCH CThing::?GetFloorMaterial@CThing@@UBEJXZ
+  004cd280 MATCH CThing::?OnNonKillingLevelUnload@CThing@@UAEXXZ
+  004cd290 MATCH CThing::?SetPositionUsingBrain@CThing@@UAEXXZ

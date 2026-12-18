@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 5991 landed candidate objects
+orphan check: symbol cache 5989 hits, 2 compiled ($S/orphan_cache)
+  ?DrawGetPhysicsMesh@CThing@@UBEKXZ: 13 landed objects define or reference it, 13 not cleared
+  ?DrawIsDisplayingInformation@CThing@@UBE_NXZ: 13 landed objects define or reference it, 13 not cleared
+  ?DrawIsShowingFacingDirection@CThing@@UBE_NXZ: 13 landed objects define or reference it, 13 not cleared
+  ?GetFloorMaterial@CThing@@UBEJXZ: 13 landed objects define or reference it, 13 not cleared
+  ?GetThingStandingOn@CThing@@UAEPAV1@XZ: 8 landed objects define or reference it, 8 not cleared
+  ?GetThingStandingOn@CThing@@UBEPBV1@XZ: 8 landed objects define or reference it, 8 not cleared
+  ?OnNonKillingLevelUnload@CThing@@UAEXXZ: 13 landed objects define or reference it, 13 not cleared
+  ?SetPositionUsingBrain@CThing@@UAEXXZ: 13 landed objects define or reference it, 13 not cleared
+  ?SetThingStandingOn@CThing@@UAEXPAV1@@Z: 8 landed objects define or reference it, 8 not cleared

@@ -58723,3 +58723,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008c57e0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::DeleteData	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>	unknown	undefined	0		0			discovered	function_partition							
 008c57f0	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::DeleteData	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>	unknown	undefined	0		0			discovered	function_partition							
 00a3a2f0	CCountedPointer<CWADBankStateBlock>::DeleteData	CCountedPointer<CWADBankStateBlock>	unknown	undefined	0		0			discovered	function_partition							
+004cd1f0	CThing::DrawGetPhysicsMesh	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd200	CThing::DrawIsShowingFacingDirection	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd210	CThing::DrawIsDisplayingInformation	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd240	CThing::SetThingStandingOn	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd250	CThing::GetThingStandingOn	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd260	CThing::GetThingStandingOn	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd270	CThing::GetFloorMaterial	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd280	CThing::OnNonKillingLevelUnload	CThing	unknown	undefined	0		0			discovered	function_partition							
+004cd290	CThing::SetPositionUsingBrain	CThing	unknown	undefined	0		0			discovered	function_partition							

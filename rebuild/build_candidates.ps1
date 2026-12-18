@@ -415112,6 +415112,69 @@ $catalog = @(
         TestSource = '00/a3/CCountedPointer_DeleteData_00a3a2f0_test.cpp'
         PassPattern = '00a3a2f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '004cd1f0'
+        Module = 'CThing'
+        Source = '00/4c/CThing_DrawGetPhysicsMesh_004cd1f0.cpp'
+        TestSource = '00/4c/CThing_DrawGetPhysicsMesh_004cd1f0_test.cpp'
+        PassPattern = '004cd1f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd200'
+        Module = 'CThing'
+        Source = '00/4c/CThing_DrawIsShowingFacingDirection_004cd200.cpp'
+        TestSource = '00/4c/CThing_DrawIsShowingFacingDirection_004cd200_test.cpp'
+        PassPattern = '004cd200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd210'
+        Module = 'CThing'
+        Source = '00/4c/CThing_DrawIsDisplayingInformation_004cd210.cpp'
+        TestSource = '00/4c/CThing_DrawIsDisplayingInformation_004cd210_test.cpp'
+        PassPattern = '004cd210_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd240'
+        Module = 'CThing'
+        Source = '00/4c/CThing_SetThingStandingOn_004cd240.cpp'
+        TestSource = '00/4c/CThing_SetThingStandingOn_004cd240_test.cpp'
+        PassPattern = '004cd240_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd250'
+        Module = 'CThing'
+        Source = '00/4c/CThing_GetThingStandingOn_004cd250.cpp'
+        TestSource = '00/4c/CThing_GetThingStandingOn_004cd250_test.cpp'
+        PassPattern = '004cd250_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd260'
+        Module = 'CThing'
+        Source = '00/4c/CThing_GetThingStandingOn_004cd260.cpp'
+        TestSource = '00/4c/CThing_GetThingStandingOn_004cd260_test.cpp'
+        PassPattern = '004cd260_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd270'
+        Module = 'CThing'
+        Source = '00/4c/CThing_GetFloorMaterial_004cd270.cpp'
+        TestSource = '00/4c/CThing_GetFloorMaterial_004cd270_test.cpp'
+        PassPattern = '004cd270_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd280'
+        Module = 'CThing'
+        Source = '00/4c/CThing_OnNonKillingLevelUnload_004cd280.cpp'
+        TestSource = '00/4c/CThing_OnNonKillingLevelUnload_004cd280_test.cpp'
+        PassPattern = '004cd280_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004cd290'
+        Module = 'CThing'
+        Source = '00/4c/CThing_SetPositionUsingBrain_004cd290.cpp'
+        TestSource = '00/4c/CThing_SetPositionUsingBrain_004cd290_test.cpp'
+        PassPattern = '004cd290_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

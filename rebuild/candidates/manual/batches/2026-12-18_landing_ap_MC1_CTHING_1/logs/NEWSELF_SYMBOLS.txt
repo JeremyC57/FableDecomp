@@ -1,0 +1,9 @@
+?DrawGetPhysicsMesh@CThing@@UBEKXZ
+?DrawIsDisplayingInformation@CThing@@UBE_NXZ
+?DrawIsShowingFacingDirection@CThing@@UBE_NXZ
+?GetFloorMaterial@CThing@@UBEJXZ
+?GetThingStandingOn@CThing@@UAEPAV1@XZ
+?GetThingStandingOn@CThing@@UBEPBV1@XZ
+?OnNonKillingLevelUnload@CThing@@UAEXXZ
+?SetPositionUsingBrain@CThing@@UAEXXZ
+?SetThingStandingOn@CThing@@UAEXPAV1@@Z

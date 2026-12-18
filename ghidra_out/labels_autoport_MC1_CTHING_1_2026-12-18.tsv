@@ -1,0 +1,10 @@
+address	name	evidence
+004cd1f0	CThing::DrawGetPhysicsMesh	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 31; FableWin.pdb ?DrawGetPhysicsMesh@CThing@@UBEKXZ (one PDB)
+004cd200	CThing::DrawIsShowingFacingDirection	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 32; FableWin.pdb ?DrawIsShowingFacingDirection@CThing@@UBE_NXZ (one PDB)
+004cd210	CThing::DrawIsDisplayingInformation	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 33; FableWin.pdb ?DrawIsDisplayingInformation@CThing@@UBE_NXZ (one PDB)
+004cd240	CThing::SetThingStandingOn	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 37; FableWin.pdb ?SetThingStandingOn@CThing@@UAEXPAV1@@Z (one PDB)
+004cd250	CThing::GetThingStandingOn	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 39; FableWin.pdb ?GetThingStandingOn@CThing@@UBEPBV1@XZ (one PDB)
+004cd260	CThing::GetThingStandingOn	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 38; FableWin.pdb ?GetThingStandingOn@CThing@@UAEPAV1@XZ (one PDB)
+004cd270	CThing::GetFloorMaterial	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 40; FableWin.pdb ?GetFloorMaterial@CThing@@UBEJXZ (one PDB)
+004cd280	CThing::OnNonKillingLevelUnload	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 42; FableWin.pdb ?OnNonKillingLevelUnload@CThing@@UAEXXZ (one PDB)
+004cd290	CThing::SetPositionUsingBrain	MC1_CTHING_1: CThing RTTI vftable 0x01239ABC slot 45; FableWin.pdb ?SetPositionUsingBrain@CThing@@UAEXXZ (one PDB)

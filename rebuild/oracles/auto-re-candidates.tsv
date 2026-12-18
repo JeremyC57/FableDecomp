@@ -58682,3 +58682,12 @@ address	name	length	bytes
 008c57e0	CCountedPointer<NCreatureMode::CModeScorpionKingTailPlunge>::DeleteData	11	85c974068b016a01ff10c3
 008c57f0	CCountedPointer<NCreatureMode::CModeScorpionKingVulnerable>::DeleteData	11	85c974068b016a01ff10c3
 00a3a2f0	CCountedPointer<CWADBankStateBlock>::DeleteData	11	85c974068b016a01ff10c3
+004cd1f0	CThing::DrawGetPhysicsMesh	3	33c0c3
+004cd200	CThing::DrawIsShowingFacingDirection	3	32c0c3
+004cd210	CThing::DrawIsDisplayingInformation	3	32c0c3
+004cd240	CThing::SetThingStandingOn	3	c20400
+004cd250	CThing::GetThingStandingOn	3	33c0c3
+004cd260	CThing::GetThingStandingOn	3	33c0c3
+004cd270	CThing::GetFloorMaterial	3	33c0c3
+004cd280	CThing::OnNonKillingLevelUnload	1	c3
+004cd290	CThing::SetPositionUsingBrain	1	c3
