@@ -1,0 +1,8 @@
+old	new	address	note
+?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAXXZ	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cd7b0	the self (respell_batch)
+?IsDead@CGroundNavigatorExternalInterface_Methods@@QBE_NXZ	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ	006cdb20	the self (respell_batch)
+?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdbd0	the self (respell_batch)
+?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QAEPAXXZ	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdc20	the self (respell_batch)
+?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	006cdc20	the call / reference to 0x0040F020 (respell_batch)
+?GetPThingToNotAvoid@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	006cdc70	the self (respell_batch)
+?GetProximityForDirectApproach@CGroundNavigatorExternalInterface_Methods@@QBEMXZ	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ	006cdd00	the self (respell_batch)

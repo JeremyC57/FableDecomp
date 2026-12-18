@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006cdd00	E1	respell	X_self	self_other	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ	006cdd00	
+006cdbd0	E1	respell	X_self	self_other	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdbd0	
+006cdc20	E1	respell	X_self	self_other	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdc20	
+006cd7b0	E1	respell	X_self	self_other	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cd7b0	
+006cdb20	E1	respell	X_self	self_other	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ	006cdb20	
+006cdc70	E1	respell	X_self	self_other	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	006cdc70	

@@ -1,0 +1,7 @@
+old_symbol	target
+?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAXXZ	006cd7b0
+?IsDead@CGroundNavigatorExternalInterface_Methods@@QBE_NXZ	006cdb20
+?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	006cdbd0
+?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QAEPAXXZ	006cdc20
+?GetPThingToNotAvoid@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	006cdc70
+?GetProximityForDirectApproach@CGroundNavigatorExternalInterface_Methods@@QBEMXZ	006cdd00

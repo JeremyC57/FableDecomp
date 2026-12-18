@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z	0040f020	006cdc20	respell_batch Q1_GNE_1: every binder of this spelling is respelt (006cdc20)
+add	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cd7b0	006cd7b0	respell_batch Q1_GNE_1: the PDB spelling, bound by 006cd7b0
+add	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ	006cdb20	006cdb20	respell_batch Q1_GNE_1: the PDB spelling, bound by 006cdb20
+add	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdbd0	006cdbd0	respell_batch Q1_GNE_1: the PDB spelling, bound by 006cdbd0
+add	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdc20	006cdc20	respell_batch Q1_GNE_1: the PDB spelling, bound by 006cdc20
+add	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	006cdc70	006cdc70	respell_batch Q1_GNE_1: the PDB spelling, bound by 006cdc70
+add	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ	006cdd00	006cdd00	respell_batch Q1_GNE_1: the PDB spelling, bound by 006cdd00

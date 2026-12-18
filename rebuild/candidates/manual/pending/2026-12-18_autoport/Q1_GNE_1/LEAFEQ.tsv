@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+006cd7b0	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAXXZ	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+006cdb20	?IsDead@CGroundNavigatorExternalInterface_Methods@@QBE_NXZ	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ
+006cdbd0	?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+006cdc20	?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QAEPAXXZ	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+006cdc70	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ
+006cdd00	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface_Methods@@QBEMXZ	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ
