@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700	008c1f70	respell_batch Q2_NCM_1: every binder of this spelling is respelt (008c1f70)
+delete	??0CModeBriarRoseTeleportInvulnerable@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c35d0	008c1e80	respell_batch Q2_NCM_1: every binder of this spelling is respelt (008c1e80)
+delete	??0CModeDragonRearUp@@QAE@PAVCThing@@M@Z	008d84f0	008f39a0	respell_batch Q2_NCM_1: every binder of this spelling is respelt (008f39a0)
+delete	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0	0073a290	respell_batch Q2_NCM_1: every binder of this spelling is respelt (0073a290,008d82b0)
+delete	??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	008cc180	008cb1a0	respell_batch Q2_NCM_1: every binder of this spelling is respelt (008cb1a0)
+delete	??0CModeThunderLightningStorm@@QAE@ABU0@@Z	00740640	007428e0	respell_batch Q2_NCM_1: every binder of this spelling is respelt (007428e0)
+delete	??_7CModeSitTavernStool@@6B@	01292ff8	0094b530	respell_batch Q2_NCM_1: every binder of this spelling is respelt (0094b530)
+delete	?IsIncapacitated@@YI_NPAVCThing@@@Z	0085f0c0	006622d0	respell_batch Q2_NCM_1: every binder of this spelling is respelt (006622d0)
+add	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	008d82b0	0073a290	respell_batch Q2_NCM_1: the PDB spelling, bound by 0073a290
+add	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z	00740640	00740640	respell_batch Q2_NCM_1: the PDB spelling, bound by 00740640
+add	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	008c35d0	008c1e80	respell_batch Q2_NCM_1: the PDB spelling, bound by 008c1e80
+add	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	008c3700	008c1f70	respell_batch Q2_NCM_1: the PDB spelling, bound by 008c1f70
+add	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z	008cc180	008cb1a0	respell_batch Q2_NCM_1: the PDB spelling, bound by 008cb1a0
+add	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z	008d84f0	008d84f0	respell_batch Q2_NCM_1: the PDB spelling, bound by 008d84f0
+add	?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ	008df680	008df680	respell_batch Q2_NCM_1: the PDB spelling, bound by 008df680
+add	??_7CModeSitTavernStool@NCreatureMode@@6B@	01292ff8	0094b530	respell_batch Q2_NCM_1: the PDB spelling, bound by 0094b530

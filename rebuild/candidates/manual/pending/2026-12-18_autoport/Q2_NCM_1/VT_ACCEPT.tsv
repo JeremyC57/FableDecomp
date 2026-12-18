@@ -1,0 +1,8 @@
+address	verdict
+00740640	GATE2 BAD, improved over HEAD: the class vftable ??_7CModeThunderLightningStorm@NCreatureMode@@6B@ (0x01267DF4) goes from 1 slot BAD to 12 slots OK (slot 0 ??_E bytes EQ with 0x00742910; slot 6 binds 0x008DF680 as respelt in this kit), ??_7CAnimFilterOfGroup@@6B@ BAD -> 3 slots OK; left: ??_7CAnimFilterBase@@6B@ slot 2 ??_E NEQ, the same line the landed header recipe row 0x008CC0B0 gives
+008cc180	GATE2 BAD, improved over HEAD: ??_7CModeSummonerLightningOrb@NCreatureMode@@6B@ (0x01282BDC) goes from 1 slot BAD to 12 slots OK (slot 0 ??_E bytes EQ with 0x008CC260), ??_7CAnimFilterOfGroup@@6B@ BAD -> 3 slots OK; left: ??_7CAnimFilterBase@@6B@ slot 2 ??_E NEQ, the same line the landed header recipe row 0x008CC0B0 gives
+008c35d0	GATE2 BAD, unchanged from HEAD line for line (signature respell only; the row-local one-slot models)
+008c3700	GATE2 BAD, unchanged from HEAD line for line (signature respell only; the row-local one-slot models)
+008d82b0	GATE2 BAD, unchanged from HEAD line for line (signature respell only; the row-local one-slot models)
+008d84f0	GATE2 BAD, unchanged from HEAD line for line (signature respell only; the row-local one-slot models)
+0094b530	GATE2 BAD, same kind as HEAD: the row-local class moves into NCreatureMode, so its one-slot vftable now carries the RTTI name ??_7CModeSitTavernStool@NCreatureMode@@6B@ (0x01292FF8, the data record this kit moves) and vtgate2 finds the retail table (HEAD: "retail vftable not found" under the global name); it reads short (1 slot of 4) like the sibling rows' one-slot models; ??_7CAnimFilterOfGroup@@6B@ line unchanged

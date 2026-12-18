@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00740640	??0CModeThunderLightningStorm@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740640	??0CModeThunderLightningStorm@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008cb1a0	?PerformAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ	?PerformAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ	??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z
+008cc180	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@PAVCThing@@0@Z	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008cc180	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@PAVCThing@@0@Z	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+0094b530	??0CModeSitTavernStool@@QAE@PAVCThing@@@Z	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeSitTavernStool@@6B@	??_7CModeSitTavernStool@NCreatureMode@@6B@

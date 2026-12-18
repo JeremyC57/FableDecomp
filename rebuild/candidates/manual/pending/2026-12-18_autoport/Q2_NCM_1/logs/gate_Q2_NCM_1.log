@@ -1,0 +1,6 @@
+[gate_slot] slot 2 20:03:40 <tools-worktree>/tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/autoport/gd_gate.sh Q2_NCM_1
+rc=0
+[step end] 20:08:05 +262s
+steps (s): 0=9 0b=3 0e=0 1=2 1e=0 1b=1 2=1 3=0 3d=90 3b=9 4=12 4b=0 4w=0 4p=0 5=25 6=9 6b=88 7=0 7c=2 7d=2 7b=1 8=8 9=0 10=0 total=262
+KIT_Q2_NCM_1_GATES_PASS
+GATE_EXIT 0

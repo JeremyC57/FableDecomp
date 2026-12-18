@@ -1,0 +1,10 @@
+old_symbol	target
+??0CModeThunderLightningStorm@NCreatureMode@@QAE@PAVCThing@@@Z	00740640
+?Alloc@CModeThunderLightningStorm@@QAEPAUundefined@@XZ	007428e0
+??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c35d0
+??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700
+??0CModeSummonerLightningOrb@NCreatureMode@@QAE@PAVCThing@@0@Z	008cc180
+??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	008d82b0
+??0CModeDragonRearUp@NCreatureMode@@QAE@PAVCThing@@M@Z	008d84f0
+?OnDeactivate@CModeThunderLightningStorm@@UAEXXZ	008df680
+??0CModeSitTavernStool@@QAE@PAVCThing@@@Z	0094b530

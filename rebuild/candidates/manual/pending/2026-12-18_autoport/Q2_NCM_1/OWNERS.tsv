@@ -1,0 +1,16 @@
+address	leaf
+006622d0	?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ
+0073a290	?Alloc@CModeScorpionKingExhausted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00740640	??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z
+007428e0	?Alloc@CModeThunderLightningStorm@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+008c1e80	?Initialise@CCreatureAction_BriarRoseIntoInvulnerable@@UAEXXZ
+008c1f70	?Initialise@CCreatureAction_BriarRoseInvulnerableTeleport@@UAEXXZ
+008c35d0	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+008c3700	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z
+008cb1a0	?PerformAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ
+008cc180	??0CModeSummonerLightningOrb@NCreatureMode@@QAE@AAVCThing@@0@Z
+008d82b0	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z
+008d84f0	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z
+008df680	?OnDeactivate@CModeThunderLightningStorm@NCreatureMode@@UAEXXZ
+008f39a0	?Initialise@CCreatureAction_DragonRearUpInto@@UAEXXZ
+0094b530	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z
