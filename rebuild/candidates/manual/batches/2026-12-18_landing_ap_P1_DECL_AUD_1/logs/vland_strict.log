@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00ca1360   WARN VENDOR_PROOF_MISMATCH tree xiph/vorbis-v1.0.1 of libvorbis-1.0.1 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca1360   RELOCATION_MATCH PASS   res2_forward
+
+WINS: 1
+  00ca1360 RELOCATION_MATCH libvorbis::@res2_forward@28

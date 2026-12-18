@@ -586,34 +586,7 @@ static __declspec(noinline) int __stdcall _01forward(vorbis_block *vb,vorbis_loo
 }
 }
 
-extern "C" int __fastcall res1_forward(vorbis_block *vb,vorbis_look_residue *vl,
-		 float **in,float **out,int *nonzero,int ch,
-		 long **partword){
-  int i,j,used=0,n=vb->pcmend/2;
-  for(i=0;i<ch;i++)
-    if(nonzero[i]){
-      if(out)
-	for(j=0;j<n;j++)
-	  out[i][j]+=in[i][j];
-      in[used++]=in[i];
-    }
 
-  if(used){
-    int ret=_01forward(vb,vl,in,used,partword,_encodepart);
-    if(out){
-      used=0;
-      for(i=0;i<ch;i++)
-	if(nonzero[i]){
-	  for(j=0;j<n;j++)
-	    out[i][j]-=in[used][j];
-	  used++;
-	}
-    }
-    return(ret);
-  }else{
-    return(0);
-  }
-}
 
 extern "C" void* __fastcall _vorbis_block_alloc(vorbis_block* vb, long bytes);   /* 0x00C8F0D0 block.c */
 

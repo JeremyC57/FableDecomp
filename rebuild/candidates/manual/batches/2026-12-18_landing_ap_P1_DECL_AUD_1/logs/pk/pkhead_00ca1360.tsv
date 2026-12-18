@@ -1,0 +1,3 @@
+# leaf @res2_forward@28  source_a=yes  
+EQ	EQ	00ca0ba0	a	static	579	579	y	y	__01forward@24
+NOADDR	NOADDR	-	-	strong	490	-	n	n	@res1_forward@28
