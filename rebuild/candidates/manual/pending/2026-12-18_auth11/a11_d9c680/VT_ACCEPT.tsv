@@ -1,0 +1,2 @@
+address	verdict
+00d9c680	slot 0 of ??_7CScriptGameResourceObjectMovieBase reads BAD only because its ??_G is the booked 46-byte debt copy (PK_DEBT, object-identical to 0x00D62480's); the same verdict r05 (0x00EB5D50) recorded

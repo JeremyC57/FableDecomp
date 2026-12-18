@@ -1,0 +1,2 @@
+auth11_a11	0x006E7B80	pick-any debt (copy)	add 0x00D9C680 (COrchardFarmFarmer::Main, auth11 kit a11_d9c680) to the nf340 line's emitters: ??1CScriptGameResourceObjectMovieBase@@UAE@XZ (25 B call form, leaf-referenced) object-identical to landed 0x00D62480's; the copy-EQ text moves the leaf (2015 v 2048)
+auth11_a11	0x006E7BD0	pick-any debt (copy)	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z (46 B) where retail is 87 B: emitted by 0x00D9C680 (auth11 kit a11_d9c680), object-identical to landed 0x00D62480's

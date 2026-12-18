@@ -1,0 +1,4 @@
+auth11 probe on the pass 32 text of 0x00D9C680 (HEAD 7d81a86893):
+base                                              Main RELOCATION_MATCH 2048; ??1MovieBase 25 NEQ (leaf-referenced), ??_GMovieBase 46 NEQ
+probe1 without FABLE_RETAIL_GRAVEYARD_SKELETON_MOVIE_CLEANUP_PASS31  Main DIFFER(2015v2048); ??1MovieBase 66 EQ, ??_G 87 EQ
+comdat_cmp v landed 0x00D62480 HEAD object: ??1MovieBase IDENTICAL, ??_GMovieBase IDENTICAL
