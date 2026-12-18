@@ -1,0 +1,3 @@
+start	length	name	evidence
+00905690	93	NCombatSequenceIsValidModules::IsToLoadRangedWeapon	MC1_NCSEQ_1: the landed 0x008B08B0 module-table store points here; 93 bytes to the final ret, int3 padding / the next row after
+00905c30	81	NCombatSequenceOnStartModules::OnStartContinueAiming	MC1_NCSEQ_1: the landed 0x008B08B0 module-table store points here; 81 bytes to the final ret, int3 padding / the next row after
