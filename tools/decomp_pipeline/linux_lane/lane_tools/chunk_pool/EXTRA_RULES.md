@@ -1111,3 +1111,11 @@ runs hport first; what it ports and proves goes in the kit, and the producer han
   proven body, descriptive line and evidence to the CODEX handoff. No new gate rule for ??_G alias copies.
 - Tool limits (respell_batch two-callee-pair leafeq cap, kit/lmap.py leaf-name $L key): lift the cap to any number of callee pairs
   that gate 7d proves, and key $L maps by the full mangled symbol. Delivered as a tested tools patch the coordinator commits.
+
+## 2026-12-18 coordinator ruling: an unreached pick-any copy a header port gains, identical to a landed emitter's (P3, 0x00549A00)
+A header port that makes a row emit a pick-any COMDAT copy HEAD's object lacks (here ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ,
+NEQ against its 5-byte retail home 0x00429B72) takes the 2026-11-24 debt rule, not a hold, when all hold: (1) nothing in the row's object
+reaches the copy except its own .debug$F / associative sections (no relocation from the leaf or any other code section); (2) a landed row
+outside the kit, or a row of the same kit that was already landed, already emits the identical copy (comdat_cmp IDENTICAL); (3) the kit carries
+a PK_DEBT / T3 emitter line and a `// Pick-any:` note in the row. respell_batch may accept such a gained copy behind an explicit flag that checks
+(1) and (2) and writes the PK_DEBT line; any other gained NEQ copy still reverts the row.
