@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0041ab00	?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ	pdb	Ego_r.pdb + FableWin.pdb ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ (non-virtual public member of the shared engine/NUISystem_CSprite.h); the row self already carries it; its only other spelling was the binder 0x0055C5B0 local model (global CSprite)	B

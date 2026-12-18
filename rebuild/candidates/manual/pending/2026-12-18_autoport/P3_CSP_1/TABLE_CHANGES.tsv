@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetDefaultGraphicIndex@CSprite@@QAEKXZ	0041ab00	0055c5b0	respell_batch P3_CSP_1: every binder of this spelling is respelt (0055c5b0)

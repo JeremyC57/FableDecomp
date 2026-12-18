@@ -1,0 +1,39 @@
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_TurnToPointer_0055c5b0.cpp b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_TurnToPointer_0055c5b0.cpp
+index 934948423e..1ec8a80f82 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMouseCursor_TurnToPointer_0055c5b0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMouseCursor_TurnToPointer_0055c5b0.cpp
+@@ -1,7 +1,13 @@
+ // NUISystem::CMouseCursor::TurnToPointer() -- show the default pointer: the sprite's default graphic index (CSprite::GetDefaultGraphicIndex @ 0x0041AB00) handed to the virtual SetGraphicIndex (slot 145, +0x244)
+ // Leaf: ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0055C5B0, length 23 bytes.
+-// Callees: CSprite::GetDefaultGraphicIndex @ 0x0041AB00, then `call [vt+244h]` on `this`. Vtable slot 151 of NUISystem::CMouseCursor is this function. Shape: the vptr read into edi before the index call, `ret`.
++// Callees: NUISystem::CSprite::GetDefaultGraphicIndex @ 0x0041AB00 (Ego_r.pdb / FableWin.pdb ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ, the shared
++//   engine/NUISystem_CSprite.h member, reached through the row-local model's `this`), then `call [vt+244h]` on `this`. Vtable slot 151 of NUISystem::CMouseCursor is this function. Shape: the vptr read into edi before the index call, `ret`.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CSprite.h"
+ struct CSprite {
+     virtual void v000();
+     virtual void v001();
+@@ -149,16 +155,15 @@ struct CSprite {
+     virtual void v143();
+     virtual void v144();
+     virtual void SetGraphicIndex(unsigned long index);   // slot 145 (+0x244)
+-    unsigned long GetDefaultGraphicIndex();        // 0x0041AB00
+ };
+ 
+ namespace NUISystem {
+-class CMouseCursor : public CSprite { public:
++class CMouseCursor : public ::CSprite { public:
+     virtual void TurnToPointer();
+ };
+ 
+ void CMouseCursor::TurnToPointer()
+ {
+-    SetGraphicIndex(GetDefaultGraphicIndex());
++    SetGraphicIndex(reinterpret_cast<NUISystem::CSprite*>(this)->NUISystem::CSprite::GetDefaultGraphicIndex());
+ }
+ }
+\ No newline at end of file

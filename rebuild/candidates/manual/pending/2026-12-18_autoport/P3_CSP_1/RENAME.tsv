@@ -1,0 +1,2 @@
+old	new	address	note
+?GetDefaultGraphicIndex@CSprite@@QAEKXZ	?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ	0055c5b0	the call / reference to 0x0041AB00 (respell_batch)
