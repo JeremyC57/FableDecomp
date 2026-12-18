@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_GCIsThingAlive@NScript@@UAEPAXI@Z	00cdf160	00eb55d0	auth11 a11_eb55d0: slot 2 of the CIsThingAlive vftable 0x012C32F0 that the row stores; the landed self 0x00CDF160 (Leaf ??_GCIsThingAlive@NScript@@UAEPAXI@Z)

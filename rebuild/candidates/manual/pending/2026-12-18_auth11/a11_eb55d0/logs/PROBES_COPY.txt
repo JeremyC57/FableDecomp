@@ -1,0 +1,6 @@
+auth11 probes on the pass 32 text of 0x00EB55D0 (HEAD 7d81a86893), q.py + pk_all on the row object:
+base (FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31, ~CIsThingAlive declared)  Main RELOCATION_MATCH 370; ??_GCIsThingAlive 30 B (NOADDR, reached)
+probe1 FABLE_RETAIL_CISTHINGALIVE_BANDIT_OWNERS_PASS27 (forced dtor, depth 2)  Main DIFFER(378v370); ??_G 45 B; ??1 25 B NEQ
+probe2 row-local `inline CIsThingAlive::~CIsThingAlive() {}`                   Main DIFFER(378v370); ??_G 45 B; ??1 25 B NEQ
+probe3 row-local FABLE_FORCEINLINE ~CIsThingAlive                              Main DIFFER(378v370); ??_G 45 B; ??1 25 B NEQ
+comdat_cmp ??_GCIsThingAlive (base object) v landed HEAD objects: 00ebe620 IDENTICAL, 00e70460 IDENTICAL, 00eed6b0 IDENTICAL, 00d05a60 DIFFERENT

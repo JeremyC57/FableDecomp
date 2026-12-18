@@ -1,0 +1,2 @@
+address	verdict
+00eb55d0	vtgate2 finds no RTTI vftable for the two predicate classes (no RTTI locator); checked by hand v retail: ??_7CIsThingAlive 0x012C32F0 = 00cdf120 ??R / 00cdf130 Clone / 00cdf160 ??_G (row slots ??R, Clone, ??_E alias), ??_7CPredicateBase 0x012C2FF4 = _purecall x2 / 00cddb40 ??_G (row slots __purecall x2, ??_E alias)
