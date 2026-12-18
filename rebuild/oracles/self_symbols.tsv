@@ -17588,9 +17588,9 @@ address	symbol	status	leaf_given
 009cba70	?AdjustUpdateEntries@CBankFile@@MAEKXZ	MATCH	?AdjustUpdateEntries@CBankFile@@MAEKXZ
 009cbb80	?GetAlignment@CBankFile@@QBEKXZ	MATCH	?GetAlignment@CBankFile@@QBEKXZ
 009cbb90	?Align@CBankFile_Retail@@QAEKK@Z	MATCH	Align
-009cbbf0	?CBankFile_NotifyBankSize@@YGXHH@Z	MATCH	NotifyBankSize
+009cbbf0	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	MATCH	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
 009cbc00	?NotifyBankOpened@CBankFile@@MAEXXZ	MATCH	?NotifyBankOpened@CBankFile@@MAEXXZ
-009cbc10	?CBankFile_NotifyEntryUpdated@@YGXHHH@Z	MATCH	NotifyEntryUpdated
+009cbc10	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	MATCH	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
 009cbc20	?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z	MATCH	?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z
 009cbc30	?NotifyEntryRemoved@CBankFile@@MAEXK@Z	MATCH	?NotifyEntryRemoved@CBankFile@@MAEXK@Z
 009cbc40	?IsDiskFile@CBankFile@@MAE_NKK@Z	MATCH	?IsDiskFile@CBankFile@@MAE_NKK@Z
@@ -17625,7 +17625,7 @@ address	symbol	status	leaf_given
 009cd850	?CloseEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?CloseEntries@CBankFile@@AAEXXZ
 009ce360	_CBankFile_Close	RELOCATION_MATCH	_CBankFile_Close
 009ce8d0	?BeginUpdateEntries@CBankFile@@QAEXXZ	RELOCATION_MATCH	BeginUpdateEntries
-009cea70	?EndUpdateEntries@CBankFile_Retail@@QAEXXZ	RELOCATION_MATCH	EndUpdateEntries
+009cea70	?EndUpdateEntries@CBankFile@@QAEXXZ	RELOCATION_MATCH	?EndUpdateEntries@CBankFile@@QAEXXZ
 009d0630	?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ	RELOCATION_MATCH	RebuildFreeList
 009d0ef0	?FindEmptyBlockOffset@CBankFile_Retail@@QAEKK@Z	RELOCATION_MATCH	FindEmptyBlockOffset
 009d0fc0	?GetAllocatedBlockSize@CBankFile_Retail@@QAEKK@Z	RELOCATION_MATCH	GetAllocatedBlockSize
@@ -31082,3 +31082,4 @@ address	symbol	status	leaf_given
 00a84e20	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 004fc150	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z	MATCH	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
 0057a5be	?SoberUp@CTCHeroStats@@QAEXXZ	RELOCATION_MATCH	?SoberUp@CTCHeroStats@@QAEXXZ
+009d0380	?ReadRecoveryFile@CBankFile@@AAE_NK@Z	RELOCATION_MATCH	?ReadRecoveryFile@CBankFile@@AAE_NK@Z

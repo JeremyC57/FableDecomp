@@ -1,7 +1,7 @@
 // CBankFile::ReadRecoveryFile(unsigned long validation) -- reload the entry list from the bank's recovery file: false when the file
 //   is missing, its "BREC" signature does not match or its validation word differs from `validation`; otherwise read the two
 //   entry-list words and hand the stream to ReadEntryList
-// Leaf: ?ReadRecoveryFile@CBankFile_Retail@@QAE_NK@Z
+// Leaf: ?ReadRecoveryFile@CBankFile@@AAE_NK@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009D0380, 679 bytes, ret 4; PDB ?ReadRecoveryFile@CBankFile@@AAE_NK@Z. Flags: /GS (cookie
 //   0x0139C8A8, check 0x00BFE9F9; char signature[5] from "BREC" 0x0129B59C, as the landed WriteRecoveryFile 0x009CDF50 writes it).
@@ -35,14 +35,16 @@
 #include "engine/CFileDataInputStream.h"
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
-struct CBankFile_Retail {
-    virtual void s0();
-    CWideString GetRecoveryFilePath();                 // 0x009CBFE0
-    bool ReadEntryList(CFileDataInputStream& stream, unsigned long a, unsigned long b);   // 0x009CFBC0
-    bool ReadRecoveryFile(unsigned long validation);
-};
+// P2_BF_1: defined on the shared engine/CBankFile.h (READENTRIES_PASS26 + READFILEINFORMATION_PASS29 declare the private ReadEntryList /
+//   ReadRecoveryFile, RECOVERYFILEPATH the private GetRecoveryFilePath), the Ego_r.pdb / FableWin.pdb spelling ?ReadRecoveryFile@CBankFile@@AAE_NK@Z;
+//   was the row-local CBankFile_Retail stand-in (QAE).
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_READENTRIES_PASS26
+#define FABLE_RETAIL_CBANKFILE_READFILEINFORMATION_PASS29
+#define FABLE_RETAIL_CBANKFILE_RECOVERYFILEPATH
+#include "engine/CBankFile.h"
 
-bool CBankFile_Retail::ReadRecoveryFile(unsigned long validation)
+bool CBankFile::ReadRecoveryFile(unsigned long validation)
 {
     CWideString path = GetRecoveryFilePath();
     if (CAFile::PathExists(path)) {

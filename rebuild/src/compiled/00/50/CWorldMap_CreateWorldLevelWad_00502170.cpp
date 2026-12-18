@@ -1,7 +1,7 @@
 // CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile) -- development build step:
 // when both WAD-building switches are on, read the level list from the world file, open the WAD bank for writing and
 // add every real level (from index 1) and its thing file to it, then close the bank
-// Leaf: CreateWorldLevelWad
+// Leaf: ?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00502170, 383 bytes, `ret 8`. PDB ?CreateWorldLevelWad@CWorldMap@@QAEXABVCW...
 // Callees: CWorldMap::GetLevelFilesFromWorldFile(const CWideString&, vector<CWideString>&) 0x00501D30,
 //   CCharString(const char*, long) 0x0099EBF0 / ~ 0x0099EAE0, the __fastcall DisplayProgress(const CCharString&, float,
@@ -52,7 +52,6 @@ public:
     CBankFileAsync();                                   // 0x009D5F80
     virtual ~CBankFileAsync();                          // 0x009D6490
     void OpenFileReadWrite(const CWideString& name, unsigned long flags, unsigned long blockSize);   // 0x009D5200
-    void EndUpdateEntries();                            // 0x009CEA70
     virtual void Close();                               // 0x009D58A0 ?Close@CBankFileAsync@@UAEXXZ (Ego_r.pdb / FableWin.pdb: virtual)
     unsigned char _body[0x164 - 4];
 };
@@ -80,7 +79,7 @@ void CWorldMap::GetLevelFilesFromWorldFile(const CWideString& worldFile, vector<
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x009CE8D0 ?BeginUpdateEntries@CBankFile@@QAEXXZ (was ?BeginUpdateEntries@CBankFileAsync@@QAEXXZ)
-class CBankFile { public: void BeginUpdateEntries(); };
+class CBankFile { public: void BeginUpdateEntries(); void EndUpdateEntries(); };  // P2_BF_1: 0x009CEA70 ?EndUpdateEntries@CBankFile@@QAEXXZ (Ego_r.pdb / FableWin.pdb; was ?EndUpdateEntries@CBankFileAsync@@QAEXXZ)
 void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideString& wadFile)
 {
     if (!GAllowDataGeneration || !g_WADBuildLevels)
@@ -99,6 +98,6 @@ void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideStr
         CWideString thingFile = CWorldMap::GetThingFilenameFromLevelFilename(levelFiles[i]);
         bank.AddFile(thingFile);
     }
-    bank.EndUpdateEntries();
+    reinterpret_cast<CBankFile*>(&(bank))->EndUpdateEntries();
     bank.Close();
 }

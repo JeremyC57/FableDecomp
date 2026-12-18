@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15799 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 952 landed candidate objects
+orphan check: symbol cache 952 hits, 0 compiled ($S/orphan_cache)
+  ?Align@CBankFileAsyncRetail@@QAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBankFile_NotifyBankSize@@YGXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBankFile_NotifyEntryUpdated@@YGXHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EndUpdateEntries@CBankFileAsync@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EndUpdateEntries@CBankFile_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EndUpdateEntries@CGraphicDataBank@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EntryExists@CLipSyncDataBank@@QBE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEntryDataSize@CBankFileAsync@@QBEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRecoveryFilePath@CBankFile_Retail@@QAE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRecoveryFilePath@CBankFile_Retail@@QBE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReadEntryList@CBankFile_Retail@@QAE_NAAVCFileDataInputStream@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteFileInformation@CBankFile_Retail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,5 +1,5 @@
 // CEngineSurfaceCompositionManager::AddCustomMorphTexture(CTexture& texture, const CCharString& name) -- reopen the custom texture bank for update, add an entry for `name` (with a default graphic state block) if it has none, copy the texture into a power-of-two compressed texture clamped to the composite size limits, generate its mips, write it to the bank entry, reopen the bank read-only with the engine's texture manager and return the entry index tagged as a composed handle (top bit)
-// Leaf: AddCustomMorphTexture
+// Leaf: ?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z
 // Grade: RELOCATION_MATCH -- moved onto the shared engine/CCountedPointer.h (was DIFFER 1009v1042 with the local
 //   counted-pointer model)
 // Layout: local model; retail offsets: CustomTextureBankFile +0x6a4 (CGraphicDataBank: CBankFile vptr +0, Size +4), CustomTextureBankFileName +0x9b8,
@@ -83,7 +83,7 @@ class CTexture { public:
 class CTextureManager;
 // Naming (NF481 gen): 0x009CE8D0 ?BeginUpdateEntries@CBankFile@@QAEXXZ (was ?BeginUpdateEntries@CGraphicDataBank@@QAEXXZ, MEMBER); 0x009CCDC0 ?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z (was ?FindEntry@CGraphicDataBank@@QAEKABVCCharString@@@Z, MEMBER)
 class CCharString;  // NF481: forward declaration
-class CBankFile { public: void BeginUpdateEntries(void); public: unsigned long FindIndexBySymbol(CCharString const &) const; };  // NF481: PDB declaration (bodiless, r3)
+class CBankFile { public: void BeginUpdateEntries(void); void EndUpdateEntries(void); public: unsigned long FindIndexBySymbol(CCharString const &) const; };  // NF481: PDB declaration (bodiless, r3); P2_BF_1: 0x009CEA70 ?EndUpdateEntries@CBankFile@@QAEXXZ (was ?EndUpdateEntries@CGraphicDataBank@@QAEXXZ)
 // NF481: CBankFile member declared in the declaration above
 class CGraphicDataBank { public:
     virtual void v00();
@@ -96,7 +96,6 @@ class CGraphicDataBank { public:
     unsigned char _pad[0x278];
     CCountedPointer<CTextureManager> TextureManager;    // +0x280
     void BeginUpdateEntries();                          // 0x009CE8D0
-    void EndUpdateEntries();                            // 0x009CEA70
     unsigned long FindEntry(const CCharString& symbol); // 0x009CCDC0
     void AddEntry(const CCharString& symbol, unsigned long type, const CCharString& filename, CCountedPointer<CBankStateBlock> state);   // 0x009CD620
     void SetTextureManager(const CCountedPointer<CTextureManager>& manager);   // 0x009FD870
@@ -184,7 +183,7 @@ unsigned long CEngineSurfaceCompositionManager::AddCustomMorphTexture(CTexture& 
     composite.GetSurfaceLevel(0).CopyFromSurface(0, texture.GetSurfaceLevel(0), 0, (unsigned long)-1);
     composite.GenerateMipmaps(5, 0);
     WriteTextureToBank(composite, CustomTextureBankFile, index, hasAlpha);
-    CustomTextureBankFile.EndUpdateEntries();
+    reinterpret_cast<CBankFile*>(&(CustomTextureBankFile))->EndUpdateEntries();
     CustomTextureBankFile.Close();
     CustomTextureBankFile.OpenFileReadOnly(CustomTextureBankFileName, 0x48);
     CustomTextureBankFile.SetTextureManager(NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0)->GetPTextureManager());

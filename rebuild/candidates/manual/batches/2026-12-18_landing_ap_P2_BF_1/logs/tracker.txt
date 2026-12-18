@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	009cbbf0	rtti_identified	->	agree_pdb	1	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+MOVE	009cbc10	rtti_identified	->	agree_pdb	1	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+MOVE	009cbfe0	split_fixable	->	agree_pdb	1	?GetRecoveryFilePath@CBankFile@@AAE?AVCWideString@@XZ
+MOVE	009cc190	split_fixable	->	agree_pdb	1	?EntryExists@CBankFile@@QBE_NK@Z
+MOVE	009cc240	split_fixable	->	agree_pdb	1	?GetEntryDataSize@CBankFile@@QBEKK@Z
+MOVE	009ce370	split_fixable	->	agree_pdb	1	?WriteFileInformation@CBankFile@@AAEX_N@Z
+MOVE	009cea70	split_fixable	->	agree_pdb	1	?EndUpdateEntries@CBankFile@@QAEXXZ
+MOVE	009cfbc0	split_fixable	->	agree_pdb	1	?ReadEntryList@CBankFile@@AAE_NAAVCFileDataInputStream@@KK@Z
+MOVE	009d0380	split_fixable	->	agree_pdb	1	?ReadRecoveryFile@CBankFile@@AAE_NK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

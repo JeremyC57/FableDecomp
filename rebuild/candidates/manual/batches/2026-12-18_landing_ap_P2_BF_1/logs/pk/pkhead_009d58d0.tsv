@@ -1,0 +1,6 @@
+# leaf ?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0SCountBlock@@QAE@PAXP6IX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??0CBankFileAsyncEntry@@QAE@PAVCBankFileAsync@@K@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??0?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@PAVCBankFileAsyncEntry@@P6IXPAX@Z@Z
+EQ	EQ	009d69a0	b	pickany	25	25	n	n	??0?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@ABV0@@Z
+NEQ	NEQ	009c9fc0	b	pickany	40	53	n	n	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ

@@ -13,6 +13,7 @@
 //   FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL); was the derived CMovableResourcePoolCalls view.
 #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+#define FABLE_RETAIL_CBANKFILE_ALIGN   // P2_BF_1: ?Align@CBankFile@@QBEKK@Z 0x009CBB90 (Ego_r.pdb / FableWin.pdb), inherited by the async bank
 #include "engine/CBankFile.h"
 #define CCriticalSectionLock CCriticalSectionLockPdb
 #include "engine/CCriticalSectionLock.h"
@@ -30,14 +31,10 @@ struct CCriticalSectionLock : CCriticalSectionLockPdb {
     CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly); // 0x00A62920 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
     ~CCriticalSectionLock(); // 0x00A629A0
 };
-struct CBankFileAlign : CBankFile {
-    unsigned long Align(unsigned long size); // 0x009CBB90
-};
 extern unsigned long g_GlobalMemoryFlags; // 0x013CA868
-struct CBankFileAsyncRetail {
-    unsigned char _pad[0x14c];
+struct CBankFileAsyncRetail : CBankFile {                     // the retail async bank: CBankFile (0x110) and its own state
+    unsigned char _pad_0x110[0x14c - sizeof(CBankFile)];
     _RTL_CRITICAL_SECTION CriticalSection; // +0x14c, retail async-bank view
-    unsigned long Align(unsigned long size); // 0x009CBB90, inherited CBankFile method
 };
 class CBankFileAsyncData { public:
     void* __primaryVftable; // +0, primary object view evidenced by native constructor

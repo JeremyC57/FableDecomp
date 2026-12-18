@@ -1,3 +1,4 @@
+// Leaf: ?EndUpdateEntries@CBankFile@@QAEXXZ
 // CBankFile::EndUpdateEntries() -- finish an update pass: a retail-mode bank just closes its file; otherwise write the file information block, delete the crash-recovery file if one exists and clear the solid / updating flags
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009CEA70, 108 bytes (+4 int3), __fastcall, no arguments.
 // Callees: CDiskFile virtual slot 2 (Close), CBankFile::WriteFileInformation(bool) 0x009CE370,
@@ -8,50 +9,26 @@
 // from +0x38 on): BankFile_Data +0x7C, RetailMode +0x8C, Solid +0x8F, UpdatingFlag +0x95.
 // Shape: the retail-mode arm returns early with its own epilogue; the recovery path is a named local in
 // the `push ecx` frame word, scoped so its destructor runs before the two flag stores.
-typedef unsigned short wchar16;
-extern "C" __declspec(dllimport) int __stdcall DeleteFileW(const wchar16* fileName);
+// Header port (kit P2_BF_1): the row-local CBankFile_Retail / CDiskFileCalls / CWideString / CAFile models are replaced by the shared
+//   engine/CBankFile.h (retail layout: BankFile_Data +0x7C as CDiskFileWin32*, RetailMode +0x8C, Solid +0x8F, UpdatingFlag +0x95; ENTRIES +
+//   EDITOR_ENTRY_UPDATE declare EndUpdateEntries, WRITEFILEINFORMATION_DECL / RECOVERYFILEPATH the private callees), engine/CDiskFileWin32.h
+//   (Close, vtable slot 2) and engine/CAFile.h (static PathExists). Callees take their Ego_r.pdb / FableWin.pdb spellings
+//   ?WriteFileInformation@CBankFile@@AAEX_N@Z and ?GetRecoveryFilePath@CBankFile@@AAE?AVCWideString@@XZ (was a const QBE stand-in).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CBANKFILE_ENTRIES
+#define FABLE_RETAIL_CBANKFILE_EDITOR_ENTRY_UPDATE
+#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION_DECL
+#define FABLE_RETAIL_CBANKFILE_RECOVERYFILEPATH
+#include "fable_string.h"
+#include "engine/CAFile.h"
+#include "engine/CDiskFileWin32.h"
+#include "engine/CBankFile.h"
+extern "C" __declspec(dllimport) int __stdcall DeleteFileW(const wchar_t* fileName);
 
-class CWideString {
-public:
-    void* m_pData;
-    CWideString(const CWideString& other);
-    ~CWideString();                                 // 0x0099B510
-    const wchar16* GetAsCharArray() const;                // 0x0099AF10
-};
-
-class CAFile {
-public:
-    static bool __fastcall PathExists(const CWideString&);   // 0x00999230
-};   // 0x00999230
-
-struct CDiskFileCalls {
-    virtual void v00();
-    virtual void v01();
-    virtual void Close();                           // slot 2 (+0x08)
-};
-
-struct CBankFile_Retail {                        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
-    void*                     __vftable;            // +0x00
-    unsigned long             Size;                 // +0x04
-    unsigned char             _arrays[0x70];        // +0x08 Symbols .. PackedValid
-    unsigned long             OpenFlags;            // +0x78
-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
-    void*                     BankFile_Info;        // +0x80
-    void*                     Filename_PStringData; // +0x84 CWideString
-    void*                     BankHandle_PStringData; // +0x88 CCharString
-    bool                      RetailMode;           // +0x8c
-    bool                      ReadOnly;             // +0x8d
-    bool                      WrittenToFile;        // +0x8e
-    bool                      Solid;                // +0x8f
-    unsigned long             ChangeCount;          // +0x90
-    bool                      FileValid;            // +0x94
-    bool                      UpdatingFlag;         // +0x95
-    void WriteFileInformation(bool flush);          // 0x009CE370
-    CWideString GetRecoveryFilePath() const;        // 0x009CBFE0
-    void EndUpdateEntries();
-};
-
-void CBankFile_Retail::EndUpdateEntries()
+void CBankFile::EndUpdateEntries()
 {
     if (RetailMode) {
         BankFile_Data->Close();

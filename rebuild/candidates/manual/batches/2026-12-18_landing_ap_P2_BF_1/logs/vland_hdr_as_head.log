@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00502170   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00502170   WARN SHARED_HEADER_AVAILABLE CWADBank (engine/CWADBank.h)
+00502170   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00502170   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00502170   WARN RELOC_NAME: ?GetDefaultBankBlockSize@@YAKXZ -> 00997b30 labelled '_global::ReturnConst_2048_00997b30'
+00502170   RELOCATION_MATCH PASS   CreateWorldLevelWad
+009cea70   RELOCATION_MATCH PASS   EndUpdateEntries
+009d52d0   WARN SHARED_HEADER_AVAILABLE CCriticalSectionLock (engine/CCriticalSectionLock.h)
+009d52d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+009d52d0   RELOCATION_MATCH PASS   SetupBuffer
+009d58d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+009d58d0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009d58d0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009d58d0   WARN RELOC_NAME: ?DeleteBankFileAsyncEntry@@YIXPAX@Z -> 009d6a60 labelled '_global::DeleteViaVtable0_009d6a60'
+009d58d0   RELOCATION_MATCH PASS   GetAsyncEntry
+00a42ac0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42ac0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42ac0   RELOCATION_MATCH PASS   BeginLoadingEntry
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CGraphicBankStateBlock (engine/CGraphicBankStateBlock.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2c4e0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2c4e0   RELOCATION_MATCH PASS   AddCustomMorphTexture
+
+WINS: 6
+  00502170 RELOCATION_MATCH CWorldMap::?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+  009cea70 RELOCATION_MATCH CBankFile::?EndUpdateEntries@CBankFile@@QAEXXZ
+  009d52d0 RELOCATION_MATCH CBankFileAsyncData::?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+  009d58d0 RELOCATION_MATCH CBankFileAsync::?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+  00a42ac0 RELOCATION_MATCH CLipSyncDataBank::?BeginLoadingEntry@CLipSyncDataBank@@QAEXK@Z
+  00b2c4e0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z

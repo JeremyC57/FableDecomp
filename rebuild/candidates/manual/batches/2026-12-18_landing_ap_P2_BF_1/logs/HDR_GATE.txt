@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp: 1 declarations added to the local model of CBankFile, which has a shared header
+NOTE	rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_AddCustomMorphTexture_00b2c4e0.cpp: 1 declarations added to the local model of CBankFile, which has a shared header

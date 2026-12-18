@@ -393,6 +393,20 @@ public:
     // the landed CBankFile::Align), out of line. Declaration only.
     unsigned long Align(unsigned long size) const;                       // 0x009CBB90
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_RECOVERYFILEPATH
+    // Opt-in (kit P2_BF_1, row 0x009D0380 ReadRecoveryFile; the includer provides CWideString, e.g. fable_string.h with FABLE_RETAIL_CWIDESTRING):
+    // Ego_r.pdb / FableWin.pdb ?GetRecoveryFilePath@CBankFile@@AAE?AVCWideString@@XZ (private, out of line at retail 0x009CBFE0). Declaration only.
+private:
+    CWideString GetRecoveryFilePath();                                   // 0x009CBFE0
+public:
+#endif
+#if defined(FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION_DECL) && !defined(FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION)
+    // Opt-in (kit P2_BF_1, row 0x009CEA70 EndUpdateEntries): the private ?WriteFileInformation@CBankFile@@AAEX_N@Z (Ego_r.pdb / FableWin.pdb,
+    // retail 0x009CE370) for a TU that keeps the opaque BankFile / Filename members (the WRITEFILEINFORMATION opt-in declares it otherwise).
+private:
+    void WriteFileInformation(bool is_valid);                            // 0x009CE370
+public:
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
     // Retail opt-in (chunk 1021, row 0x00BEC680 CEngineInternalPrimitiveMeshBase::CollectStats): Ego_r.pdb
     // ?GetEntryDataSize@CBankFile@@QBEKK@Z (0x00B19F40 = retail 0x009CC240, next to GetEntryDataType 0x009CC210), out of line.

@@ -1,0 +1,8 @@
+00b2c4e0.obj ??_7CGraphicBankStateBlock@@6B@ retail 0129c888 slots 2 BAD notes 0
+  0 BAD 00a00920 ?v00@CGraphicBankStateBlock@@UAEXXZ want ??_GCBankStateBlock@@UAEPAXI@Z;ScalarDeletingDestructor
+  1 BAD 009fcef0 ?GetDefault@CGraphicBankStateBlock@@UAEXAAUCBankStateBlock@@@Z want ?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z
+  RETAIL_LONGER next dword 00a00940 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 2 emitted (our table is short)
+00b2c4e0.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 BAD notes 0
+  0 BAD 0041c9c0 ?v00@CSurface@@UAEXXZ want ??_ECSurface@@UAEPAXI@Z;??_GCSurface@@UAEPAXI@Z
+GATE2 BAD

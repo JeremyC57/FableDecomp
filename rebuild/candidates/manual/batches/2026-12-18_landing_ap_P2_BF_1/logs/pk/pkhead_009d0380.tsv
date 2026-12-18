@@ -1,0 +1,9 @@
+# leaf ?ReadRecoveryFile@CBankFile_Retail@@QAE_NK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAFile@@QAE@XZ
+NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+EQ	EQ	004192b0	c	pickany	30	30	n	n	??_GCAFile@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	00415c30	b,c	pickany	30	30	n	n	??0CDiskFileWin32@@QAE@XZ
+EQ	EQ	00401670	b,c	pickany	4	4	n	y	?GetLength@CDiskFileWin32@@UBEJXZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	y	??_GCDiskFileWin32@@UAEPAXI@Z

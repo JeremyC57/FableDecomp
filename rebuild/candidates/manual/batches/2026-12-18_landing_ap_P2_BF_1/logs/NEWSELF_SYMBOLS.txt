@@ -1,0 +1,4 @@
+?EndUpdateEntries@CBankFile@@QAEXXZ
+?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+?ReadRecoveryFile@CBankFile@@AAE_NK@Z

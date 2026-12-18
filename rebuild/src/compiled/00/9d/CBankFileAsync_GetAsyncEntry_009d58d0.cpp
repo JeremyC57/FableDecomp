@@ -11,6 +11,10 @@
 //   return p;` -- no NRVO, so the named local is copied into the hidden slot (add-reference) and destroyed (release):
 //   the merged `inc ecx ; mov eax,ecx ; dec eax` with both count stores kept. The inlined entry constructor calls
 //   GetEntryDataSize on the bank still in edi and re-reads the stored member for Align (as in 0x009D5260).
+#define FABLE_RETAIL_CBANKFILE_ALIGN
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
+#include "engine/CBankFile.h"
+
 struct CBase {                       // the 4-slot root at 0x0099A2F0, stores vtable 0x0129A7C4
     virtual void v00();
     virtual void v01();
@@ -64,9 +68,9 @@ class CCountedPointer { public:
     }
 };
 
-class CBankFileAsync { public:
-    unsigned long GetEntryDataSize(unsigned long index) const;   // 0x009CC240 (CBankFile)
-    unsigned long Align(unsigned long size) const;               // 0x009CBB90 (CBankFile)
+// P2_BF_1: the bank's GetEntryDataSize / Align are the inherited CBankFile members of the shared engine/CBankFile.h (Ego_r.pdb / FableWin.pdb
+//   ?GetEntryDataSize@CBankFile@@QBEKK@Z 0x009CC240, ?Align@CBankFile@@QBEKK@Z 0x009CBB90); were CBankFileAsync-spelt stand-ins.
+class CBankFileAsync : public CBankFile { public:
     CCountedPointer<CBankFileAsyncEntry> GetAsyncEntry(unsigned long index);
 };
 

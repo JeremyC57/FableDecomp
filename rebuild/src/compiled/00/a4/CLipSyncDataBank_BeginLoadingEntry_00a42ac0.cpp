@@ -1,3 +1,4 @@
+// Leaf: ?BeginLoadingEntry@CLipSyncDataBank@@QAEXK@Z
 // CLipSyncDataBank::BeginLoadingEntry(unsigned long index) -- when the bank entry exists and its record (8-byte entries at +0x164) has no object yet, start the record's asynchronous load
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A42AC0, length 42 bytes.
 // Callees: CBankFile::EntryExists(unsigned long) @ 0x009CC190 (on `this`), CLipSyncDataBankEntry::BeginLoading(unsigned long, CLipSyncDataBank*) @ 0x00A42980
@@ -6,6 +7,8 @@
 // the lip-sync bank's); the entries live at +0x164 of the retail layout (first word of a CArray).
 // agentNF20 (2026-11-11): BeginLoading is Ego_r.pdb / FableWin.pdb ?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z
 //   (private: the bank is the friend that calls it; unsigned long index, the bank by reference).
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#include "engine/CBankFile.h"
 class CLipSyncDataBank;
 
 class CLipSyncDataBankEntry { public:                     // 8 bytes: the counted object pointer and a word
@@ -16,11 +19,11 @@ private:
     void BeginLoading(unsigned long index, CLipSyncDataBank& bank);   // 0x00A42980
 };
 
-class CLipSyncDataBank { public:
-    void*                  __vftable;              // +0x000
-    unsigned char          _bankFile[0x164 - 4];   // +0x004 .. +0x164: CBankFile and the bank state
+// P2_BF_1: the bank derives the shared engine/CBankFile.h (0x110 bytes, its vftable word first); EntryExists is the inherited out-of-line
+//   ?EntryExists@CBankFile@@QBE_NK@Z 0x009CC190 (Ego_r.pdb / FableWin.pdb; FABLE_RETAIL_CBANKFILE_ENTRYQUERY), was a CLipSyncDataBank stand-in.
+class CLipSyncDataBank : public CBankFile { public:
+    unsigned char          _bank_0x110[0x164 - sizeof(CBankFile)];   // +0x110 .. +0x164: the bank state
     CLipSyncDataBankEntry* m_pEntries;             // +0x164 CArray<CLipSyncDataBankEntry>::m_pFirst
-    bool EntryExists(unsigned long index) const;   // 0x009CC190 (CBankFile)
     void BeginLoadingEntry(unsigned long index);
 };
 

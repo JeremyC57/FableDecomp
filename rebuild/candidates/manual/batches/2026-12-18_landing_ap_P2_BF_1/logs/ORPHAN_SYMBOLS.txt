@@ -1,0 +1,12 @@
+?Align@CBankFileAsyncRetail@@QAEKK@Z	009cbb90
+?CBankFile_NotifyBankSize@@YGXHH@Z	009cbbf0
+?CBankFile_NotifyEntryUpdated@@YGXHHH@Z	009cbc10
+?EndUpdateEntries@CBankFileAsync@@QAEXXZ	009cea70
+?EndUpdateEntries@CBankFile_Retail@@QAEXXZ	009cea70
+?EndUpdateEntries@CGraphicDataBank@@QAEXXZ	009cea70
+?EntryExists@CLipSyncDataBank@@QBE_NK@Z	009cc190
+?GetEntryDataSize@CBankFileAsync@@QBEKK@Z	009cc240
+?GetRecoveryFilePath@CBankFile_Retail@@QAE?AVCWideString@@XZ	009cbfe0
+?GetRecoveryFilePath@CBankFile_Retail@@QBE?AVCWideString@@XZ	009cbfe0
+?ReadEntryList@CBankFile_Retail@@QAE_NAAVCFileDataInputStream@@KK@Z	009cfbc0
+?WriteFileInformation@CBankFile_Retail@@QAEX_N@Z	009ce370

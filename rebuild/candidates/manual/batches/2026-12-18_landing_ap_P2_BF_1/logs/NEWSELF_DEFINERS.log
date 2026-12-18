@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 957 landed candidate objects
+orphan check: symbol cache 957 hits, 0 compiled ($S/orphan_cache)
+  ?EndUpdateEntries@CBankFile@@QAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReadRecoveryFile@CBankFile@@AAE_NK@Z: 1 landed objects define or reference it, 1 not cleared

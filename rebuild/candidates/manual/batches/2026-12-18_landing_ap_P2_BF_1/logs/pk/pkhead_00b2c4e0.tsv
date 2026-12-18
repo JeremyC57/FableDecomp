@@ -1,0 +1,22 @@
+# leaf ?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetGraphicBank@CEngineResourceManager@@QAEPAVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetNoABits@CPixelFormat@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CPixelFormatSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSurface@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	125	-	n	n	?HighestSetBit@@YAJK@Z
+NOADDR	NOADDR	-	-	pickany	161	-	n	n	?NextPowerOfTwo@@YAKK@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCTextureManager@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCTextureManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@UCBankStateBlock@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCBankStateBlock@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@UCBankStateBlock@@@@QBEPAUCBankStateBlock@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@UCBankStateBlock@@@@QBEAAUCBankStateBlock@@XZ
+NEQ	NEQ	00b2de90	a2	pickany	8	-	n	y	?DeleteData@?$CCountedPointer@UCBankStateBlock@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CGraphicBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?GetPTextureManager@CGraphicDataBank@@QAE?AV?$CCountedPointer@VCTextureManager@@@@XZ
+EQ	EQ	00b2e340	a,b	pickany	78	78	y	y	??0?$CCountedPointer@UCBankStateBlock@@@@QAE@PAUCBankStateBlock@@@Z
