@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	005bc66f	split_fixable	->	agree_pdb	1	?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ
+MOVE	005bdc77	split_fixable	->	agree_pdb	1	?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ
+MOVE	005bdd39	split_fixable	->	agree_pdb	1	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z
+MOVE	005c2dfd	agree_unverified	->	agree_pdb	1	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
+MOVE	005c2e25	agree_unverified	->	agree_pdb	1	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
+MOVE	005c2e63	agree_unverified	->	agree_pdb	1	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ
+MOVE	0061a0b0	agree_unverified	->	agree_pdb	1	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

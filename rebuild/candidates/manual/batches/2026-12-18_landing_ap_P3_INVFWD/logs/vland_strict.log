@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005c2dfd   RELOCATION_MATCH PASS   GlobalUpdate
+005c2e25   RELOCATION_MATCH PASS   ProcessButtonAHeld
+005c2e63   RELOCATION_MATCH PASS   ProcessButtonBReleased
+0061a0b0   RELOCATION_MATCH PASS   GetInventoryGuildValidity
+
+WINS: 4
+  005c2dfd RELOCATION_MATCH CTCInventoryWeapons::?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
+  005c2e25 RELOCATION_MATCH CTCInventoryWeapons::?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
+  005c2e63 RELOCATION_MATCH CTCInventoryWeapons::?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ
+  0061a0b0 RELOCATION_MATCH CTCInventoryQuests::?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ

@@ -1,0 +1,8 @@
+_CTCInventoryQuests_GetInventoryGuildValidity	0061a0b0
+_CTCInventoryWeapons_GlobalUpdate	005c2dfd
+_CTCInventoryWeapons_ProcessButtonAHeld	005c2e25
+_CTCInventoryWeapons_ProcessButtonBReleased	005c2e63
+_ForwardTarget_005bc65b	005bc65b
+_ForwardTarget_005bc66f	005bc66f
+_ForwardTarget_005bdc77	005bdc77
+_ForwardTarget_005bdd39	005bdd39

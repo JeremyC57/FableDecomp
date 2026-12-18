@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 17696 landed candidate objects
+orphan check: symbol cache 17695 hits, 1 compiled ($S/orphan_cache)
+  ?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared

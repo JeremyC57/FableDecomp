@@ -5770,10 +5770,10 @@ address	symbol	status	leaf_given
 005c2d32	?PushBack_CElement44_005c2086_005c2d32@CRetailVector_CElement44_005c2086@@QAEXABUCElement44_005c2086@@@Z	RELOCATION_MATCH	push_back
 005c2de1	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
 005c2de7	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
-005c2dfd	_CTCInventoryWeapons_GlobalUpdate	RELOCATION_MATCH	GlobalUpdate
-005c2e25	_CTCInventoryWeapons_ProcessButtonAHeld	RELOCATION_MATCH	ProcessButtonAHeld
+005c2dfd	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
+005c2e25	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
 005c2e5e	_Forward	RELOCATION_MATCH	vfunc_55
-005c2e63	_CTCInventoryWeapons_ProcessButtonBReleased	RELOCATION_MATCH	ProcessButtonBReleased
+005c2e63	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ
 005c2f27	?OpenInventory@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryWeapons@@UAEXXZ
 005c2fe1	?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 005c3057	?OnCreate@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	OnCreate
@@ -6357,7 +6357,7 @@ address	symbol	status	leaf_given
 00619f10	?GetClassTypeName@CTCInventoryMap@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventoryMap@@UBE?AVCCharString@@XZ
 00619f30	_Clear@8	MATCH	OnItemSelected
 00619f70	??0CStringOwner_00619f70@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00619f70
-0061a0b0	_CTCInventoryQuests_GetInventoryGuildValidity	RELOCATION_MATCH	GetInventoryGuildValidity
+0061a0b0	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	RELOCATION_MATCH	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ
 0061a0c0	?Get@T@@QAEDXZ	MATCH	vfunc_75
 0061a160	?Hook@T@@QAEXXZ	MATCH	vfunc_67
 0061a170	?vfunc_61@CTCInventoryQuests@@QAEXXZ	MATCH	vfunc_61

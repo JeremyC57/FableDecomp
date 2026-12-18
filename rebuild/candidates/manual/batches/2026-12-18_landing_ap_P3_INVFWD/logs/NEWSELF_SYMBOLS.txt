@@ -1,0 +1,4 @@
+?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ
+?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
+?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
+?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ
