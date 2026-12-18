@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00c0f110	standin	->	agree_descriptive	1	?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+MOVE	00c0f120	standin	->	agree_descriptive	1	?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+MOVE	00c0f130	standin	->	agree_descriptive	1	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+MOVE	00c0f140	standin	->	agree_descriptive	1	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
+MOVE	00c0f150	standin	->	agree_descriptive	1	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ
+MOVE	00c0f4e0	standin	->	agree_descriptive	1	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+MOVE	00c0fc00	standin	->	agree_descriptive	1	?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+MOVE	01211180	standin	->	agree_std	1	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

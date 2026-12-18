@@ -22184,7 +22184,7 @@ address	symbol	status	leaf_given
 00c0f3d0	?Run@T@@QAEXXZ	MATCH	sub_00c0f3d0
 00c0f3e0	?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
 00c0f400	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
-00c0f4e0	?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c0f4e0
+00c0f4e0	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
 00c0f540	?Do@T@@QAEXPAH@Z	MATCH	sub_00c0f540
 00c0f580	??1CVtable_012b2350@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b2350@
 00c0f5d0	?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z	MATCH	?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
@@ -22210,7 +22210,7 @@ address	symbol	status	leaf_given
 00c0fac0	_Compare@8	MATCH	sub_00c0fac0
 00c0fae0	?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z
 00c0fb40	?Do@T@@QAEXPAH@Z	MATCH	sub_00c0fb40
-00c0fc00	?TransferAllFrom_CItemCollectionOwner_00c0fc00@CItemCollectionOwner_00c0fc00@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c0fc00
+00c0fc00	?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z	MATCH	?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
 00c0fc90	_Compare@8	MATCH	sub_00c0fc90
 00c0fcb0	_Compare@8	MATCH	sub_00c0fcb0
 00c0fcd0	_Compare@8	MATCH	sub_00c0fcd0
@@ -25692,7 +25692,7 @@ address	symbol	status	leaf_given
 01211151	??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z	RELOCATION_MATCH	Unwind@01211151
 0121115c	??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z	RELOCATION_MATCH	Unwind@0121115c
 01211164	??0CCombatAbilityStrafeDef_00c0edf0@@QAE@PAUCOwner_00c0edf0@@@Z	RELOCATION_MATCH	Unwind@01211164
-01211180	?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	RELOCATION_MATCH	Unwind@01211180
+01211180	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@01211180
 012111a0	??1CVtable_012b2350@@QAE@XZ	RELOCATION_MATCH	Unwind@012111a0
 012111c0	?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z	RELOCATION_MATCH	Unwind@012111c0
 012111e0	??1CVtable_012b23a0@@QAE@XZ	RELOCATION_MATCH	Unwind@012111e0
@@ -31186,3 +31186,8 @@ address	symbol	status	leaf_given
 00c32470	?Find@PKCTRArray@@UAEPAXPAXPBX@Z	RELOCATION_MATCH	?Find@PKCTRArray@@UAEPAXPAXPBX@Z
 00c324b0	?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z	RELOCATION_MATCH	?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z
 00c32cd0	?Add@PKCTRArray@@UAEXPAX0@Z	RELOCATION_MATCH	?Add@PKCTRArray@@UAEXPAX0@Z
+00c0f110	?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ	MATCH	?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+00c0f120	?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ	MATCH	?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+00c0f130	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z	MATCH	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+00c0f140	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z	MATCH	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
+00c0f150	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ	MATCH	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ

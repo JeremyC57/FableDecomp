@@ -1,0 +1,7 @@
+?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ
+?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
+?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z

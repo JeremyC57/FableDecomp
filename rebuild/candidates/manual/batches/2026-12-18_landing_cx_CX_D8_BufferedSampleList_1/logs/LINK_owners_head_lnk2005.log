@@ -1,0 +1,1 @@
+01211180.obj : error LNK2005: "public: void __thiscall CCaller_00c0f4e0::Call_00c0f4e0(void *)" (?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z) already defined in 00c0f4e0.obj

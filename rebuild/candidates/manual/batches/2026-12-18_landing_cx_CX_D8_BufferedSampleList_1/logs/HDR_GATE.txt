@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0fc00_00c0fc00.cpp: new local class CBufferedSampleList (no shared header)

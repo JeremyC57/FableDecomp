@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c0f110   MATCH            PASS   GetFirst
+00c0f120   MATCH            PASS   GetLast
+00c0f130   MATCH            PASS   GetItemByIndex
+00c0f140   MATCH            PASS   Reserve
+00c0f150   MATCH            PASS   GetCount
+00c0f4e0   RELOCATION_MATCH PASS   Call_00c0f4e0
+00c0fc00   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c0fc00
+01211180   RELOCATION_MATCH PASS   Unwind@01211180
+
+WINS: 8
+  00c0f110 MATCH PKCTRList<CUnprovenListItem_012b2248>::?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+  00c0f120 MATCH PKCTRList<CUnprovenListItem_012b2248>::?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+  00c0f130 MATCH PKCTRList<CUnprovenListItem_012b2248>::?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+  00c0f140 MATCH PKCTRList<CUnprovenListItem_012b2248>::?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
+  00c0f150 MATCH PKCTRList<CUnprovenListItem_012b2248>::?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ
+  00c0f4e0 RELOCATION_MATCH _unattributed::?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+  00c0fc00 MATCH _unattributed::?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+  01211180 RELOCATION_MATCH _global::Unwind@01211180

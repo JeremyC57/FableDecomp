@@ -1,0 +1,2 @@
+?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	00c0f4e0,01211180
+?TransferAllFrom_CItemCollectionOwner_00c0fc00@CItemCollectionOwner_00c0fc00@@QAEXPAUCItemSource@@@Z	00c0fc00
