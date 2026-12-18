@@ -248,6 +248,37 @@ template<> inline CDefPointer<const CHeroCombatDef>::~CDefPointer() { Release();
 #endif
 
 #endif
+#ifdef FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+// Opt-in (PLAN6 P2_GSD_2, 2026-12-18 coordinator ruling for GetSubDef<T> binders in the template body form; the NF357 per-type
+// size-body device). Fidelity: scaffolding, not retail: it is for link determinism and makes no claim about retail's text. A /O2 TU
+// that compiles CDefClassBase::GetSubDef<T> (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY) releases the manager's
+// CDefPointer<CDefClassBase> temporary and emits its own pick-any copies of ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ and
+// ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ (27 B each), while their homes 0x00485033 / 0x0048550C (rebuild/src/compiled/00/48/) are
+// the 24-byte copies of a size TU (optimize("s", on), explicit instantiation). These explicit specializations are the default Release
+// body and the destructor above, token for token, under optimize("s", on), as the CHeroCombatDef pair above, so the TU's COMDATs are
+// the homes' bodies; callers still expand them. Ends with optimize("", on), which restores the command-line settings (VC7.1 has no
+// push / pop for optimize), so a row that uses it must carry no optimize pragma before this include. Needs no use of
+// CDefPointer<CDefClassBase>::Release before this point (define the macro before the first include of this header).
+// The bodies are the default (in-place) Release and the plain destructor: not for a TU that also selects
+// FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE / _RELEASE_COUNTREF / _RELEASE_POINTEE or _ORIGINAL_COMPLETE_MEMBERS_PASS22.
+class CDefClassBase;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> FABLE_DEFPTR_INLINE void CDefPointer<CDefClassBase>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> FABLE_DEFPTR_INLINE CDefPointer<CDefClassBase>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 FABLE_STATIC_ASSERT_AT(180, sizeof(CDefPointer<CDefPointeeBase>) == 0x4);
 
 #endif // FABLE_RETAIL_DEF_CLASS_BASE

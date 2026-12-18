@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	005d9430	agree_unverified	->	agree_pdb	1	?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ
+MOVE	005da180	split_fixable	->	agree_pdb	1	??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

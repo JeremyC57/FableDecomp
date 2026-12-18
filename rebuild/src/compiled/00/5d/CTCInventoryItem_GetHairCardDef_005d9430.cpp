@@ -1,5 +1,5 @@
 // CTCInventoryItem::GetHairCardDef() -- the owner thing's definition's CHairCardDef sub-definition as a counted pointer (null when the thing has no def or the sub-def is missing)
-// Leaf: GetHairCardDef
+// Leaf: ?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005D9430, 128 bytes, `ret 4` (hidden CDefPointer result). Callees:
 // CDefClassBase::GetSubDef<CHairCardDef>(CDefPointer&) 0x005DA180 (landed; its type string is 'CHairCardDef'),
 // the def's virtual slot 1 (+4, the destroy-on-zero release). Unreferenced in the image (recovered from a
@@ -9,60 +9,48 @@
 // Shape: a CDefPointer copy of the thing's def (the copy constructor's null test is shared with `if (def)`),
 // a null out-pointer local filled by GetSubDef, `return out` (the result copy's addref and the local's
 // release fold into `inc edx ; mov eax,edx ; dec eax`), else `return CDefPointer()`; the def copy is released last.
-struct CDefBase {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-    long m_count;                          // +4
-    void Release()
-    {
-        if (--m_count == 0)
-            Destroy();
-    }
-};
+// Name fix (PLAN6 P2_GSD_2): moved off the row-local CDefBase / CDefPointer / CDefClassBase / CThing / CTCInventoryItem stand-ins and the
+// same-TU stand-in body ?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z onto the shared headers (the 0x005D9A10 form): the callee
+// is CDefClassBase::GetSubDef<CHairCardDef> with its template body (engine/CDefinitionManager.h FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY:
+// the noinline body lets VC7.1 see that the out slot does not escape; declaration only reloads it after the call), its pick-any copy
+// equal to the home 0x005DA180; engine/CDefPointer.h FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY makes the TU's
+// CDefPointer<CDefClassBase> Release / destructor copies the size-mode homes' bodies (0x00485033 / 0x0048550C, 2026-12-18 coordinator
+// ruling). The self takes its PDB spelling
+// ?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ (Ego_r.pdb 0x0055A390 / FableWin.pdb 0x01E01970; Ego_r keeps
+// the 0x80-byte step from GetTattooCardDef 0x0055A310, the landed twin 0x005D93B0), declared by engine/CTCInventoryItem.h
+// FABLE_RETAIL_CTCINVENTORYITEM_INSTANCE_HAIRCARDDEF.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CHAIRCARDDEF
+#define FABLE_RETAIL_CHAIRCARDDEF_TYPENAME
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS
+#define FABLE_RETAIL_CTCINVENTORYITEM_INSTANCE_HAIRCARDDEF
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CHairCardDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CTCInventoryItem.h"
 
-struct CDefPointer {
-    CDefBase* m_p;
-    CDefPointer() : m_p(0) { }
-    CDefPointer(CDefBase* p) : m_p(p) { if (m_p) ++m_p->m_count; }
-    CDefPointer(const CDefPointer& other) : m_p(other.m_p) { if (m_p) ++m_p->m_count; }
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->Release();
-    }
-    operator bool() const { return m_p != 0; }
-};
-
-class CDefClassBase : public CDefBase { public:
-    bool GetSubDefHairCard(CDefPointer& out);      // 0x005DA180 (GetSubDef<CHairCardDef>)
-};
-
-class CThing { public:
-    unsigned char  _pad00[0x70];
-    CDefClassBase* m_pDef;                 // +0x70 (retail; CDefPointer<CThingDef>)
-};
-
-class CTCInventoryItem { public:
-    void*   __vftable;                     // +0x00
-    CThing* m_pThing;                      // +0x04
-    CDefPointer GetHairCardDef();
-};
-
-#pragma auto_inline(off)
-bool CDefClassBase::GetSubDefHairCard(CDefPointer& out)   // same-TU stand-in for 0x005DA180: fills only the out-pointer
+CDefPointer<const CHairCardDef> CTCInventoryItem::GetHairCardDef() const
 {
-    out.m_p = this;
-    return true;
-}
-#pragma auto_inline(on)
-
-CDefPointer CTCInventoryItem::GetHairCardDef()
-{
-    CDefPointer def(m_pThing->m_pDef);
-    if (def) {
-        CDefPointer out;
-        if (((CDefClassBase*)def.m_p)->GetSubDefHairCard(out))
-            return out;
+    CDefPointer<const CThingBaseDef> def(ParentThing->GetPBaseDef());
+    if (!def.IsNull()) {
+        CDefPointer<const CHairCardDef> card_def;
+        if (def->GetSubDef(&card_def))
+            return card_def;
     }
-    return CDefPointer();
+    return CDefPointer<const CHairCardDef>();
 }

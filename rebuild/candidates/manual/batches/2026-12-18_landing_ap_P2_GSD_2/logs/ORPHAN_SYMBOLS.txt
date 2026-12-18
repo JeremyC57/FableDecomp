@@ -1,0 +1,2 @@
+?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	005d9430
+?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	005da180

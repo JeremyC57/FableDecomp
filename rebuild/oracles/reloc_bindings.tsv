@@ -6755,7 +6755,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?InitiateDivorce@CTCWife@@QAEXXZ	006cef20	00960760
 ??0CPairVector@@QAE@ABU0@@Z	004cc290	004cd2b0
 ?insert@CPointerRecordList@@QAE?AUSListIterator@@U2@ABUSPointerRecord@@@Z	004ccc80	004cd2d0
-?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	005da180	005d9430
 ??0CRetailVector12@@QAE@ABU0@@Z	0047bb90	00619950
 ?__copy@@YI?AUback_insert_iterator_deque@@PBUSPair8@@0U1@ABUrandom_access_iterator_tag@@PAJ@Z	007b5400	007b5530
 ?__copy@@YIPAUSElement9@@PAU1@00ABUrandom_access_iterator_tag@@PAJ@Z	008001f0	00800c60
@@ -46172,3 +46171,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?TradingPriceMult@CTCAIScratchpad@@2MA	013833d4	007743b0
 ?BoastingEnabled@CTCAIScratchpad@@2_NA	013833d8	00783850
 ?Close@CShaderDataBank@@UAEXXZ	00a62110	00a62110
+?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ	005d9430	005d9430

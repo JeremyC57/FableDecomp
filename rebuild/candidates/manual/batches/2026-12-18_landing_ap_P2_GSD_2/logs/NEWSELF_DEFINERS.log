@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 194 landed candidate objects
+orphan check: symbol cache 194 hits, 0 compiled ($S/orphan_cache)
+  ?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ: 0 landed objects define or reference it, 0 not cleared

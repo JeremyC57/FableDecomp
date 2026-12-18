@@ -1,0 +1,8 @@
+# leaf ?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CDefPointer@@QAE@PAUCDefBase@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??BCDefPointer@@QBE_NXZ
+NEQ	NEQ	005da180	a	strong	11	182	y	y	?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z

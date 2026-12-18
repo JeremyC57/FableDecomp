@@ -5865,7 +5865,7 @@ address	symbol	status	leaf_given
 005d9070	?GetDescription@CTCInventoryItem@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	GetDescription
 005d92f0	?GetStartingRightHandedSet@CTCInventoryItem@@QBE?AVCRightHandedSet@@XZ	RELOCATION_MATCH	?GetStartingRightHandedSet@CTCInventoryItem@@QBE?AVCRightHandedSet@@XZ
 005d9380	?OnCreate@CTCInventoryItem_Methods@@QAEXXZ	RELOCATION_MATCH	OnCreate
-005d9430	?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	RELOCATION_MATCH	GetHairCardDef
+005d9430	?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ	RELOCATION_MATCH	?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ
 005d9bf0	?Persist@CTCInventoryItem_Persist@@QAEXPAVCPersistContext@@_N@Z	RELOCATION_MATCH	Persist
 005d9c90	?OnInitialActivate@CTCInventoryItem@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 005d9f50	?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

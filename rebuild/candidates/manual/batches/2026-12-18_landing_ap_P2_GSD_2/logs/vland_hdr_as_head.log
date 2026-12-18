@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005d9430   RELOCATION_MATCH PASS   GetHairCardDef
+
+WINS: 1
+  005d9430 RELOCATION_MATCH CTCInventoryItem::?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ
