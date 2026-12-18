@@ -7,7 +7,8 @@
 #  (3) the row carries its own model of a class that has a shared header: no declaration is added to it (local_model_of_a_header_class);
 #  (4) a virtual never enters a shared header through the binder path (virtual_optin_refused);
 #  (5) a stand-in the row itself defines is left (standin_has_a_body_in_the_row);
-#  (6) hport's fixed refusal list is the published one.
+#  (6) hport's fixed refusal list is the published one;
+#  (7) a __int64 argument passed to the PDB member's unsigned __int64 parameter is a scalar conversion, not a by-value class.
 source "$(dirname "$0")/../p5env.sh"; cd "$FABLE_ROOT" || exit 1
 export P5DIR
 python3 - <<'P'
@@ -33,6 +34,9 @@ row4 = '#include "engine/CBaseObject.h"\nstruct SThing { int a; };\nint __fastca
 case('4 virtual into a shared header', row4, [('?Standin_00000002@@YIHPAUSThing@@@Z', '?HportSelftestNoSuchVirtual@CBaseObject@@UAEHXZ')], 'LEFT', 'virtual_optin_refused')
 row5 = 'struct SThing { int a; };\nint __fastcall Standin_00000002(SThing* self) { return self->a; }\nint __fastcall Caller(SThing* t) { return Standin_00000002(t) + 1; }\n'
 case('5 stand-in with a body in the row', row5, [('?Standin_00000002@@YIHPAUSThing@@@Z', '?GetHportSelftestValue@CHportSelftestNoHeader@@QAEHXZ')], 'LEFT', 'standin_has_a_body_in_the_row')
+row7 = 'struct SMgr { int GetIt(__int64 uid); };\nint __fastcall Caller(SMgr* m, __int64 u) { return m->GetIt(u) + 1; }\n'
+case('7 __int64 argument to an unsigned __int64 parameter', row7, [('?GetIt@SMgr@@QAEH_J@Z', '?GetHportSelftestValue@CHportSelftestNoHeader@@QAEH_K@Z')],
+     'PLAN', '(unsigned __int64)(u)')
 doc = open(H + '/hport.py').read().split('"""')[1]
 got = re.findall(r"^  (\w+)  +\S", doc, re.M); want = ['held', 'template_T_unproven', 'name_evidence_too_thin', 'data_record', 'reserved_or_in_flight', 'name_conflict', 'edit_kind_not_ruled']
 good = [g for g in got if g in want] == want; ok &= good; print('%s 6 refusal list %s' % ('ok  ' if good else 'FAIL', got))

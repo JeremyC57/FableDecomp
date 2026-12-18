@@ -34,7 +34,7 @@ if not ci.Config.loaded:
     ci.Config.set_library_file(os.environ.get('FABLE_LIBCLANG') or '/usr/lib/llvm-18/lib/libclang-18.so.1')
 import census_pairs as CP   # noqa: E402
 K = ci.CursorKind
-SCALAR = r'(unsigned |signed )?(long|int|short|char)|bool|float'
+SCALAR = r'(unsigned |signed )?(__int64|long long|long|int|short|char)|bool|float|double'   # __int64 -> unsigned __int64 is a scalar conversion (P2, 2026-12-18)
 
 class Left(Exception):
     def __init__(s, reason, detail=''): s.reason = reason; s.detail = detail
