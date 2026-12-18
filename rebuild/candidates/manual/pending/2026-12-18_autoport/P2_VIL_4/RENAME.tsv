@@ -1,0 +1,5 @@
+old	new	address	note
+?GetBestCrateTaskForThing@CTCVillage_Retail@@QAEPAUCVillageTaskCarryCrateCalls@@PAVCThing@@@Z	?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z	00658ea0	the self (respell_batch)
+?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ	?IsThereACratePutDownTask@CTCVillage@@QBE_NXZ	00658ea0	the call / reference to 0x00658E09 (respell_batch)
+?FindBestCrateTaskForThing@CTCVillage_Retail@@QAEPAUCVillageTaskCarryCrateCalls@@PAVCThing@@PAPAUCVillageTaskListNode@@@Z	??$GetBestTaskForThing@VCVillageTaskCarryCrate@@@CTCVillage@@ABEPAVCVillageTaskCarryCrate@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z	00658ea0	the call / reference to 0x0065F884 (respell_batch)
+?erase@?$SList@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z	?erase@?$SList@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$SListIterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z	0065b6dd	a definition inside the object with no retail target (HAND, map only) (respell_batch)

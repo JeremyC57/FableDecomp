@@ -1,0 +1,2 @@
+symbol	reason
+?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ	respell_batch: the text census greps `CTCVillage_Retail::IsThereACratePutDownTask`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00658E09

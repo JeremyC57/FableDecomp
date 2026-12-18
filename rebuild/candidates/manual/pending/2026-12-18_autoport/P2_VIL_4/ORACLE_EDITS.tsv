@@ -1,0 +1,2 @@
+address	field	old	new
+0065b6dd	name	CTCVillage::RemoveThingAndUpdateCameraPoints	CTCVillage::RemoveVillageMember

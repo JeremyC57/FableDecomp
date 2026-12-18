@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00658ea0	?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z	pdb	Ego_r.pdb / FableWin.pdb; the 35-byte body calls IsThereACratePutDownTask 0x00658E09 then the landed GetBestTaskForThing<CVillageTaskCarryCrate> 0x0065F884 on CrateTasks +0x60; the landed caller 0x00943C20 binds the spelling; Ego_r order right after GetBestPatrolTaskForThing 0x00658E90; symbol map P2 byt,ref,cdxr	C
