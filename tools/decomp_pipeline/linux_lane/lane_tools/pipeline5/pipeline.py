@@ -6,12 +6,14 @@
               unit / family / rows_touched are read from plan5/assign/<lane>/)
   triage      route each decision: G (??_G recipe), A (autoport member / signature port), R (plain respell), H (hand-back); claimed
               addresses (reserved.py) are refused here
+  prove_r     route R pre-proof in one throwaway batch: respell_batch prep, pl_redit.py token renames in the row's own files, build,
+              gate step 4; tokens the header policy refuses go to route A, binders are handed back by class of difference
   prove       per-row pre-proof, nothing kept: G = emitter survey + thin-row plan (leafeq, every emitter comdat_cmp IDENTICAL);
               A = autoport survey run (leaf equal to HEAD under the new name). Resumable: a row with a result is not run again
   pack        group proven rows by unit into kits (--min 20 --max 40), build each with respell_batch (prep / build --headers --hand:
               rename equality or leafeq per row, tracker check), write README / DECISIONS, run the reservation check
-  gate        land_check on the current origin/FullDecomp head, one kit at a time; on a stop that names a row, that row is dropped,
-              the kit rebuilt and gated once more (the drop is logged)
+  gate [--kit NAME]  land_check on the current branch tip, one kit at a time; a stop drops every row the logs attribute (all at
+              once), then the kit is rebuilt and gated again (at most 2 re-gates; a moved tip rebuilds without counting, at most 4)
   rebuild KIT build one kit again from the state (after a tool fix; then `gate`)
   report      counts: rows in, per route, proven, per kit, gate seconds, failures by reason; HANDBACK.tsv grouped by reason
   all PLAN.tsv [...]   every stage in order
@@ -86,11 +88,62 @@ def triage():
 
 def set_leaf(path, sym):
     t = open(path, newline='', errors='replace').read(); n = re.sub(r'(?m)^(//\s*Leaf:\s*)\S+', lambda m: m.group(1) + sym, t, count=1)
+    if not re.search(r'(?m)^//\s*Leaf:', t): n = '// Leaf: %s\n' % sym + t      # respell_batch adds the line the strict-leaf grade needs
     if n != t: open(path, 'w', newline='').write(n)
 def regrade(out, addrs, wt):
     """land_check step 4 on the worktree as it stands (pl_regrade.py): {'ok': [...], 'bad': {addr: reason}}"""
     q = sh([sys.executable, HERE + '/pl_regrade.py', out] + list(addrs), cwd=wt); l = [x for x in q.stdout.splitlines() if x.startswith('{')]
     return json.loads(l[-1]) if l else dict(ok=[], bad={a: 'regrade tool: ' + (q.stdout + q.stderr)[-200:] for a in addrs})
+
+KITHDR = 'address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n'
+def kitline(a, d): return '%s\t%s\trespell\t%s\t\t%s\t%s\t\n' % (a, d['family'].split('_')[0], 'X_self' if d['shape'] == 'token' else 'P_self', d['new_symbol'], d['rows_touched'] or a)
+ACC = re.compile(r'^\?(\w+)@((?:\w+@)+)@([A-Z])([A-E]?)(.*)$')
+def binder_class(X, P):
+    px, pp = ACC.match(X), ACC.match(P)
+    if px and pp and px.group(1, 2, 5) == pp.group(1, 2, 5): return 'access_or_virtual_letter_only'
+    if px and pp and px.group(1, 2) == pp.group(1, 2): return 'signature_differs'
+    if px and pp and px.group(1) == pp.group(1): return 'class_differs'
+    if px and pp and px.group(2) == pp.group(2): return 'member_name_differs'
+    if not X.startswith('?') or re.match(r'\?\w+@@Y', X): return 'free_function_standin'
+    return 'special_member_or_template_standin'
+def prove_r():
+    """route R pre-proof, one throwaway batch: respell_batch prep, pl_redit.py (token renames in the row's own files), build, then the
+    gate's step 4 on the proven rows. Token rows the header policy refuses (a shared header exists) go to route A; binder lines have no
+    mechanical edit (measured 2026-12-18: 1 letters-only line of 283, and that one a virtual letter) and are handed back by class."""
+    s = load(); rows = {a: r for a, r in s['rows'].items() if r['route'] == 'R' and not r['proof']}
+    if not rows: return
+    C.require_guard(); clean(); sh(['git', '-C', W, 'fetch', '-q', C.REMOTE, C.BRANCH]); sh(['git', '-C', W, 'checkout', '-q', '--detach', 'FETCH_HEAD'])
+    T = RUN + '/tmp/rprove'; sh(['rm', '-rf', T]); os.makedirs(T); t0 = time.time()
+    open(T + '/KIT.tsv', 'w').write(KITHDR + ''.join(kitline(a, r['dec']) for a, r in sorted(rows.items())))
+    open(T + '/HAND.tsv', 'w').write('owner\told\tnew\ttarget\n'); RB = 'tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py'
+    q = sh([sys.executable, RB, 'prep', T + '/KIT.tsv', T + '/out', '--cache', C.CENSUS], cwd=W); log = q.stdout + q.stderr
+    L = list(csv.DictReader(open(T + '/out/_work/LINES.tsv'), delimiter='\t', quoting=csv.QUOTE_NONE))
+    q = sh([sys.executable, HERE + '/pl_redit.py', T + '/KIT.tsv', T + '/out/_work/LINES.tsv', '--report', T + '/redit.tsv'], cwd=W); log += q.stdout + q.stderr
+    ed = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1:] for l in open(T + '/redit.tsv').read().splitlines()[1:]}
+    q = sh(['nice', '-n', '5', sys.executable, RB, 'build', T + '/KIT.tsv', T + '/out', '--hand', T + '/HAND.tsv', '--kit-id', 'RPROVE', '--headers', '--cache', C.CENSUS], cwd=W); log += q.stdout + q.stderr
+    open(T + '/log.txt', 'w').write(log); rd = lambda n: [l.split('\t') for l in open(T + '/out/' + n).read().splitlines()[1:]] if os.path.exists(T + '/out/' + n) else []
+    own = {q[0] for q in rd('OWNERS.tsv')}; left = {}; fnd = {q[0]: q[2] for q in rd('FINDINGS.tsv') if len(q) > 2 and q[1] == 'tracker'}
+    for q in rd('LEFT.tsv'): left.setdefault(q[0], q[-1])
+    g = regrade(RUN + '/tmp/rg', sorted(a for a in own if a in rows), W) if own & set(rows) else dict(ok=[], bad={})
+    for a, r in rows.items():
+        d = r['dec']
+        if d['shape'] == 'binders':
+            xs = [(l['owner'], l['X']) for l in L if l['target'] == a]; wrong = [x for x in xs if x[1] != '-']
+            why = 'binder_no_wrong_spelling_at_head (table-only decision or already done)' if not wrong else 'binder_needs_declaration_port: ' + ','.join(sorted({binder_class(x, d['new_symbol']) for _, x in wrong}))
+            r['route'] = 'H'; r['proof'] = dict(ok=False, reason=why, detail='%d binder rows, %d with another spelling: %s' % (len(xs), len(wrong), ' '.join(sorted({x for _, x in wrong}))[:200])); continue
+        st = ed.get(a, ['SKIP no_edit_line'])
+        if a in own and a in fnd: r['proof'] = dict(ok=False, reason='tracker_move_not_predicted', detail=fnd[a])
+        elif a in own and a in g.get('ok', []): r['proof'] = dict(ok=True, reason=None, detail=' '.join(st[1:]), cls='', regrade=g.get('secs'))
+        elif a in own: r['proof'] = dict(ok=False, reason='regrade', detail=str(g.get('bad', {}).get(a))[:300])
+        elif not st[0].startswith('EDITED'): r['proof'] = dict(ok=False, reason='token_edit: ' + st[0][5:60], detail=' '.join(st))
+        elif 'SHARED_HEADER_AVAILABLE' in left.get(a, '') and not d['new_symbol'].startswith('??_'):
+            r['route'] = 'A'; r['proof'] = None; r['was_r'] = left[a][:160]      # a shared header exists: a header port (autoport), not a rename
+        else:
+            why = left.get(a, 'not in OWNERS or LEFT')
+            r['proof'] = dict(ok=False, reason='header_policy: a shared header exists (needs a header port; main\'s condition 3)' if 'SHARED_HEADER_AVAILABLE' in why else 'respell_batch: ' + re.sub(r'[?@][^ ]*|\b[0-9a-f]{8}\b|\d+', '', why)[:70].strip(), detail=why[:300])
+        if r['proof']: r['proof']['secs'] = round((time.time() - t0) / max(1, len(rows)), 1)
+    clean(); s['log'].append('prove_r: %d rows, %d proven' % (len(rows), sum(1 for r in rows.values() if r['proof'] and r['proof'].get('ok')))); save(s)
+    print('prove_r:', dict(collections.Counter((r['route'], (r['proof'] or {}).get('ok'), str((r['proof'] or {}).get('reason'))[:50]) for r in rows.values())))
 
 def prove():
     C.require_guard(); clean(); sh(['git', '-C', W, 'fetch', '-q', C.REMOTE, C.BRANCH]); sh(['git', '-C', W, 'checkout', '-q', '--detach', 'FETCH_HEAD'])   # pre-proof on the current head
@@ -126,6 +179,7 @@ def build(kit, s):
     rows = [a for a in k['rows'] if a not in k.get('dropped', [])]
     open(K + '/G.txt', 'w').write(''.join(a + '\n' for a in rows if s['rows'][a]['route'] == 'G'))
     open(K + '/A.tsv', 'w').write(''.join('%s\t%s\t%s\n' % (a, s['rows'][a]['dec']['new_symbol'], s['rows'][a]['proof']['cls'].split('::')[-1]) for a in rows if s['rows'][a]['route'] == 'A'))
+    open(K + '/R.tsv', 'w').write(''.join(kitline(a, s['rows'][a]['dec']) for a in rows if s['rows'][a]['route'] == 'R'))
     OUT = KITS + '/' + kit
     for attempt in (1, 2):
         open(K + '/AVOID.txt', 'w').write('\n'.join(sorted(k.get('avoid', []))) + '\n')
@@ -144,22 +198,48 @@ def build(kit, s):
         for a in fnd: s['rows'][a]['proof'] = dict(ok=False, reason='tracker_move_not_predicted', detail='respell_batch FINDINGS.tsv'); s['rows'][a]['kit'] = None
         s['log'].append('%s: dropped %s (unpredicted tracker move)' % (kit, ' '.join(fnd))); return build(kit, s)
     own = {l.split('\t')[0] for l in open(OUT + '/OWNERS.tsv').read().splitlines()[1:]}
+    # the gate's step 4 on the built kit (the worktree keeps the proven edits): every row that is not MATCH / RELOCATION_MATCH + PASS leaves at once
+    g = regrade(K + '/rg', sorted(own), W) if own else dict(ok=[], bad={}); k['regrade'] = dict(n=g.get('n'), secs=g.get('secs'), bad=g.get('bad', {}), includers_bad=g.get('includers_bad', {}))
+    badr = [a for a in g.get('bad', {}) if a in rows]
+    if badr and k.get('regrade_retry', 0) < 2:
+        k['regrade_retry'] = k.get('regrade_retry', 0) + 1; k.setdefault('dropped', []).extend(badr)
+        for a in badr: s['rows'][a]['proof'] = dict(ok=False, reason='regrade (kit)', detail=str(g['bad'][a])[:300]); s['rows'][a]['kit'] = None
+        s['log'].append('%s: dropped %s (kit regrade)' % (kit, ' '.join(badr))); return build(kit, s)
+    if g.get('bad') or g.get('includers_bad'): k['status'] = 'build_refused'; k['reserved'] = 'kit regrade not clean: %s' % str(dict(g.get('bad', {}), **g.get('includers_bad', {})))[:300]; return False
     k['proven'] = [a for a in rows if a in own]; k['left'] = {l[0]: l[-1][:200] for l in left if l[0] in rows and l[0] not in own}
     for a, why in k['left'].items(): s['rows'][a]['proof'] = dict(ok=False, reason='respell_batch: ' + re.sub(r'[?@][^ ]*|\b[0-9a-f]{8}\b', '', why)[:80].strip(), detail=why); s['rows'][a]['kit'] = None
     k['base'] = open(WORK + '/kitwork/%s/BASE' % kit).read().strip(); k['moves'] = len(open(OUT + '/EXPECTED_MOVES.tsv').read().splitlines()) - 1
     q = sh([sys.executable, HERE + '/pl_finish.py', OUT, kit, k['base'], ST]); k['reserved'] = q.stdout.strip().splitlines()[-1] if q.stdout.strip() else q.stderr[-200:]
     dc = sh([sys.executable, 'rebuild/candidates/manual/naming/plan5/tools/decisions_check.py', '--pending', OUT + '/DECISIONS.tsv'], cwd=W)   # the kit's own decisions, at this head and ledger
     k['decisions_check'] = (dc.stdout.strip().splitlines() or ['?'])[-1][:200]; open(OUT + '/logs/decisions_check.log', 'w').write(dc.stdout + dc.stderr)
-    k['status'] = 'built' if k['reserved'] == 'RESERVED_OK' and k['proven'] and dc.returncode == 0 else 'build_refused'
+    big = sh(['find', OUT, '-type', 'f', '-size', '+400k']).stdout.split(); k['oversize'] = big
+    k['status'] = 'built' if k['reserved'] == 'RESERVED_OK' and k['proven'] and dc.returncode == 0 and not big else 'build_refused'
     return k['status'] == 'built'
 
 def pack():
     C.require_guard(); s = load(); mn = int(opt('--min', '20')); mx = int(opt('--max', '40')); tag = opt('--tag', os.path.basename(RUN).upper())
+    # groups: rows sharing a unit, or a shared header an opt-in edits, stay in one kit (union-find); ??_G token respells, other plain
+    # respells and autoport rows are packed apart (main, 2026-12-18)
+    cand = [a for a, r in sorted(s['rows'].items()) if r['proof'] and r['proof'].get('ok') and not r['kit']]
+    par = {}
+    def find(x):
+        while par.setdefault(x, x) != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    fam = lambda r: ('RG' if r['dec']['new_symbol'].startswith('??_G') else 'A' if '--mix' in sys.argv else 'RT') if r['route'] == 'R' else 'A'   # --mix: non-??_G token respells ride with the autoport rows
+    for a in cand:
+        r = s['rows'][a]; f = fam(r); par[find('row:' + a)] = find('unit:%s:%s' % (f, r['dec']['unit']))
+        if r['proof'].get('optin'):
+            for h in r['proof'].get('header') or []: par[find('row:' + a)] = find('hdr:%s:%s' % (f, h))
+        cl = (r['proof'].get('cls') or '').split('::')[-1]
+        if cl: par[find('row:' + a)] = find('cls:%s:%s' % (f, cl))
     units = collections.defaultdict(list)
-    for a, r in sorted(s['rows'].items()):
-        if r['proof'] and r['proof'].get('ok') and not r['kit']: units[r['dec']['unit']].append(a)
+    for a in cand: units[(fam(s['rows'][a]), find('row:' + a))].append(a)
+    if '--one-family-kits' not in sys.argv: units = collections.OrderedDict(sorted(units.items(), key=lambda kv: kv[0][0]))
     cur = []; kits = []
-    for u, rows in sorted(units.items(), key=lambda kv: -len(kv[1])):          # a unit is never split across kits unless it alone exceeds --max
+    lastf = None
+    for u, rows in sorted(units.items(), key=lambda kv: (kv[0][0], -len(kv[1]))):          # a group is never split across kits unless it alone exceeds --max
+        if lastf not in (None, u[0]) and cur: kits.append(cur); cur = []      # a family change closes the kit
+        lastf = u[0]
         for i in range(0, len(rows), mx):
             part = rows[i:i + mx]
             if len(cur) + len(part) > mx and cur: kits.append(cur); cur = []
@@ -176,29 +256,39 @@ def pack():
         print(kit, k['status'], 'rows', len(rows), 'proven', len(k.get('proven', [])), 'moves', k.get('moves'), 'build_s', k.get('build_secs'), flush=True)
 
 def gate():
-    C.require_guard(); s = load()
+    """one kit at a time on the current origin head. A stop drops every row the logs attribute (all at once), then rebuild and gate again:
+    at most 2 re-gates a kit. A moved head rebuilds the kit and does not count as a re-gate (at most 4 times)."""
+    C.require_guard(); s = load(); only = opt('--kit')
     for kit, k in s['kits'].items():
-        if k['status'] != 'built': continue
-        for attempt in (1, 2):
+        if k['status'] != 'built' or (only and kit != only): continue
+        regates = 0; moved = 0
+        while True:
             t0 = time.time(); q = sh(['bash', C.GATE_SLOT, AD + '/gd_gate.sh', kit] if C.GATE_SLOT else ['bash', AD + '/gd_gate.sh', kit]); k['gate_secs'] = round(time.time() - t0)
             log = WORK + '/gate/%s.log' % kit; txt = open(log).read() if os.path.exists(log) else ''
-            if 'HEAD_MOVED' in q.stdout: build(kit, s); save(s); continue
+            if 'HEAD_MOVED' in q.stdout:
+                moved += 1
+                if moved > 4: k['status'] = 'gate_stopped'; k['gate_stop'] = 'head moved 5 times'; break
+                build(kit, s); save(s)
+                if k['status'] != 'built': break
+                continue
+            OUT = KITS + '/' + kit
             if ('KIT_%s_GATES_PASS' % kit) in txt[-400:]:
-                OUT = KITS + '/' + kit; open(OUT + '/logs/gate_%s.log' % kit, 'w').write(txt)
+                open(OUT + '/logs/gate_%s.log' % kit, 'w').write(txt)
                 r = OUT + '/README.md'; t = open(r).read().replace('GATE_LINE', 'Gated at %s: `KIT_%s_GATES_PASS`, %d s (`logs/gate_%s.log`).' % (k['base'], kit, k['gate_secs'], kit)); open(r, 'w').write(t)
                 k['status'] = 'GATES_PASS'; break
-            tail = '\n'.join(txt.splitlines()[-25:]); own = set(k['proven']); plans = json.load(open(KITS + '/%s/logs/PLAN.json' % kit))['plans']
+            tail = '\n'.join(txt.splitlines()[-25:]); own = set(k['proven']); plans = json.load(open(OUT + '/logs/PLAN.json'))['plans']
             back = {x: p['addr'] for p in plans for x in [p['addr'], p['parent']] + p['fixes']}; back.update({a: a for a in own})
             hit = [back[x] for x in re.findall(r'\b[0-9a-f]{8}\b', tail.lower()) if x in back and back[x] in own]
             if 'CHAIN_STOP regrade' in tail:               # step 4: the rows whose grade or behaviour test is not MATCH / RELOCATION_MATCH + PASS
                 for f in glob.glob(WORK + '/gate/%s/vland_*.log' % kit):
                     for m in re.finditer(r'(?m)^([0-9a-f]{8})\s+(\S+)\s+(\S+)\s', open(f).read()):
                         if m.group(2) != 'WARN' and (m.group(2) not in ('MATCH', 'RELOCATION_MATCH') or m.group(3) != 'PASS') and back.get(m.group(1)) in own:
-                            hit.insert(0, back[m.group(1)]); tail += '\n' + m.group(0)
-            k['gate_stop'] = tail[-600:]
-            if attempt == 2 or not hit: k['status'] = 'gate_stopped'; break
-            d = hit[0]; k.setdefault('dropped', []).append(d); s['rows'][d]['proof'] = dict(ok=False, reason='gate_stop', detail=tail[-300:]); s['rows'][d]['kit'] = None
-            s['log'].append('%s: dropped %s after a gate stop' % (kit, d)); build(kit, s); save(s)
+                            hit.append(back[m.group(1)]); tail += '\n' + m.group(0)
+            hit = sorted(set(hit)); k['gate_stop'] = tail[-600:]
+            if regates == 2 or not hit: k['status'] = 'gate_stopped'; break
+            regates += 1; k.setdefault('dropped', []).extend(hit)
+            for d in hit: s['rows'][d]['proof'] = dict(ok=False, reason='gate_stop', detail=tail[-300:]); s['rows'][d]['kit'] = None
+            s['log'].append('%s: dropped %s after a gate stop (re-gate %d)' % (kit, ' '.join(hit), regates)); build(kit, s); save(s)
             if k['status'] != 'built': break
         save(s); print(kit, k['status'], 'gate_s', k.get('gate_secs'), 'dropped', k.get('dropped', []), flush=True)
 
@@ -215,7 +305,7 @@ def report():
     with open(RUN + '/HANDBACK.tsv', 'w') as f:
         f.write('reason\taddress\tnew_symbol\tunit\troute\tdetail\n')
         for a, r in sorted(R.items(), key=lambda kv: (str((kv[1]['proof'] or {}).get('reason')), kv[0])):
-            if r['route'] == 'R' and not r['proof']: f.write('plain_respell_route_not_wired\t%s\t%s\t%s\tR\tshape %s: apply_tokens.py + respell_batch.py prep --auto by hand\n' % (a, r['dec']['new_symbol'], r['dec']['unit'], r['dec'].get('shape')))
+            if r['route'] == 'R' and not r['proof']: f.write('route_r_not_proven_yet\t%s\t%s\t%s\tR\tshape %s: run prove_r\n' % (a, r['dec']['new_symbol'], r['dec']['unit'], r['dec'].get('shape')))
             if r['proof'] and not r['proof'].get('ok'): f.write('%s\t%s\t%s\t%s\t%s\t%s\n' % (r['proof'].get('reason'), a, r['dec']['new_symbol'], r['dec']['unit'], r['route'], str(r['proof'].get('detail', '')).replace('\t', ' ').replace('\n', ' ')[:300]))
     print('\n'.join(L))
 
@@ -230,8 +320,8 @@ def compiler_env():
         shlex.quote(C.VC71_ENV), keep, shlex.quote(C.ROOT), ' '.join(shlex.quote(x) for x in [sys.executable, os.path.abspath(sys.argv[0])] + sys.argv[1:]))
     os.execvp('bash', ['bash', '-c', cmd])
 st = sys.argv[2]
-if st in ('prove', 'pack', 'gate', 'rebuild', 'all'): compiler_env()
+if st in ('prove', 'prove_r', 'pack', 'gate', 'rebuild', 'all'): compiler_env()
 if st == 'rebuild': rebuild(sys.argv[3]); sys.exit(0)
 if st == 'init': init(sys.argv[3])
-elif st == 'all': init(sys.argv[3]); triage(); prove(); pack(); gate(); report()
-else: dict(triage=triage, prove=prove, pack=pack, gate=gate, report=report)[st]()
+elif st == 'all': init(sys.argv[3]); triage(); prove_r(); prove(); pack(); gate(); report()
+else: dict(triage=triage, prove=prove, prove_r=prove_r, pack=pack, gate=gate, report=report)[st]()

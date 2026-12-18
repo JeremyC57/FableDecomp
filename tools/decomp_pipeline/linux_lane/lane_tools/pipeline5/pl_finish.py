@@ -10,7 +10,14 @@ P = json.load(open(K + '/logs/PLAN.json')); ownl = rd('OWNERS.tsv'); own = {r[0]
 files = [r[0] for r in rd('FILES.tsv')]; hdrs = [f for f in files if f.startswith('rebuild/include/')]
 plans = [p for p in P['plans'] if p['addr'] in own]; gset = {p['addr'] for p in plans}; fixes = [f for p in plans for f in p['fixes'] if f in own]
 arows = [(a, s) for a, s in ownl if a in R and R[a]['route'] == 'A']
-other = sorted(own - gset - set(fixes) - {a for a, _ in arows})
+rrows = [(a, s) for a, s in ownl if a in R and R[a]['route'] == 'R']
+other = sorted(own - gset - set(fixes) - {a for a, _ in arows} - {a for a, _ in rrows})
+AP = {}
+for a, _ in arows:
+    f = K + '/logs/autoport/%s.json' % a
+    try: AP[a] = json.loads(open(f).read().strip().splitlines()[-1])
+    except Exception: AP[a] = {}
+opt = [(a, s) for a, s in arows if AP[a].get('optin')]
 def short(sym):
     u = subprocess.run(['llvm-undname', sym], capture_output=True, text=True).stdout.strip().splitlines()[-1]
     return u.split('(')[0].split(' ')[-1]
@@ -25,14 +32,28 @@ with open(K + '/DECISIONS.tsv', 'w') as f:
     for a, s in arows:
         d = R[a]['dec']
         if d['new_symbol'] == s: f.write('%s\t%s\t%s\t%s; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)\t%s\n' % (a, s, d['basis'], d['evidence'], d['lane']))
+    for a, s in rrows:
+        d = R[a]['dec']
+        if d['new_symbol'] == s: f.write('%s\t%s\t%s\t%s; plain token respell in the row\'s own source, whole object equal under the rename (respell_batch objeq_rename)\t%s\n' % (a, s, d['basis'], d['evidence'], d['lane']))
+# a respelt self must leave no descriptive_names line on its old spelling (gate step 3c): a proven (pdb) decision deletes the best-guess line
+W_ = C.ROOT; dn = {}
+for l in subprocess.run(['git', '-C', W_, 'show', 'HEAD:rebuild/oracles/descriptive_names.tsv'], capture_output=True, text=True, errors='replace').stdout.splitlines()[1:]:
+    q = l.split('\t')
+    if len(q) > 1: dn[q[0].lower()] = q[1]
+dels = [(a, s, dn[a]) for a, s in ownl if a in dn and dn[a] != s and a in R and R[a]['dec']['basis'] == 'pdb' and R[a]['dec']['new_symbol'] == s]
+if dels:
+    dp = K + '/DESCRIPTIVE.tsv'; cur = open(dp).read() if os.path.exists(dp) else 'action\taddress\tsymbol\tbasis\tnote\n'
+    open(dp, 'w').write(cur.rstrip('\n') + '\n' + ''.join('delete\t%s\t%s\t-\twas:%s (the self takes its PDB spelling; the best-guess line goes)\n' % (a, s, o) for a, s, o in dels if ('delete\t' + a) not in cur))
 frm = sorted({r[1] for r in mv}); to = sorted({r[2] for r in mv})
-what = ' and '.join(x for x in ['%d scalar deleting destructors become Option S thin rows binding their ??_G spellings' % len(plans) if plans else '', '%d self rows move onto their shared class headers with their PDB spellings' % len(arows) if arows else ''] if x)
+what = ' and '.join(x for x in ['%d scalar deleting destructors become Option S thin rows binding their ??_G spellings' % len(plans) if plans else '', '%d self rows move onto their shared class headers with their PDB spellings' % len(arows) if arows else '', '%d self rows take their PDB spellings by a plain token respell' % len(rrows) if rrows else ''] if x)
 subj = 'land: %s, %d rows, %d tracker moves (pipeline kit %s)' % (what, len(own), len(mv), KIT)
 hd = ('Guarded add-only opt-in declarations added to ' + ', '.join(hdrs)) if hdrs else 'No shared header changes'
 body = ('Combined naming pipeline (symbol map decisions, triage, autoport / ??_G recipe, respell_batch proof). ' +
         ('??_G thin rows (0x00741370 / 0x008D4720 precedent, each of a landed row of the same class whose TU emits the ??_G pick-any, leafeq against the HEAD leaf): %s. ' % ', '.join('0x%s' % p['addr'].upper() for p in plans) if plans else '') +
         ('%d constructor rows (%s) gain the virtual ~CCombatActionBase() declaration on their local model (local-model edit, not a header port), so their pick-any ??_G copy is comdat_cmp IDENTICAL to the parent. ' % (len(fixes), ', '.join('0x' + x.upper() for x in fixes)) if fixes else '') +
         ('Autoport self rows: %s. ' % ', '.join('0x%s %s' % (a.upper(), short(s)) for a, s in arows) if arows else '') +
+        ('Plain token respells (the row\'s own source only, objeq_rename): %s. ' % ', '.join('0x%s %s' % (a.upper(), short(s)) for a, s in rrows) if rrows else '') +
+        ('Opt-in declarations (each add-only, guarded, sizeof unchanged; a virtual one proven an override of a base slot): %s. ' % ', '.join('0x%s' % a.upper() for a, _ in opt) if opt else '') +
         '%s. Built at %s: %d moves expected (%s -> %s).' % (hd, BASE, len(mv), '/'.join(frm), '/'.join(to)))
 t = ['# %s: %s, %d rows, %d tracker moves' % (KIT, what, len(own), len(mv)), '',
      'Built by the combined pipeline (tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/pipeline.py, lane %s;' % C.LANE + ' proven and assembled by `respell_batch.py prep / build --headers --hand`).',
@@ -45,6 +66,16 @@ if fixes: t += ['**Emitter fixes (%d), local-model edit.** %s: the constructor r
      '`??_G` copy called `??1CCreatureActionBase` where retail calls 0x0062E900 `??1CCombatActionBase@@UAE@XZ`. One added declaration makes the copy',
      'IDENTICAL to the parent\'s; the constructor leaf is unchanged (LEAFEQ.tsv). This is the local-model edit, not a port onto engine/CCombatActionBase.h', '(the tool does not attempt that port).', '']
 if arows: t += ['**Autoport rows (%d).** ' % len(arows) + ', '.join('0x%s `%s`' % (a.upper(), s) for a, s in arows) + '.', '']
+if rrows: t += ['**Plain token respells (%d).** ' % len(rrows) + ', '.join('0x%s `%s`' % (a.upper(), s) for a, s in rrows) + '. Edit: the differing name tokens renamed as whole identifiers in the row\'s own source and test only (`logs/redit.tsv`, plan5 apply_tokens.py); proof: objeq_rename of the whole object.', '']
+if opt:
+    t += ['**Header opt-ins (%d): the proof of each added declaration** (full records: `logs/autoport/<address>.json`).' % len(opt)]
+    for a, s in opt:
+        j = AP[a]; ov = j.get('override'); sz = j.get('sizeof')
+        t.append('- 0x%s `%s` in %s: guarded `#ifdef`, add-only, off by default; sizeof with / without the opt-in %s; %s' % (a.upper(), s, ', '.join(j.get('header') or ['?']),
+                 ('%s / %s (unchanged)' % (sz[1], sz[0])) if sz else 'not recorded',
+                 ('virtual: overrides base `%s`, retail vftable slot %s (a slot the base already has), base declaration as VC7.1 resolves it `%s` (same return type, convention, parameters, const).' % (ov.get('base'), ov.get('slot'), ov.get('base_decl'))) if ov else 'non-virtual declaration: no vftable slot, no layout change.'))
+    t.append('')
+if dels: t += ['**Best-guess lines deleted (%d).** ' % len(dels) + '; '.join('0x%s `%s` (was `%s`)' % (a.upper(), s, o) for a, s, o in dels) + ': the PDB name replaces a descriptive_names.tsv line (DESCRIPTIVE.tsv `delete`).', '']
 if other: t += ['**Other owners (%d).** %s (includers or binders respell_batch carried).' % (len(other), ' '.join(other)), '']
 t += ['**Headers.** ' + hd + '.', '', '**Addresses taken.** ' + ' '.join(sorted(own)) + '.', '',
       '**Reservation check.** `reserved.py --kit` (producer %s): no address of the kit belongs to another producer (plan6/queue, else plan5/assign) or plan5/assign/parked, is a plan5 RESERVED.tsv line of another lane, a SHARED_ROWS.tsv row without this lane, or a row of an unlanded pending or gated kit%s.' % (C.LANE, ', ' + ' '.join(os.path.basename(f) for f in C.PAUSE_FILES) if C.PAUSE_FILES else ''), '',

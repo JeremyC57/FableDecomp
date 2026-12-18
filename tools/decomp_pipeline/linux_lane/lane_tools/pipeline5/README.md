@@ -11,11 +11,12 @@ settings in place of scratch paths.
 ## Files
 | File | What it is |
 |---|---|
-| `pipeline.py` | The driver. Stages are `init`, `triage`, `prove`, `pack`, `gate`, `rebuild`, `report` and `all`. |
+| `pipeline.py` | The driver. Stages are `init`, `triage`, `prove_r`, `prove`, `pack`, `gate`, `rebuild`, `report` and `all`. |
 | `p5cfg.py` / `p5env.sh` | The settings (below) and the reset guard. `python3 p5cfg.py show` prints what they resolve to. |
 | `pl_kit.sh` | Builds one kit: edits on a reset worktree, then `respell_batch.py prep` and `build --headers --hand`. |
 | `pl_finish.py` | Writes the kit's README.md (with `## Landing`) and DECISIONS.tsv, then runs the reservation check. |
-| `pl_regrade.py` | Gate step 4 (recheck + strict vland regrade) on one row, used by `prove` before packing. |
+| `pl_regrade.py` | Gate step 4 (recheck + strict vland regrade) on the worktree as it stands: per ported row in `prove` and `prove_r`, per built kit in `pack` / `rebuild`. |
+| `pl_redit.py` | Route R edits: renames the differing name tokens of a self row in its own source and test (plan5 `apply_tokens.py`) and sets `// Leaf:`. Used by `prove_r` and by `pl_kit.sh` for an `R.tsv`. |
 | `map_to_decisions.py` | Turns symbol-map output into PLAN.tsv. It needs the map itself, which is PDB-derived and stays out of the repo, so Codex cannot run it; MAP_LEADS is its output. |
 | `autoport/autoport.py` | The header port of one landed row (route A), with an override proof for virtual declarations. |
 | `autoport/reserved.py` | The reservation check, per producer (PLAN6 TOOL-2: reads `plan6/queue/<producer>.tsv`). |
@@ -85,18 +86,34 @@ rows on Wine, and `VC71_QFE` for `qfe4035` rows. `land_check.sh` also needs the 
   - `H`: hand-back, with a reason. The reasons are: `claimed: ...` (the reservation check), `no_catalog_row`, `already_spelt`,
     `touches_several_rows` (a signature change touching more than one row), `template`, `compiler_generated_or_operator`,
     `no_shared_header`, `not_a_class_member`, and `vector_deleting_destructor`.
+- **prove_r** (route R, compiles) runs one throwaway batch on a reset worktree: `respell_batch.py prep`, `pl_redit.py` (token
+  renames in the row's own source and test), `respell_batch.py build --headers`, then gate step 4 on the rows it proved. Results:
+  a token row proven (objeq_rename + regrade) is packed; a token row the header policy refuses (`SHARED_HEADER_AVAILABLE`) and whose
+  name is not `??_*` goes to route A (autoport); `??_G` class respells the policy refuses, and rows whose tracker move respell_batch
+  did not predict (`tracker_move_not_predicted`), are handed back. Binder decisions get no mechanical edit: they are handed back as
+  `binder_needs_declaration_port: <class>` (`signature_differs`, `class_differs`, `member_name_differs`, `free_function_standin`,
+  `special_member_or_template_standin`, `access_or_virtual_letter_only`), to be done as declaration ports in class-unit kits.
+  Run `prove_r` before `prove` (it may hand rows to route A).
 - **prove** (route A, and G if enabled) runs autoport on each row of a reset worktree. The leaf must equal HEAD's under the new name,
   virtual declarations need an override proof, and sizeof must not change. Gate step 4 (`pl_regrade.py`) then runs on the ported
-  row. Nothing is kept, and the tree is restored after each row. The stage is resumable: run it under nohup or in the background.
+  row (the `// Leaf:` line is set, or added, first). Nothing is kept, and the tree is restored after each row. The stage is resumable: run it under nohup or in the background.
   It takes about 6 to 20 s a row on one core.
-- **pack** `[--min 20 --max 40 --tail 5 --tag NAME]` (compiles: it builds every kit it plans) groups proven rows by unit and splits a unit only if it alone exceeds `--max`.
-  Each kit is built with `pl_kit.sh`. A row that respell_batch reverts leaves the kit for HANDBACK. A row with an unpredicted
+- **pack** `[--min 20 --max 40 --tail 5 --tag NAME] [--mix]` (compiles: it builds every kit it plans) groups proven rows (union-find) by
+  unit, by class and by every shared header an opt-in edits, and splits a group only if it alone exceeds `--max`. Three families are
+  packed apart: `??_G` token respells, other token respells and autoport rows (`--mix` puts the non-`??_G` token respells with the
+  autoport rows); a family change closes the kit. Each kit is built with `pl_kit.sh`, then gate step 4 runs on the built kit: every
+  row that is not MATCH / RELOCATION_MATCH + PASS leaves at once and the kit is built again (at most 2 times); a kit that is still
+  not clean, or has a file over 400 KB, is `build_refused`. A row that respell_batch reverts leaves the kit for HANDBACK. A row with an unpredicted
   tracker move is dropped and the kit is built again once. `pl_finish.py` writes README.md and DECISIONS.tsv and runs
-  `reserved.py --kit`; a hit refuses the kit. `decisions_check.py --pending` runs on the kit's DECISIONS.tsv; a FAIL refuses it.
-- **gate** runs `land_check.sh` on the current tip. If the tip has moved, the kit is rebuilt first. If the stop names a row of the
-  kit (or a step 4 regrade line does), that row is dropped, and the kit is rebuilt and gated once more. On a pass the README's
+  `reserved.py --kit`; a hit refuses the kit. README.md carries, per header opt-in, its proof (sizeof with / without the opt-in;
+  for a virtual declaration the base it overrides, the retail vftable slot and the base's declaration as VC7.1 resolves it, from
+  autoport's JSON saved whole in `logs/autoport/<address>.json`). A pdb-basis respell whose address has a
+  `rebuild/oracles/descriptive_names.tsv` line gets a `DESCRIPTIVE.tsv` `delete` line (gate step 3c needs it). `decisions_check.py --pending` runs on the kit's DECISIONS.tsv; a FAIL refuses it.
+- **gate** `[--kit NAME]` runs `land_check.sh` on the current tip. If the tip has moved, the kit is rebuilt and gated again (not
+  counted; at most 4 times). On a stop, every row of the kit the last log lines (or the step 4 vland logs) name is dropped at once,
+  and the kit is rebuilt and gated again: at most 2 re-gates. On a pass the README's
   GATE_LINE is filled in and the gate log is copied to `logs/`.
-- **report** writes `REPORT.md` and `HANDBACK.tsv`, grouped by reason. Route R rows appear there as `plain_respell_route_not_wired`.
+- **report** writes `REPORT.md` and `HANDBACK.tsv`, grouped by reason. A route R row that `prove_r` has not run yet appears as `route_r_not_proven_yet`.
 
 ## Codex: from a MAP_LEADS file to a gated kit
 ```
@@ -109,6 +126,7 @@ python3 $P/pipeline.py $R init $L/singles_C10.tsv   # or a unit file, e.g. $L/cl
                                                     # pack groups by unit, not by module
 python3 $P/pipeline.py $R triage                    # no compiler; your own records are not `claimed:` (a SHARED_ROWS row of other lanes is)
 python3 $P/pipeline.py $R report                    # look at HANDBACK.tsv now: R rows and H reasons
+python3 $P/pipeline.py $R prove_r                   # compiles; route R (token / binders) in one batch
 python3 $P/pipeline.py $R prove                     # compiles; resumable
 python3 $P/pipeline.py $R pack --tag C10_<module> --min 20 --max 40
 python3 $P/pipeline.py $R gate
@@ -123,8 +141,8 @@ Then:
 - The DECISIONS basis is copied from the lead. P1 leads are "one source" (write that in the README). `sdk:vendor signature` leads
   need a `DESCRIPTIVE.tsv` line, which the pipeline does not write: add it by hand or hand the row back.
 - For HANDBACK rows, follow START_HERE sections 5 and 6:
-  - `plain_respell_route_not_wired` (token / binders): `apply_tokens.py` plus `respell_batch.py prep --auto` / `build` by hand, in a
-    module kit.
+  - `binder_needs_declaration_port: ...` (binders): a declaration port in the binder rows, in a class-unit kit.
+  - `header_policy: ...` (a `??_G` class respell with a shared header): a header port by hand, or hand the row back.
   - `touches_several_rows`, `no_shared_header`, `template`: a port on your own header in the same build round, or a `T3_ADD.tsv`
     line.
   - `claimed: ...`: decisions only (`CXD_`), never staged.
@@ -154,12 +172,17 @@ Measured at d120534d97 over each producer's own records: P1 2,534 owned, 11 refu
 The refusals are SHARED_ROWS rows of other lanes, RESERVED rows, the parked kit N1_K6O, and Codex's held kit CX_D9_GameCODAMath_1.
 
 ## Limits
-- **Route R** (`token`, `binders`: 56 of the 248 Codex leads) is not wired into prove / pack. `pl_kit.sh` accepts an `R.tsv` of KIT
-  lines, but that path is untested.
+- **Route R** proves token respells only. Measured 2026-12-18 on all 200 lane A token / binder decisions: binders 139, 0 proven
+  (each needs a declaration port); tokens 61, 1 proven by rename, 45 refused by the header policy (incl. all 37 `??_G` class
+  respells), 13 re-routed to autoport (5 ported). `pl_redit.py` and `prove_r` have no selftest case.
+- **Route A, constructors and destructors.** autoport parses an initializer list (kept verbatim) and a destructor name, and drops a
+  row-local template the header chain already supplies (C2953), but on 66 constructor / destructor rows it ported none (52 compile
+  errors of the local class model against the shared headers, 12 leaf differences). Its sibling map pairs `?name@` callees only,
+  not `??0` / `??1`.
 - **Route G** (`??_G` thin rows) is closed by default (`--gdtor` reopens it). It found almost no supply outside the CCombatAction
   classes, and its README text assumes lane A.
 - **Behaviour tests.** autoport's pre-proof does not build the row's behaviour test. `prove` runs gate step 4 on each ported row,
-  but an includer whose test breaks only together with another row of the kit is found at the gate (one drop per gate round).
+  and `pack` runs it again on the built kit, so rows that break only together are dropped before the gate.
 - **Gate stops.** The drop rule reads the last 25 log lines (and the step 4 vland logs). A stop that names no row leaves the kit
   `gate_stopped`.
 - **Concurrency.** One run at a time per `FABLE_ROOT`: every reset stage resets the whole tree.

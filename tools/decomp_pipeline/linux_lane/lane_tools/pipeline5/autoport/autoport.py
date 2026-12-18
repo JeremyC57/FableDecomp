@@ -132,21 +132,24 @@ def self_of(a):
     return SELF.get(a)
 def find_def(t, m, cls, name):
     """the definition of [cls::]name in t: dict(start, sig_end, body=(lbrace, rbrace), params, const, qualified)"""
-    pat = r'(?:\b%s\s*::\s*)?\b%s\s*\(' % (re.escape(cls), re.escape(name)) if cls else r'\b%s\s*\(' % re.escape(name)
+    nb = r'\b' if (name[:1].isalnum() or name[:1] == '_') else r'(?<![\w~])'        # TOOL-5a: a destructor name starts with ~ (no word boundary before it)
+    nm = re.escape(name) if not name.startswith('~') else r'~\s*' + re.escape(name[1:])
+    pat = r'(?:\b%s\s*::\s*)?%s%s\s*\(' % (re.escape(cls), nb, nm) if cls else r'%s%s\s*\(' % (nb, nm)
     best = None
     for x in re.finditer(pat, m):
         p1 = match(m, x.end() - 1, '(', ')')
         if p1 < 0: continue
-        y = re.match(r'\s*(const)?\s*\{', m[p1 + 1:])
+        y = re.match(r'\s*(const)?\s*(:(?!:)[^{};]*?)?\{', m[p1 + 1:])       # TOOL-5a: a constructor's initializer list sits before the body
         if not y: continue
         lb = p1 + y.end(); rb = match(m, lb)
+        init = t[p1 + 1 + y.start(2):p1 + 1 + y.end(2)].strip() if y.group(2) else ''
         st = m.rfind('\n', 0, x.start()) + 1
         if m[st:x.start()].strip() == '' and st > 0:           # return type on the line above
             st2 = m.rfind('\n', 0, st - 1) + 1
             if m[st2:st].strip() and not m[st2:st].rstrip().endswith((';', '}', '{')): st = st2
         if re.search(r'[;{}=]', m[st:x.start()]): continue      # a call, not a definition
         d = dict(start=st, body=(lb, rb), params=split_top(t[x.end():p1]), const=bool(y.group(1)), qualified='::' in m[x.start():x.end()],
-                 head=t[st:x.start()])
+                 head=t[st:x.start()], init=init)
         if best is None or d['qualified']: best = d
     return best
 KW = set('if else for while do return switch case break continue sizeof new delete this const static long int short char unsigned signed float double bool void struct class union enum true false goto default typedef volatile register inline __forceinline reinterpret_cast static_cast const_cast dynamic_cast operator template typename public private protected virtual __fastcall __thiscall __cdecl __stdcall'.split())
@@ -442,6 +445,7 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
         open(f, 'w').write('\n'.join(L))
         return f, member_names(pp, tcls)
     sig = '%s%s::%s(%s)%s' % (d['ret'] + ' ' if d['ret'] else '', tcls, d['name'], ', '.join(('%s %s' % (t, n)).strip() for t, n in zip(d['params'], pnames)), ' const' if d['const'] else '')
+    if fd.get('init'): sig += '\n    ' + fd['init']      # kept as written: base and member names must be the shared header's, else the compile refuses the row
     def rewrite(roff):
         """body on real members: stand-in field -> the header member measured at the same offset"""
         byoff = {}
@@ -513,6 +517,10 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
                 es = allerrors(out); fixed = False
                 for c, msg in es:
                     mm = re.match(r"'(?:[\w:]*::)?(\w+)'\s*:\s*'?(?:class|struct|union|enum)'? type redefinition", msg) if c == 'C2011' else None
+                    if mm:
+                        loc, did = drop_class(loc, mm.group(1))
+                        if did: fixed = True; break
+                    mm = re.match(r"'(?:[\w:]*::)?(\w+)'\s*:\s*template class has already been defined", msg) if c == 'C2953' else None   # TOOL-5a: a row-local template the shared header chain already supplies
                     if mm:
                         loc, did = drop_class(loc, mm.group(1))
                         if did: fixed = True; break
