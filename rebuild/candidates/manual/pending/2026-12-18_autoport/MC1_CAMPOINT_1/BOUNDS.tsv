@@ -1,0 +1,4 @@
+start	length	name	evidence
+0084fdc0	221	NCameraModes::CCameraPointModeBase::Update	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 1 (and the derived camera-point mode vtables) points here; 221 bytes to the final ret, int3 padding / the next row after
+0084fea0	236	NCameraModes::CCameraPointModeBase::OnInit	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 21 (and the derived camera-point mode vtables) points here; 236 bytes to the final ret, int3 padding / the next row after
+0084ff90	108	NCameraModes::CCameraPointModeBase::GetPhysicsMode	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 26 (and the derived camera-point mode vtables) points here; 108 bytes to the final ret, int3 padding / the next row after

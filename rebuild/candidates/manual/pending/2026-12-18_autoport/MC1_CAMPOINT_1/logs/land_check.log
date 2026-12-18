@@ -1,0 +1,69 @@
+[gate_slot] slot 1 23:37:17 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_mc1/rebuild/candidates/manual/pending/2026-12-18_mc1/MC1_CAMPOINT_1 $S/missing_code/gate/MC1_CAMPOINT_1
+[step 0] 23:37:17 +0s
+[step 0b] 23:37:25 +8s
+[step 0e] 23:37:26 +9s
+header snapshot: 6 staged sources / tests (6 new); HDR_AS_HEAD 0 rows
+[step 1] 23:37:26 +9s
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 8 file(s)
+placeholder_gate: 8 staged files, 0 new placeholder identifiers
+[step 1e] 23:37:27 +10s
+header policy: 6 staged sources / tests, 0 gained warnings, 5 notes (HDR_GATE.txt)
+[step 1b] 23:37:27 +10s
+catalog edits 0
+oracle edits 0
+rows: 3; owners: 0
+[step 2] 23:37:27 +10s
+catalog 3 manifest 3 oracle 3
+bounds added 3
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 23:37:29 +12s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 3 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1029, now 1029; widened or new 0
+respelt selves 3; descriptive lines left on an old spelling 0
+[step 3d] 23:37:29 +12s
+orphan check: 0 symbols lose their last address
+[step 3b] 23:37:30 +13s
+# residual binders: 0
+[step 4] 23:37:30 +13s
+regrade 3 / 3 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 23:37:36 +19s
+header includers to check 209 via 6 headers
+header equivalence: 209 includers, 1 differ (kit rows only: yes)
+[step 4w] 23:37:41 +24s
+datum witnesses: none
+[step 4p] 23:37:41 +24s
+einit proc anchors: none; einit thunks: none
+[step 5] 23:37:41 +24s
+0084fdc0 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 0)
+0084fea0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 0)
+0084ff90 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 4 NOADDR 33 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 33 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 23:37:44 +27s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 23:37:44 +27s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 3 new selves (orphan cache census)
+strong-definition pre-check: 3 row objects, 4 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 3 new selves (0 homes define no copy, 0 anonymous-namespace), 6 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 23:38:27 +70s
+option S: the row link drops the parent objects 
+link: 3 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 23:38:28 +71s
+[step 7d] 23:38:28 +71s
+[step 7b] 23:38:28 +71s
+[step 8] 23:38:28 +71s
+moves 3 expected 3
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 23:38:37 +80s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 23:38:37 +80s
+[step end] 23:38:37 +80s
+steps (s): 0=8 0b=1 0e=0 1=1 1e=0 1b=0 2=2 3=0 3d=1 3b=0 4=6 4b=5 4w=0 4p=0 5=3 6=0 6b=43 7=1 7c=0 7d=0 7b=0 8=9 9=0 10=0 total=80
+KIT_MC1_CAMPOINT_1_GATES_PASS
