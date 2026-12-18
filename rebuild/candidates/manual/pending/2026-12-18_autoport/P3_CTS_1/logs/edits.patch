@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/54/NUISystemCTextSlider_GetValueFromProfile_00548790.cpp b/rebuild/src/compiled/00/54/NUISystemCTextSlider_GetValueFromProfile_00548790.cpp
+index 1291136213..6851ba011f 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCTextSlider_GetValueFromProfile_00548790.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCTextSlider_GetValueFromProfile_00548790.cpp
+@@ -27,6 +27,8 @@
+ //   it to a 0x2B..0x2F table, the 0x53 compare and a byte-indexed table for 0x54..0x143.
+ // Naming (NF489 sr489): callee ?GetMaxResolution@CUserProfileManager@@QBEJXZ -> ?GetMaxResolution@CUserProfileManager@@QBEKXZ (int ret; unit with the self 0x00408900)
+ 
++#include "engine/NUISystem_CTextSlider.h"
++
+ class CUserProfileManager {
+ public:
+     unsigned char _pad_0x00[0x0c];
+@@ -67,18 +69,6 @@ public:
+ };
+ 
+ namespace NUISystem {
+-class CTextSlider {
+-public:
+-    unsigned char _pad_0x00[0x15c];
+-    unsigned long SelectedChild;                          // +0x15c
+-    unsigned long PreviouslySelectedChild;                // +0x160
+-    unsigned long StartSelectedChild;                     // +0x164
+-    unsigned char _pad_0x168[0x188 - 0x168];
+-    long          PDefAction;                             // +0x188 (EActionType)
+-    unsigned char _pad_0x18c[0x19c - 0x18c];
+-    unsigned long MaxChild;                               // +0x19c
+-    void GetValueFromProfile();
+-};
+ 
+ void CTextSlider::GetValueFromProfile()
+ {

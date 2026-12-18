@@ -1,0 +1,2 @@
+old	new	address	note
+?GetValueFromProfile@CTextSlider@NUISystem@@QAEXXZ	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	00548790	the self (respell_batch)

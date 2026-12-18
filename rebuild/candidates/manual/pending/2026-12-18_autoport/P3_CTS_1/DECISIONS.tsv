@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00548790	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ (protected virtual, declared in engine/NUISystem_CTextSlider.h at slot 143); retail NUISystem::CTextSlider vtable 0x01248A8C slot 143 = 0x00548790; the row drops its row-local CTextSlider model and includes the shared header, object equal under the self rename and the regenerated switch-table $L labels	B
