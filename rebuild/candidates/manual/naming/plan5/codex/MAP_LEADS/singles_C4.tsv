@@ -1,0 +1,6 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPAGJ@Z	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPA_WJ@Z	pdb	symbol map P1: cf,cdxr	signature
+008116d0	??1CEventShownItem@@QAE@XZ	??1CEventShownItem@NEntityEvents@@UAE@XZ	pdb	symbol map P1: ref,cdxr	signature
+00820e20	?Destroy@CMap@NManager00820e20@@QAEXXZ	??1CMap@@UAE@XZ	pdb	symbol map P1: ref	signature
+00a2b6f0		??1CMeshData@C3DMeshInfo@@UAE@XZ	pdb	symbol map P1: ref	signature
+00b1ffc0	??1CPSCDecalRenderer@@UAE@XZ	??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ	pdb	symbol map P1: ref	token

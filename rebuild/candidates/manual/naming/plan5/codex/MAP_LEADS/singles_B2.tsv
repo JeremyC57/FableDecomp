@@ -1,0 +1,2 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00556980	?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABVCActionInputControl@@PBVCKeyRedefiner@2@@Z	?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABVCActionInputControl@@PBVCKeyRedefiner@2@@Z	pdb	symbol map P1: cf,ref1	binders

@@ -63,15 +63,41 @@ many units each reason stopped.
    - No `__asm`, `naked` or `_emit` in a row or test, and `volatile` only where retail used it (`docs/pipeline/ASM_RULES.md`).
    - Model `this` with the shared header (`#include "engine/<Class>.h"`), never a new local struct for a class that has one.
    - Never rename a source file (PLAN4 ruling NAME-R1); keep `// Leaf:` lines complete and equal to the self symbol.
-10. **One owner unit, class or module per kit**, 20 to 60 records (20 to 40 where shared rows are involved). The coordinator may
-    raise the size for reserved rows in FEEDBACK.tsv after your first package. A unit
-    (`plan5/OWNER_UNITS.tsv`) is never spread over two kits that are pending at the same time, and only one kit at a time edits a
-    given shared header.
+10. **One unit or one module per kit, 20 to 60 records** (20 to 40 where shared rows are involved). The coordinator may raise the
+    size for reserved rows in FEEDBACK.tsv.
+    - A unit (`plan5/OWNER_UNITS.tsv`) of 20 or more records is its own kit (split at 60).
+    - **A module kit is the normal form for small units:** several units of fewer than 20 records from one module go into one kit:
+      one libpk source file's address band, one GameCODA object, strmbase, or one game class's translation unit. A unit is still
+      never spread over two kits that are pending at the same time, and only one kit at a time edits a given shared header.
+    - A kit expected to move fewer than five tracker records is not built alone: merge it into a module kit.
     - Parents first: a class whose destructor or base carries debt copies lands before its members.
-    - A kit expected to move fewer than five tracker records is not built alone.
     - One build round per row or unit: if a row does not prove, leave it out with a LEFT.tsv line and a reason, and move on.
+11. **Rows outside both lists.** A landed row is yours to stage, listed under "Unlisted rows" in the kit README, when all of these hold:
+    - it is in neither `RESERVED.tsv` nor `SHARED_ROWS.tsv`;
+    - it binds a spelling of an address assigned to you;
+    - no other lane's `rows_touched` lists it;
+    - no pending kit's FILES.tsv or OWNERS.tsv lists it.
+
+    The gate's residual-binder census (step 3b) is the check. Do not send a reservation request.
+12. **Tests are rows.** When a spelling changes, grep `rebuild/tests` as well as `rebuild/src` for the old spelling and the old class
+    token. A test that still *defines* the old callee (a local model) is staged in the same kit. This is gate step 3b, which held
+    `CX_D8_InstanceMailboxes_1`.
+13. **Evidence depth.**
+    - A proven name: the source and where it was read, one line. A `codex/MAP_LEADS/` line's `evidence` field is enough.
+    - A best-guess name: the DESCRIPTIVE basis.
+
+    Nothing more is required, and nothing more is read by `decisions_check.py` or the gate. A class may be named before all its
+    members are identified; the unidentified members take best-guess names in the same kit.
+14. **No kit, no package.** A package holds only:
+    - kit folders, each with `logs/gate.log` ending in `KIT_<KIT>_GATES_PASS` (or the steps 0 to 5 log, if your setup cannot run
+      6b; say so);
+    - `CXD_` decision folders;
+    - STATUS.md and SHA256SUMS.
 
 ## 2. Checks to run before returning a kit (write each result into the README)
+
+0. **The whole gate first.** Run `bash <kit>/land_check.sh <out>` in a clean scratch copy of the tip, with the kit placed at its
+   pending path. Checks 1 to 6 are what it runs; use them one by one only to find out why it stopped.
 
 Run these in a scratch copy of your checkout, with the kit applied there, against your VC7.1 RTM toolchain and the retail exe. The tool
 paths are repo-relative. `verify_and_land.py` runs natively on Windows (`FABLE_VC71`, default `D:\Tools\vc71`; `FABLE_VC71_VS2003` for

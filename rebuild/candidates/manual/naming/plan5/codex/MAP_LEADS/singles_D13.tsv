@@ -1,0 +1,19 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+005d9380	?OnCreate@CTCInventoryItem_Methods@@QAEXXZ	?OnCreate@CTCInventoryItem@@UAEXXZ	pdb	symbol map P2: cf,cdx,refx	signature
+0067f5b0	?GetTypeAsString@CPhysicalPrimitiveMesh_Methods@@QAE?AVCCharString@@XZ	?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+0067f6e0	?GetTypeAsString@CPhysicalPrimitiveSphere_Methods@@QAE?AVCCharString@@XZ	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+0067f740	?GetTypeAsString@CPhysicalPrimitiveCylinder_Methods@@QAE?AVCCharString@@XZ	?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00712bb0	?Update@CActionDoCreatureAction_Methods@@QAEXXZ	?Update@CActionDoCreatureAction@NTCScriptedControl@@UAEXXZ	pdb	symbol map P1: vt,cdx,prop	signature
+0071a500	?GetTypeAsString@CActionOverheadTalkToThing_Methods@@QAE?AVCCharString@@XZ	?GetActionName@CActionOverheadTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+0071e130	?ApplyChanges@CTCHeroMorph_Retail@@QAEXXZ	?DoMorphUpdate@CTCHeroMorph@@MAEXXZ	pdb	symbol map P1: cf,cdxr,refx	signature
+0077cde0	?HandleMessage@CTCHighlightItem_Methods@@QAEXPAUCMessageBase@@@Z	?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z	pdb	symbol map P1: cf,cdxr,refx	signature
+007f5070	?FrameUpdate@CTCStockItem_Methods@@QAEXXZ	?FrameUpdate@CTCStockItem@@UAEXXZ	pdb	symbol map P2: cf,cdx,refx	signature
+00880800	?HasCollidedWithThingAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z	?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	pdb	symbol map P1: cf,cdxr,refx	signature
+008d6a30	@FableDestValV_008d6a30@4	?OnActivate@CModeDragonHover@NCreatureMode@@UAEXXZ	pdb	symbol map P2: byt,vt,cdx	signature
+0094f9e0	?ResetTimers@CAIStateGroup_JackDragon_Methods@@QAEXXZ	?ResetTimers@CAIStateGroup_JackDragon@@AAEXXZ	pdb	symbol map P2: byt,cf,cdxr	signature
+009c8bf0	?CallTwo_009c8660@CTwoStep_Retail@@QAEXXZ	?Close@CDataBank@NGameText@@UAEXXZ	pdb	symbol map P1: vt	signature
+009cb710	?GetLastModifiedTime@CDataBank_Methods@@QAE?AVCDateAndTime@@PAVCCharString@@@Z	?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	pdb	symbol map P1: vt	signature
+009eb2c0	?SetHelpBarString@CConsole_Retail@@QAEXXZ	?SetHelpBarString@CConsole@@AAEXXZ	pdb	symbol map P1: cf,cdxr	signature
+00ab6b10		?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z	pdb	symbol map P1: cf,ref1,cdxr	signature
+00bb8090	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	pdb	symbol map P1: cf,cdxr	signature
+00be5d20	?RegisterForZSorting@CLandscapeBackgroundPatchMethods@@QAEXXZ	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	pdb	symbol map P2: byt,cf	token

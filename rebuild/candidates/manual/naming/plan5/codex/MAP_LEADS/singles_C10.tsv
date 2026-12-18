@@ -1,0 +1,108 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00414ef0	?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z	?_Tidy@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXXZ	pdb	symbol map P1: ref	signature
+0041cf2c	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPAUCTCInventoryBase@@@Z	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	pdb	symbol map P1: ref,prop	signature
+004349e0		?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	pdb	symbol map P1: ref	signature
+00434dd0		?ChangeMaxTextureSize@CDisplayEngine@@QAEXJ@Z	pdb	symbol map P2: byt,ref	signature
+00437910		?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	pdb	symbol map P1: ref	signature
+004458f0	?GetMouseMovement@CGamePlayerInterface_Methods@@QAE?AVC2DVector@@PAUCInputEventCalls@@@Z	?GetMouseMovement@CGamePlayerInterface@@QBE?AVC2DVector@@ABVCInputEvent@@@Z	pdb	symbol map P2: ref,cf,cdxr	signature
+0044fa6d	??1CDefPointeeBase_Derived_0044fa6d@@UAE@XZ	??1CTattooDef@@UAE@XZ	pdb	symbol map P2: byt,ref	token
+00453e51		??1CCombatAbilityBlockDefBase@@UAE@XZ	pdb	symbol map P1: ref	signature
+00456dc0		??1COpinionDeedEffectsDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+0045ce22	?CAIStateGroup_HoverHornetQueen_dtor@@YIXPAUCAIStateGroup_HoverHornetQueen@@@Z	??1CEntitySoundDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+004788ca	?Assign@?$Vector@VCAbilityTrackLevelDef@@@@QAEAAV1@ABV1@@Z	??4?$vector@VCAbilityTrackLevelDef@@V?$allocator@VCAbilityTrackLevelDef@@@std@@@std@@QAEAAV01@ABV01@@Z	pdb	symbol map P1: ref	signature
+0049d820		?ChangeResolution@CWorld@@QAEXKKK@Z	pdb	symbol map P2: byt,ref	signature
+0049d840		?ChangeMaxTextureSize@CWorld@@QAEXJ@Z	pdb	symbol map P2: byt,ref	signature
+004ae9c0		?WaitForSync@CNetworkClient@@QAEXXZ	pdb	symbol map P1: ref	signature
+004e1b08	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_Tidy@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ	pdb	symbol map P1: ref	signature
+004e95f5	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	pdb	symbol map P2: ref,fwe	signature
+0057a5a5		?ResetDeathRecoverMarkerNameToDefault@CTCHeroStats@@QAEXXZ	pdb	symbol map P1: ref	signature
+0057a5b6		?ResetWhetherToFailQuestOnDeathToDefault@CTCHeroStats@@QAEXXZ	pdb	symbol map P1: ref	signature
+005bc4d8		?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	pdb	symbol map P1: ref	signature
+005bc501	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	?GetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAE_NXZ	pdb	symbol map P1: ref,prop	signature
+005bc58b		?UpdateLayout@CTCInventoryBase@NInventory@@QAEXXZ	pdb	symbol map P1: ref	signature
+005bc58c		?UpdateMenuDisplayList@CTCInventoryBase@NInventory@@QAEXAAV?$vector@JV?$allocator@J@std@@@std@@JJ@Z	pdb	symbol map P1: ref	signature
+005bf03c	?GetItemThings@CItem_Methods@@QAEXPAUCItemPairVector_005bf03c@@@Z	?GetItemThings@CItem@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	pdb	symbol map P2: byt,ref,cdxr	signature
+005ed940	?AppendDefault@CEnginePrimitiveHandleVector@@QAEXXZ	?push_back@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEX$$QAVCEnginePrimitiveHandle@@@Z	pdb	symbol map P1: cf	signature
+005fad30	?Close@@YIXPAUS@@@Z	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	pdb	symbol map P1: ref	signature
+006405b0	?remove@?$list@PAVCUnprovenElement_006405b0@@V?$allocator@PAVCUnprovenElement_006405b0@@@std@@@std@@QAEXABQAVCUnprovenElement_006405b0@@@Z	?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z	pdb	symbol map P2: ref,fwe	signature
+0064a450	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	pdb	symbol map P1: cf,cdxr	signature
+0065fefc	?clear@CRetailList_CValue_0065d5cc@@QAEXXZ	?clear@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ	pdb	symbol map P2: ref,fwe	signature
+00661ee0	?CountReferences@@YIHPAUOuter@@@Z	?GetDamageEffect@CThingCreatureBase@@QBEKXZ	pdb	symbol map P1: ref	signature
+006622c0	?CCombatAction_IsToCauseRecoilCommon@CClass_006622c0@@QAE_NXZ	?IsInvulnerableDuringGenericResponse@CThingCreatureBase@@QBE_NXZ	pdb	symbol map P1: ref,cdxr	signature
+006637d0	?CreateWeaponHitTargetEffect@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z	?CreateWeaponHitTargetEffect@?A0xeff05290@@YIXPBVCThing@@ABVC3DVector@@1_N22@Z	pdb	symbol map P1: cf,cdxr	token
+00668ab0	??RCThingFindHeightZBelowAt@@QAE_NPAVCThing@@@Z	??RCThingFindHeightZBelowAt@?A0xeff05290@@QBE_NABVCThing@@@Z	pdb	symbol map P1: cf,cdxr	signature
+0066c7a0		?ReleaseSurface@CRegionMinimap@@QAEXXZ	pdb	symbol map P1: cf,ref1	signature
+00687d20	?GFPredicateAnd_and_predicate@@YIPAXPAUSelf@@HPAX1@Z	?GetMouseMovement@CInputProcessGameBase@@QBE?AVC2DVector@@ABVCInputEvent@@@Z	pdb	symbol map P2: byt,cf,cdxr	signature
+0068d5f0	?PreProcessStickVector@?A0x134acde1@@YIXAAVC2DVector@@@Z	?PreProcessStickVector@?A0xc5e6a41b@@YIXAAVC2DVector@@@Z	pdb	symbol map P1: cf,ref1	token
+006a4dc0		?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	pdb	symbol map P1: ref	signature
+006b8300		?CancelRadialBlurFade@CEnvironmentSpellEffectInterpolator@@QAEXXZ	pdb	symbol map P1: ref	signature
+006dd740		?OnShowTrophyFinishAction@CTCTrophy@@QAEXAAVCThing@@@Z	pdb	symbol map P1: ref	signature
+0072a840		?AddHarvestedSoul@CTCSpecialAbilities@@QAEXXZ	pdb	symbol map P1: ref	signature
+00787c07	?M@C00787c07@@QAEXXZ	?ManualActivate@CTCTrapBase@@QAEXXZ	pdb	symbol map P1: ref	token
+0078be40		?GetBerserkDamageToMeMultiplier@CTCBerserk@@QBEMXZ	pdb	symbol map P1: ref	signature
+0078be50		?GetBerserkDamageToEnemyMultiplier@CTCBerserk@@QBEMXZ	pdb	symbol map P1: ref	signature
+007aed40	?DrawGetEnvironment@@YIHPBE@Z	?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	pdb	symbol map P1: ref	signature
+007befa0	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ	pdb	symbol map P1: ref	signature
+007e2780		?Reset@CTCFineDialogue@@QAEXXZ	pdb	symbol map P1: ref,prop	signature
+00802b60	?GetTargetingRangeForTarget@?A0x8cf622b5@@YIMABVCThing@@0PBV2@@Z	?GetTargetingRangeForTarget@?A0x58ed6966@@YIMABVCThing@@0PBV2@@Z	pdb	symbol map P1: cf,ref1,cdxr	token
+00805890	??0CThingFilter_IsValidTargetForPlayerCreature@@QAE@PAVCThingPlayerCreature@@PAVCThing@@@Z	??0CThingFilter_IsValidTargetForPlayerCreature@?A0x58ed6966@@QAE@ABVCThingPlayerCreature@@PBVCThing@@@Z	pdb	symbol map P1: cf,cdxr	signature
+008077b0	??RCThingFilter_ViableProjectileAimingTarget@@QBE_NPAVCThing@@@Z	??RCThingFilter_ViableProjectileAimingTarget@?A0x58ed6966@@QBE_NABVCThing@@@Z	pdb	symbol map P1: cf,ref1	signature
+008090e0	??RCThingFilter_IsInTargetingRangeAndFOV@@QBE_NPAVCThing@@@Z	??RCThingFilter_IsInTargetingRangeAndFOV@?A0x58ed6966@@QBE_NABVCThing@@@Z	pdb	symbol map P1: cf,ref1	signature
+00810f30	?GetFloatThrough_0x08_0x2c_00810f30@_unattributed@@QAEMXZ	?GetBuildupTime@CEventHitBase@NEntityEvents@@QBEMXZ	pdb	symbol map P1: ref	signature
+0082fec0	?AddChildPrimitive@@YIHXZ	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	pdb	symbol map P1: ref,cdxr	signature
+00830100	?CanCollide@T@@QAEEXZ	?GetContinueAIWithInformation@CThingAICreature@@QBE_NXZ	pdb	symbol map P1: ref	signature
+00838a30	?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	pdb	symbol map P1: ref,prop	signature
+00856780	?IsValidStrikeEventName@?A0x4a7cbaaa@@YI_NABVCCharString@@AA_N111@Z	?IsValidStrikeEventName@?A0xad05d24c@@YI_NABVCCharString@@AA_N111@Z	pdb	symbol map P1: cf,cdxr	token
+00859040	?GetThingDoingDamageFromCreatureAndEventName@?A0x296f1dfd@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	?GetThingDoingDamageFromCreatureAndEventName@?A0xad05d24c@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	pdb	symbol map P1: cf,cdxr	token
+0085afd0	??RCThingFilter_IsValidCombatSpline@@QBE_NPAVCThing@@@Z	??RCThingFilter_IsValidCombatSpline@?A0xad05d24c@@QBE_NABVCThing@@@Z	pdb	symbol map P1: cf,cdxr	signature
+008619c0	?AddCombinationIdles@?A0x38b2fdb5@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	?AddCombinationIdles@?A0x9eb7a2f3@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	pdb	symbol map P1: cf,cdxr	token
+008fe880	@FableDestVal_008fe880@4	??1CAIStateGroup_ApprenticeHero@@UAE@XZ	pdb	symbol map P1: ref	signature
+0090190f	??1CAggregate_0090190f@@QAE@XZ	??1CAIStateGroup_Thunder@@UAE@XZ	pdb	symbol map P1: ref	signature
+00903265	??1CAggregate_00903265@@QAE@XZ	??1CAIStateGroup_JackOfBladesStage1@@UAE@XZ	pdb	symbol map P1: ref	signature
+0090332e	??1CAggregate_0090332e@@QAE@XZ	??1CAIStateGroup_Guildmaster@@UAE@XZ	pdb	symbol map P1: ref	signature
+00903456	??1CAggregate_00903456@@QAE@XZ	??1CAIStateGroup_ScorpionKing@@UAE@XZ	pdb	symbol map P1: ref	signature
+00925330	??0CCreatureAction_KrakenRiseUp@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_KrakenRiseUp@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	pdb	symbol map P2: byt,cf,cdxr	signature
+00925440	??0CCreatureAction_KrakenLowPoseInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_KrakenLowPoseInto@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	pdb	symbol map P1: cf,cdxr	signature
+009254c0	??0CCreatureAction_KrakenLowChargeLoop@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	??0CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	pdb	symbol map P1: cf,cdxr	signature
+00925700	??0CCreatureAction_KrakenHighAttackInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_KrakenHighAttackInto@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	pdb	symbol map P1: cf,cdxr	signature
+00925780	??0CCreatureAction_KrakenHighAttackLoop@?A0xfea79a3a@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	??0CCreatureAction_KrakenHighAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	pdb	symbol map P1: cf,cdxr	token
+00925820	??0CCreatureAction_KrakenHighAttackOutOf@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_KrakenHighAttackOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	pdb	symbol map P1: cf,cdxr	signature
+009258a0	??0CCreatureAction_KrakenRoarInto@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_KrakenRoarInto@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	pdb	symbol map P1: cf,cdxr	signature
+0094b730	?M@C0094b730@@QAE_NXZ	?IsPubTime@CAIStateGroup_SitInPub@@ABE_NXZ	pdb	symbol map P1: ref	signature
+0098e1b0		?ProcessDirtyDiscError@CThreadedFileManager@@SIXXZ	pdb	symbol map P1: ref	signature
+0098f0e0		?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z	pdb	symbol map P1: ref	signature
+009ac9e0		?ScrambleDefs@CDefinitionManager@@QAEX_N@Z	pdb	symbol map P1: ref	signature
+009d5230		?SetNonCached@CBankFileAsync@@QAEX_N@Z	pdb	symbol map P1: ref	signature
+009d8640	?DeleteData@@YIXPAUIDataHolder@@@Z	?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z	pdb	symbol map P1: ref	signature
+009e9fb0	?fn_009e9fb0@@YIDXZ	?IsActive@NProgressDisplay@@YI_NXZ	pdb	symbol map P1: ref	signature
+009f8c10		?Update@CProfileManager@@QAEXXZ	pdb	symbol map P1: ref	signature
+009f9d50		?IsBusy@CTexture@@QBE_NXZ	pdb	symbol map P1: ref	signature
+009fc250	?ProcessLoadingQueue@CResourceList_Queue@@QAEX_NN@Z	?ProcessLoadingQueue@CResourceList@@QAEX_NN@Z	pdb	symbol map P1: ref,cdxr	token
+009fdc20	?StopLoading@CFrameData@@QAE_NXZ	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	pdb	symbol map P2: ref,cf,cdxr	token
+00a07900	?Init@CRenderStateManager_Methods@@QAEXPAUIDirect3DDevice9@@@Z	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	pdb	symbol map P1: cf,ref1,cdxr	token
+00a0dfc0	?Push@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z	?FrameUpdate@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z	pdb	symbol map P1: ref	token
+00a23f00	?IsCombinationAnimation@C3DAnimationInfo_Methods@@QAE_NXZ	?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ	pdb	symbol map P2: byt,ref,cdxr	signature
+00a663d0	?NewChunk@CMemoryAllocatorFixedSizeChunks@@QAEPAUCMemoryAreaChunk@@XZ	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ	pdb	symbol map P1: cf,cdxr	signature
+00a8e770	?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z	?SaveBinary@CAnimatedBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z	pdb	symbol map P1: cf,ref1	signature
+00a90fc0		?ConvertAnimatedVBFormat@C3DPrimitive2@@CIXPBXKPAXKKABVCVertexCompressionParams@@@Z	pdb	symbol map P1: cf,ref1	signature
+00a91390		?ConvertStaticVBFormat@C3DPrimitive2@@CIXPBXKPAXKKABVCVertexCompressionParams@@@Z	pdb	symbol map P1: cf,ref1	signature
+00aa7580		??1CChunkedFileSaver@@UAE@XZ	pdb	symbol map P1: ref,cdxr	signature
+00af1280	?GetEmitterInfo@CParticleDataBank@@QAEPAUCCategory@@J@Z	?GetParticleEmitterInfo@CParticleDataBank@NParticleEngine@@QAEPAVCParticleEmitterInfo@2@K@Z	pdb	symbol map P1: ref	signature
+00af2910	?Add@CVectorMap_NamedEntry@@QAEXABVCCharString@@ABUSNamedEntry@@@Z	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	pdb	symbol map P1: ref	signature
+00af3d90	?M@C00af3d90@@QAEJXZ	?PeekEmitterEndTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ	pdb	symbol map P1: ref	signature
+00b161a0	?Initialise@COrbitState@@QAEXABUCOrbitSettings@@PAK@Z	?Initialise@COrbitState@CPSCOrbit@NParticleEngine@@QAEXABVCOrbitSettings@23@PAK@Z	pdb	symbol map P1: cf,ref1	signature
+00b20b10	?WriteToFile@CSplinePosParamData@@QBEXAAVCDataOutputStream@@@Z	?WriteBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z	pdb	symbol map P1: cf,cdxr	token
+00b2fa40	?Init@CV_BanditTollScript@@QAEXPAUSOcclusionRecord@@@Z	?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z	pdb	symbol map P1: cf,ref1	signature
+00b88bc0	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer_Methods@@QAEXXZ	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	pdb	symbol map P1: cf,ref1	signature
+00baba70	?CreatePrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z	?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	pdb	symbol map P1: cf,cdxr	signature
+00bbf1c0	??1CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView@@UAE@XZ	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ	pdb	symbol map P1: ref	token
+00bd9ab0	?M@C00bd9ab0@@QAEXHH@Z	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	pdb	symbol map P1: ref	signature
+00bd9ae0		?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	pdb	symbol map P1: ref	signature
+00bd9b50		?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	pdb	symbol map P1: ref	signature
+00bdd8e0	?DestroyProceduralTextureVertexBuffers@CVertexBufferChainOwner_00bdd8e0@@QAEXXZ	?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ	pdb	symbol map P1: cf,ref1,cdxr	token
+00be9140	?M@C00be9140@@QAEPAU1@XZ	??0CWaterSeaGenerator@@QAE@XZ	pdb	symbol map P1: ref	signature
+00be9150		??1CWaterSeaGenerator@@QAE@XZ	pdb	symbol map P1: ref	signature
+00bebe90	?Assign@CKeyedBuffer_00bebe90@@QAEXABUCRetailTree_erase004aba70@@@Z	?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	pdb	symbol map P1: ref	signature
+00bf6d50	?IsBackgroundAtFullDetailInArea@Tree@Native@@QAE_NJJJJ@Z	?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z	pdb	symbol map P1: ref,cdxr	token
+00e76040	?DeclareGossipCategories@CGameflowScript@@QAEXXZ	?GossipSetup@CV_ExposeMayorScript@NScript@@QAEXXZ	pdb	symbol map P1: cdx,fw,prop	token
+00f359f0		?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z	pdb	symbol map P1: ref	signature

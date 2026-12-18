@@ -1,0 +1,4 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	?Get@CGameDefinitionManager@@SIAAV1@XZ	pdb	symbol map P2: byt,ref,cdxr	binders
+004858b7	?GetDef_004858b7@CDefinitionManager@@QAE_NABVCCharString@@JAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	pdb	symbol map P2: ref,fwe	signature
+008aee60	?GetDef_008aee60@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	??$GetDef@VCCombatDialogueDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatDialogueDef@@@@@Z	pdb	symbol map P1: cf	signature

@@ -1,0 +1,3 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00b31fe0		?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	pdb	symbol map P1: ref	signature
+00b32ff0	?CPredicate_And_Build@COuter@@QAE?AUCResult@@PAUCIsThingAlive@@@Z	?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	pdb	symbol map P1: ref	signature

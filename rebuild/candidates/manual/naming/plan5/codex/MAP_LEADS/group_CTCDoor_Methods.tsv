@@ -1,0 +1,4 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+007306c0	?OnInitialActivate@CTCDoor_Methods@@QAEXXZ	?OnInitialActivate@CTCDoor@@UAEXXZ	pdb	symbol map P2: cf,cdx,prop,refx	signature
+00730a00	?PlaySoundW@CTCDoor_Methods@@QAEXABVCCharString@@@Z	?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z	pdb	symbol map P1: cf,ref2,prop	signature
+007311f0	?FrameUpdate@CTCDoor_Methods@@QAEXXZ	?FrameUpdate@CTCDoor@@UAEXXZ	pdb	symbol map P3: byt,cf,cdx,prop,refx	signature

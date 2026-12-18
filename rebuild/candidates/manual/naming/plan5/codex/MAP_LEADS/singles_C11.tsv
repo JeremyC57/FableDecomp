@@ -1,0 +1,7 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+0057de14	?ApplyPenaltyForDeath@CTCHeroStats_Methods@@QAEXXZ	?ApplyPenaltyForDeath@CTCHeroStats@@QAEXXZ	pdb	symbol map P2: byt,ref,cdxr,prop	token
+005bc729	?IsQuestPersistent@CItem_Methods@@QBE_NXZ	?IsQuestPersistent@CItem@NInventory@@QBE_NXZ	pdb	symbol map P2: byt,ref,cdxr	token
+0065bfbc	?fn_0065bfbc@@YIXPAUIF@@HH@Z	?SetStanceToHero@CTCVillage@@QAEXW4EVillageStanceToHero@@@Z	pdb	symbol map P1: ref	signature
+006e9450	?IsCreatureWithValidMeleeCombatSequence@CCombatManager_Retail@@QAE_NABUCThingCreatureBase_Retail@@@Z	?IsCreatureWithValidMeleeCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	pdb	symbol map P1: cf,ref1	signature
+009fc160	?AddExperience@S@@QAEXJ@Z	?IncrementFrameCounter@CResourceList@@QAEXK@Z	pdb	symbol map P1: ref	signature
+00bdc4f0	?M@S@@QAEXXZ	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ	pdb	symbol map P2: byt,cf	token

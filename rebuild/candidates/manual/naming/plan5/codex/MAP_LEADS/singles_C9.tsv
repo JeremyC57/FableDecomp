@@ -1,0 +1,10 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00ca4f40	??0CEnginePrimitiveTypeInfoOwned_00ca4f40@@QAE@PAUCOwnerBlock@@JJ@Z	??0CRendererInputPin@@QAE@PAVCBaseRenderer@@PAJPBG@Z	sdk:vendor signature	symbol map LIB: lib	signature
+00ca7a20	??1CTCGraphicAppearanceAnimatedMesh_00ca7a20@@QAE@XZ	??1CEnumPins@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00ca8940	??1CVolume_00ca8940@@QAE@XZ	??1CBaseInputPin@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib	signature
+00ca8b50	?BreakConnect@CBaseInputPin@@QAEJXZ	?BreakConnect@CBaseInputPin@@UAEJXZ	sdk:vendor signature	symbol map LIB: lib	signature
+00caefb0		??1CMediaPosition@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00cafd90	??1CLockedAudioObject00cafd90@@UAE@XZ	??1CRendererPosPassThru@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib,prop	token
+00cb0bc0		?AmGetLastErrorToHResult@@YGJXZ	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00cb1900	?dtor_CPersistTraits_CReactionFrequencyTraitsArray_@@YIXPAUCPersistTraits_CReactionFrequencyTraitsArray_@@@Z	?RemoveHeadI@CBaseList@@IAEPAXXZ	sdk:vendor signature	symbol map LIB: lib	signature
+00cb1e50	?Set@CMediaType@@QAEJABU1@@Z	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature

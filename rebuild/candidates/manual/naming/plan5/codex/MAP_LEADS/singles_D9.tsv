@@ -1,0 +1,16 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00ca5170	?DetachTarget@CMediaGraphOwner_00ca5170@@QAEJXZ	?BreakConnect@CRendererInputPin@@UAEJXZ	sdk:vendor signature	symbol map LIB: lib	signature
+00ca5540	?func_00ca5540@CLibraryObject_Retail@@QAEXXZ	?ThrottleWait@CBaseVideoRenderer@@QAEXXZ	sdk:vendor signature	symbol map LIB: lib	token
+00ca6a30	?GetOrCreateStateGroup@CAudioHost_00ca6a30@@QAEPAUCAIStateGroup_00ca6a30@@J@Z	?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00caa080	?ReleasePending@CSemaphoreOwner_00caa080@@QAEXXZ	?NotifySample@CBaseAllocator@@QAEXXZ	sdk:vendor signature	symbol map LIB: lib	token
+00caa790	??1CVolume_00caa790@@UAE@XZ	??1CBaseMediaFilter@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib	token
+00cab120		??_GCEnumMediaTypes@@UAEPAXI@Z	compiler	symbol map LIB: lib	signature
+00cab6d0	??_GCBufferedReader_00cab6d0@@UAEPAXI@Z	??_GCMediaSample@@UAEPAXI@Z	compiler	symbol map LIB: lib	token
+00cadd00	?ExecuteTask@CThreadedManager_00cadd00@@QAEJPAX0@Z	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z	sdk:vendor signature	symbol map LIB: lib	signature
+00caf680	?AllocateTask@CEngineLandscapePatch_00caf680@@QAEJPAPAUCTask_00caf680@@PAXN11111111@Z	?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00caf820	?Set@CLockedUpdater_00caf820@@QAEJJJ@Z	?Run@CCmdQueue@@UAEJ_J@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00caff70	?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z	?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00cb0040	?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z	?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00cb0d20	??1CWorkerThread_00cb0d20@@QAE@XZ	??1CAMThread@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib	signature
+00cb0f10	??1CAudioWorker_00cb0f10@@QAE@XZ	??1CMsgThread@@QAE@XZ	sdk:vendor signature	symbol map LIB: lib	token
+00cb1030	?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z	sdk:vendor signature	symbol map LIB: lib	signature

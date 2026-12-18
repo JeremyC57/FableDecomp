@@ -1,0 +1,5 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+005ee0e7	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities_Retail@@QAEX_N@Z	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z	pdb	symbol map P2: byt,cf,cdxr	token
+005f3eca	?ForceAllAbilitiesToLevel@CTCInventoryAbilities_Retail@@QAEXJ@Z	?ForceAllAbilitiesToLevel@CTCInventoryAbilities@@QAEXJ@Z	pdb	symbol map P2: byt,cf,cdxr	token
+005f3f14	?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities_Retail@@QAEXXZ	?ForceAllAbilitiesToNextLevel@CTCInventoryAbilities@@QAEXXZ	pdb	symbol map P2: byt,cf	token
+005f4c45	?GetAvailableAbilityDefs@CTCInventoryAbilities_Retail@@QAEXPAUCHeroAbilityDefPointerVector@@@Z	?GetAvailableAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	pdb	symbol map P2: byt,cf,cdxr	signature

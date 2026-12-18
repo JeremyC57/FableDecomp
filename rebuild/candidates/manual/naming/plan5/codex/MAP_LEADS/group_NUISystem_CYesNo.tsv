@@ -1,0 +1,4 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+0122f854		??_7CYesNo@NUISystem@@6BCActionParam@1@@	pdb	symbol map P1: ref	signature
+0122f85c		??_7CYesNo@NUISystem@@6BCObserver@1@@	pdb	symbol map P1: ref	signature
+0122f884		??_7CYesNo@NUISystem@@6BCUIInterface@1@@	pdb	symbol map P1: ref	signature

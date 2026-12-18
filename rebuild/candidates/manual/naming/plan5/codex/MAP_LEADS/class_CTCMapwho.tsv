@@ -1,0 +1,3 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+005c1981	?OnDie@CTCMapwho@@QAEXXZ	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z	pdb	symbol map P1: ref	signature
+0071a6d0	?IsToBePlacedInMapwho@CTCMapwhoMethods@@QAE_NABVC3DVector@@@Z	?IsToBePlacedInMapwho@CTCMapwho@@QBE_NABVC3DVector@@@Z	pdb	symbol map P1: cf,ref1	signature

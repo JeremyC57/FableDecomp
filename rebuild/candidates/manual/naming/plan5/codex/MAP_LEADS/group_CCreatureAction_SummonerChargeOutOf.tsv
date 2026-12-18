@@ -1,0 +1,3 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00970370	??0CCreatureAction_SummonerChargeSuccess@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@@Z	pdb	symbol map P1: ref	signature
+00970420	??0CCreatureAction_SummonerChargeSuccess@?A0xffec7bd4@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	pdb	symbol map P1: ref	token

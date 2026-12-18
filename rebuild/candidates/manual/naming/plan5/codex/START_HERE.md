@@ -1,157 +1,192 @@
-# Codex: start here (PLAN5 naming lane)
+# Codex: start here (naming lane)
 
-You are the **Codex naming lane** of FableDecomp, a byte-exact VC7.1 (cl 13.10.3077 RTM) C++ reconstruction of the native PC `Fable.exe`
-(Fable: The Lost Chapters). Your job is to give landed functions their most accurate names (retail names where evidence exists,
-best-guess names in retail's style where it does not) without changing one code byte.
+You are the **Codex naming lane** of FableDecomp. The project is a byte-exact VC7.1 (cl 13.10.3077 RTM) C++ reconstruction of the
+native PC `Fable.exe` (Fable: The Lost Chapters). Your job is to give landed functions their most accurate names without changing one
+code byte:
+- retail names where a source has one;
+- best-guess names in retail's style where none does.
 
-The naming work is split into two queues. **Yours:** the families in `plan5/assign/codex/`. **Claude's:** three agents working the
-other families. You work from `FullDecomp` and **never push**. You return finished kits as a package through the owner, and Claude lands
-them through the repo's gate (section 5).
+Return them as **kits that pass the landing gate**. You work from `FullDecomp` and **never push**. Packages go through the owner, and
+Claude lands them through the repo's gate (section 7).
+
+**What counts:** tracker moves in kits that pass the gate. Research archives, review-only packages, timing trials and new planning
+tools are not output. A package with no kit is recorded in FEEDBACK.tsv as `empty`. There is no timed "1,000 addresses" goal, because
+the gate costs about 4 s a row, serially. The measure is moves landed.
+**Target:** 3 kits and 60 moves in your first working hour, then 100 or more moves a package. Return a package as soon as it holds 3 kits.
+
+## 0. Work order (PLAN6)
+- **PLAN6 supersedes PLAN5's assignment order where they differ.** Read `rebuild/candidates/manual/naming/plan6/CODEX.md`: your
+  pipeline instructions. Your units are in `plan6/queue/codex.tsv`, an unordered set.
+- **If `plan6/` is not on the branch yet,** work your `assign/codex` units with the `codex/MAP_LEADS/` lists (section 5).
+- **You choose your own order.** Highest moves per gate-minute first: large units, module kits of small units, and units whose names
+  are already decision lines (MAP_LEADS, vendor signatures). Take early any work that unlocks other work: held kits, classes named
+  before their members, parents before members.
 
 ## 1. Get the repo
-
 ```
 git clone https://github.com/JeremyC57/FableDecomp.git      # first time
-cd FableDecomp
-git checkout FullDecomp
+cd FableDecomp && git checkout FullDecomp
 git pull --ff-only origin FullDecomp                        # every time you start, and before each kit
 ```
-
-- **Never push** to any branch of the repo. Keep your working edits in your own checkout. If you commit locally for your own
-  bookkeeping, do it on a local branch, so `git pull --ff-only` on `FullDecomp` stays clean.
+- **Never push** to any branch.
+- Work in a scratch copy and keep your `FullDecomp` checkout clean. Local bookkeeping commits go on a local branch.
 - The retail `Fable.exe` (SHA-1 `39fd416ba23a91a89713ec80c789f57ddb22e2c8`) and the PDBs (Ego_r, FableWin, Ego_d) come from the owner.
   They are never committed.
 
-## 2. Read, in this order
+## 2. Read once, in this order (about 30 minutes)
+1. `CLAUDE.md`: the project rules (byte purity; names in PDB spelling first; one address = one name; descriptive names with a basis line).
+2. `plan5/codex/RULES.md`: the gate's reasons. **The most important file.**
+3. `plan6/CODEX.md` when present; `plan5/PLAN5.md` sections 0.4, 1, 2, 5, 11.
+4. `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`: the naming rules and every ruling. They bind you too.
+5. `docs/pipeline/ASM_RULES.md` and `docs/pipeline/GOTCHAS.md` (search it when a tool surprises you).
+6. One landed kit of yours: `rebuild/candidates/manual/pending/2026-12-17_codex_plan5/CX_D8_PKCTRList_1/` (36 moves, gated in 272 s).
+   Read the README, then FILES, SELF_SYMBOLS, TABLE_CHANGES, DESCRIPTIVE and EXPECTED_MOVES.
+   Two more examples: `pending/2026-12-15_plan3/P4A_R11B1/` (a pure rename) and `P4B_EP7/` (with DESCRIPTIVE lines).
 
-1. `CLAUDE.md`: the project rules. Byte purity, names (PDB spelling first, one address = one name, descriptive names with a basis
-   line), and no `__asm` / `naked` / `_emit` in a row or test.
-2. `rebuild/candidates/manual/naming/plan5/PLAN5.md`: the split. Sections 0.4, 1, 2, 4, 5, 8 and 11 are about you.
-3. `rebuild/candidates/manual/naming/plan5/codex/RULES.md`: the landing rules for your kits, written from the reasons your pass 33 units
-   were not applied. **This is the most important file.**
-4. `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`: the naming rules and every ruling; they bind you too.
-5. `docs/pipeline/ASM_RULES.md`, `docs/pipeline/GOTCHAS.md` (search it when a tool surprises you).
-6. Worked examples, landed kits in the format you will produce:
-   - `rebuild/candidates/manual/pending/2026-12-15_plan3/P4A_R11B1/`: 31 self respells with their binders, a pure rename.
-   - `rebuild/candidates/manual/pending/2026-12-15_plan3/P4B_EP7/`: 17 pairs, with DESCRIPTIVE lines.
+## 3. The loop (one pass per unit or module kit; no step is optional, none is added)
+1. **Pull, then read `codex/FEEDBACK.tsv` and `codex/RIDERS.tsv`.**
+   - A kit marked `held` or `stale` is repaired **first**: the line names the gate step and the fix. Rebuild it on the tip, gate it,
+     send it, or drop it with the reason in STATUS.md. Today `CX_D9_GameCODAMath_1` is held (strongdef 6b, fix in its line).
+   - RIDERS lines are Codex records that a Claude kit re-bound. Skip a rider you already agree with; rebase pending work on its new
+     table lines.
+2. **Pick** a unit or a module kit (section 0).
+   - A unit of 20 or more records is one kit (split at 60).
+   - **Small units go into a module kit:** 20 to 60 records of several small units from one module (one libpk source file's address
+     band, one GameCODA object, strmbase, one game class's translation unit). This is allowed and wanted: most of your records are
+     in units under five.
+3. **Names: 10 minutes a unit at most.**
+   - Ready-made decision lines first:
+     - `codex/MAP_LEADS/*.tsv` (section 5);
+     - `rebuild/oracles/vendor_signatures.tsv` and `library_signatures.tsv` (confidence high);
+     - the row's own `// Vendor-proof:` comment.
+   - Otherwise a best-guess name (section 4).
+4. **Check the decisions.** Write `DECISIONS.tsv` and run
+   `python3 rebuild/candidates/manual/naming/plan5/tools/decisions_check.py --pending --rows <rows.txt> DECISIONS.tsv`.
+   Drop every FAIL line.
+5. **Edit with the tools.**
+   - Run `plan5/tools/apply_tokens.py` (`--dry-run` first) for class and member tokens, in sources **and tests**. A test that still
+     defines the old name stops the gate at step 3b.
+   - Then `tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py prep KIT.tsv OUT --auto`, then `... build KIT.tsv OUT`.
+     The build is the per-row pre-proof (section 5). A row that fails is reverted and goes to LEFT.tsv. **One build round a row.**
+   - Add DECISIONS.tsv, DESCRIPTIVE.tsv, LABELS.tsv and the README.
+   - Run `lane_tools/coordinator/kit/placeholder_gate.py` on the kit folder.
+6. **Gate it yourself.**
+   - Place the kit at `rebuild/candidates/manual/pending/2026-12-17_codex_plan5/<KIT>/` in a clean scratch copy of the tip and run
+     `bash <kit>/land_check.sh <out>`.
+   - The last line should be `KIT_<KIT>_GATES_PASS`. Copy the log to `<KIT>/logs/gate.log`. If the same step fails twice, leave the
+     failing rows out (LEFT.tsv) and gate again.
+   - If your setup cannot finish step 6b (its census inputs), send the kit with the log of steps 0 to 5 and say so in STATUS.md. The
+     coordinator runs 6b onward.
+7. **Package.** Zip the kit folders with `STATUS.md` (section 8) and `SHA256SUMS`.
 
-   Read each README, then FILES.tsv, SELF_SYMBOLS.tsv, TABLE_CHANGES.tsv, DESCRIPTIVE.tsv and EXPECTED_MOVES.tsv.
+## 4. Naming (summary; RULES.md has the detail)
+1. **A real name first:**
+   - the three PDB name sets (`ghidra_out/egod_carved_names.tsv` is the third);
+   - RTTI (`ghidra_out/rtti_*.tsv`, `labels_rtti_port*.tsv`);
+   - the exe's strings (asserts, `__FILE__` paths, format strings, log tags);
+   - `refs/fse_api_manifest.json`;
+   - for libpk and audio, the GameCODA / SDK headers that `docs/pipeline/LIBRARY_SIGNATURES.md` points at, and EgoCore.
 
-## 3. Your work
+   A name in one PDB set is proven: say "one-PDB". A vendor-proved name that no PDB set holds takes basis `sdk:vendor signature`.
+2. **Only when no source names it:** a best-guess name in retail's style (verb + noun as the class's PDB-named siblings spell it, the
+   class named first). Use the `PKC` prefix for libpk classes and the SDK class name for GameCODA / DirectShow.
+   - One `DESCRIPTIVE.tsv` line each, with a concrete basis: `style:<Class>::<Sibling>`, `sdk:<header>`, `string:0x<addr> "<text>"`
+     or `one-source:<which>`.
+   - The note: "no PDB / RTTI name found; insufficient naming evidence".
+   - A best-guess name needs no independent proof, and a class can be named before every member is identified.
+3. **No prefix or casing rule of your own.** No `m_`, `p`, `g_` or camelCase.
+4. **Class first:** name a placeholder class (`CVar_xxxxxxxx`, `T`, `Host`, `Unproven...`) before its members, and respell every row
+   that uses it in the same kit.
+5. **Let the script rename.** Address-bearing placeholder tokens go through `apply_tokens.py`. It refuses collisions and placeholder
+   targets, and it proves nothing.
+6. **No new placeholders.** The gate refuses a kit that adds a placeholder identifier HEAD lacks.
+7. **Never resend a refused rename unchanged.** Read `plan5/NOT_APPLIED_DISPOSITION.tsv` before touching one of its addresses.
 
-Everything assigned to you is in **`rebuild/candidates/manual/naming/plan5/assign/codex/`**, one file per family (4,851 records at census
-ef39827c7d; the count and every other count here come from `plan5/ASSIGN_SUMMARY.json`). Columns:
-- `address`, `tracker_status`, `family`, `group` (usually the class), `kind`, `side`, `region`;
-- `catalog_name`, `self_symbol` (the row's current self spelling), `spellings` (every spelling the objects bind at the address, with
-  where each comes from);
-- `source` (the row file under `rebuild/src/compiled/`), `rows_touched` (the landed rows whose objects carry the address's spellings:
-  the self row and its binders);
-- `target_or_best`, `t3` (a T3_PORT_QUEUE line names it), `unit` (the owner unit: `class:<Class>` or `group:<family>`), `note`.
+## 5. Symbol-map leads and the pipeline
+- **Where the leads are.** `codex/MAP_LEADS/`: 248 decision lines for your own open records, from the retail symbol map at
+  `8ab1461a9d`, each already passing `decisions_check.py`. Its README gives the precision of each tier and which tiers are proven.
+  Columns: `address current_symbol proposed_symbol basis evidence shape`.
+  - One file per unit with 2 or more leads.
+  - `singles_<family>.tsv` for the single-lead units of a family.
+- **Lead to decision.** Copy `address`, `proposed_symbol` (as `new_symbol`), `basis` and `evidence` into the kit's DECISIONS.tsv with
+  lane `CODEX`, then re-run `decisions_check.py --pending --rows` on the current tip (the ledger moves).
+  - Basis `pdb` (P3 / P2 two sources; P1 one source, say "one source" in the README): no DESCRIPTIVE line.
+  - Basis `compiler`: no DESCRIPTIVE line.
+  - Basis `sdk:vendor signature`: a DESCRIPTIVE line.
+- **Decision to kit, by `shape`:**
+  - `token`: apply_tokens / respell_batch `prep --auto`, an ordinary respell.
+  - `binders`: only binder rows and table lines change. respell_batch covers it.
+  - `signature`: the code after the name differs, so it is a port. Port it onto the class's shared header if that header is yours,
+    with the same build round. Otherwise write a `T3_ADD.tsv` line, or send `CXD_` decisions when the header belongs to another lane.
+  - Most leads are single-record units: put them into module kits with the best-guess names of their neighbours.
+- **The per-row pre-proof**, before a row enters a kit and before the gate:
+  - HEAD's object and the new object of every touched row, and of every includer of an edited header, compile under the row's own
+    catalog flags.
+  - `objeq_rename.py` must find them equal under RENAME.tsv (or `kit/leafeq.py` for an unchanged self with renamed callees).
+  - `pk_all` must gain no NEQ pick-any copy.
+  - The tracker must show no move into a split status.
+  - For a port, also the strict leaf grade and the row's behaviour test (land_check step 4).
+  - `respell_batch.py build` runs all of this. A row that fails it is out of the kit (LEFT.tsv), never retried twice.
+- **Pipeline tools.** A copy of the combined pipeline (map decisions -> triage -> pre-proof -> packing -> gate) is coming in
+  `tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/`. When it is on the branch, its README says which parts need the Wine
+  lane and which run anywhere (triage, `decisions_check`, reservation checks). Until then the loop above is the pipeline.
+- **Still: never push.** Nothing in the leads or the tools commits or pushes; kits come back to the owner as zips.
 
-**Order** (the first families have the fewest rows shared with Claude):
-1. `D8_standin_libpk`, `D9_standin_audio_sdk`, `C9_unknown_audio_sdk`, `C8_unknown_libpk`;
-2. `C2_unknown_vftable`, `D2_standin_vftable` (class first: the vftable's class name, then its slots);
-3. `D12_standin_game_class_placeholder`, `D13_standin_game_named_scope`, `C11_unknown_placeholders`, `C10_unknown_unverified`,
-   `D11_standin_scripts_einit_area`, `C4_unknown_onto_descriptive`.
-4. The small files of other families in your folder (A2, B2, B5, B6b, B6d, B7, C3, C6, C7, E1, F1: 24 records). They are there
-   because they belong to an owner unit that is yours. Work each with its unit, not as a family.
+## 6. Your records, ownership and stop rules
+- **Assigned:** `plan5/assign/codex/`, one file per family. Columns: `address`, `tracker_status`, `family`, `group`, `kind`, `side`,
+  `region`, `catalog_name`, `self_symbol`, `spellings`, `source`, `rows_touched` (self row and binders; can be incomplete),
+  `target_or_best`, `t3`, `unit`, `note`. `plan5/OWNER_UNITS.tsv` gives each unit's lane and size; a unit is never split between lanes.
+- **Yours:**
+  - the `plan5/RESERVED.tsv` rows and headers (edit the headers freely; still prove every includer);
+  - the `CODEX` lines of `plan5/SHARED_ROWS.tsv`, after checking three places:
+    - the FILES / OWNERS of pending kits on `origin/FullDecomp` (`pending/2026-12-15_plan3/*/`, `2026-12-17_codex_plan5/*/`);
+    - `plan5/decisions/`;
+    - the last 20 landing commits.
 
-**Owner units.** A unit (one engine class, one template family or one shared-body group) is never split between lanes:
-`plan5/OWNER_UNITS.tsv` gives each unit's lane and record count. Inside a family, take the units with the most records first
-(`PKCTRList<>` has 149): one naming decision there closes many records. Name the unit once and respell all of its records in one kit.
+    If a Claude kit has the row, send the unit as decisions only.
+- **Unlisted rows:** a landed row in neither list, which binds only your addresses and which no pending kit lists, is yours. Stage it
+  and list it under "Unlisted rows" in the README. Do not send a reservation request.
+- **Any other shared header:** only a guarded add-only opt-in (`#if FABLE_RETAIL_<CLASS>_<WHAT>`, default off), named under "Header
+  claims". First check `rebuild/candidates/manual/COORDINATION_CLAIMS.tsv`: if a Claude claim is open, choose another kit.
+- **Never** stage an address in `assign/a`, `b`, `c` or `parked`. The exception is a `PILOT_*.tsv` put into `assign/codex/`.
+- **Kit names and size:** `CX_<family>_<class-or-module>_<n>`, 20 to 60 records (20 to 40 with shared rows). Folder
+  `pending/2026-12-17_codex_plan5/<KIT>/`. Global tables change only through kit files. Never rename a source file.
 
-**Do not repeat a refused rename.** `plan5/NOT_APPLIED_DISPOSITION.tsv` lists your pass 33 units that were not applied, the reason, and
-where each address is now. 93 are in your lane: read the reason before you touch the address again. Addresses with lane `-` need nothing.
+| Situation | Do |
+|---|---|
+| No source names it and no sensible guess in 10 minutes | One LEFT.tsv line; next record |
+| A row fails its one build round | The tool reverts it; LEFT.tsv; next row |
+| The name needs a signature, calling-convention or virtual change that you cannot port on your own header | A `T3_ADD.tsv` line; next record |
+| The kit would move fewer than 5 records | Merge it into a neighbouring module kit, or leave it |
+| A shared row a pending Claude kit lists, a header you do not own, or an address in `assign/a`, `b`, `c` | Decisions only (`CXD_`). Never hold it |
+| A kit was `stale` twice | Decisions only |
+| A rename in `NOT_APPLIED_DISPOSITION.tsv` | Never resend it unchanged |
+| You are about to write a script | Only if it replaces a step of section 3, and you send the kit it produced with it |
 
-**What you own and what you must not touch**:
-- `plan5/RESERVED.tsv`, kind `row`: 3,368 landed rows only your records touch.
-- `plan5/RESERVED.tsv`, kind `header`: 36 shared headers only your rows include. You may edit them freely; still prove every includer.
-- `plan5/SHARED_ROWS.tsv`: every row two or more lanes touch. The 1,007 lines whose `lanes` column contains `CODEX` are yours to
-  share with a Claude lane. Before you stage one, check three places for it: the `FILES.tsv` / `OWNERS.tsv` of the pending kits on
-  `origin/FullDecomp` (`rebuild/candidates/manual/pending/2026-12-15_plan3/*/` and `2026-12-17_codex_plan5/*/`), the pending
-  decisions in `plan5/decisions/`, and `FullDecomp`'s last 20 landing commits. If a Claude kit has the row, do not stage it:
-  return the unit as **decisions only** (section 5) and list the row in LEFT.tsv.
-- **Any other shared header:** only a guarded add-only opt-in (`#if FABLE_RETAIL_<CLASS>_<WHAT>`, default off). Name the header under
-  "Header claims" in the kit README. Before using it, check `rebuild/candidates/manual/COORDINATION_CLAIMS.tsv` on the current
-  `FullDecomp`: if a Claude claim on that header is open, wait or choose another kit.
-- **Never** stage an address listed in `plan5/assign/a`, `assign/b`, `assign/c` or `assign/parked`. One exception: a
-  `PILOT_<family>.tsv` file the coordinator puts into `assign/codex/` (the parked D6 pilot, PLAN5 section 9) is yours.
+**Decisions-only return (`CXD_<family>_<unit>_<n>`):** README.md (evidence per name), DECISIONS.tsv, LEFT.tsv, and no `stage/`. A
+Claude lane applies it on the current tip and proves it.
 
-**Kits:** one owner unit, class or module per kit, 20 to 60 records (20 to 40 where shared rows are involved). The landing queue is
-serial, about 10 minutes a kit; the coordinator may raise the size for reserved rows after your first package. Folder
-`rebuild/candidates/manual/pending/2026-12-17_codex_plan5/<KIT>/` with the files of the worked examples. Name kits
-`CX_<family>_<class-or-module>_<n>`, for example `CX_D8_CSoundEventLH_1`.
+## 7. Returning kits, and how they land
+- Build each kit on a freshly pulled tip. Write `Base: <commit>` in the README; FILES.tsv `head_sha1` is each file's sha1 at that base.
+- Do not apply a kit to `FullDecomp` yourself. The gate applies the staged files and the TABLE_CHANGES, SELF_SYMBOLS, DESCRIPTIVE,
+  LABELS and T3_ADD files at landing.
+- Return a package as soon as it holds 3 kits, or when you stop: zip `pending/2026-12-17_codex_plan5/` with STATUS.md and SHA256SUMS.
+- At Claude's end, each kit goes through `coordinator/kit/land_check.sh` in the order STATUS.md lists. The result is a line in
+  `codex/FEEDBACK.tsv`:
+  - `landed <commit>`;
+  - `held` / `stale`, with the gate step and the log line;
+  - `empty`, for a package with no kit.
 
-## 4. How to name (summary; RULES.md has the detail)
+  Your sources are never edited in place.
 
-1. **Look for a real name first, in every source:**
-   - the three PDB name sets (`ghidra_out/egod_carved_names.tsv` is the third; Ego_r and FableWin come from the owner's PDBs);
-   - RTTI (`ghidra_out/rtti_*.tsv`, `ghidra_out/labels_rtti_port*.tsv`);
-   - the exe's strings: assert texts, `__FILE__` paths, format strings and log tags near the function;
-   - the FSE manifest `refs/fse_api_manifest.json`;
-   - for libpk / audio, the GameCODA / SDK headers that `docs/pipeline/LIBRARY_SIGNATURES.md` and `refs/` point at, and EgoCore.
+## 8. When you stop
+`pending/2026-12-17_codex_plan5/STATUS.md`, about 10 lines: landed, sent, staged but not landed, left (with reasons), the next unit.
 
-   A name found in one PDB set is used as proven (note it as one-PDB).
-2. **Only when no source names it:** a best-guess name in retail's own style for that class and module (verb + noun as the class's
-   PDB-named siblings spell them). Add one `DESCRIPTIVE.tsv` line per name with its basis (`style:<sibling evidence>`,
-   `one-source:<which>`, `sdk:<header>`, `string:<0xADDR "text">`) and the note "no PDB / RTTI name found; insufficient naming
-   evidence".
-3. **No prefix or casing rule of your own.** Retail is not Hungarian: do not add `m_`, `p`, `g_` or camelCase. Copy the spelling
-   style of the class's PDB-named siblings and its PDB layout, and name the sibling in the basis (`style:<Class>::<Sibling>`).
-4. **Decide before you edit.** Write the kit's `DECISIONS.tsv` (`address new_symbol basis evidence lane`, lane `CODEX`) first and run
-   `python3 rebuild/candidates/manual/naming/plan5/tools/decisions_check.py --pending [--rows <kit rows.txt>] <kit>/DECISIONS.tsv`
-   from the repo root (`--pending` reads every DECISIONS.tsv of a kit on `FullDecomp` that has not landed yet). It needs no compiler. Fix or drop every FAIL line
-   before you build anything.
-5. **Class first:** name a placeholder class (`CVar_xxxxxxxx`, `T`, `Host`, `Unproven...`) before its members, in one kit per class,
-   and respell every row that uses the class in that same kit.
-6. **Let the script rename.** For address-bearing placeholder tokens (`CObject_00c36480`, `CUnprovenKey_00834fd0`, ...) write a map
-   `old_token new_token` and run `python3 rebuild/candidates/manual/naming/plan5/tools/apply_tokens.py --dry-run MAP.tsv`, then without
-   `--dry-run`, from your checkout's root. It renames whole identifiers in code (history comments stay), and refuses collisions, placeholder
-   targets and tokens with no address. Do not hand-edit the same token across files. It proves nothing: the row checks of RULES.md do.
-7. **No new placeholders.** The gate now refuses a kit that adds a placeholder identifier HEAD lacks
-   (`tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/placeholder_gate.py`; run it on your kit folder before you package).
-
-## 5. Returning kits, and how they land
-
-For each kit:
-1. `git pull --ff-only origin FullDecomp`. Build the kit on that tip, and write the tip's commit into the kit README as `Base:`.
-   `FILES.tsv` `head_sha1` is each staged file's sha1 at that base.
-2. Read `rebuild/candidates/manual/naming/plan5/codex/FEEDBACK.tsv`. A kit of yours marked `held` or `stale` comes first: rebuild it
-   on the current tip, or drop it with the reason in STATUS.md.
-   Also read `codex/RIDERS.tsv`: Codex records whose status or binder spellings a Claude lane kit changed (binding only, no source
-   change). Skip a rider already agreed; rebase any pending work on a rider's new table lines.
-3. Run every check in RULES.md section 2 in a scratch copy of the checkout, never in your clean `FullDecomp` checkout. All must pass;
-   write their results into the kit README.
-4. Do not apply the kit to `FullDecomp` yourself. The gate applies it at landing: staged files, TABLE_CHANGES, SELF_SYMBOLS,
-   DESCRIPTIVE, LABELS, T3_ADD.
-
-**Decisions-only return.** For a unit whose shared row a pending Claude kit holds, and for any kit FEEDBACK.tsv has marked `stale`
-twice, return the kit folder with README.md (evidence per name), DECISIONS.tsv and LEFT.tsv, and no `stage/`. Name it
-`CXD_<family>_<unit>_<n>`. A Claude lane applies it on the current tip and proves it; FEEDBACK.tsv reports it like any kit.
-
-**Return a package** whenever you have finished 5 to 15 kits, or when you stop. Zip
-`rebuild/candidates/manual/pending/2026-12-17_codex_plan5/` (the kit folders with their `stage/` trees, plus `STATUS.md`), add a
-`SHA256SUMS` file, and give it to the owner. Smaller, frequent packages land sooner and go stale less.
-
-**At Claude's end:**
-- each kit is queued and landed by the shared gate `tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh`, in
-  the order STATUS.md lists;
-- the result goes into `plan5/codex/FEEDBACK.tsv` on FullDecomp: `landed <commit>`, or `held` / `stale` with the failing gate step and
-  log line;
-- landed kits appear on `FullDecomp` under `rebuild/candidates/manual/pending/2026-12-17_codex_plan5/<KIT>/`;
-- your sources are never edited in place: a kit either lands as you built it or is held.
-
-## 6. When you stop
-
-Write `rebuild/candidates/manual/pending/2026-12-17_codex_plan5/STATUS.md`:
-- what landed;
-- what is staged but not landed;
-- per family, done, open and parked, with the reason;
-- the exact next kit.
-
-Then return the package (section 5).
-
-## 7. Coordinator notes (newest first; read before each package)
+## 9. Coordinator notes (newest first; read before each package)
+- 2026-12-18: guide update. Module kits are the normal form for small units, a package goes out at 3 kits, names get 10 minutes a
+  unit, and the stop rules replace holds. New rules 11 to 14 are in RULES.md. Symbol-map leads are in `codex/MAP_LEADS/`. PLAN6
+  (`plan6/CODEX.md`) sets the work, and you choose the order. `CX_D8_InstanceMailboxes_1` landed (2bf9c8c358), so drop it from
+  your held list.
 - 2026-12-17: **0x012B37FC moves to your lane** (agent C's B7 screen: 3 of its 5 binders, 0x00C21DC0 / 0x00C22790 / 0x00C287E0,
   are your libpk rows). Ruling (X6_RULINGS line `??_7CFailedAllocationHandler@@6B@`): the engine vftable 0x0129B874 keeps
   `??_7CFailedAllocationHandler@@6B@`; libpk's 0x012B37FC is `??_7PKCFailedAllocationHandler@@6B@`, with a descriptive line
@@ -159,7 +194,6 @@ Then return the package (section 5).
   reloc_bindings binds the PKC name nowhere else.
 - 2026-12-17: the tracker counts `rebuild/oracles/placement_guesses.tsv` names (a PDB name whose per-copy placement is a guess)
   as best-guess, and proves function-local statics from `rebuild/oracles/local_statics.tsv`.
-
 - 2026-12-17: before every package, pull and read `codex/FEEDBACK.tsv`. Two package-01 kits are held there with the fix.
 - 2026-12-17: some SDK and libpk rows in 0x00C1..0x00C9 carry engine class names propagated from byte-identical engine
   bodies (`plan5/truth_done/X6_RULINGS.tsv`). In your lane: 0x00C17B10 (`CPixelShaderData`, vftable 0x012B2DEC) and the

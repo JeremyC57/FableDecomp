@@ -1,0 +1,3 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00cb1460	?AddTailI@CBaseList@@QAEPAU__POSITION@@PAX@Z	?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature
+00cb16a0	?AddBeforeI@CBaseList@@QAEPAU__POSITION@@PAU2@PAX@Z	?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z	sdk:vendor signature	symbol map LIB: lib,prop	signature

@@ -1,0 +1,28 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+004d959d	?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	?OnKill@CTCObstacle@@UAEXXZ	pdb	symbol map P2: byt,cdx,refx	signature
+00578797	?Transfer@CHeroStatsBlock_00578797@@QAEXAAVCPersistContext@@J@Z	?OnSerialise@CTCInventoryExperience@@UAEXAAVCPersistContext@@_N@Z	pdb	symbol map P2: cf,cdx,refx	signature
+005c2a5c	?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	pdb	symbol map P1: vt,cdx	signature
+006a07a0	??_GCEventBase_Derived_006a07a0@@UAEPAXI@Z	??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+00711fd0	?vfunc_2@CClass_00711fd0@@UAEXXZ	?OnActivate@CActionBase@CTCScriptedControl@@UAEXXZ	pdb	symbol map P1: vt,cdxr	token
+00743a40	??_GCModeIntangiblePointer_00743a40@@QAEPAXI@Z	??_GCModeDragonStrafeBurninate@NCreatureMode@@UAEPAXI@Z	pdb	symbol map P1: vt	signature
+00811d10	??_GCEventBase_Derived_00811d10@@UAEPAXI@Z	??_GCEventHitThing@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+0083cf70	??_GCEventBase_Derived_0083cf70@@UAEPAXI@Z	??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+0084ae50	??_GCEventBase_Derived_0084ae50@@UAEPAXI@Z	??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+0084afe0	??_GCEventBase_Derived_0084afe0@@UAEPAXI@Z	??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+0084b0d0	??_GCEventBase_Derived_0084b0d0@@UAEPAXI@Z	??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+008543b0	?vfunc_5@CClass_008543b0@@QAE_NPAPAX@Z	?GetModuleFOV@CScriptModuleSpline@NCameraModes@@UBE_NAAM@Z	pdb	symbol map P1: vt,cdx	signature
+0085ca40	??_GCPhysicsLeaf_0085ca40@@UAEPAXI@Z	??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@UAEPAXI@Z	pdb	symbol map P1: vt	signature
+0087ff30	??_GCEventBase_Derived_0087ff30@@UAEPAXI@Z	??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z	pdb	symbol map P1: vt	token
+008d6890	?vfunc_6@CClass_008d6890@@QAEXXZ	?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	pdb	symbol map P1: vt,cdx	signature
+008f5c20	?ModifyHeroStats@CKilledThing_008f5c20@@QAEXPAVCTCHeroStats@@@Z	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	pdb	symbol map P1: vt,cdx	signature
+009cbee0	??1CArrayBuffer_009cbee0@@QAE@XZ	?ClearInfo@CBankFileEntryUpdateData@@QAEXXZ	pdb	symbol map P2: byt,cf,cdxr	signature
+009d80a0	?Override_009d8180@CMulti_009d8180@@W3AEXXZ	??_GCBankFileAsyncData@@W3AEPAXI@Z	pdb	symbol map P1: vt	signature
+00a23fc0	?vfunc_4@CClass_00a23fc0@@QAE_NXZ	?IsResourceLoaded@CAnimationData@C3DAnimationInfo@@UBE_NXZ	pdb	symbol map P1: vt,cdx	signature
+00a23ff0	?vfunc_4@CClass_00a23ff0@@QAE_NXZ	?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ	pdb	symbol map P1: vt,cdx	signature
+00abf0c0		??_GCFilenames@C3DMeshMaterial@@UAEPAXI@Z	pdb	symbol map P2: byt,vt	signature
+00ad88c0		??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z	pdb	symbol map P1: vt	signature
+00b38cc0	?Override_00b38d10@CMulti_00b38d10@@WCGI@AEXXZ	??_GCEnginePrimitiveRenderer@@WCGI@AEPAXI@Z	pdb	symbol map P1: vt	signature
+00b4a480	?Override_00b4a4a0@CMulti_00b4a4a0@@WM@AEXXZ	??_GCEngineLightingManager@@WM@AEPAXI@Z	pdb	symbol map P1: vt	signature
+00b6d600	?CloseStaticMap@CLocalDetailCacheMap_00b6d600@@QAEXXZ	?UninitialiseDynamicTextures@CEngineWaterRenderer@@AAEXXZ	pdb	symbol map P2: byt,cf	signature
+00b86510	?Override_00b866a0@CMulti_00b866a0@@W3AEXXZ	??_GCEngineSubPrimitiveRenderer@@W3AEPAXI@Z	pdb	symbol map P1: vt	signature
+00bdaec0	?Override_00bdaf60@CMulti_00bdaf60@@W3AEXXZ	??_GCEngineLandscapeMemoryManager@@W3AEPAXI@Z	pdb	symbol map P1: vt	signature

@@ -1,0 +1,9 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+004567db		??1CCameraManagerDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+00457132		??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+0045720a		??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+004572a7		??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+004576db		??1CSpecialAbilitiesForcePushDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+00457e03		??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+00457ed6		??1CSpecialAbilitiesElectrocutedEffectDef@@UAE@XZ	pdb	symbol map P1: ref	signature
+00bfc860	?CPatchTesselationEdgeStrip_scalar_deleting_destructor@@YIPAXPAVCPatchTesselationEdgeStrip@@HI@Z	??_GCPatchTesselationEdgeStrip@@UAEPAXI@Z	pdb	symbol map P1: vt,rtti	signature

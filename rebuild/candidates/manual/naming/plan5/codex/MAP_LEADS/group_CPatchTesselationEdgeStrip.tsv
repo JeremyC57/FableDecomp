@@ -1,0 +1,3 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+00bfc2e0	??0CPatchTesselationEdgeStrip@@QAE@GJ_NPAVCMovableResource@@@Z	??0CPatchTesselationEdgeStrip@@QAE@JJ_NPAVCMovableResource@@@Z	pdb	symbol map P1: cf,cdxr	signature
+00bfc410	??1CPatchTesselationEdgeStrip@@UAE@XZ	??1CPatchTesselationEdgeStrip@@UAE@XZ	pdb	symbol map P2: byt,ref	binders

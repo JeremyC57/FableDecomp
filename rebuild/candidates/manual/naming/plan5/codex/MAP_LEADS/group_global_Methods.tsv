@@ -1,0 +1,8 @@
+address	current_symbol	proposed_symbol	basis	evidence	shape
+006922e0	?GetName_CARRYTHINGREMOVE@global_Methods@@QAE?AVCCharString@@XZ	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00afe480	?GetName_SpriteRenderer@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00b0a110	?GetName_SingleSprite@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00b0f8c0	?GetName_GenericParticleSystem@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00b15ad0	?GetName_GenericEmitter@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00b1ae40	?GetName_Light@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
+00b1ff50	?GetName_DecalRenderer@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	signature
