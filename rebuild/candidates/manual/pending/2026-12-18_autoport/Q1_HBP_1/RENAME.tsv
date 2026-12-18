@@ -1,0 +1,2 @@
+old	new	address	note
+?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z	00a02710	the self (respell_batch)

@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00a02710	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z	pdb	Ego_r.pdb + FableWin.pdb ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z; symbol map P1 ref; the row defines the member on engine/CHandleBasedMemoryPool.h (DEFRAG + FREELISTS); MATCH v retail; leaf equal to HEAD under the self rename	A
