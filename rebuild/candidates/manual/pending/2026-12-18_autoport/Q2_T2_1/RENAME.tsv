@@ -1,0 +1,12 @@
+old	new	address	note
+?Copy_SElement28_0040e2d0@@YIPAUSElement28@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0040e2d0	the self (respell_batch)
+?Fill_n@@YIPAKPAKIK@Z	??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z	0040f5b0	the self (respell_batch)
+?Assign@ULSlot@@QAEXK@Z	??0CWideString@@QAE@ABV0@@Z	0040f5b0	the call / reference to 0x0099B720 (respell_batch)
+?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXI_N@Z	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z	00411630	the self (respell_batch)
+?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@QAEXABW4ETutorialCategory@@@Z	?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z	004127e0	the self (respell_batch)
+?_M_reallocate_map@?$CRetailDeque@W4ETutorialCategory@@@@QAEXI_N@Z	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z	004127e0	the call / reference to 0x00411630 (respell_batch)
+??0CIndexBuffer@@QAE@H@Z	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	00414de0	the self (respell_batch)
+?IsEquivalent@CP@@QBE_NPBU1@@Z	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	0041c820	the self (respell_batch)
+@op_dec_post_0042899b@16	??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z	0042899b	the self (respell_batch)
+?Fixup@T@@QAEPAU1@XZ	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ	00429cea	the self (respell_batch)
+_Helper	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	00429cea	the call / reference to 0x004292C0 (respell_batch)

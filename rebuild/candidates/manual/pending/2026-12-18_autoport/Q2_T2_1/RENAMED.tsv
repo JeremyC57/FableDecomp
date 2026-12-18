@@ -1,0 +1,9 @@
+old_symbol	target
+?Copy_SElement28_0040e2d0@@YIPAUSElement28@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	0040e2d0
+?Fill_n@@YIPAKPAKIK@Z	0040f5b0
+?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXI_N@Z	00411630
+?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@QAEXABW4ETutorialCategory@@@Z	004127e0
+??0CIndexBuffer@@QAE@H@Z	00414de0
+?IsEquivalent@CP@@QBE_NPBU1@@Z	0041c820
+@op_dec_post_0042899b@16	0042899b
+?Fixup@T@@QAEPAU1@XZ	00429cea

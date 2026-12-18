@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Assign@ULSlot@@QAEXK@Z	0099b720	0040f5b0	respell_batch Q2_T2_1: every binder of this spelling is respelt (0040f5b0)
+delete	?_M_reallocate_map@?$CRetailDeque@W4ETutorialCategory@@@@QAEXI_N@Z	00411630	004127e0	respell_batch Q2_T2_1: every binder of this spelling is respelt (004127e0)
+add	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z	00411630	00411630	respell_batch Q2_T2_1: the PDB spelling, bound by 00411630

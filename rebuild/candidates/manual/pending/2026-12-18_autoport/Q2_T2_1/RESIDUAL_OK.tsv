@@ -1,0 +1,4 @@
+symbol	reason
+?Assign@ULSlot@@QAEXK@Z	respell_batch: the text census greps `ULSlot::Assign`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0099B720
+??0CIndexBuffer@@QAE@H@Z	respell_batch: the text census greps `CIndexBuffer::CIndexBuffer`, which also matches 14 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00414DE0
+?Fixup@T@@QAEPAU1@XZ	respell_batch: the text census greps `T::Fixup`, which also matches 23 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00429CEA
