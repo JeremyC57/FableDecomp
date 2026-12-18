@@ -1,0 +1,39 @@
+action	symbol	target	witness	note
+delete	?Dispatch@Obj@@QAEHPAURange@@@Z	008abed0	00894370	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00894370)
+rewitness	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	008abed0	0089ae30	respell_batch Q1_GSI_1: the witness is respelt; 1 binders remain
+rewitness	?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	008abed0	00893470	respell_batch Q1_GSI_1: the witness is respelt; 16 binders remain
+delete	?FindMostRecentMessage@MessageManager893ec0@@QAEPAUMessage893ec0@@PAUBoundFilter893ec0@@@Z	008abed0	00893ec0	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00893ec0)
+delete	?GetA@@YIPAXPBX@Z	006e7510	00893f80	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00893f80)
+delete	?GetB@@YIPAXPBX@Z	006e7530	00893f80	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00893f80)
+delete	?GetFrameForMessages_006e7510@CGameScriptInterface_Methods@@QBEJXZ	006e7510	00893ec0	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00893ec0)
+delete	?GetMaxWorldFrameForMessages@CGameScriptInterface_Methods@@QBEJXZ	006e7530	00893ec0	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00893ec0)
+delete	?GetThing1@@YIHXZ	006e7510	00894370	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00894370)
+delete	?GetThing2@@YIHPAX@Z	006e7530	00894370	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00894370)
+delete	?Post@Router@@QAEPAXPAUGSI_MsgArg@@@Z	008abed0	00893f80	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00893f80)
+delete	?Query@GsiDispatcher@@QAEPAUGsiResult@@PAX@Z	008abed0	00894300	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00894300)
+delete	?check@Str@@QAEDH@Z	0099e960	00891490	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00891490)
+delete	?ctor@Str@@QAEXH@Z	0099ec30	00891490	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00891490)
+delete	?dtor@Str@@QAEXXZ	0099eae0	00891490	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00891490)
+delete	?map@Guild@@QAEHH@Z	004af670	00891490	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00891490)
+delete	?remove@Guild@@QAEXPAUStr@@@Z	004b02f0	00891490	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00891490)
+delete	@Gsi_A@4	006e7510	00894300	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00894300)
+delete	@Gsi_B@4	006e7530	00894300	respell_batch Q1_GSI_1: every binder of this spelling is respelt (00894300)
+add	?IsCameraPosOnScreen@CGameScriptInterface@@UBE_NABVC3DVector@@@Z	006e7300	006e7300	respell_batch Q1_GSI_1: the PDB spelling, bound by 006e7300
+add	?FixMovieSequenceCamera@CGameScriptInterface@@UBEX_N@Z	0088e500	0088e500	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088e500
+add	?SetGuildSealRecallLocation@CGameScriptInterface@@UBEXABVC3DVector@@M@Z	0088f980	0088f980	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088f980
+add	?SetPlayerUsingMeleeDummies@CGameScriptInterface@@UAEX_N@Z	0088fa80	0088fa80	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088fa80
+add	?SetPlayerUsingRangedDummies@CGameScriptInterface@@UAEX_N@Z	0088faa0	0088faa0	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088faa0
+add	?GetPlayerUsingWillDummies@CGameScriptInterface@@UAE_NXZ	0088fad0	0088fad0	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088fad0
+add	?SetSpotTheAdditionBeaten@CGameScriptInterface@@UAEX_N@Z	0088fbc0	0088fbc0	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088fbc0
+add	?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z	0088fc00	0088fc00	respell_batch Q1_GSI_1: the PDB spelling, bound by 0088fc00
+add	?GetNextInOpinionAttitudeGraph@CGameScriptInterface@@UBE?AW4EOpinionAttitudeType@@W42@@Z	00890960	00890960	respell_batch Q1_GSI_1: the PDB spelling, bound by 00890960
+add	?RemoveQuestCardFromGuild@CGameScriptInterface@@UBEXABVCCharString@@@Z	00891490	00891490	respell_batch Q1_GSI_1: the PDB spelling, bound by 00891490
+add	?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z	004af670	00891490	respell_batch Q1_GSI_1: the PDB spelling, bound by 00891490
+add	?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z	00893ec0	00893ec0	respell_batch Q1_GSI_1: the PDB spelling, bound by 00893ec0
+add	?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z	00893f80	00893f80	respell_batch Q1_GSI_1: the PDB spelling, bound by 00893f80
+add	?MsgIsQuestionAnsweredYesOrNo@CGameScriptInterface@@UBEJXZ	00894300	00894300	respell_batch Q1_GSI_1: the PDB spelling, bound by 00894300
+add	?IsThingABed@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0e80	008a0e80	respell_batch Q1_GSI_1: the PDB spelling, bound by 008a0e80
+add	?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0eb0	008a0eb0	respell_batch Q1_GSI_1: the PDB spelling, bound by 008a0eb0
+add	?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0ee0	008a0ee0	respell_batch Q1_GSI_1: the PDB spelling, bound by 008a0ee0
+add	?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0f10	008a0f10	respell_batch Q1_GSI_1: the PDB spelling, bound by 008a0f10
+add	?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0f40	008a0f40	respell_batch Q1_GSI_1: the PDB spelling, bound by 008a0f40

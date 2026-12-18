@@ -1,0 +1,5 @@
+owner	old	new	target
+00891490	?remove@Guild@@QAEXPAUStr@@@Z	?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z	004b02f0
+00891490	?ctor@Str@@QAEXH@Z	??0CCharString@@QAE@ABV0@@Z	0099ec30
+00891490	?check@Str@@QAEDH@Z	??9CCharString@@QBE_NPBD@Z	0099e960
+00891490	?dtor@Str@@QAEXXZ	??1CCharString@@QAE@XZ	0099eae0

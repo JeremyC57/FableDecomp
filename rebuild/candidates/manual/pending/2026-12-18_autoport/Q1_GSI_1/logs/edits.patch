@@ -1,0 +1,1587 @@
+diff --git a/rebuild/include/engine/CQuestManager.h b/rebuild/include/engine/CQuestManager.h
+index 8d9f331d25..8261b79fc5 100644
+--- a/rebuild/include/engine/CQuestManager.h
++++ b/rebuild/include/engine/CQuestManager.h
+@@ -130,6 +130,15 @@ public:
+     void OnDeactivateEntity(CThing& thing, bool levelUnloading);        // 0x004AFB00
+ private:
+ #endif
++#ifdef FABLE_RETAIL_CQUESTMANAGER_AVAILABLEQUESTCARDTYPES
++public:
++    // Opt-in (PLAN7 Q1, row 0x00891490 CGameScriptInterface::RemoveQuestCardFromGuild): Ego_r.pdb / FableWin.pdb
++    // ?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z (retail 0x004AF670) and
++    // ?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z (retail 0x004B02F0). Declarations only, no layout change.
++    const CCharString& GetAvailableQuestCardDefNameFromScriptName(const CCharString& script_name) const;   // 0x004AF670
++    void RemoveAvailableQuestCardType(const CCharString& def_name);                                         // 0x004B02F0
++private:
++#endif
+ #ifdef FABLE_RETAIL_CQUESTMANAGER_ONREGIONLOADED
+ public:
+     // Opt-in (Account B, row 0x00500540 CWorldMap::LoadRegion): Ego_r.pdb 0x004B5200 and FableWin.pdb 0x01C5E290
+diff --git a/rebuild/src/compiled/00/6e/CGameScriptInterface_IsCameraPosOnScreen_006e7300.cpp b/rebuild/src/compiled/00/6e/CGameScriptInterface_IsCameraPosOnScreen_006e7300.cpp
+index f7195c99ff..302b30f8bc 100644
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_IsCameraPosOnScreen_006e7300.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_IsCameraPosOnScreen_006e7300.cpp
+@@ -1,35 +1,26 @@
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CamObj {
+-    virtual void s0();
+-    virtual void s1();
+-    virtual void s2();
+-    virtual bool onScreen(void* pos); // slot index 3 => 0xc
+-};
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?IsCameraPosOnScreen@CGameScriptInterface@@UBE_NABVC3DVector@@@Z
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CWorld.h"
++#include "engine/CAIGameCameraBase.h"
++#include "engine/CGameCameraManager.h"
+ 
+-class CWorld { public:
+-    virtual void v0();
+-    virtual void v1();
+-    virtual void v2();
+-    virtual void v3();
+-    virtual void v4();
+-    virtual void v5();
+-    virtual void v6();
+-    virtual void v7();
+-    virtual void v8();
+-    virtual void v9();
+-    virtual bool getCam(CamObj** out); // slot index 10 => 0x28
+-    unsigned char _pad[0x30]; // vptr at +0, then pad to +0x34
+-    CWorld* PCurrentGameCamera;               // +0x34
+-};
+-
+-
+-bool __fastcall CGameScriptInterface_IsCameraPosOnScreen(CGameScriptInterface* self, int edx_unused, void* pos)
++bool CGameScriptInterface::IsCameraPosOnScreen(const C3DVector& pos) const
+ {
+-    CamObj* cam;
+-    CWorld* m = self->World->PCurrentGameCamera;
+-    if (m->getCam(&cam)) {
+-        if (cam->onScreen(pos))
++    const CGameCameraManager* camera_manager;
++    if (World->GetGameCamera()->GetCameraManager(&camera_manager)) {
++        if (camera_manager->IsPosInViewingFrustrum(pos))
+             return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7270.cpp b/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7270.cpp
+index 0a1ee715ba..fa0a44aeae 100644
+--- a/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7270.cpp
++++ b/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7270.cpp
+@@ -1,14 +1,17 @@
+ // Forwarder to a member of the sub-object pointer at this+0xc. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+ // a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-class CDisplayEngine { public: public:
+-    void EndScreenFadeOut();   // 0x00434C90
+-};
+-struct T {
+-    char pad[0xc];
+-    CDisplayEngine* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->EndScreenFadeOut(); }
+\ No newline at end of file
++//
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?EndFadeScreen@CGameScriptInterface@@IAEXXZ
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTINTERFACE_ENDCUTFADE_CALLEES
++#define FABLE_RETAIL_CDISPLAYENGINE
++#define FABLE_RETAIL_CDISPLAYENGINE_ENDSCREENFADEOUT
++#include "engine/CGameScriptInterface.h"
++#include "engine/CDisplayEngine.h"
++
++void CGameScriptInterface::EndFadeScreen()
++{
++    DisplayEngine->EndScreenFadeOut();
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_FixMovieSequenceCamera_0088e500.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_FixMovieSequenceCamera_0088e500.cpp
+index d5c8954e93..847240c22a 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_FixMovieSequenceCamera_0088e500.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_FixMovieSequenceCamera_0088e500.cpp
+@@ -1,9 +1,11 @@
+-class CGameScriptInterface;
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?FixMovieSequenceCamera@CGameScriptInterface@@UBEX_N@Z
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CGameScriptInterface.h"
+ extern unsigned char g_movieSeqCameraFixed;
+ 
+-void __fastcall CGameScriptInterface_FixMovieSequenceCamera(CGameScriptInterface* self, void* edx, unsigned char enabled)
++void CGameScriptInterface::FixMovieSequenceCamera(bool fixed) const
+ {
+-    (void)self;
+-    (void)edx;
+-    g_movieSeqCameraFixed = (unsigned char)(enabled == 0);
+-}
+\ No newline at end of file
++    g_movieSeqCameraFixed = (unsigned char)(fixed == 0);
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_GetPlayerUsingWillDummies_0088fad0.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_GetPlayerUsingWillDummies_0088fad0.cpp
+index 3c1ad83a7f..6f40625ecd 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_GetPlayerUsingWillDummies_0088fad0.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_GetPlayerUsingWillDummies_0088fad0.cpp
+@@ -1,11 +1,14 @@
+-// Leaf: ?CGameScriptInterface_GetPlayerUsingWillDummies@@YA_NPAX@Z
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?GetPlayerUsingWillDummies@CGameScriptInterface@@UAE_NXZ
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
++#include "engine/CGameScriptInterface.h"
+ #include "engine/ETCInterfaceType.h"
+-#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+-// PlayerUsingWillDummies: was extern bool g_PlayerUsingWillDummies;
++#include "engine/CTCAIScratchpad.h"
+ 
+-bool CGameScriptInterface_GetPlayerUsingWillDummies(void* self)
++bool CGameScriptInterface::GetPlayerUsingWillDummies()
+ {
+     return CTCAIScratchpad::PlayerUsingWillDummies;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetGuildSealRecallLocation_0088f980.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetGuildSealRecallLocation_0088f980.cpp
+index 2ff1f1c22f..9f126bcb3c 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetGuildSealRecallLocation_0088f980.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetGuildSealRecallLocation_0088f980.cpp
+@@ -1,14 +1,17 @@
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct Vec3 { int x; int y; int z; };
+-class CWorld { public: char pad[0x154]; Vec3 loc; int extra; };
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?SetGuildSealRecallLocation@CGameScriptInterface@@UBEXABVC3DVector@@M@Z
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
+ 
+-void __fastcall CGameScriptInterface_SetGuildSealRecallLocation(
+-    CGameScriptInterface* self, int edx_dummy, const Vec3* loc, int val)
++void CGameScriptInterface::SetGuildSealRecallLocation(const C3DVector& pos, float angle_xy) const
+ {
+-    (void)edx_dummy;
+-    Vec3* d = &self->World->loc;
+-    d->x = loc->x;
+-    d->y = loc->y;
+-    d->z = loc->z;
+-    self->World->extra = val;
+-}
+\ No newline at end of file
++    World->GuildSealRecallPos = pos;
++    World->GuildSealRecallAngleXY = angle_xy;
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingMeleeDummies_0088fa80.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingMeleeDummies_0088fa80.cpp
+index e370c08ce5..b3ffbba7a8 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingMeleeDummies_0088fa80.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingMeleeDummies_0088fa80.cpp
+@@ -1,11 +1,15 @@
+-// Leaf: ?CGameScriptInterface_SetPlayerUsingMeleeDummies@@YGXE@Z
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?SetPlayerUsingMeleeDummies@CGameScriptInterface@@UAEX_N@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
++#include "engine/CGameScriptInterface.h"
+ #include "engine/ETCInterfaceType.h"
+-#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+-// PlayerUsingMeleeDummies: was extern unsigned char g_playerUsingMeleeDummies;
++#include "engine/CTCAIScratchpad.h"
+ bool CTCAIScratchpad::PlayerUsingMeleeDummies;
+-void __stdcall CGameScriptInterface_SetPlayerUsingMeleeDummies(unsigned char enabled)
++
++void CGameScriptInterface::SetPlayerUsingMeleeDummies(bool using_dummies)
+ {
+-    *(unsigned char*)&CTCAIScratchpad::PlayerUsingMeleeDummies = enabled;
+-}
+\ No newline at end of file
++    CTCAIScratchpad::PlayerUsingMeleeDummies = using_dummies;
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingRangedDummies_0088faa0.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingRangedDummies_0088faa0.cpp
+index 138beb267c..b927a3d651 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingRangedDummies_0088faa0.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetPlayerUsingRangedDummies_0088faa0.cpp
+@@ -1,11 +1,14 @@
+-// Leaf: ?CGameScriptInterface_SetPlayerUsingRangedDummies@@YIXPAVCGameScriptInterface@@HE@Z
+-class CGameScriptInterface;
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?SetPlayerUsingRangedDummies@CGameScriptInterface@@UAEX_N@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
++#include "engine/CGameScriptInterface.h"
+ #include "engine/ETCInterfaceType.h"
+-#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+-// PlayerUsingRangedDummies: was extern unsigned char g_PlayerUsingRangedDummies;
+-void __fastcall CGameScriptInterface_SetPlayerUsingRangedDummies(CGameScriptInterface* self, int edx_dummy, unsigned char val)
++#include "engine/CTCAIScratchpad.h"
++
++void CGameScriptInterface::SetPlayerUsingRangedDummies(bool using_dummies)
+ {
+-    *(unsigned char*)&CTCAIScratchpad::PlayerUsingRangedDummies = val;
+-}
+\ No newline at end of file
++    CTCAIScratchpad::PlayerUsingRangedDummies = using_dummies;
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetSpotTheAdditionBeaten_0088fbc0.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetSpotTheAdditionBeaten_0088fbc0.cpp
+index 0ba53e2b85..94b3b7f2fc 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetSpotTheAdditionBeaten_0088fbc0.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetSpotTheAdditionBeaten_0088fbc0.cpp
+@@ -1,13 +1,15 @@
+-// Leaf: ?CGameScriptInterface_SetSpotTheAdditionBeaten@@YIXPAVCGameScriptInterface@@HE@Z
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?SetSpotTheAdditionBeaten@CGameScriptInterface@@UAEX_N@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
++#include "engine/CGameScriptInterface.h"
+ #include "engine/ETCInterfaceType.h"
+-#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
+-// SpotTheAdditionBeaten: was extern unsigned char g_spotTheAdditionBeaten;
++#include "engine/CTCAIScratchpad.h"
+ bool CTCAIScratchpad::SpotTheAdditionBeaten;
+-void __fastcall CGameScriptInterface_SetSpotTheAdditionBeaten(CGameScriptInterface* self, int edx, unsigned char val)
++
++void CGameScriptInterface::SetSpotTheAdditionBeaten(bool beaten)
+ {
+-    (void)self; (void)edx;
+-    *(unsigned char*)&CTCAIScratchpad::SpotTheAdditionBeaten = val;
+-}
+\ No newline at end of file
++    CTCAIScratchpad::SpotTheAdditionBeaten = beaten;
++}
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp
+index 91b408d079..544b8cbaf3 100644
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_SetTradingPriceMult_0088fc00.cpp
+@@ -1,14 +1,19 @@
+-// Leaf: ?CGameScriptInterface_SetTradingPriceMult@@YGXH@Z
+ // Naming (kit P2_AIS_2, 2026-12-18): 0x013833D4 binds ?TradingPriceMult@CTCAIScratchpad@@2MA (was the descriptive g_tradingPriceMult): Ego_d.pdb data symbol (one PDB name set,
+ //   owner 2026-11-30; the CGameScriptInterface Set/Get accessors 0x0088FC00 / 0x0088FC10 write and read it); engine/CTCAIScratchpad.h declares
+ //   the static member under FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS.
++//
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
++#include "engine/CGameScriptInterface.h"
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCAIScratchpad.h"
+ float CTCAIScratchpad::TradingPriceMult;
+ 
+-void __stdcall CGameScriptInterface_SetTradingPriceMult(int mult)
++void CGameScriptInterface::SetTradingPriceMult(float mult)
+ {
+-    *(int*)&CTCAIScratchpad::TradingPriceMult = mult;
+-}
+\ No newline at end of file
++    CTCAIScratchpad::TradingPriceMult = mult;
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_GetNextInOpinionAttitudeGraph_00890960.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_GetNextInOpinionAttitudeGraph_00890960.cpp
+index 4011fa0832..09515efe53 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_GetNextInOpinionAttitudeGraph_00890960.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_GetNextInOpinionAttitudeGraph_00890960.cpp
+@@ -1,6 +1,11 @@
+-typedef int EOpinionAttitudeType;
+-extern EOpinionAttitudeType g_OpinionAttitudeGraph[];
+-EOpinionAttitudeType __stdcall CGameScriptInterface_GetNextInOpinionAttitudeGraph(EOpinionAttitudeType attitude)
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?GetNextInOpinionAttitudeGraph@CGameScriptInterface@@UBE?AW4EOpinionAttitudeType@@W42@@Z
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CGameScriptInterface.h"
++extern int g_OpinionAttitudeGraph[];
++
++EOpinionAttitudeType CGameScriptInterface::GetNextInOpinionAttitudeGraph(EOpinionAttitudeType attitude) const
+ {
+-    return g_OpinionAttitudeGraph[attitude];
+-}
+\ No newline at end of file
++    return (EOpinionAttitudeType)g_OpinionAttitudeGraph[attitude];
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsGameInfoClickedPast_00894370.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsGameInfoClickedPast_00894370.cpp
+index dbc46aa8cf..fbea5588f9 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsGameInfoClickedPast_00894370.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsGameInfoClickedPast_00894370.cpp
+@@ -1,26 +1,39 @@
++// CGameScriptInterface::MsgIsGameInfoClickedPast() const @ 0x00894370: whether a MESSAGE_EVENT_GAME_INFO_CLICK_PAST (0x12) message is in the frame window.
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
++// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+ // Leaf: ?MsgIsGameInfoClickedPast@CGameScriptInterface@@UBE_NXZ
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #include "engine/CGameScriptInterface.h"
+-struct Msg { int type; int a; int b; };
+-struct Range { Msg* p1; int* p2; };
+-struct Frame { Msg m; Range r; };
+-
+-struct Obj { int Dispatch(Range* r); };
+-extern int __fastcall GetThing1(void);
+-extern int __fastcall GetThing2(void* self);
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ 
+ bool CGameScriptInterface::MsgIsGameInfoClickedPast() const
+ {
+-    void* self = (void*)this;
+-    int e = GetThing1();
+-    int a = GetThing2(self);
+-    Obj* obj = *(Obj**)((*(int*)((char*)self + 4)) + 0x60);
+-    Frame f;
+-    f.r.p1 = &f.m;
+-    f.m.b = a;
+-    f.m.a = e;
+-    f.m.type = 0x12;
+-    f.r.p2 = &f.m.a;
+-    return obj->Dispatch(&f.r);
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    if (manager.FindMostRecentMessage(
++            CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++                CMessageEventFilter_IsOfType(MESSAGE_EVENT_GAME_INFO_CLICK_PAST), CMessageEventFilter_OccuredBetween(first, last))))
++        return true;
++    return false;
+ }
+-// Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_MsgIsGameInfoClickedPast -> CGameScriptInterface::MsgIsGameInfoClickedPast, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300.cpp
+index d7e2718ae4..b5d4002d54 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300.cpp
+@@ -1,87 +1,44 @@
+-// CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo @ 0x00894300  (111 bytes)
+-// VC7.1 / MSVC 2003, /O2 /Oy /W3, x86-32.
+-//
+-// Retail prologue reads `this` from ecx (__fastcall model), calls the two
+-// address-distinct GetMaxWorldFrameForMessages entry points at 0x006e7510 and
+-// 0x006e7530 in that order, then dispatches the bound IsOfType /
+-// CanBeSeenOrHeard filter through [[this+4]+0x60].  Message type 0x10 denotes
+-// the question-answer event.  The answer field at result+0x3c is returned
+-// verbatim only for {0,1,2}; a missing or invalid answer returns -1.
+-//
+-// All engine callees are extern (relocation-masked in parity).  The dispatcher
+-// member call is __fastcall (this in ecx, one stack arg); VC7.1 rejects the
+-// __fastcall keyword in a typedef, so it is modeled as a default (__fastcall)
+-// non-static member function of a placeholder class.
+-//
+-// PARITY NOTE: the only remaining `<>` region was the store-scheduling order of
+-// two INDEPENDENT stack writes at the block base -- retail emits
+-//   mov [block+4],edi   (r1 = Gsi_A result)   BEFORE
+-//   mov [block+0],0x10  (len)
+-// while the earlier source assigned `a.len` first, so VC7.1 scheduled the len
+-// store first.  Assigning `a.r1` BEFORE `a.len` restores retail's emission
+-// order; all other stores already matched.
+-
+-// --- inlined local layouts -------------------------------------------------
+-
+-// The argument block the engine builds on the stack for the query dispatcher.
+-// Field offsets mirror the retail stack writes exactly:
+-//   +0x00 len   = 0x10        (mov [esp+0xc],0x10)
+-//   +0x04 r1    = Gsi_A(this) (mov [esp+0x10],edi)
+-//   +0x08 r2    = Gsi_B(this) (mov [esp+0x10]->eax earlier: [esp+0x10],eax)
+-//   +0x0C self  = &block      (mov [esp+0x14],edx = lea [esp+0x8])
+-//   +0x10 arg   = &r1         (mov [esp+0x1c],eax = lea [esp+0xc])
+-struct GsiArgs {
+-    int   len;      // +0x00
+-    void* r1;       // +0x04
+-    void* r2;       // +0x08
+-    void* selfPtr;  // +0x0C
+-    void* argPtr;   // +0x10
+-};
+-
+-// The query result object; answer verb lives at +0x3c (mov eax,[eax+0x3c]).
+-struct GsiResult { char pad[0x3c]; int answer; };
+-
+-// --- engine externs (addresses masked by parity) --------------------------
+-
+-// Code-generation aliases for the two address-distinct
+-// GetMaxWorldFrameForMessages entry points.  Both are this-only calls:
+-// __fastcall single-arg => ecx only, edx untouched (matches retail).
+-extern "C" void* __fastcall Gsi_A(void* thisptr);   // call 0x...53210
+-extern "C" void* __fastcall Gsi_B(void* thisptr);   // call 0x...53230
+-
+-// The dispatcher object at [[this+4]+0x60]; its member is __fastcall by default
+-// (this in ecx, argBlock pushed) -> matches retail `push edx; call rel32`.
+-struct GsiDispatcher {
+-    GsiResult* Query(void* argBlock);   // call rel32 @ 0x40
+-};
+-
+-// --- the reconstructed function -------------------------------------------
+-//
+-// long __fastcall (this in ecx).  Returns the answer verb (0/1/2) or -1.
+-
+-extern "C" long __fastcall
+-CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo(void* self, void* /*edx*/)
++// CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo() const @ 0x00894300: the latest MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO (0x10) message in the script frame window; its ExtraData if 0, 1 or 2, else -1.
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
++// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?MsgIsQuestionAnsweredYesOrNo@CGameScriptInterface@@UBEJXZ
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++
++long CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo() const
+ {
+-    void* r1 = Gsi_A(self);   // edi = A(this)
+-    void* r2 = Gsi_B(self);   // eax = B(this)
+-
+-    // ecx = *(*(self+4) + 0x60)
+-    GsiDispatcher* dispatch =
+-        *(GsiDispatcher**)((char*)(*(void**)((char*)self + 4)) + 0x60);
+-
+-    GsiArgs a;
+-    a.r1      = r1;           // mov [block+4],edi  -- emitted FIRST (retail order)
+-    a.len     = 0x10;         // mov [block+0],0x10
+-    a.r2      = r2;
+-    a.selfPtr = &a;
+-    a.argPtr  = &a.r1;
+-
+-    GsiResult* res = dispatch->Query(&a.selfPtr);
+-    if (res != 0) {
+-        int v = res->answer;              // mov eax,[eax+0x3c]
+-        if (v == 1) return 1;             // cmp eax,1; je -> ret 1
+-        if (v == 0) return 0;             // test eax,eax; je -> ret 0
+-        if (v == 2) return 2;             // cmp eax,2; je -> ret 2
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO), CMessageEventFilter_OccuredBetween(first, last)));
++    if (message) {
++        long answer = message->ExtraData;
++        if (answer == 1) return 1;
++        if (answer == 0) return 0;
++        if (answer == 2) return 2;
+     }
+-    return -1;                            // or eax,-1; ret  (shared miss exit)
++    return -1;
+ }
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroCastSpell_00893f80.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroCastSpell_00893f80.cpp
+index f0fe9c5ee0..9b18b6ab03 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroCastSpell_00893f80.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroCastSpell_00893f80.cpp
+@@ -1,40 +1,42 @@
+-// Leaf: ?CGameScriptInterface_MsgOnHeroCastSpell@@YIEPAXKPAPAX@Z
+-struct GSI_MsgKind { unsigned long kind; void* a; void* b; };
+-struct GSI_MsgArg  { GSI_MsgKind* pInner; void** pB; };
++// CGameScriptInterface::MsgOnHeroCastSpell(EHeroAbility&) const @ 0x00893F80: the latest MESSAGE_EVENT_HERO_CAST_SPELL (0x44) message in the frame window; out = its ExtraData.
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
++// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ 
+-struct MsgFrame { GSI_MsgKind inner; GSI_MsgArg arg; };
+-
+-/* Message-router object; Post() is __fastcall: 'this' in ecx, &arg pushed. */
+-struct Router {
+-    void* Post(GSI_MsgArg* arg);
+-};
+-
+-/* engine helpers/globals: relocation-masked, declared extern */
+-extern void* __fastcall GetA(const void* thisptr);
+-extern void* __fastcall GetB(const void* thisptr);
+-
+-/* bool __fastcall CGameScriptInterface::MsgOnHeroCastSpell(void** out)
+- * Free __fastcall (this in ecx). One stack arg (out) -> ret 4. */
+-unsigned char __fastcall CGameScriptInterface_MsgOnHeroCastSpell(void* thisptr, unsigned long edx, void** out)
++bool CGameScriptInterface::MsgOnHeroCastSpell(EHeroAbility& ability) const
+ {
+-    void* a = GetA(thisptr);
+-    void* b = GetB(thisptr);
+-
+-    Router* router = *(Router**)((char*)(*(void**)((char*)thisptr + 0x4)) + 0x60);
+-
+-    MsgFrame f;
+-    f.arg.pInner = &f.inner;
+-    f.inner.b = b;
+-    f.inner.a = a;
+-    f.inner.kind = 0x44;
+-    f.arg.pB = &f.inner.a;
+-
+-    void* result = router->Post(&f.arg);
+-    if (result)
+-    {
+-        *out = *(void**)((char*)result + 0x3c);
+-        return 1;
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_HERO_CAST_SPELL), CMessageEventFilter_OccuredBetween(first, last)));
++    if (message) {
++        ability = (EHeroAbility)message->ExtraData;
++        return true;
+     }
+-    return 0;
++    return false;
+ }
+-// Stand-in (owner rule 2026-11-05): CGameScriptInterface_MsgOnHeroCastSpell for CGameScriptInterface::MsgOnHeroCastSpell; RTTI vtable slot ?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z + PDB name set (egor/fablewin).
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroSlept_00893ec0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroSlept_00893ec0.cpp
+index 3e8711a5d2..2b62428e6d 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroSlept_00893ec0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroSlept_00893ec0.cpp
+@@ -1,22 +1,45 @@
+-// CGameScriptInterface::MsgOnHeroSlept(bool&) const @ 0x00893EC0 (retail): read the two message frame bounds
+-// (0x006E7510, then GetMaxWorldFrameForMessages @ 0x006E7530), find the most recent message of type 0x42
+-// in that window (0x008ABED0) and, when there is one, report the time manager's IsDay (0x006BB2C0).
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct Message893ec0 {};
+-struct TypeFilter893ec0 { unsigned long messageType; };
+-struct VisibleFilter893ec0 { long maxWorldFrame0; long maxWorldFrame1; };
+-struct BoundFilter893ec0 { TypeFilter893ec0* filter0; VisibleFilter893ec0* filter1; };
+-struct MessageManager893ec0 { Message893ec0* FindMostRecentMessage(BoundFilter893ec0* filter); };
+-// NF122 (2026-11-20, q4490): 0x006BB2C0 is Ego_r.pdb / FableWin.pdb ?IsDay@CGameTimeManager@@QBE_NXZ (const), declared by
+-//   engine/CGameTimeManager.h (FABLE_RETAIL_CGAMETIMEMANAGER + _ISDAY); was the stand-in TimeManager893ec0::IsDay().
++// CGameScriptInterface::MsgOnHeroSlept(bool&) const @ 0x00893EC0: a MESSAGE_EVENT_HERO_SLEPT (0x42) message in the frame window; out = whether it is day now.
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
++// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CGAMETIMEMANAGER
+ #define FABLE_RETAIL_CGAMETIMEMANAGER_ISDAY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ #include "engine/CGameTimeManager.h"
+-class CWorld { public: unsigned char unused00[0x1c]; CGameTimeManager* PGameTimeManager; unsigned char unused20[0x40]; MessageManager893ec0* messages60; };
+-struct CGameScriptInterface_Methods : CGameScriptInterface {
+-    long GetFrameForMessages_006e7510() const;   // 0x006E7510: same accessor path as GetMaxWorldFrameForMessages but
+-                                                  //   reads the +0x18 frame word (catalog label duplicated; not attributed)
+-    long GetMaxWorldFrameForMessages() const;    // 0x006E7530 (reads the +0x1c frame word)
+-    bool MsgOnHeroSlept(bool& outIsDay) const;
+-};
+-bool CGameScriptInterface_Methods::MsgOnHeroSlept(bool& outIsDay) const{long frame0=GetFrameForMessages_006e7510();long frame1=GetMaxWorldFrameForMessages();MessageManager893ec0* manager=World->messages60;VisibleFilter893ec0 visible;visible.maxWorldFrame0=frame0;visible.maxWorldFrame1=frame1;TypeFilter893ec0 type;type.messageType=0x42;BoundFilter893ec0 filter;filter.filter0=&(type);filter.filter1=&(visible);Message893ec0* message=manager->FindMostRecentMessage(&(filter));if(message!=0){outIsDay=World->PGameTimeManager->IsDay();return true;}return false;}
+\ No newline at end of file
++
++bool CGameScriptInterface::MsgOnHeroSlept(bool& is_day) const
++{
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_HERO_SLEPT), CMessageEventFilter_OccuredBetween(first, last)));
++    if (message) {
++        is_day = World->GetGameTimeManager().IsDay();
++        return true;
++    }
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionLoaded_008933f0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionLoaded_008933f0.cpp
+index 58f6c0cba8..1d4d37ee20 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionLoaded_008933f0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionLoaded_008933f0.cpp
+@@ -1,69 +1,46 @@
+-// CGameScriptInterface::MsgOnRegionLoaded(CCharString& name) -- the name of the region of the most recent "region loaded" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008933F0. Message type 0x26.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegion @ 0x004FC180 (name at +0x18), CCharString::operator= @ 0x0099EFB0.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnRegionLoaded
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CWorldMap;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-class CRegion { public:
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-class CWorldMap { public:
+-public:
+-    const CRegion& GetRegion(long) const;   // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnRegionLoaded(CCharString&) const @ 0x008933F0: the latest MESSAGE_EVENT_REGION_LOADED (0x26) message in the frame window; out = the name of the region its ExtraData indexes.
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
++// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?MsgOnRegionLoaded@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
+ 
+-bool CGameScriptInterface::MsgOnRegionLoaded(CCharString& name) const
++bool CGameScriptInterface::MsgOnRegionLoaded(CCharString& region_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x26) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_REGION_LOADED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        name = World->PeekWorldMap()->GetRegion(message->m_extraData).m_name;
++        region_name = World->PeekWorldMap().GetRegion(message->ExtraData).GetName();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnTavernGameFinished_008941a0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnTavernGameFinished_008941a0.cpp
+index 8452721e6c..57ce4597e3 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnTavernGameFinished_008941a0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnTavernGameFinished_008941a0.cpp
+@@ -1,90 +1,48 @@
+-// CGameScriptInterface::MsgOnTavernGameFinished(const CScriptThing& winner) const -- whether a "tavern game finished"
+-// message (type 0x40) seen or heard this frame names the given (alive) thing as its target
++// CGameScriptInterface::MsgOnTavernGameFinished(const CScriptThing&) const @ 0x008941A0: a MESSAGE_EVENT_TAVERN_GAME_FINISHED (0x40) message in the frame window whose originator is the alive given thing.
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
++// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+ // Leaf: ?MsgOnTavernGameFinished@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008941A0, length 176 bytes, `ret 4`.
+-// Callees: GetMinWorldFrameForMessages @ 0x006E7510, GetMaxWorldFrameForMessages @ 0x006E7530,
+-// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 (CWorld+0x60),
+-// CScriptThing virtual slot 11 GetThing (+0x2C), CBaseIntelligentPointer::GetPItem @ 0x00A01B50.
+-// Layout: CMessageEvent PTarget +0x48 (CIntelligentPointer<CThing>, PDB +0x50); CThing dead bit +0x91 bit 0.
+-// Layout: CThing ThingTypeFlags +0x6c (retail, as the landed 0x008D04E0 model).
+-// Shape: the Msg-family filter frame (landed 0x00893FF0 model); the message target is the landed typed-item test of
+-// 0x008D04E0 (MsgIsKilledBy): `GetPItem() != 0 && IsThingOfType<CThing>(GetPItem())` with a zero type mask copied to a
+-// local, which keeps the dead store of the second GetPItem result in the dead `winner` slot and the constant
+-// `xor cl,cl ; jne`, then the third GetPItem as the target; `return a && b && c;` gives the full-register 0/1 exits.
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    void* __vftable;
+-    CBaseObject* Item;
+-    CBaseObject* GetPItem() const;                  // 0x00A01B50
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_IS_THING_ALIVE
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+-#include "engine/CThing.h"
+-template <class T> inline bool IsThingOfType(const CThing* const& thing)
+-{
+-    unsigned long mask = T::StatGetTypeFlags();
+-    return (thing->GetTypeFlags() & mask) == mask;
+-}
+-
+-inline bool IS_THING_DEAD(CThing* const& thing) { return thing->IsDead(); }
+-template<class T> inline bool IS_THING_ALIVE(T* const& thing) { return thing != 0 && !IS_THING_DEAD(thing); }
+-
+-class CMessageEvent { public:
+-    unsigned char _pad[0x48];
+-    CIntelligentPointer<CThing> PTarget;            // +0x48
+-    CThing* GetTarget() const
+-    {
+-        CThing* target = 0;
+-        if (PTarget.GetPItem() != 0 && IsThingOfType<CThing>(PTarget.GetPItem()))
+-            target = PTarget.GetPItem();
+-        return target;
+-    }
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-class CMessageEventManager { public:
+-    CMessageEvent* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CWorld { public:
+-    virtual void w000();
+-    unsigned char _pad04[0x5c];
+-    CMessageEventManager* PMessageEventManager_Data;   // +0x60
+-};
+-
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENT_ORIGINATOR_ORIGINAL
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/ThingAlive.h"
+ #include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptThing.h"
+ 
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CGameScriptInterface.h"
+-
+ bool CGameScriptInterface::MsgOnTavernGameFinished(const CScriptThing& winner) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager* messages = World->PMessageEventManager_Data;
+-    CMessageEvent* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x40) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
+-    return message && IS_THING_ALIVE(winner.GetPThing()) && winner.GetPThing() == message->GetTarget();
+-}
+\ No newline at end of file
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_TAVERN_GAME_FINISHED), CMessageEventFilter_OccuredBetween(first, last)));
++    return message && IS_THING_ALIVE(winner.GetPThing()) && winner.GetPThing() == message->GetPOriginator<CThing>();
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490.cpp
+index ae0aaebac8..ddf24e923b 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490.cpp
+@@ -1,30 +1,21 @@
+ // CGameScriptInterface::RemoveQuestCardFromGuild @ 00891490
+-// Literal (NF415, 2026-11-25): was the bare integer 0x122d70e (the retail VA of the pooled ""); now the literal is spelled, cast to the
+-//   stand-in's existing int parameter so no callee or table line changes (the callee port is T3). Retail 0x0122D70E: 00 (retail's one pooled "", NF388 / NF413 b2 / NF414 b1).
+ // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-struct Str {
+-    void* p;
+-    void ctor(int v);
+-    char check(int c);
+-    void dtor();
+-};
+-struct Guild {
+-    void* vt;
+-    char pad[0x100];
+-    int  map(int id);
+-    void remove(Str* s);
+-};
++//
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?RemoveQuestCardFromGuild@CGameScriptInterface@@UBEXABVCCharString@@@Z
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_AVAILABLEQUESTCARDTYPES
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CQuestManager.h"
+ #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-class CQuestManager;
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+ 
+-void __stdcall CGameScriptInterface_RemoveQuestCardFromGuild(int questId)
++void CGameScriptInterface::RemoveQuestCardFromGuild(const CCharString& quest_card_name) const
+ {
+-    int v = reinterpret_cast<Guild*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->map(questId);
+-    Str tmp;
+-    tmp.ctor(v);
+-    if (tmp.check((int)"")) {
+-        reinterpret_cast<Guild*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->remove(&tmp);
+-    }
+-    tmp.dtor();
+-}
+\ No newline at end of file
++    CCharString def_name = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetAvailableQuestCardDefNameFromScriptName(quest_card_name);
++    if (def_name != "")
++        CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().RemoveAvailableQuestCardType(def_name);
++}
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingABed_008a0e80.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingABed_008a0e80.cpp
+index a6212538c9..2c50f06d3c 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingABed_008a0e80.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingABed_008a0e80.cpp
+@@ -1,19 +1,28 @@
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?IsThingABed@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptInterface.h"
+ 
+-struct CBedThingView {
+-    unsigned char _pad_0x00[0x24];
+-    unsigned int TypeFlags;
+-    unsigned char _pad_0x28[0x91 - 0x28];
+-    unsigned char StateFlags;
+-};
+-
+-typedef CBedThingView* (__fastcall *GetBedThingFn)(CGameScriptInterface*);
+-
+-bool __stdcall CGameScriptInterface_IsThingABed(CGameScriptInterface* self)
++bool CGameScriptInterface::IsThingABed(const CScriptThing& thing) const
+ {
+-    GetBedThingFn* vtable = (GetBedThingFn*)self->__vftable;
+-    CBedThingView* thing = vtable[0x2c / 4](self);
+-    if (thing != 0 && !(thing->StateFlags & 1) && (thing->TypeFlags & 0x200000))
++    CThing* target = thing.GetPThing();
++    if (target && !target->IsDead() && target->HasTC(TCI_BED))
+         return true;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingAChest_008a0eb0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingAChest_008a0eb0.cpp
+index c6984d388b..8f392224b4 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingAChest_008a0eb0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingAChest_008a0eb0.cpp
+@@ -1,32 +1,28 @@
+-struct Thing;
+-struct ThingVtbl {
+-    void* slot0;
+-    void* slot4;
+-    void* slot8;
+-    void* slotc;
+-    void* slot10;
+-    void* slot14;
+-    void* slot18;
+-    void* slot1c;
+-    void* slot20;
+-    void* slot24;
+-    void* slot28;
+-    Thing* (__fastcall* getThing)(void* self); // +0x2c
+-};
+-struct Thing {
+-    ThingVtbl* vt;      // +0x0
+-    unsigned char _p0[0x20];
+-    unsigned int field24; // +0x24
+-    unsigned char _p24[0x69]; // to 0x91
+-    unsigned char flags91; // +0x91
+-};
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptInterface.h"
+ 
+-bool __stdcall CGameScriptInterface_IsThingAChest(Thing* self)
++bool CGameScriptInterface::IsThingAChest(const CScriptThing& thing) const
+ {
+-    Thing* t = self->vt->getThing(self);
+-    if (t != 0
+-        && (t->flags91 & 0x1) == 0
+-        && (t->field24 & 0x10000000) != 0)
++    CThing* target = thing.GetPThing();
++    if (target && !target->IsDead() && target->HasTC(TCI_CONTAINER))
+         return true;
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingADoor_008a0ee0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingADoor_008a0ee0.cpp
+index d9bfc6d6e0..24bfb886ed 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingADoor_008a0ee0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingADoor_008a0ee0.cpp
+@@ -1,23 +1,28 @@
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptInterface.h"
+ 
+-struct CDoorThingView {
+-    unsigned char _pad_0x00[0x24];
+-    unsigned char TypeFlags;
+-    unsigned char _pad_0x25[0x91 - 0x25];
+-    unsigned char StateFlags;
+-};
+-
+-struct CGameScriptInterfaceDoorVTable {
+-    unsigned char _pad_0x00[0x2c];
+-    CDoorThingView* (__fastcall *GetThing)(CGameScriptInterface* self);
+-};
+-
+-bool __stdcall CGameScriptInterface_IsThingADoor(CGameScriptInterface* self)
++bool CGameScriptInterface::IsThingADoor(const CScriptThing& thing) const
+ {
+-    CGameScriptInterfaceDoorVTable* vtable =
+-        (CGameScriptInterfaceDoorVTable*)self->__vftable;
+-    CDoorThingView* thing = vtable->GetThing(self);
+-    if (thing && !(thing->StateFlags & 1) && (thing->TypeFlags & 0x40))
++    CThing* target = thing.GetPThing();
++    if (target && !target->IsDead() && target->HasTC(TCI_DOOR))
+         return true;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSearchable_008a0f40.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSearchable_008a0f40.cpp
+index 59a99beeaf..f95544d068 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSearchable_008a0f40.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSearchable_008a0f40.cpp
+@@ -1,23 +1,28 @@
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptInterface.h"
+ 
+-struct CSearchableThingView {
+-    unsigned char _pad_0x00[0x24];
+-    unsigned int TypeFlags;
+-    unsigned char _pad_0x28[0x91 - 0x28];
+-    unsigned char StateFlags;
+-};
+-
+-typedef CSearchableThingView* (__fastcall *GetSearchableThingFn)(
+-    const CGameScriptInterface*);
+-
+-bool __stdcall CGameScriptInterface_IsThingSearchable(
+-    const CGameScriptInterface* self)
++bool CGameScriptInterface::IsThingSearchable(const CScriptThing& thing) const
+ {
+-    void** vtable = (void**)self->__vftable;
+-    CSearchableThingView* thing =
+-        ((GetSearchableThingFn)vtable[0x2c / 4])(self);
+-    if (thing != 0 && (thing->StateFlags & 1) == 0 &&
+-        (thing->TypeFlags & 0x10000000) != 0)
++    CThing* target = thing.GetPThing();
++    if (target && !target->IsDead() && target->HasTC(TCI_CONTAINER))
+         return true;
+     return false;
+ }
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSmashable_008a0f10.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSmashable_008a0f10.cpp
+index 169a4069db..8e2ea55ceb 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSmashable_008a0f10.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_IsThingSmashable_008a0f10.cpp
+@@ -1,23 +1,28 @@
+-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
++// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
++// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
++// Leaf: ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
++#include "engine/CGameScriptInterface.h"
+ 
+-struct CSmashableThingView {
+-    unsigned char _pad_0x00[0x28];
+-    unsigned int TypeFlags;
+-    unsigned char _pad_0x2c[0x65];
+-    unsigned char StateFlags;
+-};
+-
+-struct CGameScriptInterfaceSmashableVTable {
+-    void* Slots[11];
+-    CSmashableThingView* (__fastcall* GetThing)(void* self);
+-};
+-
+-bool __stdcall CGameScriptInterface_IsThingSmashable(CGameScriptInterface* self)
++bool CGameScriptInterface::IsThingSmashable(const CScriptThing& thing) const
+ {
+-    CGameScriptInterfaceSmashableVTable* vtable =
+-        (CGameScriptInterfaceSmashableVTable*)self->__vftable;
+-    CSmashableThingView* thing = vtable->GetThing(self);
+-    if (thing && !(thing->StateFlags & 1) && (thing->TypeFlags & 0x4000))
++    CThing* target = thing.GetPThing();
++    if (target && !target->IsDead() && target->HasTC(TCI_SMASHABLE))
+         return true;
+     return false;
+ }
+diff --git a/rebuild/tests/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300_test.cpp b/rebuild/tests/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300_test.cpp
+index 6f5eabac33..fc6a6eedea 100644
+--- a/rebuild/tests/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300_test.cpp
++++ b/rebuild/tests/00/89/CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo_00894300_test.cpp
+@@ -1,179 +1,75 @@
+-// Standalone behavioral test for CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo @ 0x00894300
+-// VC7.1 model: member method = free __fastcall (this in ecx, unused edx, then stack args).
+-// The harness links the real candidate object and supplies recording stubs for
+-// all of its engine externs.  It deliberately does not duplicate the function
+-// body: a behavior PASS therefore exercises the same object scored for parity.
+-
++// Behaviour test for 0x00894300 CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo() const (linked): links the row object (the member is
++// declared by engine/CGameScriptInterface.h, not defined here) and defines its callees under the row's PDB spellings (Ego_r.pdb /
++// FableWin.pdb): the protected frame getters GetMinWorldFrameForMessages 0x006E7510 / GetMaxWorldFrameForMessages 0x006E7530 and
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > 0x008ABED0.
++// The row reads World at this+4 and the message event manager at World+0x60 (engine/CWorld.h), so the fakes are raw buffers; the bound
++// filter is two pointers (CFilter_Bind2 F1 / F2), the type filter one long, the frame filter MinFrame / MaxFrame.
++// Checks: the filter carries MESSAGE_EVENT_CONVERSATION_ANSWER_YES_OR_NO (16) and the [min, max] frame window; ExtraData 1 / 0 / 2 map to
++// 1 / 0 / 2, any other value or no message to -1. PLAN7 Q1 (2026-12-18, kit Q1_GSI_1): rewritten for the PDB spellings.
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ #include <cstdio>
+ 
+-// --- struct layouts (must match the source under test) ---------------------
+-
+-struct GsiArgs {
+-    int   len;      // +0x00
+-    void* r1;       // +0x04
+-    void* r2;       // +0x08
+-    void* selfPtr;  // +0x0C
+-    void* argPtr;   // +0x10
+-};
+-
+-struct GsiResult { char pad[0x3c]; int answer; };
+-
+-// --- recording stubs for the engine externs --------------------------------
+-
+-static void* g_self_seen_A = 0;
+-static void* g_self_seen_B = 0;
+-static int   g_A_calls = 0;
+-static int   g_B_calls = 0;
+-static char  g_call_order[4] = { 0, 0, 0, 0 };
+-static int   g_call_order_count = 0;
+-
+-static void* g_ret_r1 = (void*)0xAAAA0001;
+-static void* g_ret_r2 = (void*)0xBBBB0002;
+-
+-static void record_call(char call)
+-{
+-    if (g_call_order_count < 4)
+-        g_call_order[g_call_order_count++] = call;
+-}
+-
+-extern "C" void* __fastcall Gsi_A(void* thisptr)
+-{
+-    record_call('A');
+-    g_A_calls++;
+-    g_self_seen_A = thisptr;
+-    return g_ret_r1;
+-}
+-
+-extern "C" void* __fastcall Gsi_B(void* thisptr)
+-{
+-    record_call('B');
+-    g_B_calls++;
+-    g_self_seen_B = thisptr;
+-    return g_ret_r2;
+-}
+-
+-// Dispatcher: captures the arg block it was handed and returns a configurable result.
+-static GsiResult* g_query_result = 0;
+-static void*      g_query_argblock = 0;
+-static void*      g_query_this = 0;
+-static int        g_query_calls = 0;
++typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> CAnswerFilter;
+ 
+-struct GsiDispatcher {
+-    GsiResult* Query(void* argBlock);
+-};
++static char g_gsi[0x400], g_world[0x400], g_manager[0x40], g_messageStorage[0x100];
++static CMessageEvent* const g_message = reinterpret_cast<CMessageEvent*>(g_messageStorage);
++static const CMessageEvent* g_result = 0;
++static int g_min = 0, g_max = 0, g_finds = 0, g_bad = 0;
++static char g_order[4]; static int g_orderCount = 0;
++static void Note(char c) { if (g_orderCount < 4) g_order[g_orderCount++] = c; }
+ 
+-// Captured (while the caller's stack frame is still live) copies of the block.
+-static int   g_cap_len = -1;
+-static void* g_cap_r1 = 0;
+-static void* g_cap_r2 = 0;
+-static bool  g_cap_selfPtr_ok = false;
+-static bool  g_cap_argPtr_ok = false;
+-
+-GsiResult* GsiDispatcher::Query(void* argBlock)
++long CGameScriptInterface::GetMinWorldFrameForMessages() const { ++g_min; Note('a'); if ((const void*)this != g_gsi) ++g_bad; return 1200; }
++long CGameScriptInterface::GetMaxWorldFrameForMessages() const { ++g_max; Note('b'); if ((const void*)this != g_gsi) ++g_bad; return 1234; }
++template <> const CMessageEvent* CMessageEventManager::FindMostRecentMessage<CAnswerFilter>(const CAnswerFilter& filter) const
+ {
+-    record_call('Q');
+-    g_query_calls++;
+-    g_query_this = this;
+-    g_query_argblock = argBlock;
+-
+-    // argBlock == &a.selfPtr; selfPtr == &a (block base). Capture now.
+-    void** pSelf = (void**)argBlock;   // -> a.selfPtr
+-    GsiArgs* blk = (GsiArgs*)pSelf[0]; // selfPtr == &a
+-    g_cap_len = blk->len;
+-    g_cap_r1  = blk->r1;
+-    g_cap_r2  = blk->r2;
+-    g_cap_selfPtr_ok = (blk->selfPtr == blk);
+-    g_cap_argPtr_ok  = (blk->argPtr  == &blk->r1);
+-
+-    return g_query_result;
++    ++g_finds; Note('f');
++    if ((const void*)this != g_manager) ++g_bad;
++    const long* const* parts = reinterpret_cast<const long* const*>(&filter);   // F1 -> {Type}, F2 -> {MinFrame, MaxFrame}
++    if (parts[0][0] != 16 || parts[1][0] != 1200 || parts[1][1] != 1234) ++g_bad;
++    return g_result;
+ }
+ 
+-// --- candidate entry point -------------------------------------------------
+-
+-extern "C" long __fastcall
+-CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo(void* self, void* edx);
+-
+-// --- harness ---------------------------------------------------------------
+-
+-// Build a fake `this` whose [this+4] -> obj, obj[+0x60] -> dispatcher.
+-// The function under test reads pointers at raw byte offsets (self+4, inner+0x60),
+-// so we back both objects with char buffers and poke pointers at those exact
+-// offsets (works for both 32- and 64-bit pointer widths).
+-static GsiDispatcher g_dispatcher;
+-
+-static char g_inner[0x60 + sizeof(void*) + 16];
+-static char g_self[4 + sizeof(void*) + 16];
+-
+-static long run_case(int answerVerb, bool nullResult, void** outArg)
++static long Run(bool found, long answer)
+ {
+-    // reset
+-    g_A_calls = g_B_calls = g_query_calls = 0;
+-    g_self_seen_A = g_self_seen_B = 0;
+-    g_query_argblock = 0;
+-    g_query_this = 0;
+-    g_call_order_count = 0;
+-    g_call_order[0] = g_call_order[1] = g_call_order[2] = g_call_order[3] = 0;
+-
+-    static GsiResult res;
+-    res.answer = answerVerb;
+-    g_query_result = nullResult ? 0 : &res;
+-
+-    // inner object: at +0x60 holds pointer to dispatcher
+-    *(GsiDispatcher**)(g_inner + 0x60) = &g_dispatcher;
+-
+-    // self: at +4 holds pointer to inner
+-    *(void**)(g_self + 4) = g_inner;
+-
+-    long r = CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo(g_self, 0);
+-    if (outArg) *outArg = g_query_argblock;
+-    return r;
++    g_message->ExtraData = answer; g_result = found ? g_message : 0; g_orderCount = 0;
++    const CGameScriptInterface* gsi = reinterpret_cast<const CGameScriptInterface*>(g_gsi);
++    return gsi->CGameScriptInterface::MsgIsQuestionAnsweredYesOrNo();
+ }
+ 
+ int main()
+ {
++    *reinterpret_cast<void**>(g_gsi + 4) = g_world;
++    *reinterpret_cast<void**>(g_world + 0x60) = g_manager;
+     int fail = 0;
+-
+-    // Verb 0 -> returns 0
+-    if (run_case(0, false, 0) != 0) { printf("FAIL verb0\n"); fail++; }
+-    // Verb 1 -> returns 1
+-    if (run_case(1, false, 0) != 1) { printf("FAIL verb1\n"); fail++; }
+-    // Verb 2 -> returns 2
+-    if (run_case(2, false, 0) != 2) { printf("FAIL verb2\n"); fail++; }
+-    // Other verb -> -1
+-    if (run_case(7, false, 0) != -1) { printf("FAIL verb7\n"); fail++; }
+-    if (run_case(-1, false, 0) != -1) { printf("FAIL verb-1\n"); fail++; }
+-    if (run_case(3, false, 0) != -1) { printf("FAIL verb3\n"); fail++; }
+-    // Null result -> -1
+-    if (run_case(1, true, 0) != -1) { printf("FAIL nullres\n"); fail++; }
+-
+-    // Accessors and dispatcher must have been invoked once each.
+-    void* argp = 0;
+-    run_case(1, false, &argp);
+-    if (g_A_calls != 1) { printf("FAIL A calls=%d\n", g_A_calls); fail++; }
+-    if (g_B_calls != 1) { printf("FAIL B calls=%d\n", g_B_calls); fail++; }
+-    if (g_query_calls != 1) { printf("FAIL query calls=%d\n", g_query_calls); fail++; }
+-    if (g_call_order_count != 3 ||
+-        g_call_order[0] != 'A' ||
+-        g_call_order[1] != 'B' ||
+-        g_call_order[2] != 'Q') {
+-        printf("FAIL call order\n");
+-        fail++;
+-    }
+-    if (g_self_seen_A != g_self) { printf("FAIL A this\n"); fail++; }
+-    if (g_self_seen_B != g_self) { printf("FAIL B this\n"); fail++; }
+-    if (g_query_this != &g_dispatcher) { printf("FAIL query this\n"); fail++; }
+-
+-    (void)argp;
+-    // Block contents were captured inside Query while the frame was live.
+-    if (g_cap_len != 0x10)     { printf("FAIL len\n"); fail++; }
+-    if (g_cap_r1  != g_ret_r1) { printf("FAIL r1\n"); fail++; }
+-    if (g_cap_r2  != g_ret_r2) { printf("FAIL r2\n"); fail++; }
+-    if (!g_cap_selfPtr_ok)     { printf("FAIL selfPtr\n"); fail++; }
+-    if (!g_cap_argPtr_ok)      { printf("FAIL argPtr\n"); fail++; }
+-
+-    if (fail == 0) {
+-        printf("FSE2_00894300_TEST PASS\n");
+-        return 0;
+-    }
+-    return 1;
++    if (Run(true, 1) != 1) { std::printf("FAIL yes\n"); ++fail; }
++    if (g_orderCount != 3 || g_order[0] != 'a' || g_order[1] != 'b' || g_order[2] != 'f') { std::printf("FAIL call order\n"); ++fail; }
++    if (Run(true, 0) != 0) { std::printf("FAIL no\n"); ++fail; }
++    if (Run(true, 2) != 2) { std::printf("FAIL two\n"); ++fail; }
++    if (Run(true, 3) != -1 || Run(true, -1) != -1 || Run(true, 7) != -1) { std::printf("FAIL other\n"); ++fail; }
++    if (Run(false, 1) != -1) { std::printf("FAIL none\n"); ++fail; }
++    if (g_min != 7 || g_max != 7 || g_finds != 7) { std::printf("FAIL call counts\n"); ++fail; }
++    if (g_bad) { std::printf("FAIL argument check (%d)\n", g_bad); ++fail; }
++    if (fail) return 1;
++    std::printf("FSE2_00894300_TEST PASS\n");
++    return 0;
+ }
+diff --git a/rebuild/tests/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490_test.cpp b/rebuild/tests/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490_test.cpp
+index fa10b9e460..49796fa861 100644
+--- a/rebuild/tests/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490_test.cpp
++++ b/rebuild/tests/00/89/CGameScriptInterface_RemoveQuestCardFromGuild_00891490_test.cpp
+@@ -1,46 +1,55 @@
+-// Behaviour test for 0x00891490 CGameScriptInterface::RemoveQuestCardFromGuild(int questId) (NF415: linked): links the row object (the
+-// function is declared here, not defined) and defines its callees under the row's spellings. Checks: the quest manager maps the id,
+-// a temporary string is built from the result and checked against retail's pooled "" (0x0122D70E); only a passing check removes the
+-// card; the temporary is destroyed either way.
++// Behaviour test for 0x00891490 CGameScriptInterface::RemoveQuestCardFromGuild(const CCharString&) const (linked): links the row object
++// (the member is declared by engine/CGameScriptInterface.h, not defined here) and defines its callees under the row's PDB spellings
++// (Ego_r.pdb / FableWin.pdb): CQuestManager::GetAvailableQuestCardDefNameFromScriptName 0x004AF670 and RemoveAvailableQuestCardType
++// 0x004B02F0 (engine/CQuestManager.h opt-in), the CCharString copy ctor 0x0099EC30, operator!=(const char*) 0x0099E960 and dtor 0x0099EAE0
++// (fable_string.h), and the quest manager singleton's PClass. The strings are identified by address only.
++// Checks: the quest manager maps the script name to a def name, the row copies it, compares the copy with "" and removes the card only
++// when the comparison says "not empty"; the copy is destroyed either way. PLAN7 Q1 (2026-12-18, kit Q1_GSI_1): rewritten for the PDB spellings.
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_AVAILABLEQUESTCARDTYPES
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+ #include <cstdio>
+ #include <cstring>
+ 
+-struct Str {
+-    void* p;
+-    void ctor(int v);
+-    char check(int c);
+-    void dtor();
+-};
+-struct Guild {
+-    void* vt;
+-    char pad[0x100];
+-    int  map(int id);
+-    void remove(Str* s);
+-};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-class CQuestManager;
+-void __stdcall CGameScriptInterface_RemoveQuestCardFromGuild(int questId);   // the row (linked)
++static char g_managerStorage[0x400];
++static CQuestManager* const g_manager = reinterpret_cast<CQuestManager*>(g_managerStorage);
++static CCountedPointer<CQuestManager> MakeManagerPointer() { CCountedPointer<CQuestManager> p; p.Data = g_manager; return p; }
++template <> CCountedPointer<CQuestManager> CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass = MakeManagerPointer();
++
++static char g_nameStorage[0x40], g_defStorage[0x40], g_gsiStorage[0x400];
++static const CCharString* const g_name = reinterpret_cast<const CCharString*>(g_nameStorage);
++static const CCharString* const g_def = reinterpret_cast<const CCharString*>(g_defStorage);
++static const CCharString* g_lookupArg = 0;
++static const CCharString* g_copy = 0;             // the row's local copy
++static bool g_notEmpty = true;
++static int g_lookups = 0, g_copies = 0, g_compares = 0, g_removes = 0, g_dtors = 0, g_bad = 0;
+ 
+-static Guild g_guild;
+-static CCountedPointer<CQuestManager> MakeManagerPointer() { CCountedPointer<CQuestManager> p; p.Data = (CQuestManager*)&g_guild; return p; }
+-template <> CCountedPointer<CQuestManager> CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass = MakeManagerPointer();   // the quest manager (the row reads it as the guild)
+-static int g_mapArg = -1, g_ctorVal = 0, g_checks = 0, g_bad = 0;
+-static bool g_removed = false, g_dtored = false, g_returnCheck = true;
+-static Str* g_tmp = 0;
+-int Guild::map(int id) { if (this != &g_guild) ++g_bad; g_mapArg = id; return id + 100; }
+-void Str::ctor(int v) { g_ctorVal = v; g_tmp = this; }
+-char Str::check(int c) { ++g_checks; const char* s = (const char*)c; if (this != g_tmp || s == 0 || std::strcmp(s, "") != 0) ++g_bad; return g_returnCheck ? 1 : 0; }
+-void Guild::remove(Str* s) { if (this != &g_guild || s != g_tmp) ++g_bad; g_removed = true; }
+-void Str::dtor() { if (this != g_tmp) ++g_bad; g_dtored = true; }
++CCharString::CCharString(const CCharString& other) { ++g_copies; g_copy = this; if (&other != g_def) ++g_bad; }
++CCharString::~CCharString() { ++g_dtors; if (this != g_copy) ++g_bad; }
++bool CCharString::operator!=(const char* text) const { ++g_compares; if (this != g_copy || text == 0 || std::strcmp(text, "") != 0) ++g_bad; return g_notEmpty; }
++const CCharString& CQuestManager::GetAvailableQuestCardDefNameFromScriptName(const CCharString& script_name) const
++{ ++g_lookups; if (this != g_manager) ++g_bad; g_lookupArg = &script_name; return *g_def; }
++void CQuestManager::RemoveAvailableQuestCardType(const CCharString& def_name)
++{ ++g_removes; if (this != g_manager || &def_name != g_copy) ++g_bad; }
++
++static void Run(bool notEmpty)
++{
++    g_notEmpty = notEmpty;
++    const CGameScriptInterface* gsi = reinterpret_cast<const CGameScriptInterface*>(g_gsiStorage);
++    gsi->CGameScriptInterface::RemoveQuestCardFromGuild(*g_name);
++}
+ 
+ int main()
+ {
+-    g_returnCheck = true;
+-    CGameScriptInterface_RemoveQuestCardFromGuild(42);
+-    if (g_mapArg != 42 || g_ctorVal != 142 || g_checks != 1 || !g_removed || !g_dtored) { std::printf("FAIL pass path\n"); return 1; }
+-    g_removed = false; g_dtored = false; g_returnCheck = false;
+-    CGameScriptInterface_RemoveQuestCardFromGuild(7);
+-    if (g_removed || !g_dtored || g_checks != 2) { std::printf("FAIL false path\n"); return 1; }
++    Run(true);
++    if (g_lookups != 1 || g_lookupArg != g_name || g_copies != 1 || g_compares != 1 || g_removes != 1 || g_dtors != 1) { std::printf("FAIL remove path\n"); return 1; }
++    Run(false);
++    if (g_lookups != 2 || g_copies != 2 || g_compares != 2 || g_removes != 1 || g_dtors != 2) { std::printf("FAIL empty path\n"); return 1; }
+     if (g_bad) { std::printf("FAIL argument check (%d)\n", g_bad); return 1; }
+     std::printf("CGameScriptInterface_00891490_TEST PASS\n");
+     return 0;
