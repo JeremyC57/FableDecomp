@@ -1,0 +1,383 @@
+diff --git a/rebuild/include/engine/CMovie.h b/rebuild/include/engine/CMovie.h
+index 0a87bba092..26da2c9bae 100644
+--- a/rebuild/include/engine/CMovie.h
++++ b/rebuild/include/engine/CMovie.h
+@@ -47,6 +47,12 @@ protected:
+ #else
+     unsigned char _pad_0x15c[0x198 - 0x15c];                         // +0x15c CMovie members (generated layout below)
+ #endif
++#ifdef FABLE_RETAIL_CMOVIE_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?Initialise@CMovie@NUISystem@@UAEXXZ: vtable slot 43 = 0x00547BD0, a jmp to the base body.
++public:
++    virtual void Initialise();                                          // 43 0x00547BD0
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT(sizeof(NUISystem::CMovie) == 0x198);
+diff --git a/rebuild/include/engine/CText.h b/rebuild/include/engine/CText.h
+index 525060d2c0..529b24a6b4 100644
+--- a/rebuild/include/engine/CText.h
++++ b/rebuild/include/engine/CText.h
+@@ -55,6 +55,12 @@ protected:
+ #else
+     unsigned char _pad_0x15c[0x18c - 0x15c];                         // +0x15c CText members (FABLE_RETAIL_CTEXT_LAYOUT)
+ #endif
++#ifdef FABLE_RETAIL_CTEXT_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?Initialise@CText@NUISystem@@UAEXXZ: vtable slot 43 = 0x0054EC90, a jmp to the base body.
++public:
++    virtual void Initialise();                                          // 43 0x0054EC90
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT(sizeof(NUISystem::CText) == 0x18c);
+diff --git a/rebuild/include/engine/NUISystem_CDraggableInto.h b/rebuild/include/engine/NUISystem_CDraggableInto.h
+index c12eeec663..9032ba10f3 100644
+--- a/rebuild/include/engine/NUISystem_CDraggableInto.h
++++ b/rebuild/include/engine/NUISystem_CDraggableInto.h
+@@ -18,6 +18,12 @@ public:
+ #endif
+ protected:
+     std::list<CCountedPointer<CAction> >* PActions;                 // +0x16c (Ego_r +0x19c)
++#ifdef FABLE_RETAIL_NUISYSTEM_CDRAGGABLEINTO_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CHoverable slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?Initialise@CDraggableInto@NUISystem@@UAEXXZ: vtable slot 43 = 0x00558D80, a jmp to the base body.
++public:
++    virtual void Initialise();                                          // 43 0x00558D80
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(17, sizeof(NUISystem::CDraggableInto) == 0x170);
+diff --git a/rebuild/include/engine/NUISystem_CDynamicList.h b/rebuild/include/engine/NUISystem_CDynamicList.h
+index 12fbf49359..1a4f2d3685 100644
+--- a/rebuild/include/engine/NUISystem_CDynamicList.h
++++ b/rebuild/include/engine/NUISystem_CDynamicList.h
+@@ -39,6 +39,12 @@ protected:
+     long NumVisible;                             // +0x170
+     std::vector<CComponent*> ScrollingChildren;  // +0x174 (STLport 12 bytes; Ego_r +420)
+ #endif
++#ifdef FABLE_RETAIL_CDYNAMICLIST_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?ChangeState@CDynamicList@NUISystem@@UAEXK@Z: vtable slot 48 = 0x00540E20, a jmp to the base body.
++public:
++    virtual void ChangeState(unsigned long);                            // 48 0x00540E20
++#endif
+ };
+ }
+ #ifdef FABLE_RETAIL_CDYNAMICLIST_MEMBERS
+diff --git a/rebuild/include/engine/NUISystem_CParticleEffect.h b/rebuild/include/engine/NUISystem_CParticleEffect.h
+index 4841603429..fcfa199e94 100644
+--- a/rebuild/include/engine/NUISystem_CParticleEffect.h
++++ b/rebuild/include/engine/NUISystem_CParticleEffect.h
+@@ -18,6 +18,12 @@ public:
+ protected:
+     CParticleEmitter* PHandle;                                      // +0x15c
+     unsigned long EffectIndex;                                      // +0x160
++#ifdef FABLE_RETAIL_CPARTICLEEFFECT_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?Update@CParticleEffect@NUISystem@@UAEXM@Z: vtable slot 1 = 0x00543ED0, a jmp to the base body.
++public:
++    virtual void Update(float);                                         // 1 0x00543ED0
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT(sizeof(NUISystem::CParticleEffect) == 0x164);
+diff --git a/rebuild/include/engine/NUISystem_CScrollBarOutside.h b/rebuild/include/engine/NUISystem_CScrollBarOutside.h
+index 437e8a3bfa..05e8f0767d 100644
+--- a/rebuild/include/engine/NUISystem_CScrollBarOutside.h
++++ b/rebuild/include/engine/NUISystem_CScrollBarOutside.h
+@@ -29,6 +29,12 @@ protected:
+     CComponent* PScrollBar;                                         // +0x194
+     std::list<CCountedPointer<CAction> >* PActionsOnLeftClickedAbove; // +0x198
+     std::list<CCountedPointer<CAction> >* PActionsOnLeftClickedUnder; // +0x19c
++#ifdef FABLE_RETAIL_CSCROLLBAROUTSIDE_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CClickable slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ: vtable slot 43 = 0x005590A0, a jmp to the base body.
++public:
++    virtual void Initialise();                                          // 43 0x005590A0
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(28, sizeof(NUISystem::CScrollBarOutside) == 0x1a0);
+diff --git a/rebuild/src/compiled/00/54/NUISystemCDynamicList_ChangeState_00540e20.cpp b/rebuild/src/compiled/00/54/NUISystemCDynamicList_ChangeState_00540e20.cpp
+index 15a8213fa2..5965ff8d5c 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCDynamicList_ChangeState_00540e20.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCDynamicList_ChangeState_00540e20.cpp
+@@ -1,3 +1,15 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052cf40();
+-extern "C" void CDynamicList_ChangeState() { ForwardTarget_0052cf40(); }
+\ No newline at end of file
++// NUISystem::CDynamicList::ChangeState(unsigned long state) -- the CDynamicList override: forwards to NUISystem::CChangingStateComponent::ChangeState (0x0052CF40), compiled as a tail call
++// Leaf: ?ChangeState@CDynamicList@NUISystem@@UAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00540E20, 5 bytes (`jmp rel32` to 0x0052CF40). Virtual slot 48 of the NUISystem::CDynamicList vtable 0x01246E44; the base body
++//   0x0052CF40 is slot 48 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?ChangeState@CDynamicList@NUISystem@@UAEXK@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052cf40.
++#define FABLE_RETAIL_CDYNAMICLIST_FORWARDS
++#define FABLE_RETAIL_CDYNAMICLIST_VSLOTS
++#define FABLE_RETAIL_CDYNAMICLIST_MEMBERS
++#include "engine/NUISystem_CDynamicList.h"
++
++void NUISystem::CDynamicList::ChangeState(unsigned long state)
++{
++    NUISystem::CChangingStateComponent::ChangeState(state);
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_ChangeState_005419e0.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_ChangeState_005419e0.cpp
+index b26cd237d6..b851ef6c5d 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_ChangeState_005419e0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_ChangeState_005419e0.cpp
+@@ -1,3 +1,14 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052cf40();
+-extern "C" void CIconText_ChangeState() { ForwardTarget_0052cf40(); }
+\ No newline at end of file
++// NUISystem::CIconText::ChangeState(unsigned long state) -- the CIconText override: forwards to NUISystem::CChangingStateComponent::ChangeState (0x0052CF40), compiled as a tail call
++// Leaf: ?ChangeState@CIconText@NUISystem@@UAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005419E0, 5 bytes (`jmp rel32` to 0x0052CF40). Virtual slot 48 of the NUISystem::CIconText vtable 0x012470CC; the base body
++//   0x0052CF40 is slot 48 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?ChangeState@CIconText@NUISystem@@UAEXK@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052cf40.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/NUISystem_CIconText.h"
++
++void NUISystem::CIconText::ChangeState(unsigned long state)
++{
++    NUISystem::CChangingStateComponent::ChangeState(state);
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_Initialise_005419c0.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_Initialise_005419c0.cpp
+index e321587122..83b99568fa 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_Initialise_005419c0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_Initialise_005419c0.cpp
+@@ -1,3 +1,14 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c730();
+-extern "C" void CIconText_Initialise() { ForwardTarget_0052c730(); }
+\ No newline at end of file
++// NUISystem::CIconText::Initialise() -- the CIconText override: forwards to NUISystem::CChangingStateComponent::Initialise (0x0052C730), compiled as a tail call
++// Leaf: ?Initialise@CIconText@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005419C0, 5 bytes (`jmp rel32` to 0x0052C730). Virtual slot 43 of the NUISystem::CIconText vtable 0x012470CC; the base body
++//   0x0052C730 is slot 43 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Initialise@CIconText@NUISystem@@UAEXXZ; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c730.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/NUISystem_CIconText.h"
++
++void NUISystem::CIconText::Initialise()
++{
++    NUISystem::CChangingStateComponent::Initialise();
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCIconText_Update_005419d0.cpp b/rebuild/src/compiled/00/54/NUISystemCIconText_Update_005419d0.cpp
+index db6f658476..d295e1427c 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCIconText_Update_005419d0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCIconText_Update_005419d0.cpp
+@@ -1,3 +1,14 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c7e0();
+-extern "C" void CIconText_Update() { ForwardTarget_0052c7e0(); }
+\ No newline at end of file
++// NUISystem::CIconText::Update(float dt) -- the CIconText override: forwards to NUISystem::CChangingStateComponent::Update (0x0052C7E0), compiled as a tail call
++// Leaf: ?Update@CIconText@NUISystem@@UAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005419D0, 5 bytes (`jmp rel32` to 0x0052C7E0). Virtual slot 1 of the NUISystem::CIconText vtable 0x012470CC; the base body
++//   0x0052C7E0 is slot 1 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Update@CIconText@NUISystem@@UAEXM@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c7e0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/NUISystem_CIconText.h"
++
++void NUISystem::CIconText::Update(float dt)
++{
++    NUISystem::CChangingStateComponent::Update(dt);
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCMovie_Initialise_00547bd0.cpp b/rebuild/src/compiled/00/54/NUISystemCMovie_Initialise_00547bd0.cpp
+index adf732486a..68551117cb 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCMovie_Initialise_00547bd0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCMovie_Initialise_00547bd0.cpp
+@@ -1,3 +1,17 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c730();
+-extern "C" void CMovie_Initialise() { ForwardTarget_0052c730(); }
+\ No newline at end of file
++// NUISystem::CMovie::Initialise() -- the CMovie override: forwards to NUISystem::CChangingStateComponent::Initialise (0x0052C730), compiled as a tail call
++// Leaf: ?Initialise@CMovie@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00547BD0, 5 bytes (`jmp rel32` to 0x0052C730). Virtual slot 43 of the NUISystem::CMovie vtable 0x0124881C; the base body
++//   0x0052C730 is slot 43 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Initialise@CMovie@NUISystem@@UAEXXZ; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c730.
++#define FABLE_RETAIL_CMOVIE_FORWARDS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CMOVIE
++#define FABLE_RETAIL_CMOVIE_MEMBERS
++#include "engine/CMovie.h"
++
++void NUISystem::CMovie::Initialise()
++{
++    NUISystem::CChangingStateComponent::Initialise();
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCParticleEffect_Update_00543ed0.cpp b/rebuild/src/compiled/00/54/NUISystemCParticleEffect_Update_00543ed0.cpp
+index 65c66c1fb6..a242039d28 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCParticleEffect_Update_00543ed0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCParticleEffect_Update_00543ed0.cpp
+@@ -1,3 +1,13 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c7e0();
+-extern "C" void CParticleEffect_Update() { ForwardTarget_0052c7e0(); }
+\ No newline at end of file
++// NUISystem::CParticleEffect::Update(float dt) -- the CParticleEffect override: forwards to NUISystem::CChangingStateComponent::Update (0x0052C7E0), compiled as a tail call
++// Leaf: ?Update@CParticleEffect@NUISystem@@UAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00543ED0, 5 bytes (`jmp rel32` to 0x0052C7E0). Virtual slot 1 of the NUISystem::CParticleEffect vtable 0x0124735C; the base body
++//   0x0052C7E0 is slot 1 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Update@CParticleEffect@NUISystem@@UAEXM@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c7e0.
++#define FABLE_RETAIL_CPARTICLEEFFECT_FORWARDS
++#include "engine/NUISystem_CParticleEffect.h"
++
++void NUISystem::CParticleEffect::Update(float dt)
++{
++    NUISystem::CChangingStateComponent::Update(dt);
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_Initialise_0054ec90.cpp b/rebuild/src/compiled/00/54/NUISystemCText_Initialise_0054ec90.cpp
+index b2dd0b3aa4..689100ea75 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCText_Initialise_0054ec90.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_Initialise_0054ec90.cpp
+@@ -1,3 +1,22 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c730();
+-extern "C" void CText_Initialise() { ForwardTarget_0052c730(); }
+\ No newline at end of file
++// NUISystem::CText::Initialise() -- the CText override: forwards to NUISystem::CChangingStateComponent::Initialise (0x0052C730), compiled as a tail call
++// Leaf: ?Initialise@CText@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054EC90, 5 bytes (`jmp rel32` to 0x0052C730). Virtual slot 43 of the NUISystem::CText vtable 0x01249CCC; the base body
++//   0x0052C730 is slot 43 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Initialise@CText@NUISystem@@UAEXXZ; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c730.
++#define FABLE_RETAIL_CTEXT_FORWARDS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CTEXT_LAYOUT
++#include "engine/CText.h"
++
++void NUISystem::CText::Initialise()
++{
++    NUISystem::CChangingStateComponent::Initialise();
++}
+diff --git a/rebuild/src/compiled/00/54/NUISystemCText_Update_0054eca0.cpp b/rebuild/src/compiled/00/54/NUISystemCText_Update_0054eca0.cpp
+index 8753405b8c..66ceb5f6ff 100644
+--- a/rebuild/src/compiled/00/54/NUISystemCText_Update_0054eca0.cpp
++++ b/rebuild/src/compiled/00/54/NUISystemCText_Update_0054eca0.cpp
+@@ -1,3 +1,21 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c7e0();
+-extern "C" void CText_Update() { ForwardTarget_0052c7e0(); }
+\ No newline at end of file
++// NUISystem::CText::Update(float dt) -- the CText override: forwards to NUISystem::CChangingStateComponent::Update (0x0052C7E0), compiled as a tail call
++// Leaf: ?Update@CText@NUISystem@@UAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054ECA0, 5 bytes (`jmp rel32` to 0x0052C7E0). Virtual slot 1 of the NUISystem::CText vtable 0x01249CCC; the base body
++//   0x0052C7E0 is slot 1 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Update@CText@NUISystem@@UAEXM@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c7e0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CTEXT_LAYOUT
++#include "engine/CText.h"
++
++void NUISystem::CText::Update(float dt)
++{
++    NUISystem::CChangingStateComponent::Update(dt);
++}
+diff --git a/rebuild/src/compiled/00/55/NUISystemCDraggableInto_Initialise_00558d80.cpp b/rebuild/src/compiled/00/55/NUISystemCDraggableInto_Initialise_00558d80.cpp
+index 225497558c..242478d0e7 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCDraggableInto_Initialise_00558d80.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCDraggableInto_Initialise_00558d80.cpp
+@@ -1,3 +1,23 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0055b880();
+-extern "C" void CDraggableInto_Initialise() { ForwardTarget_0055b880(); }
+\ No newline at end of file
++// NUISystem::CDraggableInto::Initialise() -- the CDraggableInto override: forwards to NUISystem::CHoverable::Initialise (0x0055B880), compiled as a tail call
++// Leaf: ?Initialise@CDraggableInto@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00558D80, 5 bytes (`jmp rel32` to 0x0055B880). Virtual slot 43 of the NUISystem::CDraggableInto vtable 0x0124B2D4; the base body
++//   0x0055B880 is slot 43 of the NUISystem::CHoverable vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Initialise@CDraggableInto@NUISystem@@UAEXXZ; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0055b880.
++#define FABLE_RETAIL_NUISYSTEM_CDRAGGABLEINTO_FORWARDS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_NUISYSTEM_CDRAGGABLEINTO_GETDATAFROMDEF
++#include "engine/NUISystem_CDraggableInto.h"
++
++void NUISystem::CDraggableInto::Initialise()
++{
++    NUISystem::CHoverable::Initialise();
++}
+diff --git a/rebuild/src/compiled/00/55/NUISystemCMesh_Initialise_00550060.cpp b/rebuild/src/compiled/00/55/NUISystemCMesh_Initialise_00550060.cpp
+index 6f0a5ad51e..f5523323b7 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCMesh_Initialise_00550060.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCMesh_Initialise_00550060.cpp
+@@ -1,3 +1,16 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c730();
+-extern "C" void CMesh_Initialise() { ForwardTarget_0052c730(); }
+\ No newline at end of file
++// NUISystem::CMesh::Initialise() -- the CMesh override: forwards to NUISystem::CChangingStateComponent::Initialise (0x0052C730), compiled as a tail call
++// Leaf: ?Initialise@CMesh@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00550060, 5 bytes (`jmp rel32` to 0x0052C730). Virtual slot 43 of the NUISystem::CMesh vtable 0x01249F9C; the base body
++//   0x0052C730 is slot 43 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Initialise@CMesh@NUISystem@@UAEXXZ; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c730.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/NUISystem_CMesh.h"
++
++void NUISystem::CMesh::Initialise()
++{
++    NUISystem::CChangingStateComponent::Initialise();
++}
+diff --git a/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_Initialise_005590a0.cpp b/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_Initialise_005590a0.cpp
+index 91d2e64a1a..cac1f79374 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_Initialise_005590a0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollBarOutside_Initialise_005590a0.cpp
+@@ -1,3 +1,13 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0055ac90();
+-extern "C" void CScrollBarOutside_Initialise() { ForwardTarget_0055ac90(); }
+\ No newline at end of file
++// NUISystem::CScrollBarOutside::Initialise() -- the CScrollBarOutside override: forwards to NUISystem::CClickable::Initialise (0x0055AC90), compiled as a tail call
++// Leaf: ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005590A0, 5 bytes (`jmp rel32` to 0x0055AC90). Virtual slot 43 of the NUISystem::CScrollBarOutside vtable 0x0124B54C; the base body
++//   0x0055AC90 is slot 43 of the NUISystem::CClickable vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0055ac90.
++#define FABLE_RETAIL_CSCROLLBAROUTSIDE_FORWARDS
++#include "engine/NUISystem_CScrollBarOutside.h"
++
++void NUISystem::CScrollBarOutside::Initialise()
++{
++    NUISystem::CClickable::Initialise();
++}

@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+005419d0	_CIconText_Update	?Update@CIconText@NUISystem@@UAEXM@Z	_ForwardTarget_0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z
+00543ed0	_CParticleEffect_Update	?Update@CParticleEffect@NUISystem@@UAEXM@Z	_ForwardTarget_0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z
+0054eca0	_CText_Update	?Update@CText@NUISystem@@UAEXM@Z	_ForwardTarget_0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z

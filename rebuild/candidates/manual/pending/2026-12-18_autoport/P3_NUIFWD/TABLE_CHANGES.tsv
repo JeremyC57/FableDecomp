@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_0052c730	0052c730	005419c0	respell_batch P3_NUIFWD: every binder of this spelling is respelt (005419c0,00547bd0,0054ec90,00550060)
+rewitness	_ForwardTarget_0052c7e0	0052c7e0	00550c50	respell_batch P3_NUIFWD: the witness is respelt; 1 binders remain
+delete	_ForwardTarget_0052cf40	0052cf40	00540e20	respell_batch P3_NUIFWD: every binder of this spelling is respelt (00540e20,005419e0)
+rewitness	_ForwardTarget_0055ac90	0055ac90	0055a3d0	respell_batch P3_NUIFWD: the witness is respelt; 1 binders remain
+delete	_ForwardTarget_0055b880	0055b880	00558d80	respell_batch P3_NUIFWD: every binder of this spelling is respelt (00558d80)
+add	?ChangeState@CDynamicList@NUISystem@@UAEXK@Z	00540e20	00540e20	respell_batch P3_NUIFWD: the PDB spelling, bound by 00540e20
+add	?Initialise@CIconText@NUISystem@@UAEXXZ	005419c0	005419c0	respell_batch P3_NUIFWD: the PDB spelling, bound by 005419c0
+add	?Update@CIconText@NUISystem@@UAEXM@Z	005419d0	005419d0	respell_batch P3_NUIFWD: the PDB spelling, bound by 005419d0
+add	?ChangeState@CIconText@NUISystem@@UAEXK@Z	005419e0	005419e0	respell_batch P3_NUIFWD: the PDB spelling, bound by 005419e0
+add	?Update@CParticleEffect@NUISystem@@UAEXM@Z	00543ed0	00543ed0	respell_batch P3_NUIFWD: the PDB spelling, bound by 00543ed0
+add	?Initialise@CMovie@NUISystem@@UAEXXZ	00547bd0	00547bd0	respell_batch P3_NUIFWD: the PDB spelling, bound by 00547bd0
+add	?Initialise@CText@NUISystem@@UAEXXZ	0054ec90	0054ec90	respell_batch P3_NUIFWD: the PDB spelling, bound by 0054ec90
+add	?Update@CText@NUISystem@@UAEXM@Z	0054eca0	0054eca0	respell_batch P3_NUIFWD: the PDB spelling, bound by 0054eca0
+add	?Initialise@CMesh@NUISystem@@UAEXXZ	00550060	00550060	respell_batch P3_NUIFWD: the PDB spelling, bound by 00550060
+add	?Initialise@CDraggableInto@NUISystem@@UAEXXZ	00558d80	00558d80	respell_batch P3_NUIFWD: the PDB spelling, bound by 00558d80
+add	?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ	005590a0	005590a0	respell_batch P3_NUIFWD: the PDB spelling, bound by 005590a0
