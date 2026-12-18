@@ -43360,7 +43360,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CParticleSystem@@QAEXXZ	00af5900	00af7cc0
 ?Dtor@CParticleUpdateParamCallback@@QAEXXZ	0099a300	00af2360
 ?Dtor@CParticleUpdateParamDesc@@QAEXXZ	0099a2e0	006e1ad0
-?Dtor@CPlayerGui@@QAEXXZ	0043a570	00444f20
 ?Dtor@CRegion@@QAEXXZ	0051a110	0051adc0
 ?Dtor@CScreenEffectPriorityStack@@QAEXXZ	008814c0	00884be0
 ?Dtor@CScriptModuleDollyThing@@QAEXXZ	005ed120	008aaf30
@@ -46191,3 +46190,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	0056e60a	0056e60a
 ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	0056e62d	0056e62d
 ?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	005c2e5e	005c2e5e
+??_GCPlayerGui@@UAEPAXI@Z	00444f20	00444f20
+??1CPlayerGui@@UAE@XZ	0043a570	00444f20

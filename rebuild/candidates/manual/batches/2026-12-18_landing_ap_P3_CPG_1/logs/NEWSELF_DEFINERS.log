@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 25785 landed candidate objects
+orphan check: symbol cache 25784 hits, 1 compiled ($S/orphan_cache)
+  ??_GCPlayerGui@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0043a570	split_fixable	->	agree_pdb	1	??1CPlayerGui@@UAE@XZ
+MOVE	00444f20	split_fixable	->	agree_pdb	1	??_GCPlayerGui@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
