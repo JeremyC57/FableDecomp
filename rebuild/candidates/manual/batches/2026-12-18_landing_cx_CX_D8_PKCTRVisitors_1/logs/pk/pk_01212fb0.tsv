@@ -1,0 +1,5 @@
+# leaf ?ForEach@?$PKCTRList@VCSoundControl@@@@UAEXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CParam_012b3ab4@@QAE@PAX@Z
+NOREAD	NOREAD	9cc24420	a	pickany	7	-	n	n	??1CParam_012b3ab4@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L446
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ForEach@?$PKCTRList@VCSoundControl@@@@UAEXPAX@Z

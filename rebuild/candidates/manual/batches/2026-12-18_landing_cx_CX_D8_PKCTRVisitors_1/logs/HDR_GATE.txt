@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0a1b0_00c0a1b0.cpp: new local class CSoundSystemList (no shared header)
+NOTE	rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0f7d0_00c0f7d0.cpp: new local class CEventList (no shared header)
+NOTE	rebuild/src/compiled/00/c0/unattributed_TransferAllFromCItemCollectionOwner00c0f9d0_00c0f9d0.cpp: new local class CGroupRegistry (no shared header)
+NOTE	rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2c1c0_00c2c1c0.cpp: new local class CEmitterKeyIndex (no shared header)
+NOTE	rebuild/src/compiled/00/c2/unattributed_TransferAllFromCItemCollectionOwner00c2c310_00c2c310.cpp: new local class CEmitterSourceIndex (no shared header)
+NOTE	rebuild/src/compiled/00/c2/unattributed_LessByKeyThenAddress00c2c3c0_00c2c3c0.cpp: new local class CEmitterSourceIndex (no shared header)
+NOTE	rebuild/src/compiled/00/c3/unattributed_TransferAllFromCItemCollectionOwner00c36980_00c36980.cpp: new local class CAllocationRegistry (no shared header)
+NOTE	rebuild/src/compiled/00/c3/unattributed_TransferAllFromCItemCollectionOwner00c38130_00c38130.cpp: new local class CAmbientSourceList (no shared header)

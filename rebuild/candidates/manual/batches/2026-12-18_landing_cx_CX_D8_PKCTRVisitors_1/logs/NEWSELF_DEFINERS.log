@@ -1,0 +1,34 @@
+orphan check: 31 symbols to census (--symbols)
+orphan check: 513 landed candidate objects
+orphan check: symbol cache 491 hits, 22 compiled ($S/orphan_cache)
+  ?ForEach@?$PKCTRList@UCDriver@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCDriverGroup@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ForEach@?$PKCTRList@UCEventRecord@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCGridCursor@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCListItem@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCQueuedEvent@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCResourceEntry@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCSegment@@@@UAEXPAX@Z: 6 landed objects define or reference it, 6 not cleared
+  ?ForEach@?$PKCTRList@UCSoundResource@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@UCStreamBuffer@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@USDriverRecord@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@USSampleHeader@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@USSampleIndexNode@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCAmbientEmitter@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCAmbientSource@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCEventScript@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCPooledResource@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCScriptHost@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCSoundControl@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ForEach@?$PKCTRList@VCSoundEmitter@@@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessBySourceThenAddress@CEmitterSourceIndex@@SG_NPBUSKeyed@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAllocationRegistry@@UAEXPAV?$PKCTRList@VCAmbientEmitter@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CAmbientSourceList@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CEmitterKeyIndex@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CEmitterSourceIndex@@UAEXPAV?$PKCTRList@VCSoundEmitter@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CEventList@@UAEXPAV?$PKCTRList@UCQueuedEvent@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CGroupRegistry@@UAEXPAV?$PKCTRList@UCDriverGroup@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CSoundSystemList@@UAEXPAV?$PKCTRList@VCScriptHost@@@@@Z: 0 landed objects define or reference it, 0 not cleared
