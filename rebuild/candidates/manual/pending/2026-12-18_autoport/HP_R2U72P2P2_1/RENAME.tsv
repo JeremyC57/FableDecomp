@@ -1,0 +1,2 @@
+old	new	address	note
+?IsWithinDistance@@YI_NABUScriptMethods@@ABVCScriptThing@@M@Z	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	00d9c2b0	the call / reference to 0x00CBE2FF (respell_batch)

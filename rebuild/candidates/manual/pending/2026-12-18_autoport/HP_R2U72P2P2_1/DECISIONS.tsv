@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00cbe2ff	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z	pdb	tracker pdb_spelling (naming/status OPEN.tsv); binder rows 0x00D9C2B0 rebound to the class member declaration (hport brebind, whole object equal under the rename)	C
