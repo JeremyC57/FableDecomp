@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+00b3aa60	?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CEngineInternalPrimitiveBase.h by autoport, leaf EQ (respell_batch)	A
+00b3aa70	?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CEngineInternalPrimitiveBase.h by autoport, leaf EQ (respell_batch)	A
+00b3aa90	?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CEngineInternalPrimitiveBase.h by autoport, leaf EQ (respell_batch)	A
+00b8fda0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CEngineInternalPrimitiveBase.h by autoport, leaf EQ (respell_batch)	A
+00b8fdb0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CEngineInternalPrimitiveBase.h by autoport, leaf EQ (respell_batch)	A

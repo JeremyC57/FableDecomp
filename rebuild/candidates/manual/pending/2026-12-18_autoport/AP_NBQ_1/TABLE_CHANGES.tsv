@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ	00a7d920	00a7d920	respell_batch AP_NBQ_1: the PDB spelling, bound by 00a7d920
+add	?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ	00a7d930	00a7d930	respell_batch AP_NBQ_1: the PDB spelling, bound by 00a7d930
+add	?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	00a7d940	00a7d940	respell_batch AP_NBQ_1: the PDB spelling, bound by 00a7d940
+add	?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ	00a7d970	00a7d970	respell_batch AP_NBQ_1: the PDB spelling, bound by 00a7d970
+add	?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	00a7d980	00a7d980	respell_batch AP_NBQ_1: the PDB spelling, bound by 00a7d980

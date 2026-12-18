@@ -1,0 +1,78 @@
+diff --git a/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_CollectStats_00b3aa90.cpp b/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_CollectStats_00b3aa90.cpp
+index 426f760d8b..b6ab8dfd2a 100644
+--- a/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_CollectStats_00b3aa90.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_CollectStats_00b3aa90.cpp
+@@ -1 +1,8 @@
+-void __stdcall CEngineInternalPrimitiveBase_CollectStats(int arg0, int arg1, int arg2) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEngineInternalPrimitiveBase.h"
++
++
++void CEngineInternalPrimitiveBase::CollectStats(class std::map<unsigned long, unsigned long, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, unsigned long> > > & arg0, enum EEnginePrimitiveStatIndex arg1, unsigned long arg2) const
++{}
+diff --git a/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_GetMeshEffect_00b3aa70.cpp b/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_GetMeshEffect_00b3aa70.cpp
+index 96f829aed2..3cf4bdcad7 100644
+--- a/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_GetMeshEffect_00b3aa70.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_GetMeshEffect_00b3aa70.cpp
+@@ -1,4 +1,10 @@
+-bool __fastcall CEngineInternalPrimitiveBase_GetMeshEffect(void*, int, int)
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEngineInternalPrimitiveBase.h"
++
++
++bool CEngineInternalPrimitiveBase::GetMeshEffect(class CIVCountedPointer<class CEngineMeshEffect> &) const
+ {
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_SetMeshEffect_00b3aa60.cpp b/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_SetMeshEffect_00b3aa60.cpp
+index 570fb583d0..8913ede18b 100644
+--- a/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_SetMeshEffect_00b3aa60.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalPrimitiveBase_SetMeshEffect_00b3aa60.cpp
+@@ -1 +1,8 @@
+-void __stdcall CEngineInternalPrimitiveBase_SetMeshEffect(int pointer) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEngineInternalPrimitiveBase.h"
++
++
++void CEngineInternalPrimitiveBase::SetMeshEffect(class CIVCountedPointer<class CEngineMeshEffect> const & pointer)
++{}
+diff --git a/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fda0.cpp b/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fda0.cpp
+index 01c61575a8..392d8839be 100644
+--- a/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fda0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fda0.cpp
+@@ -1 +1,8 @@
+-void __stdcall CEngineInternalPrimitiveBase_SetChildPrimitive(int arg0, int arg1, int arg2) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEngineInternalPrimitiveBase.h"
++
++
++void CEngineInternalPrimitiveBase::SetChildPrimitive(unsigned long arg0, class CEnginePrimitive const & arg1, unsigned long arg2)
++{}
+diff --git a/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fdb0.cpp b/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fdb0.cpp
+index a20ef776f5..3f139f1004 100644
+--- a/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fdb0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineInternalPrimitiveBase_SetChildPrimitive_00b8fdb0.cpp
+@@ -1 +1,8 @@
+-void __stdcall CEngineInternalPrimitiveBase_SetChildPrimitive(int arg0, int arg1, int arg2, int arg3) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "engine/CEngineInternalPrimitiveBase.h"
++
++
++void CEngineInternalPrimitiveBase::SetChildPrimitive(unsigned long arg0, class CEnginePrimitiveHandle & arg1, class CEnginePrimitive const & arg2, unsigned long arg3)
++{}

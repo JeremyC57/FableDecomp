@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+00a7d920	?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CNavBlockedQuadTreeNode.h by autoport, leaf EQ (respell_batch)	A
+00a7d930	?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ	pdb	symbol map P1: vt,rtti,cdxr; self row ported onto engine/CNavBlockedQuadTreeNode.h by autoport, leaf EQ (respell_batch)	A
+00a7d940	?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto engine/CNavBlockedQuadTreeNode.h by autoport, leaf EQ (respell_batch)	A
+00a7d970	?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto engine/CNavBlockedQuadTreeNode.h by autoport, leaf EQ (respell_batch)	A
+00a7d980	?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	pdb	symbol map P1: vt,cdx,rtti; self row ported onto engine/CNavBlockedQuadTreeNode.h by autoport, leaf EQ (respell_batch)	A

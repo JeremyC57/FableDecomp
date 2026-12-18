@@ -1,0 +1,6 @@
+old	new	address	note
+?CNavBlockedQuadTreeNode_HasNeighbours@@YI_NXZ	?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ	00a7d920	the self (respell_batch)
+?CNavBlockedQuadTreeNode_GetRegionID@@YIHXZ	?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ	00a7d930	the self (respell_batch)
+?CNavBlockedQuadTreeNode_GetNodeType@@YIHXZ	?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	00a7d940	the self (respell_batch)
+?CNavBlockedQuadTreeNode_RemoveRegionZero@@YI_NXZ	?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ	00a7d970	the self (respell_batch)
+?CNavBlockedQuadTreeNode_ConvertIndexesToPointers@@YGXH@Z	?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	00a7d980	the self (respell_batch)

@@ -1,0 +1,114 @@
+diff --git a/rebuild/include/engine/CNavBlockedQuadTreeNode.h b/rebuild/include/engine/CNavBlockedQuadTreeNode.h
+index 12beec896b..9505010400 100644
+--- a/rebuild/include/engine/CNavBlockedQuadTreeNode.h
++++ b/rebuild/include/engine/CNavBlockedQuadTreeNode.h
+@@ -76,6 +76,21 @@ protected:
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);   // 0x00A7D960
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00A7D920: ?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ
++public:
++    virtual bool HasNeighbours() const;
++    // row 0x00A7D930: ?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ
++public:
++    virtual long GetRegionID() const;
++    // row 0x00A7D940: ?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
++public:
++    virtual enum ENavQuadTreeNodeType GetNodeType() const;
++    // row 0x00A7D970: ?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ
++protected:
++    virtual bool RemoveRegionZero();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(21, sizeof(CNavBlockedQuadTreeNode) == 0x10);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_ConvertIndexesToPointers_00a7d980.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_ConvertIndexesToPointers_00a7d980.cpp
+index 94a455afbb..11460af11b 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_ConvertIndexesToPointers_00a7d980.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_ConvertIndexesToPointers_00a7d980.cpp
+@@ -1 +1,8 @@
+-void __stdcall CNavBlockedQuadTreeNode_ConvertIndexesToPointers(int arg0) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_NAV_WIDTH_NODE_DTOR_PASS30
++#include "stlport/fable_map.h"
++#include "engine/CNavBlockedQuadTreeNode.h"
++
++
++void CNavBlockedQuadTreeNode::ConvertIndexesToPointers(class std::map<long, class CANavQuadTreeNode *, struct std::less<long>, class std::allocator<struct std::pair<long const, class CANavQuadTreeNode *> > > const & arg0)
++{}
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetNodeType_00a7d940.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetNodeType_00a7d940.cpp
+index 4d2b53002d..2fa0c898f2 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetNodeType_00a7d940.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetNodeType_00a7d940.cpp
+@@ -1,4 +1,10 @@
+-int __fastcall CNavBlockedQuadTreeNode_GetNodeType()
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_RTTI_DECLS
++#include "engine/CNavBlockedQuadTreeNode.h"
++
++
++enum ENavQuadTreeNodeType CNavBlockedQuadTreeNode::GetNodeType() const
+ {
+-    return 2;
+-}
+\ No newline at end of file
++    return (ENavQuadTreeNodeType)(2);
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetRegionID_00a7d930.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetRegionID_00a7d930.cpp
+index 92e028d3b5..238f473ed2 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetRegionID_00a7d930.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetRegionID_00a7d930.cpp
+@@ -1,4 +1,10 @@
+-int __fastcall CNavBlockedQuadTreeNode_GetRegionID()
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_RTTI_DECLS
++#include "engine/CNavBlockedQuadTreeNode.h"
++
++
++long CNavBlockedQuadTreeNode::GetRegionID() const
+ {
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_HasNeighbours_00a7d920.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_HasNeighbours_00a7d920.cpp
+index 49fa72317e..d49bf3380c 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_HasNeighbours_00a7d920.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_HasNeighbours_00a7d920.cpp
+@@ -1,4 +1,10 @@
+-bool __fastcall CNavBlockedQuadTreeNode_HasNeighbours()
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_RTTI_DECLS
++#include "engine/CNavBlockedQuadTreeNode.h"
++
++
++bool CNavBlockedQuadTreeNode::HasNeighbours() const
+ {
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_RemoveRegionZero_00a7d970.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_RemoveRegionZero_00a7d970.cpp
+index 4095879a9e..03d9fde010 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_RemoveRegionZero_00a7d970.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_RemoveRegionZero_00a7d970.cpp
+@@ -1,4 +1,10 @@
+-bool __fastcall CNavBlockedQuadTreeNode_RemoveRegionZero()
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_RTTI_DECLS
++#include "engine/CNavBlockedQuadTreeNode.h"
++
++
++bool CNavBlockedQuadTreeNode::RemoveRegionZero()
+ {
+     return true;
+-}
+\ No newline at end of file
++}

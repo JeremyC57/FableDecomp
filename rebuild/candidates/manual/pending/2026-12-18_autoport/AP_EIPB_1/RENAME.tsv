@@ -1,0 +1,6 @@
+old	new	address	note
+?CEngineInternalPrimitiveBase_SetMeshEffect@@YGXH@Z	?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	00b3aa60	the self (respell_batch)
+?CEngineInternalPrimitiveBase_GetMeshEffect@@YI_NPAXHH@Z	?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	00b3aa70	the self (respell_batch)
+?CEngineInternalPrimitiveBase_CollectStats@@YGXHHH@Z	?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00b3aa90	the self (respell_batch)
+?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	00b8fda0	the self (respell_batch)
+?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	00b8fdb0	the self (respell_batch)
