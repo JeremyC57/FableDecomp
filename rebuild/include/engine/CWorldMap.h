@@ -542,6 +542,26 @@ public:
     // (retail 0x0063E480). Declaration only.
     float GetHeightZBelowPos(const C3DVector& pos) const;
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_ALLOCATEMAPTHINGUID
+    // Add-only opt-in (P4A round 24, row 0x004FB330; landed caller 0x0051E100): Ego_r.pdb (0x004CE9A0) / FableWin.pdb (0x01C95520)
+    // ?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z (public). Declaration only: no layout change.
+    unsigned __int64 AllocateMapThingUID(long map);                                       // 0x004FB330
+#endif
+#ifdef FABLE_RETAIL_CWORLDMAP_SOUNDTHEMEATBLOCK
+    // Add-only opt-in (P4A round 24, row 0x0063A6E0; caller 0x006BDC60 CMusicManager::Update): Ego_r.pdb (0x006E6FB0) / FableWin.pdb
+    // (0x024A3C90) ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z (public const); Ego_r order GetGroundSizeZAtBlock 0x006E6F30 /
+    // GetSoundThemeAtBlock 0x006E6FB0 / GetThemeSizeZAtBlock 0x006E70B0 = retail 0x0063A660 / 0x0063A6E0 / 0x0063A7E0. Declaration only.
+    unsigned long GetSoundThemeAtBlock(const C2DCoordI& pos) const;                       // 0x0063A6E0
+#endif
+#ifdef FABLE_RETAIL_CWORLDMAP_UNLOADALLMAPSEXCEPTPLAYERPOS
+    // Add-only opt-in (P4A round 24, row 0x004FF390; landed caller 0x00502500 StartMovePlayerPos): Ego_r.pdb / FableWin.pdb
+    // ?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ and its callee ?GetMinPlayerDistanceFromMap@CWorldMap@@IBEJJ@Z (both protected; retail
+    // 0x004FCB30, landed). Declarations only: no layout change.
+protected:
+    void UnloadAllMapsExceptPlayerPos();                                                  // 0x004FF390
+    long GetMinPlayerDistanceFromMap(long map) const;                                     // 0x004FCB30
+public:
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_THINGMAPMANAGER
     // Chunk 761 (row 0x0071A790 ~CTCMapwho, via the inline CTCMapwho::RemoveFromMapwho): FableWin.pdb
     // ?GetThingMapManager@CWorldMap@@QAEAAVCThingMapManager@NThingMap@@XZ (and the const QBE twin), inline in retail: the

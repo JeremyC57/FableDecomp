@@ -1,0 +1,6 @@
+# leaf ?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CRegionDef_Retail@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CCountedPointer@UCRegionDef_Retail@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CCountedPointer@UCRegionDef_Retail@@@@QAE@PAUCRegionDef_Retail@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@UCRegionDef_Retail@@@@QBEPAUCRegionDef_Retail@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@UCRegionDef_Retail@@@@QBE_NXZ

@@ -249,6 +249,13 @@ protected:
     unsigned char GetEngineBlendAt(long x, long y, unsigned long index, EThemePaintType PaintType) const;                  // 0x0081F170
 public:
 #endif
+#ifdef FABLE_RETAIL_CMAP_ALLOCATEMAPTHINGUID
+    // Add-only opt-in (P4A round 24, row 0x004FB330 CWorldMap::AllocateMapThingUID): Ego_r.pdb (0x00679540) / FableWin.pdb (0x022391E0)
+    // ?AllocateMapThingUID@CMap@@QAE_KXZ (public), out of line in retail at 0x0081E780 (the unsigned __int64 comes back in edx:eax).
+    // Declaration only: no layout change.
+public:
+    unsigned __int64 AllocateMapThingUID();                              // 0x0081E780
+#endif
 };
 FABLE_STATIC_ASSERT_AT(171, sizeof(CMap)==0x1d40);
 #if defined(FABLE_RETAIL_CMAP_THEMESIZEZ) && defined(FABLE_RETAIL_CMAP_GETSTRONGESTENGINETHEMEAT_BODY)

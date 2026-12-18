@@ -1,0 +1,2 @@
+0051d1e0 pk debt (EXTRA_RULES 2026-11-24): ??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ @ 00430345 object-identical to landed 005066e0's copy
+0051d1e0 pk debt (EXTRA_RULES 2026-11-24): ??0?$vector@VCPlayerPositionInfo@CWorldMap@@V?$allocator@VCPlayerPositionInfo@CWorldMap@@@std@@@std@@QAE@I@Z @ 00515720 object-identical to landed 005066e0's copy

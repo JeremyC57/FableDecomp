@@ -1,0 +1,3 @@
+# leaf ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCRegionConnectionNode@@@@QBEPAVCRegionConnectionNode@@XZ

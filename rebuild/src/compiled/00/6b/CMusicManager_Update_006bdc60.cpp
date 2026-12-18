@@ -30,7 +30,7 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLDMAP
-#define FABLE_RETAIL_CWORLDMAP_PASS22_SOUNDTHEME
+#define FABLE_RETAIL_CWORLDMAP_SOUNDTHEMEATBLOCK
 #define FABLE_RETAIL_CREGION
 #define FABLE_RETAIL_CREGION_PREGIONDEF
 #define FABLE_RETAIL_CSYSTEMMANAGER
@@ -62,7 +62,7 @@ void CMusicManager::Update()
     CThingPlayerCreature* creature = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (creature && !creature->IsDead()) {
         CWorldMap& map = CMainGameComponent::Get()->GetWorld().GetWorldMap();
-        long themeIndex = map.GetBlockValue(creature->GetPos().ToC2DCoordI());
+        long themeIndex = map.GetSoundThemeAtBlock(creature->GetPos().ToC2DCoordI());
         CDefPointer<const CSoundThemeDef> theme;
         long cellMusic = 0;
         if (themeIndex && CGameDefinitionManager::Get().GetDef("SOUND_THEME", themeIndex, &theme)) {

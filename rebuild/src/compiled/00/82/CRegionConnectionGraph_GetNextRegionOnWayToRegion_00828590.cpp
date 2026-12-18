@@ -9,7 +9,10 @@
 // `(it == end || key < it->first) ? end : it` (signed: `jge`) -- and the caller's test on the same end register, written
 // `if (it != end) return ...; return -1;` so the found path comes first; the node is reached through the counted pointer's
 // inline `operator->` (`mov eax,[eax+4] ; ... mov ecx,eax`; reading `.Object` directly loads straight into ecx).
-// Leaf: GetNextRegionOnWayToRegion
+// Leaf: ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+// Name (P4A round 24, CWorldMap unit; was ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QAEJJJ@Z): Ego_r.pdb (0x00731330) / FableWin.pdb
+//   (0x027DB2C0) declare it const (QBE); the caller 0x004FB4D0 CWorldMap::GetNextRegionOnRouteTo (itself const) binds that spelling. The node
+//   map's LowerBound (0x00827B60, another lane's row) keeps its landed non-const spelling, so the const query reaches it through a const_cast.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, PBlock->Info are the header CCountedPointer's (same offsets).
 class CRegionConnectionGraph;
 
@@ -38,13 +41,14 @@ struct CRegionNodeMap {                                 // CVectorMap<long, CCou
 
 class CRegionConnectionGraph { public:
     CRegionNodeMap GraphNodes;                          // +0x00
-    long GetNextRegionOnWayToRegion(long fromRegion, long toRegion);
+    long GetNextRegionOnWayToRegion(long fromRegion, long toRegion) const;
 };
 
-long CRegionConnectionGraph::GetNextRegionOnWayToRegion(long fromRegion, long toRegion)
+long CRegionConnectionGraph::GetNextRegionOnWayToRegion(long fromRegion, long toRegion) const
 {
-    SRegionNodeEntry* it = GraphNodes.Find(fromRegion);
-    if (it != GraphNodes.m_last)
+    CRegionNodeMap& nodes = const_cast<CRegionNodeMap&>(GraphNodes);
+    SRegionNodeEntry* it = nodes.Find(fromRegion);
+    if (it != nodes.m_last)
         return it->second->GetNextNodeOnWayToRegion(toRegion, *this);
     return -1;
 }

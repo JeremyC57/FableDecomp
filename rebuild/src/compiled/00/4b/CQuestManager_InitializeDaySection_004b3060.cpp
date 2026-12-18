@@ -118,8 +118,14 @@ struct CSectionSet {                                 // STLport set<CCharString>
         return node;
     }
 };
+// P4A round 24 (CWorldMap unit): the world-map call takes the PDB spelling, Ego_r.pdb / FableWin.pdb
+//   ?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z
+//   (the self row 0x00500EB0; was ...ABUCSectionSet@@_N@Z): the set parameter is STLport set<CCharString> (this row's CSectionSet is its local
+//   model, passed by reference as that type) and the second argument the nested CWorldMap::ELoadType (WAIT_FOR_LOAD = 0, the retail `push 0`).
+namespace std { template <class T> struct less; template <class T> class allocator; template <class K, class C, class A> class set; }
 class CWorldMap { public:
-    void LoadThingsWithSectionNames(const CSectionSet& sections, bool a2);   // 0x00500EB0
+    enum ELoadType { WAIT_FOR_LOAD = 0, DONT_WAIT_FOR_LOAD = 1 };
+    void LoadThingsWithSectionNames(const std::set<CCharString, std::less<CCharString>, std::allocator<CCharString> >& sections, ELoadType loadType);   // 0x00500EB0
 };
 class CWorld { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -146,5 +152,6 @@ void CQuestManager::ActivateDayQuest()
         if (dayOnly)
             daySections.Insert(node->Value);
     }
-    World->GetWorldMap()->LoadThingsWithSectionNames(daySections, false);
+    World->GetWorldMap()->LoadThingsWithSectionNames(
+        reinterpret_cast<const std::set<CCharString, std::less<CCharString>, std::allocator<CCharString> >&>(daySections), CWorldMap::WAIT_FOR_LOAD);
 }

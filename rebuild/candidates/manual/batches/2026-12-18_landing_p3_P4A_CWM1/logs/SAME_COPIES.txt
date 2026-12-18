@@ -1,0 +1,2 @@
+SAME	0x0051D1E0 new self (pickany) v 0x00506940 (pickany): ??_GCWorldMap@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0051D1E0 new self (pickany) v 0x0051CDF0 (pickany): ??_GCWorldMap@@UAEPAXI@Z [comdat_cmp IDENTICAL]

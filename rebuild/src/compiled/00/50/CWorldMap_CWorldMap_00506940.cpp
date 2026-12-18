@@ -21,10 +21,12 @@ protected:
     virtual ~CBaseClassNonCopyable();                                  // 0x0099A300
     CBaseClassNonCopyable();                                           // 0x0099A2F0
 };
-struct CWorldMapBase2 {
-    virtual void v00();
-    virtual ~CWorldMapBase2() {}
-};
+// P4A round 24 (CWorldMap unit): the second base is CIDrawWorldMap (RTTI .?AVCWorldMap@@ : CBaseClassNonCopyable, CIDrawWorldMap; Ego_r TPI 0x27A42),
+//   was the stand-in CWorldMapBase2, now engine/CIDrawWorldMap.h. Its destructor is the empty inline one retail expands here (the store of
+//   ??_7CIDrawWorldMap@@6B@ 0x01244284 at the end; FABLE_RETAIL_CIDRAWWORLDMAP_INLINE_DTOR), as the constructor row 0x005066E0 declares it; the stores now bind ??_7CWorldMap@@6BCIDrawWorldMap@@@ 0x01244AB4 and
+//   ??_7CIDrawWorldMap@@6B@ 0x01244284 (both PDB / RTTI names).
+#define FABLE_RETAIL_CIDRAWWORLDMAP_INLINE_DTOR
+#include "engine/CIDrawWorldMap.h"
 class CCPPointerInfo { public:
     long RefCount;
     void (__fastcall* DeleteFunc)(void* data);
@@ -134,7 +136,7 @@ class CWADBank { public:
 struct CRegionGraph;
 class CThing;
 
-class CWorldMap : public CBaseClassNonCopyable, public CWorldMapBase2 {
+class CWorldMap : public CBaseClassNonCopyable, public CIDrawWorldMap {
 public:
     ~CWorldMap();
     void*                          World;              // +0x08

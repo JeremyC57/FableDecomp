@@ -1,0 +1,18 @@
+moves 15 expected 15
+
+MOVE	004fb330	split_fixable	->	agree_pdb	1	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+MOVE	004fb4b0	rtti_identified	->	agree_pdb	1	?DrawGetNoMaps@CWorldMap@@UBEJXZ
+MOVE	004fb4d0	split_fixable	->	agree_pdb	1	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z
+MOVE	004fc130	rtti_identified	->	agree_pdb	1	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z
+MOVE	004fc150	rtti_identified	->	agree_pdb	1	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+MOVE	004fc180	split_fixable	->	agree_pdb	1	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z
+MOVE	004fcbb0	split_fixable	->	agree_pdb	1	?ActivateTopology@CWorldMap@@QAEXJ@Z
+MOVE	004ff390	split_fixable	->	agree_pdb	1	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ
+MOVE	00500eb0	split_fixable	->	agree_pdb	1	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z
+MOVE	00506940	split_fixable	->	agree_pdb	1	??1CWorldMap@@UAE@XZ
+MOVE	0051d1e0	split_fixable	->	agree_pdb	1	??_GCWorldMap@@UAEPAXI@Z
+MOVE	0063a6e0	split_unknown	->	agree_pdb	1	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+MOVE	00828590	split_unknown	->	agree_pdb	1	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+MOVE	01244284	split_fixable	->	agree_pdb	1	
+MOVE	01244ab4	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

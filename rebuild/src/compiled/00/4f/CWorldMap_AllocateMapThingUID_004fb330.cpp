@@ -1,34 +1,19 @@
-// CWorldMap::AllocateMapThingUID(long)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FB330, oracle length 20 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  mov edx,[esp+4] ; mov eax,[ecx] ; push edx ; call [eax+48h] ; mov ecx,eax ; call CMap::AllocateMapThingUID ; ret 4
-// Virtual slot 18 (+0x48) maps a map/region index to its CMap*; the UID is then allocated by
-// CMap::AllocateMapThingUID @ 0x0081E780 (__fastcall, returns unsigned __int64 in edx:eax, which
-// passes straight through). engine/CWorldMap.h supplies the typed `this`; the virtual slot is
-// reached through a vtable-shaped view because the PDB export does not name vtable slots.
+// CWorldMap::AllocateMapThingUID(long map) -- a new thing UID from the given map: GetMap(map).AllocateMapThingUID()
+// Leaf: ?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FB330, 20 bytes: mov edx,[esp+4] ; mov eax,[ecx] ; push edx ; call [eax+48h] ; mov ecx,eax ;
+//   call CMap::AllocateMapThingUID ; ret 4. GetMap(long) is CWorldMap vftable slot 18 (+0x48); CMap::AllocateMapThingUID 0x0081E780 returns the
+//   unsigned __int64 in edx:eax, which passes straight through.
+// Name (P4A round 24, CWorldMap unit; was ?AllocateMapThingUID@CWorldMap_Methods@@QAE_KJ@Z on a stand-in derived class with a slot view): Ego_r.pdb
+//   (0x004CE9A0) / FableWin.pdb (0x01C95520) ?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z; the landed caller 0x0051E100 binds that spelling here.
+//   Defined on the real class of engine/CWorldMap.h (FABLE_RETAIL_CWORLDMAP_ALLOCATEMAPTHINGUID), the callee from engine/CMap.h
+//   (FABLE_RETAIL_CMAP_ALLOCATEMAPTHINGUID, Ego_r / FableWin ?AllocateMapThingUID@CMap@@QAE_KXZ).
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_ALLOCATEMAPTHINGUID
+#define FABLE_RETAIL_CMAP_ALLOCATEMAPTHINGUID
 #include "engine/CWorldMap.h"
+#include "engine/CMap.h"
 
-class CMap { public:
-    unsigned __int64 AllocateMapThingUID();     // 0x0081E780
-};
-
-struct CWorldMapVirtuals {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44();
-    virtual CMap* GetMap(long mapIndex);   // slot 18 (+0x48)
-};
-
-struct CWorldMap_Methods : CWorldMap {
-    unsigned __int64 AllocateMapThingUID(long mapIndex);
-};
-
-unsigned __int64 CWorldMap_Methods::AllocateMapThingUID(long mapIndex)
+unsigned __int64 CWorldMap::AllocateMapThingUID(long map)
 {
-    CMap* map = reinterpret_cast<CWorldMapVirtuals*>(this)->GetMap(mapIndex);
-    return map->AllocateMapThingUID();
+    return GetMap(map).AllocateMapThingUID();
 }

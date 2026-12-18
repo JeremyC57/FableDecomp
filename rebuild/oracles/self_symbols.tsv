@@ -4047,16 +4047,16 @@ address	symbol	status	leaf_given
 004fb2f0	?IsPosChangeable@CWorldMap@@UBE_NABVC2DCoordI@@@Z	MATCH	IsPosChangeable@CWorldMap
 004fb310	?Run@T@@QAEXXZ	RELOCATION_MATCH	PeekDefinitionManager
 004fb320	?CreateStaticMaps@CWorldMap@@QAEXABVCWideString@@AAVCIEngine@@@Z	MATCH	?CreateStaticMaps@CWorldMap@@QAEXABVCWideString@@AAVCIEngine@@@Z
-004fb330	?AllocateMapThingUID@CWorldMap_Methods@@QAE_KJ@Z	RELOCATION_MATCH	AllocateMapThingUID
+004fb330	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z	RELOCATION_MATCH	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
 004fb3e0	?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveBinary
-004fb4b0	?DrawGetNoMaps@CWorldMap@@QAEJXZ	MATCH	DrawGetNoMaps
-004fb4d0	?M@S@@QAEHHH@Z	RELOCATION_MATCH	GetNextRegionOnRouteTo
+004fb4b0	?DrawGetNoMaps@CWorldMap@@UBEJXZ	MATCH	?DrawGetNoMaps@CWorldMap@@UBEJXZ
+004fb4d0	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z	RELOCATION_MATCH	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z
 004fb4f0	?LoadBinary@CMapInfo@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	LoadBinary
 004fb880	?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetMapNumberFromScriptName
 004fb920	?GetMapNumberFromMapUID@CWorldMap@@QBEJK@Z	MATCH	GetMapNumberFromMapUID
 004fbde0	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	RELOCATION_MATCH	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
 004fbf60	?LoadLoadableGlobalThingsForLevel@CWorldMap@@IAEXJ@Z	RELOCATION_MATCH	?LoadLoadableGlobalThingsForLevel@CWorldMap@@IAEXJ@Z
-004fc130	?GetMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	MATCH	GetMapAt
+004fc130	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z	MATCH	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z
 004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	RELOCATION_MATCH	GetRegionNumberMapIsIn
 004fc210	?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetRegionNumberFromName
 004fc4d0	?ClipAndConvertWorldMapAreaToLocalArea@CWorldMap@@QBE?AVC2DBoxI@@JABV2@@Z	RELOCATION_MATCH	ClipAndConvertWorldMapAreaToLocalArea
@@ -4066,7 +4066,7 @@ address	symbol	status	leaf_given
 004fca50	?IsMapPlacementPositionFree@CWorldMap@@IAE_NABVC2DBoxI@@@Z	MATCH	IsMapPlacementPositionFree
 004fcac0	?ChangeMapPlacementValuesTo@CWorldMap@@IAEXJJ@Z	MATCH	?ChangeMapPlacementValuesTo@CWorldMap@@IAEXJJ@Z
 004fcb30	?GetMinPlayerDistanceFromMap@CWorldMap@@IBEJJ@Z	RELOCATION_MATCH	?GetMinPlayerDistanceFromMap@CWorldMap@@IBEJJ@Z
-004fcbb0	?M@S@@QAEXH@Z	MATCH	ActivateTopology
+004fcbb0	?ActivateTopology@CWorldMap@@QAEXJ@Z	MATCH	?ActivateTopology@CWorldMap@@QAEXJ@Z
 004fcbd0	?IsPosPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	IsPosPassable
 004fcc40	?IsPosPassable@CWorldMap@@QBE_NABVC3DVector@@@Z	RELOCATION_MATCH	IsPosPassable
 004fcce0	?IsPosCameraPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	IsPosCameraPassable
@@ -4088,7 +4088,7 @@ address	symbol	status	leaf_given
 004fede0	?UnloadLevel@CWorldMap@@IAEXJ@Z	RELOCATION_MATCH	?UnloadLevel@CWorldMap@@IAEXJ@Z
 004feec0	?UnloadRegion@CWorldMap@@IAEXJ_N@Z	RELOCATION_MATCH	?UnloadRegion@CWorldMap@@IAEXJ_N@Z
 004ff310	?GetAllLoadedMapsInArea@CWorldMap@@UBEXABVC2DBoxI@@AAV?$vector@KV?$allocator@K@std@@@std@@@Z	RELOCATION_MATCH	GetAllLoadedMapsInArea
-004ff390	?UnloadAllMapsExceptPlayerPos@CWorldMap_Methods@@QAEXXZ	RELOCATION_MATCH	UnloadAllMapsExceptPlayerPos
+004ff390	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ	RELOCATION_MATCH	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ
 004ff440	?PostLoadTopology@CWorldMap@@UAEXJ@Z	RELOCATION_MATCH	?PostLoadTopology@CWorldMap@@UAEXJ@Z
 004ff490	?GetLoadableSections@CWorldMap@@UBE?AV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@XZ	RELOCATION_MATCH	?GetLoadableSections@CWorldMap@@UBE?AV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@XZ
 004ff570	?ShowPassabilityOverlay@CWorldMap@@QAEX_N@Z	RELOCATION_MATCH	ShowPassabilityOverlay
@@ -4291,7 +4291,7 @@ address	symbol	status	leaf_given
 0051cdd0	?CWorldMap_GetGranularity@@YIHPBE@Z	MATCH	GetGranularity
 0051cde0	?GetDimensions@CWorldMap@@UBEABVC2DBoxI@@XZ	MATCH	?GetDimensions@CWorldMap@@UBEABVC2DBoxI@@XZ
 0051cf10	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
-0051d1e0	?CWorldMap_scalar_deleting_destructor@@YIPAXPAVCWorldMap@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0051d1e0	??_GCWorldMap@@UAEPAXI@Z	RELOCATION_MATCH	??_GCWorldMap@@UAEPAXI@Z
 0051d200	?PushBack_CRegion_0051d200@CRetailVector_CRegion@@QAEXABVCRegion@@@Z	RELOCATION_MATCH	push_back
 0051d2d0	_Forward	RELOCATION_MATCH	sub_0051d2d0
 0051d350	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	RELOCATION_MATCH	?resize@?$vector@VCRegion@@
@@ -6607,7 +6607,7 @@ address	symbol	status	leaf_given
 0063a420	?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	GetWaterSizeZAt
 0063a5f0	?GetThemeMinCameraSizeZOffsetAt@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetThemeMinCameraSizeZOffsetAt
 0063a660	?GetGroundSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetGroundSizeZAtBlock
-0063a6e0	?GetSoundAtBlock@CWorldMap@@QBEJABVC2DCoordI@@@Z	RELOCATION_MATCH	GetSoundAtBlock
+0063a6e0	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
 0063a760	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z	RELOCATION_MATCH	?GetNavPreferredAtBlock@CWorldMap@@QBE_NABVC2DCoordI@@@Z
 0063a850	?GetWaterSizeZAtBlock@CWorldMap@@QBEMABVC2DCoordI@@@Z	RELOCATION_MATCH	GetWaterSizeZAtBlock
 0063ab10	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	RELOCATION_MATCH	GetGroundFaceNormalAt
@@ -11982,7 +11982,7 @@ address	symbol	status	leaf_given
 00827e40	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00827f80	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4?$pair@
 00828160	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@FableHeap_00828160@@UCKeyPairCompareLess@2@@FableHeap_00828160@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@0@HHU10@UCKeyPairCompareLess@0@@Z	RELOCATION_MATCH	_Push_heap
-00828590	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QAEJJJ@Z	RELOCATION_MATCH	GetNextRegionOnWayToRegion
+00828590	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z	RELOCATION_MATCH	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
 00828c20	?ListHead_InitCircular_0xc_00828c20@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitCircular_0xc_00828c20
 00828cd0	?Copy_PairLongCountedPointer_00828cd0@@YIPAUSPairLongCountedPointer@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	RELOCATION_MATCH	Copy_PairLongCountedPointer_00828cd0
 00828d80	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
@@ -31080,3 +31080,4 @@ address	symbol	status	leaf_given
 00a75c00	?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ	RELOCATION_MATCH	?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
 00a75c10	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	RELOCATION_MATCH	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
 00a84e20	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+004fc150	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z	MATCH	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z

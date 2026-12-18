@@ -1,0 +1,10 @@
+??_GCWorldMap@@UAEPAXI@Z
+?ActivateTopology@CWorldMap@@QAEXJ@Z
+?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+?DrawGetNoMaps@CWorldMap@@UBEJXZ
+?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z
+?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z
+?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ

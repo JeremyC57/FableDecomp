@@ -1,5 +1,12 @@
-// CWorldMap::GetSoundAtBlock(const C2DCoordI&) -- block query: CMap::GetSoundAt of the loaded map holding the block, else 0
-// Leaf: GetSoundAtBlock
+// CWorldMap::GetSoundThemeAtBlock(const C2DCoordI&) const -- the sound theme of a world block: CMap::GetSoundAt of the loaded map holding the
+//   block, else 0
+// Leaf: ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+// Name (P4A round 24, CWorldMap unit; was the inferred ?GetSoundAtBlock@CWorldMap@@QBEJABVC2DCoordI@@@Z, callers bound the stand-in
+//   ?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z): Ego_r.pdb (0x006E6FB0) / FableWin.pdb (0x024A3C90) ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z.
+//   Ego_r's block accessors run GetGroundSizeZAtBlock 0x006E6F30 / GetSoundThemeAtBlock 0x006E6FB0 / GetNavPreferredAtBlock 0x006E7030 /
+//   GetThemeSizeZAtBlock 0x006E70B0, the retail order 0x0063A660 / 0x0063A6E0 / 0x0063A760 / 0x0063A7E0 (the three neighbours landed under
+//   those PDB names), and the body is the sound one
+//   (CMap::GetSoundAt, PDB ?GetSoundAt@CMap@@QBEJABVC2DCoordI@@@Z). Callers 0x006B1580 / 0x006BDC60 (CMusicManager::Update) move with it.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z. Also: the local C2DCoordI removed too (engine/C3DVector.h includes engine/C2DCoordI.h, Ego_r TPI 0xa59e: public long X/Y, size 8).
 // Retail 0x000063a6e0, 0x79 bytes (world-map theme/height TU, 0x0063Axxx). The block is first converted to a
 // C3DVector temporary (fild x / fild y / Z = 0, sharing the frame slot of the later local) for IsPosInMap(C3DVector) 0x004FC600; then slot 17 GetMapNumberAt(C2DCoordI)
@@ -123,10 +130,10 @@ public:
     bool IsPosInMap(const C3DVector& pos) const;                     // 0x004FC600
     C2DCoordI ConvertWorldMapCoordsToLocalCoords(long map, const C2DCoordI& pos) const; // 0x004FC3C0
     C3DVector ConvertWorldMapCoordsToLocalCoords(long map, const C3DVector& pos) const; // 0x004FC2A0
-    long GetSoundAtBlock(const C2DCoordI& pos) const;
+    unsigned long GetSoundThemeAtBlock(const C2DCoordI& pos) const;
 };
 
-long CWorldMap::GetSoundAtBlock(const C2DCoordI& pos) const
+unsigned long CWorldMap::GetSoundThemeAtBlock(const C2DCoordI& pos) const
 {
     if (IsPosInMap(C3DVector((float)pos.X, (float)pos.Y, 0.0f)))
     {

@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004fb4b0   MATCH            PASS   DrawGetNoMaps
+004fc130   MATCH            PASS   GetMapAt
+004fc150   MATCH            PASS   PeekMapAt
+004fb330   RELOCATION_MATCH PASS   AllocateMapThingUID
+004fb4d0   RELOCATION_MATCH PASS   GetNextRegionOnRouteTo
+004fcbb0   MATCH            PASS   ActivateTopology
+004ff390   RELOCATION_MATCH PASS   UnloadAllMapsExceptPlayerPos
+0051d1e0   WARN STANDIN_LEAF ??_GCWorldMap@@UAEPAXI@Z (catalog CWorldMap::`scalar_deleting_destructor'; names another function)
+0051d1e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006bdc60   WARN RELOC_NAME: ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z -> 0063a6e0 labelled 'CWorldMap::GetSoundAtBlock'
+006bdc60   RELOCATION_MATCH PASS   Update
+
+WINS: 9
+  004fb4b0 MATCH CWorldMap::?DrawGetNoMaps@CWorldMap@@UBEJXZ
+  004fc130 MATCH CWorldMap::?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z
+  004fc150 MATCH CWorldMap::?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+  004fb330 RELOCATION_MATCH CWorldMap::?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+  004fb4d0 RELOCATION_MATCH CWorldMap::?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z
+  004fcbb0 MATCH CWorldMap::?ActivateTopology@CWorldMap@@QAEXJ@Z
+  004ff390 RELOCATION_MATCH CWorldMap::?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ
+  0051d1e0 RELOCATION_MATCH CWorldMap::??_GCWorldMap@@UAEPAXI@Z
+  006bdc60 RELOCATION_MATCH CMusicManager::?Update@CMusicManager@@QAEXXZ

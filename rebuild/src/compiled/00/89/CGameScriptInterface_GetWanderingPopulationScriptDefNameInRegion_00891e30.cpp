@@ -3,7 +3,7 @@
 // Callees: CWorld virtual slot 13 (PeekWorldMap, +0x34) twice, CWorldMap::GetRegionNumberFromName @ 0x004FC210, CWorldMap::GetRegion @ 0x004FC180,
 // CDefStringTable::GetString @ 0x009D49B0 on the global table @ 0x013CA828 (the result in the dead first-argument slot), CCharString::operator= @ 0x0099EFB0,
 // ~CCharString @ 0x0099EAE0, the def's virtual slot 1 when the local counted pointer releases the last reference.
-// Leaf: GetWanderingPopulationScriptDefNameInRegion
+// Leaf: ?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include "fable_compiler.h"
 #include <string.h>
@@ -162,7 +162,10 @@ struct CRegion_Retail {                             // 0x58-byte world-map regio
 };
 // Naming (NF481 gen): 0x004FC210 ?GetRegionNumberFromName@CWorldMap@@QBEJABVCCharString@@@Z (was ?GetRegionNumberFromName@CWorldMap_Retail@@QAEJABVCCharString@@@Z, MEMBER)
 class CRegion;  // NF481: forward declaration
-class CWorldMap { public: long GetRegionNumberFromName(CCharString const &) const; };  // NF481: PDB declaration (bodiless, r3)
+// P4A round 24 (CWorldMap unit): 0x004FC180 ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z (Ego_r.pdb / FableWin.pdb, the const overload; was
+//   ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z): the row reaches the region through PeekWorldMap(), the const map, so the const twin
+//   0x004FC180 (not the non-const 0x004FB490) is the one called; the region record is read through the row's CRegion_Retail model.
+class CWorldMap { public: long GetRegionNumberFromName(CCharString const &) const; const CRegion& GetRegion(long) const; };  // NF481: PDB declaration (bodiless, r3)
 struct CWorldMap_Retail {
     long GetCurrentRegionNumber();                  // 0x004FB150 (the label "CWorld::DrawGetEnvironment" is propagated)
     CRegion_Retail& GetRegion(long region);         // 0x004FC180
@@ -204,7 +207,8 @@ void CGameScriptInterface::GetWanderingPopulationScriptDefNameInRegion(const CCh
 {
     long region = reinterpret_cast<const CWorldMap*>(World->PeekWorldMap())->GetRegionNumberFromName(regionName);
     if (region > 0) {
-        CCountedPointer<CRegionDef_Retail> def(World->PeekWorldMap()->GetRegion(region).m_pDef.Data);
+        CCountedPointer<CRegionDef_Retail> def(
+            reinterpret_cast<const CRegion_Retail&>(reinterpret_cast<const CWorldMap*>(World->PeekWorldMap())->GetRegion(region)).m_pDef.Data);
         if (!def.IsNull()) {
             CCharString name = GDefStringTable.GetString(def->m_wanderingPopulationScriptDef.m_index);
             defName = name;

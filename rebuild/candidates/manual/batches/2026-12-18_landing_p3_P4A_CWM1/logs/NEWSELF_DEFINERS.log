@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 29930 landed candidate objects
+orphan check: symbol cache 29930 hits, 0 compiled ($S/orphan_cache)
+  ??_GCWorldMap@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ActivateTopology@CWorldMap@@QAEXJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DrawGetNoMaps@CWorldMap@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z: 3 landed objects define or reference it, 3 not cleared
+  ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared

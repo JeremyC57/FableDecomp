@@ -1,0 +1,5 @@
+00506940.obj ??_7CIDrawWorldMap@@6B@ retail 01244284 slots 12 OK notes 0
+  11 OK 004fa550 ??_ECIDrawWorldMap@@UAEPAXI@Z ??_G bytes EQ (31)
+??_7CWorldMap@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CWorldMap@@6BCIDrawWorldMap@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

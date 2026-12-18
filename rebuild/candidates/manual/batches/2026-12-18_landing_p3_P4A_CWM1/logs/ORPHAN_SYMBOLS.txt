@@ -1,0 +1,16 @@
+??_7CWorldMap@@6BCWorldMapBase2@@@	01244ab4
+??_7CWorldMapBase2@@6B@	01244284
+?AllocateMapThingUID@CWorldMap_Methods@@QAE_KJ@Z	004fb330
+?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z	00506940
+?CWorldMap_scalar_deleting_destructor@@YIPAXPAVCWorldMap@@HI@Z	0051d1e0
+?DrawGetNoMaps@CWorldMap@@QAEJXZ	004fb4b0
+?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z	0063a6e0
+?GetMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	004fc130
+?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QAEJJJ@Z	00828590
+?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	004fc180
+?GetSoundAtBlock@CWorldMap@@QBEJABVC2DCoordI@@@Z	0063a6e0
+?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	00500eb0
+?M@S@@QAEHHH@Z	004fb4d0
+?M@S@@QAEXH@Z	004fcbb0
+?UnloadAllMapsExceptPlayerPos@CWorldMap_Methods@@QAEXXZ	004ff390
+?gnr@P@@QAEHHH@Z	00828590

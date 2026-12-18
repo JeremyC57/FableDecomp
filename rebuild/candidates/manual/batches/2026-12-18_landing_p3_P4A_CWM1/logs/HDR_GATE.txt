@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/4f/CWorldMap_GetNextRegionOnRouteTo_004fb4d0.cpp: new local class CRegionConnectionGraph (no shared header)
+NOTE	rebuild/src/compiled/00/4b/CQuestManager_InitializeDaySection_004b3060.cpp: 1 declarations added to the local model of CWorldMap, which has a shared header
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_GetWanderingPopulationScriptDefNameInRegion_00891e30.cpp: 1 declarations added to the local model of CWorldMap, which has a shared header
+NOTE	rebuild/src/compiled/00/4b/CQuestManager_InitializeNightSection_004b33e0.cpp: 1 declarations added to the local model of CWorldMap, which has a shared header

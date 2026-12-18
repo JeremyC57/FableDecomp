@@ -1,27 +1,22 @@
-// Leaf: ?PeekMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z
+// CWorldMap::PeekMapAt(const C2DCoordI&) const -- the map under a world block: GetMapNumberAt(pos) (virtual, CWorldMap vftable slot 17), then
+//   *Maps[number].PMap
+// Leaf: ?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FC150: `call [vtbl+44h]` on `this`, then the CMapInfo (0x48 bytes) PMap.Data word +0x10
+//   of Maps (+0x20).
+// Name (P4A round 24, CWorldMap unit; was ?PeekMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z, a stand-in class with a vf0..vf16 slot
+//   view): Ego_r.pdb / FableWin.pdb ?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z; the retail RTTI vftable placement (??_7CWorldMap@@6BCBaseClassNonCopyable@@@
+//   0x01244AEC) names this address. Defined on the real class of engine/CWorldMap.h (its slot order puts GetMapNumberAt(const C2DCoordI&) at +0x44).
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_GETMAPBOX
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/CMapInfo.h"
 #include "engine/CWorldMap.h"
 
-class CEditMap;
-class C2DCoordI;
-struct RetailMapEntry {
-    unsigned char _pad_0x00[0x10];
-    CEditMap* map;
-    unsigned char _pad_0x14[0x34];
-};
-struct CWorldMap_Methods : CWorldMap {
-    virtual int vf0(); virtual int vf1(); virtual int vf2(); virtual int vf3();
-    virtual int vf4(); virtual int vf5(); virtual int vf6(); virtual int vf7();
-    virtual int vf8(); virtual int vf9(); virtual int vf10(); virtual int vf11();
-    virtual int vf12(); virtual int vf13(); virtual int vf14(); virtual int vf15();
-    virtual int vf16(); virtual int GetIndex(const C2DCoordI* coordinate);
-    CEditMap* PeekMapAt(const C2DCoordI* coordinate);
-};
-
-CEditMap* CWorldMap_Methods::PeekMapAt(const C2DCoordI* coordinate) {
-    int index = GetIndex(coordinate);
-    CWorldMap* worldMap = reinterpret_cast<CWorldMap*>(this);
-    RetailMapEntry* entries = *reinterpret_cast<RetailMapEntry**>(
-        worldMap->LoadedScriptedMapBrushes + 0x0c);
-    return entries[index].map;
+const CMap& CWorldMap::PeekMapAt(const C2DCoordI& pos) const
+{
+    return *Maps[GetMapNumberAt(pos)].PMap;
 }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z); evidence: RTTI vtable slot + PDB name set.

@@ -1,15 +1,20 @@
-// CWorldMap::DrawGetNoMaps @ 004fb4b0
-// long __fastcall(CWorldMap*): count of elements (size 72) between two pointers
-// at +0x1c (begin) and +0x20 (end). Modeled as a real member so 'this' is in ecx.
+// CWorldMap::DrawGetNoMaps() const -- the CIDrawWorldMap slot: the number of maps, Maps.size() (CArray<CMapInfo>, 0x48-byte elements)
+// Leaf: ?DrawGetNoMaps@CWorldMap@@UBEJXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004FB4B0, thiscall on the CIDrawWorldMap subobject (+0x04): Maps' start / finish read at
+//   +0x1C / +0x20 from that `this` (= CWorldMap +0x20 / +0x24), the byte span divided by 0x48.
+// Name (P4A round 24, CWorldMap unit; was ?DrawGetNoMaps@CWorldMap@@QAEJXZ on a row-local model): Ego_r.pdb / FableWin.pdb
+//   ?DrawGetNoMaps@CWorldMap@@UBEJXZ, the CIDrawWorldMap override (engine/CIDrawWorldMap.h slot 0); the retail RTTI vftable placement
+//   (??_7CWorldMap@@6BCIDrawWorldMap@@@ 0x01244AB4 slot 0) names this address. Defined on the real class of engine/CWorldMap.h.
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_VECTOR
+#include "fable_string.h"
+#include "engine/CMapInfo.h"
+#include "engine/CWorldMap.h"
 
-class CWorldMap { public:
-    char  pad_0[0x1c];   // 0x00 .. 0x1b
-    char* mapsBegin;     // 0x1c
-    char* mapsEnd;       // 0x20
-    long DrawGetNoMaps();
-};
-
-long CWorldMap::DrawGetNoMaps()
+long CWorldMap::DrawGetNoMaps() const
 {
-    return (long)((this->mapsEnd - this->mapsBegin) / 72);
+    return Maps.size();
 }

@@ -984,7 +984,7 @@ _FreeThing@4	00451b82	00453630
 ??_7CIDrawWorldMap@@6B@	01244284	004fa550
 _sprintf	00bfeb10	004fa7f0
 ?AllocateMapThingUID@CMap@@QAE_KXZ	0081e780	004fb330
-?gnr@P@@QAEHHH@Z	00828590	004fb4d0
+?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z	00828590	004fb4d0
 ?g_CCharStringEmptyText@@3PADA	0129aaf4	004fb880
 __stricmp	00bfeba8	004fb880
 ?InitCachedVolumes@CMap@@IAEXXZ	00821850	004fd020
@@ -7133,8 +7133,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ??_7CTCPhysicsBase@@6B@	0125d2c4	006b0730
 ?g_bLoadFromAnyDirectory@@3_NA	013b8646	004a3200
 ??1CRegion@@QAE@XZ	0051a110	00506940
-??_7CWorldMap@@6BCWorldMapBase2@@@	01244ab4	00506940
-??_7CWorldMapBase2@@6B@	01244284	00506940
 ?_M_erase@CScriptedBrushMap@@QAEXPAUSRbNode@@@Z	0043020a	00506940
 ??_7CVertexShaderConstantLayout@@6B@	0129a06c	0098d490
 ?equal_range@CVertexGroupTree@@QAE?AUSIteratorPair@@ABQAX@Z	005d8676	00ad9470
@@ -12577,7 +12575,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z	00687a30	006a9140
 ?GetDisplayEngine@CThingPlayerCreature@@QAEPAVCDisplayEngine@@XZ	004c7ab0	006a9640
 ?InitialiseMovementSpeed@CThingCreatureBase@@QAEXPAMABVCCharString@@@Z	00663510	006a9b70
-?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z	0063a6e0	006b1580
+?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z	0063a6e0	006b1580
 ?Build@CEnvironmentThemeResourcePallette@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@@Z	00888a60	006b3350
 ??0CEnvironmentSpellEffectInterface@@QAE@PAVCEnvironment@@@Z	008852e0	006b4900
 ??0CEnvironmentSpellEffectInterpolator@@QAE@PAVCEnvironmentSpellEffectInterface@@PAVCEnvironment@@@Z	006b84b0	006b4900
@@ -23234,7 +23232,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@KM_N2@Z	00492ed1	00849700
 ?IsBlocking@CTCCombat@@QBE_NXZ	007331e0	0085bd70
 ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@	01277ff8	00881780
-?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	004fc180	00891e30
 ??9CCharStringMethods@@QBE_NPBD@Z	0099e960	00897630
 ?ContainsCreature@CTCCombatSpeechTargets@@QAE_NABVCThingCreatureBase@@@Z	00747450	008af5f0
 ?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	005dc390	008d6cb0
@@ -24414,7 +24411,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?Draw2DTexture@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCRGBColour@@AAVCTexture@@K@Z	009dc6e0	00494900
 ?GetBestCompressedOpaqueTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be830	00494900
 ?IsPathFile@CAFile@@SI_NABVCWideString@@@Z	00999a30	0049ef50
-?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	00500eb0	004b3060
 ?UpdateNavMaps@CWorldMap@@QAEXABUCSectionSet@@_N@Z	00501990	004b2510
 ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z	004b2ca0	004b3060
 ?GetDayOrNightOnlyStringFromFullSectionName@CQuestManager@@QBE?AVCCharString@@ABV2@@Z	004af350	004b3060
@@ -43163,7 +43159,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTriangleList_dtor@@YIXPAUCTriangleList@@@Z	00a97850	00a97830
 ?CVideoSys_dtor@@YIXPAUCVideoSys@@@Z	00a3bc20	00547b70
 ?CVillageTaskBase_Destruct@@YIXPAX@Z	0099a430	006582df
-?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z	00506940	0051d1e0
+??1CWorldMap@@UAE@XZ	00506940	0051d1e0
 ?CalcAndLookup@CSpecialEffectsDef@@QAE_NABVCCharString@@PAJ@Z	00669d30	008c9fe0
 ?CancelMove@CTCBattleCharge@@QAEXXZ	007a7d10	0072b420
 ?CancelMove@CTCDrainLife@@QAEXXZ	007c3000	0072b420

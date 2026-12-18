@@ -1,0 +1,20 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15801 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 29966 landed candidate objects
+orphan check: symbol cache 29963 hits, 3 compiled ($S/orphan_cache)
+  ??_7CWorldMap@@6BCWorldMapBase2@@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CWorldMapBase2@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateMapThingUID@CWorldMap_Methods@@QAE_KJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CWorldMap_scalar_deleting_destructor@@YIPAXPAVCWorldMap@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetNoMaps@CWorldMap@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QAEJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSoundAtBlock@CWorldMap@@QBEJABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@S@@QAEHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?M@S@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnloadAllMapsExceptPlayerPos@CWorldMap_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?gnr@P@@QAEHHH@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,53 @@
+addr       parity           behav  name
+0063a6e0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0063a6e0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+0063a6e0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+0063a6e0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0063a6e0   WARN STANDIN_LEAF ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z (catalog CWorldMap::GetSoundAtBlock; names another function)
+0063a6e0   RELOCATION_MATCH PASS   GetSoundAtBlock
+00506940   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CWADBank (engine/CWADBank.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00506940   WARN RELOC_NAME: ?DestroyMapInfoRange@@YIXPAVCMapInfo@@0ABUSAllocTag@@@Z -> 00515250 labelled '_global::_Destroy_range_CMapInfo'
+00506940   RELOCATION_MATCH PASS   ~CWorldMap
+004b3060   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b3060   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b3060   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b3060   RELOCATION_MATCH PASS   ActivateDayQuest
+00891e30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00891e30   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00891e30   RELOCATION_MATCH PASS   GetWanderingPopulationScriptDefNameInRegion
+006b1580   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006b1580   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006b1580   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006b1580   WARN RELOC_NAME: ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z -> 0063a6e0 labelled 'CWorldMap::GetSoundAtBlock'
+006b1580   RELOCATION_MATCH PASS   GetBlockValue
+00828590   RELOCATION_MATCH PASS   GetNextRegionOnWayToRegion
+004b33e0   WARN SHARED_HEADER_AVAILABLE CTCDayOrNightOnlySupport (engine/CTCDayOrNightOnlySupport.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b33e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b33e0   WARN RELOC_NAME: ?BuildLoadSections@CQuestManager@@QAEXPAUCSectionSet@@@Z -> 004b2ca0 labelled 'CQuestManager::GetActiveQuestSectionNames'
+004b33e0   RELOCATION_MATCH PASS   ActivateNightQuest
+
+WINS: 7
+  0063a6e0 RELOCATION_MATCH CWorldMap::?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+  00506940 RELOCATION_MATCH CWorldMap::??1CWorldMap@@UAE@XZ
+  004b3060 RELOCATION_MATCH CQuestManager::?ActivateDayQuest@CQuestManager@@QAEXXZ
+  00891e30 RELOCATION_MATCH CGameScriptInterface::?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z
+  006b1580 RELOCATION_MATCH CAtmosProcess::CMyAtmosMap::?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z
+  00828590 RELOCATION_MATCH CRegionConnectionGraph::?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+  004b33e0 RELOCATION_MATCH CQuestManager::?ActivateNightQuest@CQuestManager@@QAEXXZ

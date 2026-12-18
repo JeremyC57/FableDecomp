@@ -1,0 +1,4 @@
+??_7CWorldMap@@6BCBaseClassNonCopyable@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CWorldMap@@6BCWorldMapBase2@@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CWorldMapBase2@@6B@ retail vftable not found
+GATE2 BAD
