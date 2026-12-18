@@ -35,6 +35,8 @@ An unbooked copy stays NOADDR. Without --nohome the output is unchanged.
 (N1_TOOLS3) --reach-vtables: the reach column also follows the data the code relocates to (a stored ??_7 table's slots) and resolves
 weak-external aliases (a slot's ??_E alias reaches the ??_G copy), so a virtual function or deleting-destructor copy that the leaf's stored
 vftable names reads reach=y. Without it the reach column is unchanged.
+(a11_db1f00, EXTRA_RULES 2026-12-18) --reach-stop=FILE (one symbol per line): reach still marks each listed copy, but does not walk on
+from it, so a copy reached only through a listed copy (land_check: this row's PK_DEBT copies) reads reach=n.
 Exit 0. With --tsv the same fields are tab-separated (no header).
 Run with python3 -I -B (reads Fable.exe; imports verify_and_land / reloc_identity read-only)."""
 import os, re, struct, sys, csv, collections, contextlib, io
@@ -168,7 +170,7 @@ def target_of(kind_reloc, at, off, retail, built):
 ANON_TOKEN = re.compile(r'\?A0x[0-9a-f]{8}@')
 
 def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False, fold_eg=False, nohome=None,
-          reach_vtables=False):
+          reach_vtables=False, reach_stop=None):
     """Return dict(leaf=symbol|None, leaf_note=str, lines=[dict(...)])."""
     row = int(str(row), 16) if isinstance(row, str) else row
     syms, secs, raw, relocs = coff(obj)
@@ -236,6 +238,7 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
     graph = {}
     for s, (sec, a0, a1, cls) in fns.items():
         graph[s] = {n for o, n, _ in relocs(sec) if a0 <= o < a1 and n in fns}
+    stop = set(reach_stop or ())
     if reach_vtables:   # (N1_TOOLS3) reach also walks the data the code relocates to (a ??_7 table's slots) and resolves weak-external
         alias = {s['name']: syms[s['tag']]['name'] for s in syms.values() if 'tag' in s and s['tag'] in syms}   # aliases (??_E -> ??_G)
         res = lambda n: alias.get(n, n) if alias.get(n, n) in fns else n
@@ -255,13 +258,14 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
             if x in seen or x == leafsym: continue
             seen.add(x)
             if x in fns: reach.add(x)
-            stack.extend(nxt(x))
+            if x not in stop: stack.extend(nxt(x))
     else:
         reach = set(); stack = [n for n in leafrefs if n in fns]
         while stack:
             x = stack.pop()
             if x in reach or x == leafsym: continue
-            reach.add(x); stack.extend(graph.get(x, ()))
+            reach.add(x)
+            if x not in stop: stack.extend(graph.get(x, ()))
     # 5. compare (iterate: EQ copies feed source a2)
     def compare(s, t):
         sec, a0, a1, cls = fns[s]; body = raw(sec)[a0:a1]
@@ -345,7 +349,8 @@ def main():
                 overrides={l.split('\t')[0]: int(l.split('\t')[1], 16) for l in open(opt['--addrs']).read().splitlines() if '\t' in l}
                 if opt.get('--addrs') else None, merge_anon=bool(opt.get('--merge-anon')), fold_eg=bool(opt.get('--fold-eg')),
                 nohome={q[0]: (q[1] if len(q) > 1 else '-') for q in (l.split('\t') for l in open(opt['--nohome']).read().splitlines()) if q[0] and q[0] != 'symbol'}
-                if opt.get('--nohome') else None, reach_vtables=bool(opt.get('--reach-vtables')))
+                if opt.get('--nohome') else None, reach_vtables=bool(opt.get('--reach-vtables')),
+                reach_stop=[l for l in open(opt['--reach-stop']).read().splitlines() if l] if opt.get('--reach-stop') else None)
     print(f'# leaf {res["leaf"]}  source_a={"yes" if res["leaf_ok"] else "no"}  {res["leaf_note"]}')
     for l in res['lines']:
         if opt.get('--tsv'): print('\t'.join(str(l[f]) for f in FIELDS))

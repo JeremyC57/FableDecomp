@@ -414,15 +414,24 @@ for l in sys.stdin:
     while read -r s; do [ -n "$s" ] || continue; echo "$a no-home debt copy changed: $s" | tee -a $L/PK_DEBT_changed.txt; echo "$s" >> $L/pk/nohome_gained_$a.tsv; done < $L/pk/nhchanged_$a.txt
   else awk -F'\t' "$NQ"'{print $3"\t"$NF}' $L/pk/pk_$a.tsv | sort -u > $L/pk/gained_$a.tsv; pkdebt $a $o; neq=$((neq + $(grep -c . $L/pk/gained_$a.tsv))); cp $L/pk/nohome_$a.tsv $L/pk/nohome_gained_$a.tsv; fi
   eq=$((eq + $(grep -c '^EQ' $L/pk/pk_$a.tsv))); na=$((na + $(grep -cE '^(NOADDR|NOHOME_)' $L/pk/pk_$a.tsv)))
+  # (a11_db1f00, EXTRA_RULES 2026-12-18) a no-home copy the leaf reaches only through this row's PK_DEBT copies (object-identical to a landed
+  # emitter's, PK_DEBT_used.txt) grades `debt-only`: pk_all is re-run with those copies as --reach-stop, and a copy it then reads leafref n,
+  # reach n clears only by an `emitter:` booking that comdat_cmp finds IDENTICAL (never listed, never by name alone)
+  : > $L/pk/debtonly_$a.txt; grep -F "$a pk debt " $L/PK_DEBT_used.txt 2>/dev/null | grep "^$a " | sed -E 's/^[^)]*\): //; s/ @ [0-9a-f]+ object-identical to landed .*$//' | sort -u > $L/pk/debtstop_$a.txt
+  if [ -s $L/pk/debtstop_$a.txt ] && [ -s $L/pk/nohome_gained_$a.tsv ]; then
+    python3 -I -B $LT/pk_all/pk_all.py $o $a "--leaf=$leaf" --tsv --nohome=$NH --reach-vtables --reach-stop=$L/pk/debtstop_$a.txt > $L/pk/pkstop_$a.tsv 2>&1
+    awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5=="pickany" && $8=="n" && $9=="n"{print $NF}' $L/pk/pkstop_$a.tsv | sort -u > $L/pk/debtonly_$a.txt; fi
   # (N1_TOOLS3) the no-home copies this object gained, graded
   ne=0; nl=0; nx=0; while read -r s; do [ -n "$s" ] || continue; ln=$(awk -F'\t' -v s="$s" '$NF==s' $L/pk/pk_$a.tsv | head -1); v=$(echo "$ln" | cut -f1); src=$(echo "$ln" | cut -f4)
     rch=$(echo "$ln" | awk -F'\t' '{print ($8=="y" || $9=="y") ? "reached" : "unreached"}')
+    [ $rch = reached ] && grep -qxF -- "$s" $L/pk/debtonly_$a.txt && rch=debt-only
     if [ "$v" = NOHOME_EQ ]; then ne=$((ne + 1)); r="booked addr EQ ($(echo "$ln" | cut -f3), $rch)"
     elif [ "$v" = NOHOME_NEQ ]; then nx=$((nx + 1)); r="STOP booked addr DIFFERENT ($(echo "$ln" | cut -f3), $rch)"
     elif [ "$v" = NOHOME_BOOKED ] && [ $rch = reached ]; then nx=$((nx + 1)); r="STOP reached, and a $src booking does not clear a reached copy"
-    elif [ "$v" = NOHOME_BOOKED ] && [[ "$src" == emitter:* ]]; then if nohome_emitter ${src#emitter:} "$s" $o; then ne=$((ne + 1)); r="booked $src IDENTICAL (unreached)"; else nx=$((nx + 1)); r="STOP booked $src DIFFERENT (or not compiled)"; fi
+    elif [ "$v" = NOHOME_BOOKED ] && [[ "$src" == emitter:* ]]; then if nohome_emitter ${src#emitter:} "$s" $o; then ne=$((ne + 1)); r="booked $src IDENTICAL ($rch)"; else nx=$((nx + 1)); r="STOP booked $src DIFFERENT (or not compiled)"; fi
     elif [ "$v" = NOHOME_BOOKED ]; then nx=$((nx + 1)); r="STOP booked with no gradable shape ($src)"
     elif [ $rch = reached ]; then nx=$((nx + 1)); r="STOP unbooked and reached by the leaf (its retail address is the leaf's call or slot: book it or bind it)"
+    elif [ $rch = debt-only ]; then nx=$((nx + 1)); r="STOP unbooked, reached only through PK_DEBT copies (clears by an emitter: booking that is comdat_cmp IDENTICAL, EXTRA_RULES 2026-12-18)"
     else nl=$((nl + 1)); r="listed: unbooked, unreached"; fi; printf '%s\t%s\t%s\n' "$a" "$s" "$r" >> $L/NOHOME_gained.txt; done < $L/pk/nohome_gained_$a.tsv
   ns=$(awk -F'\t' '($1=="NOADDR" || $1 ~ /^NOHOME_/) && $5!="pickany"' $L/pk/pk_$a.tsv | grep -c .)
   echo "$a no-home pick-any copies gained $((ne + nl + nx)): booked and graded EQ $ne, listed (unbooked, unreached) $nl, stopping $nx (static / strong copies with no address, not graded: $ns)"

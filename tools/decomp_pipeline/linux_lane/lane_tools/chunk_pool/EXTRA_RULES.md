@@ -1021,3 +1021,18 @@ Full text and evidence: `rebuild/candidates/manual/pending/2026-12-15_advisor_wo
     from the vendor release is fixed per member, never in one combined kit, and only after no other pointer-header release is
     shown to spell the header's forms together (else it is a version question: park unless bytes pin the release).
   - R9: gates of different lanes may overlap. One gate at a time per lane; no census during a landing or a tools replay.
+
+## 2026-12-18 advisor decision (owner delegated): a no-home copy reached only through a booked debt copy
+Case: kit a11_db1f00 (0x00DB1F00 CNOVI_AffairWoman::Main, RELOCATION_MATCH) emits a 7-byte pick-any `??1CPredicateBase@NScript@@UAE@XZ`
+(`mov [ecx],0x012C2FF4; ret`). Retail has no out-of-line body (byte search of Fable.exe: 0 hits; no address in self_symbols or the PDB map),
+so neither `addr:` nor a binding applies. The leaf does not relocate to it; step 5 read it as reached only because reach walked on from the
+row's PK_DEBT copy `??_GCIsThingConscious` (0x00CDDB10, object-identical to landed 0x00E799F0's, 2026-11-24 debt rule).
+- **Rule.** Such a copy may land when: (a) every path from the leaf to it passes through this row's PK_DEBT copies that are object-identical
+  to a landed emitter's (`PK_DEBT_used.txt`); (b) retail has no body for it (two sources: a byte search and no table / PDB address);
+  (c) it carries a `nohome_copies.tsv` `emitter:<row>` booking that comdat_cmp finds IDENTICAL to that landed emitter's copy, checked per
+  row (for `??1CPredicateBase`: 0x00E799F0 and 0x00DB3FA0 both IDENTICAL); (d) a T3 `pick-any debt (copy)` line ties it to the debt copy
+  it hangs from, so it is paid with that debt.
+- **Gate.** Step 5 re-runs pk_all with the row's PK_DEBT copies as `--reach-stop`; a no-home copy reached before and unreached after grades
+  `debt-only`. It clears only by an `emitter:` booking graded IDENTICAL; unbooked it stops (it is never merely listed). A copy the leaf (or a
+  non-debt copy) reaches still needs a binding or an `addr:` booking: a booking by name never clears a really reached copy.
+- **Scope.** First uses: a11_db1f00; 0x00CFBDF0 shows the same shape. Object mode removes the debt copy and with it the reach.
