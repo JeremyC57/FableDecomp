@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00db1f00   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00db1f00 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ

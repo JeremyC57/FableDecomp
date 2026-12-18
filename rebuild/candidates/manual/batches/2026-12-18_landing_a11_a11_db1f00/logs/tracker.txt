@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00db1f00	-	->	agree_pdb	1	?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

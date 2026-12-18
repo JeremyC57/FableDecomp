@@ -1,0 +1,1 @@
+00db1f00 pk debt (EXTRA_RULES 2026-11-24): ??_GCIsThingConscious@NScript@@UAEPAXI@Z @ 00cddb10 object-identical to landed 00e799f0's copy

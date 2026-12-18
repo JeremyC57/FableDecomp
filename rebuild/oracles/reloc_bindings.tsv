@@ -46191,3 +46191,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ProcessPrimitiveStats@CIEngine@@UBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z	00b23440	00b23440
 ?StartStaticMapUpdatePass@CIEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z	00b23480	00b23480
 ?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b235e0	00b235e0
+??_GCIsThingConscious@NScript@@UAEPAXI@Z	00cddb10	00db1f00
+??_GCPredicateBase@NScript@@UAEPAXI@Z	00cddb40	00db1f00
