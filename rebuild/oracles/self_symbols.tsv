@@ -10942,7 +10942,7 @@ address	symbol	status	leaf_given
 007bed10	?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z	RELOCATION_MATCH	IsToDie
 007bed40	?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	RELOCATION_MATCH	?SetDecapitate@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
 007bed50	?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	RELOCATION_MATCH	?SetCanBeDeflected@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
-007bed90	?SetTimeToDie@CTCShotDefinitionBase_Retail@@QAEXM@Z	RELOCATION_MATCH	SetTimeToDie
+007bed90	?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z	RELOCATION_MATCH	?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z
 007bedf0	?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z	RELOCATION_MATCH	?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z
 007bee10	?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@QAEMXZ	MATCH	?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@
 007bee20	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	MATCH	IsBlockable

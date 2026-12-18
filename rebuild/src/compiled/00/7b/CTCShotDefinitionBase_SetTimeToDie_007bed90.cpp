@@ -1,5 +1,5 @@
 // CTCShotDefinitionBase::SetTimeToDie(float) -- schedules the shot's death a number of seconds from the current world frame
-// Leaf: SetTimeToDie
+// Leaf: ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007BED90, 53 bytes (+11 int3 padding). Manifest label
@@ -14,7 +14,16 @@
 // the source reads it first, so its value must survive the call; then `fild frame ; fild fps ; fmul seconds ;
 // faddp` and __ftol2 into DieOnFrame. Written `(long)(CMainGameComponent::GetConstantFPS() * seconds + GetWorldFrame())` VC7.1
 // hoists the call and `fild`s the global afterwards; the rate has to be read into a named local first.
-
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SELFROWS_P3_A1_1
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
+#define FABLE_RETAIL_MISSILE_VOLLEY_ACCESSORS_PASS31
+#include "rebuild_abi.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/NThingShot_CTCShotDefinitionBase.h"
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -26,15 +35,7 @@ public:
     static long __fastcall GetFrame();   // 0x0049D870
 };                           // 0x0049D870
 
-struct CTCShotDefinitionBase_Retail {
-    void*         __vftable;                    // +0x00
-    unsigned char _pad_0x04[0x5C];              // +0x04 CTCBase, effect/target pointers, HitThingsList, defs, ...
-    long          DieOnFrame;                   // +0x60 (PDB +0x64)
-
-    void SetTimeToDie(float seconds);
-};
-
-void CTCShotDefinitionBase_Retail::SetTimeToDie(float seconds)
+void NThingShot::CTCShotDefinitionBase::SetDieInSeconds(float seconds)
 {
     long framesPerSecond = CMainGameComponent::GetConstantFPS();
     DieOnFrame = (long)(framesPerSecond * seconds + CWorld::GetFrame());

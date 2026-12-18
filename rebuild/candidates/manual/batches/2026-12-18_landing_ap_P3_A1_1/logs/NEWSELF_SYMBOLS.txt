@@ -1,0 +1,1 @@
+?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z

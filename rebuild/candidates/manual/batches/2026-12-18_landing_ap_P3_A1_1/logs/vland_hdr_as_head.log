@@ -1,0 +1,8 @@
+addr       parity           behav  name
+007bed90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007bed90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007bed90   WARN STANDIN_LEAF ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z (catalog CTCShotDefinitionBase::SetTimeToDie; names another function)
+007bed90   RELOCATION_MATCH PASS   SetTimeToDie
+
+WINS: 1
+  007bed90 RELOCATION_MATCH CTCShotDefinitionBase::?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z

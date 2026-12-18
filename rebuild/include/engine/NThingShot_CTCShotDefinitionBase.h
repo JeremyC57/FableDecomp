@@ -205,6 +205,12 @@ public:
     virtual void OnKill();  // slot 14, 0x007BED00
 public:
 #endif // FABLE_RETAIL_NTHINGSHOT_CTCSHOTDEFINITIONBASE_VSLOTS3
+#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SELFROWS_P3_A1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x007BED90: ?SetDieInSeconds@CTCShotDefinitionBase@NThingShot@@IAEXM@Z
+protected:
+    void SetDieInSeconds(float seconds);
+#endif
 };
 #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
 FABLE_STATIC_ASSERT_AT(158, sizeof(CTCShotDefinitionBase)==0x9c);
