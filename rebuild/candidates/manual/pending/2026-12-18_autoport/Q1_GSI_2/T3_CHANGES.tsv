@@ -1,0 +1,3 @@
+action	line	source	address	note
+strike	87	nf289	0x004AF3C0	resolved by kit Q1_GSI_2: both binders of the CQuestManager_Retail stand-in (00893610, 00893870) call ?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z on engine/CQuestManager.h; leaf equal to HEAD under the pair; tracker split_fixable -> agree_pdb
+strike	877	nf311	0x008ABED0	resolved by kit Q1_GSI_2 (after Q1_GSI_1 ported the five binders the line names): the 17 remaining stand-in binders call FindMostRecentMessage<CFilter_Bind2<IsOfType, OccuredBetween> > on engine/CMessageEventManager.h; every binder in the census at HEAD now uses the PDB spelling; tracker split_fixable -> agree_pdb

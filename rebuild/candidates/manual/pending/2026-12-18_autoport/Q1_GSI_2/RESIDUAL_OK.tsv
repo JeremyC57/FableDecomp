@@ -1,0 +1,3 @@
+symbol	reason
+?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	respell_batch: the text census greps `CMessageEventManager::FindMostRecentMessage`, which also matches 77 other landed rows and 32 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008ABED0
+?LowerBound@CInterfaceMap_Retail@CThing@@QAEPAUSEntry@12@PBJ@Z	respell_batch: the text census greps `CInterfaceMap_Retail::LowerBound`, which also matches 2 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0040F020

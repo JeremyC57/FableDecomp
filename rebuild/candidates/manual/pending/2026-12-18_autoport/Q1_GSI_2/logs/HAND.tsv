@@ -1,0 +1,5 @@
+owner	old	new	target
+0089ae30	?LowerBound@CInterfaceMap_Retail@CThing@@QAEPAUSEntry@12@PBJ@Z	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020
+0089ae30	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570
+00893610	?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEABVCCharString@@J@Z	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z	004af3c0
+00893870	?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEABVCCharString@@J@Z	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z	004af3c0

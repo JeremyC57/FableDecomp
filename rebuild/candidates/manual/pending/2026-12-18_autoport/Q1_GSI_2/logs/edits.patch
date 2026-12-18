@@ -1,0 +1,2330 @@
+diff --git a/rebuild/include/engine/CTCQuestCompletionUI.h b/rebuild/include/engine/CTCQuestCompletionUI.h
+index 704c270242..fd7cf3bda4 100644
+--- a/rebuild/include/engine/CTCQuestCompletionUI.h
++++ b/rebuild/include/engine/CTCQuestCompletionUI.h
+@@ -59,6 +59,11 @@ public:
+ #if defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_POSTBOAST) || defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION)
+     // Retail opt-in (Codex pass20): original PDB accessor; native004b2a6b assigns ScriptName+0x50.
+     void SetScriptName(const CCharString& script_name){ScriptName=script_name;}
++#ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GETSCRIPTNAME
++    // Nested opt-in (PLAN7 Q1, row 0x0089AE30 CGameScriptInterface::MsgOnLeavingQuestStartScreen): FableWin.pdb
++    // ?GetScriptName@CTCQuestCompletionUI@@QBEABVCCharString@@XZ, inline in retail (the row compares ScriptName +0x50 in place).
++    const CCharString& GetScriptName() const { return ScriptName; }
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
+     // Ego_r.pdb / FableWin.pdb ?ActivateReal@CTCQuestCompletionUI@@QAEXXZ (retail 0x005E5F30, called by GlobalUpdate 0x005E7E25).
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+index 16c41c08c8..5e998c4751 100644
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -83,6 +83,21 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_CONTROL_SCHEME_PASS32
+     const std::vector<CActionInputControl>& GetAssignedInputsPassive();
++#endif
++#if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_TUTORIALSYSTEMENABLED) && !defined(FABLE_RETAIL_PCMOUSELOOK_PASS24) && !defined(FABLE_RETAIL_CUSERPROFILEMANAGER_CYLINDER_INPUT)
++    // Opt-in (PLAN7 Q1, row 0x008943C0 CGameScriptInterface::MsgIsTutorialClickedPast): FableWin.pdb ?IsTutorialSystemEnabled@CUserProfileManager@@QBE_NXZ,
++    // inline in retail (0x008943C0 reads +0xD7 when the +0x0C flag is set, else +0x17), the same UseNewProfileValues
++    // select as the camera accessors above. Ego_r.pdb members UseNewProfileValues, TutorialSystemEnabled, TutorialSystemEnabledNewProfile;
++    // the retail offsets +0x0C / +0x17 / +0xD7 (the cylinder-input layout's neighbours: CameraPCViewHero*Inverted +0x15 / +0x16 and
++    // +0xD5 / +0xD6). Padded partial layout of the 0x140-byte object (Get news 0x140 bytes), like the two layouts above.
++    bool IsTutorialSystemEnabled() const { return UseNewProfileValues ? TutorialSystemEnabledNewProfile : TutorialSystemEnabled; }
++    unsigned char _pad_tut_00[0x0c];
++    bool UseNewProfileValues;                                             // +0x0c
++    unsigned char _pad_tut_0d[0x17-0x0d];
++    bool TutorialSystemEnabled;                                           // +0x17
++    unsigned char _pad_tut_18[0xd7-0x18];
++    bool TutorialSystemEnabledNewProfile;                                 // +0xd7
++    unsigned char _pad_tut_d8[0x140-0xd8];
+ #endif
+     static CUserProfileManager& __fastcall Get();                         // 0x0040D2A0
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsCutSceneSkipped_00893ba0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsCutSceneSkipped_00893ba0.cpp
+index 740ce7de2f..a8052a4a7c 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsCutSceneSkipped_00893ba0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsCutSceneSkipped_00893ba0.cpp
+@@ -1,137 +1,38 @@
+-// CGameScriptInterface::MsgIsCutSceneSkipped() const -- true when there is a message of type 0x32 that can be seen or heard between the current and the maximum world frame (0x006E7510, 0x006E7530; the bound filter through CWorld+0x60, 0x008ABED0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893BA0, length 81 bytes.
+-// Callees: the two frame getters @ 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 (the bound filter by const reference). Shape: 0x14-byte frame: the type filter at +8, the frame filter at +0xc..+0x10, the Bind2 pair of pointers at +0x14..+0x18; `neg ; sbb ; neg` for the non-null result, `ret`.
+-// Leaf: MsgIsCutSceneSkipped
+-#include "fable_compiler.h"
+-struct CDisplayEngine_Retail;
+-struct CPlayerManager_Retail;
+-struct CMainGameComponent_Retail;
+-struct CDefinitionManager_Retail;
+-class CWorld;
+-class CCharString;
+-class CScriptThing;
+-struct CDefPointer_Retail;
+-struct CTCBase_Retail;
+-struct CInterfaceMap_Retail {                 // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44: {first, last}
+-    struct SEntry { long type; CTCBase_Retail* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);   // 0x0040F020 (a second copy of the same body sits at 0x004365B0)
+-};
+-struct CThingPhysics_Retail;
+-struct CThing_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+-    virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037();
+-    virtual CThing_Retail* GetStandingOnThing();    // slot 38 (+0x98)
+-    unsigned char         _pad04[0xc];              // +0x04 .. +0x10
+-    unsigned char         m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature, 3 = a building)
+-    unsigned char         _pad11[0xf];
+-    unsigned long         m_presentBits[9];         // +0x20 std::bitset of the interface types present
+-    CInterfaceMap_Retail  m_interfaces;             // +0x44 the sorted {type, component} map
+-    unsigned char         _pad4c[0x14];
+-    CThingPhysics_Retail* m_pPhysics;               // +0x60
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    unsigned char         _pad64[8];
+-    unsigned char         m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
+-    unsigned char         _pad6d[0x24];
+-    unsigned char         m_dead : 1;               // +0x91 bit 0
+-    unsigned char         m_91_1 : 7;
+-    unsigned char         m_92_0 : 8;               // +0x92
+-    unsigned char         m_93_0 : 1;               // +0x93
+-    unsigned char         m_killedByScript : 1;     //       bit 1
+-    unsigned char         m_93_2 : 6;
+-    void Kill(bool flag);                           // 0x004C9B80 (CThing::Kill)
+-    CScriptThing GetScriptThing();                  // 0x004C7E50 (CThing::GetScriptThing, by value through the hidden result pointer)
+-    void AssignHomeBuilding(CThing_Retail* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
+-    void SetNewBrain(CDefPointer_Retail brain);     // 0x00833010 (CThingAICreature::SetNewBrain, the counted def pointer by value)
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap_Retail* map = &m_interfaces;   // named pointer: retail advances esi to the map once
+-            CInterfaceMap_Retail::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-    unsigned long HasInterface(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }   // the masked word (a bool would narrow the test)
+-};
+-struct CThingManager_Retail {
+-    unsigned char _pad[0x55];
+-    bool          m_allEntitiesPaused;              // +0x55
+-    void SetNonScriptedEntitesPaused(bool paused);  // 0x0051EFC0
+-};
+-struct CBulletTimeManager_Retail {
+-    void SetBulletTimeSlowdownMultiplier(long priority, unsigned long key, float multiplier);   // 0x004C6170
+-    void RemoveBulletTimeSlowdown(unsigned long key);   // 0x004C6140 (the label "CTCInventoryExperience::ProcessButtonBReleased" is propagated)
+-};
+-struct CMessageEvent_Retail;
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands (landed 0x00939D70)
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-    void RemoveMessage(const CMessageEvent_Retail* message);   // 0x00493B5B
+-};
+-struct CBaseIntelligentPointer_Retail {
+-    virtual void v00();
+-    void* m_pItem;                                  // +0x04
+-    void* GetPItem();                               // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
+-};
+-struct CTCOpinionSource_Retail;
+-struct COpinionReactionManager_Retail {
+-    unsigned char                  _pad[0x714];
+-    CBaseIntelligentPointer_Retail m_exclusiveSource;   // +0x714 (a CIntelligentPointer)
+-    void* GetExclusiveOpinionSource() { return m_exclusiveSource.GetPItem(); }   // inline: the intelligent pointer's item
+-    const CCharString& GetThingAttitudeToPlayerAsString(CThing_Retail* thing);   // 0x007018B0
+-    float GetOpinionValue(CThing_Retail* thing, long opinion);   // 0x00701750 (labelled COpinionReactionManager_GetOpinionValue)
+-    bool AttachOpinionSource(CThing_Retail* thing, const CCharString& name, CTCOpinionSource_Retail** ppSource);   // 0x00700780
+-    bool AttachOpinionSource(CThing_Retail* thing, long id, CTCOpinionSource_Retail** ppSource);   // 0x00700820
+-    void ClearOpinionSource(CThing_Retail* thing, bool flag);   // 0x007008C0
+-    void SetExclusiveOpinionSource(CThing_Retail* thing);   // 0x00700770 (16 bytes before AttachOpinionSource; the manifest label is propagated)
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CThingManager_Retail* GetThingManager();   // slot 3 (+0x0c)
+-    unsigned char                   _pad04[0x5c];               // +0x04 .. +0x60
+-    CMessageEventManager_Retail*    PMessageEventManager_Data;  // +0x60 (engine/CWorld.h)
+-    unsigned char                   _pad64[4];
+-    CBulletTimeManager_Retail*      PBulletTimeManager_ptr;     // +0x68
+-    unsigned char                   _pad6c[8];
+-    COpinionReactionManager_Retail* POpinionReactionManager_Data;   // +0x74
+-    unsigned char                   _pad78[0x68];
+-    bool                            CreatureGenerationEnabled;  // +0xe0
+-    COpinionReactionManager_Retail* GetOpinionReactionManager() { return POpinionReactionManager_Data; }
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgIsCutSceneSkipped @ 0x00893BA0: true when there is a message of type 0x32 in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgIsCutSceneSkipped@CGameScriptInterface@@UBE_NXZ
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ 
+ bool CGameScriptInterface::MsgIsCutSceneSkipped() const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x32) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_SKIP_CUT_SCENE), CMessageEventFilter_OccuredBetween(first, last)));
+     return message != 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsTutorialClickedPast_008943c0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsTutorialClickedPast_008943c0.cpp
+index 73cbe42bb8..1d613be2eb 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsTutorialClickedPast_008943c0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgIsTutorialClickedPast_008943c0.cpp
+@@ -1,81 +1,45 @@
+-// CGameScriptInterface::MsgIsTutorialClickedPast() -- true unless tutorials are on (the global switch and the active user profile) and no "tutorial clicked past" message (0x12) was seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008943C0, length 125 bytes.
+-// Callees: CTBaseSingleton<CUserProfileManager>::Get @ 0x0040D2A0 (static), the two frame getters @ 0x006E7510 / 0x006E7530,
+-// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60.
+-// Shape: `message ? true : false` gives the `setne` tail (`message != 0` gives `neg ; sbb ; neg`). The global tutorial switch byte @ 0x01375740 is read before the frame is set up; the profile's "tutorials on" test is an
+-// inline accessor choosing between two bytes (+0xd7 when the profile flag at +0xc is set, else +0x17); `setne` for `message != 0`.
+-// Leaf: MsgIsTutorialClickedPast
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CUserProfileManager_Retail {
+-    unsigned char _pad00[0xc];
+-    bool          m_hasActiveProfile;               // +0x0c
+-    unsigned char _pad0d[0xa];
+-    bool          m_defaultTutorialsOn;             // +0x17
+-    unsigned char _pad18[0xbf];
+-    bool          m_profileTutorialsOn;             // +0xd7
+-    bool AreTutorialsOn() const { return m_hasActiveProfile ? m_profileTutorialsOn : m_defaultTutorialsOn; }
+-};
+-class CUserProfileManager : public CUserProfileManager_Retail { public: static CUserProfileManager& __fastcall Get(); };   // 0x0040D2A0 ?Get@CUserProfileManager@@SIAAV1@XZ
+-// Naming (NF481 gen): 0x01375740 ?GEnableTutorials@NGlobalConsole@@3_NA (was ?g_tutorialsEnabled@@3_NA, DATA)
+-namespace NGlobalConsole { extern bool GEnableTutorials; }  /* NF481: PDB declaration (bodiless, r3) */                     // 0x01375740
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgIsTutorialClickedPast @ 0x008943C0: true unless tutorials are on (the global switch and the active user profile) and no MESSAGE_EVENT_GAME_INFO_CLICK_PAST message (18) is in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgIsTutorialClickedPast@CGameScriptInterface@@UBE_NXZ
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_POST_DEED_PASS29
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_TUTORIALSYSTEMENABLED
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/NGlobalConsole.h"
++#include "engine/CUserProfileManager.h"
+ 
+ bool CGameScriptInterface::MsgIsTutorialClickedPast() const
+ {
+-    if (NGlobalConsole::GEnableTutorials && CUserProfileManager::Get().AreTutorialsOn()) {
+-        long frame = GetMinWorldFrameForMessages();
+-        long maxFrame = GetMaxWorldFrameForMessages();
+-        CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-        CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x12) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    if (NGlobalConsole::GEnableTutorials && CUserProfileManager::Get().IsTutorialSystemEnabled()) {
++        long first = GetMinWorldFrameForMessages();
++        long last = GetMaxWorldFrameForMessages();
++        CMessageEventManager& manager = World->GetMessageEventManager();
++        const CMessageEvent* message = manager.FindMostRecentMessage(
++            CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++                CMessageEventFilter_IsOfType(MESSAGE_EVENT_GAME_INFO_CLICK_PAST), CMessageEventFilter_OccuredBetween(first, last)));
+         return message ? true : false;
+     }
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnAnyQuestCompleted_00893610.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnAnyQuestCompleted_00893610.cpp
+index a1d99a6356..c6533b5853 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnAnyQuestCompleted_00893610.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnAnyQuestCompleted_00893610.cpp
+@@ -1,75 +1,47 @@
+-// CGameScriptInterface::MsgOnAnyQuestCompleted(CCharString& name) -- the name of the quest of the most recent "quest completed" message seen or heard since the previous frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893610. Message type 0x33.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CQuestManager::GetRegisteredQuestFromIndex @ 0x004AF3C0 on the global @ 0x013B89FC, CCharString::operator= @ 0x0099EFB0. The lower frame bound is the current frame - 1 (`dec edi`).
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnAnyQuestCompleted
+-// Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CQuestManager_Retail {
+-    const CCharString& GetRegisteredQuestFromIndex(long index);   // 0x004AF3C0 (an empty-string global for a bad index)
+-};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-class CQuestManager;
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnAnyQuestCompleted @ 0x00893610: the name of the quest of the most recent "quest completed" message in the frame window (from the previous frame)
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnAnyQuestCompleted@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_GETREGISTEREDQUESTFROMINDEX
++#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+ 
+-bool CGameScriptInterface::MsgOnAnyQuestCompleted(CCharString& name) const
++bool CGameScriptInterface::MsgOnAnyQuestCompleted(CCharString& quest_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages() - 1;
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x33) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages() - 1;
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_QUEST_COMPLETED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        name = reinterpret_cast<CQuestManager_Retail*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->GetRegisteredQuestFromIndex(message->m_extraData);
++        quest_name = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetRegisteredQuestFromIndex(message->ExtraData);
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnBoastMade_008939d0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnBoastMade_008939d0.cpp
+index 71ef634e60..ef5fe319c7 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnBoastMade_008939d0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnBoastMade_008939d0.cpp
+@@ -1,75 +1,47 @@
+-// CGameScriptInterface::MsgOnBoastMade(long& boast, CCharString& name) -- the boast id and name of the most recent "boast made" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008939D0. Message type 0x29.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CCharString::operator= @ 0x0099EFB0. The payload word points at a record {boast id, ..., CCharString name at +0xc}.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnBoastMade
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CBoastRecord_Retail {                     // the payload of a boast message
+-    long          m_boast;                          // +0x00
+-    unsigned char _pad04[8];
+-    CCharString   m_name;                           // +0x0c
+-};
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnBoastMade @ 0x008939D0: the boast id and name of the most recent "boast made" message in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnBoastMade@CGameScriptInterface@@UBE_NAAJAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CWIDESTRING
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CQuestManager.h"
+ 
+-bool CGameScriptInterface::MsgOnBoastMade(long& boast, CCharString& name) const
++bool CGameScriptInterface::MsgOnBoastMade(long& boast_id, CCharString& script_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x29) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_BOAST_MADE), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CBoastRecord_Retail* record = (CBoastRecord_Retail*)message->m_extraData;
+-        boast = record->m_boast;
+-        name = record->m_name;
++        const CQuestManager::CBoast* boast = reinterpret_cast<const CQuestManager::CBoast*>(message->ExtraData);
++        boast_id = boast->GetID();
++        script_name = boast->GetScriptName();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnExpressionPerformed_00893b00.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnExpressionPerformed_00893b00.cpp
+index 0826d42ffa..bfcedd3dbb 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnExpressionPerformed_00893b00.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnExpressionPerformed_00893b00.cpp
+@@ -1,82 +1,51 @@
+-// CGameScriptInterface::MsgOnExpressionPerformed(CCharString& name) -- the def name of the expression (a global def index payload) of the most recent "expression performed" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893B00. Message type 0x2a.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CDefinitionManager::GetDefNameFromGlobalIndex @ 0x009ACCC0 (CDefString by value), CDefStringTable::GetString @ 0x009D49B0 on the global table @ 0x013CA828, CCharString::operator= @ 0x0099EFB0, ~CCharString @ 0x0099EAE0.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnExpressionPerformed
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CDefString { public:                              // a def name: its offset into the def string table
+-    long m_index;
+-    CDefString(const CDefString& other) : m_index(other.m_index) { }   // user copy ctor: returned through the hidden pointer
+-};
+-class CDefinitionManager { public:
+-public:
+-    CDefString GetDefNameFromGlobalIndex(long) const;   // 0x009ACCC0
+-};
+-class CGameDefinitionManager : public CDefinitionManager { };
+-class CDefStringTable { public:
+-    CCharString GetString(long index) const;              // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)     // 0x013CA828
+-struct CWorldMap_Retail;
+-class CDefinitionManager;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnExpressionPerformed @ 0x00893B00: the def name of the expression (a global def index payload) of the most recent "expression performed" message in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnExpressionPerformed@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CDefString.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-bool CGameScriptInterface::MsgOnExpressionPerformed(CCharString& name) const
++bool CGameScriptInterface::MsgOnExpressionPerformed(CCharString& expression_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x2a) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_EXPRESSION_PERFORMED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CCharString text = GDefStringTable.GetString(DefinitionManager->GetDefNameFromGlobalIndex(message->m_extraData).m_index);
+-        name = text;
++        CCharString text = DefinitionManager->GetDefNameFromGlobalIndex(message->ExtraData).GetString();
++        expression_name = text;
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFeatAccepted_008938f0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFeatAccepted_008938f0.cpp
+index 5e563efc7c..0861eda937 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFeatAccepted_008938f0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFeatAccepted_008938f0.cpp
+@@ -1,68 +1,42 @@
+-// CGameScriptInterface::MsgOnFeatAccepted(long& feat) -- the feat id (the payload word) of the most recent "feat accepted" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008938F0. Message type 0x38.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnFeatAccepted
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnFeatAccepted @ 0x008938F0: the feat id (the payload word) of the most recent "feat accepted" message in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnFeatAccepted@CGameScriptInterface@@UBE_NAAJ@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ 
+ bool CGameScriptInterface::MsgOnFeatAccepted(long& feat) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x38) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_FEAT_ACCEPTED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        feat = message->m_extraData;
++        feat = message->ExtraData;
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFishingGameFinished_00894110.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFishingGameFinished_00894110.cpp
+index 0f450d3291..9853c608d1 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFishingGameFinished_00894110.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnFishingGameFinished_00894110.cpp
+@@ -1,73 +1,52 @@
+-// CGameScriptInterface::MsgOnFishingGameFinished(CScriptThing& out) -- the script thing (the payload CThing) of the most recent "fishing game finished" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00894110. Message type 0x3f.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CThing::GetScriptThing @ 0x004C7E50 (by value), CScriptThing::operator= @ 0x008AB980, ~CScriptThing @ 0x004AA840. The 0x18-byte frame lets the CScriptThing temporary overlap the dead filters.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnFishingGameFinished
+-// Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+-#define FABLE_RETAIL_CTHING
++// CGameScriptInterface::MsgOnFishingGameFinished @ 0x00894110: the script thing (the payload CThing) of the most recent "fishing game finished" message in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnFishingGameFinished@CGameScriptInterface@@UBE_NAAVCScriptThing@@@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_STATEACCESS
+-#include "engine/CThing.h"
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThing.h"
+ 
+-bool CGameScriptInterface::MsgOnFishingGameFinished(CScriptThing& out) const
++bool CGameScriptInterface::MsgOnFishingGameFinished(CScriptThing& thing) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x3f) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_FISHING_GAME_FINISHED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CThing* thing = (CThing*)message->m_extraData;
+-        if (thing)
+-            out = thing->GetScriptThing();
++        CThing* payload = reinterpret_cast<CThing*>(message->ExtraData);
++        if (payload)
++            thing = payload->GetScriptThing();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroHairTypeChanged_00893c00.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroHairTypeChanged_00893c00.cpp
+index e972a2514a..e739f0e9bb 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroHairTypeChanged_00893c00.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroHairTypeChanged_00893c00.cpp
+@@ -1,113 +1,72 @@
+-// CGameScriptInterface::MsgOnHeroHairTypeChanged(EClothingCoversArea area, CCharString& name) const -- the def name of the new hair type in the most recent "hair type changed" message for the area (0x10 -> type 0x39, 0x80 -> 0x3A, else 0x3B) seen or heard this frame
++// CGameScriptInterface::MsgOnHeroHairTypeChanged @ 0x00893C00: the def name of the new hair type in the most recent "hair type changed" message for the area (0x10 -> type 0x39, 0x80 -> 0x3A, else 0x3B) in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
+ // Leaf: ?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893C00, length 373 bytes (`ret 8`, bool in al).
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CDefinitionManager::GetDefNameFromGlobalIndex @ 0x009ACCC0,
+-//   CDefStringTable::GetString @ 0x009D49B0 on the global table @ 0x013CA828, CCharString::operator= @ 0x0099EFB0,
+-//   ~CCharString @ 0x0099EAE0.
+-// Shape: the landed MsgOnExpressionPerformed 0x00893B00 body (same TU) once per area arm, each arm with its own success
+-//   tail; the IsOfType filter is homed in the dead area slot.
+-// EClothingCoversArea: the PDB enumerators (Ego_r.pdb / FableWin.pdb / Ego_d.pdb LF_ENUM W4EClothingCoversArea@@) from the shared
+-//   fable_nscript_forward.h opt-in; the two tested areas are COVERS_BODY_AREA_HEAD (16) and COVERS_BODY_AREA_FACE (128).
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
+ #define FABLE_RETAIL_ECLOTHINGCOVERSAREA_ENUM
+-#include "engine/fable_nscript_forward.h"
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CDefString { public:                              // a def name: its offset into the def string table
+-    long m_index;
+-    CDefString(const CDefString& other) : m_index(other.m_index) { }   // user copy ctor: returned through the hidden pointer
+-};
+-class CDefinitionManager { public:
+-    CDefString GetDefNameFromGlobalIndex(long index) const;   // 0x009ACCC0 (Ego_r.pdb, const)
+-};
+-class CDefStringTable { public:
+-    CCharString GetString(long index) const;              // 0x009D49B0 Ego_r/FableWin ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (agentNF16)
+-};
+-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)     // 0x013CA828
+-struct CWorldMap_Retail;
+-struct CDefinitionManager;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-class CGameScriptInterface { public:
+-    virtual void v000();
+-    CWorld* World;                                  // +0x04 (engine/CGameScriptInterface.h)
+-    void*   Component;                              // +0x08
+-    void*   DisplayEngine;                          // +0x0c
+-    CDefinitionManager* DefinitionManager;   // +0x10
+-    CPlayerManager_Retail*     PlayerManager;       // +0x14
+-protected:
+-    long GetMinWorldFrameForMessages() const;   // 0x006E7510
+-    long GetMaxWorldFrameForMessages() const;       // 0x006E7530
+-public:
+-    virtual bool MsgOnHeroHairTypeChanged(EClothingCoversArea area, CCharString& name) const;
+-};
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CRESOURCELIST
++#include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CDefString.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
+ 
+-
+-bool CGameScriptInterface::MsgOnHeroHairTypeChanged(EClothingCoversArea area, CCharString& name) const
++bool CGameScriptInterface::MsgOnHeroHairTypeChanged(EClothingCoversArea area, CCharString& hair_type_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
+     if (area == COVERS_BODY_AREA_HEAD) {
+-        CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x39) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++        const CMessageEvent* message = manager.FindMostRecentMessage(
++            CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++                CMessageEventFilter_IsOfType(MESSAGE_EVENT_HAIR_TYPE_CHANGED), CMessageEventFilter_OccuredBetween(first, last)));
+         if (message) {
+-            CCharString text = GDefStringTable.GetString(DefinitionManager->GetDefNameFromGlobalIndex(message->m_extraData).m_index);
+-            name = text;
++            CCharString text = DefinitionManager->GetDefNameFromGlobalIndex(message->ExtraData).GetString();
++            hair_type_name = text;
+             return true;
+         }
+     } else if (area == COVERS_BODY_AREA_FACE) {
+-        CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x3a) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++        const CMessageEvent* message = manager.FindMostRecentMessage(
++            CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++                CMessageEventFilter_IsOfType(MESSAGE_EVENT_BEARD_TYPE_CHANGED), CMessageEventFilter_OccuredBetween(first, last)));
+         if (message) {
+-            CCharString text = GDefStringTable.GetString(DefinitionManager->GetDefNameFromGlobalIndex(message->m_extraData).m_index);
+-            name = text;
++            CCharString text = DefinitionManager->GetDefNameFromGlobalIndex(message->ExtraData).GetString();
++            hair_type_name = text;
+             return true;
+         }
+     } else {
+-        CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x3b) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++        const CMessageEvent* message = manager.FindMostRecentMessage(
++            CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++                CMessageEventFilter_IsOfType(MESSAGE_EVENT_MOUSTACHE_TYPE_CHANGED), CMessageEventFilter_OccuredBetween(first, last)));
+         if (message) {
+-            CCharString text = GDefStringTable.GetString(DefinitionManager->GetDefNameFromGlobalIndex(message->m_extraData).m_index);
+-            name = text;
++            CCharString text = DefinitionManager->GetDefNameFromGlobalIndex(message->ExtraData).GetString();
++            hair_type_name = text;
+             return true;
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedLock_00894080.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedLock_00894080.cpp
+index 7e5f836c38..c700a4b8b0 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedLock_00894080.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedLock_00894080.cpp
+@@ -1,73 +1,52 @@
+-// CGameScriptInterface::MsgOnHeroPickedLock(CScriptThing& out) -- the script thing (the payload CThing) of the most recent "hero picked lock" message seen or heard in the previous frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00894080. Message type 0x46.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CThing::GetScriptThing @ 0x004C7E50 (by value), CScriptThing::operator= @ 0x008AB980, ~CScriptThing @ 0x004AA840. The 0x18-byte frame lets the CScriptThing temporary overlap the dead filters. Both frame bounds are one frame back (`dec edi`, `dec eax`).
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnHeroPickedLock
+-// Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+-#define FABLE_RETAIL_CTHING
++// CGameScriptInterface::MsgOnHeroPickedLock @ 0x00894080: the script thing (the payload CThing) of the most recent "hero picked lock" message in the previous frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnHeroPickedLock@CGameScriptInterface@@UBE_NAAVCScriptThing@@@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_STATEACCESS
+-#include "engine/CThing.h"
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThing.h"
+ 
+-bool CGameScriptInterface::MsgOnHeroPickedLock(CScriptThing& out) const
++bool CGameScriptInterface::MsgOnHeroPickedLock(CScriptThing& thing) const
+ {
+-    long frame = GetMinWorldFrameForMessages() - 1;
+-    long maxFrame = GetMaxWorldFrameForMessages() - 1;
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x46) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages() - 1;
++    long last = GetMaxWorldFrameForMessages() - 1;
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_HERO_PICKED_LOCK), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CThing* thing = (CThing*)message->m_extraData;
+-        if (thing)
+-            out = thing->GetScriptThing();
++        CThing* payload = reinterpret_cast<CThing*>(message->ExtraData);
++        if (payload)
++            thing = payload->GetScriptThing();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedPocket_00893ff0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedPocket_00893ff0.cpp
+index 88ba5492d9..ebd90454e3 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedPocket_00893ff0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroPickedPocket_00893ff0.cpp
+@@ -1,73 +1,52 @@
+-// CGameScriptInterface::MsgOnHeroPickedPocket(CScriptThing& out) -- the script thing (the payload CThing) of the most recent "hero picked pocket" message seen or heard in the previous frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893FF0. Message type 0x45.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CThing::GetScriptThing @ 0x004C7E50 (by value), CScriptThing::operator= @ 0x008AB980, ~CScriptThing @ 0x004AA840. The 0x18-byte frame lets the CScriptThing temporary overlap the dead filters. Both frame bounds are one frame back (`dec edi`, `dec eax`).
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnHeroPickedPocket
+-// Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
+-#define FABLE_RETAIL_CTHING
++// CGameScriptInterface::MsgOnHeroPickedPocket @ 0x00893FF0: the script thing (the payload CThing) of the most recent "hero picked pocket" message in the previous frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnHeroPickedPocket@CGameScriptInterface@@UBE_NAAVCScriptThing@@@Z
++#define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_STATEACCESS
+-#include "engine/CThing.h"
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
+ #include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+-
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+-#define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThing.h"
+ 
+-bool CGameScriptInterface::MsgOnHeroPickedPocket(CScriptThing& out) const
++bool CGameScriptInterface::MsgOnHeroPickedPocket(CScriptThing& thing) const
+ {
+-    long frame = GetMinWorldFrameForMessages() - 1;
+-    long maxFrame = GetMaxWorldFrameForMessages() - 1;
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x45) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages() - 1;
++    long last = GetMaxWorldFrameForMessages() - 1;
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_HERO_PICKED_POCKET), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CThing* thing = (CThing*)message->m_extraData;
+-        if (thing)
+-            out = thing->GetScriptThing();
++        CThing* payload = reinterpret_cast<CThing*>(message->ExtraData);
++        if (payload)
++            thing = payload->GetScriptThing();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroRewardedWithItemsFrom_00894250.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroRewardedWithItemsFrom_00894250.cpp
+index b3dacb8703..8d9444cb31 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroRewardedWithItemsFrom_00894250.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroRewardedWithItemsFrom_00894250.cpp
+@@ -1,74 +1,53 @@
+-// CGameScriptInterface::MsgOnHeroRewardedWithItemsFrom(CCharString& name) -- the name (+0x74) of the payload of the most recent "hero rewarded with items" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00894250. Message type 0x41.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CCharString::operator= @ 0x0099EFB0.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnHeroRewardedWithItemsFrom
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CRewardRecord_Retail {                    // the payload of a reward message
+-    unsigned char _pad[0x74];
+-    CCharString   m_name;                           // +0x74
+-};
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnHeroRewardedWithItemsFrom @ 0x00894250: the script name of the payload container (CThing ScriptName) of the most recent "hero rewarded with items" message in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnHeroRewardedWithItemsFrom@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_GETSCRIPTNAME
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThing.h"
+ 
+-bool CGameScriptInterface::MsgOnHeroRewardedWithItemsFrom(CCharString& name) const
++bool CGameScriptInterface::MsgOnHeroRewardedWithItemsFrom(CCharString& container_script_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x41) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_HERO_REWARDED_FROM_CONTAINER), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CRewardRecord_Retail* record = (CRewardRecord_Retail*)message->m_extraData;
+-        if (record)
+-            name = record->m_name;
++        const CThing* container = reinterpret_cast<const CThing*>(message->ExtraData);
++        if (container)
++            container_script_name = container->GetScriptName();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroUsedTeleporter_00893d80.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroUsedTeleporter_00893d80.cpp
+index 14b3508bc9..84db579dab 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroUsedTeleporter_00893d80.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnHeroUsedTeleporter_00893d80.cpp
+@@ -1,73 +1,50 @@
+-// CGameScriptInterface::MsgOnHeroUsedTeleporter(CCharString& name) -- the name of the destination region of the most recent "hero used teleporter" message seen or heard this frame (the empty string for region <= 0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893D80. Message type 0x3c.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegion @ 0x004FC180 (name at +0x18), CCharString::operator=(const CCharString&) @ 0x0099EFB0 and operator=(const char*) @ 0x0099EFE0 ("" @ 0x0122D70E).
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnHeroUsedTeleporter
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CWorldMap;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-class CRegion { public:
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-class CWorldMap { public:
+-public:
+-    const CRegion& GetRegion(long) const;   // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnHeroUsedTeleporter @ 0x00893D80: the name of the destination region of the most recent "hero used teleporter" message in the frame window (the empty string for region <= 0)
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnHeroUsedTeleporter@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CREGION
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
+ 
+-bool CGameScriptInterface::MsgOnHeroUsedTeleporter(CCharString& name) const
++bool CGameScriptInterface::MsgOnHeroUsedTeleporter(CCharString& region_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x3c) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_TELEPORTER_USED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        long region = message->m_extraData;
++        long region = message->ExtraData;
+         if (region > 0)
+-            name = World->PeekWorldMap()->GetRegion(region).m_name;
++            region_name = World->PeekWorldMap().GetRegion(region).GetName();
+         else
+-            name = "";
++            region_name = "";
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnLeavingQuestStartScreen_0089ae30.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnLeavingQuestStartScreen_0089ae30.cpp
+index ea49e13390..d12c65491e 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnLeavingQuestStartScreen_0089ae30.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnLeavingQuestStartScreen_0089ae30.cpp
+@@ -1,149 +1,62 @@
+-// CGameScriptInterface::MsgOnLeavingQuestStartScreen(CCharString& questName) const -- whether a "leaving quest start screen" message (type 0x49) seen or heard this frame targets a live thing whose quest component (TC 0xFC) names this quest
++// CGameScriptInterface::MsgOnLeavingQuestStartScreen @ 0x0089AE30: whether a "leaving quest start screen" message (type 0x49) in the frame window comes from a live thing whose CTCQuestCompletionUI (TCI_QUEST_COMPLETION_UI) script name is quest_name
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
+ // Leaf: ?MsgOnLeavingQuestStartScreen@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0089AE30, length 250 bytes (+ int3 padding), `ret 4`.
+-// Signature from Ego_r.pdb: ?MsgOnLeavingQuestStartScreen@CGameScriptInterface@@UBE_NAAVCCharString@@@Z.
+-// Callees: the message frame getters 0x006E7510 / 0x006E7530 (landed MsgOn* family), CMessageEventManager::
+-//   FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0, CBaseIntelligentPointer::GetPItem
+-//   @ 0x00A01B50, the TC map lower bound @ 0x0040F020, the CCharString compare @ 0x00411570 (__fastcall, the landed body
+-//   compiled above as a same-TU stand-in so VC7.1 knows it writes no memory).
+-// Layout: the landed MsgOnHeroPickedPocket 0x00893FF0 filter frame (IsOfType +0, CanBeSeenOrHeard +4, Bind2 pointers +0xc)
+-//   and the CheckForCameraMessage 0x006E7920 target model (PTarget +0x48, zero-mask IsThingOfType); retail CThing TC 0xFC =
+-//   +0x3c bit 28; the component's quest name (CCharString) +0x50.
+-// Shape: the frames are taken as they are (no -1) and the manager read into a local before the filters are built (the
+-//   landed MsgOnExpressionPerformed 0x00893B00 form); the `__forceinline` CCharString operator== (same block, both non-null, equal
+-//   length, `Compare ? false : true`) gives the 8-bit `neg ; sbb al,al ; inc al`; true and false keep separate exits.
+-#include "fable_compiler.h"
+-class CCharStringData { public:
+-    const char*   m_pData;                          // +0x00
+-    unsigned long m_length;                         // +0x04
+-};
+-#pragma auto_inline(off)
+-long __fastcall Compare_00411570(const char* a, const char* b)   // 0x00411570 (the landed body)
+-{
+-    for (;;) {
+-        char ca = *a;
+-        if (ca == 0 && *b == 0)
+-            return 0;
+-        char cb = *b;
+-        if (ca < cb)
+-            return -1;
+-        if (ca > cb)
+-            return 1;
+-        ++a;
+-        ++b;
+-    }
+-}
+-#pragma auto_inline(on)
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    FABLE_FORCEINLINE bool operator==(const CCharString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData && other.PStringData && PStringData->m_length == other.PStringData->m_length)
+-            return Compare_00411570(PStringData->m_pData, other.PStringData->m_pData) ? false : true;
+-        return false;
+-    }
+-};
+-
+-class CThing { public:
+-    enum { ThingTypeMask = 0 };
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                 // +0x20
+-    struct CInterfaceMap_Retail {
+-        struct SEntry { long type; void* component; };
+-        SEntry* first;
+-        SEntry* last;
+-        SEntry* LowerBound(const long* type);       // 0x0040F020
+-    } m_interfaces;                                 // +0x44
+-    unsigned char _pad4c[0x20];
+-    unsigned long ThingTypeFlags;                   // +0x6c
+-    unsigned char _pad70[0x21];
+-    unsigned char m_dead : 1;                       // +0x91 bit 0
+-    unsigned char m_91_1 : 7;
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap_Retail* map = &m_interfaces;
+-            CInterfaceMap_Retail::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-template <class T> inline bool IsThingOfType(const CThing* const& thing)
+-{
+-    unsigned long mask = T::ThingTypeMask;
+-    return (thing->ThingTypeFlags & mask) == mask;
+-}
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    void* __vftable;
+-    void* Info;
+-    CBaseObject* GetPItem() const;                  // 0x00A01B50
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* GetPTypedItem() const
+-    {
+-        return (GetPItem() != 0 && IsThingOfType<T>((T*)GetPItem())) ? (T*)GetPItem() : 0;
+-    }
+-};
+-class CMessageEvent { public:
+-    unsigned char _pad[0x48];
+-    CIntelligentPointer<CThing> PTarget;            // +0x48
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-class CMessageEventManager { public:
+-    CMessageEvent* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CWorld { public:
+-    virtual void w000();
+-    unsigned char _pad04[0x5c];
+-    CMessageEventManager* PMessageEventManager_Data;   // +0x60
+-};
+-struct CTCQuestStartTarget {                        // interface 0xFC
+-    unsigned char _pad00[0x50];
+-    CCharString QuestName;                          // +0x50
+-};
+-
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CMESSAGEEVENT_ORIGINATOR_ORIGINAL
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_POSTBOAST
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GETSCRIPTNAME
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CThing.h"
++#include "engine/CTCBase.h"
++#include "engine/CTCQuestCompletionUI.h"
+ 
+-bool CGameScriptInterface::MsgOnLeavingQuestStartScreen(CCharString& questName) const
++bool CGameScriptInterface::MsgOnLeavingQuestStartScreen(CCharString& quest_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager* messages = World->PMessageEventManager_Data;
+-    CMessageEvent* message = messages->FindMostRecentMessage(
+-        CMessageEventFilter_IsOfType(0x49) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_LEAVING_QUEST_START_SCREEN), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        CThing* thing = message->PTarget.GetPTypedItem();
+-        CTCQuestStartTarget* target;
+-        if (thing && !thing->m_dead && thing->GetInterface(&target, 0xfc)) {
+-            if (target->QuestName == questName)
++        CThing* thing = message->GetPOriginator<CThing>();
++        CTCQuestCompletionUI* quest_completion_ui;
++        if (thing && !thing->IsDead() && thing->GetTC(&quest_completion_ui)) {
++            if (quest_completion_ui->GetScriptName() == quest_name)
+                 return true;
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnQuestAccepted_00893870.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnQuestAccepted_00893870.cpp
+index 287eea899f..2a3338d19e 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnQuestAccepted_00893870.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnQuestAccepted_00893870.cpp
+@@ -1,75 +1,47 @@
+-// CGameScriptInterface::MsgOnQuestAccepted(CCharString& name) -- the name of the quest of the most recent "quest accepted" message seen or heard this frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893870. Message type 0x37.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CQuestManager::GetRegisteredQuestFromIndex @ 0x004AF3C0 on the global @ 0x013B89FC, CCharString::operator= @ 0x0099EFB0.
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnQuestAccepted
+-// Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CQuestManager_Retail {
+-    const CCharString& GetRegisteredQuestFromIndex(long index);   // 0x004AF3C0 (an empty-string global for a bad index)
+-};
+-#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+-class CQuestManager;
+-// 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
+-struct CWorldMap_Retail;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-struct CRegion_Retail {
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-struct CWorldMap_Retail {
+-    CRegion_Retail& GetRegion(long index);          // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap_Retail* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnQuestAccepted @ 0x00893870: the name of the quest of the most recent "quest accepted" message in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnQuestAccepted@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CQUESTMANAGER_GETREGISTEREDQUESTFROMINDEX
++#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CQuestManager.h"
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+ 
+-bool CGameScriptInterface::MsgOnQuestAccepted(CCharString& name) const
++bool CGameScriptInterface::MsgOnQuestAccepted(CCharString& quest_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x37) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_QUEST_ACCEPTED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        name = reinterpret_cast<CQuestManager_Retail*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->GetRegisteredQuestFromIndex(message->m_extraData);
++        quest_name = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetRegisteredQuestFromIndex(message->ExtraData);
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionPreunload_008934f0.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionPreunload_008934f0.cpp
+index 15a4716f40..3b780012cb 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionPreunload_008934f0.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionPreunload_008934f0.cpp
+@@ -1,69 +1,46 @@
+-// CGameScriptInterface::MsgOnRegionPreunload(CCharString& name) -- the name of the region of the most recent "region pre-unload" message seen or heard since the previous frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008934F0. Message type 0x28.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegion @ 0x004FC180 (name at +0x18), CCharString::operator= @ 0x0099EFB0. The lower frame bound is the current frame - 1 (`dec edi`).
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnRegionPreunload
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CWorldMap;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-class CRegion { public:
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-class CWorldMap { public:
+-public:
+-    const CRegion& GetRegion(long) const;   // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnRegionPreunload @ 0x008934F0: the name of the region of the most recent "region pre-unload" message in the frame window (from the previous frame)
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnRegionPreunload@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CREGION
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
+ 
+-bool CGameScriptInterface::MsgOnRegionPreunload(CCharString& name) const
++bool CGameScriptInterface::MsgOnRegionPreunload(CCharString& region_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages() - 1;
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x28) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages() - 1;
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_REGION_PREUNLOAD), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        name = World->PeekWorldMap()->GetRegion(message->m_extraData).m_name;
++        region_name = World->PeekWorldMap().GetRegion(message->ExtraData).GetName();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionUnloaded_00893470.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionUnloaded_00893470.cpp
+index 07bf6e52fa..032e0bc014 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionUnloaded_00893470.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_MsgOnRegionUnloaded_00893470.cpp
+@@ -1,69 +1,46 @@
+-// CGameScriptInterface::MsgOnRegionUnloaded(CCharString& name) -- the name of the region of the most recent "region unloaded" message seen or heard since the previous frame
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893470. Message type 0x27.
+-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegion @ 0x004FC180 (name at +0x18), CCharString::operator= @ 0x0099EFB0. The lower frame bound is the current frame - 1 (`dec edi`).
+-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
+-// Leaf: MsgOnRegionUnloaded
+-class CCharString { public:
+-    void* m_pData;
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    const CCharString& operator=(const char* text);           // 0x0099EFE0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-struct CMessageEvent_Retail {
+-    unsigned char _pad[0x3c];
+-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
+-};
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-class CWorldMap;
+-struct CDefinitionManager_Retail;
+-struct CPlayerManager_Retail;
+-class CRegion { public:
+-    unsigned char _pad[0x18];
+-    CCharString   m_name;                           // +0x18
+-};
+-class CWorldMap { public:
+-public:
+-    const CRegion& GetRegion(long) const;   // 0x004FC180
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
+-    virtual CWorldMap* PeekWorldMap();       // slot 13 (+0x34)
+-    unsigned char                _pad04[0x5c];
+-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::MsgOnRegionUnloaded @ 0x00893470: the name of the region of the most recent "region unloaded" message in the frame window (from the previous frame)
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?MsgOnRegionUnloaded@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CREGION
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
+ 
+-bool CGameScriptInterface::MsgOnRegionUnloaded(CCharString& name) const
++bool CGameScriptInterface::MsgOnRegionUnloaded(CCharString& region_name) const
+ {
+-    long frame = GetMinWorldFrameForMessages() - 1;
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x27) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages() - 1;
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_REGION_UNLOADED), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message) {
+-        name = World->PeekWorldMap()->GetRegion(message->m_extraData).m_name;
++        region_name = World->PeekWorldMap().GetRegion(message->ExtraData).GetName();
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveBoastMessage_00893a50.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveBoastMessage_00893a50.cpp
+index 42387094e8..d796231089 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveBoastMessage_00893a50.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_RemoveBoastMessage_00893a50.cpp
+@@ -1,141 +1,40 @@
+-// CGameScriptInterface::RemoveBoastMessage() const -- find the most recent message of type 0x29 that can be seen or heard between the current and the maximum world frame (0x006E7510, 0x006E7530; the bound filter through CWorld+0x60, 0x008ABED0) and remove it (0x00493B5B)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00893A50, length 89 bytes.
+-// Callees: the two frame getters @ 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 (the bound filter by const reference), CMessageEventManager::RemoveMessage @ 0x00493B5B. Shape: 0x14-byte frame: the type filter at +8, the frame filter at +0xc..+0x10, the Bind2 pair of pointers at +0x14..+0x18; the manager in esi, `ret`.
+-// Leaf: RemoveBoastMessage
+-#include "fable_compiler.h"
+-struct CDisplayEngine_Retail;
+-struct CPlayerManager_Retail;
+-struct CMainGameComponent_Retail;
+-struct CDefinitionManager_Retail;
+-class CWorld;
+-class CCharString;
+-class CScriptThing;
+-struct CDefPointer_Retail;
+-struct CTCBase_Retail;
+-struct CInterfaceMap_Retail {                 // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44: {first, last}
+-    struct SEntry { long type; CTCBase_Retail* component; };
+-    SEntry* first;
+-    SEntry* last;
+-    SEntry* LowerBound(const long* type);   // 0x0040F020 (a second copy of the same body sits at 0x004365B0)
+-};
+-struct CThingPhysics_Retail;
+-struct CThing_Retail {
+-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+-    virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037();
+-    virtual CThing_Retail* GetStandingOnThing();    // slot 38 (+0x98)
+-    unsigned char         _pad04[0xc];              // +0x04 .. +0x10
+-    unsigned char         m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature, 3 = a building)
+-    unsigned char         _pad11[0xf];
+-    unsigned long         m_presentBits[9];         // +0x20 std::bitset of the interface types present
+-    CInterfaceMap_Retail  m_interfaces;             // +0x44 the sorted {type, component} map
+-    unsigned char         _pad4c[0x14];
+-    CThingPhysics_Retail* m_pPhysics;               // +0x60
+-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
+-    unsigned char         _pad64[8];
+-    unsigned char         m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
+-    unsigned char         _pad6d[0x24];
+-    unsigned char         m_dead : 1;               // +0x91 bit 0
+-    unsigned char         m_91_1 : 7;
+-    unsigned char         m_92_0 : 8;               // +0x92
+-    unsigned char         m_93_0 : 1;               // +0x93
+-    unsigned char         m_killedByScript : 1;     //       bit 1
+-    unsigned char         m_93_2 : 6;
+-    void Kill(bool flag);                           // 0x004C9B80 (CThing::Kill)
+-    CScriptThing GetScriptThing();                  // 0x004C7E50 (CThing::GetScriptThing, by value through the hidden result pointer)
+-    void AssignHomeBuilding(CThing_Retail* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
+-    void SetNewBrain(CDefPointer_Retail brain);     // 0x00833010 (CThingAICreature::SetNewBrain, the counted def pointer by value)
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap_Retail* map = &m_interfaces;   // named pointer: retail advances esi to the map once
+-            CInterfaceMap_Retail::SEntry* it = map->LowerBound(&type);
+-            if (it == map->last || interfaceType < it->type)
+-                it = map->last;
+-            *ppOut = (T*)it->component;
+-            return true;
+-        }
+-        return false;
+-    }
+-    unsigned long HasInterface(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }   // the masked word (a bool would narrow the test)
+-};
+-struct CThingManager_Retail {
+-    unsigned char _pad[0x55];
+-    bool          m_allEntitiesPaused;              // +0x55
+-    void SetNonScriptedEntitesPaused(bool paused);  // 0x0051EFC0
+-};
+-struct CBulletTimeManager_Retail {
+-    void SetBulletTimeSlowdownMultiplier(long priority, unsigned long key, float multiplier);   // 0x004C6170
+-    void RemoveBulletTimeSlowdown(unsigned long key);   // 0x004C6140 (the label "CTCInventoryExperience::ProcessButtonBReleased" is propagated)
+-};
+-struct CMessageEvent_Retail;
+-class CMessageEventFilter_IsOfType { public:
+-    long m_type;
+-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+-};
+-class CMessageEventFilter_CanBeSeenOrHeard { public:
+-    long m_frame;
+-    long m_maxFrame;
+-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
+-};
+-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands (landed 0x00939D70)
+-    const A* m_pFirst;
+-    const B* m_pSecond;
+-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+-};
+-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
+-class CMessageEvent;
+-class CMessageEventManager { public:
+-    void RemoveMessage(CMessageEvent const*a0);   // 0x00493B5B (Ego_r.pdb ?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z)
+-};
+-struct CMessageEventManager_Retail {
+-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
+-};
+-struct CBaseIntelligentPointer_Retail {
+-    virtual void v00();
+-    void* m_pItem;                                  // +0x04
+-    void* GetPItem();                               // 0x00A01B50 (CBaseIntelligentPointer::GetPItem)
+-};
+-struct CTCOpinionSource_Retail;
+-struct COpinionReactionManager_Retail {
+-    unsigned char                  _pad[0x714];
+-    CBaseIntelligentPointer_Retail m_exclusiveSource;   // +0x714 (a CIntelligentPointer)
+-    void* GetExclusiveOpinionSource() { return m_exclusiveSource.GetPItem(); }   // inline: the intelligent pointer's item
+-    const CCharString& GetThingAttitudeToPlayerAsString(CThing_Retail* thing);   // 0x007018B0
+-    float GetOpinionValue(CThing_Retail* thing, long opinion);   // 0x00701750 (labelled COpinionReactionManager_GetOpinionValue)
+-    bool AttachOpinionSource(CThing_Retail* thing, const CCharString& name, CTCOpinionSource_Retail** ppSource);   // 0x00700780
+-    bool AttachOpinionSource(CThing_Retail* thing, long id, CTCOpinionSource_Retail** ppSource);   // 0x00700820
+-    void ClearOpinionSource(CThing_Retail* thing, bool flag);   // 0x007008C0
+-    void SetExclusiveOpinionSource(CThing_Retail* thing);   // 0x00700770 (16 bytes before AttachOpinionSource; the manifest label is propagated)
+-};
+-class CWorld { public:
+-    virtual void v000(); virtual void v001(); virtual void v002();
+-    virtual CThingManager_Retail* GetThingManager();   // slot 3 (+0x0c)
+-    unsigned char                   _pad04[0x5c];               // +0x04 .. +0x60
+-    CMessageEventManager_Retail*    PMessageEventManager_Data;  // +0x60 (engine/CWorld.h)
+-    unsigned char                   _pad64[4];
+-    CBulletTimeManager_Retail*      PBulletTimeManager_ptr;     // +0x68
+-    unsigned char                   _pad6c[8];
+-    COpinionReactionManager_Retail* POpinionReactionManager_Data;   // +0x74
+-    unsigned char                   _pad78[0x68];
+-    bool                            CreatureGenerationEnabled;  // +0xe0
+-    COpinionReactionManager_Retail* GetOpinionReactionManager() { return POpinionReactionManager_Data; }
+-};
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++// CGameScriptInterface::RemoveBoastMessage @ 0x00893A50: find the most recent message of type 0x29 in the frame window
++// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages] (minus one where retail subtracts it); the search is
++// CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0).
++// PLAN7 Q1 (2026-12-18): the body now calls the message classes from their shared headers in place of the row-local stand-ins
++// (CMessageEventManager_Retail, CMessageEvent_Retail, the CanBeSeenOrHeard filter model); kit Q1_GSI_2 proves it against HEAD.
++// Leaf: ?RemoveBoastMessage@CGameScriptInterface@@UBEXXZ
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
++#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
++#define FABLE_RETAIL_CMESSAGEEVENT
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
++#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
++#define FABLE_RETAIL_VISITED_REGIONS_PASS32
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
++#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+ #include "engine/CGameScriptInterface.h"
++#include "fable_string.h"
++#include "engine/CWorld.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CMessageEventFilters.h"
++#include "engine/CMessageEventManager.h"
++#include "engine/CFilter_Bind2.h"
+ 
+ void CGameScriptInterface::RemoveBoastMessage() const
+ {
+-    long frame = GetMinWorldFrameForMessages();
+-    long maxFrame = GetMaxWorldFrameForMessages();
+-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
+-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x29) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
++    long first = GetMinWorldFrameForMessages();
++    long last = GetMaxWorldFrameForMessages();
++    CMessageEventManager& manager = World->GetMessageEventManager();
++    const CMessageEvent* message = manager.FindMostRecentMessage(
++        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
++            CMessageEventFilter_IsOfType(MESSAGE_EVENT_BOAST_MADE), CMessageEventFilter_OccuredBetween(first, last)));
+     if (message)
+-        ((CMessageEventManager*)messages)->RemoveMessage((CMessageEvent const*)message);
+-}
+\ No newline at end of file
++        manager.RemoveMessage(message);
++}
