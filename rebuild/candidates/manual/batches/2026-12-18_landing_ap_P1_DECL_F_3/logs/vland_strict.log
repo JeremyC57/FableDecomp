@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0069e2e0   RELOCATION_MATCH PASS   SwitchIntoGeneralCase
+
+WINS: 1
+  0069e2e0 RELOCATION_MATCH CGameCameraManager::?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ

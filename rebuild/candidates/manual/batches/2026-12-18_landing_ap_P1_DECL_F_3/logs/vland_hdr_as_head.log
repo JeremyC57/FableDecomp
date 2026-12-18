@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c67c00   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c67c00   WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c67c00   RELOCATION_MATCH PASS   SetAllParameters
+00c68a50   WARN SHARED_HEADER_AVAILABLE CEAXListener (engine/CEAXListener.h)
+00c68a50   RELOCATION_MATCH PASS   SetEnvironment
+
+WINS: 2
+  00c67c00 RELOCATION_MATCH CEAXBuffer::?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z
+  00c68a50 RELOCATION_MATCH CEAXListener::?SetEnvironment@CEAXListener@@QAEJKK@Z

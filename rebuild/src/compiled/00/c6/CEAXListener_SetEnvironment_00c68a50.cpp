@@ -197,30 +197,7 @@ __declspec(noinline) long CEAXListener::SetRoom(unsigned long slot, long value)
     return 0;
 }
 // ---- 00c633c0 (CEAXListener_SetDecayTime_00c633c0.cpp) ----
-__declspec(noinline) long CEAXListener::SetDecayTime(unsigned long slot, float value, bool record, bool clamp)
-{
-    if (ClampFloatProperty(&value, 0.1f, 20.0f, clamp) < 0)
-    {
-        m_lastError = -2;
-        return -3;
-    }
-    if (record)
-    {
-        m_decayTimeBase[slot] = value;
-        m_decayTimeSize[slot] = m_reverb[slot].flEnvironmentSize;
-    }
-    float& stored = m_reverb[slot].flDecayTime;
-    if (stored != value)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.flDecayTime = value;
-            m_dirty |= 0x40;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c63480 (CEAXListener_SetDecayHFRatio_00c63480.cpp) ----
 __declspec(noinline) long CEAXListener::SetDecayHFRatio(unsigned long slot, float value)
 {
@@ -287,52 +264,14 @@ __declspec(noinline) long CEAXListener::SetReflections(unsigned long slot, long 
     return 0;
 }
 // ---- 00c63690 (CEAXListener_SetReflectionsDelay_00c63690.cpp) ----
-__declspec(noinline) long CEAXListener::SetReflectionsDelay(unsigned long slot, float value, bool record, bool clamp)
-{
-    if (ClampFloatProperty(&value, 0.0f, 0.3f, clamp) < 0)
-    {
-        m_lastError = -2;
-        return -3;
-    }
-    if (record)
-    {
-        m_reflectionsDelayBase[slot] = value;
-        m_reflectionsDelaySize[slot] = m_reverb[slot].flEnvironmentSize;
-    }
-    float& stored = m_reverb[slot].flReflectionsDelay;
-    if (stored != value)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.flReflectionsDelay = value;
-            m_dirty |= 0x400;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c63750 (CEAXListener_SetReflectionsPan_00c63750.cpp) ----
 inline bool IsAnyNaN(const _EAXVECTOR& v)
 {
     return _isnan(v.x) || _isnan(v.y) || _isnan(v.z);
 }
 
-__declspec(noinline) long CEAXListener::SetReflectionsPan(unsigned long slot, _EAXVECTOR value)
-{
-    if (IsAnyNaN(value))
-        return -3;
-    _EAXVECTOR& stored = m_reverb[slot].vReflectionsPan;
-    if (memcmp(&stored, &value, sizeof(_EAXVECTOR)) != 0)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.vReflectionsPan = value;
-            m_dirty |= 0x800;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c63810 (CEAXListener_SetReverb_00c63810.cpp) ----
 __declspec(noinline) long CEAXListener::SetReverb(unsigned long slot, long value, bool record, bool clamp)
 {
@@ -359,47 +298,9 @@ __declspec(noinline) long CEAXListener::SetReverb(unsigned long slot, long value
     return 0;
 }
 // ---- 00c638e0 (CEAXListener_SetReverbDelay_00c638e0.cpp) ----
-__declspec(noinline) long CEAXListener::SetReverbDelay(unsigned long slot, float value, bool record, bool clamp)
-{
-    if (ClampFloatProperty(&value, 0.0f, 0.1f, clamp) < 0)
-    {
-        m_lastError = -2;
-        return -3;
-    }
-    if (record)
-    {
-        m_reverbDelayBase[slot] = value;
-        m_reverbDelaySize[slot] = m_reverb[slot].flEnvironmentSize;
-    }
-    float& stored = m_reverb[slot].flReverbDelay;
-    if (stored != value)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.flReverbDelay = value;
-            m_dirty |= 0x2000;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c639a0 (CEAXListener_SetReverbPan_00c639a0.cpp) ----
-__declspec(noinline) long CEAXListener::SetReverbPan(unsigned long slot, _EAXVECTOR value)
-{
-    if (IsAnyNaN(value))
-        return -3;
-    _EAXVECTOR& stored = m_reverb[slot].vReverbPan;
-    if (memcmp(&stored, &value, sizeof(_EAXVECTOR)) != 0)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.vReverbPan = value;
-            m_dirty |= 0x4000;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c631e0 (CEAXListener_SetEnvironmentDiffusion_00c631e0.cpp) ----
 __declspec(noinline) long CEAXListener::SetEnvironmentDiffusion(unsigned long slot, float value)
 {
@@ -421,30 +322,7 @@ __declspec(noinline) long CEAXListener::SetEnvironmentDiffusion(unsigned long sl
     return 0;
 }
 // ---- 00c63a60 (CEAXListener_SetEchoTime_00c63a60.cpp) ----
-__declspec(noinline) long CEAXListener::SetEchoTime(unsigned long slot, float value, bool record, bool clamp)
-{
-    if (ClampFloatProperty(&value, 0.075f, 0.25f, clamp) < 0)
-    {
-        m_lastError = -2;
-        return -3;
-    }
-    if (record)
-    {
-        m_echoTimeBase[slot] = value;
-        m_echoTimeSize[slot] = m_reverb[slot].flEnvironmentSize;
-    }
-    float& stored = m_reverb[slot].flEchoTime;
-    if (stored != value)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.flEchoTime = value;
-            m_dirty |= 0x8000;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c63b20 (CEAXListener_SetEchoDepth_00c63b20.cpp) ----
 __declspec(noinline) long CEAXListener::SetEchoDepth(unsigned long slot, float value)
 {
@@ -466,30 +344,7 @@ __declspec(noinline) long CEAXListener::SetEchoDepth(unsigned long slot, float v
     return 0;
 }
 // ---- 00c63bc0 (CEAXListener_SetModulationTime_00c63bc0.cpp) ----
-__declspec(noinline) long CEAXListener::SetModulationTime(unsigned long slot, float value, bool record, bool clamp)
-{
-    if (ClampFloatProperty(&value, 0.04f, 4.0f, clamp) < 0)
-    {
-        m_lastError = -2;
-        return -3;
-    }
-    if (record)
-    {
-        m_modulationTimeBase[slot] = value;
-        m_modulationTimeSize[slot] = m_reverb[slot].flEnvironmentSize;
-    }
-    float& stored = m_reverb[slot].flModulationTime;
-    if (stored != value)
-    {
-        stored = value;
-        if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-        {
-            m_committed.flModulationTime = value;
-            m_dirty |= 0x20000;
-        }
-    }
-    return 0;
-}
+
 // ---- 00c63c80 (CEAXListener_SetModulationDepth_00c63c80.cpp) ----
 __declspec(noinline) long CEAXListener::SetModulationDepth(unsigned long slot, float value)
 {
@@ -781,58 +636,7 @@ __declspec(noinline) long CEAXListener::SetReverbFlags(unsigned long slot, unsig
     return result;
 }
 // ---- 00c677c0 (00c677c0.cpp) ----
-__declspec(noinline) long CEAXListener::SetEnvironmentSize(unsigned long slot, float value)
-{
-    if (value < 1.0f || value > 100.0f)
-    {
-        m_lastError = -2;
-        return -3;
-    }
-    float& stored = m_reverb[slot].flEnvironmentSize;
-    if (stored == value)
-        return 0;
-    stored = value;
-    if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-    {
-        m_committed.flEnvironmentSize = value;
-        m_dirty |= 2;
-    }
-    unsigned long& flags = m_reverb[slot].ulFlags;
-    if (flags & 1)
-        SetDecayTime(slot, m_decayTimeBase[slot] / m_decayTimeSize[slot] * value, false, true);
-    if ((flags & 2) && (flags & 4))
-        SetReflections(slot, (long)(m_reflectionsBase[slot] - GainToMillibels(value / m_reflectionsSize[slot])), false, true);
-    if (flags & 4)
-        SetReflectionsDelay(slot, m_reflectionsDelayBase[slot] / m_reflectionsDelaySize[slot] * value, false, true);
-    if (flags & 8)
-    {
-        float scale = 1.0f;
-        if (!(flags & 1))
-            scale = 1.5f;
-        long reverb = (long)(m_reverbBase[slot] - GainToMillibels(value / m_reverbSize[slot]) * scale);
-        if (reverb < -10000)
-            reverb = -10000;
-        else if (reverb > 2000)
-            reverb = 2000;
-        long& storedReverb = m_reverb[slot].lReverb;
-        if (storedReverb != reverb)
-        {
-            storedReverb = reverb;
-            if (m_primarySlot == slot && (m_slots[slot].ulFlags & 1))
-            {
-                m_committed.lReverb = reverb;
-                m_dirty |= 0x1000;
-            }
-        }
-    }
-    if (flags & 0x10)
-        SetReverbDelay(slot, m_reverbDelayBase[slot] / m_reverbDelaySize[slot] * value, false, true);
-    if (flags & 0x40)
-        SetEchoTime(slot, m_echoTimeBase[slot] / m_echoTimeSize[slot] * value, false, true);
-    if (flags & 0x80)
-        SetModulationTime(slot, m_modulationTimeBase[slot] / m_modulationTimeSize[slot] * value, false, true);
-    return 0;
-}
+
 // ---- 00c63f90 (CEAXListener_SetDecayTimeScale_00c63f90.cpp) ----
 // ---- 00c64020 (CEAXListener_SetReflectionsScale_00c64020.cpp) ----
 // ---- 00c640b0 (CEAXListener_SetReflectionsDelayScale_00c640b0.cpp) ----

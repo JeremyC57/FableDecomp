@@ -84,18 +84,7 @@ __declspec(noinline) long CEAXBuffer::SetDirect(long direct)
     }
     return 0;
 }
-__declspec(noinline) long CEAXBuffer::SetDirectHF(long directHF)
-{
-    if (directHF < -10000 || directHF > 0) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (directHF != m_current.lDirectHF) {
-        m_current.lDirectHF = m_deferred.lDirectHF = directHF;
-        m_dirty |= 0x10;
-    }
-    return 0;
-}
+
 __declspec(noinline) long CEAXBuffer::SetRoom(long room)
 {
     if (room < -10000 || room > 1000) {
@@ -120,18 +109,7 @@ __declspec(noinline) long CEAXBuffer::SetRoomHF(long value)
     }
     return 0;
 }
-__declspec(noinline) long CEAXBuffer::SetObstruction(long obstruction)
-{
-    if (obstruction < -10000 || obstruction > 0) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (obstruction != m_current.lObstruction) {
-        m_current.lObstruction = m_deferred.lObstruction = obstruction;
-        m_dirty |= 0x80;
-    }
-    return 0;
-}
+
 __declspec(noinline) long CEAXBuffer::SetObstructionLFRatio(float ratio)
 {
     if (ratio < 0.0f || ratio > 1.0f) {
@@ -156,66 +134,11 @@ __declspec(noinline) long CEAXBuffer::SetOcclusion(long value)
     }
     return 0;
 }
-__declspec(noinline) long CEAXBuffer::SetOcclusionLFRatio(float ratio)
-{
-    if (ratio < 0.0f || ratio > 1.0f) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (ratio != m_current.flOcclusionLFRatio) {
-        m_current.flOcclusionLFRatio = ratio;
-        m_dirty |= 0x400000;
-    }
-    return 0;
-}
-__declspec(noinline) long CEAXBuffer::SetOcclusionRoomRatio(float ratio)
-{
-    if (ratio < 0.0f || ratio > 10.0f) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (ratio != m_current.flOcclusionRoomRatio) {
-        m_current.flOcclusionRoomRatio = ratio;
-        m_dirty |= 0x400000;
-    }
-    return 0;
-}
-__declspec(noinline) long CEAXBuffer::SetOcclusionDirectRatio(float ratio)
-{
-    if (ratio < 0.0f || ratio > 10.0f) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (ratio != m_current.flOcclusionDirectRatio) {
-        m_current.flOcclusionDirectRatio = ratio;
-        m_dirty |= 0x400000;
-    }
-    return 0;
-}
-__declspec(noinline) long CEAXBuffer::SetExclusion(long value)
-{
-    if (value < -10000 || value > 0) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (value != m_current.lExclusion) {
-        m_current.lExclusion = value;
-        m_dirty |= 0x400000;
-    }
-    return 0;
-}
-__declspec(noinline) long CEAXBuffer::SetExclusionLFRatio(float ratio)
-{
-    if (ratio < 0.0f || ratio > 1.0f) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (ratio != m_current.flExclusionLFRatio) {
-        m_current.flExclusionLFRatio = ratio;
-        m_dirty |= 0x400000;
-    }
-    return 0;
-}
+
+
+
+
+
 __declspec(noinline) long CEAXBuffer::SetOutsideVolumeHF(long outsideVolumeHF)
 {
     if (outsideVolumeHF < -10000 || outsideVolumeHF > 0) {
@@ -228,18 +151,7 @@ __declspec(noinline) long CEAXBuffer::SetOutsideVolumeHF(long outsideVolumeHF)
     }
     return 0;
 }
-__declspec(noinline) long CEAXBuffer::SetDopplerFactor(float factor)
-{
-    if (factor < 0.0f || factor > 10.0f) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (factor != m_current.flDopplerFactor) {
-        m_current.flDopplerFactor = m_deferred.flDopplerFactor = factor;
-        m_dirty |= 0x10000;
-    }
-    return 0;
-}
+
 __declspec(noinline) long CEAXBuffer::SetRolloffFactor(float factor)
 {
     if (factor < 0.0f || factor > 10.0f) {
@@ -264,30 +176,8 @@ __declspec(noinline) long CEAXBuffer::SetRoomRolloffFactor(float factor)
     }
     return 0;
 }
-__declspec(noinline) long CEAXBuffer::SetAirAbsorptionFactor(float factor)
-{
-    if (factor < 0.0f || factor > 10.0f) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (factor != m_current.flAirAbsorptionFactor) {
-        m_current.flAirAbsorptionFactor = m_deferred.flAirAbsorptionFactor = factor;
-        m_dirty |= 0x80000;
-    }
-    return 0;
-}
-__declspec(noinline) long CEAXBuffer::SetFlags(unsigned long flags)
-{
-    if (flags & ~7UL) {
-        m_pContext->m_lastError = -2;
-        return -3;
-    }
-    if (flags != m_current.ulFlags) {
-        m_current.ulFlags = m_deferred.ulFlags = flags;
-        m_dirty |= 0x100000;
-    }
-    return 0;
-}
+
+
 
 long CEAXBuffer::SetAllParameters(const _EAXSOURCEPROPERTIES* value)
 {

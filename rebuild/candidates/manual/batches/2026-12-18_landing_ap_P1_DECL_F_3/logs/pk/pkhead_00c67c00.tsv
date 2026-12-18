@@ -1,0 +1,19 @@
+# leaf ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z  source_a=yes  
+EQ	EQ	00c649c0	a,b	strong	62	62	y	y	?SetDirect@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64a00	a,b	strong	59	59	y	y	?SetDirectHF@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64a40	a,b	strong	59	59	y	y	?SetRoom@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64a80	a,b	strong	56	56	y	y	?SetRoomHF@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64ac0	a,b	strong	62	62	y	y	?SetObstruction@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64b00	a,b	strong	102	102	y	y	?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64b70	a,b	strong	56	56	y	y	?SetOcclusion@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64bb0	a,b	strong	90	90	y	y	?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64c10	a,b	strong	90	90	y	y	?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64c70	a,b	strong	90	90	y	y	?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64cd0	a,b	strong	56	56	y	y	?SetExclusion@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64d10	a,b	strong	90	90	y	y	?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64d70	a,b	strong	62	62	y	y	?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64db0	a,b	strong	102	102	y	y	?SetDopplerFactor@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64e20	a,b	strong	102	102	y	y	?SetRolloffFactor@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64e90	a,b	strong	102	102	y	y	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64f00	a,b	strong	102	102	y	y	?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64f70	a,b	strong	58	58	y	y	?SetFlags@CEAXBuffer@@QAEJK@Z

@@ -1,0 +1,9 @@
+# leaf ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z  source_a=yes  
+EQ	EQ	00c649c0	a,b	strong	62	62	y	y	?SetDirect@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64a40	a,b	strong	59	59	y	y	?SetRoom@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64a80	a,b	strong	56	56	y	y	?SetRoomHF@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64b00	a,b	strong	102	102	y	y	?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64b70	a,b	strong	56	56	y	y	?SetOcclusion@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64d70	a,b	strong	62	62	y	y	?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z
+EQ	EQ	00c64e20	a,b	strong	102	102	y	y	?SetRolloffFactor@CEAXBuffer@@QAEJM@Z
+EQ	EQ	00c64e90	a,b	strong	102	102	y	y	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z

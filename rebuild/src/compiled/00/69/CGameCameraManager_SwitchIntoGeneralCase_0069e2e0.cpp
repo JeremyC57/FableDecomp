@@ -29,10 +29,7 @@ namespace {extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF;}
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-NCameraModes::CStringAndCage::CStringAndCage(CGameCameraManager& manager,const CDefPointer<const CCameraModeDef>& definition,
- float string_length,float cage_radius,float height_offset,bool auto_go_behind,float auto_go_behind_time,float fov)
- :CStringAndCageBase(manager,definition,string_length,cage_radius,height_offset),AutoGoBehind(auto_go_behind),AutoGoBehindTime(auto_go_behind_time)
-{DefaultFOV=fov;}
+
 template<class T>void CCountedPointer<T>::Reset(T* data)
 {
  ReleaseData();
