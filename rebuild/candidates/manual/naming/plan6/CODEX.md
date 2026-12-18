@@ -8,6 +8,26 @@ reference for setup, naming rules, the checks and the kit format; where they giv
 it**. `plan5/...` and `plan6/...` below mean `rebuild/candidates/manual/naming/plan5/...` and `.../plan6/...`; every other path is from the repo root. Everything you need is on `FullDecomp`:
 you pull, you never push, and you return kits through the owner.
 
+## 0. PLAN7 update (2026-12-18 evening): read this first
+
+`plan7/PLAN7.md` replaces PLAN6's order and producers for the Claude lanes. For you, everything below stays as written, with these
+changes:
+- **Two Claude producers, not three:** Q1 (PLAN5 lane A, `plan7/queue/Q1.tsv`) and Q2 (lanes C and B, `plan7/queue/Q2.tsv`). Both may
+  stage rows of lanes A, B and C. Your units, `plan5/RESERVED.tsv` CODEX lines and your rows stay yours alone, as before.
+- **Hand-offs for you** (in `plan7/handoff/`, fold them in where your own order reaches the rows):
+  1. `CODEX_C3D970.md`: 0x00C3D970 becomes an Option S thin row of 0x00C3DFD0 (coordinator ruling). The proven body, decision lines and
+     evidence are in the file. The same file covers 0x00C3F660 / 0x00C3F7B0. Their tracker agree_pdb name `??0C3DAnimationUtil@@QAE@XZ`
+     and the map's `??_7C3DAnimationUtil` at 0x012B5D40 / 0x012B5DE0 come from a propagated label. Those rows are the
+     CSalMixerLimiter MMX / SSE2 constructor copies. Read vftable slot 0 and check for a retail scalar deleting body before porting.
+  2. `CODEX_BINDER_ROWS.tsv`: 60 Claude records whose binder port needs one of your rows (binder row, record, PDB spelling). Make the
+     binder edit in your next kit that touches the row, or release the row by name in your STATUS.md; the coordinator then moves its
+     RESERVED line.
+  3. Blocker: your C10 row 0x0055A3D0 blocks Claude's 0x0055AC90. Land it, or say in STATUS.md that it is released.
+- **Your 148 proposal folders from package 05** (2,735 proposals) are yours to stage. Use kits of up to 40 assignments and send a package
+  once it holds three kits or more; the landing queue takes them the hour they arrive. Package 05 landed 10 of 10 kits.
+- Status at the replan: done 65.81 %, named including best guesses 70.45 % (`naming/status/SUMMARY.md`). Your units hold 3,535 of the
+  4,030 records that have no name in any source. The best-guess route there is the largest single lever left on the named total.
+
 ## 1. What is yours
 
 - **Your units:** `rebuild/candidates/manual/naming/plan6/queue/codex.tsv`. Columns `unit`, `route`, `count`, `est_moves`,

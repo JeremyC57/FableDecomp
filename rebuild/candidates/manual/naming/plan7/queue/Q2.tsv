@@ -1,0 +1,615 @@
+order	unit	routes	addresses	est_moves	notes
+1	class:NCreatureMode	R6,A6,G5,H3,T1	0073da30 00740400 00740640 00742930 00743000 00743120 00743fc0 00743fe0 0085f0c0 008c35d0 008c3700 008cc180 008d7580 008d7ca0 008d82b0 008d84f0 008d8620 008e1150 008e37a0 008e3a00 0094b530	9	dense class unit: hport first pass, then hand ports in one kit
+2	pilot:PILOT-T2	T40	see plan7/queue/PILOTS.tsv	10	STLport spelling (R7d / R7e); under 10 moves: documented stand-ins
+3	class:CThing	R8,A5,H1	0048bc40 004c72d0 004c74f0 004c7930 004c79a0 004c79d0 004c7ab0 004c7c40 004c7e10 004c7e50 004c9840 004c9b80 004c9c40 004c9d60	6	dense class unit: hport first pass, then hand ports in one kit
+4	pilot:PILOT-D6	S40	see plan7/queue/PILOTS.tsv	20	shared stand-in names; owner: continue at 20 or more moves
+5	class:NParticleEngine	R11,G1,T1,N1	00ae8bf0 00aecb80 00af0380 00af10e0 00af1600 00af21e0 00af5900 00af7c10 00af8620 00af8ad0 00afbbd0 00b017f0 00b1aeb0 013d2e2c	6	dense class unit: hport first pass, then hand ports in one kit
+6	class:CThingCreatureBase	R7,A2,H2	00661a60 00661d20 00661ec0 00661ff0 00662020 00662550 00662a00 00662ef0 00662fa0 006644f0 006668a0	5	dense class unit: hport first pass, then hand ports in one kit
+7	class:CPlayer	R5,A5	00487b80 00487bd0 00487c20 00487cf0 00487fb0 00489d40 0048a070 00633670 00634160 00636e50	4	dense class unit: hport first pass, then hand ports in one kit
+8	class:CQuestManager	R4,A4,H2	004af280 004af670 004b02f0 004b0540 004b0d30 004b1110 004b1340 004b1450 004b14f0 004b9b90	4	dense class unit: hport first pass, then hand ports in one kit
+9	class:CAIStateGroupBase	R7,T1,H1	008fcf40 008fcf90 008fcfa0 0097d6f0 0097e380 00980770 00980bd0 009812c0 00981350	4	dense class unit: hport first pass, then hand ports in one kit
+10	class:CTCInventoryAbilities	R5,A2,H1,T1	005edcef 005edd04 005edea3 005edeeb 005ee02e 005eedcf 005eef84 005eefb7 005f4519	4	dense class unit: hport first pass, then hand ports in one kit
+11	class:NUISystem	R7,N2	0041ab40 004317d0 0045a133 0052ccf0 0053fd00 00555390 0055aba0 005954ad 006250b0	4	dense class unit: hport first pass, then hand ports in one kit
+12	class:CThingAICreature	A4,R3,H1	006d5ab0 006d5ac0 006d5ae0 008300d0 008300e0 008300f0 008302d0 008302e0	4	dense class unit: hport first pass, then hand ports in one kit
+13	class:CUserProfileManager	R4,A2,H2	00406800 004069e0 00406f70 004071c0 00407370 00407cd0 00408c90 0040d2a0	4	dense class unit: hport first pass, then hand ports in one kit
+14	class:CWorld	R4,A4	0048db13 0049d4b0 0049d880 0049dec0 0049e200 0049e220 0049e7c0 004a08d0	4	dense class unit: hport first pass, then hand ports in one kit
+15	class:VCCharString	R4,T4	0040e1e0 0042d131 0042d45d 00432ee9 00433227 00721640 00cd39b1 00cd3d2e	4	dense class unit: hport first pass, then hand ports in one kit
+16	class:CAIBrain	R4,A2,H1	0088b870 0088b9e0 0088ba40 0088bac0 0088bb60 0088bbb0 0088bcb0	3	dense class unit: hport first pass, then hand ports in one kit
+17	class:CBankFile	R3,H3,T1	009cbb80 009cbb90 009cc350 009cc9f0 009ccb20 009ccdc0 009ce360	3	dense class unit: hport first pass, then hand ports in one kit
+18	class:CPlayerGui	R7	004374d0 00437800 004378e0 00437ff0 00438440 00438570 0043a2a0	3	dense class unit: hport first pass, then hand ports in one kit
+19	class:CTCInventoryExperience	A4,R3	0056e5de 0056ed08 00572636 00572672 00572689 0057462c 0057463b	3	dense class unit: hport first pass, then hand ports in one kit
+20	class:CTCTavernGame	R3,A2,H2	005e9a60 005e9aa0 005e9c30 005ea000 005ea400 005eb080 005eb9e0	3	dense class unit: hport first pass, then hand ports in one kit
+21	class:CTCVillage	A4,R2,H1	00658e09 006590d4 006590e4 006590f4 00659efc 0065b349 00933280	3	dense class unit: hport first pass, then hand ports in one kit
+22	class:CCreatureActionBase	R4,A1,H1	00692380 006924b0 006925a0 00692620 00692950 00694430	3	dense class unit: hport first pass, then hand ports in one kit
+23	class:CTCPerceiveThing	R4,A2	00661600 00744440 00744730 007449b0 007449e0 00744d00	3	dense class unit: hport first pass, then hand ports in one kit
+24	class:CDataInputStream	A4,R1	00405fa0 00994c80 00994d20 00995770 00995fb0	2	dense class unit: hport first pass, then hand ports in one kit
+25	class:CPixelFormat	R3,H1,A1	009e3800 009e3820 009e3830 009e3940 009e3970	2	dense class unit: hport first pass, then hand ports in one kit
+26	class:CScriptGameResourceObjectScriptedThingBase	A4,R1	007e7400 007e7430 007e7440 007e7450 007e7460	2	dense class unit: hport first pass, then hand ports in one kit
+27	class:NGameText	R3,G1,T1	009c8250 009c87c0 009cae60 009cb350 009cb840	2	dense class unit: hport first pass, then hand ports in one kit
+28	class:NThingShot	R4,N1	004dc991 004dca62 007bf2b0 007c0ad0 007c0e80	2	dense class unit: hport first pass, then hand ports in one kit
+29	class:CCompressorZlib	A2,R2	00a3a7f0 00a3a8c0 00a3ab90 00a3add0	2	dense class unit: hport first pass, then hand ports in one kit
+30	class:CDisplayManager	R3,A1	009be8f0 009bef80 009bf5e0 009bf7e0	2	dense class unit: hport first pass, then hand ports in one kit
+31	class:CEngineResourceManager	A3,R1	00b3b240 00b3b6d0 00b3b870 00b3ec90	2	dense class unit: hport first pass, then hand ports in one kit
+32	class:CEnvironmentSpellEffectInterpolator	H2,A2	006b8310 006b8350 006b8370 006b8730	2	dense class unit: hport first pass, then hand ports in one kit
+33	class:CGamePlayerInterface	R3,A1	00445b90 00445ba0 00445bb0 00446720	2	dense class unit: hport first pass, then hand ports in one kit
+34	class:CLandscapeBackgroundPatch	A4	00be63f0 00be65a0 00be8db0 00be8dc0	2	dense class unit: hport first pass, then hand ports in one kit
+35	class:CMiniMapDisplay	A3,R1	00829a30 0082b7c0 0082be60 0082c060	2	dense class unit: hport first pass, then hand ports in one kit
+36	class:CShaderResource	A3,R1	00a5d4d0 00a5d4e0 00a5d4f0 00a5d5f0	2	dense class unit: hport first pass, then hand ports in one kit
+37	class:CSystemManager	R2,A2	009a4fb0 009a52b0 009a52c0 009a6610	2	dense class unit: hport first pass, then hand ports in one kit
+38	class:CTCCarrying	R4	006a15a0 006a1620 006a22d0 006a23e0	2	dense class unit: hport first pass, then hand ports in one kit
+39	class:CTCCombat	R2,H1,A1	007331e0 00733690 00734190 007352d0	2	dense class unit: hport first pass, then hand ports in one kit
+40	class:CTCInventoryMap	R2,A1,H1	005fbd20 005fc840 005fd0f0 005fd1d0	2	dense class unit: hport first pass, then hand ports in one kit
+41	class:CTCKraken	R2,H1,T1	007fb150 007fb1c0 007fb270 007fc820	2	dense class unit: hport first pass, then hand ports in one kit
+42	class:CThingManager	A3,R1	0051df60 0051df70 0051dff0 00520c80	2	dense class unit: hport first pass, then hand ports in one kit
+43	class:VCThingCreatureBase	R2,T2	007197c0 007fdb10 0091a750 0123e7d8	2	dense class unit: hport first pass, then hand ports in one kit
+44	class:C3DMeshFileMaterialChunk	R2,A1	00abfcd0 00ac0e50 00ac0ee0	1	dense class unit: hport first pass, then hand ports in one kit
+45	class:CAIStateGroup_WorkAtSchool	A2,R1	009426d0 00942820 009428a0	1	dense class unit: hport first pass, then hand ports in one kit
+46	class:CBankFileAsyncData	R2,A1	009d5620 009d5630 009d68a0	1	dense class unit: hport first pass, then hand ports in one kit
+47	class:CCharString	R2,N1	0099e5f0 0099eaf0 0099f390	1	dense class unit: hport first pass, then hand ports in one kit
+48	class:CCombatActionBase	R3	00857520 00859a20 00859ef0	1	dense class unit: hport first pass, then hand ports in one kit
+49	class:CDataOutputStream	R2,A1	00993eb0 00993f90 00996970	1	dense class unit: hport first pass, then hand ports in one kit
+50	class:CDiskFileWin32	R3	0099a6a0 0099a920 0099aa90	1	dense class unit: hport first pass, then hand ports in one kit
+51	class:CEnginePrimitiveOcclusionManager	A2,R1	00b2f7c0 00b2f8e0 00b2fac0	1	dense class unit: hport first pass, then hand ports in one kit
+52	class:CEnginePrimitiveRenderer	R1,T1,A1	00b321b0 00b32230 00b32f70	1	dense class unit: hport first pass, then hand ports in one kit
+53	class:CEngineScreenEffectDisplacementRenderer	R2,A1	00b87680 00b87870 00b88ed0	1	dense class unit: hport first pass, then hand ports in one kit
+54	class:CEngineSkyRenderer	R2,A1	00b64550 00b66190 00b662f0	1	dense class unit: hport first pass, then hand ports in one kit
+55	class:CPlayerManager	A2,R1	00449910 00449b40 0044a2a0	1	dense class unit: hport first pass, then hand ports in one kit
+56	class:CRenderManagerCore	A1,R1,H1	00a0a940 00a0aa70 00a0ab50	1	dense class unit: hport first pass, then hand ports in one kit
+57	class:CRenderStateManager	R3	00a04630 00a05840 00a059e0	1	dense class unit: hport first pass, then hand ports in one kit
+58	class:CResourceBank	H2,R1	009fc380 009fc410 009fc430	1	dense class unit: hport first pass, then hand ports in one kit
+59	class:CTCAIScratchpad	R2,T1	008ae660 008aeac0 013bae50	1	dense class unit: hport first pass, then hand ports in one kit
+60	class:CTCAISummon	A1,R1,T1	007fde60 007fdeb0 013baf14	1	dense class unit: hport first pass, then hand ports in one kit
+61	class:CTCCreatureModeManager	R1,T1,H1	0073acc0 0073afc0 0073eac0	1	dense class unit: hport first pass, then hand ports in one kit
+62	class:CTCDoor	R2,A1	007308f0 00730dd0 00730f90	1	dense class unit: hport first pass, then hand ports in one kit
+63	class:CTCHeroOnlineScoreboard	T2,H1	0055f710 0055fb80 00560bb0	1	dense class unit: hport first pass, then hand ports in one kit
+64	class:CTCInventoryClothing	R2,A1	005b406d 005b43a2 005b6881	1	dense class unit: hport first pass, then hand ports in one kit
+65	class:CTCInventoryStats	R2,A1	005cc862 005cc9ad 005ccbbd	1	dense class unit: hport first pass, then hand ports in one kit
+66	class:CTCRandomAppearanceMorph	R1,A1,T1	00727c20 007280c0 007283f0	1	dense class unit: hport first pass, then hand ports in one kit
+67	class:CTCWillLightning	A2,R1	0079f680 0079f910 007a0770	1	dense class unit: hport first pass, then hand ports in one kit
+68	class:CThreadedFileManager	R2,A1	0098ebc0 0098eff0 0098f1e0	1	dense class unit: hport first pass, then hand ports in one kit
+69	class:LHNetworkLib	R3	008410d0 008f9780 0090aa40	1	dense class unit: hport first pass, then hand ports in one kit
+70	class:NAnimationEvents	T2,N1	006f90b0 013babb4 013babbc	1	dense class unit: hport first pass, then hand ports in one kit
+71	class:NGraphicAppearance	R3	0077b250 0077b9b0 0077be40	1	dense class unit: hport first pass, then hand ports in one kit
+72	class:NPlayerGui	T2,R1	0064ed06 00651a7e 0065431d	1	dense class unit: hport first pass, then hand ports in one kit
+73	class:VCThing	T2,R1	004a96f0 008e60d0 01238c6c	1	dense class unit: hport first pass, then hand ports in one kit
+74	data:Q2:B7:001	L30	0122d06c 0122e0fc 0122e638 0122f84c 0122ffcc 01230ba0 01230cbc 01231710 01232484 012354d0 01238c8c 01239a8c 01241064 0124356c 012439dc 01245974 01246044 01247330 01247338 0124735c 01248034 0124803c 01248064 0124b01c 0124b024 0124b04c 0124b2a8 0124b2b0 0124b2d4 0124b520	12	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+75	data:Q2:B7:002	L30	0124b528 0124b54c 0124b7b4 0124b7bc 0124b7e4 0124bd00 0124bd08 0124bd2c 0124f11c 0124f2c4 012554e0 01257a9c 0125a46c 0125a518 0125b6d0 0125b718 0125c37c 0125c818 0126008c 01265520 0126653c 01268c24 0126cb54 0127094c 012723d8 01272494 01276c2c 01288230 0128d7bc 0129aaf4	12	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+76	data:Q2:B7:003	L30	0123543c 012673cc 01267bbc 01267e78 0129ab38 0129b528 0129b8a0 0129b8b4 0129ba40 0129c82c 0129c89c 0129d568 0129dfb0 0129dfb8 0129e46c 0129e474 0129e4f0 0129f380 012a2544 012a69ec 012a7df0 012a803c 012a835c 01301cd4 01375550 0138306c 013b8384 013b8388 013b8a04 013bc870	12	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+77	data:Q2:B7:004	L16	013b8648 013b86a0 013b8a1c 013ba8b4 013bca28 013ca828 013cb508 013d2838 013d2880 013d28d4 013d28d8 01436e48 01436e98 01436ea8 01436eac 0143bac4	6	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+78	data:Q2:C3:001	L15	01382438 013b7d60 013b7d64 013b89bc 013b8a54 013baafc 013badfc 013bae00 013ca618 013ca7d4 013ca868 013ca8a0 013d2e0c 01436e54 01436e68	6	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+79	data:Q2:D3:001	L10	0122dc6c 0129f19c 01399504 01399514 013b8690 013b8698 013bb68c 013bca18 013cb2f0 0143e964	4	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+80	data:Q2:B9:001	L2	012b5d40 012b5de0	1	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+81	data:Q2:C2:001	L1	0129f38c	0	data / vftable names with a target (P4B_EP recipe, respell_batch --headers)
+82	batch:Q2:R:B5:001	R20	00430300 00431ed0 00431f10 00433670 004381b0 0045473f 0045c54e 00463950 0046ee2d 004bb600 004be4e0 004c73b0 004cc340 004d1d50 004ddf6f 00516e10 005bc499 005bfa8e 005c2996 005fa740	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+83	batch:Q2:R:B5:002	R20	00619560 00657037 006661b0 00686830 00693ef0 006aa230 006f96c0 0073ac50 008320c0 00838a00 008405f0 00840740 00840b60 00877c40 00881780 0088bbe0 008abed0 00902f71 0090e090 00910cf0	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+84	batch:Q2:R:B5:003	R20	0091a5b0 00937420 00937690 00939c60 0098d710 0098e690 0099a380 0099a430 0099b510 0099b720 0099e4b0 0099e960 0099eae0 0099ec30 009a7b70 009d61f0 009d6490 009ecf30 009fc550 00a01820	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+85	batch:Q2:R:B5:004	R20	009130d0 00998570 00a23ce0 00a26860 00a44620 00a5eb70 00a996d0 00a9a900 00ac27a0 00ae3670 00af5770 00b42e70 00b621a0 00b81cf0 00bc5e90 00bd9ed0 00beb550 00bf8c10 00cbfb7d 00f35b40	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+86	batch:Q2:R:B5:005	R20	00415fc1 0044fc00 0070b460 0070b470 007eab90 00851b50 00861d00 0090ca60 009ba790 009e41b0 009e9390 009fe6c0 00a01b50 00a03bb0 00a2b630 00a446a0 00ac1ee0 00b59750 00be0400 00cb7e50	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+87	batch:Q2:R:B5:006	R20	0040dce0 0042b0a2 0056e0e0 005d9710 005d98b0 00625940 006e0f10 0071a430 007b5680 007e9250 007f7b70 007fd3d0 007fda80 007ffdb0 0080cbf0 0085d0a0 008814c0 009ac7c0 00a63200 00ad84d0	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+88	batch:Q2:R:B5:007	R11	004b9250 0065f7b4 006a2fa0 006d3dc0 0071f930 007be7ea 007ea960 008e3240 008e3eb0 0093cdb0 0096f260	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+89	batch:Q2:R:B4:001	R20	00410de0 00414c90 00436560 004380a0 00454886 0045bc09 0046ee98 004b7980 004ba7a0 004bd200 004bd390 004bde90 0052da20 00579a1c 005bcace 005bd273 005bd4ea 005bdb4d 00654593 00686800	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+90	batch:Q2:R:B4:002	R20	006a7380 006e9200 006f90d0 0074e6b0 007573c0 007a1380 007beff0 007ecfd0 007ed780 007eebe0 008028d0 00826560 00842a80 00842af0 008c9a40 00961ab0 00961b90 0099a2d0 0099ebf0 009a0080	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+91	batch:Q2:R:B4:003	R20	009c8990 009d5eb0 009d9a30 009de890 009fbec0 00a01b10 00a01c10 00a58b50 00a593f0 00a59fd0 00a90560 00a90630 00ab3b10 00af1480 00b16410 00b206b0 00b20ba0 00b20d30 00b3a910 00b59710	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+92	batch:Q2:R:B4:004	R20	0058502d 0084e420 008621a0 00999a30 009d49b0 009d8710 009fbf20 009fbf70 00a01b90 00a0c380 00a25e70 00aa78c0 00aa8830 00baa2b0 00bde390 00bde600 00bdeb50 00ce1110 00e55ce0 00eeec00	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+93	batch:Q2:R:B4:005	R6	00403d20 00462cb0 00463871 0047876b 00518dc0 008648a0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+94	batch:Q2:R:B3:001	R20	0041915a 0044c0c0 0046644c 00471f60 004786cf 004787f6 004ac800 004e0a05 00529ad0 0055ac90 005bc479 005bf00b 005bfac6 005bfc90 005c0511 005dd2e0 0062e900 0062f3b0 0064f885 00651b04	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+95	batch:Q2:R:B3:002	R20	00675b10 006af2b0 006e2710 007e3020 008631a0 00863790 008abf20 008bfa40 008bfce0 008bfd40 008ec850 008fd288 00903046 00905330 0090edc0 00933cc0 00939cb0 00993b20 00996af0 00996b30	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+96	batch:Q2:R:B3:003	R20	0099aed0 0099f600 009a5800 009c8660 009e5200 009eaf80 009f7330 009f9020 00a36f90 00a373b0 00a38500 00a555c0 00a62920 00a629a0 00a780b0 00b38d10 00bded60 00becde0 00cbd510 00e82650	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+97	batch:Q2:R:B3:004	R20	004774d6 005850fd 0065d795 0065d83e 00686900 006a4ba0 006d5850 006e5800 00704730 0077cca0 007b9700 007e4330 007f2360 007f7700 0082d000 008688c0 00a16eb0 00a1b470 00a98470 00be91e0	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+98	batch:Q2:R:B3:005	R1	0065e65f	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+99	batch:Q2:G:E1:001	G20	004016b0 004120c0 00419365 0041977d 004426e0 0044c030 0044f98d 00455e90 0045ce06 0047200d 004e0a32 004ebe96 0062ed20 0067c330 00687df0 007108e0 00718790 0084b330 0088cf00 008fd29b	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+100	batch:Q2:G:E1:002	G17	00902f9d 00991330 009ac870 009be1b0 009d8180 009e4980 009e7bd0 009f0040 00a399e0 00a9ce20 00aafff0 00ab4690 00ac6290 00ae8520 00b44440 00b66e70 00bdaf60	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+101	batch:Q2:T:B7:001	T20	0123156c 01237f14 01238c50 0125a26c 0125a894 0125aaec 0125c29c 0125fee4 0125ffdc 01264bac 0126552c 01275974 01276aec 0129c44c 012a69dc 013b8790 013b89fc 013caa28 013caa40 0143e920	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+102	batch:Q2:T:B7:002	T13	01231c4c 0123e7e0 01244344 0125a858 0125a8a4 0127b4d8 0128b080 0128b088 0128b098 0128b0a0 0128b0a8 0128b0b0 0128b0b8	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+103	batch:Q2:N:B6d:001	N20	0041ce6a 0041e61b 0042d9d0 0044c3ee 00471832 004bfae0 005bcf4c 005bcf51 00640000 00640020 006a7400 006a7530 006a7c00 0073d860 00810f00 00810f10 00815270 008fe094 00a44610 00aed1b0	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+104	batch:Q2:N:B6d:002	N5	00810f50 00810f70 009f8d60 00aed220 00b59730	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+105	batch:Q2:A:B6d:001	A20	00434dc0 0044f969 0045c5ab 0049bb30 006bf7f0 00749dc0 0078be60 007c3070 007c3e90 007cc9b0 007cca80 00815870 008631b0 009945b0 009f16d0 009f16e0 00a0d3c0 00a4b200 00b94a30 00cb7d60	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+106	batch:Q2:A:B6d:002	A5	00453ae0 006a4cf0 007022e0 007ea2b0 008023a0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+107	batch:Q2:N:B6c:001	N20	00594fdb 005bcae3 005be119 00640030 0064a515 006af1e0 006af290 006ebee0 006f9790 0082a230 00857e40 008f82e0 009fdbe0 00a44740 00ae85b0 00af0650 00b20fd0 00bde680 00cfee30 00d3a9b0	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+108	batch:Q2:N:B6c:002	N3	00e57530 00ea4de0 00ed99d0	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+109	batch:Q2:N:B6b:001	N20	004159a0 00453c20 0045d57d 004e05ad 004e0f52 004e189c 004e1a26 005bc450 005bc4df 005bc9c8 005bca87 005bce49 00643e9a 00643f79 0064639c 0064da5c 006af1a0 0072a4a0 00aa7590 00bf2880	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+110	batch:Q2:N:B6b:002	N1	00f36c90	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+111	batch:Q2:T:C6:001	T20	0042b52b 0042d201 00471f97 004b8050 004b8c00 004eb1a8 004ede2b 00519800 00519cd0 0055ecb0 00567240 00614620 00614700 006d7640 0071b690 007a34a0 00943990 00945fd0 009465e0 00beef90	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+112	batch:Q2:T:C6:002	T1	00612d30	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+113	batch:Q2:R:B6c:001	R20	0048d7c0 004d7a76 00644424 0064f6dc 006e9140 009fe440 00a25d20 00ac85d0 00ae8980 00af5870 00b89140 00b89a20 00bddfb0 00bde020 00bfd3b0 00df0b70 00e2a900 00e6af20 00e9a270 00eeed20	3	sparse targeted records: hport first pass; hand only where a header port is one edit
+114	batch:Q2:R:B6b:001	R15	0041cf40 0057b3e2 005bdec1 0066cb00 00702560 0079c660 007e0670 007e0700 00851920 009eb260 009f1f10 00a62980 00ae3330 00be6090 00bfd290	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+115	batch:Q2:T:B8:001	T14	0040fca0 00412c70 0042d5b1 00464ced 0057f109 00594a08 005c12a1 006c7ba0 006c9e40 006d3a30 006e2b70 00711a10 00756540 007ad270	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+116	batch:Q2:T:B6c:001	T13	00454467 00462b4e 007934f0 00798330 0079fe90 009255e0 00925680 00b21450 00b214c0 00bfbe40 00bfbf40 00bfc040 00bfc140	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+117	batch:Q2:T:B6d:001	T10	0045359e 00468ee2 00475dc7 004ab8b0 004e34ec 004e6dd2 00727500 0091a670 00a155c0 00a44a70	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+118	batch:Q2:R:B2:001	R10	0052cab0 00533b50 005bf482 0064a3ed 006ac690 0083efe0 00877840 00aa75c0 00af59a0 00be5bb0	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+119	batch:Q2:R:B6d:001	R10	00401296 00784b20 007a5420 007c3000 007cbee0 008f8210 0099a300 00aa8490 00beaa30 00bfeed8	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+120	batch:Q2:A:B6b:001	A10	0046fe8a 00494380 00788388 0078be70 0079c640 007c5440 0094f090 00970930 00a37300 00a73ce0	2	sparse targeted records: hport first pass; hand only where a header port is one edit
+121	batch:Q2:R:B8:001	R8	0042d1b7 00471e44 00477428 0066bc10 0074da40 00a31790 00a317e0 00cbed82	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+122	batch:Q2:T:B6b:001	T8	005bf2c6 005bfcd9 005f89f2 006d6260 00737ff0 008e8a10 00cde280 00f27bc0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+123	batch:Q2:N:C10:001	N8	0041a8d0 0045704a 004570b7 0045775a 0098f370 00aeefe0 00af58d0 00bdd930	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+124	batch:Q2:R:C6:001	R7	00440730 00440770 004855a3 004b8bb0 00669b50 00693140 009e4710	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+125	batch:Q2:N:C7:001	N7	00557d20 00693dc0 006f9130 006f9640 008f9820 00af3da0 00bdda80	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+126	batch:Q2:N:B6a:001	N6	00857f30 009b02e0 00a2e9a0 00b21dd0 00b423f0 00b98a50	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+127	batch:Q2:A:B6a:001	A6	0056a980 006cf900 00789ab0 009fe550 00b50c80 00bda470	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+128	batch:Q2:A:E3:001	A6	00412070 004354a0 0044c45b 0045473a 0045c549 00b819e0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+129	batch:Q2:N:F1:001	N5	005da6a0 007026a0 008e7a00 00a445d0 00a5d870	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+130	batch:Q2:T:C10:001	T4	0045322c 004543af 00af5690 00b28e40	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+131	batch:Q2:T:C5:001	T4	00568440 006f34b0 0083fb20 00a557e0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+132	batch:Q2:R:B1:001	R4	00686db0 008f1d40 009d5200 00ab6450	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+133	batch:Q2:A:C10:001	A4	0066caf0 0066fa50 006a98d0 00a66760	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+134	batch:Q2:T:C7:001	T4	006f9820 00746260 00a6d090 00becba0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+135	batch:Q2:T:F1:001	T4	0059a238 005be62c 006d8b50 0077c160	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+136	batch:Q2:H:B6d:001	H4	00687d50 0079a610 00bd9af0 00cd3ef0	1	sparse targeted records: hport first pass; hand only where a header port is one edit
+137	batch:Q2:G:A1:001	G3	0067a490 00a009a0 00a44a40	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+138	batch:Q2:T:B6a:001	T3	004c0240 0057ae53 00a3be70	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+139	batch:Q2:H:B6b:001	H3	0048da30 00700820 00868590	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+140	batch:Q2:A:F1:001	A3	007e9410 009f3310 00a5c6e0	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+141	batch:Q2:T:D5:001	T2	0065e37e 00946d80	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+142	batch:Q2:R:C10:001	R2	005bc6d6 00925920	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+143	batch:Q2:T:C3:001	T2	013b8a98 013bb664	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+144	batch:Q2:N:C4:001	N2	0099af00 0099af10	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+145	batch:Q2:G:B6d:001	G2	004ae8d0 00b83fa0	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+146	batch:Q2:T:A2:001	T1	01237f1c	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+147	batch:Q2:N:B1:001	N1	009c7d90	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+148	batch:Q2:T:B3:001	T1	00516180	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+149	batch:Q2:A:B3:001	A1	00f25f10	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+150	batch:Q2:T:B4:001	T1	00ef7ab0	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+151	batch:Q2:R:B9:001	R1	00af5430	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+152	batch:Q2:T:B9:001	T1	01290c64	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+153	batch:Q2:R:A2:001	R1	009d5060	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+154	batch:Q2:A:B1:001	A1	006b93d0	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+155	batch:Q2:T:B5:001	T1	00414ea0	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+156	batch:Q2:H:B6a:001	H1	0071ac70	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+157	batch:Q2:A:B6c:001	A1	00416268	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+158	batch:Q2:R:C7:001	R1	005dad60	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+159	batch:Q2:A:C7:001	A1	0074e240	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+160	batch:Q2:H:C7:001	H1	00b94d30	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+161	batch:Q2:R:D13:001	R1	00838950	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+162	batch:Q2:N:D13:001	N1	00ae8a80	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+163	batch:Q2:T:D3:001	T1	0128d850	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+164	batch:Q2:R:E3:001	R1	00b80790	0	sparse targeted records: hport first pass; hand only where a header port is one edit
+165	bestguess:Q2:E:D1:001	E30	01219e90 01219eb0 0121a040 0121a050 0121a110 0121a11c 0121a137 0121a152 0121a16d 0121a188 0121a1a3 0121a1be 0121a1d9 0121a1f4 0121a211 0121a22e 0121a24b 0121a268 0121a285 0121a2a2 0121a2bf 0121a2f0 0121a350 0121a360 0121a36c 0121a3c0 0121a420 0121a430 0121a440 0121a460	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+166	bestguess:Q2:E:D1:002	E30	0121a4f0 0121a580 0121a630 0121a650 0121a670 0121a6ac 0121a6d0 0121a7ad 0121a7ca 0121a87b 0121a898 0121a8b5 0121a8c1 0121a8de 0121a8fb 0121a918 0121a935 0121a952 0121a96f 0121a98c 0121a9a9 0121a9c6 0121a9e3 0121aa00 0121aa1d 0121aa3a 0121aa57 0121aa74 0121aa91 0121aaae	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+167	bestguess:Q2:E:D1:003	E30	0121aacb 0121aae8 0121ab05 0121ab22 0121ac08 0121ac30 0121ac70 0121aca0 0121acd0 0121ad20 0121ad50 0121ad80 0121adc0 0121adf0 0121ae20 0121ae30 0121ae40 0121ae80 0121ae90 0121ae9c 0121aec0 0121df1c 0121df30 0121df50 0121df70 0121df90 0121dfb0 0121dfc0 0121dfe0 0121e000	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+168	bestguess:Q2:E:D1:004	E30	0121e010 0121e030 0121e070 0121e0b0 0121e180 0121e190 0121e1b0 0121e1d0 0121e260 0121e380 0121e3d0 0121e3e0 0121e3f0 0121e410 0121e420 0121e440 0121e450 0121e460 0121ec80 0121ec90 0121eca0 0121ecc0 0121ece0 0121ed60 0121ed80 0121ee10 0121ee20 0121ee30 0121ee50 0121ee70	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+169	bestguess:Q2:E:D1:005	E30	0121ee90 0121eeb0 0121eed0 0121eef0 0121ef10 0121ef30 0121ef50 0121efa0 0121efc0 0121efe0 0121f000 0121f01d 0121f03a 0121f057 0121f074 0121f0a0 0121f0c0 0121f0e0 0121f120 0121f160 0121f1a0 0121f1e0 0121f220 0121f240 0121f260 0121f2d0 0121f3f0 0121f410 0121f430 0121f470	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+170	bestguess:Q2:E:D1:006	E30	0121f490 0121f4b0 0121f4d0 0121f4f0 0121f530 0121f550 0121f570 0121f5f0 0121f630 0121f640 0121f660 0121f680 0121f6c0 0121f700 0121f740 0121f780 0121f7c0 0121f7e0 0121f810 0121f830 0121f850 01221840 01221860 01221880 012218a0 012218c0 012218e0 01221900 01221920 01221940	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+171	bestguess:Q2:E:D1:007	E30	01221960 01221980 012219a0 012219c0 012219e0 01221a00 01221a20 01221a40 01221a60 01221a80 01221aa0 01221ac0 01221ae0 01221b00 01221b20 01221b40 01221b60 01221b80 01221b90 01221ba0 01221bb0 01221bd0 01221bf0 01221c00 01221c10 01221cc0 01221cd0 01221cf0 01221d00 01223c60	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+172	bestguess:Q2:E:D1:008	E30	01223c80 01223c90 01223cb0 01223cc0 01223ce0 01223d20 01223d40 01223dc0 01223ec0 01223ee0 01223ef0 01223ff0 01224010 01224030 012240a0 012240c0 01224140 01224160 01224170 012241b0 012241c0 01224240 01224290 012242a0 012242b0 012242d0 01224310 01224320 01224340 012243b0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+173	bestguess:Q2:E:D1:009	E30	012243c0 01224420 01224430 01224450 01224470 01224490 012244e0 01224540 01224590 012245e0 012245f0 01224600 01224620 01224630 01224640 01224650 01224660 01224670 012247d0 012247e0 012247f0 01224800 01224810 01224820 01224830 01224850 01224860 01224870 01224880 01224890	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+174	bestguess:Q2:E:D1:010	E30	012248a0 012248b0 012248d0 012248e0 012248f0 01224900 01224910 01224920 01224930 01224940 01224950 01224960 01224970 01224980 01224990 012249a0 012249b0 012249c0 012249d0 012249e0 012249f0 01224a00 01224a10 01224a20 01224a30 01224a40 01224a50 01224a60 01224a70 01224a80	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+175	bestguess:Q2:E:D1:011	E30	01224a90 01224aa0 01224ab0 01224ac0 01224ad0 01224ae0 01224af0 01224b00 01224b20 01224b40 01224b60 01224b80 01224ba0 01224bc0 01224be0 01224c00 01224c20 01224c30 01224c40 01224c6d 01224c99 01224cd0 012289b0 01228b30 01228b70 01228ca0 01228ce0 01228d00 01228d40 01228d80	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+176	bestguess:Q2:E:D1:012	E30	01228df0 01228e44 01228ed8 01229030 01229060 01229090 012290c0 01229120 01229150 01229160 01229170 01229210 01229260 01229280 012292e0 01229340 01229370 01229390 01229400 01229630 01229a10 01229be0 01229c40 01229ca0 01229d00 01229d60 01229dd0 01229de0 01229e10 01229e80	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+177	bestguess:Q2:E:D1:013	E23	01229f30 0122a0a0 0122a100 0122a160 0122a200 0122a2f0 0122a4f0 0122a5e0 0122a7c0 0122a830 0122a900 0122a940 0122a9a0 0122aa40 0122ab10 0122ab30 0122ab50 0122ad60 0122ad80 0122adb0 0122ae40 0122aea0 0122aeb0	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+178	bestguess:Q2:L:C3:001	L30	0122dedc 01238e00 0124f2b8 0125d640 0128f604 0128f608 0129a8e0 0129ba48 0129d25c 012b1eb8 012b5ad8 012b8dc0 012b90d8 013692f8 01369380 0137cf8c 0137cfa4 0137cfd4 0137cfec 01380c34 0139c9f4 013b7ce4 013b8ac8 013b8ad4 013bad00 013bad18 013baff4 013baff8 013bb000 0143cce0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+179	bestguess:Q2:L:C3:002	L30	0137d01c 0137d034 0137e974 0137ea24 01380104 01380c30 013828a0 01382998 01388a7c 013893ac 0138c694 0138cba8 0138e189 01396314 01396dd0 0139c960 0139c974 0139c988 0139c9b8 0139c9d0 0139c9fc 0139ca04 013a3948 013ac74c 013b7d68 013b860c 013b8629 013b8636 013b875c 013b878c	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+180	bestguess:Q2:L:C3:003	L30	013b89c1 013b89e0 013b8acc 013b8ad0 013b8b04 013b8b0c 013b8b10 013b8b38 013b8b3c 013b8b40 013b8b44 013b8b4c 013b8b60 013b8b64 013b8b68 013b8b6c 013b8b70 013b8b74 013b8b78 013b8b7c 013b8b80 013b8b94 013b8ba4 013b8ba8 013b8bac 013b8bb0 013b8bb8 013b8bbc 013b8bc0 013b8bcc	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+181	bestguess:Q2:L:C3:004	L30	013b8be4 013b8bfc 013b8c1c 013b8c50 013b8c60 013ba898 013ba89c 013ba8c8 013ba8ec 013baaf8 013bab00 013bab04 013bab40 013bab90 013bab94 013baba0 013baba4 013babb0 013babc8 013bac20 013bad28 013bad30 013bad34 013bad38 013bad40 013bad80 013bad8c 013bad90 013bad94 013bad98	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+182	bestguess:Q2:L:C3:005	L30	013badb4 013bade8 013badec 013badf8 013bae5c 013bae68 013baef8 013baefc 013baf00 013baf24 013baf28 013baf38 013baf3c 013baf40 013baf94 013bafcc 013bb66c 013bb670 013bb674 013bb678 013bb67c 013bb680 013bb684 013bb688 013bb690 013bb6dc 013bb6e0 013bb6e4 013bb6e8 013bb6ec	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+183	bestguess:Q2:L:C3:006	L30	013bb704 013bb708 013bb70c 013bb710 013bb714 013bb730 013bb738 013bb768 013bc3a4 013bc444 013bca04 013bda70 013c5a70 013ca824 013ca86c 013ca8a8 013ca9f8 013caa30 013d27e4 013d2828 013d2834 013d2d1c 013d2d44 013d2d48 01436e40 01436e44 01436ec4 01436ec8 01436ecc 0143782c	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+184	bestguess:Q2:L:C3:007	L30	01437888 01437898 014378a8 014378b8 0143baf8 0143bafc 0143bb14 0143bb2c 0143bb34 0143bb44 0143bb48 0143bb58 0143bb5c 0143bb70 0143bc00 0143bc18 0143bc2c 0143bc78 0143bc7a 0143bc7c 0143bc7d 0143bdb0 0143ccdc 0143cd68 0143e8c0 0143e8c4 0143e990 0143e9a0 0143fe18 0143feac	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+185	bestguess:Q2:L:C3:008	L1	0143ffdc	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+186	bestguess:Q2:E:C1:001	E30	012288d0 012289f0 01228a50 01228a51 01228a5b 01228a65 01228a6f 01228a79 01228a83 01228a8d 01228a97 01228aa1 01228aab 01228ab5 01228abf 01228ac9 01228ad3 01228add 01228ae7 01228b00 01228b98 01228c30 01228c60 01228dd0 01228de0 01228e50 01228eba 01228ec4 01228ece 01228eec	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+187	bestguess:Q2:E:C1:002	E30	01228ef6 01228f00 01228f0a 01228f14 01228f25 01228f2f 01228f39 01228f43 01228f4d 01228f57 01228f61 01228f6b 01228f75 01228f7f 01228f89 01228f93 01228f9d 01228fa7 01228fb1 01228fbb 01228fc5 01228fcf 0122901f 0122917a 012291d0 012291e0 012291f0 01229200 01229240 01229250	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+188	bestguess:Q2:E:C1:003	E30	01229270 01229440 01229450 01229460 01229480 012294c0 012294f0 01229510 01229530 01229550 01229560 012295a0 012295e0 01229990 012299b0 012299c0 012299d0 01229a80 01229a90 01229aa0 01229ab0 01229ad0 01229ae0 01229af0 01229b00 01229b10 01229b20 01229b30 01229b40 01229b50	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+189	bestguess:Q2:E:C1:004	E30	01229b60 01229b70 01229b80 01229b8a 01229b94 01229b9e 01229ba8 01229bc0 01229bd0 01229dc0 01229e20 01229e40 01229e60 01229ee0 01229ef0 01229f10 01229f20 01229f90 01229fa0 01229fb0 0122a060 0122a080 0122a090 0122a1c0 0122a1e0 0122a1f0 0122a230 0122a240 0122a250 0122a260	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+190	bestguess:Q2:E:C1:005	E30	0122a270 0122a280 0122a290 0122a2a0 0122a2b0 0122a2c0 0122a2d0 0122a2e0 0122a300 0122a310 0122a320 0122a330 0122a340 0122a350 0122a360 0122a370 0122a380 0122a390 0122a3a0 0122a3b0 0122a3c0 0122a3d0 0122a3e0 0122a440 0122a450 0122a460 0122a480 0122a490 0122a4a0 0122a4b0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+191	bestguess:Q2:E:C1:006	E30	0122a4d0 0122a5a0 0122a660 0122a680 0122a690 0122a6a0 0122a780 0122a820 0122a870 0122a890 0122aa00 0122aa60 0122aa80 0122aaa0 0122aab0 0122aaf0 0122ac30 0122ac70 0122ac90 0122acb0 0122ad00 0122ad20 0122ad40 0122add0 0122ade0 0122adf0 0122ae00 0122ae10 0122ae20 0122ae30	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+192	bestguess:Q2:R:B5:001	R30	00411570 00414f90 00442610 0044a140 004aa840 004be490 004db004 00527c10 00562ff0 0056ac80 0057846f 005930f3 005dae40 005e41e0 005eda50 00614750 006178f0 00625a20 00644efd 00654b36 00655d04 00689270 006cc1e0 006cf1d0 006db7e0 0086d9d0 009d1bb0 00a351b0 00a83fd0 00a95b00	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+193	bestguess:Q2:R:B5:002	R30	006e1b10 006e1e60 006e2500 006e7b80 00702a50 0071b120 00727b40 0072da60 0072dbe0 00731330 00732cb0 00735340 00739db0 0073aea0 0073e790 007462f0 00746d00 00749a70 00750850 00750cd0 0075a480 00770ac0 007710a0 00771f30 007783f0 00778d20 007795a0 0077f5c0 00781df0 00784bd0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+194	bestguess:Q2:R:B5:003	R30	00785d80 0078afc0 0078c080 0078f5a0 00798620 0079d110 0079e990 007a07f0 007a9d60 007aff70 007b5ba0 007b80b0 007b9d30 007c31c0 007c3f10 007c5660 007c7960 007cbf60 007cdc20 007d5e80 007dca90 007de440 007dfaf0 007dfca0 007dfe20 007e0b20 007e24d0 007e3370 007e48e0 007e4c70	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+195	bestguess:Q2:R:B5:004	R30	00456263 004ad520 004f9408 0051b4c0 005947b6 00618170 00654b0a 0065707e 00668610 00698a30 007e7030 007e72a0 007e74d0 008abd10 008d46d0 008fc430 00934e50 0098db20 0099a3b0 009a0300 009bdb40 00a1c950 00a3bc20 00a55420 00a9d270 00aeb190 00af56e0 00b2b910 00b564c0 00b564e0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+196	bestguess:Q2:R:B5:005	R3	00aa4460 00aafd90 00bbdd40	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+197	bestguess:Q2:L:D3:001	L30	01230a5c 01230c38 012384e0 012384e8 01241d68 01246dfc 0124f6f4 0125aab8 0125d620 0125d624 0125d628 0125d62c 0125fedc 01266300 0126a88c 012724c0 01276e18 0129c81c 0129ef40 0129f198 0129f780 012a1130 012a1138 012a1140 012aca94 012b5e10 012b89e8 012b89f8 012b8ff4 012b90f0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+198	bestguess:Q2:L:D3:002	L30	012b9100 012b9110 012b9120 01375448 0137544a 0137544c 0137546c 01375470 0137548f 013760b0 0138ce30 013964a8 01396880 01396dcc 01396e34 01396f3c 01396fb8 0139a550 0139a580 0139a6d0 0139a704 0139ab0c 0139ac68 0139b6e0 0139b6e4 0139c964 0139c968 0139c9a0 0139ca38 013b7ce8	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+199	bestguess:Q2:L:D3:003	L30	013b7cec 013b7cf0 013b7cf1 013b7cf2 013b7cf8 013b7cfc 013b7d00 013b7d04 013b7d08 013b7d0c 013b7d10 013b7d14 013b7d18 013b7d20 013b7d21 013b7d28 013b8380 013b8637 013b8638 013b863c 013b863d 013b863e 013b8688 013b86c6 013b86d8 013b8a0c 013b8a10 013b8a84 013b8ab0 013baf54	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+200	bestguess:Q2:L:D3:004	L29	013ca60c 013ca610 013ca7b0 013ca7ea 013ca7eb 013caa3c 013cb4fc 013d27dc 013d2825 013d2826 013d2d54 013d2d98 013d2d9c 013d2da0 013d2da4 013d2da8 013d2dac 01436e04 01436e10 01436e30 01436e34 014378b4 0143b8cc 0143b950 0143bb38 0143bbd4 0143bc14 0143bcb0 01443000	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+201	bestguess:Q2:R:B4:001	R30	0042d9e0 00436fb0 004abe90 004b8940 004ba4e0 004be000 004c08c0 004c12d0 004c3460 004df81d 004df86c 00519420 0055c4c0 005ba48a 00618da0 00654f80 0065564b 00655ece 00656795 006604eb 006e8850 00718710 0073a760 0073a7d0 00757570 0076ff90 008267c0 0084ace0 009b7bc0 00da0ed0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+202	bestguess:Q2:R:B4:002	R30	00413520 00429c15 0043cac0 004406d0 007bfe30 007c0690 007c1000 00826000 00843610 0085cfe0 0086c4d0 00881690 00888260 008f86f0 008fa120 0090aa10 0090b160 00987670 009f9450 009fc690 00acd0e0 00aeb060 00af3dc0 00af43b0 00b20630 00b98b10 00c3d970 00cb8110 00d905c0 00ef7b50	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+203	bestguess:Q2:R:B4:003	R30	0046eecf 00486024 0048d8b0 004ae040 004c46c0 004cc290 004ea398 0050f550 005290e0 00535470 00535ad0 0056c050 005b3325 005bba5b 005c140e 005c1946 0062ed40 00639810 0066e630 0066e6d0 00673e10 00674300 00674400 00674520 006753f0 00675980 00681340 00696fe0 006b58f0 006e22f0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+204	bestguess:Q2:R:B4:004	R28	006e6a30 006f19f0 006f43c0 006fc2d0 007044b0 0077e580 00787340 0081df50 00824dd0 0086ea80 008adf90 0098ccc0 009b4030 009b8350 009cb1f0 009cb2a0 009f9930 00a016f0 00a5e9c0 00aa9330 00ae9450 00ae94a0 00b3e4a0 00b3e510 00bcc3b0 00beeb80 00cb8d30 00d34f00	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+205	bestguess:Q2:D:C10:001	D30	0045185f 00451981 004519c2 00451a03 00451a44 004532c3 004532e6 00453327 0045334a 00453483 00460c33 00460ea7 00461009 00462ca2 00472038 004dd170 004dd1f2 004dd36c 004dd405 004e1bbb 004e4082 004e4aeb 00512890 005142e0 005c2086 0066c2f0 006c2d20 006fd380 00a17480 00b20b60	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+206	bestguess:Q2:D:C10:002	D30	00416219 00437500 004509d9 00451c83 00457b72 00457e77 004588e2 00472033 004d97ce 004de60a 004e3c6e 004e74f8 005819a7 005bc7a6 005bc7ee 005bc988 005dc000 0065be32 006b8410 006ca760 006d6530 006d6540 00713290 00730440 00733180 0074ab00 007504e0 0075fc40 007d9ef0 007f7810	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+207	bestguess:Q2:D:C10:003	D15	0082b750 008302c0 008561c0 00887330 008fa280 008fcf30 008fcf50 00992630 00ac0250 00aee180 00aee1e0 00af3ee0 00af3f30 00af3f70 00b2c460	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+208	bestguess:Q2:N:B6d:001	N30	004048e0 00419352 004517a4 00454b4c 00461f3b 0046aade 0047040e 00471954 0047955b 004d43f8 004d4428 004d4458 004d4488 004d4d71 004d5414 004d8d9c 004d8dd8 004d8e50 004dea93 004deacf 004deb0b 004deb83 004e0a1f 004e786c 004e787c 004e78e4 004e794c 004e9627 004fad50 0050ee40	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+209	bestguess:Q2:N:B6d:002	N30	00401400 0057a3a2 0063ec80 006463f0 00646d90 00646da7 006a7100 006a73e0 006a73f0 006a7a40 006a8be0 006e7fd0 006f9720 0073a0a0 00742a40 00742a80 007bee20 00815230 00815240 00815280 00815290 008152a0 008152b0 008e7e10 008fa7e0 008fe93b 00929e60 00987700 009e4420 00d3ace0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+210	bestguess:Q2:N:B6d:003	N11	00419764 00453f18 00455e59 0045645d 004dea57 00557940 0055b9d0 005bc99c 0083ea50 00aed050 00bfddd0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+211	bestguess:Q2:R:B3:001	R30	004a89d0 004d1db0 004dd728 0050f980 00513bf0 0055b9a0 0055bde0 005799fd 00595582 005b1b5e 005f861e 005f8736 00646709 0064d3a5 0064dfde 00654d58 006568bb 006603a0 006603dd 0066041a 00660457 00660494 006aeb10 006ba420 006ba6d0 006fd040 00739dd0 00769040 00825090 00827f80	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+212	bestguess:Q2:R:B3:002	R30	00429230 00445270 0044f3b2 004df88a 004e34b2 0056c0f0 00578a8d 005bba94 005c0563 005e3040 006755e0 0082c6e0 0082cac0 0084cf60 00861e00 0090dee0 009a7ac0 009d4e90 009d5f80 00a658e0 00bdefc0 00c34320 00c34aa0 00c35170 00c573e0 00cd2ae2 00cdbc50 00e839f0 00f270d0 00f29530	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+213	bestguess:Q2:R:B3:003	R10	00687180 006b6af0 006fcf10 00708ca0 007222b0 00763a10 0076fb00 00ad83a0 00aeca80 00b83df0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+214	bestguess:Q2:L:NUISystem:001	L30	0122f5a4 0122f5ac 0122f5d4 01245db4 01245dbc 01245de4 012468a4 012468ac 012468d4 01246e18 01246e20 01246e44 012475a0 01247840 01247848 0124786c 01247d98 01247da0 01247dc4 0124857c 01248584 012485ac 012487ec 012487f4 0124881c 01249528 01249530 01249554 01249a30 01249a38	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+215	bestguess:Q2:L:NUISystem:002	L25	01249a5c 01249c9c 01249ca4 01249ccc 01249f6c 01249f74 01249f9c 0124a1f4 0124a1fc 0124a224 0124a46c 0124a474 0124a49c 0124a700 0124a708 0124a72c 0124ad90 0124ad98 0124adbc 0124ba68 0124ba70 0124ba94 0124bf88 0124bf90 0124bfb4	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+216	bestguess:Q2:R:B8:001	R30	00412a50 00431f90 00462e78 0046aca8 0047ba50 0047bb90 004db5bb 004e9f20 00514160 005692b0 0059aee5 0059b039 0059b4fe 005b30bb 00632830 006741e0 006c9d50 006d4a20 006dd4a0 00708830 00721240 007b5210 00841790 008f9f50 009b4d80 009b4f30 009be100 00a2b970 00a316b0 00a31700	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+217	bestguess:Q2:R:B8:002	R17	00592dfb 00594b8d 005955ab 007590c0 0081c7d0 0086c890 009b5af0 00a6b000 00a81d90 00a81e80 00a83d70 00a84940 00a96e40 00ad3a10 00ad4210 00ad5920 00af5330	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+218	bestguess:Q2:D:C7:001	D30	00412020 00437a30 00446110 00494168 004bc620 004df8cb 004e1437 004e3ee1 004e76df 0055bb40 0056ac10 00581d2a 005da850 005edf33 00656d0b 00663510 0066cc40 006b84e0 006c1be0 00733950 00734570 00741b60 00742fd0 0076e620 00811be0 0081b160 00880f60 00881860 0099b070 009be980	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+219	bestguess:Q2:D:C7:002	D13	0082cf40 0088b910 008ddfb0 00993f60 009d0ef0 009d0fc0 009f3520 00a4b220 00aed290 00af3fb0 00af4010 00af4240 00bddd70	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+220	bestguess:Q2:D:F1:001	D30	004167cd 0041c260 004bfce0 0051e4f0 005414a0 00545f00 005466b0 0054ecb0 00550be0 0059eb0c 005bd630 005ec8a0 005eda20 00661fc0 00666090 0066a4e0 006a11b0 006d73d0 00700940 00717e60 0071afe0 00757440 007e9360 00802420 00803b20 0080c210 008faa80 008fadb0 00aed2f0 00aedaf0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+221	bestguess:Q2:D:F1:002	D9	00856ac0 0086bcc0 00913960 0097fbe0 009ccdf0 00a2aa80 00b52120 00b93cc0 00f36cc0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+222	bestguess:Q2:N:B6c:001	N30	0052e830 005303f0 00557840 0064401c 00677620 006a73c0 006a7f30 006e8520 006e8790 006ec7d0 007428e0 00742fa0 00886400 008f8440 008f87a0 008f8870 008f8bb0 008f8ea0 00942230 009fd1e0 00a8ea70 00a8eb10 00acd900 00ae89e0 00aecf90 00b1b4d0 00d15170 00d18c50 00d9ecf0 00f079d0	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+223	bestguess:Q2:N:B6c:002	N6	00aed020 00aedca0 00aedcd0 00af40b0 00af58a0 00efe9f0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+224	bestguess:Q2:D:C8:001	D30	00c0b7b0 00c0ef40 00c10a10 00c15b00 00c15b90 00c167c0 00c169a0 00c1e600 00c21d80 00c26090 00c26280 00c26400 00c2a600 00c2d7b0 00c31b60 00c31b70 00c31b80 00c32b80 00c331a0 00c34d00 00c37840 00c38550 00c38a20 00c3a7d0 00c3b650 00c3cf40 00c3e730 00c3f380 00c426f0 00c42a70	3	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+225	bestguess:Q2:D:C8:002	D5	00c426c0 00c42ab0 00c438f0 01211be2 01211bf4	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+226	bestguess:Q2:N:B6b:001	N24	00401377 00414f30 0041cd89 0041cf1f 0041cf33 0045324f 0045326d 0045cc79 0046fedb 005bc4b6 005bccf1 005bcf61 005bd597 005c024a 00629060 006b84b0 007bed70 007bed80 007df380 00863750 009c7060 009d1e70 00ac7990 00ac7ff0	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+227	bestguess:Q2:L:B7:001	L20	0129cb44 012b263c 012b37fc 012b4f84 012b5a84 012b5a88 012b5bc0 012b87f4 012b8fc8 012c3224 012ccc50 012fb778 01388a80 0139a728 013b861b 013b864f 013bae10 013bae14 013cb530 0143e8f8	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+228	bestguess:Q2:R:C6:001	R19	0085b720 008f4990 00c04f90 00c8d9d0 00c8db80 00c8dbb0 00c8e120 00c9ec20 00ca36e0 00ca48c0 00ca6370 00ca7310 00ca9690 00caa410 00cacb80 00cacbe0 00cacc80 00caf230 00cb1890	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+229	bestguess:Q2:R:B6c:001	R16	004ae0e0 004e78d4 004e793c 00643e2e 006448a4 00656b1b 00656c3c 006e8b60 007c21a0 008f8c70 00b21090 00b21160 00b21c90 00cdb3c0 00e50650 00f344c0	2	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+230	bestguess:Q2:A:CUserProfileManager:001	A12	00407360 00408360 00548570 00548630 00548650 00548670 00548690 005486b0 005486d0 005486f0 00548740 0054a570	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+231	bestguess:Q2:D:D10:001	D11	00cb60b0 00cb6400 00cb72a0 00cb7840 00cb96c0 00cb9ea0 00cb9ef0 00cba680 00cbba60 00cbdfd0 00cbdff0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+232	bestguess:Q2:A:CTCInventoryTrade:001	A11	0042cd3e 0042cd61 0042d437 0042d44a 004d3075 0059b6bc 0059b6c2 0059b6c8 0059b6ce 0059b6d4 0059b6da	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+233	bestguess:Q2:R:NUISystem:001	R10	00532d90 00544c10 00545840 005483c0 0054e450 0054f6e0 00550230 00559520 0055bc30 00630350	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+234	bestguess:Q2:R:VCCharString:001	R9	00433273 004ad4a0 004d788d 004d9d2f 00514400 0059256c 00632b90 00cba700 00cdbfb0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+235	bestguess:Q2:R:NCreatureMode:001	R9	00740420 00740540 00743530 00743600 007436d0 008c36d0 008d71d0 008e37c0 008e3a20	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+236	bestguess:Q2:A:CTCInventory:001	A7	00581995 0058199b 005819a1 00581bfe 00581cfd 00581d4e 0058a724	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+237	bestguess:Q2:D:C4:001	D6	00405ba0 0067c350 0099b3c0 00b948e0 00c262e0 00c26390	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+238	bestguess:Q2:R:B6b:001	R6	004d4033 0051d530 00642a60 00708a30 00a61880 00a61b10	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+239	bestguess:Q2:R:B6d:001	R6	004012bc 00643eb1 00c10940 00d27c00 00de1770 00e32fe0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+240	bestguess:Q2:D:C9:001	D6	00c44170 00c4bfa0 00c4d1f0 00c4f220 00c628a0 00c628d0	1	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+241	bestguess:Q2:R:NCameraModes:001	R5	005ed120 005ed210 00850360 0087b660 008fb170	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+242	bestguess:Q2:R:CQuestManager:001	R5	004af3c0 004af610 004b0c80 004b2ca0 004b73a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+243	bestguess:Q2:R:CTCCreatureModeManager:001	R5	00739e20 0073a6e0 0073a840 0073a8a0 0073af60	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+244	bestguess:Q2:A:CTCInventoryClothing:001	A5	005b34bb 005b34c1 005b34c7 005b4771 005b4ea8	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+245	bestguess:Q2:R:LHNetworkLib:001	R4	00569c50 00569d30 0083ebd0 008f8a80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+246	bestguess:Q2:R:NScript:001	R4	00d27290 00d2f640 00dd1f40 00e37680	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+247	bestguess:Q2:R:NEnvironmentInternal:001	R4	006b5df0 006b62b0 008864a0 008883c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+248	bestguess:Q2:L:F1:001	L4	012475c4 013b8c28 013b8c38 013bc9f8	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+249	bestguess:Q2:R:CTCHeroOpinionDeedLog:001	R4	006c5630 006c5920 006c5a50 006c6010	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+250	bestguess:Q2:A:CThing:001	A4	004c74b0 004c7770 004c7a80 004c7d90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+251	bestguess:Q2:R:W4EWeaponClass:001	R3	004624c6 00463f9c 00738dc0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+252	bestguess:Q2:R:CDisplayManager:001	R3	004df84e 009bf160 009bf220	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+253	bestguess:Q2:R:VCScriptThing:001	R3	00704430 00704580 008ac970	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+254	bestguess:Q2:D:C11:001	D3	00451a9c 004dd342 004dfb5e	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+255	bestguess:Q2:N:C9:001	N3	00cac260 00caf070 00cb12e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+256	bestguess:Q2:D:A2:001	D3	0046fece 009e6530 00a62960	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+257	bestguess:Q2:R:NGraphicAppearance:001	R3	004c4160 004c5da0 007a66f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+258	bestguess:Q2:R:CIDrawEnvironmentParams:001	R3	006b5b80 006b5fb0 006b6010	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+259	bestguess:Q2:R:D:001	R3	004115a0 00429950 009a0590	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+260	bestguess:Q2:N:B6a:001	N3	00693b30 00789238 00a37360	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+261	bestguess:Q2:N:NEntityEvents:001	N3	00810f90 00811100 0083af30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+262	bestguess:Q2:L:B9:001	L3	012b4fbc 012b5ab0 012b8e20	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+263	bestguess:Q2:A:CPlayerGui:001	A3	004378b0 004387f0 00439ab0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+264	bestguess:Q2:A:CTCInventoryWeapons:001	A3	005c2de1 005c2de7 005c30d3	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+265	bestguess:Q2:R:CTCVillage:001	R3	00658716 006588dc 0065914b	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+266	bestguess:Q2:R:CThingCreatureBase:001	R3	00662110 00665df0 00666d10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+267	bestguess:Q2:R:CTCInventoryAbilities:001	R3	005ee146 00c22040 00c222b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+268	bestguess:Q2:R:CThingBuilding:001	R3	0082d2d0 0082de20 0082e090	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+269	bestguess:Q2:R:CDataInputStream:001	R3	00995030 009950f0 009964e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+270	bestguess:Q2:R:CDisplayEngine:001	R3	00434ba0 00434d60 004364c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+271	bestguess:Q2:A:CPlayer:001	A3	006334f0 00633510 006359c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+272	bestguess:Q2:A:CTCCoopSpirit:001	A3	0066fae0 0066fb00 0066fb20	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+273	bestguess:Q2:A:CTCDoor:001	A3	007305f0 00730610 00730c00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+274	bestguess:Q2:A:CTCGift:001	A3	008fa2e0 008fa2f0 008fa300	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+275	bestguess:Q2:A:CEngineWeatherRenderer:001	A3	00b54100 00b54210 00b54310	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+276	bestguess:Q2:A:CWorld:001	A3	0049c9b0 0049d9b0 0049dbd0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+277	bestguess:Q2:L:NEngineInternal:001	L3	01436e18 01436e20 01436e84	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+278	bestguess:Q2:R:J:001	R2	00466a75 00466aa7	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+279	bestguess:Q2:R:VCDefIndex:001	R2	004e24ba 004e89f7	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+280	bestguess:Q2:R:PAVCTextureManagerPoolInfo:001	R2	00819320 0085d680	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+281	bestguess:Q2:R:CGameEvent:001	R2	009f1760 009f1870	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+282	bestguess:Q2:R:VCEnginePrimitiveHandle:001	R2	00440c40 00485d30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+283	bestguess:Q2:R:CBaseList:001	R2	00cb1340 00cb1540	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+284	bestguess:Q2:N:CBaseList:001	N2	00cb1380 00cb13f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+285	bestguess:Q2:R:CCharString:001	R2	0099ed10 0099f2e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+286	bestguess:Q2:R:QuadricOptimiserInternals:001	R2	00ad4a70 00ad7260	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+287	bestguess:Q2:R:NInventory:001	R2	005bff07 005c0c24	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+288	bestguess:Q2:R:VCThing:001	R2	0063fd40 00978250	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+289	bestguess:Q2:R:VCThingCreatureBase:001	R2	006af520 00725f10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+290	bestguess:Q2:R:NTCScriptedControl:001	R2	0071a570 00903590	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+291	bestguess:Q2:N:NFire:001	N2	00781200 007813d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+292	bestguess:Q2:N:NCameraModes:001	N2	00850410 00877160	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+293	bestguess:Q2:N:NAnimationEvents:001	N2	006f8aa0 006f90c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+294	bestguess:Q2:N:CWideString:001	N2	0099b2a0 0099bdb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+295	bestguess:Q2:L:CCharString:001	L2	013bd800 013bd804	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+296	bestguess:Q2:R:CTCInventory:001	R2	00582027 005829cd	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+297	bestguess:Q2:R:CTCInventoryMap:001	R2	005fb140 005fc510	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+298	bestguess:Q2:R:CEnvironmentSpellEffectInterpolator:001	R2	006b83e0 006b8550	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+299	bestguess:Q2:R:COpinionReactionManager:001	R2	00700780 00701750	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+300	bestguess:Q2:R:CAIStateGroupBase:001	R2	008fd010 0097da40	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+301	bestguess:Q2:R:NProgressDisplay:001	R2	009e9f40 009ea060	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+302	bestguess:Q2:R:CGamePlayerInterface:001	R2	00445bc0 00445e30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+303	bestguess:Q2:R:CTCInventoryExperience:001	R2	0056ff3d 0056ffc5	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+304	bestguess:Q2:R:CTCCarrying:001	R2	006a1440 006a2220	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+305	bestguess:Q2:R:CTCDParticleEmitter:001	R2	006e0970 006e2640	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+306	bestguess:Q2:R:CTCCameraPointScriptedSpline:001	R2	0075ddf0 0075f180	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+307	bestguess:Q2:R:CAIBrain:001	R2	0088b8c0 0088b980	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+308	bestguess:Q2:R:CSurface:001	R2	009f32a0 009f33e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+309	bestguess:Q2:R:CMeshBankStateBlock:001	R2	00a2cf50 00a2cfe0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+310	bestguess:Q2:R:CPhysicsMesh:001	R2	00a6c5a0 00a6c5f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+311	bestguess:Q2:R:CEngineScene:001	R2	00b91980 00b93290	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+312	bestguess:Q2:R:CPlayerGui:001	R2	004379f0 00438010	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+313	bestguess:Q2:R:CTCHeroExperience:001	R2	006d6570 006d6620	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+314	bestguess:Q2:R:CDefendingCombatantInfo:001	R2	006ec380 006eff60	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+315	bestguess:Q2:R:CTCStockItem:001	R2	007f4fc0 008abbf0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+316	bestguess:Q2:R:CAFile:001	R2	00999c50 00999cb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+317	bestguess:Q2:R:CPlayerManager:001	R2	004498c0 00449b60	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+318	bestguess:Q2:R:CTCInventoryItem:001	R2	005d8e50 005d91f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+319	bestguess:Q2:R:CTCDExplosion:001	R2	0080c460 0080c500	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+320	bestguess:Q2:R:CAIStateGroup_ThrowLogsOnFire:001	R2	00917050 009170b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+321	bestguess:Q2:R:C3DMeshFileRootChunk:001	R2	00a9b030 00a9b0c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+322	bestguess:Q2:A:CThingCreatureBase:001	A2	00661cc0 00662620	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+323	bestguess:Q2:A:CTCHitLocations:001	A2	00814be0 008168b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+324	bestguess:Q2:A:CTCHeroStats:001	A2	0057adf7 0057cb4b	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+325	bestguess:Q2:A:CTCWeapon:001	A2	004d3c91 005da680	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+326	bestguess:Q2:A:CInputProcessGameBase:001	A2	00687c70 00687ce0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+327	bestguess:Q2:A:CJoystick:001	A2	006a92b0 009e4470	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+328	bestguess:Q2:A:CTCHeroExperience:001	A2	006d6810 006d6830	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+329	bestguess:Q2:A:CTCTrapBase:001	A2	00787c1b 00787c23	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+330	bestguess:Q2:A:CTCUserActionPointBase:001	A2	007febf0 007fec10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+331	bestguess:Q2:A:CGameEventPackageSet:001	A2	009f1730 009f1750	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+332	bestguess:Q2:A:C3DMeshVolume:001	A2	00a2e700 00a2e730	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+333	bestguess:Q2:A:CEngineWorldMap:001	A2	00b3edf0 00b3ee80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+334	bestguess:Q2:A:CTCBase:001	A2	004d2ef0 00686aa0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+335	bestguess:Q2:R:CTCWeapon:001	R2	005da540 005da5a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+336	bestguess:Q2:A:CTCInventoryMap:001	A2	005fa900 00612980	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+337	bestguess:Q2:A:CXMVPlayer:001	A2	009bc890 009bc8a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+338	bestguess:Q2:A:CTCQuestCard:001	A2	004d2e44 00702280	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+339	bestguess:Q2:A:CTCBoastUI:001	A2	004d5fab 0056a860	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+340	bestguess:Q2:A:CTCCreatureGenerator:001	A2	00749d60 00749e20	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+341	bestguess:Q2:A:CTCTargeted:001	A2	007ea280 007ea2d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+342	bestguess:Q2:A:C3DGroup2:001	A2	00ac4080 00ac40a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+343	bestguess:Q2:L:CRenderStateManager:001	L2	01396dc8 01396f9c	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+344	bestguess:Q2:L:CTCTargetingPlayer:001	L2	013baf20 013baf21	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+345	bestguess:Q2:D:D11:001	D2	00cd49f0 00f36d20	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+346	bestguess:Q2:R:W4EActionRegisteredType:001	R1	0046caf4	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+347	bestguess:Q2:R:W4EClothingSuitPart:001	R1	005bbbf3	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+348	bestguess:Q2:R:_KPAVCThingCreatureBase:001	R1	006f33a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+349	bestguess:Q2:R:CAnimationSet:001	R1	005dc340	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+350	bestguess:Q2:R:CTCSoundPlayer:001	R1	0066ace0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+351	bestguess:Q2:H:CDisplayManager:001	H1	009be2d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+352	bestguess:Q2:A:CTCCarryable:001	A1	00705180	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+353	bestguess:Q2:A:CDisplayManager:001	A1	009be800	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+354	bestguess:Q2:R:VCStringParserCommentBoundaries:001	R1	004046b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+355	bestguess:Q2:R:PAVCHeroMarriageInfo:001	R1	0057f279	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+356	bestguess:Q2:R:VCCompositeBlendDesc:001	R1	005bb346	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+357	bestguess:Q2:R:PAVCANavQuadTreeNode:001	R1	00a80ee0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+358	bestguess:Q2:R:CBaseRenderer:001	R1	00ca4780	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+359	bestguess:Q2:R:CDynamicOutputPin:001	R1	00cab990	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+360	bestguess:Q2:R:CCmdQueue:001	R1	00caf750	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+361	bestguess:Q2:R:KVCAnimationEntry:001	R1	005e0e20	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+362	bestguess:Q2:R:CTextureMorphs:001	R1	0081b0a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+363	bestguess:Q2:R:B2:001	R1	00aee560	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+364	bestguess:Q2:R:JVCCharString:001	R1	0046367a	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+365	bestguess:Q2:R:W4EGameAction:001	R1	00475a51	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+366	bestguess:Q2:R:VCThingBuilding:001	R1	0065d7d6	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+367	bestguess:Q2:R:CChunkedFileSaver:001	R1	00aa7c70	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+368	bestguess:Q2:R:CVertexStreamConverter:001	R1	00ac4d70	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+369	bestguess:Q2:R:NDisplayView:001	R1	0069e940	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+370	bestguess:Q2:R:NEntityEvents:001	R1	00811760	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+371	bestguess:Q2:R:CLandscapeBackgroundLoadTask:001	R1	00bdc000	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+372	bestguess:Q2:R:NResourceDirectoryNames:001	R1	0041a5b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+373	bestguess:Q2:R:PAVCWideString:001	R1	00497570	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+374	bestguess:Q2:R:VCIsQuestCardWithFeatIndex:001	R1	004b91a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+375	bestguess:Q2:R:VCIsCombatAnimAppropriateFollowingCombo:001	R1	00738f90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+376	bestguess:Q2:R:CGuiVarTransferStruct:001	R1	00aeef40	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+377	bestguess:Q2:R:NParticleEngine:001	R1	00b18780	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+378	bestguess:Q2:R:PAVC4DVector:001	R1	00bfb750	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+379	bestguess:Q2:N:CGameScriptThingManager:001	N1	00704790	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+380	bestguess:Q2:D:B6b:001	D1	0046abc4	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+381	bestguess:Q2:N:NParticleEngine:001	N1	00af6690	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+382	bestguess:Q2:R:NThingManager:001	R1	0052c4b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+383	bestguess:Q2:N:NInventory:001	N1	005bec40	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+384	bestguess:Q2:N:CIDrawEnvironmentParams:001	N1	006b6180	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+385	bestguess:Q2:N:CTextureMorphs:001	N1	0081ace0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+386	bestguess:Q2:N:CParticleMorphs:001	N1	0081ad50	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+387	bestguess:Q2:N:LHNetworkLib:001	N1	00841f60	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+388	bestguess:Q2:N:QuadricOptimiserInternals:001	N1	00ad0100	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+389	bestguess:Q2:N:NUISystem:001	N1	0042bec0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+390	bestguess:Q2:N:CFileFormatMapHeader:001	N1	004fa860	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+391	bestguess:Q2:N:NPlayerGui:001	N1	00643bef	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+392	bestguess:Q2:N:CTCAtmosPlayer:001	N1	007e35f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+393	bestguess:Q2:N:CCharString:001	N1	0099e500	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+394	bestguess:Q2:R:COpenCloseHelper:001	R1	00a55c00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+395	bestguess:Q2:N:CEngineTreeFilerBase:001	N1	00bf29e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+396	bestguess:Q2:D:B6d:001	D1	01211420	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+397	bestguess:Q2:L:NScript:001	L1	012c2fe8	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+398	bestguess:Q2:L:NBankFileManager:001	L1	013ca79c	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+399	bestguess:Q2:L:LHA:001	L1	0129f06c	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+400	bestguess:Q2:L:C2:001	L1	01247598	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+401	bestguess:Q2:A:CTCShop:001	A1	00772790	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+402	bestguess:Q2:H:C3DMeshInfo:001	H1	00a24a80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+403	bestguess:Q2:R:CEnginePrimitiveOcclusionInfo:001	R1	00b2f8b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+404	bestguess:Q2:R:CTCTavernGame:001	R1	005eb4b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+405	bestguess:Q2:R:CTCWillLightning:001	R1	007a0d90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+406	bestguess:Q2:R:CDefinitionManager:001	R1	009adae0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+407	bestguess:Q2:R:C3DAnimationInfo:001	R1	00a269c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+408	bestguess:Q2:R:VCWideString:001	R1	00433df0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+409	bestguess:Q2:R:VCObjectFamilyEntry:001	R1	004611f5	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+410	bestguess:Q2:R:CThing:001	R1	004c7d50	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+411	bestguess:Q2:R:CTCExplodingObject:001	R1	00750dd0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+412	bestguess:Q2:R:VCCardinalSpline:001	R1	0075f2b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+413	bestguess:Q2:R:VCAnimatingObjectDef:001	R1	007f9330	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+414	bestguess:Q2:R:CTCHitLocations:001	R1	008153c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+415	bestguess:Q2:R:CMiniMapDisplay:001	R1	0082a340	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+416	bestguess:Q2:R:CDataOutputStream:001	R1	00994230	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+417	bestguess:Q2:R:CLipSyncSampleData:001	R1	00a43960	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+418	bestguess:Q2:R:CChunkedFileSuperChunk:001	R1	00aa8400	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+419	bestguess:Q2:R:CVertexStreamFormat:001	R1	00ab37b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+420	bestguess:Q2:R:CParticleProgram:001	R1	00ae15d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+421	bestguess:Q2:R:CEngineSimulationManager:001	R1	00b817d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+422	bestguess:Q2:R:VCAtmosBankEntry:001	R1	00460c41	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+423	bestguess:Q2:R:NSpeechGainManager:001	R1	004663e7	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+424	bestguess:Q2:R:VC2DVector:001	R1	0046eabd	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+425	bestguess:Q2:R:CSubtitledMessage:001	R1	004cebb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+426	bestguess:Q2:R:VCTestQuest:001	R1	00624a30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+427	bestguess:Q2:R:W4ENavigatorType:001	R1	006714b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+428	bestguess:Q2:R:CCreatureActionBase:001	R1	00693030	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+429	bestguess:Q2:R:VCScriptGameResourceObjectMovieBase:001	R1	006e7ab0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+430	bestguess:Q2:R:CReactionMatch:001	R1	006fefb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+431	bestguess:Q2:R:VCSubtitledMessage:001	R1	0071a160	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+432	bestguess:Q2:R:CTCSpecialAbilities:001	R1	0072abd0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+433	bestguess:Q2:R:CTCSmashableBase:001	R1	007eed20	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+434	bestguess:Q2:R:CCreatureAction_DropWeapon:001	R1	00845ce0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+435	bestguess:Q2:R:NCreatureAI:001	R1	00864cb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+436	bestguess:Q2:R:VCScriptGameResourceObjectScriptedThingBase:001	R1	008ab1e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+437	bestguess:Q2:R:CBankFile:001	R1	009cd620	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+438	bestguess:Q2:R:CNavigatorExternalInterface:001	R1	00a47d10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+439	bestguess:Q2:R:CEngineClothSimulationMeshBase:001	R1	00b80940	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+440	bestguess:Q2:R:CUserProfileManager:001	R1	004082d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+441	bestguess:Q2:R:VCAugmentationDef:001	R1	0042b248	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+442	bestguess:Q2:R:VCPlayerGuiDef:001	R1	0043ff30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+443	bestguess:Q2:R:VC2DLineF:001	R1	00514eb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+444	bestguess:Q2:R:VCThingBaseDef:001	R1	00528760	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+445	bestguess:Q2:R:VCHeroDef:001	R1	00580034	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+446	bestguess:Q2:R:VCExpressionDef:001	R1	00593666	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+447	bestguess:Q2:R:VCAbilityDef:001	R1	005936c2	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+448	bestguess:Q2:R:CTCQuickAccessMenu:001	R1	00625920	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+449	bestguess:Q2:R:VCEntitySoundDef:001	R1	0065f604	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+450	bestguess:Q2:R:VCSpecialEffectsDef:001	R1	00669580	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+451	bestguess:Q2:R:CSpecialEffectsDef:001	R1	00669d30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+452	bestguess:Q2:R:CTCBase:001	R1	00686910	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+453	bestguess:Q2:R:VCCreatureStatsDef:001	R1	00696130	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+454	bestguess:Q2:R:VCCarrySlotDef:001	R1	006a3060	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+455	bestguess:Q2:R:VCCreatureNavigationDef:001	R1	006cd2f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+456	bestguess:Q2:R:VCOpinionReactionManagerDef:001	R1	00701c90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+457	bestguess:Q2:R:CScriptThing:001	R1	007046d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+458	bestguess:Q2:R:CTCParticleAttachmentTracker:001	R1	0071a940	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+459	bestguess:Q2:R:VCSmokeGeneratorDef:001	R1	00722d30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+460	bestguess:Q2:R:CTCCombat:001	R1	00734210	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+461	bestguess:Q2:R:VCChestDef:001	R1	0074f7d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+462	bestguess:Q2:R:VCExplosionDef:001	R1	00751190	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+463	bestguess:Q2:R:VCHighlightItemDef:001	R1	0077d080	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+464	bestguess:Q2:R:CTCSkeletalMorph:001	R1	00786670	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+465	bestguess:Q2:R:VCBrainDef:001	R1	0079bd80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+466	bestguess:Q2:R:CTCPhysicalShieldSpell:001	R1	0079de00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+467	bestguess:Q2:R:VCBonusItemDef:001	R1	007e1d30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+468	bestguess:Q2:R:VCBettingDef:001	R1	007e5820	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+469	bestguess:Q2:R:VCRumbleDef:001	R1	007f1ee0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+470	bestguess:Q2:R:CTCDPhysicalObstruction:001	R1	007fd4b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+471	bestguess:Q2:R:CRandomAppearanceMorph:001	R1	0086bc10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+472	bestguess:Q2:R:VCJackOfBladesBattleDef:001	R1	008c33e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+473	bestguess:Q2:R:VCScorpionKingBattleDef:001	R1	008c5a50	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+474	bestguess:Q2:R:VCTrollBattleDef:001	R1	008c78f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+475	bestguess:Q2:R:VCAreaOfEffectAttackDef:001	R1	008c79b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+476	bestguess:Q2:R:VCSummonerDef:001	R1	008cbff0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+477	bestguess:Q2:R:VCBalverineBattleDef:001	R1	008cd0d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+478	bestguess:Q2:R:VCJackDragonDef:001	R1	008e3300	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+479	bestguess:Q2:R:VCWhisperBattleDef:001	R1	00956590	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+480	bestguess:Q2:R:CBankFileAsync:001	R1	009d58d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+481	bestguess:Q2:R:CCompressorZlib:001	R1	00a3a7d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+482	bestguess:Q2:R:C3DMeshFileEngineMaterialChunk:001	R1	00ac6210	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+483	bestguess:Q2:R:CSkeletalMorphResourceManager:001	R1	00b93df0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+484	bestguess:Q2:R:VCActiveEntityScriptBase:001	R1	00ce10b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+485	bestguess:Q2:R:CEntityScriptBase:001	R1	00f35b10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+486	bestguess:Q2:H:CTCCreatureNavigation:001	H1	006cba80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+487	bestguess:Q2:H:CTCShop:001	H1	00773c00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+488	bestguess:Q2:A:CMiniMapDisplay:001	A1	00829d90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+489	bestguess:Q2:A:CDataOutputStream:001	A1	00995eb0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+490	bestguess:Q2:A:CGameEventPackage:001	A1	009f1650	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+491	bestguess:Q2:H:CVideoSys:001	H1	00a3b0f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+492	bestguess:Q2:A:CParticleProgram:001	A1	00ae1260	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+493	bestguess:Q2:A:CAppearanceModifierGraphics:001	A1	0046fee9	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+494	bestguess:Q2:R:CPlayer:001	R1	00487180	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+495	bestguess:Q2:H:CSubtitleRenderer:001	H1	00493617	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+496	bestguess:Q2:A:CSubtitleRenderer:001	A1	004936ec	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+497	bestguess:Q2:R:CWorld:001	R1	0049ddd0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+498	bestguess:Q2:A:CTCHero:001	A1	004ab270	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+499	bestguess:Q2:A:CQuestManager:001	A1	004afdd0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+500	bestguess:Q2:A:CTCCameraCollision:001	A1	004d6209	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+501	bestguess:Q2:R:CTCBoastUI:001	R1	0056a880	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+502	bestguess:Q2:R:CTCHeroStats:001	R1	0057adb8	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+503	bestguess:Q2:A:CTCVillage:001	A1	00658561	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+504	bestguess:Q2:A:CInputTypeMouseButtonEvent:001	A1	0066f060	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+505	bestguess:Q2:R:CMusicManager:001	R1	006bd870	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+506	bestguess:Q2:A:CTCDParticleEmitter:001	A1	006e11f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+507	bestguess:Q2:A:CTCCombat:001	A1	007332d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+508	bestguess:Q2:A:CTCGeneratedCreature:001	A1	0074d0d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+509	bestguess:Q2:A:CTCFamilyMember:001	A1	00778b30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+510	bestguess:Q2:A:CTCActivationTrigger:001	A1	0077b070	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+511	bestguess:Q2:A:CTCCreatureGroupBoastingCrowd:001	A1	007841c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+512	bestguess:Q2:A:CTCHeroRangedAttacks:001	A1	00789e60	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+513	bestguess:Q2:R:CTCBerserk:001	R1	0078bec0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+514	bestguess:Q2:A:CTCPhysicalShieldSpell:001	A1	0079dd80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+515	bestguess:Q2:A:CTCTurncoat:001	A1	007c76d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+516	bestguess:Q2:R:CTCTurncoat:001	R1	007c7810	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+517	bestguess:Q2:A:CTCHaste:001	A1	007fffa0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+518	bestguess:Q2:A:CTCTargetingPlayer:001	A1	00802370	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+519	bestguess:Q2:H:NPlayerTargeting:001	H1	00806ae0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+520	bestguess:Q2:A:CFileFormatBrush:001	A1	0081e4f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+521	bestguess:Q2:A:CTCFlourishTarget:001	A1	0085ab00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+522	bestguess:Q2:R:CTCNymph:001	R1	0091c080	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+523	bestguess:Q2:A:CAIStateGroup_CreatureUseCoverBase:001	A1	00970760	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+524	bestguess:Q2:A:CConsole:001	A1	009eac80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+525	bestguess:Q2:R:CResource:001	R1	009fc450	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+526	bestguess:Q2:R:CRenderManagerCore:001	R1	00a0b0a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+527	bestguess:Q2:A:C3DAnimationInfo:001	A1	00a23f30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+528	bestguess:Q2:A:CClass:001	A1	00a37160	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+529	bestguess:Q2:R:C3DAnimationSequenceData:001	R1	00a4cd70	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+530	bestguess:Q2:R:CSimpleMemoryPool:001	R1	00a5c790	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+531	bestguess:Q2:A:CSimpleMemoryPool:001	A1	00a5c850	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+532	bestguess:Q2:R:CBusyResourceManager:001	R1	00a61a80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+533	bestguess:Q2:A:C3DAnimFileSequenceChunk:001	A1	00aaf800	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+534	bestguess:Q2:R:C3DGroup2:001	R1	00ac41d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+535	bestguess:Q2:A:CEnginePrimitiveRenderer:001	A1	00b31ff0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+536	bestguess:Q2:R:CEnginePrimitiveTypeInfo:001	R1	00b8fad0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+537	bestguess:Q2:H:CTCWeapon:001	H1	005da7f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+538	bestguess:Q2:A:CRegionMinimap:001	A1	0066c6a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+539	bestguess:Q2:H:CThingPhysical:001	H1	006a4df0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+540	bestguess:Q2:H:CThingPlayerCreature:001	H1	006a9640	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+541	bestguess:Q2:R:CTCBuyableHouse:001	R1	006bfb10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+542	bestguess:Q2:R:CScriptConversation:001	R1	006e5690	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+543	bestguess:Q2:A:CWoundMorphs:001	A1	00757500	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+544	bestguess:Q2:H:CTCCameraPointScriptedSpline:001	H1	0075f1f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+545	bestguess:Q2:H:CTCDivineWrath:001	H1	0078e4a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+546	bestguess:Q2:H:CTCUnholyPower:001	H1	00793a80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+547	bestguess:Q2:R:CTCBulletTime:001	R1	0079d020	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+548	bestguess:Q2:A:CExpressionSet:001	A1	0086f590	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+549	bestguess:Q2:R:CCombatSequenceBase:001	R1	008b0640	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+550	bestguess:Q2:H:CAIStateGroupBase:001	H1	008fd1b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+551	bestguess:Q2:H:CDataInputStream:001	H1	00993c10	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+552	bestguess:Q2:A:C3DMeshInfo:001	A1	00a24a70	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+553	bestguess:Q2:R:CMatrix4x4:001	R1	00a5cab0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+554	bestguess:Q2:A:CEngineResourceManager:001	A1	00b3b0c0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+555	bestguess:Q2:A:CLocalDetailCacheMap:001	A1	00bddd50	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+556	bestguess:Q2:A:CScriptBase:001	A1	00cb7900	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+557	bestguess:Q2:E:CUserProfileManager:001	E1	00406770	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+558	bestguess:Q2:A:CDisplayEngine:001	A1	00434ad0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+559	bestguess:Q2:A:CFrameRateSmoother:001	A1	0049b990	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+560	bestguess:Q2:A:CNetworkClient:001	A1	004ae9d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+561	bestguess:Q2:H:CThing:001	H1	004c7820	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+562	bestguess:Q2:A:CTCClock:001	A1	004d3422	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+563	bestguess:Q2:A:CTCContainerRewardHero:001	A1	004d37c6	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+564	bestguess:Q2:A:CTCEmoteIcon:001	A1	004d3c61	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+565	bestguess:Q2:A:CTCWeaponTrail:001	A1	004d3e13	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+566	bestguess:Q2:A:CTCDivineWrath:001	A1	004d4a99	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+567	bestguess:Q2:A:CTCUnholyPower:001	A1	004d4acc	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+568	bestguess:Q2:A:CTCForcePushed:001	A1	004d4b12	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+569	bestguess:Q2:A:CTCMultiStrike:001	A1	004d5896	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+570	bestguess:Q2:A:CChestDef:001	A1	004d805c	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+571	bestguess:Q2:A:CTCCombatLeader:001	A1	004d8942	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+572	bestguess:Q2:A:CTCTavernTankard:001	A1	004db124	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+573	bestguess:Q2:A:CTCInterestingToVillagers:001	A1	004dc821	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+574	bestguess:Q2:A:CTavernGameCardBaseDef:001	A1	004e2db2	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+575	bestguess:Q2:A:CExplosionDef:001	A1	004e3096	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+576	bestguess:Q2:A:CTCInventoryItem:001	A1	005d92d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+577	bestguess:Q2:A:CTCQuestCompletionUI:001	A1	005e3e70	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+578	bestguess:Q2:H:CTCTavernGame:001	H1	005ec0f0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+579	bestguess:Q2:A:CTCInventoryAbilities:001	A1	005ede7f	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+580	bestguess:Q2:H:CThingCreatureBase:001	H1	00665190	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+581	bestguess:Q2:R:CTCEmoteIcon:001	R1	00669390	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+582	bestguess:Q2:H:CCreatureActionBase:001	H1	006925e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+583	bestguess:Q2:A:CThingPhysical:001	A1	006a4b80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+584	bestguess:Q2:A:CEnvironmentSpellEffectInterpolator:001	A1	006b8390	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+585	bestguess:Q2:A:CMusicManager:001	A1	006bd830	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+586	bestguess:Q2:A:CTCCreatureNavigation:001	A1	006cb9d0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+587	bestguess:Q2:A:CTCDummyVillager:001	A1	0072f0e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+588	bestguess:Q2:A:CTCBed:001	A1	00746810	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+589	bestguess:Q2:R:CTCChest:001	R1	00750240	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+590	bestguess:Q2:A:CTCBoastingPosition:001	A1	00781d80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+591	bestguess:Q2:H:CTCSkeletalMorph:001	H1	00786580	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+592	bestguess:Q2:A:CTCBerserk:001	A1	0078bef0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+593	bestguess:Q2:H:CTCActivationReceptorBase:001	H1	007f76e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+594	bestguess:Q2:A:CThingBuilding:001	A1	0082dd90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+595	bestguess:Q2:A:CThingScriptUIDReplacer:001	A1	0083e1b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+596	bestguess:Q2:A:CProcessedInput:001	A1	00a0d3b0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+597	bestguess:Q2:A:CVideoSys:001	A1	00a3b1a0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+598	bestguess:Q2:N:C3DSkeletalMorphParameter:001	N1	00a46d90	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+599	bestguess:Q2:A:CMatrix4x4:001	A1	00a5cb00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+600	bestguess:Q2:H:CChunkedFileSuperChunk:001	H1	00aa7ea0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+601	bestguess:Q2:A:CIndexBuffer:001	A1	00ac1f30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+602	bestguess:Q2:H:CParticleProgram:001	H1	00adf460	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+603	bestguess:Q2:R:CEngineComponent:001	R1	00b59760	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+604	bestguess:Q2:A:CEngineLandscapeMemoryManager:001	A1	00bd9ac0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+605	bestguess:Q2:A:CSpawnedFuncBase:001	A1	00f35a00	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+606	bestguess:Q2:L:CTCDrunkenness:001	L1	0126deac	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+607	bestguess:Q2:L:CPackedUIntArray:001	L1	013979e8	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+608	bestguess:Q2:L:CDisplayEngine:001	L1	013b8774	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+609	bestguess:Q2:L:CThingManager:001	L1	013b8a80	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+610	bestguess:Q2:L:CTCCreatureGenerator:001	L1	013bad54	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+611	bestguess:Q2:L:CScriptThing:001	L1	0143e8e0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+612	bestguess:Q2:R:CWStringParser:001	R1	00a0ccd0	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+613	bestguess:Q2:R:C10:001	R1	0080c190	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
+614	bestguess:Q2:D:D13:001	D1	00b86a30	0	no target in any source: best-guess name with a descriptive_names.tsv basis line, never over a proven name
