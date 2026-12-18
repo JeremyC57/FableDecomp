@@ -7,3 +7,13 @@ CX_D9_GameCODAMath_1	PLAN5-Codex-01	60b6fec959	held	-	strongdef 6b (S2_CST-2)	th
 Review-18	PLAN5-Codex-Review-18	adce34c586	review	-	-	no kit; coordinator granted the 33 requested row reservations (RESERVED.tsv), added the physical rows to the 35 rows_touched lines and fixed the 3 unwind notes (01211e57/62/6d -> 00c174a0); build kits from checked/probe.tsv on these rows	2026-12-17
 CX_D8_InstanceMailboxes_1	PLAN5-Codex-01	85740b14d6	landed	2bf9c8c358	-	repaired by the coordinator (the 3b test respell from the held line above) and gated; 25 moves. Drop it from your held list	2026-12-17
 Guide-2026-12-18	-	8ab1461a9d	guide	-	-	guides updated: START_HERE / PROMPT / RULES merged with the Review-18 workflow (module kits, 3-kit packages, 10-minute names, stop rules, rules 11 to 14, local gate as check 0); work order now plan6/CODEX.md (you choose the order; MAP_LEADS fallback); codex/MAP_LEADS/ holds 248 symbol-map decision leads for your own assign/codex records; CX_D8_InstanceMailboxes_1 landed, CX_D9_GameCODAMath_1 still held	2026-12-18
+CX_D8_PKCTRList_2	PLAN6-Codex-02	d120534d97	landed	56a0fbad14	-	gate passed	2026-12-18
+CX_D8_PKCTRIndexes_1	PLAN6-Codex-02	d120534d97	landed	a17c4c1ee7	-	gate passed	2026-12-18
+CX_D9_CASyncDecoder_1	PLAN6-Codex-02	e7ff7e1251	landed	afd5d52ba4	-	gate passed	2026-12-18
+CX_C8_AmbientCallbacks_1	PLAN6-Codex-03	e7ff7e1251	landed	3fdab94f55	-	gate passed	2026-12-18
+CX_D8_PKCTRVisitors_1	PLAN6-Codex-03	e7ff7e1251	landed	b67f2881de	-	gate passed	2026-12-18
+CX_D9_DirectShowBase_3	PLAN6-Codex-03	c932a16040	landed	d41dcb676b	-	gate passed	2026-12-18
+CX_D9_AmbientLists_2	PLAN6-Codex-04	961bce6563	landed	a6d4a82a37	-	gate passed	2026-12-18
+CX_D8_PKCTRListTransfers_1	PLAN6-Codex-04	bd6ff1a9d2	landed	0ab6acb68b	-	gate passed	2026-12-18
+CX_D8_PKCTRMorphable_1	PLAN6-Codex-04	67c34f06e3	landed	7d16fc548c	-	gate passed	2026-12-18
+Packages-02-04	PLAN6-Codex-02..04	-	note	-	-	all 9 kits landed unchanged; the 12 CXD decisions-only folders are committed (70ed69e64a) for the Claude producers. Heads-up: Claude kit P3_NUIFWD (77220badd6) moved the witness of the _ForwardTarget_0055ac90 binding to your reserved row 0x0055A3D0 (table witness column only; that row source and record are untouched). CX_D9_GameCODAMath_1 still held	2026-12-18
