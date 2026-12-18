@@ -1802,8 +1802,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?Destroy_006c3a70@@YIXPAX@Z	006c3a70	006c3ac0
 ??_7CTCFadeOutAndIn@@6B@	0125da0c	006c3c30
 ?find@COpinionDeedMap@@QAE?AUCOpinionDeedIterator@@ABJ@Z	006c77e0	006c5a50
-?DestroyDeed@CDeedOwner_006c6010@@QAEXJ@Z	006c59e0	006c6010
-?RemoveCrimeFromVillage@CDeedOwner_006c6010@@QAEXJ@Z	006c5f80	006c6010
 ?RemoveDeedStillSearchingForWitnesses@CDeedOwner_006c6010@@QAEXJ@Z	006c5920	006c6010
 ?GiveTutorialForCategory@CUserProfileManager@@QAE_NW4ETutorialCategory@@_N@Z	0040b790	006c9fa0
 ??_7CTCHero@@6B@	0125eb54	006c9fe0

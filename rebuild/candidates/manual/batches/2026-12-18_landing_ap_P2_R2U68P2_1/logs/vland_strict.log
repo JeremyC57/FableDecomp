@@ -1,0 +1,6 @@
+addr       parity           behav  name
+006c6010   WARN STANDIN_LEAF ?ClearDeed@CDeedOwner_006c6010@@QAEXXZ (catalog CTCHeroOpinionDeedLog::PlayerPutWeaponAway; address-only name)
+006c6010   RELOCATION_MATCH PASS   PlayerPutWeaponAway
+
+WINS: 1
+  006c6010 RELOCATION_MATCH CTCHeroOpinionDeedLog::?ClearDeed@CDeedOwner_006c6010@@QAEXXZ

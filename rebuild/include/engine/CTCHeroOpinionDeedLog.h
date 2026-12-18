@@ -128,6 +128,16 @@ public:
     // override of CTCBase slot 1, 0x00686960 in the base). Declaration only: no layout or vtable change.
     virtual void OnSerialise(CPersistContext& context, bool in_game);   // 0x006C7370
 #endif
+#ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_HPORT_006C59E0
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?RemoveDeed@CTCHeroOpinionDeedLog@@QAEXJ@Z).
+public:
+    void RemoveDeed(long);
+#endif
+#ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_HPORT_006C5F80
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?RemoveCrimeFromVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z).
+public:
+    void RemoveCrimeFromVillage(long);
+#endif
 };
 #ifdef FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_COMPLETE
 FABLE_STATIC_ASSERT_AT(64, sizeof(CTCHeroOpinionDeedLog)==0x34a8);

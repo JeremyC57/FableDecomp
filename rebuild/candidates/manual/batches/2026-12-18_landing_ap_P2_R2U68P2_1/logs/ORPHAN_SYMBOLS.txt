@@ -1,0 +1,2 @@
+?DestroyDeed@CDeedOwner_006c6010@@QAEXJ@Z	006c59e0
+?RemoveCrimeFromVillage@CDeedOwner_006c6010@@QAEXJ@Z	006c5f80
