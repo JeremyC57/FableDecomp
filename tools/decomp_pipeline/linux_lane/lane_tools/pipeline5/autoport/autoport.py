@@ -470,7 +470,9 @@ def port(addr, sym, outdir, maxpre=6, keep=False, siblings=(), optin_name=None):
             sub(r'\b%s\b' % re.escape(selfname), lambda x: 'this')
         else:
             ren = {k: v for k, v in mp.items() if k != v}
-            if ren: sub(r'(?<![\w.>:])(?<!-> )\b(%s)\b(?!\s*\()' % '|'.join(map(re.escape, ren)), lambda x: ren[x.group(1)])
+            if ren:
+                sub(r'(?<![\w.>:])(?<!-> )\b(%s)\b(?!\s*\()' % '|'.join(map(re.escape, ren)), lambda x: ren[x.group(1)])
+                sub(r'\bthis\s*->\s*(%s)\b(?!\s*\()' % '|'.join(map(re.escape, ren)), lambda x: 'this->' + ren[x.group(1)])   # explicit this->field
         if standin and standin != simple: sub(r'\b%s\b' % re.escape(standin), lambda x: tcls)
         for fx in fixes:                              # enum casts the PDB signature asks for (the stand-in used int)
             if fx[0] == 'ret': sub(r'\breturn\s+([^;]+);', lambda x: 'return (%s)(%s);' % (fx[1], b[x.start(1):x.end(1)]))
