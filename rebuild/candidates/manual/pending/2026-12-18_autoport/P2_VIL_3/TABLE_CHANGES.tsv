@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	?Apply@CClass_00658e90@@QAEXPAX0@Z	0065f856	00658e90	respell_batch P2_VIL_3: every binder of this spelling is respelt (00658e90)
+delete	?Apply@CClass_006590c4@@QAEXPAX0@Z	00660034	006590c4	respell_batch P2_VIL_3: every binder of this spelling is respelt (006590c4)
+delete	?Apply@CClass_006590d4@@QAEXPAX0@Z	00660062	006590d4	respell_batch P2_VIL_3: every binder of this spelling is respelt (006590d4)
+delete	?Apply@CClass_006590e4@@QAEXPAX0@Z	00660090	006590e4	respell_batch P2_VIL_3: every binder of this spelling is respelt (006590e4)
+delete	?Apply@CClass_006590f4@@QAEXPAX0@Z	006600be	006590f4	respell_batch P2_VIL_3: every binder of this spelling is respelt (006590f4)
+delete	?GetTorchTask@CTCVillage@@QAEPAVCVillageTaskTorch@@PAVCThingAICreature@@@Z	006590c4	0093e8c0	respell_batch P2_VIL_3: every binder of this spelling is respelt (0093e8c0)
+delete	?HasPatroller@CTCVillage@@QAEJPAVCThing@@@Z	00658e90	0093edf0	respell_batch P2_VIL_3: every binder of this spelling is respelt (0093edf0)
+add	??$GetBestTaskForThing@VCVillageTaskPatrol@@@CTCVillage@@ABEPAVCVillageTaskPatrol@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z	0065f856	00658e90	respell_batch P2_VIL_3: the PDB spelling, bound by 00658e90
+add	?GetBestTorchTaskForThing@CTCVillage@@QAEPAVCVillageTaskTorch@@ABVCThing@@@Z	006590c4	006590c4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590c4
+add	??$GetBestTaskForThing@VCVillageTaskTorch@@@CTCVillage@@ABEPAVCVillageTaskTorch@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z	00660034	006590c4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590c4
+add	?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z	006590d4	006590d4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590d4
+add	??$GetBestTaskForThing@VCVillageTaskHorn@@@CTCVillage@@ABEPAVCVillageTaskHorn@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z	00660062	006590d4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590d4
+add	?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z	006590e4	006590e4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590e4
+add	??$GetBestTaskForThing@VCVillageTaskPickCrops@@@CTCVillage@@ABEPAVCVillageTaskPickCrops@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z	00660090	006590e4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590e4
+add	?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z	006590f4	006590f4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590f4
+add	??$GetBestTaskForThing@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEPAVCVillageTaskSecuritySweep@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z	006600be	006590f4	respell_batch P2_VIL_3: the PDB spelling, bound by 006590f4

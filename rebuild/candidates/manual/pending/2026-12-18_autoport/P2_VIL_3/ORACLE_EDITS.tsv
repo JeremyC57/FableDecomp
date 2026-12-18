@@ -1,0 +1,6 @@
+address	field	old	new
+006590c4	name	_unattributed::ApplyToMember_006590c4	CTCVillage::GetBestTorchTaskForThing
+006590d4	name	_unattributed::ApplyToMember_006590d4	CTCVillage::GetBestHornTaskForThing
+006590e4	name	_unattributed::ApplyToMember_006590e4	CTCVillage::GetBestCropTaskForThing
+006590f4	name	_unattributed::ApplyToMember_006590f4	CTCVillage::GetBestSecuritySweepTaskForThing
+00658e90	name	_unattributed::ApplyToMember_00658e90	CTCVillage::GetBestPatrolTaskForThing

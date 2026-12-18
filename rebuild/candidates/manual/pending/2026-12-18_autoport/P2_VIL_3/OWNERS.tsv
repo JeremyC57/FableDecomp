@@ -1,0 +1,8 @@
+address	leaf
+00658e90	?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z
+006590c4	?GetBestTorchTaskForThing@CTCVillage@@QAEPAVCVillageTaskTorch@@ABVCThing@@@Z
+006590d4	?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z
+006590e4	?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z
+006590f4	?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z
+0093e8c0	?IsRunnable@CAIStateGroup_VillageTaskTorch@@UAE_NXZ
+0093edf0	?IsRunnable@CAIStateGroup_VillageTaskPatrol@@UAE_NXZ
