@@ -1086,3 +1086,8 @@ home 0x00485033. First choice: one scoped size-body opt-in for that Release (the
 the home's 24-byte copy and gain nothing; land it only if it clears every GetSubDef body-form binder it touches. Fallback, only if
 that opt-in does not clear them: the 2026-11-24 debt rule, because landed rows already emit the identical 27-byte copy (P4B_R13A
 OUTSIDE_COPIES): a T3 emitter line plus a `// Pick-any:` note per row. Rows whose binders disagree on T (0x0042B0A2) stay out.
+Amendment (coordinator, 2026-12-18, P2_GSD_2): the scoped size-body opt-in covers the pair a body-form row gains, `Release` and
+`~CDefPointer` of the same T, under one macro (the CHeroCombatDef pair form in engine/CDefPointer.h). It extends per T, including
+`CDefPointer<const T>`: one scoped add-only opt-in per T, landed only when (1) every copy it touches goes from NEQ to EQ against that
+T's own size-mode homes, (2) the header census shows no includer outside the kit changes, and (3) it carries the T's PDB spelling.
+A T whose copies the opt-in does not make EQ falls back to the debt rule above; never one opt-in spanning several T.
