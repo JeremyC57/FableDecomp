@@ -1,0 +1,16 @@
+004fb4b0	00/4f/CWorldMap_DrawGetNoMaps_004fb4b0.cpp	?DrawGetNoMaps@CWorldMap@@QAEJXZ	?DrawGetNoMaps@CWorldMap@@UBEJXZ
+004fc130	00/4f/CWorldMap_GetMapAt_004fc130.cpp	?GetMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z
+004fc150	00/4f/CWorldMap_PeekMapAt_004fc150.cpp	?PeekMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+004fb330	00/4f/CWorldMap_AllocateMapThingUID_004fb330.cpp	?AllocateMapThingUID@CWorldMap_Methods@@QAE_KJ@Z	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+004fb4d0	00/4f/CWorldMap_GetNextRegionOnRouteTo_004fb4d0.cpp	?M@S@@QAEHHH@Z	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z	?gnr@P@@QAEHHH@Z	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+004fcbb0	00/4f/CWorldMap_ActivateTopology_004fcbb0.cpp	?M@S@@QAEXH@Z	?ActivateTopology@CWorldMap@@QAEXJ@Z
+004ff390	00/4f/CWorldMap_UnloadAllMapsExceptPlayerPos_004ff390.cpp	?UnloadAllMapsExceptPlayerPos@CWorldMap_Methods@@QAEXXZ	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ
+00828590	00/82/CRegionConnectionGraph_GetNextRegionOnWayToRegion_00828590.cpp	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QAEJJJ@Z	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+0063a6e0	00/63/CWorldMap_GetSoundAtBlock_0063a6e0.cpp	?GetSoundAtBlock@CWorldMap@@QBEJABVC2DCoordI@@@Z	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+0051d1e0	00/51/CWorldMap_scalardeletingdestructor_0051d1e0.cpp	?CWorldMap_scalar_deleting_destructor@@YIPAXPAVCWorldMap@@HI@Z	??_GCWorldMap@@UAEPAXI@Z	?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z	??1CWorldMap@@UAE@XZ
+006b1580	00/6b/CAtmosProcessCMyAtmosMap_GetBlockValue_006b1580.cpp	?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z	?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z	?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+006bdc60	00/6b/CMusicManager_Update_006bdc60.cpp	?Update@CMusicManager@@QAEXXZ	?Update@CMusicManager@@QAEXXZ	?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+004b3060	00/4b/CQuestManager_InitializeDaySection_004b3060.cpp	?ActivateDayQuest@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ	?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z
+00891e30	00/89/CGameScriptInterface_GetWanderingPopulationScriptDefNameInRegion_00891e30.cpp	?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z	?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z
+00506940	00/50/CWorldMap_CWorldMap_00506940.cpp	??1CWorldMap@@UAE@XZ	??1CWorldMap@@UAE@XZ	??_7CWorldMap@@6BCWorldMapBase2@@@	??_7CWorldMap@@6BCIDrawWorldMap@@@
+004b33e0	00/4b/CQuestManager_InitializeNightSection_004b33e0.cpp	?ActivateNightQuest@CQuestManager@@QAEXXZ	?ActivateNightQuest@CQuestManager@@QAEXXZ	?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z

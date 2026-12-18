@@ -1,0 +1,15 @@
+address	new_symbol	basis	evidence	lane
+004fb4b0	?DrawGetNoMaps@CWorldMap@@UBEJXZ		Ego_r.pdb + FableWin.pdb name sets; retail RTTI vftable ??_7CWorldMap@@6BCIDrawWorldMap@@@ 0x01244AB4 slot 0; body = Maps.size() from the CIDrawWorldMap subobject	A
+004fc130	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z		Ego_r.pdb + FableWin.pdb name sets; retail RTTI vftable 0x01244AEC slot 14	A
+004fc150	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z		Ego_r.pdb + FableWin.pdb name sets; retail RTTI vftable 0x01244AEC slot 15	A
+004fb330	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z		Ego_r.pdb + FableWin.pdb name sets; the landed caller 0x0051E100 binds it	A
+004fb4d0	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z		Ego_r.pdb + FableWin.pdb name sets; the landed caller 0x007021F0 binds it	A
+004fcbb0	?ActivateTopology@CWorldMap@@QAEXJ@Z		Ego_r.pdb + FableWin.pdb name sets; the landed caller 0x006C2170 binds it	A
+004ff390	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ		Ego_r.pdb + FableWin.pdb name sets; the landed caller 0x00502500 binds it	A
+00828590	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z		Ego_r.pdb + FableWin.pdb name sets (const); caller 0x004FB4D0 (const) binds it in this kit	A
+0063a6e0	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z		Ego_r.pdb + FableWin.pdb name sets; Ego_r block-accessor order 0x006E6F30 / 0x006E6FB0 / 0x006E7030 / 0x006E70B0 = retail 0x0063A660 / 0x0063A6E0 / 0x0063A760 / 0x0063A7E0, neighbours landed under those names; callee CMap::GetSoundAt	A
+0051d1e0	??_GCWorldMap@@UAEPAXI@Z		one PDB name set (FableWin.pdb); retail RTTI vftable 0x01244AEC slot 0; scalar body so ??_G; emitted by the ctor TU 0x005066E0 BYTES EQ	A
+00500eb0	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z		Ego_r.pdb + FableWin.pdb name sets; self already spells it; binder 0x004B3060 moves onto it	A
+004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z		Ego_r.pdb + FableWin.pdb name sets; self already spells it; binder 0x00891E30 (via PeekWorldMap, const) moves onto it	A
+00506940	??1CWorldMap@@UAE@XZ		Ego_r.pdb + FableWin.pdb name sets; self already spells it; 0x0051D1E0's call now binds it	A
+01244ab4	??_7CWorldMap@@6BCIDrawWorldMap@@@	compiler	RTTI .?AVCWorldMap@@ bases CBaseClassNonCopyable, CIDrawWorldMap; ~CWorldMap's store now binds it	A

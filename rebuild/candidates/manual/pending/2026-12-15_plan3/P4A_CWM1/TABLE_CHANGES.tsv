@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+replace	?gnr@P@@QAEHHH@Z -> ?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z	00828590	004fb4d0	P4A_CWM1: CWorldMap::GetNextRegionOnRouteTo calls the Ego_r / FableWin const CRegionConnectionGraph::GetNextRegionOnWayToRegion (the self respelt in this kit)
+replace	?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z -> ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z	0063a6e0	006b1580	P4A_CWM1: the block sound query is Ego_r / FableWin CWorldMap::GetSoundThemeAtBlock (the self respelt in this kit)
+delete	?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	00500eb0	004b3060	P4A_CWM1: CQuestManager::ActivateDayQuest calls the PDB spelling (set<CCharString>, ELoadType), already bound at 00500eb0
+delete	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	004fc180	00891e30	P4A_CWM1: the script interface reaches the const CWorldMap::GetRegion through PeekWorldMap, already bound at 004fc180
+delete	??_7CWorldMap@@6BCWorldMapBase2@@@	01244ab4	00506940	P4A_CWM1: ~CWorldMap's second base is CIDrawWorldMap; ??_7CWorldMap@@6BCIDrawWorldMap@@@ is already bound at 01244ab4
+delete	??_7CWorldMapBase2@@6B@	01244284	00506940	P4A_CWM1: ~CWorldMap stores ??_7CIDrawWorldMap@@6B@, already bound at 01244284
+replace	?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z -> ??1CWorldMap@@UAE@XZ	00506940	0051d1e0	P4A_CWM1: ??_GCWorldMap (thin row of the ctor TU) calls the PDB destructor

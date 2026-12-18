@@ -1,0 +1,17 @@
+address	leaf
+004fb4b0	?DrawGetNoMaps@CWorldMap@@UBEJXZ
+004fc130	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z
+004fc150	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
+004fb330	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+004fb4d0	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z
+004fcbb0	?ActivateTopology@CWorldMap@@QAEXJ@Z
+004ff390	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ
+00828590	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+0063a6e0	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+0051d1e0	??_GCWorldMap@@UAEPAXI@Z
+006b1580	?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z
+006bdc60	?Update@CMusicManager@@QAEXXZ
+004b3060	?ActivateDayQuest@CQuestManager@@QAEXXZ
+00891e30	?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z
+00506940	??1CWorldMap@@UAE@XZ
+004b33e0	?ActivateNightQuest@CQuestManager@@QAEXXZ

@@ -1,0 +1,3 @@
+address	verdict
+0051d1e0	GATE2 BAD, line for line the verdict of the parent ctor row 0x005066E0 HEAD object (Option S thin row: same TU). The CIDrawWorldMap 1-slot table (??_E NEQ 31 B, RETAIL_LONGER, RTTI_SLOTS 11) and the two CWorldMap MI tables (unhandled form) are the unit state; HEAD 0x0051D1E0 had no vftable	logs/vt_0051d1e0.expected = vtgate2 of 0x005066E0 at HEAD (diff empty after the object prefix)
+00506940	GATE2 BAD only for the two CWorldMap MI tables (unhandled form, as at HEAD, now spelled ??_7CWorldMap@@6BCIDrawWorldMap@@@ for the stand-in 6BCWorldMapBase2); ??_7CIDrawWorldMap@@6B@ is now found at retail 0x01244284, 12 slots OK (HEAD: stand-in ??_7CWorldMapBase2@@6B@, retail vftable not found)	logs/vt_00506940.expected

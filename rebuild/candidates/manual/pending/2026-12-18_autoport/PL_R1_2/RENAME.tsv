@@ -1,0 +1,2 @@
+old	new	address	note
+?CancelCharge@CTCBattleCharge@@QAEXXZ	?CancelMove@CTCBattleCharge@@QAEXXZ	007a7d10	the self (respell_batch)

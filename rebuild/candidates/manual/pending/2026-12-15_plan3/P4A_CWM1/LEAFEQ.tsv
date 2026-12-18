@@ -1,0 +1,18 @@
+address	head_leaf	new_leaf	map_old	map_new
+004fb4b0	?DrawGetNoMaps@CWorldMap@@QAEJXZ	?DrawGetNoMaps@CWorldMap@@UBEJXZ		
+004fc130	?GetMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	?GetMapAt@CWorldMap@@UAEAAVCMap@@ABVC2DCoordI@@@Z		
+004fc150	?PeekMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z		
+004fb330	?AllocateMapThingUID@CWorldMap_Methods@@QAE_KJ@Z	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z		
+004fb4d0	?M@S@@QAEHHH@Z	?GetNextRegionOnRouteTo@CWorldMap@@QBEJJJ@Z	?gnr@P@@QAEHHH@Z	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z
+004fcbb0	?M@S@@QAEXH@Z	?ActivateTopology@CWorldMap@@QAEXJ@Z		
+004ff390	?UnloadAllMapsExceptPlayerPos@CWorldMap_Methods@@QAEXXZ	?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ		
+00828590	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QAEJJJ@Z	?GetNextRegionOnWayToRegion@CRegionConnectionGraph@@QBEJJJ@Z		
+0063a6e0	?GetSoundAtBlock@CWorldMap@@QBEJABVC2DCoordI@@@Z	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z		
+0051d1e0	?CWorldMap_scalar_deleting_destructor@@YIPAXPAVCWorldMap@@HI@Z	??_GCWorldMap@@UAEPAXI@Z	?CWorldMap_dtor@@YIXPAVCWorldMap@@@Z	??1CWorldMap@@UAE@XZ
+006b1580	?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z	?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z	?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+006bdc60	?Update@CMusicManager@@QAEXXZ	?Update@CMusicManager@@QAEXXZ	?GetBlockValue@CWorldMap@@QAEJABVC2DCoordI@@@Z	?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z
+004b3060	?ActivateDayQuest@CQuestManager@@QAEXXZ	?ActivateDayQuest@CQuestManager@@QAEXXZ	?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z
+00891e30	?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z	?GetWanderingPopulationScriptDefNameInRegion@CGameScriptInterface@@UBEXABVCCharString@@AAV2@@Z	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z
+00506940	??1CWorldMap@@UAE@XZ	??1CWorldMap@@UAE@XZ	??_7CWorldMap@@6BCWorldMapBase2@@@	??_7CWorldMap@@6BCIDrawWorldMap@@@
+004b33e0	?ActivateNightQuest@CQuestManager@@QAEXXZ	?ActivateNightQuest@CQuestManager@@QAEXXZ	?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	?LoadThingsWithSectionNames@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z
+00506940	??1CWorldMap@@UAE@XZ	??1CWorldMap@@UAE@XZ	??_7CWorldMapBase2@@6B@	??_7CIDrawWorldMap@@6B@

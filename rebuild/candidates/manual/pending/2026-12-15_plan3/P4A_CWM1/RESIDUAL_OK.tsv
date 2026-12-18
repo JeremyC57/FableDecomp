@@ -1,0 +1,3 @@
+symbol	reason
+?gnr@P@@QAEHHH@Z	the only hit left is rebuild/tests/00/4f/CWorldMap_GetNextRegionOnRouteTo_004fb4d0_test.cpp, the row's standalone behaviour test (its own P / S mock, compiled alone, never linked to retail objects); no landed source names it
+?LoadThingsWithSectionNames@CWorldMap@@QAEXABUCSectionSet@@_N@Z	the hits left are text, not this symbol: the self row 0x00500EB0 (it defines the PDB spelling), a caller comment in 0x0051AE60, and the standalone test mocks of 0x004B2510 / 0x00500EB0; both landed binders (0x004B3060, 0x004B33E0) move in this kit
