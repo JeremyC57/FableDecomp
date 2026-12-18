@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d9c680   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d9c680 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ

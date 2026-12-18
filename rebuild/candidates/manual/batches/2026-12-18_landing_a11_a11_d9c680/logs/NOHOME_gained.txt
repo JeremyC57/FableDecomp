@@ -1,0 +1,6 @@
+00d9c680	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00d9c680	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00d9c680	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00d9c680	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00d9c680	??4CTimer@@QAEAAV0@J@Z	listed: unbooked, unreached
+00d9c680	?GetTime@CTimer@@QBEJXZ	listed: unbooked, unreached

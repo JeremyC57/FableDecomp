@@ -174,7 +174,7 @@ address	name	set	length	note
 00d34b30	std::vector<CScriptThing>::_M_fill_insert	UNMATCHED	480	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00d67890	NScript::CQ_GuildTrainingWoodsWillScript::Main	UNMATCHED	3440	landed 2026-12-11 batches/2026-12-11_landing_c32x_d67890 (was: Codex pass 32, owner 2026-12-10)
 00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main	UNMATCHED	192	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
-00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main	UNMATCHED	2048	Codex pass 32 (owner 2026-12-10)
+00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main	UNMATCHED	2048	landed 2026-12-18 batches/2026-12-18_landing_adv_a11_d9c680 (was: Codex pass 32 (owner 2026-12-10))
 00da8bf0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv::Main	UNMATCHED	1456	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)
 00daadd0	NScript::CQ_NewOakValeIntroScript::Init	UNMATCHED	3312	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00db1f00	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main	UNMATCHED	2720	Codex pass 32 (owner 2026-12-10)
