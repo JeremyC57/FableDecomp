@@ -1,0 +1,52 @@
+diff --git a/rebuild/include/engine/CTCWeapon.h b/rebuild/include/engine/CTCWeapon.h
+index 67da5047e4..561379a92f 100644
+--- a/rebuild/include/engine/CTCWeapon.h
++++ b/rebuild/include/engine/CTCWeapon.h
+@@ -209,6 +209,12 @@ public:
+     long             TimeWielded;                            // +0x20
+     bool             Wielded;                                // +0x24
+     unsigned char    _pad_0x25[0x3];                         // +0x25
++#ifdef FABLE_RETAIL_CTCWEAPON_SELFROWS_P2_R1B_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x005DAD10: ?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z
++public:
++    bool IsBlockBrokenOnBlock(class CThing const & attacker, class CThing const * blocker, class CThing const * other) const;
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/5d/CTCWeapon_IsBlockBrokenOnBlock_005dad10.cpp b/rebuild/src/compiled/00/5d/CTCWeapon_IsBlockBrokenOnBlock_005dad10.cpp
+index ebb0df1892..7d0a916d8c 100644
+--- a/rebuild/src/compiled/00/5d/CTCWeapon_IsBlockBrokenOnBlock_005dad10.cpp
++++ b/rebuild/src/compiled/00/5d/CTCWeapon_IsBlockBrokenOnBlock_005dad10.cpp
+@@ -6,9 +6,9 @@
+ // argument's null test last; shared `mov al,1` / `xor al,al` tails with `ret 0Ch`.
+ // Callee respelled (NF177, PRIORITY q11929): 0x005DAB10 was the stand-in ?IsUsableBy@CTCWeapon_Getters@@QBE_NABVCThing@@@Z; now the
+ //   inherited Ego_r.pdb 0x0063A950 / FableWin.pdb 0x0239AF10 ?IsUsableBy@CTCWeapon@@QBE_NABVCThing@@@Z (FABLE_RETAIL_CTCWEAPON_ISUSABLEBY).
++#define FABLE_RETAIL_CTCWEAPON_SELFROWS_P2_R1B_1
+ #define FABLE_RETAIL_CTCWEAPON_ISUSABLEBY
+ #include "engine/CTCWeapon.h"
+-
+ class CDefPointeeBase { public:                                    // completes the header's forward declaration
+     virtual void v00();
+     virtual void Destroy();                                 // slot 1 (+0x04): called when the count drops to zero
+@@ -44,11 +44,7 @@ struct CWeaponDefPointer {                                  // CDefPointer<const
+ 
+ class CThing;
+ 
+-struct CTCWeapon_Getters : CTCWeapon {
+-    bool IsBlockBrokenOnBlock(const CThing& attacker, const CThing* blocker, const CThing* other) const;
+-};
+-
+-bool CTCWeapon_Getters::IsBlockBrokenOnBlock(const CThing& attacker, const CThing* blocker, const CThing* other) const
++bool CTCWeapon::IsBlockBrokenOnBlock(class CThing const & attacker, class CThing const * blocker, class CThing const * other) const
+ {
+     if (IsUsableBy(attacker)) {
+         EWeaponClass weaponClass;
+@@ -60,4 +56,4 @@ bool CTCWeapon_Getters::IsBlockBrokenOnBlock(const CThing& attacker, const CThin
+             return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
