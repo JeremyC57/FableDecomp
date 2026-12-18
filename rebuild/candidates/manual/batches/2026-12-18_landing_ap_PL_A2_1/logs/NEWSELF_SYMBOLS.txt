@@ -1,0 +1,7 @@
+?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+?GetAngleXY@CGameScriptThing@@UBEMXZ
+?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z
+?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
+?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+?IsUnconscious@CGameScriptThing@@UBE_NXZ
+?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ

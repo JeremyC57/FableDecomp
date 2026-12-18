@@ -1,0 +1,8 @@
+addr       parity           behav  name
+006cda90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006cda90   MATCH            PASS   PeekNavigatorPosition2D
+00a75c00   MATCH            PASS   GetRegion
+
+WINS: 2
+  006cda90 MATCH CGroundNavigatorExternalInterface::?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
+  00a75c00 MATCH CNavSwitchableLeafNode::?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ

@@ -46210,3 +46210,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z	009785f0	009785f0
 ??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z	00978610	00978610
 ??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z	00978630	00978630
+?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	006cda90	006cda90
+?GetAngleXY@CGameScriptThing@@UBEMXZ	008cff10	008cff10
+?IsUnconscious@CGameScriptThing@@UBE_NXZ	008cff30	008cff30
+?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ	00a75c00	00a75c00
+?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	00a75c10	00a75c10
+?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a84e20	00a84e20

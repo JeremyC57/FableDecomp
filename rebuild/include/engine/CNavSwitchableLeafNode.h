@@ -68,6 +68,15 @@ protected:
     virtual bool RemoveRegionZero();
 public:
 #endif
+#ifdef FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_SELFROWS_PL_A2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00A75C00: ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+public:
+    virtual class CNavRegion const * GetRegion() const;
+    // row 0x00A84E20: ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+protected:
+    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(class CNavRegion const * region, class std::list<class CANavQuadTreeNode *, class std::allocator<class CANavQuadTreeNode *> > & a1);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CNavSwitchableLeafNode) == 0x30);
 #else // flattened Ego_r layout (the landed default, unchanged)

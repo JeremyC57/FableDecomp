@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 934 landed candidate objects
+orphan check: symbol cache 929 hits, 0 compiled ($S/orphan_cache)
+  ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAngleXY@CGameScriptThing@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z: 23 landed objects define or reference it, 23 not cleared
+  ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsUnconscious@CGameScriptThing@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ: 0 landed objects define or reference it, 0 not cleared

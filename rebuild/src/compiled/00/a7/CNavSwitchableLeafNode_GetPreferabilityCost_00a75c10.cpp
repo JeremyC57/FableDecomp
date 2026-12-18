@@ -1,3 +1,8 @@
-// Leaf: ?CNavSwitchableLeafNode_GetPreferabilityCost@@YIEPAVCNavSwitchableLeafNode@@@Z
-#include "engine/CNavSwitchableLeafNode.h"  // retyped onto the PDB layout; byte parity re-verified
-unsigned char __fastcall CNavSwitchableLeafNode_GetPreferabilityCost(CNavSwitchableLeafNode* node){ if(!node->m_disabled) return node->b1c; return (unsigned char)0xFF; }
+// Leaf: ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
+#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
+#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_RTTI_DECLS
+#include "engine/CNavSwitchableLeafNode.h"
+
+
+unsigned char CNavSwitchableLeafNode::GetPreferabilityCost() const
+{ if(!Blocked) return PreferabilityCost; return (unsigned char)0xFF; }

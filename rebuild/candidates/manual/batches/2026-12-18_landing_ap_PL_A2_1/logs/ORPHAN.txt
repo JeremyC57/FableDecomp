@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15803 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 11 landed candidate objects
+orphan check: symbol cache 11 hits, 0 compiled ($S/orphan_cache)
+  ?CGameScriptThing_IsUnconscious@@YI_NPBVCGameScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptThing__GetAngleXY@@YIMPBVCGameScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPointerFromHandle@FablePool_00a026b0@@QAEPAXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface_Methods@@QAE?AVC2DVector@@XZ: 0 landed objects define or reference it, 0 not cleared

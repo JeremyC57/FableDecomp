@@ -1,3 +1,9 @@
-// Leaf: ?CNavSwitchableLeafNode_GetRegion@@YIPBVCNavRegion@@PAUS@@@Z
-class CNavRegion; struct S { char pad[0xF]; unsigned char Blocked; void* PRegion; };
-const CNavRegion* __fastcall CNavSwitchableLeafNode_GetRegion(S* node){ if(!node->Blocked) return (const CNavRegion*)node->PRegion; return 0; }
+// Leaf: ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_SELFROWS_PL_A2_1
+#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
+#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_RTTI_DECLS
+#include "engine/CNavSwitchableLeafNode.h"
+
+
+class CNavRegion const * CNavSwitchableLeafNode::GetRegion() const
+{ if(!Blocked) return (const CNavRegion*)PRegion; return 0; }

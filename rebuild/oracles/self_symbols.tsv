@@ -8319,7 +8319,7 @@ address	symbol	status	leaf_given
 006cd9c0	?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 006cd9e0	?GetThemeHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z	RELOCATION_MATCH	?GetThemeHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z
 006cda50	?PeekNavigatorOrientation@CGroundNavigatorExternalInterface_Methods@@QBE?AVC2DVector@@XZ	RELOCATION_MATCH	PeekNavigatorOrientation
-006cda90	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface_Methods@@QAE?AVC2DVector@@XZ	MATCH	PeekNavigatorPosition2D
+006cda90	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	MATCH	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
 006cdab0	?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ	MATCH	?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ
 006cdae0	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z	MATCH	PeekNavigatorMaxSpeed
 006cdb20	?IsDead@CGroundNavigatorExternalInterface_Methods@@QBE_NXZ	MATCH	IsDead
@@ -14703,8 +14703,8 @@ address	symbol	status	leaf_given
 008cfdf0	?GetName@CGameScriptThing@@UBEABVCCharString@@XZ	MATCH	?GetName@CGameScriptThing@@UBEABVCCharString@@XZ
 008cfe20	?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ	MATCH	?GetPos@CGameScriptThing@@UBEABVC3DVector@@XZ
 008cfe30	?GetHomePos@CGameScriptThing@@UBE?AVC3DVector@@XZ	MATCH	GetHomePos
-008cff10	?CGameScriptThing__GetAngleXY@@YIMPBVCGameScriptThing@@@Z	MATCH	GetAngleXY
-008cff30	?CGameScriptThing_IsUnconscious@@YI_NPBVCGameScriptThing@@@Z	MATCH	IsUnconscious
+008cff10	?GetAngleXY@CGameScriptThing@@UBEMXZ	MATCH	?GetAngleXY@CGameScriptThing@@UBEMXZ
+008cff30	?IsUnconscious@CGameScriptThing@@UBE_NXZ	MATCH	?IsUnconscious@CGameScriptThing@@UBE_NXZ
 008cff60	??0CGameScriptThing@@QAE@PAVCWorld@@@Z	RELOCATION_MATCH	??0CGameScriptThing
 008cffe0	?InitFromThing@GameScriptThingNative@@QAEXABVCBaseObject@@@Z	RELOCATION_MATCH	InitFromThing
 008d0190	?FrameUpdate@CGameScriptThing@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
@@ -18190,7 +18190,7 @@ address	symbol	status	leaf_given
 00a02570	?Initialise@CHandleBasedMemoryPool@@QAEXJ_NK@Z	RELOCATION_MATCH	Initialise
 00a02610	?InitialiseFromPreallocatedBuffer@CHandleBasedMemoryPool@@QAEXPAXK_N@Z	RELOCATION_MATCH	InitialiseFromPreallocatedBuffer
 00a02680	?ResizePool@CHandleBasedMemoryPool@@QAE_NKM@Z	RELOCATION_MATCH	?ResizePool@CHandleBasedMemoryPool@@QAE_NKM@Z
-00a026b0	?GetPointerFromHandle@FablePool_00a026b0@@QAEPAXH@Z	MATCH	GetPointerFromHandle
+00a026b0	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z	MATCH	?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z
 00a026d0	?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QAIJPAXJ@Z	MATCH	GetDefClassIndexFromGlobalIndex
 00a02730	?Defragment@CHandleBasedMemoryPool@@QAEXXZ	RELOCATION_MATCH	Defragment
 00a028b0	?InternalSetResource@CHandleBasedMemoryPool_Methods@@QAEXJPAX@Z	MATCH	InternalSetResource
@@ -31077,3 +31077,6 @@ address	symbol	status	leaf_given
 00ddd430	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ
 00db1f00	?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ
 00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ
+00a75c00	?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ	RELOCATION_MATCH	?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+00a75c10	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	RELOCATION_MATCH	?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
+00a84e20	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z

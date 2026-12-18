@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008cff10   MATCH            PASS   GetAngleXY
+008cff30   MATCH            PASS   IsUnconscious
+00a026b0   MATCH            PASS   GetPointerFromHandle
+00a75c10   MATCH            PASS   GetPreferabilityCost
+00a84e20   MATCH            PASS   AddNavigableNodeNeighbouringSwitchableNodeToRegion
+
+WINS: 5
+  008cff10 MATCH CGameScriptThing::?GetAngleXY@CGameScriptThing@@UBEMXZ
+  008cff30 MATCH CGameScriptThing::?IsUnconscious@CGameScriptThing@@UBE_NXZ
+  00a026b0 MATCH CHandleBasedMemoryPool::?GetPointerFromHandle@CHandleBasedMemoryPool@@QAEPAXJ@Z
+  00a75c10 MATCH CNavSwitchableLeafNode::?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ
+  00a84e20 MATCH CNavSwitchableLeafNode::?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
