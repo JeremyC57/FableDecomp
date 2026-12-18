@@ -264,12 +264,34 @@ def _include_dirs():
     return ov + [_ROOT / "rebuild" / "include"]
 
 
+_resolve_cache = {}
+_includes_cache = {}
+
+
 def _resolve(name, here, dirs):
-    for d in ([here] if here else []) + list(dirs):
-        p = Path(d) / name
-        if p.is_file():
-            return p.resolve()
-    return None
+    # memoized: one landed_metrics run resolves the same (name, directory) pairs millions of times (2026-12-18 profile)
+    key = (name, str(here) if here else None, tuple(str(d) for d in dirs))
+    if key not in _resolve_cache:
+        r = None
+        for d in ([here] if here else []) + list(dirs):
+            p = Path(d) / name
+            if p.is_file():
+                r = p.resolve()
+                break
+        _resolve_cache[key] = r
+    return _resolve_cache[key]
+
+
+def _include_names(cur, key=None):
+    """The #include names of one text with comments stripped; memoized per header path (key), not for the row text."""
+    if key is not None and key in _includes_cache:
+        return _includes_cache[key]
+    code = re.sub(r"/\*.*?\*/", "", cur, flags=re.S)
+    code = re.sub(r"//[^\n]*", "", code)
+    names = _INCLUDE.findall(code)
+    if key is not None:
+        _includes_cache[key] = names
+    return names
 
 
 def _helper_header(path):
@@ -291,12 +313,10 @@ def _helper_header(path):
 def included_asm_helpers(text, dirs=None, here=None):
     """Every Retail-asm-helper header reachable through the row's #includes: [(path, names, mnemonics, ok)]."""
     dirs = _include_dirs() if dirs is None else dirs
-    seen, out, todo = set(), [], [(here, text)]
+    seen, out, todo = set(), [], [(here, text, None)]
     while todo:
-        cur_dir, cur = todo.pop()
-        code = re.sub(r"/\*.*?\*/", "", cur, flags=re.S)
-        code = re.sub(r"//[^\n]*", "", code)
-        for name in _INCLUDE.findall(code):
+        cur_dir, cur, ckey = todo.pop()
+        for name in _include_names(cur, ckey):
             p = _resolve(name, cur_dir, dirs)
             if p is None or str(p) in seen:
                 continue
@@ -304,7 +324,7 @@ def included_asm_helpers(text, dirs=None, here=None):
             names, mnems, ok, htext = _helper_header(p)
             if names:
                 out.append((p, names, mnems, ok))
-            todo.append((p.parent, htext))
+            todo.append((p.parent, htext, str(p)))
     return out
 
 

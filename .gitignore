@@ -101,3 +101,6 @@ rebuild/candidates/manual/pending/*/oracle.tsv
 # Preprocessor / permuter scratch (anneal.py and permuter_score.py write these next to their input; 42 were committed by 88a15fb806)
 *.pre.cpp
 _anneal/
+
+# naming_status.py writes this untracked working file; never commit it (the landing queue waits on a clean tree)
+rebuild/candidates/manual/naming/status/AGREE_PROC.tsv
