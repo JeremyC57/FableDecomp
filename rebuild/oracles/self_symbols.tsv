@@ -31267,3 +31267,8 @@ address	symbol	status	leaf_given
 007f4e70	?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 0097c730	?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ	RELOCATION_MATCH	?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ
 00a42810	?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ	RELOCATION_MATCH	?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ
+00905500	?IsTargetBlocking@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsTargetBlocking@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+00905510	?IsTargetHealthOver75Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsTargetHealthOver75Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+00905530	?IsMyHealthBelow30Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsMyHealthBelow30Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+009055e0	?IsBalverineAbleToLunge@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsBalverineAbleToLunge@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+009059d0	?IsAbleToSummon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsAbleToSummon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z

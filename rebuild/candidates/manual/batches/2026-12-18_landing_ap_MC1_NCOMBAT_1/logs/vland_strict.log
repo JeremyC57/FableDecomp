@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00905500   MATCH            PASS   IsTargetBlocking
+00905510   RELOCATION_MATCH PASS   IsTargetHealthOver75Percent
+00905530   RELOCATION_MATCH PASS   IsMyHealthBelow30Percent
+009055e0   RELOCATION_MATCH PASS   IsBalverineAbleToLunge
+009059d0   RELOCATION_MATCH PASS   IsAbleToSummon
+
+WINS: 5
+  00905500 MATCH NCombatSequenceIsValidModules::?IsTargetBlocking@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+  00905510 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsTargetHealthOver75Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+  00905530 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsMyHealthBelow30Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+  009055e0 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsBalverineAbleToLunge@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+  009059d0 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsAbleToSummon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z

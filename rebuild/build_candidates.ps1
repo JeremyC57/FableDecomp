@@ -415271,6 +415271,41 @@ $catalog = @(
         TestSource = '00/a4/CLipSyncDataBankEntryCData_IsResourceLoaded_00a42810_test.cpp'
         PassPattern = '00a42810_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00905500'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsTargetBlocking_00905500.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsTargetBlocking_00905500_test.cpp'
+        PassPattern = '00905500_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00905510'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsTargetHealthOver75Percent_00905510.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsTargetHealthOver75Percent_00905510_test.cpp'
+        PassPattern = '00905510_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00905530'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsMyHealthBelow30Percent_00905530.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsMyHealthBelow30Percent_00905530_test.cpp'
+        PassPattern = '00905530_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009055e0'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsBalverineAbleToLunge_009055e0.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsBalverineAbleToLunge_009055e0_test.cpp'
+        PassPattern = '009055e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009059d0'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsAbleToSummon_009059d0.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsAbleToSummon_009059d0_test.cpp'
+        PassPattern = '009059d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?IsAbleToSummon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsBalverineAbleToLunge@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsMyHealthBelow30Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsTargetBlocking@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsTargetHealthOver75Percent@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared

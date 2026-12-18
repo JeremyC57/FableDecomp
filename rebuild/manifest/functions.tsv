@@ -58745,3 +58745,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f4e70	CTCStockItem::DrawPreparePrimitivesForRendering	CTCStockItem	unknown	undefined	0		0			discovered	function_partition							
 0097c730	NEntityEvents::CEventCreatureCharging::GetType	NEntityEvents::CEventCreatureCharging	unknown	undefined	0		0			discovered	function_partition							
 00a42810	CLipSyncDataBankEntry::CData::IsResourceLoaded	CLipSyncDataBankEntry::CData	unknown	undefined	0		0			discovered	function_partition							
+00905500	NCombatSequenceIsValidModules::IsTargetBlocking	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
+00905510	NCombatSequenceIsValidModules::IsTargetHealthOver75Percent	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
+00905530	NCombatSequenceIsValidModules::IsMyHealthBelow30Percent	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
+009055e0	NCombatSequenceIsValidModules::IsBalverineAbleToLunge	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
+009059d0	NCombatSequenceIsValidModules::IsAbleToSummon	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
