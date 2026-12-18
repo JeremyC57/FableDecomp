@@ -1,21 +1,15 @@
-// store a long through the pointer at +0x08 while holding the audio library's global lock (an 8-byte scoped lock object built from the global @ 0x0143BB14)
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C15FC0, length 48 bytes.
-// Callees: 0x00C0FFC0 PKCProtectionInstance::PKCProtectionInstance(void*), 0x00C0FFE0 PKCProtectionInstance::~PKCProtectionInstance
-// The manifest label (C3DMeshFilePrimitiveChunk::SetMaterialIndex) is propagated; the lock class is the one the
-// landed audio bodies use (0x00C39830 CMailboxQueue::DispatchMessage names it PKCProtectionInstance), here over a global
-// lock target instead of a queue. The target pointer at +0x08 is the only member touched.
-//
-
+// Leaf: ?SetDiskByteGranularity@CSoundPlayer@@UAEXI@Z
+// Retail 0x00C15FC0. one-source:LHA::CMusicSystem::SetDiskByteGranularity, FableWin TPI 70ade and Ego_r 62bb2, slot 10. Slot 10 at 012b2a74 matches the LHA::CMusicSystem declaration. Updates the first word of the record at +8. 00c16050 installs the table. CSoundSystemOwner.h associates CSoundPlayer with the music options. The getter 00c0a570 returns LHA::CMusicSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;              // 0x0143BB14
-struct CLockedValueOwner_00c15fc0 {
-    unsigned char _pad[0x08];
-    long* m_pTarget;                         // +0x08
-    void SetTargetValueUnderGlobalLock(long value);
+class CSoundPlayer {
+public:
+    unsigned char _pad[4];
+    unsigned int* Granularity;                         // +0x08
+    virtual void SetDiskByteGranularity(unsigned int value);
 };
-void CLockedValueOwner_00c15fc0::SetTargetValueUnderGlobalLock(long value)
+void CSoundPlayer::SetDiskByteGranularity(unsigned int value)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    *m_pTarget = value;
+    *Granularity = value;
 }

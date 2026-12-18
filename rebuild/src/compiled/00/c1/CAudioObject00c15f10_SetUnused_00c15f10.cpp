@@ -1,18 +1,14 @@
-// CAudioObject_00c15f10::SetUnused(long) -- take the audio library's global profile lock and release it again; the argument is ignored (a stubbed setter)
-// Leaf: SetUnused
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C15F10, length 31 bytes (vtable slot @ 0x012B2A88 of a no-RTTI audio-library interface).
-// Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock: section + entry tick).
-// Shape: the lock's constructor and destructor back to back and `ret 4` for the one unused stack argument
-// (a thiscall member, `this` unused too). The manifest label is propagated; the class is named by address.
+// Leaf: ?SetGlobalPan@CSoundPlayer@@UAEXM@Z
+// Retail 0x00C15F10. one-source:LHA::CMusicSystem::SetGlobalPan, FableWin TPI 70ade and Ego_r 62bb2, slot 5. Slot 5 at 012b2a74 matches the LHA::CMusicSystem declaration. The implementation takes and releases the audio lock without using the pan argument. 00c16050 installs the table. CSoundSystemOwner.h associates CSoundPlayer with the music options. The getter 00c0a570 returns LHA::CMusicSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 extern unsigned char g_AudioProfileSection_0143bb14[1];   // 0x0143BB14
 
-struct CAudioObject_00c15f10 {
-    void SetUnused(long value);
+class CSoundPlayer {
+public:
+    virtual void SetGlobalPan(float value);
 };
 
-void CAudioObject_00c15f10::SetUnused(long)
+void CSoundPlayer::SetGlobalPan(float)
 {
     PKCProtectionInstance lock((PKCCriticalSection*)g_AudioProfileSection_0143bb14);
 }

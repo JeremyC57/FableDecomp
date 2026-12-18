@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 93 landed candidate objects
+orphan check: symbol cache 83 hits, 10 compiled ($S/orphan_cache)
+  ?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAtmosCount@PKCDeferredBank@@UAEIXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDiskBackBufferCount@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDiskByteGranularity@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDiskFrontBufferCount@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGlobalGain@CSoundPlayer@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGlobalPan@CSoundPlayer@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGlobalPitch@CSoundPlayer@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMapBlendTime@PKCDeferredBank@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputPCMBufferCount@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputPCMBufferSampleSize@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputPCMPreloadBufferCount@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSFXDampingDistance@PKCDeferredBank@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSFXDampingWeight@PKCDeferredBank@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Stop@CSoundPlayer@@UAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateMaps@PKCDeferredBank@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

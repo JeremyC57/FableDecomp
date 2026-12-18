@@ -1,25 +1,21 @@
-// CAtmosOwner_00c14820::SetAtmosEditingMode(long) -- under the profile lock at 0x0143BB14, store the long argument into the atmosphere record's mode word at +0xc8 of the record at +8
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14820, length 46 bytes.
-// Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock, landed shape). Shape: the record pointer
-// at +8 is read after the lock, the argument is read from its slot (`mov [eax+0C8h],ecx`), the lock is destroyed and `ret 4`. The chunk label
-// "CEditControlCentre::SetAtmosEditingMode" is propagated (the 0x00C1xxxx module); the class is named by address.
+// Leaf: ?SetMapBlendTime@PKCDeferredBank@@UAEXM@Z
+// Retail 0x00C14820. one-source:LHA::CAtmosSystem::SetMapBlendTime, FableWin TPI 70afa and Ego_r 62bce, slot 7. Slot 7 at 012b29f8 matches the LHA::CAtmosSystem declaration. Sets the registry blend time at +0xc8. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 extern unsigned char g_AtmosProfileSection_0143bb14[1];   // 0x0143BB14
 
-struct SAtmosRecord_00c14820 {
+struct CMapRegistryState {
     unsigned char _pad[0xc8];
-    long m_atmosMode;                                      // +0xc8
+    float MapBlendTime;                                      // +0xc8
 };
 
-struct CAtmosOwner_00c14820 {
-    unsigned char       _pad[8];
-    SAtmosRecord_00c14820*    m_pAtmos;                  // +0x08
-    void SetAtmosEditingMode(long mode);
+struct PKCDeferredBank {
+    unsigned char       _pad[4];
+    CMapRegistryState*    m_pAtmos;                  // +0x08
+    virtual void SetMapBlendTime(float mode);
 };
 
-void CAtmosOwner_00c14820::SetAtmosEditingMode(long mode)
+void PKCDeferredBank::SetMapBlendTime(float mode)
 {
     PKCProtectionInstance lock((PKCCriticalSection*)g_AtmosProfileSection_0143bb14);
-    m_pAtmos->m_atmosMode = mode;
+    m_pAtmos->MapBlendTime = mode;
 }

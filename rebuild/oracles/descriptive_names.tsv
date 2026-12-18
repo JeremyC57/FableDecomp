@@ -2892,3 +2892,23 @@ address	symbol	basis	note
 00c38360	??8@YI_NABVCEmitterKey@@0@Z	one-source:emitter key comparison at 012b4510	no PDB / RTTI name found; insufficient naming evidence
 00c38380	??M@YI_NABVCEmitterKey@@0@Z	one-source:emitter key comparison at 012b4510	no PDB / RTTI name found; insufficient naming evidence
 00c37ad0	?SyncVoice3D@CSoundEmitter@@QAEXXZ	one-source:012b5370 and the emitter constructor 00c37c90	no PDB / RTTI name found; insufficient naming evidence
+00c14820	?SetMapBlendTime@PKCDeferredBank@@UAEXM@Z	one-source:LHA::CAtmosSystem::SetMapBlendTime, FableWin TPI 70afa and Ego_r 62bce, slot 7	no PDB / RTTI name found; insufficient naming evidence
+00c14860	?SetSFXDampingDistance@PKCDeferredBank@@UAEXM@Z	one-source:LHA::CAtmosSystem::SetSFXDampingDistance, FableWin TPI 70afa and Ego_r 62bce, slot 8	no PDB / RTTI name found; insufficient naming evidence
+00c14890	?SetSFXDampingWeight@PKCDeferredBank@@UAEXM@Z	one-source:LHA::CAtmosSystem::SetSFXDampingWeight, FableWin TPI 70afa and Ego_r 62bce, slot 9	no PDB / RTTI name found; insufficient naming evidence
+00c14930	?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z	one-source:LHA::CAtmosSystem::SetMapSFXRangeOverrides, FableWin TPI 70afa and Ego_r 62bce, slot 3	no PDB / RTTI name found; insufficient naming evidence
+00c14970	?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z	one-source:LHA::CAtmosSystem::IsMapHandleActive, FableWin TPI 70afa and Ego_r 62bce, slot 5	no PDB / RTTI name found; insufficient naming evidence
+00c149e0	?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z	one-source:LHA::CAtmosSystem::RemoveMapHandle, FableWin TPI 70afa and Ego_r 62bce, slot 6	no PDB / RTTI name found; insufficient naming evidence
+00c14b20	?UpdateMaps@PKCDeferredBank@@UAEXXZ	one-source:LHA::CAtmosSystem::UpdateMaps, FableWin TPI 70afa and Ego_r 62bce, slot 0	no PDB / RTTI name found; insufficient naming evidence
+00c14ca0	?GetAtmosCount@PKCDeferredBank@@UAEIXZ	one-source:LHA::CAtmosSystem::GetAtmosCount, FableWin TPI 70afa and Ego_r 62bce, slot 15	no PDB / RTTI name found; insufficient naming evidence
+00c14d00	?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z	one-source:LHA::CAtmosSystem::GetAtmos, FableWin TPI 70afa and Ego_r 62bce, slot 16	no PDB / RTTI name found; insufficient naming evidence
+00c15cd0	?Stop@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::Stop, FableWin TPI 70ade and Ego_r 62bb2, slot 2	no PDB / RTTI name found; insufficient naming evidence
+00c15d50	?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z	one-source:LHA::CMusicSystem::GetEngineStatus, FableWin TPI 70ade and Ego_r 62bb2, slot 6	no PDB / RTTI name found; insufficient naming evidence
+00c15e30	?SetGlobalGain@CSoundPlayer@@UAEXM@Z	one-source:LHA::CMusicSystem::SetGlobalGain, FableWin TPI 70ade and Ego_r 62bb2, slot 3	no PDB / RTTI name found; insufficient naming evidence
+00c15ea0	?SetGlobalPitch@CSoundPlayer@@UAEXM@Z	one-source:LHA::CMusicSystem::SetGlobalPitch, FableWin TPI 70ade and Ego_r 62bb2, slot 4	no PDB / RTTI name found; insufficient naming evidence
+00c15f10	?SetGlobalPan@CSoundPlayer@@UAEXM@Z	one-source:LHA::CMusicSystem::SetGlobalPan, FableWin TPI 70ade and Ego_r 62bb2, slot 5	no PDB / RTTI name found; insufficient naming evidence
+00c15f30	?SetOutputPCMBufferCount@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::SetOutputPCMBufferCount, FableWin TPI 70ade and Ego_r 62bb2, slot 7	no PDB / RTTI name found; insufficient naming evidence
+00c15f60	?SetOutputPCMBufferSampleSize@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::SetOutputPCMBufferSampleSize, FableWin TPI 70ade and Ego_r 62bb2, slot 8	no PDB / RTTI name found; insufficient naming evidence
+00c15f90	?SetOutputPCMPreloadBufferCount@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::SetOutputPCMPreloadBufferCount, FableWin TPI 70ade and Ego_r 62bb2, slot 9	no PDB / RTTI name found; insufficient naming evidence
+00c15fc0	?SetDiskByteGranularity@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::SetDiskByteGranularity, FableWin TPI 70ade and Ego_r 62bb2, slot 10	no PDB / RTTI name found; insufficient naming evidence
+00c15ff0	?SetDiskFrontBufferCount@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::SetDiskFrontBufferCount, FableWin TPI 70ade and Ego_r 62bb2, slot 11	no PDB / RTTI name found; insufficient naming evidence
+00c16020	?SetDiskBackBufferCount@CSoundPlayer@@UAEXI@Z	one-source:LHA::CMusicSystem::SetDiskBackBufferCount, FableWin TPI 70ade and Ego_r 62bb2, slot 12	no PDB / RTTI name found; insufficient naming evidence

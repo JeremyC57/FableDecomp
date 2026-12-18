@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+01211952.obj : error LNK2005: "public: bool __thiscall CPhysicsMeshObject_00c14970::HasContainmentVolume(void *)" (?HasContainmentVolume@CPhysicsMeshObject_00c14970@@QAE_NPAX@Z) already defined in 00c14970.obj
+01211964.obj : error LNK2005: "public: void __thiscall CParticleProgram_00c149e0::Add(void *)" (?Add@CParticleProgram_00c149e0@@QAEXPAX@Z) already defined in 00c149e0.obj
+012119af.obj : error LNK2005: "public: long __thiscall CHTE_Executioner_00c14ca0::Query(void)" (?Query@CHTE_Executioner_00c14ca0@@QAEJXZ) already defined in 00c14ca0.obj
+012119c1.obj : error LNK2005: "public: long __thiscall CHTE_Executioner_00c14d00::Query(void *)" (?Query@CHTE_Executioner_00c14d00@@QAEJPAX@Z) already defined in 00c14d00.obj
+01211c2a.obj : error LNK2005: "public: void __thiscall CSoundInstance_00c15cd0::SetPlaybackValue(unsigned long)" (?SetPlaybackValue@CSoundInstance_00c15cd0@@QAEXK@Z) already defined in 00c15cd0.obj
+01211c3c.obj : error LNK2005: "public: long __thiscall CCombatStats_00c15d50::CalculateHitRatio(float *)" (?CalculateHitRatio@CCombatStats_00c15d50@@QAEJPAM@Z) already defined in 00c15d50.obj
+01211c4e.obj : error LNK2005: "public: void __thiscall CTCGraphicAppearanceSprite_00c15e30::SetRotationAngle(long)" (?SetRotationAngle@CTCGraphicAppearanceSprite_00c15e30@@QAEXJ@Z) already defined in 00c15e30.obj
+01211c60.obj : error LNK2005: "public: void __thiscall CTCGraphicAppearanceSprite_00c15ea0::SetRotationAngle(long)" (?SetRotationAngle@CTCGraphicAppearanceSprite_00c15ea0@@QAEXJ@Z) already defined in 00c15ea0.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D8_LHASystems_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

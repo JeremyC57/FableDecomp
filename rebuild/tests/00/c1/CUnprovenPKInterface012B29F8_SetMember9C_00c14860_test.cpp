@@ -1,4 +1,4 @@
-// behaviour test for 0x00C14860 CUnprovenPKInterface_012B29F8::SetMember9C (model; the guard counts enter/leave)
+// behaviour test for 0x00C14860 PKCDeferredBank::SetSFXDampingDistance (model; the guard counts enter/leave)
 #include <cstdio>
 static int g_depth = 0, g_seen = -1;
 struct Guard { Guard() { ++g_depth; } ~Guard() { --g_depth; } };

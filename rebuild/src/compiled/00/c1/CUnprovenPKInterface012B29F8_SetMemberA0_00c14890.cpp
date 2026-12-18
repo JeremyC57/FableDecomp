@@ -1,23 +1,14 @@
-// CUnprovenPKInterface_012B29F8::SetMemberA0(long) -- store the argument into the word at +0xA0 under the audio library's profile lock
-// Leaf: ?SetMemberA0@CUnprovenPKInterface_012B29F8@@UAEXJ@Z
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C14890, 46 bytes, thiscall, `ret 4`.
-// Identity (descriptive): slot 9 of vtable 0x012B29F8 (at 0x012B2A1C), the twin of slot 8 one word on. libpk has no RTTI and no PDB: the class is named by its vtable and the member by
-//   its offset.
-// Callees: PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection*) 0x00C0FFC0 / ~PKCProtectionInstance 0x00C0FFE0
-//   over the module section 0x0143BB14.
-// Shape (family K059, representative 0x00C10B00): the landed CAtmosOwner_00c14820 lock-guarded setter with the member on
-//   `this`: the 8-byte guard on the frame, the argument loaded after the guard, one store, the guard destroyed.
+// Leaf: ?SetSFXDampingWeight@PKCDeferredBank@@UAEXM@Z
+// Retail 0x00C14890. one-source:LHA::CAtmosSystem::SetSFXDampingWeight, FableWin TPI 70afa and Ego_r 62bce, slot 9. Slot 9 at 012b29f8 matches the LHA::CAtmosSystem declaration. Stores the weight at +0xa0, directly after the distance. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;               // 0x0143BB14
-class CUnprovenPKInterface_012B29F8 {
-public:
-    virtual void SetMemberA0(long value);           // slot 9
+struct PKCDeferredBank {
+    virtual void SetSFXDampingWeight(float value);           // slot 9
     unsigned char _body[0x9C];                      // +0x04 .. (not touched here)
-    long MemberA0;                                  // +0xA0
+    float SFXDampingWeight;                                  // +0xA0
 };
-void CUnprovenPKInterface_012B29F8::SetMemberA0(long value)
+void PKCDeferredBank::SetSFXDampingWeight(float value)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    MemberA0 = value;
+    SFXDampingWeight = value;
 }

@@ -1,25 +1,21 @@
-// CAtmosOwner_00c14930::SetAtmosEditingMode(unsigned char) -- under the profile lock at 0x0143BB14, store the byte argument into the atmosphere record's flag byte at +0xce of the record at +8
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14930, length 46 bytes.
-// Callees: PKCProtectionInstance::PKCProtectionInstance(void*) @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 (the 8-byte scoped lock, landed shape). Shape: the record pointer
-// at +8 is read after the lock, the argument is read from its slot (`mov [eax+0CEh],cl`), the lock is destroyed and `ret 4`. The chunk label
-// "CEditControlCentre::SetAtmosEditingMode" is propagated (the 0x00C1xxxx module); the class is named by address.
+// Leaf: ?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z
+// Retail 0x00C14930. one-source:LHA::CAtmosSystem::SetMapSFXRangeOverrides, FableWin TPI 70afa and Ego_r 62bce, slot 3. Slot 3 at 012b29f8 matches the LHA::CAtmosSystem declaration. Updates the range override flag at registry +0xce, following the mute and freeze flags. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 extern unsigned char g_AtmosProfileSection_0143bb14[1];   // 0x0143BB14
 
-struct SAtmosRecord_00c14930 {
+struct CMapRegistryState {
     unsigned char _pad[0xce];
-    unsigned char m_atmosFlag;                                      // +0xce
+    bool MapSFXRangeOverrides;                                      // +0xce
 };
 
-struct CAtmosOwner_00c14930 {
-    unsigned char       _pad[8];
-    SAtmosRecord_00c14930*    m_pAtmos;                  // +0x08
-    void SetAtmosEditingMode(unsigned char mode);
+struct PKCDeferredBank {
+    unsigned char       _pad[4];
+    CMapRegistryState*    m_pAtmos;                  // +0x08
+    virtual void SetMapSFXRangeOverrides(bool mode);
 };
 
-void CAtmosOwner_00c14930::SetAtmosEditingMode(unsigned char mode)
+void PKCDeferredBank::SetMapSFXRangeOverrides(bool mode)
 {
     PKCProtectionInstance lock((PKCCriticalSection*)g_AtmosProfileSection_0143bb14);
-    m_pAtmos->m_atmosFlag = mode;
+    m_pAtmos->MapSFXRangeOverrides = mode;
 }

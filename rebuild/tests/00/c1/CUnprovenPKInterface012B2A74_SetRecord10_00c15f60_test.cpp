@@ -1,4 +1,4 @@
-// behaviour test for 0x00C15F60 CUnprovenPKInterface_012B2A74::SetRecord10 (model; the guard counts enter/leave)
+// behaviour test for 0x00C15F60 CSoundPlayer::SetOutputPCMBufferSampleSize (model; the guard counts enter/leave)
 #include <cstdio>
 static int g_depth = 0, g_seen = -1;
 struct Guard { Guard() { ++g_depth; } ~Guard() { --g_depth; } };

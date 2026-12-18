@@ -5,15 +5,15 @@
 struct CGlobalLockTarget { int m_depth; };
 static CGlobalLockTarget g_lock = { 0 }; static int g_depthWhenSet = -1; static int g_locks = 0;
 struct CScopedLock { CGlobalLockTarget* m_pTarget; long m_state; CScopedLock(CGlobalLockTarget* t) : m_pTarget(t), m_state(1) { ++t->m_depth; ++g_locks; } ~CScopedLock() { --m_pTarget->m_depth; } };
-struct CFlagHolder_00c14b20 { long _pad; bool m_flag; };
-struct CLockedFlagOwner_00c14b20 {
-    CFlagHolder_00c14b20* m_pHolder;
-    void SetFlag() { CScopedLock lock(&g_lock); m_pHolder->m_flag = true; g_depthWhenSet = g_lock.m_depth; }
+struct CMapRegistryState { long _pad; bool m_flag; };
+struct PKCDeferredBank {
+    CMapRegistryState* m_pHolder;
+    void UpdateMaps() { CScopedLock lock(&g_lock); m_pHolder->m_flag = true; g_depthWhenSet = g_lock.m_depth; }
 };
 static bool Run()
 {
-    CFlagHolder_00c14b20 holder; holder.m_flag = false; CLockedFlagOwner_00c14b20 o; o.m_pHolder = &holder;
-    o.SetFlag();
+    CMapRegistryState holder; holder.m_flag = false; PKCDeferredBank o; o.m_pHolder = &holder;
+    o.UpdateMaps();
     return holder.m_flag && g_locks == 1 && g_depthWhenSet == 1 && g_lock.m_depth == 0;
 }
 int main()

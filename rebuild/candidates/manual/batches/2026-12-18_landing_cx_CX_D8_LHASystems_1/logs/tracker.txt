@@ -1,0 +1,31 @@
+moves 28 expected 28
+
+MOVE	00c14820	standin	->	agree_descriptive	1	?SetMapBlendTime@PKCDeferredBank@@UAEXM@Z
+MOVE	00c14860	standin	->	agree_descriptive	1	?SetSFXDampingDistance@PKCDeferredBank@@UAEXM@Z
+MOVE	00c14890	standin	->	agree_descriptive	1	?SetSFXDampingWeight@PKCDeferredBank@@UAEXM@Z
+MOVE	00c14930	standin	->	agree_descriptive	1	?SetMapSFXRangeOverrides@PKCDeferredBank@@UAEX_N@Z
+MOVE	00c14970	standin	->	agree_descriptive	1	?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z
+MOVE	00c149e0	standin	->	agree_descriptive	1	?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z
+MOVE	00c14b20	standin	->	agree_descriptive	1	?UpdateMaps@PKCDeferredBank@@UAEXXZ
+MOVE	00c14ca0	standin	->	agree_descriptive	1	?GetAtmosCount@PKCDeferredBank@@UAEIXZ
+MOVE	00c14d00	standin	->	agree_descriptive	1	?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z
+MOVE	00c15cd0	standin	->	agree_descriptive	1	?Stop@CSoundPlayer@@UAEXI@Z
+MOVE	00c15d50	standin	->	agree_descriptive	1	?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
+MOVE	00c15e30	standin	->	agree_descriptive	1	?SetGlobalGain@CSoundPlayer@@UAEXM@Z
+MOVE	00c15ea0	standin	->	agree_descriptive	1	?SetGlobalPitch@CSoundPlayer@@UAEXM@Z
+MOVE	00c15f10	standin	->	agree_descriptive	1	?SetGlobalPan@CSoundPlayer@@UAEXM@Z
+MOVE	00c15f30	standin	->	agree_descriptive	1	?SetOutputPCMBufferCount@CSoundPlayer@@UAEXI@Z
+MOVE	00c15f60	standin	->	agree_descriptive	1	?SetOutputPCMBufferSampleSize@CSoundPlayer@@UAEXI@Z
+MOVE	00c15f90	standin	->	agree_descriptive	1	?SetOutputPCMPreloadBufferCount@CSoundPlayer@@UAEXI@Z
+MOVE	00c15fc0	standin	->	agree_descriptive	1	?SetDiskByteGranularity@CSoundPlayer@@UAEXI@Z
+MOVE	00c15ff0	standin	->	agree_descriptive	1	?SetDiskFrontBufferCount@CSoundPlayer@@UAEXI@Z
+MOVE	00c16020	standin	->	agree_descriptive	1	?SetDiskBackBufferCount@CSoundPlayer@@UAEXI@Z
+MOVE	01211952	standin	->	agree_std	1	?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z
+MOVE	01211964	standin	->	agree_std	1	?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z
+MOVE	012119af	standin	->	agree_std	1	?GetAtmosCount@PKCDeferredBank@@UAEIXZ
+MOVE	012119c1	standin	->	agree_std	1	?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z
+MOVE	01211c2a	standin	->	agree_std	1	?Stop@CSoundPlayer@@UAEXI@Z
+MOVE	01211c3c	standin	->	agree_std	1	?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
+MOVE	01211c4e	standin	->	agree_std	1	?SetGlobalGain@CSoundPlayer@@UAEXM@Z
+MOVE	01211c60	standin	->	agree_std	1	?SetGlobalPitch@CSoundPlayer@@UAEXM@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

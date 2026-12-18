@@ -1,0 +1,3 @@
+# leaf ?SetGlobalGain@CSoundPlayer@@UAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L335
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?SetGlobalGain@CSoundPlayer@@UAEXM@Z

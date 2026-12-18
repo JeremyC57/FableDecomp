@@ -1,25 +1,22 @@
-// CPhysicsMeshObject_00c14970::HasContainmentVolume(void*) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the object at +8 is queried out of line (@ 0x00C2A320) with the argument; the byte result survives the lock's destructor in bl
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C14970, oracle length 103 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push ebx ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+0Ch] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[value] ; mov ecx,[esi+8] ; push eax ; mov dword ptr [esp+1Ch],0 ; call CTarget::Has ; lea ecx,[esp+8] ; mov bl,al ; mov dword ptr [esp+18h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+10h] ; pop esi ; mov al,bl ; pop ebx ; mov fs:[0],ecx ; add esp,14h ; ret 4
-// The scoped-lock shape with a bool result. The manifest label is propagated; the class is
-// named by address.
+// Leaf: ?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail 0x00C14970. one-source:LHA::CAtmosSystem::IsMapHandleActive, FableWin TPI 70afa and Ego_r 62bce, slot 5. Slot 5 at 012b29f8. Passes the handle to 00c2a320 on the map registry at +8 and returns its boolean result. 00c14e40 installs the table. CSoundSystemOwner.h associates PKCDeferredBank with the atmosphere options. The getter 00c0a580 returns LHA::CAtmosSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_lock_0143bb14;
 
-
+// The bound registry helper takes one opaque word. The public interface names the handle.
 struct CTarget_00c14970 {
-    bool Has(void* value);                 // 0x00C2A320
+    bool Has(void*);
 };
 
-struct CPhysicsMeshObject_00c14970 {
-    unsigned char _pad[8];
-    CTarget_00c14970* m_pTarget;           // +8
-    bool HasContainmentVolume(void* value);
+struct PKCDeferredBank {
+    virtual bool IsMapHandleActive(unsigned int handle);
+    unsigned char _pad[4];
+    CTarget_00c14970* Registry;  // +8
 };
 
-bool CPhysicsMeshObject_00c14970::HasContainmentVolume(void* value)
+bool PKCDeferredBank::IsMapHandleActive(unsigned int handle)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    return m_pTarget->Has(value);
+    return Registry->Has(reinterpret_cast<void*>(handle));
 }

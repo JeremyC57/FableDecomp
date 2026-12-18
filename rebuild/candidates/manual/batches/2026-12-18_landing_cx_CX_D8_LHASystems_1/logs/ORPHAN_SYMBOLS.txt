@@ -1,0 +1,13 @@
+?Add@CParticleProgram_00c149e0@@QAEXPAX@Z	00c149e0,01211964
+?CalculateHitRatio@CCombatStats_00c15d50@@QAEJPAM@Z	00c15d50,01211c3c
+?HasContainmentVolume@CPhysicsMeshObject_00c14970@@QAE_NPAX@Z	00c14970,01211952
+?Query@CHTE_Executioner_00c14ca0@@QAEJXZ	00c14ca0,012119af
+?Query@CHTE_Executioner_00c14d00@@QAEJPAX@Z	00c14d00,012119c1
+?SetAtmosEditingMode@CAtmosOwner_00c14820@@QAEXJ@Z	00c14820
+?SetAtmosEditingMode@CAtmosOwner_00c14930@@QAEXE@Z	00c14930
+?SetFlag@CLockedFlagOwner_00c14b20@@QAEXXZ	00c14b20
+?SetPlaybackValue@CSoundInstance_00c15cd0@@QAEXK@Z	00c15cd0,01211c2a
+?SetRotationAngle@CTCGraphicAppearanceSprite_00c15e30@@QAEXJ@Z	00c15e30,01211c4e
+?SetRotationAngle@CTCGraphicAppearanceSprite_00c15ea0@@QAEXJ@Z	00c15ea0,01211c60
+?SetTargetValueUnderGlobalLock@CLockedValueOwner_00c15fc0@@QAEXJ@Z	00c15fc0
+?SetUnused@CAudioObject_00c15f10@@QAEXJ@Z	00c15f10

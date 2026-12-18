@@ -1,0 +1,3 @@
+# leaf ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L360
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z

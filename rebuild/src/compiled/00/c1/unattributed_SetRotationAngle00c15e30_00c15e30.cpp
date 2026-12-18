@@ -1,23 +1,24 @@
-// CTCGraphicAppearanceSprite_00c15e30::SetRotationAngle(long) -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the member at +0x10 is set and the out-of-line update @ 0x00C15B90 runs
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C15E30, oracle length 98 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov eax,[angle] ; mov ecx,esi ; mov dword ptr [esp+14h],0 ; mov [esi+0x10],eax ; call Update ; lea ecx,[esp+4] ; mov dword ptr [esp+14h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+0Ch] ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret 4
-// The scoped-lock shape of `2026-10-14_linux_i1117` with a member store before the call. The
-// manifest label is propagated; the class is named by address.
+// Leaf: ?SetGlobalGain@CSoundPlayer@@UAEXM@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail 0x00C15E30. one-source:LHA::CMusicSystem::SetGlobalGain, FableWin TPI 70ade and Ego_r 62bb2, slot 3. Slot 3 at 012b2a74. Stores the gain at +0x10 under the audio lock, then updates the playing voices through 00c15b90. 00c16050 installs the table. CSoundSystemOwner.h associates CSoundPlayer with the music options. The getter 00c0a570 returns LHA::CMusicSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
+extern PKCCriticalSection g_lock_0143bb14;
 
-
+// Keep the existing out-of-line update binding on this same receiver.
 struct CTCGraphicAppearanceSprite_00c15e30 {
-    unsigned char _pad[0x10];
-    long m_angle;                          // +0x10
-    void Update();                         // 0x00C15B90
-    void SetRotationAngle(long angle);
+    void Update();
 };
 
-void CTCGraphicAppearanceSprite_00c15e30::SetRotationAngle(long angle)
+class CSoundPlayer {
+public:
+    virtual void SetGlobalGain(float value);
+    unsigned char _pad[0xc];
+    float Gain;  // +0x10
+};
+
+void CSoundPlayer::SetGlobalGain(float value)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
-    m_angle = angle;
-    Update();
+    Gain = value;
+    reinterpret_cast<CTCGraphicAppearanceSprite_00c15e30*>(this)->Update();
 }

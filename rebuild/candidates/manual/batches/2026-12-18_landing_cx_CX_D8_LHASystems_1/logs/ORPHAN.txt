@@ -1,0 +1,17 @@
+orphan check: 13 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15705 live self addresses added)
+orphan check: 13 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Add@CParticleProgram_00c149e0@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalculateHitRatio@CCombatStats_00c15d50@@QAEJPAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasContainmentVolume@CPhysicsMeshObject_00c14970@@QAE_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Query@CHTE_Executioner_00c14ca0@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Query@CHTE_Executioner_00c14d00@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAtmosEditingMode@CAtmosOwner_00c14820@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAtmosEditingMode@CAtmosOwner_00c14930@@QAEXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlag@CLockedFlagOwner_00c14b20@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlaybackValue@CSoundInstance_00c15cd0@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRotationAngle@CTCGraphicAppearanceSprite_00c15e30@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetRotationAngle@CTCGraphicAppearanceSprite_00c15ea0@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTargetValueUnderGlobalLock@CLockedValueOwner_00c15fc0@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetUnused@CAudioObject_00c15f10@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared

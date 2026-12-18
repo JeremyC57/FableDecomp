@@ -1,16 +1,6 @@
-// CSoundInstance_00c15cd0::SetPlaybackValue(unsigned long value) -- under the module lock, forwards the unsigned value as a float to the player object at +8 (which applies it to both of its 0x180-byte voices)
-// Leaf: SetPlaybackValue
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Vendor naming wave V1 (one address, one name): 0x00C2D210 ?FadeOutAll@CInstanceManager@@QAEXM@Z (was ?SetValue@CSoundPlayer_00c15cd0@@QAEXM@Z)
+// Leaf: ?Stop@CSoundPlayer@@UAEXI@Z
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C15CD0, 114 bytes (+ int3 padding), __fastcall `ret 4`, EH-framed.
-// Identity: a libpk sound class (vtable slot at 0x012B2A7C; no RTTI). Callees: the module's scoped lock over the
-//   critical section @ 0x0143BB14 (@ 0x00C0FFC0 / 0x00C0FFE0, state 0) and the player's float setter @ 0x00C2D210
-//   (clears its +0x33c byte, then feeds the value to each idle voice).
-// Shape: `(float)value` of an unsigned long is `fild` plus the 2^32 correction (`test eax,eax ; jge ; fadd
-//   4294967296.0f` @ 0x0122DCB4), the state store scheduled into the test; the float goes through `push ecx ;
-//   fstp [esp]`.
-// Label correction: the catalog's `Combat_ProcessAnimationByValue` is propagated; descriptive names.
+// Retail 0x00C15CD0. one-source:LHA::CMusicSystem::Stop, FableWin TPI 70ade and Ego_r 62bb2, slot 2. Slot 2 at 012b2a74 matches the LHA::CMusicSystem declaration. Fades the voices through CInstanceManager::FadeOutAll at 00c2d210. 00c16050 installs the table. CSoundSystemOwner.h associates CSoundPlayer with the music options. The getter 00c0a570 returns LHA::CMusicSystem*. The concrete class name is descriptive.
 #include "libpk/PKCProtectionInstance.h"
 extern PKCCriticalSection g_lock_0143bb14;  // 0x0143BB14: the module's critical section
 
@@ -19,14 +9,14 @@ struct CInstanceManager {
     void FadeOutAll(float value);            // 0x00C2D210
 };
 
-struct CSoundInstance_00c15cd0 {
-    void* m_vtable;                        // +0x00
+class CSoundPlayer {
+public:
     long m_4;
     CInstanceManager* m_pPlayer;      // +0x08
-    void SetPlaybackValue(unsigned long value);
+    virtual void Stop(unsigned int value);
 };
 
-void CSoundInstance_00c15cd0::SetPlaybackValue(unsigned long value)
+void CSoundPlayer::Stop(unsigned int value)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
     m_pPlayer->FadeOutAll((float)value);
