@@ -1,0 +1,22 @@
+address	name	evidence
+0052f1c0	NUISystem::CComponent::IsLayerIndependent	MC1_CCOMP_1: vftable 0x0124608C slot 104; Ego_r.pdb + FableWin.pdb ?IsLayerIndependent@CComponent@NUISystem@@UBE_NXZ
+0052f1d0	NUISystem::CComponent::IsDrawFromViewport	MC1_CCOMP_1: vftable 0x0124608C slot 105; Ego_r.pdb + FableWin.pdb ?IsDrawFromViewport@CComponent@NUISystem@@UBE_NXZ
+0052f1e0	NUISystem::CComponent::IsPositionIsCenter	MC1_CCOMP_1: vftable 0x0124608C slot 106; Ego_r.pdb + FableWin.pdb ?IsPositionIsCenter@CComponent@NUISystem@@UBE_NXZ
+0052f1f0	NUISystem::CComponent::GetDefIndex	MC1_CCOMP_1: vftable 0x0124608C slot 107; Ego_r.pdb + FableWin.pdb ?GetDefIndex@CComponent@NUISystem@@UBEJXZ
+0052f200	NUISystem::CComponent::OnObserverRemove	MC1_CCOMP_1: vftable 0x0124608C slot 109; Ego_r.pdb + FableWin.pdb ?OnObserverRemove@CComponent@NUISystem@@UAEXXZ
+0052f210	NUISystem::CComponent::CanMove	MC1_CCOMP_1: vftable 0x0124608C slot 110; Ego_r.pdb + FableWin.pdb ?CanMove@CComponent@NUISystem@@UAE?AVC2DVector@@ABV3@@Z
+0052f230	NUISystem::CComponent::SetRelativeParentPosition	MC1_CCOMP_1: vftable 0x0124608C slot 114; Ego_r.pdb + FableWin.pdb ?SetRelativeParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+0052f250	NUISystem::CComponent::SetRelativeParentZoom	MC1_CCOMP_1: vftable 0x0124608C slot 115; Ego_r.pdb + FableWin.pdb ?SetRelativeParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+0052f270	NUISystem::CComponent::GetRelativeRenderPosition	MC1_CCOMP_1: vftable 0x0124608C slot 118; Ego_r.pdb + FableWin.pdb ?GetRelativeRenderPosition@CComponent@NUISystem@@UAE?AVC2DVector@@XZ
+0052f290	NUISystem::CComponent::GetRelativeRenderZoom	MC1_CCOMP_1: vftable 0x0124608C slot 119; Ego_r.pdb + FableWin.pdb ?GetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@XZ
+0052f2b0	NUISystem::CComponent::SetRelativeRenderPosition	MC1_CCOMP_1: vftable 0x0124608C slot 120; Ego_r.pdb + FableWin.pdb ?SetRelativeRenderPosition@CComponent@NUISystem@@UAEXVC2DVector@@@Z
+0052f2d0	NUISystem::CComponent::SetRelativeRenderZoom	MC1_CCOMP_1: vftable 0x0124608C slot 121; Ego_r.pdb + FableWin.pdb ?SetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@V3@@Z
+0052f300	NUISystem::CComponent::SetPositionParent	MC1_CCOMP_1: vftable 0x0124608C slot 125; Ego_r.pdb + FableWin.pdb ?SetPositionParent@CComponent@NUISystem@@UAEXPAV12@@Z
+0052f310	NUISystem::CComponent::GetPositionParent	MC1_CCOMP_1: vftable 0x0124608C slot 126; Ego_r.pdb + FableWin.pdb ?GetPositionParent@CComponent@NUISystem@@UAEPAV12@XZ
+0052f320	NUISystem::CComponent::IsClickable	MC1_CCOMP_1: vftable 0x0124608C slot 132; Ego_r.pdb + FableWin.pdb ?IsClickable@CComponent@NUISystem@@UBE_NXZ
+0052f330	NUISystem::CComponent::SetParent	MC1_CCOMP_1: vftable 0x0124608C slot 51; Ego_r.pdb + FableWin.pdb ?SetParent@CComponent@NUISystem@@UAEXPAV12@@Z
+0052f340	NUISystem::CComponent::HasState	MC1_CCOMP_1: vftable 0x0124608C slot 44; Ego_r.pdb + FableWin.pdb ?HasState@CComponent@NUISystem@@UAE_NK@Z
+0052f350	NUISystem::CComponent::IsAllowedToScroll	MC1_CCOMP_1: vftable 0x0124608C slot 98; Ego_r.pdb + FableWin.pdb ?IsAllowedToScroll@CComponent@NUISystem@@UBE_NXZ
+0052f3a0	NUISystem::CComponent::IsUsingRelativeZoom	MC1_CCOMP_1: vftable 0x0124608C slot 116; Ego_r.pdb + FableWin.pdb ?IsUsingRelativeZoom@CComponent@NUISystem@@UBE_NXZ
+0052f3b0	NUISystem::CComponent::IsUsingRelativePosition	MC1_CCOMP_1: vftable 0x0124608C slot 117; Ego_r.pdb + FableWin.pdb ?IsUsingRelativePosition@CComponent@NUISystem@@UBE_NXZ
+0052f3c0	NUISystem::CComponent::PositionParentDying	MC1_CCOMP_1: vftable 0x0124608C slot 128; Ego_r.pdb + FableWin.pdb ?PositionParentDying@CComponent@NUISystem@@UAEXPAV12@@Z
