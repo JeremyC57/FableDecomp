@@ -1,0 +1,5 @@
+00f09830	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+00d2d410	?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z
+00cb2440	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z	RELOCATION_MATCH	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z
+00d68ae0	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ
+00d68cd0	?EndMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	RELOCATION_MATCH	EndMission

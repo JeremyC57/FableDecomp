@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_G?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEPAXI@Z	addr:00d67870	MC2_SCRIPT_1	slot 0 of the CSpawnedFunc<CQ_GuildTrainingWoodsWillScript> vftable 0x012D1E1C that DoMission 0x00D68AE0 stores (reached by the leaf); the landed row 0x00D67870 has this leaf but no self line; grades EQ
+?SuspendableProcess@?$CSpawnedFunc@VCQ_GuildTrainingWoodsWillScript@NScript@@@@UAEXXZ	addr:00d67860	MC2_SCRIPT_1	slot 4 of the same vftable 0x012D1E1C (0x012D1E2C); the landed row 0x00D67860 has this body but no self line; grades EQ

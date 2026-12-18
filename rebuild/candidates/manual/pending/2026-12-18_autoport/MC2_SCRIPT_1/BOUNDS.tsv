@@ -1,0 +1,5 @@
+start	length	name	evidence
+00f09830	278	NScript::CQ_AmbushTradersScript::WatchForContactDeath	MC2_SCRIPT_1: stored as the spawned thread "WatchForContactDeath" (0x012F8144) by CAT_BanditContact::Init 0x00F09640 (0x00F097B7); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
+00d2d410	282	NScript::CQ_EndGameFocalSitesScript::FadeCreatureUp	MC2_SCRIPT_1: bound as the spawned member by the landed CBattleMinion::Main 0x00D2D1A0; Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
+00cb2440	323	_global::WA_ImmGetCompositionString	MC2_SCRIPT_1: DXUT ImeUi.cpp; Ego_r.pdb ImeUi.obj S_LPROC32 + FableWin.pdb, donor order after WA_GetCandidateList 0x00CB2310; referenced from ImeUi_Initialize; manifest gap of the previous row; extent = ret + int3 padding to the next start
+00d68ae0	365	NScript::CQ_GuildTrainingWoodsWillScript::DoMission	MC2_SCRIPT_1: referenced from CWillWhisper::Main 0x00D68810; Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start

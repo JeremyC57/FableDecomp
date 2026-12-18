@@ -1,0 +1,2 @@
+address	landed_spelling	proven_spelling	binder	note
+00f09830	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f09640	CAT_BanditContact::Init 0x00F09640 binds its CScriptThingRuntime stand-in spelling (reloc_bindings); the same as its 0x00F09950 twin; a port of Init onto engine/CScriptThing.h clears both (not in this kit)

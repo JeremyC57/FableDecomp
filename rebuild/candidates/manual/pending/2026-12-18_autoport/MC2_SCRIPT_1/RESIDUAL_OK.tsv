@@ -1,0 +1,2 @@
+symbol	reason
+?EndMission@CQ_GuildTrainingWoodsWillScript@@QAEXXZ	no binder left: the two hits are text only (0x00E32200 NOTES comment naming the catalog label; the EndMission test model class), neither declares or calls the old symbol

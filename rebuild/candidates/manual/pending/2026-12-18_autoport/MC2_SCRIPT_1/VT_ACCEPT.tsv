@@ -1,0 +1,2 @@
+address	verdict
+00d68ae0	vtgate2 finds no RTTI for ??_7CSpawnedFunc<CQ_GuildTrainingWoodsWillScript> (retail vftable not found; the template class has no type descriptor); vtnortti (retail table 0x012D1E1C from the binding table, witness 0x00D677D0) is GATE2 OK, logs/vtnortti_00d68ae0.txt; the landed Main 0x00D67890 emits the same table
