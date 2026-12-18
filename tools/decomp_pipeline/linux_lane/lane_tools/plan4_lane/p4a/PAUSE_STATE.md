@@ -49,3 +49,6 @@
 - A respell of a function that a landed row also emits inline (pick-any) fails 6b: check `llvm-objdump -t` of the binders first.
 - Respelt callees need LEAFEQ map columns.
 - Never run `git stash` in the worktree (the stash list is shared with the main checkout). An accidental one was dropped at once.
+
+- 2026-12-18 (main): the autoport pilot kit AP_CIE_1 takes 7 CIEngine rows from E3 (00b232e0, 00b233d0, 00b233e0, 00b23430, 00b23440, 00b23480, 00b235e0); skip them on resume.
+- 2026-12-18 (main): autoport kits AP_NBQ_1 (00a7d920 00a7d930 00a7d940 00a7d970 00a7d980) and AP_EIPB_1 (00b3aa60 00b3aa70 00b3aa90 00b8fda0 00b8fdb0) take these E3 rows; skip them on resume.
