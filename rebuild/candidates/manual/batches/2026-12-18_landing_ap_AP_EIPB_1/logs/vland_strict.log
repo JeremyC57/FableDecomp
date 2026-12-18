@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00b3aa60   MATCH            PASS   SetMeshEffect
+00b3aa70   MATCH            PASS   GetMeshEffect
+00b3aa90   MATCH            PASS   CollectStats
+00b8fda0   MATCH            PASS   SetChildPrimitive
+00b8fdb0   MATCH            PASS   SetChildPrimitive
+
+WINS: 5
+  00b3aa60 MATCH CEngineInternalPrimitiveBase::?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+  00b3aa70 MATCH CEngineInternalPrimitiveBase::?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+  00b3aa90 MATCH CEngineInternalPrimitiveBase::?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+  00b8fda0 MATCH CEngineInternalPrimitiveBase::?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z
+  00b8fdb0 MATCH CEngineInternalPrimitiveBase::?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z

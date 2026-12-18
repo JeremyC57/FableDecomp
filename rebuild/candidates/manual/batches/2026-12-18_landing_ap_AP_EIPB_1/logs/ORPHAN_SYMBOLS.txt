@@ -1,0 +1,5 @@
+?CEngineInternalPrimitiveBase_CollectStats@@YGXHHH@Z	00b3aa90
+?CEngineInternalPrimitiveBase_GetMeshEffect@@YI_NPAXHH@Z	00b3aa70
+?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z	00b8fda0
+?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z	00b8fdb0
+?CEngineInternalPrimitiveBase_SetMeshEffect@@YGXH@Z	00b3aa60

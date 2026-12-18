@@ -46193,3 +46193,8 @@ __real@40c90fdb	0128f608	00b4ac10
 ?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b235e0	00b235e0
 ??_GCIsThingConscious@NScript@@UAEPAXI@Z	00cddb10	00db1f00
 ??_GCPredicateBase@NScript@@UAEPAXI@Z	00cddb40	00db1f00
+?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	00b3aa60	00b3aa60
+?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	00b3aa70	00b3aa70
+?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	00b3aa90	00b3aa90
+?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	00b8fda0	00b8fda0
+?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	00b8fdb0	00b8fdb0

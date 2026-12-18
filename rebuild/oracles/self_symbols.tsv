@@ -20853,10 +20853,10 @@ address	symbol	status	leaf_given
 00b3aa30	?SetObjectTransform@CEngineInternalPrimitiveBase@@UAE_NABVCMatrix3x4@@@Z	MATCH	?SetObjectTransform@CEngineInternalPrimitiveBase@@UAE_NABVCMatrix3x4@@@Z
 00b3aa40	?SetAnimation@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitiveAnimation@@@Z	MATCH	?SetAnimation@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitiveAnimation@@@Z
 00b3aa50	?SetPosition@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitivePosition@@@Z	MATCH	?SetPosition@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitivePosition@@@Z
-00b3aa60	?CEngineInternalPrimitiveBase_SetMeshEffect@@YGXH@Z	MATCH	SetMeshEffect
-00b3aa70	?CEngineInternalPrimitiveBase_GetMeshEffect@@YI_NPAXHH@Z	MATCH	GetMeshEffect
+00b3aa60	?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	MATCH	?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+00b3aa70	?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	MATCH	?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
 00b3aa80	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ	MATCH	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
-00b3aa90	?CEngineInternalPrimitiveBase_CollectStats@@YGXHHH@Z	MATCH	CollectStats
+00b3aa90	?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	MATCH	?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
 00b3aac0	?PeekSceneFilterFlags@CEnginePrimitiveAttachmentManager@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEnginePrimitiveAttachmentManager@@UBEKXZ
 00b3aae0	??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ	RELOCATION_MATCH	??0CEngineInternalAttachedPrimitiveInfo@
 00b3ab80	?ScalarDeletingDestructor@CEngineInternalAttachedPrimitiveInfo@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
@@ -21199,8 +21199,8 @@ address	symbol	status	leaf_given
 00b8fd40	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z	RELOCATION_MATCH	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
 00b8fd80	?Update@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitive@@K@Z	MATCH	?Update@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitive@@K@Z
 00b8fd90	?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z
-00b8fda0	?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z	MATCH	SetChildPrimitive
-00b8fdb0	?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z	MATCH	SetChildPrimitive
+00b8fda0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	MATCH	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z
+00b8fdb0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	MATCH	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z
 00b8fdc0	?GetChildPrimitiveHandle@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@@Z	MATCH	?GetChildPrimitiveHandle@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@@Z
 00b8fdd0	?ClearChildPrimitive@CEngineInternalPrimitiveBase@@UAEXK@Z	MATCH	?ClearChildPrimitive@CEngineInternalPrimitiveBase@@UAEXK@Z
 00b8fde0	?ClearAllChildPrimitives@CEngineInternalPrimitiveBase@@UAEXXZ	MATCH	?ClearAllChildPrimitives@CEngineInternalPrimitiveBase@@UAEXXZ
