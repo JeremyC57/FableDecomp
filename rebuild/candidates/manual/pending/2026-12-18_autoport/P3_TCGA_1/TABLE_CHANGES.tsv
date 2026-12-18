@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_CurrentThingManager@@3PAXA	013b8a08	004bbfc0	respell_batch P3_TCGA_1: every binder of this spelling is respelt (004bbfc0)
+delete	?g_thingmgr@@3PAXA	013b8a04	004bbfd0	respell_batch P3_TCGA_1: every binder of this spelling is respelt (004bbfd0)
+add	?PGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCGraphicDataBank@@A	013b8a08	004bbfc0	respell_batch P3_TCGA_1: the PDB spelling, bound by 004bbfc0

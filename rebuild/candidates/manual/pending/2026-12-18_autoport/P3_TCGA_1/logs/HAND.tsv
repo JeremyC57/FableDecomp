@@ -1,0 +1,3 @@
+owner	old	new	target
+004bbfd0	?g_thingmgr@@3PAXA	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A	013b8a04
+004bbfc0	?g_CurrentThingManager@@3PAXA	?PGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCGraphicDataBank@@A	013b8a08

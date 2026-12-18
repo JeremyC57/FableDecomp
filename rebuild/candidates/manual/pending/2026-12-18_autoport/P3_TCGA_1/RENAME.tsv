@@ -1,0 +1,5 @@
+old	new	address	note
+?SetCurrentThingManager@@YIXPAX@Z	?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z	004bbfc0	the self (respell_batch)
+?g_CurrentThingManager@@3PAXA	?PGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCGraphicDataBank@@A	004bbfc0	the call / reference to 0x013B8A08 (respell_batch)
+?fn_004bbfd0@@YIXPAX@Z	?SetMeshBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCMeshDataBank@@@Z	004bbfd0	the self (respell_batch)
+?g_thingmgr@@3PAXA	?PMeshBank@CTCGraphicAppearance@NGraphicAppearance@@1PAVCMeshDataBank@@A	004bbfd0	the call / reference to 0x013B8A04 (respell_batch)
