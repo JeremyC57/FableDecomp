@@ -6888,7 +6888,7 @@ address	symbol	status	leaf_given
 00658e09	?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ	MATCH	IsThereACratePutDownTask
 00658e38	?GetNearestBuildingWithProperty@CTCVillage@@QAEPAVCThingBuilding@@ABVC3DVector@@W4ESimBuildingProperty@@@Z	RELOCATION_MATCH	GetNearestBuildingWithProperty
 00658e90	?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z	RELOCATION_MATCH	?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z
-00658ea0	?GetBestCrateTaskForThing@CTCVillage_Retail@@QAEPAUCVillageTaskCarryCrateCalls@@PAVCThing@@@Z	RELOCATION_MATCH	GetBestCrateTaskForThing
+00658ea0	?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z	RELOCATION_MATCH	?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z
 00658ec3	?BuildingContainsCorrectVillagers@CTCVillage@@AAE_NPAVCThingBuilding@@@Z	RELOCATION_MATCH	?BuildingContainsCorrectVillagers@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
 00658f41	?GetNumberOfGayVillagers@CTCVillage@@QBEJXZ	RELOCATION_MATCH	?GetNumberOfGayVillagers@CTCVillage@@QBEJXZ
 00658fa2	?GetNextGuardTypeAndIncrement@CTCVillage@@QAEJXZ	RELOCATION_MATCH	GetNextGuardTypeAndIncrement

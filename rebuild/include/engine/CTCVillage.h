@@ -246,6 +246,13 @@ private:
     template<class T> T* GetBestTaskForThing(const CThing& thing, std::list<CCountedPointer<T> >& tasks) const;
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_CRATEPUTDOWN_DECL
+    // P2_VIL_4 opt-in (2026-12-18, row 0x00658EA0 GetBestCrateTaskForThing): add-only, non-virtual, Ego_r.pdb 0x0069ADDA / FableWin.pdb 0x0216B379
+    // ?IsThereACratePutDownTask@CTCVillage@@QBE_NXZ (public const), out of line in retail at 0x00658E09 (GetBestCrateTaskForThing calls it
+    // first). No other opt-in of this header declares it. Declaration only.
+public:
+    bool IsThereACratePutDownTask() const;                                // 0x00658E09
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_CRATETASK
     // Chunk 754 (row 0x00943C20 CAIStateGroup_WorkInWarehouse::IsRunnable): Ego_r.pdb / FableWin.pdb
     // ?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z (retail 0x00658EA0, out of line).

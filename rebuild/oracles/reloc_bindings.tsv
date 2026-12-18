@@ -1567,7 +1567,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CDrawQuickAccessIconsPC@NPlayerGui@@6B@	0125a804	00657d60
 ??_7CVillageTaskBase@@6B@	0125a830	00658301
 ?GetTimes@CTCVillage@@QBE_NABUCLongVector@@JAAM1@Z	00658716	00658acb
-?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ	00658e09	00658ea0
 ?GetKindQuery@CThingAICreature@@QAEJXZ	00661ff0	00658f41
 ?Reset@Sweeps@@QAEXXZ	0065fefc	00659085
 ?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	00614a10	0065914b
@@ -12470,7 +12469,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0065196c
 ?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXIABV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z	00656f6d	00657037
 ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	00651a7e	006579b0
-?FindBestCrateTaskForThing@CTCVillage_Retail@@QAEPAUCVillageTaskCarryCrateCalls@@PAVCThing@@PAPAUCVillageTaskListNode@@@Z	0065f884	00658ea0
 ?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z	007ee270	006592e2
 ??$RemoveThingFromTask@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z	00660d49	00659efc
 ??$RemoveThingFromTask@VCVillageTaskHorn@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z	00660b5d	00659efc
@@ -46190,3 +46188,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	005c2e25	005c2e25
 ?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	005c2e63	005c2e63
 ?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	0061a0b0	0061a0b0
+?IsThereACratePutDownTask@CTCVillage@@QBE_NXZ	00658e09	00658ea0
+??$GetBestTaskForThing@VCVillageTaskCarryCrate@@@CTCVillage@@ABEPAVCVillageTaskCarryCrate@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z	0065f884	00658ea0

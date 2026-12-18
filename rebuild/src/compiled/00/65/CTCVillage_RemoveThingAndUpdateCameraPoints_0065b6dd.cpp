@@ -15,8 +15,8 @@
 // Identity: Ego_r.pdb (tc_village.obj 0x0069E309), FableWin.pdb (0x0215C07F) and Ego_d tc_village.obj name it
 //   `?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z` (const CThing&, as RemoveThingFromAllTasks
 //   `?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z`); every name this body references is referenced by that donor
-//   function (symbol map, confirm rule), and it is the only Ego_r tc_village.obj member left without a retail home; the
-//   earlier stand-in RemoveThingAndUpdateCameraPoints is in no PDB name set. Was: CTCVillage::RemoveThingAndUpdateCameraPoints. The find key is the rvalue `&thing`, a temporary homed
+//   function (symbol map, confirm rule), and it is one of the Ego_r tc_village.obj members left without a retail home (with
+//   IsGamingTime and SetStanceToHero, corrected in kit P2_VIL_4: the earlier text said "the only" one); the earlier stand-in RemoveThingAndUpdateCameraPoints is in no PDB name set. Was: CTCVillage::RemoveThingAndUpdateCameraPoints. The find key is the rvalue `&thing`, a temporary homed
 //   in the dead argument slot [ebp+8] and re-stored before each find.
 // Shape: one scoped find/compare/erase per list in the order people, torches, buildings, crops, patrols, markers; each
 //   hit erases and returns. The same-TU noinline find body (STLport find instantiations follow this function in retail)

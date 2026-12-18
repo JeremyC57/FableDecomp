@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00658e09	split_unknown	->	split_fixable	3	?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ
+MOVE	00658ea0	split_fixable	->	agree_pdb	1	?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z
+MOVE	0065f884	split_fixable	->	agree_pdb	1	??$GetBestTaskForThing@VCVillageTaskCarryCrate@@@CTCVillage@@ABEPAVCVillageTaskCarryCrate@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
