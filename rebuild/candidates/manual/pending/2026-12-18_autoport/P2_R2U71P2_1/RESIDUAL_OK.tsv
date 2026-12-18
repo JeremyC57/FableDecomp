@@ -1,0 +1,2 @@
+symbol	reason
+?CheckVisibilityResult@CEnginePrimitiveOcclusionManager_Methods@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	respell_batch: the text census greps `CEnginePrimitiveOcclusionManager_Methods::CheckVisibilityResult`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B2F8E0

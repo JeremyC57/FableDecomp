@@ -1,0 +1,87 @@
+diff --git a/rebuild/include/engine/CCompressorZlib.h b/rebuild/include/engine/CCompressorZlib.h
+index afec8ada64..3d4eee827c 100644
+--- a/rebuild/include/engine/CCompressorZlib.h
++++ b/rebuild/include/engine/CCompressorZlib.h
+@@ -133,6 +133,11 @@ public:
+     bool                                       Compressing;  // +0x55
+     bool                                       ErrorFlag;    // +0x56
+     unsigned char                              _pad_0x57[0x1]; // +0x57
++#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3AA40
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z).
++public:
++    unsigned long InternalCompress(void const*, unsigned long, void*, unsigned long);
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h b/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
+index 24fa5d7f31..421af84a47 100644
+--- a/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
++++ b/rebuild/include/engine/CEnginePrimitiveOcclusionManager.h
+@@ -82,6 +82,12 @@ public:
+     bool          InvalidateOcclusion;                       // +0x34
+     bool          NewSceneFlag;                              // +0x35
+     unsigned char _pad_0x36[0x2];                            // +0x36
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SELFROWS_P2_R2U71P2_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00B2F8E0: ?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z
++public:
++    void CheckVisibilityResult(class CEnginePrimitiveOcclusionInfo & info);
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/a3/CCompressorZlib_InternalCompress_00a3add0.cpp b/rebuild/src/compiled/00/a3/CCompressorZlib_InternalCompress_00a3add0.cpp
+index c44f3cd191..ae0b42c9a1 100644
+--- a/rebuild/src/compiled/00/a3/CCompressorZlib_InternalCompress_00a3add0.cpp
++++ b/rebuild/src/compiled/00/a3/CCompressorZlib_InternalCompress_00a3add0.cpp
+@@ -10,6 +10,7 @@
+ // 0x51EB851F, shr 5 = / 100). The output buffer is the retail 12-byte CArray {first, last, end}; its data
+ // pointer goes through an inline accessor that yields the array object itself when empty (`size ?
+ // first : this`, sharing the size subtraction with the size argument).
++#define FABLE_RETAIL_CCOMPRESSORZLIB_HPORT_00A3AA40
+ #include "engine/CCompressorZlib.h"
+ 
+ template<class T> class CArray { public:
+@@ -37,7 +38,7 @@ unsigned long CCompressorZlib_Retail::InternalCompress(const void* source, unsig
+     if (bound > 0xFFFFFFFF)
+         return 0;
+     out.resize(sourceSize / 100 + sourceSize + 16, 0);
+-    unsigned long produced = InternalCompress(source, sourceSize, out.GetData(), out.GetSize());
++    unsigned long produced = reinterpret_cast<CCompressorZlib*>(this)->CCompressorZlib::InternalCompress(reinterpret_cast<void const*>(source), sourceSize, out.GetData(), out.GetSize());
+     out.resize(produced, 0);
+     out.DeallocateUnusedMemory();
+     return produced;
+diff --git a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CheckVisibilityResult_00b2f8e0.cpp b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CheckVisibilityResult_00b2f8e0.cpp
+index aed89a357d..c16b36b8c4 100644
+--- a/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CheckVisibilityResult_00b2f8e0.cpp
++++ b/rebuild/src/compiled/00/b2/CEnginePrimitiveOcclusionManager_CheckVisibilityResult_00b2f8e0.cpp
+@@ -4,6 +4,7 @@
+ // native STLport vector is12, so Seen is +0x18 and TestFrame +0x1c (donor +0x20).
+ // GetResult at00B8D0B0 has the matching PDB signature unsigned long(unsigned long,bool);
+ // its retail body currently returns0. It is still an external call, with global reload per iteration.
++#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SELFROWS_P2_R2U71P2_1
+ #include "engine/CEnginePrimitiveOcclusionManager.h"
+ #define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_GETRESULT
+ #include "engine/CEngineOcclusionManager.h"
+@@ -32,10 +33,9 @@ class CEnginePrimitiveOcclusionInfo { public:
+ // and GetResult (0x00B8D0B0) the Ego_r.pdb member ?GetResult@CEngineOcclusionManager@@QAEKK_N@Z (overlay opt-in
+ // FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_GETRESULT); were the CEngineOcclusionManager_Methods / g_OcclusionManager stand-ins.
+ namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }   // 0x01436E5C
+-struct CEnginePrimitiveOcclusionManager_Methods:CEnginePrimitiveOcclusionManager {
+- void CheckVisibilityResult(CEnginePrimitiveOcclusionInfo&);
+-};
+-void CEnginePrimitiveOcclusionManager_Methods::CheckVisibilityResult(CEnginePrimitiveOcclusionInfo& info) {
++
++void CEnginePrimitiveOcclusionManager::CheckVisibilityResult(class CEnginePrimitiveOcclusionInfo & info)
++{
+  if(InvalidateOcclusion) {
+   info.InvisibleFrames=0;
+   info.OcclusionTestHandles.Clear();
+@@ -58,4 +58,4 @@ void CEnginePrimitiveOcclusionManager_Methods::CheckVisibilityResult(CEnginePrim
+    info.InvisibleFrames=PrimitiveOccludeDelay+1;
+   }
+  }
+-}
+\ No newline at end of file
++}

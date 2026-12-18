@@ -1,0 +1,3 @@
+old	new	address	note
+?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z	00a3add0	the call / reference to 0x00A3AA40 (respell_batch)
+?CheckVisibilityResult@CEnginePrimitiveOcclusionManager_Methods@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	?CheckVisibilityResult@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2f8e0	the self (respell_batch)
