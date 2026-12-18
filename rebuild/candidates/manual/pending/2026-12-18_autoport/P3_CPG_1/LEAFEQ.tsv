@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00444f20	?ScalarDeletingDestructor@CPlayerGui@@QAEPAXI@Z	??_GCPlayerGui@@UAEPAXI@Z	?Dtor@CPlayerGui@@QAEXXZ	??1CPlayerGui@@UAE@XZ

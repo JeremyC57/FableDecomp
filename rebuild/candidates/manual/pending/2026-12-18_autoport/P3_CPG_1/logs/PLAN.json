@@ -1,0 +1,27 @@
+{
+ "plans": [
+  {
+   "addr": "00444f20",
+   "sym": "??_GCPlayerGui@@UAEPAXI@Z",
+   "cls": "CPlayerGui",
+   "parent": "0043a570",
+   "pairs": {
+    "?Dtor@CPlayerGui@@QAEXXZ": "??1CPlayerGui@@UAE@XZ"
+   },
+   "callee": "0043a570",
+   "fixes": [],
+   "slot": [
+    [
+     "CPlayerGui",
+     "0123177c",
+     "0"
+    ]
+   ],
+   "sets": [
+    "egor_pdb_names",
+    "fablewin_pdb_names"
+   ]
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Dtor@CPlayerGui@@QAEXXZ	0043a570	00444f20	respell_batch P3_CPG_1: every binder of this spelling is respelt (00444f20)
+add	??_GCPlayerGui@@UAEPAXI@Z	00444f20	00444f20	respell_batch P3_CPG_1: the PDB spelling, bound by 00444f20
+add	??1CPlayerGui@@UAE@XZ	0043a570	00444f20	respell_batch P3_CPG_1: the PDB spelling, bound by 00444f20

@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00444f20	E1	respell	X_self	self_other	??_GCPlayerGui@@UAEPAXI@Z	00444f20	
+0043a570	B5	respell	P_self	binder_other	??1CPlayerGui@@UAE@XZ	00444f20	
