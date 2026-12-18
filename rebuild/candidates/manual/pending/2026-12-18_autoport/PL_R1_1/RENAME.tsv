@@ -1,0 +1,5 @@
+old	new	address	note
+?Transfer@CPersistable_004de0bd@@UAEXAAVCPersistContext@@@Z	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	004de0bd	the self (respell_batch)
+?M@S@@QAEXXZ	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ	00799120	the self (respell_batch)
+?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	00a755c0	the self (respell_batch)
+?RenderBackground@CEngineLandscapeBackground@@QAEXXZ	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	the self (respell_batch)

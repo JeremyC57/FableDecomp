@@ -265,3 +265,18 @@ Yield = estimated moves unlocked per hour of tool work. All *estimates* except t
 4. **Link-only tool work** (TOOL-10, TOOL-11) moves no tracker record. Do it now beside the naming queue, or after it?
 5. **Codex hand-off cadence.** Codex's route is bounded by how often a package reaches the coordinator. One package a day, or
    one as soon as three kits are ready?
+
+### Owner answers (2026-12-18)
+1. D4, D5b and D7 count as finished as documented stand-ins.
+2. D6: run the 40-row pilot after the sweeps (Codex or P3); continue only at 20 or more moves.
+3. T2: one 40-row pilot, stop under 10 moves.
+6. Route A: fund TOOL-5a (2 to 3 hours) first, then sample again.
+Questions 4 and 5 keep their defaults: link-only work after the naming queue; Codex sends a package once it holds three kits (START_HERE).
+
+### First measurements after PLAN6 (P1, 2026-12-18)
+- **R1 is not a plain-respell route.** All 200 lane A token and binder decisions were run. Binders (139): 0 proven; they need a
+  declaration port in the binder row (free-function stand-in 52, special member / template stand-in 57, signature 12, class 10,
+  member name 7). Tokens (61): 4 proven by respell_batch; 45 refused by the header policy (all 37 `??_G` class respells among them),
+  so tokens go by autoport. The R1 trigger fired: R1 records move to the R2 binder-port and A routes; the R1 estimate of 700 moves is withdrawn.
+- **TOOL-5a, first pass.** `definition_not_found` is constructors and destructors (64 of 546 A rows): autoport has no path for
+  initializer lists and base constructors. The compile failures are a long tail (19 error mixes in 23 rows). A survey: 51 rows run, 2 ported.

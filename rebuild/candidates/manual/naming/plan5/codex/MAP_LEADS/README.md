@@ -5,7 +5,7 @@ The map itself is PDB-derived and stays out of the repo.
 
 - **Map head:** FullDecomp `8ab1461a9d`. The tracker and assign files are read at that commit, with the refreshed map built on 2026-12-18.
 - **Converter:** `map_to_decisions.py <map out> <OUT> --lane CODEX`, run at the default tiers `P3,P2,P1,LIB`. A copy will be in
-  `tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/` when that folder lands. CAND rows are left out: they are leads only and
+  `tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/` (`init` reads these files directly). CAND rows are left out: they are leads only and
   never a basis.
 - **Filters:**
   - Every line passed `plan5/tools/decisions_check.py --pending` at that head. 6 FAIL lines were dropped: 5 `ONE_ADDRESS` (the name

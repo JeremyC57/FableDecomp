@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004de0bd	E3	respell	X_self	self_other	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	004de0bd	
+00799120	E3	respell	X_self	self_other	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ	00799120	
+00a755c0	E3	respell	X_self	self_other	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	00a755c0	
+00bdc060	E3	respell	X_self	self_other	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	00bdc060	

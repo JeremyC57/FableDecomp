@@ -1,0 +1,4 @@
+symbol	reason
+?M@S@@QAEXXZ	respell_batch: the text census greps `S::M`, which also matches 20 other landed rows and 67 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00799120
+?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	respell_batch: the text census greps `CContainmentVolume_Methods::Initialise`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A755C0
+?RenderBackground@CEngineLandscapeBackground@@QAEXXZ	respell_batch: the text census greps `CEngineLandscapeBackground::RenderBackground`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BDC060

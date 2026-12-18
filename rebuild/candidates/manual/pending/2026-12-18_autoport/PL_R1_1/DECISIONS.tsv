@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+004de0bd	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00799120	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ	pdb	symbol map P2: byt,cf,cdxr; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00a755c0	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	pdb	symbol map P1: cf,ref1; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00bdc060	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	pdb	symbol map P1: cf,cdxr; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A

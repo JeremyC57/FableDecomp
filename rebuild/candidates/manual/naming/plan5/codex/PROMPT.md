@@ -32,7 +32,7 @@ Your output is **kits that pass the landing gate**. A kit is a folder under
    - `plan5/tools/decisions_check.py` and `plan5/tools/apply_tokens.py`;
    - `lane_tools/naming_batch/respell_batch.py`;
    - `lane_tools/coordinator/kit/land_check.sh`;
-   - `lane_tools/pipeline5/` once it is on the branch.
+   - `lane_tools/pipeline5/` (on the branch; run it with `--lane CODEX`, README first).
 8. Return a package (zip + SHA256SUMS) as soon as it holds 3 gated kits, with a 10-line STATUS.md: sent, left (with reasons), next
    unit. Target: 3 kits and 60 moves in the first hour, then 100 or more moves a package. If your setup cannot finish gate step 6b,
    send the kit with the log of steps 0 to 5 and say so. Start now.

@@ -1,0 +1,5 @@
+address	leaf
+004de0bd	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z
+00799120	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ
+00a755c0	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
+00bdc060	?RenderBackground@CEngineLandscapeMap@@QAEXXZ

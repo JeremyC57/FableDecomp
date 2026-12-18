@@ -1,0 +1,4 @@
+004de0bd	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z
+00799120	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ	RELOCATION_MATCH	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ
+00a755c0	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
+00bdc060	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	?RenderBackground@CEngineLandscapeMap@@QAEXXZ

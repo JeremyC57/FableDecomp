@@ -127,9 +127,12 @@ git pull --ff-only origin FullDecomp                        # every time you sta
   - The tracker must show no move into a split status.
   - For a port, also the strict leaf grade and the row's behaviour test (land_check step 4).
   - `respell_batch.py build` runs all of this. A row that fails it is out of the kit (LEFT.tsv), never retried twice.
-- **Pipeline tools.** A copy of the combined pipeline (map decisions -> triage -> pre-proof -> packing -> gate) is coming in
-  `tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/`. When it is on the branch, its README says which parts need the Wine
-  lane and which run anywhere (triage, `decisions_check`, reservation checks). Until then the loop above is the pipeline.
+- **Pipeline tools.** The combined pipeline (map decisions -> triage -> pre-proof -> packing -> gate) is in
+  `tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/`. Run it with `--lane CODEX`; its README lists the settings (`FABLE_*`
+  environment variables, `S` for `land_check.sh`) and which stages need the VC7.1 lane. `init` reads a MAP_LEADS file directly;
+  `reserved.py --lane CODEX` checks ownership against `plan6/queue/`. Init, triage, the reservation check and the selftest are tested;
+  prove, pack, gate and rebuild have not yet been run outside the coordinator lane, so report any failure of those stages in
+  FEEDBACK.tsv and fall back to the loop above. Route R (plain respell) is not wired; the tools never commit or push.
 - **Still: never push.** Nothing in the leads or the tools commits or pushes; kits come back to the owner as zips.
 
 ## 6. Your records, ownership and stop rules

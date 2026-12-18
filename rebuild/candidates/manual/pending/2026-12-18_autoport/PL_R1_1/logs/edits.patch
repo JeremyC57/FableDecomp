@@ -1,0 +1,233 @@
+diff --git a/rebuild/include/engine/CContainmentVolume.h b/rebuild/include/engine/CContainmentVolume.h
+index e1c656c8ab..5dd8c25589 100644
+--- a/rebuild/include/engine/CContainmentVolume.h
++++ b/rebuild/include/engine/CContainmentVolume.h
+@@ -68,6 +68,12 @@ public:
+     CPlane*                     ContainmentPlanes;           // +0x04
+     unsigned long               Size;                        // +0x08
+     CMovableResourceMemoryPool* MemoryPool;                  // +0x0c
++#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SELFROWS_PL_R1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00A755C0: ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
++public:
++    bool Initialise(class CPlane const * planes, unsigned long count, class CMovableResourceMemoryPool * pool);
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CEngineLandscapeMap.h b/rebuild/include/engine/CEngineLandscapeMap.h
+index 6bfa214403..412565080d 100644
+--- a/rebuild/include/engine/CEngineLandscapeMap.h
++++ b/rebuild/include/engine/CEngineLandscapeMap.h
+@@ -144,6 +144,12 @@ public:
+     } DebugOverlay;
+     CEngineLandscapeLODMap* LODMap;
+     CLandscapeBackgroundDynamicBuildTemplate* BackgroundBuildTemplate;
++#ifdef FABLE_RETAIL_CENGINELANDSCAPEMAP_SELFROWS_PL_R1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00BDC060: ?RenderBackground@CEngineLandscapeMap@@QAEXXZ
++public:
++    void RenderBackground();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(138, offsetof(CEngineLandscapeMap, MapFileEntry) == 0x18);
+ FABLE_STATIC_ASSERT_AT(139, offsetof(CEngineLandscapeMap, MapFileHeader) == 0x24);
+diff --git a/rebuild/include/engine/CStealthDef.h b/rebuild/include/engine/CStealthDef.h
+index 4d37d4bb82..31b10cfa43 100644
+--- a/rebuild/include/engine/CStealthDef.h
++++ b/rebuild/include/engine/CStealthDef.h
+@@ -49,6 +49,12 @@ public:
+     virtual void Transfer(CPersistContext&);
+     virtual void Copy(const CDefClassBase*);
+ #endif
++#ifdef FABLE_RETAIL_CSTEALTHDEF_SELFROWS_PL_R1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x004DE0BD: ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z
++public:
++    virtual void Transfer(class CPersistContext & context);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(29, offsetof(CStealthDef, DangerFeedbackHangtimeSeconds) == 0x40);
+ #else
+diff --git a/rebuild/include/engine/CTCShopKeeper.h b/rebuild/include/engine/CTCShopKeeper.h
+index a1c688b608..0913820771 100644
+--- a/rebuild/include/engine/CTCShopKeeper.h
++++ b/rebuild/include/engine/CTCShopKeeper.h
+@@ -88,5 +88,11 @@ public:
+     virtual bool HasFrameUpdate() const;  // slot 8, 0x00799D70
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCSHOPKEEPER_SELFROWS_PL_R1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00799120: ?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ
++public:
++    void OpenShoppingInterface();
++#endif
+ };
+ #endif
+diff --git a/rebuild/src/compiled/00/4d/CStealthDef_Transfer_004de0bd.cpp b/rebuild/src/compiled/00/4d/CStealthDef_Transfer_004de0bd.cpp
+index 3c32b1794e..3b923bc483 100644
+--- a/rebuild/src/compiled/00/4d/CStealthDef_Transfer_004de0bd.cpp
++++ b/rebuild/src/compiled/00/4d/CStealthDef_Transfer_004de0bd.cpp
+@@ -1,4 +1,3 @@
+-#pragma optimize("s",on)
+ // CPersistable_004de0bd::Transfer(CPersistContext&) -- 8 members at +0x28..+0x44 handed to the context's typed transfer helpers (0x00431061)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DE0BD, oracle length 101 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -9,32 +8,24 @@
+ // context (1 distinct helpers, one per member type; their labels are propagated so they are
+ // named by address). The last member's address is formed in place (`add esi,N`). Member types
+ // are not recoverable beyond their 4-byte size. One of 9 bodies of this shape.
++#pragma optimize("s",on)
++#define FABLE_RETAIL_CSTEALTHDEF_SELFROWS_PL_R1_1
++#define FABLE_RETAIL_CSTEALTHDEF_RTTI_DECLS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSTEALTHDEF_SUBDEF
++#include "engine/CStealthDef.h"
+ class CPersistContext { public:
+     template <class T> void Transfer(T& value);   // 0x00431061
+ };
+ 
+-struct CPersistable_004de0bd {
+-    virtual void v00();
+-    unsigned char _pad[0x24];
+-    long m_28;                          // +0x28 (via Transfer_00431061)
+-    long m_2c;                          // +0x2c (via Transfer_00431061)
+-    long m_30;                          // +0x30 (via Transfer_00431061)
+-    long m_34;                          // +0x34 (via Transfer_00431061)
+-    long m_38;                          // +0x38 (via Transfer_00431061)
+-    long m_3c;                          // +0x3c (via Transfer_00431061)
+-    long m_40;                          // +0x40 (via Transfer_00431061)
+-    long m_44;                          // +0x44 (via Transfer_00431061)
+-    virtual void Transfer(CPersistContext& context);
+-};
+-
+-void CPersistable_004de0bd::Transfer(CPersistContext& context)
++void CStealthDef::Transfer(class CPersistContext & context)
+ {
+-    context.Transfer(*(float*)(&m_28));
+-    context.Transfer(*(float*)(&m_2c));
+-    context.Transfer(*(float*)(&m_30));
+-    context.Transfer(*(float*)(&m_34));
+-    context.Transfer(*(float*)(&m_38));
+-    context.Transfer(*(float*)(&m_3c));
+-    context.Transfer(*(float*)(&m_40));
+-    context.Transfer(*(float*)(&m_44));
+-}
+\ No newline at end of file
++    context.Transfer(*(float*)(&DistanceMovementCanBeHeardFrom));
++    context.Transfer(*(float*)(&RunningNoiseMultiplier));
++    context.Transfer(*(float*)(&JoggingNoiseMultiplier));
++    context.Transfer(*(float*)(&WalkingNoiseMultiplier));
++    context.Transfer(*(float*)(&DayTimeLampVisibilityMultiplier));
++    context.Transfer(*(float*)(&NightTimeLampVisibilityMultiplier));
++    context.Transfer(*(float*)(&DangerFeedbackHangtimeSeconds));
++    context.Transfer(*(float*)(&RunningAwayFromCombatHangtimeSeconds));
++}
+diff --git a/rebuild/src/compiled/00/79/CTCDParticleEmitter_OnDie_00799120.cpp b/rebuild/src/compiled/00/79/CTCDParticleEmitter_OnDie_00799120.cpp
+index 69bcfabea5..490cb73c80 100644
+--- a/rebuild/src/compiled/00/79/CTCDParticleEmitter_OnDie_00799120.cpp
++++ b/rebuild/src/compiled/00/79/CTCDParticleEmitter_OnDie_00799120.cpp
+@@ -1,9 +1,12 @@
+-class CTCShop;
+-class CTCShopKeeper {
+-public:
+-    CTCShop* GetShopTC() const;   // 0x00798F50
+-};
++#define FABLE_RETAIL_CTCSHOPKEEPER_SELFROWS_PL_R1_1
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCSHOPKEEPER_SHOP
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCShopKeeper.h"
++
+ // Naming (NF485 hand): 0x00773B20 ?OpenShoppingInterface@CTCShop@@QAEXXZ (was ?od2@@YIXPAUS@@@Z, MEMBER: one-argument __fastcall = thiscall)
+ struct S;  class CTCShop { public: void OpenShoppingInterface(void); };  // NF485: PDB declaration (bodiless, r3)
+-struct S { int x; void M(); };
+-void S::M(){ S* p=((S*)(((CTCShopKeeper*)(this))->GetShopTC())); if(p) reinterpret_cast<CTCShop*>(p)->OpenShoppingInterface(); }
+\ No newline at end of file
++
++void CTCShopKeeper::OpenShoppingInterface()
++{ CTCShopKeeper* p=((CTCShopKeeper*)(((CTCShopKeeper*)(this))->GetShopTC())); if(p) reinterpret_cast<CTCShop*>(p)->OpenShoppingInterface(); }
+diff --git a/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp b/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp
+index 19a11adb14..af32d68c1c 100644
+--- a/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp
++++ b/rebuild/src/compiled/00/a7/CContainmentVolume_Initialise_00a755c0.cpp
+@@ -13,13 +13,13 @@
+ //   the AllocateResource call sit in ONE __forceinline AllocateChecked wrapper tested by a single `if`: VC7.1 then lays
+ //   the shared `return false` block as the fall-through of the AllocateResource test (`jne success`) with the size guard
+ //   jumping forward to it; two separate `if (...) return false;` statements keep the first copy and jump back to it.
++#define FABLE_RETAIL_CCONTAINMENTVOLUME_SELFROWS_PL_R1_1
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CCONTAINMENTVOLUME_MOVABLERESOURCE
+ #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
+ #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+ #include "engine/CContainmentVolume.h"
+ #include "engine/CMovableResourceMemoryPool.h"
+-
+ void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
+ 
+ #include "engine/C3DVector.h"
+@@ -36,9 +36,6 @@ CPlane* __fastcall CopyPlanes(const CPlane* first, const CPlane* last, CPlane* d
+ static FABLE_FORCEINLINE bool IsValidSize(__int64 size) { return size >= 0 && size <= 0x7fffffff; }
+ static FABLE_FORCEINLINE bool AllocateChecked(CMovableResourceMemoryPool* pool, long* handle, unsigned long bytes, CMovableResource* owner);
+ 
+-struct CContainmentVolume_Methods : CContainmentVolume {
+-    bool Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* pool);
+-};
+ 
+ static FABLE_FORCEINLINE bool AllocateChecked(CMovableResourceMemoryPool* pool, long* handle, unsigned long bytes, CMovableResource* owner)
+ {
+@@ -46,7 +43,8 @@ static FABLE_FORCEINLINE bool AllocateChecked(CMovableResourceMemoryPool* pool,
+         return false;
+     return pool->AllocateResource(handle, owner, bytes, 0);
+ }
+-bool CContainmentVolume_Methods::Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* pool)
++
++bool CContainmentVolume::Initialise(class CPlane const * planes, unsigned long count, class CMovableResourceMemoryPool * pool)
+ {
+     Size = count;
+     if (count == 0)
+@@ -63,4 +61,4 @@ bool CContainmentVolume_Methods::Initialise(const CPlane* planes, unsigned long
+         ContainmentPlanes = (::CPlane*)new CPlane[count];
+     CopyPlanes(planes, planes + count, (CPlane*)ContainmentPlanes);
+     return true;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CEngineLandscapeBackground_RenderBackground_00bdc060.cpp b/rebuild/src/compiled/00/bd/CEngineLandscapeBackground_RenderBackground_00bdc060.cpp
+index 765d71a4f3..fbd225911f 100644
+--- a/rebuild/src/compiled/00/bd/CEngineLandscapeBackground_RenderBackground_00bdc060.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineLandscapeBackground_RenderBackground_00bdc060.cpp
+@@ -1,19 +1,20 @@
+ // Retail 0x00BDC060. Null-guarded forward to
+ // CLandscapeBackgroundTreeNode::Render (0x00BF71D0). Kept as `call; ret` rather
+ // than tail-called because the forwarder pushes an argument the callee cleans.
++#define FABLE_RETAIL_CENGINELANDSCAPEMAP_SELFROWS_PL_R1_1
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CEngineLandscapeMap.h"
+ class CLandscapeBackgroundTreeNode { public:
+ public:
+     void Render(unsigned long);   // 0x00BF71D0
+ };
+ 
+-struct CEngineLandscapeBackground {
+-    void* m_pUnknown0;
+-    CLandscapeBackgroundTreeNode* m_pRootNode;
+-    void RenderBackground();
+-};
+-
+-void CEngineLandscapeBackground::RenderBackground() {
+-    if (m_pRootNode != 0) {
+-        m_pRootNode->Render(0);
++void CEngineLandscapeMap::RenderBackground()
++{
++    if (PatchTree != 0) {
++        PatchTree->Render(0);
+     }
+-}
+\ No newline at end of file
++}

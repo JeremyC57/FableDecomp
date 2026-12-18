@@ -1,0 +1,26 @@
+#!/bin/bash
+# pl_kit.sh KIT RUNDIR : build one kit of the pipeline. Inputs RUNDIR/kits/KIT/{G.txt (??_G addresses), A.tsv (addr sym class: autoport rows),
+# R.tsv (KIT.tsv lines of plain respells, optional, untested)}, RUNDIR/survey.jsonl. FABLE_ROOT is reset to the fetched branch tip first
+# (p5_reset: refused on a dirty tree or the main clone without FABLE_SCRATCH_OK=1). Output: $FABLE_KITS_OUT/KIT. Settings: README.md.
+source "$(dirname "$0")/p5env.sh"; A=$P5DIR/autoport; KIT=$1; RUN=$2; export RESERVED_SKIP_KIT=$1; K=$RUN/kits/$KIT; OUT=$FABLE_KITS_OUT/$KIT
+p5_reset; p5_compiler; export C32X_CC_TIMEOUT=${C32X_CC_TIMEOUT:-400}; echo "AT=$(git rev-parse --short=10 HEAD)"
+RB=tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/respell_batch.py
+rm -rf $K/w $OUT; mkdir -p $K/w "$FABLE_KITS_OUT" "$FABLE_CENSUS_CACHE"
+G=$(cat $K/G.txt 2>/dev/null | tr '\n' ' ')
+export GD_AVOID="$(cat $K/AVOID.txt 2>/dev/null | tr '\n' ' ')"
+if [ -n "$G" ]; then python3 $A/gd_edit.py $RUN/survey.jsonl $K/w $G || exit 1; else printf 'address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n' > $K/w/KIT.tsv; printf 'owner\told\tnew\ttarget\n' > $K/w/HAND.tsv; echo '{"plans": [], "skipped": []}' > $K/w/PLAN.json; fi
+git checkout -q -- .
+[ -s $K/A.tsv ] && while IFS=$'\t' read a sym cls; do printf '%s\tE3\trespell\tX_self\tself_other\t%s\t%s\t\n' $a "$sym" $a >> $K/w/KIT.tsv; done < $K/A.tsv
+[ -s $K/R.tsv ] && cat $K/R.tsv >> $K/w/KIT.tsv
+cp $K/w/KIT.tsv $K/w/KIT.full
+python3 $RB prep $K/w/KIT.tsv $OUT --cache "$FABLE_CENSUS_CACHE" $([ -s $K/R.tsv ] && echo --auto) 2>&1 | tail -4
+[ -n "$G" ] && { python3 $A/gd_edit.py $RUN/survey.jsonl $K/w $G > /dev/null || exit 1; }
+cp $K/w/KIT.full $K/w/KIT.tsv
+[ -s $K/A.tsv ] && while IFS=$'\t' read a sym cls; do
+  python3 $A/autoport.py $a "$sym" --keep --optin FABLE_RETAIL_$(echo $cls | tr a-z A-Z | tr -cd 'A-Z0-9_')_SELFROWS_$KIT --siblings $K/A.tsv --out $K/w/o 2>&1 | tail -1 | cut -c1-200; done < $K/A.tsv
+git status --short | wc -l; git diff > $K/w/edits.patch
+nice -n 5 python3 $RB build $K/w/KIT.tsv $OUT --hand $K/w/HAND.tsv --kit-id $KIT --headers --cache "$FABLE_CENSUS_CACHE" 2>&1 | tail -12
+echo BUILD_END
+[ -d $OUT ] || exit 2
+mkdir -p $OUT/logs; cp $K/w/KIT.tsv $OUT/logs/$KIT.tsv; cp $K/w/HAND.tsv $K/w/PLAN.json $OUT/logs/; cp $K/w/edits.patch $OUT/logs/edits.patch; rm -rf $K/w/_work; mv $OUT/_work $K/w/_work
+mkdir -p $FABLE_P5_WORK/kitwork/$KIT; git rev-parse --short=10 HEAD > $FABLE_P5_WORK/kitwork/$KIT/BASE

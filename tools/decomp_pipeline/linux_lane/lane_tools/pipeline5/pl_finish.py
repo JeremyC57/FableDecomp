@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""pl_finish.py KITDIR KIT BASE STATE.json : README.md (`## Landing` block), DECISIONS.tsv and the reservation check of a pipeline kit
+(??_G thin rows from logs/PLAN.json, autoport rows from the run's decisions)."""
+import sys, os, json, subprocess
+os.environ['RESERVED_SKIP_KIT'] = sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, HERE + '/autoport'); import p5cfg as C, reserved
+K, KIT, BASE, ST = sys.argv[1:5]; R = json.load(open(ST))['rows']
+rd = lambda n: [l.rstrip('\n').split('\t') for l in open(os.path.join(K, n)) if l.strip()][1:] if os.path.exists(os.path.join(K, n)) else []
+P = json.load(open(K + '/logs/PLAN.json')); ownl = rd('OWNERS.tsv'); own = {r[0] for r in ownl}; mv = rd('EXPECTED_MOVES.tsv'); left = rd('LEFT.tsv')
+files = [r[0] for r in rd('FILES.tsv')]; hdrs = [f for f in files if f.startswith('rebuild/include/')]
+plans = [p for p in P['plans'] if p['addr'] in own]; gset = {p['addr'] for p in plans}; fixes = [f for p in plans for f in p['fixes'] if f in own]
+arows = [(a, s) for a, s in ownl if a in R and R[a]['route'] == 'A']
+other = sorted(own - gset - set(fixes) - {a for a, _ in arows})
+def short(sym):
+    u = subprocess.run(['llvm-undname', sym], capture_output=True, text=True).stdout.strip().splitlines()[-1]
+    return u.split('(')[0].split(' ')[-1]
+with open(K + '/DECISIONS.tsv', 'w') as f:
+    f.write('address\tnew_symbol\tbasis\tevidence\tlane\n')
+    for p in plans:
+        v = p['slot'][0]; pdb = ', '.join(p['sets']); lane = R.get(p['addr'], {}).get('dec', {}).get('lane', C.PLAN5_LANE)
+        ev = ('%s lists the name (one PDB name set); ' % pdb if pdb else '') + 'retail RTTI: slot %s of %s 0x%s (.?AV%s@@, rebuild/manifest/rtti-vtables.tsv); scalar body calling 0x%s; Option S thin row of 0x%s, whose TU emits it (leafeq)' % (
+            v[2], p['cls'], v[1].upper(), p['cls'], p['callee'].upper(), p['parent'].upper())
+        f.write('%s\t%s\t%s\t%s\t%s\n' % (p['addr'], p['sym'], '' if pdb else 'compiler', ev, lane))
+        for old, new in p['pairs'].items(): f.write('%s\t%s\tpdb\tEgo_r.pdb / FableWin.pdb; its caller 0x%s (the ??_G) drops the stand-in %s\t%s\n' % (p['callee'], new, p['addr'].upper(), old, lane))
+    for a, s in arows:
+        d = R[a]['dec']
+        if d['new_symbol'] == s: f.write('%s\t%s\t%s\t%s; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)\t%s\n' % (a, s, d['basis'], d['evidence'], d['lane']))
+frm = sorted({r[1] for r in mv}); to = sorted({r[2] for r in mv})
+what = ' and '.join(x for x in ['%d scalar deleting destructors become Option S thin rows binding their ??_G spellings' % len(plans) if plans else '', '%d self rows move onto their shared class headers with their PDB spellings' % len(arows) if arows else ''] if x)
+subj = 'land: %s, %d rows, %d tracker moves (pipeline kit %s)' % (what, len(own), len(mv), KIT)
+hd = ('Guarded add-only opt-in declarations added to ' + ', '.join(hdrs)) if hdrs else 'No shared header changes'
+body = ('Combined naming pipeline (symbol map decisions, triage, autoport / ??_G recipe, respell_batch proof). ' +
+        ('??_G thin rows (0x00741370 / 0x008D4720 precedent, each of a landed row of the same class whose TU emits the ??_G pick-any, leafeq against the HEAD leaf): %s. ' % ', '.join('0x%s' % p['addr'].upper() for p in plans) if plans else '') +
+        ('%d constructor rows (%s) gain the virtual ~CCombatActionBase() declaration on their local model (local-model edit, not a header port), so their pick-any ??_G copy is comdat_cmp IDENTICAL to the parent. ' % (len(fixes), ', '.join('0x' + x.upper() for x in fixes)) if fixes else '') +
+        ('Autoport self rows: %s. ' % ', '.join('0x%s %s' % (a.upper(), short(s)) for a, s in arows) if arows else '') +
+        '%s. Built at %s: %d moves expected (%s -> %s).' % (hd, BASE, len(mv), '/'.join(frm), '/'.join(to)))
+t = ['# %s: %s, %d rows, %d tracker moves' % (KIT, what, len(own), len(mv)), '',
+     'Built by the combined pipeline (tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/pipeline.py, lane %s;' % C.LANE + ' proven and assembled by `respell_batch.py prep / build --headers --hand`).',
+     'Kit input `logs/%s.tsv`, `logs/HAND.tsv`, thin-row plan `logs/PLAN.json`, source edits `logs/edits.patch`. Built at %s. GATE_LINE' % (KIT, BASE), '']
+if plans: t += ['**??_G thin rows (%d).** Each row becomes `// Leaf:` plus one `#include "../src/compiled/..."` of a landed emitter whose `??_G` COMDAT is' % len(plans),
+     'leafeq-equal to the row\'s HEAD leaf (LEAFEQ.tsv, OPTION_S.tsv); every other landed emitter is comdat_cmp IDENTICAL to the parent\'s copy.'] + \
+     ['- 0x%s `%s`: parent 0x%s; vftable 0x%s slot %s; callee 0x%s; name basis: %s.' % (p['addr'].upper(), p['sym'], p['parent'].upper(), p['slot'][0][1].upper(), p['slot'][0][2], p['callee'].upper(),
+      (', '.join(p['sets']) + ' (one PDB name set)') if p['sets'] else 'compiler (RTTI slot, the 0x008D4720 form)') for p in plans] + ['']
+if fixes: t += ['**Emitter fixes (%d), local-model edit.** %s: the constructor row\'s local `CCombatActionBase` model declared no destructor, so its pick-any' % (len(fixes), ', '.join('0x' + x.upper() for x in fixes)),
+     '`??_G` copy called `??1CCreatureActionBase` where retail calls 0x0062E900 `??1CCombatActionBase@@UAE@XZ`. One added declaration makes the copy',
+     'IDENTICAL to the parent\'s; the constructor leaf is unchanged (LEAFEQ.tsv). This is the local-model edit, not a port onto engine/CCombatActionBase.h', '(the tool does not attempt that port).', '']
+if arows: t += ['**Autoport rows (%d).** ' % len(arows) + ', '.join('0x%s `%s`' % (a.upper(), s) for a, s in arows) + '.', '']
+if other: t += ['**Other owners (%d).** %s (includers or binders respell_batch carried).' % (len(other), ' '.join(other)), '']
+t += ['**Headers.** ' + hd + '.', '', '**Addresses taken.** ' + ' '.join(sorted(own)) + '.', '',
+      '**Reservation check.** `reserved.py --kit` (producer %s): no address of the kit belongs to another producer (plan6/queue, else plan5/assign) or plan5/assign/parked, is a plan5 RESERVED.tsv line of another lane, a SHARED_ROWS.tsv row without this lane, or a row of an unlanded pending or gated kit%s.' % (C.LANE, ', ' + ' '.join(os.path.basename(f) for f in C.PAUSE_FILES) if C.PAUSE_FILES else ''), '',
+      '**Moves (%d).** %s.' % (len(mv), '; '.join('%s %s -> %s' % tuple(r[:3]) for r in mv)), '', '**Left.** %d lines (LEFT.tsv).' % len(left), '',
+      '## Landing', '- Queue subject: `%s`' % subj, '- Body: `%s`' % body, '']
+open(K + '/README.md', 'w').write('\n'.join(t))
+h = reserved.kit(K); print('\n'.join(h) if h else 'RESERVED_OK'); sys.exit(1 if h else 0)
