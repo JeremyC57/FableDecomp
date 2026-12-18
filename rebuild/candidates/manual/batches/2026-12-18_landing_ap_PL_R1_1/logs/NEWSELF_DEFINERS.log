@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 21100 landed candidate objects
+orphan check: symbol cache 21100 hits, 0 compiled ($S/orphan_cache)
+  ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RenderBackground@CEngineLandscapeMap@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared

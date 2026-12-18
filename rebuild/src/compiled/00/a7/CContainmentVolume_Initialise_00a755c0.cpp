@@ -1,5 +1,5 @@
 // CContainmentVolume::Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* pool) -- size the plane array (movable pool block when a pool is given, else new CPlane[count]) and copy the planes in
-// Leaf: Initialise
+// Leaf: ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A755C0, 174 bytes, `ret 0xc`.
 // Callees: CMovableResourceMemoryPool::AllocateResource(long*, CMovableResource*, ulong, ulong) 0x00A62E40,
@@ -13,13 +13,13 @@
 //   the AllocateResource call sit in ONE __forceinline AllocateChecked wrapper tested by a single `if`: VC7.1 then lays
 //   the shared `return false` block as the fall-through of the AllocateResource test (`jne success`) with the size guard
 //   jumping forward to it; two separate `if (...) return false;` statements keep the first copy and jump back to it.
+#define FABLE_RETAIL_CCONTAINMENTVOLUME_SELFROWS_PL_R1_1
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCONTAINMENTVOLUME_MOVABLERESOURCE
 #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL
 #define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
 #include "engine/CContainmentVolume.h"
 #include "engine/CMovableResourceMemoryPool.h"
-
 void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
 
 #include "engine/C3DVector.h"
@@ -36,9 +36,6 @@ CPlane* __fastcall CopyPlanes(const CPlane* first, const CPlane* last, CPlane* d
 static FABLE_FORCEINLINE bool IsValidSize(__int64 size) { return size >= 0 && size <= 0x7fffffff; }
 static FABLE_FORCEINLINE bool AllocateChecked(CMovableResourceMemoryPool* pool, long* handle, unsigned long bytes, CMovableResource* owner);
 
-struct CContainmentVolume_Methods : CContainmentVolume {
-    bool Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* pool);
-};
 
 static FABLE_FORCEINLINE bool AllocateChecked(CMovableResourceMemoryPool* pool, long* handle, unsigned long bytes, CMovableResource* owner)
 {
@@ -46,7 +43,8 @@ static FABLE_FORCEINLINE bool AllocateChecked(CMovableResourceMemoryPool* pool, 
         return false;
     return pool->AllocateResource(handle, owner, bytes, 0);
 }
-bool CContainmentVolume_Methods::Initialise(const CPlane* planes, unsigned long count, CMovableResourceMemoryPool* pool)
+
+bool CContainmentVolume::Initialise(class CPlane const * planes, unsigned long count, class CMovableResourceMemoryPool * pool)
 {
     Size = count;
     if (count == 0)

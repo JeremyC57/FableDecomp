@@ -68,6 +68,12 @@ public:
     CPlane*                     ContainmentPlanes;           // +0x04
     unsigned long               Size;                        // +0x08
     CMovableResourceMemoryPool* MemoryPool;                  // +0x0c
+#ifdef FABLE_RETAIL_CCONTAINMENTVOLUME_SELFROWS_PL_R1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00A755C0: ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
+public:
+    bool Initialise(class CPlane const * planes, unsigned long count, class CMovableResourceMemoryPool * pool);
+#endif
 };
 #pragma pack(pop)
 

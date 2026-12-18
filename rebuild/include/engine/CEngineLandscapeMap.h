@@ -144,6 +144,12 @@ public:
     } DebugOverlay;
     CEngineLandscapeLODMap* LODMap;
     CLandscapeBackgroundDynamicBuildTemplate* BackgroundBuildTemplate;
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMAP_SELFROWS_PL_R1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00BDC060: ?RenderBackground@CEngineLandscapeMap@@QAEXXZ
+public:
+    void RenderBackground();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(138, offsetof(CEngineLandscapeMap, MapFileEntry) == 0x18);
 FABLE_STATIC_ASSERT_AT(139, offsetof(CEngineLandscapeMap, MapFileHeader) == 0x24);

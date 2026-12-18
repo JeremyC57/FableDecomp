@@ -1,0 +1,4 @@
+# leaf ?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	41	-	n	n	?IsValidSize@@YA_N_J@Z
+NOADDR	NOADDR	-	-	static	50	-	n	n	?AllocateChecked@@YA_NPAVCMovableResourceMemoryPool@@PAJKPAVCMovableResource@@@Z
+EQ	EQ	004038c0	a,b,c	pickany	48	48	y	y	??_H@YGXPAXIHP6EPAX0@Z@Z

@@ -46216,3 +46216,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ	00a75c00	00a75c00
 ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ	00a75c10	00a75c10
 ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	00a84e20	00a84e20
+?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	004de0bd	004de0bd

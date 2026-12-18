@@ -1,0 +1,3 @@
+?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	00a755c0
+?RenderBackground@CEngineLandscapeBackground@@QAEXXZ	00bdc060
+?Transfer@CPersistable_004de0bd@@UAEXAAVCPersistContext@@@Z	004de0bd

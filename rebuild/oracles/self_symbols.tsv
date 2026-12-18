@@ -3412,7 +3412,7 @@ address	symbol	status	leaf_given
 004ddb52	?GetSizeofClass@CBuyableHouseDef@@UAEKXZ	MATCH	?GetSizeofClass@CBuyableHouseDef@@UAEKXZ
 004ddb56	?Transfer@CBuyHouseDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CBuyHouseDef@@UAEXAAVCPersistContext@@@Z
 004ddb66	?Transfer@S@@QAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
-004de0bd	?Transfer@CPersistable_004de0bd@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
+004de0bd	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z
 004de122	?Transfer@CTrophyDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 004de33e	?Transfer@CEnemyDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CEnemyDef@@UAEXAAVCPersistContext@@@Z
 004de34e	?Alloc@CTCSmashableWindow@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -10610,7 +10610,7 @@ address	symbol	status	leaf_given
 00798dd0	?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	?HasBeenCustomer@CTCShopKeeper@@QBE_NPBVCThing@@@Z
 00798e10	?EmptyCustomerList@CTCShopKeeper@@QAEXXZ	RELOCATION_MATCH	EmptyCustomerList
 007990c0	?RequiresNewCustomer@CTCShopKeeper@@QAE_NXZ	RELOCATION_MATCH	RequiresNewCustomer
-00799120	?M@S@@QAEXXZ	RELOCATION_MATCH	OnDie
+00799120	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ	RELOCATION_MATCH	?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ
 00799140	?CalcAreOtherPeopleInShop@CTCShopKeeper@@AAE_NXZ	RELOCATION_MATCH	?CalcAreOtherPeopleInShop@CTCShopKeeper@@AAE_NXZ
 00799350	?GetFriendlynessIndicator@CTCShopKeeper@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetFriendlynessIndicator@CTCShopKeeper@@QAE?AVCCharString@@XZ
 00799790	?OnInitialActivate@CTCShopKeeper@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCShopKeeper
@@ -19357,7 +19357,7 @@ address	symbol	status	leaf_given
 00a75460	?IsContainingSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	IsContainingSphere
 00a754a0	?IsContainingPartOfSphere@CContainmentVolume_Methods@@QBE_NABVC3DVector@@M@Z	RELOCATION_MATCH	IsContainingPartOfSphere
 00a754e0	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	?LoadBinary@CContainmentVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
-00a755c0	?Initialise@CContainmentVolume_Methods@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	Initialise
+00a755c0	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
 00a75790	??$IsContaining@VCIsContainingSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	MATCH	IsContaining<CIsContainingSphere>
 00a757f0	??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	MATCH	IsContaining<CIsContainingPartOfSphere>
 00a758e0	?ScalarDeletingDestructor@CContainmentVolume@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -21661,7 +21661,7 @@ address	symbol	status	leaf_given
 00bdbf20	?ScalarDeletingDestructor@CEngineVSConstantLayoutBasic@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bdc000	?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ	RELOCATION_MATCH	ReleaseFileBlockLoad
 00bdc020	?UpdateBackgroundTesselation@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	UpdateBackgroundTesselation
-00bdc060	?RenderBackground@CEngineLandscapeBackground@@QAEXXZ	RELOCATION_MATCH	RenderBackground
+00bdc060	?RenderBackground@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	?RenderBackground@CEngineLandscapeMap@@QAEXXZ
 00bdc130	?RelocateData@CEngineLandscapeMap@@QAEXJPAX0J@Z	MATCH	RelocateData
 00bdc150	?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z	RELOCATION_MATCH	?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z
 00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	RELOCATION_MATCH	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z

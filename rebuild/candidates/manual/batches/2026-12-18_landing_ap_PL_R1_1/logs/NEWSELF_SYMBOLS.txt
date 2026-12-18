@@ -1,0 +1,4 @@
+?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
+?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ
+?RenderBackground@CEngineLandscapeMap@@QAEXXZ
+?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z

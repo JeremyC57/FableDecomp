@@ -88,5 +88,11 @@ public:
     virtual bool HasFrameUpdate() const;  // slot 8, 0x00799D70
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCSHOPKEEPER_SELFROWS_PL_R1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00799120: ?OpenShoppingInterface@CTCShopKeeper@@QAEXXZ
+public:
+    void OpenShoppingInterface();
+#endif
 };
 #endif

@@ -49,6 +49,12 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CSTEALTHDEF_SELFROWS_PL_R1_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x004DE0BD: ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z
+public:
+    virtual void Transfer(class CPersistContext & context);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(29, offsetof(CStealthDef, DangerFeedbackHangtimeSeconds) == 0x40);
 #else
