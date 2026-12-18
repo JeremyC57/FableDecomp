@@ -141,6 +141,15 @@ public:
 public:
     virtual void SetAxes(class C2DVector const & v);
 #endif
+#ifdef FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT
+    // Opt-in (MC2, rows 0x00AB6B10 / 0x00AB6DE0): the DirectInput device-enumeration callback. Ego_r.pdb (0x00C57100) + FableWin.pdb (0x034BA430)
+    // ?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z (protected static, __stdcall, BOOL). Declaration only; no layout change.
+    // Row 0x00AB6DE0 (its port onto this header): the slot 12 override that passes EnumAndInit to IDirectInput8W::EnumDevices.
+    virtual bool SetExclusiveMode(bool exclusive);                                                  // slot 12 0x00AB6DE0
+protected:
+    static int __stdcall EnumAndInit(const struct DIDEVICEINSTANCEW* instance, void* context);   // 0x00AB6B10
+public:
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(114, sizeof(CJoystickDX) == 0xd44);

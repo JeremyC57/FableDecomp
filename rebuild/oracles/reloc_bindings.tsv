@@ -3991,7 +3991,6 @@ __imp__OffsetRect@12	014403a4	00ab4870
 __chkstk	00bfea30	00ab6060
 ??1CKeyboard@@UAE@XZ	00a66990	00ab6a50
 ??_7CKeyboardDX@@6B@	0129ea60	00ab6a50
-?EnumJoysticksCallback_00ab6b10@@YGJPBXPAX@Z	00ab6b10	00ab6de0
 ??_7CJoystickDX@@6B@	0129ea7c	00ab7850
 ?SetExclusiveMode@CJoystickDX@@UAE_N_N@Z	00ab6de0	00ab7850
 ??1CJoystick@@UAE@XZ	009e4420	00ab7950

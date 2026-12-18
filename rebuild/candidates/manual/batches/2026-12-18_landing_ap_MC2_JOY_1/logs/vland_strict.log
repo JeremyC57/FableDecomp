@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00ab6b10   RELOCATION_MATCH PASS   EnumAndInit
+00ab6de0   RELOCATION_MATCH PASS   SetExclusiveMode
+
+WINS: 2
+  00ab6b10 RELOCATION_MATCH CJoystickDX::?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z
+  00ab6de0 RELOCATION_MATCH CJoystickDX::?SetExclusiveMode@CJoystickDX@@UAE_N_N@Z

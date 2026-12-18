@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00ab6b10	standin	->	agree_pdb	1	?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

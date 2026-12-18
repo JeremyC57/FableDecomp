@@ -633,3 +633,4 @@ address	module	name	length	evidence
 0084fdc0	NCameraModes::CCameraPointModeBase	Update	221	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 1 (and the derived camera-point mode vtables) points here; 221 bytes to the final ret, int3 padding / the next row after
 0084fea0	NCameraModes::CCameraPointModeBase	OnInit	236	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 21 (and the derived camera-point mode vtables) points here; 236 bytes to the final ret, int3 padding / the next row after
 0084ff90	NCameraModes::CCameraPointModeBase	GetPhysicsMode	108	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 26 (and the derived camera-point mode vtables) points here; 108 bytes to the final ret, int3 padding / the next row after
+00ab6b10	CJoystickDX	EnumAndInit	506	MC2_JOY_1: the DirectInput EnumDevices callback (code pointer); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start

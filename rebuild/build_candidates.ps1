@@ -415391,6 +415391,13 @@ $catalog = @(
         TestSource = '00/84/NCameraModesCCameraPointModeBase_GetPhysicsMode_0084ff90_test.cpp'
         PassPattern = '0084ff90_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ab6b10'
+        Module = 'CJoystickDX'
+        Source = '00/ab/CJoystickDX_EnumAndInit_00ab6b10.cpp'
+        TestSource = '00/ab/CJoystickDX_EnumAndInit_00ab6b10_test.cpp'
+        PassPattern = '00ab6b10_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
