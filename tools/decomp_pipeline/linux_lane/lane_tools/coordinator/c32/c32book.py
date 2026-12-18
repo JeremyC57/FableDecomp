@@ -15,7 +15,7 @@ def tsv(p): return [l.rstrip("\n").split("\t") for l in open(p, encoding="utf-8"
 def rd(p): return open(p, encoding="utf-8", newline="").read()
 def wr(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
 def catalog_block(bc, a):
-    m = re.search(r"Address = '%s'\r?\n(.*?)\n\s*\}" % a, bc, re.S); return m.group(1) if m else None
+    m = re.search(r"Address = '%s'(.*?)\n\s*\}" % a, bc, re.S); return m.group(1) if m else None   # also the one-line form: Address = 'x'; Module = ...; Source = ...
 cmd, R = sys.argv[1], sys.argv[2]
 if cmd == "bounds":
     have = {l.split("\t")[0] for l in rd(BS).split("\n")}; add = []; bt = tsv(f"{R}/BOUNDS.tsv")
