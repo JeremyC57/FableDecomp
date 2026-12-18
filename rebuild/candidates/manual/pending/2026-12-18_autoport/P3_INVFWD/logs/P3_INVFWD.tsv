@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005c2e63	FWD	respell	X_self	inv2	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	005c2e63	
+005c2e25	FWD	respell	X_self	inv2	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	005c2e25	
+005c2dfd	FWD	respell	X_self	inv2	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	005c2dfd	
+0061a0b0	FWD	respell	X_self	inv2	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	0061a0b0	
+005bc66f	FWD	respell	P_self	inv2	?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ	005c2e63	
+005bc65b	FWD	respell	P_self	inv2	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ	005c2e25	
+005bdd39	FWD	respell	P_self	inv2	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	005c2dfd	
+005bdc77	FWD	respell	P_self	inv2	?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ	0061a0b0	

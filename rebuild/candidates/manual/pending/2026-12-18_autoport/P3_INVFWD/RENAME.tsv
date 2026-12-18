@@ -1,0 +1,9 @@
+old	new	address	note
+_CTCInventoryWeapons_GlobalUpdate	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	005c2dfd	the self (respell_batch)
+_ForwardTarget_005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	005c2dfd	the call / reference to 0x005BDD39 (respell_batch)
+_CTCInventoryWeapons_ProcessButtonAHeld	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	005c2e25	the self (respell_batch)
+_ForwardTarget_005bc65b	?ProcessButtonAHeld@CTCInventoryBase@NInventory@@UAEXXZ	005c2e25	the call / reference to 0x005BC65B (respell_batch)
+_CTCInventoryWeapons_ProcessButtonBReleased	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	005c2e63	the self (respell_batch)
+_ForwardTarget_005bc66f	?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ	005c2e63	the call / reference to 0x005BC66F (respell_batch)
+_CTCInventoryQuests_GetInventoryGuildValidity	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	0061a0b0	the self (respell_batch)
+_ForwardTarget_005bdc77	?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ	0061a0b0	the call / reference to 0x005BDC77 (respell_batch)

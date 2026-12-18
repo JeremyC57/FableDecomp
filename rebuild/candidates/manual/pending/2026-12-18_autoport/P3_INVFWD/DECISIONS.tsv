@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+005c2e63	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ; CTCInventoryWeapons vtable 0x01253FF4 slot 59; 5-byte jmp to 0x005BC66F	TRUTH
+005c2e25	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ; CTCInventoryWeapons vtable 0x01253FF4 slot 54; 5-byte jmp to 0x005BC65B	TRUTH
+005c2dfd	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	pdb	Ego_r.pdb + FableWin.pdb ?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z; CTCInventoryWeapons vtable 0x01253FF4 slot 26; 5-byte jmp to 0x005BDD39	TRUTH
+0061a0b0	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	pdb	Ego_r.pdb + FableWin.pdb ?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ; CTCInventoryQuests vtable 0x012585B4 slot 49; 5-byte jmp to 0x005BDC77	TRUTH
+005bc66f	?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ; self already PDB-spelt; last stand-in binder 0x005C2E63 (ForwardTarget_005bc66f) respelt	B
+005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	pdb	Ego_r.pdb + FableWin.pdb ?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z; self already PDB-spelt; last stand-in binder 0x005C2DFD respelt	B
+005bdc77	?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ	pdb	Ego_r.pdb + FableWin.pdb ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ; self already PDB-spelt; last stand-in binder 0x0061A0B0 respelt	B

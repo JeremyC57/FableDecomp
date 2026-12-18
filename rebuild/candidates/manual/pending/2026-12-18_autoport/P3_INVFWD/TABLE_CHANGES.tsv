@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	_ForwardTarget_005bc65b	005bc65b	005c2e25	respell_batch P3_INVFWD: every binder of this spelling is respelt (005c2e25)
+delete	_ForwardTarget_005bc66f	005bc66f	005c2e63	respell_batch P3_INVFWD: every binder of this spelling is respelt (005c2e63)
+delete	_ForwardTarget_005bdc77	005bdc77	0061a0b0	respell_batch P3_INVFWD: every binder of this spelling is respelt (0061a0b0)
+delete	_ForwardTarget_005bdd39	005bdd39	005c2dfd	respell_batch P3_INVFWD: every binder of this spelling is respelt (005c2dfd)
+add	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	005c2dfd	005c2dfd	respell_batch P3_INVFWD: the PDB spelling, bound by 005c2dfd
+add	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	005c2e25	005c2e25	respell_batch P3_INVFWD: the PDB spelling, bound by 005c2e25
+add	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	005c2e63	005c2e63	respell_batch P3_INVFWD: the PDB spelling, bound by 005c2e63
+add	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	0061a0b0	0061a0b0	respell_batch P3_INVFWD: the PDB spelling, bound by 0061a0b0

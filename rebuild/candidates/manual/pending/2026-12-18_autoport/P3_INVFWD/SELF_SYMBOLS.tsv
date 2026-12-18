@@ -1,0 +1,4 @@
+005c2dfd	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
+005c2e25	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
+005c2e63	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ
+0061a0b0	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ	RELOCATION_MATCH	?GetInventoryGuildValidity@CTCInventoryQuests@@UAE_NXZ

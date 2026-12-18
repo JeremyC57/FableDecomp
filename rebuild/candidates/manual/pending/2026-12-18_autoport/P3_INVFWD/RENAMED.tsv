@@ -1,0 +1,5 @@
+old_symbol	target
+_CTCInventoryWeapons_GlobalUpdate	005c2dfd
+_CTCInventoryWeapons_ProcessButtonAHeld	005c2e25
+_CTCInventoryWeapons_ProcessButtonBReleased	005c2e63
+_CTCInventoryQuests_GetInventoryGuildValidity	0061a0b0
