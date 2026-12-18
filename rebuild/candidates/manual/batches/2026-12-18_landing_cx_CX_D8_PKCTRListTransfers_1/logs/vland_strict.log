@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00c0f5d0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c0f5d0
+00c2b6c0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c2b6c0
+00c2b750   WARN STANDIN_LEAF ?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z (catalog CVtable_012b4340::Equal; names another function)
+00c2b750   MATCH            PASS   Equal
+00c2b780   WARN STANDIN_LEAF ?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z (catalog CVtable_012b4340::Less; names another function)
+00c2b780   MATCH            PASS   Less
+00c2b7b0   WARN STANDIN_LEAF ?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z (catalog CVtable_012b4340::EqualToKey; names another function)
+00c2b7b0   MATCH            PASS   EqualToKey
+00c2b7e0   WARN STANDIN_LEAF ?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z (catalog CVtable_012b4340::LessThanKey; names another function)
+00c2b7e0   MATCH            PASS   LessThanKey
+00c2cdc0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c2cdc0
+00c2deb0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c2deb0
+00c30180   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c30180
+00c30ca0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c30ca0
+00c3aeb0   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c3aeb0
+00c3b440   MATCH            PASS   TransferAllFrom_CItemCollectionOwner_00c3b440
+
+WINS: 12
+  00c0f5d0 MATCH _unattributed::?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+  00c2b6c0 MATCH _unattributed::?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
+  00c2b750 MATCH CVtable_012b4340::?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
+  00c2b780 MATCH CVtable_012b4340::?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
+  00c2b7b0 MATCH CVtable_012b4340::?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
+  00c2b7e0 MATCH CVtable_012b4340::?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
+  00c2cdc0 MATCH _unattributed::?TransferAllFrom@CEventContainer@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z
+  00c2deb0 MATCH _unattributed::?TransferAllFrom@CSegmentList@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z
+  00c30180 MATCH _unattributed::?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
+  00c30ca0 MATCH _unattributed::?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
+  00c3aeb0 MATCH _unattributed::?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z
+  00c3b440 MATCH _unattributed::?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z

@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 69 landed candidate objects
+orphan check: symbol cache 69 hits, 0 compiled ($S/orphan_cache)
+  ?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessKey@CEventCriteriaComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CEventContainer@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferAllFrom@CSegmentList@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z: 5 landed objects define or reference it, 5 not cleared

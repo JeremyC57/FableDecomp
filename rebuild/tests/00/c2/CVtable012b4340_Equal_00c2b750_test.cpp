@@ -1,6 +1,6 @@
 #include <cstdio>
 
-// Behaviour model of CVtable_012b4340::Equal (0x00C2B750): float-key comparator returning an int.
+// Behaviour model of CGridCursorComparator::Equal (0x00C2B750): float-key comparator returning an int.
 struct Item { void* _00; float m_key; };
 struct Cmp { int F(const Item* a, const Item* b) const { return a->m_key == b->m_key ? 1 : 0; } };
 

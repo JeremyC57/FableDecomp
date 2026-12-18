@@ -1,0 +1,4 @@
+00c2df40	?SegmentName@@YAABVCString@@PBUCSegment@@@Z	listed: unbooked, unreached
+00c2df60	?SegmentName@@YAABVCString@@PBUCSegment@@@Z	listed: unbooked, unreached
+00c2df80	?SegmentName@@YAABVCString@@PBUCSegment@@@Z	listed: unbooked, unreached
+00c2dfa0	?SegmentName@@YAABVCString@@PBUCSegment@@@Z	listed: unbooked, unreached

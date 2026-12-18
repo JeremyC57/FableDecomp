@@ -1,26 +1,21 @@
-// CVtable_012b4340::LessThanKey(const float& key, const CUnprovenItem_012b4340* b) const -- whether key is below item b's float key
-// Leaf: ?LessThanKey@CVtable_012b4340@@UBEHABMPBUCUnprovenItem_012b4340@@@Z
+// CGridCursorComparator::LessThanKey(const float& key, const CGridCursor* b) const -- whether key is below item b's float key
+// Leaf: ?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2B7E0, thiscall (this unused), `ret 8`, int result (`mov eax,1` / `xor eax,eax`).
-// Identity (descriptive): slot 3 of the twin non-RTTI comparator vtables 0x012B4340 / 0x012B4460 (each stored once by
-//   its container's constructor, 0x00C2B6AB / 0x00C2A8FE ..., slot 4 the scalar deleting destructor), the libpk
-//   container comparator family of the landed CVtable_012b28d8 rows (Equal / Less / EqualToKey / LessThanKey), here
-//   ordered by the float key an item keeps at +4. libpk has no PDB or RTTI, so the class is named by its vtable and
-//   the item type by address.
+// Descriptive. Slot 3 at 012b4340 and 012b4460 tests strict ordering of a probe against a value. Constructor 00c2a8c0 installs 012b4460 at +8. The visitor 012b4178 calls CGridCursor::Update through 00c2a470. CGridCursor.h gives CellSize at +4, read by 00c2b780.
 // Shape: the x87 compare of the two floats (`fucompp` for ==, `fcomp` for <) and the two return blocks.
-struct CUnprovenItem_012b4340 {
-    void* _00;                                  // +0x00
-    float m_key;                                // +0x04 the sort key
-};
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
+#include "libpk/CGridCursor.h"
 
-class CVtable_012b4340 {                        // comparator; this unused (vtables 0x012B4340 / 0x012B4460)
+class CGridCursorComparator {                        // comparator; this unused (vtables 0x012B4340 / 0x012B4460)
 public:
-    virtual int Equal(const CUnprovenItem_012b4340* a, const CUnprovenItem_012b4340* b) const;   // slot 0
-    virtual int Less(const CUnprovenItem_012b4340* a, const CUnprovenItem_012b4340* b) const;    // slot 1
-    virtual int EqualToKey(const float& key, const CUnprovenItem_012b4340* b) const;            // slot 2
-    virtual int LessThanKey(const float& key, const CUnprovenItem_012b4340* b) const;           // slot 3
+    virtual int Equal(const CGridCursor* a, const CGridCursor* b) const;   // slot 0
+    virtual int Less(const CGridCursor* a, const CGridCursor* b) const;    // slot 1
+    virtual int EqualToKey(const float& key, const CGridCursor* b) const;            // slot 2
+    virtual int LessThanKey(const float& key, const CGridCursor* b) const;           // slot 3
 };
 
-int CVtable_012b4340::LessThanKey(const float& key, const CUnprovenItem_012b4340* b) const
+int CGridCursorComparator::LessThanKey(const float& key, const CGridCursor* b) const
 {
-    return key < b->m_key;
+    return key < b->CellSize;
 }

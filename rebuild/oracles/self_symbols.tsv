@@ -22187,7 +22187,7 @@ address	symbol	status	leaf_given
 00c0f4e0	?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c0f4e0
 00c0f540	?Do@T@@QAEXPAH@Z	MATCH	sub_00c0f540
 00c0f580	??1CVtable_012b2350@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b2350@
-00c0f5d0	?TransferAllFrom_CItemCollectionOwner_00c0f5d0@CItemCollectionOwner_00c0f5d0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c0f5d0
+00c0f5d0	?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z	MATCH	?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
 00c0f660	_Compare@8	MATCH	sub_00c0f660
 00c0f680	?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z	MATCH	?LessBySampleThenAddress@CDriverSampleComparator@@SG_NPBUSKeyed@@0@Z
 00c0f6a0	_Compare@8	MATCH	sub_00c0f6a0
@@ -22800,7 +22800,7 @@ address	symbol	status	leaf_given
 00c2b5e0	?LessByOwnerThenAddress@CResourceOwnerIndex@@SG_NPBUSKeyed@@0@Z	MATCH	?LessByOwnerThenAddress@CResourceOwnerIndex@@SG_NPBUSKeyed@@0@Z
 00c2b600	_Compare@8	MATCH	sub_00c2b600
 00c2b620	_Compare@8	MATCH	sub_00c2b620
-00c2b6c0	?TransferAllFrom_CItemCollectionOwner_00c2b6c0@CItemCollectionOwner_00c2b6c0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c2b6c0
+00c2b6c0	?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z	MATCH	?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
 00c2b8f0	??0CVtable_012b4460@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b4460@
 00c2b940	??1CVtable_012b4460@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b4460@@QAE@XZ
 00c2b990	??0CVtable_012b4268@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b4268@
@@ -22845,7 +22845,7 @@ address	symbol	status	leaf_given
 00c2cad0	?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z	RELOCATION_MATCH	GetMeshesUsed
 00c2cb80	?OnActivate@CActivator_00c2cb80@@QAEXXZ	RELOCATION_MATCH	OnActivate_00c2cb80
 00c2cd70	??_GCVtable_012b465c@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00c2cdc0	?TransferAllFrom_CItemCollectionOwner_00c2cdc0@CItemCollectionOwner_00c2cdc0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c2cdc0
+00c2cdc0	?TransferAllFrom@CEventContainer@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z	MATCH	?TransferAllFrom@CEventContainer@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z
 00c2ce30	_Compare@8	MATCH	sub_00c2ce30
 00c2ce50	_Compare@8	MATCH	sub_00c2ce50
 00c2ce60	?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z	RELOCATION_MATCH	PKCTRList_KeyErrorHandler_00c2ce60
@@ -22880,7 +22880,7 @@ address	symbol	status	leaf_given
 00c2dd30	?IsNewDestinationGoingToResetNavigation@@YI_NPAVCTCCreatureNavigation@@HPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
 00c2ddf0	?ForEach@?$PKCTRList@UCSegment@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@UCSegment@@@@UAEXPAX@Z
 00c2de50	?Do@T@@QAEXPAH@Z	MATCH	sub_00c2de50
-00c2deb0	?TransferAllFrom_CItemCollectionOwner_00c2deb0@CItemCollectionOwner_00c2deb0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c2deb0
+00c2deb0	?TransferAllFrom@CSegmentList@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z	MATCH	?TransferAllFrom@CSegmentList@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z
 00c2e190	?AddSample@CBankProcessor@@QAEXPBUSSampleHeader@@@Z	RELOCATION_MATCH	AddSample
 00c2e480	?AddDrivers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddDrivers
 00c2e4d0	?AddNumberTriggers@CBankProcessor@@QAEXXZ	RELOCATION_MATCH	AddNumberTriggers
@@ -22925,7 +22925,7 @@ address	symbol	status	leaf_given
 00c300e0	_Compare@8	MATCH	sub_00c300e0
 00c30100	_Compare@8	MATCH	sub_00c30100
 00c30120	_Compare@8	MATCH	sub_00c30120
-00c30180	?TransferAllFrom_CItemCollectionOwner_00c30180@CItemCollectionOwner_00c30180@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c30180
+00c30180	?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z	MATCH	?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
 00c302b0	??1CVtable_012b4b48@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b4b48@
 00c30300	??1CVtable_012b4b90@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b4b90@
 00c30350	??1CVtable_012b4bd8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b4bd8@
@@ -22950,7 +22950,7 @@ address	symbol	status	leaf_given
 00c30b20	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
 00c30be0	?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@UCLoadMessage@@@@UAEXPAX@Z
 00c30c40	?Do@T@@QAEXPAH@Z	MATCH	sub_00c30c40
-00c30ca0	?TransferAllFrom_CItemCollectionOwner_00c30ca0@CItemCollectionOwner_00c30ca0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c30ca0
+00c30ca0	?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z	MATCH	?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
 00c30d30	_Compare@8	MATCH	sub_00c30d30
 00c30d50	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z	MATCH	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z
 00c30d70	_Compare@8	MATCH	sub_00c30d70
@@ -23232,7 +23232,7 @@ address	symbol	status	leaf_given
 00c3ad30	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
 00c3adf0	?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@USDriverIndexNode@@@@UAEXPAX@Z
 00c3ae50	?Do@T@@QAEXPAH@Z	MATCH	sub_00c3ae50
-00c3aeb0	?TransferAllFrom_CItemCollectionOwner_00c3aeb0@CItemCollectionOwner_00c3aeb0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c3aeb0
+00c3aeb0	?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z	MATCH	?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z
 00c3aff0	??0CVtable_012b5578@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b5578@
 00c3b040	??1CVtable_012b5578@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b5578@@QAE@XZ
 00c3b0b0	?M@C00c3b0b0@@QAEPAXXZ	MATCH	GetAnimFilter
@@ -23245,7 +23245,7 @@ address	symbol	status	leaf_given
 00c3b2c0	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
 00c3b380	?ForEach@?$PKCTRList@USSampleIndexNode@@@@UAEXPAX@Z	RELOCATION_MATCH	?ForEach@?$PKCTRList@USSampleIndexNode@@@@UAEXPAX@Z
 00c3b3e0	?Do@T@@QAEXPAH@Z	MATCH	sub_00c3b3e0
-00c3b440	?TransferAllFrom_CItemCollectionOwner_00c3b440@CItemCollectionOwner_00c3b440@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c3b440
+00c3b440	?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z	MATCH	?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z
 00c3b580	??0CVtable_012b5650@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b5650@
 00c3b5d0	??1CVtable_012b5650@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b5650@@QAE@XZ
 00c3b650	?OnReadFinished@CActiveFile@@QAEXXZ	RELOCATION_MATCH	OnReadFinished
@@ -31119,3 +31119,15 @@ address	symbol	status	leaf_given
 00c2a5a0	?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z	RELOCATION_MATCH	?Visit@CReleaseEmitterVisitor@@UAEXPAUCResourceWorld@@@Z
 00c377a0	?ResetPeak@CSoundResource@@QAEXXZ	MATCH	?ResetPeak@CSoundResource@@QAEXXZ
 00cb0ca0	??1?$CGenericList@VCMsg@@@@QAE@XZ	RELOCATION_MATCH	??1?$CGenericList@VCMsg@@@@QAE@XZ
+00c2b750	?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z	MATCH	?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
+00c2b780	?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z	MATCH	?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
+00c2b7b0	?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z	MATCH	?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
+00c2b7e0	?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z	MATCH	?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
+00c2df40	?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z	RELOCATION_MATCH	?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
+00c2df60	?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z	RELOCATION_MATCH	?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
+00c2df80	?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z	RELOCATION_MATCH	?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z
+00c2dfa0	?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z	RELOCATION_MATCH	?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z
+00c30210	?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z
+00c30230	?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z
+00c30250	?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z
+00c30270	?LessKey@CEventCriteriaComparator@@UAEHPBX0@Z	RELOCATION_MATCH	?LessKey@CEventCriteriaComparator@@UAEHPBX0@Z

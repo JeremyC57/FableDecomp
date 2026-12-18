@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00c0f5d0	standin	->	agree_descriptive	1	?TransferAllFrom@CDriverList@@UAEXPAV?$PKCTRList@UCDriver@@@@@Z
+MOVE	00c2b6c0	standin	->	agree_descriptive	1	?TransferAllFrom@CGridCursorList@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
+MOVE	00c2b750	standin	->	agree_descriptive	1	?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
+MOVE	00c2b780	standin	->	agree_descriptive	1	?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
+MOVE	00c2b7b0	standin	->	agree_descriptive	1	?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
+MOVE	00c2b7e0	standin	->	agree_descriptive	1	?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z
+MOVE	00c2cdc0	standin	->	agree_descriptive	1	?TransferAllFrom@CEventContainer@@UAEXPAV?$PKCTRList@UCEvent@@@@@Z
+MOVE	00c2deb0	standin	->	agree_descriptive	1	?TransferAllFrom@CSegmentList@@UAEXPAV?$PKCTRList@UCSegment@@@@@Z
+MOVE	00c2df40	standin	->	agree_descriptive	1	?Equal@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
+MOVE	00c2df60	standin	->	agree_descriptive	1	?Less@CSegmentNameComparator@@UBEHPBUCSegment@@0@Z
+MOVE	00c2df80	standin	->	agree_descriptive	1	?EqualToKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z
+MOVE	00c2dfa0	standin	->	agree_descriptive	1	?LessThanKey@CSegmentNameComparator@@UBEHABVCString@@PBUCSegment@@@Z
+MOVE	00c30180	standin	->	agree_descriptive	1	?TransferAllFrom@?$CBankRecordList@UCEventRecord@@@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z
+MOVE	00c30210	standin	->	agree_descriptive	1	?EqualValue@CEventCriteriaComparator@@UAEHPBX0@Z
+MOVE	00c30230	standin	->	agree_descriptive	1	?LessValue@CEventCriteriaComparator@@UAEHPBX0@Z
+MOVE	00c30250	standin	->	agree_descriptive	1	?EqualKey@CEventCriteriaComparator@@UAEHPBX0@Z
+MOVE	00c30270	standin	->	agree_descriptive	1	?LessKey@CEventCriteriaComparator@@UAEHPBX0@Z
+MOVE	00c30ca0	standin	->	agree_descriptive	1	?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z
+MOVE	00c3aeb0	standin	->	agree_descriptive	1	?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z
+MOVE	00c3b440	standin	->	agree_descriptive	1	?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z
+MOVE	012b47d0	agree_unverified	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

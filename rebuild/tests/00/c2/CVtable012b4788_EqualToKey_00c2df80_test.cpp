@@ -1,6 +1,6 @@
 #include <cstdio>
 
-// Behaviour model of CVtable_012b4788::EqualToKey (0x00C2DF80): items ordered by the CString at +8 through MFC's
+// Behaviour model of CSegmentNameComparator::EqualToKey (0x00C2DF80): items ordered by the CString at +8 through MFC's
 // inline operators over CString::Compare (a strcmp).
 #include <cstring>
 class CString {
