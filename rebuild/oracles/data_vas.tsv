@@ -5922,7 +5922,7 @@ va	section	kind	evidence
 0x01436E7C	.data	bound	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A (witness 00bcf4f0)
 0x01436E80	.data	bound	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A (witness 00ba1140)
 0x01436E84	.data	bound	?GPPrimitiveTypeInfo@NEngineInternal@@3PAVCEnginePrimitiveTypeInfo@@A (witness 00bb30a0)
-0x01436E88	.data	bound	?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A (witness 00bdeb50)
+0x01436E88	.data	bound	?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A (witness 00bfad90)
 0x01436E8C	.data	bound	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A (witness 00b484b0)
 0x01436E90	.data	bound	?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A (witness 00b63c00)
 0x01436E98	.data	bound	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A (witness 00badb40)

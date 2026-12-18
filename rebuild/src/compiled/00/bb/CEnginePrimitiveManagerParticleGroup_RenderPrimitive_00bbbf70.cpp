@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerParticleGroup::RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) -- when enabled, queue a 3D particle group as a pool-allocated sub-primitive at its distance from the camera: in list 1 (water-stage group without z-writes) or 0, or for a screen-displacement group (when the displacement pass is available) in lists 5 and 6 with a second displacement sub-primitive; returns 2 (rendered), 0 when disabled
-// Leaf: RenderPrimitive
+// Leaf: ?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBBF70, length 307 bytes (`ret 0Ch`, virtual).
 // Callees: CEngineSubPrimitiveBase::operator new @ 0x00BEB540 (`__fastcall`, size 0x18), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0,
@@ -12,6 +12,7 @@
 // three float locals give a 0x10 frame with dx in the argument slot) and a copy of WorldPos (its Z copied through eax); the
 // distance is a named float homed in the dead `primitive` slot; the sort list is the `WaterStage && !ZBufferWritable ? 1 : 0`
 // ternary; RenderFlags/Alpha are assigned after each `new`.
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #include "engine/C3DVector.h"
 #include <math.h>
 enum ESubPrimitiveType { };                       // the renderer's sort-list index (values unused here)
@@ -67,7 +68,7 @@ class CEngineSubPrimitiveRenderer {
 public:
     void AddSubPrimitive(ESubPrimitiveType type, CEngineSubPrimitiveBase* subPrimitive, float distance, CEnginePrimitiveManager* manager);   // 0x00B84720 (Ego_r/FableWin ?AddSubPrimitive@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@PAVCEngineSubPrimitiveBase@@MPAVCEnginePrimitiveManager@@@Z)
 };
-extern CEngineSubPrimitiveRenderer* g_pEngineSubPrimitiveRenderer;   // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74
 
 enum ERendered { RENDERED_NOTHING = 0, RENDERED_SUB_PRIMITIVES = 2 };
 enum EEngineRenderLayer { ENGINE_RENDER_LAYER_DEFAULT = 0 };
@@ -95,14 +96,14 @@ ERendered CEnginePrimitiveManagerParticleGroup::RenderPrimitive(CEngineInternalP
     float distance = (float)sqrt(delta.X * delta.X + delta.Y * delta.Y + delta.Z * delta.Z);
     if (group.ScreenDisplacement) {
         if (NEngineInternal::GPScreenEffectDisplacementRenderer->GetEnable3DDisplacement()) {
-            g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, distance, (CEnginePrimitiveManager*)this);
+            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, distance, (CEnginePrimitiveManager*)this);
             CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
             displacement->RenderFlags = 0;
             displacement->Alpha = 0xff;
-            g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, distance, (CEnginePrimitiveManager*)this);
+            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, distance, (CEnginePrimitiveManager*)this);
         }
     } else {
-        g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)(group.WaterStage != 0 && !group.ZBufferWritable ? 1 : 0), subPrimitive, distance,
+        NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)(group.WaterStage != 0 && !group.ZBufferWritable ? 1 : 0), subPrimitive, distance,
                                                        (CEnginePrimitiveManager*)this);
     }
     return RENDERED_SUB_PRIMITIVES;

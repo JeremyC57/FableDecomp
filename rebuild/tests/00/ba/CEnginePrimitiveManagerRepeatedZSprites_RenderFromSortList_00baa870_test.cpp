@@ -134,7 +134,7 @@ namespace NEngineInternal { CEngineLightingManager* GPLightingManager; }
 namespace NEngineInternal { CEngineResourceManager* GPResourceManager; }
 namespace NEngineInternal { CEnginePrimitiveRenderer* GPPrimitiveRenderer; }
 namespace NEngineInternal { CEngineCamera* GPCamera; }
-CEngineLocalDetailGenerator* g_pLocalDetailGenerator;
+namespace NEngineInternal { CEngineLocalDetailGenerator* GPLocalDetailGenerator; }   // 0x01436E88 (kit P2_NEI_1)
 namespace NEngineInternal { CEngineOcclusionManager* GPOcclusionManager; }
 CEngineBillboardGenerator* g_pEngineBillboardGenerator;
 inline CBaseClassNonCopyable::CBaseClassNonCopyable() {}
@@ -499,8 +499,8 @@ struct SpriteTest {
         GPOcclusionManager=blank<CEngineOcclusionManager>();
         GPLightingManager=blank<CEngineLightingManager>();
         g_pEngineBillboardGenerator=blank<CEngineBillboardGenerator>();
-        g_pLocalDetailGenerator=blank<CEngineLocalDetailGenerator>();
-        g_pLocalDetailGenerator->ZSpriteGenerationEnabled=generate;
+        NEngineInternal::GPLocalDetailGenerator=blank<CEngineLocalDetailGenerator>();
+        NEngineInternal::GPLocalDetailGenerator->ZSpriteGenerationEnabled=generate;
         GPCamera=blank<CEngineCamera>();
         GPCamera->CameraDesc.Window=C2DBoxF(0,0,640,480);
         CMatrix3x4& m=GPCamera->NoScaleViewTransform;

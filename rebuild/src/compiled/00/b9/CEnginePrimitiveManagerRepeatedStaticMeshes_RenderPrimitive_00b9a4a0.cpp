@@ -15,6 +15,7 @@
 //   byte-aligned frame node, so c2's packer puts it in the top byte of the B+8 word ([esp+1Bh] at 0x00B9AA25 / 0x00B9AA56); read
 //   straight from the member, the same home is a dword-aligned node and lands at [esp+18h] (frame-packer trace, chunk 3013 NOTES.md).
 // Leaf: ?RenderPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
@@ -105,7 +106,7 @@
 extern bool GEnableSIMD;                                              // 0x013D2880
 namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
 namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }        // 0x01436E60
-extern CEngineSubPrimitiveRenderer*        g_pEngineSubPrimitiveRenderer;  // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }  // 0x01436E74
 namespace NEngineInternal { extern CEnginePrimitiveRendererSharedData* GPPrimitiveRendererSharedData; } // 0x01436E78
 namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }     // 0x01436E80
 namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; }       // 0x01436E9C
@@ -147,7 +148,7 @@ FABLE_FORCEINLINE unsigned long CEnginePrimitiveRenderUtil::CalculateSubPrimitiv
 inline bool __fastcall CEnginePrimitiveManager::GetBlockOnLoad() { return NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad(); }
 inline void CEnginePrimitiveManager::AddSubPrimitive(CEngineSubPrimitiveBase* sub_primitive, float distance, unsigned char alpha, unsigned long flags)
 {
-    g_pEngineSubPrimitiveRenderer->AddSubPrimitive(sub_primitive, distance, alpha, flags, this);
+    NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(sub_primitive, distance, alpha, flags, this);
 }
 FABLE_FORCEINLINE bool CEngineInternalPrimitiveOcclusionBase::IsOccluded(EEngineOcclusionLayer layer)
 {
@@ -198,7 +199,7 @@ ERendered CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive(CEngineIn
         if (primitive.IsPersistent())
             primitive.SetupOcclusionInfo(occlusion_layer);
         if (primitive.IsOccluded(occlusion_layer)) {
-            g_pEngineSubPrimitiveRenderer->AddSubPrimitive(SUBPRIM_TYPE_BOUNDING_VOLUME, new CEngineSubPrimitiveBoundingBox(&primitive), distance, this);
+            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(SUBPRIM_TYPE_BOUNDING_VOLUME, new CEngineSubPrimitiveBoundingBox(&primitive), distance, this);
             return RENDERED_BOUNDING_VOLUME;
         }
     }
@@ -213,7 +214,7 @@ ERendered CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive(CEngineIn
         ++lod;
     CCountedPointer<const C3DMesh2> mesh;
     if (!mesh_info->GetMesh(mesh, lod, GetBlockOnLoad() ? 0x11 : 0)) {
-        g_pEngineSubPrimitiveRenderer->AddSubPrimitive(SUBPRIM_TYPE_BOUNDING_VOLUME, new CEngineSubPrimitiveBoundingBox(&primitive), distance, this);
+        NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(SUBPRIM_TYPE_BOUNDING_VOLUME, new CEngineSubPrimitiveBoundingBox(&primitive), distance, this);
         primitive.MeshInfo->BeginLoadingTextures((EBankLoadPriority)1);
         return RENDERED_BOUNDING_VOLUME;
     }

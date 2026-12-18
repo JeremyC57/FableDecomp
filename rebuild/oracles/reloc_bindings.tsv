@@ -6924,7 +6924,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?Reset@?$CCountedPointer@VCMeshDataBankEntry@@@@QAEXPAVCMeshDataBankEntry@@@Z	00a29d20	00a26d40
 ?RegisterObjectCollectionType@CEngineLocalDetailGenerator@@QAEPBVCLocalDetailObjectCollectionType@@ABV2@@Z	00b59c70	00bdedd0
 ?_M_insert_overflow@?$vector@PBVCLocalDetailObjectCollectionType@@@@QAEXPAPBVCLocalDetailObjectCollectionType@@ABQBV2@ABU__true_type@@K_N@Z	00bdfc00	00bdedd0
-?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A	01436e88	00bdeb50
 ?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ	00643eb1	0043a080
 ?Update@CDrawDamage@NPlayerGui@@QAEXXZ	00644ce2	0043a080
 ?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ	0065196c	0043a080
@@ -31296,7 +31295,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ	00b32610	00b33010
 ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z	00b93f40	00b33010
 ?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z	00b942a0	00b33010
-?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	01436e74	00bbddd0
 ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A	013cb508	00bad2e0
 ??$__destroy_aux@PAUCStreamInfo@CVertexShaderInput@@@std@@YIXPAUCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z	00a5e900	00b3cb30
 ??0CEngineVSConstantLayoutBasic@@QAE@XZ	00bdbb70	00b3cb30
@@ -41011,7 +41009,6 @@ _$E5	0122ae50	01224c00
 ?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	009f03b0	00cb5b90
 ?GetSectionDesc@CCodeSectionManager@@AAEAAUCSectionDesc@1@K@Z	009f0240	009f03b0
 ?SourceStop@CSalOpenAL@@QAEXI@Z	00c57640	00c579c0
-?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b53f60
 ?SourceQueueBuffers@CSalOpenAL@@QAEXIIPAI@Z	00c57690	00c72c40
 ?GenSources@CSalOpenAL@@QAEXIPAI@Z	00c574b0	00c57800
 ?GetEnumValue@CSalOpenAL@@QAEHPAE@Z	00c57730	00c57800
@@ -44439,7 +44436,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_nextSubType38@@3JA	013b8acc	00557ca0
 ?g_pConsole@@3UCCountedPointer_CConsole@@A	013caa40	00687fd0
 ?g_pEngine@@3PAVCEngine@@A	013b86a0	0095e790
-?g_pEngineStateBlocks@@3PAVCEngineStateBlocks@@A	01436e90	00b8df50
 ?g_pGameScriptInterface@@3PAUGameCalls@@A	0143e8f8	00d00050
 ?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	006e71b0
 ?g_pfnLogSink_0143bb2c@@3P6IXPAX@ZA	0143bb2c	00c191b0

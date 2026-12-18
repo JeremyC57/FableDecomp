@@ -1,0 +1,7 @@
+??0__true_type@@QAE@XZ
+?Assign@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z
+?IsRecentlyVisible@CEnginePrimitiveOcclusionManager@@QAE_NPAVCEnginePrimitiveOcclusionInfo@@@Z
+?Release@CEnginePrimitiveOcclusionInfo@@QAEXXZ
+?push_back@?$CVector@PAVCEngineInternalPrimitiveBase@@@@QAEXABQAVCEngineInternalPrimitiveBase@@@Z
+?sqrt@@YAMM@Z
+_sqrtf

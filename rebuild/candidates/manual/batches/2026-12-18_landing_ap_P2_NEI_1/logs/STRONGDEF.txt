@@ -1,0 +1,9 @@
+HEAD	00b53f60 (strong) v 0x00B51AD0 (strong): ?BuildBoxPositionMatrix@CEngineWeatherRenderer@@AAEXXZ
+HEAD	00b53f60 (strong) v 0x00B52990 (strong): ?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ
+HEAD	00b9a4a0 (pickany) v 0x00B98B10 (strong): ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z
+HEAD	00b9a4a0 (pickany) v 0x00B49810 (strong): ?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z
+HEAD	00b9a4a0 (pickany) v 0x00B9C2E0 (strong): ?ClipBoundingBox@CShadowClipVolume@@QBE_NABVC3DBoundingBox@@@Z
+HEAD	00b9a4a0 (pickany) v 0x00B38890 (strong): ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+HEAD	00baa870 (pickany) v 0x009D8AD0 (strong): ??0CScopedShadersEnable@@QAE@_N0@Z
+HEAD	00baa870 (pickany) v 0x009D8B40 (strong): ??1CScopedShadersEnable@@QAE@XZ
+HEAD	00bbddd0 (pickany) v 0x00BA7B30 (strong): ?GetAlphaIncludingDistanceFade@CEngineInternalPrimitiveBase@@QAEEM@Z

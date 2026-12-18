@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00babf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionInfo (engine/CEnginePrimitiveOcclusionInfo.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionManager (engine/CEnginePrimitiveOcclusionManager.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedZSprites (engine/CEnginePrimitiveManagerRepeatedZSprites.h)
+00babf70   WARN RELOC_NAME: ??0CEngineSubPrimitiveOcclusionTest@@QAE@AAVCEngineInternalPrimitiveBase@@@Z -> 00b98b10 labelled 'CEngineSubPrimitiveBoundingBox::CEngineSubPrimitiveBoundingBox'
+00babf70   RELOCATION_MATCH PASS   RenderPrimitive
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bb6ab0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bb6ab0   RELOCATION_MATCH PASS   RenderPrimitive
+00bba340   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bba340   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bba340   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bba340   RELOCATION_MATCH PASS   RenderPrimitive
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bbbf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerParticleGroup (engine/CEnginePrimitiveManagerParticleGroup.h)
+00bbbf70   RELOCATION_MATCH PASS   RenderPrimitive
+00bcc700   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00bcc700   RELOCATION_MATCH PASS   RenderPrimitive
+00bdeb50   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bdeb50   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00bdeb50   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailGenerator (engine/CEngineLocalDetailGenerator.h)
+00bdeb50   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bdeb50   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00bdeb50   RELOCATION_MATCH PASS   StaticUpdate
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DParticleGroup (engine/CEngineInternalPrimitive2DParticleGroup.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer2D (engine/CEnginePrimitiveRenderer2D.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00be0cd0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DParticleGroup (engine/CEnginePrimitiveManager2DParticleGroup.h)
+00be0cd0   RELOCATION_MATCH PASS   Render2DPrimitive
+
+WINS: 7
+  00babf70 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bb6ab0 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::?RenderPrimitive@CEnginePrimitiveManagerWeatherMask@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bba340 RELOCATION_MATCH CEnginePrimitiveManagerDecal::?RenderPrimitive@CEnginePrimitiveManagerDecal@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bbbf70 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bcc700 RELOCATION_MATCH CEnginePrimitiveManagerWeaponTrails::?RenderPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bdeb50 RELOCATION_MATCH CLocalDetailCacheMap::CObjectCacheGroupCollection::?StaticUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+  00be0cd0 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z

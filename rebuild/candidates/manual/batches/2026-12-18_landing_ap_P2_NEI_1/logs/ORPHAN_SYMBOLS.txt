@@ -1,0 +1,4 @@
+?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24
+?g_pEngineStateBlocks@@3PAVCEngineStateBlocks@@A	01436e90
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	01436e74
+?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A	01436e88

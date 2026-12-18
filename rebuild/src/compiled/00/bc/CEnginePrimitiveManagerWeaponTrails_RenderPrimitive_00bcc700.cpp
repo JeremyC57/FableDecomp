@@ -15,6 +15,7 @@
 // (FABLE_RETAIL_CARRAY: index through begin()) read through a const reference: `!Trail[0].empty()` then `Trail[0][0]` gives
 // retail's strip load (`mov ecx,[eax]` compare, then `mov eax,ecx`) and the renderer/distance loads before the pushes; a
 // raw first/last struct or a bound strip reference reloads the pointer (dl 13-15).
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #include <math.h>
 #define FABLE_RETAIL_CARRAY
 #include "engine/CArray.h"
@@ -58,7 +59,7 @@ public:
     void AddSubPrimitive(CEngineSubPrimitiveBase* subPrimitive, float distance, unsigned char alpha, unsigned long flags,
                          CEnginePrimitiveManager* manager);   // 0x00B846E0
 };
-extern CEngineSubPrimitiveRenderer* g_pEngineSubPrimitiveRenderer;   // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74
 
 enum ERendered { RENDERED_NOTHING = 0, RENDERED_SUB_PRIMITIVES = 2 };
 enum EEngineRenderLayer { ENGINE_RENDER_LAYER_DEFAULT = 0 };
@@ -81,7 +82,7 @@ ERendered CEnginePrimitiveManagerWeaponTrails::RenderPrimitive(CEngineInternalPr
     if (!trail.Trail[0].empty()) {
         C3DVector head = trail.Trail[0][0];
         float distance = (head - NEngineInternal::GPCamera->PeekCameraPos()).GetMagnitude();
-        g_pEngineSubPrimitiveRenderer->AddSubPrimitive(new CEngineSubPrimitiveWeaponTrail(primitive), distance, 0xff, 1,
+        NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(new CEngineSubPrimitiveWeaponTrail(primitive), distance, 0xff, 1,
                                                        (CEnginePrimitiveManager*)this);
     }
     return RENDERED_SUB_PRIMITIVES;

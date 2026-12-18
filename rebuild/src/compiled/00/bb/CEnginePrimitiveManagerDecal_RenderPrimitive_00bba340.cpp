@@ -1,3 +1,4 @@
+// Leaf: ?RenderPrimitive@CEnginePrimitiveManagerDecal@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
 // CEnginePrimitiveManagerDecal::RenderPrimitive(CEngineInternalPrimitiveBase&, EEngineRenderLayer, CEngineSubPrimitiveChain&) -- when enabled, wraps the decal in a pool-allocated sub-primitive and queues it in sort list 0 at its distance from the camera; returns 2 (rendered), else 0
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBA340, length 142 bytes.
@@ -10,6 +11,7 @@
 // Shape: the sub-primitive's constructor chain is inlined: the out-of-line CBase constructor, Parent and the null
 // NextSubPrimitive from the `__declspec(novtable)` CEngineSubPrimitiveBase, then the decal's vtable; the distance
 // is the camera-to-decal difference computed X, Y, Z into x87 registers and summed top-first (Z*Z + Y*Y + X*X).
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #include <math.h>
 
 #include "engine/C3DVector.h"
@@ -53,7 +55,7 @@ class CEngineSubPrimitiveRenderer {
 public:
     void AddSubPrimitive(ESubPrimitiveType type, CEngineSubPrimitiveBase* subPrimitive, float distance, CEnginePrimitiveManager* manager);   // 0x00B84720 (Ego_r/FableWin ?AddSubPrimitive@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@PAVCEngineSubPrimitiveBase@@MPAVCEnginePrimitiveManager@@@Z)
 };
-extern CEngineSubPrimitiveRenderer* g_pEngineSubPrimitiveRenderer;   // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74
 
 enum ERendered { RENDERED_NOTHING = 0, RENDERED_SUB_PRIMITIVES = 2 };
 enum EEngineRenderLayer { ENGINE_RENDER_LAYER_DEFAULT = 0 };
@@ -77,7 +79,7 @@ ERendered CEnginePrimitiveManagerDecal::RenderPrimitive(CEngineInternalPrimitive
     float dx = NEngineInternal::GPCamera->WorldPosition.X - decal.WorldPos.X;
     float dy = NEngineInternal::GPCamera->WorldPosition.Y - decal.WorldPos.Y;
     float dz = NEngineInternal::GPCamera->WorldPosition.Z - decal.WorldPos.Z;
-    g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)0, subPrimitive, (float)sqrt(dx * dx + dy * dy + dz * dz),
+    NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)0, subPrimitive, (float)sqrt(dx * dx + dy * dy + dz * dz),
                                                    (CEnginePrimitiveManager*)this);
     return RENDERED_SUB_PRIMITIVES;
 }

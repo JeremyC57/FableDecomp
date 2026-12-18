@@ -31,6 +31,7 @@
 // Retail-asm: 0x00B529C7, 0x00B52A01, 0x00B52A3B, 0x00B52A7C, 0x00B52AB5, 0x00B52AEE `fistp dword ptr [ebp-8]` .. `[ebp-0x14]` --
 //   the shared engine/GFFloatToLongFloor.h inline-assembly floor in the same-TU UpdateBoxPositions body (and BuildBoxPositionMatrix
 //   0x00B51AFC .. 0x00B51C83 `fistp dword ptr [ebp-4]`, batch b30). FrameStart's own 411 bytes carry no asm.
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E24 binds ?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B (was the descriptive g_pEngineEnvironmentDef) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #define FABLE_RETAIL_CENGINECOMPONENT
 #define FABLE_RETAIL_CENGINEWEATHERRENDERER
 #define FABLE_RETAIL_CENGINEWEATHERRENDERER_BUFFERS
@@ -67,7 +68,7 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                          // 0x01436EA0
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }        // 0x01436E98
-extern const CEnvironmentDef* g_pEngineEnvironmentDef;                                // 0x01436E24
+namespace NEngineInternal { extern const CEnvironmentDef* GPEnvironmentDef; }                                // 0x01436E24
 
 inline void CEngineWeatherRenderer::GetBoxCoord(long& coord, long box_span)
 {
@@ -142,7 +143,7 @@ void CEngineWeatherRenderer::FrameStart(const CEngineComponentParams& cparams)
     Settings.WindVector = Settings.WindVectorHistory[0].Interpolate(Settings.WindVectorHistory[1], interpolate);
     MistVolumeTexture = 0;
     if (Settings.Mist) {
-        unsigned long index = g_pEngineEnvironmentDef->MistAlphaGraphicPC;
+        unsigned long index = NEngineInternal::GPEnvironmentDef->MistAlphaGraphicPC;
         CGraphicDataBank& graphic_bank = *NEngineInternal::GPResourceManager->GetGraphicBank((EGraphicBankNo)0);
         unsigned long old_mipmap_delay = graphic_bank.GetReduceSizeFrameDelay();
         bool old_reuse_busy = CTextureManager::GetReuseBusyTextures();

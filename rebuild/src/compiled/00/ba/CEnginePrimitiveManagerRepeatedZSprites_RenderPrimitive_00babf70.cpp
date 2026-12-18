@@ -17,6 +17,7 @@
 //   depth +0x8c. Modelled locally.
 // Shape: the distance is the camera difference summed Z*Z + Y*Y + X*X on the x87 stack and kept in the dead `primitive`
 //   argument slot; push_back is the inline STLport form whose value temporary reuses that slot.
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #include "fable_compiler.h"
 #include <math.h>
 
@@ -85,7 +86,7 @@ class CEngineSubPrimitiveRenderer {
 public:
     void AddSubPrimitive(ESubPrimitiveType type, CEngineSubPrimitiveBase* subPrimitive, float distance, CEnginePrimitiveManager* manager);   // 0x00B84720 (Ego_r/FableWin ?AddSubPrimitive@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@PAVCEngineSubPrimitiveBase@@MPAVCEnginePrimitiveManager@@@Z)
 };
-extern CEngineSubPrimitiveRenderer* g_pEngineSubPrimitiveRenderer;   // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74
 
 class CEngineCamera { public:
     unsigned char _pad00[0x54];
@@ -169,7 +170,7 @@ ERendered CEnginePrimitiveManagerRepeatedZSprites::RenderPrimitive(CEngineIntern
                         goto queue;
                 }
             }
-            g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7, new CEngineSubPrimitiveOcclusionTest(primitive), distance,
+            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7, new CEngineSubPrimitiveOcclusionTest(primitive), distance,
                                                            (CEnginePrimitiveManager*)this);
             return RENDERED_OCCLUSION;
         }

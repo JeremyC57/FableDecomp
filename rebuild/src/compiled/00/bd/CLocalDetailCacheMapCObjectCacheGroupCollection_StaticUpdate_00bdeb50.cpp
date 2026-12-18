@@ -8,6 +8,7 @@
 //   PrimitiveTypeMask +0x1c; the camera global 0x01436EA0 keeps its world position at +0x54.
 // Shape: the distance from the camera to the sphere surface is a float local (the `push ecx` word); `fade > distance` then
 //   `GFGetFastSubFrameTimer() < deadline` (`test ah,5 ; jp`) guard the load, whose bool is returned; the unload path returns false.
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E88 binds ?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A (was the descriptive g_pLocalDetailGenerator) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "engine/C3DVector.h"
@@ -23,7 +24,7 @@ class CEngineLocalDetailGenerator { public:
     float ModifyFadeDistanceForVideoOptions(unsigned long typeMask, float distance);   // 0x00B597E0
 };
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                      // 0x01436EA0
-extern CEngineLocalDetailGenerator* g_pLocalDetailGenerator; // 0x01436E88
+namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; } // 0x01436E88
 double __fastcall GFGetFastSubFrameTimer();                 // 0x009E1C70
 class CEngineStaticMapFileBlockManager;
 class CMovableResource { public:
@@ -50,7 +51,7 @@ bool CLocalDetailCacheMap::CObjectCacheGroupCollection::StaticUpdate(CEngineStat
     float dy = BoundingSphere.Centre.Y - camera.Y;
     float dz = BoundingSphere.Centre.Z - camera.Z;
     float distance = (float)sqrt(dx * dx + dy * dy + dz * dz) - BoundingSphere.Radius;
-    if (g_pLocalDetailGenerator->ModifyFadeDistanceForVideoOptions(PrimitiveTypeMask, MaxFadeDistance) > distance) {
+    if (NEngineInternal::GPLocalDetailGenerator->ModifyFadeDistanceForVideoOptions(PrimitiveTypeMask, MaxFadeDistance) > distance) {
         if (GFGetFastSubFrameTimer() < deadline)
             return LoadContents(blocks, palette);
         return false;

@@ -1,6 +1,6 @@
 // Retry 10b (B-12 sweep): the first sub-primitive is a const REFERENCE to the new-expression's pointer (`CEngineSubPrimitiveParticleGroup* const& subPrimitive = new ...`): the layer-enable byte load then encodes retail's `[eax+ecx+320h]` (layer as the SIB base); a value local gives `[ecx+eax+320h]`.
 // CEnginePrimitiveManager2DParticleGroup::Render2DPrimitive(CEngineInternalPrimitiveBase&, CEngineSubPrimitiveChain&, ESubPrimitiveType) -- when the manager and the group's 2D layer are enabled, queue the group as a pool-allocated sub-primitive at its layer's depth: in the given sort list, or (for a screen-displacement group, when the displacement pass is available) in lists 5 and 6 with a second displacement sub-primitive
-// Leaf: Render2DPrimitive
+// Leaf: ?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE0CD0, length 256 bytes (`ret 0Ch`, virtual).
 // Callees: CEngineSubPrimitiveBase::operator new @ 0x00BEB540 (`__fastcall`, size 0x18), CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0,
 // CEngineSubPrimitiveParticleGroup::CEngineSubPrimitiveParticleGroup(CEngineInternalPrimitiveBase&) @ 0x00BBBDB0 (the second
@@ -13,6 +13,7 @@
 // CEngineInternalPrimitive2DParticleGroup::Update 0x00BE0DE0; the manager's Enable +8.
 // Shape: RenderFlags/Alpha are assigned after `new` (stored through the possibly-null pointer); the layer depth is a named
 // float homed in the dead `primitive` argument slot; the chain argument is unused.
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 enum EEngine2DLayer { };                         // Ego_r.pdb layer enum (passed as a 32-bit value)
 enum ESubPrimitiveType { };                       // the renderer's sort-list index (values unused here)
 class CBaseClassNonCopyable {
@@ -65,7 +66,7 @@ class CEngineSubPrimitiveRenderer {
 public:
     void AddSubPrimitive(ESubPrimitiveType type, CEngineSubPrimitiveBase* subPrimitive, float distance, CEnginePrimitiveManager* manager);   // 0x00B84720 (Ego_r/FableWin ?AddSubPrimitive@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@PAVCEngineSubPrimitiveBase@@MPAVCEnginePrimitiveManager@@@Z)
 };
-extern CEngineSubPrimitiveRenderer* g_pEngineSubPrimitiveRenderer;   // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74
 
 class CEngineSubPrimitiveChain;
 
@@ -91,12 +92,12 @@ void CEnginePrimitiveManager2DParticleGroup::Render2DPrimitive(CEngineInternalPr
     if (group.ScreenDisplacement) {
         if (!NEngineInternal::GPScreenEffectDisplacementRenderer->Enable2DDisplacement)
             return;
-        g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, depth, (CEnginePrimitiveManager*)this);
+        NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)5, subPrimitive, depth, (CEnginePrimitiveManager*)this);
         CEngineSubPrimitiveParticleGroup* displacement = new CEngineSubPrimitiveParticleGroup(primitive);
         displacement->Alpha = 0xff;
         displacement->RenderFlags = 0x80;
-        g_pEngineSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, depth, (CEnginePrimitiveManager*)this);
+        NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)6, displacement, depth, (CEnginePrimitiveManager*)this);
         return;
     }
-    g_pEngineSubPrimitiveRenderer->AddSubPrimitive(type, subPrimitive, depth, (CEnginePrimitiveManager*)this);
+    NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(type, subPrimitive, depth, (CEnginePrimitiveManager*)this);
 }

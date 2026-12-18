@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00b53f60   RELOCATION_MATCH PASS   FrameStart
+00b8df50   RELOCATION_MATCH PASS   FrameEnd
+00b9a4a0   WARN RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+00b9a4a0   RELOCATION_MATCH PASS   RenderPrimitive
+00baa870   RELOCATION_MATCH PASS   RenderFromSortList
+00bbddd0   RELOCATION_MATCH PASS   RenderPrimitive
+
+WINS: 5
+  00b53f60 RELOCATION_MATCH CEngineWeatherRenderer::?FrameStart@CEngineWeatherRenderer@@UAEXABVCEngineComponentParams@@@Z
+  00b8df50 RELOCATION_MATCH CEngineOcclusionManager::?FrameEnd@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z
+  00b9a4a0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?RenderPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00baa870 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+  00bbddd0 RELOCATION_MATCH CEnginePrimitiveManagerParticleSpriteTrailGroup::?RenderPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z

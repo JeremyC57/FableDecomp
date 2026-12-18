@@ -1,0 +1,15 @@
+??0C3DVector@@QAE@MMM@Z
+??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetBoxCoord@CEngineWeatherRenderer@@AAEXAAJJ@Z
+?GetGraphicBank@CEngineResourceManager@@QAEPAVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+?GetReduceSizeFrameDelay@CGraphicDataBank@@QBEKXZ
+?GetReuseBusyTextures@CTextureManager@@SI_NXZ
+?GetVolumeTexture@CGraphicDataBank@@QBE_NPAPAVCVolumeTexture@@KK@Z
+?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ
+?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+?SetReuseBusyTextures@CTextureManager@@SIX_N@Z
+?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+_fabsf

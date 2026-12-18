@@ -6,6 +6,7 @@
 //   CEngineCamera::ClipSphere (FableWin; planes 2, 3, 0, 1), CEngineInternalPrimitiveBase::GetAlphaIncludingDistanceFade (text of the landed
 //   0x00BA7B30; holds the retail-asm GFFastFloatToLong), CEnginePrimitiveManager::AddSubPrimitive (as 0x00B9A4A0).
 // Retail-asm: 0x00BBE01C `fld dword ptr [esp+14h]` + 0x00BBE020 `mov edx,[esp+0Ch]` + 0x00BBE024 `fistp dword ptr [edx]` (GFFastFloatToLong, shared header).
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E74 binds ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A (was the descriptive g_pEngineSubPrimitiveRenderer) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
@@ -38,7 +39,7 @@
 #include "engine/CEnginePrimitiveManager.h"
 #include "engine/CEnginePrimitiveManagerParticleSpriteTrailGroup.h"
 
-extern CEngineSubPrimitiveRenderer* g_pEngineSubPrimitiveRenderer;       // 0x01436E74
+namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }       // 0x01436E74
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                     // 0x01436EA0
 
 inline CEngineCamera& __fastcall CEnginePrimitiveRenderUtil::GetCurrentCamera() { return *NEngineInternal::GPCamera; }
@@ -48,7 +49,7 @@ inline float __fastcall CEnginePrimitiveRenderUtil::CalcDistanceFromCamera(const
 }
 inline void CEnginePrimitiveManager::AddSubPrimitive(CEngineSubPrimitiveBase* sub_primitive, float distance, unsigned char alpha, unsigned long flags)
 {
-    g_pEngineSubPrimitiveRenderer->AddSubPrimitive(sub_primitive, distance, alpha, flags, this);
+    NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive(sub_primitive, distance, alpha, flags, this);
 }
 
 ERendered CEnginePrimitiveManagerParticleSpriteTrailGroup::RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain)

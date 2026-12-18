@@ -38,6 +38,7 @@
 //   (Z read first) give retail's `fld y ; fld x ; rep movsd ; fstp E41 ; fstp E42` with E43 one dword copy and no frame word for the
 //   copy; TransformPoint's rows accumulated Z-term first keep retail's E33, E13, E23 order after those reads (hdr/README.md).
 //   radiusX is computed before radiusY (retail evaluates the Y product first); the clipped arm stores MaxPixelCount = 1.
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E90 binds ?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A (was the descriptive g_pEngineStateBlocks) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #define FABLE_RETAIL_CENGINECOMPONENT
 #define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER
 #define FABLE_RETAIL_CENGINEOCCLUSIONMANAGER_MEMBERS
@@ -83,7 +84,7 @@ extern CShaderRenderManager* GPShaderRenderManager;                     // 0x014
 extern CRenderManager*       GPRenderManager;                           // 0x01436E18
 }
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                                   // 0x01436EA0
-extern CEngineStateBlocks* g_pEngineStateBlocks;                        // 0x01436E90
+namespace NEngineInternal { extern CEngineStateBlocks* GPEngineStateBlocks; }                        // 0x01436E90
 
 void CEngineOcclusionManager::FrameEnd(const CEngineComponentParams& params)
 {
@@ -95,7 +96,7 @@ void CEngineOcclusionManager::FrameEnd(const CEngineComponentParams& params)
     NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShaderFlareTest, false);
     bool pixelShadersEnabled;
     NEngineInternal::GPShaderRenderManager->SetPixelShadersEnable(false, &pixelShadersEnabled);
-    g_pEngineStateBlocks->ApplyDiffuseOnlyStateBlock();
+    NEngineInternal::GPEngineStateBlocks->ApplyDiffuseOnlyStateBlock();
     NEngineInternal::GPRenderManager->SetZBufferWriteEnable(false);
     NEngineInternal::GPRenderManager->SetColourWriteEnable(false);
     for (unsigned long i = 0; i < FlareTests.size(); ++i) {

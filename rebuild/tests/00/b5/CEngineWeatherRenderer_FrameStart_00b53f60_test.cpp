@@ -1,7 +1,7 @@
 // Behaviour test for 0x00B53F60 CEngineWeatherRenderer::FrameStart (links the REAL row object, built with its /d2inlT94 flag: FrameStart
 // and the same-TU UpdateBoxPositions / BuildBoxPositionMatrix bodies, the inline GetVolumeTexture / PeekGraphic / Interpolate and the
 // GFFloatToLongFloor expansions run as compiled). The row's externals are defined here: NEngineInternal::GPCamera / GPResourceManager,
-// g_pEngineEnvironmentDef, the private static CTextureManager::ReuseBusyTextures, and recording doubles for
+// NEngineInternal::GPEnvironmentDef, the private static CTextureManager::ReuseBusyTextures, and recording doubles for
 // CGraphicDataBank::SetReduceSizeFrameDelay (stores +0x26C, as retail 0x009FD100) and CGraphicInfo::GetVolumeTexture.
 // Fixtures are raw native-layout images, every offset read by an instruction of the row or its same-TU callees:
 //   renderer: MistVolumeTexture +0x110 (0x00B5404D); Settings +0x114: ParticleBoxLocked +0x11A (UpdateBoxPositions), ParticleBoxSpan
@@ -20,7 +20,7 @@
 
 class CEngineCamera; class CEngineResourceManager; class CEnvironmentDef; class CVolumeTexture; class CEngineComponentParams;
 namespace NEngineInternal { CEngineCamera* GPCamera; CEngineResourceManager* GPResourceManager; }
-const CEnvironmentDef* g_pEngineEnvironmentDef;
+namespace NEngineInternal { const CEnvironmentDef* GPEnvironmentDef; }   // 0x01436E24 (kit P2_NEI_1: the row binds the PDB data name)
 class CEngineWeatherRenderer { public: virtual void FrameStart(const CEngineComponentParams& cparams); };
 class CTextureManager { static bool ReuseBusyTextures; friend bool Reuse(); friend void SetReuse(bool); };
 bool CTextureManager::ReuseBusyTextures = false;
@@ -83,7 +83,7 @@ static void Run(const Case& c, int k)
     put<void*>(resman, 0x954, bank); put<void*>(bank, 0x1E0, graphics); put<void*>(bank, 0x1E4, graphics + 6); put(bank, 0x26C, c.oldDelay);
     put(envdef, 0xF0, c.index);
     NEngineInternal::GPCamera = (CEngineCamera*)(void*)camera; NEngineInternal::GPResourceManager = (CEngineResourceManager*)(void*)resman;
-    g_pEngineEnvironmentDef = (const CEnvironmentDef*)(void*)envdef;
+    NEngineInternal::GPEnvironmentDef = (const CEnvironmentDef*)(void*)envdef;
     SetReuse(c.oldReuse); nev = 0;
     unsigned char before[sizeof renderer.b]; memcpy(before, renderer.b, sizeof before);
 

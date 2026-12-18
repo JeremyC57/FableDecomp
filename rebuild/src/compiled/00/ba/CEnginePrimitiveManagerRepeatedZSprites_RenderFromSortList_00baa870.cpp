@@ -1,6 +1,7 @@
 // CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList()
 // Flags: /O2 /Oy /W3
 // Leaf: ?RenderFromSortList@CEnginePrimitiveManagerRepeatedZSprites@@AAEXAAVCEngineInternalPrimitiveRepeatedZSprite@@@Z
+// Naming (kit P2_NEI_1, 2026-12-18): 0x01436E88 binds ?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A (was the descriptive g_pLocalDetailGenerator) -- the Ego_d.pdb data symbol (one PDB name set, owner 2026-11-30), the spelling of the definer CEngine::Initialise 0x00B26360.
 #define FABLE_RETAIL_ORIGINAL_PRIMITIVE_TO_D3D_PASS26
 #define FABLE_RETAIL_C3DVECTOR_INITIALISE_SUB
 #define FABLE_RETAIL_C2DBOXF
@@ -115,7 +116,7 @@ namespace NEngineInternal { extern CEngineLightingManager* GPLightingManager; } 
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }    // 0x01436E98
 namespace NEngineInternal { extern CEnginePrimitiveRenderer* GPPrimitiveRenderer; }                       // 0x01436E80
 namespace NEngineInternal { extern CEngineCamera* GPCamera; }                                             // 0x01436EA0
-extern CEngineLocalDetailGenerator* g_pLocalDetailGenerator;                       // 0x01436E88
+namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }                       // 0x01436E88
 namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }                               // 0x01436E5C
 extern CEngineBillboardGenerator* g_pEngineBillboardGenerator;                     // 0x01436E4C
 static const double TWO_PI = 6.2831854820251465;
@@ -166,7 +167,7 @@ void CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList(CEngineInternal
         CCountedPointer<const C3DMesh2> mesh;
         if (!primitive.Mesh->GetMesh(mesh, 0, GetBlockOnLoad() ? 0x11 : 0))
             return;
-        if (g_pLocalDetailGenerator->PeekZSpriteGenerationEnabled()) {
+        if (NEngineInternal::GPLocalDetailGenerator->PeekZSpriteGenerationEnabled()) {
             NEngineInternal::GPLightingManager->SetEnableFadedShadowFactor(true);
             NEngineInternal::GPLightingManager->UpdateGlobalLightingStates();
             g_pEngineBillboardGenerator->RenderBillboard(mesh.Get(), &BillboardTexture, primitive.MinDistance, primitive.MaxScale, primitive.AlphaRef);
