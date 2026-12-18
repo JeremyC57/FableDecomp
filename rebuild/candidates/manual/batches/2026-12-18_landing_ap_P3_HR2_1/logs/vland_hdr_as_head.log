@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0071de80   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0071de80   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0071de80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0071de80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0071de80   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0071de80   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0071de80   WARN RELOC_NAME: ?Clear@CTextureMapSet@@QAEXXZ -> 006ca8b0 labelled 'SetStaticCast_NUISystem::CComponent_'
+0071de80   WARN RELOC_NAME: ?MakeCompositeHeap@@YIXPAUCCompositeTextureEntry@@0UCCompositeTextureLess@@@Z -> 00721fe0 labelled 'std::sort<std::pair<long, CTCHeroMorph::CTextureLayer> *, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>'
+0071de80   WARN RELOC_NAME: ?RemoveMorphs@CTCTextureMorphs@@QAEXJ@Z -> 00786580 labelled 'CSkeletalMorph::ClearByTag'
+0071de80   WARN RELOC_NAME: ?InsertionSort@@YIXPAUCTextureMorph@@0UCTextureMorphLess@@@Z -> 007212d0 labelled 'std::__insertion_sort<std::pair<CSkeletalMorphs::CEntry, float> *, CIsSkeletalMorphLowerPriorityThan>'
+0071de80   WARN RELOC_NAME: ?AddMorph@CTCTextureMorphs@@QAEXJABVCCharString@@M@Z -> 00786670 labelled 'CTCSkeletalMorph::AddSkeletalMorph'
+0071de80   RELOCATION_MATCH PASS   UpdateTextureMorphs
+00815ba0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815ba0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00815ba0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00815ba0   RELOCATION_MATCH PASS   GetFirstIntersectionWithFiniteLine
+00815c40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815c40   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00815c40   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00815c40   RELOCATION_MATCH PASS   GetFirstIntersectionWithTriangle
+
+WINS: 3
+  0071de80 RELOCATION_MATCH CTCHeroMorph::?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
+  00815ba0 RELOCATION_MATCH CPhysicalPrimitiveCylinder::?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
+  00815c40 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z

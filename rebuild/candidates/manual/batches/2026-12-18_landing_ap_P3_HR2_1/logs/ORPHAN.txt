@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15683 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 3 landed candidate objects
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ?CIME_Enable@@YIXPAUCIME@@HD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@NativeCIME@NUISystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Set@CTextureMapSet@@QAEXJPBE@Z: 0 landed objects define or reference it, 0 not cleared

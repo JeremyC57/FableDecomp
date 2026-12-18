@@ -1,0 +1,2 @@
+00402510 GATE2 OK
+00405650 GATE2 OK (owner: HEAD verdict unchanged)

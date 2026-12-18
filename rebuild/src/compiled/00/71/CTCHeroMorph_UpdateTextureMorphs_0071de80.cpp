@@ -1,6 +1,14 @@
 // Leaf: ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ
 // CTCHeroMorph::UpdateTextureMorphs() -- rebuilds the hero's texture morphs and composite textures from the current morph strengths, sorts them by priority and pushes them to the hero's texture-morph component
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
+#define FABLE_RETAIL_CARRAY_PUSHBACK
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDENGINEMORPH
+#include "engine/CEngineTextureMorph.h"
 #include "fable_compiler.h"
 #include <stdlib.h>
 class CCharString {
@@ -246,7 +254,7 @@ void CTCHeroMorph::UpdateTextureMorphs()
     unsigned count = last - composites.Entries._M_start;
     CCompositeTextureEntry* entry = composites.Entries._M_start;
     for (unsigned i = 0; i < count; ++i, ++entry)
-        maps.Set(entry->Key, entry->Data);
+        reinterpret_cast<CEngineTextureMorphSet*>(&(maps))->CEngineTextureMorphSet::AddTextureMorph(entry->Key, *reinterpret_cast<CCompositeBlendDesc const*>(entry->Data));
     CThing* thing = Thing;
     if (thing->HasTC(0x78)) {
         CTCTextureMorphs* textureMorphs = (CTCTextureMorphs*)thing->GetTC(0x78);

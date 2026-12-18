@@ -6,6 +6,7 @@
 // Naming (NF142, 2026-11-20, q4291): the CSystemManagerNative / CDisplayManagerNative stand-ins and the local C2DExtentsI model replaced by
 //   engine/CSystemManager.h, engine/CDisplayManager.h and engine/C2DExtentsI.h: GetRenderTargetDimensions 0x009BEDC0 is Ego_r.pdb 0x00B242A0 +
 //   FableWin.pdb 0x03022ED0 ?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ (hidden C2DExtentsI result, `ret 4`), reached through the inline CSystemManager::GetDisplayManager (PDisplayManager Data word +0x60), as GFABoxToVBox 0x009E2020.
+#define FABLE_RETAIL_CIME_HPORT_004051C0
 #define FABLE_RETAIL_CDISPLAYMANAGER
 #define FABLE_RETAIL_CSYSTEMMANAGER
 #define FABLE_RETAIL_SCOPED_PTR
@@ -79,7 +80,7 @@ FABLE_STATIC_ASSERT(offsetof(IMEUI_APPEARANCE,symbolFont)==0x10);
 #endif
 namespace NUISystem {
 void CIME::Initialise(HWND__* window) {
- static_cast<NativeCIME*>(this)->Reset();
+ reinterpret_cast<NUISystem::CIME*>((static_cast<NativeCIME*>(this)))->NUISystem::CIME::Shutdown();
  if(enableIme_) {
   ImeUiCallback_DrawRect=Callback_DrawRect;
   ImeUiCallback_Malloc=Callback_malloc;

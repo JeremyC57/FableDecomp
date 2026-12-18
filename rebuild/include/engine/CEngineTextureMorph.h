@@ -156,6 +156,11 @@ protected:
     CEngineTextureMorph* AddEngineMorph(long original_texture);
 public:
 #endif
+#ifdef FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z).
+public:
+    void AddTextureMorph(long, CCompositeBlendDesc const&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CEngineTextureMorphSet) == 0xC);
 #endif

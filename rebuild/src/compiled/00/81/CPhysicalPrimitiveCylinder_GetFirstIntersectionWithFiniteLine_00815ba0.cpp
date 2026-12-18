@@ -58,11 +58,12 @@ struct CPhysicalPrimitiveCylinder {
     bool GetFirstIntersectionWithTriangle(CThing* thing, const void* triangle, C3DVector* point, C3DVector* normal, long unused) const;
 };
 
+namespace NHitLocations { class CPhysicalPrimitiveCylinder { public: void GetCylinderBaseAndTop(CThing const&, C3DVector&, C3DVector&) const; }; }   // 0x008158D0 (PDB spelling ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z) bodiless declaration: the class has no shared header yet
 bool CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const
 {
     C3DVector bottom;
     C3DVector top;
-    GetDummyObjectOriginTransformed(thing, bottom, top);
+    reinterpret_cast<const NHitLocations::CPhysicalPrimitiveCylinder*>(this)->NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop(*(thing), bottom, top);
     CCylinder cylinder(GetRadius(thing), bottom, top);
     return cylinder.GetFirstIntersectionWithFiniteLine(start, end, point, normal);
 }

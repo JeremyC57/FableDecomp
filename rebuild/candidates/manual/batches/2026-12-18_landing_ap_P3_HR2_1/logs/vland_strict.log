@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00402510   WARN RELOC_NAME: ?DisableVTuneCollection@@YIXXZ -> 009d81e0 labelled '_global::ClearPendingFlag_009d81e0'
+00402510   WARN RELOC_NAME: ?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z -> 009bc8a0 labelled '_global::SetLeftAlignText'
+00402510   RELOCATION_MATCH PASS   GFMain
+00404c70   RELOCATION_MATCH PASS   ProcessWinMessage
+00404ce0   RELOCATION_MATCH PASS   FilterMessage
+00404f40   RELOCATION_MATCH PASS   Enable
+00405650   RELOCATION_MATCH PASS   Initialise
+
+WINS: 5
+  00402510 RELOCATION_MATCH _global::?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+  00404c70 RELOCATION_MATCH NUISystem::CIME::?ProcessWinMessage@CIME@NUISystem@@SI_NPAUHWND__@@IIJAAJ@Z
+  00404ce0 RELOCATION_MATCH NUISystem::CIME::?FilterMessage@CIME@NUISystem@@SI_NPAUtagMSG@@@Z
+  00404f40 RELOCATION_MATCH CIME::?Enable@CIME@NUISystem@@QAEX_N@Z
+  00405650 RELOCATION_MATCH NUISystem::CIME::?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z

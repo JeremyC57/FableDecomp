@@ -111,6 +111,11 @@ namespace NUISystem
         void* editBox_;
         bool cancelOnOkClick_;
         fable_u8 padding51_[3];
+#ifdef FABLE_RETAIL_CIME_HPORT_004051C0
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?Shutdown@CIME@NUISystem@@QAEXXZ).
+public:
+    void Shutdown();
+#endif
     };
 }
 

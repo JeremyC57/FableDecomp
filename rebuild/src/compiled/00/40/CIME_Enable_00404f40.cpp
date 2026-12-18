@@ -1,3 +1,4 @@
+// Leaf: ?Enable@CIME@NUISystem@@QAEX_N@Z
 // CIME::Enable(char enable) -- switch IME composition on or off for the current edit box
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00404F40, 31 bytes. Callees: two IME UI toggles.
 //
@@ -8,20 +9,17 @@
 //
 // Matching: `enable` is the stack argument after the unused edx register; the two helpers take their
 // bool in cl, the first as a literal 0, the second as `enable != 0` (`setne`).
-struct CIME {
-    unsigned char _pad_0x0[0x8];
-    char enabled;               // IsInitialised
-    unsigned char _pad_0x9[0x47];
-    char CancelOnOKClick;                // CancelOnOKClick (not read here)
-};
+#define FABLE_RETAIL_CIME_SELFROWS_P3_HR2_1
+#include "engine/NUISystem_CIME.h"
+
 
 // IME UI: clear the composition state / set the enabled state.
 void __fastcall ImeUi_FinalizeString(bool);   // 0x00CB2C60
 void __fastcall ImeUi_EnableIme(bool);   // 0x00CB5130
 
-void __fastcall CIME_Enable(CIME* ime, int edx, char enable)
+void NUISystem::CIME::Enable(bool enable)
 {
-    if (ime->enabled) {
+    if (IsInitialised) {
         ImeUi_FinalizeString(0);
         ImeUi_EnableIme(enable != 0);
     }

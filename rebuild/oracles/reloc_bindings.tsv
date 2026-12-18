@@ -7108,7 +7108,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?KillParticles@CTCHeroMorph@@QAEXXZ	0071c260	0071de80
 ?MakeCompositeHeap@@YIXPAUCCompositeTextureEntry@@0UCCompositeTextureLess@@@Z	00721fe0	0071de80
 ?RemoveMorphs@CTCTextureMorphs@@QAEXJ@Z	00786580	0071de80
-?Set@CTextureMapSet@@QAEXJPBE@Z	006ca950	0071de80
 ?UnguardedInsertionSort@@YIXPAUCTextureMorph@@00UCTextureMorphLess@@@Z	0071f570	0071de80
 ?UpdateTattoos@CTCHeroMorph@@QAEXPAUCCompositeTextureList@@@Z	0071d3b0	0071de80
 ?resize@CAnimVector@@QAEXIABUCAnimPair@@@Z	005e39e0	005dd440
@@ -12930,7 +12929,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DeactivateMember@CTCCreatureGroup@@QAE_NPBVCThing@@@Z	00812e20	008138a0
 ?GetFirstIntersectionWithTriangle@CSphere@@QBE_NABU?$vector@VC3DVector@@@@AAVC3DVector@@1@Z	00a58b50	00814d90
 ?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	008158d0	00815aa0
-?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z	008158d0	00815ba0
 ?GetFirstIntersectionWithFiniteLine@CCylinder@@QBE_NABVC3DVector@@0PAV2@1@Z	00a59fd0	00815ba0
 ?GetFirstIntersectionWithTriangle@CCylinder@@QBE_NPBXPAVC3DVector@@1@Z	00a593f0	00815c40
 ?GetPBestHitLocationFromList@@YIPAVCHitLocation@NHitLocations@@PAUTHitLocationIntersectionElement@@KPBVC3DVector@@PAV4@2@Z	00815f00	008168b0
@@ -32422,7 +32420,6 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?ImeUi_FinalizeString@@YIX_N@Z	00cb2c60	00405650
 ?ImeUi_SetAppearance@@YIXPBUIMEUI_APPEARANCE@@@Z	00cb2e20	00405650
 ?ImeUi_SetScreenDimension@@YIXII@Z	00cb2ee0	00405650
-?Reset@NativeCIME@NUISystem@@QAEXXZ	004051c0	00405650
 ??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	0082c980	0082cd00
 ??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c1050
 ??_7CRenderManager@@6B@	0129b400	009c1050

@@ -26,6 +26,12 @@ private:
     IMEUI_APPEARANCE Appearance;                            // +0x0c
     CEditBox* PEditBox;                                     // +0x4c
     bool CancelOnOKClick;                                   // +0x50
+#ifdef FABLE_RETAIL_CIME_SELFROWS_P3_HR2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x00404F40: ?Enable@CIME@NUISystem@@QAEX_N@Z
+public:
+    void Enable(bool enable);
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NUISystem::CIME) == 84);

@@ -1,0 +1,4 @@
+?CIME_Enable@@YIXPAUCIME@@HD@Z	00404f40
+?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z	008158d0
+?Reset@NativeCIME@NUISystem@@QAEXXZ	004051c0
+?Set@CTextureMapSet@@QAEXJPBE@Z	006ca950

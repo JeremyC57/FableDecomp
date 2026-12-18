@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00404f40	split_fixable	->	agree_pdb	1	?Enable@CIME@NUISystem@@QAEX_N@Z
+MOVE	004051c0	split_fixable	->	agree_pdb	1	?Shutdown@CIME@NUISystem@@QAEXXZ
+MOVE	006ca950	split_fixable	->	agree_pdb	1	?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z
+MOVE	008158d0	split_fixable	->	agree_pdb	1	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
