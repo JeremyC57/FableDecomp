@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?h1@@YIXPAVCFontDataBank@@@Z	00a633a0	00a635c0	respell_batch P2_BF_3: every binder of this spelling is respelt (00a635c0)
+delete	?h1@@YIXPAVCShaderDataBank@@@Z	00a62050	00a62110	respell_batch P2_BF_3: every binder of this spelling is respelt (00a62110)
+delete	?h1@@YIXPAVCStreamingFontDataBank@@@Z	00a5f2f0	00a5f420	respell_batch P2_BF_3: every binder of this spelling is respelt (00a5f420)
+delete	?h2@@YIXPAVCFontDataBank@@@Z	009ce360	00a635c0	respell_batch P2_BF_3: every binder of this spelling is respelt (00a635c0)
+delete	?h2@@YIXPAVCShaderDataBank@@@Z	009ce360	00a62110	respell_batch P2_BF_3: every binder of this spelling is respelt (00a62110)
+delete	?h2@@YIXPAVCStreamingFontDataBank@@@Z	009ce360	00a5f420	respell_batch P2_BF_3: every binder of this spelling is respelt (00a5f420)
+add	?Close@CShaderDataBank@@UAEXXZ	00a62110	00a62110	respell_batch P2_BF_3: the PDB spelling, bound by 00a62110

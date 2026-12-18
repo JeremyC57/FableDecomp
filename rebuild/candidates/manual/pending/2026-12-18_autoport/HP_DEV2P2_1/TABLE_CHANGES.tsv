@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	00437ce0	00891fa0	respell_batch HP_DEV2P2_1: every binder of this spelling is respelt (00891fa0)
+delete	?ToInteger@C2DBox@@QBE?AVC2DBoxI@@XZ	00a55a30	00730f90	respell_batch HP_DEV2P2_1: every binder of this spelling is respelt (00730f90)

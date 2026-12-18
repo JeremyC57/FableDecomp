@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a18f30	E3	respell	X_self	self_other	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	00a18f30	
+00ab78e0	E3	respell	X_self	self_other	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	00ab78e0	
+00b2ad60	E3	respell	X_self	self_other	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	00b2ad60	
+00b99670	E3	respell	X_self	self_other	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	00b99670	
+00bacec0	E3	respell	X_self	self_other	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	00bacec0	
+00a42830	B5	respell	P_self		?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	006e2940	

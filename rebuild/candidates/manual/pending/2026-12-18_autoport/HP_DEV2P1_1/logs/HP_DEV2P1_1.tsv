@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0045859d	E3	respell	X_self	self_other	?GetSizeofClass@CArmourDef@@UAEKXZ	0045859d	
+00459a9e	E3	respell	X_self	self_other	?GetSizeofClass@CBrainDef@@UAEKXZ	00459a9e	
+004d5de7	E3	respell	X_self	self_other	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	004d5de7	
+00868500	E3	respell	X_self	self_other	?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ	00868500	
+008e6e20	E3	respell	X_self	self_other	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	008e6e20	
+008c4fd0	B3	respell	P_self		?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	008c52b0	

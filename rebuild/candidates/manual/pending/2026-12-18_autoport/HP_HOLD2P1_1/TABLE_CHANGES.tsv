@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetSizeofClass@CSpotLightDef@@UAEKXZ	004d341e	004d341e	respell_batch HP_HOLD2P1_1: the PDB spelling, bound by 004d341e
+add	?GetSizeofClass@CHighlightItemDef@@UAEKXZ	004d458a	004d458a	respell_batch HP_HOLD2P1_1: the PDB spelling, bound by 004d458a

@@ -1,0 +1,6 @@
+old	new	address	note
+?InitPlayerHeroLogBook@CPlayer_Methods@@QAEXXZ	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	0048a1a0	the self (respell_batch)
+?IsMeleeWeapon@CTCWeapon_Getters@@QBE_NXZ	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	005daa00	the self (respell_batch)
+?ToInteger@C2DBox@@QBE?AVC2DBoxI@@XZ	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	00730f90	the call / reference to 0x00A55A30 (respell_batch)
+?InitCreaturePosition@CAIBrain_Methods@@QAEXXZ	?InitCreaturePosition@CAIBrain@@QAEXXZ	0088bbb0	the self (respell_batch)
+?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	00891fa0	the call / reference to 0x00437CE0 (respell_batch)

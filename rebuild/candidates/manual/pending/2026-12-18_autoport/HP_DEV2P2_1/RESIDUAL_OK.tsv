@@ -1,0 +1,2 @@
+symbol	reason
+?ToInteger@C2DBox@@QBE?AVC2DBoxI@@XZ	respell_batch: the text census greps `C2DBox::ToInteger`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A55A30

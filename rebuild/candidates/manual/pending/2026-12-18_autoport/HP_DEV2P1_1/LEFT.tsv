@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00868500	00868500	?Clone@CCombatAction_GenericStrikeResponse@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ	?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ	pk_all: NEQ pick-any copy ??0CCreatureActionBase@@QAE@ABV0@@Z @ 0062ebc0 in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)

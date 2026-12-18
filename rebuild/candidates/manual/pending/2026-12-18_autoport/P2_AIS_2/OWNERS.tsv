@@ -10,6 +10,9 @@ address	leaf
 005eb9e0	?FrameUpdate@CTCTavernGame@@UAEXXZ
 005ec0f0	?EnterGame@CTCTavernGame@@QAEXXZ
 005ec650	?LeaveGame@CTCTavernGame@@UAEXXZ
+00751b30	?GetHeadPos@CTCLook@@ABE?AVC3DVector@@XZ
+00751c70	?GetAnglesFromBodyToPos@CTCLook@@ABEXABVC3DVector@@_NAAM2@Z
+00752930	?SetEyesLooking@CTCLook@@AAEXABVC3DVector@@@Z
 007743b0	?GetCurrentSellPrice@CTCShop@@QBEJJJ@Z
 00783850	?Startup@CTCBoastingCrowdControl@@QAEXXZ
 007d8ab0	?UpdateValues@CTCTavernGameSpotTheAddition@@UAE_NXZ
@@ -19,6 +22,8 @@ address	leaf
 0088fab0	?GetPlayerUsingRangedDummies@CGameScriptInterface@@UAE_NXZ
 0088fac0	?SetPlayerUsingWillDummies@CGameScriptInterface@@UAEX_N@Z
 0088fad0	?CGameScriptInterface_GetPlayerUsingWillDummies@@YA_NPAX@Z
+0088fae0	?SetCheapHeadLooking@CGameScriptInterface@@UAEX_N@Z
+0088faf0	?GetCheapHeadLooking@CGameScriptInterface@@UAE_NXZ
 0088fb00	?SetQuitTavernGame@CGameScriptInterface@@UAEX_N@Z
 0088fb10	?GetQuitTavernGame@CGameScriptInterface@@UAE_NXZ
 0088fb20	?SetPrizeTavernTable@CGameScriptInterface@@UAEX_N@Z

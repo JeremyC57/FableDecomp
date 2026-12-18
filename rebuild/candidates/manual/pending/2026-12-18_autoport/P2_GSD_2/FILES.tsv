@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/5d/CTCInventoryItem_GetHairCardDef_005d9430.cpp	e75617aaa2915d44b4b0e8bf6b2114fc4d2c2f2f	56	stage/rebuild/src/compiled/00/5d/CTCInventoryItem_GetHairCardDef_005d9430.cpp	replace	4beef125bc11c8f2e39ec2e6e070e0dd8b3ddc3b
+rebuild/include/engine/CDefPointer.h	8bb506e036d31c4f1c40d1d5b8fc72aa350c76e1	285	stage/rebuild/include/engine/CDefPointer.h	replace	7b6c98b7f980accfc26000acf413f64ae89ca558
+rebuild/include/engine/CTCInventoryItem.h	6ae7936b77a721217477ed25c7dd46dc371daf80	383	stage/rebuild/include/engine/CTCInventoryItem.h	replace	3690e19e1fa70f90ac83af7303a73d236948bd8f

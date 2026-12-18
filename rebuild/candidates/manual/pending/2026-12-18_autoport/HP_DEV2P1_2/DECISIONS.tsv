@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+00a18f30	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00ab78e0	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00b2ad60	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00b99670	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	pdb	tracker pdb_spelling (naming/status OPEN.tsv); self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00bacec0	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00a42830	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	pdb	symbol map P2: byt,cf; binder rows 0x006E2940 rebound to the class member declaration (hport brebind, whole object equal under the rename)	A

@@ -1,0 +1,9 @@
+address	leaf
+0045859d	?GetSizeofClass@CArmourDef@@UAEKXZ
+00459a9e	?GetSizeofClass@CBrainDef@@UAEKXZ
+004d5de7	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ
+008c52b0	?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ
+008e4750	?IsToEvadeAllHits@CCreatureAction_ScorpionSummon@@UBE_NXZ
+008e4cc0	??_GCCreatureAction_ScorpionSummon@@UAEPAXI@Z
+008e4fd0	?Clone@CCreatureAction_ScorpionSummon@@UBEPAVCCreatureActionBase@@XZ
+008e6e20	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ

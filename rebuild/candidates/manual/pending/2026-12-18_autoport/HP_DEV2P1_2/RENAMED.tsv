@@ -1,0 +1,6 @@
+old_symbol	target
+?CNavigatorFlyer_InitialiseFromPreCalculatedRoute@@YGXHHH@Z	00a18f30
+?CJoystickDX_SetAxes@@YIXPAUCJoystickDX@@HABVC2DVector@@@Z	00ab78e0
+?CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources@@YIXXZ	00b2ad60
+?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes_Methods@@QAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	00b99670
+?CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask@@YIHXZ	00bacec0

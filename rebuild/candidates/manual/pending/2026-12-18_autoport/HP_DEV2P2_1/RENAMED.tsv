@@ -1,0 +1,4 @@
+old_symbol	target
+?InitPlayerHeroLogBook@CPlayer_Methods@@QAEXXZ	0048a1a0
+?IsMeleeWeapon@CTCWeapon_Getters@@QBE_NXZ	005daa00
+?InitCreaturePosition@CAIBrain_Methods@@QAEXXZ	0088bbb0

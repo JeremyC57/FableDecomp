@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?GetPEntry@CLipSyncDataBank@@QBEPBUCLipSyncEntry@@K@Z	00a42830	006e2940	respell_batch HP_DEV2P1_2: every binder of this spelling is respelt (006e2940)
+add	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	00a18f30	00a18f30	respell_batch HP_DEV2P1_2: the PDB spelling, bound by 00a18f30
+add	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	00ab78e0	00ab78e0	respell_batch HP_DEV2P1_2: the PDB spelling, bound by 00ab78e0
+add	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	00b2ad60	00b2ad60	respell_batch HP_DEV2P1_2: the PDB spelling, bound by 00b2ad60
+add	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	00bacec0	00bacec0	respell_batch HP_DEV2P1_2: the PDB spelling, bound by 00bacec0

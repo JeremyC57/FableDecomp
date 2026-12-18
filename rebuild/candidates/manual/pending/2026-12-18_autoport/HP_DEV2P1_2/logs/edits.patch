@@ -1,0 +1,310 @@
+diff --git a/rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h b/rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h
+index f55d4e4274..40590f9cdc 100644
+--- a/rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h
++++ b/rebuild/include/engine/CEngineInternalPrimitive2DClockSprite.h
+@@ -35,6 +35,12 @@ public:
+     bool                      WrapTexture;        // +0x8d
+     unsigned char             _pad_0x8e[0x2];     // +0x8e
+     EEnginePrimitiveBlendMode BlendMode;          // +0x90
++#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE_SELFROWS_HP_DEV2P1_2
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00BACEC0: ?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ
++public:
++    virtual unsigned long GetRenderLayerMask() const;
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(1000, sizeof(CEngineInternalPrimitive2DClockSprite) == 0x94);
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+index 12c22c90ae..243aefb25c 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+@@ -180,6 +180,12 @@ public:
+     CPixelShader*       PixelShaderShadowedStippleAlpha;     // +0x88
+     CVertexShader*      VertexShaderShadowedStippleAlpha;    // +0x8c
+     CSIMDVariableBlock* SIMDVariableBlock;                   // +0x90
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_SELFROWS_HP_DEV2P1_2
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00B99670: ?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
++private:
++    void UploadShaderConstants(class CEngineInternalPrimitiveRepeatedStaticMesh & primitive, class C4DVector const * offsets, class C4DVector const * matrices, long count);
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CEngineSurfaceCompositionManager.h b/rebuild/include/engine/CEngineSurfaceCompositionManager.h
+index 48398afd17..4231d3b5f8 100644
+--- a/rebuild/include/engine/CEngineSurfaceCompositionManager.h
++++ b/rebuild/include/engine/CEngineSurfaceCompositionManager.h
+@@ -127,6 +127,12 @@ private:
+ private:
+     unsigned char _pad_0x88[0x1054];            // +0x88 members not modelled yet (Ego_r.pdb names; retail STLport sizes)
+ #endif
++#ifdef FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_SELFROWS_HP_DEV2P1_2
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00B2AD60: ?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
++public:
++    virtual void OnReleaseDefaultPoolResources();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(114, sizeof(CEngineSurfaceCompositionManager) == 0x10dc);
+ #else // generated flattened Ego_r layout (the landed default, unchanged)
+diff --git a/rebuild/include/engine/CJoystickDX.h b/rebuild/include/engine/CJoystickDX.h
+index b2f01e2ac3..6f751b1fe1 100644
+--- a/rebuild/include/engine/CJoystickDX.h
++++ b/rebuild/include/engine/CJoystickDX.h
+@@ -135,6 +135,12 @@ public:
+     virtual const CActiveRumble* PeekRumbleWithID(long id) const;       // 0x00AB7920
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CJOYSTICKDX_SELFROWS_HP_DEV2P1_2
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00AB78E0: ?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
++public:
++    virtual void SetAxes(class C2DVector const & v);
++#endif
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(114, sizeof(CJoystickDX) == 0xd44);
+diff --git a/rebuild/include/engine/CLipSyncDataBank.h b/rebuild/include/engine/CLipSyncDataBank.h
+index c3c7f82198..9c06345213 100644
+--- a/rebuild/include/engine/CLipSyncDataBank.h
++++ b/rebuild/include/engine/CLipSyncDataBank.h
+@@ -87,6 +87,11 @@ protected:
+     virtual bool IsDiskFile(unsigned long, unsigned long);            // 0x00A427C0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CLIPSYNCDATABANK_HPORT_00A42830
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z).
++public:
++    CLipSyncDataBankEntry const* PeekLipSyncInfo(unsigned long) const;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(45, sizeof(CLipSyncDataBank) == 0x180);
+ FABLE_STATIC_ASSERT_AT(46, offsetof(CLipSyncDataBank, Entries) == 0x164);
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_GetSpeechDurationInFrames_006e2940.cpp b/rebuild/src/compiled/00/6e/CTCTalk_GetSpeechDurationInFrames_006e2940.cpp
+index d0689ff6ef..4411e2c680 100644
+--- a/rebuild/src/compiled/00/6e/CTCTalk_GetSpeechDurationInFrames_006e2940.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_GetSpeechDurationInFrames_006e2940.cpp
+@@ -18,6 +18,12 @@
+ // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013BAB90 MIN_SPEECH_FRAMES (anonymous namespace, const; initializer 0x0121E3D0), was g_DefaultSpeechDurationFrames.
++#define FABLE_RETAIL_CLIPSYNCDATABANK_HPORT_00A42830
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
++#define FABLE_RETAIL_CLIPSYNCDATABANK_RTTI_DECLS
++#include "engine/CLipSyncDataBank.h"
++#include "rebuild_abi.h"
+ class CASoundBank;
+ class CThing;
+ 
+@@ -26,10 +32,7 @@ struct CLipSyncEntry {                                      // 8 bytes
+     float Duration;                                         // +0x04 seconds
+ };
+ 
+-class CLipSyncDataBank {
+-public:
+-    const CLipSyncEntry* GetPEntry(unsigned long index) const;   // 0x00A42830
+-};
++
+ 
+ #define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
+ #include "engine/CASoundManager.h"
+@@ -80,7 +83,7 @@ long CTCTalk::GetSpeechDurationInFrames(long sample) const
+ {
+     const CLipSyncDataBank* lipSync = GetPLipSyncBank();
+     if (lipSync) {
+-        const CLipSyncEntry* entry = lipSync->GetPEntry(sample);
++        const CLipSyncEntry* entry = reinterpret_cast<const CLipSyncEntry*>(reinterpret_cast<const CLipSyncDataBank*>(lipSync)->CLipSyncDataBank::PeekLipSyncInfo(sample));
+         if (entry)
+             return (long)(entry->Duration * CMainGameComponent::GetConstantFPS());
+     }
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorFlyer_InitialiseFromPreCalculatedRoute_00a18f30.cpp b/rebuild/src/compiled/00/a1/CNavigatorFlyer_InitialiseFromPreCalculatedRoute_00a18f30.cpp
+index 5d321f2a90..02c7358b86 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorFlyer_InitialiseFromPreCalculatedRoute_00a18f30.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorFlyer_InitialiseFromPreCalculatedRoute_00a18f30.cpp
+@@ -1 +1,7 @@
+-void __stdcall CNavigatorFlyer_InitialiseFromPreCalculatedRoute(int arg0, int arg1, int arg2) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CNAVIGATORFLYER
++#define FABLE_RETAIL_CNAVIGATORBASE
++#include "engine/CNavigatorFlyer.h"
++
++
++void CNavigatorFlyer::InitialiseFromPreCalculatedRoute(class C3DVector const & arg0, class std::vector<struct std::pair<class C2DVector, unsigned char>, class std::allocator<struct std::pair<class C2DVector, unsigned char> > > const & arg1, class C3DVector const & arg2)
++{}
+diff --git a/rebuild/src/compiled/00/ab/CJoystickDX_SetAxes_00ab78e0.cpp b/rebuild/src/compiled/00/ab/CJoystickDX_SetAxes_00ab78e0.cpp
+index a89def2241..cdfd00b9f3 100644
+--- a/rebuild/src/compiled/00/ab/CJoystickDX_SetAxes_00ab78e0.cpp
++++ b/rebuild/src/compiled/00/ab/CJoystickDX_SetAxes_00ab78e0.cpp
+@@ -4,11 +4,15 @@
+ //         (`mov edx,[eax] ; mov [ecx+0D18h],edx`), so the float axes are written through float views of those words
+ //         (a float-to-long assignment would emit an _ftol call).
+ // Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `f` -> `XAxis`, `f_2` -> `YAxis`.
++#define FABLE_RETAIL_CJOYSTICKDX_SELFROWS_HP_DEV2P1_2
++#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
++#define FABLE_RETAIL_CJOYSTICKDX
++#define FABLE_RETAIL_CJOYSTICKDX_RUMBLE_DECLS
+ #include "engine/CJoystickDX.h"
+ class C2DVector { public: float x; float y; };
+ 
+-void __fastcall CJoystickDX_SetAxes(CJoystickDX* joystickDX, int /*edx*/, const C2DVector& v)
++void CJoystickDX::SetAxes(class C2DVector const & v)
+ {
+-    *(float*)&joystickDX->XAxis = v.x;
+-    *(float*)&joystickDX->YAxis = v.y;
++    *(float*)&XAxis = v.x;
++    *(float*)&YAxis = v.y;
+ }
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources_00b2ad60.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources_00b2ad60.cpp
+index b11eda889c..668ea367c1 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources_00b2ad60.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources_00b2ad60.cpp
+@@ -1 +1,7 @@
+-void __fastcall CEngineSurfaceCompositionManager_OnReleaseDefaultPoolResources() {}
+\ No newline at end of file
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_SELFROWS_HP_DEV2P1_2
++#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
++#include "engine/CEngineSurfaceCompositionManager.h"
++
++
++void CEngineSurfaceCompositionManager::OnReleaseDefaultPoolResources()
++{}
+diff --git a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UploadShaderConstants_00b99670.cpp b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UploadShaderConstants_00b99670.cpp
+index c3690b7544..32efd5438d 100644
+--- a/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UploadShaderConstants_00b99670.cpp
++++ b/rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_UploadShaderConstants_00b99670.cpp
+@@ -15,9 +15,9 @@
+ // Shape: the first constant's x is `AlphaTransformMult / fadeScale` (x87, stored into the reserved argument slot), its
+ // w the offset re-pushed as a dword; the second constant is all immediates; the matrices pointer is passed with the
+ // +0x3030 register first, the offsets pointer with +0x303c second, the count re-read once into esi.
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_SELFROWS_HP_DEV2P1_2
+ #include "engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h"
+ #include "engine/CEngineInternalPrimitiveRepeatedStaticMesh.h"
+-
+ struct SViewRecord_01436e80 {
+     unsigned char _pad[0x88];
+     float         m_fadeDistanceScale;                   // +0x88
+@@ -43,13 +43,7 @@ namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }
+ #include "engine/CShaderRenderManager.h"
+ namespace NEngineInternal { extern CShaderRenderManager* GPShaderRenderManager; }     // 0x01436E14
+ 
+-struct CEnginePrimitiveManagerRepeatedStaticMeshes_Methods : CEnginePrimitiveManagerRepeatedStaticMeshes {
+-    void UploadShaderConstants(CEngineInternalPrimitiveRepeatedStaticMesh& primitive, const C4DVector* offsets,
+-                               const C4DVector* matrices, long count);
+-};
+-
+-void CEnginePrimitiveManagerRepeatedStaticMeshes_Methods::UploadShaderConstants(
+-    CEngineInternalPrimitiveRepeatedStaticMesh& primitive, const C4DVector* offsets, const C4DVector* matrices, long count)
++void CEnginePrimitiveManagerRepeatedStaticMeshes::UploadShaderConstants(class CEngineInternalPrimitiveRepeatedStaticMesh & primitive, class C4DVector const * offsets, class C4DVector const * matrices, long count)
+ {
+     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(
+         1, primitive.AlphaTransformMult / ((SViewRecord_01436e80*)NEngineInternal::GPPrimitiveRenderer)->m_fadeDistanceScale, 0.0f, 0.0f,
+@@ -57,4 +51,4 @@ void CEnginePrimitiveManagerRepeatedStaticMeshes_Methods::UploadShaderConstants(
+     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(2, 1.0f, -1.0f, 1.0f, 0.0f);
+     NEngineInternal::GPShaderRenderManager->SetVertexShaderConstantsDirect(NEngineInternal::GPResourceManager->PeekVSConstantLayoutRepeatedMesh().ObjectMatricies.Offset, matrices, count);
+     NEngineInternal::GPShaderRenderManager->SetVertexShaderConstantsDirect(NEngineInternal::GPResourceManager->PeekVSConstantLayoutRepeatedMesh().ObjectOffsets.Offset, offsets, count);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask_00bacec0.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask_00bacec0.cpp
+index 10a0bbf563..9906b22ba2 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask_00bacec0.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask_00bacec0.cpp
+@@ -1,4 +1,92 @@
+-int __fastcall CEngineInternalPrimitive2DClockSprite_GetRenderLayerMask()
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE_SELFROWS_HP_DEV2P1_2
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL_CLOTH2D
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVE2DCLOCKSPRITE
++#define FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO
++#define FABLE_RETAIL_CENGINEPRIMITIVE2DVIEWPORTMANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DSPRITES_MANAGER
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGER2DSPRITES_MEMBERS
++#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_ACCESSORS
++#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_SETTERS_ALPHAFLOAT
++#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADD
++#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADDTYPED
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SILHOUETTES
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_MEMBERS
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_LAYER2DTODISTANCE
++#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER2D_LAYER2DTOZ
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_MEMBERS
++#define FABLE_RETAIL_CENGINESCREENEFFECTDISPLACEMENTRENDERER_GETENABLE2DDISPLACEMENT
++#define FABLE_RETAIL_CENGINECOMPONENT
++#define FABLE_RETAIL_CRENDERMANAGERCORE
++#define FABLE_RETAIL_CRENDERMANAGERCORE_FORCEINLINE_HELPERS
++#define FABLE_RETAIL_CRENDERMANAGER2D_DRAW2DBOXOUTLINE
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER
++#define FABLE_RETAIL_CENGINERESOURCEMANAGER_SATRGBATEXTURE
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
++#define FABLE_RETAIL_CGRAPHICFRAME
++#define FABLE_RETAIL_CGRAPHICFRAME_CTOR
++#define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
++#define FABLE_RETAIL_CGRAPHICFRAME_DTOR_FORCEINLINE
++#define FABLE_RETAIL_CGRAPHICFRAMEDATA_TEXTUREQUADUVS
++#define FABLE_RETAIL_CGRAPHICINFOFRAME_GETFRAME
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_FORMATQUERIES
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_ISLINEAR
++#define FABLE_RETAIL_CDISPLAYMANAGER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CDISPLAYMANAGER_GETVIEWPORT
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_GETASINT
++#include "fable_compiler.h"
++#include "engine/CRenderManager.h"
++#include "engine/CEngineRenderEnums.h"
++#include "engine/CEnginePrimitiveEnums.h"
++#include "engine/CEngineInternalPrimitiveBase.h"
++#include "engine/CEngineInterpolationInfo.h"
++#include "engine/CEngineInternalPrimitive2DClockSprite.h"
++#include "engine/CEnginePrimitiveManager2DSprites.h"
++#include "engine/CEngineSubPrimitive2DClockSprite.h"
++#include "engine/CEngineSubPrimitiveRenderer.h"
++#include "engine/CEnginePrimitiveRenderer2D.h"
++#include "engine/CEngineScreenEffectDisplacementRenderer.h"
++#include "engine/CEnginePrimitiveRendererSharedData.h"
++#include "engine/CEnginePrimitiveRenderUtil.h"
++#include "engine/CEnginePrimitiveTypeInfo.h"
++#include "engine/CEnginePrimitive2DViewportManager.h"
++#include "engine/C2DAlphaMaskInfo.h"
++#include "engine/GFDebugPDynamicCast.h"
++#include "engine/CEngineResourceManager.h"
++#include "engine/CGraphicInfo.h"
++#include "engine/CGraphicFrame.h"
++#include "engine/CTexture.h"
++#include "engine/CPixelFormat.h"
++#include "engine/CDisplayManager.h"
++#include "engine/C2DVector.h"
++#include "engine/C2DBoxF.h"
++#include "engine/C2DBoxI.h"
++#include "engine/C2DExtentsI.h"
++#include "engine/CRGBColour.h"
++#include "engine/GFFloatToLongCeil.h"
++
++
++unsigned long CEngineInternalPrimitive2DClockSprite::GetRenderLayerMask() const
+ {
+     return 2147483648;
+-}
+\ No newline at end of file
++}

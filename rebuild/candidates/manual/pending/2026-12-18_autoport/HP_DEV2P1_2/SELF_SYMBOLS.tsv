@@ -1,0 +1,5 @@
+00a18f30	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	MATCH	?InitialiseFromPreCalculatedRoute@CNavigatorFlyer@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+00ab78e0	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z	MATCH	?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
+00b2ad60	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	MATCH	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+00b99670	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z	RELOCATION_MATCH	?UploadShaderConstants@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXAAVCEngineInternalPrimitiveRepeatedStaticMesh@@PBVC4DVector@@1J@Z
+00bacec0	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	MATCH	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ

@@ -1,0 +1,8 @@
+// Leaf: ?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER_SELFROWS_HP_DEV2P1_2
+#define FABLE_RETAIL_CENGINESURFACECOMPOSITIONMANAGER
+#include "engine/CEngineSurfaceCompositionManager.h"
+
+
+void CEngineSurfaceCompositionManager::OnReleaseDefaultPoolResources()
+{}

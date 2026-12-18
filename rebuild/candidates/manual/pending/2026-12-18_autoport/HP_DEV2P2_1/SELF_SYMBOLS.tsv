@@ -1,0 +1,3 @@
+0048a1a0	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	RELOCATION_MATCH	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+005daa00	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	MATCH	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
+0088bbb0	?InitCreaturePosition@CAIBrain@@QAEXXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIBrain@@QAEXXZ

@@ -1,0 +1,2 @@
+row	class	slot	vftable	pdb_sets	symbol	evidence
+00bacec0	CEngineInternalPrimitive2DClockSprite	28	0x012A5534	Ego_r,FableWin	?GetRenderLayerMask@CEngineInternalPrimitive2DClockSprite@@UBEKXZ	retail RTTI vftable slot 28 (COL offset 0) = row address; VC7.1 vcall thunk offset 112 with the opt-in on; TPI introducing slot: Ego_r and FableWin both introduce GetRenderLayerMask in CEngineInternalPrimitive2DClockSprite at vtable offset 112 = slot 28 (coordinator check of the TPI introducing-slot dumps)

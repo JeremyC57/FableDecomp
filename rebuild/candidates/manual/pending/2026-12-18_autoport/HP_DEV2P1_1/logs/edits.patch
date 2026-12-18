@@ -1,0 +1,193 @@
+diff --git a/rebuild/include/engine/CArmourDef.h b/rebuild/include/engine/CArmourDef.h
+index f26118cd0b..d343d87da6 100644
+--- a/rebuild/include/engine/CArmourDef.h
++++ b/rebuild/include/engine/CArmourDef.h
+@@ -64,6 +64,12 @@ public:
+     virtual void Transfer(CPersistContext&);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CARMOURDEF_SELFROWS_HP_DEV2P1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x0045859D: ?GetSizeofClass@CArmourDef@@UAEKXZ
++public:
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(9, offsetof(CArmourDef,DamageTypeResponse)==0x48);
+ FABLE_STATIC_ASSERT_AT(10, sizeof(CArmourDef)==0x6c);
+diff --git a/rebuild/include/engine/CCreatureAction_ScorpionSummon.h b/rebuild/include/engine/CCreatureAction_ScorpionSummon.h
+index e2ada4150a..4b5299fcc1 100644
+--- a/rebuild/include/engine/CCreatureAction_ScorpionSummon.h
++++ b/rebuild/include/engine/CCreatureAction_ScorpionSummon.h
+@@ -32,6 +32,11 @@ public:
+ public:
+     virtual void FinishAction();
+ #endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_HPORT_008C4FD0
++    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ).
++private:
++    void CreateBabies();
++#endif
+ };
+ #else
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_VIRTUAL_MODEL
+diff --git a/rebuild/src/compiled/00/45/CArmourDef_GetSizeofClass_0045859d.cpp b/rebuild/src/compiled/00/45/CArmourDef_GetSizeofClass_0045859d.cpp
+index 40000ef552..595145906d 100644
+--- a/rebuild/src/compiled/00/45/CArmourDef_GetSizeofClass_0045859d.cpp
++++ b/rebuild/src/compiled/00/45/CArmourDef_GetSizeofClass_0045859d.cpp
+@@ -1,5 +1,12 @@
+ #pragma optimize("s",on)
+-int __fastcall CArmourDef_GetSizeofClass()
++#define FABLE_RETAIL_CARMOURDEF_SELFROWS_HP_DEV2P1_1
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CARMOURDEF_COPY_DECLS
++#include "rebuild_abi.h"
++#include "engine/CArmourDef.h"
++
++
++unsigned long CArmourDef::GetSizeofClass()
+ {
+     return 108;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/45/CBrainDef_GetSizeofClass_00459a9e.cpp b/rebuild/src/compiled/00/45/CBrainDef_GetSizeofClass_00459a9e.cpp
+index 49b0be8050..9bfdd00aa9 100644
+--- a/rebuild/src/compiled/00/45/CBrainDef_GetSizeofClass_00459a9e.cpp
++++ b/rebuild/src/compiled/00/45/CBrainDef_GetSizeofClass_00459a9e.cpp
+@@ -1,5 +1,15 @@
+ #pragma optimize("s",on)
+-int __fastcall CBrainDef_GetSizeofClass()
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CBRAINDEF_ALLOC
++#define FABLE_RETAIL_CBRAINDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CBrainDef.h"
++
++
++unsigned long CBrainDef::GetSizeofClass()
+ {
+     return 96;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CKrakenTentacleDef_GetSizeofClass_004d5de7.cpp b/rebuild/src/compiled/00/4d/CKrakenTentacleDef_GetSizeofClass_004d5de7.cpp
+index 34566802cd..20ae5d1676 100644
+--- a/rebuild/src/compiled/00/4d/CKrakenTentacleDef_GetSizeofClass_004d5de7.cpp
++++ b/rebuild/src/compiled/00/4d/CKrakenTentacleDef_GetSizeofClass_004d5de7.cpp
+@@ -1,5 +1,15 @@
+ #pragma optimize("s",on)
+-int __fastcall CKrakenTentacleDef_GetSizeofClass()
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CKRAKENTENTACLEDEF_ALLOC
++#define FABLE_RETAIL_CKRAKENTENTACLEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CTCKRAKENTENTACLE_TRACK_PASS26
++#include "fable_string.h"
++#include "engine/CKrakenTentacleDef.h"
++
++
++unsigned long CKrakenTentacleDef::GetSizeofClass()
+ {
+     return 96;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponse_Clone_00868500.cpp b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponse_Clone_00868500.cpp
+index a0f0f35d4d..63acb358ea 100644
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponse_Clone_00868500.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponse_Clone_00868500.cpp
+@@ -7,18 +7,36 @@
+ // Virtual clone of a class that adds no data to its base: the implicit copy constructor is
+ // inlined as the base copy constructor @ 0x006F83C0 plus this class's vtable store
+ // (0x012771FC, named through rtti-vtables.tsv). sizeof = 0x148. One of 28 bodies of this shape.
+-class CCombatAction_GenericStrikeResponseBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x148 - 4];    // sizeof(CCombatAction_GenericStrikeResponseBase) = sizeof(CCombatAction_GenericStrikeResponse) = 0x148
+-    CCombatAction_GenericStrikeResponseBase(const CCombatAction_GenericStrikeResponseBase& other);     // 0x006F83C0
+-};
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETODECAPITATION
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
++#define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++#include "engine/CHitParameters.h"
++#include "engine/CTCDExplosion.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/NCreatureMode.h"
++#include "engine/CSpecialEffectsDef.h"
++#include "engine/NHitLocations_CHitLocation.h"
++#include "engine/CCombatAction_GenericResponseToDecapitation.h"
++#include "engine/CCombatAction_GenericResponseToDrain.h"
++#include "engine/CCombatAction_GenericResponseToExplosion.h"
++#include "engine/CCombatAction_GenericStrikeResponse.h"
++#include "engine/CCombatAction_GenericStrikeResponseKnockdown.h"
++#include "engine/CDefinitionManager.h"
+ 
+-class CCombatAction_GenericStrikeResponse : public CCombatAction_GenericStrikeResponseBase { public:
+-    virtual void v00();                    // own vtable; copy constructor implicit
+-    CCombatAction_GenericStrikeResponseBase* Clone();
+-};
+ 
+-CCombatAction_GenericStrikeResponseBase* CCombatAction_GenericStrikeResponse::Clone()
++class CCreatureActionBase * CCombatAction_GenericStrikeResponse::Clone() const
+ {
+     return new CCombatAction_GenericStrikeResponse(*this);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_FinishAction_008c52b0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_FinishAction_008c52b0.cpp
+index fa86931f50..eb8a43e964 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_FinishAction_008c52b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionScorpionSummon_FinishAction_008c52b0.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ
++#define FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_HPORT_008C4FD0
+ #define FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_RTTI_DECLS
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+@@ -9,5 +10,5 @@ extern void __fastcall dv_h1_008c4fd0(void*);
+ extern void __fastcall dv_h2_00859a20(void*);
+ void CCreatureAction_ScorpionSummon::FinishAction()
+ {
+-    void* action = (void*)this; dv_h1_008c4fd0(action); dv_h2_00859a20(action); }
++    void* action = (void*)this; reinterpret_cast<CCreatureAction_ScorpionSummon*>((action))->CCreatureAction_ScorpionSummon::CreateBabies(); dv_h2_00859a20(action); }
+ // Flatten route (flatten_pilot v4, NF324): CCreatureAction_ScorpionSummon_FinishAction -> CCreatureAction_ScorpionSummon::FinishAction, the RTTI-placed PDB member; class model: engine/CCreatureAction_ScorpionSummon.h opt-in FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_CLASS, FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_RTTI_DECLS (preamble of NCreatureModeCModeScorpionKingVulnerable_FrameUpdate_008e0a10.cpp).
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_IsBlockable_008e6e20.cpp b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_IsBlockable_008e6e20.cpp
+index 457684ed28..0ff4dce87d 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_IsBlockable_008e6e20.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionCastStrengthMultiStrikeProper_IsBlockable_008e6e20.cpp
+@@ -1,4 +1,16 @@
+-bool __fastcall CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable()
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKEPROPER_VIRTUAL_MODEL
++#include "engine/CCreatureActionBase.h"
++#include "engine/CSoundPair.h"
++class CAnimationEntry;
++#include "engine/CCreatureAction_CastStrengthMultiStrikeProper.h"
++
++
++bool CCreatureAction_CastStrengthMultiStrikeProper::IsBlockable() const
+ {
+     return false;
+-}
+\ No newline at end of file
++}

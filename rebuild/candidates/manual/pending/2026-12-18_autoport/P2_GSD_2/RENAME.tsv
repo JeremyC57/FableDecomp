@@ -1,0 +1,3 @@
+old	new	address	note
+?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z	005d9430	the call / reference to 0x005DA180 (respell_batch)
+?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ	005d9430	the self (respell_batch)

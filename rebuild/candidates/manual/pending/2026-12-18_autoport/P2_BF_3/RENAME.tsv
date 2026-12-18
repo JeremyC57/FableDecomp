@@ -1,0 +1,8 @@
+old	new	address	note
+?h2@@YIXPAVCStreamingFontDataBank@@@Z	?Close@CBankFile@@UAEXXZ	00a5f420	the call / reference to 0x009CE360 (respell_batch)
+?h1@@YIXPAVCStreamingFontDataBank@@@Z	?CloseFonts@CStreamingFontDataBank@@AAEXXZ	00a5f420	the call / reference to 0x00A5F2F0 (respell_batch)
+?h2@@YIXPAVCShaderDataBank@@@Z	?Close@CBankFile@@UAEXXZ	00a62110	the call / reference to 0x009CE360 (respell_batch)
+?h1@@YIXPAVCShaderDataBank@@@Z	?CloseShaders@CShaderDataBank@@AAEXXZ	00a62110	the call / reference to 0x00A62050 (respell_batch)
+?CShaderDataBank_Close@@YIXPAVCShaderDataBank@@@Z	?Close@CShaderDataBank@@UAEXXZ	00a62110	the self (respell_batch)
+?h2@@YIXPAVCFontDataBank@@@Z	?Close@CBankFile@@UAEXXZ	00a635c0	the call / reference to 0x009CE360 (respell_batch)
+?h1@@YIXPAVCFontDataBank@@@Z	?CloseFonts@CFontDataBank@@AAEXXZ	00a635c0	the call / reference to 0x00A633A0 (respell_batch)

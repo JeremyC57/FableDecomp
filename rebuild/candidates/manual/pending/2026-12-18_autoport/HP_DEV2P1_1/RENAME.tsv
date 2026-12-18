@@ -1,0 +1,6 @@
+old	new	address	note
+?CArmourDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CArmourDef@@UAEKXZ	0045859d	the self (respell_batch)
+?CBrainDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CBrainDef@@UAEKXZ	00459a9e	the self (respell_batch)
+?CKrakenTentacleDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	004d5de7	the self (respell_batch)
+?dv_h1_008c4fd0@@YIXPAX@Z	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	008c52b0	the call / reference to 0x008C4FD0 (respell_batch)
+?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	008e6e20	the self (respell_batch)

@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+005d9430	?GetHairCardDef@CTCInventoryItem@@QAE?AUCDefPointer@@XZ	?GetHairCardDef@CTCInventoryItem@@QBE?AV?$CDefPointer@$$CBVCHairCardDef@@@@XZ	?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	??$GetSubDef@VCHairCardDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHairCardDef@@@@@Z

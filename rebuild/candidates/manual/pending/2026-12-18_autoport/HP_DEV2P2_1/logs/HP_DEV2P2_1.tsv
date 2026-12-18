@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0048a1a0	E3	respell	X_self	self_other	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	0048a1a0	
+005daa00	E3	respell	X_self	self_other	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	005daa00	
+0088bbb0	E3	respell	X_self	self_other	?InitCreaturePosition@CAIBrain@@QAEXXZ	0088bbb0	
+00437ce0	B3	respell	P_self		?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	00891fa0	
+00a55a30	B5	respell	P_self		?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	00730f90	

@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004d341e	E3	respell	X_self	self_other	?GetSizeofClass@CSpotLightDef@@UAEKXZ	004d341e	
+004d458a	E3	respell	X_self	self_other	?GetSizeofClass@CHighlightItemDef@@UAEKXZ	004d458a	

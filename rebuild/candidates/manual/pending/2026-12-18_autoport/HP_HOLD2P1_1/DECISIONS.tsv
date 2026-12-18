@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+004d341e	?GetSizeofClass@CSpotLightDef@@UAEKXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+004d458a	?GetSizeofClass@CHighlightItemDef@@UAEKXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A

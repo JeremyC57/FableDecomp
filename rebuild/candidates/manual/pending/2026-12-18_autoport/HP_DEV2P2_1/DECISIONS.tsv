@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+0048a1a0	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	pdb	tracker pdb_spelling (naming/status OPEN.tsv); self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C
+005daa00	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	pdb	tracker pdb_spelling (naming/status OPEN.tsv); self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C
+0088bbb0	?InitCreaturePosition@CAIBrain@@QAEXXZ	pdb	symbol map P1: ref; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C
+00437ce0	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	pdb	symbol map P1: ref; binder rows 0x00891FA0 rebound to the class member declaration (hport brebind, whole object equal under the rename)	C
+00a55a30	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	pdb	tracker pdb_spelling (naming/status OPEN.tsv); binder rows 0x00730F90 rebound to the class member declaration (hport brebind, whole object equal under the rename)	C

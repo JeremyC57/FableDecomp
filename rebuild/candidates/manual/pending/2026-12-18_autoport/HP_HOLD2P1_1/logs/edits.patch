@@ -1,0 +1,77 @@
+diff --git a/rebuild/include/engine/CHighlightItemDef.h b/rebuild/include/engine/CHighlightItemDef.h
+index 91a588dbdb..a9ae4f1591 100644
+--- a/rebuild/include/engine/CHighlightItemDef.h
++++ b/rebuild/include/engine/CHighlightItemDef.h
+@@ -39,6 +39,12 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CHIGHLIGHTITEMDEF_SELFROWS_HP_HOLD2P1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x004D458A: ?GetSizeofClass@CHighlightItemDef@@UAEKXZ
++public:
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+ #else
+ #pragma pack(push, 1)
+diff --git a/rebuild/include/engine/CSpotLightDef.h b/rebuild/include/engine/CSpotLightDef.h
+index b05a9539e5..d84538ec15 100644
+--- a/rebuild/include/engine/CSpotLightDef.h
++++ b/rebuild/include/engine/CSpotLightDef.h
+@@ -26,6 +26,12 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPOTLIGHTDEF_SELFROWS_HP_HOLD2P1_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x004D341E: ?GetSizeofClass@CSpotLightDef@@UAEKXZ
++public:
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CSpotLightDef)==0x44);
+ #endif
+diff --git a/rebuild/src/compiled/00/4d/CHighlightItemDef_GetSizeofClass_004d458a.cpp b/rebuild/src/compiled/00/4d/CHighlightItemDef_GetSizeofClass_004d458a.cpp
+index 7aa863e8c5..deb30604e4 100644
+--- a/rebuild/src/compiled/00/4d/CHighlightItemDef_GetSizeofClass_004d458a.cpp
++++ b/rebuild/src/compiled/00/4d/CHighlightItemDef_GetSizeofClass_004d458a.cpp
+@@ -1,5 +1,14 @@
+ #pragma optimize("s",on)
+-int __fastcall CHighlightItemDef_GetSizeofClass()
++#define FABLE_RETAIL_CHIGHLIGHTITEMDEF_SELFROWS_HP_HOLD2P1_1
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CHIGHLIGHTITEMDEF
++#define FABLE_RETAIL_CHIGHLIGHTITEMDEF_RTTI_DECLS
++#include "engine/CHighlightItemDef.h"
++class CMemoryDataInputStream;
++
++
++unsigned long CHighlightItemDef::GetSizeofClass()
+ {
+     return 72;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/4d/CSpotLightDef_GetSizeofClass_004d341e.cpp b/rebuild/src/compiled/00/4d/CSpotLightDef_GetSizeofClass_004d341e.cpp
+index 8454632c39..fba921906f 100644
+--- a/rebuild/src/compiled/00/4d/CSpotLightDef_GetSizeofClass_004d341e.cpp
++++ b/rebuild/src/compiled/00/4d/CSpotLightDef_GetSizeofClass_004d341e.cpp
+@@ -1,5 +1,13 @@
+ #pragma optimize("s",on)
+-int __fastcall CSpotLightDef_GetSizeofClass()
++#define FABLE_RETAIL_CSPOTLIGHTDEF_SELFROWS_HP_HOLD2P1_1
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CSPOTLIGHTDEF
++#include "engine/CDefPointer.h"
++#include "engine/CSpotLightDef.h"
++
++
++unsigned long CSpotLightDef::GetSizeofClass()
+ {
+     return 68;
+-}
+\ No newline at end of file
++}

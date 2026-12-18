@@ -1,0 +1,5 @@
+old_symbol	target
+?CArmourDef_GetSizeofClass@@YIHXZ	0045859d
+?CBrainDef_GetSizeofClass@@YIHXZ	00459a9e
+?CKrakenTentacleDef_GetSizeofClass@@YIHXZ	004d5de7
+?CCreatureAction_CastStrengthMultiStrikeProper_IsBlockable@@YI_NXZ	008e6e20

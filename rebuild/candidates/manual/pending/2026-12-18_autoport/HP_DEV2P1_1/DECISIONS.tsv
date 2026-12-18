@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+0045859d	?GetSizeofClass@CArmourDef@@UAEKXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+00459a9e	?GetSizeofClass@CBrainDef@@UAEKXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+004d5de7	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+008e6e20	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	pdb	symbol map P1: vt,cdx,rtti; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	A
+008c4fd0	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	pdb	symbol map P2: ref,cdx; binder rows 0x008C52B0 rebound to the class member declaration (hport brebind, whole object equal under the rename)	A

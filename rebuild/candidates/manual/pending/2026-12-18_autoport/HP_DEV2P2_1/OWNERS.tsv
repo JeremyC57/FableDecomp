@@ -1,0 +1,6 @@
+address	leaf
+0048a1a0	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+005daa00	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
+00730f90	?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ
+0088bbb0	?InitCreaturePosition@CAIBrain@@QAEXXZ
+00891fa0	?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z

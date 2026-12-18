@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?dv_h1_008c4fd0@@YIXPAX@Z	008c4fd0	008c52b0	respell_batch HP_DEV2P1_1: every binder of this spelling is respelt (008c52b0)
+add	?GetSizeofClass@CArmourDef@@UAEKXZ	0045859d	0045859d	respell_batch HP_DEV2P1_1: the PDB spelling, bound by 0045859d
+add	?GetSizeofClass@CBrainDef@@UAEKXZ	00459a9e	00459a9e	respell_batch HP_DEV2P1_1: the PDB spelling, bound by 00459a9e
+add	?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ	004d5de7	004d5de7	respell_batch HP_DEV2P1_1: the PDB spelling, bound by 004d5de7
+add	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	008c4fd0	008c52b0	respell_batch HP_DEV2P1_1: the PDB spelling, bound by 008c52b0
+add	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	008e6e20	008e6e20	respell_batch HP_DEV2P1_1: the PDB spelling, bound by 008e6e20

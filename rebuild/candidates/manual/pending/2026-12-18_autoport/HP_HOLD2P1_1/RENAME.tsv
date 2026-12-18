@@ -1,0 +1,3 @@
+old	new	address	note
+?CSpotLightDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CSpotLightDef@@UAEKXZ	004d341e	the self (respell_batch)
+?CHighlightItemDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CHighlightItemDef@@UAEKXZ	004d458a	the self (respell_batch)
