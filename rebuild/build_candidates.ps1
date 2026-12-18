@@ -414944,6 +414944,139 @@ $catalog = @(
         TestSource = '00/52/NUISystemCComponent_PositionParentDying_0052f3c0_test.cpp'
         PassPattern = '0052f3c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ce3d90'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastUseNoWeapons_00ce3d90.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastUseNoWeapons_00ce3d90_test.cpp'
+        PassPattern = '00ce3d90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce3f50'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastDoQuestNaked_00ce3f50.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastDoQuestNaked_00ce3f50_test.cpp'
+        PassPattern = '00ce3f50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce4290'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastTakeNoDamage_00ce4290.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastTakeNoDamage_00ce4290_test.cpp'
+        PassPattern = '00ce4290_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce4410'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastOrchardFarmNoArtefactsLost_00ce4410.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastOrchardFarmNoArtefactsLost_00ce4410_test.cpp'
+        PassPattern = '00ce4410_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce4770'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastDarkwoodSaveAllTraders_00ce4770.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastDarkwoodSaveAllTraders_00ce4770_test.cpp'
+        PassPattern = '00ce4770_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce48a0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastDarkwoodPickpocketedAllTraders_00ce48a0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastDarkwoodPickpocketedAllTraders_00ce48a0_test.cpp'
+        PassPattern = '00ce48a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce4a40'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastMadBomberNoBombsExplode_00ce4a40.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastMadBomberNoBombsExplode_00ce4a40_test.cpp'
+        PassPattern = '00ce4a40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce4df0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastHobbeCaveBoyUnharmed_00ce4df0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastHobbeCaveBoyUnharmed_00ce4df0_test.cpp'
+        PassPattern = '00ce4df0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce4f20'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastBanditCampKillNoBandits_00ce4f20.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastBanditCampKillNoBandits_00ce4f20_test.cpp'
+        PassPattern = '00ce4f20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce5250'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastOrchardFarmKillNoBandits_00ce5250.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastOrchardFarmKillNoBandits_00ce5250_test.cpp'
+        PassPattern = '00ce5250_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce53a0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastOrchardFarmKillNoGuards_00ce53a0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastOrchardFarmKillNoGuards_00ce53a0_test.cpp'
+        PassPattern = '00ce53a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce54f0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastBanditCampKillManyBandits_00ce54f0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastBanditCampKillManyBandits_00ce54f0_test.cpp'
+        PassPattern = '00ce54f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce57a0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersKillAllGuards_00ce57a0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersKillAllGuards_00ce57a0_test.cpp'
+        PassPattern = '00ce57a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce58e0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersKillAllTraders_00ce58e0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersKillAllTraders_00ce58e0_test.cpp'
+        PassPattern = '00ce58e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce5a20'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersKillNone_00ce5a20.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersKillNone_00ce5a20_test.cpp'
+        PassPattern = '00ce5a20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce5b60'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersUnassisted_00ce5b60.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastAmbushTradersUnassisted_00ce5b60_test.cpp'
+        PassPattern = '00ce5b60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce5c80'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastBountyHuntTimeLimit_00ce5c80.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastBountyHuntTimeLimit_00ce5c80_test.cpp'
+        PassPattern = '00ce5c80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce6090'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastHangingTreeProtectAllGuards_00ce6090.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastHangingTreeProtectAllGuards_00ce6090_test.cpp'
+        PassPattern = '00ce6090_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce61b0'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_BoastHangingTreeProtectAllBandits_00ce61b0.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_BoastHangingTreeProtectAllBandits_00ce61b0_test.cpp'
+        PassPattern = '00ce61b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

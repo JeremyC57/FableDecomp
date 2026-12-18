@@ -1,0 +1,22 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?BoastAmbushTradersKillAllGuards@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastAmbushTradersKillAllTraders@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastAmbushTradersKillNone@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastAmbushTradersUnassisted@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastBanditCampKillManyBandits@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastBanditCampKillNoBandits@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastBountyHuntTimeLimit@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastDarkwoodPickpocketedAllTraders@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastDarkwoodSaveAllTraders@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastDoQuestNaked@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastHangingTreeProtectAllBandits@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastHangingTreeProtectAllGuards@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastHobbeCaveBoyUnharmed@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastMadBomberNoBombsExplode@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastOrchardFarmKillNoBandits@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastOrchardFarmKillNoGuards@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastOrchardFarmNoArtefactsLost@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastTakeNoDamage@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?BoastUseNoWeapons@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
