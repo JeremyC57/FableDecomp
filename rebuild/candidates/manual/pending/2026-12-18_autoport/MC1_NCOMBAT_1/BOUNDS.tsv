@@ -1,0 +1,6 @@
+start	length	name	evidence
+00905500	3	NCombatSequenceIsValidModules::IsTargetBlocking	MC1_NCOMBAT_1: the module pointer stored at 0x008B08EF in StatRegisterClass points here; 3 byte(s) to the final ret, int3 padding to the next 16-byte start
+00905510	26	NCombatSequenceIsValidModules::IsTargetHealthOver75Percent	MC1_NCOMBAT_1: the module pointer stored at 0x008B095B in StatRegisterClass points here; 26 byte(s) to the final ret, int3 padding to the next 16-byte start
+00905530	24	NCombatSequenceIsValidModules::IsMyHealthBelow30Percent	MC1_NCOMBAT_1: the module pointer stored at 0x008B097F in StatRegisterClass points here; 24 byte(s) to the final ret, int3 padding to the next 16-byte start
+009055e0	31	NCombatSequenceIsValidModules::IsBalverineAbleToLunge	MC1_NCOMBAT_1: the module pointer stored at 0x008B09A3 in StatRegisterClass points here; 31 byte(s) to the final ret, int3 padding to the next 16-byte start
+009059d0	75	NCombatSequenceIsValidModules::IsAbleToSummon	MC1_NCOMBAT_1: the module pointer stored at 0x008B09C7 in StatRegisterClass points here; 75 byte(s) to the final ret, int3 padding to the next 16-byte start

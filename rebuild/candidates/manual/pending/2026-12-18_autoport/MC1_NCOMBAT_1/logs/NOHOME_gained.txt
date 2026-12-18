@@ -1,0 +1,9 @@
+009059d0	??$PeekTC@$$CBVCTCAISummon@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCAISummon@@@Z	listed: unbooked, unreached
+009059d0	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	listed: unbooked, unreached
+009059d0	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	listed: unbooked, unreached
+009059d0	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	listed: unbooked, unreached
+009059d0	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	listed: unbooked, unreached
+009059d0	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	listed: unbooked, unreached
+009059d0	?__stl_throw_out_of_range@std@@YAXPBD@Z	listed: unbooked, unreached
+009059d0	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	listed: unbooked, unreached
+009059d0	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	listed: unbooked, unreached
