@@ -13031,7 +13031,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ShowOnScreenMessage@CGameUI_Retail@@QAEXABVCWideString@@JJJ@Z	0043a2a0	00892810
 ?DeactivateQuest@CQuestManager@@QAEXABVCCharString@@K@Z	004b43d0	00892f00
 ?SetQuestAsPersistent@CQuestManager@@QAEXABVCCharString@@_N@Z	004b2490	00893020
-?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	008abed0	00893470
 ?FindMostRecentMessage@CMessageEventManager_Retail@@QAEPAUCMessageEvent_Retail@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@VCMessageEventFilter_OccuredBetween@@@@@Z	008abf20	00893960
 ?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z	00593666	008954a0
 ?IsQuestCardActive@CQuestManager@@QBE_NABVCCharString@@@Z	004af560	008968c0
@@ -22622,7 +22621,6 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?IsQuestCompleted@CQuestManager@@QBE_NABVCCharString@@@Z	004b0fc0	00892f60
 ?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	004af280	00892f70
 ?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ	004b0540	00893030
-?GetRegisteredQuestFromIndex@CQuestManager_Retail@@QAEABVCCharString@@J@Z	004af3c0	00893610
 ?GetActiveQuestCardFromScriptName@QuestManagerMethods@@QBEPAUCThingNative@@ABVCCharString@@@Z	004b0c80	00896a30
 ?IsQuestCardActive@QuestManagerMethods@@QBE_NABVCCharString@@@Z	004af610	00896a30
 ?SetQuestCardObjective@QuestManagerMethods@@QAE_NABVCCharString@@000@Z	004b0d30	00896a30
@@ -43520,7 +43518,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z	00c27fd0	00c28b80
 ?FindInTreeRangeTagged_00534f20@@YI?AUSTreeIterator@@U1@0ABJABUSInputIteratorTag@@@Z	00534f20	00535320
 ?FindMaxThemeZInCell@CWorldMap@@IBEMPBVC3DVector@@@Z	0063b7f0	0063db30
-?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	008abed0	0089ae30
 ?FindThemeCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z	0063d4a0	0063db30
 ?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	0076d760	0076d850
 ?FinishAction@Base@@UAEXXZ	00694430	0087e840
@@ -43719,7 +43716,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@ABW4EAnimComponent@@@Z	005dfa50	005e0300
 ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	0040f020	006412b0
 ?LowerBound@CInterfaceMap_Retail@@QAEPAUSEntry@1@PBJ@Z	0040f020	008a0260
-?LowerBound@CInterfaceMap_Retail@CThing@@QAEPAUSEntry@12@PBJ@Z	0040f020	0089ae30
 ?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z	0040f020	006cdc20
 ?M_00881860@Sub@@QAEXPAX0@Z	00881860	006b8390
 ?MakeNoise@CThing@@QAEXABVCCharString@@@Z	00662110	007cc4d0

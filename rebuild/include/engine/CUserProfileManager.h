@@ -84,6 +84,21 @@ public:
 #ifdef FABLE_RETAIL_CONTROL_SCHEME_PASS32
     const std::vector<CActionInputControl>& GetAssignedInputsPassive();
 #endif
+#if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_TUTORIALSYSTEMENABLED) && !defined(FABLE_RETAIL_PCMOUSELOOK_PASS24) && !defined(FABLE_RETAIL_CUSERPROFILEMANAGER_CYLINDER_INPUT)
+    // Opt-in (PLAN7 Q1, row 0x008943C0 CGameScriptInterface::MsgIsTutorialClickedPast): FableWin.pdb ?IsTutorialSystemEnabled@CUserProfileManager@@QBE_NXZ,
+    // inline in retail (0x008943C0 reads +0xD7 when the +0x0C flag is set, else +0x17), the same UseNewProfileValues
+    // select as the camera accessors above. Ego_r.pdb members UseNewProfileValues, TutorialSystemEnabled, TutorialSystemEnabledNewProfile;
+    // the retail offsets +0x0C / +0x17 / +0xD7 (the cylinder-input layout's neighbours: CameraPCViewHero*Inverted +0x15 / +0x16 and
+    // +0xD5 / +0xD6). Padded partial layout of the 0x140-byte object (Get news 0x140 bytes), like the two layouts above.
+    bool IsTutorialSystemEnabled() const { return UseNewProfileValues ? TutorialSystemEnabledNewProfile : TutorialSystemEnabled; }
+    unsigned char _pad_tut_00[0x0c];
+    bool UseNewProfileValues;                                             // +0x0c
+    unsigned char _pad_tut_0d[0x17-0x0d];
+    bool TutorialSystemEnabled;                                           // +0x17
+    unsigned char _pad_tut_18[0xd7-0x18];
+    bool TutorialSystemEnabledNewProfile;                                 // +0xd7
+    unsigned char _pad_tut_d8[0x140-0xd8];
+#endif
     static CUserProfileManager& __fastcall Get();                         // 0x0040D2A0
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
     // NF235 opt-in (2026-11-22, q12656; row 0x00496070 ~ the CFrontendGameComponent ctor, which expands CFrontendGameComponent::LoadProfile

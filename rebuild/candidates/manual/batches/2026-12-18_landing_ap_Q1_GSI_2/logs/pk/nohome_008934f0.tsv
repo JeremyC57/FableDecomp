@@ -1,0 +1,5 @@
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?GetName@CRegion@@QBEABVCCharString@@XZ

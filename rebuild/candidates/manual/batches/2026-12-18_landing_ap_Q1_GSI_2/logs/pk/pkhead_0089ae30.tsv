@@ -1,0 +1,10 @@
+# leaf ?MsgOnLeavingQuestStartScreen@CGameScriptInterface@@UBE_NAAVCCharString@@@Z  source_a=yes  
+EQ	EQ	00411570	a,b	strong	40	40	y	y	?Compare_00411570@@YIJPBD0@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_CanBeSeenOrHeard@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@UCTCQuestStartTarget@@@CThing@@QAE_NPAPAUCTCQuestStartTarget@@J@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$IsThingOfType@VCThing@@@@YA_NABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?GetPTypedItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z

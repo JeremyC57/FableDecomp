@@ -1,0 +1,5 @@
+# leaf ?MsgOnHeroPickedPocket@CGameScriptInterface@@UBE_NAAVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z

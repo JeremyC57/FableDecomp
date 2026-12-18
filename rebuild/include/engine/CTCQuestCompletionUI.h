@@ -59,6 +59,11 @@ public:
 #if defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_POSTBOAST) || defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION)
     // Retail opt-in (Codex pass20): original PDB accessor; native004b2a6b assigns ScriptName+0x50.
     void SetScriptName(const CCharString& script_name){ScriptName=script_name;}
+#ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GETSCRIPTNAME
+    // Nested opt-in (PLAN7 Q1, row 0x0089AE30 CGameScriptInterface::MsgOnLeavingQuestStartScreen): FableWin.pdb
+    // ?GetScriptName@CTCQuestCompletionUI@@QBEABVCCharString@@XZ, inline in retail (the row compares ScriptName +0x50 in place).
+    const CCharString& GetScriptName() const { return ScriptName; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_ACTIVATEREAL
     // Ego_r.pdb / FableWin.pdb ?ActivateReal@CTCQuestCompletionUI@@QAEXXZ (retail 0x005E5F30, called by GlobalUpdate 0x005E7E25).

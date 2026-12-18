@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004af3c0	split_fixable	->	agree_pdb	1	?GetRegisteredQuestFromIndex@CQuestManager@@QBEABVCCharString@@J@Z
+MOVE	008abed0	split_fixable	->	agree_pdb	1	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
