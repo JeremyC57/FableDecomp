@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+0075d580	?UpdateCameraParams@CTCCameraPointScriptedSpline@@QAEMMAAVC3DVector@@0AAM1AA_NPBV2@PBVCRightHandedSet@@@Z	?UpdateCameraParams@CTCCameraPointScriptedSpline@@QAEMMAAVC3DVector@@0AAM1AA_NPBV2@PBVCRightHandedSet@@@Z
+0057a43e	?GetModifierScalingType@CAppearanceModifierDef@@QBEJXZ	?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ
+0075cfe0	?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z	?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z
+00b2af50	?CalcColourDifference@CEngineSurfaceCompositionManager_Methods@@QAEMABVCRGBColour@@0@Z	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z

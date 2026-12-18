@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+00b10b10	?GenerateParticle@CPSCEmitterGeneric@NParticleEngine@@AAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@M@Z	?GenerateParticle@CPSCEmitterGeneric@NParticleEngine@@AAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@M@Z
+00b3fc40	?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z	?PeekInterpolatedMapNormal@CEngineMap@@QBE?AVC3DVector@@MM@Z
+00c1b7d0	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	?Remove@PKCTRRedblackMap@@QAEJPBK@Z
+00b10360	?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z	?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z
+00b3f5e0	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z
+00c1b1e0	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z

@@ -1,0 +1,130 @@
+diff --git a/rebuild/src/compiled/00/57/CAppearanceModifierDef_GetModifierScalingType_0057a43e.cpp b/rebuild/src/compiled/00/57/CAppearanceModifierDef_GetModifierScalingType_0057a43e.cpp
+index 3dfdbdee5c..374bfd6113 100644
+--- a/rebuild/src/compiled/00/57/CAppearanceModifierDef_GetModifierScalingType_0057a43e.cpp
++++ b/rebuild/src/compiled/00/57/CAppearanceModifierDef_GetModifierScalingType_0057a43e.cpp
+@@ -1,26 +1,12 @@
+-#pragma optimize("s", on)
++// Leaf: ?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ
+ // CAppearanceModifierDef::GetModifierScalingType() -- a modifier that is not part of a clothing suit maps the single
+ // body-area flag it covers to a scaling type (0x10 -> 1, 0x80 -> 2, 0x100 -> 3); anything else scales as type 0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A43E, length 41 bytes. No callees.
+ // Layout: the retail CAppearanceModifierDef is the PDB layout minus 8 (the HideMaterials vector at +0x28 and the
+ // vector inside MorphGraphics are 12 bytes each, not 16): CoversBodyAreaFlags +0x40 (PDB 72), SuitPart +0x50
+ // (PDB 84). Size-optimised TU (`push 3 ; pop eax`); the sparse three-case switch lowers to the subtract chain.
+-class CAppearanceModifierDef { public:
+-    unsigned char _pad0[0x40];
+-    long CoversBodyAreaFlags;                            // +0x40
+-    unsigned char _pad1[0xc];
+-    long SuitPart;                                       // +0x50 EClothingSuitPart
+-    long GetModifierScalingType() const;
+-};
+-
+-long CAppearanceModifierDef::GetModifierScalingType() const
+-{
+-    if (SuitPart == 0) {
+-        switch (CoversBodyAreaFlags) {
+-        case 0x10:  return 1;
+-        case 0x80:  return 2;
+-        case 0x100: return 3;
+-        }
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ as a pick-any COMDAT in the landed row 0x0057FB86 (CAppearanceModifierDef_GetTypeBalancedAttractiveness_0057fb86.cpp), whose own TU
++//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
++//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
++//   retail compiland.
++#include "../src/compiled/00/57/CAppearanceModifierDef_GetTypeBalancedAttractiveness_0057fb86.cpp"
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_GetKeyCamera_0075cfe0.cpp b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_GetKeyCamera_0075cfe0.cpp
+index 202e2d775a..a1838a1a9e 100644
+--- a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_GetKeyCamera_0075cfe0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_GetKeyCamera_0075cfe0.cpp
+@@ -1,26 +1,14 @@
++// Leaf: ?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z
+ // CTCCameraPointScriptedSpline::GetKeyCamera(float t) -- map a spline parameter in [0,1] to a key camera index (the last one for t >= 1)
+ //
+ // Retail 0x0075CFE0, 101 bytes (`ret 4`). Callee: _ftol @ 0x00BFEA70. Constants 0x0122DED8 (1.0f),
+ // 0x0122DCB4 (4294967296.0f, the unsigned-to-float fix-up).
+ // Layout: KeyCameras (STLport vector of 0x38-byte CKeyCamera) at +0x68 {first, last, end}, as in
+ // the landed InitialiseSpline 0x0075D050.
+-// Shape: size() is the signed byte distance divided by 56 (`imul 92492493h ; sar edx,5`) returned as
+ // an unsigned size_type, so `(size() - 1) * t` converts through `fild` plus the 2^32 fix-up; each arm
+ // recomputes size(). `t >= 1.0f` gives `fcomp ; test ah,1 ; jne`.
+-struct CKeyCamera { unsigned char _body[0x38]; };
+-
+-class CTCCameraPointScriptedSpline { public:
+-    unsigned char _pad00[0x68];
+-    CKeyCamera*   KeyCameras_first;                 // +0x68 vector<CKeyCamera>
+-    CKeyCamera*   KeyCameras_last;                  // +0x6c
+-    CKeyCamera*   KeyCameras_end;                   // +0x70
+-    unsigned long NumKeyCameras() const { return KeyCameras_last - KeyCameras_first; }
+-    long GetKeyCamera(float t) const;
+-};
+-
+-long CTCCameraPointScriptedSpline::GetKeyCamera(float t) const
+-{
+-    if (t >= 1.0f)
+-        return NumKeyCameras() - 1;
+-    return (long)((NumKeyCameras() - 1) * t);
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z as a pick-any COMDAT in the landed row 0x0075D580 (CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp), whose own TU
++//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
++//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
++//   retail compiland.
++#include "../src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp"
+diff --git a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp
+index 82ec4acf6a..b790a5353c 100644
+--- a/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp
+@@ -34,7 +34,7 @@
+ #include "engine/CTCCameraPointScriptedSpline.h"
+ 
+ // CTCCameraPointScriptedSpline::GetKeyCamera 0x0075CFE0 (landed row; its definition precedes UpdateCameraParams in the retail TU, see Shape).
+-long CTCCameraPointScriptedSpline::GetKeyCamera(float t) const
++inline long CTCCameraPointScriptedSpline::GetKeyCamera(float t) const
+ {
+     if (t >= 1.0f)
+         return KeyCameras.size() - 1;
+diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CalcColourDifference_00b2af50.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CalcColourDifference_00b2af50.cpp
+index 8d01d44c56..3ed1a4061d 100644
+--- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CalcColourDifference_00b2af50.cpp
++++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CalcColourDifference_00b2af50.cpp
+@@ -1,29 +1,13 @@
+ // CEngineSurfaceCompositionManager::CalcColourDifference(const CRGBColour& a, const CRGBColour& b) -- Euclidean distance between two 8-bit RGBA colours (all four channels)
+-// Leaf: CalcColourDifference
++// Leaf: ?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2AF50, length 115 bytes, `ret 8` (`this` unused), the float in st(0).
+ // Signature from Ego_r.pdb: ?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z (private).
+ //   Callers: CEngineSurfaceCompositionManager::IsNearlyIdentical @ 0x00B2B050 (two calls per blend, the manager in ecx).
+ // Callees: none (the square root is the inline fsqrt intrinsic).
+ // Layout: CRGBColour is the D3DCOLOR byte order B +0, G +1, R +2, A +3 (Ego_r.pdb CRGBColour union).
+-// Shape: four int channel differences (movzx/sub) converted with `fild` through the dead argument slots in R, G, B, A
+-//   order; VC sums the squares from the top of the x87 stack (A, B, G, R) and takes one fsqrt.
+ // Label: the catalog's `$E2` is a propagated initialiser name -- this is CalcColourDifference.
+-#include <math.h>
+-#include "engine/CEngineSurfaceCompositionManager.h"
+-
+-class CRGBColour { public:                                // D3DCOLOR byte order
+-    unsigned char B, G, R, A;
+-};
+-
+-struct CEngineSurfaceCompositionManager_Methods : CEngineSurfaceCompositionManager {
+-    float CalcColourDifference(const CRGBColour& a, const CRGBColour& b);
+-};
+-
+-float CEngineSurfaceCompositionManager_Methods::CalcColourDifference(const CRGBColour& a, const CRGBColour& b)
+-{
+-    float r = (float)(a.R - b.R);
+-    float g = (float)(a.G - b.G);
+-    float bl = (float)(a.B - b.B);
+-    float al = (float)(a.A - b.A);
+-    return (float)sqrt(r * r + g * g + bl * bl + al * al);
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z as a pick-any COMDAT in the landed row 0x00B2B050 (CEngineSurfaceCompositionManager_IsNearlyIdentical_00b2b050.cpp), whose own TU
++//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
++//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
++//   retail compiland.
++#include "../src/compiled/00/b2/CEngineSurfaceCompositionManager_IsNearlyIdentical_00b2b050.cpp"

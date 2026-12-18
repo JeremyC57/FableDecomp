@@ -1,0 +1,5 @@
+address	leaf
+0075d580	?UpdateCameraParams@CTCCameraPointScriptedSpline@@QAEMMAAVC3DVector@@0AAM1AA_NPBV2@PBVCRightHandedSet@@@Z
+0057a43e	?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ
+0075cfe0	?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z
+00b2af50	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z

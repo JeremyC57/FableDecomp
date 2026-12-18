@@ -1,0 +1,4 @@
+home	parent	copy	symbol	edit	new_leaf	comdat_cmp_parent_vs_home
+00c1b1e0	00c1b7d0	00c1b7d0	?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	inline	-	IDENTICAL_BUT_SELECTION
+00b3f5e0	00b3fc40	00b3fc40	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	inline	-	IDENTICAL_BUT_SELECTION
+00b10360	00b10b10	00b10b10	?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z	inline	-	IDENTICAL_BUT_SELECTION

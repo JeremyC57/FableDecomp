@@ -1,0 +1,15 @@
+00b3fc40.new.obj : error LNK2019: unresolved external symbol "unsigned long * GFastOneOverSqrtTable" (?GFastOneOverSqrtTable@@3PAKA) referenced in function "float __fastcall GFFastOneOverSqrt(float)" (?GFFastOneOverSqrt@@YIMM@Z)
+00b3fc40.new.obj : error LNK2019: unresolved external symbol "class CEngineWorldMap * NEngineInternal::GPEngineWorldMap" (?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A) referenced in function "public: float __thiscall CEngineMap::PeekLandscapeHeight(long,long)const " (?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z)
+00b3fc40.new.obj : error LNK2019: unresolved external symbol "public: class C2DVector & __thiscall C2DVector::Normalise(void)" (?Normalise@C2DVector@@QAEAAV1@XZ) referenced in function "public: class C3DVector __thiscall CEngineMap::PeekMapNormal(long,long)const " (?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z)
+LIBC.lib(mbctype.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(x10fout.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(convrtcp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(tenpow.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(cpu_disp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(intrncvt.obj) : error LNK2019: unresolved external symbol @__security_check_cookie@4 referenced in function __atodbl
+LIBC.lib(cfout.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(mantold.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(strgtold.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function _mainCRTStartup
+Z:\tmp\claude-0\s\998039617953\scratchpad\codex_review\kits\P1_HTHIN_1\_work\obj\lnk_h_00b3f5e0_19539d64d2\lnk.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

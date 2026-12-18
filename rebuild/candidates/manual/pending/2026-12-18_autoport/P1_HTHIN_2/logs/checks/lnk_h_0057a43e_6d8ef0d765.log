@@ -1,0 +1,12 @@
+LIBC.lib(mbctype.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(x10fout.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(convrtcp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(tenpow.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(cpu_disp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(intrncvt.obj) : error LNK2019: unresolved external symbol @__security_check_cookie@4 referenced in function __atodbl
+LIBC.lib(cfout.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(mantold.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(strgtold.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function _mainCRTStartup
+Z:\tmp\claude-0\s\998039617953\scratchpad\codex_review\kits\P1_HTHIN_2\_work\obj\lnk_h_0057a43e_6d8ef0d765\lnk.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

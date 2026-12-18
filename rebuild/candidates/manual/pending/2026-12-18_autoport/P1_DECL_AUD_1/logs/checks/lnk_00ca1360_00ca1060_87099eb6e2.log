@@ -1,0 +1,17 @@
+00ca1360.new.obj : error LNK2019: unresolved external symbol @vorbis_book_encode@12 referenced in function __01forward@24
+00ca1060.home.obj : error LNK2019: unresolved external symbol @vorbis_book_encode@12 referenced in function __01forward@24
+00ca1360.new.obj : error LNK2019: unresolved external symbol @_encodepart@20 referenced in function @res2_forward@28
+00ca1060.home.obj : error LNK2019: unresolved external symbol @_encodepart@20 referenced in function @res1_forward@28
+00ca1360.new.obj : error LNK2019: unresolved external symbol @_vorbis_block_alloc@8 referenced in function @res2_forward@28
+LIBC.lib(mbctype.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(x10fout.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(convrtcp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(tenpow.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(cpu_disp.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(intrncvt.obj) : error LNK2019: unresolved external symbol @__security_check_cookie@4 referenced in function __atodbl
+LIBC.lib(cfout.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(mantold.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(strgtold.obj) : error LNK2001: unresolved external symbol @__security_check_cookie@4
+LIBC.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function _mainCRTStartup
+Z:\tmp\claude-0\s\998039617953\scratchpad\codex_review\kits\P1_DECL_AUD_1\_work\obj\lnk_00ca1360_00ca1060_87099eb6e2\lnk.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

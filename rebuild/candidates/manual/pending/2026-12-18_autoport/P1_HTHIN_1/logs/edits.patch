@@ -1,0 +1,180 @@
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_ChangeOrientation_00b10360.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_ChangeOrientation_00b10360.cpp
+index d69c8ce4e8..f92122b631 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_ChangeOrientation_00b10360.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_ChangeOrientation_00b10360.cpp
+@@ -9,45 +9,9 @@
+ // Layout (Ego_r.pdb): the emitter's first bitfield dword at +0x30 = NoParticlesToStart:10, NoParticlesToStartRand:10,
+ //   EmitterType:2, Solid:1, UseEmitterLifeSecs:1, UseEmitterTimelineSecs:1, OrientationXY:1, OrientationXZ:1 (bit 26,
+ //   0x4000000), OrientationYZ:1 (bit 27, 0x8000000), ...
+-// Shape: a named result: `C3DVector result; if (OrientationXZ) result = C3DVector(v.X, -v.Z, v.Y); else if
+-//   (OrientationYZ) result = C3DVector(-v.Z, v.X, v.Y); else result = v; return result;` -- each remap built in a
+-//   temporary (the negation by fchs), copied into the local, then copied out.  C3DVector's memberwise user copy
+-//   constructor keeps the local in the frame (implicit copy: the result lives in ecx/edx/esi, DIFFER 113v136).
+ // Label: catalog "CParticleDataSource_ApplyAxisRotation" is behavioural.
+-#include "engine/C3DVector.h"
+-
+-namespace NParticleEngine {
+-
+-class CPSCEmitterGeneric {
+-public:
+-    unsigned char _pad_0x00[0x30];
+-    unsigned long NoParticlesToStart : 10;                  // +0x30 bits 0..9
+-    unsigned long NoParticlesToStartRand : 10;              //        bits 10..19
+-    unsigned long EmitterType : 2;                          //        bits 20..21
+-    unsigned long Solid : 1;                                //        bit 22
+-    unsigned long UseEmitterLifeSecs : 1;                   //        bit 23
+-    unsigned long UseEmitterTimelineSecs : 1;               //        bit 24
+-    unsigned long OrientationXY : 1;                        //        bit 25
+-    unsigned long OrientationXZ : 1;                        //        bit 26
+-    unsigned long OrientationYZ : 1;                        //        bit 27
+-    unsigned long UseCustomDirection : 1;                   //        bit 28
+-    unsigned long UseOutwardDirection : 1;                  //        bit 29
+-    unsigned long UseParamDirection : 1;                    //        bit 30
+-    unsigned long OppositeDirection : 1;                    //        bit 31
+-private:
+-    C3DVector ChangeOrientation(const C3DVector& v);
+-};
+-
+-C3DVector CPSCEmitterGeneric::ChangeOrientation(const C3DVector& v)
+-{
+-    C3DVector result;
+-    if (OrientationXZ)
+-        result = C3DVector(v.X, -v.Z, v.Y);
+-    else if (OrientationYZ)
+-        result = C3DVector(-v.Z, v.X, v.Y);
+-    else
+-        result = v;
+-    return result;
+-}
+-
+-} // namespace NParticleEngine
+\ No newline at end of file
++// TU: VC7.1 emits ?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z as a pick-any COMDAT in the landed row 0x00B10B10 (NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp), whose own TU
++//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
++//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
++//   retail compiland.
++#include "../src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp"
+diff --git a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp
+index 856736ea9a..ce45d8a970 100644
+--- a/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp
++++ b/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_GenerateParticle_00b10b10.cpp
+@@ -82,7 +82,7 @@ namespace NParticleEngine {
+ unsigned long& FABLE_FASTCALL GetRandomSeed();                               // 0x00AEAAD0 ?GetRandomSeed@NParticleEngine@@YIAAKXZ
+ static FABLE_FORCEINLINE float GetUnitFloat(const unsigned long& value, float oneOverMax) { return (float)value * oneOverMax; }
+ 
+-C3DVector CPSCEmitterGeneric::ChangeOrientation(const C3DVector& v)
++inline C3DVector CPSCEmitterGeneric::ChangeOrientation(const C3DVector& v)
+ {
+     C3DVector result;
+     if (OrientationXZ)
+diff --git a/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp b/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp
+index ccf3d12221..a2081ee52c 100644
+--- a/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp
+@@ -38,7 +38,7 @@
+ 
+ #include "engine/GFFloatToLongFloor.h"
+ 
+-C3DVector CEngineMap::PeekMapNormal(long x, long y) const
++inline C3DVector CEngineMap::PeekMapNormal(long x, long y) const
+ {
+     float left = PeekLandscapeHeight(x - 1, y);
+     float right = PeekLandscapeHeight(x + 1, y);
+diff --git a/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp b/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+index 529fd87b91..47d8ef39ce 100644
+--- a/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineMap_PeekMapNormal_00b3f5e0.cpp
+@@ -18,47 +18,14 @@
+ //   one Newton step with 3.0f / 0.5f).
+ // Constants: 128.0f __real@43000000 (0x012571B0), 1/128 __real@3c000000 (0x012A1F34), 0.0f (0x0122DEDC), 3.0f (0x0122DED4),
+ //   0.5f (0x0122F59C); the 2.0f slope run is the immediate 0x40000000.
+-// Shape: matched on the first grade with the shared header's PeekLandscapeHeight body (hdr/engine/CEngineMap.h
+-//   FABLE_RETAIL_CENGINEMAP_PEEK_BODIES, plain inline, g_pEngineWorldMap read at each use: the first copy keeps the world map in
+-//   edx from the prologue, 0x00B3F5E7); 3 grades in all (forced-inline bodies, then plain inline at T444 and at T576). The fourth
+-//   height stays on the x87 stack for `fsub st(1)` (0x00B3FB79); the normal's X and Y are read straight from the two 2D vectors
+-//   and only its Z is stored (0x00B3FB9E).
+ // Retail-asm: 0x00B3F735 `fld dword ptr [esp+20h]` + 0x00B3F739 `fistp dword ptr [esp+1Ch]`, 0x00B3F899 / 0x00B3F89D (same),
+ //   0x00B3F9F6 `fld dword ptr [esp+4Ch]` + 0x00B3F9FA `fistp dword ptr [esp+20h]`, 0x00B3FB3B `fld dword ptr [esp+4Ch]` +
+ //   0x00B3FB3F `fistp dword ptr [esp+48h]`: the four expanded QuantiseLandscapeHeight roundings, the shared
+ //   engine/GFFloatToLongNear.h helper (its header proof rules out every plain C++ / intrinsic spelling at a bare dword fistp:
+ //   `(long)x` / `(int)x` give __ftol2, /QIfist gives `fistp qword`, /arch:SSE2 gives cvttss2si; VC7.1 RTM has no x87 fistp
+ //   intrinsic). The out-of-line copy's site is 0x00B43B00 (row 0x00B439C0).
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_C2DVECTOR
+-#define FABLE_RETAIL_C2DVECTOR_NORMALISE
+-#define FABLE_RETAIL_CENGINEMAP_PEEK
+-#define FABLE_RETAIL_CENGINEMAP_PEEKNORMAL
+-#define FABLE_RETAIL_CENGINEMAP_PEEK_BODIES
+-#define FABLE_RETAIL_CIDRAWMAP
+-#define FABLE_RETAIL_CIDRAWMAP_DRAW
+-#define FABLE_RETAIL_CENGINEWORLDMAP
+-#define FABLE_RETAIL_CENGINEWORLDMAP_GETMAPXY
+-#include "engine/C3DVector.h"
+-#include "engine/C2DVector.h"
+-// NF44 (round 6): the world-map global 0x01436E8C is NEngineInternal::GPEngineWorldMap (Ego_r.pdb / FableWin.pdb
+-// ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A), through the engine/CEngineMap.h opt-in (was g_pEngineWorldMap).
+-#define FABLE_RETAIL_CENGINEMAP_GPENGINEWORLDMAP
+-#include "engine/CEngineMap.h"
+-#include "engine/CEngineWorldMap.h"
+-#include "engine/CIDrawMap.h"
+-
+-C3DVector CEngineMap::PeekMapNormal(long x, long y) const
+-{
+-    float left = PeekLandscapeHeight(x - 1, y);
+-    float right = PeekLandscapeHeight(x + 1, y);
+-    float down = PeekLandscapeHeight(x, y - 1);
+-    float up = PeekLandscapeHeight(x, y + 1);
+-    C2DVector dx(left - right, 2.0f);
+-    C2DVector dy(down - up, 2.0f);
+-    dx.Normalise();
+-    dy.Normalise();
+-    C3DVector normal(dx.X, dy.X, dx.Y * dy.Y);
+-    normal.Normalise();
+-    return normal;
+-}
+\ No newline at end of file
++// TU: VC7.1 emits ?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z as a pick-any COMDAT in the landed row 0x00B3FC40 (CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp), whose own TU
++//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
++//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
++//   retail compiland.
++#include "../src/compiled/00/b3/CEngineMap_PeekInterpolatedMapNormal_00b3fc40.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CMapNodeAllocator_Release_00c1b1e0.cpp b/rebuild/src/compiled/00/c1/CMapNodeAllocator_Release_00c1b1e0.cpp
+index ebec76b420..cf1b977675 100644
+--- a/rebuild/src/compiled/00/c1/CMapNodeAllocator_Release_00c1b1e0.cpp
++++ b/rebuild/src/compiled/00/c1/CMapNodeAllocator_Release_00c1b1e0.cpp
+@@ -8,17 +8,8 @@
+ //   0 of the allocator vtable 0x012B30EC is Free 0x00C1B320 (operator delete). Descriptive names (no PDB covers libpk).
+ // Label correction: the landed row was a free `long __fastcall GetNoLevels(CTexture*, int, void*)` with a dummy edx
+ //   (catalog "CTexture::GetNoLevels", propagated).
+-struct PKCTRRedblackNode;
+-
+-class CMapNodeAllocator {                       // vtable 0x012B30EC
+-public:
+-    virtual void Free(void* node);              // slot 0 (0x00C1B320)
+-    virtual void* Allocate();                   // slot 1 (0x00C1B330)
+-    void Release(PKCTRRedblackNode** node);
+-};
+-
+-void CMapNodeAllocator::Release(PKCTRRedblackNode** node)
+-{
+-    Free(*node);
+-    *node = 0;
+-}
++// TU: VC7.1 emits ?Release@CMapNodeAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z as a pick-any COMDAT in the landed row 0x00C1B7D0 (PKCTRRedblackMap_Remove_00c1b7d0.cpp), whose own TU
++//   defines the body in place as `inline`; included below with no code of its own (the 0x004FB310 precedent). Owner rule 3
++//   (2026-12-18, strong local copies) in its tested in-place form; the owner described the header-body form. Option S: one
++//   retail compiland.
++#include "../src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp b/rebuild/src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp
+index 3f961e7800..d18939e9a2 100644
+--- a/rebuild/src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp
++++ b/rebuild/src/compiled/00/c1/PKCTRRedblackMap_Remove_00c1b7d0.cpp
+@@ -35,7 +35,7 @@ public:
+ };
+ 
+ #pragma auto_inline(off)
+-void CMapNodeAllocator::Release(PKCTRRedblackNode** node)   // same-TU stand-in for the landed body @ 0x00C1B1E0
++inline void CMapNodeAllocator::Release(PKCTRRedblackNode** node)   // same-TU stand-in for the landed body @ 0x00C1B1E0
+ {
+     Free(*node);
+     *node = 0;

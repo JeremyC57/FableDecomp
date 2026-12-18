@@ -1,0 +1,2 @@
+00c1b7d0.new.obj : error LNK2019: unresolved external symbol "public: void __thiscall PKCTRRedblackMap::DeleteFixup(struct PKCTRRedblackMapNode *)" (?DeleteFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z) referenced in function "public: long __thiscall PKCTRRedblackMap::Remove(unsigned long const *)" (?Remove@PKCTRRedblackMap@@QAEJPBK@Z)
+Z:\tmp\claude-0\s\998039617953\scratchpad\codex_review\kits\P1_HTHIN_1\_work\obj\lnk_h_00c1b1e0_ddea6db5d5\lnk.dll : warning LNK4088: image being generated due to /FORCE option; image may not run

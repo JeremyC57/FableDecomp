@@ -1,0 +1,8 @@
+selection	1	1	same
+size	490	490	same
+value	0	0	same
+bytes	68683bad06ad142e4a566e2f5f87078d3544c7e3	68683bad06ad142e4a566e2f5f87078d3544c7e3	same
+relocs	2	2	same
+  reloc	+118	type 6	@_encodepart@20
+  reloc	+125	type 20	__01forward@24
+IDENTICAL

@@ -1,0 +1,3 @@
+symbol	reason
+?GetModifierScalingType@CAppearanceModifierDef@@QBEJXZ	respell_batch: the text census greps `CAppearanceModifierDef::GetModifierScalingType`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0057A43E
+?CalcColourDifference@CEngineSurfaceCompositionManager_Methods@@QAEMABVCRGBColour@@0@Z	respell_batch: the text census greps `CEngineSurfaceCompositionManager_Methods::CalcColourDifference`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00B2AF50

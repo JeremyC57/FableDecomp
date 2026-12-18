@@ -1,0 +1,31 @@
+selection	2	1	DIFF
+size	1624	1624	same
+value	0	0	same
+bytes	5d2e0a21130b9e59603506a452d864a5c0f19b8e	5d2e0a21130b9e59603506a452d864a5c0f19b8e	same
+relocs	25	25	same
+  reloc	+9	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+f3	type 20	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+  reloc	+fd	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+14d	type 6	__real@43000000
+  reloc	+163	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+169	type 6	__real@3c000000
+  reloc	+257	type 20	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+  reloc	+261	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+2b1	type 6	__real@43000000
+  reloc	+2c7	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+2cd	type 6	__real@3c000000
+  reloc	+3ac	type 20	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+  reloc	+3b6	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+40e	type 6	__real@43000000
+  reloc	+424	type 6	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A
+  reloc	+42a	type 6	__real@3c000000
+  reloc	+501	type 20	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z
+  reloc	+553	type 6	__real@43000000
+  reloc	+569	type 6	__real@3c000000
+  reloc	+571	type 6	__real@00000000
+  reloc	+5a2	type 20	?Normalise@C2DVector@@QAEAAV1@XZ
+  reloc	+5ab	type 20	?Normalise@C2DVector@@QAEAAV1@XZ
+  reloc	+5f8	type 6	?GFastOneOverSqrtTable@@3PAKA
+  reloc	+622	type 6	__real@40400000
+  reloc	+62c	type 6	__real@3f000000
+DIFFERENT

@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+0057a43e	?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ	pdb	Ego_r + FableWin name sets; the landed copy rows 0x0057FB86 / 0x0057FBBB / 0x0057FBF0 define it so and their census reference calls 0x0057A43E; the home becomes an Option S thin row of 0x0057FB86 with its leaf leafeq-equal to the HEAD home (respell_batch --hthin)	A
+00b2af50	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z	pdb	Ego_r + FableWin + Ego_d name sets; the landed copy rows 0x00B2B050 / 0x00B2B9B0 define it so and their census reference calls 0x00B2AF50; the home becomes an Option S thin row of 0x00B2B050 with its leaf leafeq-equal to the HEAD home (respell_batch --hthin)	A
