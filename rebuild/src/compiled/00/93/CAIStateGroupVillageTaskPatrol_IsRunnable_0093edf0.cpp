@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnable@CAIStateGroup_VillageTaskPatrol@@UAE_NXZ
 // CAIStateGroup_VillageTaskPatrol::IsRunnable() -- runnable when the task's village lists this creature as a patroller
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0093EDF0, length 65 bytes (+ int3 padding).
@@ -5,16 +6,17 @@
 // +0x14: the component's village thing (+0x10) interface 0x22, or null; the manifest's
 // IS_THING_ALIVE label is propagated),
 // CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the pointer at +0x18), virtual slot 10 (+0x28)
-// on this when that item exists, CTCVillage::HasPatroller(CThing*) @ 0x00658E90 (forwards to the
-// member list at +0x54; "_Umove" is a propagated label) with PBrain->Creature.
+// on this when that item exists, CTCVillage::GetBestPatrolTaskForThing(const CThing&) @ 0x00658E90 (forwards to
+// PatrolTasks +0x54; was the stand-in HasPatroller) with PBrain->Creature.
 // Shape: nested if with the shared `xor al,al` false tail at the end (an early `return false`
 // duplicates the epilogue inline); the village interface is kept in edi; the slot-10 call is a
 // side effect guarded by the pointer at +0x18; the final `!= 0` of the long result is the
 // `neg ; sbb ; neg` idiom (int expression converted to the bool return).
 class CThing;
 
+class CVillageTaskPatrol;
 class CTCVillage { public:
-    long HasPatroller(CThing* creature);        // 0x00658E90
+    CVillageTaskPatrol* GetBestPatrolTaskForThing(const CThing& thing);   // 0x00658E90 (Ego_r.pdb / FableWin.pdb)
 };
 
 struct CTCVillager;
@@ -58,7 +60,7 @@ bool CAIStateGroup_VillageTaskPatrol::IsRunnable()
         if (PTaskThing.GetPItem() != 0)
             OnTaskThingFound();
         CThing* creature = PBrain->Creature;
-        return village->HasPatroller(creature) != 0;
+        return village->GetBestPatrolTaskForThing(*creature) != 0;
     }
     return false;
 }

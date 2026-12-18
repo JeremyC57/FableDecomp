@@ -1567,14 +1567,9 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??_7CDrawQuickAccessIconsPC@NPlayerGui@@6B@	0125a804	00657d60
 ??_7CVillageTaskBase@@6B@	0125a830	00658301
 ?GetTimes@CTCVillage@@QBE_NABUCLongVector@@JAAM1@Z	00658716	00658acb
-?Apply@CClass_00658e90@@QAEXPAX0@Z	0065f856	00658e90
 ?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ	00658e09	00658ea0
 ?GetKindQuery@CThingAICreature@@QAEJXZ	00661ff0	00658f41
 ?Reset@Sweeps@@QAEXXZ	0065fefc	00659085
-?Apply@CClass_006590c4@@QAEXPAX0@Z	00660034	006590c4
-?Apply@CClass_006590d4@@QAEXPAX0@Z	00660062	006590d4
-?Apply@CClass_006590e4@@QAEXPAX0@Z	00660090	006590e4
-?Apply@CClass_006590f4@@QAEXPAX0@Z	006600be	006590f4
 ?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	00614a10	0065914b
 ??0CIntelligentPointer@@QAE@PAVCThing@@@Z	004a96f0	004dabbc
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0065ac0e
@@ -13253,7 +13248,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ	00836da0	0093cb20
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0093dcd0
 ?IsCreatureWithValidMeleeCombatSequence@CCombatPositionMethods@@QAE_NPAVCThingAICreature@@@Z	006e9450	0093dcd0
-?HasPatroller@CTCVillage@@QAEJPAVCThing@@@Z	00658e90	0093edf0
 ?GetSecuritySweepThing@CTCVillage@@QAEPAVCThing@@PAV2@@Z	006590f4	0093fbc0
 ?GetCropField@CTCVillage@@QAEPAVCThing@@PAV2@@Z	006590e4	00940180
 ?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z	00659efc	00940240
@@ -24472,7 +24466,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?GET_UP_FROM_BENCH_ANIM_NAME@?A0x8be6bd9f@@3VCCharString@@A	013bb6e8	00938a10
 ?GET_UP_FROM_CHAIR_ANIM_NAME@?A0x8be6bd9f@@3VCCharString@@A	013bb6e0	00938a10
 ??_7CTaskPointer@@6B@	0128b088	0093e8c0
-?GetTorchTask@CTCVillage@@QAEPAVCVillageTaskTorch@@PAVCThingAICreature@@@Z	006590c4	0093e8c0
 ?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	009107b0	00942d40
 ?FindThings@CThingSearchTools@@QBEXABUCThingFilter_And3@@AAUCThingPtrVector@@@Z	00943830	00942ee0
 ?StandAndAct@CAIStateGroup_TellStory@@QAEXM@Z	00942920	00942ee0
@@ -46200,3 +46193,12 @@ __real@40c90fdb	0128f608	00b4ac10
 ?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	009cbc10	009cbc10
 ?IsCookTime@CTCVillage@@QBE_NXZ	00658b6b	009462a0
 ?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	0065b6dd	0065b6dd
+??$GetBestTaskForThing@VCVillageTaskPatrol@@@CTCVillage@@ABEPAVCVillageTaskPatrol@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z	0065f856	00658e90
+?GetBestTorchTaskForThing@CTCVillage@@QAEPAVCVillageTaskTorch@@ABVCThing@@@Z	006590c4	006590c4
+??$GetBestTaskForThing@VCVillageTaskTorch@@@CTCVillage@@ABEPAVCVillageTaskTorch@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z	00660034	006590c4
+?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z	006590d4	006590d4
+??$GetBestTaskForThing@VCVillageTaskHorn@@@CTCVillage@@ABEPAVCVillageTaskHorn@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z	00660062	006590d4
+?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z	006590e4	006590e4
+??$GetBestTaskForThing@VCVillageTaskPickCrops@@@CTCVillage@@ABEPAVCVillageTaskPickCrops@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z	00660090	006590e4
+?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z	006590f4	006590f4
+??$GetBestTaskForThing@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEPAVCVillageTaskSecuritySweep@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z	006600be	006590f4

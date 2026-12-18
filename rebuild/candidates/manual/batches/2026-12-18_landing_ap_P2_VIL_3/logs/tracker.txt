@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00658e90	split_fixable	->	agree_pdb	1	?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z
+MOVE	006590c4	split_unknown	->	agree_pdb	1	?GetBestTorchTaskForThing@CTCVillage@@QAEPAVCVillageTaskTorch@@ABVCThing@@@Z
+MOVE	006590d4	split_unknown	->	split_fixable	2	?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z
+MOVE	006590e4	split_unknown	->	split_fixable	2	?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z
+MOVE	006590f4	split_unknown	->	split_fixable	2	?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z
+MOVE	0065f856	split_fixable	->	agree_pdb	1	??$GetBestTaskForThing@VCVillageTaskPatrol@@@CTCVillage@@ABEPAVCVillageTaskPatrol@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z
+MOVE	00660034	split_fixable	->	agree_pdb	1	??$GetBestTaskForThing@VCVillageTaskTorch@@@CTCVillage@@ABEPAVCVillageTaskTorch@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z
+MOVE	00660062	split_fixable	->	agree_pdb	1	??$GetBestTaskForThing@VCVillageTaskHorn@@@CTCVillage@@ABEPAVCVillageTaskHorn@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z
+MOVE	00660090	split_fixable	->	agree_pdb	1	??$GetBestTaskForThing@VCVillageTaskPickCrops@@@CTCVillage@@ABEPAVCVillageTaskPickCrops@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z
+MOVE	006600be	split_fixable	->	agree_pdb	1	??$GetBestTaskForThing@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEPAVCVillageTaskSecuritySweep@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

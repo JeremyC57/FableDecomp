@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??0CTaskPointer@@QAE@PAVCVillageTaskTorch@@@Z
+??1CTaskPointer@@UAE@XZ
+??4CTaskPointer@@QAEAAU0@ABU0@@Z
+??_GCTaskPointer@@UAEPAXI@Z
+?GetCreature@CAIStateGroup_VillageTaskTorch@@QBEPAVCThingAICreature@@XZ
+?GetTask@CTaskPointer@@QBEPAVCVillageTaskTorch@@XZ

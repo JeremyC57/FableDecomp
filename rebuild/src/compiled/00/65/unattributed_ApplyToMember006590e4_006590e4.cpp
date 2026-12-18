@@ -1,23 +1,22 @@
 #pragma optimize("s",on)
-// CClass_006590e4::ApplyToMember_006590e4(void*) -- calls the member method @ 0x00660090 with the argument and the address of the member at +0x58
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006590E4, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  lea eax, [ecx + 0x58] ; push eax ; push dword ptr [esp + 8] ; call 0x660090 ; ret 4
-// Tiny-body shape `ApplyToMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CMember;
+// CTCVillage::GetBestCropTaskForThing(const CThing& thing) -- the best PickCrops task for the thing, from CropTasks
+// Leaf: ?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006590E4, 16 bytes: `lea eax,[ecx+0x58] ; push eax ; push [esp+8] ; call 0x00660090 ; ret 4`.
+// Identity (PLAN6 kit P2_VIL_3; was the tiny-body stand-in CClass_006590e4::ApplyToMember_006590e4): Ego_r.pdb / FableWin.pdb
+//   ?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z (Ego_r tc_village.obj, no other retail home); the body is the one call of the landed
+//   CTCVillage::GetBestTaskForThing<CVillageTaskPickCrops> 0x00660090 (Ego_r.pdb name set) on this+0x58, the retail 4-byte
+//   CropTasks list (Ego_r.pdb order TorchTasks, HornTasks, PatrolTasks, CropTasks, SecuritySweepTasks, CrateTasks from +0x4C); the
+//   symbol map places it by position (ref). engine/CTCVillage.h, FABLE_RETAIL_CTCVILLAGE_GETBESTTASKS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_GETBESTTASKS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCVillage.h"
 
-struct CClass_006590e4 {
-    unsigned char _pad[0x58];
-    unsigned char m_member[4];            // +0x58 (opaque)
-    void Apply(void* value, void* member); // 0x00660090
-    void ApplyToMember_006590e4(void* value);
-};
-
-void CClass_006590e4::ApplyToMember_006590e4(void* value)
+CVillageTaskPickCrops* CTCVillage::GetBestCropTaskForThing(const CThing& thing)
 {
-    Apply(value, &m_member);
+    return GetBestTaskForThing(thing, CropTasks);
 }

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CVillageTaskTorch (engine/CVillageTaskTorch.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093e8c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VillageTaskTorch (engine/CAIStateGroup_VillageTaskTorch.h)
+0093e8c0   RELOCATION_MATCH PASS   IsRunnable
+0093edf0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0093edf0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0093edf0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093edf0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093edf0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_VillageTaskPatrol (engine/CAIStateGroup_VillageTaskPatrol.h)
+0093edf0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 2
+  0093e8c0 RELOCATION_MATCH CAIStateGroup_VillageTaskTorch::?IsRunnable@CAIStateGroup_VillageTaskTorch@@UAE_NXZ
+  0093edf0 RELOCATION_MATCH CAIStateGroup_VillageTaskPatrol::?IsRunnable@CAIStateGroup_VillageTaskPatrol@@UAE_NXZ

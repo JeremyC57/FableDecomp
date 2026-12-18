@@ -1,0 +1,10 @@
+# leaf ?IsRunnable@CAIStateGroup_VillageTaskTorch@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CTaskPointer@@QAE@PAVCVillageTaskTorch@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CTaskPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetTask@CTaskPointer@@QBEPAVCVillageTaskTorch@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTaskPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_VillageTaskTorch@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCTaskPointer@@UAEPAXI@Z

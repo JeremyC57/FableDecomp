@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15793 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Apply@CClass_00658e90@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Apply@CClass_006590c4@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Apply@CClass_006590d4@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Apply@CClass_006590e4@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Apply@CClass_006590f4@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyToMember_00658e90@CClass_00658e90@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyToMember_006590c4@CClass_006590c4@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyToMember_006590d4@CClass_006590d4@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyToMember_006590e4@CClass_006590e4@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyToMember_006590f4@CClass_006590f4@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTorchTask@CTCVillage@@QAEPAVCVillageTaskTorch@@PAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasPatroller@CTCVillage@@QAEJPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

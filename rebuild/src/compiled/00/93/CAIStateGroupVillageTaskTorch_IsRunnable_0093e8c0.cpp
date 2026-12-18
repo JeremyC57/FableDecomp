@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0093E8C0, length 318 bytes (plain `ret`, virtual).
 // Callees: CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10 (PTask
 //          assignments through CIntelligentPointer<CVillageTaskTorch> temporaries, vtable 0x0128B088), GFGetPVillageInterface
-//          0x007EE540, CTCVillage torch-task query 0x006590C4 (forwards to 0x00660034 on the village's +0x4c member),
+//          0x007EE540, CTCVillage::GetBestTorchTaskForThing 0x006590C4 (forwards to 0x00660034 on TorchTasks +0x4c),
 //          CTCGraphicAppearance::GetDummyObject 0x004C08C0 (name = the global CCharString 0x013BACA0).
 // Layout: Ego_r.pdb CAIStateGroup_VillageTaskTorch: PTCVillageMember +0x14, PTask +0x18; the task's torch pointer +0x08;
 //          the thing's graphic appearance component cached at +0x64.
@@ -51,7 +51,7 @@ struct CTaskPointer : CBaseIntelligentPointer { // CIntelligentPointer<CVillageT
 class CThingAICreature;
 class CTCVillageMember;
 class CTCVillage { public:
-    CVillageTaskTorch* GetTorchTask(CThingAICreature* creature);   // 0x006590C4
+    CVillageTaskTorch* GetBestTorchTaskForThing(const CThing& thing);   // 0x006590C4 (Ego_r.pdb / FableWin.pdb)
 };
 class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
 class CAIBrain { public:
@@ -80,7 +80,7 @@ bool CAIStateGroup_VillageTaskTorch::IsRunnable()
     PTask = 0;
     CTCVillage* village = ((CTCVillageMember*)PTCVillageMember)->GetPVillage();
     if (village) {
-        PTask = village->GetTorchTask(GetCreature());
+        PTask = village->GetBestTorchTaskForThing(*(CThing*)GetCreature());   // CThingAICreature's CThing base is at +0 (the local model forward-declares CThingAICreature)
         if (PTask.GetTask()) {
             CVillageTaskTorch* task = PTask.GetTask();
             CThing* torch = (CThing*)task->PTorch.GetPItem();

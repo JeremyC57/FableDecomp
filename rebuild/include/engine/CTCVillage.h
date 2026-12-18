@@ -231,6 +231,21 @@ public:
     CVillageTaskPatrol* GetFirstUnAssignedPatrolTask();
 #endif
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_GETBESTTASKS
+    // Opt-in (PLAN6 kit P2_VIL_3, the self rows 0x006590C4..0x006590F4 / 0x00658E90): Ego_r.pdb / FableWin.pdb name the one-call
+    // forwarders ?GetBest<Kind>TaskForThing@CTCVillage@@QAEPAV<Task>@@ABVCThing@@@Z, out of line in retail (`lea eax,[ecx+list] ;
+    // push eax ; push [esp+8] ; call ; ret 4`), each over its retail 4-byte task list (TorchTasks +0x4C, HornTasks +0x50, CropTasks
+    // +0x58, SecuritySweepTasks +0x5C) into the private const member template ??$GetBestTaskForThing@V<Task>@@@CTCVillage@@ABE...
+    // (landed 0x00660034 / 0x00660062 / 0x00660090 / 0x006600BE, Patrol 0x0065F856, CarryCrate 0x0065F884). Declarations only.
+public:
+    CVillageTaskTorch* GetBestTorchTaskForThing(const CThing& thing);                   // 0x006590C4
+    CVillageTaskHorn* GetBestHornTaskForThing(const CThing& thing);                     // 0x006590D4
+    CVillageTaskPickCrops* GetBestCropTaskForThing(const CThing& thing);                // 0x006590E4
+    CVillageTaskSecuritySweep* GetBestSecuritySweepTaskForThing(const CThing& thing);   // 0x006590F4
+private:
+    template<class T> T* GetBestTaskForThing(const CThing& thing, std::list<CCountedPointer<T> >& tasks) const;
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_CRATETASK
     // Chunk 754 (row 0x00943C20 CAIStateGroup_WorkInWarehouse::IsRunnable): Ego_r.pdb / FableWin.pdb
     // ?GetBestCrateTaskForThing@CTCVillage@@QAEPAVCVillageTaskCarryCrate@@ABVCThing@@@Z (retail 0x00658EA0, out of line).

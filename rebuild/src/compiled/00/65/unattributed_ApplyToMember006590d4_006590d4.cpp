@@ -1,23 +1,22 @@
 #pragma optimize("s",on)
-// CClass_006590d4::ApplyToMember_006590d4(void*) -- calls the member method @ 0x00660062 with the argument and the address of the member at +0x50
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006590D4, oracle length 16 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  lea eax, [ecx + 0x50] ; push eax ; push dword ptr [esp + 8] ; call 0x660062 ; ret 4
-// Tiny-body shape `ApplyToMember` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CMember;
+// CTCVillage::GetBestHornTaskForThing(const CThing& thing) -- the best Horn task for the thing, from HornTasks
+// Leaf: ?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006590D4, 16 bytes: `lea eax,[ecx+0x50] ; push eax ; push [esp+8] ; call 0x00660062 ; ret 4`.
+// Identity (PLAN6 kit P2_VIL_3; was the tiny-body stand-in CClass_006590d4::ApplyToMember_006590d4): Ego_r.pdb / FableWin.pdb
+//   ?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z (Ego_r tc_village.obj, no other retail home); the body is the one call of the landed
+//   CTCVillage::GetBestTaskForThing<CVillageTaskHorn> 0x00660062 (Ego_r.pdb name set) on this+0x50, the retail 4-byte
+//   HornTasks list (Ego_r.pdb order TorchTasks, HornTasks, PatrolTasks, CropTasks, SecuritySweepTasks, CrateTasks from +0x4C); the
+//   symbol map places it by position (ref). engine/CTCVillage.h, FABLE_RETAIL_CTCVILLAGE_GETBESTTASKS.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_GETBESTTASKS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCVillage.h"
 
-struct CClass_006590d4 {
-    unsigned char _pad[0x50];
-    unsigned char m_member[4];            // +0x50 (opaque)
-    void Apply(void* value, void* member); // 0x00660062
-    void ApplyToMember_006590d4(void* value);
-};
-
-void CClass_006590d4::ApplyToMember_006590d4(void* value)
+CVillageTaskHorn* CTCVillage::GetBestHornTaskForThing(const CThing& thing)
 {
-    Apply(value, &m_member);
+    return GetBestTaskForThing(thing, HornTasks);
 }

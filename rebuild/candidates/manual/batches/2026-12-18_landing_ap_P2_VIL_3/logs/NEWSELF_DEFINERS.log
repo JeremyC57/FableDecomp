@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 159 landed candidate objects
+orphan check: symbol cache 159 hits, 0 compiled ($S/orphan_cache)
+  ?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBestTorchTaskForThing@CTCVillage@@QAEPAVCVillageTaskTorch@@ABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

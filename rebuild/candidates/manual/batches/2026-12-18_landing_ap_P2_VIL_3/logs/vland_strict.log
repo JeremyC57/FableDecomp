@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00658e90   RELOCATION_MATCH PASS   GetBestPatrolTaskForThing
+006590c4   RELOCATION_MATCH PASS   GetBestTorchTaskForThing
+006590d4   RELOCATION_MATCH PASS   GetBestHornTaskForThing
+006590e4   RELOCATION_MATCH PASS   GetBestCropTaskForThing
+006590f4   RELOCATION_MATCH PASS   GetBestSecuritySweepTaskForThing
+
+WINS: 5
+  00658e90 RELOCATION_MATCH _unattributed::?GetBestPatrolTaskForThing@CTCVillage@@QAEPAVCVillageTaskPatrol@@ABVCThing@@@Z
+  006590c4 RELOCATION_MATCH _unattributed::?GetBestTorchTaskForThing@CTCVillage@@QAEPAVCVillageTaskTorch@@ABVCThing@@@Z
+  006590d4 RELOCATION_MATCH _unattributed::?GetBestHornTaskForThing@CTCVillage@@QAEPAVCVillageTaskHorn@@ABVCThing@@@Z
+  006590e4 RELOCATION_MATCH _unattributed::?GetBestCropTaskForThing@CTCVillage@@QAEPAVCVillageTaskPickCrops@@ABVCThing@@@Z
+  006590f4 RELOCATION_MATCH _unattributed::?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z
