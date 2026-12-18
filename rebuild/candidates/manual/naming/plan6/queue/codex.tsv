@@ -1,0 +1,2543 @@
+unit	route	count	est_moves	notes
+class:C2DVector	D	2	1	D:2
+class:CASoundManager	D	2	1	D:2
+class:CAmbientCube	D	2	1	D:2
+class:CBasePin	D	3	2	D:3
+class:CCoda3DSource	D	2	1	D:2
+class:CCodaContext	X	10	3	X:6 D:4
+class:CCodaEAX	D	2	1	D:2
+class:CCodaSource	D	2	1	D:2
+class:CEngineScreenEffectGlowRenderer	A	3	1	A:2 D:1
+class:CFloatReverbDspEngine	D	1	1	D:1
+class:CFloatReverbParameterTranslator	D	1	1	D:1
+class:CGameDefinitionManager	T1	3	1	T1:2 R2:1
+class:CGameflowScript	R1	1	1	R1:1
+class:CGenericVertex	D	1	1	D:1
+class:CItem	D	2	1	D:2
+class:CJoystickPositionTracker	R1	1	1	R1:1
+class:CList	D	2	1	D:2
+class:CManagedTextureData	D	1	1	D:1
+class:CMediaType	A	2	1	A:1 D:1
+class:CParsedItem	D	1	1	D:1
+class:CPatchTesselationEdgeStrip	N	11	4	N:7 D:3 G:1
+class:CPreTransposedBoneMatrix	D	2	1	D:2
+class:CRegion	S	8	1	S:6 D:2
+class:CRenderTarget	D	2	1	D:2
+class:CSalBaseVoice	D	4	3	D:4
+class:CSalOpenAL	D	1	1	D:1
+class:CSalPlatform	D	7	5	D:7
+class:CSalSw2DVoice	D	1	1	D:1
+class:CSalSwBaseVoice	D	3	2	D:3
+class:CSoundBankLH	D	2	1	D:2
+class:CSoundEmitterLH	D	1	1	D:1
+class:CSoundManagerLH	D	3	2	D:3
+class:CString	D	4	3	D:4
+class:CTCDHeroSuit	D	1	1	D:1
+class:CTCFishing	D	1	1	D:1
+class:CTCFishingSpot	D	1	1	D:1
+class:CTCGuard	D	1	1	D:1
+class:CTCMapwho	D	4	2	D:2 A:1 T1:1
+class:CTCOnHeroPush	D	1	1	D:1
+class:CTCTargetingBase	D	1	1	D:1
+class:CThingNoiseDef	S	3	1	S:2 D:1
+class:CThingObject	H	1	0	H:1
+class:CV_BanditTollScript	H	1	0	H:1
+class:CV_BordelloScript	D	2	1	D:2
+class:CV_StatueMasterScript	D	5	3	D:5
+class:PKSerialiseCParser	D	5	3	D:5
+group:<t>::CCreatureAction_KrakenHighAttackLoop	R1	1	1	R1:1
+group:<t>::CCreatureAction_KrakenHighAttackOutOf	T1	1	0	T1:1
+group:<t>::CCreatureAction_KrakenRoarOutOf	T1	1	0	T1:1
+group:<t>::CGetBestTargetInDirection	T1	1	0	T1:1
+group:<t>::CGetBestTurningAnim	T1	1	0	T1:1
+group:<t>::CShaderStats	R1	3	2	R1:2 T1:1
+group:<t>::CThingFilter_IsAffectedByExplosions	T1	1	0	T1:1
+group:<t>::CThingFilter_IsElectrocutable	R1	1	1	R1:1
+group:<t>::CThingFilter_IsInTargetingRangeAndFOV	T1	1	0	T1:1
+group:<t>::CThingFilter_IsValidTargetForPlayerCreature	T1	1	0	T1:1
+group:<t>::CThingFilter_ViableProjectileAimingTarget	T1	1	0	T1:1
+group:<t>::CThingFindHeightZBelowAt	T1	1	0	T1:1
+group:<t>::iterator	T2	1	0	T2:1
+group:AutoTinyThunkTarget	D	2	1	D:2
+group:Base	D	1	1	D:1
+group:BufferState	D	1	1	D:1
+group:C	D	3	2	D:3
+group:C00434dd0	A	1	0	A:1
+group:C0049d820	H	1	0	H:1
+group:C0049d840	A	1	0	A:1
+group:C004ae9c0	R1	1	1	R1:1
+group:C005bc58b	R1	1	1	R1:1
+group:C005bc58c	T1	1	0	T1:1
+group:C006dd740	H	1	0	H:1
+group:C0072a840	R1	1	1	R1:1
+group:C00787c07	R1	1	1	R1:1
+group:C007e2780	R1	1	1	R1:1
+group:C0094b730	A	1	0	A:1
+group:C009ac9e0	A	1	0	A:1
+group:C009d5230	H	1	0	H:1
+group:C009f8c10	R1	1	1	R1:1
+group:C00ac44c0	D	1	1	D:1
+group:C00af3d90	N	1	0	N:1
+group:C00bd9ab0	H	1	0	H:1
+group:C00bd9ae0	A	1	0	A:1
+group:C00bd9b50	R1	1	1	R1:1
+group:C00be9140	N	1	0	N:1
+group:C00be9150	N	1	0	N:1
+group:C00c1be00	D	1	1	D:1
+group:C00c1be20	D	1	1	D:1
+group:C00c1fef0	D	1	1	D:1
+group:C00c333e0	D	1	1	D:1
+group:C00c377a0	D	1	1	D:1
+group:C00c38350	D	1	1	D:1
+group:C00c3a7a0	D	1	1	D:1
+group:C00c3ab20	D	1	1	D:1
+group:C00c3b0b0	D	1	1	D:1
+group:C00c426e0	D	1	1	D:1
+group:C00c47eb0	D	1	1	D:1
+group:C00c62140	D	1	1	D:1
+group:C00c62340	D	1	1	D:1
+group:C16BitSamplePtr	D	2	1	D:2
+group:C2DAudioObject	D	3	2	D:3
+group:C2DVectorI	D	1	1	D:1
+group:C3DAnimationInfoCalls	A	1	0	A:1
+group:C3DMeshLODInfo_Methods	D	1	1	D:1
+group:C3DMeshObject_00c16050	D	4	2	D:3 L:1
+group:C3DMeshVolume_00c16050	D	3	2	D:3
+group:CAIStateGroupBase_00c3c660	D	2	1	D:2
+group:CAIStateGroupBase_00c54090	D	3	2	D:2 L:1
+group:CAIStateGroupMember_00c54110	D	3	2	D:3
+group:CAIStateGroup_00c1df70	D	2	1	D:2
+group:CAIStateGroup_00ca6a30	N	1	0	N:1
+group:CAIStateGroup_BirdFlyToFood_00c48300	D	1	1	D:1
+group:CAIStateGroup_Derived_00c44580	L	1	0	L:1
+group:CAIStateGroup_JackDragon_Methods	A	1	0	A:1
+group:CAIStateGroup_JackOfBladesBase_00c1c110	D	2	1	D:2
+group:CAInputProcessBase_00c16130	L	2	1	L:1 D:1
+group:CAInputProcess_00c16130	D	2	1	D:2
+group:CAInputProcess_00c48290	D	2	1	D:2
+group:CAbilityTrackLevelDefVector	T1	1	0	T1:1
+group:CActionBase_00c09380	L	1	0	L:1
+group:CActionDoCreatureAction_Methods	N	1	0	N:1
+group:CActionOverheadTalkToThing_Methods	N	1	0	N:1
+group:CActionParamCountedPointer_00c577b0	D	3	2	D:2 L:1
+group:CActionParamCountedPointer_00c5eef0	D	3	2	D:2 L:1
+group:CActionParamString	L	2	1	L:1 D:1
+group:CActionSummonerLightningAttackTarget	D	3	2	D:3
+group:CActionSummonerLightning_00c14dd0	D	2	1	D:2
+group:CAction_00c3dcd0	D	1	1	D:1
+group:CActivationReceptor_00c38b20	D	16	10	D:16
+group:CActivator_00c14d80	D	2	1	D:2
+group:CActivator_00c2bca0	D	2	1	D:2
+group:CActivator_00c36390	D	2	1	D:2
+group:CActivityVector	D	1	1	D:1
+group:CAgentB_00c2c8f0	D	2	1	D:2
+group:CAggregate_00629020	D	1	1	D:1
+group:CAggregate_00629110	D	1	1	D:1
+group:CAggregate_006dd6c0	D	1	1	D:1
+group:CAggregate_00781540	D	1	1	D:1
+group:CAggregate_007a9820	D	1	1	D:1
+group:CAggregate_007ed270	D	1	1	D:1
+group:CAggregate_0092c2e0	D	1	1	D:1
+group:CAggregate_009a8e60	D	1	1	D:1
+group:CAllocateVisitor	D	1	1	D:1
+group:CAllocator	L	1	0	L:1
+group:CAmbientChannel	D	2	1	D:2
+group:CAmbientCube	D	1	1	D:1
+group:CAmbientEmitter	D	4	3	D:4
+group:CAmbientEvent	D	1	1	D:1
+group:CAmbientSource	D	4	3	D:4
+group:CAmbientTrigger	D	3	2	D:3
+group:CAmbientVolumeVisitor	D	2	1	D:2
+group:CAnimatedBlock	N	1	0	N:1
+group:CAnimationEntryPointer	D	1	1	D:1
+group:CAnimationMap	D	1	1	D:1
+group:CAnimationTable_00c199a0	D	4	3	D:4
+group:CAnimationVector	D	1	1	D:1
+group:CArrayBuffer_009cbee0	A	1	0	A:1
+group:CArtResourceSet_00c2d3b0	D	3	2	D:3
+group:CAsyncDecoder_00c48640	D	9	6	D:9
+group:CAsyncThreadLauncher	D	1	1	D:1
+group:CAtmosOwner_00c14820	D	1	1	D:1
+group:CAtmosOwner_00c14930	D	1	1	D:1
+group:CAtmosOwner_00c1e570	D	1	1	D:1
+group:CAttitudeEnabledMap	D	1	1	D:1
+group:CAttitudeMultiplierMap	D	1	1	D:1
+group:CAttractorList	D	1	1	D:1
+group:CAudioBuffer	D	2	1	D:2
+group:CAudioContext	D	8	5	D:7 L:1
+group:CAudioContextBase	D	2	1	D:2
+group:CAudioContextEAX	D	2	1	D:2
+group:CAudioDevice	D	1	1	D:1
+group:CAudioFormat	D	6	4	D:6
+group:CAudioHost_00ca6a30	D	3	2	D:2 N:1
+group:CAudioListener	D	1	1	D:1
+group:CAudioMixer	D	1	1	D:1
+group:CAudioObject	D	13	8	D:13
+group:CAudioObjectBase00caefb0	R1	1	1	R1:1
+group:CAudioObject_00c0aa10	D	1	1	D:1
+group:CAudioObject_00c0ac00	D	1	1	D:1
+group:CAudioObject_00c15f10	D	1	1	D:1
+group:CAudioOwner_00c1e4d0	D	1	1	D:1
+group:CAudioParamBlock	D	2	1	D:2
+group:CAudioPlatform	D	3	2	D:3
+group:CAudioResources	D	1	1	D:1
+group:CAudioSource	D	2	1	D:2
+group:CAudioSystem	D	3	2	D:3
+group:CAudioWorker_00cb0f10	D	3	2	D:2 R1:1
+group:CAugmentationParticleMap	D	1	1	D:1
+group:CAugmentationSoundMap	D	1	1	D:1
+group:CAutoDeleteArray_00c169d0	D	2	1	D:2
+group:CAutoDeleteArray_00c31810	D	2	1	D:2
+group:CAutoMapEntry_00c3baa0	D	1	1	D:1
+group:CAutoMapOwner_00c31560	D	3	2	D:3
+group:CAutoMapOwner_00c31710	D	3	2	D:3
+group:CBankCriteria_00c3b7a0	D	1	1	D:1
+group:CBankFile_Retail	D	6	4	D:6
+group:CBankInfo_009a9900	D	1	1	D:1
+group:CBankInfo_009aa210	D	1	1	D:1
+group:CBankProcessor	D	1	1	D:1
+group:CBankSampleInfo_00c3b850	D	1	1	D:1
+group:CBankSymbolTree	D	1	1	D:1
+group:CBase	D	8	5	D:7 L:1
+group:CBaseInputPin	D	2	1	D:1 N:1
+group:CBaseIntelligentPointer_00c16900	D	1	1	D:1
+group:CBaseOutputPin	D	1	1	D:1
+group:CBasePin	R1	2	2	R1:1 D:1
+group:CBase_0099a2e0_Derived_00ba7f40	D	1	1	D:1
+group:CBase_0099eae0_Derived_004abd40	D	1	1	D:1
+group:CBase_0099eae0_Derived_004ad2a0	D	1	1	D:1
+group:CBase_0099eae0_Derived_00695f80	D	1	1	D:1
+group:CBase_0099eae0_Derived_009eea90	D	1	1	D:1
+group:CBase_0099eae0_Derived_009ef260	D	1	1	D:1
+group:CBase_0099eae0_Derived_00a0a3f0	D	1	1	D:1
+group:CBase_0099eae0_Derived_00a489c0	D	1	1	D:1
+group:CBase_0099eae0_Derived_00a49ea0	D	1	1	D:1
+group:CBase_012b1ab0	D	23	15	D:23
+group:CBasicString_009a07a0	D	1	1	D:1
+group:CBasicString_009a07f0	D	1	1	D:1
+group:CBindingVector	D	1	1	D:1
+group:CBlendOwner	D	2	1	D:2
+group:CBlendedEffectsMap	D	1	1	D:1
+group:CBlock112	D	1	1	D:1
+group:CBlockCacheOwner_00bdf0d0	D	1	1	D:1
+group:CBlurredAttitudesDefVector	D	1	1	D:1
+group:CBoxedWaterPatchVector	D	1	1	D:1
+group:CBufferAndString_009c20c0	D	1	1	D:1
+group:CBufferOwner_004ad930	D	1	1	D:1
+group:CBufferOwner_00553720	D	1	1	D:1
+group:CBufferOwner_00567520	D	1	1	D:1
+group:CBufferOwner_0056dbc0	D	1	1	D:1
+group:CBufferOwner_00616b40	D	1	1	D:1
+group:CBufferOwner_00674aa0	D	1	1	D:1
+group:CBufferOwner_00674be0	D	1	1	D:1
+group:CBufferOwner_00674c10	D	1	1	D:1
+group:CBufferOwner_00674de0	D	1	1	D:1
+group:CBufferOwner_006b6310	D	1	1	D:1
+group:CBufferOwner_00708d70	D	1	1	D:1
+group:CBufferOwner_00709390	D	1	1	D:1
+group:CBufferOwner_0070ac30	D	1	1	D:1
+group:CBufferOwner_00728650	D	1	1	D:1
+group:CBufferOwner_0075f7c0	D	1	1	D:1
+group:CBufferOwner_00764e50	D	1	1	D:1
+group:CBufferOwner_00770020	D	1	1	D:1
+group:CBufferOwner_00771b00	D	1	1	D:1
+group:CBufferOwner_007dc6a0	D	1	1	D:1
+group:CBufferOwner_00828f10	D	1	1	D:1
+group:CBufferOwner_0085e510	D	1	1	D:1
+group:CBufferOwner_0099cdc0	D	1	1	D:1
+group:CBufferOwner_00a4a820	D	1	1	D:1
+group:CBufferOwner_00a72400	D	1	1	D:1
+group:CBufferOwner_00a97e10	D	1	1	D:1
+group:CBufferOwner_00aadf90	D	1	1	D:1
+group:CBufferOwner_00ac3990	D	1	1	D:1
+group:CBufferOwner_00ad4f80	D	1	1	D:1
+group:CBufferOwner_00af70a0	D	1	1	D:1
+group:CBufferOwner_00b22eb0	D	1	1	D:1
+group:CBufferOwner_00b2ed00	D	1	1	D:1
+group:CBufferOwner_00baa030	D	1	1	D:1
+group:CBufferOwner_00bcd9a0	D	1	1	D:1
+group:CBufferOwner_00bd8930	D	1	1	D:1
+group:CBufferOwner_00f38350	D	1	1	D:1
+group:CBufferOwner_00f3b940	D	1	1	D:1
+group:CBufferPair_0070b830	D	1	1	D:1
+group:CBufferPair_00b7ec90	D	1	1	D:1
+group:CBufferTriple_0075bee0	D	1	1	D:1
+group:CBufferTriple_00b6c380	D	1	1	D:1
+group:CBuffer_00c13f60	D	1	1	D:1
+group:CBuffer_00c13f90	D	1	1	D:1
+group:CBuffer_00c14020	D	1	1	D:1
+group:CBuffer_00c14050	D	1	1	D:1
+group:CBuffer_00c29550	D	1	1	D:1
+group:CBuffer_00c29810	D	1	1	D:1
+group:CBuffer_00c29bd0	D	1	1	D:1
+group:CBuffer_00c29c00	D	1	1	D:1
+group:CBuffer_00c29ca0	D	1	1	D:1
+group:CBufferedRangeReader	D	4	3	D:4
+group:CBufferedReader_00cab6d0	G	1	0	G:1
+group:CBuildingList	D	1	1	D:1
+group:CBuildingPointerList	D	1	1	D:1
+group:CByteOwner_007b55b0	D	1	1	D:1
+group:CByteVectorTreePair00ad90c0	D	1	1	D:1
+group:CCPtr	D	2	1	D:2
+group:CCaller_00c0a0a0	D	2	1	D:2
+group:CCaller_00c0a3b0	D	2	1	D:2
+group:CCaller_00c0f4e0	D	2	1	D:2
+group:CCaller_00c0f6e0	D	2	1	D:2
+group:CCaller_00c0f8e0	D	2	1	D:2
+group:CCaller_00c0fae0	D	2	1	D:2
+group:CCaller_00c153a0	D	2	1	D:2
+group:CCaller_00c15450	D	2	1	D:2
+group:CCaller_00c24320	D	2	1	D:2
+group:CCaller_00c243d0	D	2	1	D:2
+group:CCaller_00c24480	D	2	1	D:2
+group:CCaller_00c24940	D	2	1	D:2
+group:CCaller_00c24b40	D	2	1	D:2
+group:CCaller_00c2b030	D	2	1	D:2
+group:CCaller_00c2b0d0	D	2	1	D:2
+group:CCaller_00c2b180	D	2	1	D:2
+group:CCaller_00c2c0d0	D	2	1	D:2
+group:CCaller_00c2ddf0	D	2	1	D:2
+group:CCaller_00c2f980	D	2	1	D:2
+group:CCaller_00c2fbd0	D	2	1	D:2
+group:CCaller_00c2fe20	D	2	1	D:2
+group:CCaller_00c30be0	D	2	1	D:2
+group:CCaller_00c368c0	D	2	1	D:2
+group:CCaller_00c38070	D	2	1	D:2
+group:CCaller_00c3adf0	D	2	1	D:2
+group:CCaller_00c3b380	D	2	1	D:2
+group:CCaller_00c45220	D	2	1	D:2
+group:CCaller_00c46af0	D	2	1	D:2
+group:CCaller_00c47830	D	2	1	D:2
+group:CCaller_00c478e0	D	2	1	D:2
+group:CCategoryVector	D	1	1	D:1
+group:CCategory_Retail	D	5	3	D:3 N:1 T1:1
+group:CChainNode_00c26c10	L	1	0	L:1
+group:CChainNode_00c27070	L	1	0	L:1
+group:CChangeTextList	D	1	1	D:1
+group:CChickenSign	D	1	1	D:1
+group:CChunkedFileChunk_00c347b0	D	2	1	D:1 L:1
+group:CChunkedFileRawDataChunk_Methods	D	1	1	D:1
+group:CChunkedFileRawDataChunk_Retail	D	1	1	D:1
+group:CChunkedFileSuperChunk_Retail	D	1	1	D:1
+group:CClassFactory_Retail	D	1	1	D:1
+group:CClass_004294d1	D	1	1	D:1
+group:CClass_004db7f8	D	1	1	D:1
+group:CClass_004dfa58	D	1	1	D:1
+group:CClass_005121e0	D	1	1	D:1
+group:CClass_00543a80	D	1	1	D:1
+group:CClass_00543a90	D	1	1	D:1
+group:CClass_0054ff70	D	1	1	D:1
+group:CClass_0054ff80	D	1	1	D:1
+group:CClass_00557330	D	1	1	D:1
+group:CClass_0056d030	D	1	1	D:1
+group:CClass_00579260	D	1	1	D:1
+group:CClass_0057f17a	D	1	1	D:1
+group:CClass_005926c0	D	1	1	D:1
+group:CClass_005b15c2	D	1	1	D:1
+group:CClass_005b1fbc	D	1	1	D:1
+group:CClass_005ed260	D	1	1	D:1
+group:CClass_006873d0	D	1	1	D:1
+group:CClass_00687420	D	1	1	D:1
+group:CClass_006a5250	D	1	1	D:1
+group:CClass_006e4b80	D	1	1	D:1
+group:CClass_006f0800	D	1	1	D:1
+group:CClass_00711fd0	R1	1	1	R1:1
+group:CClass_0071efb0	D	1	1	D:1
+group:CClass_007f3b10	D	1	1	D:1
+group:CClass_007f3b60	D	1	1	D:1
+group:CClass_007fcd00	D	1	1	D:1
+group:CClass_008000b0	D	1	1	D:1
+group:CClass_00850800	D	1	1	D:1
+group:CClass_008543b0	N	1	0	N:1
+group:CClass_008d6890	N	1	0	N:1
+group:CClass_008f8160	D	1	1	D:1
+group:CClass_00990180	D	1	1	D:1
+group:CClass_009a9930	D	1	1	D:1
+group:CClass_009aa240	D	1	1	D:1
+group:CClass_00a23fc0	N	1	0	N:1
+group:CClass_00a23ff0	N	1	0	N:1
+group:CClass_00a35f70	D	1	1	D:1
+group:CClass_00c14d70	D	1	1	D:1
+group:CClass_00c19650	D	1	1	D:1
+group:CClass_00c26600	D	1	1	D:1
+group:CClass_00c26620	D	1	1	D:1
+group:CClass_00c266a0	D	1	1	D:1
+group:CClass_00c2a450	D	1	1	D:1
+group:CClass_00c2a460	D	1	1	D:1
+group:CClass_00c2baa0	D	1	1	D:1
+group:CClass_00c2c740	D	1	1	D:1
+group:CClass_00c309e0	D	1	1	D:1
+group:CClass_00c34a40	D	1	1	D:1
+group:CClass_00c34a70	D	1	1	D:1
+group:CClass_00c34a80	D	1	1	D:1
+group:CClass_00c34a90	D	1	1	D:1
+group:CClass_00c34b60	D	1	1	D:1
+group:CClass_00c34b70	D	1	1	D:1
+group:CClass_00c35160	D	1	1	D:1
+group:CClass_00c36230	D	1	1	D:1
+group:CClass_00c36240	D	1	1	D:1
+group:CClass_00c36250	D	1	1	D:1
+group:CClass_00c36c80	D	1	1	D:1
+group:CClass_00c36c90	D	1	1	D:1
+group:CClass_00c36ca0	D	1	1	D:1
+group:CClass_00c36cb0	D	1	1	D:1
+group:CClass_00c37970	D	1	1	D:1
+group:CClass_00c37a10	D	1	1	D:1
+group:CClass_00c3cfb0	D	1	1	D:1
+group:CClass_00c44c40	D	1	1	D:1
+group:CClass_00c46f60	D	1	1	D:1
+group:CClass_00c46f70	D	1	1	D:1
+group:CClass_00c46f80	D	1	1	D:1
+group:CClass_00c5d690	D	1	1	D:1
+group:CClass_00c5e2a0	D	1	1	D:1
+group:CClass_00c6abf0	D	1	1	D:1
+group:CClass_00c71730	D	1	1	D:1
+group:CClass_00ca9120	D	1	1	D:1
+group:CClass_00ca9380	D	1	1	D:1
+group:CClass_00cd2b78	D	1	1	D:1
+group:CClass_00cfcb20	D	1	1	D:1
+group:CClass_00d7dd50	D	1	1	D:1
+group:CClass_00d7f0e0	D	1	1	D:1
+group:CClass_00d8f5b0	D	1	1	D:1
+group:CClass_00d8f6a0	D	1	1	D:1
+group:CClass_00d9e9d0	D	1	1	D:1
+group:CClass_00e2bd50	D	1	1	D:1
+group:CClass_00e4a250	D	1	1	D:1
+group:CClass_00e7bb00	D	1	1	D:1
+group:CClickVisitor_00c102b0	D	2	1	D:1 L:1
+group:CClickable_Retail	D	2	1	D:2
+group:CClock	D	1	1	D:1
+group:CClothingSuitMap_00c19ad0	D	2	1	D:2
+group:CClothingSuitMap_00c19b70	D	2	1	D:2
+group:CClothingSuitMap_00c19c10	D	2	1	D:2
+group:CClothingSuitMap_00c19d90	D	4	3	D:4
+group:CClothingSuitPartMap_00c19cb0	D	2	1	D:2
+group:CClothingSuitPartMap_00c19d20	D	2	1	D:2
+group:CCoda2DSource	D	2	1	D:2
+group:CCoda3DSource	D	1	1	D:1
+group:CCodaEnvironment	D	5	3	D:4 L:1
+group:CCodaFrameStreamer	D	1	1	D:1
+group:CCodaFrameStreamer_00c49650	D	17	11	D:16 L:1
+group:CCodaListener	L	2	1	L:1 D:1
+group:CCodaObject	D	1	1	D:1
+group:CCodaObjectBase	L	3	1	L:1 T2:1 D:1
+group:CCodaObjectList	D	3	2	D:3
+group:CCodaPlayback	D	3	2	D:3
+group:CCodaPlayback_00c49420	D	1	1	D:1
+group:CCodaSource	D	2	1	D:2
+group:CCodaSystem	D	1	1	D:1
+group:CCodaVoice	D	1	1	D:1
+group:CCollectAllItems	D	1	1	D:1
+group:CCollectFreeMatchesA	D	1	1	D:1
+group:CCollectFreeMatchesB	D	1	1	D:1
+group:CCollection_00c0eb70	D	2	1	D:2
+group:CCombFilter	D	1	1	D:1
+group:CCombatAbilityDef_00c0aad0	D	2	1	D:2
+group:CCombatAbilityDef_00c0ab60	D	2	1	D:2
+group:CCombatAbilityStrafeDef_00c0ece0	D	13	8	D:12 L:1
+group:CCombatAbility_Retail	D	1	1	D:1
+group:CCombatEventSource_00c2c7e0	D	3	2	D:3
+group:CCombatGeometry_00c12d50	D	2	1	D:2
+group:CCombatManager_Retail	D	4	2	D:3 A:1
+group:CCombatRenderer	D	3	2	D:3
+group:CCombatStats_00c15d50	D	2	1	D:2
+group:CCombatWheel	D	1	1	D:1
+group:CCombat_00c2ca40	D	2	1	D:2
+group:CCombat_00c2cad0	D	2	1	D:2
+group:CCombatant	D	1	1	D:1
+group:CComponentListMap	D	1	1	D:1
+group:CComponentListObject	D	1	1	D:1
+group:CComponentListOwner_00640460	D	1	1	D:1
+group:CComponentMap	D	1	1	D:1
+group:CComponentPairMap	D	1	1	D:1
+group:CComponentStringMap	D	1	1	D:1
+group:CComponentTrapList	D	1	1	D:1
+group:CCompositeSurfaceCache_Retail	R1	2	1	R1:1 A:1
+group:CCompressedMemoryDataInputStream_Retail	N	2	1	N:1 A:1
+group:CCompressorZlib_Retail	D	1	1	D:1
+group:CConsoleVariable_00c4cc90	D	1	1	D:1
+group:CConsole_Retail	D	2	1	D:1 A:1
+group:CConstraintBase_00c38470	L	2	1	L:1 D:1
+group:CConstraintRepeat_00c38470	D	7	4	D:6 L:1
+group:CContainerA_00c0ece0	D	3	2	D:2 L:1
+group:CContainerA_00c10320	D	3	2	D:2 L:1
+group:CContainerA_00c2a8c0	D	3	2	D:2 L:1
+group:CContainerA_00c2bd90	D	3	2	D:2 L:1
+group:CContainerA_00c44f80	D	3	2	D:2 L:1
+group:CContainerA_00c47340	D	3	2	D:2 L:1
+group:CContainerB_00c0ece0	D	3	2	D:2 L:1
+group:CContainerB_00c2a8c0	D	3	2	D:2 L:1
+group:CContainerB_00c2bd90	L	1	0	L:1
+group:CContainerB_00c44f80	D	3	2	D:2 L:1
+group:CContainerB_00c47340	D	3	2	D:2 L:1
+group:CContainerBase_00c30940	D	2	1	D:2
+group:CContainerBase_00c3ac40	D	2	1	D:2
+group:CContainerBase_00c3b1d0	D	2	1	D:2
+group:CContainerC_00c0ece0	D	3	2	D:2 L:1
+group:CContainerC_00c2a8c0	D	3	2	D:2 L:1
+group:CContainerD_00c0ece0	D	3	2	D:2 L:1
+group:CContainerD_00c2a8c0	L	1	0	L:1
+group:CContainerRoot	L	1	0	L:1
+group:CContainer_00c304f0	L	1	0	L:1
+group:CContainer_00c305e0	L	1	0	L:1
+group:CContainer_00c306d0	L	1	0	L:1
+group:CContainer_00c364a0	D	3	2	D:2 L:1
+group:CContainer_00c37130	D	3	2	D:2 L:1
+group:CContainer_00c37c90	D	3	2	D:2 L:1
+group:CContainer_00c3ac40	L	1	0	L:1
+group:CContainer_00c3b1d0	L	1	0	L:1
+group:CContainmentVolume_Methods	D	3	2	D:3
+group:CControllerDisconnect	D	1	1	D:1
+group:CConversationCameraMap	D	1	1	D:1
+group:CCountedComponentHolder_004ae3e0	D	1	1	D:1
+group:CCountedComponentHolder_007550c0	D	1	1	D:1
+group:CCountedDataOwner005e0de0	D	1	1	D:1
+group:CCountedPointerHolder00696060	D	1	1	D:1
+group:CCountedPointer_00403600	D	1	1	D:1
+group:CCountedPointer_009a42b0	D	1	1	D:1
+group:CCountedPointer_009a6b90	D	1	1	D:1
+group:CCountedPointer_009d6a60	D	1	1	D:1
+group:CCountedPointer_00a0bb40	D	1	1	D:1
+group:CCountedPointer_00a4a910	D	1	1	D:1
+group:CCountedPointer_00a8cb70	D	1	1	D:1
+group:CCountedPointer_00a8d7c0	D	1	1	D:1
+group:CCountedPointer_00ab3640	D	1	1	D:1
+group:CCountedPointer_00ac3a10	D	1	1	D:1
+group:CCountedPointer_00ad5ed0	D	1	1	D:1
+group:CCountedRecord_00a16d70	D	1	1	D:1
+group:CCountedRecord_00a16e50	D	1	1	D:1
+group:CCountedRecord_00a170a0	D	1	1	D:1
+group:CCountedSection_00c5d700	D	1	1	D:1
+group:CCoverMember_00c42d60	D	1	1	D:1
+group:CCrateTaskList	D	1	1	D:1
+group:CCreateEntryVisitor_00c37c40	D	2	1	D:2
+group:CCreatureAction_00629000	D	1	1	D:1
+group:CCreatureAction_007e7fa0	D	1	1	D:1
+group:CCreatureAction_007eaf00	D	1	1	D:1
+group:CCreatureAction_007eb990	D	1	1	D:1
+group:CCreatureAction_007edff0	D	1	1	D:1
+group:CCreatureAction_007ee7a0	D	1	1	D:1
+group:CCreatureAction_0085edf0	D	1	1	D:1
+group:CCreatureAction_00922eb0	D	1	1	D:1
+group:CCreatureAction_00935970	D	1	1	D:1
+group:CCreatureAction_00966890	D	1	1	D:1
+group:CCreatureAction_00968150	D	1	1	D:1
+group:CCreatureAction_00968170	D	1	1	D:1
+group:CCreatureAction_0097d280	D	1	1	D:1
+group:CCreatureAction_KrakenHighAttackInto	N	1	0	N:1
+group:CCreatureAction_KrakenLowChargeLoop	N	2	1	N:1 D:1
+group:CCreatureAction_KrakenLowPoseInto	N	1	0	N:1
+group:CCreatureAction_KrakenRiseUp	N	1	0	N:1
+group:CCreatureAction_KrakenRoarInto	N	1	0	N:1
+group:CCreatureAction_KrakenRoarLoop	D	1	1	D:1
+group:CCreatureAction_SummonerCharge	L	1	0	L:1
+group:CCreatureAction_SummonerChargeOutOf	N	2	1	N:1 R1:1
+group:CCreatureList	D	1	1	D:1
+group:CCrimeMap	D	1	1	D:1
+group:CCriminalStatusMap	D	1	1	D:1
+group:CCritSec	D	1	1	D:1
+group:CCropTaskList	D	2	1	D:2
+group:CDSoundAccelerationQuery	D	1	1	D:1
+group:CDamageQuery_00c19850	D	2	1	D:2
+group:CDamageVisitor_00c44dc0	D	1	1	D:1
+group:CDataBank_Methods	N	1	0	N:1
+group:CDataOutputStream_Methods	D	1	1	D:1
+group:CDeadEntityTree	D	1	1	D:1
+group:CDecodedStream	D	1	1	D:1
+group:CDecoderBase_00c48640	D	5	3	D:5
+group:CDefBase_00c0ece0	L	2	1	L:1 D:1
+group:CDefClassName_007b5590	D	1	1	D:1
+group:CDefMember_004dfac5	D	1	1	D:1
+group:CDefMember_004dfae3	D	1	1	D:1
+group:CDefPointerVector	D	1	1	D:1
+group:CDefaultAllocator_00c166f0	D	4	2	D:3 L:1
+group:CDegradableInfoVector	D	1	1	D:1
+group:CDescriptorOwner_Retail	D	1	1	D:1
+group:CDeviceIndependent	D	1	1	D:1
+group:CDevice_00c1c110	D	2	1	D:2
+group:CDiceController	D	8	5	D:8
+group:CDiceGameState	D	16	10	D:16
+group:CDiceHost_00c08b80	D	3	2	D:3
+group:CDiceQuadBase	L	1	0	L:1
+group:CDiceRuleHolderA	D	3	2	D:2 L:1
+group:CDiceRuleHolderB	D	3	2	D:2 L:1
+group:CDiceRuleHolderBase	D	3	2	D:3
+group:CDiceRuleSet	D	3	2	D:3
+group:CDiceSeedPair	D	1	1	D:1
+group:CDirectSoundDevice_00c53310	D	1	1	D:1
+group:CDiscarder_Retail	D	1	1	D:1
+group:CDispatcherB_00c2c7e0	D	2	1	D:2
+group:CDispatcher_00d97360	D	1	1	D:1
+group:CDispatcher_00d9d8f0	D	1	1	D:1
+group:CDispatcher_00da29b0	D	1	1	D:1
+group:CDispatcher_00dca660	D	1	1	D:1
+group:CDispatcher_00de8300	D	1	1	D:1
+group:CDispatcher_00e39100	D	1	1	D:1
+group:CDispatcher_00ea7610	D	1	1	D:1
+group:CDispatcher_00ec52f0	D	1	1	D:1
+group:CDispatcher_00ed9960	D	1	1	D:1
+group:CDispatcher_00ef8cc0	D	1	1	D:1
+group:CDispatcher_00f06370	D	1	1	D:1
+group:CDisplayElement_00c1d880	L	1	0	L:1
+group:CDistanceFalloff	D	1	1	D:1
+group:CDrawAutoPickups	D	1	1	D:1
+group:CDrawQuickAccessIconsPC	D	2	1	D:2
+group:CDriver	D	1	1	D:1
+group:CDriverGroup	D	3	2	D:3
+group:CDriverMap	D	6	4	D:6
+group:CDspOps	D	2	1	D:2
+group:CEAXBuffer	D	1	1	D:1
+group:CEditControlCentre_00c11950	D	2	1	D:2
+group:CEditControlCentre_00caff70	N	2	1	N:1 D:1
+group:CEditInputProcess_008239d0	D	1	1	D:1
+group:CEmitterOwner_00c33050	D	1	1	D:1
+group:CEmitterVector	T1	1	0	T1:1
+group:CEngineGraphicVector	D	2	1	D:2
+group:CEngineLandscapePatch_00caf680	D	3	2	D:2 N:1
+group:CEnginePrimitiveHandleList	D	1	1	D:1
+group:CEnginePrimitiveHandleVector	T1	1	0	T1:1
+group:CEnginePrimitiveManagerParticleDecalGroupMethods	A	1	0	A:1
+group:CEnginePrimitiveManagerParticleSpriteTrailGroupNativeView	R1	1	1	R1:1
+group:CEnginePrimitiveRenderer2D_00c10e50	D	2	1	D:2
+group:CEnginePrimitiveRenderer_Methods	HELD	1	0	HELD:1
+group:CEnginePrimitiveTypeInfoOwned_00ca4f40	L	4	2	L:4
+group:CEngineScene_00bdc4f0	R1	1	1	R1:1
+group:CEngineScreenEffectDisplacementRenderer_Render	A	1	0	A:1
+group:CEngineWaterBackgroundSubPatch_Methods	D	1	1	D:1
+group:CEntityScriptBinding<>	T2	1	0	T2:1
+group:CEntryArray_012b7d50	D	1	1	D:1
+group:CEntryHost_00c37990	D	2	1	D:2
+group:CEntryHost_00c37b90	D	1	1	D:1
+group:CEntryLayers_0086bde0	D	1	1	D:1
+group:CEntryList	D	3	2	D:2 L:1
+group:CEntryListOwner_004ad8d0	D	1	1	D:1
+group:CEntryListOwner_00b98230	D	1	1	D:1
+group:CEntryTable_00befbc0	D	2	1	D:2
+group:CEntryVectorOwner_00a2ad10	D	1	1	D:1
+group:CEntryVector_00b29680	D	1	1	D:1
+group:CEntry_00c2bb10	D	4	3	D:4
+group:CEntry_00c31710	D	1	1	D:1
+group:CEnumMediaTypes	L	1	0	L:1
+group:CEnvironmentThemeDefArray	D	1	1	D:1
+group:CEventBase_Derived_006a07a0	G	1	0	G:1
+group:CEventBase_Derived_00811d10	G	1	0	G:1
+group:CEventBase_Derived_0083cf70	G	1	0	G:1
+group:CEventBase_Derived_0084ae50	G	1	0	G:1
+group:CEventBase_Derived_0084afe0	G	1	0	G:1
+group:CEventBase_Derived_0084b0d0	G	1	0	G:1
+group:CEventBase_Derived_0087ff30	G	1	0	G:1
+group:CEventContainer	L	1	0	L:1
+group:CEventQueue_00c08940	D	2	1	D:2
+group:CEventRecord	D	2	1	D:2
+group:CEventScript	D	3	2	D:3
+group:CEventShownItem	N	1	0	N:1
+group:CEventSubscription_00c239b0	D	5	3	D:4 L:1
+group:CEventSubscription_00c23e00	D	7	3	D:4 T2:2 L:1
+group:CEventSubscription_00c24050	D	5	3	D:4 L:1
+group:CEventTriggerRef	D	3	2	D:3
+group:CExplosionRingVector	D	1	1	D:1
+group:CExpressionMap	D	1	1	D:1
+group:CFactory	D	1	1	D:1
+group:CFactoryProduct_10101	D	2	1	D:2
+group:CFactoryProduct_10102	D	1	1	D:1
+group:CFactoryProduct_10103	D	1	1	D:1
+group:CFactoryProduct_10201	D	2	1	D:2
+group:CFactoryProduct_10202	D	2	1	D:2
+group:CFactoryProduct_10203	D	3	2	D:3
+group:CFactoryProduct_20101	D	2	1	D:2
+group:CFactoryProduct_20102	D	2	1	D:2
+group:CFactoryProduct_20103	D	3	2	D:3
+group:CFactoryProduct_20201	D	2	1	D:2
+group:CFactoryProduct_20202	D	2	1	D:2
+group:CFactoryProduct_20203	D	3	2	D:3
+group:CFactory_00c2cad0	D	3	2	D:3
+group:CFader	D	4	3	D:4
+group:CFibreException	D	1	1	D:1
+group:CFileVisitor	D	4	2	D:2 L:2
+group:CFindKey_00c2bb10	D	1	1	D:1
+group:CFisticuffsMember	D	1	1	D:1
+group:CFixedArray	D	1	1	D:1
+group:CFlagOverride	D	1	1	D:1
+group:CFlagOwner_006d4cc0	D	1	1	D:1
+group:CFloatPair	D	2	1	D:2
+group:CFontOwner_0098c560	D	1	1	D:1
+group:CFoo	D	1	1	D:1
+group:CForwarder_00433d75	D	1	1	D:1
+group:CForwarder_004855f1	D	1	1	D:1
+group:CForwarder_004939aa	D	1	1	D:1
+group:CForwarder_00493c58	D	1	1	D:1
+group:CForwarder_004dbf08	D	1	1	D:1
+group:CForwarder_004dd6d4	D	1	1	D:1
+group:CForwarder_004dd860	D	1	1	D:1
+group:CForwarder_0053cc90	D	1	1	D:1
+group:CForwarder_00579044	D	1	1	D:1
+group:CForwarder_005790e7	D	1	1	D:1
+group:CForwarder_0057f62d	D	1	1	D:1
+group:CForwarder_0057f929	D	1	1	D:1
+group:CForwarder_0057f97d	D	1	1	D:1
+group:CForwarder_00592d0a	D	1	1	D:1
+group:CForwarder_00592d22	D	1	1	D:1
+group:CForwarder_00592d68	D	1	1	D:1
+group:CForwarder_00592e2b	D	1	1	D:1
+group:CForwarder_005939c7	D	1	1	D:1
+group:CForwarder_00593ebb	D	1	1	D:1
+group:CForwarder_005ba81b	D	1	1	D:1
+group:CForwarder_005c13f9	D	1	1	D:1
+group:CForwarder_005c1489	D	1	1	D:1
+group:CForwarder_005f823b	D	1	1	D:1
+group:CForwarder_005f8250	D	1	1	D:1
+group:CForwarder_005f82fb	D	1	1	D:1
+group:CForwarder_005f8310	D	1	1	D:1
+group:CForwarder_005f870c	D	1	1	D:1
+group:CForwarder_005f8721	D	1	1	D:1
+group:CForwarder_005f8c0a	D	1	1	D:1
+group:CForwarder_005f8dfd	D	1	1	D:1
+group:CForwarder_005f8e58	D	1	1	D:1
+group:CForwarder_005f911d	D	1	1	D:1
+group:CForwarder_00655705	D	1	1	D:1
+group:CForwarder_00655df6	D	1	1	D:1
+group:CForwarder_00655e0b	D	1	1	D:1
+group:CForwarder_00655e2b	D	1	1	D:1
+group:CForwarder_00655e40	D	1	1	D:1
+group:CForwarder_00788fe6	D	1	1	D:1
+group:CForwarder_00cd2eb6	D	1	1	D:1
+group:CForwarder_00cd3119	D	1	1	D:1
+group:CFourierAnalysis	D	2	1	D:2
+group:CFrameData	R1	1	1	R1:1
+group:CFrameData_004aecf0	D	1	1	D:1
+group:CFrameStack	D	2	1	D:2
+group:CFrontendGameComponent_00494440	D	1	1	D:1
+group:CFrontendGameComponent_00494470	D	1	1	D:1
+group:CFrontendGameComponent_00494480	D	1	1	D:1
+group:CFrontendGameComponent_00494490	D	1	1	D:1
+group:CFrontendGameComponent_004944a0	D	1	1	D:1
+group:CFrontendGameComponent_004944b0	D	1	1	D:1
+group:CFrontendGameComponent_004944e0	D	1	1	D:1
+group:CGameActionMap	D	1	1	D:1
+group:CGameCameraManager_Methods	D	1	1	D:1
+group:CGameDefinitionManager	D	1	1	D:1
+group:CGameScriptInterface_Methods	D	2	1	D:2
+group:CGenericList<>	T2	4	1	T2:2 T1:2
+group:CGetBestTargetInDirection	D	1	1	D:1
+group:CGraphicFrameData	D	2	1	D:2
+group:CGridCornerAccumulator	D	2	1	D:2
+group:CGridCursor	D	4	3	D:4
+group:CGridCursorVisitor	L	1	0	L:1
+group:CGridCursorWorld	D	1	1	D:1
+group:CGuiControlListBox	D	1	1	D:1
+group:CHLRvbParams	D	1	1	D:1
+group:CHTE_Executioner_00c0e980	D	2	1	D:2
+group:CHTE_Executioner_00c14ca0	D	2	1	D:2
+group:CHTE_Executioner_00c14d00	D	2	1	D:2
+group:CHTE_Executioner_00c2c970	D	2	1	D:2
+group:CHTE_Executioner_00c2c9d0	D	2	1	D:2
+group:CHandleBasedMemoryPool_Methods	D	2	1	D:2
+group:CHandleOwner_00c5e630	D	1	1	D:1
+group:CHandleOwner_00c62180	D	1	1	D:1
+group:CHandleOwner_00c62460	D	1	1	D:1
+group:CHandleTable_00c49650	D	1	1	D:1
+group:CHandle_007b55c0	D	1	1	D:1
+group:CHandle_0083ce50	D	1	1	D:1
+group:CHandler_00c08940	D	2	1	D:2
+group:CHasteMultiplierMap	D	1	1	D:1
+group:CHeroExperience_00c19760	D	2	1	D:2
+group:CHeroMarriageInfoVector	D	1	1	D:1
+group:CHeroStatsBlock_00578797	A	1	0	A:1
+group:CHitLocation	D	1	1	D:1
+group:CHobbeTorrent	D	1	1	D:1
+group:CHornTaskList	D	2	1	D:2
+group:CHousePositionVector	D	1	1	D:1
+group:CIVPointerRecord	D	1	1	D:1
+group:CIndexBuffer_00c3df10	D	1	1	D:1
+group:CIndexMap_00c3ab50	D	1	1	D:1
+group:CIndexMap_00c3b160	D	1	1	D:1
+group:CIndexedArray_CCharString	D	1	1	D:1
+group:CInitialiser	D	2	1	D:2
+group:CInputEventPackageVector	D	2	1	D:2
+group:CInputObject_00c48290	D	2	1	D:2
+group:CInstance	D	13	8	D:13
+group:CInstanceManager	D	6	4	D:6
+group:CInstanceRegistry	D	2	1	D:2
+group:CIntelligentPointer	D	1	1	D:1
+group:CIntelligentPointer_00c168b0	D	2	1	D:2
+group:CIntelligentPointer_00c16900	D	2	1	D:2
+group:CIntelligentPointer_00c1fcc0	L	2	1	L:1 D:1
+group:CIntelligentPointer_00c1fd60	L	2	1	L:1 D:1
+group:CIntelligentPointer_00c1fe00	L	2	1	L:1 D:1
+group:CIntelligentPointer_01238c6c	D	2	1	D:2
+group:CIntelligentPointer_CThing	D	1	1	D:1
+group:CInterfaceList	D	1	1	D:1
+group:CInterpolatedFloat	D	1	1	D:1
+group:CInventorySetup_00c09110	D	3	2	D:3
+group:CIsNotThing_00806820	T2	1	0	T2:1
+group:CItem	D	1	1	D:1
+group:CItemAction	D	1	1	D:1
+group:CItemCalls	T1	1	0	T1:1
+group:CItemCollectionOwner_00c09c90	D	1	1	D:1
+group:CItemCollectionOwner_00c09f80	D	1	1	D:1
+group:CItemCollectionOwner_00c0a1b0	D	1	1	D:1
+group:CItemCollectionOwner_00c0f5d0	D	1	1	D:1
+group:CItemCollectionOwner_00c0f7d0	D	1	1	D:1
+group:CItemCollectionOwner_00c0f9d0	D	1	1	D:1
+group:CItemCollectionOwner_00c0fc00	D	1	1	D:1
+group:CItemCollectionOwner_00c15540	D	1	1	D:1
+group:CItemCollectionOwner_00c156a0	D	1	1	D:1
+group:CItemCollectionOwner_00c232d0	D	1	1	D:1
+group:CItemCollectionOwner_00c24570	D	1	1	D:1
+group:CItemCollectionOwner_00c246d0	D	1	1	D:1
+group:CItemCollectionOwner_00c24830	D	1	1	D:1
+group:CItemCollectionOwner_00c24a30	D	1	1	D:1
+group:CItemCollectionOwner_00c24c80	D	1	1	D:1
+group:CItemCollectionOwner_00c24de0	D	1	1	D:1
+group:CItemCollectionOwner_00c24f40	D	1	1	D:1
+group:CItemCollectionOwner_00c2b270	D	1	1	D:1
+group:CItemCollectionOwner_00c2b3d0	D	1	1	D:1
+group:CItemCollectionOwner_00c2b530	D	1	1	D:1
+group:CItemCollectionOwner_00c2b6c0	D	1	1	D:1
+group:CItemCollectionOwner_00c2c1c0	D	1	1	D:1
+group:CItemCollectionOwner_00c2c310	D	1	1	D:1
+group:CItemCollectionOwner_00c2cdc0	D	1	1	D:1
+group:CItemCollectionOwner_00c2deb0	D	1	1	D:1
+group:CItemCollectionOwner_00c2fee0	D	1	1	D:1
+group:CItemCollectionOwner_00c30030	D	1	1	D:1
+group:CItemCollectionOwner_00c30180	D	1	1	D:1
+group:CItemCollectionOwner_00c30ca0	D	1	1	D:1
+group:CItemCollectionOwner_00c36980	D	1	1	D:1
+group:CItemCollectionOwner_00c374c0	D	1	1	D:1
+group:CItemCollectionOwner_00c38130	D	1	1	D:1
+group:CItemCollectionOwner_00c3aeb0	D	1	1	D:1
+group:CItemCollectionOwner_00c3b440	D	1	1	D:1
+group:CItemCollectionOwner_00c452f0	D	1	1	D:1
+group:CItemCollectionOwner_00c45440	D	1	1	D:1
+group:CItemCollectionOwner_00c46bb0	D	1	1	D:1
+group:CItemCollectionOwner_00c479a0	D	1	1	D:1
+group:CItemCollectionOwner_00c47af0	D	1	1	D:1
+group:CItemDispatcher	D	1	1	D:1
+group:CItemGridTable_012b501c	D	4	3	D:4
+group:CItemList	L	2	1	L:1 D:1
+group:CItemManager_00c26de0	D	2	1	D:2
+group:CItemOwner_00798d50	D	1	1	D:1
+group:CItemOwner_008bd5e0	T2	1	0	T2:1
+group:CItemOwner_008bd640	T2	1	0	T2:1
+group:CItemOwner_008bd670	T2	1	0	T2:1
+group:CItemOwner_008bd6a0	T2	1	0	T2:1
+group:CItemOwner_008bd6d0	T2	1	0	T2:1
+group:CItemOwner_008bd700	T2	1	0	T2:1
+group:CItemOwner_008bd730	T2	1	0	T2:1
+group:CItemOwner_008bd760	T2	1	0	T2:1
+group:CItemOwner_008bd790	T2	1	0	T2:1
+group:CItemOwner_008ceab0	T2	1	0	T2:1
+group:CItemOwner_00969730	T2	1	0	T2:1
+group:CItemTable	D	3	2	D:2 L:1
+group:CItemVector	D	1	1	D:1
+group:CItemVisitor	L	1	0	L:1
+group:CItem_Methods	R2	2	1	R2:1 D:1
+group:CIterator_007f7930	D	1	1	D:1
+group:CKeyCamera	D	1	1	D:1
+group:CKeyedTreeBase	D	7	5	D:7
+group:CKeyedVectorVector_00728f80	D	1	1	D:1
+group:CKilledThing_008f5c20	N	1	0	N:1
+group:CKsObject	L	2	1	L:1 D:1
+group:CLTextTreeWalkThrough	D	1	1	D:1
+group:CLandscapeBackgroundPatchMethods	D	3	2	D:2 R1:1
+group:CLandscapeBackgroundTreeNodeCalls	R1	1	1	R1:1
+group:CLevitatedItemList	D	1	1	D:1
+group:CLibpkObject1D8	D	2	1	D:2
+group:CLibpkStateA4	D	1	1	D:1
+group:CLibraryObject_Retail	D	3	2	D:2 R1:1
+group:CLifetimeRef_00c26060	D	1	1	D:1
+group:CLightningBranchVector	D	1	1	D:1
+group:CLimitedMixBuffer	D	2	1	D:1 N:1
+group:CLimiter	L	1	0	L:1
+group:CLineSegment_00724950	D	1	1	D:1
+group:CLink_012b4018	L	1	0	L:1
+group:CLink_012b402c	L	1	0	L:1
+group:CLipSyncDataBank_0075e460	D	1	1	D:1
+group:CListImpl	D	6	4	D:6
+group:CListMember_00a21250	D	1	1	D:1
+group:CList_004406a0	D	1	1	D:1
+group:CList_006d4cd0	D	1	1	D:1
+group:CList_00c08c50	D	3	2	D:3
+group:CListenerState	D	4	3	D:4
+group:CListenerStateFactory	D	1	1	D:1
+group:CListener_00c21ba0	L	1	0	L:1
+group:CLoadLog	D	5	3	D:5
+group:CLoadedMesh_00ad88c0	G	1	0	G:1
+group:CLoaderCalls	A	1	0	A:1
+group:CLocalDetailCacheMap_00b6d600	A	1	0	A:1
+group:CLocalDetailPlacementGrid_00987eb0	D	1	1	D:1
+group:CLocalDetailPlacementGrid_00b8ea80	D	1	1	D:1
+group:CLocalDetailRenderer	A	2	1	A:2
+group:CLockedAudioObject00cafd90	R1	1	1	R1:1
+group:CLockedFlagOwner_00c11180	D	1	1	D:1
+group:CLockedFlagOwner_00c111c0	D	1	1	D:1
+group:CLockedFlagOwner_00c14b20	D	1	1	D:1
+group:CLockedUpdater_00caf820	N	2	1	N:1 D:1
+group:CLockedValueOwner_00c15fc0	D	1	1	D:1
+group:CLongArray	D	1	1	D:1
+group:CLongKeyedWideRecordMap006bf500	D	1	1	D:1
+group:CMailbox	T2	1	0	T2:1
+group:CMailboxPort_00c39af0	D	2	1	D:2
+group:CMailboxQueue	D	4	3	D:4
+group:CMailboxQueue_00c26cd0	D	2	1	D:2
+group:CMailboxQueue_00c27130	D	2	1	D:2
+group:CMailboxQueue_00c48960	D	2	1	D:2
+group:CMailboxQueue_00c48a00	D	2	1	D:2
+group:CMailboxQueue_00c48aa0	D	2	1	D:2
+group:CMailboxQueue_00c48b40	D	2	1	D:2
+group:CMailboxQueue_00c48be0	D	2	1	D:2
+group:CMailboxQueue_00c48c80	D	2	1	D:2
+group:CMailboxQueue_00c4bd70	D	2	1	D:2
+group:CMailbox_00c1db60	D	2	1	D:2
+group:CMailbox_00c48860	D	4	2	D:3 HELD:1
+group:CMailbox_00c49ff0	D	3	2	D:3
+group:CManager_00c3e730	D	2	1	D:2
+group:CMapBrushApplier_00820c90	D	1	1	D:1
+group:CMapBrushList_0081e9f0	D	1	1	D:1
+group:CMapLongComboMultiplierData	D	1	1	D:1
+group:CMapOwner_00b282b0	D	1	1	D:1
+group:CMapOwner_00b36b20	D	1	1	D:1
+group:CMapStatIncreasePerHitType	D	1	1	D:1
+group:CMapsAndRegionsDialog	D	1	1	D:1
+group:CMarkedBufferOwner	D	2	1	D:2
+group:CMarkerList	D	1	1	D:1
+group:CMarkerPointerList	D	1	1	D:1
+group:CMarkerRecord_00806360	D	1	1	D:1
+group:CMarriageList	D	2	1	D:2
+group:CMasterObject_00c4c370	D	3	2	D:3
+group:CMasterObject_00c4c7a0	D	6	4	D:6
+group:CMasterObject_00c4c8b0	D	17	11	D:17
+group:CMaster_00c4d340	D	1	1	D:1
+group:CMaterialChunkMethods	T2	1	0	T2:1
+group:CMatrix34_Retail	D	2	1	D:2
+group:CMediaGraphOwner_00ca5170	N	1	0	N:1
+group:CMediaSample	L	1	0	L:1
+group:CMember12_00453309	D	1	1	D:1
+group:CMemberHandler_00c08940	D	9	6	D:9
+group:CMemberN	D	1	1	D:1
+group:CMember_00453429	D	1	1	D:1
+group:CMember_004df974	D	1	1	D:1
+group:CMemoryAllocatorBaseMethods	D	1	1	D:1
+group:CMemoryAllocatorFixedSizeChunks	A	1	0	A:1
+group:CMemoryArena	D	1	1	D:1
+group:CMemorySample	D	2	1	D:2
+group:CMemoryStream	D	1	1	D:1
+group:CMeshData	A	1	0	A:1
+group:CMeshInfoOwner_00b9ce10	D	1	1	D:1
+group:CMeshVolumeMap	D	1	1	D:1
+group:CMesh_00c161a0	D	3	2	D:3
+group:CMessageEvent	D	1	1	D:1
+group:CMessageEventThingFilter	D	2	1	D:2
+group:CMixBuffer	D	1	1	D:1
+group:CMixerHandle	D	1	1	D:1
+group:CMixerStream	D	1	1	D:1
+group:CModeIntangiblePointer_00743a40	G	1	0	G:1
+group:CModifierEntryVectorVector	D	1	1	D:1
+group:CMorphPairVector20	D	1	1	D:1
+group:CMorphableNode_00c185b0	D	18	12	D:18
+group:CMulti_004298f3	D	2	1	D:2
+group:CMulti_0042990f	D	2	1	D:2
+group:CMulti_0042992b	D	2	1	D:2
+group:CMulti_009d8180	G	1	0	G:1
+group:CMulti_00a555c0	D	1	1	D:1
+group:CMulti_00b38d10	G	1	0	G:1
+group:CMulti_00b4a4a0	G	1	0	G:1
+group:CMulti_00b866a0	G	1	0	G:1
+group:CMulti_00bdaf60	G	1	0	G:1
+group:CNPCNameMapTree	D	1	1	D:1
+group:CName	D	1	1	D:1
+group:CNameTable_00c0aa40	D	3	2	D:3
+group:CNameTable_00c0ac30	D	3	2	D:3
+group:CNamedBufferRecord_009b6c50	D	1	1	D:1
+group:CNamedOwner_00a0b6e0	D	1	1	D:1
+group:CNamedPointee_00abf0c0	G	1	0	G:1
+group:CNamedQuery_00da5c30	D	1	1	D:1
+group:CNamedQuery_00dd6a00	D	1	1	D:1
+group:CNamedQuery_00de1990	D	1	1	D:1
+group:CNamedQuery_00de1b00	D	1	1	D:1
+group:CNamedQuery_00e4a000	D	1	1	D:1
+group:CNamedQuery_00e4a990	D	1	1	D:1
+group:CNamedQuery_00ea0ab0	D	1	1	D:1
+group:CNamedQuery_00eb7990	D	1	1	D:1
+group:CNamedQuery_00ecb080	D	1	1	D:1
+group:CNamedRange_0055dee0	D	1	1	D:1
+group:CNamedRecord_00ab3520	D	1	1	D:1
+group:CNamedSet	D	2	1	D:2
+group:CNamedValue_0049cfe0	D	1	1	D:1
+group:CNamedValue_00751590	D	1	1	D:1
+group:CNarrowWideStringPair_00527de0	D	1	1	D:1
+group:CNavBlockedQuadTreeNode_009f76c0	D	1	1	D:1
+group:CNavigationHost_00c13310	D	4	3	D:4
+group:CNavigatorStateMessage	D	1	1	D:1
+group:CNavigatorSwitch	D	4	3	D:4
+group:CNested	A	1	0	A:1
+group:CNodeAllocator	L	1	0	L:1
+group:CNodeBase_00c26c10	D	1	1	D:1
+group:CNodePool	D	6	4	D:6
+group:CNodeVisitor_00c19d90	D	2	1	D:1 L:1
+group:CNullAudioStream	D	1	1	D:1
+group:CObjectBufferRecord_00a5e7b0	D	1	1	D:1
+group:CObjectList	D	1	1	D:1
+group:CObjectMap	D	1	1	D:1
+group:CObjectPointerList	D	1	1	D:1
+group:CObjectTypeCollection	R1	1	1	R1:1
+group:CObject_0043c3c0	D	1	1	D:1
+group:CObject_0043f3a0	D	1	1	D:1
+group:CObject_00526010	D	1	1	D:1
+group:CObject_009ea320	D	1	1	D:1
+group:CObject_00a377a0	D	1	1	D:1
+group:CObject_00a989a0	D	1	1	D:1
+group:CObject_00a989e0	D	1	1	D:1
+group:CObject_00a9c8c0	D	1	1	D:1
+group:CObject_00a9c930	D	1	1	D:1
+group:CObject_00c0e7e0	D	2	1	D:2
+group:CObject_00c2cb80	D	2	1	D:2
+group:CObject_00c44b40	D	1	1	D:1
+group:CObservable	D	1	1	D:1
+group:COggVorbisStream	D	1	1	D:1
+group:COk	D	1	1	D:1
+group:COpinionDeedReactionDefVector	D	1	1	D:1
+group:COpinionState_00c37c90	L	1	0	L:1
+group:COptionalHandler_00c08940	D	1	1	D:1
+group:COrbitState	N	1	0	N:1
+group:COrientedEngineObject	D	1	1	D:1
+group:COwnedDevice	D	1	1	D:1
+group:COwnerPart_00c44eb0	D	1	1	D:1
+group:COwner_004aa7f0	D	1	1	D:1
+group:COwner_004ad650	D	1	1	D:1
+group:COwner_00517650	D	1	1	D:1
+group:COwner_00527170	D	1	1	D:1
+group:COwner_006b55a0	D	1	1	D:1
+group:COwner_006c4a00	D	1	1	D:1
+group:COwner_006c4d70	D	1	1	D:1
+group:COwner_006c5110	D	1	1	D:1
+group:COwner_006ef360	D	1	1	D:1
+group:COwner_00768910	D	1	1	D:1
+group:COwner_00782c80	D	1	1	D:1
+group:COwner_007eeb80	D	1	1	D:1
+group:COwner_007eeb90	D	1	1	D:1
+group:COwner_00a0d260	D	1	1	D:1
+group:COwner_00a30e20	D	1	1	D:1
+group:CPKArray	D	2	1	D:2
+group:CPKDecompressedStream	D	3	2	D:3
+group:CPKList	D	1	1	D:1
+group:CPKRiffReader_00c427d0	D	2	1	D:2
+group:CPKSubRecordA	D	4	3	D:4
+group:CPKSubRecordB	D	4	3	D:4
+group:CPKSubRecordC	D	4	3	D:4
+group:CPKVoiceHandle	D	2	1	D:2
+group:CPKVoiceParams	D	1	1	D:1
+group:CPODVector_00701e40	D	1	1	D:1
+group:CPSCDecalRenderer	R1	1	1	R1:1
+group:CPackedBlockAllocator	D	1	1	D:1
+group:CPackedNormalOwner_00be6790	D	1	1	D:1
+group:CPackedNormalOwner_00be8b50	D	1	1	D:1
+group:CPackedNormalOwner_00be8df0	D	1	1	D:1
+group:CPackedNormalOwner_00bfdf60	D	1	1	D:1
+group:CPackedVectorInterpolator_00afe320	D	1	1	D:1
+group:CPairCounted_004480d0	D	1	1	D:1
+group:CPairCounted_004ac780	D	1	1	D:1
+group:CPairCounted_005533d0	D	1	1	D:1
+group:CPairCounted_005667e0	D	1	1	D:1
+group:CPairCounted_0069d000	D	1	1	D:1
+group:CPairCounted_00738780	D	1	1	D:1
+group:CPairCounted_008249f0	D	1	1	D:1
+group:CPairCounted_00a2a760	D	1	1	D:1
+group:CPairCounted_00ad1b60	D	1	1	D:1
+group:CPairCounted_00ad2640	D	1	1	D:1
+group:CPairCounted_00ad33e0	D	1	1	D:1
+group:CPairCounted_00ae9770	D	1	1	D:1
+group:CPairCounted_00b440a0	D	1	1	D:1
+group:CPairCounted_00b8f220	D	1	1	D:1
+group:CPairCounted_00b96860	D	1	1	D:1
+group:CPair_00c1d780	D	2	1	D:2
+group:CPair_00c386a0	D	2	1	D:2
+group:CPair_00c386f0	D	2	1	D:2
+group:CPair_00c38740	D	2	1	D:2
+group:CPair_00c38790	D	2	1	D:2
+group:CPair_00c387e0	D	2	1	D:2
+group:CPair_00c487b0	D	2	1	D:2
+group:CPanel	D	2	1	D:2
+group:CParam_012b1b70	D	2	1	D:1 L:1
+group:CParam_012b1c88	D	2	1	D:1 L:1
+group:CParam_012b1d44	D	2	1	D:1 L:1
+group:CParam_012b2348	D	2	1	D:1 L:1
+group:CParam_012b2398	D	2	1	D:1 L:1
+group:CParam_012b23e8	D	2	1	D:1 L:1
+group:CParam_012b2438	D	2	1	D:1 L:1
+group:CParam_012b283c	D	2	1	D:1 L:1
+group:CParam_012b28c8	D	2	1	D:1 L:1
+group:CParam_012b28d0	D	2	1	D:1 L:1
+group:CParam_012b3aac	D	2	1	D:1 L:1
+group:CParam_012b3ab4	D	2	1	D:1 L:1
+group:CParam_012b3abc	D	2	1	D:1 L:1
+group:CParam_012b3ba0	D	2	1	D:1 L:1
+group:CParam_012b3bf0	D	2	1	D:1 L:1
+group:CParam_012b4168	D	2	1	D:1 L:1
+group:CParam_012b4170	D	2	1	D:1 L:1
+group:CParam_012b4250	D	2	1	D:1 L:1
+group:CParam_012b4258	D	2	1	D:1 L:1
+group:CParam_012b4260	D	2	1	D:1 L:1
+group:CParam_012b44b0	D	2	1	D:1 L:1
+group:CParam_012b4508	D	2	1	D:1 L:1
+group:CParam_012b4664	D	2	1	D:1 L:1
+group:CParam_012b4780	D	2	1	D:1 L:1
+group:CParam_012b4a58	D	2	1	D:1 L:1
+group:CParam_012b4a60	D	2	1	D:1 L:1
+group:CParam_012b4a68	D	2	1	D:1 L:1
+group:CParam_012b4c70	D	2	1	D:1 L:1
+group:CParam_012b50d4	D	2	1	D:1 L:1
+group:CParam_012b50dc	D	2	1	D:1 L:1
+group:CParam_012b5130	D	2	1	D:1 L:1
+group:CParam_012b51c8	D	2	1	D:1 L:1
+group:CParam_012b51d8	D	2	1	D:1 L:1
+group:CParam_012b52d8	D	2	1	D:1 L:1
+group:CParam_012b5528	D	2	1	D:1 L:1
+group:CParam_012b5600	D	2	1	D:1 L:1
+group:CParam_012b7c08	D	2	1	D:1 L:1
+group:CParam_012b7da8	D	2	1	D:1 L:1
+group:CParam_012b7ee8	D	2	1	D:1 L:1
+group:CParam_012b7ef0	D	2	1	D:1 L:1
+group:CPart20_00c44eb0	D	2	1	D:2
+group:CPartVisitor_00c19d90	D	2	1	D:1 L:1
+group:CParticleAttachmentInfoVector	D	2	1	D:2
+group:CParticleDataBank	N	1	0	N:1
+group:CParticleMorphEntryVector	T2	1	0	T2:1
+group:CParticleProgram_00c149e0	D	2	1	D:2
+group:CParticleProgram_00c2c750	D	2	1	D:2
+group:CParticleProgram_00c38410	D	2	1	D:2
+group:CPatchEdges	D	1	1	D:1
+group:CPatchTesselationEdgeStrip	R1	2	1	R1:1 N:1
+group:CPathFinding_00c1e280	D	2	1	D:2
+group:CPatrolTaskList	D	2	1	D:2
+group:CPersistContext_00c148c0	D	2	1	D:2
+group:CPersistContext_TransferableSubComponent_CCreatureStatsDef_	H	1	0	H:1
+group:CPersistable_00e46d00	D	1	1	D:1
+group:CPhysicalPlayer	D	3	2	D:3
+group:CPhysicalPrimitiveBase	L	1	0	L:1
+group:CPhysicalPrimitiveCylinder_Methods	N	1	0	N:1
+group:CPhysicalPrimitiveMesh_00c10f40	D	2	1	D:2
+group:CPhysicalPrimitiveMesh_Methods	N	1	0	N:1
+group:CPhysicalPrimitiveSphere_Methods	N	1	0	N:1
+group:CPhysicsLeaf_0085ca40	G	1	0	G:1
+group:CPhysicsMeshObject_00c14970	D	2	1	D:2
+group:CPixelShaderDataBase	L	2	1	L:1 D:1
+group:CPlaybackEntry	D	2	1	D:2
+group:CPlaybackSlot_00c127c0	D	4	3	D:4
+group:CPlayerGuiQuestion	D	1	1	D:1
+group:CPlayerList	D	1	1	D:1
+group:CPlayerModeList	D	1	1	D:1
+group:CPlayerObject	D	1	1	D:1
+group:CPlayer_Methods	D	1	1	D:1
+group:CPointerArray_00c324f0	D	2	1	D:2
+group:CPointerArray_00c327b0	D	2	1	D:2
+group:CPointerBase_00c1fcc0	D	4	2	D:3 L:1
+group:CPointerBase_00c1fd60	D	4	2	D:3 L:1
+group:CPointerBase_00c1fe00	D	4	2	D:3 L:1
+group:CPointerHolder_00c48d90	D	1	1	D:1
+group:CPoolSurfaceOwner_004d959d	N	1	0	N:1
+group:CPooledResource	D	5	3	D:5
+group:CPredicateChain_00c26c10	D	5	3	D:5
+group:CPredicateChain_00c27070	D	5	3	D:5
+group:CPredicateOwner_00c47340	D	5	3	D:5
+group:CPredicateOwner_00c473f0	D	6	4	D:6
+group:CPrerequisiteMap	D	1	1	D:1
+group:CPrimitiveBlock_00ac5740	D	1	1	D:1
+group:CPrizeScoreDefVector	T2	1	0	T2:1
+group:CProngVector	T2	1	0	T2:1
+group:CProperty_00c2a490	D	3	2	D:3
+group:CQuadHolder	D	5	3	D:5
+group:CQuadTreeElement	D	2	1	D:2
+group:CQuerySource	D	1	1	D:1
+group:CQuestInfoElementBar	N	1	0	N:1
+group:CQuestObjectiveDescVector	D	1	1	D:1
+group:CQuestThingEntry_00768bc0	D	1	1	D:1
+group:CRACBuffer	D	7	5	D:7
+group:CRampedParam_00c3a8f0	D	1	1	D:1
+group:CRandomDelay_00c2d100	D	1	1	D:1
+group:CReactionFrequency_00c1e500	D	2	1	D:2
+group:CReactionManager_00cb1030	N	2	1	N:1 D:1
+group:CRecordList<>	T2	18	2	T2:18
+group:CRecordSetOwner004ae450	D	1	1	D:1
+group:CRecordVectorVector_0086ee50	D	1	1	D:1
+group:CRecord_006f3000	D	1	1	D:1
+group:CRecord_00c2a490	D	3	2	D:3
+group:CRefCountedEntry_007088b0	D	1	1	D:1
+group:CRegion	R2	1	0	R2:1
+group:CRegionCopier	D	1	1	D:1
+group:CRegionList	D	2	1	D:2
+group:CRegionMap	D	5	3	D:5
+group:CRegionMinimap_SetRegionMapExtents	D	1	1	D:1
+group:CRegionSnapshot	D	2	1	D:2
+group:CRegisteredTCTable_004e6d8a	D	1	1	D:1
+group:CRegistryKey	D	2	1	D:2
+group:CRegistry_00c38b20	D	4	3	D:4
+group:CRelativeTarget_00a7d9c0	D	1	1	D:1
+group:CReleaseVisitor_00c102b0	D	2	1	D:1 L:1
+group:CRemovalTable_004c36c0	D	1	1	D:1
+group:CRemovalTable_004c66a0	D	1	1	D:1
+group:CRemovalTable_00528300	D	1	1	D:1
+group:CRemovalTable_005285d0	D	1	1	D:1
+group:CRemovalTable_00528b00	D	1	1	D:1
+group:CRemovalTable_0052de10	D	1	1	D:1
+group:CRemovalTable_0052df90	D	1	1	D:1
+group:CRemovalTable_00535160	D	1	1	D:1
+group:CRemovalTable_00535580	D	1	1	D:1
+group:CRemovalTable_005e8dd0	D	1	1	D:1
+group:CRemovalTable_00623a00	D	1	1	D:1
+group:CRemovalTable_00624080	D	1	1	D:1
+group:CRemovalTable_006c7530	D	1	1	D:1
+group:CRemovalTable_006c7ca0	D	1	1	D:1
+group:CRemovalTable_006d3ca0	D	1	1	D:1
+group:CRemovalTable_006d4110	D	1	1	D:1
+group:CRemovalTable_006f0930	D	1	1	D:1
+group:CRemovalTable_006f0c30	D	1	1	D:1
+group:CRemovalTable_006f1890	D	1	1	D:1
+group:CRemovalTable_00776f60	D	1	1	D:1
+group:CRemovalTable_0079f030	D	1	1	D:1
+group:CRemovalTable_0079f260	D	1	1	D:1
+group:CRemovalTable_007e9160	D	1	1	D:1
+group:CRemovalTable_0082efe0	D	1	1	D:1
+group:CRemovalTable_0082f020	D	1	1	D:1
+group:CRemovalTable_0082f2d0	D	1	1	D:1
+group:CRemovalTable_0082f350	D	1	1	D:1
+group:CRemovalTable_008351b0	D	1	1	D:1
+group:CRemovalTable_00883450	D	1	1	D:1
+group:CRemovalTable_00990070	D	1	1	D:1
+group:CRemovalTable_00990190	D	1	1	D:1
+group:CRemovalTable_009d7630	D	1	1	D:1
+group:CRemovalTable_009d7a50	D	1	1	D:1
+group:CRemovalTable_00a21520	D	1	1	D:1
+group:CRemovalTable_00a21a50	D	1	1	D:1
+group:CRenderEffectHolder_00cb0040	N	2	1	N:1 D:1
+group:CRenderHelper_006f9b20	D	1	1	D:1
+group:CRenderLayerWin32	D	3	2	D:3
+group:CRenderManagerCore_Init	R1	1	1	R1:1
+group:CRenderTargetOwner_00c336b0	D	1	1	D:1
+group:CRendererPtr	D	1	1	D:1
+group:CRequestHandler	D	1	1	D:1
+group:CRequestPair	D	4	3	D:4
+group:CRequest_00c09110	D	3	2	D:2 L:1
+group:CResourceArray_00c32bf0	D	3	2	D:3
+group:CResourceEntry	D	3	2	D:3
+group:CResourceList_Queue	R1	1	1	R1:1
+group:CResourceManager	D	1	1	D:1
+group:CResourceMap	D	3	2	D:3
+group:CResourceRegistry	D	5	3	D:5
+group:CResourceWorld	D	3	2	D:3
+group:CRetailDeque_0040f560	D	1	1	D:1
+group:CRetailDeque_009138b0	D	1	1	D:1
+group:CRetailDeque_00a0e620	D	1	1	D:1
+group:CRetailList<>	T2	3	1	T2:2 T1:1
+group:CRetailListOd_009f7910	D	1	1	D:1
+group:CRetailListOd_009f7940	D	1	1	D:1
+group:CRetailListOd_009f7970	D	1	1	D:1
+group:CRetailListOd_009f79a0	D	1	1	D:1
+group:CRetailListOd_009f7aa0	D	1	1	D:1
+group:CRetailListOd_009f7c20	D	1	1	D:1
+group:CRetailListOd_009f7ce0	D	1	1	D:1
+group:CRetailList_00471c19	D	1	1	D:1
+group:CRetailList_CAnimInit	D	1	1	D:1
+group:CRetailList_CIntelligentPointer	D	1	1	D:1
+group:CRetailList_CValue_00591f62	D	1	1	D:1
+group:CRetailList_CValue_0065d574	D	1	1	D:1
+group:CRetailList_CValue_00a01c10	D	1	1	D:1
+group:CRetailList_CWideString	D	1	1	D:1
+group:CRetailList_SListValue18	D	1	1	D:1
+group:CRetailList_node0x10	D	2	1	D:1 T2:1
+group:CRetailList_node0x2c	D	1	1	D:1
+group:CRetailList_node0xc	D	1	1	D:1
+group:CRetailList_node0xc_dword	D	2	1	D:2
+group:CRetailMapPrerequisites	D	1	1	D:1
+group:CRetailSet_WeaponClass	D	1	1	D:1
+group:CRetailTreeIterator	D	11	7	D:11
+group:CRetailTree_0046ec57	D	1	1	D:1
+group:CRetailTree_004ae7b0	D	1	1	D:1
+group:CRetailTree_004e4b5e	D	1	1	D:1
+group:CRetailTree_00519560	D	1	1	D:1
+group:CRetailTree_0056d9f0	T2	1	0	T2:1
+group:CRetailTree_006e6e50	D	1	1	D:1
+group:CRetailTree_00782f60	D	1	1	D:1
+group:CRetailTree_008131b0	D	1	1	D:1
+group:CRetailTree_00883230	D	1	1	D:1
+group:CRetailTree_erase004ae490	D	1	1	D:1
+group:CRetailTree_erase00527860	D	1	1	D:1
+group:CRetailTree_erase0052dca0	D	1	1	D:1
+group:CRetailTree_erase00566110	D	1	1	D:1
+group:CRetailTree_erase0056de50	D	1	1	D:1
+group:CRetailTree_erase006efc30	D	1	1	D:1
+group:CRetailTree_erase0071f8f0	D	1	1	D:1
+group:CRetailTree_erase00755e80	D	1	1	D:1
+group:CRetailTree_erase00782fe0	D	2	1	D:2
+group:CRetailTree_erase0079eec0	D	1	1	D:1
+group:CRetailTree_erase007acc50	D	1	1	D:1
+group:CRetailTree_erase0098d120	D	1	1	D:1
+group:CRetailTree_erase00999e50	D	1	1	D:1
+group:CRetailTree_erase009aa880	D	1	1	D:1
+group:CRetailTree_erase009d8460	D	1	1	D:1
+group:CRetailTree_ulongkey	D	1	1	D:1
+group:CRetailVectorSPersistRecord1C	D	1	1	D:1
+group:CRetailVector_00728980	D	1	1	D:1
+group:CRetailVector_007b9dc0	D	1	1	D:1
+group:CRetailVector_CElement12_006b6840	D	1	1	D:1
+group:CRetailVector_CElement12_0076fb00	D	1	1	D:1
+group:CRetailVector_CElement12_00a87090	D	1	1	D:1
+group:CRetailVector_CElement24_00769040	D	1	1	D:1
+group:CRetailVector_CElement28_004a89d0	D	1	1	D:1
+group:CRetailVector_CElement28_006eff60	D	1	1	D:1
+group:CRetailVector_CElement28_00806ae0	D	1	1	D:1
+group:CRetailVector_CElement60_0082cac0	D	1	1	D:1
+group:CRetailVector_CElement60_009de890	D	1	1	D:1
+group:CRetailVector_CFirePoint	D	1	1	D:1
+group:CRetailVector_CInputEvent	D	1	1	D:1
+group:CRetailVector_CKeyCamera	D	1	1	D:1
+group:CRetailVector_DefPointer	D	1	1	D:1
+group:CRetailVector_SBufferEntry12	D	1	1	D:1
+group:CRetailVector_SPair28	D	1	1	D:1
+group:CRetailVector_SPairCMember_0099eae08	D	1	1	D:1
+group:CRetailVector_dword	T2	5	1	T2:4 T1:1
+group:CRetailVector_elem24	D	1	1	D:1
+group:CRetailVector_pod8	D	1	1	D:1
+group:CRetailVector_poly0x38	D	1	1	D:1
+group:CRetailVector_uint	D	1	1	D:1
+group:CReverbConstants	L	2	1	L:1 D:1
+group:CReverbDiffuser	D	1	1	D:1
+group:CReverbDiffuserStage	D	1	1	D:1
+group:CReverbEnvironmentEntryVector	D	1	1	D:1
+group:CReverbFilterTap	D	1	1	D:1
+group:CReverbProcessor	D	2	1	D:2
+group:CReverbTapBank	D	1	1	D:1
+group:CRootPointer	T2	1	0	T2:1
+group:CRoot_00c304f0	D	2	1	D:2
+group:CRoot_00c305e0	D	2	1	D:2
+group:CRoot_00c306d0	D	2	1	D:2
+group:CRowTable	L	2	1	L:1 D:1
+group:CSBAgentsFactory_00c1abb0	D	2	1	D:2
+group:CSBAgents_00c4c8b0	D	5	3	D:5
+group:CSBAgents_00c62c70	L	1	0	L:1
+group:CSBDefaultAgents	D	1	1	D:1
+group:CSTLportVector<>	T2	1	0	T2:1
+group:CSalBaseReverb	D	1	1	D:1
+group:CSalBufferBase	D	1	1	D:1
+group:CSalContext	D	2	1	D:2
+group:CSalEvent	D	1	1	D:1
+group:CSalFile	D	1	1	D:1
+group:CSalMutex	D	1	1	D:1
+group:CSalOutputKS	D	1	1	D:1
+group:CSalOutputMM	D	1	1	D:1
+group:CSalOutputNull	D	1	1	D:1
+group:CSalRenderDisable	D	1	1	D:1
+group:CSalRenderPan	D	1	1	D:1
+group:CSalRenderPanDelay	D	1	1	D:1
+group:CSalSw3DVoice	D	1	1	D:1
+group:CSalThread	D	1	1	D:1
+group:CSample	D	7	5	D:7
+group:CSampleHeader	D	2	1	D:2
+group:CSampleMap	D	2	1	D:2
+group:CSampleQueryLH	D	3	2	D:3
+group:CSampleSink	D	1	1	D:1
+group:CSampleTableReader_012b4d40	D	3	2	D:2 L:1
+group:CScaledByteOwner_00643a8e	D	1	1	D:1
+group:CScaledObject_Retail	D	1	1	D:1
+group:CScriptContext_00c36cf0	D	2	1	D:2
+group:CScriptDefinitionManagerBase	D	2	1	D:2
+group:CScriptDefinitionManager_00c48220	L	1	0	L:1
+group:CScriptDefinitionManager_00c54110	D	2	1	D:2
+group:CScriptEntry_00c39450	D	2	1	D:2
+group:CScriptEntry_00c39990	D	2	1	D:2
+group:CScriptEntry_00c48800	D	2	1	D:2
+group:CScriptHost	D	20	13	D:20
+group:CScriptHost_00c0e600	D	2	1	D:2
+group:CScriptRenderBinding_00c338f0	D	1	1	D:1
+group:CScriptRoot	L	1	0	L:1
+group:CScriptThing_Host_Retail	D	1	1	D:1
+group:CScriptThing_Methods	D	1	1	D:1
+group:CScriptThing_Owner_Retail	D	2	1	D:2
+group:CScriptVisitor_00c308a0	D	2	1	D:1 L:1
+group:CSecuritySweepTaskList	D	1	1	D:1
+group:CSegmentFile	D	2	1	D:2
+group:CSelfAccessor_00caef80	D	1	1	D:1
+group:CSelfAccessor_00caef90	D	1	1	D:1
+group:CSelfAccessor_00caefa0	D	1	1	D:1
+group:CSelfQuery_Virtuals	D	1	1	D:1
+group:CSemaphore	D	1	1	D:1
+group:CSemaphoreOwner_00caa080	R1	1	1	R1:1
+group:CSentinelPair_00c4d850	D	1	1	D:1
+group:CSequenceTrack	D	1	1	D:1
+group:CSetAndArray_0051a040	D	1	1	D:1
+group:CSharedEntryTable	D	1	1	D:1
+group:CSharedObjectHandle_009d8960	D	1	1	D:1
+group:CSharedOwner_005e0ab0	D	1	1	D:1
+group:CSharedOwner_005e1790	D	1	1	D:1
+group:CSharedOwner_00a006e0	D	1	1	D:1
+group:CShoveHaPennyRegionDefVector	T2	1	0	T2:1
+group:CSingleItemTable_012b504c	D	2	1	D:2
+group:CSliderVisitor_00c37bf0	D	2	1	D:1 L:1
+group:CSlotTable_00c39f10	D	2	1	D:1 L:1
+group:CSlotTable_00c3a110	L	1	0	L:1
+group:CSlotTable_00c3a310	L	1	0	L:1
+group:CSortedPtrArray	D	2	1	D:2
+group:CSoundBankEntryVector	T2	1	0	T2:1
+group:CSoundBankLH	D	1	1	D:1
+group:CSoundBuffer	D	2	1	D:2
+group:CSoundEmitterLH	D	1	1	D:1
+group:CSoundEmitter_00c37ad0	D	3	2	D:3
+group:CSoundEmitter_00c37c40	D	2	1	D:2
+group:CSoundEvent	D	2	1	D:2
+group:CSoundEventFailedAllocationHandler	D	2	1	D:2
+group:CSoundEventGroup	D	4	3	D:4
+group:CSoundEventManager	D	4	3	D:4
+group:CSoundEventPool	T2	1	0	T2:1
+group:CSoundEventSet	D	8	5	D:8
+group:CSoundFormat	D	1	1	D:1
+group:CSoundGroupPool_00c21f20	D	1	1	D:1
+group:CSoundInstance_00c15cd0	D	2	1	D:2
+group:CSoundList	T2	1	0	T2:1
+group:CSoundLoop_00c377f0	D	2	1	D:2
+group:CSoundManager	D	2	1	D:2
+group:CSoundOutput00c6afc0	D	1	1	D:1
+group:CSoundPairTable_005c2a5c	T1	1	0	T1:1
+group:CSoundPlayParameterOverride	D	1	1	D:1
+group:CSoundPlayParameters	D	19	12	D:19
+group:CSoundPosition	D	2	1	D:2
+group:CSoundReceiverLH	D	1	1	D:1
+group:CSoundRecord00c77770	D	1	1	D:1
+group:CSoundSystem	D	9	6	D:9
+group:CSoundSystemBase	D	1	1	D:1
+group:CSpawnedFuncBaseRetail	H	1	0	H:1
+group:CSplinePointer	T2	1	0	T2:1
+group:CSprite_00b1b5e0	D	1	1	D:1
+group:CSprite_00c0ab60	D	2	1	D:2
+group:CStackOwner_00c287e0	D	1	1	D:1
+group:CStateObject	D	1	1	D:1
+group:CStatic_00c3d7d0	D	5	3	D:5
+group:CSteeringContainerBase	D	1	1	D:1
+group:CSteeringGroup	D	1	1	D:1
+group:CSteeringHelper68	D	1	1	D:1
+group:CSteeringList	D	9	6	D:9
+group:CSteeringTree	D	3	2	D:2 L:1
+group:CStereoWidener	D	1	1	D:1
+group:CStorage_00800c90	D	1	1	D:1
+group:CStreamSoundBank	D	2	1	D:2
+group:CStreamedSample	D	3	2	D:3
+group:CStreamerBase_00c49650	L	1	0	L:1
+group:CString	D	2	1	D:2
+group:CStringAndBuffer_00515640	D	1	1	D:1
+group:CStringAndBuffer_005190d0	D	1	1	D:1
+group:CStringAndBuffer_0052b860	D	1	1	D:1
+group:CStringAndBuffer_009d3210	D	1	1	D:1
+group:CStringGameActionMap	D	1	1	D:1
+group:CStringOwner_00406070	D	1	1	D:1
+group:CStringOwner_004060e0	D	1	1	D:1
+group:CStringOwner_00413280	D	1	1	D:1
+group:CStringOwner_0042a33f	D	1	1	D:1
+group:CStringOwner_0043c3f0	D	1	1	D:1
+group:CStringOwner_0044a570	D	1	1	D:1
+group:CStringOwner_0045368c	D	1	1	D:1
+group:CStringOwner_00453698	D	1	1	D:1
+group:CStringOwner_0047a750	D	1	1	D:1
+group:CStringOwner_0049378c	D	1	1	D:1
+group:CStringOwner_004cb0d0	D	1	1	D:1
+group:CStringOwner_0050b470	D	1	1	D:1
+group:CStringOwner_00510540	D	1	1	D:1
+group:CStringOwner_00510730	D	1	1	D:1
+group:CStringOwner_00510890	D	1	1	D:1
+group:CStringOwner_00510990	D	1	1	D:1
+group:CStringOwner_00525ff0	D	1	1	D:1
+group:CStringOwner_0057f616	D	1	1	D:1
+group:CStringOwner_00592d37	D	1	1	D:1
+group:CStringOwner_0059adf0	D	1	1	D:1
+group:CStringOwner_0059adfc	D	1	1	D:1
+group:CStringOwner_00619f70	D	1	1	D:1
+group:CStringOwner_00675be0	D	1	1	D:1
+group:CStringOwner_006baa40	D	1	1	D:1
+group:CStringOwner_0074c6d0	D	1	1	D:1
+group:CStringOwner_00822690	D	1	1	D:1
+group:CStringOwner_00869fa0	D	1	1	D:1
+group:CStringOwner_009c97a0	D	1	1	D:1
+group:CStringOwner_00b288c0	D	1	1	D:1
+group:CStringOwner_00bc9d60	D	1	1	D:1
+group:CStringOwner_00bf8d50	D	1	1	D:1
+group:CStringOwner_00cd2e2d	D	1	1	D:1
+group:CStringOwner_00cd4580	D	1	1	D:1
+group:CStringPair_009f0900	D	1	1	D:1
+group:CStringTriple_0056d190	D	1	1	D:1
+group:CSuitPartMap	D	1	1	D:1
+group:CSweepTaskList	D	1	1	D:1
+group:CSymbolEntryVector	T2	1	0	T2:1
+group:CSystem	D	8	5	D:8
+group:CSystemDevice	D	1	1	D:1
+group:CTCBaseShell	L	1	0	L:1
+group:CTCBulletTime_Methods	D	1	1	D:1
+group:CTCCameraPointFixedPoint_00c2c590	D	2	1	D:2
+group:CTCCameraPointFixedPoint_00c2c600	D	2	1	D:2
+group:CTCCharge	A	2	1	A:1 D:1
+group:CTCCombatSpeechTargets	D	1	1	D:1
+group:CTCCombat_Methods	D	2	1	D:2
+group:CTCDoor_Methods	A	3	1	A:2 H:1
+group:CTCFishingSpot	L	2	1	L:1 D:1
+group:CTCGameTable	D	1	1	D:1
+group:CTCGoldReceiver	D	1	1	D:1
+group:CTCGraphicAppearanceAnimatedMesh_00ca7a20	L	3	2	L:1 N:1 D:1
+group:CTCGraphicAppearanceSprite_00c15e30	D	2	1	D:2
+group:CTCGraphicAppearanceSprite_00c15ea0	D	2	1	D:2
+group:CTCHeroExperience_00c133d0	D	2	1	D:2
+group:CTCHeroExperience_Calls	D	1	1	D:1
+group:CTCHeroExperience_Methods	D	1	1	D:1
+group:CTCHeroMorph_Retail	A	1	0	A:1
+group:CTCHeroStats_00c3dcd0	D	2	1	D:2
+group:CTCHeroStats_00c3df10	D	2	1	D:2
+group:CTCHeroStats_Methods	R1	1	1	R1:1
+group:CTCHighlightItem_Methods	A	1	0	A:1
+group:CTCInventoryAbilities_Retail	R2	4	2	R2:3 T1:1
+group:CTCInventoryBase	N	1	0	N:1
+group:CTCInventoryBase_Retail	D	4	3	D:4
+group:CTCInventoryExperience_00c09270	D	2	1	D:2
+group:CTCInventoryItem_00c62bb0	D	2	1	D:2
+group:CTCInventoryItem_Methods	A	1	0	A:1
+group:CTCMeleeHittable	N	1	0	N:1
+group:CTCPhysicsBase_Calls	D	1	1	D:1
+group:CTCPhysicsBase_Methods	D	5	3	D:4 A:1
+group:CTCPhysicsNavigator_Methods	D	2	1	D:2
+group:CTCPropertyContainer_00c2a490	D	3	2	D:3
+group:CTCShotDefinitionBase	D	4	2	D:3 N:1
+group:CTCShotDefinitionSpreadShotProjectile	D	1	1	D:1
+group:CTCStockItem_Methods	D	2	1	D:1 A:1
+group:CTCTable	D	1	1	D:1
+group:CTCVillage_Retail	A	1	0	A:1
+group:CTable_00c239b0	D	1	1	D:1
+group:CTable_00c23e00	D	1	1	D:1
+group:CTable_00c24050	D	1	1	D:1
+group:CTarget	D	2	1	D:2
+group:CTargetAndThing_0078e700	D	1	1	D:1
+group:CTargetAndThing_00792430	D	1	1	D:1
+group:CTargetAndThing_00793c00	D	1	1	D:1
+group:CTargetAndThing_00797890	D	1	1	D:1
+group:CTarget_00c08a80	D	2	1	D:2
+group:CTarget_00c092d0	D	2	1	D:2
+group:CTarget_00c10c10	D	1	1	D:1
+group:CTarget_00c15aa0	D	1	1	D:1
+group:CTestToneAudioStream	D	1	1	D:1
+group:CTextList	D	1	1	D:1
+group:CTextSlider	D	1	1	D:1
+group:CTextTreeWalkThrough	D	3	1	D:2 HELD:1
+group:CTextureMapSet	D	1	1	D:1
+group:CTextureOwner_00c40800	D	1	1	D:1
+group:CTextureResource	H	1	0	H:1
+group:CThemeChannelVector	D	1	1	D:1
+group:CThingComponents_0059422b	D	1	1	D:1
+group:CThingComponents_00594276	D	1	1	D:1
+group:CThingComponents_005942c1	D	1	1	D:1
+group:CThingComponents_0059430c	D	1	1	D:1
+group:CThingComponents_00594357	D	1	1	D:1
+group:CThingComponents_005943eb	D	1	1	D:1
+group:CThingComponents_00594436	D	1	1	D:1
+group:CThingComponents_005b2df4	D	1	1	D:1
+group:CThingComponents_005bb72e	D	1	1	D:1
+group:CThingComponents_005bb779	D	1	1	D:1
+group:CThingComponents_005bb7c4	D	1	1	D:1
+group:CThingComponents_005bb80f	D	1	1	D:1
+group:CThingComponents_005bb999	D	1	1	D:1
+group:CThingComponents_005c155b	D	1	1	D:1
+group:CThingComponents_005c15a6	D	1	1	D:1
+group:CThingComponents_005c15f1	D	1	1	D:1
+group:CThingComponents_005c163d	D	1	1	D:1
+group:CThingComponents_005c1688	D	1	1	D:1
+group:CThingComponents_005c16d3	D	1	1	D:1
+group:CThingComponents_005c171f	D	1	1	D:1
+group:CThingComponents_005cc364	D	1	1	D:1
+group:CThingComponents_005cc3af	D	1	1	D:1
+group:CThingComponents_005cc3fb	D	1	1	D:1
+group:CThingComponents_005cc447	D	1	1	D:1
+group:CThingComponents_005cc492	D	1	1	D:1
+group:CThingComponents_005d86e5	D	1	1	D:1
+group:CThingComponents_005f9992	D	1	1	D:1
+group:CThingComponents_005f99de	D	1	1	D:1
+group:CThingComponents_006563cf	D	1	1	D:1
+group:CThingComponents_0065641b	D	1	1	D:1
+group:CThingComponents_00656467	D	1	1	D:1
+group:CThingComponents_006564b3	D	1	1	D:1
+group:CThingComponents_006564fe	D	1	1	D:1
+group:CThingComponents_0065654a	D	1	1	D:1
+group:CThingComponents_00656595	D	1	1	D:1
+group:CThingComponents_006565e0	D	1	1	D:1
+group:CThingComponents_0065662b	D	1	1	D:1
+group:CThingComponents_00656677	D	1	1	D:1
+group:CThingComponents_006606f0	D	1	1	D:1
+group:CThingComponents_0066073c	D	1	1	D:1
+group:CThingComponents_006607fd	D	1	1	D:1
+group:CThingComponents_00660848	D	1	1	D:1
+group:CThingComponents_00660dd8	D	1	1	D:1
+group:CThingComponents_00660e23	D	1	1	D:1
+group:CThingComponents_00660e6e	D	1	1	D:1
+group:CThingComponents_00660eba	D	1	1	D:1
+group:CThingComponents_00660f06	D	1	1	D:1
+group:CThingComponents_00660f6a	D	1	1	D:1
+group:CThingComponents_00789111	D	1	1	D:1
+group:CThingComponents_007bea08	D	1	1	D:1
+group:CThingComponents_007bea53	D	1	1	D:1
+group:CThingCreatureFlags	A	1	0	A:1
+group:CThingFilter_IsValidCombatSpline	N	1	0	N:1
+group:CThingGraphicByPassFlagState	L	1	0	L:1
+group:CThingList	D	1	1	D:1
+group:CThingMapManager_Retail	D	1	1	D:1
+group:CThingNoiseDef_Base	D	1	1	D:1
+group:CThingNoiseMember	D	2	1	D:2
+group:CThingNoiseSub	D	2	1	D:2
+group:CThingVectorMap	D	1	1	D:1
+group:CThreadHost_00c35510	D	2	1	D:2
+group:CThreadedManager_00cadd00	N	2	1	N:1 D:1
+group:CTimedOwner_00c3d290	D	1	1	D:1
+group:CTimedTrigger_008f9e60	D	1	1	D:1
+group:CTimerHost	D	3	2	D:3
+group:CTimerSlot_00c6ae90	D	2	1	D:1 L:1
+group:CTorchTaskList	D	2	1	D:2
+group:CTorrentVisitor_00c0ea70	D	2	1	D:1 L:1
+group:CTrackNodeList	D	1	1	D:1
+group:CTrackNodePointerList	D	1	1	D:1
+group:CTrackedTransform_00c40450	D	2	1	D:2
+group:CTrackedTransform_00c404a0	D	1	1	D:1
+group:CTrapList	D	1	1	D:1
+group:CTree	D	2	1	D:2
+group:CTreeNode_00ac2a30	D	1	1	D:1
+group:CTripleCMember_0099eae0_00564b60	D	1	1	D:1
+group:CTripleCMember_0099eae0_00566940	D	1	1	D:1
+group:CTripleCWideString_0047a770	D	1	1	D:1
+group:CTwoLayerPolyMap_0050f090	D	1	1	D:1
+group:CTwoLayerPolyMap_005102f0	D	1	1	D:1
+group:CTwoStep_Retail	N	1	0	N:1
+group:CTypedContainer_00c3b1d0	D	3	2	D:3
+group:CTypedListBase	D	2	1	D:2
+group:CUIComponent_00c1e110	L	1	0	L:1
+group:CUIComponent_00c1e180	D	2	1	D:2
+group:CUnattributed_00564b00	D	1	1	D:1
+group:CUnattributed_006f9560	D	1	1	D:1
+group:CUnattributed_0071f3d0	D	1	1	D:1
+group:CUnattributed_009d8c10	D	1	1	D:1
+group:CUnattributed_00c15a70	D	1	1	D:1
+group:CUnknownSystem1D8	D	2	1	D:2
+group:CUnprovenAudioBuffer_00C591F0	D	2	1	D:2
+group:CUnprovenBackendAudioSource_00C331A0	D	1	1	D:1
+group:CUnprovenBase_00c39d30	L	1	0	L:1
+group:CUnprovenBase_00c3a520	D	2	1	D:1 L:1
+group:CUnprovenCStringComparisons	D	4	3	D:4
+group:CUnprovenCallback_00c2a580	D	1	1	D:1
+group:CUnprovenCallback_00c2a5a0	D	1	1	D:1
+group:CUnprovenCallback_00c2bab0	D	1	1	D:1
+group:CUnprovenCallback_00c2bad0	D	1	1	D:1
+group:CUnprovenCollectionOwner_00C22260	D	2	1	D:2
+group:CUnprovenCollectionOwner_00C2A7F0	D	2	1	D:2
+group:CUnprovenCollectionOwner_00C2A840	D	2	1	D:2
+group:CUnprovenCombatAction_00976E70	D	1	1	D:1
+group:CUnprovenContainer_004c6af0	D	1	1	D:1
+group:CUnprovenContainer_00510da0	D	1	1	D:1
+group:CUnprovenContainer_00527950	D	1	1	D:1
+group:CUnprovenContainer_006db5a0	D	1	1	D:1
+group:CUnprovenContainer_006db730	D	1	1	D:1
+group:CUnprovenContainer_006db770	D	1	1	D:1
+group:CUnprovenContainer_006e7030	D	1	1	D:1
+group:CUnprovenContainer_007e8fe0	D	1	1	D:1
+group:CUnprovenContainer_00817280	D	1	1	D:1
+group:CUnprovenContainer_0082f710	D	1	1	D:1
+group:CUnprovenContainer_008834f0	D	1	1	D:1
+group:CUnprovenContainer_008afcc0	D	1	1	D:1
+group:CUnprovenContainer_008b1d40	D	1	1	D:1
+group:CUnprovenContainer_008b1d80	D	1	1	D:1
+group:CUnprovenContainer_008b1dc0	D	1	1	D:1
+group:CUnprovenContainer_00999e50	D	1	1	D:1
+group:CUnprovenContainer_009d3890	D	1	1	D:1
+group:CUnprovenContainer_009d3e80	D	1	1	D:1
+group:CUnprovenContainer_009d7e10	D	1	1	D:1
+group:CUnprovenContainer_009d8460	D	1	1	D:1
+group:CUnprovenContainer_00a39510	D	1	1	D:1
+group:CUnprovenContainer_00b97fc0	D	1	1	D:1
+group:CUnprovenCountedPointer_008f0000	D	1	1	D:1
+group:CUnprovenCountedRecord_004b9320	D	1	1	D:1
+group:CUnprovenCountedRecord_00515520	D	1	1	D:1
+group:CUnprovenCountedRecord_00696450	D	1	1	D:1
+group:CUnprovenCountedRecord_00a7f0a0	D	1	1	D:1
+group:CUnprovenCountedRecord_00bce420	D	1	1	D:1
+group:CUnprovenCurveAudioObject_00C3D8B0	D	3	2	D:3
+group:CUnprovenDecoderRecord_00C48770	D	1	1	D:1
+group:CUnprovenDef_00f25cb0	D	1	1	D:1
+group:CUnprovenEmpty_005b9c26	D	1	1	D:1
+group:CUnprovenEmpty_005b9c27	D	1	1	D:1
+group:CUnprovenEmpty_005b9c2a	D	1	1	D:1
+group:CUnprovenEmpty_005b9c80	D	1	1	D:1
+group:CUnprovenEmpty_005b9c83	D	1	1	D:1
+group:CUnprovenEmpty_005b9c84	D	1	1	D:1
+group:CUnprovenEmpty_005b9c87	D	1	1	D:1
+group:CUnprovenEmpty_005b9ca3	D	1	1	D:1
+group:CUnprovenEmpty_005b9ca6	D	1	1	D:1
+group:CUnprovenEmpty_005b9cd0	D	1	1	D:1
+group:CUnprovenEmpty_005b9cd3	D	1	1	D:1
+group:CUnprovenExclusiveAudioObject_00C3D910	D	3	2	D:3
+group:CUnprovenIVCountedRecord_004c37b0	D	1	1	D:1
+group:CUnprovenIVCountedRecord_005e0420	D	1	1	D:1
+group:CUnprovenIVCountedRecord_009b28d0	D	1	1	D:1
+group:CUnprovenIVCountedRecord_009b3ea0	D	1	1	D:1
+group:CUnprovenIVCountedRecord_00a962f0	D	1	1	D:1
+group:CUnprovenIterator_005b9bf0	D	1	1	D:1
+group:CUnprovenIterator_005b9bfb	D	1	1	D:1
+group:CUnprovenIterator_005b9c0b	D	1	1	D:1
+group:CUnprovenIterator_005b9c16	D	1	1	D:1
+group:CUnprovenIterator_005b9c35	D	1	1	D:1
+group:CUnprovenIterator_005b9c42	D	1	1	D:1
+group:CUnprovenIterator_005b9c88	D	1	1	D:1
+group:CUnprovenIterator_005b9c8e	D	1	1	D:1
+group:CUnprovenIterator_005b9cd4	D	1	1	D:1
+group:CUnprovenIterator_005b9cda	D	1	1	D:1
+group:CUnprovenIterator_005b9d34	D	1	1	D:1
+group:CUnprovenIterator_005b9d3a	D	1	1	D:1
+group:CUnprovenIterator_005b9d47	D	1	1	D:1
+group:CUnprovenIterator_005b9d63	D	1	1	D:1
+group:CUnprovenIterator_005b9d70	D	1	1	D:1
+group:CUnprovenKeyedList_00c24760	D	4	3	D:4
+group:CUnprovenKeyedList_00c2c250	D	4	3	D:4
+group:CUnprovenKeyedList_00c3afb0<>	T2	1	0	T2:1
+group:CUnprovenKeyedList_00c3b540<>	T2	1	0	T2:1
+group:CUnprovenKeyedList_00c46c40	D	4	3	D:4
+group:CUnprovenLess_005b9d05	D	1	1	D:1
+group:CUnprovenLess_005b9d1e	D	1	1	D:1
+group:CUnprovenListItem_012b4190	D	1	1	D:1
+group:CUnprovenMMXAudioBuffer_00C3F660	D	2	1	D:2
+group:CUnprovenMapInfoTwin_00513f60	D	1	1	D:1
+group:CUnprovenMeshRecord_00a2b1c0	D	1	1	D:1
+group:CUnprovenMeshRecord_00a2b200	D	1	1	D:1
+group:CUnprovenMixerVolumeControl_00c71420	D	1	1	D:1
+group:CUnprovenMorphableHandle_00C185B0	D	6	4	D:6
+group:CUnprovenObject_00c3d8b0	D	1	1	D:1
+group:CUnprovenObject_00c3d910	D	1	1	D:1
+group:CUnprovenPKAgent_00c363e0	D	2	1	D:2
+group:CUnprovenPKInterface_012B29F8	D	2	1	D:2
+group:CUnprovenPKInterface_012B2A74	D	5	3	D:5
+group:CUnprovenPKObject_00c099f0	D	2	1	D:2
+group:CUnprovenPair_005b9c2b	D	1	1	D:1
+group:CUnprovenPair_005b9c2e	D	1	1	D:1
+group:CUnprovenPair_005b9c32	D	1	1	D:1
+group:CUnprovenPair_005b9c5e	D	1	1	D:1
+group:CUnprovenPair_005b9c61	D	1	1	D:1
+group:CUnprovenPair_005b9c94	D	1	1	D:1
+group:CUnprovenPair_005b9ca7	D	1	1	D:1
+group:CUnprovenPair_005b9caa	D	1	1	D:1
+group:CUnprovenPair_005b9cba	D	1	1	D:1
+group:CUnprovenPair_005b9ce3	D	1	1	D:1
+group:CUnprovenPair_005b9d1b	D	1	1	D:1
+group:CUnprovenPair_005b9d4d	D	1	1	D:1
+group:CUnprovenPair_005b9d76	D	1	1	D:1
+group:CUnprovenPointer_00428c38	D	1	1	D:1
+group:CUnprovenRbTree_007921A0	D	2	1	D:2
+group:CUnprovenRecord_004AA750	D	1	1	D:1
+group:CUnprovenRecord_005bbdcc	D	1	1	D:1
+group:CUnprovenRecord_00673090	D	1	1	D:1
+group:CUnprovenRecord_006963f0	D	1	1	D:1
+group:CUnprovenRecord_0070b800	D	1	1	D:1
+group:CUnprovenRecord_0070b870	D	1	1	D:1
+group:CUnprovenRecord_0071eae0	D	1	1	D:1
+group:CUnprovenRecord_0071f9f0	D	1	1	D:1
+group:CUnprovenRecord_007559c0	D	1	1	D:1
+group:CUnprovenRecord_00765d00	D	1	1	D:1
+group:CUnprovenRecord_00768b80	D	1	1	D:1
+group:CUnprovenRecord_007938e0	D	1	1	D:1
+group:CUnprovenRecord_007aba60	D	1	1	D:1
+group:CUnprovenRecord_009f0060	D	1	1	D:1
+group:CUnprovenRecord_009f00d0	D	1	1	D:1
+group:CUnprovenRecord_009f08b0	D	1	1	D:1
+group:CUnprovenRecord_00a325e0	D	1	1	D:1
+group:CUnprovenRecord_00a45c90	D	1	1	D:1
+group:CUnprovenRecord_00a47f90	D	1	1	D:1
+group:CUnprovenRecord_00ae47b0	D	1	1	D:1
+group:CUnprovenRecord_00b43ef0	D	1	1	D:1
+group:CUnprovenRecord_00b44120	D	1	1	D:1
+group:CUnprovenRecord_00b6c9e0	D	1	1	D:1
+group:CUnprovenRecord_00b7ed40	D	1	1	D:1
+group:CUnprovenRecord_00be0810	D	1	1	D:1
+group:CUnprovenRecord_00cd45a0	D	1	1	D:1
+group:CUnprovenReverbParameters	D	3	2	D:3
+group:CUnprovenSSEAudioBuffer_00C3F7B0	D	1	1	D:1
+group:CUnprovenSSEVector_00c7b7d0	D	1	1	D:1
+group:CUnprovenSSEVector_00c7b930	D	1	1	D:1
+group:CUnprovenSettings_00c40860	D	4	3	D:4
+group:CUnprovenSingleton_0143bb58	D	2	1	D:2
+group:CUnprovenStringRecord_004aebc0	D	1	1	D:1
+group:CUnprovenStringRecord_00526f50	D	1	1	D:1
+group:CUnprovenStringRecord_00528830	D	1	1	D:1
+group:CUnprovenStringRecord_009f0b10	D	1	1	D:1
+group:CUnprovenThreeByteState_0041a780	D	1	1	D:1
+group:CUnprovenTransferRecord_00C3B7A0	D	1	1	D:1
+group:CUnprovenTransferRecord_00C3B850	D	1	1	D:1
+group:CUnprovenTransferRecord_00C3B970	D	1	1	D:1
+group:CUnprovenTransferVisitor_00C2ED90	D	4	2	D:3 L:1
+group:CUnprovenTransferVisitor_00C2EDC0	D	4	2	D:3 L:1
+group:CUnprovenTransferVisitor_00C2EDF0	D	4	2	D:3 L:1
+group:CUnprovenTwoLevelCollection_00C34DD0	D	2	1	D:2
+group:CUnprovenVector_005b9c4f	D	1	1	D:1
+group:CUnprovenVector_005b9c65	D	1	1	D:1
+group:CUnprovenVector_005b9c71	D	1	1	D:1
+group:CUnprovenVector_005b9c97	D	1	1	D:1
+group:CUnprovenVector_005b9cae	D	1	1	D:1
+group:CUnprovenVector_005b9cf9	D	1	1	D:1
+group:CUnproven_006a5220	D	1	1	D:1
+group:CUserMailboxCallback	L	1	0	L:1
+group:CVSConstantAmbient	D	3	2	D:2 L:1
+group:CVSConstantBase	D	5	3	D:5
+group:CVSConstantBump	D	3	2	D:2 L:1
+group:CVSConstantColour	D	3	2	D:2 L:1
+group:CVSConstantDirectional	D	3	2	D:2 L:1
+group:CVSConstantFog	D	3	2	D:2 L:1
+group:CVSConstantMain	L	1	0	L:1
+group:CVSConstantPointA	D	3	2	D:2 L:1
+group:CVSConstantPointB	D	3	2	D:2 L:1
+group:CVSConstantShadow	D	3	2	D:2 L:1
+group:CVSConstantSpot	D	3	2	D:2 L:1
+group:CValueList	D	1	1	D:1
+group:CVector4SSE_00c88930	D	1	1	D:1
+group:CVectorMap_005f9e36	D	1	1	D:1
+group:CVectorMap_005f9eea	D	1	1	D:1
+group:CVectorMap_00819ec0	D	1	1	D:1
+group:CVectorMap_T_0081e150	D	1	1	D:1
+group:CVectorMap_T_00827830	D	1	1	D:1
+group:CVectorMap_T_00870230	D	1	1	D:1
+group:CVectorMap_T_009b94f0	D	1	1	D:1
+group:CVectorMap_T_00a73790	D	1	1	D:1
+group:CVectorMap_T_00a84ff0	D	1	1	D:1
+group:CVectorMap_T_00befc80	D	1	1	D:1
+group:CVectorMap_T_12_0086de70	D	1	1	D:1
+group:CVectorMap_T_12_009b8970	D	1	1	D:1
+group:CVectorMap_T_12_00aea8e0	D	1	1	D:1
+group:CVectorMap_T_16_0086de90	D	1	1	D:1
+group:CVectorMap_T_16_009e7ec0	D	1	1	D:1
+group:CVectorMap_T_16_00af3bf0	D	1	1	D:1
+group:CVectorMap_T_20_00a73770	D	1	1	D:1
+group:CVectorMap_T_36_00993a10	D	1	1	D:1
+group:CVectorMap_T_40_0081e170	D	1	1	D:1
+group:CVectorMap_T_8_004d2620	D	1	1	D:1
+group:CVectorMap_T_8_0088d1b0	D	1	1	D:1
+group:CVectorMap_T_8_009b8990	D	1	1	D:1
+group:CVectorMap_T_8_009b91d0	D	1	1	D:1
+group:CVectorPairInterpolator_004c2ef0	D	1	1	D:1
+group:CVectorPairOwner_00aa5bd0	D	1	1	D:1
+group:CVector_00a0d280	D	1	1	D:1
+group:CView_00c11860	D	1	1	D:1
+group:CView_00c252d0	D	2	1	D:2
+group:CView_00c25370	D	2	1	D:2
+group:CView_00c25410	D	2	1	D:2
+group:CView_00c25460	D	2	1	D:2
+group:CView_00c254b0	D	2	1	D:2
+group:CVoiceManager	D	2	1	D:2
+group:CVoice_00c54bd0	D	1	1	D:1
+group:CVolume_00ca8940	N	2	1	N:1 D:1
+group:CVolume_00caa790	R1	2	2	R1:1 D:1
+group:CVtable_012B5870	D	3	2	D:3
+group:CVtable_012BF050	L	2	1	L:1 D:1
+group:CVtable_012b1a54	L	1	0	L:1
+group:CVtable_012b1a64	D	1	1	D:1
+group:CVtable_012b1aa0	D	1	1	D:1
+group:CVtable_012b1aa8	L	2	1	L:1 D:1
+group:CVtable_012b1ab0	D	1	1	D:1
+group:CVtable_012b1b40	L	2	1	L:1 D:1
+group:CVtable_012b1c40	D	2	1	D:2
+group:CVtable_012b1c90	L	2	1	L:1 D:1
+group:CVtable_012b1c98	D	2	1	D:2
+group:CVtable_012b221c	D	1	1	D:1
+group:CVtable_012b2238	L	2	1	L:1 D:1
+group:CVtable_012b2240	D	1	1	D:1
+group:CVtable_012b2308	D	1	1	D:1
+group:CVtable_012b2350	D	2	1	D:2
+group:CVtable_012b23a0	D	2	1	D:2
+group:CVtable_012b23f0	D	2	1	D:2
+group:CVtable_012b2560	D	2	1	D:2
+group:CVtable_012b260c	D	1	1	D:1
+group:CVtable_012b2644	D	1	1	D:1
+group:CVtable_012b27e0	D	1	1	D:1
+group:CVtable_012b2828	D	1	1	D:1
+group:CVtable_012b2834	L	2	1	L:1 D:1
+group:CVtable_012b28d8	D	5	3	D:5
+group:CVtable_012b29b0	D	2	1	D:2
+group:CVtable_012b2a40	D	1	1	D:1
+group:CVtable_012b2db0	D	1	1	D:1
+group:CVtable_012b2f0c	D	1	1	D:1
+group:CVtable_012b2f88	D	1	1	D:1
+group:CVtable_012b2f98	L	2	1	L:1 D:1
+group:CVtable_012b2fb8	D	1	1	D:1
+group:CVtable_012b3224	D	3	2	D:2 L:1
+group:CVtable_012b32a0	D	1	1	D:1
+group:CVtable_012b33f0	D	2	1	D:2
+group:CVtable_012b3420	D	1	1	D:1
+group:CVtable_012b3420_Derived_00c1ff20	D	2	1	D:2
+group:CVtable_012b3420_Derived_00c1ff90	D	2	1	D:2
+group:CVtable_012b3420_Derived_00c20000	D	2	1	D:2
+group:CVtable_012b3420_Derived_00c202f0	D	2	1	D:2
+group:CVtable_012b3444	D	1	1	D:1
+group:CVtable_012b3498	L	1	0	L:1
+group:CVtable_012b34bc	D	4	2	D:3 L:1
+group:CVtable_012b34e0	D	4	2	D:3 L:1
+group:CVtable_012b3504	D	4	2	D:3 L:1
+group:CVtable_012b37fc	D	1	1	D:1
+group:CVtable_012b3804	L	2	1	L:1 D:1
+group:CVtable_012b380c	L	2	1	L:1 D:1
+group:CVtable_012b3840	D	1	1	D:1
+group:CVtable_012b3848	D	1	1	D:1
+group:CVtable_012b3850	L	1	0	L:1
+group:CVtable_012b3858	D	4	2	D:3 L:1
+group:CVtable_012b3860	D	8	5	D:7 T2:1
+group:CVtable_012b38a8	D	4	2	D:3 T2:1
+group:CVtable_012b38f0	D	2	1	D:2
+group:CVtable_012b3ba8	D	2	1	D:2
+group:CVtable_012b3ec8	D	2	1	D:2
+group:CVtable_012b401c	D	4	2	D:3 L:1
+group:CVtable_012b4030	D	4	2	D:3 L:1
+group:CVtable_012b4148	L	1	0	L:1
+group:CVtable_012b4150	L	2	1	L:1 D:1
+group:CVtable_012b4158	L	2	1	L:1 D:1
+group:CVtable_012b4160	D	1	1	D:1
+group:CVtable_012b4178	D	1	1	D:1
+group:CVtable_012b4180	D	3	2	D:2 L:1
+group:CVtable_012b4188	D	3	2	D:2 L:1
+group:CVtable_012b4268	D	2	1	D:2
+group:CVtable_012b42b0	D	2	1	D:2
+group:CVtable_012b42f8	D	4	3	D:4
+group:CVtable_012b4340	D	4	3	D:4
+group:CVtable_012b4460	D	2	1	D:2
+group:CVtable_012b44a8	L	2	1	L:1 D:1
+group:CVtable_012b44b8	D	3	2	D:2 L:1
+group:CVtable_012b44c0	D	3	2	D:2 L:1
+group:CVtable_012b4510	D	4	3	D:4
+group:CVtable_012b45e8	D	2	1	D:2
+group:CVtable_012b463c	D	1	1	D:1
+group:CVtable_012b465c	L	2	1	L:1 D:1
+group:CVtable_012b46b8	D	2	1	D:2
+group:CVtable_012b4788	D	4	3	D:4
+group:CVtable_012b4964	L	2	1	L:1 D:1
+group:CVtable_012b496c	L	2	1	L:1 D:1
+group:CVtable_012b4974	L	2	1	L:1 D:1
+group:CVtable_012b4b48	D	2	1	D:2
+group:CVtable_012b4b90	D	2	1	D:2
+group:CVtable_012b4bd8	D	2	1	D:2
+group:CVtable_012b4c20	L	2	1	L:1 D:1
+group:CVtable_012b4cc0	D	2	1	D:2
+group:CVtable_012b4e00	D	1	1	D:1
+group:CVtable_012b4e08	D	1	1	D:1
+group:CVtable_012b4f38	L	2	1	L:1 D:1
+group:CVtable_012b4f4c	D	3	2	D:2 L:1
+group:CVtable_012b4f60	D	5	3	D:4 L:1
+group:CVtable_012b4f74	D	6	4	D:5 L:1
+group:CVtable_012b4f84	D	5	3	D:5
+group:CVtable_012b4f9c	L	2	1	L:1 D:1
+group:CVtable_012b4fbc	D	4	3	D:4
+group:CVtable_012b4fec	D	2	1	D:2
+group:CVtable_012b50c4	L	2	1	L:1 D:1
+group:CVtable_012b50e4	D	3	2	D:2 L:1
+group:CVtable_012b5180	D	2	1	D:2
+group:CVtable_012b51d0	D	3	2	D:2 L:1
+group:CVtable_012b51f0	D	2	1	D:2
+group:CVtable_012b527c	L	2	1	L:1 D:1
+group:CVtable_012b528c	L	1	0	L:1
+group:CVtable_012b5328	D	2	1	D:2
+group:CVtable_012b53a0	D	1	1	D:1
+group:CVtable_012b5578	D	2	1	D:2
+group:CVtable_012b5650	D	2	1	D:2
+group:CVtable_012b5860	D	3	2	D:2 L:1
+group:CVtable_012b5d40	D	1	1	D:1
+group:CVtable_012b5de0	D	2	1	D:2
+group:CVtable_012b7bac	L	2	1	L:1 D:1
+group:CVtable_012b7bbc	D	3	2	D:2 L:1
+group:CVtable_012b7ce8	D	2	1	D:2
+group:CVtable_012b7d50	L	2	1	L:1 D:1
+group:CVtable_012b7e40	L	2	1	L:1 D:1
+group:CVtable_012b7e48	L	2	1	L:1 D:1
+group:CVtable_012b7e50	D	3	2	D:2 L:1
+group:CVtable_012b7e58	D	3	2	D:2 L:1
+group:CVtable_012b7e60	D	3	2	D:2 L:1
+group:CVtable_012b7f88	D	2	1	D:2
+group:CVtable_012b7fd0	D	2	1	D:2
+group:CVtable_012b80ac	D	1	1	D:1
+group:CVtable_012b89c4	D	1	1	D:1
+group:CVtable_012b8e20	D	2	1	D:2
+group:CVtable_012b8ed4	D	7	5	D:7
+group:CVtable_012b8f64	D	1	1	D:1
+group:CVtable_012b8fc8	D	1	1	D:1
+group:CVtable_012b9174	D	3	2	D:3
+group:CVtable_012b938c	D	1	1	D:1
+group:CVtable_012b9584	L	2	1	L:1 D:1
+group:CVtable_012bedcc	D	10	6	D:9 L:1
+group:CVtable_012bede0	D	10	6	D:9 L:1
+group:CVtable_012beffc	D	1	1	D:1
+group:CVtable_012bf014	D	4	2	D:3 L:1
+group:CVtable_012bf050	D	2	1	D:2
+group:CVtable_012bf0c8	D	8	5	D:7 L:1
+group:CVtable_012bf1dc	L	1	0	L:1
+group:CVtable_012bf1f4	L	2	1	L:1 D:1
+group:CVtable_012bf6bc	G	1	0	G:1
+group:CWaveEntryMap	D	3	2	D:3
+group:CWeaponDrawState	D	1	1	D:1
+group:CWideNamedValue_005b1a7b	D	1	1	D:1
+group:CWideStringBufferRecord_009f9a10	D	1	1	D:1
+group:CWideStringPairOwner_004abde0	D	1	1	D:1
+group:CWordArrayOwner_Retail	D	1	1	D:1
+group:CWorkerThread_00c355e0	D	3	2	D:3
+group:CWorkerThread_00cb0d20	N	1	0	N:1
+group:CWorldMap_Retail	D	1	1	D:1
+group:CWorld_Methods	D	1	1	D:1
+group:CWoundList	D	1	1	D:1
+group:CWound_00c5eca0	D	2	1	D:2
+group:CYesNo	D	1	1	D:1
+group:C_009f0140	D	1	1	D:1
+group:CircularQueue	D	1	1	D:1
+group:CodeSections::CStringSectionMap	D	1	1	D:1
+group:Consumer	N	1	0	N:1
+group:CopyHolySites<>()	T2	1	0	T2:1
+group:DestructArray<>()	T2	1	0	T2:1
+group:EntityScriptBinding_00d7c2e0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d7c2e0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d7fab0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d7fab0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d82210::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d82210::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d844a0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d844a0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d89580::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d89580::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d8a960::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d8a960::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d915b0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d915b0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d9d930::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d9d930::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00d9ffd0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00d9ffd0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00da8320::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00da8320::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00db8520::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00db8520::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00dc0170::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00dc0170::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00dc8700::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00dc8700::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00dcf790::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00dcf790::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00dd9300::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00dd9300::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00ddc7d0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00ddc7d0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00ddeee0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00ddeee0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00dec5b0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00dec5b0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00def220::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00def220::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00df3550::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00df3550::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00df4a50::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00df4a50::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00dfc100::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00dfc100::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00e05170::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00e05170::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00efad80::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00efad80::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00efb9c0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00efb9c0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00efbf80::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00efbf80::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00efda90::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00efda90::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00eff5c0::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00eff5c0::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00f01150::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00f01150::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00f01d20::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00f01d20::CEntityScriptBinding	T2	1	0	T2:1
+group:EntityScriptBinding_00f09b10::CActiveEntityScript	L	1	0	L:1
+group:EntityScriptBinding_00f09b10::CEntityScriptBinding	T2	1	0	T2:1
+group:Entry_00870370	D	1	1	D:1
+group:ExternalRetry_00ce0ef0::CActiveEntityScript	L	1	0	L:1
+group:FableAssign_006e2000	T2	1	0	T2:1
+group:FableCons_007696a0	D	1	1	D:1
+group:FableCons_00786d60	D	1	1	D:1
+group:FableCons_009edfe0	D	1	1	D:1
+group:FableCons_009ee180	D	1	1	D:1
+group:FableCons_00a31e70	D	1	1	D:1
+group:FableCons_00a49b70	D	1	1	D:1
+group:FableEndCut_007f81c0	D	1	1	D:1
+group:FableHeap_004c2c70	D	1	1	D:1
+group:FableHeap_004c2d10	D	1	1	D:1
+group:FableHeap_0088c7c0	D	1	1	D:1
+group:ForEachIf<>()	T1	2	1	T1:2
+group:FrontEndHistoryDequeIterator_0059a959	D	1	1	D:1
+group:FrontEndHistoryDequeIterator_0059aa1d	D	1	1	D:1
+group:FrontEndHistoryDequeIterator_0059aae0	D	1	1	D:1
+group:FrontEndHistoryDequeMapAllocator_0059a9f9	D	1	1	D:1
+group:GFScreen	D	1	1	D:1
+group:Helped	A	1	0	A:1
+group:HeroPerceptionManager	T1	1	0	T1:1
+group:HitEventBase	N	1	0	N:1
+group:I32vec4	D	1	1	D:1
+group:IAudioStream	L	2	1	L:1 D:1
+group:IDataStream	L	2	1	L:1 D:1
+group:InputEventOwner	D	1	1	D:1
+group:IntrosortLoop<>()	T2	1	0	T2:1
+group:Is16vec8	D	1	1	D:1
+group:Is32vec4	D	1	1	D:1
+group:LTextTreeWalkThrough	D	3	2	D:3
+group:List	D	7	5	D:7
+group:ListNodeOwner_004301c9	D	1	1	D:1
+group:ListNodeOwner_0045170f	D	1	1	D:1
+group:ListNodeOwner_00451739	D	1	1	D:1
+group:ListNodeOwner_0045177a	D	1	1	D:1
+group:ListNodeOwner_004517bb	D	1	1	D:1
+group:ListNodeOwner_004517e5	D	1	1	D:1
+group:ListNodeOwner_00451835	D	1	1	D:1
+group:ListNodeOwner_00451876	D	1	1	D:1
+group:ListNodeOwner_00451916	D	1	1	D:1
+group:ListNodeOwner_00451957	D	1	1	D:1
+group:ListNodeOwner_00451998	D	1	1	D:1
+group:ListNodeOwner_004519d9	D	1	1	D:1
+group:ListNodeOwner_00451a1a	D	1	1	D:1
+group:ListNodeOwner_00451a5b	D	1	1	D:1
+group:ListNodeOwner_00485ac5	D	1	1	D:1
+group:ListNodeOwner_004dd0ee	D	1	1	D:1
+group:ListNodeOwner_004dd12f	D	1	1	D:1
+group:ListNodeOwner_004dd233	D	1	1	D:1
+group:ListNodeOwner_004dd25d	D	1	1	D:1
+group:ListNodeOwner_004dd2d7	D	1	1	D:1
+group:ListNodeOwner_004dd301	D	1	1	D:1
+group:ListNodeOwner_004dd383	D	1	1	D:1
+group:ListNodeOwner_004dd3c4	D	1	1	D:1
+group:ListNodeOwner_004dd446	D	1	1	D:1
+group:ListNodeOwner_004dd4b1	D	1	1	D:1
+group:ListNodeOwner_004dd583	D	1	1	D:1
+group:ListNodeOwner_004dd5c4	D	1	1	D:1
+group:ListNodeOwner_00593b3f	D	1	1	D:1
+group:ListNodeOwner_0059b06e	D	1	1	D:1
+group:ListNodeOwner_005b20f5	D	1	1	D:1
+group:ListNodeOwner_005b2136	D	1	1	D:1
+group:ListNodeOwner_005b2177	D	1	1	D:1
+group:ListNodeOwner_005b21ca	D	1	1	D:1
+group:ListNodeOwner_005bb066	D	1	1	D:1
+group:ListNodeOwner_00cd2d37	D	1	1	D:1
+group:ListNodeOwner_00cd2d61	D	1	1	D:1
+group:ListWrapper_0053cae8	D	1	1	D:1
+group:ListWrapper_0058056f	D	1	1	D:1
+group:ListWrapper_005805c9	D	1	1	D:1
+group:ListWrapper_00593f00	D	1	1	D:1
+group:ListWrapper_00593f1f	D	1	1	D:1
+group:ListWrapper_005f8f50	D	1	1	D:1
+group:ListWrapper_005f8f6f	D	1	1	D:1
+group:ListWrapper_00655eb4	D	1	1	D:1
+group:ListWrapper_00655f36	D	1	1	D:1
+group:ListWrapper_00655f62	D	1	1	D:1
+group:ListWrapper_0065617d	D	1	1	D:1
+group:ListWrapper_00656197	D	1	1	D:1
+group:ListWrapper_006561c8	D	1	1	D:1
+group:ListWrapper_006567ec	D	1	1	D:1
+group:ListWrapper_006604d1	D	1	1	D:1
+group:ListWrapper_00660505	D	1	1	D:1
+group:ListWrapper_0066051f	D	1	1	D:1
+group:ListWrapper_00660539	D	1	1	D:1
+group:ListWrapper_00660553	D	1	1	D:1
+group:ListWrapper_0066056d	D	1	1	D:1
+group:ListWrapper_00660587	D	1	1	D:1
+group:ListWrapper_006605bb	D	1	1	D:1
+group:ListWrapper_00660fc9	D	1	1	D:1
+group:MapEraseState	D	1	1	D:1
+group:Member28	D	1	1	D:1
+group:N0047b590	D	1	1	D:1
+group:N0047b5c0	D	1	1	D:1
+group:N004b8130	D	1	1	D:1
+group:N004b8160	D	1	1	D:1
+group:N004b82f0	D	1	1	D:1
+group:N0052b4e0	D	1	1	D:1
+group:N00565780	D	1	1	D:1
+group:N00566180	D	1	1	D:1
+group:N005661c0	D	1	1	D:1
+group:N00613d20	D	1	1	D:1
+group:N006b6670	D	1	1	D:1
+group:N006c3170	D	1	1	D:1
+group:N006e4bd0	D	1	1	D:1
+group:N006e6570	D	1	1	D:1
+group:N0077e250	D	1	1	D:1
+group:N0082c5e0	D	1	1	D:1
+group:N0088ab90	D	1	1	D:1
+group:N009e5f60	D	1	1	D:1
+group:N009eee50	D	1	1	D:1
+group:N009efa50	D	1	1	D:1
+group:N009f8780	D	1	1	D:1
+group:N009f9a90	D	1	1	D:1
+group:N00a3fb60	D	1	1	D:1
+group:N00a6ed30	D	1	1	D:1
+group:N00a6fdc0	D	1	1	D:1
+group:N00ad15c0	D	1	1	D:1
+group:N00ad62b0	D	1	1	D:1
+group:N00af2b70	D	1	1	D:1
+group:N00cd4e30	D	1	1	D:1
+group:N00f38410	D	1	1	D:1
+group:NCameraModes::CScriptModuleDollyThing	D	1	1	D:1
+group:NGraphicAppearance::CTCGraphicAppearance::CMeshEffectMap	D	1	1	D:1
+group:NManager00820e20::CMap	N	1	0	N:1
+group:NParticleEngine::CRegisteredPSCMap	N	1	0	N:1
+group:NParticleEngine::CSplinePosParamData	R1	1	1	R1:1
+group:NParticleEngine::SDecalList	D	1	1	D:1
+group:NParticleEngine::SParticleList	D	1	1	D:1
+group:NPlayerGui::CMultiStatBar::CUpdateList	D	1	1	D:1
+group:NPlayerGui::CRetailDamageList	D	1	1	D:1
+group:NPlayerGui::CRetailList_AutoPickup	D	2	1	D:2
+group:NPlayerGui::CRetailList_StatUpdate	D	1	1	D:1
+group:NScript::CV_StatueMasterScript	D	1	1	D:1
+group:NThingMap::CThingMapManagerClearView	D	1	1	D:1
+group:NUISystem::CControllerDisconnect	L	3	2	L:3
+group:NUISystem::CMouseCursor	L	4	2	L:4
+group:NUISystem::COk	L	3	2	L:3
+group:NUISystem::CRedefinerList	L	5	3	L:3 R1:1 T1:1
+group:NUISystem::CStateMap	D	1	1	D:1
+group:NUISystem::CYesNo	L	3	2	L:3
+group:NUnprovenLibraryCallbacks::CGroup	D	3	2	D:3
+group:NUnprovenLibraryResponse::CDefaultPositionResponse	D	1	1	D:1
+group:NUnprovenLibraryResponse::CDefaultStateResponse	D	1	1	D:1
+group:NUnprovenLibraryState::CMember	D	2	1	D:2
+group:N_004b96f0::CThingList	D	1	1	D:1
+group:N_00c2cbd0::CCombatActionBase	D	2	1	D:2
+group:N_00c34b30::CMember8	D	1	1	D:1
+group:N_00c34dd0::CMember8	D	1	1	D:1
+group:N_00c3b840::CItem	D	1	1	D:1
+group:N_00c3b960::CItem	D	1	1	D:1
+group:N_00c57780::CNavigationLayer	D	1	1	D:1
+group:Native::Tree	D	2	1	D:2
+group:Obj	D	3	2	D:3
+group:OpinionOffsetList	D	1	1	D:1
+group:PKCAutoDelete<>	T2	17	2	T2:17
+group:PKCAutoDeleteArray<>	T2	3	0	T2:3
+group:PKCAutoFile	D	3	2	D:3
+group:PKCBufferedReader	D	4	3	D:4
+group:PKCCriticalSection	D	1	1	D:1
+group:PKCDefaultFileManager	D	2	1	D:2
+group:PKCDeferredBank	D	3	2	D:3
+group:PKCFileManager	L	2	1	L:1 D:1
+group:PKCFrallocStatic	D	1	1	D:1
+group:PKCFrallocStatic<>	T2	3	0	T2:3
+group:PKCHandleBasedMemoryPool	D	15	10	D:14 L:1
+group:PKCMailbox<>	T2	6	1	T2:6
+group:PKCOneShotQueue<>	T2	1	0	T2:1
+group:PKCStaticQueue<>	T2	13	1	T2:13
+group:PKCTRAllocator	D	1	1	D:1
+group:PKCTRArray	D	10	7	D:10
+group:PKCTRList<>	T2	114	11	T2:114
+group:PKCTRRedblackMap	D	2	1	D:2
+group:PKCTRRedblackMap_00c1b470	D	1	1	D:1
+group:PKCTRRedblackMap_00c1b720	D	1	1	D:1
+group:PKCTRRedblackTree	D	10	6	D:9 L:1
+group:PKCTRRedblackTree_00c18b20	D	4	3	D:4
+group:PKCTRRedblackTree_00c18d50	D	2	1	D:2
+group:PKCTRRedblackTree_00c18d90	D	1	1	D:1
+group:PKCTRRedblackTree_00c18df0	D	2	1	D:2
+group:PKCThread	D	1	1	D:1
+group:PKCTimerManager	D	1	1	D:1
+group:PKCWideString	D	2	1	D:2
+group:PKCWorkerQueue_00c14560	D	5	3	D:5
+group:PKCWorkerQueue_00c14630	D	5	3	D:5
+group:PKRACMasterObject	D	3	2	D:3
+group:PKRASlaveObject	L	2	1	L:1 D:1
+group:PKSerialiseCParser	D	1	1	D:1
+group:Pair	D	1	1	D:1
+group:PushHeap<>()	T2	2	0	T2:2
+group:RG	D	2	1	D:2
+group:Row00868b40::Component	A	1	0	A:1
+group:Row00c5d150	D	1	1	D:1
+group:Row00c6e1f0	D	1	1	D:1
+group:Row00c6e290	D	1	1	D:1
+group:Row00c6ecd0	D	1	1	D:1
+group:Row00c6ed70	D	1	1	D:1
+group:Row00cbc940	T2	2	1	T2:1 D:1
+group:S	A	4	2	A:3 D:1
+group:SBuffer_006fb430	D	1	1	D:1
+group:SBuffer_008413f0	D	1	1	D:1
+group:SBuffer_009a0630	D	1	1	D:1
+group:SContext_00c62500	D	1	1	D:1
+group:SDecoderMessage	D	1	1	D:1
+group:SDecoderRequest	D	4	3	D:4
+group:SEntry	D	1	1	D:1
+group:SEventKey	D	3	2	D:3
+group:SFilterRecord_Retail	D	1	1	D:1
+group:SIndexNode_00c3ab50	D	1	1	D:1
+group:SLongAndTree_006dbc00	D	1	1	D:1
+group:SLongAndTree_006dbc50	D	1	1	D:1
+group:SNamedListPair_00a46f30	D	1	1	D:1
+group:SNamedRecord16PairVector	D	1	1	D:1
+group:SNamedWideQuad_009a9960	D	1	1	D:1
+group:SPKVoiceSettings	D	2	1	D:2
+group:SPairCMember_0099eae0CountedPointer_004ac700	D	1	1	D:1
+group:SPairCMember_0099eae0CountedPointer_009eedc0	D	1	1	D:1
+group:SPairCMember_0099eae0CountedPointer_00a0a4d0	D	1	1	D:1
+group:SPairCMember_0099eae0CountedPointer_00a49d40	D	1	1	D:1
+group:SPair_00c1adb0	D	2	1	D:2
+group:SPair_00c200d0	D	3	2	D:3
+group:SPair_00c20150	D	3	2	D:3
+group:SPair_00c201d0	D	3	2	D:3
+group:SPoolHandle_00a8d490	D	1	1	D:1
+group:SRegionLookupEntry00c46570	D	1	1	D:1
+group:SRegionLookupKey00c46550	D	1	1	D:1
+group:SSegment	D	1	1	D:1
+group:SStringPairRecord_0055de90	D	1	1	D:1
+group:SStringRecord_004a90f0	D	1	1	D:1
+group:SThingPointerWithFlag_00883180	D	1	1	D:1
+group:SThingRecord_00748530	D	1	1	D:1
+group:SThreeStrings_00cd45e0	D	1	1	D:1
+group:SVectorPair_007f3f20	D	1	1	D:1
+group:SVectorPair_0090ba50	D	1	1	D:1
+group:SWaveEntry	D	1	1	D:1
+group:SWideRecord_0059271d	D	1	1	D:1
+group:SimulationPointer	D	1	1	D:1
+group:Sub	D	6	4	D:5 T1:1
+group:SubListF2	D	2	1	D:2
+group:SubObj	D	2	1	D:2
+group:SubObj1F8	D	1	1	D:1
+group:Sweeps	T1	1	0	T1:1
+group:T	D	49	31	D:47 A:1 T1:1
+group:TList	T1	1	0	T1:1
+group:Tree	D	1	1	D:1
+group:Vec	D	1	1	D:1
+group:Vector<>	T2	1	0	T2:1
+group:X_00a99840::C3DAnimFileSaver	D	1	1	D:1
+group:X_00a9ba70::C3DMeshFileSaver	D	1	1	D:1
+group:X_00c3b970::CComplexShaderSet	D	1	1	D:1
+group:_M_insert_overflow<>()	T2	1	0	T2:1
+group:_Push_heap<>()	T2	13	1	T2:13
+group:_Rb_tree_iterator	D	1	1	D:1
+group:global_Methods	N	8	3	N:7 D:1
+group:oggpack_buffer	R1	1	1	R1:1
+group:pair_ulong_anim	D	1	1	D:1
+group:std::length_error	L	1	0	L:1
+group:std::list_T_004db68f	D	1	1	D:1
+group:std::list_T_004dd4db	D	1	1	D:1
+group:std::map_T_00430345	D	1	1	D:1
+module:C10:0x0040xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x0041xxxx	D	5	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2 T1:1 A:1 N:1
+module:C10:0x0043xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x0044xxxx	D	2	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 R1:1
+module:C10:0x0045xxxx	D	23	14	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:20 N:3
+module:C10:0x0046xxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C10:0x0047xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x0048xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x004Bxxxx	D	2	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 R1:1
+module:C10:0x004Cxxxx	D	7	4	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:6 T2:1
+module:C10:0x004Dxxxx	D	34	22	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:33 T2:1
+module:C10:0x004Exxxx	D	5	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4 T1:1
+module:C10:0x0052xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0055xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0056xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 T2:1
+module:C10:0x0057xxxx	D	6	4	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4 R1:2
+module:C10:0x0058xxxx	D	4	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4
+module:C10:0x0059xxxx	D	4	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4
+module:C10:0x005Bxxxx	D	12	8	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:11 N:1
+module:C10:0x005Cxxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C10:0x005Dxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x005Exxxx	D	6	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3 T2:3
+module:C10:0x005Fxxxx	A	1	0	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix A:1
+module:C10:0x0061xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0062xxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C10:0x0064xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0065xxxx	D	5	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:5
+module:C10:0x0066xxxx	A	5	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix A:3 R1:1 D:1
+module:C10:0x0067xxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C10:0x0068xxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 A:1 R1:1
+module:C10:0x0069xxxx	D	2	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 R1:1
+module:C10:0x006Bxxxx	R1	2	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix R1:1 D:1
+module:C10:0x006Exxxx	T2	1	0	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C10:0x006Fxxxx	D	4	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2 T2:2
+module:C10:0x0070xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0071xxxx	D	4	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4
+module:C10:0x0072xxxx	T2	4	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix T2:2 D:2
+module:C10:0x0073xxxx	D	4	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4
+module:C10:0x0076xxxx	D	4	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2 T2:2
+module:C10:0x0078xxxx	R1	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix R1:1
+module:C10:0x007Axxxx	H	1	0	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix H:1
+module:C10:0x007Bxxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x007Exxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x007Fxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0080xxxx	D	4	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2 N:1 R1:1
+module:C10:0x0081xxxx	D	6	4	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4 R1:1 T2:1
+module:C10:0x0082xxxx	H	1	0	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix H:1
+module:C10:0x0084xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x0085xxxx	R1	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix R1:2 D:1
+module:C10:0x0086xxxx	T2	5	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix T2:2 D:2 R1:1
+module:C10:0x0087xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x008Cxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x008Exxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x008Fxxxx	D	8	5	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:7 N:1
+module:C10:0x0090xxxx	D	8	4	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:4 N:4
+module:C10:0x0091xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x0098xxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2 A:1
+module:C10:0x0099xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C10:0x009Axxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x009Bxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x009Cxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x009Dxxxx	D	4	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3 N:1
+module:C10:0x009Exxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2 A:1
+module:C10:0x009Fxxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C10:0x00A0xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00A3xxxx	T2	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix T2:1 D:1
+module:C10:0x00A4xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00A6xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 T2:1
+module:C10:0x00A7xxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1 T2:1
+module:C10:0x00A8xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00A9xxxx	A	3	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix A:1 H:1 D:1
+module:C10:0x00AAxxxx	N	1	0	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix N:1
+module:C10:0x00ADxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00AFxxxx	D	3	2	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C10:0x00B2xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00B7xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00B9xxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00BCxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00BFxxxx	D	1	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C10:0x00CBxxxx	D	5	3	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:5
+module:C10:0x00CDxxxx	D	2	1	single-record units of family C10 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x0044xxxx	D	7	5	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:7
+module:C11:0x004Cxxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x004Dxxxx	D	3	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2 T2:1
+module:C11:0x0056xxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x0057xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0059xxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1 T2:1
+module:C11:0x005Exxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x0061xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0064xxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x0065xxxx	D	17	8	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:11 T2:6
+module:C11:0x0066xxxx	D	5	3	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:5
+module:C11:0x0068xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0069xxxx	T2	1	0	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C11:0x006Axxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x006Bxxxx	D	3	2	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C11:0x006Cxxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x006Dxxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x006Fxxxx	D	3	2	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C11:0x0070xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0071xxxx	T2	1	0	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C11:0x0072xxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x0073xxxx	D	3	2	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C11:0x0076xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0078xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0081xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0083xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0085xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0086xxxx	D	5	3	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:5
+module:C11:0x0087xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0088xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x0099xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x009Axxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x009Bxxxx	D	4	3	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:4
+module:C11:0x009Cxxxx	D	2	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C11:0x00A3xxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x00A4xxxx	T2	1	0	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C11:0x00A5xxxx	D	3	2	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C11:0x00A8xxxx	T2	1	0	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C11:0x00A9xxxx	T2	1	0	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C11:0x00ABxxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x00AExxxx	D	1	1	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:C11:0x00CBxxxx	T2	1	0	single-record units of family C11 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C4:0x0040xxxx	N	1	0	single-record units of family C4 in this address band (addresses: plan5/assign/codex); mix N:1
+module:C4:0x009Axxxx	T2	1	0	single-record units of family C4 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:C4:0x00C4xxxx	D	2	1	single-record units of family C4 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C8:0x00C0xxxx	D	3	2	single-record units of family C8 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C8:0x00C1xxxx	D	20	13	single-record units of family C8 in this address band (addresses: plan5/assign/codex); mix D:20
+module:C8:0x00C2xxxx	D	12	8	single-record units of family C8 in this address band (addresses: plan5/assign/codex); mix D:12
+module:C8:0x00C3xxxx	D	42	27	single-record units of family C8 in this address band (addresses: plan5/assign/codex); mix D:42
+module:C8:0x00C4xxxx	D	3	2	single-record units of family C8 in this address band (addresses: plan5/assign/codex); mix D:3
+module:C8:0x0121xxxx	D	4	3	single-record units of family C8 in this address band (addresses: plan5/assign/codex); mix D:4
+module:C9:0x00C4xxxx	D	7	5	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:7
+module:C9:0x00C5xxxx	D	12	8	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:12
+module:C9:0x00C6xxxx	D	2	1	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C9:0x00C7xxxx	D	7	5	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:7
+module:C9:0x00C8xxxx	D	6	4	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:6
+module:C9:0x00C9xxxx	D	2	1	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:2
+module:C9:0x00CAxxxx	D	5	3	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:5
+module:C9:0x00CBxxxx	D	7	4	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:5 N:2
+module:C9:0x0121xxxx	D	3	2	single-record units of family C9 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D11:0x00CDxxxx	T2	6	2	single-record units of family D11 in this address band (addresses: plan5/assign/codex); mix T2:3 D:3
+module:D11:0x00F3xxxx	D	1	1	single-record units of family D11 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0040xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0042xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0043xxxx	D	6	4	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:6
+module:D13:0x0044xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0047xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0048xxxx	T2	1	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:D13:0x0049xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x004Axxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x004Bxxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x004Cxxxx	D	4	3	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:4
+module:D13:0x004Dxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0051xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0057xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0059xxxx	D	9	6	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:9
+module:D13:0x005Bxxxx	D	8	5	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:8
+module:D13:0x005Cxxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x005Dxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x005Fxxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D13:0x0061xxxx	D	12	8	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:12
+module:D13:0x0062xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0063xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0065xxxx	D	4	3	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:4
+module:D13:0x0066xxxx	D	9	5	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:8 T2:1
+module:D13:0x0067xxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D13:0x0068xxxx	D	3	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2 T2:1
+module:D13:0x0069xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1 T2:1
+module:D13:0x006Axxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x006Bxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x006Fxxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0071xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0072xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0073xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0074xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0075xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0076xxxx	D	4	3	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:4
+module:D13:0x0077xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0078xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0079xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x007Axxxx	D	4	3	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:4
+module:D13:0x007Cxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x007Dxxxx	T2	1	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:D13:0x0080xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0081xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x0082xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0088xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x008Bxxxx	T2	1	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:D13:0x008Dxxxx	N	1	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix N:1
+module:D13:0x008Exxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x008Fxxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x0091xxxx	T2	1	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:D13:0x0093xxxx	T2	3	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix T2:3
+module:D13:0x0094xxxx	T2	1	0	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix T2:1
+module:D13:0x0098xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x009Bxxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x009Cxxxx	D	6	4	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:6
+module:D13:0x009Exxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x009Fxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00A3xxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D13:0x00A4xxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D13:0x00A5xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00A6xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00A7xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x00A8xxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D13:0x00A9xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x00AAxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00ABxxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2 A:1
+module:D13:0x00ADxxxx	D	3	2	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D13:0x00AExxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00AFxxxx	D	4	3	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:4
+module:D13:0x00B2xxxx	D	2	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D13:0x00B4xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00B7xxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00BAxxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D13:0x00BDxxxx	D	5	3	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:5
+module:D13:0x00BExxxx	D	1	1	single-record units of family D13 in this address band (addresses: plan5/assign/codex); mix D:1
+module:D2:0x012Bxxxx	L	2	1	single-record units of family D2 in this address band (addresses: plan5/assign/codex); mix L:2
+module:D8:0x00C0xxxx	D	8	5	single-record units of family D8 in this address band (addresses: plan5/assign/codex); mix D:8
+module:D8:0x00C1xxxx	D	12	8	single-record units of family D8 in this address band (addresses: plan5/assign/codex); mix D:12
+module:D8:0x00C2xxxx	D	10	7	single-record units of family D8 in this address band (addresses: plan5/assign/codex); mix D:10
+module:D8:0x00C3xxxx	D	12	8	single-record units of family D8 in this address band (addresses: plan5/assign/codex); mix D:12
+module:D8:0x00C4xxxx	D	5	3	single-record units of family D8 in this address band (addresses: plan5/assign/codex); mix D:5
+module:D8:0x0121xxxx	D	21	14	single-record units of family D8 in this address band (addresses: plan5/assign/codex); mix D:21
+module:D9:0x00C4xxxx	D	6	4	single-record units of family D9 in this address band (addresses: plan5/assign/codex); mix D:6
+module:D9:0x00C5xxxx	D	7	5	single-record units of family D9 in this address band (addresses: plan5/assign/codex); mix D:7
+module:D9:0x00C6xxxx	D	6	4	single-record units of family D9 in this address band (addresses: plan5/assign/codex); mix D:6
+module:D9:0x00C7xxxx	D	3	2	single-record units of family D9 in this address band (addresses: plan5/assign/codex); mix D:3
+module:D9:0x00C8xxxx	D	2	1	single-record units of family D9 in this address band (addresses: plan5/assign/codex); mix D:2
+module:D9:0x0121xxxx	D	5	3	single-record units of family D9 in this address band (addresses: plan5/assign/codex); mix D:5

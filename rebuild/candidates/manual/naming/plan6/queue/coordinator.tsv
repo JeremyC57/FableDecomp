@@ -1,0 +1,23 @@
+order	unit	route	addresses_or_count	est_moves	depends_on	notes
+1	tool:TOOL-2	TOOL	-	0		reserved.py reads plan6/queue/<producer>.tsv: a producer's own file is allowed, every other producer's units and plan5 RESERVED are refused; the PAUSE_STATE address lists retire. Needed before P2 and P3 run the pipeline.
+2	tool:TOOL-1	TOOL	-	0		wire route R (plain respell) into pipeline.py triage / prove / pack; pilot 40 rows, threshold 70 % proven
+3	truth:X4+X5+X6+X2	TRUTH	305	0		table-only kits (X4 82, X5 52, X6 167, X2 4 lines in plan5/assign/truth); no compile; removes false signals before the sweeps read the tracker
+4	truth:MAP-DISAGREE	R1	124	100	symbol map out_<head>/DISAGREE_RANKED	agree_descriptive records where a proven-tier map source gives a PDB name (3 by two families, 121 by one): decisions via map_to_decisions, then plain respell kits by unit owner; the descriptive line is deleted in the same kit
+5	truth:X8a+X9	TRUTH	148	0		X8a 39 strike candidates, X9 109 catalog labels generated from the self symbol (catalog_labels.py)
+6	truth:X1+X7	TRUTH	872	0		X1 255 descriptive rechecks, X7 617 queue-line v landed; per class, table-only; a line that needs a source edit goes to the unit's producer
+7	truth:X3	L	55	20	D6 pilot result	one name at several addresses on agreed records: a PDB shared name goes to SHARED_PDB.tsv, any other is a respell in the unit owner's queue
+8	truth:X8b	L	364	0	the owning unit's kit	T3 debt on agreed names (pick-any copies, debt copies, definers): closes with the unit's port; reported apart
+9	link:vft-alias	LINK	1311+798	0	TOOL-10	vftable slot placeholders and vftable / RTTI COMDAT references left after alias v2 (link probe section 7 #2): build-only generator, no tracker move
+10	link:reloc-census	LINK	1327	0	TOOL-10	references from deleting destructors, TU helpers and static initializers whose target was never recorded (#3): extend the census to every relocation of the object
+11	link:data-globals	LINK	1641+77	0	TOOL-11	globals no row defines (#4): generated data TU; their names are the C3 / D3 records of P2 where tracked
+12	link:strong-duplicates	L	385	0	D6 pilot result	one spelling at several addresses (#7, the tracker's X3 / D6 set seen by the linker); the other 2,976 same-address strong copies and 175 helpers are TU-grouping work, outside naming
+13	link:wrong-bindings	L	2458	0	the target row's respell	resolve to the wrong code (#8): closes when the target row takes the caller's spelling; list regenerated after each census delta
+14	link:missing-code	LAND	109	0		.text targets with no catalog row (#5): catalog rows for the landing lane, not naming
+15	truth:F2b	TRUTH	164	0		toolchain C names: lib_verify proves them; one tools item so the tracker classes them agree_std
+16	truth:F2d	D	2271	1500	unit kits of the producers	agree_unverified with no basis: riders in each producer's unit kits (DESCRIPTIVE.tsv only); the rest by class, last
+17	parked:D6	S	1392	0	owner question 2	shared stand-in names (1,184 in parked units, 208 riding in class units): PLAN5 section 9 pilot not yet run
+18	parked:R0+U0	X	67	0		R0 55 partition rerun, U0 12 Leaf lines
+19	final:comment-sweep+labels	TRUTH	-	0	queue empty, no Codex package outstanding	stale sub_<addr> comment sweep and the generated label sync (PLAN5 sections 5.1, 7)
+20	parked:D4	CLOSED	301	0		parked shared deleting destructors outside any class unit: documented stand-ins (PLAN5 section 9, P4A_D4S); the other 241 D4 records are closed lines in P1 / P2 / P3
+21	parked:D6-with-target	R1	68	20	owner question 2	parked D6 records that do have a target (T1 32, N 25, A 4, T2 4, R1 2, held 1): first rows of a D6 pilot
+22	census:unassigned	X	3	0		three open stand-ins of OPEN.tsv are in no plan5/assign file: rerun plan5_assign.py at the next census delta

@@ -1,0 +1,139 @@
+order	unit	route	addresses_or_count	est_moves	depends_on	notes
+1	group:CIntelligentPointer<>	T1	see notes	3		RESUME. resume planned kit P4B_R24A: 00655145 0050f380 + the 00655180 R23B correction (probe bodies not compiled; lane note p4b/PAUSE_STATE.md); bundle with NInventory::CTCInventoryBase to reach five moves
+2	batch:P3:R1:001	R1	004046b0 00440730 00440770 004855a3 004b8940 004b8bb0 004ba4e0 005b30bb 005bc66e 005bc66f 005bc691 005bcace 005bdc77 005bfa8e 005bfac6 005bfc90 00654d58 0065d795 0065d7d6 0065d83e 0065e65f 00669b50 0083efe0 008405f0 00840740 00840b60 008410d0 008f86f0 008f8a80 008f9780 008f9f50 008fa120 009b7bc0 009bef80 009bf160 009bf220 009e4710 00ad4210 00ad5920 00da0ed0	34	TOOL-1 (route R wired)	plain respell sweep: apply_tokens / respell_batch prep --auto, proof objeq_rename or leafeq; pack 30 to 40 rows a kit
+3	batch:P3:R1:002	R1	004db004 0055b880 0055bc30 0055bde0 005b1b5e 005f861e 006ba420 006ba6d0 006e1b10 007710a0 007e3020 007e3370 007eebe0 008ec850 0090aa10 0090aa40 0090b160 0099eae0 0099ebf0 009a0300 009a0590 00a01b50 00a01c10 00a31700 00a31790 00a317e0 00a61880 00a61b10 00aee560 00af10e0 00bde020 00bde390 00ca4780 00ca6370 00cacb80 00cacc80 00cb1340 00cb1540 00cb1890	33	TOOL-1 (route R wired)	
+4	batch:P3:R1:003	R1	00433227 00433273 004380a0 004381b0 004be000 004c5da0 0052c730 0052c7e0 00569c50 00569d30 0056e0e0 005bc479 005bdec1 00614750 00619560 0064db2b 0064f6dc 0064f885 00651b04 006568bb 00656c3c 0084cf60 0085cfe0 0085d0a0 0090e090 0091a5b0 0099aed0 0099b510 00a5eb70 00ab3b10 00ae8bf0 00aecb80 00af5330 00af59a0 00b20d30 00b21090 00b21160 00b21c90 00e32fe0 00e37680	34	TOOL-1 (route R wired)	
+5	batch:P3:R1:004	R1	00414f90 004786cf 004d1d50 005954ad 00595582 0062e900 0066ace0 00693140 00739dd0 0085b720 0088bbe0 008bfa40 008f4990 008fd288 00902f71 00925920 00987670 0099a300 009d61f0 009ecf30 009f1870 00a55420 00a555c0 00a996d0 00a9a900 00a9d270 00aa8490 00b2b910 00c04f90 00c8d9d0 00c8db80 00c8dbb0 00c8e120 00c9ec20 00ca36e0 00ca48c0 00ca7310 00cab990 00cacbe0 00caf750	34	TOOL-1 (route R wired)	
+6	batch:P3:R1:005	R1	0042d9e0 00430300 0043a570 00442610 00471f60 0048d7c0 004ac800 004bb600 004e793c 0050f980 0051d530 00642a60 00675b10 006b5fb0 00708a30 00861e00 008631a0 008bfd40 009d4e90 009d9a30 009fe440 00a25d20 00a55c00 00a780b0 00ae3670 00b38d10 00b42e70 00b564e0 00b621a0 00b81cf0 00baa2b0 00bd9ed0 00bdc000 00bded60 00be6090 00ca9690 00caa410 00caf230 00cbd510 00f29530	34	TOOL-1 (route R wired)	
+7	batch:P3:R1:006	R1	0044c0c0 0045c54e 004d4033 004e78d4 00562ff0 0056ac80 006db7e0 006e1e60 006fd040 0071b120 00731330 00732cb0 00735340 0073aea0 00746d00 00750850 00750cd0 00771f30 00778d20 007795a0 0077f5c0 00781df0 00784bd0 0078afc0 0078c080 0078f5a0 00798620 0079d110 007a5420 007a9d60 007aff70 007c31c0 007c3f10 007c5660 007cdc20 007de440 007dfca0 007e24d0 007e4c70 009a5800	34	TOOL-1 (route R wired)	
+8	batch:P3:R1:007	R1	004c73b0 004ddf6f 00518dc0 00529ad0 0057846f 005dae40 005e41e0 00625a20 006661b0 006aa230 006cf1d0 00702a50 00727b40 0072da60 0072dbe0 007462f0 00757570 0075a480 00770ac0 007783f0 00785d80 0079e990 007a07f0 007b5ba0 007b80b0 007b9d30 007c7960 007cbf60 007d5e80 007dca90 007dfaf0 007dfe20 007e0b20 007e48e0 007e7030 008320c0 0098e690 00a3bc20 00ac4d70 00b564c0	34	TOOL-1 (route R wired)	
+9	batch:P3:R1:008	R1	0045473f 004c4160 005bf00b 005ed120 005ed210 006178f0 00643eb1 00644424 006448a4 00646709 0064d3a5 0064dfde 006541d1 006b62b0 00738f90 0077b9b0 0077be40 007a66f0 0083ebd0 00850360 0087b660 00881780 009ac7c0 009bdb40 009c87c0 009cae60 009cb350 009d8710 009f7330 00a98470 00af1480 00af1600 00af8620 00afbbd0 00b017f0 00b18780 00b1aeb0 00be91e0 00cdbc50 00d27290	34	TOOL-1 (route R wired)	
+10	batch:P3:R1:009	R1	00410de0 0041cf40 004317d0 004ad4a0 004d788d 004dca62 0052c4b0 0052da20 00532d90 0053fd00 00544c10 00545840 005483c0 0054e450 0054f6e0 00550230 00555390 00559520 0055aba0 0055ac90 0057f279 0059aee5 0071a430 0071a570 007bf2b0 00841790 00903590 00a16eb0 00ad7260 00ad84d0 00cdb3c0 00d2f640 00dd1f40 00df0b70 00e82650 00e839f0 00e9a270	31	TOOL-1 (route R wired)	
+11	batch:P3:A:001	A	00705180 009be800 009be8f0 00a66760 00f25f10	2	TOOL-2 (reserved.py reads plan6 queues)	autoport sweep: pipeline.py init/triage/prove/pack; survivors packed 20 to 40 rows a kit; failures return with reason codes to the unit line below
+12	group:NUISystem::CHoverable	L	7	4		hand unit kit, one header per kit; mix L:4 R1:3 D:2 R2:1
+13	group:C3DAnimationUtil	L	6	3		hand unit kit, one header per kit; mix L:4 R2:2
+14	group:CScriptDefinitionManager	L	5	3		hand unit kit, one header per kit; mix L:3 D:2
+15	group:NUISystem::CTextSlider	L	5	3		hand unit kit, one header per kit; mix L:3 D:2 G:1
+16	group:NUISystem::CSprite	L	5	2		hand unit kit, one header per kit; mix L:3 R2:2
+17	group:NUISystem::CClickable	L	5	2		hand unit kit, one header per kit; mix L:3 N:2 R1:1
+18	group:NUISystem::CKeyRedefiner	L	5	2		hand unit kit, one header per kit; mix L:3 N:2
+19	batch:P3:L:001	L	007a1380 0079fe90 013bae10 013bae14 00c10940 01211420 012439dc 012b263c 0122d06c 0122e0fc 0122f84c 0122ffcc 01230ba0 012354d0 01239a8c 0124356c 01244284 01246044 012468a4 012468ac 012468d4 01246e18 01246e20 01246e44 005414a0 01247330 01247338 0124735c 012475a0 01247598 012475c4 01247840 01247848 0124786c 00545f00 01247d98 01247da0 01247dc4 005466b0	20		small units by address band; bundle to five or more moves a kit
+20	batch:P3:L:002	L	01248034 0124803c 01248064 0124857c 01248584 012485ac 012487ec 012487f4 0124881c 01249528 01249530 01249554 01249a30 01249a38 01249a5c 01249c9c 01249ca4 01249ccc 0054ecb0 01249f6c 01249f74 01249f9c 00550be0 0124a1f4 0124a1fc 0124a224 0124a46c 0124a474 0124a49c 0124a700 0124a708 0124a72c 0124b01c 0124b024 0124b04c 0124b2a8 0124b2b0 0124b2d4	19		small units by address band; bundle to five or more moves a kit
+21	batch:P3:L:003	L	0124b520 0124b528 0124b54c 0124b7b4 0124b7bc 0124b7e4 0124ba68 0124ba70 0124ba94 0124f11c 0124f2c4 012554e0 01257a9c 0125a518 0125b6d0 0125c37c 0125c818 0125fedc 0126008c 01265520 0126653c 01268c24 0126cb54 012723d8 01272494 01276c2c 01288230 0128d7bc 0128f604 012b1eb8 00c0b7b0 00c3a7d0 0129ab38 0129b8a0 0129b8b4 0129c82c 0129e4f0 0129f06c 0129f380 0129f38c	20		small units by address band; bundle to five or more moves a kit
+22	batch:P3:L:004	L	012a69ec 012a835c 012b37fc 00c21d80 012b5a88 00c3cf40 012b87f4 00c4f220 012ccc50 01380c34 013bad00 013bad18 0139c9f4 013b8ac8 01246dfc 013baff4 013baff8 013bc870 0098f370 013ca79c 013ca7d4 013ca8a0 0143cce0	12		small units by address band; bundle to five or more moves a kit
+23	batch:P3:E:001	E	01228a50	1	data names of the pair (route L lines first)	small units by address band; bundle to five or more moves a kit
+24	group:pair<>	R2	20	8		hand unit kit, one header per kit; mix T2:13 R2:11 T1:9 CLOSED:6 G:1 R1:1
+25	group:NGraphicAppearance::CTCGraphicAppearance	R2	14	6		hand unit kit, one header per kit; mix R2:7 N:3 R1:2 D:2 T1:1 L:1
+26	group:CCharString	R2	13	6		hand unit kit, one header per kit; mix R2:7 L:3 R1:2 N:2 D:1
+27	group:FindMostRecentMessage<>()	R2	10	4		hand unit kit, one header per kit; mix R2:8 R1:2 T1:2 HELD:1 T2:1
+28	group:remove_if<>()	R2	10	4		hand unit kit, one header per kit; mix R2:9 R1:1 T1:1 T2:1
+29	group:NThingShot::CTCShotDefinitionBase	R2	9	3		hand unit kit, one header per kit; mix R2:5 N:4 R1:1
+30	group:GetAllThingsInRoughArea<>()	R2	8	3		hand unit kit, one header per kit; mix R2:6 T1:2
+31	group:NParticleEngine::CParticleSystem	R2	7	3		hand unit kit, one header per kit; mix R2:4 R1:2 N:2 T1:1
+32	group:NUISystem::CChangingStateComponent	R2	6	3		hand unit kit, one header per kit; mix R2:3 L:3 R1:2
+33	group:GetBestTaskForThing<>()	R2	6	2		hand unit kit, one header per kit; mix R2:6
+34	group:NAnimationEvents::CManager	R2	6	2		hand unit kit, one header per kit; mix R2:2 T1:2 N:2 T2:1
+35	group:NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData	R2	5	2		hand unit kit, one header per kit; mix R2:2 N:2 R1:2 D:1
+36	group:CScriptGameResourceObjectScriptedThingBase	R2	5	2		hand unit kit, one header per kit; mix R2:4 L:1
+37	group:CBasicString<>	R2	5	2		hand unit kit, one header per kit; mix R2:4 R1:2 T1:1
+38	group:set<>	R2	5	2		hand unit kit, one header per kit; mix R2:3 T1:2 T2:2 R1:1 HELD:1
+39	group:NPlayerGui::CDrawQuestInfo	R2	5	2		hand unit kit, one header per kit; mix R2:3 R1:2 N:2
+40	batch:P3:R2:001	R2	004051c0 00404f40 013b7ce4 00412a50 0041a5b0 00431f90 00433670 00436560 00440c40 0044a140 00462e78 0046367a 00463950 00454b4c 0046644c 00431f10 0046aca8 0046ee2d 0046ee98 01230cbc 00471e44 00477428 004787f6 0047ba50 0047bb90 004a89d0 004abe90 004aa840 01238c8c 004ae0e0 00717e60 004b7980 005fa740 0042d9d0 004d1db0 004e0a05 004e0a1f 012b8fc8 004e9f20 00513bf0	16		small units by address band; bundle to five or more moves a kit
+41	batch:P3:R2:002	R2	00514160 005955ab 0059a238 005ba48a 005bb346 005dc340 005dd2e0 00471832 005eda50 005ec8a0 0065431d 00654b36 00654f80 0065564b 00656795 00656b1b 0066bc10 0066c2f0 006741e0 00686800 00686830 00689270 0069e940 006a7380 006af2b0 006af520 006b5df0 008864a0 006b6010 006b5b80 006b6180 006c9d50 006ca950 006d4a20 006dd4a0 006e7b80 006e9140 006e7fd0 006e9200 006ec7d0	16		small units by address band; bundle to five or more moves a kit
+42	batch:P3:R2:003	R2	00704730 00704790 00708830 00718710 00929e60 00721240 00739db0 0073a760 0073a7d0 0073ac50 00749a70 0074da40 0074e6b0 007573c0 00757440 00769040 0077b250 004d43f8 007b5210 007c0ad0 007c0e80 007ecfd0 007ed780 007f7b70 007fda80 00727500 008158d0 00826560 0082cac0 00838a00 00842a80 00842af0 00843610 007df380 0084e420 00851b50 00863790 00863750 0086c4d0	16		small units by address band; bundle to five or more moves a kit
+43	batch:P3:R2:004	R2	00877840 00877c40 00877160 00881690 008814c0 00880f60 00881860 00888260 008883c0 008ac970 008bfce0 008fb170 008fc430 00903046 00933cc0 00937420 00937690 0093cdb0 0096f260 0098d710 0098db20 00993b20 00996af0 00996b30 0099a2d0 01231710 0099a380 0099a3b0 0099a430 009a7ac0 009a7b70 009b4d80 009b4f30 009c8660 009c8990 0129b528 009d5eb0 009d5f80 009d6490 009de890	17		small units by address band; bundle to five or more moves a kit
+44	batch:P3:R2:005	R2	009e5200 009f9020 009f8d60 009fbec0 009fc550 009fc690 00a1c950 00a2b970 00a316b0 00a351b0 00a35150 00a373b0 00a37360 00a38500 00a44620 00a44740 00a58b50 00a593f0 00a59fd0 00a62960 00a62920 00a629a0 00a658e0 00a80ee0 00a83d70 00a84940 00a90560 0129dfb8 00a90630 0129dfb0 00aa75c0 00aa7590 0129e474 00aa7c70 0129e46c 00ab6450 00acd0e0 00ad4a70	16		small units by address band; bundle to five or more moves a kit
+45	batch:P3:R2:006	R2	00aeb060 00aeb190 00aeb2d0 00aeef40 00af5430 00af7c10 00af8ad0 00b16410 00b3a910 00b59710 00b59730 012a2544 00b98b10 00bde600 00bde680 00bdeb50 00bdd930 00bdefc0 00be5bb0 012a803c 00beb550 00b98a50 00bf8c10 00bfb750 00c34320 00c34aa0 009f9450 012b4fbc 00c35170 00a01b10 00a01b90 00c42a70 00cb8110 00cbed82 00cd2ae2 00ce1110 00d905c0 00e55ce0 00e57530 00eeec00	16		small units by address band; bundle to five or more moves a kit
+46	batch:P3:R2:007	R2	00ef7b50 012f6818 00f270d0 00f344c0 012fb778 00f35b40 012c3224	3		small units by address band; bundle to five or more moves a kit
+47	group:NInventory::CTCInventoryBase	N	25	10	TOOL-6 (class header generated: gen_class_headers.py)	hand unit kit, one header per kit; mix N:14 R2:9 R1:8 D:1 T1:1
+48	group:CWideString	N	7	3	TOOL-6 (class header generated: gen_class_headers.py)	hand unit kit, one header per kit; mix N:4 R1:2 D:2 R2:1
+49	group:NHitLocations::CHitLocation	N	7	2	TOOL-6 (class header generated: gen_class_headers.py)	hand unit kit, one header per kit; mix N:7
+50	group:NAnimationEvents	N	5	2	TOOL-6 (class header generated: gen_class_headers.py)	hand unit kit, one header per kit; mix N:2 T1:2 D:1
+51	batch:P3:N:001	N	004048e0 00414f30 0122e638 004159a0 00419352 0041cd89 0041cf1f 0041cf33 0042bec0 0044c3ee 01232484 0045324f 0045326d 0046230e 00453c20 0045cc79 0046fedb 0045d57d 0047040e 00471954 0047955b 004d4428 004d4458 0077c160 004d4488 004d4d71 004d5414 004d8d9c 004d8dd8 004d8e50 004dc991 004dea93 004deacf 004deb0b 004deb83 01241064 004e05ad 004e0f52 004e189c 004e1a26	15	TOOL-6 (class header generated: gen_class_headers.py)	small units by address band; bundle to five or more moves a kit
+52	batch:P3:N:002	N	004e78e4 004e9627 004fa860 004fad50 0050ee40 00533b50 0052e830 005303f0 0057a3a2 005c0c24 005bc450 005bec40 005da6a0 006250b0 00630350 00629060 0062f3b0 00857f30 00857e40 0063ec80 00640030 00640000 00640020 00643bef 00643e9a 00646d90 00646da7 0064a515 0125a46c 0064da5c 00677620 0125b718 00693ef0 00693b30 00693dc0 006a7100 006a73c0 006a73e0 006a73f0 006a7400	15	TOOL-6 (class header generated: gen_class_headers.py)	small units by address band; bundle to five or more moves a kit
+53	batch:P3:N:003	N	006a7530 006a7a40 006a7c00 006a7f30 006a8be0 006af1a0 006af1e0 006af290 006b84b0 006e8790 006e8b60 006ebee0 006f8aa0 007026a0 0072a4a0 0073a0a0 0073d860 007428e0 00742a40 00742a80 00742fa0 00781200 007813d0 00789238 007e35f0 00810f50 00810f70 00810f90 00811100 00811760 00810f00 00810f10 00811be0 0081ad50 004e794c 0081b160 0081b0a0 0081ace0 004e786c 004e787c	15	TOOL-6 (class header generated: gen_class_headers.py)	small units by address band; bundle to five or more moves a kit
+54	batch:P3:N:004	N	0083af30 00841f60 00850410 008fa7e0 008faa80 008fadb0 008e7a00 008e7e10 008f87a0 008f8bb0 013bb000 008fe094 008fe93b 00942230 00987700 009c7060 01245974 009c7d90 009c8250 009d1e70 009e4420 009fd1e0 009fdbe0 00a2e9a0 00a44610 00a445d0 00a5d870 00a8ea70 00a8eb10 00ac7990 00ac7ff0 00ad0100 00af6690 00b1b4d0 00b423f0 00bdda80 00bf2880 00bf29e0 00cac260	15	TOOL-6 (class header generated: gen_class_headers.py)	small units by address band; bundle to five or more moves a kit
+55	batch:P3:N:005	N	00cb12e0 00cb1380 00cb13f0 00cfee30 00d15170 00d18c50 00d3a9b0 00d3ace0 00d9ecf0 00ea4de0 00ed99d0 00f079d0	4	TOOL-6 (class header generated: gen_class_headers.py)	small units by address band; bundle to five or more moves a kit
+56	group:map<>	T1	51	20		hand unit kit, one header per kit; mix T1:41 T2:26 R2:10 R1:4 HELD:1
+57	group:list<>	T1	42	17		hand unit kit, one header per kit; mix T2:74 T1:30 R2:12 CLOSED:7 R1:5
+58	group:GFSerialiseMapBinaryOut<>()	T1	26	10		hand unit kit, one header per kit; mix T1:25 R2:1 T2:1
+59	group:CIntelligentPointer<>	T1	25	10		hand unit kit, one header per kit; mix T1:23 R1:6 R2:2 T2:2
+60	group:sort_heap<>()	T1	24	10		hand unit kit, one header per kit; mix T1:16 R2:8 T2:8
+61	group:GFSerialiseVectorBinaryOut<>()	T1	19	8		hand unit kit, one header per kit; mix T1:18 T2:10 R1:2 R2:1
+62	group:fill<>()	T1	15	6		hand unit kit, one header per kit; mix T2:20 T1:8 R2:7 R1:1 CLOSED:1
+63	group:GFSerialiseVectorBinaryIn<>()	T1	14	6		hand unit kit, one header per kit; mix T2:16 T1:10 R2:4 R1:2
+64	group:iter_swap<>()	T1	9	4		hand unit kit, one header per kit; mix T1:9 T2:1
+65	group:CSpawnedFunc<>	T1	5	2		hand unit kit, one header per kit; mix T1:5
+66	group:CTBaseSingleton<>	T1	5	2		hand unit kit, one header per kit; mix T1:4 R2:1 HELD:1
+67	group:IS_THING_ALIVE<>()	T1	5	2		hand unit kit, one header per kit; mix T1:4 R2:1 HELD:1 R1:1 T2:1
+68	batch:P3:T1:001	T1	00411b90 0042b52b 0045433f 0045baaa 0046f06a 00471f97 0049b7f0 004b8050 004b8c00 004ebe1a 004ede2b 005003e0 00516180 00516e10 00519800 00519cd0 0055ecb0 0055f710 00560bb0 00567240 005806df 005bcf61 005bf2c6 005bfcd9 005cbdbd 0065d639 005f93c1 005f93e6 005f9f5a 005fa3a5 00617d30 006181a0 006253d0 0064ed06 0064639c 00651a7e 0065d655 0065d673 0065d691 0065d6b6	16		small units by address band; bundle to five or more moves a kit
+69	batch:P3:T1:002	T1	0065d6db 0065d700 0065e37e 0065ff5e 0065ff8e 0066eda6 006cb010 006d4680 006d7640 006e2500 006e2570 0125ffdc 006f20a0 006f34b0 0071b690 00943990 007483e0 007565e0 00632830 00632b90 006dba50 00777db0 00777f80 00568440 007a34a0 00800ca0 00808470 0083fb20 0084d270 008686e0 008687a0 00868a80 008e8a10 00913cc0 0059b039 0059b4fe 007b4b00 009255e0 01290c64 00925680	16		small units by address band; bundle to five or more moves a kit
+70	batch:P3:T1:003	T1	0093e800 00945e70 00945fd0 009465e0 00946d80 009cb7d0 009f66a0 00a3be70 00a44930 00a44a80 00a557e0 00a778d0 00a83fd0 004e34ec 004ebace 0086d240 00ae7880 00ae7d10 00b20ba0 00b21450 00b214c0 00beef90 00bfbe40 00bfbf40 00bfc040 00bfc140 00c9cb60 00ca9b70 00caa3c0 00caab30 00caabe0 00cac830 00cabe00 00cadc10 00cb01b0 00cb1f20 00cb1f70 00ef7ab0 012c2fe8	16		small units by address band; bundle to five or more moves a kit
+71	batch:P3:T1:004	T1	01275974 01276aec 01291494 0129733c 012a69dc 012ca5e0 012e0088 012e15d0 012f7ebc 013b8790 013b89fc 013caa28 013b8a98 013bb664 013d2e2c	6		small units by address band; bundle to five or more moves a kit
+72	class:CActiveFile	D	37	21		hand unit kit, one header per kit; mix S:28 D:26 T2:11 T1:9 N:2
+73	class:CDisplayManager	D	15	8	A sweep leftovers of this unit	hand unit kit, one header per kit; mix D:9 R2:3 R1:3 T1:2 A:2 H:1
+74	batch:P3:D:001	D	00405ba0 0046abc4 0046aade 004dd36c 004e4aeb 004e1437 004e3ee1 0056ac10 0059eb0c 005c2086 00666090 006c1be0 0071afe0 0076e620 009f1760 00494168 00656d0b 00a17480 00af0380 00aed2f0 00aedaf0 00c262e0 00c26390 00c26090 00c26400 00c426f0 00cb60b0 00cb72a0 00cb7840 00cb9ea0 00cb9ef0 00cbdfd0 00cbdff0	21		small units by address band; bundle to five or more moves a kit
+75	group:?Reset@AutoTinyCountedHandle@@QAEXXZ	T2	165	16	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+76	group:?Release@CIVCP@@QAEXXZ	T2	130	13	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+77	group:__uninitialized_copy<>()	T2	118	12	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+78	group:__copy<>()	T2	106	11	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+79	group:_List_base<>	T2	101	10	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+80	group:__destroy_aux<>()	T2	84	8	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+81	group:__uninitialized_fill_n<>()	T2	79	8	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+82	group:list<>	T2	74	7	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+83	group:__copy_backward<>()	T2	59	6	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+84	group:CVectorMap<>	T2	58	6	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+85	group:std	T2	53	5	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+86	group:_Rb_tree_iterator<>	T2	50	5	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+87	group:sort<>()	T2	45	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+88	group:__introsort_loop<>()	T2	42	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+89	group:__unguarded_insertion_sort_aux<>()	T2	42	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+90	group:__adjust_heap<>()	T2	40	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+91	group:__find<>()	T2	38	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+92	group:uninitialized_fill_n<>()	T2	37	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+93	group:__insertion_sort<>()	T2	36	4	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+94	group:__unguarded_linear_insert<>()	T2	32	3	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+95	group:_M_allocate_and_copy<>()	T2	31	3	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+96	group:__push_heap<>()	T2	27	3	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+97	group:map<>	T2	26	3	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+98	group:__unguarded_partition<>()	T2	26	3	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+99	group:__partial_sort<>()	T2	25	3	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+100	group:__linear_insert<>()	T2	23	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+101	group:find<>()	T2	22	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+102	group:fill<>()	T2	20	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+103	group:?Adopt@CIVCP@@QAEXPAUObj@@@Z	T2	19	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+104	group:for_each<>()	T2	18	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+105	class:CTCCarryable	T2	17	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+106	group:__pop_heap<>()	T2	17	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+107	group:??4CIntelligentPointer@@QAEPAV0@PAV0@@Z	T2	17	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+108	group:GFSerialiseVectorBinaryIn<>()	T2	16	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+109	group:__make_heap<>()	T2	16	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+110	group:__find_if<>()	T2	15	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+111	group:_Destroy<>()	T2	15	2	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+112	group:_Vector_base<>	T2	14	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+113	group:pair<>	T2	14	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+114	group:_Deque_base<>	T2	13	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+115	group:_Construct<>()	T2	13	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+116	group:__copy_ptrs<>()	T2	13	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+117	group:_M_find<>()	T2	13	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+118	group:__final_insertion_sort<>()	T2	13	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+119	group:?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	T2	13	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+120	group:__copy_backward_ptrs<>()	T2	12	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+121	group:_M_insert_dispatch<>()	T2	12	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+122	group:?Assign@CIVCP@@QAEXPBU1@@Z	T2	12	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+123	class:CActiveFile	T2	11	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+124	group:GFSerialiseVectorBinaryOut<>()	T2	10	1	PILOT-T2 passes (40 rows, 10 or more moves)	late: only after the pilot passes; else documented stand-ins / T3 family line
+125	tail:P3:T2	T2	1144	114	same pilot	units under 10 records; addresses in plan5/assign (families C5 C6 D5 B8 / E1)
+126	tail:P3:G	G	15	1	same pilot	units under 10 records; addresses in plan5/assign (families C5 C6 D5 B8 / E1)
+127	closed:P3:CLOSED:D5b	CLOSED	821	0		no kits: documented stand-ins (owner decision 2026-12-17; never guess a T)
+128	closed:P3:CLOSED:D7	CLOSED	377	0		no kits: documented stand-ins (owner decision 2026-12-17; never guess a T)
+129	closed:P3:HELD:A2	HELD	1	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+130	closed:P3:HELD:B1	HELD	1	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+131	closed:P3:HELD:B3	HELD	2	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+132	closed:P3:HELD:B4	HELD	3	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+133	closed:P3:HELD:B5	HELD	3	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+134	closed:P3:HELD:B6c	HELD	1	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+135	closed:P3:HELD:B8	HELD	1	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+136	closed:P3:HELD:C5	HELD	1	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+137	closed:P3:HELD:C6	HELD	3	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
+138	closed:P3:S:D6	S	158	0		no kits: parked D6 shared stand-in names riding in this producer's class units: wait for the D6 pilot
