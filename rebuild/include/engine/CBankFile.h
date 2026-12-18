@@ -407,6 +407,13 @@ private:
     void WriteFileInformation(bool is_valid);                            // 0x009CE370
 public:
 #endif
+#ifdef FABLE_RETAIL_CBANKFILE_CLOSEENTRIES
+    // Opt-in (kit P2_BF_2, row 0x009CE360 Close): Ego_r.pdb / FableWin.pdb ?CloseEntries@CBankFile@@AAEXXZ (private, out of line at retail
+    // 0x009CD850; Close tail-calls it). No other opt-in of this header declares it. Declaration only.
+private:
+    void CloseEntries();                                                 // 0x009CD850
+public:
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
     // Retail opt-in (chunk 1021, row 0x00BEC680 CEngineInternalPrimitiveMeshBase::CollectStats): Ego_r.pdb
     // ?GetEntryDataSize@CBankFile@@QBEKK@Z (0x00B19F40 = retail 0x009CC240, next to GetEntryDataType 0x009CC210), out of line.

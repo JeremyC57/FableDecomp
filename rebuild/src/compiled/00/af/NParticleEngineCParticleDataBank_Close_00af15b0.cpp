@@ -14,6 +14,8 @@
 //   (the Dinkumware spelling); it is STLport's counted `__copy(first, last, result, const random_access_iterator_tag&,
 //   int*)` (the landed callee body has that signature; the trailing word is the null distance pointer, pushed as 0
 //   either way), and the erase(begin(), end()) around it is STLport's, not VC6/VC7.1 Dinkumware. Bytes unchanged.
+// Respelt (kit P2_BF_2, 2026-12-18): the base call binds ?Close@CBankFile@@UAEXXZ (was the stand-in ?Close_009ce360@CBankFile@@QAEXXZ);
+//   the local CBankFile declares Close virtual as both PDBs do; the qualified call stays direct. Bytes unchanged.
 struct __false_type { __false_type() {} };
 struct random_access_iterator_tag { random_access_iterator_tag() {} };
 namespace NParticleEngine {
@@ -28,7 +30,7 @@ void __fastcall DestroyRange(NParticleEngine::CParticleEmitterInfo* first, NPart
 class CBankFile { public:
     virtual ~CBankFile();                                   // +0x00 vptr (retail slot 0)
     unsigned char _body[0x164 - 0x4];
-    void Close_009ce360();                                  // 0x009CE360
+    virtual void Close();                                   // 0x009CE360 ?Close@CBankFile@@UAEXXZ (Ego_r.pdb / FableWin.pdb, virtual)
 };
 
 namespace NParticleEngine {
@@ -50,6 +52,6 @@ void CParticleDataBank::Close()
     CParticleEmitterInfo* kept = ::__copy(last, last, first, random_access_iterator_tag(), (int*)0);
     DestroyRange(kept, ParticleEmitters._M_finish, __false_type());
     ParticleEmitters._M_finish = kept;
-    CBankFile::Close_009ce360();
+    CBankFile::Close();
 }
 }

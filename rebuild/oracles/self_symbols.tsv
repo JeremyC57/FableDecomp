@@ -17623,7 +17623,7 @@ address	symbol	status	leaf_given
 009cd3c0	?DeleteEntry@CBankFile@@AAEXK@Z	RELOCATION_MATCH	?DeleteEntry@CBankFile@@AAEXK@Z
 009cd480	??0CBankFile@@QAE@XZ	RELOCATION_MATCH	??0CBankFile
 009cd850	?CloseEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?CloseEntries@CBankFile@@AAEXXZ
-009ce360	_CBankFile_Close	RELOCATION_MATCH	_CBankFile_Close
+009ce360	?Close@CBankFile@@UAEXXZ	RELOCATION_MATCH	?Close@CBankFile@@UAEXXZ
 009ce8d0	?BeginUpdateEntries@CBankFile@@QAEXXZ	RELOCATION_MATCH	BeginUpdateEntries
 009cea70	?EndUpdateEntries@CBankFile@@QAEXXZ	RELOCATION_MATCH	?EndUpdateEntries@CBankFile@@QAEXXZ
 009d0630	?RebuildFreeList@CPackedBlockAllocator@@QAEXXZ	RELOCATION_MATCH	RebuildFreeList

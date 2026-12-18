@@ -7,8 +7,10 @@
 //   the derived bank destructors chaining to their base. Ego_r.pdb + FableWin.pdb ??1CBankFile@@UAE@XZ. The member walk is the
 //   retail CBankFile layout of engine/CBankFile.h (Symbols +0x08 .. ChecksumCache +0xF8). The catalog label
 //   "NHeroInformationScreens::CBase::~CBase" is propagated and wrong.
-// Callees: CBankFile::CloseEntries 0x009CD850 (private; reached through the same-TU Close(), whose out-of-line copy 0x009CE360
-//   right after this body is the bare `jmp` to it), ~CChecksumCacheFile 0x00A60CE0, ~CCharString 0x0099EAE0, free 0x00BFEA14
+// Callees: CBankFile::CloseEntries 0x009CD850 (private; retail reaches it through the same-TU Close(), whose out-of-line copy
+//   0x009CE360 right after this body is the bare `jmp` to it. Kit P2_BF_2 (EXTRA_RULES 2026-12-18 strong local copies): that copy
+//   is now its own row, defining ?Close@CBankFile@@UAEXXZ, so this row drops its strong local Close and writes the expansion out
+//   (GOTCHAS: a same-TU callee expanded at one site); the leaf is byte- and relocation-equal, 473 bytes), ~CChecksumCacheFile 0x00A60CE0, ~CCharString 0x0099EAE0, free 0x00BFEA14
 //   (STLport allocator), _Rb_tree<CCharString, pair<const CCharString, unsigned long>, ...>::_M_erase 0x00579435 (map and
 //   multimap share it), ~CWideString 0x0099B510, CCountedPointer<CDiskFileWin32> release inline (operator delete 0x00BFE9BC),
 //   ~CPackedUIntArray 0x00A62AC0, ~CBaseClassNonCopyable 0x0099A300.
@@ -227,11 +229,6 @@ private:
 
 CBankFile::~CBankFile()
 {
-    Close();
-}
-
-void CBankFile::Close()                                     // 0x009CE360 (not graded: the out-of-line virtual)
-{
-    CloseEntries();
+    CloseEntries();   // retail expands the devirtualised same-TU Close() here; its out-of-line body is the landed row 0x009CE360
 }
 FABLE_STATIC_ASSERT(sizeof(CBankFile) == 0x110);

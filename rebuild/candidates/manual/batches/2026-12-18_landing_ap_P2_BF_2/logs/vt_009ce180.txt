@@ -1,0 +1,4 @@
+009ce180.obj ??_7CBankFile@@6B@ retail 0129b54c slots 6 BAD notes 0
+  0 OK 009d47a0 ??_ECBankFile@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 009ce5e0 is a manifest function start
+GATE2 BAD

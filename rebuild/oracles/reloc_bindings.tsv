@@ -7650,7 +7650,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?StopTrailEffect@CTCObjectAugmentations@@QAEXXZ	007664e0	007bf350
 ??_7ICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@6B@	01278000	008826f0
 ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z	00ac7990	00ac7a90
-?Close_009ce360@CBankFile@@QAEXXZ	009ce360	00af15b0
 ?__copy@@YIPAVCParticleEmitterInfo@NParticleEngine@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	00af1ce0	00af15b0
 ?ReadBlock@CReaderBase_00c4b300@@QAE_NPAXK@Z	00c4b890	00c3a9e0
 ??0CLongList@@QAE@ABU0@@Z	00579a1c	00579c35
@@ -44576,7 +44575,6 @@ _ForwardTarget_00857520	00857520	008b6520
 _ForwardTarget_0094b730	0094b730	00900216
 _ForwardTarget_0099a300	0099a300	00a44610
 _ForwardTarget_0099eae0	0099eae0	008fe93b
-_ForwardTarget_009cd850	009cd850	009ce360
 _ForwardTarget_00a01c10	00a01c10	0043e0a0
 _ForwardTarget_00a16eb0	00a16eb0	00a155c0
 _ForwardTarget_00a36f90	00a36f90	00a17590

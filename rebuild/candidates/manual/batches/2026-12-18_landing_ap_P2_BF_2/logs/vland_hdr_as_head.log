@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009ce180   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009ce180   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+009ce180   WARN SHARED_HEADER_AVAILABLE CPackedUIntArray (engine/CPackedUIntArray.h)
+009ce180   WARN SHARED_HEADER_AVAILABLE CChecksumCacheFile (engine/CChecksumCacheFile.h)
+009ce180   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009ce180   RELOCATION_MATCH PASS   ~CBankFile
+00af15b0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00af15b0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00af15b0   WARN RELOC_NAME: ?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z -> 00af1d90 labelled 'std::__destroy_aux'
+00af15b0   RELOCATION_MATCH PASS   Close
+
+WINS: 2
+  009ce180 RELOCATION_MATCH CBankFile::??1CBankFile@@UAE@XZ
+  00af15b0 RELOCATION_MATCH NParticleEngine::CParticleDataBank::?Close@CParticleDataBank@NParticleEngine@@UAEXXZ

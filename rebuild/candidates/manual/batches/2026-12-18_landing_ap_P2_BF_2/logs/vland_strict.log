@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009ce360   RELOCATION_MATCH PASS   Close
+
+WINS: 1
+  009ce360 RELOCATION_MATCH CBankFile::?Close@CBankFile@@UAEXXZ
