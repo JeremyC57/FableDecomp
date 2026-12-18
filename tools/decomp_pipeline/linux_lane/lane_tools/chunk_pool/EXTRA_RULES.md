@@ -1119,3 +1119,13 @@ reaches the copy except its own .debug$F / associative sections (no relocation f
 outside the kit, or a row of the same kit that was already landed, already emits the identical copy (comdat_cmp IDENTICAL); (3) the kit carries
 a PK_DEBT / T3 emitter line and a `// Pick-any:` note in the row. respell_batch may accept such a gained copy behind an explicit flag that checks
 (1) and (2) and writes the PK_DEBT line; any other gained NEQ copy still reverts the row.
+
+## 2026-12-18 coordinator ruling: multiple-inheritance vftables vtgate2 cannot check (P3_CTS_2, NUISystem::CTextSlider)
+vtgate2 reports a vftable of a class with several bases (`??_7X@@6B<Base>@...@@`) as "BAD unhandled vftable form: check by hand". A kit may
+rename such `??_7` symbols and take VT_ACCEPT for that verdict, outside the improvement-only rule, when it carries a proof anyone can rerun:
+(1) a script in the kit (stdlib only, read-only) that writes `logs/vt_mi_slots.tsv`: one line per slot of every renamed vftable comparing
+the retail slot target with the catalog address of the new object's slot relocation symbol, with only EQ and NO_ROW lines (no NEQ); (2)
+`logs/vt_mi_col.tsv`: for each retail vftable, the RTTI Complete Object Locator at vftable-4 and the base at that offset, which must be the
+subobject the `@@6B<Base>@` part spells (for the primary chain, its root, as the PDB spells it); (3) each `??_7` spelling in a PDB name set;
+(4) the README gives HEAD's and the new vtgate2 lines, of the same kind (a row that at HEAD emitted no `??_7` may gain the siblings' line).
+The coordinator reruns the script against the main clone before queueing. NO_ROW slots stay open work; a NEQ slot refuses the kit.
