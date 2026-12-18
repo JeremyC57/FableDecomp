@@ -1,0 +1,23 @@
+address	new_symbol	basis	evidence	lane
+00c1efc0	?Create@CFactory@@SIPAUCItem@@KPAU2@@Z	one-source:00c1f320 and libpk/CItem.h	Existing caller binds this signature. Decodes item key kind from the low byte and table shape from the other bytes, then copies the source item into the corresponding concrete type.	CODEX
+00c1f720	??0CKeyedItem@@QAE@J@Z	one-source:00c1ee60 and libpk/CItem.h	The numerical trigger constructor binds this spelling. Factory code 10101h stores an id at +4 and builds the single-entry table at +8 via 00c35170.	CODEX
+00c1f7e0	??0CKeyedVariationItem@@QAE@J@Z	one-source:00c1efc0 case 20101h	The factory passes a numerical id. Constructs the single-row table with variable length through 00c34aa0 at +8 and installs 012b34bc.	CODEX
+00c1f870	?Validate@CKeyedVariationItem@@UAEXXZ	one-source:012b34bc slot 3	Obtains the variation table through slot 5 and invokes its slot 9 Validate.	CODEX
+00c1f880	?Attach@CKeyedVariationItem@@UAEXPAUCItemDispatcher@@@Z	one-source:012b34bc slot 6	Adds the item to the dispatcher id list through slot 9.	CODEX
+00c1f890	?Detach@CKeyedVariationItem@@UAEXPAUCItemDispatcher@@@Z	one-source:012b34bc slot 7	Removes the item from the dispatcher id list through slot 8.	CODEX
+00c1f8a0	??0CKeyedSubEventItem@@QAE@J@Z	one-source:00c1efc0 case 10201h	The factory passes a numerical id. Constructs the multirow table with one entry per row at +8 through 00c34b30 and installs 012b34e0.	CODEX
+00c1f930	?Validate@CKeyedSubEventItem@@UAEXXZ	one-source:012b34e0 slot 3	Obtains the subevent table through slot 5 and invokes its slot 9 Validate.	CODEX
+00c1f940	?Attach@CKeyedSubEventItem@@UAEXPAUCItemDispatcher@@@Z	one-source:012b34e0 slot 6	Adds the item to the dispatcher id list through slot 9.	CODEX
+00c1f950	?Detach@CKeyedSubEventItem@@UAEXPAUCItemDispatcher@@@Z	one-source:012b34e0 slot 7	Removes the item from the dispatcher id list through slot 8.	CODEX
+00c1f960	??0CKeyedGridItem@@QAE@J@Z	one-source:00c1efc0 case 20201h	The factory passes a numerical id. Constructs the nested row table at +8 through 00c34dd0 and installs 012b3504.	CODEX
+00c1f9f0	?Validate@CKeyedGridItem@@UAEXXZ	one-source:012b3504 slot 3	Obtains the grid table through slot 5 and invokes its slot 9 Validate.	CODEX
+00c1fa00	?Attach@CKeyedGridItem@@UAEXPAUCItemDispatcher@@@Z	one-source:012b3504 slot 6	Adds the item to the dispatcher id list through slot 9.	CODEX
+00c1fa10	?Detach@CKeyedGridItem@@UAEXPAUCItemDispatcher@@@Z	one-source:012b3504 slot 7	Removes the item from the dispatcher id list through slot 8.	CODEX
+00c1fef0	??1CKeyedItem@@UAE@XZ	one-source:012b3498 slot 8	Deleting wrapper 00c1fed0 calls this body, which restores the item table base at +8 and item root at +0.	CODEX
+00c1ff20	??1CKeyedVariationItem@@UAE@XZ	one-source:012b34bc slot 8	Deleting wrapper 00c1ff00 calls this destructor of the item with the 012b4fbc table at +8.	CODEX
+00c1ff90	??1CKeyedSubEventItem@@UAE@XZ	one-source:012b34e0 slot 8	Deleting wrapper 00c1ff70 calls this destructor of the item with the 012b4fec table at +8.	CODEX
+00c20000	??1CKeyedGridItem@@UAE@XZ	one-source:012b3504 slot 8	Deleting wrapper 00c1ffe0 calls this destructor of the item with the 012b501c table at +8.	CODEX
+012b3498	??_7CKeyedItem@@6B@	one-source:00c1f720 and libpk/CItem.h	Nine-slot id-keyed item table. The constructor installs it and its last slot points to 00c1fed0.	CODEX
+012b34bc	??_7CKeyedVariationItem@@6B@	one-source:00c1f7e0 and 00c1efc0	Table of factory case 20101h. Slots 3, 6, 7 and 8 are 00c1f870, 00c1f880, 00c1f890 and 00c1ff00.	CODEX
+012b34e0	??_7CKeyedSubEventItem@@6B@	one-source:00c1f8a0 and 00c1efc0	Table of factory case 10201h. Slots 3, 6, 7 and 8 are 00c1f930, 00c1f940, 00c1f950 and 00c1ff70.	CODEX
+012b3504	??_7CKeyedGridItem@@6B@	one-source:00c1f960 and 00c1efc0	Table of factory case 20201h. Slots 3, 6, 7 and 8 are 00c1f9f0, 00c1fa00, 00c1fa10 and 00c1ffe0.	CODEX

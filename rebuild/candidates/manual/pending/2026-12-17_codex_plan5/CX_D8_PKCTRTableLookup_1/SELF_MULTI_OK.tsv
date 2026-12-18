@@ -1,0 +1,11 @@
+symbol	address	reason
+?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z	00c191b0	PLAN5 section 0.4. Parent 00c191b0 and unwind 0121209a share the same two addresses at HEAD.
+?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z	0121209a	PLAN5 section 0.4. Parent 00c191b0 and unwind 0121209a share the same two addresses at HEAD.
+?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z	00c324f0	PLAN5 section 0.4. Parent 00c324f0 and unwind 012141fa share the same two addresses at HEAD.
+?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z	012141fa	PLAN5 section 0.4. Parent 00c324f0 and unwind 012141fa share the same two addresses at HEAD.
+?ForEach@PKCTRArray@@UAEXPAX@Z	00c327b0	PLAN5 section 0.4. Parent 00c327b0 and unwind 01214230 share the same two addresses at HEAD.
+?ForEach@PKCTRArray@@UAEXPAX@Z	01214230	PLAN5 section 0.4. Parent 00c327b0 and unwind 01214230 share the same two addresses at HEAD.
+?MorphToTree@PKCTRArray@@UAEXPAX@Z	00c328b0	PLAN5 section 0.4. Parent 00c328b0 and unwind 01214242 share the same two addresses at HEAD.
+?MorphToTree@PKCTRArray@@UAEXPAX@Z	01214242	PLAN5 section 0.4. Parent 00c328b0 and unwind 01214242 share the same two addresses at HEAD.
+?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	00c34f30	PLAN5 section 0.4. Parent 00c34f30 and unwind 0121439d share the same two addresses at HEAD.
+?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	0121439d	PLAN5 section 0.4. Parent 00c34f30 and unwind 0121439d share the same two addresses at HEAD.

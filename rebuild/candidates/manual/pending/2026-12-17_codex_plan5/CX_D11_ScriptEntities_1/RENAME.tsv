@@ -1,0 +1,9 @@
+old	new	address	note
+?DecrementThrough_00d7dd50@CClass_00d7dd50@@QAEXXZ	?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	00d7dd50	the self (respell_batch)
+?DecrementThrough_00d7f0e0@CClass_00d7f0e0@@QAEXXZ	?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	00d7f0e0	the self (respell_batch)
+?SetFlag_00d9e9d0@CClass_00d9e9d0@@UAEXXZ	?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ	00d9e9d0	the self (respell_batch)
+?Query__00de1990@CNamedQuery_00de1990@@QAEXXZ	?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ	00de1990	the self (respell_batch)
+?Query__00de1b00@CNamedQuery_00de1b00@@QAEXXZ	?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	00de1b00	the self (respell_batch)
+?SetFlag_00e2bd50@CClass_00e2bd50@@UAEXXZ	?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	00e2bd50	the self (respell_batch)
+?PersistTransfer_OverheardBanditConversation_00e46d00@CPersistable_00e46d00@@UAEXPAVCPersistContext@@@Z	?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z	00e46d00	the self (respell_batch)
+?Query__00ecb080@CNamedQuery_00ecb080@@QAEXXZ	?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ	00ecb080	the self (respell_batch)

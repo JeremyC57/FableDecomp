@@ -1,0 +1,9 @@
+address	new_symbol	basis	evidence	lane
+0122fd34	??_7CControllerDisconnect@NUISystem@@6BCActionParam@1@@	pdb	symbol map P1: ref	CODEX
+0122fd3c	??_7CControllerDisconnect@NUISystem@@6BCObserver@1@@	pdb	symbol map P1: ref	CODEX
+0122fd64	??_7CControllerDisconnect@NUISystem@@6BCUIInterface@1@@	pdb	symbol map P1: ref	CODEX
+0124c200	??_7CMouseCursor@NUISystem@@6BCActionParam@1@@	compiler	Retail 0133b124 complete object locator gives CMouseCursor +0x18. Its base descriptor at this offset is CActionParam. First slot 0055c8c0 adjusts this by 24. NUISystem_CMouseCursor.h confirms the table.	CODEX
+0124c208	??_7CMouseCursor@NUISystem@@6BCObserver@1@@	compiler	Retail 0133b138 complete object locator gives CMouseCursor +4. This base descriptor names CObserver. First slot 0055c8b0 adjusts this by four. Constructor 0055c650 registers this subobject.	CODEX
+0124c22c	??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@	compiler	Retail 0133b194 complete object locator identifies CMouseCursor's primary table. The offset-zero chain ends at CUIInterface via CSprite, CChangingStateComponent and CComponent. Its first slot is deleting destructor 0055c8d0.	CODEX
+0125b97c	??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	pdb	symbol map P2: ref,vt	CODEX
+013b8ad8	?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A	pdb	symbol map P1: ref	CODEX

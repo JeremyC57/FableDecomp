@@ -1,0 +1,8 @@
+action	address	symbol	basis	note
+add	00c0f110	?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c0f120	?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c0f130	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c0f140	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c0f150	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c0f4e0	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+add	00c0fc00	?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence

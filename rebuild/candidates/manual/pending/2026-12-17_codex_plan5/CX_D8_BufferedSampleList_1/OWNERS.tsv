@@ -1,0 +1,9 @@
+address	leaf
+00c0f110	?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+00c0f120	?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+00c0f130	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+00c0f140	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
+00c0f150	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ
+00c0f4e0	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+00c0fc00	?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+01211180	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z

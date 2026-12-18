@@ -1,0 +1,4 @@
+address	unit	reason
+0043cd00	module:D13:0x0043xxxx	The 27-byte counted pointer release has no retail callers and is identical to the other copy at 0043cfd0. The common CTriangleList label cannot distinguish the two specializations.
+0043cfd0	module:D13:0x0043xxxx	The 27-byte counted pointer release has no retail callers and is identical to the other copy at 0043cd00. The common CTriangleList label cannot distinguish the two specializations.
+0043f880	module:D13:0x0043xxxx	Only ret 4. The apparent data reference at 0055f36c falls inside the operand bytes of a call. No verified type, method or owner.

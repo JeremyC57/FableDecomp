@@ -1,0 +1,1 @@
+00c62400.obj : error LNK2005: "public: void __thiscall CInitialiser::ResolveMovementBandType(struct SParticle *)" (?ResolveMovementBandType@CInitialiser@@QAEXPAUSParticle@@@Z) already defined in 00c61ca0.obj

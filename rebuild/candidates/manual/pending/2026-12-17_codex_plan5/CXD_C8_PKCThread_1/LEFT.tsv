@@ -1,0 +1,9 @@
+address	unit	reason
+00c26aa0	module:C8:0x00C2xxxx	Teardown called by parked D4 wrapper. Coordinate with PKCThread and the manager.
+00c26f00	module:C8:0x00C2xxxx	Teardown called by parked D4 wrapper. Coordinate with PKCThread and the manager.
+00c2a230	group:CNodeBase_00c26c10	Coordinate worker queue constructors and ThreadCompletion. Refresh tracker and reservations after it lands.
+00c2a270	group:CAsyncThreadLauncher	Coordinate worker queue constructors and ThreadCompletion. Refresh tracker and reservations after it lands.
+00c2a2d0	module:C8:0x00C2xxxx	ThreadCompletion owns the destructor binder. Coordinate the parked 00c2a2e0 and both queue destructor tails.
+012b4010	group:CChainNode_00c26c10	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+012b4024	group:CChainNode_00c27070	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+012b4148	group:CVtable_012b4148	ThreadCompletion owns the destructor binder. Coordinate the parked 00c2a2e0 and both queue destructor tails.

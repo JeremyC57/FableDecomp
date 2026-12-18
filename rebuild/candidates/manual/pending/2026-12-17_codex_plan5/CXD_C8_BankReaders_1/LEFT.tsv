@@ -1,0 +1,3 @@
+address	unit	reason
+00c309e0	group:CClass_00c309e0	Only caller 00c30a90 is a detached deleting wrapper with no table reference. CString at +4 is shared by CLoadMessage and SSampleHeader. The inlined release at 00c3097d does not identify which owner emitted this copy.
+00c31f00	group:CMemoryStream	ONE_ADDRESS for the existing virtual destructor because its own unwind 01214190 carries the same name. Keep this spelling pending coordinator handling of the alias.

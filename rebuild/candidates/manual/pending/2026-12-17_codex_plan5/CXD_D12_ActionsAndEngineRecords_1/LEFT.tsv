@@ -1,0 +1,14 @@
+address	unit	reason
+00922eb0	group:CCreatureAction_00922eb0	The RemoveFoodFromTable constructor at 00922ee0 has a matching ordinary cleanup at 00922f30. This earlier copy also destroys the +a8h pointer, but has no link to a unique leaf.
+00968170	group:CCreatureAction_00968170	The local PickUpJug destructor is the one immediately following its constructor at 00966890. Two additional copies here and at 00968150 both release +a8h. The PutDownJug deleting body does not release that member.
+00976e70	group:CUnprovenCombatAction_00976E70	Tail jump to CCombatActionBase destruction only. There is no direct reference or unique owning leaf.
+00990070	group:CRemovalTable_00990070	Single iterator removal in the threaded file manager. Both the pending sort key and the unsigned file index trees are present. The second removal at 00990190 leaves no unique mapping.
+00990180	group:CClass_00990180	Only frees the first pointer. The literal at 01457a58 is part of a table of packed short values. Neither 18h-byte tree header identifies this specific free.
+00991640	group:CScaledObject_Retail	This scales a C3DVector with the +10h float. CTCDParticleEmitter has a long there. Nearby sound enable methods do not establish an owner.
+009a9900	group:CBankInfo_009a9900	Four paths and an empty bank pointer resemble CBankInfo. The actual no-argument constructor is 009aa210 and this one drops an unused stack word. No matching overload established.
+009aa240	group:CClass_009aa240	Only a default string is constructed. No member or argument distinguishes this from other string-owning wrappers.
+009b9930	class:CParsedItem	An unreferenced ret 4 between CParsedItem::ConvertToString and CStringParser::SetStringPos cannot establish the method or owner.
+009d7a50	group:CRemovalTable_009d7a50	The CBankFileAsyncData pointer set is established, but this single-node removal is indistinguishable from 009d7630. No direct reference separates outer set and internal tree.
+009d8530	group:CUnprovenContainer_009d8460	This default constructor pairs with 009d8570 and the 28h-byte header at 009d83b0. The mapped type remains unresolved as at 009d8460 in CXD_C11_TreeIterators_1.
+009e6fa0	module:C10:0x009Exxxx	Pass 33 g08 withheld. The prior proof gained 2 reachable pick-any copies that differed. Resolve the emitting owners before a new port.
+009e7590	module:C10:0x009Exxxx	Pass 33 g08 withheld. The prior proof gained 2 reachable pick-any copies that differed. Resolve the emitting owners before a new port.

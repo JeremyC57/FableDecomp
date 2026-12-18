@@ -1,0 +1,29 @@
+address	unit	reason
+00c13620	group:CSoundEventPool	Reconcile manager overlays for CSoundEvent and CCodaPlayback with all pool accessors and 00c11f50.
+00c13700	group:PKCFrallocStatic<>	Reconcile manager overlays for CSoundEvent and CCodaPlayback with all pool accessors and 00c11f50.
+00c22840	group:PKCFrallocStatic<>	ONE_ADDRESS with truth-owned 01212a70. Keep the existing CSoundEvent Return.
+00c22a40	group:CEventSubscription_00c23e00	Pass 33 g13 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.
+00c22b40	group:PKCFrallocStatic	Pass 33 g13 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.
+00c239b0	group:CEventSubscription_00c239b0	Pass 33 CSOUNDEVENT_LANDED withheld. The CSoundEvent landing superseded the old change. Reconcile this pool with the current class definition and its binders. Use the December 14 relanding with CSoundEvent elements and coordinate the 00c222d0 binder.
+00c23ba0	group:CTable_00c239b0	Pass 33 g26 withheld. The earlier tracker split the self from 00c22520. The port must cover that caller and all associated cleanups. Prior g26 split at 00c22520. Port the event set destructor and its unwind binders in the same change.
+00c23c10	group:PKCFrallocStatic<>	ONE_ADDRESS with truth-owned 01212f10 and 01212f18. Keep the red-black node pool constructor.
+00c23e00	group:CEventSubscription_00c23e00	Pass 33 g13 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.
+00c23fe0	group:CTable_00c23e00	Pass 33 g26 withheld. The earlier tracker split the self from 00c22520. The port must cover that caller and all associated cleanups. Prior g26 split at 00c22520. Port the event set destructor and its unwind binders in the same change.
+00c24050	group:CEventSubscription_00c24050	Pass 33 g13 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.
+00c24240	group:CTable_00c24050	Pass 33 g26 withheld. The earlier tracker split the self from 00c22520. The port must cover that caller and all associated cleanups. Prior g26 split at 00c22520. Port the event set destructor and its unwind binders in the same change.
+00c271d0	group:CCodaPlayback	Reconcile manager overlays for CSoundEvent and CCodaPlayback with all pool accessors and 00c11f50.
+00c276b0	group:CCodaPlayback	ONE_ADDRESS with truth-owned 012133e4. Keep CCodaPlayback::Update.
+00c27af0	group:CCodaPlayback	Reconcile manager overlays for CSoundEvent and CCodaPlayback with all pool accessors and 00c11f50.
+01212ab0	group:CEventSubscription_00c23e00	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212ee0	group:CEventSubscription_00c239b0	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212eeb	group:CEventSubscription_00c239b0	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212ef3	group:CEventSubscription_00c239b0	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212f30	group:CEventSubscription_00c23e00	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212f3b	group:CEventSubscription_00c23e00	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212f43	group:CEventSubscription_00c23e00	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212f60	group:CEventSubscription_00c24050	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212f6b	group:CEventSubscription_00c24050	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+01212f73	group:CEventSubscription_00c24050	Dependent unwind. Keep with the enclosing pool constructor or Return and its relocated element helpers.
+012b3a94	group:CEventSubscription_00c239b0	Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.
+012b3a9c	group:CEventSubscription_00c23e00	Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.
+012b3aa4	group:CEventSubscription_00c24050	Keep Return, vtable, constructor, array teardown and event set binders together. Prior g13 PK failures require a shared model.

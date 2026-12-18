@@ -1,0 +1,8 @@
+address	grade	test	header_policy	objeq_rename	leafeq	new_neq	vftable_defined	old_self	new_self
+0067f6e0	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?GetTypeAsString@CPhysicalPrimitiveSphere_Methods@@QAE?AVCCharString@@XZ	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
+00b0a110	RELOCATION_MATCH	PASS	strict	-	PASS	0	no	?GetName_SingleSprite@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+00b0f8c0	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?GetName_GenericParticleSystem@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+00b15ad0	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?GetName_GenericEmitter@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+00b1ff50	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?GetName_DecalRenderer@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ
+00bb8090	RELOCATION_MATCH	PASS	HDR_AS_HEAD	PASS	-	0	no	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
+00be5d20	RELOCATION_MATCH	PASS	HDR_AS_HEAD	PASS	-	0	no	?RegisterForZSorting@CLandscapeBackgroundPatchMethods@@QAEXXZ	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ

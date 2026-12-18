@@ -1,0 +1,11 @@
+address	new_symbol	basis	evidence	lane
+00406e30	?CreateSaveGame@@YIJABVCCharString@@ABVCWideString@@JJPA_WJ@Z	pdb	symbol map P1: cf,cdxr	CODEX
+008116d0	??1CEventShownItem@NEntityEvents@@UAE@XZ	pdb	symbol map P1: ref,cdxr	CODEX
+00820e20	??1CMap@@UAE@XZ	pdb	symbol map P1: ref	CODEX
+0085afd0	??RCThingFilter_IsValidCombatSpline@?A0xad05d24c@@QBE_NABVCThing@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+00925330	??0CCreatureAction_KrakenRiseUp@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	pdb	symbol map P2: byt,cf,cdxr	CODEX
+009254c0	??0CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	pdb	symbol map P1: cf,cdxr	CODEX
+00925d10	?Clone@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UBEPAVCCreatureActionBase@@XZ	pdb	Ego_r 00948d80 and FableWin 02c5d280. Retail 012909c4 slot 11 = 00925d10. Constructor 009254c0 sets this vtable. The method copies the base and two words into the new action.	CODEX
+00a23ff0	?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ	pdb	symbol map P1: vt,cdx	CODEX
+00a8e770	?SaveBinary@CAnimatedBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z	pdb	symbol map P1: cf,ref1	CODEX
+00be9140	??0CWaterSeaGenerator@@QAE@XZ	pdb	symbol map P1: ref	CODEX

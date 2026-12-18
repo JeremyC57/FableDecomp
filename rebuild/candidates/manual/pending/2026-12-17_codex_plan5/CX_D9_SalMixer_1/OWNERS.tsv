@@ -1,0 +1,6 @@
+address	leaf
+00c58630	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z
+00c5e2b0	?FrameLock@CSalOutputKS@@UAEPAXXZ
+00c5ee20	?Release@CSalOutputNull@@UAEXXZ
+00c5ee60	?FrameIsReady@CSalOutputNull@@UAE_NXZ
+00c5eeb0	?FrameUnlock@CSalOutputNull@@UAEXPAX@Z

@@ -1,0 +1,9 @@
+address	unit	reason
+00c1d9d0		ONE_ADDRESS in the pending checker. The spelling is already in the ledger at 012124d0.
+00c1dc40		ONE_ADDRESS in the pending checker. The spelling is already in the ledger at 01212530.
+00c48f80		ONE_ADDRESS in the pending checker. The spelling is already in the ledger at 01215a30.
+00c4b270		ONE_ADDRESS in the pending checker. The spelling is already in the ledger at 01215db0,01215dbb,01215dc6.
+00c4b300		ONE_ADDRESS in the pending checker. The spelling is already in the ledger at 01215dd8,01215de3,01215dee,01215df6.
+00c4b890		ONE_ADDRESS in the pending checker. The spelling is already in the ledger at 01215e32,01215e3a.
+00c4beb0		Slot 0 returns a register-sized request ID. The reader constructs a queue of SReadRequest, while 00c4bc80 uses unsigned long for Pop. Resolve the return convention of Take before changing the body or unwind symbol.
+01215ef0		Slot 0 returns a register-sized request ID. The reader constructs a queue of SReadRequest, while 00c4bc80 uses unsigned long for Pop. Resolve the return convention of Take before changing the body or unwind symbol.

@@ -1,0 +1,18 @@
+address	unit	reason
+004ae490	group:CRetailTree_erase004ae490	See later CXD_D12_QuestData_1 (proposal only). Original hold. Recursive erase through 004ae6c0 and 004ae7b0. Neither proxy gives the key or element.
+004ae7b0	group:CRetailTree_004ae7b0	See later CXD_D12_QuestData_1 (proposal only). Original hold. The caller of 004ae490 also has no independently typed owner.
+00519560	group:CRetailTree_00519560	Node removal uses 0042a34e, a shared rebalance helper. No typed caller identifies the specialization.
+0052e1e0	group:CRetailTree_erase0052dca0	0052e2f0 destroys a member linked to 0052dca0. Its element type remains open.
+0056de50	group:CRetailTree_erase0056de50	0056e450 and 0056dfe0 show tree operations without an identified specialization.
+006e6e50	group:CRetailTree_006e6e50	Node removal uses 0042a34e, a shared rebalance helper. No typed caller identifies the specialization.
+0071f8f0	group:CRetailTree_erase0071f8f0	The value cleanup uses CCharString. The other part of the node is unresolved.
+00782f60	group:CRetailTree_00782f60	Node removal uses 0042a34e, a shared rebalance helper. No typed caller identifies the specialization.
+007921a0	group:CUnprovenRbTree_007921A0	No typed caller of the begin operation. Header layout alone is shared by many trees.
+007921b0	group:CUnprovenRbTree_007921A0	No typed caller identifies the element of this sibling iterator operation.
+007add50	group:CRetailTree_erase007acc50	The member cleanup thunks 00d87ab0 and 00ea86c0 do not give the template arguments of 007acc50.
+008131b0	group:CRetailTree_008131b0	Node removal uses 0042a34e, a shared rebalance helper. No typed caller identifies the specialization.
+00883230	group:CRetailTree_00883230	Node removal uses 0042a34e, a shared rebalance helper. No typed caller identifies the specialization.
+0098d120	group:CRetailTree_erase0098d120	CShaderChangeMap uses CInitialisedValue<unsigned long,0> in an anonymous namespace. Ego_r 00ae8990 identifies its scope in a different build. No retail unit identifier is proven.
+00999e50	group:CRetailTree_erase00999e50	0099a1f0 still models the key with an unproven type.
+009aa880	group:CRetailTree_erase009aa880	The release callers 009ab7c0 and 009aad20 contain no typed key or mapped value.
+009d8460	group:CRetailTree_erase009d8460	The static at 013ca86c is released by 0122a7c0. Its 0x28-byte node and string cleanup do not establish the full type.

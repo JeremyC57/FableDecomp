@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+00c13620	?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z	string:0x012B26FC "d:\dev\audio\ver_fable_1.5_b\libpk\PKCFrallocStatic.h"	Checks index then addresses a b4h-byte CSoundEvent. Existing 00c120a0 class-tagged caller agrees with 00c22840 and CSoundEventGroup.h.	CODEX
+00c13700	?Get@?$PKCFrallocStatic@UCCodaPlayback@@@@QAEPAUCCodaPlayback@@K@Z	string:0x012B26FC "d:\dev\audio\ver_fable_1.5_b\libpk\PKCFrallocStatic.h"	2ch stride. At 00c11f50 event set +1f8h provides the pool and its result receives CCodaPlayback::Update. The pool constructs 00c27af0.	CODEX
+00c271d0	??1CCodaPlayback@@QAE@XZ	one-source:libpk/CCodaPlayback.h and 00c23fe0	Retain the existing playback destructor used by both array cleanup and pool destruction. Restores 012b4034.	CODEX
+00c27af0	??0CCodaPlayback@@QAE@XZ	one-source:libpk/CCodaPlayback.h and 00c23e00	Retain the existing constructor installed for each 2ch-byte element. Sets 012b4034, clears event and source.	CODEX
+012b3a94	??_7?$PKCFrallocStatic@VCSoundEvent@@@@6B@	one-source:00c239b0 and 00c23ba0	Event pool. Slots Return 00c22840 and Take 00c23be0. Restored before vector teardown.	CODEX
+012b3a9c	??_7?$PKCFrallocStatic@UCCodaPlayback@@@@6B@	one-source:00c23e00 and 00c23fe0	Playback pool. Slots Return 00c22a40 and Take 00c24020. Restored before vector teardown.	CODEX
+012b3aa4	??_7?$PKCFrallocStatic@VCSoundEventGroup@@@@6B@	one-source:00c24050 and 00c24240	Group pool. Slots Return 00c22b40 and Take 00c24280. Restored before vector teardown.	CODEX

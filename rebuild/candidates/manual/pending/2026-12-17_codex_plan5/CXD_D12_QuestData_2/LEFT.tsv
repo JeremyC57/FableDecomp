@@ -1,0 +1,27 @@
+address	unit	reason
+00764e50	group:CBufferOwner_00764e50	First-pointer buffer release in a scalar deleting wrapper. No typed call or element cleanup identifies which shape vector specialization owns it.
+00764e90	module:D13:0x0076xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00765d00	group:CUnprovenRecord_00765d00	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00765d20	module:D13:0x0076xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00768b80	group:CUnprovenRecord_00768b80	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00768ba0	module:D13:0x0076xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00768bc0	group:CQuestThingEntry_00768bc0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00769270	module:D13:0x0076xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007696a0	group:FableCons_007696a0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00770230	module:D13:0x0077xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00770cd0	group:CRetailVector_CElement12_0076fb00	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00771b00	group:CBufferOwner_00771b00	First-word buffer release and flag 1 deletion. No inbound type identifies the allocation owner.
+007765c0	module:D13:0x0077xxxx	Unbound 36-byte copy. The nine-dword shift supplies no typed element operation or source constness.
+00781d30	group:CRetailVector_CFirePoint	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00782c80	group:COwner_00782c80	Destroys one intelligent pointer at +8 then conditionally frees the enclosing record. No identified owner or pointee type.
+00784fb0	module:D13:0x0078xxxx	12-byte list sentinel with the same allocation and links as 00785d00. No typed caller distinguishes the payload.
+00785d00	module:D13:0x0078xxxx	Second 12-byte list head. No payload use ties this instantiation to an element type.
+00787c62	module:C10:0x0078xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00789111	group:CThingComponents_00789111	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0078e700	group:CTargetAndThing_0078e700	The target and effect fields match CTCDivineWrath::PerCreatureInfo, whose constructor is already at 0078e300. This instance pops an extra argument, like 00793c00. No typed caller proves the wrapper.
+00792220	module:D13:0x0079xxxx	Another 12-byte circular sentinel with no inbound specialization evidence.
+00792430	group:CTargetAndThing_00792430	PerCreatureInfo layout repeats the existing CTCDivineWrath default constructor at 0078e300. No typed outer wrapper or distinct home established.
+00797890	group:CTargetAndThing_00797890	PerCreatureInfo layout repeats the existing CTCUnholyPower default constructor at 00793940. No typed outer wrapper or distinct home established.
+00798d50	group:CItemOwner_00798d50	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0079c680	group:CTCBulletTime_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0079f030	group:CRemovalTable_0079f030	Trivial tree erase performs no payload-specific operation. No caller establishes the specialization.

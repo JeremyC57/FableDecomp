@@ -1,0 +1,31 @@
+address	new_symbol	basis	evidence	lane
+00996990	??0CCompressedMemoryDataInputStream@@QAE@PBXKJ@Z	pdb	symbol map P1: cf,cdxr	CODEX
+00996a40	?OpenMemorySource@CCompressedMemoryDataInputStream@@QAEXPBXKJ@Z	pdb	symbol map P1: cf,cdxr	CODEX
+009c8bf0	?Close@CDataBank@NGameText@@UAEXXZ	pdb	symbol map P1: vt	CODEX
+009cb710	?GetLastModifiedTime@CDataBank@NGameText@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	pdb	symbol map P1: vt	CODEX
+009e9fb0	?IsActive@NProgressDisplay@@YI_NXZ	pdb	symbol map P1: ref	CODEX
+009eb2c0	?SetHelpBarString@CConsole@@AAEXXZ	pdb	symbol map P1: cf,cdxr	CODEX
+009fdc20	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	pdb	symbol map P2: ref,cf,cdxr	CODEX
+00a07900	?Init@CRenderStateManager@@QAEXPAUIDirect3DDevice9@@@Z	pdb	symbol map P1: cf,ref1,cdxr	CODEX
+00a0dfc0	?FrameUpdate@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z	pdb	symbol map P1: ref	CODEX
+00a90fc0	?ConvertAnimatedVBFormat@C3DPrimitive2@@CIXPBXKPAXKKABVCVertexCompressionParams@@@Z	pdb	symbol map P1: cf,ref1	CODEX
+00af3d90	?PeekEmitterEndTransform@CParticleSystem@NParticleEngine@@ABEABVCMatrix3x4@@XZ	pdb	symbol map P1: ref	CODEX
+00afe480	?GetGUIName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	CODEX
+00b1ae40	?GetGUIName@CPSCLight@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	CODEX
+00b1ffc0	??1CPSCDecalRenderer@NParticleEngine@@UAE@XZ	pdb	symbol map P1: ref	CODEX
+00b20b10	?WriteBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+00b2afd0	?UpdateResourceSize@CCompositeSurfaceCache@@QAEXXZ	pdb	symbol map P2: byt,cf,cdxr	CODEX
+00b2b120	?ReleaseTexture@CCompositeSurfaceCache@@UAEXXZ	pdb	symbol map P1: cf,cdxr,refx	CODEX
+00b31fe0	?UpdateRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	pdb	symbol map P1: ref	CODEX
+00b32000	?UpdateRepeatedZSprite@CEnginePrimitiveRenderer@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	pdb	symbol map P1: ref	CODEX
+00b32ff0	?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	pdb	symbol map P1: ref	CODEX
+00b61690	?ShowGlowTexture@CEngineScreenEffectGlowRenderer@@AAEXXZ	pdb	symbol map P1: cf	CODEX
+00b6d600	?UninitialiseDynamicTextures@CEngineWaterRenderer@@AAEXXZ	pdb	symbol map P2: byt,cf	CODEX
+00b88bc0	?ShowDisplacementTexture@CEngineScreenEffectDisplacementRenderer@@AAEXXZ	pdb	symbol map P1: cf,ref1	CODEX
+00baba70	?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+00bdc4f0	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ	pdb	symbol map P2: byt,cf	CODEX
+00bdd8e0	?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ	pdb	symbol map P1: cf,ref1,cdxr	CODEX
+00bf6d50	?IsBackgroundAtFullDetailInArea@CLandscapeBackgroundTreeNode@@QAE_NJJJJ@Z	pdb	symbol map P1: ref,cdxr	CODEX
+00bfc2e0	??0CPatchTesselationEdgeStrip@@QAE@JJ_NPAVCMovableResource@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+00caa790	??1CBaseMediaFilter@@UAE@XZ	sdk:vendor signature	symbol map LIB: lib	CODEX
+00cb1e50	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	sdk:vendor signature	symbol map LIB: lib,prop	CODEX

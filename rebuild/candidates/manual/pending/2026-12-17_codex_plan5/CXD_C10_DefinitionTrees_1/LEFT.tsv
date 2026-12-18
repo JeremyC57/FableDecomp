@@ -1,0 +1,2 @@
+address	unit	reason
+00456dc0	module:C10:0x0045xxxx	Shared row of lanes B and C. The binder at 00456da4 belongs to P1.

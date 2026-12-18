@@ -1,0 +1,3 @@
+address	unit	reason
+00580a64	module:C10:0x0058xxxx	The OutstandingCrimes map destructor compiled to five bytes versus 23 in retail. The test passed but the byte check failed. Its caller 005814e5 also reported HEADER_POLICY.
+00581114	module:C10:0x0058xxxx	The OutstandingCrimes map constructor matched under relocation, but the typed behaviour test failed to link. Its caller 0057cdb5 also reported HEADER_POLICY.

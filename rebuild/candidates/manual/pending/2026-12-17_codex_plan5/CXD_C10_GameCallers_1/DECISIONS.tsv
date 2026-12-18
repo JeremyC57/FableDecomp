@@ -1,0 +1,20 @@
+address	new_symbol	basis	evidence	lane
+004298f3	??_GCYesNo@NUISystem@@UAEPAXI@Z	pdb	NUISystem::CYesNo from retail RTTI at vtable 0122f884, slot zero. FableWin 01ae772c has scalar and vector aliases. The single destructor call to 0052ccf0 and flags bit zero select the scalar form.	CODEX
+00471865	??4?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	pdb	FableWin 01954dd7. Ego_r 0047e431. Assignment caller 00471832 copies animation entries. The allocate-copy at 0047197a and assignment range at 004719ce select the pair vector, not the pointer vector.	CODEX
+0049d820	?ChangeResolution@CWorld@@QAEXKKK@Z	pdb	symbol map P2: byt,ref	CODEX
+004d1360	?_M_insert_overflow@?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@IAEXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@2@ABU32@ABU__false_type@2@I_N@Z	std	CSubtitledMessage::CameraTags is CVectorMap<float, CCameraTag>. Push at 004d1934, pair copy at 004cfa10 and typed fill at 004cfa70 identify the 28-byte element. VC7.1 shared STLport declaration selects the protected false-tag overload.	CODEX
+004d959d	?OnKill@CTCObstacle@@UAEXXZ	pdb	symbol map P2: byt,cdx,refx	CODEX
+005c2a5c	?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z	pdb	symbol map P1: vt,cdx	CODEX
+00668ab0	??RCThingFindHeightZBelowAt@?A0xeff05290@@QBE_NABVCThing@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+0072a840	?AddHarvestedSoul@CTCSpecialAbilities@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+00751610	??0CGetBestTurningAnim@?A0x247890bc@@QAE@ABVC3DVector@@0@Z	pdb	FableWin 025af340. Ego_r 00762fd0. The caller at 00753722 supplies two directions and the body normalises their XY components via 00a14440. Use the shared debug namespace hash instead of the retail compiler spelling.	CODEX
+0078bfc0	?ShouldAttackDecapitate@CTCBerserk@@QBE_NXZ	pdb	Exact const bool symbol in Ego_r and FableWin. SpellLevel at +44 and PDef at +68 match CTCBerserk. Compares GFFloatRandom against the per-level chance. Both call paths use the boolean result.	CODEX
+0080e480	??RCThingFilter_IsAffectedByExplosions@?A0x41ace303@@QBE_NABVCThing@@@Z	one-pdb:FableWin	FableWin 0276f810. The retail caller at 0080ee5a in 0080ecc0 binds IsAffectedByExplosions and a const CThing reference. Retain the tracker target. Distinguish the similar IsAffectedByObstructions at FableWin 0278b370.	CODEX
+008d6890	?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	pdb	symbol map P1: vt,cdx	CODEX
+008f5c20	?ModifyHeroStats@CKilledThing@NHeroStatModifierEvent@@UBEXAAVCTCHeroStats@@@Z	pdb	symbol map P1: vt,cdx	CODEX
+00925700	??0CCreatureAction_KrakenHighAttackInto@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+009d5230	?SetNonCached@CBankFileAsync@@QAEX_N@Z	pdb	symbol map P1: ref	CODEX
+009f8c10	?Update@CProfileManager@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+009f9d50	?IsBusy@CTexture@@QBE_NXZ	pdb	symbol map P1: ref	CODEX
+00a99840	?SaveAnimFileCompressed@C3DAnimFileSaver@@QAEKAAVC3DAnimFile@@AAVCDataOutputStream@@@Z	pdb	FableWin 03204980. Ego_r 00b989c0. Matching animation compressor and data stream arguments. The retail stand-in namespace and struct argument both require correction.	CODEX
+00af2910	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	pdb	symbol map P1: ref	CODEX

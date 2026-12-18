@@ -1,0 +1,9 @@
+address	unit	reason
+00c546e0	CSalMixer	Strict preview used the old truncated PumpBlock Leaf. Behaviour passed but the grade needs the full ?PumpBlock@CDecodedStream@@QAEXXZ.
+00c58520	CSalMixer	Float overload passed. Deferred with caller 00c546e0 to keep the two sides together.
+00c5d510	CSalMixerLimiterSSE2	Relocation match but the preview test could not link. The test supplied no definitions for the two inherited overload overrides MixFrame(const float*,int*) and MixFrame(const int*,int*).
+00c5d150	SalMixerSSE2	SSE2 kernel passed. Deferred with caller 00c5d510 to avoid a new split.
+00c57f00	CSalMixer	Two deferred test fixtures at 00c58520 and 00c5d510 define the previous mixer Clear. These tests must move with this spelling.
+00c5c050	CSalMixer	The deferred fixtures at 00c58520 and 00c5d510 define the previous MMX Clear. A test-only exception would leave stale definitions.
+00c5c070	CSalMixer	The deferred fixtures at 00c58520 and 00c5d510 define the previous MixShortGain. Move those tests with this owner.
+00c5be20	CSalMixer	The caller at 00c5c070 is deferred with the two test fixtures. Keep the kernel and its direct binder together.

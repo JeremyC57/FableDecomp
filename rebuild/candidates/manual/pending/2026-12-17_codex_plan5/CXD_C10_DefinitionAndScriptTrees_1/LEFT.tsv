@@ -1,0 +1,7 @@
+address	unit	reason
+00cd42f0	module:D11:0x00CDxxxx	No retail call, jump or address reference distinguishes the counted pointer element from other identically shaped destructors.
+00cd4360	module:D11:0x00CDxxxx	No retail call, jump or address reference distinguishes the counted pointer element from other identically shaped destructors.
+00cd44e0	module:D11:0x00CDxxxx	Two calls to the CCharString destructor establish the member layout. No typed caller or direct retail reference distinguishes the enclosing class.
+00cd45c0	module:D11:0x00CDxxxx	Two calls to the CCharString destructor establish the member layout. No typed caller or direct retail reference distinguishes the enclosing class.
+00cd4fd0	module:D11:0x00CDxxxx	Two calls to the CCharString destructor establish the member layout. No typed caller or direct retail reference distinguishes the enclosing class.
+00cdb750	module:D11:0x00CDxxxx	The 36-byte red-black tree node has no typed caller or direct retail reference identifying the key and value.

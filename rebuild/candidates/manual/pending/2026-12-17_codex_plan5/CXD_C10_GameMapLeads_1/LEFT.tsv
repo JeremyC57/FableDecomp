@@ -1,0 +1,38 @@
+address	unit	reason
+0071a6d0	class:CTCMapwho	The proposed member failed to compile (C2061, C2653, C2270). See the compiler findings in README.md.
+007306c0	group:CTCDoor_Methods	The proposed member failed to compile (C2227, C3861, C2512). See the compiler findings in README.md.
+007311f0	group:CTCDoor_Methods	The proposed member failed to compile (C3861, C2440, C2227). See the compiler findings in README.md.
+005ee0e7	group:CTCInventoryAbilities_Retail	The proposed member failed to compile (C3861, C2027, C2227). See the compiler findings in README.md.
+005f3eca	group:CTCInventoryAbilities_Retail	The proposed member failed to compile (C3861). See the compiler findings in README.md.
+005f3f14	group:CTCInventoryAbilities_Retail	The proposed member failed to compile (C3861, C2039). See the compiler findings in README.md.
+005f4c45	group:CTCInventoryAbilities_Retail	The proposed member failed to compile (C2440, C2446). See the compiler findings in README.md.
+00437910	group:HeroPerceptionManager	The parameter count differs between the model and the PDB.
+004458f0	group:Helped	The proposed member failed to compile (C2146, C2501, C2065). See the compiler findings in README.md.
+0044fa6d	module:C10:0x0044xxxx	The tracker changed split_unknown to split_fixable, outside the predicted move.
+005bf03c	group:CItemCalls	The header has no matching member at the observed offset.
+00661ee0	module:C10:0x0066xxxx	The proposed member failed to compile (C2027, C2039). See the compiler findings in README.md.
+006622c0	module:C10:0x0066xxxx	The proposed member failed to compile (C2027, C2039). See the compiler findings in README.md.
+006637d0	module:C10:0x0066xxxx	The token edit was ineligible because the name is a template or could not be parsed.
+00687d20	module:C10:0x0068xxxx	The parameter count differs between the model and the PDB.
+00787c07	group:C00787c07	The token edit was ineligible because the current self has multiple or missing spellings.
+007befa0	group:CTCMeleeHittable	The proposed member failed to compile (C2039). See the compiler findings in README.md.
+00810f30	group:HitEventBase	The proposed member failed to compile (C2039). See the compiler findings in README.md.
+00830100	group:CThingCreatureFlags	The header has no matching member at the observed offset.
+0090190f	module:C10:0x0090xxxx	The automated leaf comparison did not establish equality.
+00903265	module:C10:0x0090xxxx	The automated leaf comparison did not establish equality.
+0090332e	module:C10:0x0090xxxx	The automated leaf comparison did not establish equality.
+00903456	module:C10:0x0090xxxx	The automated leaf comparison did not establish equality.
+0098e1b0	module:C10:0x0098xxxx	The automated leaf comparison did not establish equality.
+00e76040	class:CGameflowScript	The token edit was ineligible because the prefix, scope or signature differs.
+0057de14	group:CTCHeroStats_Methods	The proposed member failed to compile (C2653, C2228, C2227). See the compiler findings in README.md.
+0065bfbc	group:CTCVillage_Retail	The proposed member failed to compile (C2440, C2039). See the compiler findings in README.md.
+00578797	group:CHeroStatsBlock_00578797	The virtual slot could not be proven from the base class.
+00711fd0	group:CClass_00711fd0	The token edit was ineligible because the prefix, scope or signature differs.
+005d9380	group:CTCInventoryItem_Methods	The proposed member failed to compile (C2227, C3861). See the compiler findings in README.md.
+00712bb0	group:CActionDoCreatureAction_Methods	The header has no matching member at the observed offset.
+0071e130	group:CTCHeroMorph_Retail	The header has no matching member at the observed offset.
+0077cde0	group:CTCHighlightItem_Methods	The proposed member failed to compile (C2027, C2227, C2039). See the compiler findings in README.md.
+007f5070	group:CTCStockItem_Methods	The proposed member failed to compile (C3861, C2036). See the compiler findings in README.md.
+00880800	group:CTCPhysicsBase_Methods	The proposed member failed to compile (C2440, C2227, C3861). See the compiler findings in README.md.
+008d6a30	module:D13:0x008Dxxxx	The probe could not establish a constant table.
+0094f9e0	group:CAIStateGroup_JackDragon_Methods	The proposed member failed to compile (C3861). See the compiler findings in README.md.

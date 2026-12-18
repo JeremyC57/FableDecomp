@@ -1,0 +1,39 @@
+// CThing::GetTC<CTCSkeletalMorph> checks TCI_SKELETAL_MORPH and writes the component pointer on success.
+// Leaf: ??$GetTC@VCTCSkeletalMorph@@@CThing@@QAE_NPAPAVCTCSkeletalMorph@@@Z
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed.
+// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BB72E, oracle length 75 bytes.
+// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+//
+// Retail bytes:  push ebp ; mov ebp,esp ; push ecx ; push esi ; mov esi,ecx ; push 0x78 ; lea ecx,[esi+0x20] ; call bitset::test ; test al,al ; je F ; lea eax,[ebp-4] ; add esi,0x44 ; push eax ; mov ecx,esi ; mov dword ptr [ebp-4],0x78 ; call CVectorMap::LowerBound ; mov esi,[esi+4] ; cmp eax,esi ; je E ; cmp dword ptr [eax],0x78 ; jle G ; E: mov eax,esi ; G: mov eax,[eax+4] ; mov ecx,[ebp+8] ; mov [ecx],eax ; mov al,1 ; jmp R ; F: xor al,al ; R: pop esi ; leave ; ret 4
+// Per-interface-type lookup on a thing's component table: the presence bitset at +0x20
+// (test @ 0x00410DE0) is consulted first, then the sorted vector map at +0x44 {first, last}
+// of {type, component} pairs is searched with LowerBound @ 0x0040F020 (key by address);
+// a miss (end, or a larger key) yields the end entry, whose value is handed out regardless. The
+// frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0x78 is the interface type.
+// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+#pragma optimize("s", on)
+
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+
+class CTCSkeletalMorph;
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+template<>
+bool CThing::GetTC<CTCSkeletalMorph>(CTCSkeletalMorph** out)
+{
+    if (UsingComponents.test(TCI_SKELETAL_MORPH)) {
+        ETCInterfaceType type = TCI_SKELETAL_MORPH;
+        CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        if (it == map->end() || TCI_SKELETAL_MORPH < it->first)
+            it = map->end();
+        *out = reinterpret_cast<CTCSkeletalMorph*>(it->second);
+        return true;
+    }
+    return false;
+}

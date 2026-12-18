@@ -1,0 +1,17 @@
+action	address	symbol	basis	note
+add	00c191b0	?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z	string:0x012B2E98 ".\PKCTRRedblackTree.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c324f0	?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c327b0	?ForEach@PKCTRArray@@UAEXPAX@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c328b0	?MorphToTree@PKCTRArray@@UAEXPAX@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	no PDB / RTTI name found; insufficient naming evidence
+add	00c34b60	?GetAt@CEntryList@@UAEPAUCTableEntry@@KK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b4fec slot 6	no PDB / RTTI name found; insufficient naming evidence
+add	00c34b70	?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b4fec slot 7	no PDB / RTTI name found; insufficient naming evidence
+add	00c34c40	?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b4fec slot 3	no PDB / RTTI name found; insufficient naming evidence
+add	00c34c80	?Remove@CEntryList@@UAEXKK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b4fec slot 8	no PDB / RTTI name found; insufficient naming evidence
+add	00c34df0	?GetColumnCount@CRowTable@@UAEKK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b501c slot 4	no PDB / RTTI name found; insufficient naming evidence
+add	00c34e20	?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b501c slot 6	no PDB / RTTI name found; insufficient naming evidence
+add	00c34e40	?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b501c slot 7	no PDB / RTTI name found; insufficient naming evidence
+add	00c34f30	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b501c slot 3	no PDB / RTTI name found; insufficient naming evidence
+add	00c34ff0	?Remove@CRowTable@@UAEXKK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b501c slot 8	no PDB / RTTI name found; insufficient naming evidence
+add	00c350f0	?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b504c slot 3	no PDB / RTTI name found; insufficient naming evidence
+add	00c35120	?GetColumnCount@CSingleItemTable@@UAEKK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b504c slot 4	no PDB / RTTI name found; insufficient naming evidence
+add	00c35160	?Remove@CSingleItemTable@@UAEXKK@Z	one-source:libpk CItemTable::Validate 00c348f0, table 012b504c slot 8	no PDB / RTTI name found; insufficient naming evidence

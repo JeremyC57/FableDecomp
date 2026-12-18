@@ -1,0 +1,32 @@
+SAME	0x00C88930 new self (pickany) v 0x00C88A50 (pickany): ??0F32vec4@@QAE@MMMM@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88930 new self (pickany) v 0x00C88AB0 (pickany): ??0F32vec4@@QAE@MMMM@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88930 new self (pickany) v 0x00C88B20 (pickany): ??0F32vec4@@QAE@MMMM@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88930 new self (pickany) v 0x00C88BF0 (pickany): ??0F32vec4@@QAE@MMMM@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88930 new self (pickany) v 0x00C88D10 (pickany): ??0F32vec4@@QAE@MMMM@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88930 new self (pickany) v 0x00C88D80 (pickany): ??0F32vec4@@QAE@MMMM@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88990 new self (pickany) v 0x00C88D10 (pickany): ??H@YA?AVF32vec4@@ABV0@0@Z [comdat_cmp IDENTICAL]
+SAME	0x00C88990 new self (pickany) v 0x00C88D80 (pickany): ??H@YA?AVF32vec4@@ABV0@0@Z [comdat_cmp IDENTICAL]
+SAME	0x00C889B0 new self (pickany) v 0x00C88AB0 (pickany): ??D@YA?AVF32vec4@@ABV0@0@Z [comdat_cmp IDENTICAL]
+SAME	0x00C889B0 new self (pickany) v 0x00C88BF0 (pickany): ??D@YA?AVF32vec4@@ABV0@0@Z [comdat_cmp IDENTICAL]
+SAME	0x00C889B0 new self (pickany) v 0x00C88D10 (pickany): ??D@YA?AVF32vec4@@ABV0@0@Z [comdat_cmp IDENTICAL]
+SAME	0x00C889B0 new self (pickany) v 0x00C88D80 (pickany): ??D@YA?AVF32vec4@@ABV0@0@Z [comdat_cmp IDENTICAL]
+NOCOPY	0x00C5BEF0: the home object defines no copy of its new self
+NOCOPY	0x00C6E290: the home object defines no copy of its new self
+NOCOPY	0x00C6ED70: the home object defines no copy of its new self
+NOCOPY	0x00C6F1A0: the home object defines no copy of its new self
+NOCOPY	0x00C6F800: the home object defines no copy of its new self
+NOCOPY	0x00C6FC80: the home object defines no copy of its new self
+NOCOMPILE	0x00A5B870: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00A5BBA0: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00A5BEF0: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00A5C360: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00ADF960: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00C28DC0: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00C28E50: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00C29340: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00C29840: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x00C298D0: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x01213450: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x01213459: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x01213470: no catalog entry, or it does not compile here (not read)
+NOCOMPILE	0x01213479: no catalog entry, or it does not compile here (not read)

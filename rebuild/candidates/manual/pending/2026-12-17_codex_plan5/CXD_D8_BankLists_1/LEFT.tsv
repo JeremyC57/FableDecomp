@@ -1,0 +1,41 @@
+address	unit	reason
+00c09b70	group:CItemList	Coordinate truth-owned 01210c80, parked deleting wrapper 00c09dc0 and the CItemList binder.
+00c09c90	group:CItemCollectionOwner_00c09c90	Coordinate the dispatcher layout with CItem.h and both owners.
+00c09f30	group:CContainerA_00c10320	Parked deleting wrapper 00c0a450 and shared CItemDispatcher layout need a unified id index.
+00c09f80	group:CItemCollectionOwner_00c09f80	Coordinate the dispatcher layout with CItem.h and both owners.
+00c0a5c0	group:CVtable_012b1c40	Parked deleting wrapper 00c0a450 and shared CItemDispatcher layout need a unified id index.
+00c0a6d0	group:CSteeringList	Coordinate the dispatcher layout with CItem.h and both owners.
+00c0ece0	group:CCombatAbilityStrafeDef_00c0ece0	Coordinate EventScripts, the CScriptHost constructor, shared header and parked wrapper 00c0ffa0.
+00c100f0	module:C8:0x00C1xxxx	The g14 LoadBank caller has unresolved reachable pick-any debt.
+00c10100	group:C	The g14 LoadBank caller has unresolved reachable pick-any debt.
+00c10120	group:CNamedSet	Reconcile the CNamedSet and CItemDispatcher views at all callers, including the bank processor.
+00c101d0	group:CNamedSet	Reconcile the CNamedSet and CItemDispatcher views at all callers, including the bank processor.
+00c10320	group:CSteeringList	Coordinate the dispatcher layout with CItem.h and both owners.
+00c19680	group:CObjectMap	Coordinate the six EventTriggers callers and preserve the public LHA signatures.
+00c196a0	group:CAnimationTable_00c199a0	Coordinate the six EventTriggers callers and preserve the public LHA signatures.
+00c199a0	group:CAnimationTable_00c199a0	Coordinate the six EventTriggers callers and preserve the public LHA signatures.
+01210ca0	group:CContainerA_00c10320	Dependent unwind record. Regrade with its parent and both list layouts.
+01210d60	group:CVtable_012b1c40	Dependent unwind record. Regrade with its parent and both list layouts.
+01210dc0	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01210dc8	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01210dd0	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01211091	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+01211099	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110a4	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110af	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110ba	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110c5	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110d0	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110db	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110e3	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110eb	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+012110f3	group:CCombatAbilityStrafeDef_00c0ece0	Dependent unwind record. Regrade with its parent and both list layouts.
+0121135d	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01211365	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01211370	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01211378	group:CSteeringList	Dependent unwind record. Regrade with its parent and both list layouts.
+01212100	group:CAnimationTable_00c199a0	Dependent unwind record. Regrade with its parent and both list layouts.
+01212148	group:CAnimationTable_00c199a0	Dependent unwind record. Regrade with its parent and both list layouts.
+012b1b78	group:CItemList	Coordinate truth-owned 01210c80, parked deleting wrapper 00c09dc0 and the CItemList binder.
+012b1c40	group:CContainerA_00c10320	Parked deleting wrapper 00c0a450 and shared CItemDispatcher layout need a unified id index.
+012b25a8	group:CCombatAbilityStrafeDef_00c0ece0	Coordinate EventScripts, the CScriptHost constructor, shared header and parked wrapper 00c0ffa0.

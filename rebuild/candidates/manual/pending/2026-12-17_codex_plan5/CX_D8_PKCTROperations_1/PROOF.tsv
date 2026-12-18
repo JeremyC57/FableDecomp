@@ -1,0 +1,17 @@
+address	grade	test	header_policy	objeq_rename	leafeq	new_neq	vftable_defined	old_self	new_self
+00c18e20	RELOCATION_MATCH	PASS	HDR_AS_HEAD	PASS	PASS	0	no	?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+00c19340	RELOCATION_MATCH	PASS	HDR_AS_HEAD	PASS	PASS	0	no	?RemoveValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z
+00c19640	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?FreeBlock_00c19640@@YGXPAX@Z	?Free@PKCTRAllocator@@UAEXPAX@Z
+00c19650	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?CallWithConstant_00c19650@CClass_00c19650@@QAEPAXXZ	?Allocate@PKCTRAllocator@@UAEPAXXZ
+00c322e0	RELOCATION_MATCH	PASS	HDR_AS_HEAD	PASS	PASS	0	no	?RemoveValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	?Remove@PKCTRArray@@UAEXPAX0@Z
+00c32470	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?FindValue@PKCTRArray@@QAEPAXPAVCUnprovenArrayComparator@@PBX@Z	?Find@PKCTRArray@@UAEPAXPAXPBX@Z
+00c324b0	RELOCATION_MATCH	PASS	strict	PASS	-	0	no	?FindKey@PKCTRArray@@QAEPAXPAVCUnprovenArrayComparator@@PBX@Z	?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z
+00c32cd0	RELOCATION_MATCH	PASS	HDR_AS_HEAD	PASS	PASS	0	no	?AddValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRArray@@UAEXPAX0@Z
+01212080	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+01212088	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRRedblackTree@@UAEXPAX0@Z
+012120c6	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?RemoveValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z
+012141e0	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?RemoveValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	?Remove@PKCTRArray@@UAEXPAX0@Z
+012141e8	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?RemoveValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	?Remove@PKCTRArray@@UAEXPAX0@Z
+012142a2	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?AddValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRArray@@UAEXPAX0@Z
+012142aa	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?AddValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRArray@@UAEXPAX0@Z
+012142b2	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	no	?AddValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	?Add@PKCTRArray@@UAEXPAX0@Z

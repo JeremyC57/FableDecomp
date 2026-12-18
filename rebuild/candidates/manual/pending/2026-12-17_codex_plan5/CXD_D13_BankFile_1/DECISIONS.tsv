@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+009cbd90	?WriteBankWarning@CBankFile@@IAEXABVCCharString@@@Z	pdb	Ego_r 00b19ad0 and FableWin 02f98e90. Protected warning method. Retail forwards the string through the object at +ec and sets the flag at +f4.	CODEX
+009cbf90	?MakeWritable@CBankFile@@AAEXXZ	pdb	Ego_r 00b19cd0 and FableWin 02f99350. Private. The disk handle +7c and byte +8e agree with the shared CBankFile.h implementation and the start of retail 009cd330.	CODEX
+009cc300	?EntrySetUpdate@CBankFile@@QAE_NK_N@Z	pdb	Ego_r 00b19ff0 and FableWin 02f92270. The method takes the index and replacement bool and returns the old update flag. Caller 00a5eea0 tests it on the same receiver as EntryExists.	CODEX
+009cc450	?GetTotalDataSize@CBankFile@@QBEKXZ	pdb	Ego_r 00b1a0f0 and FableWin 02f988f0. Live entry size sum. Both 009cc4c0 in retail and FableWin 02f9899b in GetUnusedSpace call this method.	CODEX
+009cc4c0	?GetUnusedSpace@CBankFile@@QBEKXZ	pdb	Ego_r 00b1a160 and FableWin 02f98970. Const method subtracts total data size from the bank space calculation. Retail calls 009cc450 as FableWin calls 02f988f0.	CODEX
+009cd330	?WriteData@CBankFile@@AAEXKAAVCDataInputStream@@KK@Z	pdb	Retail UpdateEntry calls at 009d15bb. FableWin UpdateEntry calls at 02f95629 through 0181182f to WriteData 02f991c0. Ego_r 00b1b120 agrees. Both paths copy input to output then write padding.	CODEX

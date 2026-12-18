@@ -1,0 +1,93 @@
+[step 0] 09:56:48 +23s
+[step 0b] 09:58:19 +114s
+[step 0e] 09:58:30 +125s
+header snapshot: 8 staged sources / tests (0 new); HDR_AS_HEAD 1 rows
+[step 1] 09:58:35 +130s
+include_gate: 8 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 16 file(s)
+placeholder_gate: 8 staged files, 0 new placeholder identifiers
+[step 1e] 09:58:51 +146s
+header policy: 8 staged sources / tests, 0 gained warnings, 0 notes (HDR_GATE.txt)
+[step 1b] 09:58:54 +149s
+catalog edits 0
+oracle edits 0
+rows: 0; owners: 8
+[step 2] 09:58:56 +151s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 09:59:02 +157s
+table lines 8 to apply; 0 adds already in the table
+{'add': 8} misses 0
+multi-target before 43 after 43 new []
+self_symbols lines added 0 replaced (in-place rows) 8
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 8; descriptive lines left on an old spelling 0
+[step 3d] 09:59:10 +165s
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15730 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled (/tmp/n2/orphans)
+  ?DecrementThrough_00d7dd50@CClass_00d7dd50@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DecrementThrough_00d7f0e0@CClass_00d7f0e0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PersistTransfer_OverheardBanditConversation_00e46d00@CPersistable_00e46d00@@UAEXPAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Query__00de1990@CNamedQuery_00de1990@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Query__00de1b00@CNamedQuery_00de1b00@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Query__00ecb080@CNamedQuery_00ecb080@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlag_00d9e9d0@CClass_00d9e9d0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetFlag_00e2bd50@CClass_00e2bd50@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 10:00:18 +233s
+# residual binders: 0
+[step 4] 10:01:10 +285s
+regrade 8 / 8 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 10:02:32 +367s
+[step 4w] 10:02:32 +367s
+datum witnesses: none
+[step 4p] 10:02:32 +367s
+einit proc anchors: none; einit thunks: none
+[step 5] 10:02:32 +367s
+00d7dd50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d7f0e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d9e9d0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00de1990 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00de1b00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e2bd50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e46d00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ecb080 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 0 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 10:04:22 +477s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 10:04:23 +478s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 8 new selves (orphan cache census)
+strong-definition pre-check: 8 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 8 new selves (0 homes define no copy, 0 anonymous-namespace), 56 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 10:09:51 +806s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 10:09:51 +806s
+rename equality 00d7dd50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00d7f0e0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00d9e9d0: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00de1990: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00de1b00: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+rename equality 00e2bd50: OBJEQ_RENAME PASS (1 map lines, 2 sections, 1 symbols)
+rename equality 00e46d00: OBJEQ_RENAME PASS (1 map lines, 3 sections, 3 symbols)
+rename equality 00ecb080: OBJEQ_RENAME PASS (1 map lines, 3 sections, 4 symbols)
+[step 7d] 10:10:12 +827s
+[step 7b] 10:10:16 +831s
+owner link: 8 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 10:10:22 +837s
+moves 8 expected 8
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+T3_PORT_QUEUE lines added 0
+[step 9] 10:12:06 +941s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 10:12:06 +941s
+[step end] 10:12:06 +941s
+steps (s): 0=91 0b=11 0e=5 1=16 1e=3 1b=2 2=6 3=8 3d=68 3b=52 4=82 4b=0 4w=0 4p=0 5=110 6=1 6b=328 7=0 7c=21 7d=4 7b=6 8=104 9=0 10=0 total=941
+KIT_CX_D11_SCRIPTENTITIES_1_GATES_PASS

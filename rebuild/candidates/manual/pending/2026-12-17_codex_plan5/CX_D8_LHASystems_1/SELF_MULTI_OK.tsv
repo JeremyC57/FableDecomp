@@ -1,0 +1,17 @@
+symbol	address	reason
+?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z	00c14970	PLAN5 section 0.4. Parent 00c14970 and unwind 01211952 share the same two addresses at HEAD.
+?IsMapHandleActive@PKCDeferredBank@@UAE_NI@Z	01211952	PLAN5 section 0.4. Parent 00c14970 and unwind 01211952 share the same two addresses at HEAD.
+?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z	00c149e0	PLAN5 section 0.4. Parent 00c149e0 and unwind 01211964 share the same two addresses at HEAD.
+?RemoveMapHandle@PKCDeferredBank@@UAEXI@Z	01211964	PLAN5 section 0.4. Parent 00c149e0 and unwind 01211964 share the same two addresses at HEAD.
+?GetAtmosCount@PKCDeferredBank@@UAEIXZ	00c14ca0	PLAN5 section 0.4. Parent 00c14ca0 and unwind 012119af share the same two addresses at HEAD.
+?GetAtmosCount@PKCDeferredBank@@UAEIXZ	012119af	PLAN5 section 0.4. Parent 00c14ca0 and unwind 012119af share the same two addresses at HEAD.
+?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z	00c14d00	PLAN5 section 0.4. Parent 00c14d00 and unwind 012119c1 share the same two addresses at HEAD.
+?GetAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@I@Z	012119c1	PLAN5 section 0.4. Parent 00c14d00 and unwind 012119c1 share the same two addresses at HEAD.
+?Stop@CSoundPlayer@@UAEXI@Z	00c15cd0	PLAN5 section 0.4. Parent 00c15cd0 and unwind 01211c2a share the same two addresses at HEAD.
+?Stop@CSoundPlayer@@UAEXI@Z	01211c2a	PLAN5 section 0.4. Parent 00c15cd0 and unwind 01211c2a share the same two addresses at HEAD.
+?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z	00c15d50	PLAN5 section 0.4. Parent 00c15d50 and unwind 01211c3c share the same two addresses at HEAD.
+?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z	01211c3c	PLAN5 section 0.4. Parent 00c15d50 and unwind 01211c3c share the same two addresses at HEAD.
+?SetGlobalGain@CSoundPlayer@@UAEXM@Z	00c15e30	PLAN5 section 0.4. Parent 00c15e30 and unwind 01211c4e share the same two addresses at HEAD.
+?SetGlobalGain@CSoundPlayer@@UAEXM@Z	01211c4e	PLAN5 section 0.4. Parent 00c15e30 and unwind 01211c4e share the same two addresses at HEAD.
+?SetGlobalPitch@CSoundPlayer@@UAEXM@Z	00c15ea0	PLAN5 section 0.4. Parent 00c15ea0 and unwind 01211c60 share the same two addresses at HEAD.
+?SetGlobalPitch@CSoundPlayer@@UAEXM@Z	01211c60	PLAN5 section 0.4. Parent 00c15ea0 and unwind 01211c60 share the same two addresses at HEAD.

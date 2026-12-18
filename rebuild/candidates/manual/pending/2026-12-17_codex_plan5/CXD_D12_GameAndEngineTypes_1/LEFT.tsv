@@ -1,0 +1,57 @@
+address	unit	reason
+004060e0	group:CStringOwner_004060e0	Default string construction alone gives neither the owner nor the unused argument type.
+0043c3c0	group:CObject_0043c3c0	The string field offsets and adjacent scalars do not identify a unique record or template argument.
+0047a750	group:CStringOwner_0047a750	Default string construction alone gives neither the owner nor the unused argument type.
+004dbf08	group:CForwarder_004dbf08	Both this wrapper and 004dd860 forward to 004da738. The pair is CCharString and CTCBase::CRegisteredTCInfo. No binder distinguishes the two wrapper specializations.
+00553720	group:CBufferOwner_00553720	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+0055de90	group:SStringPairRecord_0055de90	The string field offsets and adjacent scalars do not identify a unique record or template argument.
+0057f17a	group:CClass_0057f17a	Calls the MirroredCriminalStatus constructor at 0057a5dd. The ignored stack argument leaves the outer type unresolved.
+00616b40	group:CBufferOwner_00616b40	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+00624080	group:CRemovalTable_00624080	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+00629020	group:CAggregate_00629020	The two intelligent pointers at +a8h and +b0h fit multiple actions. The GiveItemToThing destructor is already bound at 00628ee0.
+00674de0	group:CBufferOwner_00674de0	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+006c4d70	group:COwner_006c4d70	The intelligent pointer field location is known. Neither the containing class nor the pointee type is established.
+006d4cc0	group:CFlagOwner_006d4cc0	No caller identifies the owner or property of this bit test at +1c9h.
+006db770	group:CUnprovenContainer_006db770	Default construction of the underlying tree leaves the outer map or set and its arguments unresolved.
+006dbc00	group:SLongAndTree_006dbc00	The leading zero and empty tree are consistent with a pair. The two nearby copies have no distinguishing key or mapped type evidence.
+006dbc50	group:SLongAndTree_006dbc50	The leading zero and empty tree are consistent with a pair. The two nearby copies have no distinguishing key or mapped type evidence.
+0070ac30	group:CBufferOwner_0070ac30	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+0070b800	group:CUnprovenRecord_0070b800	The released blocks and their offsets are visible but no typed element operation distinguishes this aggregate.
+0071f3d0	group:CUnattributed_0071f3d0	The nearby 0071f4e0 suggests pair<long,CDateAndTime>. That does not explain the discarded stack argument.
+0075bee0	group:CBufferTriple_0075bee0	The released blocks and their offsets are visible but no typed element operation distinguishes this aggregate.
+00768910	group:COwner_00768910	The string field offsets and adjacent scalars do not identify a unique record or template argument.
+00770020	group:CBufferOwner_00770020	The apparent references at 01238620 and 012db0fa are UTF-16 text. The single freed buffer has no element witness.
+00786d60	group:FableCons_00786d60	The string field offsets and adjacent scalars do not identify a unique record or template argument.
+00793c00	group:CTargetAndThing_00793c00	This initializes the same members as PerCreatureInfo at 00793940 but consumes an extra stack argument. The wrapper signature is unresolved.
+007a9820	group:CAggregate_007a9820	Cleanup of two intelligent pointers plus CCombatActionBase lacks a specific derived class witness.
+007e9160	group:CRemovalTable_007e9160	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+007eb990	group:CCreatureAction_007eb990	Several creature actions place one intelligent pointer at +a8h. Nearby actions are not enough to select one.
+007ed270	group:CAggregate_007ed270	The two intelligent pointers at +a8h and +b0h fit multiple actions. The GiveItemToThing destructor is already bound at 00628ee0.
+007f3f20	group:SVectorPair_007f3f20	The released blocks and their offsets are visible but no typed element operation distinguishes this aggregate.
+00806820	group:CIsNotThing_00806820	The absolute hits at 00716688 and 00a0d9ed straddle instructions. The predicate compares pointer values but its owner is unknown.
+00828f10	group:CBufferOwner_00828f10	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+0082f2d0	group:CRemovalTable_0082f2d0	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+0082f710	group:CUnprovenContainer_0082f710	Default construction of the underlying tree leaves the outer map or set and its arguments unresolved.
+008351b0	group:CRemovalTable_008351b0	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+008413f0	group:SBuffer_008413f0	The buffer and count are cleared after delete[]. There is no type or allocation site for this copy.
+0085e510	group:CBufferOwner_0085e510	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+008ceab0	group:CItemOwner_008ceab0	The intelligent pointer field location is known. Neither the containing class nor the pointee type is established.
+00935970	group:CCreatureAction_00935970	Several creature actions place one intelligent pointer at +a8h. Nearby actions are not enough to select one.
+00969730	group:CItemOwner_00969730	The intelligent pointer field location is known. Neither the containing class nor the pointee type is established.
+0097d280	group:CCreatureAction_0097d280	The body calls CCreatureActionBase. The adjacent VillagerBackOff and VillagerAdvance deleting destructors both call CCombatActionBase at 0062e900.
+00990190	group:CRemovalTable_00990190	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+0099cdc0	group:CBufferOwner_0099cdc0	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+009a9930	group:CClass_009a9930	Default string construction alone gives neither the owner nor the unused argument type.
+009d3890	group:CUnprovenContainer_009d3890	Default construction of the underlying tree leaves the outer map or set and its arguments unresolved.
+009d7630	group:CRemovalTable_009d7630	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+00a21a50	group:CRemovalTable_00a21a50	These tree removal copies use the same 0042a34e helper. No typed caller links this copy to a particular key and node type.
+00a325e0	group:CUnprovenRecord_00a325e0	A string followed by a counted pointer fits several mesh records. The adjacent heaps do not establish which one is initialized.
+00a97e10	group:CBufferOwner_00a97e10	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+00ad4f80	group:CBufferOwner_00ad4f80	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+00ad90c0	group:CByteVectorTreePair00ad90c0	The tree cleanup at 004507a1 also appears in unrelated contexts. No caller confirms the owner of the preceding vector.
+00b282b0	group:CMapOwner_00b282b0	Virtual slot zero and a cleared pointer are shared by unrelated map owners. The pointee is unresolved.
+00b43ef0	group:CUnprovenRecord_00b43ef0	The counted cleanup and object offsets do not establish the pointee or outer owner.
+00b7ec90	group:CBufferPair_00b7ec90	See later CXD_D12_EngineAndLandscape_1 (proposal only). Original hold. The released blocks and their offsets are visible but no typed element operation distinguishes this aggregate.
+00ba7f40	group:CBase_0099a2e0_Derived_00ba7f40	The counted cleanup and object offsets do not establish the pointee or outer owner.
+00bcd9a0	group:CBufferOwner_00bcd9a0	The deleting body frees one raw buffer then conditionally deletes the owner. No caller or table identifies the buffer type.
+00809970	group:CRetailVector_CElement28_00806ae0	Pass 33 g24 withheld. The prior proof gained 4 reachable pick-any copies that differed. Resolve the emitting owners before a new port.

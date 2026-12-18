@@ -1,0 +1,17 @@
+address	unit	reason
+0082efe0	group:CRemovalTable_0082efe0	Tree removal uses 0042a34e. The same-shaped adjacent copy at 0082f020 and this one lack a unique key or value witness.
+0085edf0	group:CCreatureAction_0085edf0	The base action cleanup and one intelligent pointer at +a8h fit multiple actions. No deleting slot or caller distinguishes this one.
+00968150	group:CCreatureAction_00968150	This and 00968170 both release one pointer at +a8h. The nearby PickUpJug and PutDownJug deleting bodies 00968040 and 00968070 give no unique mapping to those two ordinary cleanup copies.
+0099a0b0	group:CUnprovenContainer_00999e50	The tree family at 00999e50, 0099a140 and 0099a1f0 still has an unproved key. Preserve the related TreeIterators hold.
+009d3210	group:CStringAndBuffer_009d3210	A buffer at +4 and CCharString at +0 are incompatible with CRuntimeData and CBankFileEntryUpdateData. No unique owner in this unit.
+00a0d260	group:COwner_00a0d260	See later CXD_D12_InputAndMeshRecords_1 (proposal only). Original hold. Clears the byte at +26h. CWStringParser is only 16 bytes in Ego_r and the adjacent input-process methods do not establish this flag.
+00a170a0	group:CCountedRecord_00a170a0	SectionName and PQuadTree identify CNavQuadTreeMap as at 00a16e50. The byte twin 00a16d70 leaves ordinary destructor versus a single-element destruction helper unresolved. Neither copy has a direct caller.
+00a2b200	group:CUnprovenMeshRecord_00a2b200	See later CXD_D12_InputAndMeshRecords_1 (proposal only). Original hold. The CPhysicsMeshInfo::CMeshData size calculation is already at 00a25000. The identical 62-byte computation calls the same two Sizeof methods but has no independent symbol witness.
+00a4a820	group:CBufferOwner_00a4a820	One raw buffer at +0 is freed before conditional deletion. No referenced element operation identifies this copy.
+00aadf90	group:CBufferOwner_00aadf90	One raw buffer at +0 is freed before conditional deletion. No referenced element operation identifies this copy.
+00af70a0	group:CBufferOwner_00af70a0	One raw buffer at +0 is freed before conditional deletion. No referenced element operation identifies this copy.
+00b2ed00	group:CBufferOwner_00b2ed00	One raw buffer at +0 is freed before conditional deletion. No referenced element operation identifies this copy.
+00b36b20	group:CMapOwner_00b36b20	Deletes a polymorphic object through slot zero and clears the leading pointer. Neither a type nor an owner follows from that layout.
+00b6c380	group:CBufferTriple_00b6c380	Three buffers at +18h, +ch and +0 could be a triple of arrays. The adjacent vertex shader operations do not tie all three fields to one owner.
+00b8ea80	group:CLocalDetailPlacementGrid_00b8ea80	This releases a pointer at +4 with the count at pointee +10h. Ego_r puts the placement grid QuadTree at +20h. Its Clear is 46 bytes in Ego_r and 47 in FableWin. No evidence ties this 30-byte copy to that grid.
+00bc9d60	group:CStringOwner_00bc9d60	The called 00bf2880 only zeroes the first word. There is no caller or typed member to identify the wrapping constructor.

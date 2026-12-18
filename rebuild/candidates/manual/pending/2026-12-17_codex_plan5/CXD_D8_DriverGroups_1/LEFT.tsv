@@ -1,0 +1,26 @@
+address	unit	reason
+00a3ef00	group:CSoundManager	Retain established self. AudioStorage owns this caller and the split constructor binder 009a6610 belongs to P2.
+00c0e7e0	group:CStreamSoundBank	Coordinate the buffered sample with DriverSamples and CScriptHost.h. Deleting wrapper 00c1e230 is parked.
+00c0e950	group:CSoundManager	Coordinate CDriverGroup, both driver arrays and the still-active CScriptHost.h owner. Deleting wrapper 00c0ef10 is parked.
+00c1e110	group:CObject_00c0e7e0	Coordinate the buffered sample with DriverSamples and CScriptHost.h. Deleting wrapper 00c1e230 is parked.
+00c1e180	group:CUIComponent_00c1e180	Coordinate the buffered sample with DriverSamples and CScriptHost.h. Deleting wrapper 00c1e230 is parked.
+00c1e280	group:CPathFinding_00c1e280	Pass 33 g12 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. PK failures g12 or g14. Need proof with shared CDriver virtual signature, sample callees and lock model.
+00c1e300	group:CVtable_012b33f0	Pass 33 g12 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. PK failures g12 or g14. Need proof with shared CDriver virtual signature, sample callees and lock model.
+00c1e4d0	group:CAudioOwner_00c1e4d0	Pass 33 g28 withheld. The prior unit lacked a descriptive record at 0143bb14. Check its evidence and the complete caller set together. Prior g28 lock description failure. Coordinate 0143bb14 and the shared driver virtual declarations.
+00c1e500	group:CReactionFrequency_00c1e500	Pass 33 g14 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. PK failures g12 or g14. Need proof with shared CDriver virtual signature, sample callees and lock model.
+00c1e570	group:CAtmosOwner_00c1e570	Pass 33 g28 withheld. The prior unit lacked a descriptive record at 0143bb14. Check its evidence and the complete caller set together. Prior g28 lock description failure. Coordinate 0143bb14 and the shared driver virtual declarations.
+00c1e6d0	group:CDriverGroup	Coordinate CDriverGroup, both driver arrays and the still-active CScriptHost.h owner. Deleting wrapper 00c0ef10 is parked.
+00c1e750	group:COwnerPart_00c44eb0	Coordinate CDriverGroup, both driver arrays and the still-active CScriptHost.h owner. Deleting wrapper 00c0ef10 is parked.
+00c1e780	group:CBlendOwner	Coordinate CDriverGroup, both driver arrays and the still-active CScriptHost.h owner. Deleting wrapper 00c0ef10 is parked.
+00c1e800	group:CBlendOwner	Coordinate CDriverGroup, both driver arrays and the still-active CScriptHost.h owner. Deleting wrapper 00c0ef10 is parked.
+00c1e850	group:Obj	Coordinate CDriverGroup, both driver arrays and the still-active CScriptHost.h owner. Deleting wrapper 00c0ef10 is parked.
+0121101c	group:CStreamSoundBank	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+012125d0	group:CObject_00c0e7e0	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+012125e2	group:CUIComponent_00c1e180	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+01212600	group:CPathFinding_00c1e280	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+01212612	group:CVtable_012b33f0	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+01212624	group:CReactionFrequency_00c1e500	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+01212640	group:CDriverGroup	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+0121264b	group:CDriverGroup	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+01212660	group:Obj	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.
+0121266b	group:Obj	Dependent unwind. Keep with its enclosing constructor, destructor or protected driver call.

@@ -1,0 +1,8 @@
+old	new	address	note
+?GetTypeAsString@CPhysicalPrimitiveSphere_Methods@@QAE?AVCCharString@@XZ	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	0067f6e0	the self (respell_batch)
+?GetName_SingleSprite@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00b0a110	the self (respell_batch)
+?GetName_GenericParticleSystem@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	00b0f8c0	the self (respell_batch)
+?GetName_GenericEmitter@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	00b15ad0	the self (respell_batch)
+?GetName_DecalRenderer@global_Methods@@QAE?AVCCharString@@XZ	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ff50	the self (respell_batch)
+?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroupMethods@@QAEXABVC3DVector@@0@Z	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	00bb8090	the self (respell_batch)
+?RegisterForZSorting@CLandscapeBackgroundPatchMethods@@QAEXXZ	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	00be5d20	the self (respell_batch)

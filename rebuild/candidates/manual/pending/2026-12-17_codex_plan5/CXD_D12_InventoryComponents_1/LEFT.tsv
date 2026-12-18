@@ -1,0 +1,25 @@
+address	unit	reason
+005c1121	module:C10:0x005Cxxxx	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005c1140	module:D13:0x005Cxxxx	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005c13f9	group:CForwarder_005c13f9	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005c171f	group:CThingComponents_005c171f	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005c2929	module:C10:0x005Cxxxx	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005c2954	module:C10:0x005Cxxxx	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005cbfe9	module:D13:0x005Cxxxx	Iterator decrement lowers to a node helper. No typed iterator caller or comparator identifies the specialization.
+005cc364	group:CThingComponents_005cc364	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f823b	group:CForwarder_005f823b	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f8250	group:CForwarder_005f8250	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f82d9	module:D13:0x005Fxxxx	Two neighboring tree decrement wrappers dispatch to the same node helper. The three UI maps do not establish which iterator belongs here.
+005f82ea	module:D13:0x005Fxxxx	No typed caller distinguishes this iterator from 005f82d9. The shared rebalance family erases the key and iterator traits.
+005f82fb	group:CForwarder_005f82fb	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f870c	group:CForwarder_005f870c	Typed backward assignment at 005f7e23 fixes pair<long,EHeroAbility> but identical 005f8dfd has the same target. No caller distinguishes the wrapper instantiations.
+005f8721	group:CForwarder_005f8721	Typed backward assignment at 005f7e52 fixes pair<long,long> but identical 005f8e58 has the same target. No caller distinguishes the wrapper instantiations.
+005f8c0a	group:CForwarder_005f8c0a	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f8dfd	group:CForwarder_005f8dfd	The same pair<long,EHeroAbility> backward dispatcher target and arguments as 005f870c. No second distinct symbol is proven.
+005f8e58	group:CForwarder_005f8e58	The same pair<long,long> backward dispatcher target and arguments as 005f8721. No second distinct symbol is proven.
+005f8f50	group:ListWrapper_005f8f50	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f911d	group:CForwarder_005f911d	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f99de	group:CThingComponents_005f99de	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f9a29	module:D13:0x005Fxxxx	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f9e36	group:CVectorMap_005f9e36	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.
+005f9eea	group:CVectorMap_005f9eea	Decision only. Coordinate P2, P3 and shared callers. Refresh reservations and tracker before proof.

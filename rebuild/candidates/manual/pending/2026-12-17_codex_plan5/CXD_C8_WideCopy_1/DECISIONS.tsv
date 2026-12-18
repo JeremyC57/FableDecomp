@@ -1,0 +1,10 @@
+address	new_symbol	basis	evidence	lane
+00c167e0	?GetData@PKCWideString@@QBEPBGXZ	one-source:00c168a0 and 00c47f10	Reads length at +4, returns null for zero or takes element zero via 00c16b10. The decoder consumes this as a wide path through its const Get.	CODEX
+00c16800	?GetBuffer@PKCWideString@@QBEPBGXZ	one-source:00c16900 and 00c16950	Both operations read the source through this accessor before calling Assign. It returns zero for an empty array or the address of element zero at 00c16b10.	CODEX
+00c16890	?GetString@PKCWideString@@QAEPBGXZ	one-source:00c2d260 and 00c161a0	GetString on SThemeRequest +4 forwards to 00c16800. Play assigns an unsigned-short string at that offset via 00c16970.	CODEX
+00c168a0	?Get@PKCWideString@@QBEPBGXZ	one-source:00c47f10 case 1	The landed const Get on SOpenArgs +10h returns the wide decoder path by forwarding to 00c167e0.	CODEX
+00c16900	??0PKCWideString@@QAE@ABV0@@Z	one-source:00c48770 and 00c47f10	The copy constructor zeroes both words of the array, reads the source through 00c16800 and calls the wide assignment helper at 00c16820.	CODEX
+00c16950	??4PKCWideString@@QAEAAV0@ABV0@@Z	one-source:00c49100 and 00c2d5e0	The eight-byte member already exists. Assigns from the source buffer using 00c16820 and returns this. Both typed callers model a const-reference assignment.	CODEX
+00c48770	??0SOpenArgs@@QAE@ABU0@@Z	one-source:00c48e00 and 00c47f10	Queue Pop constructs a returned object at +4. It copies the file manager, reader parameters, wide path via 00c16900 at +10h and reply mailbox at +18h.	CODEX
+00c48d90	??0SOpenArgs@@QAE@XZ	one-source:00c48e00 and 00c48f30	Initializes the three reader words at +4 through +ch and constructs the unsigned-short array at +10h via 00c167b0. This matches the SOpenArgs member at decoder message +4.	CODEX
+00c49100	??4SDecoderMessage@@QAEAAU0@ABU0@@Z	one-source:00c49010 PKCStaticQueue<SDecoderMessage>::Push	Copies the 40h-byte queue element by assignment, invoking 00c16950 on the name at +14h. Push already uses this symbol.	CODEX

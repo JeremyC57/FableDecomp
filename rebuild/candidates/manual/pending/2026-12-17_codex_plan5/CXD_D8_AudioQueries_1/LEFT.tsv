@@ -1,0 +1,11 @@
+address	unit	reason
+00c386a0	group:CPair_00c386a0	No direct branch or address reference identifies this standalone mailbox destructor. Each channel destructor inlines the member cleanup. The five distinct channel offsets identify only those inline copies. The repeated standalone bodies cannot be assigned by order alone.
+00c386f0	group:CPair_00c386f0	No direct branch or address reference identifies this standalone mailbox destructor. Each channel destructor inlines the member cleanup. The five distinct channel offsets identify only those inline copies. The repeated standalone bodies cannot be assigned by order alone.
+00c38740	group:CPair_00c38740	No direct branch or address reference identifies this standalone mailbox destructor. Each channel destructor inlines the member cleanup. The five distinct channel offsets identify only those inline copies. The repeated standalone bodies cannot be assigned by order alone.
+00c38790	group:CPair_00c38790	No direct branch or address reference identifies this standalone mailbox destructor. Each channel destructor inlines the member cleanup. The five distinct channel offsets identify only those inline copies. The repeated standalone bodies cannot be assigned by order alone.
+00c387e0	group:CPair_00c387e0	No direct branch or address reference identifies this standalone mailbox destructor. Each channel destructor inlines the member cleanup. The five distinct channel offsets identify only those inline copies. The repeated standalone bodies cannot be assigned by order alone.
+012147b0	group:CPair_00c386a0	Unwind for 00c386a0. Parent remains unresolved. No independent rename.
+012147d0	group:CPair_00c386f0	Unwind for 00c386f0. Parent remains unresolved. No independent rename.
+012147f0	group:CPair_00c38740	Unwind for 00c38740. Parent remains unresolved. No independent rename.
+01214810	group:CPair_00c38790	Unwind for 00c38790. Parent remains unresolved. No independent rename.
+01214830	group:CPair_00c387e0	Unwind for 00c387e0. Parent remains unresolved. No independent rename.

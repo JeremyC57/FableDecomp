@@ -1,0 +1,27 @@
+address	unit	reason
+006e4b80	group:CClass_006e4b80	Only releases the first pointer. No caller ties the wrapper to the adjacent dialogue list or a particular vector.
+006e6570	group:N006e6570	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006e7030	group:CUnprovenContainer_006e7030	64-byte tree header allocation leaves 48 possible value bytes. No typed call or access confirms the specialization.
+006e73b0	group:CGameScriptInterface_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006e73e0	group:CGameScriptInterface_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006e84a0	group:CCombatWheel	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006f0930	group:CRemovalTable_006f0930	Tree erase passes the links to the common rebalance routine. No payload access or typed caller proves the element.
+006f09b0	module:D13:0x006Fxxxx	Circular list sentinel only. A 12-byte allocation cannot distinguish pointer, integer or enum payloads.
+006f1890	group:CRemovalTable_006f1890	Second trivial node erase with no key, value or bound caller. Do not merge addresses with 006f0930.
+006f18f0	module:D13:0x006Fxxxx	Circular list head, 12 bytes, no typed inbound call distinguishing its specialization from 006f09b0.
+006f9560	group:CUnattributed_006f9560	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006fb430	group:SBuffer_006fb430	Frees storage at +4 and zeroes +4/+8 before conditional deletion. The owning record and element type are unbound.
+007088b0	group:CRefCountedEntry_007088b0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00709390	group:CBufferOwner_00709390	Single buffer cleanup at +8 in a scalar deleting wrapper. No typed owner call or vtable.
+00709580	group:CModifierEntryVectorVector	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0070b830	group:CBufferPair_0070b830	Two vector-like buffers at +0x10 and +4 also released at 0070b870. No typed call or element work identifies their owner.
+0070b870	group:CUnprovenRecord_0070b870	Cleanup matches 0070b830 at +0x10 and +4, with no evidence for the two component types or enclosing owner.
+0071a500	group:CActionOverheadTalkToThing_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0071eae0	group:CUnprovenRecord_0071eae0	Zero then date construction at +4 duplicates 0071f9f0, already proposed as pair<long,CDateAndTime> in GameAndEngineRecords. No typed call or separate parent proves this address.
+0071ecf0	module:C10:0x0071xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0071edd0	module:C10:0x0071xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0071efb0	group:CClass_0071efb0	Frees a single first-word allocation. No inbound type or sentinel manipulation ties it to the adjacent pair tree.
+0071f4e0	module:D13:0x0071xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0071f570	module:C10:0x0071xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0071f650	module:C10:0x0071xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00721890	module:D13:0x0072xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.

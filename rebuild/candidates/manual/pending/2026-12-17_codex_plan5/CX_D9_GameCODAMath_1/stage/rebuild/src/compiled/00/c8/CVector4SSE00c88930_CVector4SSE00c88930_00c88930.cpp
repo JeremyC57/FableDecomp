@@ -14,7 +14,10 @@ class F32vec4 { public:
     F32vec4(float x, float y, float z, float w);
 };
 
-F32vec4::F32vec4(float x, float y, float z, float w)
+inline F32vec4::F32vec4(float x, float y, float z, float w)
 {
     m_v = _mm_set_ps(x, y, z, w);
 }
+
+// Fidelity: scaffolding, not retail: reference the fvec.h inline so VC7.1 emits the same pick-any copy as CMixKernelsSSE.
+namespace { F32vec4 MakeVector(float gain) { return F32vec4(gain, gain, gain, gain); } }

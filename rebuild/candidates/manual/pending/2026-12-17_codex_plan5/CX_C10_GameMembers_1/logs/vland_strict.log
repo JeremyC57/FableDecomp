@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0067f6e0   WARN STANDIN_LEAF ?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ (catalog CPhysicalPrimitiveSphere::GetTypeAsString; names another function)
+0067f6e0   RELOCATION_MATCH PASS   GetTypeAsString
+00b0a110   WARN STANDIN_LEAF ?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_SingleSprite; names another function)
+00b0a110   RELOCATION_MATCH PASS   GetName_SingleSprite
+00b0f8c0   WARN STANDIN_LEAF ?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_GenericParticleSystem; names another function)
+00b0f8c0   RELOCATION_MATCH PASS   GetName_GenericParticleSystem
+00b15ad0   WARN STANDIN_LEAF ?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_GenericEmitter; names another function)
+00b15ad0   RELOCATION_MATCH PASS   GetName_GenericEmitter
+00b1ff50   WARN STANDIN_LEAF ?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ (catalog _global::GetName_DecalRenderer; names another function)
+00b1ff50   RELOCATION_MATCH PASS   GetName_DecalRenderer
+
+WINS: 5
+  0067f6e0 RELOCATION_MATCH CPhysicalPrimitiveSphere::?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
+  00b0a110 RELOCATION_MATCH _global::?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b0f8c0 RELOCATION_MATCH _global::?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b15ad0 RELOCATION_MATCH _global::?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+  00b1ff50 RELOCATION_MATCH _global::?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ

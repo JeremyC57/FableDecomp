@@ -1,0 +1,11 @@
+address	unit	reason
+004c2ef0	group:CVectorPairInterpolator_004c2ef0	Linear interpolation of two C3DVector fields. The adjacent animation class uses different offsets. No call or table identifies the owner.
+004c36c0	group:CRemovalTable_004c36c0	Remove via 0042a34e. No identified type distinguishes this copy from 004c66a0.
+004c37b0	group:CUnprovenIVCountedRecord_004c37b0	Unreferenced deleting destructor. Counted member at +4 does not establish either the owner or pointee type.
+004c66a0	group:CRemovalTable_004c66a0	Removal helper with the same structure as 004c36c0. No independent type source.
+004c6af0	group:CUnprovenContainer_004c6af0	The 28-byte tree node and default constructor cannot distinguish the key and value types.
+004cb0d0	group:CStringOwner_004cb0d0	A CCharString at +8 is the only member identified. No call or vtable identified an owner.
+004cb100	module:D13:0x004Cxxxx	A slot-14 dispatch taking a second argument. The apparent data hit at 004d3aec is inside CTCCameraPointTrack code, insufficient to identify the callback.
+004cc200	module:D13:0x004Cxxxx	Sentinel-only allocation without a typed caller. List element and constructor layer remain unresolved.
+004cc800	module:D13:0x004Cxxxx	No typed caller of this list initializer. Cannot assign the same specialization as 004cc200 from sentinel shape.
+004cfa10	module:C10:0x004Cxxxx	ONE_ADDRESS. The CCameraTag copy indicated by 004d1360 conflicts with the 00b8f370 binding at 00b8eed0. Resolve the other 28-byte copy with its owner before porting this one.

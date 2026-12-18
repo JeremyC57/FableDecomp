@@ -1,0 +1,3 @@
+symbol	reason
+?GetChecked@CPointerArray_00c324f0@@QAEPAXK@Z	00c388a0 line 11 mentions CPointerArray_00c324f0::GetChecked only in a comment. The catalog object census confirms RELOCATION_MATCH and no binding to 00c324f0.
+?Remove@CItemGridTable_012b501c@@UAEXKK@Z	00c42b80 line 9 mentions CItemGridTable_012b501c::Remove only in a comment. The catalog object census confirms RELOCATION_MATCH and no binding to 00c34ff0.

@@ -1,0 +1,16 @@
+address	new_symbol	basis	evidence	lane
+00414ef0	?_Tidy@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXXZ	pdb	symbol map P1: ref	CODEX
+0041cf2c	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	pdb	symbol map P1: ref,prop	CODEX
+0068d5f0	?PreProcessStickVector@?A0xc5e6a41b@@YIXAAVC2DVector@@@Z	pdb	symbol map P1: cf,ref1	CODEX
+0076d7b0	?remove@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	pdb	symbol map P1: ref	CODEX
+00802b60	?GetTargetingRangeForTarget@?A0x58ed6966@@YIMABVCThing@@0PBV2@@Z	pdb	symbol map P1: cf,ref1,cdxr	CODEX
+008619c0	?AddCombinationIdles@?A0x9eb7a2f3@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+009d8640	?DeleteMicroThread@MicroThread@@YIXPAVMicroThreadInfo@1@@Z	pdb	symbol map P1: ref	CODEX
+00bebe90	?SetHiddenMaterials@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z	pdb	symbol map P1: ref	CODEX
+00cb1460	?AddTailI@CBaseList@@IAEPAU__POSITION@@PAX@Z	sdk:vendor signature	symbol map LIB: lib,prop	CODEX
+00cb16a0	?AddBeforeI@CBaseList@@IAEPAU__POSITION@@PAU2@PAX@Z	sdk:vendor signature	symbol map LIB: lib,prop	CODEX
+0122f854	??_7CYesNo@NUISystem@@6BCActionParam@1@@	pdb	symbol map P1: ref	CODEX
+0122f85c	??_7CYesNo@NUISystem@@6BCObserver@1@@	pdb	symbol map P1: ref	CODEX
+0122f884	??_7CYesNo@NUISystem@@6BCUIInterface@1@@	pdb	symbol map P1: ref	CODEX
+00caeea0	??1?$CGenericList@VCDeferredCommand@@@@QAE@XZ	sdk:vendor signature	The high-confidence BaseClasses/ctlutil.cpp EH records at 01217251 and 0121728c each relocate the CGenericList<CDeferredCommand> destructor twice to 00caeea0. CCmdQueue 00caf500 uses the class form for both lists.	CODEX
+00cb13a0	?GetI@CBaseList@@IBEPAXPAU__POSITION@@@Z	sdk:vendor signature	BaseClasses/wxlist.cpp GetI. High-confidence CCmdQueue caller relocations at 00caf750, 00caf8f0 and 00cafa10 give the protected const signature including the POSITION argument.	CODEX

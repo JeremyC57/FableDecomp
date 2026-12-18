@@ -1,0 +1,23 @@
+address	unit	reason
+004a90f0	group:SStringRecord_004a90f0	Coordinate P3 CTestQuest copy and the existing 004a7750 destructor. This is the flag-tested deleting wrapper.
+004a9140	module:D13:0x004Axxxx	Coordinate the registered music value with P2 004ae040. The current fastcall helper needs a member declaration.
+004a98c0	group:CCountedPointer_00403600	Use the shared CCountedPointer declaration with the CAProgressDisplay DeleteData home at 00403600.
+004aa750	group:CUnprovenRecord_004AA750	The six strings match CTestQuest but its destructor is bound at 004a7750. No caller distinguishes a different helper or class.
+004aa7f0	group:COwner_004aa7f0	Keep P3 004ae0e0 consistent with the conversation line layout.
+004ab470	group:CLevitatedItemList	Supersedes ListAndTreeOperations LEFT. Include 004de6b6 and coordinate the separate list wrapper 004ac030 with P3.
+004ab4d0	module:D13:0x004Axxxx	Confirm the paired base and list constructors with P3 004ab4f0 before porting.
+004abd40	group:CBase_0099eae0_Derived_004abd40	Indistinguishable from 004ad2a0 by key and counted value alone. Do not assign the same morph target pair destructor twice.
+004abde0	group:CWideStringPairOwner_004abde0	Coordinate both embedded wide strings and P2 registered music vector 004ae040.
+004ac700	group:SPairCMember_0099eae0CountedPointer_004ac700	Supersedes CountedPointerOperations LEFT. Coordinate P3 morph target map erase at 004ad690.
+004ac780	group:CPairCounted_004ac780	Coordinate P3 faction pair range destruction at 004ad9e0.
+004ad2a0	group:CBase_0099eae0_Derived_004ad2a0	Indistinguishable from 004abd40. Neither plain destructor has a unique receiver source.
+004ad650	group:COwner_004ad650	Coordinate P3 message clear 004a9cf0 with typed deleter 004adc40.
+004ad8d0	group:CEntryListOwner_004ad8d0	Coordinate P3 004a9cb0 and the time manager set model.
+004ad930	group:CBufferOwner_004ad930	Verify the manager's AreaMaps storage and the nonvirtual deletion path on its header.
+004adf40	group:CRetailVector_CElement28_004a89d0	Coordinate P3 CTestQuest copy 004a89d0 and vector overflow 004adb50.
+004ae3e0	group:CCountedComponentHolder_004ae3e0	Coordinate P2 004ae040 and the PSoundDef model with 004ae510.
+004ae450	group:CRecordSetOwner004ae450	Port with 004ae3e0 and preserve P2 ownership of 004ae040.
+004ae490	group:CRetailTree_erase004ae490	Supersedes TreeIterators LEFT. Resolve four D6 contacts and P3 004ae0e0 before any change.
+004ae7b0	group:CRetailTree_004ae7b0	Supersedes TreeIterators LEFT. Coordinate caller with recursive map erase and preserve 004ae810.
+004aebc0	group:CUnprovenStringRecord_004aebc0	Coordinate the two-string persistence value with established pair construction at 004b7490.
+004aecf0	group:CFrameData_004aecf0	Coordinate the matching CBoast copy constructor 004b73a0 with P2.

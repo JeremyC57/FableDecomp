@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00bb8090   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00bb8090   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00bb8090   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00bb8090   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00bb8090   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00bb8090   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00bb8090   WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h)
+00bb8090   WARN RELOC_NAME: ?g_renderStateDefault_01396f9c@@3KA -> 01396f9c labelled 'CRenderStateManager::D3DPolyShadeModeTable'
+00bb8090   RELOCATION_MATCH PASS   RenderMeshDecalStencilClear
+00be5d20   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00be5d20   RELOCATION_MATCH PASS   RegisterForZSorting
+
+WINS: 2
+  00bb8090 RELOCATION_MATCH CEnginePrimitiveManagerParticleDecalGroup::?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
+  00be5d20 RELOCATION_MATCH CLandscapeBackgroundPatch::?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ

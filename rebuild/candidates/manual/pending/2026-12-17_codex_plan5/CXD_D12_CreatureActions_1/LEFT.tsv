@@ -1,0 +1,23 @@
+address	unit	reason
+006607fd	group:CThingComponents_006607fd	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00660dd8	group:CThingComponents_00660dd8	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0066a1c0	module:C10:0x0066xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0066c7a0	module:C10:0x0066xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00672f90	module:D13:0x0067xxxx	Untyped 0x2c stride loop copies 11 dwords, with no typed call or nontrivial element operation. The neighboring 00672f40 typed pair loop does not prove this T.
+00673090	group:CUnprovenRecord_00673090	CCharString construction at offset zero followed by a zero store at +4 fits multiple records. No caller establishes the record or second field.
+00674aa0	group:CBufferOwner_00674aa0	Identical buffer release and conditional deletion also occur at 00674be0 and 00674c10. No owner RTTI or typed call distinguishes the deleted record.
+00674c10	group:CBufferOwner_00674c10	Duplicate release shape at 00674aa0 and 00674be0 frees the first pointer then conditionally deletes this. No enclosing type evidence.
+0067aeb0	module:D13:0x0067xxxx	12-byte list sentinel allocation with a stack argument. The byte-identical 0067b570 instance and no element access prevent placement.
+0067b570	module:D13:0x0067xxxx	Adjacent 0067b5b0 inserts CReactionMatch pointers, but no caller links that specialization to this 12-byte sentinel constructor rather than 0067aeb0.
+0067f5b0	group:CPhysicalPrimitiveMesh_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0067f740	group:CPhysicalPrimitiveCylinder_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00685ba0	module:D13:0x0068xxxx	12-byte sentinel with no typed construction site. Proximity to the list<const CThingAICreature*> destructor at 00685bc0 alone does not determine T.
+006864c0	module:D13:0x0068xxxx	No-argument 12-byte sentinel setup without a typed caller. The node size is shared by multiple pointer specializations.
+00689340	module:D13:0x0068xxxx	Null and +0x91 dead-bit checks via 00a01b50 match IS_THING_ALIVE. No typed caller distinguishes the smart pointer specialization from the identical 0069ce50.
+006922e0	group:global_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00696060	group:CCountedPointerHolder00696060	Release at +0xc invokes vtable +4 on zero reference count, then conditionally deletes this. No typed parent or table demonstrates which intrusive pointer record.
+00696450	group:CUnprovenCountedRecord_00696450	Counted pointer at +4 with control block at +8. No call identifies either the outer type or the pointee of this scalar deleting destructor.
+00696830	group:CAnimationEntryPointer	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006977f0	group:CGameCameraManager_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0069c140	module:D13:0x0069xxxx	Unbound 0x30-byte copy loop, rep movsd with count 12. No typed caller or element access narrows down the specialization.
+0069ce50	module:D13:0x0069xxxx	IS_THING_ALIVE has several smart pointer instantiations. The nearby const CThing at 0069ce20 and identical check at 00689340 do not prove which T belongs here.

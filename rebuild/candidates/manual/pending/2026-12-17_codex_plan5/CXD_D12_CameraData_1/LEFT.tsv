@@ -1,0 +1,22 @@
+address	unit	reason
+006a30d0	module:D13:0x006Axxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006a4dc0	class:CThingObject	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006a5220	group:CUnproven_006a5220	The signed test on the first word alone could be a count, timer or key. No caller establishes an owning type or return contract.
+006b0150	group:CTCPhysicsBase_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006b0190	group:CTCPhysicsBase_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006b1450	group:CTCPhysicsBase_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006b14b0	group:CTCPhysicsBase_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006b6670	group:N006b6670	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006b6e40	module:D13:0x006Bxxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006b7290	group:CRetailVector_CElement12_006b6840	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006bf500	group:CLongKeyedWideRecordMap006bf500	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006bf6a0	module:C10:0x006Bxxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006c4a00	group:COwner_006c4a00	Scalar deleting wrapper destroys a smart pointer at +8. No typed outer record or pointer specialization is established.
+006c5110	group:COwner_006c5110	A temporary and member both use CThing pointer table 01238c6c. The enclosing record is unknown and cannot be selected from the smart pointer alone.
+006c7ca0	group:CRemovalTable_006c7ca0	Tree rebalance and erase forwards to 0042a34e, then deletes a trivial node. No typed caller or payload access proves the key and value.
+006d4110	group:CRemovalTable_006d4110	Same erase sequence as 006c7ca0, with independent address and no typed caller. The helper does not determine this specialization.
+006d4cd0	group:CList_006d4cd0	Head points back to sentinel when empty. The comparison does not reveal the list payload or a particular owner.
+006d4d00	group:CIntelligentPointer_CThing	Single tail jump to 00a01b50 CBaseIntelligentPointer::GetPItem. No caller or vptr evidence identifies the T, accessor overload or constness.
+006db730	group:CUnprovenContainer_006db730	A 24-byte tree header and null root prove the container family. Multiple eight-byte payloads fit this allocation and no caller selects a specialization.
+006dd6c0	group:CAggregate_006dd6c0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+006dd740	group:C006dd740	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.

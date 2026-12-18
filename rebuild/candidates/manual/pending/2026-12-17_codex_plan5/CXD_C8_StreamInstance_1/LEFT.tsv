@@ -1,0 +1,48 @@
+address	unit	reason
+00c15aa0	group:CTarget_00c08a80	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c15c00	group:CSprite_00c0ab60	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c15c70	group:CTarget_00c092d0	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c16050	group:C3DMeshObject_00c16050	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c16130	group:CAInputProcess_00c16130	Parked 00c162c0 is the deleting wrapper in slot 0. Coordinate the shared header.
+00c161a0	group:CMesh_00c161a0	Coordinate shared CSoundPlayer header, other music slots and AudioStorage wide string binding.
+00c162a0	group:SPKVoiceSettings	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d160	group:CInstanceManager	P2 owns 00c15b00, which still uses a different declaration.
+00c2d1a0	group:SPKVoiceSettings	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d210	group:CInstanceManager	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d260	group:CInstanceManager	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d2d0	group:CTarget_00c15aa0	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d2f0	group:C3DMeshVolume_00c16050	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d3b0	group:CArtResourceSet_00c2d3b0	Parked 00c16280 calls this destructor.
+00c2d420	group:CInstanceManager	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d520	group:CInstanceManager	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c2d5e0	group:CInstanceManager	ONE_ADDRESS with truth-owned unwind record 01213b22. Decision dropped.
+00c37da0	group:CInstance	Event registry object has a separate layout. Resolve EventScripts binder 00c2baf0 and parked 00c2bea0 first.
+00c38830	group:CInstance	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38840	group:CInstance	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38850	group:CInstance	P1 owns 00c2d1e0, which still uses an integer declaration.
+00c38870	module:C8:0x00C3xxxx	Coordinate the three getters with the cached decoder reply fields in 00c38a40 and 00c38ac0.
+00c38880	module:C8:0x00C3xxxx	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38890	module:C8:0x00C3xxxx	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c388a0	group:CInstance	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38a40	group:CInstance	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38af0	module:C8:0x00C3xxxx	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38b10	group:CInstance	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+00c38cd0	group:CInstance	Coordinate the instance and manager ports with the shared music player model and all affected binders.
+01211bd0	group:CTarget_00c08a80	Dependent unwind record. Regrade with its parent under the new spelling.
+01211c06	group:CSprite_00c0ab60	Dependent unwind record. Regrade with its parent under the new spelling.
+01211c18	group:CTarget_00c092d0	Dependent unwind record. Regrade with its parent under the new spelling.
+01211c72	group:C3DMeshObject_00c16050	Dependent unwind record. Regrade with its parent under the new spelling.
+01211c7a	group:C3DMeshObject_00c16050	Dependent unwind record. Regrade with its parent under the new spelling.
+01211c8f	group:CAInputProcess_00c16130	Dependent unwind record. Regrade with its parent under the new spelling.
+01211ca1	group:CMesh_00c161a0	Dependent unwind record. Regrade with its parent under the new spelling.
+01211ca9	group:CMesh_00c161a0	Dependent unwind record. Regrade with its parent under the new spelling.
+01213ac0	group:C3DMeshVolume_00c16050	Dependent unwind record. Regrade with its parent under the new spelling.
+01213ad9	group:C3DMeshVolume_00c16050	Dependent unwind record. Regrade with its parent under the new spelling.
+01213af1	group:CArtResourceSet_00c2d3b0	Dependent unwind record. Regrade with its parent under the new spelling.
+01213b0a	group:CArtResourceSet_00c2d3b0	Dependent unwind record. Regrade with its parent under the new spelling.
+012146c1	group:CInstance	Event registry object has a separate layout. Resolve EventScripts binder 00c2baf0 and parked 00c2bea0 first.
+012146cc	group:CInstance	Event registry object has a separate layout. Resolve EventScripts binder 00c2baf0 and parked 00c2bea0 first.
+012146d7	group:CInstance	Event registry object has a separate layout. Resolve EventScripts binder 00c2baf0 and parked 00c2bea0 first.
+01214a30	group:CInstance	Dependent unwind record. Regrade with its parent under the new spelling.
+01214a38	group:CInstance	Dependent unwind record. Regrade with its parent under the new spelling.
+012b2a74	group:C3DMeshObject_00c16050	Parked 00c162c0 is the deleting wrapper in slot 0. Coordinate the shared header.

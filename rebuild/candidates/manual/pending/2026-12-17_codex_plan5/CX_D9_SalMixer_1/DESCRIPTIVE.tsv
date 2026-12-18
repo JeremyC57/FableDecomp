@@ -1,0 +1,6 @@
+action	address	symbol	basis	note
+add	00c58630	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z	style:CSalMixer::MixFrameDiscreteQuad and SDK MixFrameDiscreteStereo integer overload	no PDB / RTTI name found; insufficient naming evidence
+add	00c5e2b0	?FrameLock@CSalOutputKS@@UAEPAXXZ	sdk:GameCODA 2.10 CODAApi.lib SalOutputKS.obj FrameLock	no PDB / RTTI name found; insufficient naming evidence
+add	00c5ee20	?Release@CSalOutputNull@@UAEXXZ	sdk:GameCODA 2.10 CODAApi.lib SalOutputNull.obj Release	no PDB / RTTI name found; insufficient naming evidence
+add	00c5ee60	?FrameIsReady@CSalOutputNull@@UAE_NXZ	sdk:GameCODA 2.10 CODAApi.lib SalOutputNull.obj FrameIsReady	no PDB / RTTI name found; insufficient naming evidence
+add	00c5eeb0	?FrameUnlock@CSalOutputNull@@UAEXPAX@Z	sdk:GameCODA 2.10 CODAApi.lib SalOutputNull.obj FrameUnlock	no PDB / RTTI name found; insufficient naming evidence

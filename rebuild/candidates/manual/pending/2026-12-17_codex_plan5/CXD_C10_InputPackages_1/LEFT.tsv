@@ -1,0 +1,18 @@
+address	unit	reason
+009f0060	group:CUnprovenRecord_009f0060	Unreferenced string record. Multiple owners have this layout and the calls alone cannot distinguish the enclosing record.
+009f00d0	group:CUnprovenRecord_009f00d0	Unreferenced string record. Multiple owners have this layout and the calls alone cannot distinguish the enclosing record.
+009f08b0	group:CUnprovenRecord_009f08b0	Deleting wrapper for two strings after a word. No live table or typed call establishes the owner.
+009f0900	group:CStringPair_009f0900	The apparent absolute hit 012aeaac lies in packed data. Two string initializers and ret 4 do not establish an enclosing record.
+009f0b10	group:CUnprovenStringRecord_009f0b10	Unreferenced string record. Multiple owners have this layout and the calls alone cannot distinguish the enclosing record.
+009f76c0	group:CNavBlockedQuadTreeNode_009f76c0	Returns an address at +8. No live caller or table connects it to the proposed navigation class.
+009f7730	group:CFourierAnalysis	Returns this with one unused parameter. The Fourier class hypothesis lacks independent evidence.
+009f7750	group:CFourierAnalysis	Returns this with one unused parameter. The Fourier class hypothesis lacks independent evidence.
+009f7910	group:CRetailListOd_009f7910	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f7940	group:CRetailListOd_009f7940	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f7970	group:CRetailListOd_009f7970	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f79a0	group:CRetailListOd_009f79a0	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f7aa0	group:CRetailListOd_009f7aa0	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f7c20	group:CRetailListOd_009f7c20	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f7ce0	group:CRetailListOd_009f7ce0	Unreferenced list member. Identical operations recur in this range and no typed caller proves the element.
+009f9a10	group:CWideStringBufferRecord_009f9a10	No live reference to this wide string deleting destructor. Layout alone cannot distinguish the owner.
+009ffff0	module:D13:0x009Fxxxx	A 44-byte random access copy. No typed caller resolves the element class.

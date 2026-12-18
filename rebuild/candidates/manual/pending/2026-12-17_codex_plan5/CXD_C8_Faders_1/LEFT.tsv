@@ -1,0 +1,12 @@
+address	unit	reason
+00c12000	class:CV_BordelloScript	Shared CSoundEventManager model must coordinate the playback slot and reverb fields.
+00c12040	class:CV_BordelloScript	Shared CSoundEventManager model must coordinate the playback slot and reverb fields.
+00c1c210	group:CRequestHandler	Shared CAudioResources model needs the reverb setter declaration and both parameter-block callers.
+00c1c220	group:CAudioResources	Shared CAudioResources model needs the reverb setter declaration and both parameter-block callers.
+00c25de0	class:CTCOnHeroPush	Shared CFader declarations and manager callers must be ported and checked together.
+00c25e00	module:C8:0x00C2xxxx	Shared CFader declarations and manager callers must be ported and checked together.
+00c25e20	group:CFader	Shared CFader declarations and manager callers must be ported and checked together.
+00c25e50	group:CFader	Shared CFader declarations and manager callers must be ported and checked together.
+00c25e80	group:CFader	Replace SetMaxRate in the constructor and its local definition with the shared fader model.
+00c25ea0	group:CView_00c11860	Shared CFader declarations and manager callers must be ported and checked together.
+00c25f40	group:CFader	Shared CFader declarations and manager callers must be ported and checked together.

@@ -1,0 +1,6 @@
+address	unit	reason
+0049378c	group:CStringOwner_0049378c	Coordinate the CSubtitleRenderer header with C, the copy at 00493617 with P2 and CWideString construction at 0099aed0 with P3.
+004939aa	group:CForwarder_004939aa	P3 holds __copy target 004936ba. Keep the graphic type and iterator tag consistent with 00493e2c.
+00493c58	group:CForwarder_00493c58	P3 holds __copy target 00493a5a. Preserve the highlight assignment at 004936ec under P2.
+0049cfe0	group:CNamedValue_0049cfe0	Coordinate the section declarations at 009bab60 and 009babf0 and P3 string constructor 0099e4b0.
+0049ed30	group:CWorld_Methods	C owns CWorld. Move the protected static declaration and vector argument onto its header with that owner.

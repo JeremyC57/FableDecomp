@@ -1,0 +1,26 @@
+address	unit	reason
+00c096e0	module:D8:0x00C0xxxx	Keep both factory spellings synchronized with 00a3ef00 after AudioStorage. Coordinate the constructor and setup in CSoundSystemOwner.h.
+00c0a9a0	group:CAudioParamBlock	ONE_ADDRESS at 01210df0 for the existing ??1CAudioParamBlock@@QAE@XZ. Retain this spelling. The remaining deleting wrapper 00c09830 is parked D4.
+00c0aa10	group:CAudioObject_00c0aa10	Slot 3 of 012b1e84 is proven on LHA::CMixer. The private CAudioParamBlock header lacks this virtual and same-class PDB proof is absent.
+00c0aa40	group:CNameTable_00c0aa40	Slot 4 of 012b1e84 is proven on LHA::CMixer. The private CAudioParamBlock header lacks this virtual and same-class PDB proof is absent.
+00c0aad0	group:CCombatAbilityDef_00c0aad0	Slot 6 of 012b1e84 is proven on LHA::CMixer. The private CAudioParamBlock header lacks this virtual and same-class PDB proof is absent.
+00c0ab60	group:CCombatAbilityDef_00c0ab60	Slot 5 of 012b1e84 is proven on LHA::CMixer. The private CAudioParamBlock header lacks this virtual and same-class PDB proof is absent.
+00c0ac00	group:CAudioObject_00c0ac00	Slot 7 of 012b1e84 is proven on LHA::CMixer. The private CAudioParamBlock header lacks this virtual and same-class PDB proof is absent.
+00c0ac30	group:CNameTable_00c0ac30	Slot 8 of 012b1e84 is proven on LHA::CMixer. The private CAudioParamBlock header lacks this virtual and same-class PDB proof is absent.
+00c0ad10	module:D8:0x00C0xxxx	The local CString model uses library helpers beyond the shared declaration. Coordinate the string model and both unwind sites.
+00c0aee0	module:C8:0x00C0xxxx	Caller 00c2c590 needs the same fastcall as 00c087c0. Coordinate the CFlagOverride declaration with EventObjects.
+00c0af00	module:C8:0x00C0xxxx	Caller 00c2c600 needs the same fastcall as 00c0a8c0. Coordinate the CFlagOverride declaration with EventObjects.
+00c0b130	group:CAudioParamBlock	Keep GetPitch on the shared class. Align the 00c15c00 caller with StreamInstance while retaining the matching 00c34410 signature.
+00c0b180	module:C8:0x00C0xxxx	The value-first declaration in 00c0b420 was required for instruction order. Prove that caller before unifying the parameter sequence.
+00c0b420	group:CTarget	Preserve this spelling and add a descriptive record to resolve prior g26. Coordinate the 00c15a70 result and the 00c0b180 argument order.
+00c0b510	group:CInterpolatedFloat	Keep the existing SetImmediate and port 00c3a970 with its class. P5C_RD_1 includes this source and EventObjects includes 00c38570.
+00c15a70	group:CUnattributed_00c15a70	Hold for caller 00c15b90 in P2 and the 00c16050 StreamInstance decision. Both use the result as float.
+01210c28	module:D8:0x0121xxxx	Regrade the unwind record with parent 00c096e0 once its model and caller dependencies clear.
+01210e12	group:CNameTable_00c0aa40	Regrade the unwind record with parent 00c0aa40 once its model and caller dependencies clear.
+01210e1a	group:CNameTable_00c0aa40	Regrade the unwind record with parent 00c0aa40 once its model and caller dependencies clear.
+01210e2c	group:CCombatAbilityDef_00c0aad0	Regrade the unwind record with parent 00c0aad0 once its model and caller dependencies clear.
+01210e3e	group:CCombatAbilityDef_00c0ab60	Regrade the unwind record with parent 00c0ab60 once its model and caller dependencies clear.
+01210e50	group:CNameTable_00c0ac30	Regrade the unwind record with parent 00c0ac30 once its model and caller dependencies clear.
+01210e58	group:CNameTable_00c0ac30	Regrade the unwind record with parent 00c0ac30 once its model and caller dependencies clear.
+01210e6a	module:D8:0x0121xxxx	Regrade the unwind record with parent 00c0ad10 once its model and caller dependencies clear.
+01210e72	module:D8:0x0121xxxx	Regrade the unwind record with parent 00c0ad10 once its model and caller dependencies clear.

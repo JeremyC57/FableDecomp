@@ -1,0 +1,2 @@
+address	unit	reason
+00c33cd0	group:CSelfQuery_Virtuals	The 16 bytes match the SDK CCodaObject::Buffer query, but the adjacent API block is for 3D sources. The SDK Source query differs by only its virtual offset. Retail has different slot layouts and no confirmed direct caller or table reference identifies this copy.

@@ -1,0 +1,10 @@
+address	new_symbol	basis	evidence	lane
+006607fd	??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@@Z	one-pdb:FableWin	FableWin 01dab710. CTCCreatureNavigation.h maps TCI_NAVIGATION to interface key 7. Retail tests that key on CThing +0x20 and searches the map at +0x44 before filling the output pointer.	CODEX
+00660dd8	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z	one-pdb:FableWin	FableWin 01d7dd80. CTCVillageMember.h and ETCInterfaceType.h identify TCI_VILLAGE_MEMBER as 35. The key 0x23 occurs in both the bit test and map lookup before the output write.	CODEX
+0066a1c0	??1?$_List_base@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@XZ	std	00719cb0 destroys CActionFireProjectileWeapon::ActionList at +24. Ego_r identifies list<CCountedPointer<CCreatureActionBase>> there. Retail calls the exact _List_base specialization clear 00669b50 then frees its sentinel.	CODEX
+0066c7a0	?ReleaseSurface@CRegionMinimap@@QAEXXZ	pdb	symbol map P1: cf,ref1	CODEX
+0067f5b0	?GetToken@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	CODEX
+0067f740	?GetToken@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	CODEX
+006922e0	?GetHook@CActionEventRemoveObject@NCreatureAction@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx	CODEX
+00696830	?Reset@?$CCountedPointer@VCAnimationEntry@@@@QAEXPAVCAnimationEntry@@@Z	pdb	Ego_r 0051bee0 and FableWin 01db9d80. SetAnimation 00693030 resets the CAnimationEntry pointer here. The routine releases the previous control block before assigning the raw pointer and installing 00696560 DeleteData.	CODEX
+006977f0	?GetCameraResolutionAtPos@CGameCameraManager@@QBEMABVC3DVector@@@Z	pdb	Ego_r 006be0f0 after UpdateCreatureControlAngleXY, FableWin 02202a10. At retail 00697760 precedes this method. It reads the camera at +4 and uses GetFOV 00a0beb0 to compute the view span at the distance to the passed position.	CODEX

@@ -1,0 +1,33 @@
+address	unit	reason
+00c14770	group:CDiceRuleHolderBase	Keep with the LHA atmosphere interface and PKCDeferredBank emitters. Coordinate LHASystems.
+00c14780	group:CVtable_012b27e0	Keep with the LHA atmosphere interface and PKCDeferredBank emitters. Coordinate LHASystems.
+00c147b0	group:CVtable_012b2828	Coordinate CFlagOverrideBase restorations in both bank and event script teardown.
+00c15170	group:CDiceRuleHolderBase	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c15440	group:CDiceRuleHolderBase	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c154a0	group:CParam_012b28d0	ForEach is in sent 03 and the deleting wrapper is parked D4.
+00c154f0	group:CDiceRuleHolderB	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c155f0	group:CVtable_012b28d8	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c15620	group:CVtable_012b28d8	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c15640	group:CVtable_012b28d8	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c156a0	group:CItemCollectionOwner_00c156a0	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c15900	group:CVtable_012b29b0	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c15950	group:CDiceRuleHolderA	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c159a0	group:CVtable_012b28d8	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+00c17b10	group:CListImpl	Multiple container allocation models in callers. Coordinate PKCTROperations and pending bank constructors.
+00c185b0	group:CListImpl	Multiple container allocation models in callers. Coordinate PKCTROperations and pending bank constructors.
+00c194f0	group:CDiceRuleSet	Multiple container allocation models in callers. Coordinate PKCTROperations and pending bank constructors.
+01211b10	group:CDiceRuleHolderB	Dependent unwind. Keep with the associated typed list or tree implementation.
+01211b70	group:CVtable_012b29b0	Dependent unwind. Keep with the associated typed list or tree implementation.
+01211b90	group:CDiceRuleHolderA	Dependent unwind. Keep with the associated typed list or tree implementation.
+01211bb0	group:CVtable_012b28d8	Dependent unwind. Keep with the associated typed list or tree implementation.
+01211ffb	group:CListImpl	Dependent unwind. Keep with the associated typed list or tree implementation.
+01212003	group:CListImpl	Dependent unwind. Keep with the associated typed list or tree implementation.
+0121200e	group:CListImpl	Dependent unwind. Keep with the associated typed list or tree implementation.
+01212019	group:CListImpl	Dependent unwind. Keep with the associated typed list or tree implementation.
+012120d8	group:CDiceRuleSet	Dependent unwind. Keep with the associated typed list or tree implementation.
+012120e0	group:CDiceRuleSet	Dependent unwind. Keep with the associated typed list or tree implementation.
+012b27e0	group:CTCBaseShell	Keep with the LHA atmosphere interface and PKCDeferredBank emitters. Coordinate LHASystems.
+012b2828	group:CDiceQuadBase	Coordinate CFlagOverrideBase restorations in both bank and event script teardown.
+012b28d0	group:CParam_012b28d0	ForEach is in sent 03 and the deleting wrapper is parked D4.
+012b28d8	group:CDiceRuleHolderB	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.
+012b29b0	group:CDiceRuleHolderA	Coordinate the bank emitters and all comparator and tree declarations with PKCTRIndexes and UnkeyedLists.

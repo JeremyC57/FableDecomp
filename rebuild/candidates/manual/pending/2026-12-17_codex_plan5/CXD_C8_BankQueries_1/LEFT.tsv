@@ -1,0 +1,11 @@
+address	unit	reason
+00c08720	group:CSampleQueryLH	Coordinate the LHA::CET text constructor with 00a0ba40 and all four old CSampleQueryLH sources.
+00c08750	group:CSampleQueryLH	Coordinate the typed ETypes overload with 00a0b790, 00a0b850 and 00a0b900.
+00c08780	group:CSampleQueryLH	Shared T across 175 homes, parked D4 deleting wrapper 00c08790 and four caller-side declarations.
+00c131c0	group:CNavigationHost_00c13310	Prior g12 reachable pick-any failure. Coordinate 00c21f20 in SoundPlayers and 00c29ec0 and 00c29f70 in PooledResources.
+00c13310	group:CNavigationHost_00c13310	Prior g12 reachable pick-any failure. Reconcile PooledResources 00c27c10 before rebuilding with CPKVoiceParams.
+00c133d0	group:CTCHeroExperience_00c133d0	Pass 33 g12 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. Prior g12 reachable pick-any failure. Requires the CET interface, BankLists 00c196a0 and shared CSoundEventManager.h.
+012117d4	group:CNavigationHost_00c13310	Regrade with parent 00c131c0.
+012117e6	group:CNavigationHost_00c13310	Regrade with parent 00c13310.
+012117f8	group:CTCHeroExperience_00c133d0	Regrade with parent 00c133d0.
+012b1a54	group:CVtable_012b1a54	All constructor and destructor binders must adopt the CET model together. Coordinate the parked deleting slot and shared T.

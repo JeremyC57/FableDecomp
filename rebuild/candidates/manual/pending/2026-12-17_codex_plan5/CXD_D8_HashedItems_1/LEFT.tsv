@@ -1,0 +1,39 @@
+address	unit	reason
+00c1f640	group:CFactoryProduct_10102	ONE_ADDRESS with truth-owned 012126e0. Keep the established CHashedItem constructor until the unwind collision is resolved.
+00c1fa20	group:CFactoryProduct_20102	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fab0	group:CPointerBase_00c1fcc0	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fac0	group:CPointerBase_00c1fcc0	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fae0	group:CPointerBase_00c1fcc0	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fb00	group:CFactoryProduct_10202	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fb90	group:CPointerBase_00c1fd60	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fba0	group:CPointerBase_00c1fd60	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fbc0	group:CPointerBase_00c1fd60	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fbe0	group:CFactoryProduct_20202	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fc70	group:CPointerBase_00c1fe00	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fc80	group:CPointerBase_00c1fe00	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fca0	group:CPointerBase_00c1fe00	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fcc0	group:CFactoryProduct_20103	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fd50	group:CIntelligentPointer_00c1fcc0	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fd60	group:CFactoryProduct_10203	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fdf0	group:CIntelligentPointer_00c1fd60	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fe00	group:CFactoryProduct_20203	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fe90	group:CIntelligentPointer_00c1fe00	Coordinate the shared CItem.h hash bases and their derived named items with KeyedItems.
+00c1fea0	group:CItem	Coordinate the parked deleting wrappers with both constructors and unwind records.
+00c20230	group:CFactoryProduct_10103	ONE_ADDRESS with truth-owned 012129d0 and 012129d8. Keep the established CNamedItem constructor pending resolution.
+00c202f0	group:CVtable_012b3420_Derived_00c202f0	Coordinate the parked deleting wrappers with both constructors and unwind records.
+01212780	group:CFactoryProduct_20102	Dependent unwind record. Regrade with the named item and its hash base.
+012127a0	group:CFactoryProduct_10202	Dependent unwind record. Regrade with the named item and its hash base.
+012127c0	group:CFactoryProduct_20202	Dependent unwind record. Regrade with the named item and its hash base.
+012127e0	group:CFactoryProduct_20103	Dependent unwind record. Regrade with the named item and its hash base.
+012127e8	group:CFactoryProduct_20103	Dependent unwind record. Regrade with the named item and its hash base.
+01212800	group:CFactoryProduct_10203	Dependent unwind record. Regrade with the named item and its hash base.
+01212808	group:CFactoryProduct_10203	Dependent unwind record. Regrade with the named item and its hash base.
+01212820	group:CFactoryProduct_20203	Dependent unwind record. Regrade with the named item and its hash base.
+01212828	group:CFactoryProduct_20203	Dependent unwind record. Regrade with the named item and its hash base.
+012129f0	group:CVtable_012b3420_Derived_00c202f0	Dependent unwind record. Regrade with the named item and its hash base.
+012b3528	group:CPointerBase_00c1fcc0	Multiple emitters and shared inherited slots need a coordinated table proof.
+012b354c	group:CPointerBase_00c1fd60	Multiple emitters and shared inherited slots need a coordinated table proof.
+012b3570	group:CPointerBase_00c1fe00	Multiple emitters and shared inherited slots need a coordinated table proof.
+012b3594	group:CIntelligentPointer_00c1fcc0	Multiple emitters and shared inherited slots need a coordinated table proof.
+012b35b8	group:CIntelligentPointer_00c1fd60	Multiple emitters and shared inherited slots need a coordinated table proof.
+012b35dc	group:CIntelligentPointer_00c1fe00	Multiple emitters and shared inherited slots need a coordinated table proof.

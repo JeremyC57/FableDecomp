@@ -1,0 +1,5 @@
+address	unit	reason
+00a5f0a0	group:S	ReleaseFont at 009e2b40 calls non-const Unload at slot 3. GetFontInfo is bound to the byte twin 00a5f090, leaving only PeekFontInfo which returns a const entry. Resolve both placements before renaming.
+00a635d0	group:S	ReleaseFont at 009e2b40 calls non-const Unload at slot 3. GetFontInfo is bound to the byte twin 00a635e0, leaving only PeekFontInfo which returns a const entry. Resolve both placements before renaming.
+00ca7c80	group:CBasePin	ONE_ADDRESS in pending decision check. The existing spelling also identifies unwind rows 01216c20 and 01216c28.
+00cac070	group:CBasePin	ONE_ADDRESS in pending decision check. The existing spelling also identifies unwind rows 01217080 and 01217088.

@@ -1,0 +1,7 @@
+address	unit	reason
+00c40ee0	module:D8:0x00C4xxxx	The SDK static sal_levelToGain is already bound at both 00c54ae0 and 00c5c130. No independent per-copy spelling.
+00c42c90	module:D8:0x00C4xxxx	Another exact copy of the same 109-byte SDK static sal_levelToGain. No separate symbol source or approved exception to the address rule.
+00c42ac0	module:C8:0x00C4xxxx	Current binders return a count on distinct array instantiations or a pointer on CBaseIntelligentPointer. No source identifies a unique template argument.
+00c41530	module:C8:0x00C4xxxx	Leave application to the coordinator. New strong SetConeInner conflicts with the inline copy at 00c41c40.
+00c415a0	group:CLibpkObject1D8	Leave application to the coordinator. New strong SetDirect conflicts with the inline copy at 00c41c40.
+00c415c0	group:CLibpkObject1D8	Leave application to the coordinator. New strong SetDirectHF conflicts with the inline copy at 00c41c40.

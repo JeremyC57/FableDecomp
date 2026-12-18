@@ -1,0 +1,17 @@
+address	unit	reason
+00404860	module:D13:0x0040xxxx	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+00406070	group:CStringOwner_00406070	The 0099e4b0 call establishes a CCharString at zero. The nearby 004060e0 uses a different string type and neither fixes the enclosing record.
+0041a780	group:CUnprovenThreeByteState_0041a780	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+00428c38	group:CUnprovenPointer_00428c38	The single word copied through the input reference could be an iterator or a plain handle. There is no typed caller to establish its owner.
+004294d1	group:CClass_004294d1	The call to 0052e5d0 establishes CUIState at +0 and the constructor ignores a stack argument. Neither the record nor the argument type is identified.
+0042982f	group:CMulti_0042992b	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+00429837	group:CMulti_0042992b	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+0042a5d1	module:D13:0x0042xxxx	Both 0042a5d1 and 0042a5e2 dispatch to _M_decrement at 004294e2. Several key and iterator types occur nearby. No caller selects the specialization.
+0042a5e2	module:D13:0x0042xxxx	Both 0042a5d1 and 0042a5e2 dispatch to _M_decrement at 004294e2. Several key and iterator types occur nearby. No caller selects the specialization.
+0042b402	group:NUISystem::CStateMap	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+0043c3f0	group:CStringOwner_0043c3f0	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+004496b0	group:CPlayer_Methods	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+0044a570	group:CStringOwner_0044a570	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+0044b950	module:D13:0x0044xxxx	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+0044b970	group:CPlayerModeList	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.
+0044b9f0	module:D13:0x0044xxxx	Decision only. Coordinate P2 and P3, the CPlayer owner and prior controller decisions, then refresh caller closure and proof.

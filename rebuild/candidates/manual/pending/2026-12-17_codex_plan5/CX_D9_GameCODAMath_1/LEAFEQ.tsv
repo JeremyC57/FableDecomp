@@ -9,3 +9,6 @@ address	head_leaf	new_leaf	map_old	map_new
 00c6f990	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderPanMMX@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z
 00c6fe10	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z
 00c6fe10	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?Process@CSalRenderDisableMMX@@UAEXPBFAAY03PAH@Z	?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z
+00c88930	??0CVector4SSE_00c88930@@QAE@MMMM@Z	??0F32vec4@@QAE@MMMM@Z
+00c88990	?AddPS_00c88990@@YA?AUSVector4_00c88990@@ABU1@0@Z	??H@YA?AVF32vec4@@ABV0@0@Z
+00c889b0	?MulPS_00c889b0@@YA?AUSVector4_00c889b0@@ABU1@0@Z	??D@YA?AVF32vec4@@ABV0@0@Z

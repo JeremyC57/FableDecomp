@@ -1,0 +1,23 @@
+address	new_symbol	basis	evidence	lane
+00c10730	??1CCollectFreeMatchesA@@UAE@XZ	one-source:00c104f0 and 012b2614	Visitor on the 012b1b78 list. Its deleting slot 00c10820 calls this CItemVisitor restore.	CODEX
+00c10740	??_GCItemVisitor@@UAEPAXI@Z	compiler	Deleting slot 1 of 012b260c restores the same table then conditionally frees the visitor.	CODEX
+00c10760	??1CCollectFreeMatchesB@@UAE@XZ	one-source:00c104f0 and 012b261c	Visitor on the 012b1c40 list. Its deleting slot 00c10840 calls this CItemVisitor restore.	CODEX
+00c10770	??1CCollectAllItems@@UAE@XZ	one-source:00c10400 and 012b2624	RunAllItems collects every item via 00c10720. Deleting slot 00c10860 calls this base restore.	CODEX
+00c10790	?Visit@CValidateIdItems@@UAEXPAUCItem@@@Z	one-source:00c102b0 and 012b262c	First enumeration over the dispatcher id index invokes CItem slot 3 Validate.	CODEX
+00c107a0	??1CValidateIdItems@@UAE@XZ	one-source:012b262c slot 1	Deleting wrapper 00c107e0 for the id validation visitor calls this CItemVisitor restore.	CODEX
+00c107c0	?Visit@CValidateNamedItems@@UAEXPAUCItem@@@Z	one-source:00c102b0 and 012b2634	Second enumeration over the +10h name index invokes CItem slot 3 Validate.	CODEX
+00c107d0	??1CValidateNamedItems@@UAE@XZ	one-source:012b2634 slot 1	Deleting wrapper 00c10800 for the name index validation visitor calls this CItemVisitor restore.	CODEX
+00c1ed80	??1CItem@@UAE@XZ	one-source:libpk/CItem.h and 012b3420	Restores the nine-slot item root also restored by 00c1f550 after embedded table teardown.	CODEX
+00c1ed90	??_GCItem@@UAEPAXI@Z	compiler	Deleting slot 8 restores 012b3420 and conditionally frees the item.	CODEX
+00c1edb0	??1CItemTable@@UAE@XZ	one-source:00c34870 and 012b3444	Restores the twelve-slot abstract item table. Its last slot is the deleting destructor.	CODEX
+00c1ede0	??_GCItemTable@@UAEPAXI@Z	compiler	Deleting slot 11 restores 012b3444 and conditionally frees the table.	CODEX
+00c1ee00	??0CEventTriggerRef@@QAE@PAUCItemDispatcher@@PAUCItem@@@Z	one-source:00c10400 and libpk/CBankProcessor.h	RunAllItems builds a reference from dispatcher and collected item. Same two fields as numerical trigger constructor 00c1ee60.	CODEX
+00c1f550	??1CHashedVariationItem@@UAE@XZ	one-source:012b3528 slot 8	Wrapper 00c20050 calls this body. Destroys variation table via 00c349c0 then restores CItem.	CODEX
+00c1f5a0	??1CHashedSubEventItem@@UAE@XZ	one-source:012b354c slot 8	Wrapper 00c20070 calls this body. Destroys subevent table via 00c34b80 then restores CItem.	CODEX
+00c1f5f0	??1CHashedGridItem@@UAE@XZ	one-source:012b3570 slot 8	Wrapper 00c20090 calls this body. Destroys grid via 00c34e60 then restores CItem.	CODEX
+00c34870	?CopyFrom@CItemTable@@QAEAAV1@AAV1@@Z	one-source:00c1efc0 and libpk/CItem.h	Clone path at 00c1f2fd copies all entries by row into the destination table and returns that table. CItemTable is a class in the shared header.	CODEX
+012b260c	??_7CItemVisitor@@6B@	one-source:00c10400 and 00c10720	Abstract visitor with pure Visit and deleting destructor 00c10740. Restored by five concrete visitors.	CODEX
+012b262c	??_7CValidateIdItems@@6B@	one-source:00c102b0 first visitor	The dispatcher enumerates its id index using 00c10790 to validate each item. Deleting slot 00c107e0.	CODEX
+012b2634	??_7CValidateNamedItems@@6B@	one-source:00c102b0 second visitor	The dispatcher enumerates its name index at +10h using 00c107c0 to validate each item. Deleting slot 00c10800.	CODEX
+012b3420	??_7CItem@@6B@	one-source:libpk/CItem.h and 00c1ed90	Nine-slot item root with key getter 00c1ec60 in slot 2 and deleting wrapper in slot 8.	CODEX
+012b3444	??_7CItemTable@@6B@	one-source:00c34b80 and 00c34870	Table interface with Validate 00c348f0 and Find 00c34930 before the deleting slot.	CODEX

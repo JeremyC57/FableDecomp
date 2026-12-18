@@ -1,0 +1,13 @@
+address	unit	reason
+005f9eea	group:CVectorMap_005f9eea	See later CXD_D12_InventoryComponents_1 (proposal only). Original hold. The 005947b6 vector insertion conveys a pair of words. No independent key type or comparator is available for the owner.
+008b2cb0	group:CUnprovenContainer_008b1d80	A 0x18-byte tree node and unproven key/value labels at 008b1d80 do not determine the container type.
+008bd5e0	group:CItemOwner_008bd5e0	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd640	group:CItemOwner_008bd640	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd670	group:CItemOwner_008bd670	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd6a0	group:CItemOwner_008bd6a0	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd6d0	group:CItemOwner_008bd6d0	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd700	group:CItemOwner_008bd700	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd730	group:CItemOwner_008bd730	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd760	group:CItemOwner_008bd760	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd790	group:CItemOwner_008bd790	The retail pointer setter has no direct call, jump or absolute reference in the image. A member offset alone does not fix the owner or pointee.
+008bd7c0	module:D13:0x008Bxxxx	The alive check uses an intelligent pointer. No caller identifies the actual template type.

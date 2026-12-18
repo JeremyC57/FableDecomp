@@ -1,0 +1,37 @@
+address	unit	reason
+00c14560	group:PKCWorkerQueue_00c14560	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+00c14630	group:PKCWorkerQueue_00c14630	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+00c14700	group:CVtable_012b401c	Teardown called by parked D4 wrapper. Coordinate with PKCThread and the manager.
+00c14710	group:CVtable_012b4030	Teardown called by parked D4 wrapper. Coordinate with PKCThread and the manager.
+00c26a30	group:CVtable_012b401c	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c26a60	group:CVtable_012b401c	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c26c10	group:CPredicateChain_00c26c10	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c26cd0	group:CMailboxQueue_00c26cd0	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c26de0	group:CItemManager_00c26de0	Reconcile the prior CSOUNDEVENT_WINDOW hold with the relanded 00c11950 and the TriggerRefs decision.
+00c26e90	group:CVtable_012b4030	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c26ec0	group:CVtable_012b4030	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c27070	group:CPredicateChain_00c27070	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+00c27130	group:CMailboxQueue_00c27130	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+012118e0	group:PKCWorkerQueue_00c14560	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+012118e8	group:PKCWorkerQueue_00c14560	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+012118f3	group:PKCWorkerQueue_00c14560	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+012118fe	group:PKCWorkerQueue_00c14560	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+01211910	group:PKCWorkerQueue_00c14630	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+01211918	group:PKCWorkerQueue_00c14630	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+01211923	group:PKCWorkerQueue_00c14630	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+0121192e	group:PKCWorkerQueue_00c14630	Current ThreadCompletion Join caller or dependent unwind. Refresh tracker and reservations after it lands.
+012132c0	group:CPredicateChain_00c26c10	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+012132c8	group:CPredicateChain_00c26c10	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+012132d3	group:CPredicateChain_00c26c10	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+012132de	group:CPredicateChain_00c26c10	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+01213300	group:CMailboxQueue_00c26cd0	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+01213320	group:CItemManager_00c26de0	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+01213360	group:CPredicateChain_00c27070	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+01213368	group:CPredicateChain_00c27070	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+01213373	group:CPredicateChain_00c27070	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+0121337e	group:CPredicateChain_00c27070	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+012133a0	group:CMailboxQueue_00c27130	Dependent unwind. Keep with the enclosing queue or stream handler and its member calls.
+012b4018	group:CLink_012b4018	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+012b401c	group:CVtable_012b401c	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+012b402c	group:CLink_012b402c	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.
+012b4030	group:CVtable_012b4030	Coordinate both CSoundEventManager worker declarations, request vector types and handlers with queue binders.

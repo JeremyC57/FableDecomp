@@ -1,0 +1,9 @@
+address	grade	test	header_policy	objeq_rename	leafeq	new_neq	vftable_defined	old_self	new_self
+00c0f110	MATCH	PASS	strict	PASS	-	0	no	?GetFirst@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEPAVCUnprovenListItem_012b2248@@XZ	?GetFirst@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+00c0f120	MATCH	PASS	strict	PASS	-	0	no	?GetLast@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEPAVCUnprovenListItem_012b2248@@XZ	?GetLast@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@XZ
+00c0f130	MATCH	PASS	strict	PASS	-	0	no	?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEPAVCUnprovenListItem_012b2248@@J@Z	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
+00c0f140	MATCH	PASS	strict	PASS	-	0	no	?Reserve@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEXJ@Z	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
+00c0f150	MATCH	PASS	strict	PASS	-	0	no	?GetCount@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEJXZ	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ
+00c0f4e0	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	yes	?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z
+00c0fc00	MATCH	PASS	strict	PASS	-	0	no	?TransferAllFrom_CItemCollectionOwner_00c0fc00@CItemCollectionOwner_00c0fc00@@QAEXPAUCItemSource@@@Z	?TransferAllFrom@CBufferedSampleList@@UAEXPAV?$PKCTRList@UCBufferedSample@@@@@Z
+01211180	RELOCATION_MATCH	PASS	strict	PASS	PASS	0	yes	?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	?ForEach@?$PKCTRList@UCBufferedSample@@@@UAEXPAX@Z

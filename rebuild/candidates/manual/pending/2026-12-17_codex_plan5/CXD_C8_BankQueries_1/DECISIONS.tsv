@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+00c08720	??0CET@LHA@@QAE@PAVCBank@1@PBD@Z	one-source:FableWin 70c06 and Ego_r 62cda	LHA::CET text constructor. Initializes NumType and NumId to -1 and stores TextId at +ch and Bank at +10h. Argument lists 70c05 and 62cd9 give CBank* and const char*.	CODEX
+00c08750	??0CET@LHA@@QAE@PAVCBank@1@W4ETypes@01@I@Z	one-source:FableWin 70c04 and Ego_r 62cd8	LHA::CET numeric constructor stores Bank at +10h, NumType at +4 and NumId at +8. Both arglists give CBank*, CET::ETypes and unsigned int.	CODEX
+00c08780	??1CET@LHA@@UAE@XZ	one-source:FableWin 70c0f and Ego_r 62ce3	The public virtual destructor restores 012b1a54. Its sole deleting slot at 00c08790 calls this body. The bank query caller at 00a0b790 destroys the same 14h-byte record.	CODEX
+00c131c0	?PlaySoundList@CSoundEventManager@@QAEJPAUCItem@@PBUCPKVoiceParams@@@Z	one-source:libpk/CItem.h and CSoundEventManager::StartEvent at 00c12cd0	Gets the CItem table through slot 5. Valid entries provide drivers to StartEvent. Groups successful sounds through 00c21f20, 00c29f70 and 00c29ec0.	CODEX
+00c13310	?PlayItem@CSoundEventManager@@QAEJPAUCItem@@ABVCEventPlayOptions@LHA@@@Z	one-source:00c27c10 and 00c133d0	Builds the 50h-byte CPKVoiceParams, loads the caller options through 00c27c10 and passes the resolved CItem and parameters to 00c131c0.	CODEX
+012b1a54	??_7CET@LHA@@6B@	one-source:FableWin 70c10 and Ego_r 62ce4	Both CET constructors install this one-slot table. Its public virtual destructor is at offset zero in both PDB records.	CODEX

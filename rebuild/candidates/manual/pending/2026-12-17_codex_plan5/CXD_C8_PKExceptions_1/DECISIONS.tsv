@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+00c13a00	??0logic_error@std@@QAE@ABV01@@Z	std	ThrowInfo 0136aa24 refers to CatchableType 0136a9dc. The type descriptor 0139c920 identifies std::logic_error and the copy field at 0136a9f4 points to 00c13a00.	CODEX
+00c13d20	??0length_error@std@@QAE@ABV01@@Z	std	CatchableType 0136a9f8 refers to std::length_error at 0139c940. The copy field at 0136aa10 points here. Calls the logic_error copy constructor and installs 012b2644.	CODEX
+012b2644	??_7length_error@std@@6B@	std	Installed after the base copy in 00c13d20. The throw helper at 00c13840 already binds this symbol and ThrowInfo 0136aa24 names the derived class.	CODEX

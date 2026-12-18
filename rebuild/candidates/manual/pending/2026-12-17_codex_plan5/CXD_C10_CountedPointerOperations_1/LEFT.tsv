@@ -1,0 +1,13 @@
+address	unit	reason
+004480d0	group:CPairCounted_004480d0	The deleting destructor drops a counted member. No retail caller pins the pair type.
+004ac700	group:SPairCMember_0099eae0CountedPointer_004ac700	See later CXD_D12_QuestData_1 (proposal only). Original hold. The deleting destructor releases a counted member and a string. No retail caller pins the type.
+005e0420	group:CUnprovenIVCountedRecord_005e0420	No retail caller distinguishes the embedded CIVCountedPointer record from other copies.
+008f0000	group:CUnprovenCountedPointer_008f0000	Assignment shares another block. The data pattern hits do not identify a pointee or a typed owner.
+009a6b90	module:C11:0x009Axxxx	Reset at 009a6ee0 installs this trivial deleter. The nearby debug manager destructor is itself a placement guess.
+009a6ee0	group:CCountedPointer_009a6b90	No incoming caller. CDebugManager is plausible by module order but the callback at 009a6b90 only frees the allocation.
+009b3ea0	group:CUnprovenIVCountedRecord_009b3ea0	No caller identifies the embedded IV pointer. The deleting-destructor shape also occurs at 005e0420.
+00a16d70	group:CCountedRecord_00a16d70	The name string and counted pointer have no incoming type witness.
+00a2a760	group:CPairCounted_00a2a760	The pair releases a counted pointer without identifying its pointee. No retail caller.
+00ad33e0	group:CPairCounted_00ad33e0	A further counted member deleting destructor with no retail caller establishing T.
+006e4bd0	group:N006e4bd0	Pass 33 g08 withheld. The prior proof gained 4 reachable pick-any copies that differed. Resolve the emitting owners before a new port.
+0082c5e0	group:N0082c5e0	Pass 33 g08 withheld. The prior proof gained 10 reachable pick-any copies that differed. Resolve the emitting owners before a new port.

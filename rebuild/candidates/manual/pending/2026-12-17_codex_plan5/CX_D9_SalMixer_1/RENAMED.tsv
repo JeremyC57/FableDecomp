@@ -1,0 +1,6 @@
+old_symbol	target
+?RouteInt4@CUnprovenAudioBuffer_00C591F0@@QAEXPBH@Z	00c58630
+?LockChunk@CWound_00c5eca0@@UAEPAXXZ	00c5e2b0
+?Uninitialize@CVtable_012b9174@@UAEXXZ	00c5ee20
+?IsChunkReady@CVtable_012b9174@@UAE_NXZ	00c5ee60
+?WriteBuffer@CVtable_012b9174@@UAEXJ@Z	00c5eeb0

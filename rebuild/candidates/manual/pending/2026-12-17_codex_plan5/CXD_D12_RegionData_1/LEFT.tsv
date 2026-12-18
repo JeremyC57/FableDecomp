@@ -1,0 +1,34 @@
+address	unit	reason
+0050f090	group:CTwoLayerPolyMap_0050f090	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00510020	module:D13:0x0051xxxx	The constant short return 2 gives no owner. No typed caller establishes the function name.
+005102f0	group:CTwoLayerPolyMap_005102f0	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00510540	group:CStringOwner_00510540	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00510730	group:CStringOwner_00510730	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00510890	group:CStringOwner_00510890	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00510990	group:CStringOwner_00510990	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+005121e0	group:CClass_005121e0	The forwarding thunk adds 178h before the 00a01b50 jump. No verified virtual slot binds that offset to a unique class.
+00512870	group:CCreatureList	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00513f60	group:CUnprovenMapInfoTwin_00513f60	The CMapInfo destructor body already has a home at 0050f910. No evidence isolates the distinct twin.
+00515520	group:CUnprovenCountedRecord_00515520	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00515640	group:CStringAndBuffer_00515640	CCharString at zero plus heap buffer at +4 fits multiple region records. No typed caller separates this destructor from 005190d0.
+005159a0	group:CUnprovenContainer_00510da0	The 4-byte value tree at 00510da0 leaves both element identity and signedness open.
+00517650	group:COwner_00517650	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+005190d0	group:CStringAndBuffer_005190d0	Second local CCharString and heap buffer destructor. No typed caller distinguishes this from 00515640.
+0051a040	group:CSetAndArray_0051a040	The tree, array and count offsets fit a 1ch retail object, but do not establish the four-byte key or enclosing record.
+0051a110	group:CRegion	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00525ff0	group:CStringOwner_00525ff0	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00526010	group:CObject_00526010	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+00526f50	group:CUnprovenStringRecord_00526f50	No unique assignment of the narrow and wide default constructor versus 00528830 and the PDB pair constructor.
+00527170	group:COwner_00527170	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+005271c0	group:SFilterRecord_Retail	Two byte flags, two 32-bit fields and two CCharString copies establish the 18h layout, but no verified owner or constructor signature.
+00527de0	group:CNarrowWideStringPair_00527de0	Narrow and wide construction ends with ret 4 and ignores the stack argument. This cannot establish the default pair constructor or the argument type.
+00528300	group:CRemovalTable_00528300	Erases and frees a trivial tree node. No typed key or value separates this from the four local erase twins.
+005285d0	group:CRemovalTable_005285d0	Same trivial erase shape as 00528300. No typed caller or matching comparator identifies the instantiation.
+00528830	group:CUnprovenStringRecord_00528830	Second narrow and wide default constructor. No caller separates this record from 00526f50.
+00528b00	group:CRemovalTable_00528b00	Same trivial erase shape as 00528300. The rebalance helper discards key and value identity.
+00529ea0	group:CUnprovenContainer_00527950	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+0052b4e0	group:N0052b4e0	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+0052b640	module:C10:0x0052xxxx	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+0052b860	group:CStringAndBuffer_0052b860	Decision only. Coordinate region and persistence identities with P1, P2 and P3 before a fresh reservation, caller check and build.
+0052de10	group:CRemovalTable_0052de10	Trivial iterator erase, no typed evidence assigns a unique key and value against the other four twins.
+0052df90	group:CRemovalTable_0052df90	Trivial iterator erase, no typed evidence assigns a unique key and value against the other four twins.

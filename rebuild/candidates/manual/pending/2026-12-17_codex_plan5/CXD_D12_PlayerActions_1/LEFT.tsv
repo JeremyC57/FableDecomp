@@ -1,0 +1,24 @@
+address	unit	reason
+00616c30	module:C10:0x0061xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00619f70	group:CStringOwner_00619f70	0099aed0 establishes a CWideString at +4. No typed construction site distinguishes which enclosing type owns it.
+00623390	module:C10:0x0062xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00623a00	group:CRemovalTable_00623a00	0042a34e confirms tree removal and node count update. No typed caller or element destructor distinguishes the specialization.
+00623c10	module:D13:0x0062xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00629110	group:CAggregate_00629110	Two 00a01c10 intelligent pointer destructors at +0xb0 and +0xa8 precede 00693ef0 CCreatureActionBase destruction. No typed parent call proves which action subtype.
+0062e2b0	module:C10:0x0062xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0062ee60	module:C10:0x0062xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0062fc20	module:D13:0x0062xxxx	006309f0 passes the tag and distance to this 12-byte copy loop. The three scalar words and untyped dispatcher do not determine the element type.
+00637ae0	group:CThingMapManager_Retail	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0063f340	module:D13:0x0063xxxx	12-byte allocation and two self links identify a list sentinel. Multiple pointer types fit and adjacency to the CThingGameObject list destructor alone does not place the constructor.
+0063f450	module:D13:0x0063xxxx	12-byte sentinel and identical links to 0063f340. Neither a typed caller nor payload use places this separate specialization.
+00643a8e	group:CScaledByteOwner_00643a8e	Byte converted to float and multiplied by +0x2a0 before integer conversion. No uniquely identified owning class or typed call supports naming a channel.
+0064a450	group:CQuestInfoElementBar	Reserved through P4B_R24A pending files and ownership. Also see g23 NEW_SPLIT 0125a444 on 00656b1b and P3 caller 0064f885. Resolve the CQuestInfoElementBar nesting and table with P1/P3 before rechecking.
+00655705	group:CForwarder_00655705	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0065571a	module:D13:0x0065xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00655df6	group:CForwarder_00655df6	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00655e2b	group:CForwarder_00655e2b	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00655e40	group:CForwarder_00655e40	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0065662b	group:CThingComponents_0065662b	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0065d263	module:D13:0x0065xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0065d290	module:D13:0x0065xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0065d29b	module:D13:0x0065xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.

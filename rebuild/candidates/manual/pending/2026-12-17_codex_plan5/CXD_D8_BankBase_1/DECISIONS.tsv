@@ -1,0 +1,15 @@
+address	new_symbol	basis	evidence	lane
+00c09770	??1CSystem@LHA@@UAE@XZ	one-source:FableWin 70b62 and Ego_r 62c36	Public virtual destructor. The CSoundSystem cleanup at 01210b7e transfers here. Restores 012b1a64 with 14 pure methods and destructor at +38h.	CODEX
+00c09780	??_GCSystem@LHA@@UAEPAXI@Z	compiler	Slot 14 of 012b1a64 restores the interface and conditionally deletes this. Both PDB field lists give public virtual access.	CODEX
+00c0e580	??1CBank@LHA@@MAE@XZ	one-source:FableWin 70c58 and Ego_r 62d2c	The CScriptHost constructor cleanup at 01211105 transfers here. Restores 012b221c with six pure methods and protected virtual destructor at +18h.	CODEX
+00c0e590	??_GCBank@LHA@@MAEPAXI@Z	compiler	Slot 6 of 012b221c restores the interface and conditionally frees this. Both PDB records show protected access for the deleting destructor.	CODEX
+00c0e5c0	?Unlock@CScriptHost@@QAEXXZ	one-source:libpk/CScriptHost.h and 00c08d40	After OpenBankFile, the bank restores the lists at +50h then +60h to array form through slot 5. The shared bank API calls this Unlock.	CODEX
+00c0e5e0	?Lock@CScriptHost@@QAEXXZ	one-source:libpk/CScriptHost.h and 00c08d40	Before OpenBankFile, the bank switches the lists at +60h then +50h to tree form through slot 6. The shared bank API calls this Lock.	CODEX
+00c0e6e0	?GetAlignment@CScriptHost@@QBEKXZ	one-source:libpk/CScriptHost.h and 00c08ec7	Queries slot 2 of the pointer at +4, or returns one for null. The bank factory rounds the request size up to this multiple.	CODEX
+00c0ea70	?FetchDriver@CScriptHost@@QAEPAVCDriver@LHA@@K@Z	one-source:00c0eb70 and 00c0efe0	GetAudioDriver checks the index then invokes this helper. It visits the driver list at +50h via slot 10 and returns the matching driver recorded at visitor +ch.	CODEX
+00c0f000	??1CDriverIndexVisitor@@UAE@XZ	one-source:012b2240 and 00c0f4b0	The deleting wrapper for the stack visitor calls this body, which restores the abstract driver visitor table 012b2238.	CODEX
+00c0f010	??_GCDriverVisitor@@UAEPAXI@Z	compiler	Slot 1 of 012b2238 restores the same table and frees this when the low flag is set. The sole pure slot is the driver callback.	CODEX
+012b1a64	??_7CSystem@LHA@@6B@	one-source:FableWin 70b63 and Ego_r 62c37	The abstract 15-slot system table has 14 pure methods and deleting destructor 00c09780. CSoundSystem at 012b1e24 implements the same slot order.	CODEX
+012b221c	??_7CBank@LHA@@6B@	one-source:FableWin 70c59 and Ego_r 62d2d	The base table under CScriptHost has six pure methods and slot 6 at 00c0e590. The concrete seven-slot 012b25a8 implements engine/LHA_CBank.h.	CODEX
+012b2238	??_7CDriverVisitor@@6B@	one-source:00c0f000 and 00c0f010	Abstract Visit and deleting destructor. Its derived index visitor is passed to PKCTRList<CDriver>::ForEach at 00c0f6e0.	CODEX
+012b2240	??_7CDriverIndexVisitor@@6B@	one-source:00c0ea70 and 00c0efe0	The driver lookup visitor records running count, requested index and selected driver at +4, +8 and +ch. Slot 0 implements the selection.	CODEX

@@ -1,0 +1,9 @@
+address	new_symbol	basis	evidence	lane
+00c26aa0	??1PKCWorkerThread@@UAE@XZ	one-source:012b4010 and 00c26a80	The deleting slot calls this tail jump to PKCThread teardown at 00c2a2d0. Other slot is PKCWorkerThread::ProcessNextRequest.	CODEX
+00c26f00	??1PKCStreamWorkerThread@@UAE@XZ	one-source:012b4024 and 00c26ee0	The deleting slot calls this tail jump to PKCThread teardown at 00c2a2d0. Other slot is PKCStreamWorkerThread::ProcessNextRequest.	CODEX
+00c2a230	??0PKCThread@@QAE@K@Z	one-source:00c2a2a0 and 00c2a270	Installs 012b4148, constructs the completion semaphore at +4 and stores the unsigned stack size at +8 for CreateThread.	CODEX
+00c2a270	?StartThread@PKCThread@@QAEXXZ	one-source:00c26c10 and 00c27070	Both worker queues start their thread here. Launches 00c2a210 and saves the handle that PKCThread::Join closes at +0ch.	CODEX
+00c2a2d0	??1PKCThread@@UAE@XZ	one-source:012b4148 and 00c2a230	The deleting slot 00c2a2e0 calls this base restore. Destroys the completion semaphore at +4 via 00c36140.	CODEX
+012b4010	??_7PKCWorkerThread@@6B@	one-source:00c26c10 and 00c26b20	Queue worker vtable. Slots 00c26a80 and PKCWorkerThread::ProcessNextRequest.	CODEX
+012b4024	??_7PKCStreamWorkerThread@@6B@	one-source:00c27070 and 00c26f80	Stream queue worker vtable. Slots 00c26ee0 and PKCStreamWorkerThread::ProcessNextRequest.	CODEX
+012b4148	??_7PKCThread@@6B@	one-source:00c2a230 and 00c2a2d0	Both install this table. The deleting slot at 00c2a2e0 precedes 00c2a260, the process slot used by AsyncThreadProc.	CODEX

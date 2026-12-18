@@ -1,0 +1,14 @@
+address	unit	reason
+00535160	group:CRemovalTable_00535160	Trivial erase has the same rebalance and free sequence as the unresolved 00535580. No typed caller fixes the set or tree specialization.
+0053cae8	group:ListWrapper_0053cae8	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+00543a80	group:CClass_00543a80	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+005533d0	group:CPairCounted_005533d0	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+00557330	group:CClass_00557330	The unused object and unchanged 32-bit argument provide no method or class identification. No verified virtual slot binds it to CRedefinerList.
+0055a3d0	module:C10:0x0055xxxx	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+0055aef0	group:CClickable_Retail	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+0055af30	group:CClickable_Retail	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+005790e7	group:CForwarder_005790e7	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.
+00579260	group:CClass_00579260	The one-pointer handle returned from +0 could represent an iterator or a wrapper. No typed caller or unique container establishes the signature.
+0057eebc	module:D13:0x0057xxxx	Unreferenced return of the first pointer. The calling convention alone does not establish a unique helper.
+0057f616	group:CStringOwner_0057f616	0057a5dd already owns the exact CTCHeroStats::MirroredCriminalStatus constructor. This wrapper constructs that member at +0 and does not identify the enclosing class.
+0057f929	group:CForwarder_0057f929	Decision only. Coordinate P3 UI tables, methods and typed helpers, then refresh reservations, tracker and caller proof.

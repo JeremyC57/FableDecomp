@@ -1,0 +1,4 @@
+address	unit	reason
+00450bba	group:CIVPointerRecord	Folded release of a counted pointer at +0c. Neither the +4 forwarding call nor the deleting wrapper proves its pointee.
+0045368c	group:CStringOwner_0045368c	String construction without an independent caller or a typed owner.
+00453698	group:CStringOwner_00453698	No live references to distinguish the enclosing class from nearby string-owning types.

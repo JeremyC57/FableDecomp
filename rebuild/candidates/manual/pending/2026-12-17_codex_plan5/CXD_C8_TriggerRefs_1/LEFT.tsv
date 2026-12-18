@@ -1,0 +1,38 @@
+address	unit	reason
+00c10140	group:CItemDispatcher	Coordinate CBankProcessor.h with the shared CItemDispatcher layout and trigger callers.
+00c10cd0	group:CSoundEventManager	Shared manager, event set and bank models need coordinated declarations.
+00c11230	group:CSoundEventManager	Shared CheckExisting signature must be reconciled with the 00c12940 sample and driver arguments.
+00c11950	group:CEditControlCentre_00c11950	Use the relanded ResumeAfterData body and update the 00c26de0 caller together.
+00c11f50	group:CSoundEventManager	ONE_ADDRESS for UpdatePlaybacks at truth-owned 0121167d. Retain the existing self until that collision is resolved.
+00c12cd0	group:CSoundEventManager	Earlier g30 NEW_SPLIT at 00c12940. Keep the driver overload with its sample overload and all callers.
+00c12d50	group:CCombatGeometry_00c12d50	Earlier g12 reachable pick-any mismatch. PlayEvent is slot 15 but needs a new shared owner proof.
+00c1ee60	group:CEventTriggerRef	Coordinate CBankProcessor.h with the shared CItemDispatcher layout and trigger callers.
+00c1f380	group:CEventTriggerRef	Coordinate CBankProcessor.h with the shared CItemDispatcher layout and trigger callers.
+00c1f3c0	group:CEventTriggerRef	Coordinate CBankProcessor.h with the shared CItemDispatcher layout and trigger callers.
+00c21ee0	group:CSoundEventSet	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c21f00	group:CVtable_012b3858	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c21f50	group:CSoundEventSet	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c21fa0	group:CSoundEventSet	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c21ff0	group:CSoundEventSet	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c22240	group:CVtable_012b3858	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c22260	group:CUnprovenCollectionOwner_00C22260	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c222d0	group:CSoundEventSet	Previous CSOUNDEVENT_WINDOW. Shared aggregate declarations differ between three floats and three longs.
+00c22d90	group:CVtable_012b3840	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c22dd0	group:CVtable_012b3848	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c22df0	group:CFileVisitor	Coordinator disposition for shared T destructor and parked D4 deleting wrapper.
+00c22e00	group:CVtable_012b3804	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c22e20	group:CFileVisitor	Coordinator disposition for shared T destructor and parked D4 deleting wrapper.
+00c22e50	group:CVtable_012b3858	Coordinator disposition for shared T destructor and parked D4 deleting wrapper.
+00c22e60	group:CVtable_012b380c	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+00c26060	group:CLifetimeRef_00c26060	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+012115de	group:CEditControlCentre_00c11950	Dependent unwind record. Regrade with the owning function after porting.
+01211793	group:CCombatGeometry_00c12d50	Dependent unwind record. Regrade with the owning function after porting.
+01212af0	group:CSoundEventSet	Dependent unwind record. Regrade with the owning function after porting.
+01212b02	group:CSoundEventSet	Dependent unwind record. Regrade with the owning function after porting.
+01212b14	group:CSoundEventSet	Dependent unwind record. Regrade with the owning function after porting.
+01212b38	group:CUnprovenCollectionOwner_00C22260	Dependent unwind record. Regrade with the owning function after porting.
+012b3804	group:CVtable_012b3804	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+012b380c	group:CVtable_012b380c	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+012b3840	group:CFileVisitor	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+012b3848	group:CFileVisitor	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.
+012b3858	group:CVtable_012b3858	Three parked deleting wrappers and shared event-set models require a coordinated visitor port.

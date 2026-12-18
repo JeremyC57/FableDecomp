@@ -1,0 +1,30 @@
+address	unit	reason
+00c1efc0	group:CFactory	Factory binds all numerical, hashed and named constructors. Coordinate HashedItems and TriggerRefs.
+00c1f720	group:CFactoryProduct_10101	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f7e0	group:CFactoryProduct_20101	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f870	group:CVtable_012b34bc	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f880	group:CVtable_012b34bc	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f890	group:CVtable_012b34bc	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f8a0	group:CFactoryProduct_10201	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f930	group:CVtable_012b34e0	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f940	group:CVtable_012b34e0	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f950	group:CVtable_012b34e0	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f960	group:CFactoryProduct_20201	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1f9f0	group:CVtable_012b3504	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1fa00	group:CVtable_012b3504	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1fa10	group:CVtable_012b3504	Coordinate the shared CItem.h declarations, constructor and all nine virtual slots.
+00c1fef0	group:C00c1fef0	Parked D4 deleting wrapper must bind the destructor in the same port.
+00c1ff20	group:CVtable_012b3420_Derived_00c1ff20	Parked D4 deleting wrapper must bind the destructor in the same port.
+00c1ff90	group:CVtable_012b3420_Derived_00c1ff90	Parked D4 deleting wrapper must bind the destructor in the same port.
+00c20000	group:CVtable_012b3420_Derived_00c20000	Parked D4 deleting wrapper must bind the destructor in the same port.
+01212700	group:CFactoryProduct_10101	Dependent unwind record. Regrade with the item and the embedded table.
+01212720	group:CFactoryProduct_20101	Dependent unwind record. Regrade with the item and the embedded table.
+01212740	group:CFactoryProduct_10201	Dependent unwind record. Regrade with the item and the embedded table.
+01212760	group:CFactoryProduct_20201	Dependent unwind record. Regrade with the item and the embedded table.
+01212840	group:CVtable_012b3420_Derived_00c1ff20	Dependent unwind record. Regrade with the item and the embedded table.
+01212860	group:CVtable_012b3420_Derived_00c1ff90	Dependent unwind record. Regrade with the item and the embedded table.
+01212880	group:CVtable_012b3420_Derived_00c20000	Dependent unwind record. Regrade with the item and the embedded table.
+012b3498	group:CVtable_012b3498	Check the nine slots with all constructor, method and deleting wrapper changes.
+012b34bc	group:CVtable_012b34bc	Check the nine slots with all constructor, method and deleting wrapper changes.
+012b34e0	group:CVtable_012b34e0	Check the nine slots with all constructor, method and deleting wrapper changes.
+012b3504	group:CVtable_012b3504	Check the nine slots with all constructor, method and deleting wrapper changes.

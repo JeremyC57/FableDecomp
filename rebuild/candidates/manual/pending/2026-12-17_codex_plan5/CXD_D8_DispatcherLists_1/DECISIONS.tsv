@@ -1,0 +1,23 @@
+address	new_symbol	basis	evidence	lane
+00c14770	??1CAtmosSystem@LHA@@MAE@XZ	one-source:FableWin TPI 70af9 and Ego_r 62bcd	Protected virtual destructor slot 17. Restores 012b27e0, the interface under PKCDeferredBank at 00c14f90.	CODEX
+00c14780	??_GCAtmosSystem@LHA@@MAEPAXI@Z	compiler	Deleting slot 17 of 012b27e0 restores the abstract table then conditionally frees. Protected virtual access matches both PDBs.	CODEX
+00c147b0	??_GCFlagOverrideBase@@UAEPAXI@Z	compiler	Deleting slot 2 of 012b2828 follows the two pure overrides in libpk/CEventScript.h. Restores the same table as 00c2cc60.	CODEX
+00c15170	??1CEventIndex@@UAE@XZ	one-source:012b2968 and 00c15540	Slot 4 at 00c158e0 calls this restore to CTypedListBase. This table shares all other slots with the tree-backed event index.	CODEX
+00c15440	??1CScriptRegistry@@UAE@XZ	one-source:012b2920 and libpk/CEventScript.h	Slot 4 at 00c158a0 calls this CTypedListBase restore. The tree registry constructor unwind at 01211b70 also reaches it.	CODEX
+00c154a0	??1?$PKCTRVisitorAdapter@VCEventScript@@@@UAE@XZ	one-source:00c15450 and 012b28d0	Deleting wrapper 00c154d0 calls this restore to visitor base 012b1c90. CEventScript is the typed ForEach argument.	CODEX
+00c154f0	??1CEventTreeIndex@@UAE@XZ	one-source:012b28d8 and 00c159a0	Slot 4 at 00c15660 calls this teardown. Destroys the tree at +8 using 00c19250 then restores CTypedListBase.	CODEX
+00c155f0	?IsLess@CEventIndex@@UBEHPBX0@Z	one-source:012b28d8 and 012b2968 slot 1	Compares the unsigned values pointed to by event +8, breaking equal keys by address. CTypedListBase defines the erased signature.	CODEX
+00c15620	?IsKeyEqual@CEventIndex@@UBEHPBX0@Z	one-source:012b28d8 and 012b2968 slot 2	Compares the supplied key with the value reached through event +8. Follows CTypedListBase.	CODEX
+00c15640	?IsKeyLess@CEventIndex@@UBEHPBX0@Z	one-source:012b28d8 and 012b2968 slot 3	Orders the supplied key against the unsigned value reached through event +8. Follows CTypedListBase.	CODEX
+00c156a0	?TransferAllFrom@CScriptRegistry@@UAEXPAV?$PKCTRList@VCEventScript@@@@@Z	one-source:012b2920 and 012b29b0 slot 16	Reserves space then transfers each script by GetFirst, Remove and Add. The registry at +10h is modeled by CEventScript.h.	CODEX
+00c15900	??0CScriptTreeRegistry@@QAE@PAUPKCTRAllocator@@@Z	one-source:00c14e40 and 012b29b0	Constructs the registry over an embedded PKCTRRedblackTree at +8. Forwards the allocator to 00c194f0.	CODEX
+00c15950	??1CScriptTreeRegistry@@UAE@XZ	one-source:012b29b0 and 00c15900	Slot 4 at 00c159f0 calls this teardown. Destroys the tree at +8 via 00c19250 and restores CTypedListBase.	CODEX
+00c159a0	??0CEventTreeIndex@@QAE@PAUPKCTRAllocator@@@Z	one-source:00c14e40 and 012b28d8	Constructs the indexed event list over an embedded PKCTRRedblackTree at +8. Forwards the allocator to 00c194f0.	CODEX
+00c17b10	??1PKCTRMorphable@@UAE@XZ	one-source:libpk/PKCTRMorphable.h and 00c185b0	Restores 012b2dec, deletes the owned implementation at +4 through slot 14 and clears the pointer.	CODEX
+00c185b0	??0PKCTRMorphable@@QAE@J@Z	one-source:libpk/PKCTRMorphable.h and PKCTRMorphable.cpp line 12	Installs 012b2dec and builds either a tree via 00c194f0 or an array via 00c32ba0 according to the mode.	CODEX
+00c194f0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	one-source:libpk/PKCTRRedblackTree.h and PKCTRRedblackTree.cpp line 35	Installs 012b2f0c. Uses the supplied allocator or creates an owned allocator. Initializes the sentinel at +0ch, root at +20h and count at +24h.	CODEX
+012b27e0	??_7CAtmosSystem@LHA@@6B@	one-source:FableWin TPI 70afa and Ego_r 62bce	The 17 pure methods and protected deleting destructor match the base under 012b29f8. Confirmed by 00c0a580 and the PKCDeferredBank restore at 00c14f90.	CODEX
+012b2828	??_7CFlagOverrideBase@@6B@	one-source:libpk/CEventScript.h and 00c2cc60	Two pure load operations followed by the deleting slot at 00c147b0. Restored at flag teardown in both script and bank.	CODEX
+012b28d0	??_7?$PKCTRVisitorAdapter@VCEventScript@@@@6B@	one-source:00c15450 and 00c154b0	ForEach wraps the script visitor. Slot 0 dereferences the item pointer before forwarding. Slot 1 at 00c154d0 calls 00c154a0.	CODEX
+012b28d8	??_7CEventTreeIndex@@6B@	one-source:00c14e40 and 00c159a0	Event index at bank +40h. Shares comparison and transfer slots with 012b2968 but its destructor releases the embedded tree.	CODEX
+012b29b0	??_7CScriptTreeRegistry@@6B@	one-source:00c14e40 and 00c15900	Script registry at bank +10h. Shares comparison and transfer slots with 012b2920 but its destructor releases the embedded tree.	CODEX

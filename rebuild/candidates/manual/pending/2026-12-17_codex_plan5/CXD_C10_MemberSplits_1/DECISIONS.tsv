@@ -1,0 +1,20 @@
+address	new_symbol	basis	evidence	lane
+004349e0	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	pdb	symbol map P1: ref	CODEX
+00434dd0	?ChangeMaxTextureSize@CDisplayEngine@@QAEXJ@Z	pdb	symbol map P2: byt,ref	CODEX
+0049d840	?ChangeMaxTextureSize@CWorld@@QAEXJ@Z	pdb	symbol map P2: byt,ref	CODEX
+004ae9c0	?WaitForSync@CNetworkClient@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+0057a5a5	?ResetDeathRecoverMarkerNameToDefault@CTCHeroStats@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+0057a5b6	?ResetWhetherToFailQuestOnDeathToDefault@CTCHeroStats@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	pdb	symbol map P1: ref	CODEX
+005bc58b	?UpdateLayout@CTCInventoryBase@NInventory@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+005fad30	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+006b8300	?CancelRadialBlurFade@CEnvironmentSpellEffectInterpolator@@QAEXXZ	pdb	symbol map P1: ref	CODEX
+0078be40	?GetBerserkDamageToMeMultiplier@CTCBerserk@@QBEMXZ	pdb	symbol map P1: ref	CODEX
+0078be50	?GetBerserkDamageToEnemyMultiplier@CTCBerserk@@QBEMXZ	pdb	symbol map P1: ref	CODEX
+009ac9e0	?ScrambleDefs@CDefinitionManager@@QAEX_N@Z	pdb	symbol map P1: ref	CODEX
+009cbee0	?ClearInfo@CBankFileEntryUpdateData@@QAEXXZ	pdb	symbol map P2: byt,cf,cdxr	CODEX
+009fc160	?IncrementFrameCounter@CResourceList@@QAEXK@Z	pdb	symbol map P1: ref	CODEX
+00a23f00	?IsCombinationAnimation@C3DAnimationInfo@@QBE_NXZ	pdb	symbol map P2: byt,ref,cdxr	CODEX
+00b5ec90	?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ	pdb	symbol map P2: byt,cf,cdxr	CODEX
+00bd9ae0	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	pdb	symbol map P1: ref	CODEX
+00bd9b50	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	pdb	symbol map P1: ref	CODEX

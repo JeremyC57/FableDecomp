@@ -1,0 +1,9 @@
+address	new_symbol	basis	evidence	lane
+00c18e20	?Add@PKCTRRedblackTree@@UAEXPAX0@Z	string:0x012B2E98 ".\PKCTRRedblackTree.cpp"	Slot 5 at 012b2f0c. Inserts a new value at its sorted position. The declaration follows libpk/PKCTRList.h.	CODEX
+00c19340	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z	string:0x012B2E98 ".\PKCTRRedblackTree.cpp"	Slot 6 at 012b2f0c. Searches by value and removes the matching entry. The declaration follows libpk/PKCTRList.h.	CODEX
+00c19640	?Free@PKCTRAllocator@@UAEXPAX@Z	string:0x012B2E98 ".\PKCTRRedblackTree.cpp"	Slot 0 at 012b2f60. Deletes the supplied block. The allocator in 00c18e20 and 00c19340 declares this slot.	CODEX
+00c19650	?Allocate@PKCTRAllocator@@UAEPAXXZ	string:0x012B2E98 ".\PKCTRRedblackTree.cpp"	Slot 1 at 012b2f60. Allocates 20 bytes, the size of one tree node. The allocator in 00c18e20 declares this slot.	CODEX
+00c322e0	?Remove@PKCTRArray@@UAEXPAX0@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	Slot 6 at 012b4e80. Searches by value and removes the matching entry. The declaration follows libpk/PKCTRList.h.	CODEX
+00c32470	?Find@PKCTRArray@@UAEPAXPAXPBX@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	Slot 7 at 012b4e80. Searches by the value comparison pair in slots 0 and 1. The declaration follows libpk/PKCTRList.h.	CODEX
+00c324b0	?FindByKey@PKCTRArray@@UAEPAXPAXPBX@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	Slot 8 at 012b4e80. Searches by the key comparison pair in slots 2 and 3. The declaration follows libpk/PKCTRList.h.	CODEX
+00c32cd0	?Add@PKCTRArray@@UAEXPAX0@Z	string:0x012B4E4C ".\PKCTRArray.cpp"	Slot 5 at 012b4e80. Inserts a new value at its sorted position. The declaration follows libpk/PKCTRList.h.	CODEX

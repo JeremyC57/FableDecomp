@@ -1,0 +1,2 @@
+address	unit	reason
+008000b0	group:CClass_008000b0	Hidden-return wrapper over the first word only. No code caller. Both apparent pointer hits are numeric data, with no retail vtable or owner.

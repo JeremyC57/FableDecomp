@@ -1,0 +1,4 @@
+address	unit	reason
+00be8df0	group:CPackedNormalOwner_00be8df0	The body stores the packed word through this and returns a reference. Both candidate PDB PackVertexNormal methods return a word by value. No caller or pointer proves the owner.
+00bef9c0	group:CEntryTable_00befbc0	The only caller is 00befbc0. The insert size and two data shapes do not uniquely identify the vector element.
+00befbc0	group:CEntryTable_00befbc0	The 8-byte key and 20-byte value do not prove the two template arguments. No direct retail caller or absolute reference supplies an owner.

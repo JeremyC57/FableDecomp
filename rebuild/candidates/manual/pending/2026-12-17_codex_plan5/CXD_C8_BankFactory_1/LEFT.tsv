@@ -1,0 +1,19 @@
+address	unit	reason
+00c08d40	group:CSystem	Pass 33 g14 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. New slot 10 decision with SBankRequest evidence supersedes SoundSystem LEFT. Prior g14 reachable pick-any mismatch still needs a new proof of all copies.
+00c16c10	module:C8:0x00C1xxxx	00c16f00 tests full EAX and shares the long implementation. Align the private ESI helper with that caller before rebuilding.
+00c16ce0	module:C8:0x00C1xxxx	Align the standalone settings model with the SBankRequest passed through 00c16d90. Verify private ESI settings and ret 4.
+00c16d90	module:C8:0x00C1xxxx	Coordinate log and bank parameter order with 00c174a0 and preserve the ret 8 body in the shared wrapper source.
+00c16f00	module:C8:0x00C1xxxx	ONE_ADDRESS on ReadDeferredBank at 01211dc1 and 01211e45. Retain the landed self name and resolve the shared emitted symbol before changing the caller.
+00c17400	module:C8:0x00C1xxxx	Keep the current parent name and reconcile the false track-node binder in 00c174a0 with CBankData and SBankRequest.
+00c174a0	module:C8:0x00C1xxxx	Align both private parameter orders with the 00c17640 caller. The three dependent EH rows name the lookup-table callee.
+00c17640	module:C8:0x00C1xxxx	Coordinate PKCFileManager and CScriptHost with the 00c08d40 load descriptor and prove all emitted copies in the shared translation unit.
+01210a94	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01210a9f	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01210aad	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01210ab8	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01210ac3	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01210ace	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01210af0	group:CSystem	Regrade this unwind record with 00c08d40 after the g14 emitter conflict is resolved.
+01211e57	module:C8:0x0121xxxx	Regrade this unwind record with 00c174a0 after the .lut binder and file model are aligned.
+01211e62	module:C8:0x0121xxxx	Regrade this unwind record with 00c174a0 after the .lut binder and file model are aligned.
+01211e6d	module:C8:0x0121xxxx	Regrade this unwind record with 00c174a0 after the .lut binder and file model are aligned.

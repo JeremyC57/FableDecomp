@@ -1,0 +1,9 @@
+address	unit	reason
+004301c9	group:ListNodeOwner_004301c9	See later CXD_C10_EngineContainers_1 (proposal only). Original hold. The allocator and tree base path through 0043024e establishes a tree constructor. No typed caller identifies the pair.
+004ab470	group:CLevitatedItemList	See later CXD_D12_QuestData_1 (proposal only). Original hold. LevitatingItems is list<CThing*> at 004de6b6. ONE_ADDRESS reserves that constructor at 004ac030 in UpdateRegionLoad. Establish which caller inlines the list wrapper before choosing the base constructor.
+00640460	group:CComponentListOwner_00640460	The component loop has no incoming binder identifying its owner or the component type.
+00a21250	group:CListMember_00a21250	The deleting destructor at 00a22330 establishes a CSB subclass with a list at +18h. Its element type remains unknown.
+00ac2a30	group:CTreeNode_00ac2a30	The recursive node teardown has only a self edge. Child offsets alone do not prove the class.
+00b98230	group:CEntryListOwner_00b98230	The map member at offset four holds counted scene map pointers. No caller identifies the deleting destructor owner.
+00bf6640	group:Native::Tree	No typed caller establishes the owner or child type for this tree traversal.
+00bf7100	group:Native::Tree	The outgoing draw call at 00b8d420 does not prove the tree owner or the reference parameter type.

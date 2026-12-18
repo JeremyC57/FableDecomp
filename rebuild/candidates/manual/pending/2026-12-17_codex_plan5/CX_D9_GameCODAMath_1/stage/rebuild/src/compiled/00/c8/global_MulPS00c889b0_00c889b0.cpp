@@ -7,9 +7,12 @@
 
 class F32vec4 { public: __m128 m; };
 
-F32vec4 __cdecl operator*(const F32vec4& a, const F32vec4& b)
+inline F32vec4 __cdecl operator*(const F32vec4& a, const F32vec4& b)
 {
     F32vec4 r;
     r.m = _mm_mul_ps(a.m, b.m);
     return r;
 }
+
+// Fidelity: scaffolding, not retail: reference the fvec.h inline so VC7.1 emits the same pick-any copy as CMixKernelsSSE.
+namespace { F32vec4 MixVectors(const F32vec4& a, const F32vec4& b) { return a * b; } }

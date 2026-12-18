@@ -1,0 +1,10 @@
+address	unit	reason
+00494430	module:D13:0x0049xxxx	Lane C header. Change the global no-op to private Update and exercise it with a receiver.
+00494440	group:CFrontendGameComponent_00494440	Lane C header. ChooseConnection uses four-byte connection records and the pointer at +1ech.
+00494460	module:D13:0x0049xxxx	Lane C header. Replace the global no-op with private ChooseConnectionTCPIP.
+00494470	group:CFrontendGameComponent_00494470	Lane C header. Private CreateConnection. Preserve both false-return tests.
+00494480	group:CFrontendGameComponent_00494480	Lane C header. Private JoinConnection. Preserve both false-return tests.
+00494490	group:CFrontendGameComponent_00494490	Lane C header. JoinSession is private and accepts long.
+004944a0	group:CFrontendGameComponent_004944a0	Lane C header. Private CreateSession. Preserve both false-return tests.
+004944b0	group:CFrontendGameComponent_004944b0	Lane C header. Private SendString. Preserve both false-return tests.
+004944e0	group:CFrontendGameComponent_004944e0	Lane C header. Verify native wchar_t decoration under catalog flags and preserve StringPos and overflow tests.

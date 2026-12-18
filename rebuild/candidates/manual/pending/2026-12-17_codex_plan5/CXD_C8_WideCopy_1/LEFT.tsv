@@ -1,0 +1,11 @@
+address	unit	reason
+00c167e0	module:C8:0x00C1xxxx	AudioStorage owns this caller of array operator[]. Rebuild with 00c168a0 after its proof lands.
+00c16800	group:CBaseIntelligentPointer_00c16900	AudioStorage owns this caller and the copy pair. Verify all three callers and the indexed wide array together.
+00c16890	group:CName	Coordinate UseInstance at 00c2d260 with StreamInstance and the wide getter return type.
+00c168a0	module:C8:0x00C1xxxx	Update the landed CASyncDecoder 00c47f10 string view and preserve this tail jump to 00c167e0.
+00c16900	group:CIntelligentPointer_00c16900	Wait for AudioStorage, then align both copy-construction sites and the linked unwind with the wide-string class.
+00c16950	group:CIntelligentPointer	Wait for AudioStorage and coordinate both record assignment callers, including StreamInstance 00c2d5e0.
+00c48770	group:CUnprovenDecoderRecord_00C48770	Requires the constructor at 00c16900 plus the queue Pop caller at 00c48e00. Preserve the 1ch-byte SOpenArgs layout.
+00c48d90	group:CPointerHolder_00c48d90	Align 00c167b0 with AudioInterfaces and use the same SOpenArgs model as 00c48770.
+00c49100	group:SDecoderMessage	Keep the existing queue Push spelling at 00c49010 and coordinate the name assignment with 00c16950.
+01211d52	group:CIntelligentPointer_00c16900	Regrade the unwind with its 00c16900 parent after AudioStorage.

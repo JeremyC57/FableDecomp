@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+0122fac8	??_7COk@NUISystem@@6BCActionParam@1@@	pdb	symbol map P1: ref	CODEX
+0122fad0	??_7COk@NUISystem@@6BCObserver@1@@	pdb	symbol map P1: ref	CODEX
+0122faf4	??_7COk@NUISystem@@6BCUIInterface@1@@	pdb	symbol map P1: ref	CODEX
+0124a968	??_7CRedefinerList@NUISystem@@6BCActionParam@1@@	pdb	NUISystem_CRedefinerList.h and NUISystem_CComponent.h. Constructor and deleting destructor both store this CActionParam table at +0x18. Slot 0 leads to 00557360.	CODEX
+0124a970	??_7CRedefinerList@NUISystem@@6BCObserver@1@@	pdb	NUISystem_CRedefinerList.h and NUISystem_CComponent.h. Constructor and deleting destructor both store this CObserver table at +4. Slot 0 leads to 00557360.	CODEX
+0124a994	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@	pdb	NUISystem_CRedefinerList.h and NUISystem_CComponent.h. Constructor and deleting destructor both store this CUIInterface table at +0. Slot 0 leads to 00557360.	CODEX
+00556930	?FindRedefinerForAlias@CRedefinerList@NUISystem@@IBEPAVCKeyRedefiner@2@W4EGameAction@@AAV?$list@PAVCKeyRedefiner@NUISystem@@V?$allocator@PAVCKeyRedefiner@NUISystem@@@std@@@std@@W4EGameActionSubType@32@@Z	pdb	GenerateListItems at 00556a40 binds the PDB name and defines the same alias search over action and subtype. NUISystem_CRedefinerList.h declares the protected const member.	CODEX

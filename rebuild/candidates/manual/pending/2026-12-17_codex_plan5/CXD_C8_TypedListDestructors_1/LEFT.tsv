@@ -1,0 +1,9 @@
+address	unit	reason
+00c0f4d0	group:CBase_012b1ab0	See later CXD_D8_HostLists_1 (proposal only). Original hold. Tables 012b2440 and 012b2560, cleanup 01211260. Host +38h has the same container shape as three typed siblings. No independent source for its item type.
+00c2acd0	group:CBase_012b1ab0	Tables 012b4388 and 012b4268, cleanup 01213770. The CSoundResource specialization would give the same destructor symbol as 00c452c0. The owner tables identify the use but supply no distinct item spelling.
+00c2ace0	group:CBase_012b1ab0	Tables 012b43d0 and 012b42b0, cleanup 01213790. The CResourceEntry specialization would give the same destructor symbol as 00c2acf0, 00c37460. The owner tables identify the use but supply no distinct item spelling.
+00c2acf0	group:CBase_012b1ab0	Tables 012b4418 and 012b42f8, cleanup 012137b0. The CResourceEntry specialization would give the same destructor symbol as 00c2ace0, 00c37460. The owner tables identify the use but supply no distinct item spelling.
+00c2bfa0	group:CBase_012b1ab0	Tables 012b45a0 and 012b4510, cleanup 012138f0. The CSoundEmitter specialization would give the same destructor symbol as 00c2c0c0. The owner tables identify the use but supply no distinct item spelling.
+00c2c0c0	group:CBase_012b1ab0	Tables 012b4558 and 012b45e8, cleanup 012138b0. The CSoundEmitter specialization would give the same destructor symbol as 00c2bfa0. The owner tables identify the use but supply no distinct item spelling.
+00c37460	group:CBase_012b1ab0	Tables 012b5238 and 012b51f0, cleanup 01214640. The CResourceEntry specialization would give the same destructor symbol as 00c2ace0, 00c2acf0. The owner tables identify the use but supply no distinct item spelling.
+00c452c0	group:CBase_012b1ab0	Tables 012b7c58 and 012b7ce8, cleanup 012154a0. The CSoundResource specialization would give the same destructor symbol as 00c2acd0. The owner tables identify the use but supply no distinct item spelling.

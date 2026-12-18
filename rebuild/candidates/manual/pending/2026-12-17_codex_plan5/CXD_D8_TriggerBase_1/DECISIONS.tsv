@@ -1,0 +1,13 @@
+address	new_symbol	basis	evidence	lane
+00c19e90	?Visit@CTextEventTriggerVisitor@@UAEXPAUCItem@@@Z	one-source:00c19d90, FableWin 70c2b and Ego_r 62cff	Slot 0 of 012b2f88 reads CItem slots 1 and 2 and passes both values to CCallback slot 1 TextEventTrigger(unsigned int, const char*). Both PDBs return void.	CODEX
+00c19f00	??1CTextEventTriggerVisitor@@UAE@XZ	one-source:012b2f88 and 00c19f20	The text visitor deleting slot calls this body to restore 012b260c, the common CItemVisitor table.	CODEX
+00c19f10	??1CNumericEventTriggerVisitor@@UAE@XZ	one-source:012b2f90 and 00c19f40	The numeric visitor deleting slot calls this body to restore 012b260c. Slot 0 forwards the key to NumericEventTrigger.	CODEX
+00c19f60	??1PKCFileManager@@UAE@XZ	one-source:libpk/PKCFileManager.h	Restores 012b2fb8. The default manager destructor at 00c1a230 restores the same abstract Open and deleting destructor table.	CODEX
+00c19f70	??_GPKCFileManager@@UAEPAXI@Z	compiler	Slot 1 of 012b2fb8 restores the PKCFileManager base table and conditionally frees the object using the low flag.	CODEX
+00c19f90	?GetUnitSize@PKCDefaultFileManager@@QAEKXZ	one-source:00c32f30 and 00c32f60	Returns +84h. CDefaultAudioFile slot 2 forwards to this member and Read multiplies the requested count by that result.	CODEX
+00c1abb0	?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z	one-source:libpk/PKCFileManager.h and 012b30e4 slot 0	Calls 00c1a510 on the path, constructs a CDefaultAudioFile through 00c32fc0 with manager and key and returns the audio file interface.	CODEX
+00c1ac40	??0PKCDefaultFileManager@@QAE@K@Z	one-source:00c094a0, 00c19f90 and 00c32f60	The default path supplies one. The constructor stores it at +84h and the default file scales read counts by that word through GetUnitSize.	CODEX
+00c1b990	??1PKCFileManagerAdapter@@UAE@XZ	one-source:012b3224 slot 1 and 00c1b950	Constructor 00c1b950 installs the adapter table whose deleting slot 00c1b970 directly calls this body at 00c1b973. Restores PKCFileManager table 012b2fb8.	CODEX
+012b2f88	??_7CTextEventTriggerVisitor@@6B@	one-source:00c19d90 and 00c19e90	GetEventTriggers passes this visitor to the name index at dispatcher +10h. Its slot 0 calls TextEventTrigger.	CODEX
+012b2f90	??_7CNumericEventTriggerVisitor@@6B@	one-source:00c19d90 and 00c19ee0	GetEventTriggers passes this visitor to the id index. Slot 0 reads the item id and calls CCallback slot 0 NumericEventTrigger(unsigned int).	CODEX
+012b2fb8	??_7PKCFileManager@@6B@	one-source:libpk/PKCFileManager.h	The abstract table has pure Open followed by 00c19f70. Restored at 00c19f60 and during teardown at 00c1a230.	CODEX

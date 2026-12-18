@@ -1,0 +1,11 @@
+address	unit	reason
+00c25a20	group:PKCTimerManager	Coordinate worker types and the timer vtable with the thread constructor and destructor.
+00c25b10	group:CTimerHost	Coordinate worker types and the timer vtable with the thread constructor and destructor.
+00c354a0	group:CInputObject_00c48290	Parked D4 wrapper 00c259c0 and the 00c25c20 and 00c48290 callers require the same destructor.
+00c355e0	group:CWorkerThread_00c355e0	ThreadCompletion changes the thread entry and package 02 uses this constructor at 00c48640.
+01213262	group:CTimerHost	Dependent unwind record. Regrade with its parent after the shared worker changes.
+0121326d	group:CTimerHost	Dependent unwind record. Regrade with its parent after the shared worker changes.
+012143c0	group:CInputObject_00c48290	Dependent unwind record. Regrade with its parent after the shared worker changes.
+012143e7	group:CWorkerThread_00c355e0	Dependent unwind record. Regrade with its parent after the shared worker changes.
+012143f2	group:CWorkerThread_00c355e0	Dependent unwind record. Regrade with its parent after the shared worker changes.
+012b3fa0	module:D2:0x012Bxxxx	Emit and prove the single-slot table with the 00c25a20 constructor port.

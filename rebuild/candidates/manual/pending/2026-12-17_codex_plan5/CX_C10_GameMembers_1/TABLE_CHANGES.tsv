@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	0067f6e0	0067f6e0	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 0067f6e0
+add	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00b0a110	00b0a110	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 00b0a110
+add	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	00b0f8c0	00b0f8c0	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 00b0f8c0
+add	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	00b15ad0	00b15ad0	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 00b15ad0
+add	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ff50	00b1ff50	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 00b1ff50
+add	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	00bb8090	00bb8090	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 00bb8090
+add	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	00be5d20	00be5d20	respell_batch CX_C10_GameMembers_1: the PDB spelling, bound by 00be5d20

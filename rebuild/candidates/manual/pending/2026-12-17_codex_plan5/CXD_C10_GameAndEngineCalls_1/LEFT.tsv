@@ -1,0 +1,8 @@
+address	unit	reason
+008f8160	group:CClass_008f8160	The +38 index test has one possible branch at 0083ea46 but no confirming class layout or slot.
+009ee100	group:N009efa50	The overflow caller 009efa50 names only Element. The fill stride alone cannot prove CGenericVar.
+009eea90	group:CBase_0099eae0_Derived_009eea90	FableWin has both const and mutable CCharString pair destructors at 030bbc60 and 030ac4c0. No caller identifies either key qualification.
+00a0bac0	group:CSoundBankLH	Both sites pass a manager but CSoundBankLH.h stores CSoundSystem*. The debug record does not distinguish the two pointer contracts.
+00abea40	group:CRetailVector_pod8	P2 caller 00ac41d0 models an eight-byte simulation entry. No independently proven type name for the vector element.
+00b95f60	module:C10:0x00B9xxxx	Both copy callers still model an unresolved counted pointee. The eight-byte pair is not an element identity.
+00bf5fe0	group:CBoxedWaterPatchVector	The water renderer at 00bf44a0 identifies the 28-byte record but the local boxed patch name and exact scope lack a typed witness.

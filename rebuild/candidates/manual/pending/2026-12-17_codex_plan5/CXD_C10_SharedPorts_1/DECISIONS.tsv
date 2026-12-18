@@ -1,0 +1,17 @@
+address	new_symbol	basis	evidence	lane
+0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	pdb	symbol map P2: byt,ref,cdxr	CODEX
+004858b7	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	pdb	symbol map P2: ref,fwe	CODEX
+004e1b08	?_Tidy@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@IAEXXZ	pdb	symbol map P1: ref	CODEX
+0065fefc	?clear@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ	pdb	symbol map P2: ref,fwe	CODEX
+00805890	??0CThingFilter_IsValidTargetForPlayerCreature@?A0x58ed6966@@QAE@ABVCThingPlayerCreature@@PBVCThing@@@Z	pdb	symbol map P1: cf,cdxr	CODEX
+0082fec0	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	pdb	symbol map P1: ref,cdxr	CODEX
+00838a30	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	pdb	symbol map P1: ref,prop	CODEX
+008aee60	??$GetDef@VCCombatDialogueDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatDialogueDef@@@@@Z	pdb	symbol map P1: cf	CODEX
+00925780	??0CCreatureAction_KrakenHighAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	pdb	symbol map P1: cf,cdxr	CODEX
+009259b0	??0CCreatureAction_KrakenRoarOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	pdb	One-PDB FableWin 02c5f4d0. Caller 00924b90 binds the reference form modulo its anonymous namespace hash. The action constructor uses OUT_OF_ROAR.	CODEX
+00a2b6f0	??1CMeshData@C3DMeshInfo@@UAE@XZ	pdb	symbol map P1: ref	CODEX
+00a663d0	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ	pdb	symbol map P1: cf,cdxr	CODEX
+00bbf1c0	??1CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAE@XZ	pdb	symbol map P1: ref	CODEX
+00bfc410	??1CPatchTesselationEdgeStrip@@UAE@XZ	pdb	symbol map P2: byt,ref	CODEX
+00f359f0	?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z	pdb	symbol map P1: ref	CODEX
+00b9d650	?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z	pdb	Ego_r 00a54a00 and FableWin 02e9c180. Forwarder 00b31ff0 supplies the static mesh manager at +0x280 and the handle whose Data lives at +4. The target stores the alpha byte at +0x27.	CODEX

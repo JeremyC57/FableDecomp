@@ -1,0 +1,8 @@
+address	unit	reason
+009c1ac0	module:D13:0x009Cxxxx	Two unreferenced CQuickDrawTriInfo destruction bodies. The ordinary destructor cannot be assigned uniquely. Only 009c20c0 has the deleting flag.
+009c2200	module:D13:0x009Cxxxx	Unreferenced 12-byte list sentinel constructor. No typed caller distinguishes these identical implementations.
+009c2520	module:D13:0x009Cxxxx	Two unreferenced CQuickDrawTriInfo destruction bodies. The ordinary destructor cannot be assigned uniquely. Only 009c20c0 has the deleting flag.
+009c2540	module:D13:0x009Cxxxx	Unreferenced 12-byte list sentinel constructor. No typed caller distinguishes these identical implementations.
+009c67b0	module:D13:0x009Cxxxx	Unreferenced 12-byte list sentinel constructor. No typed caller distinguishes these identical implementations.
+009c6b60	module:D13:0x009Cxxxx	Unreferenced 12-byte list sentinel constructor. No typed caller distinguishes these identical implementations.
+009c97a0	group:CStringOwner_009c97a0	A CCharString member at +4 alone does not identify the class. No retail caller.

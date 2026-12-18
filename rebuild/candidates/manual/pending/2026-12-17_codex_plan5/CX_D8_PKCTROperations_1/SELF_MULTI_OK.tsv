@@ -1,0 +1,13 @@
+symbol	address	reason
+?Add@PKCTRRedblackTree@@UAEXPAX0@Z	00c18e20	PLAN5 section 0.4. The parent 00c18e20 and its existing unwind rows keep sharing its symbol.
+?Add@PKCTRRedblackTree@@UAEXPAX0@Z	01212080	PLAN5 section 0.4. The parent 00c18e20 and its existing unwind rows keep sharing its symbol.
+?Add@PKCTRRedblackTree@@UAEXPAX0@Z	01212088	PLAN5 section 0.4. The parent 00c18e20 and its existing unwind rows keep sharing its symbol.
+?Remove@PKCTRRedblackTree@@UAEXPAX0@Z	00c19340	PLAN5 section 0.4. The parent 00c19340 and its existing unwind rows keep sharing its symbol.
+?Remove@PKCTRRedblackTree@@UAEXPAX0@Z	012120c6	PLAN5 section 0.4. The parent 00c19340 and its existing unwind rows keep sharing its symbol.
+?Remove@PKCTRArray@@UAEXPAX0@Z	00c322e0	PLAN5 section 0.4. The parent 00c322e0 and its existing unwind rows keep sharing its symbol.
+?Remove@PKCTRArray@@UAEXPAX0@Z	012141e0	PLAN5 section 0.4. The parent 00c322e0 and its existing unwind rows keep sharing its symbol.
+?Remove@PKCTRArray@@UAEXPAX0@Z	012141e8	PLAN5 section 0.4. The parent 00c322e0 and its existing unwind rows keep sharing its symbol.
+?Add@PKCTRArray@@UAEXPAX0@Z	00c32cd0	PLAN5 section 0.4. The parent 00c32cd0 and its existing unwind rows keep sharing its symbol.
+?Add@PKCTRArray@@UAEXPAX0@Z	012142a2	PLAN5 section 0.4. The parent 00c32cd0 and its existing unwind rows keep sharing its symbol.
+?Add@PKCTRArray@@UAEXPAX0@Z	012142aa	PLAN5 section 0.4. The parent 00c32cd0 and its existing unwind rows keep sharing its symbol.
+?Add@PKCTRArray@@UAEXPAX0@Z	012142b2	PLAN5 section 0.4. The parent 00c32cd0 and its existing unwind rows keep sharing its symbol.

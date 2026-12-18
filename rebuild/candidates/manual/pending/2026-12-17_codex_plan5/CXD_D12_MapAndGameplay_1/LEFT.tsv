@@ -1,0 +1,15 @@
+address	unit	reason
+00800c90	group:CStorage_00800c90	The route vector of nine-byte pairs at 00800ca0 is a good lead. This orphaned free of the first word cannot distinguish _M_clear from a vector storage destructor.
+00822690	group:CStringOwner_00822690	One string at +10h in the map file unit. No caller or other member establishes the record.
+00827e20	module:D13:0x0082xxxx	Two identical 12-byte list sentinels near the region code. No neighboring destructor jump or caller identifies the type and base versus outer order.
+00828c20	module:D13:0x0082xxxx	Two identical 12-byte list sentinels near the region code. No neighboring destructor jump or caller identifies the type and base versus outer order.
+0082f020	group:CRemovalTable_0082f020	Same untyped iterator removal as 0082efe0 and 0082f2d0. No edge separates the script brush trees or establishes the element type.
+0082f350	group:CRemovalTable_0082f350	Same untyped iterator removal as 0082efe0 and 0082f2d0. No edge separates the script brush trees or establishes the element type.
+00850800	group:CClass_00850800	Reads a pointer array at +1f0h. Apparent references at 012ae594 and 012ae994 are part of matching sequences of numeric data, with no code or type evidence.
+00869fa0	group:CStringOwner_00869fa0	CCharString at +0. The nearby skeletal morph pair fill at 0086a3f0 uses POD assignment, without a string operation. No unique record is established.
+00883450	group:CRemovalTable_00883450	There are two trees at 008833c0 and 008833f0. Both the thing bypass map and stack entry set fit iterator removal and the neighboring lower bounds compare unsigned keys.
+00883a30	group:CIntelligentPointer_01238c6c	The apparent CIntelligentPointer<CThing> constructors are already represented at 004a96f0 and 004b6830. The reused table cannot separate another specialization from an inlined wrapper.
+008840b0	group:CIntelligentPointer_01238c6c	The apparent CIntelligentPointer<CThing> constructors are already represented at 004a96f0 and 004b6830. The reused table cannot separate another specialization from an inlined wrapper.
+0088c440	module:D13:0x0088xxxx	Raw caller 0088c6b0 only forwards the category and distance pointer. This copies 12 bytes, incompatible with the eight-byte CAIBrain state group pairs at 0088c970.
+008aae60	group:CScriptThing_Owner_Retail	Read +7ch and +38h. The CScriptThing comparison at 008aae40 does not establish either receiver or return type. No direct callers.
+008aae70	group:CScriptThing_Owner_Retail	Read +7ch and +38h. The CScriptThing comparison at 008aae40 does not establish either receiver or return type. No direct callers.

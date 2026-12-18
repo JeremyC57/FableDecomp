@@ -1,0 +1,26 @@
+address	unit	reason
+00c200d0	group:SPair_00c200d0	Align the named constructor with HashedItems and ItemRoots. Wait for D4 wrapper 00c200b0 and P3 at the member table.
+00c20150	group:SPair_00c20150	Preserve the named item class from HashedItems and the 00c34b80 CEntryList destructor. Wrapper 00c20130 is parked D4.
+00c201d0	group:SPair_00c201d0	Preserve the named item class from HashedItems and the 00c34e60 CRowTable destructor. Wrapper 00c201b0 is parked D4.
+00c349c0	group:CVtable_012b4fbc	CProfile at 012b4fbc conflicts with both PDB layouts. Resolve with P3 before changing this restoring destructor or the D4 wrapper 00c34b00.
+00c34a10	group:CVtable_012b4fbc	Wait for P3 ownership resolution at 012b4fbc. Port the Add binder at 00c42b50 with TableLookup.
+00c34a40	group:CClass_00c34a40	Wait for P3 at 012b4fbc. Align the inner count with Coda3DSource LEFT 00c42ac0.
+00c34a50	group:CVtable_012b4fbc	Wait for P3 at 012b4fbc. The pointer array count shares 00c42ac0 with the grid implementation.
+00c34a70	group:CClass_00c34a70	P3 has the table at 012b4fbc and P2 has the inner accessor 00c42ab0. Resolve both before changing this forwarder.
+00c34a80	group:CClass_00c34a80	P3 has both the table at 012b4fbc and inner selector 00c42a70.
+00c34a90	group:CClass_00c34a90	P3 has both the table at 012b4fbc and RemoveAt at 00c42b80.
+00c34b30	group:N_00c34b30::CMember8	Align both constructor callers 00c1f8a0 and 00c1fd60 with the shared table and ItemRoots, KeyedItems and HashedItems.
+00c34b80	group:CEntryList	Retain ??1CEntryList@@UAE@XZ. ONE_ADDRESS at 01214360 and parked D4 wrapper 00c34cb0.
+00c34dd0	group:N_00c34dd0::CMember8	Align both constructor callers 00c1f960 and 00c1fe00 with the shared table and ItemRoots, KeyedItems and HashedItems.
+00c34e60	group:CRowTable	Retain ??1CRowTable@@UAE@XZ. ONE_ADDRESS at 01214380 and 01214388 and parked D4 wrapper 00c350d0.
+00c42a60	group:CPlaybackEntry	P3 has one constructor caller 00c34aa0. Preserve the 00c34f30 spelling in TableLookup.
+00c42b50	group:CPlaybackEntry	Reconcile the variation path and TableLookup binder at 00c34f30 on the same CPlaybackEntry row model.
+012128a0	group:SPair_00c200d0	Regrade the unwind with parent 00c200d0 after wrapper disposition.
+012128a8	group:SPair_00c200d0	Regrade the unwind with parent 00c200d0 after wrapper disposition.
+012128c0	group:SPair_00c20150	Regrade the unwind with parent 00c20150 after wrapper disposition.
+012128c8	group:SPair_00c20150	Regrade the unwind with parent 00c20150 after wrapper disposition.
+012128e0	group:SPair_00c201d0	Regrade the unwind with parent 00c201d0 after wrapper disposition.
+012128e8	group:SPair_00c201d0	Regrade the unwind with parent 00c201d0 after wrapper disposition.
+01214330	group:CVtable_012b4fbc	Regrade the unwind with 00c349c0 after P3 resolves the table owner.
+012b4fec	group:CEntryList	Keep CEntryList consistent at constructor 00c34b30, destructor 00c34b80 and the TableLookup overrides.
+012b501c	group:CRowTable	Keep CRowTable consistent at constructor 00c34dd0, destructor 00c34e60 and the TableLookup overrides.

@@ -1,0 +1,15 @@
+address	unit	reason
+005d839d	module:D13:0x005Dxxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005d8517	group:CRetailList_CWideString	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005db6b0	module:C10:0x005Dxxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e07f0	module:C10:0x005Exxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e0ab0	group:CSharedOwner_005e0ab0	The two plain destructors 005e0ab0 and 005e1790 release identical string and intrusive-pointer fields. The const-key pair already has a home at 005e0a80 and neither twin has a typed caller to isolate the mutable-key pair.
+005e0d80	module:C10:0x005Exxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e0de0	group:CCountedDataOwner005e0de0	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e0fa0	module:C10:0x005Exxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e1790	group:CSharedOwner_005e1790	The two plain destructors 005e0ab0 and 005e1790 release identical string and intrusive-pointer fields. The const-key pair already has a home at 005e0a80 and neither twin has a typed caller to isolate the mutable-key pair.
+005e26e0	module:C10:0x005Exxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e2e00	module:C10:0x005Exxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e2e50	module:C10:0x005Exxxx	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005e8dd0	group:CRemovalTable_005e8dd0	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.
+005ed260	group:CClass_005ed260	Decision only. Coordinate P2 and P3 callers and the shared animation binder, then refresh reservations and tracker before proof.

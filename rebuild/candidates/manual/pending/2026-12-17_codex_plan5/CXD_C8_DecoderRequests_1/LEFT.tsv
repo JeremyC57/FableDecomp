@@ -1,0 +1,36 @@
+address	unit	reason
+00c47eb0	group:C00c47eb0	Coordinate all five request builders and the Run binder after package 02.
+00c47ec0	group:SDecoderRequest	Coordinate all five request builders and the Run binder after package 02.
+00c47ed0	group:SDecoderRequest	Coordinate all five request builders and the Run binder after package 02.
+00c47ee0	group:SDecoderRequest	Coordinate all five request builders and the Run binder after package 02.
+00c47ef0	group:SDecoderRequest	Coordinate all five request builders and the Run binder after package 02.
+00c47f00	group:CAIStateGroup_BirdFlyToFood_00c48300	Coordinate all five request builders and the Run binder after package 02.
+00c48220	group:CDecoderBase_00c48640	Coordinate the shared decoder lifetime and vtable with package 02, including cleanup binders 01214b09 and 012159e1.
+00c48290	group:CAInputProcess_00c48290	Coordinate the shared decoder lifetime and vtable with package 02, including cleanup binders 01214b09 and 012159e1.
+00c48300	group:CRequestPair	Coordinate all five request builders and the Run binder after package 02.
+00c483a0	group:CRegistry_00c38b20	Coordinate all five request builders and the Run binder after package 02.
+00c48430	group:SubListF2	P2 owns 00c38a20 which calls Exit on the stream decoder.
+00c484b0	group:CRequestPair	AudioStorage changes the string assignment in this parent. Keep that binding and regrade the cleanup.
+00c48560	group:CRegistry_00c38b20	Coordinate all five request builders and the Run binder after package 02.
+00c485e0	group:CDecoderBase_00c48640	Coordinate the shared decoder lifetime and vtable with package 02, including cleanup binders 01214b09 and 012159e1.
+00c48800	group:CScriptEntry_00c48800	Port the request mailbox with its package 02 ProcessMessage and Run callers. Preserve the hidden result pointer.
+00c48860	group:CMailbox_00c48860	Port the request mailbox with its package 02 ProcessMessage and Run callers. Preserve the hidden result pointer.
+00c62750	group:CPKDecompressedStream	Parked D4 deleting wrapper 00c48750 binds this destructor.
+00c62780	module:C9:0x00C6xxxx	Coordinate getter types with the Run caller in package 02.
+00c62790	group:CPKDecompressedStream	ONE_ADDRESS with truth-owned unwind record 01216430. Decision dropped.
+00c628c0	module:C9:0x00C6xxxx	Coordinate getter types with the Run caller in package 02.
+00c628f0	group:CPKDecompressedStream	Coordinate getter types with the Run caller in package 02.
+012157f0	group:CScriptEntry_00c48800	Dependent unwind record. Prove with its parent after package 02.
+01215810	group:CMailbox_00c48860	Dependent unwind record. Prove with its parent after package 02.
+01215818	group:CMailbox_00c48860	Dependent unwind record. Prove with its parent after package 02.
+01215820	group:CMailbox_00c48860	Dependent unwind record. Prove with its parent after package 02.
+01215943	group:CDecoderBase_00c48640	Dependent unwind record. Prove with its parent after package 02.
+0121594e	group:CDecoderBase_00c48640	Dependent unwind record. Prove with its parent after package 02.
+01215960	group:CAInputProcess_00c48290	Dependent unwind record. Prove with its parent after package 02.
+01215972	group:CRequestPair	Dependent unwind record. Prove with its parent after package 02.
+01215984	group:CRegistry_00c38b20	Dependent unwind record. Prove with its parent after package 02.
+01215996	group:SubListF2	Dependent unwind record. Prove with its parent after package 02.
+012159a8	group:CRequestPair	AudioStorage changes the string assignment in this parent. Keep that binding and regrade the cleanup.
+012159ba	group:CRegistry_00c38b20	Dependent unwind record. Prove with its parent after package 02.
+012159cc	group:CDecoderBase_00c48640	Dependent unwind record. Prove with its parent after package 02.
+012b8034	group:CScriptDefinitionManager_00c48220	One vtable installed by the base points to CASyncDecoder::Run. Resolve owner and emission before proposing the table symbol.

@@ -1,0 +1,27 @@
+address	unit	reason
+00c098c0	group:CTypedListBase	Shared T and D4 00c0a4f0. Keep the +4 getter specialization with BankLists.
+00c09b60	group:CTypedListBase	Shared T and D4 00c0a4b0. Keep the +0 getter specialization with BankLists.
+00c09db0	group:CSteeringContainerBase	Shared T and D4 00c0a530. Coordinate the host list front with PooledResources.
+00c0a400	group:CParam_012b1d44	Shared T and D4 00c0a430. Include PKCTRVisitors host ForEach and the adapter table together.
+00c0a660	group:CVtable_012b1c98	Coordinate PooledResources destructor, DispatcherLists allocator and the host list header.
+00c0b900	class:CString	Resolve the static member signature with the existing destructor and its callers.
+00c0ba40	group:CString	Keep self. Coordinate DefaultAllocator and the bank name cleanup paths.
+00c0dab0	group:CMemberN	Keep self. Reconcile item and record constructor copies with the bank processor and unwind helpers.
+00c0ddb0	class:CString	Keep long insertion caller 00c0df00 and formatting behavior.
+00c0de00	class:CString	Coordinate both unsigned insertion callers 00c0def0 and 00c0df10.
+00c0de50	class:CString	Reconcile both declarations of the old pointer helper at 00c0de50 and 00c0df20.
+00c11180	group:CLockedFlagOwner_00c11180	Reconcile CAudioParamBlock updates and the shared manager header with Mixer.
+00c111c0	group:CLockedFlagOwner_00c111c0	Coordinate Mixer 00c0ab60 and the pitch member of the shared manager header.
+00c12270	group:CPanel	Coordinate SoundPlayers eviction and EventPools 00c13620.
+00c153f0	group:CParam_012b28c8	Shared T and D4 00c15420. Include the CEvent ForEach adapter table.
+00c15a40	group:CAInputProcessBase_00c16130	Shared T. Align with StreamInstance destruction and music interface signatures.
+00c15a50	group:CVtable_012b2a40	Coordinate 012b2a40 and StreamInstance with the CMusicSystem declaration.
+00c21ea0	group:C	Shared C::Op with SoundPlayers 00c21e90. Coordinate 00c27a60 and CSoundEventSet.h.
+00c2eba0	group:CString	Recheck local string cleanup and both CBankProcessor unwind helpers before changing the calling convention.
+01210da0	group:CVtable_012b1c98	Unwind parent 00c0a660. Keep host list front 00c09db0 consistent.
+012116b3	group:CPanel	Unwind parent 00c12270. Follow the buffer argument.
+012b1d44	group:CParam_012b1d44	D6 slot 0 and D4 slot 1. Preserve VisitorAdapters and PKCTRVisitors.
+012b28c8	group:CParam_012b28c8	D6 slot 0 and D4 slot 1. Preserve VisitorAdapters and PKCTRVisitors.
+012b2a40	group:CAInputProcessBase_00c16130	Coordinate abstract table with the 13-slot interface and StreamInstance destruction.
+012b37dc	group:CListener_00c21ba0	Coordinate the sound event constructor and the deployed CVirtualPlayer declarations.
+012b4cc0	group:CThingGraphicByPassFlagState	Coordinate BankReaders 00c308f0, 00c30940 and 00c30dd0 with D4 00c30e70.

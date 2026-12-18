@@ -1,0 +1,6 @@
+address	from	to	self_leaf
+00c58630	standin	agree_descriptive	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z
+00c5e2b0	standin	agree_descriptive	?FrameLock@CSalOutputKS@@UAEPAXXZ
+00c5ee20	standin	agree_descriptive	?Release@CSalOutputNull@@UAEXXZ
+00c5ee60	standin	agree_descriptive	?FrameIsReady@CSalOutputNull@@UAE_NXZ
+00c5eeb0	standin	agree_descriptive	?FrameUnlock@CSalOutputNull@@UAEXPAX@Z

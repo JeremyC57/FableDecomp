@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	??8@YI_NABVCUnprovenKey_00c2c250@@0@Z	00c38360	00c2c250	Both item and key comparisons now call the emitter key operator.
+delete	??M@YI_NABVCUnprovenKey_00c2c250@@0@Z	00c38380	00c2c270	Both item and key comparisons now call the emitter key operator.
+delete	?Init1@COpinionState_00c37c90@@QAEXXZ	00c37ad0	00c37c90	respell_batch CX_C8_EmitterIndex_2: every binder of this spelling is respelt (00c37c90)
+delete	?PickDelay@CRandomDelay_00c2d100@@QAEJM@Z	00c2d100	00c61ca0	respell_batch CX_C8_EmitterIndex_2: every binder of this spelling is respelt (00c2d100,00c61ca0,00c62400)
+delete	?Stop@CTextSlider@@QAEXXZ	00c37ad0	00c37bf0	respell_batch CX_C8_EmitterIndex_2: every binder of this spelling is respelt (00c37bf0)
+add	??8@YI_NABVCEmitterKey@@0@Z	00c38360	00c2c250	Caller reference to renamed emitter method.
+add	??M@YI_NABVCEmitterKey@@0@Z	00c38380	00c2c270	Caller reference to renamed emitter method.
+add	?PickDelay@CEmitterDelay@@QAEJM@Z	00c2d100	00c61ca0	Caller reference to renamed emitter method.
+add	?SyncVoice3D@CSoundEmitter@@QAEXXZ	00c37ad0	00c37bf0	Caller reference to renamed emitter method.

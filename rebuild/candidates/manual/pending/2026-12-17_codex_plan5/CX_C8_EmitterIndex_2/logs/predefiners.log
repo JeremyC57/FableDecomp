@@ -1,0 +1,19 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled (/tmp/n2/orphans)
+  ??8@YI_NABVCEmitterKey@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??M@YI_NABVCEmitterKey@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefaultResponse@CSoundEmitter@@UAEMPAXPAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke@CEmitterCreateEntryVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke@CEmitterDeactivateVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Invoke@CEmitterDestroyEntryVisitor@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEqual@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyEqual@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsKeyLess@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLess@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PickDelay@CEmitterDelay@@QAEJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseA@CSoundEmitter@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseB@CSoundEmitter@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPosition@CSoundEmitter@@UAEXJABUSEmitterPosition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetScalar@CSoundEmitter@@UAEXJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SyncVoice3D@CSoundEmitter@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

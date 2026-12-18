@@ -1,0 +1,297 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h b/rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h
+index da163aa2b1..764080b552 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerParticleDecalGroup.h
+@@ -96,6 +96,12 @@ public:
+     unsigned char LandscapeDecalIndexBuffer[0x14];           // +0xc8 CIndexBuffer
+     unsigned char MeshDecalVertexBuffer[0x34];               // +0xdc CVertexBufferWin32
+     unsigned char MeshDecalIndexBuffer[0x14];                // +0x110 CIndexBuffer
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_SELFROWS_CX_C10_GameMembers_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00BB8090: ?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
++private:
++    void RenderMeshDecalStencilClear(class C3DVector const & minimum, class C3DVector const & maximum);
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CLandscapeBackgroundPatch.h b/rebuild/include/engine/CLandscapeBackgroundPatch.h
+index f68810737a..bac05234c1 100644
+--- a/rebuild/include/engine/CLandscapeBackgroundPatch.h
++++ b/rebuild/include/engine/CLandscapeBackgroundPatch.h
+@@ -145,6 +145,12 @@ public:
+     bool                            SharedIndexBuffer;       // +0x119
+     bool                            WaterOnlyPatch;          // +0x11a
+     bool                            IsDefaultSection;        // +0x11b
++#ifdef FABLE_RETAIL_CLANDSCAPEBACKGROUNDPATCH_SELFROWS_CX_C10_GameMembers_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x00BE5D20: ?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ
++public:
++    void RegisterForZSorting();
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveSphere_GetTypeAsString_0067f6e0.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveSphere_GetTypeAsString_0067f6e0.cpp
+index 0c24e30dee..e81fbdcb88 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveSphere_GetTypeAsString_0067f6e0.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveSphere_GetTypeAsString_0067f6e0.cpp
+@@ -9,13 +9,27 @@
+ // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is a class name, so this is that class's override of the virtual that returns the type as a string
+ // (the same shape as the PDB-named CConsoleVariable::GetTypeAsString @ 0x00413700); the manifest's
+ // `CActionDoCreatureAction::GetActionName` is the propagated family label and is NOT trusted.
+-#include "fable_string.h"
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATRADIUS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/C3DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/NHitLocations_CPhysicalPrimitiveSphere.h"
+ 
+-struct CPhysicalPrimitiveSphere_Methods {
+-    CCharString GetTypeAsString();
+-};
+ 
+-CCharString CPhysicalPrimitiveSphere_Methods::GetTypeAsString()
++class CCharString NHitLocations::CPhysicalPrimitiveSphere::GetToken() const
+ {
+     return CCharString("CPhysicalPrimitiveSphere", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b0/global_GetNameGenericParticleSystem_00b0f8c0.cpp b/rebuild/src/compiled/00/b0/global_GetNameGenericParticleSystem_00b0f8c0.cpp
+index 4d0f470df2..1a717391e1 100644
+--- a/rebuild/src/compiled/00/b0/global_GetNameGenericParticleSystem_00b0f8c0.cpp
++++ b/rebuild/src/compiled/00/b0/global_GetNameGenericParticleSystem_00b0f8c0.cpp
+@@ -8,13 +8,12 @@
+ // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+ // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+ // name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
+-#include "fable_string.h"
++#define FABLE_RETAIL_CPSCUPDATENORMAL_NO_CONTAINERS
++#define FABLE_RETAIL_CPSCUPDATENORMAL_ALLOC
++#include "engine/CPSCUpdateNormal.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_GenericParticleSystem();
+-};
+ 
+-CCharString global_Methods::GetName_GenericParticleSystem()
++class CCharString NParticleEngine::CPSCUpdateNormal::GetGUIName() const
+ {
+     return CCharString("Generic Particle System", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b0/global_GetNameSingleSprite_00b0a110.cpp b/rebuild/src/compiled/00/b0/global_GetNameSingleSprite_00b0a110.cpp
+index 41fa0c10c2..be28bcd30c 100644
+--- a/rebuild/src/compiled/00/b0/global_GetNameSingleSprite_00b0a110.cpp
++++ b/rebuild/src/compiled/00/b0/global_GetNameSingleSprite_00b0a110.cpp
+@@ -8,13 +8,50 @@
+ // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+ // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+ // name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
+-#include "fable_string.h"
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_TOC3DVECTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_SCALE
++#define FABLE_RETAIL_CPARTICLESYSTEM_SCALEPARTICLEDIMENSIONS_C2DVECTOR_INLINE
++#define FABLE_RETAIL_CPARTICLESYSTEM_UPDATE
++#define FABLE_RETAIL_CPARTICLESYSTEM_BOUNDING_TRANSFORM_PASS24
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CMATRIX3X4_PARTICLE_POINT
++#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMVECTOR
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CGRAPHICINFO_SPRITE
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE_ADDTOBOUNDS
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMDESC_GETUPDATEPARAM_NESTED
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_GETUPDATEPARAM
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSINGLESPRITE_ADDTOBOUNDINGSPHERE
++#define FABLE_RETAIL_CPSCSINGLESPRITE_MEMBERS
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CPARTICLESYSTEM_TRANSFORMPOSIFWORLDEND
++#define FABLE_RETAIL_CPARTICLESYSTEM_TRANSFORMPOSIFWORLDEND_INLINE
++#include "engine/CParticleSystem.h"
++#include "engine/CParticleUpdateParameters.h"
++#include "engine/CPSCSingleSprite.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_SingleSprite();
+-};
+ 
+-CCharString global_Methods::GetName_SingleSprite()
++class CCharString NParticleEngine::CPSCSingleSprite::GetGUIName() const
+ {
+     return CCharString("Single Sprite", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/global_GetNameDecalRenderer_00b1ff50.cpp b/rebuild/src/compiled/00/b1/global_GetNameDecalRenderer_00b1ff50.cpp
+index 3266067ffe..6e32b6b200 100644
+--- a/rebuild/src/compiled/00/b1/global_GetNameDecalRenderer_00b1ff50.cpp
++++ b/rebuild/src/compiled/00/b1/global_GetNameDecalRenderer_00b1ff50.cpp
+@@ -8,13 +8,26 @@
+ // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+ // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+ // name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPARTICLESYSTEM
++#define FABLE_RETAIL_CPARTICLESYSTEM_SCALE
++#define FABLE_RETAIL_CPARTICLESYSTEM_SCALEPARTICLEDIMENSIONS_FLOAT_INLINE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CPSCDECALRENDERER_CTOR
++#define FABLE_RETAIL_CPSCDECALRENDERER_ALLOC
++#include "fable_compiler.h"
+ #include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CPSCDecalRenderer.h"
++#include "engine/CParticleSystem.h"
++#include "engine/GFPackFloat.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_DecalRenderer();
+-};
+ 
+-CCharString global_Methods::GetName_DecalRenderer()
++class CCharString NParticleEngine::CPSCDecalRenderer::GetGUIName() const
+ {
+     return CCharString("Decal Renderer", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b1/global_GetNameGenericEmitter_00b15ad0.cpp b/rebuild/src/compiled/00/b1/global_GetNameGenericEmitter_00b15ad0.cpp
+index 049f19cdd4..b2c817fd2d 100644
+--- a/rebuild/src/compiled/00/b1/global_GetNameGenericEmitter_00b15ad0.cpp
++++ b/rebuild/src/compiled/00/b1/global_GetNameGenericEmitter_00b15ad0.cpp
+@@ -8,13 +8,22 @@
+ // from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
+ // @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the literal is not a class name (an action/event token), so the body is landed as a free-standing
+ // name getter; the manifest's `CActionDoCreatureAction::GetActionName` is the propagated family label.
++#define FABLE_RETAIL_CPSCEMITTERGENERIC_CTOR
++#define FABLE_RETAIL_CPSCEMITTERGENERIC_ALLOC
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCARDINALSPLINE_APPENDCONTROLPOINT
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CCardinalSpline.h"
++#include "engine/CPSCEmitterGeneric.h"
++#include "engine/GFDebugPDynamicCast.h"
+ 
+-struct global_Methods {
+-    CCharString GetName_GenericEmitter();
+-};
+ 
+-CCharString global_Methods::GetName_GenericEmitter()
++class CCharString NParticleEngine::CPSCEmitterGeneric::GetGUIName() const
+ {
+     return CCharString("Generic Emitter", -1);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_RenderMeshDecalStencilClear_00bb8090.cpp b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_RenderMeshDecalStencilClear_00bb8090.cpp
+index 9a7721ab5f..0e6f49e5c0 100644
+--- a/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_RenderMeshDecalStencilClear_00bb8090.cpp
++++ b/rebuild/src/compiled/00/bb/CEnginePrimitiveManagerParticleDecalGroup_RenderMeshDecalStencilClear_00bb8090.cpp
+@@ -15,9 +15,9 @@
+ //   block later.
+ // Layout: engine/CEnginePrimitiveManagerParticleDecalGroup.h (MeshDecalStencilClearVertexShader +0x64,
+ //   MeshDecalStencilClearPixelShader +0x8c).
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEDECALGROUP_SELFROWS_CX_C10_GameMembers_1
+ #include "fable_compiler.h"
+ #include "engine/CEnginePrimitiveManagerParticleDecalGroup.h"
+-
+ class C3DVector { public: float X, Y, Z; };
+ class C4DVector { public: float X, Y, Z, W; };
+ class CVertexShader;
+@@ -185,16 +185,13 @@ static FABLE_FORCEINLINE void SetState(CTrackedRenderState& state, unsigned long
+ 
+ extern unsigned short g_boxTriangleIndices[];        // 0x0139B488
+ 
+-struct CEnginePrimitiveManagerParticleDecalGroupMethods : CEnginePrimitiveManagerParticleDecalGroup {
+-    void RenderMeshDecalStencilClear(const C3DVector& minimum, const C3DVector& maximum);
+-};
+ 
+ // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+ //   0x00A0AF40 ?DrawAsIndexedTris@CRenderManagerCore@@QAEXPBXJJPAXJ@Z (was ?DrawAsIndexedTris@CRenderManagerCoreView@@QAEXPBXJJ0J@Z)
+ class CRenderManagerCore { public: void DrawAsIndexedTris(void const*, long, long, void*, long); };
+-void CEnginePrimitiveManagerParticleDecalGroupMethods::RenderMeshDecalStencilClear(const C3DVector& minimum,
+-                                                                                const C3DVector& maximum)
++
++void CEnginePrimitiveManagerParticleDecalGroup::RenderMeshDecalStencilClear(class C3DVector const & minimum, class C3DVector const & maximum)
+ {
+     NEngineInternal::GPShaderRenderManager->ApplyVertexShader(*(CVertexShader*)MeshDecalStencilClearVertexShader, false);
+     NEngineInternal::GPShaderRenderManager->ApplyPixelShader(*(const CPixelShader*)MeshDecalStencilClearPixelShader);
+@@ -215,4 +212,4 @@ void CEnginePrimitiveManagerParticleDecalGroupMethods::RenderMeshDecalStencilCle
+     };
+     NEngineInternal::GPShaderRenderManager->PrepareForRender(0);
+     reinterpret_cast<CRenderManagerCore*>(g_pRenderManagerCore)->DrawAsIndexedTris(corners, sizeof(C3DVector), 8, reinterpret_cast<void*>(g_boxTriangleIndices), 12);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RegisterForZSorting_00be5d20.cpp b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RegisterForZSorting_00be5d20.cpp
+index c9f82648c9..63c930712b 100644
+--- a/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RegisterForZSorting_00be5d20.cpp
++++ b/rebuild/src/compiled/00/be/CLandscapeBackgroundPatch_RegisterForZSorting_00be5d20.cpp
+@@ -6,18 +6,14 @@
+ //   (handle by reference, then the patch), on the renderer global 0x01436EA8.
+ // Layout: engine/CLandscapeBackgroundPatch.h (ZSorterHandle +0x100 agrees with retail).
+ // Shape: `push ecx` (the patch) then `add ecx,100h ; push ecx` (&ZSorterHandle), then the renderer into ecx.
++#define FABLE_RETAIL_CLANDSCAPEBACKGROUNDPATCH_SELFROWS_CX_C10_GameMembers_1
+ #include "engine/CLandscapeBackgroundPatch.h"
+-
+ class CEngineLandscapeRenderer { public:
+     void RegisterSubPatchForZSorting(long& handle, CLandscapeBackgroundPatch* patch);   // 0x00B67E30
+ };
+ namespace NEngineInternal { extern CEngineLandscapeRenderer* GPLandscapeRenderer; }   // 0x01436EA8 (Ego_r / FableWin / Ego_d PDB spelling)
+ 
+-struct CLandscapeBackgroundPatchMethods : CLandscapeBackgroundPatch {
+-    void RegisterForZSorting();
+-};
+-
+-void CLandscapeBackgroundPatchMethods::RegisterForZSorting()
++void CLandscapeBackgroundPatch::RegisterForZSorting()
+ {
+     NEngineInternal::GPLandscapeRenderer->RegisterSubPatchForZSorting(ZSorterHandle, this);
+-}
+\ No newline at end of file
++}

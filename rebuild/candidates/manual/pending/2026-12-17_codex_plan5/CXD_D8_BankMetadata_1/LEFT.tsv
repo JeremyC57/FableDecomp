@@ -1,0 +1,18 @@
+address	unit	reason
+00c088b0	group:CVtable_012b1b40	Coordinate the writer tables with the parked 00c09ae0 deleting wrapper and 00c09110 stack instance.
+00c08d20	group:CRequest_00c09110	Coordinate the writer tables with the parked 00c09ae0 deleting wrapper and 00c09110 stack instance.
+00c09110	group:CInventorySetup_00c09110	Slot 1 ExtractMetaData. Prior g17 reachable pick-any mismatch requires new proof with the adapter, base table and shared owner.
+00c09860	group:CVtable_012b1aa0	Coordinate the writer tables with the parked 00c09ae0 deleting wrapper and 00c09110 stack instance.
+00c09ad0	group:CRequest_00c09110	Coordinator disposition for shared T destructor and parked D4 caller 00c09ae0.
+00c17260	module:D8:0x00C1xxxx	Coordinate the parser and shared bank data model with both metadata callers.
+00c172f0	module:D8:0x00C1xxxx	Coordinate the parser and shared bank data model with both metadata callers.
+00c17820	group:CMessageEventThingFilter	Coordinate the parser and shared bank data model with both metadata callers.
+00c2ee80	group:CMessageEventThingFilter	Shared CBankData declaration and parser type must agree with 00c17940 and all list transfers.
+00c31990	group:CMessageEvent	Coordinate the parser and shared bank data model with both metadata callers.
+01210b1c	group:CInventorySetup_00c09110	Dependent unwind. Regrade together with the owning metadata function.
+01210b24	group:CInventorySetup_00c09110	Dependent unwind. Regrade together with the owning metadata function.
+01211e13	module:D8:0x0121xxxx	Dependent unwind. Regrade together with the owning metadata function.
+01211e25	module:D8:0x0121xxxx	Dependent unwind. Regrade together with the owning metadata function.
+01211e30	module:D8:0x0121xxxx	Dependent unwind. Regrade together with the owning metadata function.
+012b1aa0	group:CRequest_00c09110	Coordinate the writer tables with the parked 00c09ae0 deleting wrapper and 00c09110 stack instance.
+012b1b40	group:CVtable_012b1b40	Coordinate the writer tables with the parked 00c09ae0 deleting wrapper and 00c09110 stack instance.

@@ -1,0 +1,2 @@
+address	unit	reason
+00c3a110	module:C8:0x00C3xxxx	See later CXD_C8_InstanceLifetime_1 (proposal only). Original hold. Same slot count and constructor shape as 00c39f10 and 00c3a310. Its own 012b54a4 table lacks a type source and the owner at 00c39130 is under separate review.

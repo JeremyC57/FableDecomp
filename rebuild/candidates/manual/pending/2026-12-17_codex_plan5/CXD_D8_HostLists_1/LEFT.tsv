@@ -1,0 +1,30 @@
+address	unit	reason
+00c0f4d0	group:CBase_012b1ab0	Supersedes TypedListDestructors LEFT. Shared T and parked wrapper 00c0fd10 require coordinator disposition.
+00c0f530	group:CParam_012b2348	Shared T and parked wrapper 00c0f560. Apply only after the buffered sample ForEach is settled.
+00c0f580	group:CContainerB_00c0ece0	Coordinate parked wrapper 00c0fb80 and CDriverList at host +50h.
+00c0f730	group:CParam_012b2398	Shared T and parked wrapper 00c0f760. Preserve the driver visitor emitter.
+00c0f780	group:CContainerC_00c0ece0	Coordinate parked wrapper 00c0fba0 and CEventList at host +60h.
+00c0f930	group:CParam_012b23e8	Shared T and parked wrapper 00c0f960. Preserve the queued event visitor emitter.
+00c0f980	group:CContainerD_00c0ece0	Coordinate parked wrapper 00c0fbc0 and CGroupRegistry at host +74h.
+00c0fb30	group:CParam_012b2438	Shared T and parked wrapper 00c0fb60. Preserve the driver group visitor emitter.
+00c0fdf0	group:CVtable_012b2560	Bind PKCTRMorphable and the constructor cleanup to the buffered sample list after its base proof.
+00c0fe40	group:CContainerA_00c0ece0	Coordinate parked wrapper 00c0ff80 and CBufferedSampleList at host +38h.
+00c0fe90	group:CVtable_012b2350	Coordinate the mode overload with the current no-argument CDriverList declaration in CScriptHost.h.
+00c0fee0	group:CVtable_012b23a0	Align the embedded PKCTRMorphable with DispatcherLists and the host event list.
+00c0ff30	group:CVtable_012b23f0	Align the embedded PKCTRRedblackTree with DispatcherLists and the host group registry.
+012111a0	group:CContainerB_00c0ece0	Regrade with parent 00c0f580.
+012111e0	group:CContainerC_00c0ece0	Regrade with parent 00c0f780.
+01211220	group:CContainerD_00c0ece0	Regrade with parent 00c0f980.
+01211260	group:CVtable_012b2560	Regrade with parent 00c0fdf0 and the cleanup target 00c0f4d0.
+01211280	group:CContainerA_00c0ece0	Regrade with parent 00c0fe40.
+012112a0	group:CVtable_012b2350	Regrade with parent 00c0fe90 and the cleanup target 00c0f040.
+012112c0	group:CVtable_012b23a0	Regrade with parent 00c0fee0 and the cleanup target 00c0f050.
+012112e0	group:CVtable_012b23f0	Regrade with parent 00c0ff30 and the cleanup target 00c0f060.
+012b2348	group:CParam_012b2348	Requires the BufferedSampleList ForEach at 00c0f4e0 and parked slot 1.
+012b2350	group:CContainerB_00c0ece0	Prove all emitters with host constructor 00c0edf0, destructor 00c0ece0 and driver list bodies.
+012b2398	group:CParam_012b2398	Recheck landed ForEach at 00c0f6e0 with parked slot 1.
+012b23a0	group:CContainerC_00c0ece0	Prove all emitters with host constructor 00c0edf0, destructor 00c0ece0 and event list bodies.
+012b23e8	group:CParam_012b23e8	Recheck landed ForEach at 00c0f8e0 with parked slot 1.
+012b23f0	group:CContainerD_00c0ece0	Prove all emitters with host constructor 00c0edf0, destructor 00c0ece0 and group registry bodies.
+012b2438	group:CParam_012b2438	Recheck landed ForEach at 00c0fae0 with parked slot 1.
+012b2560	group:CContainerA_00c0ece0	Prove all emitters with host constructor 00c0edf0, destructor 00c0ece0 and buffered sample list bodies.

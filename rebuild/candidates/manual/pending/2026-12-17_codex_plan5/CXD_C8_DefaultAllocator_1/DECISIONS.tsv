@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+00c16670	?PoolAlloc@@YIPAXK@Z	one-source:00c28240 PKCHandleBasedMemoryPool::Initialise	Loads the general allocator at 0139c960 and returns slot 1 Malloc on the size in ECX. The typed caller passes poolSize plus 16 and keeps UnalignedBuffer.	CODEX
+00c16680	?PoolFree@@YIXPAX@Z	one-source:00c27e60 PKCHandleBasedMemoryPool::ReleaseBuffer	Loads 0139c960 and dispatches slot 2 Free on the block in ECX. The typed caller supplies UnalignedBuffer.	CODEX
+00c166f0	??0CDefaultAllocator@@QAE@XZ	one-source:01224b40 static initializer	Installs 012b2ab8 on 0143bb34. Each of 00c16690, 00c166b0 and 00c166d0 substitutes that object when passed null.	CODEX
+00c16700	?Malloc@CDefaultAllocator@@UAEPAXI@Z	one-source:012b2ab8 slot 1 and LHA::CAllocator FableWin 70c78	Calls imported malloc through 01440158 and returns the result. Slot 1 has unsigned int argument 0075 and void pointer result 0403 in both PDBs.	CODEX
+00c16720	?Free@CDefaultAllocator@@UAEXPAX@Z	one-source:012b2ab8 slot 2 and LHA::CAllocator FableWin 70c78	Calls imported free through 01440154. The second pure method has void pointer argument 0403 and void result 0003 in both PDBs.	CODEX
+0129d264	??_7CAllocator@LHA@@6B@	rtti	COL 0135774c references type descriptor 013975f4 with .?AVCAllocator@LHA@@. Both 00a3e290 and 00c16620 restore this three-slot table.	CODEX
+012b2ab8	??_7CDefaultAllocator@@6B@	one-source:00c166f0 constructor and 00c16730 deleting destructor	The fallback object table has destructor 00c16730 and CRT overrides 00c16700 and 00c16720. The destructor calls the 0129d264 base restore at 00c16620.	CODEX

@@ -1,0 +1,32 @@
+address	unit	reason
+00b61690	class:CEngineScreenEffectGlowRenderer	The proposed member failed to compile (C2143, C2501, C2065). See the compiler findings in README.md.
+00b2afd0	group:CCompositeSurfaceCache_Retail	The proposed member failed to compile (C2039, C3861). See the compiler findings in README.md.
+00b2b120	group:CCompositeSurfaceCache_Retail	The proposed member failed to compile (C2248, C2039). See the compiler findings in README.md.
+00996990	group:CCompressedMemoryDataInputStream_Retail	The proposed member failed to compile (C2039, C3861). See the compiler findings in README.md.
+00996a40	group:CCompressedMemoryDataInputStream_Retail	The proposed member failed to compile (C2248, C2039, C3861). See the compiler findings in README.md.
+00b31fe0	group:CLocalDetailRenderer	The parameter count differs between the model and the PDB.
+00b32ff0	group:CLocalDetailRenderer	The proposed member failed to compile (C2653, C2143, C2061). See the compiler findings in README.md.
+00bfc2e0	group:CPatchTesselationEdgeStrip	The proposed member failed to compile (C2039). See the compiler findings in README.md.
+00b32000	group:T	The parameter count differs between the model and the PDB.
+00afe480	group:global_Methods	The proposed member failed to compile (C2027, C2079, C2514). See the compiler findings in README.md.
+00b1ae40	group:global_Methods	The proposed member failed to compile (C2027, C2079, C2514). See the compiler findings in README.md.
+009e9fb0	module:C10:0x009Exxxx	The class definition is unavailable with the selected includes.
+009fdc20	group:CFrameData	The token edit was ineligible because the current self has multiple or missing spellings.
+00a07900	group:CRenderManagerCore_Init	The proposed member failed to compile (C2027, C2065). See the compiler findings in README.md.
+00a0dfc0	class:CJoystickPositionTracker	The tracker changed split_unknown to split_fixable, outside the predicted move.
+00a90fc0	module:C10:0x00A9xxxx	The proposed member failed to compile (C2065, C2146, C3861). See the compiler findings in README.md.
+00af3d90	group:C00af3d90	The proposed member failed to compile (C2440). See the compiler findings in README.md.
+00b20b10	group:NParticleEngine::CSplinePosParamData	The token edit was ineligible because the prefix, scope or signature differs.
+00b88bc0	group:CEngineScreenEffectDisplacementRenderer_Render	The proposed member failed to compile (C2143, C2501, C2065). See the compiler findings in README.md.
+00baba70	group:CNested	The proposed member failed to compile (C2653, C2143, C2027). See the compiler findings in README.md.
+00bdd8e0	group:CObjectTypeCollection	The token edit was ineligible because the prefix, scope or signature differs.
+00bf6d50	group:CLandscapeBackgroundTreeNodeCalls	The token edit was ineligible because the current self has multiple or missing spellings.
+00bdc4f0	group:CEngineScene_00bdc4f0	The proposed member failed to compile (C2039). See the compiler findings in README.md.
+00b1ffc0	group:CPSCDecalRenderer	The token edit was ineligible because the current self has multiple or missing spellings.
+00cb1e50	class:CMediaType	The proposed member failed to compile (C2653, C2673). See the compiler findings in README.md.
+00b6d600	group:CLocalDetailCacheMap_00b6d600	The proposed member failed to compile (C2143, C2501, C2227). See the compiler findings in README.md.
+009c8bf0	group:CTwoStep_Retail	The virtual slot could not be proven from the base class.
+009cb710	group:CDataBank_Methods	The virtual declaration and PDB parameter types do not agree.
+009eb2c0	group:CConsole_Retail	The proposed member failed to compile (C2039, C2440, C3861). See the compiler findings in README.md.
+00caa790	group:CVolume_00caa790	Both object equality under the rename and leaf equality failed. The object comparison covered one mapping, six sections and nine symbols. Carry 01216de0 with this parent.
+01216de0	group:CVolume_00caa790	Unwind for 00caa790. The parent proposal failed object and leaf equality. Carry both for producer review.

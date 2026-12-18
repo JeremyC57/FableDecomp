@@ -1,0 +1,23 @@
+address	new_symbol	basis	evidence	lane
+00c1b9a0	?SetDefaultRange@@YGXMM@Z	one-source:00c1b9a0	00c094a0 passes two words from +1c and +20. The self stores the floats at 0139c96c and 0139c970 for the two distance setters in 00c1bc90.	CODEX
+00c1b9c0	?GetGain@CSoundPlayParameters@@QBEMXZ	one-source:00c20580	Mask 1 copies Gain. The byte at +0 scaled by 1/127 inverts SetGain at 00c1bb20.	CODEX
+00c1b9e0	?GetPitch@CSoundPlayParameters@@QBEMXZ	one-source:00c12940	StartEvent adds spread to this return. The +8 word times 0.01 inverts SetPitch at 00c1bb40.	CODEX
+00c1ba00	?GetPitchVar@CSoundPlayParameters@@QBEMXZ	one-source:00c20580	Mask 100h copies PitchVar. The +1 byte times 0.01 inverts SetPitchVar at 00c1bb60.	CODEX
+00c1ba20	?EncodeFixed16@@YGJM@Z	one-source:00c1ba20	The stdcall self multiplies a float by 65535 then 0.0001 before truncation. SetMinDist and SetMaxDist store AX. Its inverse is DecodeFixed16 at 00c1ba40.	CODEX
+00c1ba60	?GetMinDist@CSoundPlayParameters@@QBEMXZ	one-source:00c20580	Mask 4 copies MinDist. Reads +10h through DecodeFixed16, paired with 00c1bb80.	CODEX
+00c1ba70	?GetMaxDist@CSoundPlayParameters@@QBEMXZ	one-source:00c20580	Mask 8 copies MaxDist. Reads +12h through DecodeFixed16, paired with 00c1bba0.	CODEX
+00c1ba80	?GetPriority@CSoundPlayParameters@@QBEIXZ	one-source:00c20580	Mask 10h copies Priority. Zero-extends +0ah into the unsigned return type used for CResourceOptions.Priority.	CODEX
+00c1ba90	?GetLoopCount@CSoundPlayParameters@@QBEHXZ	one-source:00c20580	Mask 20h copies LoopCount. Sign-extends the short at +4 into the signed int used by CResourceOptions.LoopCount.	CODEX
+00c1baa0	?GetGainSendFaders@CSoundPlayParameters@@QBEGXZ	one-source:00c20580	ApplyTo merges this +6 word with WhichGainSendFaders and writes it through 00c1bbe0.	CODEX
+00c1bac0	?GetGroup@CSoundPlayParameters@@QBEIXZ	one-source:00c20580	Mask 40h copies Group. Zero-extends +0ch to the unsigned Group type in CResourceOptions.	CODEX
+00c1bb00	?GetProbability@CSoundPlayParameters@@QBEMXZ	one-source:00c20580	Mask 200h copies Probability. The scaled +0eh word is compared to random chance in 00c12940.	CODEX
+00c1bb20	?SetGain@CSoundPlayParameters@@QAEXM@Z	one-source:00c16310	Add16BitDriver passes CResourceOptions.Gain. Packs value times 127 into +0.	CODEX
+00c1bb40	?SetPitch@CSoundPlayParameters@@QAEXM@Z	one-source:00c16310	Add16BitDriver passes CResourceOptions.Pitch. Packs value times 100 into +8.	CODEX
+00c1bb60	?SetPitchVar@CSoundPlayParameters@@QAEXM@Z	one-source:00c16310	Add16BitDriver passes CResourceOptions.PitchVar. Packs value times 100 into +1.	CODEX
+00c1bbc0	?SetPriority@CSoundPlayParameters@@QAEXI@Z	one-source:00c16310	CResourceOptions.Priority is unsigned int. The setter writes its low word at +0ah.	CODEX
+00c1bbd0	?SetLoopCount@CSoundPlayParameters@@QAEXH@Z	one-source:00c16310	CResourceOptions.LoopCount is int. The setter writes the signed short at +4.	CODEX
+00c1bbe0	?SetGainSendFaders@CSoundPlayParameters@@QAEXG@Z	one-source:00c16310	CResourceOptions.GainSendFaders is unsigned short, packed at +6 and merged by the first mask in 00c20580.	CODEX
+00c1bbf0	?SetPitchSendFaders@CSoundPlayParameters@@QAEXG@Z	one-source:00c16310	CResourceOptions.PitchSendFaders is unsigned short, narrowed at +3 and merged by the second mask in 00c20580.	CODEX
+00c1bc00	?SetGroup@CSoundPlayParameters@@QAEXI@Z	one-source:00c16310	CResourceOptions.Group is unsigned int. The setter writes the low word at +0ch.	CODEX
+00c1bc10	?SetInterruptable@CSoundPlayParameters@@QAEX_N@Z	one-source:00c16310	CResourceOptions.Interruptable supplies the bool controlling bit zero of +2. Preserve the field spelling.	CODEX
+00c1bc70	?SetProbability@CSoundPlayParameters@@QAEXM@Z	one-source:00c16310	CResourceOptions.Probability is scaled by 65535 and packed into the word at +0eh, read at 00c1bb00.	CODEX

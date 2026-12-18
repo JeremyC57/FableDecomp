@@ -1,0 +1,9 @@
+address	unit	reason
+0122fd34	group:NUISystem::CControllerDisconnect	Decision only. Convert the three 0041cbe4 tables together, preserving the +24 subobject and coordinating 00429837 in PlayerObjects.
+0122fd3c	group:NUISystem::CControllerDisconnect	Decision only. Convert the three 0041cbe4 tables together, preserving the +4 observer and coordinating 0042982f in PlayerObjects.
+0122fd64	group:NUISystem::CControllerDisconnect	Decision only. Coordinate the primary table with 0042992b in GameAndEngineMethods and preserve all three table owners in 0041cbe4.
+0124c200	group:NUISystem::CMouseCursor	Decision only. Convert the +24 action parameter table across 0055c510, 0055c650 and 0055c8d0 under the shared cursor class.
+0124c208	group:NUISystem::CMouseCursor	Decision only. Convert the +4 observer table in 0055c510 and 0055c650 and check the complete cursor destructor family.
+0124c22c	group:NUISystem::CMouseCursor	Decision only. Convert the primary table in 0055c510, 0055c650 and 0055c8d0 alongside both secondary tables.
+0125b97c	group:CPhysicalPrimitiveBase	Decision only. The 0067f560 destructor is parked D6 with a shared T spelling. Coordinate it and 0067f570 together.
+013b8ad8	group:NUISystem::CMouseCursor	Decision only. Align 0055c560 and 0055c580 with the protected static vector after resolving the interior 013b8adc g_mousePositionY descriptive home.

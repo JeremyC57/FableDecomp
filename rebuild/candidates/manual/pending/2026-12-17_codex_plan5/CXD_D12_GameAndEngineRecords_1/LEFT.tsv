@@ -1,0 +1,24 @@
+address	unit	reason
+00413280	group:CStringOwner_00413280	The only nontrivial member is a CCharString at +8. The nearby game constructors give no type for this orphan.
+0042a33f	group:CStringOwner_0042a33f	The helper constructs CUIState at +0. The neighboring UI map pair puts the state at +4 and CUIStateDef is already bound to 00630350.
+004b9320	group:CUnprovenCountedRecord_004b9320	The counted pointer starts at +8. Both a script entry with a 64-bit key and a pair with an eight-byte composite key fit. No typed caller.
+004db7f8	group:CClass_004db7f8	The only operation frees the leading block if allocated. No element type or owner is visible.
+004dd860	group:CForwarder_004dd860	Both this copy and 004dbf08 forward to 004da738. The downstream pair is CCharString and CTCBase::CRegisteredTCInfo. Neither wrapper has an incoming reference distinguishing its specialization.
+00535580	group:CRemovalTable_00535580	Orphaned tree removal wrappers use 0042a34e. No key or value type can be assigned uniquely to this copy.
+00629000	group:CCreatureAction_00629000	Releases one intelligent pointer at +a8h then CCreatureActionBase. This signature fits several actions in the same unit.
+00674be0	group:CBufferOwner_00674be0	The deleting destructor frees a buffer at +0. No caller establishes its element type or owner.
+0069d000	group:CPairCounted_0069d000	See later CXD_D12_MapAndGameplay_1 (proposal only). Original hold. Releases a counted pointer at +4 and optionally deletes the enclosing record. Neither a typed map entry nor a pointee is established.
+006b6310	group:CBufferOwner_006b6310	The deleting destructor frees a buffer at +0. No caller establishes its element type or owner.
+006c7530	group:CRemovalTable_006c7530	Orphaned tree removal wrappers use 0042a34e. No key or value type can be assigned uniquely to this copy.
+006d3ca0	group:CRemovalTable_006d3ca0	Orphaned tree removal wrappers use 0042a34e. No key or value type can be assigned uniquely to this copy.
+006db5a0	group:CUnprovenContainer_006db5a0	A red-black tree with an 18h-byte node is initialized. The adjacent experience component has no matching tree field.
+006ef360	group:COwner_006ef360	The sole nontrivial field is an intelligent pointer at +14h. No reference identifies this particular aggregate.
+006f0800	group:CClass_006f0800	The two data hits at 012ae6c4 and 012aeac4 fall in repeated number tables. The wrapper returns a one-word handle with no evidence for the concrete type.
+006f0c30	group:CRemovalTable_006f0c30	Orphaned tree removal wrappers use 0042a34e. No key or value type can be assigned uniquely to this copy.
+00708d70	group:CBufferOwner_00708d70	The deleting destructor frees a buffer at +0. No caller establishes its element type or owner.
+00724950	group:CLineSegment_00724950	This returns the midpoint of two vectors at +0 and +ch. A box and a line segment both fit. No unique geometry type or accessor spelling.
+00738780	group:CPairCounted_00738780	See later CXD_D12_MapAndGameplay_1 (proposal only). Original hold. Releases a counted pointer at +4 and optionally deletes the enclosing record. Neither a typed map entry nor a pointee is established.
+00751590	group:CNamedValue_00751590	A zero leading value and two CCharString constructors at +4 and +ch leave the other words unspecified. No typed access or unique owner.
+00765d00	group:CUnprovenRecord_00765d00	See later CXD_D12_QuestData_2 (proposal only). Original hold. The two strings at +0 and +4 could be a pair or an aggregate. Neighboring CObjectAugmentationSoundSet starts with a boolean and has only one string.
+00776f60	group:CRemovalTable_00776f60	Orphaned tree removal wrappers use 0042a34e. No key or value type can be assigned uniquely to this copy.
+0079f260	group:CRemovalTable_0079f260	Orphaned tree removal wrappers use 0042a34e. No key or value type can be assigned uniquely to this copy.

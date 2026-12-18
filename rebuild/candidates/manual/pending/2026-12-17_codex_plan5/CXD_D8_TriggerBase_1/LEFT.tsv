@@ -1,0 +1,18 @@
+address	unit	reason
+00c19e90	group:CVtable_012b2f88	Keep EventTriggers 00c19d90 and the ItemRoots visitor interface consistent with the two callback signatures.
+00c19f00	group:CPartVisitor_00c19d90	Shared T and parked wrapper 00c19f20. Preserve the text visitor installed by 00c19d90.
+00c19f10	group:CNodeVisitor_00c19d90	Shared T and parked wrapper 00c19f40. Coordinate numeric callback 00c19ee0 with its truth owner.
+00c19f60	group:PKCFileManager	Shared T and cross-lane base table 012b2fb8. Resolve the 175 homes before source edits.
+00c19f70	group:CVtable_012b2fb8	Prove the abstract deleting slot with PKCFileManager.h and all table restorers.
+00c19f90	module:C8:0x00C1xxxx	The default file GetUnitSize forwarder at 00c32f30 is parked D6.
+00c1a230	group:PKCDefaultFileManager	ONE_ADDRESS at 012122b6, 012122be, 012122c9, 012122d4 and 012122df. Keep the current destructor and coordinate parked 00c1b6b0.
+00c1a510	group:PKCDefaultFileManager	ONE_ADDRESS at 01212313, 0121231b, 01212323, 0121232b and 01212333. Keep the existing OpenFile self and rebind 00c1abb0.
+00c1abb0	group:CSBAgentsFactory_00c1abb0	Coordinate the actual file construction at P1 00c32fc0 and use the typed base Open signature.
+00c1ac40	group:CSBDefaultAgents	The +84h unit size requires a scalar constructor parameter. Reconcile the 00c094a0 owner and six current unwind records together.
+00c1adb0	group:SPair_00c1adb0	Mailbox shape matches 00c1afd0 but no direct binder distinguishes this destructor from eight siblings. Keep pending element evidence.
+00c1b990	group:T	Supersedes SharedT LEFT with direct evidence from the adapter deleting slot. Preserve the SharedT hold for integration.
+012121e0	group:SPair_00c1adb0	Regrade only with 00c1adb0 after the mailbox element is identified.
+01212379	group:CSBAgentsFactory_00c1abb0	Regrade with the default file Open parent 00c1abb0.
+012b2f88	group:CPartVisitor_00c19d90	Recheck EventTriggers emitter 00c19d90 and parked wrapper 00c19f20.
+012b2f90	group:CNodeVisitor_00c19d90	Recheck EventTriggers emitter 00c19d90 and parked wrapper 00c19f40.
+012b2fb8	group:PKCFileManager	Coordinate the base and both derived destructors with the shared T disposition and AudioFiles.

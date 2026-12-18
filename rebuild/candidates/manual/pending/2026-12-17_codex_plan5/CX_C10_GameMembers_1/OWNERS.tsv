@@ -1,0 +1,8 @@
+address	leaf
+0067f6e0	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ
+00b0a110	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ
+00b0f8c0	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ
+00b15ad0	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ
+00b1ff50	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ
+00bb8090	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z
+00be5d20	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ

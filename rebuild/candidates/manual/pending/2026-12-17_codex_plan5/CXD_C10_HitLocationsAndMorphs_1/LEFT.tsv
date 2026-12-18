@@ -1,0 +1,3 @@
+address	unit	reason
+00817f70	group:CUnprovenContainer_00817280	No direct or vtable reference identifies the container specialization. The constructor shape does not establish the type.
+00819520	module:C10:0x0081xxxx	No caller or address-taken use. The 36-byte random-access copy alone cannot establish the element type.

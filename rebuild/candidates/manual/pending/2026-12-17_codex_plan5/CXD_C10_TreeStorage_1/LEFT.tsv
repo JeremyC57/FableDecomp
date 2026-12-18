@@ -1,0 +1,11 @@
+address	unit	reason
+004d1000	module:C10:0x004dxxxx	004d1530 supports __linear_insert but leaves the full comparator and helper signature unresolved.
+004d799a	module:C10:0x004dxxxx	Pooled CCountedPointer helper. Lightning and animation callers 004da6f7 and 004dfc27 do not establish one pointee type.
+004db60e	module:C10:0x004dxxxx	CTCEntityEvents +0xc holds a list of CCountedPointer<NEntityEvents::CEventBase>. The initializer alone cannot distinguish list from _List_base.
+004dbb6d	module:C10:0x004dxxxx	Tree construction under 004e4082 and 004dd487 lacks evidence for the key and mapped types.
+004dbe73	module:C10:0x004dxxxx	12-byte object destructor. Stand-in owner at 004e1b08 does not identify the specialization.
+004dd3ee	module:C10:0x004dxxxx	Member destructor under 004e26f1. No type recovered for that field.
+004dd42f	module:C10:0x004dxxxx	004e27e0 and 004e50c0 support map<long, float> but do not distinguish the destructor layer.
+004dd487	module:C10:0x004dxxxx	Tree construction under 004e4082 lacks evidence for the key and mapped types.
+004df907	module:C10:0x004dxxxx	004e26f1 calls the destructor on an opaque member. The owning class does not give its type.
+004dfa66	module:C10:0x004dxxxx	The type at +0x28 in CMultiStaticMeshDef remains unknown.

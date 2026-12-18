@@ -1,0 +1,9 @@
+address	unit	reason
+00c13a00	group:CDrawQuickAccessIconsPC	Coordinate std::logic_error with P3 ownership of the base destructor and table. The existing 00c109b0 deleting slot is agree_pdb under a different owner.
+00c13d20	group:CVtable_012b2644	Requires the std::logic_error base copy, P2 destructor 00c10a10 and P3 throw emitters.
+00c13f60	group:CBuffer_00c13f60	No direct call, jump or address reference found. The inline stream request vector cleanup cannot distinguish this destructor from 00c13f90.
+00c13f90	group:CBuffer_00c13f90	Identical release and zeroing to 00c13f60. No surviving binder identifies the element type or destructor owner.
+00c14020	group:CBuffer_00c14020	No direct call, jump or address reference found. A shared four-word layout alone cannot prove a particular vector specialization.
+00c14050	group:CBuffer_00c14050	Identical release and zeroing to 00c14020. The following PKCStreamRequest vector insert gives no independent ownership evidence.
+012118c0	group:CDrawQuickAccessIconsPC	Regrade with std::logic_error copy constructor 00c13a00.
+012b2644	group:std::length_error	Resolve P2 and P3 cross-lane binders and the parked D4 deleting wrapper before class-first proof.

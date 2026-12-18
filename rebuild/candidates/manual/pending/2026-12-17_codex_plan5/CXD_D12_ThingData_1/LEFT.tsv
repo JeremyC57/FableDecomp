@@ -1,0 +1,13 @@
+address	unit	reason
+00564b00	group:CUnattributed_00564b00	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+00564b60	group:CTripleCMember_0099eae0_00564b60	Three CCharStrings fit CTCHeroOnlineScoreboard::CActivity, but there is no typed caller to distinguish the destructor at 00566940.
+00566180	group:N00566180	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+005661c0	group:N005661c0	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+005667e0	group:CPairCounted_005667e0	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+00566940	group:CTripleCMember_0099eae0_00566940	No unique home for the CActivity destructor against 00564b60. The copy and vector helpers identify the type, but neither refers to this destructor.
+00567520	group:CBufferOwner_00567520	The buffer at zero fits both basic_string and a byte vector in the scoreboard module. No typed caller separates them.
+005684a0	module:C10:0x0056xxxx	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+00568fc0	module:C10:0x0056xxxx	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+0056d030	group:CClass_0056d030	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.
+0056d190	group:CStringTriple_0056d190	The Boast pair destructor pattern is already named at 0056c820 and 0056c840 for mutable and const pointer keys. This third copy lacks a unique identity.
+0056dbc0	group:CBufferOwner_0056dbc0	Decision only. Coordinate P2 and P3 caller and type spellings before refreshing reservations, tracker and proof.

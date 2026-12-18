@@ -1,0 +1,11 @@
+#	RELOCATION_MATCH	N		?MorphToArray@PKCTRMorphable@@UAEXPAX@Z
+??0CDebugBreak@@QAE@XZ	00c16750
+??0PKCTRArray@@QAE@I@Z	00c32ba0
+??1CString@@QAE@XZ	00c0ba40
+??2@YAPAXI@Z	00bfea1a
+??6CString@@QAIAAV0@J@Z	00c0df00
+??6CString@@QAIAAV0@PBD@Z	00c0dec0
+?MoveAllItems@@YIXPAXPAVPKCContainer_00c17b70@@1@Z	00c17b70
+?_afxPchNil@@3PADA	0139c900
+?g_pfnErrorReport@@3P6IXPBD@ZA	0143bb2c
+__except_list	00000000

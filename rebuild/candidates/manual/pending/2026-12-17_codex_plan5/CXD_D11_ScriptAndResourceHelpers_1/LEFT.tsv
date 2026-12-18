@@ -1,0 +1,8 @@
+address	unit	reason
+00cd2b78	group:CClass_00cd2b78	The call to 007e72a0 and the allocator do not establish the owning class.
+00cd2e2d	group:CStringOwner_00cd2e2d	Same helper 007e72a0 without a unique scripted member owner.
+00cd4580	group:CStringOwner_00cd4580	The single string constructor has no direct code or pointer reference to establish the owner.
+00cd45a0	group:CUnprovenRecord_00cd45a0	Two strings and no typed caller or pointer use.
+00cd45e0	group:SThreeStrings_00cd45e0	Three strings and no typed caller or pointer use.
+00f38350	group:CBufferOwner_00f38350	Buffer release at +4 with no call, jump or pointer use identifying its owner.
+00f3b940	group:CBufferOwner_00f3b940	Buffer release at +0 with no call, jump or pointer use identifying its owner.

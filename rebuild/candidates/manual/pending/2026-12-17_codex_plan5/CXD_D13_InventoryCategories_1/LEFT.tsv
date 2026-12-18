@@ -1,0 +1,62 @@
+address	unit	reason
+005b15c2	group:CClass_005b15c2	Initializes an unnamed member. No construction site identifies its owning type.
+005b198d	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005b199e	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005b19af	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005b19c0	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005b1a7b	group:CWideNamedValue_005b1a7b	Wide-string and value pair with an unused argument. No independent type or caller.
+005b1fbc	group:CClass_005b1fbc	Calls CWideString at 0099aed0. No caller distinguishes this enclosing record.
+005ba88b	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005ba89c	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005ba8ad	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005ba8be	module:D13:0x005Bxxxx	One of eight equal iterator updates using the maximum-node helper. No reference ties a particular tree specialization to this address.
+005bba28	group:CUnprovenRecord_005bbdcc	005bbbc6 and 005bbdcc destroy a 12-byte vector-like record. The element type is missing.
+005bdac5	group:CCategory_Retail	The header has no matching member at the observed offset.
+005bf97d	group:CCategory_Retail	The header has no matching member at the observed offset.
+005b9bf0	group:CUnprovenIterator_005b9bf0	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9bf0 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9bfb	group:CUnprovenIterator_005b9bfb	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator== lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c0b	group:CUnprovenIterator_005b9c0b	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9c0b lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c16	group:CUnprovenIterator_005b9c16	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator== lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c26	group:CUnprovenEmpty_005b9c26	No rel32 call, jump or absolute pointer in retail and no symbol map lead. ~CUnprovenEmpty_005b9c26 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c27	group:CUnprovenEmpty_005b9c27	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenEmpty_005b9c27 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c2a	group:CUnprovenEmpty_005b9c2a	No rel32 call, jump or absolute pointer in retail and no symbol map lead. ~CUnprovenEmpty_005b9c2a lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c2b	group:CUnprovenPair_005b9c2b	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetFirst lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c2e	group:CUnprovenPair_005b9c2e	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetSecond lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c32	group:CUnprovenPair_005b9c32	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetFirst lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c35	group:CUnprovenIterator_005b9c35	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9c35 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c42	group:CUnprovenIterator_005b9c42	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9c42 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c4f	group:CUnprovenVector_005b9c4f	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator[] lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c5e	group:CUnprovenPair_005b9c5e	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetFirst lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c61	group:CUnprovenPair_005b9c61	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetSecond lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c65	group:CUnprovenVector_005b9c65	No rel32 call, jump or absolute pointer in retail and no symbol map lead. size lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c71	group:CUnprovenVector_005b9c71	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator[] lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c80	group:CUnprovenEmpty_005b9c80	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenEmpty_005b9c80 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c83	group:CUnprovenEmpty_005b9c83	No rel32 call, jump or absolute pointer in retail and no symbol map lead. ~CUnprovenEmpty_005b9c83 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c84	group:CUnprovenEmpty_005b9c84	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenEmpty_005b9c84 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c87	group:CUnprovenEmpty_005b9c87	No rel32 call, jump or absolute pointer in retail and no symbol map lead. ~CUnprovenEmpty_005b9c87 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c88	group:CUnprovenIterator_005b9c88	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9c88 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c8e	group:CUnprovenIterator_005b9c8e	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator-> lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c94	group:CUnprovenPair_005b9c94	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetFirst lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9c97	group:CUnprovenVector_005b9c97	No rel32 call, jump or absolute pointer in retail and no symbol map lead. size lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9ca3	group:CUnprovenEmpty_005b9ca3	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenEmpty_005b9ca3 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9ca6	group:CUnprovenEmpty_005b9ca6	No rel32 call, jump or absolute pointer in retail and no symbol map lead. ~CUnprovenEmpty_005b9ca6 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9ca7	group:CUnprovenPair_005b9ca7	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetFirst lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9caa	group:CUnprovenPair_005b9caa	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetSecond lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cae	group:CUnprovenVector_005b9cae	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator[] lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cba	group:CUnprovenPair_005b9cba	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenPair_005b9cba lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cd0	group:CUnprovenEmpty_005b9cd0	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenEmpty_005b9cd0 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cd3	group:CUnprovenEmpty_005b9cd3	No rel32 call, jump or absolute pointer in retail and no symbol map lead. ~CUnprovenEmpty_005b9cd3 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cd4	group:CUnprovenIterator_005b9cd4	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator-> lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cda	group:CUnprovenIterator_005b9cda	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator++ lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9ce3	group:CUnprovenPair_005b9ce3	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenPair_005b9ce3 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9cf9	group:CUnprovenVector_005b9cf9	No rel32 call, jump or absolute pointer in retail and no symbol map lead. size lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d05	group:CUnprovenLess_005b9d05	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator() lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d1b	group:CUnprovenPair_005b9d1b	No rel32 call, jump or absolute pointer in retail and no symbol map lead. GetFirst lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d1e	group:CUnprovenLess_005b9d1e	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator() lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d34	group:CUnprovenIterator_005b9d34	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator-> lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d3a	group:CUnprovenIterator_005b9d3a	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9d3a lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d47	group:CUnprovenIterator_005b9d47	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator-> lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d4d	group:CUnprovenPair_005b9d4d	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenPair_005b9d4d lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d63	group:CUnprovenIterator_005b9d63	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenIterator_005b9d63 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d70	group:CUnprovenIterator_005b9d70	No rel32 call, jump or absolute pointer in retail and no symbol map lead. operator-> lacks an identifiable specialization in the 005b9bf0–005b9d8c block.
+005b9d76	group:CUnprovenPair_005b9d76	No rel32 call, jump or absolute pointer in retail and no symbol map lead. CUnprovenPair_005b9d76 lacks an identifiable specialization in the 005b9bf0–005b9d8c block.

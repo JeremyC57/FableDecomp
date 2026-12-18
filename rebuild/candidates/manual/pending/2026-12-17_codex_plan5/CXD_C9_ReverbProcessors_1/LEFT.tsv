@@ -1,0 +1,7 @@
+address	unit	reason
+00c53ad0	group:CReverbConstants	ONE_ADDRESS. The table at 012b89c4 supports the base destructor, but ??1CReverbConstants@@UAE@XZ is already registered at 00c4d1d1. Reconcile the earlier witness at 01216140 before any rename. The current T destructor has other homes.
+01216100	group:CAIStateGroupBase_00c54090	EH cleanup in 00c54090. Its recorded self is the parent ??0CSalSwReverb@@QAE@XZ. Rename and verify with that parent, retaining this separate slice for the grade.
+01216120	group:CScriptDefinitionManager_00c54110	EH cleanup in 00c54110. Its recorded self is the parent ??1CSalSwReverb@@UAE@XZ. Rename and verify with that parent, retaining this separate slice for the grade.
+012166e0	group:CAIStateGroupMember_00c54110	EH cleanup in 00c6ae90. Its recorded self is the parent ??1CFloatReverbEngine@@QAE@XZ. Rename and verify with that parent, retaining this separate slice for the grade.
+012166ee	group:CAIStateGroupMember_00c54110	EH cleanup in 00c6ae90. Its recorded self is the parent ??1CFloatReverbEngine@@QAE@XZ. Rename and verify with that parent, retaining this separate slice for the grade.
+9cc69870	group:CTimerSlot_00c6ae90	Queue record funclet_record_of=00c69870 from 012165b8. This is outside the retail image. The native destructor has its own decision at 00c69870. Check 012166e0 and 01216710 when correcting the funclet record.

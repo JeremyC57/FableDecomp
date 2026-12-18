@@ -1,0 +1,2 @@
+address	unit	reason
+00655e0b	group:CForwarder_00655e0b	The helper at 00655828 is the random access copy for pair<C3DVector,CCharString>. There is no landed caller of the forwarder and ret 8 leaves the outer overload unresolved.

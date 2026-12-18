@@ -1,0 +1,2 @@
+address	unit	reason
+007bf460	group:CTCShotDefinitionBase	Past g08 VFTABLE rejection in NOT_APPLIED_DISPOSITION. New objects raised BAD from 7 to 11. Keep this out until the class owner resolves the vtable regression.

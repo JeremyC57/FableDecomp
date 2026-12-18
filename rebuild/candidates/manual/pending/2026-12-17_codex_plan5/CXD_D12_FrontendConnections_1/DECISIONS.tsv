@@ -1,0 +1,10 @@
+address	new_symbol	basis	evidence	lane
+00494430	?Update@CFrontendGameComponent@@AAEXXZ	pdb	Ego_r 0049d050 and FableWin 01a43f30. Empty private method immediately after LoadProfile and before ChooseConnection in retail and Ego_r.	CODEX
+00494440	?ChooseConnection@CFrontendGameComponent@@AAEXJ@Z	pdb	Ego_r 0049d060 and FableWin 01a469e0. Both retail and FableWin calculate this +28h plus four times the long index and store the pointer at +1ech.	CODEX
+00494460	?ChooseConnectionTCPIP@CFrontendGameComponent@@AAEXXZ	pdb	Ego_r 0049d080 and FableWin 01a46a10. Empty private method immediately after ChooseConnection and before the bool methods.	CODEX
+00494470	?CreateConnection@CFrontendGameComponent@@AAE_NXZ	pdb	Ego_r 0049d090 and FableWin 01a46a20. First no-argument bool stub following ChooseConnectionTCPIP in all three builds.	CODEX
+00494480	?JoinConnection@CFrontendGameComponent@@AAE_NXZ	pdb	Ego_r 0049d0a0 and FableWin 01a46a30. Second no-argument bool stub, immediately preceding the long-argument JoinSession.	CODEX
+00494490	?JoinSession@CFrontendGameComponent@@AAE_NJ@Z	pdb	Ego_r 0049d0b0 and FableWin 01a46a40. Sole bool method in this block with a long argument. Retail returns false and pops four bytes.	CODEX
+004944a0	?CreateSession@CFrontendGameComponent@@AAE_NXZ	pdb	Ego_r 0049d0c0 and FableWin 01a46a60. First no-argument bool stub immediately after JoinSession.	CODEX
+004944b0	?SendString@CFrontendGameComponent@@AAE_NXZ	pdb	Ego_r 0049d0d0 and FableWin 01a46a70. Final no-argument bool stub immediately before the existing ClearString in all builds.	CODEX
+004944e0	?AddCharToString@CFrontendGameComponent@@AAEX_W@Z	pdb	Ego_r 0049d110 and FableWin 01a46ac0. The private wchar_t method after ClearString edits String at +168h and StringPos at +1e8h with the same 127 limit and backspace branch.	CODEX

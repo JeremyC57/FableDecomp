@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b0a110	E3	respell	X_self	self_other	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	00b0a110	
+00b0f8c0	E3	respell	X_self	self_other	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	00b0f8c0	
+00b15ad0	E3	respell	X_self	self_other	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	00b15ad0	
+00b1ff50	E3	respell	X_self	self_other	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	00b1ff50	
+0067f6e0	E3	respell	X_self	self_other	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	0067f6e0	
+00bb8090	E3	respell	X_self	self_other	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	00bb8090	
+00be5d20	E3	respell	X_self	self_other	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	00be5d20	

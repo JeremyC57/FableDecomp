@@ -1,0 +1,18 @@
+address	new_symbol	basis	evidence	lane
+00c14560	??1PKCStreamWorkerQueue@@QAE@XZ	one-source:00c14710 and 00c26f80	Manager +7b4h worker. Appends null through the PKCStreamRequest vector path 00c14080, releases the semaphore and joins the worker.	CODEX
+00c14630	??1PKCWorkerQueue@@QAE@XZ	one-source:00c14700 and 00c26b20	Manager +7b8h worker. Appends null through the PKCRequest vector path 00c14270, releases the semaphore and joins the worker.	CODEX
+00c14700	??1CStreamLoadWorker@@QAE@XZ	one-source:00c13470 and 00c26a30	Destroys only the +0ch queue via 00c14630. Manager destruction inlines this on the +7b8h helper.	CODEX
+00c14710	??1CStreamBufferWorker@@QAE@XZ	one-source:00c13470 and 00c26e90	Destroys only the +0ch queue via 00c14560. Manager destruction inlines this on the +7b4h helper.	CODEX
+00c26a30	??0CStreamLoadWorker@@QAE@PAUCSoundEventManager@@@Z	one-source:00c11d00 and 00c267e0	Manager passes itself. Builds the load handler at +4 and its queue at +0ch, then retains the manager at +3ch.	CODEX
+00c26a60	?PostRequest@CStreamLoadWorker@@UAEXEPAUPKCRequest@@@Z	one-source:012b401c and 00c26cd0	Sole slot. Converts the flag to the request word at +76h and queues the request on the load worker.	CODEX
+00c26c10	??0PKCWorkerQueue@@QAE@PAUPKCRequestHandler@@@Z	one-source:00c26a30 and 00c26b20	Creates the synchronized queue, installs 012b4010 on the thread and provides the handler, semaphore, lock and PKCRequest vector.	CODEX
+00c26cd0	?Push@PKCWorkerQueue@@QAEXPAUPKCRequest@@@Z	one-source:00c26a60 and 00c14270	Under the queue lock appends a PKCRequest pointer to +18h and releases the +28h semaphore.	CODEX
+00c26de0	?Process@CStreamBufferHandler@@UAEXPAUCStreamBuffer@@@Z	one-source:012b402c and 00c26090	Finishes the CStreamBuffer load with its +16h flag and notifies the manager at 00c11950. Releases failed loads.	CODEX
+00c26e90	??0CStreamBufferWorker@@QAE@PAUCSoundEventManager@@@Z	one-source:00c11d00 and 00c26de0	Manager passes itself. Builds the buffer handler at +4 and its queue at +0ch, then retains the manager at +3ch.	CODEX
+00c26ec0	?PostRequest@CStreamBufferWorker@@UAEXEPAUPKCStreamRequest@@@Z	one-source:012b4030 and 00c27130	Sole slot. Converts the flag to the request byte at +16h used by 00c26de0 and queues the request on the buffer worker.	CODEX
+00c27070	??0PKCStreamWorkerQueue@@QAE@PAUPKCStreamRequestHandler@@@Z	one-source:00c26e90 and 00c26f80	Creates the synchronized queue, installs 012b4024 on the thread and provides the handler, semaphore, lock and PKCStreamRequest vector.	CODEX
+00c27130	?Push@PKCStreamWorkerQueue@@QAEXPAUPKCStreamRequest@@@Z	one-source:00c26ec0 and 00c14080	Under the queue lock appends a PKCStreamRequest pointer to +18h and releases the +28h semaphore.	CODEX
+012b4018	??_7CStreamLoadHandler@@6B@	one-source:00c26a30 and 00c267e0	Sole slot is CStreamLoadHandler::Process. The owner installs this at +4 and passes it to the queue.	CODEX
+012b401c	??_7CStreamLoadWorker@@6B@	one-source:00c26a30 and 00c26a60	Worker vtable with PostRequest for the +7b8h helper, alongside its embedded load handler.	CODEX
+012b402c	??_7CStreamBufferHandler@@6B@	one-source:00c26e90 and 00c26de0	Sole slot completes a stream buffer. The owner installs this at +4 and passes it to the queue.	CODEX
+012b4030	??_7CStreamBufferWorker@@6B@	one-source:00c26e90 and 00c26ec0	Worker vtable with PostRequest for the +7b4h helper, alongside its embedded buffer handler.	CODEX

@@ -1,0 +1,6 @@
+address	name	evidence
+00c58630	CSalMixer::MixFrameDiscreteQuad	The integer twin of 00c58520 walks the same channel order, using 8192 and 16384 as the quarter and half gains. The SDK has float and integer stereo overloads. This quad overload is inferred.
+00c5e2b0	CSalOutputKS::FrameLock	All 14 bytes match the SDK. Slot 7 of 012b914c returns the data field at +0x28 from the selected 0x48-byte packet.
+00c5ee20	CSalOutputNull::Release	Slot 2 of 012b9174 dispatches to ReleaseBuffer at slot 5. The shared CSalOutputNull declaration and the 00c5eec0 constructor establish the class.
+00c5ee60	CSalOutputNull::FrameIsReady	Slot 6 of 012b9174 polls the written frame count at +0x608 against the limit at +0x604. It returns false on the first full poll.
+00c5eeb0	CSalOutputNull::FrameUnlock	Slot 8 of 012b9174 follows FrameLock and increments the submitted frame count at +0x608. Both the SDK and CSalOutputNull.h use a void pointer.

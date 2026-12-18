@@ -1,0 +1,26 @@
+address	unit	reason
+00c44f80	group:CAmbientEmitter	The correct CAmbientEmitter destructor is also the owner name of four unwind funclets. Pending one-address check stops it.
+00c450d0	group:CVtable_012b7bac	Compiler-generated deleting destructor. Leave the home for the coordinated pilot.
+00c47050	group:CAmbientSource	The CreateTriggers name is also bound to 01215610. Pending one-address check stops it.
+00c470e0	group:CAmbientSource	The CreateChannels name is also bound to 01215625. Pending one-address check stops it.
+00c47540	group:CVtable_012b7e40	Compiler-generated deleting destructor. Leave the home for the coordinated pilot.
+00c47590	group:CVtable_012b7e48	Compiler-generated deleting destructor. Leave the home for the coordinated pilot.
+01215345	group:CAmbientEmitter	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215460	group:CPart20_00c44eb0	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215480	group:CContainerA_00c44f80	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012154a0	group:CVtable_012b7ce8	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012154c0	group:CContainerB_00c44f80	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215670	group:CPredicateOwner_00c47340	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215678	group:CPredicateOwner_00c47340	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215683	group:CPredicateOwner_00c47340	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+0121568b	group:CPredicateOwner_00c47340	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012156a0	group:CPredicateOwner_00c473f0	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012156ab	group:CPredicateOwner_00c473f0	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012156b6	group:CPredicateOwner_00c473f0	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012156be	group:CPredicateOwner_00c473f0	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215750	group:CVtable_012b7f88	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215770	group:CContainerA_00c47340	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+01215790	group:CVtable_012b7fd0	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+012157b0	group:CContainerB_00c47340	Unwind funclet. Retain the parent name in the eventual EH_PARENTS and SELF_MULTI_OK records, without an independent decision.
+00c44ab0	group:CAmbientEmitter	Pass 33 g26 withheld. The prior unit lacked a descriptive record at 00c0b420. Check its evidence and the complete caller set together.
+00c44dc0	group:CAmbientEmitter	Pass 33 g12 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port.

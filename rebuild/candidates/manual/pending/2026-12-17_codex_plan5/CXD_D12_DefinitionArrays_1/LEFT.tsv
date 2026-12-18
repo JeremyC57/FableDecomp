@@ -1,0 +1,22 @@
+address	unit	reason
+00461bb7	group:Member28	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+00472eda	group:CEnvironmentThemeDefArray	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004788ca	group:CAbilityTrackLevelDefVector	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+0047a770	group:CTripleCWideString_0047a770	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+0047b5c0	group:N0047b5c0	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+0047c250	module:D13:0x0047xxxx	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+0047d478	module:D13:0x0047xxxx	The tail call to 00438310 establishes CPlayerGui::ToggleLiveGui as the destination. No caller or table identifies the separate wrapper or proves a free function versus an instance method.
+004b8130	group:N004b8130	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004b82f0	group:N004b82f0	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004b8550	module:D13:0x004Bxxxx	Both 004b8550 and 004b9ed0 release a counted reference through the block at +0ch. The key and pointee do not follow from the release path alone.
+004b9ed0	module:D13:0x004Bxxxx	The same release shape as 004b8550 leaves the owner and pointee open. No typed caller separates these bodies.
+004d0d60	module:D13:0x004Dxxxx	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004d2620	group:CVectorMap_T_8_004d2620	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004da6c8	group:pair_ulong_anim	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004db72d	group:CTrapList	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004dd6d4	group:CForwarder_004dd6d4	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004dfa58	group:CClass_004dfa58	Several vector or array buffers in the module use this free-at-zero shape. No typed caller establishes one element type.
+004e3088	group:CExplosionRingVector	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004e5f70	group:CEngineGraphicVector	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004e60ca	group:CEngineGraphicVector	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.
+004e6d8a	group:CRegisteredTCTable_004e6d8a	Decision only. Coordinate P1 definition copies, P2 hit-location ownership and P3 helper identities before refreshing the tracker and proving caller closure.

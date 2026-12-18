@@ -1,33 +1,33 @@
-old	new	owner
-?Pow10_00c40e60@@YAMM@Z	?sal_alog@Coda3DSource@@YAMM@Z	00c40e60
-?Pow10_00c42c30@@YAMM@Z	?sal_alog@CodaSource@@YAMM@Z	00c42c30
-?Pow10_00c54a80@@YAMM@Z	?sal_alog@SalSw3DVoice@@YAMM@Z	00c54a80
-?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	00c5bef0
-?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	00c5c090
-?Pow10_00c5c0b0@@YAMM@Z	?sal_alog@SalSw2DVoice@@YAMM@Z	00c5c0b0
-?Pow10_00c6bf60@@YAMM@Z	?sal_alog@SalIIRFilter@@YAMM@Z	00c6bf60
-?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	00c6e1f0
-?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	00c6e290
-?MixBlock16@Row00c6e290@@YGXPBFPAJFF@Z	?MixBlock16@SalRenderPanSSE2@@YGXPBFPAJFF@Z	00c6e290
-?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	00c6e410
-?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	00c6e410
-?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	00c6ecd0
-?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	00c6ed70
-?MixBlock16@Row00c6ed70@@YGXPBFPAJFF@Z	?MixBlock16@SalRenderDisableSSE2@@YGXPBFPAJFF@Z	00c6ed70
-?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	00c6eef0
-?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	00c6eef0
-?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	00c6f1a0
-?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	00c6f3e0
-?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	00c6f730
-?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	00c6f800
-?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	00c6f990
-?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	00c6f990
-?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	00c6fbb0
-?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	00c6fc80
-?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	00c6fe10
-?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	00c6fe10
-?ZeroBlock128MMX_00c700d0@@YAXPAX@Z	?mmxMemclear128@@YAXPAX@Z	00c700d0
-?Pow10_00c77690@@YAMM@Z	?ds_alog@FloatReverbParameterTranslator@@YAMM@Z	00c77690
-??0CVector4SSE_00c88930@@QAE@MMMM@Z	??0F32vec4@@QAE@MMMM@Z	00c88930
-?AddPS_00c88990@@YA?AUSVector4_00c88990@@ABU1@0@Z	??H@YA?AVF32vec4@@ABV0@0@Z	00c88990
-?MulPS_00c889b0@@YA?AUSVector4_00c889b0@@ABU1@0@Z	??D@YA?AVF32vec4@@ABV0@0@Z	00c889b0
+old	new	address	note
+?Pow10_00c40e60@@YAMM@Z	?sal_alog@Coda3DSource@@YAMM@Z	00c40e60	the self (respell_batch)
+?Pow10_00c42c30@@YAMM@Z	?sal_alog@CodaSource@@YAMM@Z	00c42c30	the self (respell_batch)
+?Pow10_00c54a80@@YAMM@Z	?sal_alog@SalSw3DVoice@@YAMM@Z	00c54a80	the self (respell_batch)
+?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	00c5bef0	the self (respell_batch)
+?CUnprovenMixKernel_00c5bef0@@YAXPBFKPAJFF@Z	?mmxMixFade@SalMixerMMX@@YAXPBFKPAJFF@Z	00c5c090	the call / reference to 0x00C5BEF0 (respell_batch)
+?Pow10_00c5c0b0@@YAMM@Z	?sal_alog@SalSw2DVoice@@YAMM@Z	00c5c0b0	the self (respell_batch)
+?Pow10_00c6bf60@@YAMM@Z	?sal_alog@SalIIRFilter@@YAMM@Z	00c6bf60	the self (respell_batch)
+?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	00c6e1f0	the self (respell_batch)
+?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	00c6e290	the self (respell_batch)
+?MixBlock16@Row00c6e290@@YGXPBFPAJFF@Z	?MixBlock16@SalRenderPanSSE2@@YGXPBFPAJFF@Z	00c6e290	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ScaleAccumulate16@Row00c6e1f0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderPanSSE2@@YAXPBFKPAJF@Z	00c6e410	the call / reference to 0x00C6E1F0 (respell_batch)
+?ScaleAccumulate16Ramp@Row00c6e290@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderPanSSE2@@YAXPBFKPAJFF@Z	00c6e410	the call / reference to 0x00C6E290 (respell_batch)
+?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	00c6ecd0	the self (respell_batch)
+?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	00c6ed70	the self (respell_batch)
+?MixBlock16@Row00c6ed70@@YGXPBFPAJFF@Z	?MixBlock16@SalRenderDisableSSE2@@YGXPBFPAJFF@Z	00c6ed70	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?ScaleAccumulate16@Row00c6ecd0@@YAXPBFKPAJF@Z	?sse2Mix@SalRenderDisableSSE2@@YAXPBFKPAJF@Z	00c6eef0	the call / reference to 0x00C6ECD0 (respell_batch)
+?ScaleAccumulate16Ramp@Row00c6ed70@@YAXPBFKPAJFF@Z	?sse2MixFade@SalRenderDisableSSE2@@YAXPBFKPAJFF@Z	00c6eef0	the call / reference to 0x00C6ED70 (respell_batch)
+?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	00c6f1a0	the self (respell_batch)
+?CUnprovenMixKernel_00c6f1a0@@YAXPBFKPAJFF@Z	?mmxMixFadeUnaligned@SalRenderPanDelayMMX@@YAXPBFKPAJFF@Z	00c6f3e0	the call / reference to 0x00C6F1A0 (respell_batch)
+?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	00c6f730	the self (respell_batch)
+?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	00c6f800	the self (respell_batch)
+?ScaleAccumulate16MMX_00c6f730@@YAXPBFKPAJF@Z	?mmxMix@SalRenderPanMMX@@YAXPBFKPAJF@Z	00c6f990	the call / reference to 0x00C6F730 (respell_batch)
+?CUnprovenMixKernel_00c6f800@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderPanMMX@@YAXPBFKPAJFF@Z	00c6f990	the call / reference to 0x00C6F800 (respell_batch)
+?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	00c6fbb0	the self (respell_batch)
+?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	00c6fc80	the self (respell_batch)
+?ScaleAccumulate16MMX_00c6fbb0@@YAXPBFKPAJF@Z	?mmxMix@SalRenderDisableMMX@@YAXPBFKPAJF@Z	00c6fe10	the call / reference to 0x00C6FBB0 (respell_batch)
+?CUnprovenMixKernel_00c6fc80@@YAXPBFKPAJFF@Z	?mmxMixFade@SalRenderDisableMMX@@YAXPBFKPAJFF@Z	00c6fe10	the call / reference to 0x00C6FC80 (respell_batch)
+?ZeroBlock128MMX_00c700d0@@YAXPAX@Z	?mmxMemclear128@@YAXPAX@Z	00c700d0	the self (respell_batch)
+?Pow10_00c77690@@YAMM@Z	?ds_alog@FloatReverbParameterTranslator@@YAMM@Z	00c77690	the self (respell_batch)
+??0CVector4SSE_00c88930@@QAE@MMMM@Z	??0F32vec4@@QAE@MMMM@Z	00c88930	the self (respell_batch)
+?AddPS_00c88990@@YA?AUSVector4_00c88990@@ABU1@0@Z	??H@YA?AVF32vec4@@ABV0@0@Z	00c88990	the self (respell_batch)
+?MulPS_00c889b0@@YA?AUSVector4_00c889b0@@ABU1@0@Z	??D@YA?AVF32vec4@@ABV0@0@Z	00c889b0	the self (respell_batch)

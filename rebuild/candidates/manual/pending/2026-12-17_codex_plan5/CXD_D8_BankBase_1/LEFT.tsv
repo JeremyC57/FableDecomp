@@ -1,0 +1,15 @@
+address	unit	reason
+00c09770	group:CSoundSystemBase	Shared T covers 175 homes. Coordinate the 01210b7e cleanup in CSoundSystem.
+00c09780	group:CVtable_012b1a64	Prove the final system slot together with the interface and all 012b1a64 binders.
+00c0e580	group:CDefBase_00c0ece0	Shared T and ScriptHost construction cleanup 01211105. Reconcile the protected destructor with engine/LHA_CBank.h.
+00c0e590	group:CVtable_012b221c	Protected access in both PDBs requires shared-header coordination before emitting this deleting destructor.
+00c0e5c0	group:CUnprovenPKObject_00c099f0	Align the Unlock declaration with BankFactory at 00c08d40 after its g14 proof.
+00c0e5e0	group:CUnprovenPKObject_00c099f0	Align the Lock declaration with BankFactory at 00c08d40 after its g14 proof.
+00c0e6e0	group:CMemoryArena	Bind the unsigned-long alignment query with the BankFactory owner after resolving g14.
+00c0ea70	group:CHobbeTorrent	Coordinate the 00c0eb70 caller and 00c0efe0 visitor with EventScripts and the CScriptHost header.
+00c0f000	group:CTorrentVisitor_00c0ea70	Shared T and parked D4 wrapper 00c0f4b0. Use the EventScripts visitor identity.
+00c0f010	group:CVtable_012b2238	Prove the abstract visitor slot with the derived 00c0f000 restore and parked wrapper.
+012b1a64	group:CActionBase_00c09380	Align the shared 00c09770 and current CSoundSystem destructor 00c09380 with the deleting slot and common header.
+012b221c	group:CDefBase_00c0ece0	Coordinate BankLists destructor 00c0ece0 with both interface restorers and the protected destructor.
+012b2238	group:CVtable_012b2238	The base visitor restore depends on the shared T body and parked D4 wrapper.
+012b2240	group:CTorrentVisitor_00c0ea70	Coordinate the 00c0ea70 emitter with EventScripts and the parked slot 1 wrapper.

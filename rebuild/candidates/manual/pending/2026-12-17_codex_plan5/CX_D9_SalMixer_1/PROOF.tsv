@@ -1,0 +1,6 @@
+address	grade	test	header_policy	objeq_rename	leafeq	new_neq	vftable_defined	old_self	new_self
+00c58630	MATCH	PASS	strict	PASS	-	0	no	?RouteInt4@CUnprovenAudioBuffer_00C591F0@@QAEXPBH@Z	?MixFrameDiscreteQuad@CSalMixer@@QAEXPBH@Z
+00c5e2b0	MATCH	PASS	strict	PASS	-	0	no	?LockChunk@CWound_00c5eca0@@UAEPAXXZ	?FrameLock@CSalOutputKS@@UAEPAXXZ
+00c5ee20	MATCH	PASS	strict	PASS	-	0	no	?Uninitialize@CVtable_012b9174@@UAEXXZ	?Release@CSalOutputNull@@UAEXXZ
+00c5ee60	MATCH	PASS	strict	PASS	-	0	no	?IsChunkReady@CVtable_012b9174@@UAE_NXZ	?FrameIsReady@CSalOutputNull@@UAE_NXZ
+00c5eeb0	MATCH	PASS	strict	PASS	-	0	no	?WriteBuffer@CVtable_012b9174@@UAEXJ@Z	?FrameUnlock@CSalOutputNull@@UAEXPAX@Z

@@ -1,0 +1,9 @@
+old_symbol	target
+?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	00c18e20
+?RemoveValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	00c19340
+?FreeBlock_00c19640@@YGXPAX@Z	00c19640
+?CallWithConstant_00c19650@CClass_00c19650@@QAEPAXXZ	00c19650
+?RemoveValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	00c322e0
+?FindValue@PKCTRArray@@QAEPAXPAVCUnprovenArrayComparator@@PBX@Z	00c32470
+?FindKey@PKCTRArray@@QAEPAXPAVCUnprovenArrayComparator@@PBX@Z	00c324b0
+?AddValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	00c32cd0

@@ -1,0 +1,8 @@
+address	new_symbol	basis	evidence	lane
+0067f6e0	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX
+00b0a110	?GetGUIName@CPSCSingleSprite@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX
+00b0f8c0	?GetGUIName@CPSCUpdateNormal@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX
+00b15ad0	?GetGUIName@CPSCEmitterGeneric@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX
+00b1ff50	?GetGUIName@CPSCDecalRenderer@NParticleEngine@@UBE?AVCCharString@@XZ	pdb	symbol map P1: vt,cdx; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX
+00bb8090	?RenderMeshDecalStencilClear@CEnginePrimitiveManagerParticleDecalGroup@@AAEXABVC3DVector@@0@Z	pdb	symbol map P1: cf,cdxr; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX
+00be5d20	?RegisterForZSorting@CLandscapeBackgroundPatch@@QAEXXZ	pdb	symbol map P2: byt,cf; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	CODEX

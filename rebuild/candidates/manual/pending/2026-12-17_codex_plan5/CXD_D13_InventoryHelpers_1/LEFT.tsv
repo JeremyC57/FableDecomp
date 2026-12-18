@@ -1,0 +1,22 @@
+address	unit	reason
+005926c0	group:CClass_005926c0	An initializer reference at 004015dc alone does not supply the enclosing type.
+00592d37	group:CStringOwner_00592d37	String initialization without owner evidence.
+00592e2b	group:CForwarder_00592e2b	Conflicting CHeroMarriageInfo and CFadeInFadeOutBase labels for 005927ab. No independent typed caller of this wrapper.
+0059387c	module:D13:0x0059xxxx	The uninitialized fill arguments do not prove the element type or the exact overload.
+005939c7	group:CForwarder_005939c7	Identical calls to 005930c4. No independent caller to distinguish the two specializations.
+00593ebb	group:CForwarder_00593ebb	Identical calls to 005930c4. No independent caller to distinguish the two specializations.
+00594436	group:CThingComponents_00594436	Targeting interface 8. Unresolved GetTC versus PeekTC.
+0059a959	group:FrontEndHistoryDequeIterator_0059a959	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059a970	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059a978	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059a985	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059a9c0	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059a9dc	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059a9f9	group:FrontEndHistoryDequeMapAllocator_0059a9f9	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059aa0d	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059aa15	module:D13:0x0059xxxx	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059aa1d	group:FrontEndHistoryDequeIterator_0059aa1d	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059aae0	group:FrontEndHistoryDequeIterator_0059aae0	History deque shape only. No typed caller or live table proves the iterator and element types.
+0059adcd	module:D13:0x0059xxxx	No typed caller establishes the tree iterator specialization.
+0059adf0	group:CStringOwner_0059adf0	String owner lacks independent identification.
+0059adfc	group:CStringOwner_0059adfc	String owner lacks independent identification.

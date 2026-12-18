@@ -1,0 +1,2 @@
+address	unit	reason
+008700a0	group:IntrosortLoop<>()	See later CXD_C11_VectorMaps_1 (proposal only). Original hold. 008701d0 is the sort of a 12-byte long-keyed pair in 0086f600. Its eight-byte value still uses an unproven layout. No type identified.

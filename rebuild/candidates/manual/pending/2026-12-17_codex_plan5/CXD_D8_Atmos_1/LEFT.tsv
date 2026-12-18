@@ -1,0 +1,20 @@
+address	unit	reason
+00c08b80	group:CDiceHost_00c08b80	Pass 33 g17 withheld. The prior proof gained 1 reachable pick-any copy that differed. Resolve the emitting owners before a new port. Supersedes the open SoundSystem suggestion with the constructor and options ABI. The prior g17 reachable pick-any mismatch still requires proof with CSoundSystemOwner.h.
+00c148c0	group:CPersistContext_00c148c0	EventScripts binder at this address. Wait for its landing and preserve its 00c2a300 call while porting the outer slot.
+00c14a50	group:PKCDeferredBank	EventScripts owns this source and the caller 00c2c750. Coordinate both with 00c14f90 after its landing.
+00c14c40	group:N_00c2cbd0::CCombatActionBase	Reconcile the public CAtmos return with CEventScript construction at 00c2cbd0 and the CScriptOwner prefix.
+00c14d70	group:CClass_00c14d70	Keep Visit on the 012b283c visitor with UpdateEvents at 00c2cb80 and the matching script registry model.
+00c14d80	group:CActivator_00c14d80	Update the 00c14dd0 call and 012b283c visitor together. Preserve slot 10 of the script list.
+00c14dd0	group:CActionSummonerLightning_00c14dd0	The 00c091f0 caller is an open SoundSystem item. Align both Advance declarations there and here.
+00c14e40	group:PKCDeferredBank	Port with the 00c08b80 constructor call and all ten existing unwind records. Retain the shared owner layout.
+00c14f90	group:PKCDeferredBank	ONE_ADDRESS for the existing ??1PKCDeferredBank@@UAE@XZ and its unwind records. Preserve that self. Caller 00c15a10 is parked D4.
+00c15100	group:CParam_012b283c	The shared T destructor needs coordinator disposition and 00c15110 is parked D4. Group this with both script visitor tables.
+00c15130	group:CVtable_012b2834	Keep with both tables and the restoration in the shared destructor at 00c15100.
+01210a5a	group:CDiceHost_00c08b80	Regrade this unwind with parent 00c08b80 and share its self after the parent dependency clears.
+01210a62	group:CDiceHost_00c08b80	Regrade this unwind with parent 00c08b80 and share its self after the parent dependency clears.
+01211940	group:CPersistContext_00c148c0	Regrade this unwind with parent 00c148c0 and share its self after the parent dependency clears.
+0121199a	group:N_00c2cbd0::CCombatActionBase	Regrade this unwind with parent 00c14c40 and share its self after the parent dependency clears.
+012119d3	group:CActivator_00c14d80	Regrade this unwind with parent 00c14d80 and share its self after the parent dependency clears.
+012119e5	group:CActionSummonerLightning_00c14dd0	Regrade this unwind with parent 00c14dd0 and share its self after the parent dependency clears.
+012b2834	group:CVtable_012b2834	Restore the script visitor base consistently at 00c15130 and 00c15100 after D4 disposition.
+012b283c	group:CParam_012b283c	The stack object at 00c14d80 emits this table with 00c14d70 and parked 00c15110. Wait for D4 disposition.

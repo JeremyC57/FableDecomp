@@ -1,0 +1,48 @@
+address	unit	reason
+00c088d0	group:CSoundSystem	Parked D6 caller 00c14c30 and shared destructor caller 00c09380 need the new declaration.
+00c08940	group:CEventQueue_00c08940	Requires the shared system and bank models plus all binders.
+00c08a00	group:CSoundSystem	Requires the shared system and bank models plus all binders.
+00c08a80	group:CSoundSystem	Requires the shared system and bank models plus all binders.
+00c08b80	group:CDiceHost_00c08b80	See later CXD_D8_Atmos_1 (withheld after the Pass 33 comparison). Original hold. Slot 2 EnableAtmosSystem. Prior g17 reachable pick-any mismatch requires a new proof with the atmosphere constructor.
+00c08c50	group:CList_00c08c50	Slot 4 EnableMusicSystem. Prior g17 reachable pick-any mismatch requires a new proof with StreamInstance.
+00c08d40	group:CSystem	See later CXD_C8_BankFactory_1 (withheld after the Pass 33 comparison). Original hold. Slot 10 LoadBank. Prior g14 reachable pick-any mismatch requires the bank factory helpers and a new proof.
+00c091a0	group:CSoundSystem	Requires the shared system and bank models plus all binders.
+00c091f0	group:CSoundSystem	ONE_ADDRESS on Update at truth-owned 01210b48. Keep the existing self and reconcile the two callers with the funclet.
+00c09270	group:CTCInventoryExperience_00c09270	Slot 0 Process. Prior g17 reachable pick-any mismatch requires shared derived-class proof.
+00c092d0	group:CDevice_00c1c110	Requires the shared system and bank models plus all binders.
+00c09b10	group:CParam_012b1b70	Coordinator disposition for shared T destructor and parked D4 caller 00c09b20.
+00c09b40	group:CVtable_012b1aa8	Regrade the abstract and concrete visitor tables with both deleting wrappers and the parent.
+00c104f0	group:CMemberHandler_00c08940	Coordinate the paired bank list model with 00c0a6d0 and 00c10320.
+00c12140	group:CHandler_00c08940	Requires the shared system and bank models plus all binders.
+00c14ad0	group:COptionalHandler_00c08940	Requires the shared system and bank models plus all binders.
+00c1c110	group:CAIStateGroup_JackOfBladesBase_00c1c110	Retain the shared resource Tick declaration and coordinate its manager and system calls.
+01210a00	group:CSoundSystem	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a12	group:CEventQueue_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a24	group:CSoundSystem	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a36	group:CSoundSystem	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a5a	group:CDiceHost_00c08b80	See later CXD_D8_Atmos_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a62	group:CDiceHost_00c08b80	See later CXD_D8_Atmos_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a77	group:CList_00c08c50	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a7f	group:CList_00c08c50	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a94	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210a9f	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210aad	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210ab8	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210ac3	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210ace	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210af0	group:CSystem	See later CXD_C8_BankFactory_1 (still blocked). Original hold. Dependent unwind record. Regrade with the owning function after the shared model change.
+01210b36	group:CSoundSystem	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210b5a	group:CTCInventoryExperience_00c09270	Dependent unwind record. Regrade with the owning function after the shared model change.
+01210b6c	group:CDevice_00c1c110	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113b4	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113bc	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113c4	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113cc	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113d4	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113dc	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113e4	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012113ec	group:CMemberHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+012116a1	group:CHandler_00c08940	Dependent unwind record. Regrade with the owning function after the shared model change.
+01212460	group:CAIStateGroup_JackOfBladesBase_00c1c110	Dependent unwind record. Regrade with the owning function after the shared model change.
+012b1aa8	group:CVtable_012b1aa8	Regrade the abstract and concrete visitor tables with both deleting wrappers and the parent.
+012b1b70	group:CParam_012b1b70	Regrade the abstract and concrete visitor tables with both deleting wrappers and the parent.

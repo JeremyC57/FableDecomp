@@ -1,0 +1,21 @@
+address	unit	reason
+00c10e50	group:CEnginePrimitiveRenderer2D_00c10e50	Coordinate the three converted vectors with landed manager slot 12 and shared CSoundEventManager.h.
+00c10f40	group:CPhysicalPrimitiveMesh_00c10f40	Coordinate manager slot 13 and the cached orientation with 00c10e50.
+00c1bd80	module:C8:0x00C1xxxx	Align both 00c10dd0 and 00c094a0 with the float parameter and preserve AmbientCube falloff.
+00c1be00	group:C00c1be00	Startup passes 2, 8 and 1 to a ret 4 stub. No distinct audio function established.
+00c1be20	group:C00c1be20	Startup passes 0 and 1 with true to a ret stub. Insufficient evidence to name the options.
+00c1beb0	module:C8:0x00C1xxxx	Coordinate the DebugInterface field with SoundSystem initialization and the existing options header.
+00c1bec0	group:CTarget_00c10c10	Align manager slot 5 and shared CAudioResources.h before reconciling the stub.
+00c1c030	group:CAudioDevice	Coordinate manager slot 4, CAudioResources.h and the CODA capabilities type.
+00c1c1a0	module:C8:0x00C1xxxx	Coordinate Mixer caller 00c096e0 and the CODA descriptor declarations.
+00c1c280	group:CAudioListener	Reconcile both incoming vector paths in one CAudioResources declaration.
+00c1c820	group:PKCCriticalSection	Retain self. ThreadCompletion and P2:E:013 both touch the surrounding reference set.
+00c1d780	group:CPair_00c1d780	Critical section followed by semaphore at +1ch matches several mailbox instantiations. No distinguishing binder found.
+00c1db60	group:CMailbox_00c1db60	Coordinate the virtual callback declaration and SFileReply sender with PKCQueues.
+00c1df70	group:CAIStateGroup_00c1df70	Check streamed sample caller 00c1d950, the queue helpers and shared CRemoteLoader declarations.
+012114ac	group:CEnginePrimitiveRenderer2D_00c10e50	Unwind parent 00c10e50. Follow the parent declaration.
+012114be	group:CPhysicalPrimitiveMesh_00c10f40	Unwind parent 00c10f40. Follow the parent declaration.
+012124b0	group:CPair_00c1d780	Unwind parent 00c1d780 still lacks a distinct type.
+01212510	group:CMailbox_00c1db60	Unwind parent 00c1db60. Follow callback slot 0.
+012125b0	group:CAIStateGroup_00c1df70	Unwind parent 00c1df70. Follow ReadBlocks.
+012b32cc	group:CUserMailboxCallback	Coordinate all three callback stores and the shared slot 0 declaration.

@@ -1,0 +1,5 @@
+address	unit	reason
+00a377a0	group:CObject_00a377a0	String destructor at +10 followed by unidentified list destruction. No direct or vtable caller resolves the containing class.
+00a379c0	module:D13:0x00A3xxxx	Both 0099eae0 and 00a376a0 are shared destroyers. No unique caller establishes the enclosing record with its string at +4.
+00a3fd40	module:D13:0x00A3xxxx	Two calls to 0099eae0 establish two strings but no unique type or owner.
+00a3ff40	module:D13:0x00A3xxxx	A 12-byte list sentinel and an unused stack argument do not distinguish list element types. No direct call or pointer reference.

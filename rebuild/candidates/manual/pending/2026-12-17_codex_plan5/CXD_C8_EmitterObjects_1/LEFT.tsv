@@ -1,0 +1,3 @@
+address	unit	reason
+00c2baf0	group:CInstanceRegistry	Compatibility dependency outside this decision set. EventScripts preserves the existing CInstance pointer. The call at 00c2bafb reaches 00c37da0 on the unadjusted emitter. Coordinate the change to CSoundEmitter with the destructor and parked caller before applying.
+00c2bb10	group:CFactory_00c2cad0	Compatibility dependency outside this decision set. EventScripts preserves the local constructor and key models in this factory. Coordinate 00c37c90, 00c38330 and 00c38350 with the replacement of those models. No second CInstance class.

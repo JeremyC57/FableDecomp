@@ -1,0 +1,5 @@
+symbol	reason
+?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	respell_batch: the text census greps `PKCTRRedblackTree::AddValue`, which also matches 2 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C18E20
+?RemoveValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	respell_batch: the text census greps `PKCTRRedblackTree::RemoveValue`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C19340
+?AddValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	respell_batch: the text census greps `PKCTRArray::AddValue`, which also matches 3 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00C32CD0
+?RemoveValue@PKCTRArray@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	The two remaining PKCTRArray::RemoveValue references in MorphToArray 00c18870 and MorphToTree 00c17be0 are comments on line 18. Their source-hash matched object census records in logs contain no such relocation.

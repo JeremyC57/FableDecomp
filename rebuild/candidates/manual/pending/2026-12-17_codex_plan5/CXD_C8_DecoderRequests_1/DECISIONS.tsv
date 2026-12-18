@@ -1,0 +1,21 @@
+address	new_symbol	basis	evidence	lane
+00c47eb0	?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	one-source:00c47f10	Case 1 consumes the open block at +04h filled by 00c484b0, including the file manager, buffered reader parameters and wide name.	CODEX
+00c47ec0	?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	one-source:CX_D9_CASyncDecoder_1	Case 2 sends its acknowledgement through the +20h pointer. Use the revised Run binder in package 02.	CODEX
+00c47ed0	?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ	one-source:00c47f10	Case 3 consumes the four words at +24h for Seek and its reply, written by 00c48300.	CODEX
+00c47ee0	?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	one-source:00c47f10	Case 4 consumes the pair at +34h. It reads a frame and posts the frame, position and user data.	CODEX
+00c47ef0	?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	one-source:CX_D9_CASyncDecoder_1	Case 5 takes the reply pointer at +3ch and posts the exit acknowledgement after leaving the loop. Use the revised Run binder in package 02.	CODEX
+00c47f00	?Issue@CASyncDecoder@@QAEXPAUSDecoderRequest@@@Z	one-source:00c48960	All five request builders call this forwarder. It adds 18h to this and jumps to CDecoderRequestMailbox::ProcessMessage.	CODEX
+00c48220	??1CDecoderBase@@QAE@XZ	one-source:00c485e0	Restores 012b8034 and tears down the mailbox at +18h and request queue at +4. The unwind path 012159e1 belongs to the outer constructor.	CODEX
+00c48290	??1CASyncDecoder@@QAE@XZ	string:0x012B8038 ".\CASyncDecoder.cpp"	Deletes the thread at +38h created at 00c48640, clears that pointer and destroys the decoder base through 00c48220.	CODEX
+00c48300	?Seek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z	one-source:00c47f10	Type 3 stores mode, float offset, user data and reply mailbox in the +24h block. The worker calls 00c626a0 and posts via 00c48aa0.	CODEX
+00c483a0	?Read@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z	one-source:00c47f10	Type 4 stores frame and reply mailbox at +34h. Case 4 gets the sample buffer from 00c491d0. CCodaFrame is a class in libpk/CCodaFrameStreamer.h.	CODEX
+00c48430	?Exit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z	one-source:00c47f10	Type 5 sets the exit acknowledgement pointer at +3ch. Both 00c38a20 and 00c38b20 pass the final channel.	CODEX
+00c484b0	?Open@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z	one-source:00c47f10	Type 1 fills the +4 block. Wide assignment at 00c16970, then the worker forwards the opener, string and reader block to 00c62920 and posts via 00c48be0.	CODEX
+00c48560	?Close@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z	one-source:00c47f10	Type 2 stores the +20h pointer. The worker deletes the decompressed stream and replies via 00c48a00.	CODEX
+00c485e0	??0CDecoderBase@@QAE@XZ	one-source:00c48640	Initializes the first 38h bytes of CASyncDecoder before its worker thread starts. Installs 012b8034 and constructs the capacity-eight queue and the mailbox.	CODEX
+00c48800	??0CDecoderRequestMailbox@@QAE@PAXJ@Z	one-source:00c485e0	Stores the request queue pointer at +18h and initializes PKCSemaphore at +1ch with zero and the supplied long capacity. Keep the queue pointer opaque.	CODEX
+00c48860	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderRequest@@XZ	string:0x012B3054 "PKCMailbox.h"	Line 63 assertion. Waits on the semaphore, locks, checks the count and returns the popped record through a hidden result pointer. 00c47f10 receives SDecoderRequest by value.	CODEX
+00c62750	??1CPKDecompressedStream@@QAE@XZ	one-source:00c47f10	Keep the registered self. Run destroys this object on close and replacement. Releases the decompressor and closes the source.	CODEX
+00c62780	?GetPosition@CPKDecompressedStream@@QAEJXZ	one-source:00c47f10	The +8 position is updated by 00c626a0 and 00c62790. Seek and read replies use it. Returns -1 with no decoder.	CODEX
+00c628c0	?GetUserData@CPKDecompressedStream@@QAEJXZ	one-source:00c47f10	The +0ch word set by Seek is returned with the position in seek and read replies. Returns zero without a decoder.	CODEX
+00c628f0	?GetChannels@CPKDecompressedStream@@QAEJXZ	one-source:00c47f10	Case 1 passes the decoder slot 5 value in the channel field of the open reply. 00c38a40 and 00c38d60 forward that value as the channel count at 00c49820.	CODEX

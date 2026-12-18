@@ -1,0 +1,38 @@
+address	unit	reason
+00c38ac0	group:CActivationReceptor_00c38b20	Both callers use Current. Coordinate the returned CCodaFrame and P3 ApplyGainToFrame at 00c3a7d0 in the shared 00c38d60 source.
+00c38b20	group:CActivationReceptor_00c38b20	ONE_ADDRESS on ??1CInstance@@QAE@XZ at 00c37da0. Resolve the emitter alias in 00c2baf0 and D4 wrapper 00c2bea0 first.
+00c39130	group:CActivationReceptor_00c38b20	Align the two-element manager at 00c2d2f0 with the stream destructor and P1 scale caller 00c2d1e0. Keep the landed decoder and channels.
+00c39290	group:CThingNoiseSub	Coordinate with the matching channel at 00c39130 and its typed queue. The second caller 00c3a700 is parked D6.
+00c39450	group:CScriptEntry_00c39450	Coordinate with the matching channel at 00c39130 and its typed queue. The second caller 00c3a720 is parked D6.
+00c39610	group:SubObj	Coordinate with the matching channel at 00c39130 and its typed queue. Keep the existing self at caller 00c3a740 and verify both of its binders.
+00c397d0	group:CThingNoiseMember	Coordinate with the matching channel at 00c39130 and its typed queue. The second caller 00c3a760 is parked D6.
+00c39990	group:CScriptEntry_00c39990	Coordinate with the matching channel at 00c39130 and its typed queue. The second caller 00c3a780 is parked D6.
+00c39f10	group:CSlotTable_00c39f10	The 00c39130 constructor uses this queue before mailbox 00c39450. The second caller 00c3a720 is parked D6.
+00c3a110	module:C8:0x00C3xxxx	The 00c39130 constructor uses this queue before mailbox 00c39610. Keep the existing self at caller 00c3a740 and verify both of its binders.
+00c3a310	group:CThingNoiseDef_Base	The 00c39130 constructor uses this queue before mailbox 00c397d0. The second caller 00c3a760 is parked D6.
+00c3a520	group:CUnprovenBase_00c3a520	The 00c39130 constructor uses this queue before mailbox 00c39990. The second caller 00c3a780 is parked D6.
+00c3a7a0	group:C00c3a7a0	The +0x138 destructor binder at 00c38b20 depends on emitter alias resolution. Coordinate the declaration with libpk/CFader.h.
+00c3a8f0	group:CRampedParam_00c3a8f0	Coordinate the ramp predicate with shared caller 00c38d60, P3 at 00c3a7d0 and libpk/CFader.h. Preserve P5C_RD_1 literals.
+01214850	group:CThingNoiseSub	Regrade this dependent unwind with 00c39290 after its binder and class dependencies settle.
+012148b0	group:CScriptEntry_00c39450	Regrade this dependent unwind with 00c39450 after its binder and class dependencies settle.
+01214910	group:SubObj	Regrade this dependent unwind with 00c39610 after its binder and class dependencies settle.
+01214970	group:CThingNoiseMember	Regrade this dependent unwind with 00c397d0 after its binder and class dependencies settle.
+012149d0	group:CScriptEntry_00c39990	Regrade this dependent unwind with 00c39990 after its binder and class dependencies settle.
+01214a4a	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214a52	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214a5d	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214a68	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214a76	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214a84	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214a92	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c38b20 after its binder and class dependencies settle.
+01214acf	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c39130 after its binder and class dependencies settle.
+01214ad7	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c39130 after its binder and class dependencies settle.
+01214ae2	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c39130 after its binder and class dependencies settle.
+01214aed	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c39130 after its binder and class dependencies settle.
+01214afb	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c39130 after its binder and class dependencies settle.
+01214b09	group:CActivationReceptor_00c38b20	Regrade this dependent unwind with 00c39130 after its binder and class dependencies settle.
+012b5484	group:CUnprovenBase_00c39d30	Table emitter 00c39d30 is held for the shared-name pilot.
+012b5494	group:CSlotTable_00c39f10	Keep with queue constructor 00c39f10 and the corresponding typed payload and four-slot opt-in.
+012b54a4	group:CSlotTable_00c3a110	Keep with queue constructor 00c3a110 and the corresponding typed payload and four-slot opt-in.
+012b54b4	group:CSlotTable_00c3a310	Keep with queue constructor 00c3a310 and the corresponding typed payload and four-slot opt-in.
+012b54c4	group:CUnprovenBase_00c3a520	Keep with queue constructor 00c3a520 and the corresponding typed payload and four-slot opt-in.

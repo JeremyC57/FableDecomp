@@ -1,0 +1,26 @@
+address	unit	reason
+00c10730	group:CCollectFreeMatchesA	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c10740	group:CVtable_012b260c	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c10760	group:CCollectFreeMatchesB	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c10770	group:CCollectAllItems	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c10790	module:D8:0x00C1xxxx	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c107a0	group:CClickVisitor_00c102b0	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c107c0	module:D8:0x00C1xxxx	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c107d0	group:CReleaseVisitor_00c102b0	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+00c1ed80	group:CBase	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.
+00c1ed90	group:CVtable_012b3420	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.
+00c1edb0	group:CItemTable	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.
+00c1ede0	group:CVtable_012b3444	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.
+00c1ee00	group:CItemAction	Coordinate the CEventTriggerRef signature and RunAllItems consumer with TriggerRefs.
+00c1f550	group:CBase	Keep HashedItems base definitions with their parked D4 deleting wrappers.
+00c1f5a0	group:CBase	Keep HashedItems base definitions with their parked D4 deleting wrappers.
+00c1f5f0	group:CBase	Keep HashedItems base definitions with their parked D4 deleting wrappers.
+00c34870	group:CItemTable	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.
+01212680	group:CBase	Dependent unwind. Keep with the hashed item destructor and CItem table restore.
+012126a0	group:CBase	Dependent unwind. Keep with the hashed item destructor and CItem table restore.
+012126c0	group:CBase	Dependent unwind. Keep with the hashed item destructor and CItem table restore.
+012b260c	group:CItemVisitor	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+012b262c	group:CClickVisitor_00c102b0	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+012b2634	group:CReleaseVisitor_00c102b0	Coordinate CItemVisitor restores and callback ports with parked D4 deleting wrappers and D6 visitor caller 00c102b0.
+012b3420	group:CBase	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.
+012b3444	group:CItemTable	Coordinate CItem.h and CItemTable virtual declarations with all emitters and the KeyedItems factory.

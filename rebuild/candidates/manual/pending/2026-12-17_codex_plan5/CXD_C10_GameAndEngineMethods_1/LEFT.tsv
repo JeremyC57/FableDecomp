@@ -1,0 +1,11 @@
+address	unit	reason
+0041627f	module:C10:0x0041xxxx	The loading symbol is already bound to 00416268. Resolve both rows of CMainGameComponent::Run together as detailed in README.
+0048cb20	module:D13:0x0048xxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+007de2b0	module:D13:0x007Dxxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+0091dda0	module:D13:0x0091xxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+00935a10	module:D13:0x0093xxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+00936830	module:D13:0x0093xxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+0093f870	module:D13:0x0093xxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+00945db0	module:D13:0x0094xxxx	No direct retail caller or absolute reference. The shared GetPItem and dead-bit test does not prove which CIntelligentPointer<T> specialization emitted this copy.
+004dca3a	group:CTCShotDefinitionSpreadShotProjectile	Pass 33 g08 withheld. The prior vftable check went from one bad line to ten. Prove the base and derived slots before a new port.
+00710900	group:CHitLocation	Pass 33 g04 withheld. The prior proof gained 35 reachable pick-any copies that differed. Resolve the emitting owners before a new port.

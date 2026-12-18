@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+00c44250	??0CCodaBufferQueue@@QAE@XZ	sdk:GameCODA 2.10 CODAApi.lib CodaBufferQueue.obj	All 31 bytes match this SDK constructor without relocations. CCodaSource constructs the queue at 00c42d93.	CODEX
+00c443d0	?Flush@CCodaBufferQueue@@AAEXXZ	sdk:GameCODA 2.10 CODAApi.lib CodaBufferQueue.obj	Calls at 00c437d1, 00c43821 and 00c4455a identify the common queue flush. The CodaSource.obj release path names the private queue method. Retail releases each marked buffer in 83 bytes versus 86 in the SDK.	CODEX
+00c445f0	?SetSpeakerLevels@CCoda2DSource@@QAEXPBU_CSPEAKERLEVELS@@@Z	sdk:GameCODA 2.10 CODAApi.lib Coda2DSource.obj	All 142 bytes match this SDK method without relocations. The input points to _CSPEAKERLEVELS. A retail caller at 00c35f6b distinguishes this from the gain setter.	CODEX
+00c44680	?SetSpeakerGains@CCoda2DSource@@QAEXPBU_CSPEAKERGAINS@@@Z	sdk:GameCODA 2.10 CODAApi.lib Coda2DSource.obj	All 151 bytes match this SDK method without relocations. Its _CSPEAKERGAINS list is passed by the retail call at 00c35f9b.	CODEX
+00c44880	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	sdk:GameCODA 2.10 CODAApi.lib Coda2DSource.obj	All 28 bytes match this SDK integer reverb setter, including the field displacement 0x104. The EAX path calls it at 00c4eebd.	CODEX

@@ -1,0 +1,8 @@
+address	unit	reason
+00c16670	module:C8:0x00C1xxxx	Match the landed PoolAlloc binder at 00c28240 with the LHA::CAllocator dispatch on 0139c960. Coordinate HandlePool and AudioStorage.
+00c16680	module:C8:0x00C1xxxx	Match the landed PoolFree binder at 00c27e60 with the same allocator dispatch. Coordinate HandlePool and AudioStorage.
+00c166f0	group:CDefaultAllocator_00c166f0	P2 holds the 01224b40 initializer. The destructor path also reaches parked 00c16730 and P2 termination 0122adf0.
+00c16700	group:CDefaultAllocator_00c166f0	Prove the slot 1 Malloc override with both table owners after P2 coordination.
+00c16720	group:CDefaultAllocator_00c166f0	Prove the slot 2 Free override with both table owners after P2 coordination.
+0129d264	group:CAllocator	Align 00a3e290 and the shared T owner 00c16620 together. The latter has a parked deleting caller and a P2 termination caller.
+012b2ab8	group:CDefaultAllocator_00c166f0	The constructor binder and slots 0 through 2 must be proved together. Slot 0 is parked D4 at 00c16730.

@@ -1,0 +1,9 @@
+address	unit	reason
+00a0ba20	class:CSoundBankLH	CSoundBankLH slot 4 at 0129c9ec accepts two arguments and returns a zeroed eight-byte result by hidden pointer. The shared CASoundBank.h explicitly leaves its role and result type unresolved.
+00a0bc90	group:CCountedPointer_00a0bb40	The installed deleter 00a0bb40 is generic and Reset has no proven caller or member type. Preserve the related hold in CXD_C10_GameAndEngineOwners_1.
+00a21520	group:CRemovalTable_00a21520	The node removal does not distinguish the float-to-navigation-node tree at 00a215d0 from the long-to-AStar-state tree at 00a21640.
+00a39510	group:CUnprovenContainer_00a39510	The preceding tree constructor at 00a394d0 suggests set<unsigned long>. The same default constructor is assigned to 00ad49c0. A distinct wrapper is unproved.
+00a49ea0	group:CBase_0099eae0_Derived_00a49ea0	The CLipSyncPhonemeSample record matches. Its ordinary destructor is already assigned to 00a489c0. No caller or reference separates this copy from a placement destruction helper.
+00a72400	group:CBufferOwner_00a72400	Only a leading buffer is freed before conditional deletion. The adjacent helper point and dummy object sorters do not establish this element.
+00a7f4b0	module:D13:0x00A7xxxx	These are base constructors. The jumps 00a804d0 to 00a7f4d0 and 00a80570 to 00a7f570 fix the pairs. Both list<const CNavRegion*> and list<CANavQuadTreeNode*> have 12-byte nodes in the unit. No incoming reference distinguishes their order.
+00a7f550	module:D13:0x00A7xxxx	These are base constructors. The jumps 00a804d0 to 00a7f4d0 and 00a80570 to 00a7f570 fix the pairs. Both list<const CNavRegion*> and list<CANavQuadTreeNode*> have 12-byte nodes in the unit. No incoming reference distinguishes their order.

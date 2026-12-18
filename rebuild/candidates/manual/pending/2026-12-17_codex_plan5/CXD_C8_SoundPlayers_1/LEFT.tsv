@@ -1,0 +1,6 @@
+address	unit	reason
+00c29550	group:CBuffer_00c29550	No direct caller or unique element operations for this copy of the 42-byte vector cleanup. The shared +4, +8 and +0ch offsets do not identify its element type.
+00c29810	group:CBuffer_00c29810	The neighboring 00c29840 Ufill processes CHandleInfo, but this copy has no observed branch from it. The pool unwind reaches 00c29ca0, so placement alone cannot assign this one.
+00c29bd0	group:CBuffer_00c29bd0	No direct caller or unique element operations for this copy. The repeated vector cleanup also occurs immediately at 00c29c00.
+00c29c00	group:CBuffer_00c29c00	The inline allocator and three pointer clears match adjacent copies. No direct call, jump or confirmed parent selects the vector element type.
+00c21f20	group:CSoundGroupPool_00c21f20	Pass 33 g30 withheld. The earlier tracker split the self from 00c131c0. The port must cover that caller and all associated cleanups.

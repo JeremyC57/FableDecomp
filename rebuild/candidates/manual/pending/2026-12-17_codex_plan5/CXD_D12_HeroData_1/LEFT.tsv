@@ -1,0 +1,24 @@
+address	unit	reason
+00726700	group:CTCPhysicsNavigator_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00726780	group:CTCPhysicsNavigator_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00728650	group:CBufferOwner_00728650	FableWin 01e5e0b0 CMeshMorphSetParts is plausible given its buffer at +4. No typed caller or RTTI selects that deleting wrapper from the other first-field-plus-vector records.
+00728980	group:CRetailVector_00728980	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00730a00	group:CTCDoor_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007323d0	module:C10:0x0073xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00733360	group:CCombatAbility_Retail	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00733410	group:CTCCombat_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00733910	group:CTCCombat_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00736df0	module:D13:0x0073xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00738810	module:C10:0x0073xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00738c20	module:C10:0x0073xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0073a5d0	module:C10:0x0073xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00747450	group:CTCCombatSpeechTargets	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+00748a00	module:D13:0x0074xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0074c6d0	group:CStringOwner_0074c6d0	Single CCharString constructor at +0x20. No typed caller places the enclosing class.
+007550c0	group:CCountedComponentHolder_007550c0	Intrusive release in an unreferenced destructor. No identified owning class or typed member to distinguish the specialization.
+007559c0	group:CUnprovenRecord_007559c0	CCharString followed by a zeroed counted pointer fits multiple Ego_r records. No typed context distinguishes the enclosing type.
+0075ef00	group:CKeyCamera	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0075f130	module:D13:0x0075xxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+0075f780	module:D13:0x0075xxxx	12-byte circular sentinel only. No typed caller selects the four-byte payload.
+0075f7c0	group:CBufferOwner_0075f7c0	Frees the first pointer then conditionally deletes the record. No type-bearing call or element destruction identifies its owner.
+0075faa0	group:CRetailVector_CKeyCamera	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.

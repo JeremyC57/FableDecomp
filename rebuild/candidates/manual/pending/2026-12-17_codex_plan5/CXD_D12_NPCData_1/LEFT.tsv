@@ -1,0 +1,26 @@
+address	unit	reason
+007a6170	module:D13:0x007Axxxx	Four-byte payload sentinel with no inbound call or payload access. A second indistinguishable list constructor occurs at 007a6320.
+007a6320	module:D13:0x007Axxxx	12-byte circular sentinel only. No typed caller separates this instance from 007a6170.
+007aba60	group:CUnprovenRecord_007aba60	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007ac8f0	module:D13:0x007Axxxx	0099ec30 confirms CCharString but the mutable __uninitialized_copy specialization is already at 0044b120. No caller proves the const input form for this loop.
+007aca30	module:D13:0x007Axxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007aed40	module:C10:0x007Axxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007b2720	class:CTCFishing	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007b3b50	module:C10:0x007Bxxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007b55b0	group:CByteOwner_007b55b0	A byte store at +0x241 matches several layouts. No owning reference or virtual slot selects a class or enum.
+007b55c0	group:CHandle_007b55c0	Zeroes the first word and returns with ret 4. No typed caller distinguishes a handle initialization from a null or allocator constructor.
+007b8570	module:C10:0x007Bxxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007b85f0	group:CTCTable	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007ca600	module:D13:0x007Cxxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007dc6a0	group:CBufferOwner_007dc6a0	First-word buffer release and flag-controlled deletion only. No element-specific operations or typed table.
+007e2780	group:C007e2780	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007e7fa0	group:CCreatureAction_007e7fa0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007e9cc0	group:CUnprovenContainer_007e8fe0	24-byte tree header and zero node count. No value access or typed caller selects a key and mapped value.
+007eabe0	module:C10:0x007Exxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007eaf00	group:CCreatureAction_007eaf00	The +0xa8 smart pointer teardown also occurs at 007eb010 in this same block. PickupGameObject and AddRealObjectToInventory already have homes 007eb2b0 and 007eb470. No additional typed call distinguishes this one.
+007edff0	group:CCreatureAction_007edff0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007ee7a0	group:CCreatureAction_007ee7a0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007f4f40	group:CTCStockItem_Methods	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007f6150	module:C10:0x007Fxxxx	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.
+007f7930	group:CIterator_007f7930	Returns this and pops one argument. Too little evidence to assign a specific iterator operator.
+007f81c0	group:FableEndCut_007f81c0	Decision only. Coordinate shared definitions and caller ownership with P1, P2 and P3, then recheck reservations and live tracker before proof.

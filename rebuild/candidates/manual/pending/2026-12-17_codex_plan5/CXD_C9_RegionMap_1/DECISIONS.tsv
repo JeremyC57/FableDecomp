@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+00c36cf0	?GetRegionCount@CGridCursor@@QBEJM@Z	one-source:libpk/CGridCursor.h CellSize +4 and UpdateRadius 00c37050	Loads CellSize at +4. Constructs a stack CRegionMap from the radius and CellSize, obtains GetCount and destroys the map. CAmbientEmitter constructor 00c44eb0 allocates an array of this size.	CODEX
+00c465d0	?GetCount@CRegionMap@@QBEJXZ	one-source:CRegionSnapshot 00c46400 and region list slot 15	Keep the landed const self and caller 00c46400. The method forwards to slot 15 on this +4. Reconcile 00c36cf0.	CODEX
+00c46860	??1CRegionMap@@QAE@XZ	one-source:libpk/CGridCursorOwners.h, UpdateRadius 00c37050	Drains the region list at +4 before its cleanup. The stack object is destroyed after snapshot construction in 00c37050 and after GetCount in 00c36cf0.	CODEX
+00c46ce0	??0CRegionList@@QAE@PAVCNodeAllocator@@@Z	one-source:CRegionMap 00c467d0 and 012b7df8	CRegionMap builds the +4 list with the address of its node allocator. Installs table 012b7df8 and forwards the allocator to 00c194f0 to initialize the tree at list +8.	CODEX
+00c46d30	??1CRegionList@@UAE@XZ	one-source:012b7df8 slot 4 via 00c46d80	Slot 4 deleting thunk 00c46d80 calls this destructor. Restores 012b7df8, destroys the embedded tree via 00c19250, then restores the abstract list root.	CODEX
+012b7df8	??_7CRegionList@@6B@	one-source:CRegionMap list at +4 in 00c467d0 and 00c46860	Concrete 18-slot table with deleting thunk 00c46d80 in slot 4. Shares slots 5 through 15 with 012b7d68. The extended region list adds transfer and key lookup.	CODEX

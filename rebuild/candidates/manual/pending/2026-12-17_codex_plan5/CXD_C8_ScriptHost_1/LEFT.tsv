@@ -1,0 +1,5 @@
+address	unit	reason
+00c0e770	group:CScriptHost	NOT_APPLIED_DISPOSITION g12 reports one gained non-equivalent reachable copy. Keep the current 00c16310 CreateMemorySample call. Revisit 00c1e050 declaration and emitted copies before a new port.
+01211007	group:CScriptHost	Inherits its current parent 00c0e770. The rejected g12 parent stays untouched.
+00c0e870	group:CScriptHost	ONE_ADDRESS against the CreateDriver self on unwind 01211031. Keep the shared struct CSoundPlayParameters reference used in libpk/CScriptHost.h and 00c16310. Resolve the alias before changing 00c267e0.
+00c0e8e0	group:CScriptHost	ONE_ADDRESS against the CreateGroup self on unwind 01211046. Keep the CScriptHost factory taking unsigned long and returning a CDriverGroup pointer. Resolve the alias before changing 00c2e5a0.

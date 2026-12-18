@@ -1,0 +1,10 @@
+address	unit	reason
+01216ad0	group:CAudioHost_00ca6a30	EH cleanup emitted with 00ca6a30 ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z. Apply and check as a separate slice with its enclosing method.
+01216ad8	group:CAudioHost_00ca6a30	EH cleanup emitted with 00ca6a30 ?GetPin@CBaseRenderer@@UAEPAVCBasePin@@H@Z. Apply and check as a separate slice with its enclosing method.
+01216c00	group:CTCGraphicAppearanceAnimatedMesh_00ca7a20	EH cleanup emitted with 00ca7a20 ??1CEnumPins@@UAE@XZ. Apply and check as a separate slice with its enclosing method.
+01216c80	group:CVolume_00ca8940	EH cleanup emitted with 00ca8940 ??1CBaseInputPin@@UAE@XZ. Apply and check as a separate slice with its enclosing method.
+012172a0	group:CEngineLandscapePatch_00caf680	EH cleanup emitted with 00caf680 ?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z. Apply and check as a separate slice with its enclosing method.
+012172a8	group:CEngineLandscapePatch_00caf680	EH cleanup emitted with 00caf680 ?New@CCmdQueue@@UAEJPAPAVCDeferredCommand@@PAUIUnknown@@NPAU_GUID@@JFJPAUtagVARIANT@@3PAFH@Z. Apply and check as a separate slice with its enclosing method.
+012172c0	group:CLockedUpdater_00caf820	EH cleanup emitted with 00caf820 ?Run@CCmdQueue@@UAEJ_J@Z. Apply and check as a separate slice with its enclosing method.
+01217360	group:CEditControlCentre_00caff70	EH cleanup emitted with 00caff70 ?Remove@CCmdQueue@@UAEJPAVCDeferredCommand@@@Z. Apply and check as a separate slice with its enclosing method.
+01217380	group:CRenderEffectHolder_00cb0040	EH cleanup emitted with 00cb0040 ?SetSyncSource@CCmdQueue@@UAEJPAUIReferenceClock@@@Z. Apply and check as a separate slice with its enclosing method.

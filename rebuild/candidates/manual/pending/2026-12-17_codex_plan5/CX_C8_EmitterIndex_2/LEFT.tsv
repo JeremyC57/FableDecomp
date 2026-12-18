@@ -1,0 +1,7 @@
+address	unit	reason
+00c2bf30	group:CVtable_012b44b8	Existing ??1T@@QAE@XZ is shared across 174 tracker rows. RULES 7 requires joint treatment of this spelling. Preserve the deleting wrapper too.
+00c2bf60	group:CVtable_012b44c0	Existing ??1T@@QAE@XZ is shared across 174 tracker rows. RULES 7 requires joint treatment of this spelling. Preserve the deleting wrapper too.
+00c2bc60	group:CVtable_012b44b8	HEAD emits a strong 18-byte constructor in both 00c2bc60 and 00c2bcf0. The caller emits a destructor too. Keep the constructor and table with its shared destructor for one linkage repair.
+00c2bc80	group:CVtable_012b44c0	HEAD emits a strong 18-byte constructor in both 00c2bc80 and 00c2bd40. The caller emits a destructor too. Keep the constructor and table with its shared destructor for one linkage repair.
+012b44b8	group:CVtable_012b44b8	HEAD emits a strong 18-byte constructor in both 00c2bc60 and 00c2bcf0. The caller emits a destructor too. Keep the constructor and table with its shared destructor for one linkage repair.
+012b44c0	group:CVtable_012b44c0	HEAD emits a strong 18-byte constructor in both 00c2bc80 and 00c2bd40. The caller emits a destructor too. Keep the constructor and table with its shared destructor for one linkage repair.

@@ -1,0 +1,8 @@
+old_symbol	target
+?GetFirst@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEPAVCUnprovenListItem_012b2248@@XZ	00c0f110
+?GetLast@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEPAVCUnprovenListItem_012b2248@@XZ	00c0f120
+?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEPAVCUnprovenListItem_012b2248@@J@Z	00c0f130
+?Reserve@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEXJ@Z	00c0f140
+?GetCount@?$PKCTRList@VCUnprovenListItem_012b2248@@@@UAEJXZ	00c0f150
+?Call_00c0f4e0@CCaller_00c0f4e0@@QAEXPAX@Z	00c0f4e0
+?TransferAllFrom_CItemCollectionOwner_00c0fc00@CItemCollectionOwner_00c0fc00@@QAEXPAUCItemSource@@@Z	00c0fc00
