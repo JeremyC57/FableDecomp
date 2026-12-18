@@ -414776,6 +414776,13 @@ $catalog = @(
         TestSource = '00/d9/NScriptCQHobbeToothContestScriptCOrchardFarmFarmer_Main_00d9c680_test.cpp'
         PassPattern = '00d9c680_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ddd430'
+        Module = 'NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard'
+        Source = '00/dd/NScriptCQPrisonRaceScriptCPrisonRaceStartingGuard_Main_00ddd430.cpp'
+        TestSource = '00/dd/NScriptCQPrisonRaceScriptCPrisonRaceStartingGuard_Main_00ddd430_test.cpp'
+        PassPattern = '00ddd430_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

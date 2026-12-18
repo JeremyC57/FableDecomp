@@ -31074,3 +31074,4 @@ address	symbol	status	leaf_given
 007b82c0	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
 00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ
 00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+00ddd430	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ

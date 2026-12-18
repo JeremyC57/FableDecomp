@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ddd430   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ddd430 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ

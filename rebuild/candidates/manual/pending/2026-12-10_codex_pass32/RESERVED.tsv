@@ -178,7 +178,7 @@ address	name	set	length	note
 00da8bf0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv::Main	UNMATCHED	1456	landed 2026-12-11 batches/2026-12-11_landing_c32v_r3 (was: Codex pass 32, owner 2026-12-10)
 00daadd0	NScript::CQ_NewOakValeIntroScript::Init	UNMATCHED	3312	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00db1f00	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main	UNMATCHED	2720	Codex pass 32 (owner 2026-12-10)
-00ddd430	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main	UNMATCHED	2048	Codex pass 32 (owner 2026-12-10)
+00ddd430	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main	UNMATCHED	2048	landed 2026-12-18 batches/2026-12-18_landing_adv_a11_ddd430 (was: Codex pass 32 (owner 2026-12-10))
 00de4710	NScript::CQ_RansomVictimScript::DisappearFollowers	UNMATCHED	1440	landed 2026-12-11 batches/2026-12-11_landing_c32w_c2 (was: Codex pass 32, owner 2026-12-10)
 00e01900	CQ_TraderEscortScript::MakeTraderComment	UNMATCHED	2704	landed 2026-12-14 batches/2026-12-14_landing_pass33_g13 (was: Codex pass 32 (owner 2026-12-10))
 00e0ca50	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main	UNMATCHED	1232	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
