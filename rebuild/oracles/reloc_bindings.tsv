@@ -12456,13 +12456,10 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Method_0082b7c0@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ	0082b7c0	00643e9a
 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	00644424
 ?find@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	00655cdc	0064639c
-??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThing@@@Z	00655145	006463ff
-??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180	006463ff
 ?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThingPhysical@@@@@Z	00655d04	006463ff
 ?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z	0040dce0	006463ff
 ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	009e21d0	00646a46
 ?push_back@CUpdateList@CMultiStatBar@NPlayerGui@@QAEXABVCStatUpdate@23@@Z	00655f36	00647457
-??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	00655145	0064a450
 ??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	0043dbf0	0064a568
 ?IsButtonHeldForExpression@CTCInventory@@QBE_NABVCCharString@@@Z	00582a16	0064a568
 ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	0064cc65	0064e8dc
@@ -28337,7 +28334,6 @@ _free	00bfea14	00408900
 ?CountEffects@CTCBoss@@QAEJXZ	007aef10	008e0a10
 ?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ	008df3a0	008e0a10
 ?UpdateSound@Coin@@QAEX_N@Z	008ef400	008ef910
-??0CIntelligentPointerBuilding@@QAE@PAVCThing@@@Z	0050f380	00931010
 ??_7CIntelligentPointerPlayer@@6B@	01231c4c	00931010
 ??$_M_find@U?$pair@JJ@std@@@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@1@ABU?$pair@JJ@1@@Z	00b2e630	00b2d330
 ??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z	00b2efb0	00b2d330
@@ -46202,3 +46198,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$GetBestTaskForThing@VCVillageTaskPickCrops@@@CTCVillage@@ABEPAVCVillageTaskPickCrops@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z	00660090	006590e4
 ?GetBestSecuritySweepTaskForThing@CTCVillage@@QAEPAVCVillageTaskSecuritySweep@@ABVCThing@@@Z	006590f4	006590f4
 ??$GetBestTaskForThing@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEPAVCVillageTaskSecuritySweep@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z	006600be	006590f4
+??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z	00655145	006463ff
+??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180	006463ff

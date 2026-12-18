@@ -1,5 +1,5 @@
+// Leaf: ?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
 // CTCInventoryBase::SetCanItemBeQuickAssigned(long) -- records whether the highlighted item (by def index) can be quick-assigned: true when the index is positive and the item def lookup finds a record
-#pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC505, length 34 bytes.
 // Callees: the item-def lookup @ 0x005D9710 (`__fastcall`, the def index in ecx; returns the matching
 //          inventory record or 0 -- manifest label "GetInventoryCategory").
@@ -10,20 +10,15 @@
 // Pragma: optimize("s", on) -- size TU (one shared epilogue; the speed build duplicates it).
 // Shape: a non-positive index stores false directly; otherwise the lookup's non-null test is stored
 //        (`test eax,eax ; setne al`).
-
+#pragma optimize("s", on)
+#define FABLE_RETAIL_NINVENTORYCTCINVENTORYBASE_SELFROWS_P4B_R24A
+#define FABLE_RETAIL_NINVENTORY_CTCINVENTORYBASE_VSLOTS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#include "engine/NInventory_CTCInventoryBase.h"
 long __fastcall LookUpInventoryItemDef(long defIndex);   // 0x005D9710
 
-struct CTCInventoryBase_Retail {
-    unsigned char _pad_0x00[0x2C];
-    long          HighlightedItemNumOwned;        // +0x2C
-    long          HighlightedItemMaxOwned;        // +0x30
-    bool          CanItemBeQuickAssigned;         // +0x34
-    bool          CanItemBeUsed;                  // +0x35
-
-    void SetCanItemBeQuickAssigned(long defIndex);
-};
-
-void CTCInventoryBase_Retail::SetCanItemBeQuickAssigned(long defIndex)
+void NInventory::CTCInventoryBase::SetCanItemBeQuickAssigned(long defIndex)
 {
     if (defIndex > 0)
         CanItemBeQuickAssigned = LookUpInventoryItemDef(defIndex) != 0;

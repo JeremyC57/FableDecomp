@@ -1,0 +1,15 @@
+??0C3DVector@@QAE@MMM@Z
+??0CIntelligentPointerBuilding@@QAE@PAVCThing@@@Z
+??0CIntelligentPointerObject@@QAE@PAVCThing@@@Z
+??1CIntelligentPointerBuilding@@UAE@XZ
+??1CIntelligentPointerObject@@UAE@XZ
+??4CIntelligentPointerBuilding@@QAEAAU0@ABU0@@Z
+??4CIntelligentPointerObject@@QAEAAU0@ABU0@@Z
+??_GCIntelligentPointerBuilding@@UAEPAXI@Z
+??_GCIntelligentPointerObject@@UAEPAXI@Z
+?Bar@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+?Brain@CAIStateGroupTavernServerMethods@@QBEPAVCAIBrain@@XZ
+?Jug@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+?Pub@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerBuilding@@XZ
+?Table@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+?Tankard@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ

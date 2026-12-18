@@ -1,0 +1,45 @@
+addr       parity           behav  name
+006463ff   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006463ff   WARN RELOC_NAME: ?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z -> 0040dce0 labelled 'IS_THING_ALIVE<CThing*>'
+006463ff   RELOCATION_MATCH PASS   Update
+0064a450   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064a450   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0064a450   RELOCATION_MATCH PASS   CQuestInfoElementBar
+00656b1b   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00656b1b   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00656b1b   RELOCATION_MATCH PASS   CQuestInfoElementBar
+00931010   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00931010   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCriminal (engine/CAIStateGroup_MinionReactToCriminal.h)
+00931010   RELOCATION_MATCH PASS   IsRunnable
+00966930   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00966930   RELOCATION_MATCH PASS   InitStateGroup
+00968e00   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00968e00   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00968e00   WARN SHARED_HEADER_AVAILABLE CTCTavernBar (engine/CTCTavernBar.h)
+00968e00   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00968e00   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00968e00   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernKeeper (engine/CAIStateGroup_TavernKeeper.h)
+00968e00   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 6
+  006463ff RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::?Update@CQuestInfoElementBar@@QAE_NXZ
+  0064a450 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z
+  00656b1b RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z
+  00931010 RELOCATION_MATCH CAIStateGroup_MinionReactToCriminal::?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ
+  00966930 RELOCATION_MATCH CAIStateGroup_TavernServer::?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z
+  00968e00 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?IsRunnable@CAIStateGroup_TavernKeeper@@MAE_NXZ

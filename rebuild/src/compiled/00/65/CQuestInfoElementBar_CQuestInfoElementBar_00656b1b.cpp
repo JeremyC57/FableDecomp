@@ -1,8 +1,8 @@
 // CQuestInfoElementBar::CQuestInfoElementBar(float maxValue, float minValue, const CRGBColour& colour, const CRGBColour& fadeColour, long graphic1, long graphic2, float scale) -- a quest-info bar with no thing attached: value starts full, colours/graphics from the arguments, thing pointer/UID/map cleared
-// Leaf: ??0CQuestInfoElementBar
+// Leaf: ??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00656B1B, length 135 bytes, `ret 1Ch`.
 // Callees: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (catalog label "CVsyncCallbackTimerInfo" is
-// propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(CThing*) @ 0x00655145 (with 0).
+// propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(const CThingPhysical*) @ 0x00655145 (with 0).
 // Vtable 0x0125A444. Layout: PDB CQuestInfoElementBar less 4 (the retail STLport vector of the base is 12 bytes); PThing
 // is byte-aligned at +0x39 (its own class is packed) while the 64-bit ThingUID keeps its 8-byte alignment (+0x48).
 // Shape: size TU (`optimize("s", on)` + `("y", off)`: ebp frame, `fld ; push ecx ; fstp [esp]` for the float base
@@ -23,13 +23,9 @@ class CThingPhysical { public:
     unsigned char      _pad20[0x8e - 0x20];
     short              m_MapNumber;                // +0x8e
 };
-#pragma pack(push, 1)
-struct CIntelligentPointer_CThingPhysical {        // CIntelligentPointer<const CThingPhysical> (8 bytes, byte-aligned in retail)
-    void* __vftable;
-    void* m_pItem;
-    CIntelligentPointer_CThingPhysical(CThing* thing);   // 0x00655145
-};
-#pragma pack(pop)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#include "engine/CIntelligentPointer.h"   // CIntelligentPointer<const CThingPhysical> (byte-packed); ctor 0x00655145 out of line
 struct CEnginePrimitiveHandleVector {             // STLport vector<CEnginePrimitiveHandle> (12 bytes)
     void* _M_start;
     void* _M_finish;
@@ -52,7 +48,7 @@ struct CQuestInfoElementBar : CQuestInfoElement {  // vtable 0x0125A444
     long          Graphic1;                        // +0x30
     long          Graphic2;                        // +0x34
     bool          ThingValid;                      // +0x38
-    CIntelligentPointer_CThingPhysical PThing;     // +0x39
+    CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
     unsigned __int64 ThingUID;                     // +0x48 (8-aligned)
     long          ThingMapNumber;                  // +0x50
     CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale);

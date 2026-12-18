@@ -1,0 +1,10 @@
+addr       parity           behav  name
+005bc4c0   MATCH            PASS   OnItemHighlighted
+005bc505   WARN RELOC_NAME: ?LookUpInventoryItemDef@@YIJJ@Z -> 005d9710 labelled 'CTCInventoryItem::GetUseButtonActionType'
+005bc505   RELOCATION_MATCH PASS   SetCanItemBeQuickAssigned
+00655180   RELOCATION_MATCH PASS   operator=
+
+WINS: 3
+  005bc4c0 MATCH NInventory::CTCInventoryBase::?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
+  005bc505 RELOCATION_MATCH CTCInventoryBase::?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
+  00655180 RELOCATION_MATCH CIntelligentPointer<const CThingPhysical>::??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z

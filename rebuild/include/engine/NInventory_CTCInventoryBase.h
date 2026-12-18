@@ -788,6 +788,12 @@ public:
     virtual void SetInventorySelectionState(NInventory::CTCInventoryBase::EInventorySelectionState);  // slot 46, 0x005BC586
 public:
 #endif
+#ifdef FABLE_RETAIL_NINVENTORYCTCINVENTORYBASE_SELFROWS_P4B_R24A
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x005BC505: ?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
+protected:
+    void SetCanItemBeQuickAssigned(long defIndex);
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(392, sizeof(NInventory::CTCInventoryBase)==0x130);

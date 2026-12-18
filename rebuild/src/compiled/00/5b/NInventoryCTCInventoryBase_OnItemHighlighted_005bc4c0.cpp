@@ -1,3 +1,10 @@
+// Leaf: ?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
 // Empty member hook. __fastcall this=ecx.
-struct CTCInventoryBase { void OnItemHighlighted(int a0); };
-void CTCInventoryBase::OnItemHighlighted(int a0) {}
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#include "engine/NInventory_CTCInventoryBase.h"
+
+
+void NInventory::CTCInventoryBase::OnItemHighlighted(long a0)
+{}

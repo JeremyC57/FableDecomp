@@ -1,0 +1,16 @@
+# leaf ?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerObject@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerObject@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerObject@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerBuilding@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerBuilding@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerBuilding@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CAIStateGroupTavernServerMethods@@QBEPAVCAIBrain@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Jug@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Bar@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Table@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Tankard@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerObject@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Pub@CAIStateGroupTavernServerMethods@@QAEAAUCIntelligentPointerBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerObject@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerBuilding@@UAEPAXI@Z

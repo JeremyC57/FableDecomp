@@ -1,0 +1,3 @@
+??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
+?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
+?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z

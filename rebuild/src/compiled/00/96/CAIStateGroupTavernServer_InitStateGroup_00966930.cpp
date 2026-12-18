@@ -8,7 +8,7 @@
 //          `or eax,-1`.
 // Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PTable +0x24, PTankard +0x2c, PPub +0x34,
 //          ServingActionPointIndex +0x40, BarActionPointIndex +0x68, ActionPointIndex +0x90, AverageWalkSpeed +0x98).
-// Leaf: InitStateGroup
+// Leaf: ?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #include "fable_compiler.h"
@@ -31,17 +31,18 @@ struct CThingCreatureSpeed {                    // the brain's creature
 };
 
 class CBaseObject;
+class CThingBuilding;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
 #include "engine/CIntelligentPointer.h"
+// The (T*) constructor of CIntelligentPointer<CThingBuilding> (ctor 0x0050F380, expanded in place here) on the incomplete CThingBuilding:
+// the header's body static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem).
+template<> FABLE_FORCEINLINE CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
 struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
     virtual void v00();
     FABLE_FORCEINLINE CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     FABLE_FORCEINLINE CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
-};
-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {   // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointerBuilding(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    FABLE_FORCEINLINE CIntelligentPointerBuilding& operator=(const CIntelligentPointerBuilding& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
 };
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -54,7 +55,7 @@ struct CAIStateGroupTavernServerMethods : CAIStateGroup_TavernServer {
     CIntelligentPointerObject& Bar() { return *(CIntelligentPointerObject*)PBar; }
     CIntelligentPointerObject& Table() { return *(CIntelligentPointerObject*)PTable; }
     CIntelligentPointerObject& Tankard() { return *(CIntelligentPointerObject*)PTankard; }
-    CIntelligentPointerBuilding& Pub() { return *(CIntelligentPointerBuilding*)PPub; }
+    CIntelligentPointer<CThingBuilding>& Pub() { return *(CIntelligentPointer<CThingBuilding>*)PPub; }   // vtable 0x01244344
     void InitStateGroup(const CWorld& world, CThingAICreature& creature);
 };
 
@@ -65,7 +66,7 @@ void CAIStateGroupTavernServerMethods::InitStateGroup(const CWorld& world, CThin
     Jug() = CIntelligentPointerObject(0);
     Bar() = CIntelligentPointerObject(0);
     Table() = CIntelligentPointerObject(0);
-    Pub() = CIntelligentPointerBuilding(0);
+    Pub() = CIntelligentPointer<CThingBuilding>(0);
     Tankard() = CIntelligentPointerObject(0);
     ServingActionPointIndex = -1;
     BarActionPointIndex = -1;

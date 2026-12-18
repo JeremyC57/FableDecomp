@@ -1,12 +1,12 @@
 // NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::Update() -- track the bar's thing: refresh value/max and a red-to-green colour from its health, or re-acquire it by UID once its map's region is the current one
-// Leaf: Update
+// Leaf: ?Update@CQuestInfoElementBar@@QAE_NXZ
 // Naming wave 18: the global stand-in g_pGame (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail 0x006463FF, 360 bytes, size-optimised TU (#pragma optimize("s"): ebp frame, `leave`, unaligned entry).
 // Callees: IS_THING_ALIVE<CIntelligentPointer<CThingPhysical const> > 0x00655D04 (__fastcall), GetPItem 0x00A01B50,
 // the game global 0x013B86A0 (+0x24 world: GetWorldMap slot 13, GetThingManager slot 3), CWorldMap::
 // GetRegionNumberMapIsIn 0x004FC190, the current region 0x004FB150, CThingManager::GetPThingWithUID 0x0051ED80,
-// IS_THING_ALIVE<CThing*> 0x0040DCE0 (__fastcall), CIntelligentPointer(CThing*) 0x00655145, operator= 0x00655180,
+// IS_THING_ALIVE<CThing*> 0x0040DCE0 (__fastcall), CIntelligentPointer(const CThingPhysical*) 0x00655145, operator= 0x00655180,
 // ~CBaseIntelligentPointer 0x00A01C10. Pool: 1.0f 0x0122DED8, 255.0f 0x01230014.
 // Layout: Ego_r.pdb CQuestInfoElementBar shifted by -4 up to ThingUID: Value +0x1C, MaxValue +0x20, MinValue +0x24,
 // Colour +0x28 (B,G,R,A), ThingValid +0x38, PThing +0x39 (unaligned: pack(1)), ThingUID +0x48, ThingMapNumber +0x50.
@@ -37,13 +37,14 @@ private:
     CBaseObjectPointer* PData;                           // +0x04
 };
 template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer(CThing* thing);            // 0x00655145
+    CIntelligentPointer(T* item);                  // 0x00655145
     CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x00655180
 
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
-bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThingPhysical>* p);   // 0x00655D04
+bool __fastcall IS_THING_ALIVE(const CIntelligentPointer<CThingPhysical>* p);   // 0x00655D04 (stand-in: the template spelling
+// ??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z draws a /alternatename directive)
 #pragma auto_inline(off)
 bool __fastcall IS_THING_ALIVE_RAW(CThing* const* p)                            // 0x0040DCE0 (same-TU stand-in)
 {
@@ -85,7 +86,7 @@ struct CQuestInfoElementBar {
     long          Graphic1;                        // +0x30
     long          Graphic2;                        // +0x34
     bool          ThingValid;                      // +0x38
-    CIntelligentPointer<CThingPhysical> PThing;    // +0x39
+    CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
     unsigned char _pad41[7];
     unsigned __int64 ThingUID;                     // +0x48
     long          ThingMapNumber;                  // +0x50
@@ -95,7 +96,7 @@ struct CQuestInfoElementBar {
 
 bool CQuestInfoElementBar::Update()
 {
-    if (IS_THING_ALIVE(&PThing)) {
+    if (IS_THING_ALIVE((const CIntelligentPointer<CThingPhysical>*)&PThing)) {
         if (PThing.GetPItem()->Flags91 & 0x20)
             return true;
         ThingMapNumber = PThing.GetPItem()->MapNumber;
@@ -116,7 +117,7 @@ bool CQuestInfoElementBar::Update()
         if (map->GetLoadedRegion() == map->GetRegionNumberMapIsIn(ThingMapNumber)) {
             CThing* thing = world->GetThingManager()->GetPThingWithUID(ThingUID);
             if (IS_THING_ALIVE_RAW(&thing)) {
-                CIntelligentPointer<CThingPhysical> found(thing);
+                CIntelligentPointer<const CThingPhysical> found((const CThingPhysical*)thing);
                 PThing = found;
             }
         }

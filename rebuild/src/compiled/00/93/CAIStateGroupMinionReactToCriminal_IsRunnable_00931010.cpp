@@ -46,19 +46,18 @@ class CThing { public:
     }
 };
 class CThingPlayerCreature : public CThing { };
+class CThingBuilding;
 
-class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+// The (T*) constructor on the incomplete CThingBuilding (engine/CThingBuilding.h is not included here): the header's body static_casts
+// to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
+template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
 struct CIntelligentPointerPlayer : CBaseIntelligentPointer {    // CIntelligentPointer<CThingPlayerCreature>, vtable 0x01231C4C
     virtual void v00();
     CIntelligentPointerPlayer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     CIntelligentPointerPlayer& operator=(const CIntelligentPointerPlayer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
-};
-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {  // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
-    virtual void v00();
-    CIntelligentPointerBuilding(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }   // 0x0050F380 out of line
-    CIntelligentPointerBuilding& operator=(const CIntelligentPointerBuilding& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
 };
 
 class CThingAICreature : public CThing { public:
@@ -114,7 +113,7 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_MinionReactToCriminal : CAIStateGroupBase {
     CIntelligentPointerPlayer PHero;            // +0x14
-    CIntelligentPointerBuilding PHome;          // +0x1c
+    CIntelligentPointer<CThingBuilding> PHome;  // +0x1c (vtable 0x01244344; ctor 0x0050F380 inline once, out of line once)
     long FrameLastLeftStategroup;               // +0x24
     private: bool IsValid() const; public:                       // 0x00930EE0
     virtual bool IsRunnable();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
@@ -124,7 +123,7 @@ bool CAIStateGroup_MinionReactToCriminal::IsRunnable()
 {
     PHero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     const CThingAICreature* me = PBrain->PCreature;
-    PHome = ((CThing*)me->HomeBuilding.GetPItem());
+    PHome = ((CThingBuilding*)me->HomeBuilding.GetPItem());
     CThingAICreature* creature = PBrain->PCreature;
     if (creature->HasTC(0x90)) {
         CTCShopKeeper* keeper = creature->GetTC<CTCShopKeeper>(0x90);
@@ -132,7 +131,7 @@ bool CAIStateGroup_MinionReactToCriminal::IsRunnable()
             if (keeper->GetShopTC()->StallLike)
                 return false;
             const CThingAICreature* worker = PBrain->PCreature;
-            PHome = ((CThing*)worker->WorkBuilding.GetPItem());
+            PHome = ((CThingBuilding*)worker->WorkBuilding.GetPItem());
         }
     }
     if (((CThing*)PHome.GetPItem()) != 0 && !(((CThing*)PHome.GetPItem())->m_flags91 & 1) && ((CThing*)PHome.GetPItem())->HasTC(0xab))

@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 27064 landed candidate objects
+orphan check: symbol cache 27064 hits, 0 compiled ($S/orphan_cache)
+  ??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z: 11 landed objects define or reference it, 11 not cleared
+  ?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z: 1 landed objects define or reference it, 1 not cleared

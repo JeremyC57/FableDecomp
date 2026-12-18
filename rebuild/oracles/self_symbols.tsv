@@ -5650,11 +5650,11 @@ address	symbol	status	leaf_given
 005bc3ed	?GFGetGraphicFrame@?A0xfbddf27f@@YIKMKKK@Z	RELOCATION_MATCH	?GFGetGraphicFrame@?A
 005bc450	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	MATCH	IsSameItemTypeAsDefIndex
 005bc499	?RemoveItemFromInventory@CTCInventoryBase@NInventory@@IAEXAAVCThing@@@Z	MATCH	RemoveItemFromInventory@CTCInventoryBase
-005bc4c0	?OnItemHighlighted@CTCInventoryBase@@QAEXH@Z	MATCH	OnItemHighlighted
+005bc4c0	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z	MATCH	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
 005bc4cb	?AddExclusiveObserver@@YIXPAUS@@PAX1@Z	MATCH	AddExclusiveObserver
 005bc4df	?SetCanItemBeUsed@CTCInventoryBase_Retail@@QAEXJ@Z	RELOCATION_MATCH	SetCanItemBeUsed
 005bc501	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	MATCH	GetCanItemBeQuickAssigned
-005bc505	?SetCanItemBeQuickAssigned@CTCInventoryBase_Retail@@QAEXJ@Z	RELOCATION_MATCH	SetCanItemBeQuickAssigned
+005bc505	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z	RELOCATION_MATCH	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
 005bc5c6	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z	RELOCATION_MATCH	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z
 005bc6d6	?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z	RELOCATION_MATCH	RenderBackground
 005bc6f9	?SetQuestPersistentFlag@CItem@@QAEX_N@Z	MATCH	SetQuestPersistentFlag
@@ -31070,7 +31070,7 @@ address	symbol	status	leaf_given
 00a81170	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z
 00ae9df0	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	RELOCATION_MATCH	??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z
 0050f3d0	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z
-00655180	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z
+00655180	??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAEAAV0@ABV0@@Z
 007b82c0	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
 00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ
 00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ

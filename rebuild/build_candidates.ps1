@@ -90233,7 +90233,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655180'
-        Module = 'CIntelligentPointer<CThingPhysical>'
+        Module = 'CIntelligentPointer<const CThingPhysical>'
         Source = '00/65/CIntelligentPointerCThingCreatureBase_operator_00655180.cpp'
         TestSource = '00/65/CIntelligentPointerCThingCreatureBase_operator_00655180_test.cpp'
         PassPattern = 'PASS_00655180'

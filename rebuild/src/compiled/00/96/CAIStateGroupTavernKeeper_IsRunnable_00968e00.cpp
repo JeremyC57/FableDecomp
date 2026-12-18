@@ -21,17 +21,17 @@ class CTCBase;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing;
 class CBaseObject;
+class CThingBuilding;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+// The (T*) constructor of CIntelligentPointer<CThingBuilding> (0x0050F380) on the incomplete CThingBuilding: the header's body
+// static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
+template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
 
 class CThingAICreature { public:
     unsigned char _pad[0x170];
     CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
-};
-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {     // CIntelligentPointer<CThingBuilding> (vtable 0x01244344)
-    virtual void v00();
-    CIntelligentPointerBuilding(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerBuilding& operator=(const CIntelligentPointerBuilding& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
 };
 struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
     virtual void v00();
@@ -71,7 +71,7 @@ class CAIStateGroupBase { public:
 struct CAIStateGroup_TavernKeeper : CAIStateGroupBase {
     CBaseIntelligentPointer PJug;               // +0x14 CIntelligentPointer<CThingObject>
     CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>
-    CIntelligentPointerBuilding PPub;           // +0x24
+    CIntelligentPointer<CThingBuilding> PPub;   // +0x24 (vtable 0x01244344)
     bool GetBar();                              // 0x00968650
     protected:
     virtual bool IsRunnable();
@@ -84,7 +84,7 @@ bool CAIStateGroup_TavernKeeper::IsRunnable()
     if (PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)) {
         CTCVillage* village = ((CTCVillageMember*)villager)->GetPVillage();
         if (!IS_THING_ALIVE(PPub))
-            PPub = CIntelligentPointerBuilding(((CThing*)((CThingAICreature*)GetCreature())->PWorkplace.GetPItem()));
+            PPub = CIntelligentPointer<CThingBuilding>(((CThingBuilding*)((CThingAICreature*)GetCreature())->PWorkplace.GetPItem()));
         if (IS_THING_ALIVE(PPub) && village != 0 && (IS_THING_ALIVE(PBar) || GetBar())) {
             CTCTavernBar* bar;
             ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);

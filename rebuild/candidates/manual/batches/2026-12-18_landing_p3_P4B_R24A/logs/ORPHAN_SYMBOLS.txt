@@ -1,0 +1,6 @@
+??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThing@@@Z	00655145
+??0CIntelligentPointerBuilding@@QAE@PAVCThing@@@Z	0050f380
+??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	00655145
+??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180
+?OnItemHighlighted@CTCInventoryBase@@QAEXH@Z	005bc4c0
+?SetCanItemBeQuickAssigned@CTCInventoryBase_Retail@@QAEXJ@Z	005bc505

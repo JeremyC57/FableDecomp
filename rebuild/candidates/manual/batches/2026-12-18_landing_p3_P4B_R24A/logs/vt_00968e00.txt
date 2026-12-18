@@ -1,0 +1,4 @@
+00968e00.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+  0 OK 0050f3a0 ??_E?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CIntelligentPointerCreature@@6B@ retail vftable not found
+GATE2 BAD

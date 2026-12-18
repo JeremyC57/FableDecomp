@@ -1,0 +1,11 @@
+006463ff	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ	listed: unbooked, unreached
+006463ff	?GetPItem@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ	listed: unbooked, unreached
+0064a450	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ	listed: unbooked, unreached
+00656b1b	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ	listed: unbooked, unreached
+00931010	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ	listed: unbooked, unreached
+00931010	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	booked addr EQ (0050f3a0, reached)
+00966930	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ	listed: unbooked, unreached
+00966930	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	booked addr EQ (0050f3a0, reached)
+00966930	?Pub@CAIStateGroupTavernServerMethods@@QAEAAV?$CIntelligentPointer@VCThingBuilding@@@@XZ	listed: unbooked, unreached
+00968e00	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ	listed: unbooked, unreached
+00968e00	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z	booked addr EQ (0050f3a0, reached)
