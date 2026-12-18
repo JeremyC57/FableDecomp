@@ -38,6 +38,11 @@ KIT.tsv: a PLAN3 row-range / family kit file (columns address, family, kind, sid
                                                      leafeq-equal; pk_all gains no NEQ on either. Home and thin row prove or revert together.
                                                      The kit's NOHOME_BOOK.tsv books each home's ??_G copy at the ??_G row's address (addr: shape).
 --pickany: rule 4 (owner 2026-12-18): a pick-any copy against a strong home may also become a declaration (off by default).
+--pk-debt PKD.tsv (optional; coordinator ruling 2026-12-18, EXTRA_RULES "unreferenced pick-any debt copy", P3_CTS_1): lines `address symbol
+emitter`. A pick-any NEQ copy the row's new object gains (step 5) is excused only when (a) nothing refers to it but its own `.debug$F` /
+associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
+comdat_cmp IDENTICAL, and (c) the row's new source carries a `// Pick-any:` note naming the symbol. Each excused copy becomes a PK_DEBT.tsv
+line (address symbol emitter; gate step 5 re-checks it) and a T3_ADD.tsv `pick-any debt (copy)` line; anything else still reverts the row.
 HAND.tsv (optional): extra map lines `owner old new target` for edits whose old spelling is not the census pair's (e.g. a renamed local class).
 
 Per edited row (build):
@@ -252,6 +257,11 @@ def build(a):
     decl = collections.defaultdict(set); a._decl = []; decl_skip = []; a._dapplied = set(); a._dnote = {}; a._dkind = {}; a._gthin = []; a._gcmp = {}; a._gleaf = {}
     decl_home = {}; decl_inc = {}; decl_emit = set(); decl_cmp = {}; decl_call = {}; a._dcmp = decl_cmp; a._dcall = decl_call
     gth = {}; gth_home = collections.defaultdict(list); decl_refused = {}
+    a._pkdebt = []; a._pkwhy = {}; PKD = {}
+    if a.pk_debt:
+        rows_, err = read_pkd(a.pk_debt)
+        if err: sys.exit('--pk-debt: ' + err)
+        PKD = {(r[0], r[1]): r[2] for r in rows_}
     if a.gthin:   # the ??_G thin-row pairs pl_gthin.py applied
         grows, err = DC.read_tsv(a.gthin, ('grow', 'home'))
         if err: sys.exit('--gthin: ' + err)
@@ -495,7 +505,19 @@ def build(a):
         # own retail address is a new row of the kit, which the shared gate's step 5 grades with the kit's SELF_SYMBOLS applied
         mvd = {x for x, p, ln in mp if moved(x)}
         gained = [g for g in gained if g[1] not in mvd]
-        if gained: revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)' % (gained[0][1][:70], gained[0][0])); continue
+        if gained and PKD:   # --pk-debt (coordinator ruling 2026-12-18): an unreferenced copy identical to a landed emitter's is booked debt
+            keepg = []
+            for g in gained:
+                e = PKD.get((o, g[1]))
+                why = pk_debt_check(o, g[1], no, open(sp, encoding='utf-8', errors='replace').read(), e, ent,
+                                    lambda r: emitter_obj(r, O, ent, hdrs) if r in ent else None)
+                if why: keepg.append(g); a._pkwhy[(o, g[1])] = why
+                else: a._pkdebt.append((o, g[1], e, g[0]))
+            gained = keepg
+        if gained:
+            a._pkdebt[:] = [d for d in a._pkdebt if d[0] != o]
+            pw = a._pkwhy.get((o, gained[0][1]))
+            revert('pk_all: NEQ pick-any copy %s @ %s in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)%s' % (gained[0][1][:70], gained[0][0], ('; --pk-debt: ' + pw) if pw else '')); continue
         ok.append(o)
         for x, p, ln in mp:
             renames.append((x, p, o, ln['target'], ln.get('self') == 'y'))
@@ -568,6 +590,12 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     tch = definer_check(tch, ok, out)   # (N4_TOOLS1) a delete also needs no definer / referencer left, not only no census binder
     W('TABLE_CHANGES.tsv', 'action\tsymbol\ttarget\twitness\tnote\n', tch)
     W('RESIDUAL_OK.tsv', 'symbol\treason\n', rok)
+    pkd = [d for d in getattr(a, '_pkdebt', []) if d[0] in ok]   # --pk-debt: the booked copies of rows that proved
+    if pkd:
+        W('PK_DEBT.tsv', 'address\tsymbol\temitter\n', [(o, s, e) for o, s, e, _ in pkd])
+        W('T3_ADD.tsv', 'source\taddress\tunit\treason\n', [(kid, '0x' + t.upper(), 'pick-any debt (copy)', 'unreferenced pick-any NEQ copy %s gained by row 0x%s '
+          '(only its own .debug$F / associative sections refer to it), comdat_cmp IDENTICAL to landed 0x%s\'s copy; booked by respell_batch --pk-debt '
+          '(coordinator ruling 2026-12-18); fix the emitting header text, then drop the debt' % (s, o.upper(), e.upper())) for o, s, e, t in pkd])
     # predicted moves: a target whose only remaining non-P spellings are all respelt everywhere reads agree_pdb (when P is a PDB name)
     for t in sorted({t for _, t in done}):
         r = base.get(t, {}); names = set(r.get('names') or []); P = next((l['P'] for l in L if l['target'] == t), '')
@@ -730,6 +758,70 @@ def leafeq_plan(mp, hs):
     if not selfm and calls and hs and hs not in {x for x, _ in calls}: selfm = [(hs, hs)]
     return (selfm[0] if len(selfm) == 1 else None), calls
 
+def read_pkd(p):
+    """--pk-debt lines (address symbol emitter): ([(address, symbol, emitter)], error)"""
+    out = []
+    for i, l in enumerate(open(p, encoding='utf-8').read().splitlines()):
+        if not l.strip() or (i == 0 and l.startswith('address')): continue
+        q = l.split('\t')
+        if len(q) != 3 or not all(q): return [], 'line %d: want 3 tab-separated fields (address symbol emitter)' % (i + 1)
+        a_, s_, e_ = q[0].lower().replace('0x', ''), q[1], q[2].lower().replace('0x', '')
+        if not (re.fullmatch(r'[0-9a-f]{8}', a_) and re.fullmatch(r'[0-9a-f]{8}', e_)): return [], 'line %d: address / emitter is not an 8-digit address' % (i + 1)
+        if a_ == e_: return [], 'line %d: the emitter is the row itself' % (i + 1)
+        out.append((a_, s_, e_))
+    return out, ''
+
+def unreferenced_copy(obj, sym):
+    """True when sym is a COMDAT the object defines and every relocation to it comes from a section associated (selection 5, followed
+    through chains) with sym's own section: its .debug$F record and other associative data, never code or data of another section."""
+    sys.path.insert(0, CO); sys.path.insert(0, KT)
+    from objeq_rename import coff
+    from lmap import assoc
+    secs, syms = coff(obj); asc = assoc(obj)
+    home = [s['sec'] for s in syms.values() if s['name'] == sym and s['sec'] > 0 and s['cls'] == 2]
+    if len(home) != 1: return False
+    home = home[0]
+    def tied(k):
+        seen = set()
+        while k in asc and k not in seen:
+            seen.add(k); k = asc[k]
+            if k == home: return True
+        return False
+    for k, sec in enumerate(secs, 1):
+        if any(syms.get(si, {}).get('name') == sym for _, si, _ in sec['rel']) and k != home and not tied(k): return False
+    return True
+
+def emitter_obj(row, O, ent, hdrs):
+    """the emitter row's HEAD object (HEAD text at its own path with HEAD's headers; the worktree texts restored); None if it does not compile"""
+    ob = os.path.join(O, '%s.pkemit.obj' % row)
+    if os.path.exists(ob): return ob
+    sp_ = 'rebuild/src/compiled/' + ent[row]['Source']; hb = head_bytes(sp_)
+    if hb is None: return None
+    cur = open(sp_, 'rb').read(); hnew = {h: open(h, 'rb').read() for h in hdrs}
+    try:
+        open(sp_, 'wb').write(hb)
+        for h in hdrs:
+            hh = head_bytes(h)
+            if hh is not None: open(h, 'wb').write(hh)   # a header the kit adds has no HEAD text; HEAD's emitter cannot include it
+        okc = cc(sp_, ob, ent[row])
+    finally:
+        open(sp_, 'wb').write(cur)
+        for h in hdrs: open(h, 'wb').write(hnew[h])
+    return ob if okc else None
+
+def pk_debt_check(o, sym, new_obj, new_src, emitter, ent, emit_obj):
+    """'' when the gained copy sym of row o may be booked as debt against emitter (coordinator ruling 2026-12-18), else the reason"""
+    if not emitter: return 'no --pk-debt line for this copy'
+    if emitter == o: return 'the emitter is the row itself'
+    if emitter not in ent: return 'emitter %s is not a catalog row' % emitter
+    if not unreferenced_copy(new_obj, sym): return 'the copy is referenced from outside its own .debug$F / associative sections'
+    if not re.search(r'^\s*//\s*Pick-any:.*' + re.escape(sym), new_src, re.M): return 'the row source has no // Pick-any: note naming the copy'
+    eo = emit_obj(emitter)
+    if not eo: return 'the emitter %s HEAD text does not compile' % emitter
+    r = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), sym, new_obj, eo])
+    if r.returncode != 0: return 'not comdat_cmp IDENTICAL to emitter %s\'s copy' % emitter
+    return ''
+
 def residual_ok(tch, ent, files, P_, left, L, renamed=()):
     """land_check 3b greps `Class::member` of every deleted symbol in landed sources and tests outside the kit. A hit is answered (RESIDUAL_OK)
     only when its row's census pairs at HEAD prove it does not bind (X, T), or it is a test (tests are not landed objects); a hit in a row with no
@@ -785,7 +877,7 @@ def verify_moves(out, tch, selfs, pred):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
     a = ap.parse_args()
     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,
