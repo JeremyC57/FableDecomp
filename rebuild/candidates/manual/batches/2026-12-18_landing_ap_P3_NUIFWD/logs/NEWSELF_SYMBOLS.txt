@@ -1,0 +1,11 @@
+?ChangeState@CDynamicList@NUISystem@@UAEXK@Z
+?ChangeState@CIconText@NUISystem@@UAEXK@Z
+?Initialise@CDraggableInto@NUISystem@@UAEXXZ
+?Initialise@CIconText@NUISystem@@UAEXXZ
+?Initialise@CMesh@NUISystem@@UAEXXZ
+?Initialise@CMovie@NUISystem@@UAEXXZ
+?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ
+?Initialise@CText@NUISystem@@UAEXXZ
+?Update@CIconText@NUISystem@@UAEXM@Z
+?Update@CParticleEffect@NUISystem@@UAEXM@Z
+?Update@CText@NUISystem@@UAEXM@Z

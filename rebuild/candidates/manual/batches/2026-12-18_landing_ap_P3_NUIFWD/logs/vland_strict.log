@@ -1,0 +1,108 @@
+addr       parity           behav  name
+0041d21b   RELOCATION_MATCH PASS   CreateComponent
+00540e20   RELOCATION_MATCH PASS   ChangeState
+00540e30   MATCH            PASS   GetSelectedIndex
+00540e40   MATCH            PASS   GetScrollingChildren
+005419c0   RELOCATION_MATCH PASS   Initialise
+005419d0   RELOCATION_MATCH PASS   Update
+005419e0   RELOCATION_MATCH PASS   ChangeState
+00543ed0   RELOCATION_MATCH PASS   Update
+00544090   WARN RELOC_NAME: ??_ECParticleEffect@NUISystem@@UAEPAXI@Z -> 005440b0 labelled 'NUISystem::CParticleEffect::`scalar_deleting_destructor''
+00544090   RELOCATION_MATCH PASS   `vector deleting destructor'
+005440a0   WARN RELOC_NAME: ??_ECParticleEffect@NUISystem@@UAEPAXI@Z -> 005440b0 labelled 'NUISystem::CParticleEffect::`scalar_deleting_destructor''
+005440a0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00547bd0   RELOCATION_MATCH PASS   Initialise
+00548510   RELOCATION_MATCH PASS   SetMovie
+00548530   WARN RELOC_NAME: ??_ECMovie@NUISystem@@UAEPAXI@Z -> 00548550 labelled 'NUISystem::CMovie::`scalar_deleting_destructor''
+00548530   RELOCATION_MATCH PASS   `vector deleting destructor'
+00548540   WARN RELOC_NAME: ??_ECMovie@NUISystem@@UAEPAXI@Z -> 00548550 labelled 'NUISystem::CMovie::`scalar_deleting_destructor''
+00548540   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054ec90   RELOCATION_MATCH PASS   Initialise
+0054eca0   RELOCATION_MATCH PASS   Update
+0054ef00   RELOCATION_MATCH PASS   Draw
+0054ff10   MATCH            PASS   GetValue
+0054ff20   MATCH            PASS   GetFont
+0054ffe0   MATCH            PASS   GetTextWindow
+00550060   RELOCATION_MATCH PASS   Initialise
+00558d80   RELOCATION_MATCH PASS   Initialise
+005590a0   RELOCATION_MATCH PASS   Initialise
+00563920   WARN RELOC_NAME: ??$find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@@Z -> 00567a40 labelled 'CTCCameraPointScripted::GetLookDirection'
+00563920   RELOCATION_MATCH PASS   DisplayScoreboardGUI
+00570332   RELOCATION_MATCH PASS   AddAbilityToList
+00571280   RELOCATION_MATCH PASS   AddAbilityToListPC
+005726a0   WARN RELOC_NAME: ?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z -> 0057926b labelled 'ListNode_RemoveByData'
+005726a0   RELOCATION_MATCH PASS   RecheckAvailabilities
+005729d8   RELOCATION_MATCH PASS   AddStatToList
+00573792   RELOCATION_MATCH PASS   AddStatToListPC
+00574885   RELOCATION_MATCH PASS   ConstructCategoryStrength
+005759bf   RELOCATION_MATCH PASS   ConstructCategoryStrengthPC
+00577216   RELOCATION_MATCH PASS   OpenInventoryInternal
+00577ac0   RELOCATION_MATCH PASS   OpenInventoryInternalPC
+00595cc1   RELOCATION_MATCH PASS   ConstructFileDescription
+00598463   RELOCATION_MATCH PASS   RefreshAvailableSavedGamesForProfile
+005ff190   WARN RELOC_NAME: ?IsVignette@CTCQuestCard@@QBE_NXZ -> 007022e0 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+005ff190   RELOCATION_MATCH PASS   CreateMapMarkers
+006001e0   RELOCATION_MATCH PASS   ConstructRegionDescriptionShops
+00600b60   RELOCATION_MATCH PASS   ConstructRegionDescriptionBuyableBuildings
+00603000   RELOCATION_MATCH PASS   CreateMiniMapMarkers
+00605570   RELOCATION_MATCH PASS   ConstructRegionDescription
+00607330   RELOCATION_MATCH PASS   ConstructLogbookList
+0060c900   RELOCATION_MATCH PASS   ConstructMapList
+0060eeb0   RELOCATION_MATCH PASS   ConstructPCMapList
+0061a260   RELOCATION_MATCH PASS   IsQuestCardAvailable
+0061b610   RELOCATION_MATCH PASS   ConstructQuestList
+0061e6d0   RELOCATION_MATCH PASS   ConstructQuestListPC
+006224c0   WARN RELOC_NAME: ?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z -> 005bc4b6 labelled '_global::SetMember_dword0x70_005bc4b6'
+006224c0   RELOCATION_MATCH PASS   OpenInventoryPC
+00622a00   WARN RELOC_NAME: ?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z -> 005bc4b6 labelled '_global::SetMember_dword0x70_005bc4b6'
+00622a00   RELOCATION_MATCH PASS   OpenInventory
+
+WINS: 48
+  0041d21b RELOCATION_MATCH NUISystem::CManager::?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+  00540e20 RELOCATION_MATCH NUISystem::CDynamicList::?ChangeState@CDynamicList@NUISystem@@UAEXK@Z
+  00540e30 MATCH NUISystem::CDynamicList::?GetSelectedIndex@CDynamicList@NUISystem@@UAEKXZ
+  00540e40 MATCH NUISystem::CDynamicList::?GetScrollingChildren@CDynamicList@NUISystem@@UAEAAV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@XZ
+  005419c0 RELOCATION_MATCH NUISystem::CIconText::?Initialise@CIconText@NUISystem@@UAEXXZ
+  005419d0 RELOCATION_MATCH NUISystem::CIconText::?Update@CIconText@NUISystem@@UAEXM@Z
+  005419e0 RELOCATION_MATCH NUISystem::CIconText::?ChangeState@CIconText@NUISystem@@UAEXK@Z
+  00543ed0 RELOCATION_MATCH NUISystem::CParticleEffect::?Update@CParticleEffect@NUISystem@@UAEXM@Z
+  00544090 RELOCATION_MATCH NUISystem::CParticleEffect::??_ECParticleEffect@NUISystem@@W3AEPAXI@Z
+  005440a0 RELOCATION_MATCH NUISystem::CParticleEffect::??_ECParticleEffect@NUISystem@@WBI@AEPAXI@Z
+  00547bd0 RELOCATION_MATCH NUISystem::CMovie::?Initialise@CMovie@NUISystem@@UAEXXZ
+  00548510 RELOCATION_MATCH NUISystem::CMovie::?SetMovie@CMovie@NUISystem@@UAEXAAVCWideString@@@Z
+  00548530 RELOCATION_MATCH NUISystem::CMovie::??_ECMovie@NUISystem@@W3AEPAXI@Z
+  00548540 RELOCATION_MATCH NUISystem::CMovie::??_ECMovie@NUISystem@@WBI@AEPAXI@Z
+  0054ec90 RELOCATION_MATCH NUISystem::CText::?Initialise@CText@NUISystem@@UAEXXZ
+  0054eca0 RELOCATION_MATCH NUISystem::CText::?Update@CText@NUISystem@@UAEXM@Z
+  0054ef00 RELOCATION_MATCH NUISystem::CText::?Draw@CText@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  0054ff10 MATCH NUISystem::CText::?GetValue@CText@NUISystem@@UAEABVCWideString@@XZ
+  0054ff20 MATCH NUISystem::CText::?GetFont@CText@NUISystem@@UAEAAV?$CCountedPointer@VCFontBank@@@@XZ
+  0054ffe0 MATCH NUISystem::CText::?GetTextWindow@CText@NUISystem@@UAEAAVC2DBoxF@@XZ
+  00550060 RELOCATION_MATCH NUISystem::CMesh::?Initialise@CMesh@NUISystem@@UAEXXZ
+  00558d80 RELOCATION_MATCH NUISystem::CDraggableInto::?Initialise@CDraggableInto@NUISystem@@UAEXXZ
+  005590a0 RELOCATION_MATCH NUISystem::CScrollBarOutside::?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ
+  00563920 RELOCATION_MATCH CTCHeroOnlineScoreboard::?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ
+  00570332 RELOCATION_MATCH CTCInventoryExperience::?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility@@PAVCList@NUISystem@@_N@Z
+  00571280 RELOCATION_MATCH CTCInventoryExperience::?AddAbilityToListPC@CTCInventoryExperience@@AAEXPAVCComponent@NUISystem@@W4EHeroAbility@@PAVCList@3@_N@Z
+  005726a0 RELOCATION_MATCH CTCInventoryExperience::?RecheckAvailabilities@CTCInventoryExperience@@AAEXXZ
+  005729d8 RELOCATION_MATCH CTCInventoryExperience::?AddStatToList@CTCInventoryExperience@@AAEXW4EHeroTrainableStatType@@PAVCList@NUISystem@@_NPAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  00573792 RELOCATION_MATCH CTCInventoryExperience::?AddStatToListPC@CTCInventoryExperience@@AAEXPAVCComponent@NUISystem@@W4EHeroTrainableStatType@@PAVCList@3@_NPAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  00574885 RELOCATION_MATCH CTCInventoryExperience::?ConstructCategoryStrength@CTCInventoryExperience@@AAEXPAVCList@NUISystem@@@Z
+  005759bf RELOCATION_MATCH CTCInventoryExperience::?ConstructCategoryStrengthPC@CTCInventoryExperience@@AAEXPAVCList@NUISystem@@@Z
+  00577216 RELOCATION_MATCH CTCInventoryExperience::?OpenInventoryInternal@CTCInventoryExperience@@UAEX_N@Z
+  00577ac0 RELOCATION_MATCH CTCInventoryExperience::?OpenInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z
+  00595cc1 RELOCATION_MATCH NUISystem::CFrontEndManager::?ConstructFileDescription@CFrontEndManager@NUISystem@@IAEXKPAVCComponent@2@0AAVCWideString@@@Z
+  00598463 RELOCATION_MATCH NUISystem::CFrontEndManager::?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ
+  005ff190 RELOCATION_MATCH CTCInventoryMap::?CreateMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAV?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@@Z
+  006001e0 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionDescriptionShops@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@PAVCUIRegionInfo@1@_N3@Z
+  00600b60 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionDescriptionBuyableBuildings@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@PAVCUIRegionInfo@1@_N3@Z
+  00603000 RELOCATION_MATCH CTCInventoryMap::?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+  00605570 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionDescription@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@_N@Z
+  00607330 RELOCATION_MATCH CTCInventoryMap::?ConstructLogbookList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  0060c900 RELOCATION_MATCH CTCInventoryMap::?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z
+  0060eeb0 RELOCATION_MATCH CTCInventoryMap::?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+  0061a260 RELOCATION_MATCH CTCInventoryQuests::?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z
+  0061b610 RELOCATION_MATCH CTCInventoryQuests::?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z
+  0061e6d0 RELOCATION_MATCH CTCInventoryQuests::?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z
+  006224c0 RELOCATION_MATCH CTCInventoryQuests::?OpenInventoryPC@CTCInventoryQuests@@UAEXXZ
+  00622a00 RELOCATION_MATCH CTCInventoryQuests::?OpenInventory@CTCInventoryQuests@@UAEXXZ

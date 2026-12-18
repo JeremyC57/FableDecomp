@@ -4616,7 +4616,7 @@ address	symbol	status	leaf_given
 00540dd0	?CEditBox_scalar_deleting_destructor@@YIPAXPAUCEditBox@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00540df0	?Initialise@CDynamicList@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
 00540e10	?ProcessEvent@CDynamicList@@QAEXH@Z	MATCH	ProcessEvent
-00540e20	_CDynamicList_ChangeState	RELOCATION_MATCH	ChangeState
+00540e20	?ChangeState@CDynamicList@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CDynamicList@NUISystem@@UAEXK@Z
 00540e50	?ScrollSelectionUp@CDynamicList@NUISystem@@UAEXXZ	MATCH	ScrollSelectionUp
 00540ec0	?ScrollSelectionDown@CDynamicList@NUISystem@@UAEXXZ	MATCH	ScrollSelectionDown
 00540f50	?SetSelectionIndex@CDynamicList@NUISystem@@UAEXK@Z	MATCH	SetSelectionIndex
@@ -4625,9 +4625,9 @@ address	symbol	status	leaf_given
 00541390	?GetDataFromDef@CDynamicList@NUISystem@@IAEXXZ	RELOCATION_MATCH	?GetDataFromDef@CDynamicList@NUISystem@@IAEXXZ
 00541870	??_GCDynamicList@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDynamicList
 005418c0	?insert@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@ABQAV34@@Z	RELOCATION_MATCH	?insert@?$vector@PAVCComponent@NUISystem@@
-005419c0	_CIconText_Initialise	RELOCATION_MATCH	Initialise
-005419d0	_CIconText_Update	RELOCATION_MATCH	Update
-005419e0	_CIconText_ChangeState	RELOCATION_MATCH	ChangeState
+005419c0	?Initialise@CIconText@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CIconText@NUISystem@@UAEXXZ
+005419d0	?Update@CIconText@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CIconText@NUISystem@@UAEXM@Z
+005419e0	?ChangeState@CIconText@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CIconText@NUISystem@@UAEXK@Z
 00542140	?SetValue@CIconText@NUISystem@@QAEXK@Z	RELOCATION_MATCH	vfunc_143
 00542330	??0CIconText@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CIconText@
 00543870	?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	MATCH	__uninitialized_fill_n
@@ -4639,7 +4639,7 @@ address	symbol	status	leaf_given
 00543ae0	?SetTextWindow@CIconText@NUISystem@@UAEXAAVC2DBoxF@@@Z	MATCH	SetTextWindow
 00543c90	?PushBack_SRecord28_00543c90@CRetailVector_SRecord28@@QAEXABUSRecord28@@@Z	RELOCATION_MATCH	PushBack_SRecord28_00543c90
 00543d30	?Initialise@CParticleEffect@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
-00543ed0	_CParticleEffect_Update	RELOCATION_MATCH	Update
+00543ed0	?Update@CParticleEffect@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CParticleEffect@NUISystem@@UAEXM@Z
 00543ee0	?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	RELOCATION_MATCH	?Draw@CParticleEffect@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
 00543fa0	?GetDataFromDef@CParticleEffect@NUISystem@@QAEXXZ	MATCH	GetDataFromDef
 00544010	??0CParticleEffect@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CParticleEffect@
@@ -4683,7 +4683,7 @@ address	symbol	status	leaf_given
 00547b70	?CVideoSys_scalar_deleting_destructor@@YIPAXPAUCVideoSys@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00547b90	?FreeTextures@CMovie@NUISystem@@IAEXXZ	RELOCATION_MATCH	FreeTextures
 00547bc0	?M@C00547bc0@@QAEXXZ	MATCH	RestoreEngineBuffers
-00547bd0	_CMovie_Initialise	RELOCATION_MATCH	Initialise
+00547bd0	?Initialise@CMovie@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CMovie@NUISystem@@UAEXXZ
 00547be0	?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ	MATCH	?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ
 00547e40	?Update@CMovie@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 00548520	?IsPlaying@CMovieRecoveredTail@@QBE_NXZ	MATCH	IsPlaying
@@ -4744,8 +4744,8 @@ address	symbol	status	leaf_given
 0054e640	?Initialise@CViewport@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CViewport@NUISystem@@UAEXXZ
 0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	RELOCATION_MATCH	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
 0054ea00	??0CViewport@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CViewport@
-0054ec90	_CText_Initialise	RELOCATION_MATCH	Initialise
-0054eca0	_CText_Update	RELOCATION_MATCH	Update
+0054ec90	?Initialise@CText@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CText@NUISystem@@UAEXXZ
+0054eca0	?Update@CText@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CText@NUISystem@@UAEXM@Z
 0054ecb0	?CanScroll@CText@NUISystem@@QAEM_NABVC2DBoxF@@@Z	RELOCATION_MATCH	CanScroll
 0054ed90	?GetDataFromDef@CText@NUISystem@@QAEXXZ	RELOCATION_MATCH	GetDataFromDef@CText
 0054f8e0	?FitInWindow@CText@NUISystem@@IAEJAAVCWideString@@ABVC2DBoxF@@@Z	RELOCATION_MATCH	?FitInWindow@CText@NUISystem@@IAEJAAVCWideString@@ABVC2DBoxF@@@Z
@@ -4755,7 +4755,7 @@ address	symbol	status	leaf_given
 0054ff80	?vfunc_93@CClass_0054ff80@@UAEXXZ	MATCH	MakeUnavailableDynamically
 0054fff0	?GetAlignment@CText@NUISystem@@UBE?AW4ETextAlignement@2@XZ	MATCH	?GetAlignment@CText
 00550030	?ScalarDeletingDestructor@CText@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00550060	_CMesh_Initialise	RELOCATION_MATCH	Initialise
+00550060	?Initialise@CMesh@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CMesh@NUISystem@@UAEXXZ
 00550070	?Update@CMesh@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 005500b0	?GetDataFromDef@CMesh@NUISystem@@QAEXXZ	RELOCATION_MATCH	GetDataFromDef
 00550190	??0CMesh@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CMesh@
@@ -4844,10 +4844,10 @@ address	symbol	status	leaf_given
 00558b00	_Forward	RELOCATION_MATCH	sub_00558b00
 00558b30	??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCKeyRedefiner
 00558b90	??0CNavButton@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CNavButton@
-00558d80	_CDraggableInto_Initialise	RELOCATION_MATCH	Initialise
+00558d80	?Initialise@CDraggableInto@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CDraggableInto@NUISystem@@UAEXXZ
 00558de0	?ExecuteActions@CDraggableInto@@QAEXPAU?$CRetailList@UCCountedActionPointer@@@@@Z	RELOCATION_MATCH	ExecuteActions
 00559040	??_GCDraggableInto@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDraggableInto
-005590a0	_CScrollBarOutside_Initialise	RELOCATION_MATCH	Initialise
+005590a0	?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ
 005590b0	?Set@T@@QAEXH@Z	MATCH	vfunc_152
 00559360	??0CScrollBarOutside@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CScrollBarOutside
 005595c0	?ScalarDeletingDestructor@CScrollBarOutside@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

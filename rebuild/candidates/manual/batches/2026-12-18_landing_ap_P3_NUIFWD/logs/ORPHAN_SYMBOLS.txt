@@ -1,0 +1,14 @@
+_CDraggableInto_Initialise	00558d80
+_CDynamicList_ChangeState	00540e20
+_CIconText_ChangeState	005419e0
+_CIconText_Initialise	005419c0
+_CIconText_Update	005419d0
+_CMesh_Initialise	00550060
+_CMovie_Initialise	00547bd0
+_CParticleEffect_Update	00543ed0
+_CScrollBarOutside_Initialise	005590a0
+_CText_Initialise	0054ec90
+_CText_Update	0054eca0
+_ForwardTarget_0052c730	0052c730
+_ForwardTarget_0052cf40	0052cf40
+_ForwardTarget_0055b880	0055b880

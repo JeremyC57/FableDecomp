@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00540e20	agree_unverified	->	agree_pdb	1	?ChangeState@CDynamicList@NUISystem@@UAEXK@Z
+MOVE	005419c0	agree_unverified	->	agree_pdb	1	?Initialise@CIconText@NUISystem@@UAEXXZ
+MOVE	005419d0	agree_unverified	->	agree_pdb	1	?Update@CIconText@NUISystem@@UAEXM@Z
+MOVE	005419e0	agree_unverified	->	agree_pdb	1	?ChangeState@CIconText@NUISystem@@UAEXK@Z
+MOVE	00543ed0	agree_unverified	->	agree_pdb	1	?Update@CParticleEffect@NUISystem@@UAEXM@Z
+MOVE	00547bd0	agree_unverified	->	agree_pdb	1	?Initialise@CMovie@NUISystem@@UAEXXZ
+MOVE	0054ec90	agree_unverified	->	agree_pdb	1	?Initialise@CText@NUISystem@@UAEXXZ
+MOVE	0054eca0	agree_unverified	->	agree_pdb	1	?Update@CText@NUISystem@@UAEXM@Z
+MOVE	00550060	agree_unverified	->	agree_pdb	1	?Initialise@CMesh@NUISystem@@UAEXXZ
+MOVE	00558d80	agree_unverified	->	agree_pdb	1	?Initialise@CDraggableInto@NUISystem@@UAEXXZ
+MOVE	005590a0	agree_unverified	->	agree_pdb	1	?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ
+MOVE	0055b880	split_fixable	->	agree_pdb	1	?Initialise@CHoverable@NUISystem@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

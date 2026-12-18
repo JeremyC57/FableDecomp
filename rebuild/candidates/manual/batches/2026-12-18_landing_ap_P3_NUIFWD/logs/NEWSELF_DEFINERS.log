@@ -1,0 +1,14 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 28007 landed candidate objects
+orphan check: symbol cache 28006 hits, 1 compiled ($S/orphan_cache)
+  ?ChangeState@CDynamicList@NUISystem@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ChangeState@CIconText@NUISystem@@UAEXK@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CDraggableInto@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CIconText@NUISystem@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CMesh@NUISystem@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CMovie@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CText@NUISystem@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CIconText@NUISystem@@UAEXM@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Update@CParticleEffect@NUISystem@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CText@NUISystem@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared

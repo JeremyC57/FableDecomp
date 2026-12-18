@@ -1,0 +1,10 @@
+0042913a	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
+00429160	?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ
+004291de	?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ
+00429a62	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z
+00429b72	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+00429c53	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+00429fbe	?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z
+0042aadc	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z
+0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+00567240	??$__find@U?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@std@@VCWideString@@@std@@YI?AU?$_List_iterator@VCClanMember@CTCHeroOnlineScoreboard@@U?$_Nonconst_traits@VCClanMember@CTCHeroOnlineScoreboard@@@std@@@0@U10@0ABVCWideString@@ABUinput_iterator_tag@0@@Z

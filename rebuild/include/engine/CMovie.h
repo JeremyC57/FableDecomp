@@ -47,6 +47,12 @@ protected:
 #else
     unsigned char _pad_0x15c[0x198 - 0x15c];                         // +0x15c CMovie members (generated layout below)
 #endif
+#ifdef FABLE_RETAIL_CMOVIE_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?Initialise@CMovie@NUISystem@@UAEXXZ: vtable slot 43 = 0x00547BD0, a jmp to the base body.
+public:
+    virtual void Initialise();                                          // 43 0x00547BD0
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NUISystem::CMovie) == 0x198);

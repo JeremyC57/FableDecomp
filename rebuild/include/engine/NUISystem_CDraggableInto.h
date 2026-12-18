@@ -18,6 +18,12 @@ public:
 #endif
 protected:
     std::list<CCountedPointer<CAction> >* PActions;                 // +0x16c (Ego_r +0x19c)
+#ifdef FABLE_RETAIL_NUISYSTEM_CDRAGGABLEINTO_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CHoverable slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?Initialise@CDraggableInto@NUISystem@@UAEXXZ: vtable slot 43 = 0x00558D80, a jmp to the base body.
+public:
+    virtual void Initialise();                                          // 43 0x00558D80
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(17, sizeof(NUISystem::CDraggableInto) == 0x170);

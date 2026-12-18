@@ -1,0 +1,18 @@
+orphan check: 14 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15790 live self addresses added)
+orphan check: 14 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  _CDraggableInto_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _CDynamicList_ChangeState: 0 landed objects define or reference it, 0 not cleared
+  _CIconText_ChangeState: 0 landed objects define or reference it, 0 not cleared
+  _CIconText_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _CIconText_Update: 0 landed objects define or reference it, 0 not cleared
+  _CMesh_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _CMovie_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _CParticleEffect_Update: 0 landed objects define or reference it, 0 not cleared
+  _CScrollBarOutside_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _CText_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _CText_Update: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0052c730: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0052cf40: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0055b880: 0 landed objects define or reference it, 0 not cleared

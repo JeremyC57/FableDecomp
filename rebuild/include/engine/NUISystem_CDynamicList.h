@@ -39,6 +39,12 @@ protected:
     long NumVisible;                             // +0x170
     std::vector<CComponent*> ScrollingChildren;  // +0x174 (STLport 12 bytes; Ego_r +420)
 #endif
+#ifdef FABLE_RETAIL_CDYNAMICLIST_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?ChangeState@CDynamicList@NUISystem@@UAEXK@Z: vtable slot 48 = 0x00540E20, a jmp to the base body.
+public:
+    virtual void ChangeState(unsigned long);                            // 48 0x00540E20
+#endif
 };
 }
 #ifdef FABLE_RETAIL_CDYNAMICLIST_MEMBERS

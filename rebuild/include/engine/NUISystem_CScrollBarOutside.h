@@ -29,6 +29,12 @@ protected:
     CComponent* PScrollBar;                                         // +0x194
     std::list<CCountedPointer<CAction> >* PActionsOnLeftClickedAbove; // +0x198
     std::list<CCountedPointer<CAction> >* PActionsOnLeftClickedUnder; // +0x19c
+#ifdef FABLE_RETAIL_CSCROLLBAROUTSIDE_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CClickable slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ: vtable slot 43 = 0x005590A0, a jmp to the base body.
+public:
+    virtual void Initialise();                                          // 43 0x005590A0
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(28, sizeof(NUISystem::CScrollBarOutside) == 0x1a0);

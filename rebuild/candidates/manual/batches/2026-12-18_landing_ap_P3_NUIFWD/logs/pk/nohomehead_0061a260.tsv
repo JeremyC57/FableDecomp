@@ -1,0 +1,8 @@
+??0?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@ABV0@@Z
+??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?GetPDef@CTCQuestCard@@QBE?AV?$CDefPointer@$$CBVCQuestCardDef@@@@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

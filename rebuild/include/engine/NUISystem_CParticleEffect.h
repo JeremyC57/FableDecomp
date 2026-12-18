@@ -18,6 +18,12 @@ public:
 protected:
     CParticleEmitter* PHandle;                                      // +0x15c
     unsigned long EffectIndex;                                      // +0x160
+#ifdef FABLE_RETAIL_CPARTICLEEFFECT_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_NUIFWD; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?Update@CParticleEffect@NUISystem@@UAEXM@Z: vtable slot 1 = 0x00543ED0, a jmp to the base body.
+public:
+    virtual void Update(float);                                         // 1 0x00543ED0
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NUISystem::CParticleEffect) == 0x164);

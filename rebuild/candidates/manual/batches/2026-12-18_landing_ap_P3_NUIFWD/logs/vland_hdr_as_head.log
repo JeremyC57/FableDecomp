@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00550010   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+00550010   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550010   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00550020   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+00550020   WARN RELOC_NAME: ??_ECText@NUISystem@@UAEPAXI@Z -> 00550030 labelled 'NUISystem::CText::`scalar_deleting_destructor''
+00550020   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0055fec0   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0055fec0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055fec0   RELOCATION_MATCH PASS   ChooseAClan
+
+WINS: 3
+  00550010 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@W3AEPAXI@Z
+  00550020 RELOCATION_MATCH NUISystem::CText::??_ECText@NUISystem@@WBI@AEPAXI@Z
+  0055fec0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ

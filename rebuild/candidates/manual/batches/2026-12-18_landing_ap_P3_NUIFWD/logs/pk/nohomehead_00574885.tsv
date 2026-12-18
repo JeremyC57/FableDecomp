@@ -1,0 +1,13 @@
+??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+??0CActionParamSLONG@NUISystem@@QAE@J@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1CActionParam@NUISystem@@UAE@XZ
+??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+??_GCAction@NUISystem@@QAEPAXI@Z
+?Get@?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ

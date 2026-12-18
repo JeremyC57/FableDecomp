@@ -1,0 +1,6 @@
+00550020.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (81; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+??_7CText@NUISystem@@6BCActionParam@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CText@NUISystem@@6BCObserver@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CText@NUISystem@@6BCUIInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD
