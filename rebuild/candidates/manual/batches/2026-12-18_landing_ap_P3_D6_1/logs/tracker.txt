@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0056e60a	standin	->	agree_pdb	1	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
+MOVE	0056e62d	standin	->	agree_pdb	1	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ
+MOVE	005bc66e	split_fixable	->	agree_pdb	1	?ProcessButtonBHeld@CTCInventoryBase@NInventory@@UAEXXZ
+MOVE	005bc691	split_fixable	->	agree_pdb	1	?ProcessButtonYHeld@CTCInventoryBase@NInventory@@UAEXXZ
+MOVE	005c2e5e	standin	->	agree_pdb	1	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

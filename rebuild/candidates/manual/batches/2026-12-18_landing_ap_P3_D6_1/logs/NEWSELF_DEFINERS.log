@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 675 landed candidate objects
+orphan check: symbol cache 675 hits, 0 compiled ($S/orphan_cache)
+  ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

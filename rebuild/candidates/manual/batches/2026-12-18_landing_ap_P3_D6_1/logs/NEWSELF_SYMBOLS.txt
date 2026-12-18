@@ -1,0 +1,3 @@
+?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
+?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ
+?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ

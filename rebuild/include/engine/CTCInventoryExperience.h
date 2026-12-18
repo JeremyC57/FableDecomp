@@ -138,6 +138,14 @@ public:
     // Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
     virtual void ProcessButtonBReleased();                                 // 59 0x00576C39
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HELDFORWARDS
+    // Opt-in (PLAN6 producer P3, rows 0x0056E60A / 0x0056E62D): Ego_r.pdb + FableWin.pdb ?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
+    // and ?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ, the overrides of NInventory::CTCInventoryBase slots 55 / 57 (vtable 0x0124F11C
+    // slot 55 = 0x0056E60A, slot 57 = 0x0056E62D; each a jmp to the base body). Declaration only, no layout change.
+    // Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+    virtual void ProcessButtonBHeld();                                     // 55 0x0056E60A
+    virtual void ProcessButtonYHeld();                                     // 57 0x0056E62D
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDVALUES
     // NF79 opt-in (round 7, row 0x00574576 OpenInventoryOld): Ego_r.pdb + FableWin.pdb ?InitialiseExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
     // (0x005724CD) and ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ (0x0056F03D), public, out of line. Declarations only.

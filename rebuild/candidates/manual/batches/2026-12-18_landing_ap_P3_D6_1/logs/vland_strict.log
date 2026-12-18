@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0056e60a   RELOCATION_MATCH PASS   vfunc_55
+0056e62d   RELOCATION_MATCH PASS   vfunc_57
+005c2e5e   RELOCATION_MATCH PASS   vfunc_55
+
+WINS: 3
+  0056e60a RELOCATION_MATCH _gapscan::?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
+  0056e62d RELOCATION_MATCH _gapscan::?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ
+  005c2e5e RELOCATION_MATCH _gapscan::?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ

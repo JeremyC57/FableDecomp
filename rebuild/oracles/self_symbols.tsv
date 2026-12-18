@@ -5064,9 +5064,9 @@ address	symbol	status	leaf_given
 0056e5ca	?IncrementStatIndicator@CTCInventoryExperience@@QAEXXZ	MATCH	IncrementStatIndicator@CTCInventoryExperience
 0056e5de	?DecrementStatIndicator@CTCInventoryExperience@@QAIPAHXZ	MATCH	DecrementStatIndicator
 0056e5ec	?ProcessButtonAReleased@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	ProcessButtonAReleased
-0056e60a	_Forward	RELOCATION_MATCH	vfunc_55
+0056e60a	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonBHeld@CTCInventoryExperience@@UAEXXZ
 0056e60f	?ProcessButtonXReleased@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	ProcessButtonXReleased
-0056e62d	_Forward	RELOCATION_MATCH	vfunc_57
+0056e62d	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonYHeld@CTCInventoryExperience@@UAEXXZ
 0056e674	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z	RELOCATION_MATCH	?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
 0056e6b6	?GetExperienceStatMovieName@CTCInventoryExperience@@QAE?AVCCharString@@W4EHeroTrainableStatType@@@Z	RELOCATION_MATCH	GetExperienceStatMovieName
 0056e75f	?GetExperienceAbilityMovieName@CTCInventoryExperience@@QAE?AVCWideString@@W4EHeroAbility@@@Z	RELOCATION_MATCH	GetExperienceAbilityMovieName
@@ -5772,7 +5772,7 @@ address	symbol	status	leaf_given
 005c2de7	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
 005c2dfd	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
 005c2e25	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
-005c2e5e	_Forward	RELOCATION_MATCH	vfunc_55
+005c2e5e	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ
 005c2e63	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonBReleased@CTCInventoryWeapons@@UAEXXZ
 005c2f27	?OpenInventory@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryWeapons@@UAEXXZ
 005c2fe1	?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCInventoryWeapons@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
