@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?Release@CIEngine@@UAEXXZ	00b232e0	00b232e0	respell_batch AP_CIE_1: the PDB spelling, bound by 00b232e0
+add	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@KABVCEnginePrimitive@@K@Z	00b233d0	00b233d0	respell_batch AP_CIE_1: the PDB spelling, bound by 00b233d0
+add	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K0ABVCEnginePrimitive@@K@Z	00b233e0	00b233e0	respell_batch AP_CIE_1: the PDB spelling, bound by 00b233e0
+add	?CollectPrimitiveStatsForArea@CIEngine@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	00b23430	00b23430	respell_batch AP_CIE_1: the PDB spelling, bound by 00b23430
+add	?ProcessPrimitiveStats@CIEngine@@UBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z	00b23440	00b23440	respell_batch AP_CIE_1: the PDB spelling, bound by 00b23440
+add	?StartStaticMapUpdatePass@CIEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z	00b23480	00b23480	respell_batch AP_CIE_1: the PDB spelling, bound by 00b23480
+add	?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b235e0	00b235e0	respell_batch AP_CIE_1: the PDB spelling, bound by 00b235e0

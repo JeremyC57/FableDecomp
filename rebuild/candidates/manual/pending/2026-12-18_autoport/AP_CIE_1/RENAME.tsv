@@ -1,0 +1,8 @@
+old	new	address	note
+?CIEngine_Release@@YIXPAUCIEngine_Deletable@@@Z	?Release@CIEngine@@UAEXXZ	00b232e0	the self (respell_batch)
+?CIEngine_SetChildPrimitive@@YGXHHHH@Z	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@KABVCEnginePrimitive@@K@Z	00b233d0	the self (respell_batch)
+?CIEngine_SetChildPrimitive@@YGXHHHHH@Z	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K0ABVCEnginePrimitive@@K@Z	00b233e0	the self (respell_batch)
+?CIEngine_CollectPrimitiveStatsForArea@@YGXHHHH@Z	?CollectPrimitiveStatsForArea@CIEngine@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	00b23430	the self (respell_batch)
+?CIEngine_ProcessPrimitiveStats@@YGXHHHH@Z	?ProcessPrimitiveStats@CIEngine@@UBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z	00b23440	the self (respell_batch)
+?CIEngine_StartStaticMapUpdatePass@@YGXHHHH@Z	?StartStaticMapUpdatePass@CIEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z	00b23480	the self (respell_batch)
+?CIEngine_UpdateTextureMorphCache@@YGXHHHH@Z	?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b235e0	the self (respell_batch)

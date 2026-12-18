@@ -1,0 +1,91 @@
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_CollectPrimitiveStatsForArea_00b23430.cpp b/rebuild/src/compiled/00/b2/CIEngine_CollectPrimitiveStatsForArea_00b23430.cpp
+index 8fa9eacdd4..1ecf1f52eb 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_CollectPrimitiveStatsForArea_00b23430.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_CollectPrimitiveStatsForArea_00b23430.cpp
+@@ -1 +1,6 @@
+-void __stdcall CIEngine_CollectPrimitiveStatsForArea(int arg0, int boxF, int arg2, int arg3) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CIENGINE
++#include "engine/CIEngine.h"
++
++
++void CIEngine::CollectPrimitiveStatsForArea(class std::map<unsigned long, unsigned long, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, unsigned long> > > & arg0, class C2DBoxF const & boxF, enum EEnginePrimitiveStatIndex arg2, unsigned long arg3) const
++{}
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_ProcessPrimitiveStats_00b23440.cpp b/rebuild/src/compiled/00/b2/CIEngine_ProcessPrimitiveStats_00b23440.cpp
+index af843b7ba3..3719a60a97 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_ProcessPrimitiveStats_00b23440.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_ProcessPrimitiveStats_00b23440.cpp
+@@ -1 +1,6 @@
+-void __stdcall CIEngine_ProcessPrimitiveStats(int arg0, int arg1, int arg2, int array) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CIENGINE
++#include "engine/CIEngine.h"
++
++
++void CIEngine::ProcessPrimitiveStats(class std::map<unsigned long, unsigned long, struct std::less<unsigned long>, class std::allocator<struct std::pair<unsigned long const, unsigned long> > > const & arg0, enum EEnginePrimitiveStatIndex arg1, unsigned long & arg2, class CArray<class CCharString> & array) const
++{}
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_Release_00b232e0.cpp b/rebuild/src/compiled/00/b2/CIEngine_Release_00b232e0.cpp
+index bab7102eb9..abbfcf9d73 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_Release_00b232e0.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_Release_00b232e0.cpp
+@@ -1,4 +1,6 @@
++#define FABLE_RETAIL_CIENGINE
+ #include "engine/CIEngine.h"
+ 
+-struct CIEngine_Deletable : CIEngine { virtual ~CIEngine_Deletable(); };
+-void __fastcall CIEngine_Release(CIEngine_Deletable* engine) { delete engine; }
++
++void CIEngine::Release()
++{ delete this; }
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233d0.cpp b/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233d0.cpp
+index 057bf955ff..0127cbc847 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233d0.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233d0.cpp
+@@ -1 +1,6 @@
+-void __stdcall CIEngine_SetChildPrimitive(int arg0, int arg1, int arg2, int arg3) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CIENGINE
++#include "engine/CIEngine.h"
++
++
++void CIEngine::SetChildPrimitive(class CEnginePrimitiveHandle & arg0, unsigned long arg1, class CEnginePrimitive const & arg2, unsigned long arg3)
++{}
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233e0.cpp b/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233e0.cpp
+index e220349c67..b55d73b8c4 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233e0.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_SetChildPrimitive_00b233e0.cpp
+@@ -1 +1,6 @@
+-void __stdcall CIEngine_SetChildPrimitive(int arg0, int arg1, int arg2, int arg3, int arg4) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CIENGINE
++#include "engine/CIEngine.h"
++
++
++void CIEngine::SetChildPrimitive(class CEnginePrimitiveHandle & arg0, unsigned long arg1, class CEnginePrimitiveHandle & arg2, class CEnginePrimitive const & arg3, unsigned long arg4)
++{}
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_StartStaticMapUpdatePass_00b23480.cpp b/rebuild/src/compiled/00/b2/CIEngine_StartStaticMapUpdatePass_00b23480.cpp
+index 5620809b4f..2960e4f7a8 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_StartStaticMapUpdatePass_00b23480.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_StartStaticMapUpdatePass_00b23480.cpp
+@@ -1 +1,6 @@
+-void __stdcall CIEngine_StartStaticMapUpdatePass(int text, int arg1, int info, int array) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CIENGINE
++#include "engine/CIEngine.h"
++
++
++void CIEngine::StartStaticMapUpdatePass(class CWideString const & text, long arg1, class CStaticMapGenerationVisibiilityInfo const & info, class CArray<class CCharString> const & array)
++{}
+diff --git a/rebuild/src/compiled/00/b2/CIEngine_UpdateTextureMorphCache_00b235e0.cpp b/rebuild/src/compiled/00/b2/CIEngine_UpdateTextureMorphCache_00b235e0.cpp
+index cadd23e195..28e6cd8de9 100644
+--- a/rebuild/src/compiled/00/b2/CIEngine_UpdateTextureMorphCache_00b235e0.cpp
++++ b/rebuild/src/compiled/00/b2/CIEngine_UpdateTextureMorphCache_00b235e0.cpp
+@@ -1 +1,6 @@
+-void __stdcall CIEngine_UpdateTextureMorphCache(int array, int arg1, int arg2, int arg3) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CIENGINE
++#include "engine/CIEngine.h"
++
++
++void CIEngine::UpdateTextureMorphCache(class CArray<class CEngineTextureMorph> const & array, bool arg1, float arg2, class std::set<long, struct std::less<long>, class std::allocator<long> > const * arg3)
++{}
