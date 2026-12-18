@@ -172,3 +172,5 @@ The two largest speed-ups left: a constructor and initializer-list path in autop
   27 records fall into two groups. Some have a T that is itself a stand-in (it waits for the element's own name). Others have
   row-local list or tree binder models that need rewrites, and a list-find trio that needs the 0x0041E6D3 out-of-line recipe.
   T2 stays open as kits of about 10 moves on self-only and one-binder records, worked when the queue order reaches them.
+- 2026-12-18 20:43: Q1_GSI_2 landed (17 binder rows, 2 moves: 0x008ABED0 and 0x004AF3C0). Correction to the Q1_GSI_1 README:
+  0x0089AC80 and 0x008A9AE0 call FindAllMessages (0x006178F0), not 0x008ABED0.
