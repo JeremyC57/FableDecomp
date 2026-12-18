@@ -1,8 +1,9 @@
-// Leaf: ?CThingGameObject_SetAsGivingHeroStatChangesOnBeingHit@@YIXPAVCThingGameObject@@H_N@Z
-
+// Leaf: ?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z
 // Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `flags` -> `GiveHeroStatChangesOnBeingHitOverrideSet[0]`.
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_HPORT_008389C0
 #include "engine/CThingGameObject.h"  // retyped onto the PDB layout; byte parity re-verified
-void __fastcall CThingGameObject_SetAsGivingHeroStatChangesOnBeingHit(CThingGameObject *gameObject, int edx_dummy, bool value)
+
+void CThingGameObject::SetAsGivingHeroStatChangesOnBeingHit(bool value)
 {
-    gameObject->GiveHeroStatChangesOnBeingHitOverrideSet[0] = (unsigned char)((((value & 1) | 2) << 2) | (gameObject->GiveHeroStatChangesOnBeingHitOverrideSet[0] & 0xfb));
+    GiveHeroStatChangesOnBeingHitOverrideSet[0] = (unsigned char)((((value & 1) | 2) << 2) | (GiveHeroStatChangesOnBeingHitOverrideSet[0] & 0xfb));
 }

@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 2474 landed candidate objects
+orphan check: symbol cache 2474 hits, 0 compiled ($S/orphan_cache)
+  ?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared

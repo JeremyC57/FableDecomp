@@ -3,13 +3,13 @@
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 twice (on +0xc), CWorld virtual slot 3 (+0xc), CThingManager::GetThingWithUID @ 0x0051ED80 (labelled "CStopWatch::GetTicks",
 // propagated; the UID's two words pushed first), CGameScriptThing::InitFromThing @ 0x008CFFE0. Shape: the pointer address in edi, `this` in esi. Virtual (the mangled name).
 // Leaf: ?UpdateThingAttachment@CGameScriptThing@@UAEXXZ
+#define FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "engine/CThingManager.h"
 struct CTCGraphicAppearance_Retail;
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);         // 0x0099EC30
-    CCharString(const char* text, long length);    // 0x0099EBF0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
+
 struct CThing_Retail {
     unsigned char  _pad00[0x10];
     unsigned char  m_type;                         // +0x10 (1 = the player creature)
@@ -55,7 +55,7 @@ class CGameScriptThing { public:                          // packed to 4: the 64
 void CGameScriptThing::UpdateThingAttachment()
 {
     if (m_thing.GetPItem() == 0 || m_thing.GetPItem()->m_dead) {
-        CThing_Retail* found = m_pWorld->GetThingManager()->GetThingWithUID(m_uid);
+        CThing_Retail* found = reinterpret_cast<CThing_Retail*>(reinterpret_cast<CThingManager*>((m_pWorld->GetThingManager()))->CThingManager::GetPThingWithUID((unsigned __int64)(m_uid)));
         if (found)
             InitFromThing(found);
     }

@@ -1,0 +1,10 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15683 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 2525 landed candidate objects
+orphan check: symbol cache 2525 hits, 0 compiled ($S/orphan_cache)
+  ?GetProfileName@CVirtualKeyboard_Methods@@QBE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetThingWithUID@CThingManager@@QAEPAVCThingPlayerCreature@@_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetTimeScale@CBulletTime@@QAEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsGivingHeroStatChangesOnBeingHit@CThing_Retail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared

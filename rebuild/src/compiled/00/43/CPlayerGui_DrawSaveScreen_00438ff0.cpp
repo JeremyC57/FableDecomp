@@ -13,6 +13,11 @@
 // mask at +0x20 (kind 0x6a = word 3 bit 10, `test ch,4` on +0x2c) and map at +0x44 (the chunk-141 model).
 // Shape: `if (uid > 0)` on the unsigned 64-bit id (`ja`/`jbe` pair); the component comes from the inline accessor that
 // leaves its result UNSET when the mask bit is clear (chunk 141), so the absent path reads a dead stack word.
+#define FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "engine/CThingManager.h"
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPLAYERGUI
@@ -79,7 +84,7 @@ struct CWorld_Retail {
 void CPlayerGui::DrawSaveScreen(const CEnginePrimitivePrepareInfo& info)
 {
     if (HeroCentreUID > 0) {
-        CThing_Retail* thing = ((CWorld_Retail*)World)->GetThingManager()->GetThingWithUID(HeroCentreUID);
+        CThing_Retail* thing = reinterpret_cast<CThing_Retail*>(reinterpret_cast<CThingManager*>((((CWorld_Retail*)World)->GetThingManager()))->CThingManager::GetPThingWithUID((unsigned __int64)(HeroCentreUID)));
         if (thing) {
             if (CTCBase_Retail* tc = GetTCIfPresent(thing, 0x6a))
                 tc->DrawSaveScreen(info);

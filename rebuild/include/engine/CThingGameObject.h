@@ -200,6 +200,12 @@ protected:
     void UpdateStandingOnThing();                                        // 0x00838AA0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_HPORT_008389C0
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling
+    // ?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z), out of line in retail at 0x008389C0, called by 0x0088EB30.
+public:
+    void SetAsGivingHeroStatChangesOnBeingHit(bool value);   // 0x008389C0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(132, sizeof(CThingGameObject)==0xd0);
 #else
@@ -254,6 +260,12 @@ public:
     unsigned char _pad_0xbd[0x3];                            // +0xbd
     unsigned char PThingStandingOn[0x8];                     // +0xc0 CIntelligentPointer<CThing>
     unsigned char GiveHeroStatChangesOnBeingHitOverrideSet[0x8]; // +0xc8 bitfield group: uchar:1
+#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_HPORT_008389C0
+    // hport opt-in (add-only, off by default), same macro as in the retail-layout branch above: PDB spelling
+    // ?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z, out of line in retail at 0x008389C0 (the self row).
+public:
+    void SetAsGivingHeroStatChangesOnBeingHit(bool value);   // 0x008389C0
+#endif
 };
 #pragma pack(pop)
 

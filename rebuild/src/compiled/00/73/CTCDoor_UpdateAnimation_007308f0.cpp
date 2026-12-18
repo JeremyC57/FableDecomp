@@ -26,6 +26,9 @@ class CTCBase;
 #define FABLE_RETAIL_CTHING_STATEACCESS
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CBULLETTIMEMANAGER
+#define FABLE_RETAIL_CBULLETTIMEMANAGER_SLOWDOWNMULTIPLIER
+#include "engine/CBulletTimeManager.h"   // GetBulletTimeSlowdownMultiplier() const 0x004C5FA0
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 struct CAnimFrameTime {                                 // 12-byte UpdateFrameLogic argument
@@ -48,7 +51,6 @@ struct CBulletTime {
     unsigned char _pad08[4];
     bool m_active;                                      // +0x0c
     bool IsActive() const { return m_active || m_slowdown != 0; }
-    float GetTimeScale();                               // 0x004C5FA0
 };
 class CWorld { public:
     unsigned char _pad00[0x68];
@@ -108,6 +110,6 @@ void CTCDoor::UpdateAnimation()
     (&PeekComponent());
     time.Seconds = 1.0f / CMainGameComponent::GetConstantFPS();
     if (GetWorld().PBulletTime->IsActive() && ParentThing->IsAffectedByBulletTime())
-        time.Seconds /= GetWorld().PBulletTime->GetTimeScale();
+        time.Seconds /= reinterpret_cast<const CBulletTimeManager*>(GetWorld().PBulletTime)->GetBulletTimeSlowdownMultiplier();
     anim.UpdateFrameLogic(time);
 }

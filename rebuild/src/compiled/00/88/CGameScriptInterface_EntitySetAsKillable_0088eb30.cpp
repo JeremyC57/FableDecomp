@@ -2,7 +2,18 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0088EB30, length 129 bytes.
 // Callees: CScriptThing virtual slots 75 (+0x12c, IsValid) and 11 (+0x2c, GetThing), CGameScriptInterface virtual slots 526 (+0x838, EntitySetAsToAddToComboMultiplierWhenHit) and 527 (+0x83c, EntitySetAsToAddToStatChangesWhenHit),
 // CThingGameObject::SetAsGivingHeroStatChangesOnBeingHit @ 0x008389C0.
-// Leaf: EntitySetAsKillable
+// Leaf: ?EntitySetAsKillable@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_HPORT_008389C0
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_COMBOMULTIPLIER
+#include "engine/CThingGameObject.h"
 #include "fable_compiler.h"
 #include <string.h>
 struct CThing_Retail;
@@ -16,25 +27,9 @@ struct CBasicStringChar {                   // CBasicString<char>, 13 bytes
     bool          UseFastExtend : 1;        // +0x0c
     bool operator==(const char* text) const;    // 0x004115A0
 };
-class CCharStringData { public:                    // 17 bytes
-    CBasicStringChar Data;                  // +0x00
-    long             NoRefs;                // +0x0d
-};
+
 #pragma pack(pop)
-class CCharString {
-public:
-    CCharStringData* PStringData;           // +0x00
-    CCharString(const char* text, long length);         // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    bool operator==(const char* text) const
-    {
-        if (PStringData == 0)
-            return strcmp(text, "") == 0;
-        return PStringData->Data == text;
-    }
-    bool IsEmpty() const { return PStringData == 0 || PStringData->Data.StringLength == 0; }
-};
+
 struct CThing_Retail;
 struct CBase {
     CBase();                                        // 0x0099A2D0
@@ -143,9 +138,9 @@ void CGameScriptInterface::EntitySetAsKillable(const CScriptThing& thing, bool k
             EntitySetAsToAddToComboMultiplierWhenHit(thing, killable);
             EntitySetAsToAddToStatChangesWhenHit(thing, killable);
             if (killable)
-                object->SetAsGivingHeroStatChangesOnBeingHit(true);
+                reinterpret_cast<CThingGameObject*>(object)->CThingGameObject::SetAsGivingHeroStatChangesOnBeingHit(true);
             else
-                object->SetAsGivingHeroStatChangesOnBeingHit(flag);
+                reinterpret_cast<CThingGameObject*>(object)->CThingGameObject::SetAsGivingHeroStatChangesOnBeingHit(flag);
         }
     }
 }

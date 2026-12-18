@@ -2632,7 +2632,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?EndFadeScreen@CGameScriptInterface@@IAEXXZ	006e7270	0088e520
 ?Rest@CGameScriptInterface@@IBEXM@Z	006e71f0	0088e520
 ?GetSex@CThing_Retail@@QAEJXZ	00661ff0	0088ea50
-?SetAsGivingHeroStatChangesOnBeingHit@CThing_Retail@@QAEX_N@Z	008389c0	0088eb30
 ?SetCreatureGenerationGroupAsEnabled@CWorld@@QAEXW4ECreatureGroup@@_N@Z	0049d930	0088f400
 ?g_soundsEnabledFlag@@3EA	0137e974	0088f620
 ?AutoSaveCheckPoint@CWorld@@QAE_NXZ	004a0bb0	0088f910
@@ -2872,7 +2871,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_TentacleStrikeGetHit@@6B@	01285184	008cfc00
 ?Consume@Arg@@QAEXPAX@Z	0099ec30	008cfe00
 ??_7CGameScriptThing@@6B@	012852cc	008cff60
-?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_J@Z	0051ed80	008d0200
 ?InitFromThing@CGameScriptThing@@QAEXPAUCThing_Retail@@@Z	008cffe0	008d0200
 ?GetCurrentStateGroupType@CThing_Retail@@QAEJXZ	006d5ae0	008d0470
 ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ	006924c0	008d51d0
@@ -5948,7 +5946,6 @@ __imp__realloc	01440054	00c90fc0
 ?DestroyRange@@YIXPAUCElement8@@0@Z	005684a0	00568d40
 ?UninitializedCopy@@YIPAUCElement8@@PBU1@0PAU1@ABU__false_type@@@Z	005654b0	00568d40
 ?_M_clear@CElement8Vector@@QAEXXZ	00568a90	00568d40
-?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z	0051ed80	00438ff0
 ?g_regionNameFadeTime@@3MB	0125a0e4	00639930
 ?GetQuickAccessItemDef@CTCInventory@@QAE?AUCDefPointer@@J@Z	00581ddb	0064b5c1
 ?IsSolidToThing@CTCSolidToThing@@QBE_NPBVCThing@@@Z	00770de0	006a8370
@@ -31421,7 +31418,6 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ?SetAsLoadingRegion@CWorld@@IAEXABVC3DVector@@M_N11@Z	0049e2c0	0049eaf0
 ?AutoLoadRespawn@CWorld@@QAE_NXZ	004a5e90	006294a0
 ?ApplyRelativeMovementAcceleration@CThingPlayerCreature@@QAEXABVC3DVector@@W4EGameAction@@@Z	006ad3c0	006295c0
-?GetThingWithUID@CThingManager@@QAEPAVCThingPlayerCreature@@_J@Z	0051ed80	006295c0
 ?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ	00633be0	00629b10
 ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z	00437a10	00629b10
 ?OnEventAttack@CPlayerGui@@QAEXXZ	004379b0	00629c40
@@ -32674,7 +32670,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?SELL_ITEM_DESC_STRING@?A0x2b31a20d@@3VCCharString@@A	013b8b7c	005aeaee
 ??_7CTCInventoryWeapons@@6BCBase@NHeroInformationScreens@@@	01253fe0	005c39f0
 ??_7CTCInventoryWeapons@@6BCTCInventoryBase@NInventory@@@	01253ff4	005c39f0
-?GetProfileName@CVirtualKeyboard_Methods@@QBE?AVCWideString@@XZ	00851890	00851920
 ?CameraValidationCheck@CGameCameraManager@@QAEXXZ	0069ab80	0069b790
 ?UpdateCreatureControlAngleXY@CGameCameraManager@@AAEXXZ	00697760	0069b790
 ?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	00699670	0069b790
@@ -33510,7 +33505,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?Reset@?$CCountedPointer@VCNavQuadTree@@@@QAEXPAVCNavQuadTree@@@Z	00a16640	00a156d0
 ?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z	00a762f0	00a156d0
 ?insert@?$list@VCNavQuadTreeMap@@@@QAE?AU?$_List_iterator@VCNavQuadTreeMap@@@@U2@@Z	00a17480	00a156d0
-?GetTimeScale@CBulletTime@@QAEMXZ	004c5fa0	007308f0
 ?g_pApplication@@3PAUCApplication@@A	013b86a0	0073a690
 ?GetDelayTime@CAnimationEntry@@QBEJXZ	005dc1f0	00861a80
 ?GetTimeToBlendIn@CAnimEntryLite@NAnimationEntryBodge@@QBEJABVCThing@@@Z	0073a690	00861a80

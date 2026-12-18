@@ -1,0 +1,2 @@
+?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ
+?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z

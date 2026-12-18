@@ -1,0 +1,6 @@
+?GetProfileName@CVirtualKeyboard_Methods@@QBE?AVCWideString@@XZ	00851890
+?GetThingWithUID@CThingManager@@QAEPAVCThingPlayerCreature@@_J@Z	0051ed80
+?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_J@Z	0051ed80
+?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z	0051ed80
+?GetTimeScale@CBulletTime@@QAEMXZ	004c5fa0
+?SetAsGivingHeroStatChangesOnBeingHit@CThing_Retail@@QAEX_N@Z	008389c0

@@ -1,5 +1,5 @@
 // CWorld::EAMoveCreature(const CGameEvent*) -- game-event action: unpack a creature UID, a 2D movement vector and the game action from the event and apply the relative movement acceleration to that creature if it still exists and is alive
-// Leaf: EAMoveCreature
+// Leaf: ?EAMoveCreature@CWorld@@QAEXPBVCGameEvent@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Flags: /GS
 // Retail: Fable.exe @ 0x006295C0, 225 bytes (/GS cookie 0x0139C8A8). PDB ?EAMoveCreature@CWorld@@QAEXPBVCGameEvent@@@Z
@@ -19,6 +19,11 @@
 //   CMemoryBuffer::Read(unsigned long, void*) and CGameEvent::GetData(CMemoryBuffer&).
 // NF97 2026-11-19 (port): the read buffer is the shared engine/CGameEventDataPackage.h class (FABLE_RETAIL_CGAMEEVENTDATAPACKAGE:
 //   inline ctor zeroing Length / StartPos / EndPos, GetData 0x009F18F0), no longer a local model.
+#define FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#include "engine/CThingManager.h"
 #define FABLE_RETAIL_CGAMEEVENTDATAPACKAGE
 #include "engine/CGameEventDataPackage.h"
 class CGameEvent { public:
@@ -39,9 +44,7 @@ class CThingPlayerCreature { public:
     unsigned char Dead : 1;                        // +0x91 bit 0
     void ApplyRelativeMovementAcceleration(const C3DVector& acceleration, EGameAction action);   // 0x006AD3C0
 };
-class CThingManager { public:
-    CThingPlayerCreature* GetThingWithUID(__int64 uid);   // 0x0051ED80
-};
+
 class CPlayer;
 
 class CWorld { public:
@@ -69,7 +72,7 @@ void CWorld::EAMoveCreature(const CGameEvent* event)
     EGameAction action;
     buffer.GetData(4, &action);
     C3DVector acceleration(x, y, 0.0f);
-    CThingPlayerCreature* creature = GetThingManager()->GetThingWithUID(uid);
+    CThingPlayerCreature* creature = reinterpret_cast<CThingPlayerCreature*>(reinterpret_cast<CThingManager*>((GetThingManager()))->CThingManager::GetPThingWithUID((unsigned __int64)(uid)));
     if (creature && !creature->Dead)
         creature->ApplyRelativeMovementAcceleration(acceleration, action);
 }

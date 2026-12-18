@@ -59,6 +59,9 @@ struct CEditBox;
 class CWideStringData;
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CVIRTUALKEYBOARD_HPORT_00851890
+class CWideString;   // hport: types the opt-in declaration names
+#endif
 struct CVirtualKeyboard {
     CWideStringData* ProfileName_PStringData;                // +0x00 CWideString::PStringData
     bool             Canceled;                               // +0x04
@@ -66,6 +69,12 @@ struct CVirtualKeyboard {
     unsigned char    _pad_0x06[0x2];                         // +0x06
     CComponent*      PEntryScreen;                           // +0x08
     CEditBox*        PEntryBox;                              // +0x0c
+#ifdef FABLE_RETAIL_CVIRTUALKEYBOARD_HPORT_00851890
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ);
+    // out of line in retail at 0x00851890 (the self row), called by Confirm 0x00851920.
+public:
+    CWideString GetProfileName() const;                      // 0x00851890
+#endif
 };
 #pragma pack(pop)
 

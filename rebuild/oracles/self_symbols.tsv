@@ -31191,3 +31191,5 @@ address	symbol	status	leaf_given
 00c0f130	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z	MATCH	?GetItemByIndex@?$PKCTRList@UCBufferedSample@@@@UAEPAUCBufferedSample@@J@Z
 00c0f140	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z	MATCH	?Reserve@?$PKCTRList@UCBufferedSample@@@@UAEXJ@Z
 00c0f150	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ	MATCH	?GetCount@?$PKCTRList@UCBufferedSample@@@@UAEJXZ
+008389c0	?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z	RELOCATION_MATCH	?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z
+00851890	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ

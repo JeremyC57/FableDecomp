@@ -7,6 +7,7 @@
 // Layout: engine/CVirtualKeyboard.h (ProfileName +0x00, Canceled +0x04, Done +0x05), as the landed Cancel 0x00851860.
 // Shape: the `&&` builds the name temporary only on its right arm (construction flag in bl, `test bl,1` before the
 // destructor); the test result is a bool local in the frame.
+#define FABLE_RETAIL_CVIRTUALKEYBOARD_HPORT_00851890
 #include "engine/CVirtualKeyboard.h"
 class CWideString { public:
     void* PStringData;
@@ -27,7 +28,7 @@ struct CVirtualKeyboard_Methods : CVirtualKeyboard {
 };
 void CVirtualKeyboard_Methods::Confirm()
 {
-    bool accept = !this->Done && GetProfileName().GetLength() > 0;
+    bool accept = !this->Done && reinterpret_cast<const CVirtualKeyboard*>(this)->CVirtualKeyboard::GetProfileName().GetLength() > 0;
     if (accept) {
         this->Done = true;
         this->Canceled = false;

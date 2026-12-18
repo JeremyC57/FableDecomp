@@ -1,0 +1,26 @@
+addr       parity           behav  name
+006295c0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+006295c0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006295c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006295c0   RELOCATION_MATCH PASS   EAMoveCreature
+007308f0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+007308f0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+007308f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007308f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007308f0   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+007308f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007308f0   WARN SHARED_HEADER_AVAILABLE CTCDoor (engine/CTCDoor.h)
+007308f0   RELOCATION_MATCH PASS   UpdateAnimation
+0088eb30   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+0088eb30   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0088eb30   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0088eb30   RELOCATION_MATCH PASS   EntitySetAsKillable
+008d0200   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+008d0200   WARN SHARED_HEADER_AVAILABLE CGameScriptThing (engine/CGameScriptThing.h)
+008d0200   RELOCATION_MATCH PASS   UpdateThingAttachment
+
+WINS: 4
+  006295c0 RELOCATION_MATCH CWorld::?EAMoveCreature@CWorld@@QAEXPBVCGameEvent@@@Z
+  007308f0 RELOCATION_MATCH CTCDoor::?UpdateAnimation@CTCDoor@@IAEXXZ
+  0088eb30 RELOCATION_MATCH CGameScriptInterface::?EntitySetAsKillable@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
+  008d0200 RELOCATION_MATCH CGameScriptThing::?UpdateThingAttachment@CGameScriptThing@@UAEXXZ

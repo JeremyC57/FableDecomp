@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	004c5fa0	split_fixable	->	agree_pdb	1	?GetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QBEMXZ
+MOVE	0051ed80	split_fixable	->	agree_pdb	1	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z
+MOVE	008389c0	split_fixable	->	agree_pdb	1	?SetAsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QAEX_N@Z
+MOVE	00851890	split_fixable	->	agree_pdb	1	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
