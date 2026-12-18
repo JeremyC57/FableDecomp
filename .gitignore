@@ -104,3 +104,4 @@ _anneal/
 
 # naming_status.py writes this untracked working file; never commit it (the landing queue waits on a clean tree)
 rebuild/candidates/manual/naming/status/AGREE_PROC.tsv
+rebuild/candidates/manual/pending/**/_work/
