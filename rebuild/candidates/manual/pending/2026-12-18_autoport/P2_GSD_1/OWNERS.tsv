@@ -1,0 +1,4 @@
+address	leaf
+0079c240	??0CTCSummonableCreature@@QAE@AAVCThing@@@Z
+007e1df0	?OnCreate@CTCCarriedActionUseRead@@UAEXXZ
+007f04b0	?OnCreate@CTCResurrectionItem@@UAEXXZ

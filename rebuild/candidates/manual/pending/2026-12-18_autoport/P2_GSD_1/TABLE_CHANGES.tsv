@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	0079c4b0	0079c240	respell_batch P2_GSD_1: every binder of this spelling is respelt (0079c240)
+delete	?Register@CRegistry@@QAEXPAUSEntry@@@Z	005c0cfb	007f04b0	respell_batch P2_GSD_1: every binder of this spelling is respelt (007f04b0)
+delete	?Register_005da3c0@CRegistry@@QAEXPAUSEntry@@@Z	005da3c0	007e1df0	respell_batch P2_GSD_1: every binder of this spelling is respelt (007e1df0)
+add	??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	0079c4b0	0079c240	respell_batch P2_GSD_1: the PDB spelling, bound by 0079c240

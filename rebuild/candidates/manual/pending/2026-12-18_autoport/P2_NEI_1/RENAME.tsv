@@ -1,0 +1,13 @@
+old	new	address	note
+?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	00b53f60	the call / reference to 0x01436E24 (respell_batch)
+?g_pEngineStateBlocks@@3PAVCEngineStateBlocks@@A	?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A	00b8df50	the call / reference to 0x01436E90 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00b9a4a0	the call / reference to 0x01436E74 (respell_batch)
+?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A	?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A	00baa870	the call / reference to 0x01436E88 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00babf70	the call / reference to 0x01436E74 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00bb6ab0	the call / reference to 0x01436E74 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00bba340	the call / reference to 0x01436E74 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00bbbf70	the call / reference to 0x01436E74 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00bbddd0	the call / reference to 0x01436E74 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00bcc700	the call / reference to 0x01436E74 (respell_batch)
+?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A	?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A	00bdeb50	the call / reference to 0x01436E88 (respell_batch)
+?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A	00be0cd0	the call / reference to 0x01436E74 (respell_batch)

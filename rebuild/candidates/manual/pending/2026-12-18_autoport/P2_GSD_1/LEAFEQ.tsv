@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+0079c240	??0CTCSummonableCreature@@QAE@AAVCThing@@@Z	??0CTCSummonableCreature@@QAE@AAVCThing@@@Z	?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z
+007e1df0	?OnCreate@CTCCarriedActionUseRead@@UAEXXZ	?OnCreate@CTCCarriedActionUseRead@@UAEXXZ	?Register_005da3c0@CRegistry@@QAEXPAUSEntry@@@Z	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z
+007f04b0	?OnCreate@CTCResurrectionItem@@UAEXXZ	?OnCreate@CTCResurrectionItem@@UAEXXZ	?Register@CRegistry@@QAEXPAUSEntry@@@Z	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z

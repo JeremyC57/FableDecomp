@@ -1,0 +1,2 @@
+symbol	reason
+?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	respell_batch: the text census greps `CThingDef::GetSubDef`, which also matches 7 other landed rows and 8 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0079C4B0

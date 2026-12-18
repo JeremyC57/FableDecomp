@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B	01436e24	00b53f60	respell_batch P2_NEI_1: every binder of this spelling is respelt (00b53f60)
+delete	?g_pEngineStateBlocks@@3PAVCEngineStateBlocks@@A	01436e90	00b8df50	respell_batch P2_NEI_1: every binder of this spelling is respelt (00b8df50)
+delete	?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	01436e74	00bbddd0	respell_batch P2_NEI_1: every binder of this spelling is respelt (00b9a4a0,00babf70,00bb6ab0,00bba340,00bbbf70,00bbddd0,00bcc700,00be0cd0)
+delete	?g_pLocalDetailGenerator@@3PAVCEngineLocalDetailGenerator@@A	01436e88	00bdeb50	respell_batch P2_NEI_1: every binder of this spelling is respelt (00baa870,00bdeb50)

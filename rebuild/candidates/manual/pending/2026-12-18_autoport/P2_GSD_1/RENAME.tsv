@@ -1,0 +1,4 @@
+old	new	address	note
+?GetSubDef@CThingDef@@QBE_NPAUCDefPointerSummonable@@@Z	??$GetSubDef@VCSummonableCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonableCreatureDef@@@@@Z	0079c240	the call / reference to 0x0079C4B0 (respell_batch)
+?Register_005da3c0@CRegistry@@QAEXPAUSEntry@@@Z	??$GetSubDef@VCCarriedReadableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarriedReadableDef@@@@@Z	007e1df0	the call / reference to 0x005DA3C0 (respell_batch)
+?Register@CRegistry@@QAEXPAUSEntry@@@Z	??$GetSubDef@VCResurrectionItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCResurrectionItemDef@@@@@Z	007f04b0	the call / reference to 0x005C0CFB (respell_batch)
