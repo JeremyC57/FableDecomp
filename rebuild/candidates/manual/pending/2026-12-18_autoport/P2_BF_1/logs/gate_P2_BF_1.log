@@ -1,0 +1,5 @@
+[gate_slot] slot 1 05:59:42 bash /tmp/claude-0/s/998039617953/scratchpad/wt_p2/tools/decomp_pipeline/linux_lane/lane_tools/pipeline5/autoport/gd_gate.sh P2_BF_1
+rc=0
+[step end] 06:02:17 +152s
+steps (s): 0=8 0b=2 0e=1 1=1 1e=1 1b=0 2=1 3=1 3d=30 3b=7 4=13 4b=22 4w=0 4p=1 5=15 6=4 6b=31 7=0 7c=3 7d=0 7b=1 8=9 9=0 10=0 total=152
+KIT_P2_BF_1_GATES_PASS

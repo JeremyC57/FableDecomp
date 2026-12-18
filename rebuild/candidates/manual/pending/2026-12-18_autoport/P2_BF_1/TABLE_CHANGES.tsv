@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+rewitness	?Align@CBankFileAsync@@QBEKK@Z	009cbb90	009d5970	respell_batch P2_BF_1: the witness is respelt; 2 binders remain
+delete	?Align@CBankFileAsyncRetail@@QAEKK@Z	009cbb90	009d52d0	respell_batch P2_BF_1: every binder of this spelling is respelt (009d52d0)
+delete	?EndUpdateEntries@CBankFileAsync@@QAEXXZ	009cea70	00502170	respell_batch P2_BF_1: every binder of this spelling is respelt (00502170)
+delete	?EndUpdateEntries@CGraphicDataBank@@QAEXXZ	009cea70	00b2c4e0	respell_batch P2_BF_1: every binder of this spelling is respelt (00b2c4e0)
+delete	?EntryExists@CLipSyncDataBank@@QBE_NK@Z	009cc190	00a42ac0	respell_batch P2_BF_1: every binder of this spelling is respelt (00a42ac0)
+delete	?GetEntryDataSize@CBankFileAsync@@QBEKK@Z	009cc240	009d58d0	respell_batch P2_BF_1: every binder of this spelling is respelt (009d58d0)
+delete	?GetRecoveryFilePath@CBankFile_Retail@@QAE?AVCWideString@@XZ	009cbfe0	009d0380	respell_batch P2_BF_1: every binder of this spelling is respelt (009d0380)
+delete	?GetRecoveryFilePath@CBankFile_Retail@@QBE?AVCWideString@@XZ	009cbfe0	009cea70	respell_batch P2_BF_1: every binder of this spelling is respelt (009cea70)
+delete	?ReadEntryList@CBankFile_Retail@@QAE_NAAVCFileDataInputStream@@KK@Z	009cfbc0	009d0380	respell_batch P2_BF_1: every binder of this spelling is respelt (009d0380)
+delete	?WriteFileInformation@CBankFile_Retail@@QAEX_N@Z	009ce370	009cea70	respell_batch P2_BF_1: every binder of this spelling is respelt (009cea70)
+add	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	009cbbf0	009cbbf0	respell_batch P2_BF_1: the PDB spelling, bound by 009cbbf0
+add	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	009cbc10	009cbc10	respell_batch P2_BF_1: the PDB spelling, bound by 009cbc10

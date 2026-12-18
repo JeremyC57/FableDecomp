@@ -1,0 +1,5 @@
+old_symbol	target
+?CBankFile_NotifyBankSize@@YGXHH@Z	009cbbf0
+?CBankFile_NotifyEntryUpdated@@YGXHHH@Z	009cbc10
+?EndUpdateEntries@CBankFile_Retail@@QAEXXZ	009cea70
+?ReadRecoveryFile@CBankFile_Retail@@QAE_NK@Z	009d0380

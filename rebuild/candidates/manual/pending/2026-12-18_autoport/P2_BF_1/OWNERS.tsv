@@ -1,0 +1,10 @@
+address	leaf
+00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+009cbbf0	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+009cbc10	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+009cea70	?EndUpdateEntries@CBankFile@@QAEXXZ
+009d0380	?ReadRecoveryFile@CBankFile@@AAE_NK@Z
+009d52d0	?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+009d58d0	?GetAsyncEntry@CBankFileAsync@@QAE?AV?$CCountedPointer@VCBankFileAsyncEntry@@@@K@Z
+00a42ac0	?BeginLoadingEntry@CLipSyncDataBank@@QAEXK@Z
+00b2c4e0	?AddCustomMorphTexture@CEngineSurfaceCompositionManager@@QAEKAAVCTexture@@ABVCCharString@@@Z

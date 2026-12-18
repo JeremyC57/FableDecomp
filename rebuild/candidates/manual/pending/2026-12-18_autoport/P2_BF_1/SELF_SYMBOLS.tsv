@@ -1,0 +1,4 @@
+009cbbf0	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	MATCH	?NotifyBankSize@CBankFile@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z
+009cbc10	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z	MATCH	?NotifyEntryUpdated@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+009cea70	?EndUpdateEntries@CBankFile@@QAEXXZ	RELOCATION_MATCH	?EndUpdateEntries@CBankFile@@QAEXXZ
+009d0380	?ReadRecoveryFile@CBankFile@@AAE_NK@Z	RELOCATION_MATCH	?ReadRecoveryFile@CBankFile@@AAE_NK@Z

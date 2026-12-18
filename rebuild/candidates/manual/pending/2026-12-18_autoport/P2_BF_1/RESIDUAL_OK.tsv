@@ -1,0 +1,3 @@
+symbol	reason
+?Align@CBankFileAsyncRetail@@QAEKK@Z	respell_batch: the text census greps `CBankFileAsyncRetail::Align`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009CBB90
+?GetEntryDataSize@CBankFileAsync@@QBEKK@Z	respell_batch: the text census greps `CBankFileAsync::GetEntryDataSize`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009CC240
