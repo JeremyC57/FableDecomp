@@ -1,3 +1,0 @@
-owner	target	X	P	kind	route	side	self	flags
-0065b6dd	0065b6dd	?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXABVCThing@@@Z	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	respell	self_other	X_self	y	
-007ee4d0	0065b6dd	?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXPAVCThing@@@Z	?RemoveVillageMember@CTCVillage@@QAEXABVCThing@@@Z	respell	self_other	X_self	n	

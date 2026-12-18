@@ -1,1 +1,0 @@
-?RemoveThingAndUpdateCameraPoints@CTCVillage@@QAEXPAVCThing@@@Z	0065b6dd
