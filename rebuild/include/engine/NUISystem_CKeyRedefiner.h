@@ -32,6 +32,12 @@ public:
 #else
     void AddAlias(EGameAction);
 #endif
+#ifdef FABLE_RETAIL_CKEYREDEFINER_FORWARDS
+    // Opt-in (PLAN6 producer P3, kit P3_KR_1; F1-H1, override of an existing NUISystem::CClickable slot, declaration only, no new slot, no layout change):
+    // Ego_r.pdb + FableWin.pdb ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ: vtable 0x0124ADBC slot 146 = 0x00557850, a jmp to the base body 0x0055AF60.
+protected:
+    virtual void OnLeftClicked();                                   // 146 0x00557850
+#endif
 protected:
     CText* PActionText;                                     // +0x194
     CText* PKeyText;                                        // +0x198

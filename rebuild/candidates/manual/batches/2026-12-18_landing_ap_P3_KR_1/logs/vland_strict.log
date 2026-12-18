@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00557850   RELOCATION_MATCH PASS   OnLeftClicked
+
+WINS: 1
+  00557850 RELOCATION_MATCH NUISystem::CKeyRedefiner::?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ

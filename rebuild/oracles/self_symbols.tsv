@@ -4824,7 +4824,7 @@ address	symbol	status	leaf_given
 00557680	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00557740	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CircularLinkedList_InitializeSmall
 00557840	?ResetButtonCounts@@YAXXZ	RELOCATION_MATCH	ResetButtonCounts
-00557850	_Forward	RELOCATION_MATCH	OnLeftClicked
+00557850	?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ	RELOCATION_MATCH	?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ
 00557860	?OnHovered@CKeyRedefiner@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnHovered
 00557880	?OnUnhovered@CKeyRedefiner@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnUnhovered
 00557960	?IsRedefinableKey@CKeyRedefiner@NUISystem@@ABE_NW4EInputKey@@@Z	RELOCATION_MATCH	CanRedefineAction

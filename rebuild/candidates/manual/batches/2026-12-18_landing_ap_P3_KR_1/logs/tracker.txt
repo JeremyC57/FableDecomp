@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00557850	standin	->	agree_pdb	1	?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ
+MOVE	0055af60	split_fixable	->	agree_pdb	1	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
