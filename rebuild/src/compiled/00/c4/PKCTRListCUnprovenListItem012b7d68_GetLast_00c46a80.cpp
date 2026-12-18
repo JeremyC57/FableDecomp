@@ -1,5 +1,5 @@
-// PKCTRList<CUnprovenListItem_012b7d68>::GetLast() -- the list's last item: asks its container implementation (+4) for its last item (container slot 12)
-// Leaf: ?GetLast@?$PKCTRList@VCUnprovenListItem_012b7d68@@@@UAEPAVCUnprovenListItem_012b7d68@@XZ
+// PKCTRList<SRegionNode>::GetLast() -- the list's last item: asks its container implementation (+4) for its last item (container slot 12)
+// Leaf: ?GetLast@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C46A80, 8 bytes, thiscall, a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x30]`;
 //   a new function start exposed by splitting the gap-scan row 0x00C46A70.
 // Identity (descriptive; libpk has no PDB or RTTI): slot 12 of the abstract list vtable 0x012B7D68 (cell 0x012B7D98: slots 0..3 _purecall,
@@ -10,11 +10,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b7d68;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct SRegionNode;           // descriptive item type from the concrete list and its owner
 
 template <class T> T* PKCTRList<T>::GetLast()
 {
     return static_cast<T*>(m_pImpl->GetLast());
 }
 
-template CUnprovenListItem_012b7d68* PKCTRList<CUnprovenListItem_012b7d68>::GetLast();
+template SRegionNode* PKCTRList<SRegionNode>::GetLast();

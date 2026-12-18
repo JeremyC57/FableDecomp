@@ -1,5 +1,5 @@
-// PKCTRList<CUnprovenListItem_012b7d68>::GetItemByIndex(long index) -- the item at an index: asks its container implementation (+4) for the index-th item (container slot 9)
-// Leaf: ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b7d68@@@@UAEPAVCUnprovenListItem_012b7d68@@J@Z
+// PKCTRList<SRegionNode>::GetItemByIndex(long index) -- the item at an index: asks its container implementation (+4) for the index-th item (container slot 9)
+// Leaf: ?GetItemByIndex@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C46A90, 8 bytes, thiscall (`ret 4` in the callee), a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x24]`;
 //   a new function start exposed by splitting the gap-scan row 0x00C46A70.
 // Identity (descriptive; libpk has no PDB or RTTI): slot 13 of the abstract list vtable 0x012B7D68 (cell 0x012B7D9C: slots 0..3 _purecall,
@@ -10,11 +10,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b7d68;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct SRegionNode;           // descriptive item type from the concrete list and its owner
 
 template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 {
     return static_cast<T*>(m_pImpl->GetItemByIndex(index));
 }
 
-template CUnprovenListItem_012b7d68* PKCTRList<CUnprovenListItem_012b7d68>::GetItemByIndex(long);
+template SRegionNode* PKCTRList<SRegionNode>::GetItemByIndex(long);

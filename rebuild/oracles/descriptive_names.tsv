@@ -2687,3 +2687,33 @@ address	symbol	basis	note
 00c39c40	??1CInstanceFrameChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
 00c39c90	??1CInstanceStartChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
 00c39ce0	??1CInstanceStopChannel@@QAE@XZ	string:0x012B3054 "PKCMailbox.h" + 0x012B542C ".\CInstance.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c2f540	?GetFirst@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ	one-source:libpk/PKCTRList.h slot 11 at 012b4998 and 012b4b48	no PDB / RTTI name found; insufficient naming evidence
+00c2f550	?GetLast@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ	one-source:libpk/PKCTRList.h slot 12 at 012b4998 and 012b4b48	no PDB / RTTI name found; insufficient naming evidence
+00c2f560	?GetItemByIndex@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@J@Z	one-source:libpk/PKCTRList.h slot 13 at 012b4998 and 012b4b48	no PDB / RTTI name found; insufficient naming evidence
+00c2f570	?Reserve@?$PKCTRList@USSampleHeader@@@@UAEXJ@Z	one-source:libpk/PKCTRList.h slot 14 at 012b4998 and 012b4b48	no PDB / RTTI name found; insufficient naming evidence
+00c2f580	?GetCount@?$PKCTRList@USSampleHeader@@@@UAEJXZ	one-source:libpk/PKCTRList.h slot 15 at 012b4998 and 012b4b48	no PDB / RTTI name found; insufficient naming evidence
+00c2f650	?GetFirst@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@XZ	one-source:libpk/PKCTRList.h slot 11 at 012b49d8 and 012b4b90	no PDB / RTTI name found; insufficient naming evidence
+00c2f660	?GetLast@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@XZ	one-source:libpk/PKCTRList.h slot 12 at 012b49d8 and 012b4b90	no PDB / RTTI name found; insufficient naming evidence
+00c2f670	?GetItemByIndex@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@J@Z	one-source:libpk/PKCTRList.h slot 13 at 012b49d8 and 012b4b90	no PDB / RTTI name found; insufficient naming evidence
+00c2f680	?Reserve@?$PKCTRList@USDriverRecord@@@@UAEXJ@Z	one-source:libpk/PKCTRList.h slot 14 at 012b49d8 and 012b4b90	no PDB / RTTI name found; insufficient naming evidence
+00c2f690	?GetCount@?$PKCTRList@USDriverRecord@@@@UAEJXZ	one-source:libpk/PKCTRList.h slot 15 at 012b49d8 and 012b4b90	no PDB / RTTI name found; insufficient naming evidence
+00c2f760	?GetFirst@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@XZ	one-source:libpk/PKCTRList.h slot 11 at 012b4a18 and 012b4bd8	no PDB / RTTI name found; insufficient naming evidence
+00c2f770	?GetLast@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@XZ	one-source:libpk/PKCTRList.h slot 12 at 012b4a18 and 012b4bd8	no PDB / RTTI name found; insufficient naming evidence
+00c2f780	?GetItemByIndex@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@J@Z	one-source:libpk/PKCTRList.h slot 13 at 012b4a18 and 012b4bd8	no PDB / RTTI name found; insufficient naming evidence
+00c2f790	?Reserve@?$PKCTRList@UCEventRecord@@@@UAEXJ@Z	one-source:libpk/PKCTRList.h slot 14 at 012b4a18 and 012b4bd8	no PDB / RTTI name found; insufficient naming evidence
+00c2f7a0	?GetCount@?$PKCTRList@UCEventRecord@@@@UAEJXZ	one-source:libpk/PKCTRList.h slot 15 at 012b4a18 and 012b4bd8	no PDB / RTTI name found; insufficient naming evidence
+00c46a70	?GetFirst@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@XZ	one-source:libpk/PKCTRList.h slot 11 at 012b7d68 and 012b7df8	no PDB / RTTI name found; insufficient naming evidence
+00c46a80	?GetLast@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@XZ	one-source:libpk/PKCTRList.h slot 12 at 012b7d68 and 012b7df8	no PDB / RTTI name found; insufficient naming evidence
+00c46a90	?GetItemByIndex@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@J@Z	one-source:libpk/PKCTRList.h slot 13 at 012b7d68 and 012b7df8	no PDB / RTTI name found; insufficient naming evidence
+00c46aa0	?Reserve@?$PKCTRList@USRegionNode@@@@UAEXJ@Z	one-source:libpk/PKCTRList.h slot 14 at 012b7d68 and 012b7df8	no PDB / RTTI name found; insufficient naming evidence
+00c46ab0	?GetCount@?$PKCTRList@USRegionNode@@@@UAEJXZ	one-source:libpk/PKCTRList.h slot 15 at 012b7d68 and 012b7df8	no PDB / RTTI name found; insufficient naming evidence
+00c476a0	?GetFirst@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@XZ	one-source:libpk/PKCTRList.h slot 11 at 012b7e68 and 012b7f88	no PDB / RTTI name found; insufficient naming evidence
+00c476b0	?GetLast@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@XZ	one-source:libpk/PKCTRList.h slot 12 at 012b7e68 and 012b7f88	no PDB / RTTI name found; insufficient naming evidence
+00c476c0	?GetItemByIndex@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@J@Z	one-source:libpk/PKCTRList.h slot 13 at 012b7e68 and 012b7f88	no PDB / RTTI name found; insufficient naming evidence
+00c476d0	?Reserve@?$PKCTRList@VCAmbientTrigger@@@@UAEXJ@Z	one-source:libpk/PKCTRList.h slot 14 at 012b7e68 and 012b7f88	no PDB / RTTI name found; insufficient naming evidence
+00c476e0	?GetCount@?$PKCTRList@VCAmbientTrigger@@@@UAEJXZ	one-source:libpk/PKCTRList.h slot 15 at 012b7e68 and 012b7f88	no PDB / RTTI name found; insufficient naming evidence
+00c477b0	?GetFirst@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ	one-source:libpk/PKCTRList.h slot 11 at 012b7ea8 and 012b7fd0	no PDB / RTTI name found; insufficient naming evidence
+00c477c0	?GetLast@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ	one-source:libpk/PKCTRList.h slot 12 at 012b7ea8 and 012b7fd0	no PDB / RTTI name found; insufficient naming evidence
+00c477d0	?GetItemByIndex@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@J@Z	one-source:libpk/PKCTRList.h slot 13 at 012b7ea8 and 012b7fd0	no PDB / RTTI name found; insufficient naming evidence
+00c477e0	?Reserve@?$PKCTRList@VCAmbientChannel@@@@UAEXJ@Z	one-source:libpk/PKCTRList.h slot 14 at 012b7ea8 and 012b7fd0	no PDB / RTTI name found; insufficient naming evidence
+00c477f0	?GetCount@?$PKCTRList@VCAmbientChannel@@@@UAEJXZ	one-source:libpk/PKCTRList.h slot 15 at 012b7ea8 and 012b7fd0	no PDB / RTTI name found; insufficient naming evidence

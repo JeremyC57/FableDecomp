@@ -1,5 +1,5 @@
-// PKCTRList<CUnprovenListItem_012b7d68>::Reserve(long count) -- make room for count items: forwards to its container implementation's Reserve (+4, container slot 4)
-// Leaf: ?Reserve@?$PKCTRList@VCUnprovenListItem_012b7d68@@@@UAEXJ@Z
+// PKCTRList<SRegionNode>::Reserve(long count) -- make room for count items: forwards to its container implementation's Reserve (+4, container slot 4)
+// Leaf: ?Reserve@?$PKCTRList@USRegionNode@@@@UAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C46AA0, 8 bytes, thiscall (`ret 4` in the callee), a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x10]`;
 //   a new function start exposed by splitting the gap-scan row 0x00C46A70.
 // Identity (descriptive; libpk has no PDB or RTTI): slot 14 of the abstract list vtable 0x012B7D68 (cell 0x012B7DA0: slots 0..3 _purecall,
@@ -10,11 +10,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b7d68;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct SRegionNode;           // descriptive item type from the concrete list and its owner
 
 template <class T> void PKCTRList<T>::Reserve(long count)
 {
     m_pImpl->Reserve(count);
 }
 
-template void PKCTRList<CUnprovenListItem_012b7d68>::Reserve(long);
+template void PKCTRList<SRegionNode>::Reserve(long);

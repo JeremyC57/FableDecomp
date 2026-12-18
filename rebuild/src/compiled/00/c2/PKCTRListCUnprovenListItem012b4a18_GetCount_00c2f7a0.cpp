@@ -1,5 +1,5 @@
-// PKCTRList<CUnprovenListItem_012b4a18>::GetCount() -- the number of items: asks its container implementation (+4) for its count (container slot 10)
-// Leaf: ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4a18@@@@UAEJXZ
+// PKCTRList<CEventRecord>::GetCount() -- the number of items: asks its container implementation (+4) for its count (container slot 10)
+// Leaf: ?GetCount@?$PKCTRList@UCEventRecord@@@@UAEJXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2F7A0, 8 bytes, thiscall, a tail call: `mov ecx, [ecx+4] ; mov eax, [ecx] ; jmp [eax+0x28]`;
 //   a new function start exposed by splitting the gap-scan row 0x00C2F760.
 // Identity (descriptive; libpk has no PDB or RTTI): slot 15 of the abstract list vtable 0x012B4A18 (cell 0x012B4A54: slots 0..3 _purecall,
@@ -10,11 +10,11 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CUnprovenListItem_012b4a18;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct CEventRecord;           // descriptive item type from the concrete list and its owner
 
 template <class T> long PKCTRList<T>::GetCount()
 {
     return m_pImpl->GetCount();
 }
 
-template long PKCTRList<CUnprovenListItem_012b4a18>::GetCount();
+template long PKCTRList<CEventRecord>::GetCount();

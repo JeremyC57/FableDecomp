@@ -1,0 +1,33 @@
+orphan check: 30 symbols to census (--symbols)
+orphan check: 468 landed candidate objects
+orphan check: symbol cache 433 hits, 35 compiled ($S/orphan_cache)
+  ?GetCount@?$PKCTRList@UCEventRecord@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@USDriverRecord@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@USRegionNode@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@USSampleHeader@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@VCAmbientChannel@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCTRList@VCAmbientTrigger@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFirst@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@UCEventRecord@@@@UAEPAUCEventRecord@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@USDriverRecord@@@@UAEPAUSDriverRecord@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@USSampleHeader@@@@UAEPAUSSampleHeader@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@UCEventRecord@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@USDriverRecord@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@USRegionNode@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@USSampleHeader@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@VCAmbientChannel@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reserve@?$PKCTRList@VCAmbientTrigger@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
