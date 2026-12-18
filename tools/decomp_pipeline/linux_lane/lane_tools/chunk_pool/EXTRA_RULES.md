@@ -1091,3 +1091,23 @@ Amendment (coordinator, 2026-12-18, P2_GSD_2): the scoped size-body opt-in cover
 `CDefPointer<const T>`: one scoped add-only opt-in per T, landed only when (1) every copy it touches goes from NEQ to EQ against that
 T's own size-mode homes, (2) the header census shows no includer outside the kit changes, and (3) it carries the T's PDB spelling.
 A T whose copies the opt-in does not make EQ falls back to the debt rule above; never one opt-in spanning several T.
+
+## 2026-12-18 owner decision: the 20-home pilot continues parents first
+Owner answer "Parents first": a home becomes a thin row (Option S include of the parent compiland) only after a declaration kit has
+cleared that parent's existing strong duplicate copies. The order is fixed: decl kit for the parent's duplicates, land it, then the
+thin-row kit. The gate is unchanged; a vtgate2 verdict a thin row only inherits from its parent is accepted when the kit cites the
+parent's measured verdict (log line) as its proof.
+
+## 2026-12-18 owner decision: header ports, tool first, then hand ports
+Owner answer "Keep as first pass": the acceptance loop for the header-port tool (pipeline5/hport) is closed. Every header-port unit
+runs hport first; what it ports and proves goes in the kit, and the producer hand-ports what it leaves, under the same gates.
+
+## 2026-12-18 coordinator rulings for P3 (kits P3_CSC_1, P3_CLK_1, P3_C3D_1, P3_CTS_1)
+- Scoped rename addendum: inside a row that includes a header under the scoped rename and keeps its own global models, writing
+  those models as `::Name` so they do not resolve to the header's namespaced classes is allowed, under the same object-equal test.
+- 0x00557850 NUISystem::CKeyRedefiner::OnLeftClicked (parked plan5 D6, proven in both PDBs, vtable 0x0124ADBC slot 146) is
+  released to P3 (queue/P3 handoff line). CODEX's group:CClickable_Retail stays with CODEX.
+- 0x00C3D970 CCoda3DSource constructor: option A. It becomes an Option S thin row of 0x00C3DFD0 in CODEX's lane; P3 hands the
+  proven body, descriptive line and evidence to the CODEX handoff. No new gate rule for ??_G alias copies.
+- Tool limits (respell_batch two-callee-pair leafeq cap, kit/lmap.py leaf-name $L key): lift the cap to any number of callee pairs
+  that gate 7d proves, and key $L maps by the full mangled symbol. Delivered as a tested tools patch the coordinator commits.

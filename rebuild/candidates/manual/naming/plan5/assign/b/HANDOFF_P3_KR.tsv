@@ -1,0 +1,2 @@
+address	tracker_status	family	group	kind	side	region	catalog_name	self_symbol	spellings	source	rows_touched	target_or_best	t3	unit	note
+00557850	standin	D6_shared_other	_Forward	shared_spelling	self	game	NUISystem::CKeyRedefiner::OnLeftClicked	_Forward	_Forward (self)	00/55/NUISystemCKeyRedefiner_OnLeftClicked_00557850.cpp	00557850	_Forward		group:_Forward	
