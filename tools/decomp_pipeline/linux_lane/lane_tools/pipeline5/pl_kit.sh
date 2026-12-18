@@ -15,7 +15,11 @@ git checkout -q -- .
 cp $K/w/KIT.tsv $K/w/KIT.full
 python3 $RB prep $K/w/KIT.tsv $OUT --cache "$FABLE_CENSUS_CACHE" 2>&1 | tail -4
 [ -s $K/R.tsv ] && python3 $P5DIR/pl_redit.py $K/R.tsv $OUT/_work/LINES.tsv --report $K/w/redit.tsv | cut -c1-200   # route R: token renames in the row's own files
-[ -s $K/B.tsv ] && python3 $P5DIR/hport/brebind.py --jobs $K/B.tsv --keep --out $K/w/o > $K/w/brebind.jsonl 2>/dev/null && cut -c1-160 $K/w/brebind.jsonl   # route B: binder declaration ports (hport)
+if [ -s $K/B.tsv ]; then   # route B: binder declaration ports (hport). (P3) a missing libclang binding must stop the build, not port nothing in silence
+  PYTHONPATH="${FABLE_PYLIB:+$FABLE_PYLIB:}$PYTHONPATH" python3 -c 'import clang.cindex' 2> $K/w/brebind.err || { echo "pl_kit: route B needs python clang.cindex (set FABLE_PYLIB): $(tail -1 $K/w/brebind.err)"; exit 1; }
+  python3 $P5DIR/hport/brebind.py --jobs $K/B.tsv --keep --out $K/w/o > $K/w/brebind.jsonl 2> $K/w/brebind.err || { echo "pl_kit: brebind.py failed: $(tail -3 $K/w/brebind.err)"; exit 1; }
+  cut -c1-160 $K/w/brebind.jsonl
+fi
 [ -n "$G" ] && { python3 $A/gd_edit.py $RUN/survey.jsonl $K/w $G > /dev/null || exit 1; }
 cp $K/w/KIT.full $K/w/KIT.tsv
 [ -s $K/A.tsv ] && while IFS=$'\t' read a sym cls; do

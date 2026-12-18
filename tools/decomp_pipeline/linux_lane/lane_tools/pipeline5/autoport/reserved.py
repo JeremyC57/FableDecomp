@@ -79,7 +79,7 @@ def _load():
     for l in subprocess.run(['git', '-C', W, 'show', 'HEAD:rebuild/oracles/self_symbols.tsv'], capture_output=True, text=True, errors='replace').stdout.splitlines():   # HEAD's, not a gate run's applied copy
         q = l.split('\t')
         if len(q) > 1: selfs[q[0].lower()] = q[1]
-    skip = os.environ.get('RESERVED_SKIP_KIT')
+    skip = os.environ.get('RESERVED_SKIP_KIT'); kitrows = {}
     # a kit has landed when a `land:` / `fix:` commit message on HEAD names it (the landing queue's subjects end in `(... kit <KIT>)`), or when
     # every owner's self symbol at HEAD is the one the kit lists (OWNERS column 2; some kits list the leaf there instead)
     msgs = subprocess.run(['git', '-C', W, 'log', '--format=%B%x00', 'HEAD'], capture_output=True, text=True, errors='replace').stdout.split('\0')
@@ -90,26 +90,47 @@ def _load():
         rows = [l.split('\t') for l in open(f, errors='replace').read().splitlines()[1:]]
         if all(selfs.get(q[0].lower()) == q[1] for q in rows if len(q) > 1): return      # landed
         for q in rows:
-            if q and q[0]: adr.setdefault(q[0].lower(), '%s %s (not landed)' % (label, kn))
+            if q and q[0]: adr.setdefault(q[0].lower(), '%s %s (not landed)' % (label, kn)); kitrows.setdefault(q[0].lower(), '%s %s (not landed)' % (label, kn))
     for D in C.PENDING_SCAN:
         for f in subprocess.run(['git', '-C', W, 'ls-files', D], capture_output=True, text=True).stdout.split():
             if f.endswith('/OWNERS.tsv') and os.path.exists(W + '/' + f): unlanded(W + '/' + f, 'pending kit')
     for f in glob.glob(C.KITS_OUT + '/*/OWNERS.tsv'):
         kd = os.path.dirname(f)
         if any('GATES_PASS' in open(g, errors='replace').read()[-300:] for g in glob.glob(kd + '/logs/gate_*.log')): unlanded(f, 'gated kit')
-    _c.update(adr=adr, hdr=hdr); return _c
+    _c.update(adr=adr, hdr=hdr, kitrows=kitrows); return _c
 def why(a): return _load()['adr'].get(a.lower().replace('0x', '').zfill(8))
 def why_header(rel):
     h = _load()['hdr']; rel = rel.replace('\\', '/')
     for k, v in h.items():
         if rel == k or rel.endswith('/' + k) or k.endswith('/' + rel): return v
     return None
-def kit(K):
-    hits = []; seen = set()
+def _edited(K):
+    """(addresses the kit edits, moves, decides, books or retables; whether FILES.tsv replaces a shared header)"""
+    ed = set(); hdr = False
+    for n, cols in (('EXPECTED_MOVES.tsv', (0,)), ('OPTION_S.tsv', (0, 1)), ('SELF_SYMBOLS.tsv', (0,)), ('TABLE_CHANGES.tsv', (2, 3)), ('DECISIONS.tsv', (0,))):
+        p = os.path.join(K, n)
+        if os.path.exists(p):
+            for l in open(p).read().splitlines():
+                q = l.split('\t'); ed.update(q[c].lower() for c in cols if len(q) > c)
+    p = os.path.join(K, 'FILES.tsv')
+    if os.path.exists(p):
+        for l in open(p).read().splitlines()[1:]:
+            f = l.split('\t')[0]; m = re.search(r'_([0-9a-f]{8})(?:_test)?\.cpp$', f)
+            if m: ed.add(m.group(1))
+            elif f.startswith('rebuild/include/'): hdr = True
+    return ed, hdr
+def kit_report(K):
+    """(hits, includer_ok). includer_ok (coordinator ruling 2026-12-18, P3_HR2_1 / 0x00402510): an address that is in the kit only as
+    an unedited header includer (OWNERS.tsv, and in none of FILES / EXPECTED_MOVES / DECISIONS / TABLE_CHANGES / SELF_SYMBOLS /
+    OPTION_S) of a kit that replaces a shared header is not a reservation hit: its source is the HEAD text, the header change is a
+    guarded opt-in it does not define, and land_check step 4b measures every such includer equal to HEAD. Rows of another unlanded
+    pending or gated kit stay hits (that kit changes the row after this gate measured it)."""
+    hits = []; ok = []; seen = set(); ed, hdr = _edited(K); kr = _load()['kitrows']
     def chk(a, src):
         a = a.lower()
         if (a, src) in seen or not re.fullmatch(r'[0-9a-f]{8}', a): return
         seen.add((a, src)); r = why(a)
+        if r and src == 'OWNERS.tsv' and hdr and a not in ed and a not in kr: ok.append('%s\t%s\tRESERVED_INCLUDER_OK (unedited includer; %s)' % (a, src, r)); return
         if r: hits.append('%s\t%s\t%s' % (a, src, r))
     for n, cols in (('OWNERS.tsv', (0,)), ('EXPECTED_MOVES.tsv', (0,)), ('OPTION_S.tsv', (0, 1)), ('SELF_SYMBOLS.tsv', (0,)), ('TABLE_CHANGES.tsv', (2, 3)), ('DECISIONS.tsv', (0,))):
         p = os.path.join(K, n)
@@ -126,8 +147,9 @@ def kit(K):
             elif f.startswith('rebuild/include/'):
                 r = why_header(f)
                 if r: hits.append('%s\tFILES.tsv\t%s' % (f, r))
-    return hits
+    return hits, ok
+def kit(K): return kit_report(K)[0]
 if __name__ == '__main__':
     if sys.argv[1] == '--kit':
-        h = kit(sys.argv[2]); print('\n'.join(h)) if h else None; print('RESERVED_HIT %d' % len(h) if h else 'RESERVED_OK'); sys.exit(1 if h else 0)
+        h, ok = kit_report(sys.argv[2]); print('\n'.join(h + ok)) if h or ok else None; print('RESERVED_HIT %d' % len(h) if h else 'RESERVED_OK'); sys.exit(1 if h else 0)
     for a in sys.argv[1:]: print(a, why(a) or 'free')

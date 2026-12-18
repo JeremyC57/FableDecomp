@@ -81,12 +81,48 @@ def named_types(texts):
         for m in re.finditer(r'\b(class|struct|union|enum) ((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)(<)?', t):
             if (m.group(1), m.group(2), bool(m.group(3))) not in out: out.append((m.group(1), m.group(2), bool(m.group(3))))
     return out
-def shared_header(scope):
-    """the shared header of class `scope` ([ns.., Class]) or None (verify_and_land's SHARED_HEADER_DIRS reading plus the namespaced forms)"""
-    simple = scope[-1]
+_HDEFS = {}
+def header_class_defs(root=None):
+    """{'ns::Class': [header paths relative to rebuild/include]}: every class / struct DEFINITION (a body, not a forward declaration) at
+    namespace scope in any rebuild/include header (P3, coordinator 2026-12-18: hport found only engine/<Class>.h and so declared
+    CEngineTextureMorphSet (engine/CEngineTextureMorph.h) and NEnvironmentInternal::CEnvironmentThemeSetDay
+    (engine/CEnvironmentThemeResourcePallette.h) row-local). Comments and string literals are skipped; namespaces are tracked by brace depth."""
+    inc = (root or W) + '/rebuild/include'
+    if inc in _HDEFS: return _HDEFS[inc]
+    out = {}
+    tok = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|^[ \t]*#[^\n]*(?:\\\n[^\n]*)*'
+                     r'|\bnamespace\s+([A-Za-z_]\w*)\s*\{|\b(?:class|struct)\s+(?:__declspec\([^)]*\)\s*)?((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)\s*(?:final\s*)?(?::[^;{()]*)?\{|[{}]', re.S | re.M)
+    for dp, dn, fn in os.walk(inc):
+        dn.sort()
+        for f in sorted(fn):
+            if not f.endswith(('.h', '.hpp', '.inl')): continue
+            path = os.path.join(dp, f); rel = os.path.relpath(path, inc).replace(os.sep, '/')
+            try: txt = open(path, encoding='utf-8', errors='replace').read()
+            except OSError: continue
+            stack = []
+            for m in tok.finditer(txt):
+                s = m.group(0)
+                if m.group(1): stack.append(('ns', m.group(1)))
+                elif m.group(2):
+                    if all(k == 'ns' for k, _ in stack):
+                        q = '::'.join([n for _, n in stack] + [m.group(2)])
+                        if rel not in out.setdefault(q, []): out[q].append(rel)
+                    stack.append(('cls', m.group(2)))
+                elif s == '{': stack.append(('blk', ''))
+                elif s == '}':
+                    if stack: stack.pop()
+    _HDEFS[inc] = out; return out
+
+def shared_header(scope, root=None):
+    """the shared header of class `scope` ([ns.., Class]) or None: verify_and_land's SHARED_HEADER_DIRS reading plus the namespaced forms
+    first, then the one rebuild/include header that defines exactly that class in exactly that namespace (header_class_defs). Two headers
+    defining it: Left shared_header_ambiguous (never a row-local declaration beside a shared definition)."""
+    simple = scope[-1]; r = root or W
     for h in ('engine/%s.h' % simple, 'libpk/%s.h' % simple, 'engine/%s.h' % '_'.join(scope), 'engine/NPlayerGui_%s.h' % simple):
-        if os.path.exists(f'{W}/rebuild/include/{h}'): return h
-    return None
+        if os.path.exists(f'{r}/rebuild/include/{h}'): return h
+    hs = header_class_defs(r).get('::'.join(scope), [])
+    if len(hs) > 1: raise Left('shared_header_ambiguous', '::'.join(scope) + ' in ' + ' '.join(hs))
+    return hs[0] if hs else None
 
 def clang_args():
     vc = os.environ.get('FABLE_VC71', '')

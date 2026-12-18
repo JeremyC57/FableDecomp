@@ -1129,3 +1129,12 @@ the retail slot target with the catalog address of the new object's slot relocat
 subobject the `@@6B<Base>@` part spells (for the primary chain, its root, as the PDB spells it); (3) each `??_7` spelling in a PDB name set;
 (4) the README gives HEAD's and the new vtgate2 lines, of the same kind (a row that at HEAD emitted no `??_7` may gain the siblings' line).
 The coordinator reruns the script against the main clone before queueing. NO_ROW slots stay open work; a NEQ slot refuses the kit.
+
+## 2026-12-18 coordinator rulings: header-port lookup and unedited includers (P3_HR2_1)
+- A binder port names a class through its one shared definition: engine/<Class>.h and the namespaced forms first, else the single
+  rebuild/include header that defines exactly that class in exactly that namespace. A row-local declaration of a class that a shared
+  header defines is refused; a class defined in two headers goes LEFT (shared_header_ambiguous) until one definition is chosen.
+- An address that is in a kit only as an unedited header includer (OWNERS.tsv; in none of FILES, EXPECTED_MOVES, DECISIONS,
+  TABLE_CHANGES, SELF_SYMBOLS, OPTION_S), of a kit whose header change is a guarded opt-in that the includer does not define, and that
+  land_check step 4b measures equal to HEAD, is not a reservation hit (RESERVED_INCLUDER_OK, listed in the README). A row of another
+  unlanded pending or gated kit stays a hit.
