@@ -1,0 +1,6 @@
+start	length	name	evidence
+006436c0	272	std::vector<CMinimapData::MinimapTheme>::_M_fill_insert	MC2_MMVEC_1: the landed resize 0x00643890 (call 0x006438D2) binds this spelling; inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+006435a0	227	std::vector<CMinimapData::MinimapTheme>::_M_insert_overflow	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x006437C7, `push 0` = atend false); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+006431e0	31	std::fill	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x0064374D, 0x006437A7); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+00643430	34	std::uninitialized_fill_n	MC2_MMVEC_1: called from _M_fill_insert 0x006436C0 (0x00643766); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+006433d0	38	std::__uninitialized_copy	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x00643718, 0x00643786); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
