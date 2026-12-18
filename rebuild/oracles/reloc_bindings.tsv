@@ -5359,7 +5359,7 @@ __imp__ResetEvent@4	0143fed4	00ca4a70
 ??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType1@@@	012bf3c0	00ca4f40
 ??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType2@@@	012bf3ac	00ca4f40
 ??_7CEnginePrimitiveTypeInfoDerived_00ca4f40@@6BIPrimitiveType3@@@	012bf388	00ca4f40
-?ReleaseInterface@CMediaGraphOwner_00ca5170@@QAEJXZ	00ca8b50	00ca5170
+?BreakConnect@CBaseInputPin@@UAEJXZ	00ca8b50	00ca5170
 ?ScheduleSample@CBaseRenderer@@UAEHPAUIMediaSample@@@Z	00ca4aa0	00ca5cf0
 ?GetStdDev@CBaseVideoRenderer@@QAEJHPAH_J1@Z	00ca5f50	00ca6020
 ?GetInterface@@YGJPAUIUnknown@@PAPAX@Z	00cacbe0	00ca6080

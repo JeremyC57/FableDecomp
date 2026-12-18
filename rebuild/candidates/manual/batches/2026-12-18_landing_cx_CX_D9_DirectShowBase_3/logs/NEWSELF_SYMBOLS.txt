@@ -1,0 +1,9 @@
+??1?$CGenericList@VCMsg@@@@QAE@XZ
+??1CAMThread@@UAE@XZ
+??1CMsgThread@@QAE@XZ
+?BreakConnect@CBaseInputPin@@UAEJXZ
+?BreakConnect@CRendererInputPin@@UAEJXZ
+?GetActualDataLength@CMediaSample@@UAGJXZ
+?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+?GetSize@CMediaSample@@UAGJXZ
+?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z

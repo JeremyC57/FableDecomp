@@ -1,0 +1,5 @@
+# leaf ?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00cb1030@@QAE@PAX@Z
+NOREAD	NOREAD	9cca48c0	a	pickany	10	-	n	n	??1CSectionLock_00cb1030@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L357
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z

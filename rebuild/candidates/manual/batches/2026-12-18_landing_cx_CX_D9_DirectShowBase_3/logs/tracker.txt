@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	00ca5170	standin	->	agree_descriptive	1	?BreakConnect@CRendererInputPin@@UAEJXZ
+MOVE	00ca8b50	split_unknown	->	agree_descriptive	1	?BreakConnect@CBaseInputPin@@UAEJXZ
+MOVE	00ca9120	standin	->	agree_descriptive	1	?GetSize@CMediaSample@@UAGJXZ
+MOVE	00ca9380	standin	->	agree_descriptive	1	?GetActualDataLength@CMediaSample@@UAGJXZ
+MOVE	00cadd00	standin	->	agree_descriptive	1	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+MOVE	00cb0ca0	standin	->	agree_descriptive	1	??1?$CGenericList@VCMsg@@@@QAE@XZ
+MOVE	00cb0d20	standin	->	agree_descriptive	1	??1CAMThread@@UAE@XZ
+MOVE	00cb0f10	standin	->	agree_descriptive	1	??1CMsgThread@@QAE@XZ
+MOVE	00cb1030	standin	->	agree_descriptive	1	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+MOVE	01217180	standin	->	agree_std	1	?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+MOVE	012173a0	standin	->	agree_std	1	??1CMsgThread@@QAE@XZ
+MOVE	012173ab	standin	->	agree_std	1	??1CMsgThread@@QAE@XZ
+MOVE	012173c0	standin	->	agree_std	1	?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+MOVE	012bf9f0	agree_unverified	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

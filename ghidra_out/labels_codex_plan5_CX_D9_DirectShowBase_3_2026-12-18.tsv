@@ -1,0 +1,10 @@
+address	name	evidence
+00ca5170	CRendererInputPin::BreakConnect	Verified 31-byte SDK function. Calls the renderer at +0xd8, checks HRESULT and delegates to CBaseInputPin::BreakConnect.
+00ca8b50	CBaseInputPin::BreakConnect	Verified 49-byte SDK body. Decommits the allocator then releases and clears it, propagating a failing HRESULT.
+00ca9120	CMediaSample::GetSize	Verified ten-byte IMediaSample method, returns the allocated buffer length at +0x14.
+00ca9380	CMediaSample::GetActualDataLength	Verified ten-byte IMediaSample method, returns the used length at +0x10.
+00cadd00	CRendererPosPassThru::GetMediaTime	Verified 179-byte method. Under the position lock, fails on reset and converts the current start and optional end using the same virtual conversion slot.
+00cb0ca0	CGenericList<CMsg>::~CGenericList<CMsg>	CMsgThread::m_ThreadQueue in wxutil.cpp. 012173a0 releases the queue at +0x0c in 00cb0f10. Tail jump to CBaseList::~CBaseList at 00cb1890.
+00cb0d20	CAMThread::~CAMThread	Verified 83-byte worker destructor. Atomically removes the thread handle and closes it after joining, then destroys locks and events.
+00cb0f10	CMsgThread::~CMsgThread	Verified 172-byte message thread destructor. Waits for exit and consumes all remaining messages before clearing the list and closing the semaphore.
+00cb1030	CMsgThread::GetThreadMsg	Verified 197-byte worker loop. Takes a queued CMsg under the lock or waits on the semaphore, then copies the 16-byte record and frees it.

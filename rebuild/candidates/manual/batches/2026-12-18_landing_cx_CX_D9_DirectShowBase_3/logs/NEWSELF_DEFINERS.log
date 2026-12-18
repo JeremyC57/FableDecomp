@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 189 landed candidate objects
+orphan check: symbol cache 62 hits, 127 compiled ($S/orphan_cache)
+  ??1?$CGenericList@VCMsg@@@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CAMThread@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CMsgThread@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BreakConnect@CBaseInputPin@@UAEJXZ: 3 landed objects define or reference it, 3 not cleared
+  ?BreakConnect@CRendererInputPin@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetActualDataLength@CMediaSample@@UAGJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSize@CMediaSample@@UAGJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z: 0 landed objects define or reference it, 0 not cleared

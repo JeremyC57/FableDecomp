@@ -1,0 +1,5 @@
+# leaf ??1CMsgThread@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CCriticalSection_00cb0f10@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L355
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L356
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CMsgThread@@QAE@XZ

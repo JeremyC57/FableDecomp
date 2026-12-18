@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+01217180.obj : error LNK2005: "public: long __thiscall CThreadedManager_00cadd00::ExecuteTask(void *,void *)" (?ExecuteTask@CThreadedManager_00cadd00@@QAEJPAX0@Z) already defined in 00cadd00.obj
+012173a0.obj : error LNK2005: "public: __thiscall CAudioWorker_00cb0f10::~CAudioWorker_00cb0f10(void)" (??1CAudioWorker_00cb0f10@@QAE@XZ) already defined in 00cb0f10.obj
+012173ab.obj : error LNK2005: "public: __thiscall CAudioWorker_00cb0f10::~CAudioWorker_00cb0f10(void)" (??1CAudioWorker_00cb0f10@@QAE@XZ) already defined in 00cb0f10.obj
+012173c0.obj : error LNK2005: "public: void __thiscall CReactionManager_00cb1030::PopReactionQueue(struct SReaction_00cb1030 *)" (?PopReactionQueue@CReactionManager_00cb1030@@QAEXPAUSReaction_00cb1030@@@Z) already defined in 00cb1030.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D9_DirectShowBase_3\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

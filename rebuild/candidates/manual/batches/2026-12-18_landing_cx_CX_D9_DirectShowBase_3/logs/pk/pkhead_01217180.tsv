@@ -1,0 +1,5 @@
+# leaf ?ExecuteTask@CThreadedManager_00cadd00@@QAEJPAX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0CSectionLock_00cadd00@@QAE@PAX@Z
+NOREAD	NOREAD	9cca48c0	a	pickany	10	-	n	n	??1CSectionLock_00cadd00@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L362
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ExecuteTask@CThreadedManager_00cadd00@@QAEJPAX0@Z

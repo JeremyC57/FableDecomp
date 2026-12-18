@@ -1,0 +1,48 @@
+addr       parity           behav  name
+00ca5170   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca5170   RELOCATION_MATCH PASS   BreakConnect
+00ca8b50   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca8b50   MATCH            PASS   BreakConnect
+00ca9120   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca9120   MATCH            PASS   GetArgField_00ca9120
+00ca9380   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00ca9380   MATCH            PASS   GetArgField_00ca9380
+00cadd00   WARN LITERAL_DIFF +5f ??_C@_0M@DCFALO@ExecuteTask?$AA@: object 'ExecuteTask', retail 0x012AA3F4 'tUx{\x82\x8cÏ\x11¼\x0c'
+00cadd00   WARN LITERAL_DIFF +84 ??_C@_0M@DCFALO@ExecuteTask?$AA@: object 'ExecuteTask', retail 0x012AA3F4 'tUx{\x82\x8cÏ\x11¼\x0c'
+00cadd00   WARN STANDIN_LEAF ?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z (catalog CThreadedManager::CThreadedManager::ExecuteTask; names another function)
+00cadd00   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cadd00   RELOCATION_MATCH PASS   ExecuteTask
+00cb0ca0   WARN RELOC_NAME: _ForwardTarget_00cb1890 -> 00cb1890 labelled 'CBaseList::~CBaseList'
+00cb0ca0   RELOCATION_MATCH PASS   TailJmp__CEngineLandscapePatch_00cb1890_00cb0ca0
+00cb0d20   WARN STANDIN_LEAF ??1CAMThread@@UAE@XZ (catalog CWorkerThread_00cb0d20::~CWorkerThread_00cb0d20; names another function)
+00cb0d20   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb0d20   RELOCATION_MATCH PASS   ~CWorkerThread_00cb0d20
+00cb0f10   WARN RELOC_NAME: ?Remove@CNodeList_00cb0f10@@QAEPAUCNode_00cb0f10@@PAPAU2@@Z -> 00cb1380 labelled 'CBaseList::GetNextI'
+00cb0f10   WARN RELOC_NAME: ?Clear@CNodeList_00cb0f10@@QAEXXZ -> 00cb1340 labelled 'CBaseList::RemoveAll'
+00cb0f10   WARN RELOC_NAME: ??1CNodeList_00cb0f10@@QAE@XZ -> 00cb1890 labelled 'CBaseList::~CBaseList'
+00cb0f10   WARN STANDIN_LEAF ??1CMsgThread@@QAE@XZ (catalog CFileInstaller::CFileInstaller::Destructor; names another function)
+00cb0f10   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb0f10   RELOCATION_MATCH PASS   Destructor
+00cb1030   WARN RELOC_NAME: ?Pop@CReactionQueue_00cb1030@@QAEPAUSReaction_00cb1030@@XZ -> 00cb1900 labelled 'CPersistTraits<CReactionFrequencyTraitsArray>::~CPersistTraits<CReactionFrequencyTraitsArray>'
+00cb1030   WARN STANDIN_LEAF ?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z (catalog CReactionManager::CReactionManager::PopReactionQueue; names another function)
+00cb1030   WARN VENDOR_PROOF_MISMATCH tree dxsdk/dxsdk-sum2004 of strmbase-dxsdk-sum2004 not under FABLE_THIRDPARTY ([PosixPath('/tmp/claude-0/s/998039617953/scratchpad/thirdparty')]); run fetch_vendor_libs.py
+00cb1030   RELOCATION_MATCH PASS   PopReactionQueue
+01217180   RELOCATION_MATCH PASS   Unwind@01217180
+012173a0   RELOCATION_MATCH PASS   Unwind@012173a0
+012173ab   RELOCATION_MATCH PASS   Unwind@012173ab
+012173c0   RELOCATION_MATCH PASS   Unwind@012173c0
+
+WINS: 13
+  00ca5170 RELOCATION_MATCH CMediaGraphOwner_00ca5170::?BreakConnect@CRendererInputPin@@UAEJXZ
+  00ca8b50 MATCH CBaseInputPin::?BreakConnect@CBaseInputPin@@UAEJXZ
+  00ca9120 MATCH _unattributed::?GetSize@CMediaSample@@UAGJXZ
+  00ca9380 MATCH _unattributed::?GetActualDataLength@CMediaSample@@UAGJXZ
+  00cadd00 RELOCATION_MATCH _unattributed::?GetMediaTime@CRendererPosPassThru@@UAEJPA_J0@Z
+  00cb0ca0 RELOCATION_MATCH _global::??1?$CGenericList@VCMsg@@@@QAE@XZ
+  00cb0d20 RELOCATION_MATCH CWorkerThread_00cb0d20::??1CAMThread@@UAE@XZ
+  00cb0f10 RELOCATION_MATCH _unattributed::??1CMsgThread@@QAE@XZ
+  00cb1030 RELOCATION_MATCH CReactionManager::?GetThreadMsg@CMsgThread@@UAEXPAVCMsg@@@Z
+  01217180 RELOCATION_MATCH _global::Unwind@01217180
+  012173a0 RELOCATION_MATCH _global::Unwind@012173a0
+  012173ab RELOCATION_MATCH _global::Unwind@012173ab
+  012173c0 RELOCATION_MATCH _global::Unwind@012173c0
