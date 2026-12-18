@@ -13726,7 +13726,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FadeOutThing@@YIXAAVCScriptThing@@MM@Z	00cbe814	00d89380
 ?MakeBanditComment@CQ_HobbeCaveScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@@Z	00d905c0	00d91320
 ?AreAllThingsInVectorDead@@YI_NABV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	00cbed00	00d91740
-?IsWithinDistance@@YI_NABUScriptMethods@@ABVCScriptThing@@M@Z	00cbe2ff	00d9c2b0
 ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABU?$list@VCScriptThing@@@@AAPBVCScriptThing@@AAM@Z	00da0d90	00da0c40
 ?GetRandomSpawnPoint@CQ_MinionCampScript@NScript@@QAEXABU?$list@VCScriptThing@@@@AAVCScriptThing@@@Z	00da0e40	00da0c40
 ??1?$vector@VCScriptThing@@@@QAE@XZ	008ac970	00e05360

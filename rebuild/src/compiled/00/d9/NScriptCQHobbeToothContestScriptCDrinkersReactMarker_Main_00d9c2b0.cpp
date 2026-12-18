@@ -219,8 +219,9 @@ typedef NScript::CQ_HobbeToothContestScript::CDrinkersReactMarker CDrinkersReact
 FABLE_STATIC_ASSERT(offsetof(CDrinkersReactMarker,Parent)==0x14);
 FABLE_STATIC_ASSERT(offsetof(NativeParent,ScriptFlag)==0x5a);
 #endif
+bool __fastcall IsDistanceBetweenThingsUnder(CScriptThing const&, CScriptThing const&, float);   // 0x00CBE2FF (PDB spelling ?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z)
 void NScript::CQ_HobbeToothContestScript::CDrinkersReactMarker::Main(){
- while(!IsWithinDistance(Game->GetHero(),Me,4.0f)&&!IsWithinDistance(Game->GetThingWithScriptName("Q_HobbeToothWhisper"),Me,4.0f)){
+ while(!::IsDistanceBetweenThingsUnder(*reinterpret_cast<CScriptThing const*>(&(Game->GetHero())),Me,4.0f)&&!::IsDistanceBetweenThingsUnder(*reinterpret_cast<CScriptThing const*>(&(Game->GetThingWithScriptName("Q_HobbeToothWhisper"))),Me,4.0f)){
   Game->NewScriptFrame();if(IsActiveThreadTerminating())return;
  }
  if(!IsActiveThreadTerminating())Parent->ScriptFlag=false;
