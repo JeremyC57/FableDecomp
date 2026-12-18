@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00438ff0   WARN RELOC_NAME: ?GetThingWithUID@CThingManager_Retail@@QAEPAUCThing_Retail@@_K@Z -> 0051ed80 labelled 'CThingManager::GetPThingWithUID'
+00438ff0   RELOCATION_MATCH PASS   DrawSaveScreen
+0048f230   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive2DSprite (engine/CEnginePrimitive2DSprite.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CSubtitleRenderer (engine/CSubtitleRenderer.h)
+0048f230   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0048f230   WARN RELOC_NAME: ?g_pGameUI@@3PAUCGameUI@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+0048f230   RELOCATION_MATCH PASS   DrawTextEmbeddedGraphics
+
+WINS: 2
+  00438ff0 RELOCATION_MATCH CPlayerGui::?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0048f230 RELOCATION_MATCH CSubtitleRenderer::?DrawTextEmbeddedGraphics@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z

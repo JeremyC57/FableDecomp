@@ -67,7 +67,6 @@ class CPlayerGuiDef { public:
     unsigned char _pad000[0x694];
     C2DVector     ControllerGraphicOffset;                   // +0x694 (PDB +0x6D0)
 };
-const CPlayerGuiDef* __fastcall PeekGuiDef();                // 0x00438570
 
 enum EEngine2DLayer { ENGINE_2D_LAYER_SUBTITLE = 0x43 };
 struct CGameUI {
@@ -112,13 +111,15 @@ public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x00438010 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z (was ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z)
 //   0x009E21D0 ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z (was ?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z)
-class CPlayerGui { public: void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool); };
+class CPlayerGui { public:
+    static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570 (Ego_r.pdb / FableWin.pdb, public static __fastcall)
+    void Draw2DText(C2DVector const&, CWideString const&, CFontBank const&, CRGBColour const&, float, EEngine2DLayer, bool); };
 void __fastcall GFACoordToVCoord(C2DVector const&, C2DVector&);
 void CSubtitleRenderer::DrawTextEmbeddedGraphics(const CEnginePrimitivePrepareInfo& info, const C2DBoxF& box)
 {
     if (EmbeddedGraphics.empty())
         return;
-    const CPlayerGuiDef* def = PeekGuiDef();
+    const CPlayerGuiDef* def = &CPlayerGui::PeekGuiDef();
     for (unsigned long i = 0; i < EmbeddedGraphics.size(); ++i) {
         if (AllCharactersDisplayed || TextCharactersShowing > EmbeddedGraphics[i].CharIndex) {
             C2DVector pos = EmbeddedGraphics[i].Offset + def->ControllerGraphicOffset + C2DVector(GFVXToAX(box.TLX), GFVYToAY(box.TLY));

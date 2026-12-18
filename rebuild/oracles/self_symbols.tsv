@@ -534,7 +534,7 @@ address	symbol	status	leaf_given
 00438a20	?SetAbilityButton@CPlayerGui@@QAEXJJ@Z	RELOCATION_MATCH	SetAbilityButton
 00438aa0	?AddScreenMessage@CPlayerGui@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	AddScreenMessage
 00438cb0	?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawInventory@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
-00438ff0	?DrawSaveScreen@CPlayerGui@@QAEXJ@Z	RELOCATION_MATCH	DrawSaveScreen
+00438ff0	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00439ab0	?GetButtonAlpha@CPlayerGui@@QAEMJ_N00@Z	RELOCATION_MATCH	GetButtonAlpha
 00439e00	?UpdateRenown@CPlayerGui@@AAEXXZ	RELOCATION_MATCH	?UpdateRenown@CPlayerGui@@AAEXXZ
 00439f20	?UpdateMorality@CPlayerGui@@AAEXXZ	RELOCATION_MATCH	?UpdateMorality@CPlayerGui@@AAEXXZ
@@ -31083,3 +31083,4 @@ address	symbol	status	leaf_given
 004fc150	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z	MATCH	?PeekMapAt@CWorldMap@@UBEABVCMap@@ABVC2DCoordI@@@Z
 0057a5be	?SoberUp@CTCHeroStats@@QAEXXZ	RELOCATION_MATCH	?SoberUp@CTCHeroStats@@QAEXXZ
 009d0380	?ReadRecoveryFile@CBankFile@@AAE_NK@Z	RELOCATION_MATCH	?ReadRecoveryFile@CBankFile@@AAE_NK@Z
+00438000	?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

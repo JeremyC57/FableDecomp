@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00438000   RELOCATION_MATCH PASS   Draw2DText
+
+WINS: 1
+  00438000 RELOCATION_MATCH _global::?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

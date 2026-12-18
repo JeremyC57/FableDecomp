@@ -14,6 +14,9 @@ namespace NPlayerGui { class CMultiStatBar;class CDrawExperience; }
 #include "engine/CInterpolationInfo.h"                           // RenderUpdateGuiTimers' parameter type (nested class)
 class CEnginePrimitivePrepareInfo;
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_SELFROWS_P2_PG_1
+class CEnginePrimitivePrepareInfo;                               // P2_PG_1: the parameter type of Draw2DText / DrawSaveScreen (declaration only)
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_HP13_DECLS
 // HP15 (2026-11-29): the parameter type of the HP13_DECLS draw forwards (DrawReceivedItems / DrawBettingHUD). Declaration only.
 class CEnginePrimitivePrepareInfo;
@@ -493,6 +496,16 @@ public:
     // FableWin.pdb 0x01A7EF10 ?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ, out of line in retail at 0x00437770 (landed; reads PCrime +0x2EC).
     // (Corrected 2026-11-16: the text said 0x004376B0, which is SetMoneyAsDisplaying -- the call CTCShop::FrameUpdate 0x00775B40 makes.)
     void SetCrimeAsDisplaying();                                         // 0x00437770
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_SELFROWS_P2_PG_1
+    // P2_PG_1 opt-in (2026-12-18, rows 0x00438000 / 0x00438FF0 themselves): add-only, non-virtual declarations, each spelled character for
+    // character in Ego_r.pdb and FableWin.pdb. Draw2DText(const CEnginePrimitivePrepareInfo&) is Ego_r 0x0044AAC0 / FableWin 0x01A83DC0, the
+    // overload right before the landed Draw2DText(const C2DVector&, ...) (Ego_r 0x0044AAD0 / FableWin 0x01A83DF0 = retail 0x00438010); retail
+    // 0x00438000 is `mov ecx,[ecx+238h] ; jmp 0x006541D1` (PDraw2DText +0x238 -> NPlayerGui::CDraw2DText::Draw). DrawSaveScreen is Ego_r
+    // 0x0044C1D0 / FableWin 0x01A7D0E0. The landed caller 0x0069E980 (NDisplayView::CView3DBase) binds both spellings. No other opt-in of this
+    // header declares them. Declarations only.
+    void Draw2DText(const CEnginePrimitivePrepareInfo& info);           // 0x00438000
+    void DrawSaveScreen(const CEnginePrimitivePrepareInfo& info);       // 0x00438FF0
 #endif
 #if defined(FABLE_RETAIL_CPLAYERGUI_SETMONEYASDISPLAYING) && !defined(FABLE_RETAIL_CPLAYERGUI_DRAWPREPAREPRIMITIVES)
     // Opt-in (2026-11-16, rows 0x004376B0 itself and 0x00775B40 CTCShop::FrameUpdate): Ego_r.pdb ?SetMoneyAsDisplaying@CPlayerGui@@QAEXXZ

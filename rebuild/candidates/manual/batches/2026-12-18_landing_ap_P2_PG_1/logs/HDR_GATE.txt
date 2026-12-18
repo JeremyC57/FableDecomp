@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00438000_test.cpp: new local class Draw2DTextStub (no shared header)
+NOTE	rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00438000_test.cpp: new local class PlayerGuiStub (no shared header)
+NOTE	rebuild/tests/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00438000_test.cpp: new local class PrepareInfoStub (no shared header)
+NOTE	rebuild/tests/00/43/CPlayerGui_DrawSaveScreen_00438ff0_test.cpp: new local class PrepareInfoStub (no shared header)
+NOTE	rebuild/src/compiled/00/48/CSubtitleRenderer_DrawTextEmbeddedGraphics_0048f230.cpp: 1 declarations added to the local model of CPlayerGui, which has a shared header

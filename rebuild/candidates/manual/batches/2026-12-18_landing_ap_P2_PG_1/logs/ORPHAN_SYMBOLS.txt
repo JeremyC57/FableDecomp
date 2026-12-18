@@ -1,0 +1,2 @@
+?DrawSaveScreen@CPlayerGui@@QAEXJ@Z	00438ff0
+?Run_006541d1@Sub@@QAEXXZ	006541d1

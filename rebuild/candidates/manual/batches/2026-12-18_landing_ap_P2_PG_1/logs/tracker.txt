@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00438000	split_fixable	->	agree_pdb	1	?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	00438ff0	split_fixable	->	agree_pdb	1	?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	006541d1	split_fixable	->	agree_pdb	1	?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

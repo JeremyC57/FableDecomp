@@ -1,0 +1,1 @@
+00438000	??C?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QBEPAVCDraw2DText@NPlayerGui@@XZ	listed: unbooked, unreached

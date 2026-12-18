@@ -1,14 +1,15 @@
-// Behaviour test for 00438ff0: body copied from src/00438ff0.cpp (CPlayerGui::DrawSaveScreen), the callees stubbed.
+// Behaviour test for 00438ff0: body copied from src/00438ff0.cpp (CPlayerGui::DrawSaveScreen(const CEnginePrimitivePrepareInfo&), the parameter as PrepareInfoStub), the callees stubbed.
 #include "fable_compiler.h"
 #include <cstdio>
 #include <cstring>
 static int fails = 0;
+class PrepareInfoStub { public: int tag; };
 #define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-static int g_drawCalls = 0; static long g_drawArg = -1; static void* g_drawThis = 0;
+static int g_drawCalls = 0; static const PrepareInfoStub* g_drawArg = 0; static void* g_drawThis = 0;
 struct CTCBase_Retail {
     virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {}
     virtual void v06() {} virtual void v07() {} virtual void v08() {} virtual void v09() {} virtual void v10() {}
-    virtual void DrawSaveScreen(long prepareInfo) { ++g_drawCalls; g_drawArg = prepareInfo; g_drawThis = this; }
+    virtual void DrawSaveScreen(const PrepareInfoStub& info) { ++g_drawCalls; g_drawArg = &info; g_drawThis = this; }
 };
 struct STCEntry_Retail { long m_kind; CTCBase_Retail* m_pTC; };
 struct CTCMap_Retail {
@@ -50,15 +51,15 @@ class CPlayerGui { public:
     CWorld_Retail*   World;
     unsigned char    _pad008[0x2a8 - 0x008];
     unsigned __int64 HeroCentreUID;
-    void DrawSaveScreen(long prepareInfo);
+    void DrawSaveScreen(const PrepareInfoStub& info);
 };
-void CPlayerGui::DrawSaveScreen(long prepareInfo)
+void CPlayerGui::DrawSaveScreen(const PrepareInfoStub& info)
 {
     if (HeroCentreUID > 0) {
         CThing_Retail* thing = World->GetThingManager()->GetThingWithUID(HeroCentreUID);
         if (thing) {
             if (CTCBase_Retail* tc = GetTCIfPresent(thing, 0x6a))
-                tc->DrawSaveScreen(prepareInfo);
+                tc->DrawSaveScreen(info);
         }
     }
 }
@@ -67,15 +68,15 @@ int main()
     CThing_Retail thing; memset(&thing, 0, sizeof(thing)); CTCBase_Retail tc;
     STCEntry_Retail entries[2] = { { 0x10, (CTCBase_Retail*)0x99 }, { 0x6a, &tc } };
     thing.m_tcs.m_pFirst = entries; thing.m_tcs.m_pLast = entries + 2;
-    CWorld_Retail world; CPlayerGui gui; memset(&gui, 0, sizeof(gui)); gui.World = &world;
+    PrepareInfoStub p3, p9; CWorld_Retail world; CPlayerGui gui; memset(&gui, 0, sizeof(gui)); gui.World = &world;
     // 1. no hero-centre UID: nothing
-    gui.DrawSaveScreen(3); CHECK(g_uidCalls == 0);
+    gui.DrawSaveScreen(p3); CHECK(g_uidCalls == 0);
     // 2. UID set but no such thing: looked up, nothing drawn
-    gui.HeroCentreUID = 0x1122334455667788ULL; g_uidResult = 0; gui.DrawSaveScreen(3); CHECK(g_uidCalls == 1); CHECK(g_uidSeen == 0x1122334455667788ULL); CHECK(g_drawCalls == 0);
+    gui.HeroCentreUID = 0x1122334455667788ULL; g_uidResult = 0; gui.DrawSaveScreen(p3); CHECK(g_uidCalls == 1); CHECK(g_uidSeen == 0x1122334455667788ULL); CHECK(g_drawCalls == 0);
     // 3. thing without the component: nothing
-    g_uidResult = &thing; gui.DrawSaveScreen(3); CHECK(g_uidCalls == 2); CHECK(g_drawCalls == 0);
+    g_uidResult = &thing; gui.DrawSaveScreen(p3); CHECK(g_uidCalls == 2); CHECK(g_drawCalls == 0);
     // 4. component present: its virtual DrawSaveScreen gets the argument
-    thing.m_tcMask[0x6a >> 5] = 1UL << (0x6a & 31); gui.DrawSaveScreen(9); CHECK(g_drawCalls == 1); CHECK(g_drawArg == 9); CHECK(g_drawThis == &tc);
+    thing.m_tcMask[0x6a >> 5] = 1UL << (0x6a & 31); gui.DrawSaveScreen(p9); CHECK(g_drawCalls == 1); CHECK(g_drawArg == &p9); CHECK(g_drawThis == &tc);
     if (fails == 0) printf("00438ff0_TEST PASS\n"); else printf("00438ff0_TEST FAIL\n");
     return fails;
 }

@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 1361 landed candidate objects
+orphan check: symbol cache 1361 hits, 0 compiled ($S/orphan_cache)
+  ?Draw2DText@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DrawSaveScreen@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z: 1 landed objects define or reference it, 1 not cleared
