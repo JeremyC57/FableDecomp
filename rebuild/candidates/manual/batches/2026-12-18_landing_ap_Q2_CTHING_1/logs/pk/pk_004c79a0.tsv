@@ -1,0 +1,6 @@
+# leaf ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekDefinitionManager@CThingManager@@QBEABVCGameDefinitionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCGlobalDef@@@@QBEPBVCGlobalDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCGlobalDef@@@@QBEABVCGlobalDef@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekGlobalDef@CGameDefinitionManager@@QBEABVCGlobalDef@@XZ

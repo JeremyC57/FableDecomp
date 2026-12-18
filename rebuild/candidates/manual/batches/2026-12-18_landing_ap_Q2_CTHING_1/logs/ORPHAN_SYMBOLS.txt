@@ -1,0 +1,12 @@
+?Dest_val@@YIXPAUS@@@Z	007c3e90,007cc9b0
+?Dtor@Sub@@QAEXH@Z	004c9840
+?GetWorldMap@CThingPhysical@@QAEPAVCWorldMap@@XZ	004c79d0
+?NotifyOwnerProperty136@CFlashPropertySender136@@QAEXXZ	007cbee0
+?OnPropertyChanged@CBaseObject@@QAEXH@Z	004c9840
+?OnPropertyChanged@CThingCreature@@QAEXJ@Z	004c9840
+?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z	004c9840
+?SaveSerialiseCreatableTCs@CThing@@QAEXAAVCCharString@@@Z	004c72d0
+?SetAsFrameUpdated@CThingCalls@@QAEXXZ	004c7c40
+?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z	004c9c40
+?fn_0079c640@@YIXPAUCM@@@Z	0079c640
+?m@That@@QAEXH@Z	004c9840

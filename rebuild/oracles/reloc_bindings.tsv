@@ -2214,13 +2214,11 @@ __CIfmod	00bfeb28	006f99b0
 ?CalcAreOtherPeopleInShop@CTCShopKeeper@@AAE_NXZ	00799140	00799a60
 ??_7CTCSummonSpell@@6B@	0126c2b4	0079bdf0
 ??_7CTCSummonableCreature@@6B@	0126c41c	0079c240
-?m@That@@QAEXH@Z	004c9840	0079c640
 ?StopSound@CTCPhysicalShieldSpell@@IAEXK@Z	0079ddb0	0079e3a0
 ?FreeTree_CTreeOwner_0079eec0@CTreeOwner_0079eec0@@QAEXPAUSNode@@@Z	0079eec0	0079eec0
 ?Erase@CRetailTree_erase0079eec0@@QAEXPAUnode@1@@Z	0079eec0	0079f2e0
 ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z	0079fe90	007a0310
 ??_7CTCWillEnflame@@6B@	0126c824	007a50f0
-?OnPropertyChanged@CBaseObject@@QAEXH@Z	004c9840	007cbee0
 ??_7CTCForcePushPower@@6B@	0126c9bc	007a62d0
 ??_7CMessageOnMeshReplaced@@6B@	0126cb54	007a6650
 ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	0126cb60	007a66a0
@@ -2263,7 +2261,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ?ShouldUpdate@@YI_NPAUCTCShotDefinitionProjectile@@@Z	007bf3d0	007bbc47
 ??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@	0126df34	007bbc65
 ??_7CTCShotDefinitionQueenHornetShot@@6B@	0126dfec	007bcf67
-?Dtor@Sub@@QAEXH@Z	004c9840	007c3e90
 ??_7CTCTurncoat@@6B@	0126e6f4	007c78c0
 ??$GetSubDef@VCTurncoatDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTurncoatDef@@@@@Z	007c8000	007c78c0
 ??_7CTCHitOnCollision@@6B@	0126e7a4	007c81b0
@@ -2436,7 +2433,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?g_displaySwitch_13b86c6@@3EA	013b86c6	0082d810
 ??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAEAAVCThingPosAndOrientation@CScriptedMapBrush@@AB_K@Z	0082fb90	0082ea50
 ?NotifyManager@CThingCreature@@QAEXXZ	006d5ab0	0082fe00
-?OnPropertyChanged@CThingCreature@@QAEXJ@Z	004c9840	0082fe00
 ?Erase@CSuspenderSet@@QAEKABQAX@Z	00835960	00833a10
 ?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	00835560	00833a10
 ?OnLevelUnload@CThing@@UAEXXZ	004c77d0	00833ba0
@@ -2879,7 +2875,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetPItem@CBaseIntelligentPointer@NCreatureMode@@QBEPAUCThing@2@XZ	00a01b50	008d79a0
 ?Kill@CThing@NCreatureMode@@QAEX_N@Z	004c9b80	008d79a0
 ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ	00861d00	008d79a0
-?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z	004c9840	008d79f0
 ??_7CModeCarryingWeaponStand@@6B@	012856e4	008d7c20
 ??_7CModeCreatureIsProjectile@NCreatureMode@@6B@	01285728	008d7d60
 ??_7CModeRockTrollVulnerable@NCreatureMode@@6B@	01285774	008d7de0
@@ -12506,7 +12501,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__linear_insert@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0U2@UCKeyPairCompareLess@@@Z	006a3830	006a3b90
 ?ProcessJumping@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	006a4040	006a4700
 ?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	006a40d0	006a4700
-?GetWorldMap@CThingPhysical@@QAEPAVCWorldMap@@XZ	004c79d0	006a4d60
 ?DrawGetEditDrawInfo@CThing@@UBE_NMPAVCEditEngineDrawInfo@@@Z	004c74b0	006a4e90
 ?IsInContainmentVolume@CPhysicsMeshObject@@QBE_NABVCCharString@@ABVC3DVector@@M@Z	00a128e0	006a7b20
 ??0CInputProcessGameBase@@QAE@ABVCInputProcessGameBaseInit@@@Z	00687a30	006a9140
@@ -43814,7 +43808,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SelectNextCategory@CTCInventoryBase@NInventory@@QAEXXZ	005bdb94	005bddb8
 ?SelectPreviousCategory@CTCInventoryBase@NInventory@@QAEXXZ	005bdc08	005bdd8c
 ?SendRequest@LHHttp2@LHNetworkLib@@QAEJXZ	008405f0	0055fb80
-?SetAsFrameUpdated@CThingCalls@@QAEXXZ	004c7c40	007f5070
 ?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c41380	00c34010
 ?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c413e0	00c34140
 ?SetCurrentAction@CThingAICreature@@QAE_NPAVCCreatureActionBase@@@Z	006644f0	007ed0a0
@@ -45322,7 +45315,6 @@ _mult_to_stay_off_table	0138927c	008f0bd0
 ?DeleteData@?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@SIXPAX@Z	008c57f0	008c5980
 ?GetAnimGroupName@CConversationAttitude@@SIABVCCharString@@W4EConversationAttitude@@@Z	004cd9c0	008d9220
 ?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z	008d03a0	008d03a0
-?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z	004c9c40	008d03a0
 ?Initialise@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00902233	00902233
 ?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00957940	00957940
 ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	00966a90	00966a90

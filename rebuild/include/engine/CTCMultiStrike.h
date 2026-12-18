@@ -74,6 +74,12 @@ private:
 };
 #else
 class CTCMultiStrike : public CTCBase {
+#ifdef FABLE_RETAIL_CTCMULTISTRIKE_CANCELMOVE
+    // Opt-in (PLAN7 Q2, row 0x007CC9B0): Ego_r.pdb / FableWin.pdb ?CancelMove@CTCMultiStrike@@QAEXXZ (public, non-virtual; retail
+    // 0x007CC9B0 `mov ecx,[ecx+4] ; push 87h ; call CThing::RemoveTC`). Declaration only: no layout change.
+public:
+    void CancelMove();                                       // 0x007CC9B0
+#endif
 #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
 public:
 bool IsStrikeStarted()const{return StrikeStarted;}

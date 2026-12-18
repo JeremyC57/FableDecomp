@@ -8,6 +8,11 @@
 class CSpecialAbilitiesHealLifeDef;class CThingCreatureBase;
 class CTCHealLife:public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCHEALLIFE_CANCELMOVE
+ // Opt-in (PLAN7 Q2, row 0x007C3E90): Ego_r.pdb / FableWin.pdb ?CancelMove@CTCHealLife@@QAEXXZ (public, non-virtual; retail
+ // 0x007C3E90 `mov ecx,[ecx+4] ; push 99h ; call CThing::RemoveTC`). Declaration only: no layout change.
+ void CancelMove();                                                  // 0x007C3E90
+#endif
 #ifdef FABLE_RETAIL_CTCHEALLIFE_SETAICAST
  // NF259 opt-in (2026-11-22, q12731, row 0x008C2AD0 CCombatAction_WillHealInto::FinishAction): Ego_r.pdb 0x007C2CC0 + FableWin.pdb 0x02714670
  // ?SetAICast@CTCHealLife@@QAEXJ@Z (public), out of line in retail at 0x007C3EA0 (reloc_bindings witness 0x008B97E0). Declaration only; no layout change.

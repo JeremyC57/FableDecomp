@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15676 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 20563 landed candidate objects
+orphan check: symbol cache 20563 hits, 0 compiled ($S/orphan_cache)
+  ?Dest_val@@YIXPAUS@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@Sub@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetWorldMap@CThingPhysical@@QAEPAVCWorldMap@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyOwnerProperty136@CFlashPropertySender136@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPropertyChanged@CBaseObject@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPropertyChanged@CThingCreature@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SaveSerialiseCreatableTCs@CThing@@QAEXAAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsFrameUpdated@CThingCalls@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetToKillOnLevelUnload@CThing_Retail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_0079c640@@YIXPAUCM@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?m@That@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared

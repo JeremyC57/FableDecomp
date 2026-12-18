@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 5978 landed candidate objects
+orphan check: symbol cache 5978 hits, 0 compiled ($S/orphan_cache)
+  ?CancelMove@CTCBulletTime@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?CancelMove@CTCHealLife@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?CancelMove@CTCMultiArrow@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?CancelMove@CTCMultiStrike@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetTypeName@CThing@@QBEABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared

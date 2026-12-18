@@ -1,0 +1,1 @@
+007cc9b0.obj : error LNK2005: "void __fastcall Dest_val(struct S *)" (?Dest_val@@YIXPAUS@@@Z) already defined in 007c3e90.obj

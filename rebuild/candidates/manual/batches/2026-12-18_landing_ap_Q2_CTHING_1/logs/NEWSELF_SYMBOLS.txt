@@ -1,0 +1,7 @@
+?CancelMove@CTCBulletTime@@QAEXXZ
+?CancelMove@CTCHealLife@@QAEXXZ
+?CancelMove@CTCMultiArrow@@QAEXXZ
+?CancelMove@CTCMultiStrike@@QAEXXZ
+?GetTypeName@CThing@@QBEABVCCharString@@XZ
+?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ
+?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z

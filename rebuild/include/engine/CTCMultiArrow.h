@@ -22,6 +22,11 @@
 class CThing;
 class CTCMultiArrow : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCMULTIARROW_CANCELMOVE
+    // Opt-in (PLAN7 Q2, row 0x007CBEE0): Ego_r.pdb / FableWin.pdb ?CancelMove@CTCMultiArrow@@QAEXXZ (public, non-virtual; retail
+    // 0x007CBEE0 forwards to CThing::RemoveTC with 88h on ParentThing). Declaration only: no layout change.
+    void CancelMove();                                       // 0x007CBEE0
+#endif
 #ifdef FABLE_RETAIL_MISSILE_COMPONENT_LIFETIMES_PASS31
     // Matching CThing-reference constructors in Ego_r and FableWin.
     CTCMultiArrow(CThing&);

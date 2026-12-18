@@ -1,0 +1,19 @@
+addr       parity           behav  name
+004c72d0   RELOCATION_MATCH PASS   SaveSerialiseCreatableTCs
+004c79a0   WARN STANDIN_LEAF ?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ (catalog CAnimateThing::GetMeshBank; names another function)
+004c79a0   RELOCATION_MATCH PASS   GetMeshBank
+004c7e10   RELOCATION_MATCH PASS   GetTypeName
+006a4d60   RELOCATION_MATCH PASS   ValidateInitialisation
+007cbee0   WARN STANDIN_LEAF ?CancelMove@CTCMultiArrow@@QAEXXZ (catalog _Dest_val_std::allocator_NCreatureHitNotification::CFlash_,NCreatureHitNotification::CFlash_; names another function)
+007cbee0   RELOCATION_MATCH PASS   CFlash_
+008d03a0   RELOCATION_MATCH PASS   SetToKillOnLevelUnload
+008d79f0   RELOCATION_MATCH PASS   OnDeactivate
+
+WINS: 7
+  004c72d0 RELOCATION_MATCH CThing::?SaveSerialiseCreatableTCs@CThing@@IBEXAAVCCharString@@@Z
+  004c79a0 RELOCATION_MATCH CAnimateThing::?PeekGlobalDefinition@CThing@@IBEABVCGlobalDef@@XZ
+  004c7e10 RELOCATION_MATCH CThing::?GetTypeName@CThing@@QBEABVCCharString@@XZ
+  006a4d60 RELOCATION_MATCH CThingPhysical::?ValidateInitialisation@CThingPhysical@@IAE_NXZ
+  007cbee0 RELOCATION_MATCH CBaseObjectPropertyForwarder::?CancelMove@CTCMultiArrow@@QAEXXZ
+  008d03a0 RELOCATION_MATCH CGameScriptThing::?SetToKillOnLevelUnload@CGameScriptThing@@UAEX_N@Z
+  008d79f0 RELOCATION_MATCH NCreatureMode::CModeSummonerLightningOrb::?OnDeactivate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ

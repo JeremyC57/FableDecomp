@@ -1,0 +1,5 @@
+# leaf ?GetTypeName@CThing@@QBEABVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QBEPBVCClassTypeInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QBEABVCClassTypeInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetTypeName@CClassFactory@@QBEABVCCharString@@K@Z

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+0079c640   RELOCATION_MATCH PASS   CancelMove
+007c3e90   WARN STANDIN_LEAF ?CancelMove@CTCHealLife@@QAEXXZ (catalog std::_Dest_val<std::allocator<NCreatureHitNotification::CFlash>,NCreatureHitNotification::CFlash>; names another function)
+007c3e90   RELOCATION_MATCH PASS   CFlash>
+007cc9b0   WARN STANDIN_LEAF ?CancelMove@CTCMultiStrike@@QAEXXZ (catalog std::_Dest_val<std::allocator<NCreatureHitNotification::CFlash>,NCreatureHitNotification::CFlash>; names another function)
+007cc9b0   RELOCATION_MATCH PASS   CFlash>
+007f5070   WARN RELOC_NAME: ?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ -> 007f4fc0 labelled 'CTCStockItem::GetShopTC'
+007f5070   RELOCATION_MATCH PASS   FrameUpdate
+0082fe00   WARN RELOC_NAME: ?NotifyManager@CThingCreature@@QAEXXZ -> 006d5ab0 labelled 'CThingAICreature::ForceAIReset'
+0082fe00   RELOCATION_MATCH PASS   EndCutFade
+
+WINS: 5
+  0079c640 RELOCATION_MATCH CTCBulletTime::?CancelMove@CTCBulletTime@@QAEXXZ
+  007c3e90 RELOCATION_MATCH _global::?CancelMove@CTCHealLife@@QAEXXZ
+  007cc9b0 RELOCATION_MATCH _global::?CancelMove@CTCMultiStrike@@QAEXXZ
+  007f5070 RELOCATION_MATCH CTCStockItem::?FrameUpdate@CTCStockItem_Methods@@QAEXXZ
+  0082fe00 RELOCATION_MATCH CThingCreature::?EndCutFade@CThingCreature@@QAEXXZ

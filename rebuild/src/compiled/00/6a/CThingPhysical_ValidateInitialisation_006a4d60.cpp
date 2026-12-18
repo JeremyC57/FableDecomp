@@ -9,34 +9,33 @@
 // Shape: the position argument is pushed before the world-map fetch; the failing test returns the
 // callee's own zero `al` (`if (!x) return false;` lets VC reuse it), the shared `mov al,1` tail
 // serves both skipped tests.
-#include "engine/C3DVector.h"
-class CTCPhysicsBase { public:
-    unsigned char _pad00[0x0c];
-    C3DVector     Position;                                  // +0x0c
-};
-class CWorldMap { public:
-public:
-    bool IsPosInMap(const C3DVector&) const;   // 0x004FC600
-};
-class CThingPhysical { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16();
-    virtual bool IsPositionedThing();                        // slot 17 (+0x44)
-    unsigned char   _pad04[0x5c];
-    CTCPhysicsBase* PhysicsTC;                               // +0x60
-    CWorldMap* GetWorldMap();                                // 0x004C79D0
-protected:
-    bool ValidateInitialisation();  // NF236: Ego_r + FableWin spelling IAE (protected)
-public:
-};
+// Naming (PLAN7 Q2 class:CThing): was a row-local CThingPhysical / CWorldMap / CTCPhysicsBase model. Now on the shared headers (the
+//   0x006A5D90 recipe), so the callee is CThing's protected ?GetWorldMap@CThing@@IAEAAVCWorldMap@@XZ (0x004C79D0, Ego_r.pdb) and
+//   slot 17 is CThing::IsToBePlacedInMap (FABLE_RETAIL_CTHING_ISPLACED).
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_LEVELSCRIPT
+#define FABLE_RETAIL_CTHING_LOADSINGLE
+#define FABLE_RETAIL_CTHING_ISPLACED
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CREATURE_ONCREATE_PASS27
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingPhysical.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CWorldMap.h"
 
 bool CThingPhysical::ValidateInitialisation()
 {
-    if (IsPositionedThing() && PhysicsTC != 0) {
-        if (!GetWorldMap()->IsPosInMap(PhysicsTC->Position))
+    if (IsToBePlacedInMap() && PhysicsTC != 0) {
+        if (!GetWorldMap().IsPosInMap(PhysicsTC->GetPosition()))
             return false;
     }
     return true;

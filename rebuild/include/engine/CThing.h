@@ -960,7 +960,9 @@ public:
     // engine_api.tsv `CThing *,char *`) and ?GetWorldMap@CThing@@IAEAAVCWorldMap@@XZ (protected; out of line at 0x004C79D0, the
     // catalog's CThing::GetWorldMap). Declarations only: CThing already has its vptr (CClass), so no layout change.
 public:
+#if !(defined(FABLE_RETAIL_CTHING_LOADSINGLE) && !defined(FABLE_RETAIL_CTHING_ORIGINAL_VTABLE))   // PLAN7 Q2 (row 0x006A4D60): the LOADSINGLE vtable block already declares it (slot 4)
     virtual bool ConstructFromLevelScript(const char* script);   // 0x004CAA00
+#endif
 protected:
     CWorldMap& GetWorldMap();                                    // 0x004C79D0
 public:

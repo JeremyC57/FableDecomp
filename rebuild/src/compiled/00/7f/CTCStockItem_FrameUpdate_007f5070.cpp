@@ -1,3 +1,4 @@
+// Leaf: ?FrameUpdate@CTCStockItem_Methods@@QAEXXZ
 // CTCStockItem::FrameUpdate()
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F5070, oracle length 37 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -9,11 +10,16 @@
 // base). A for-sale item that has a stock holder (0x007F4FC0, __fastcall, returns pointer) but no
 // price-tag primitive yet asks its thing for a frame update (0x004C7C40, tail call) so the
 // primitive gets created.
+// Naming (PLAN7 Q2 class:CThing): the callee is the shared engine/CThing.h CThing (FABLE_RETAIL_CTHING_MOREACCESS:
+//   ?SetAsFrameUpdated@CThing@@QAEXXZ, Ego_r + FableWin; the 0x004C7C40 self), replacing the local CThingCalls stand-in.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#include "fable_string.h"
+#include "engine/CThing.h"
 #include "engine/CTCStockItem.h"
-
-struct CThingCalls {
-    void SetAsFrameUpdated();            // 0x004C7C40
-};
 
 struct CTCStockItem_Methods : CTCStockItem {
     void* GetStockHolder();              // 0x007F4FC0
@@ -23,5 +29,5 @@ struct CTCStockItem_Methods : CTCStockItem {
 void CTCStockItem_Methods::FrameUpdate()
 {
     if (GetStockHolder() && this->ForSale && *(long*)&this->PrimHandle[4] == 0)
-        reinterpret_cast<CThingCalls*>(*(void**)&this->_pad_0x04[0])->SetAsFrameUpdated();
+        reinterpret_cast<CThing*>(*(void**)&this->_pad_0x04[0])->SetAsFrameUpdated();
 }
