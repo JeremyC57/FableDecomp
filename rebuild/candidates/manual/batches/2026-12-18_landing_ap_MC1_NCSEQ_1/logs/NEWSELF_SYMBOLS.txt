@@ -1,0 +1,2 @@
+?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z

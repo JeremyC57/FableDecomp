@@ -31286,3 +31286,5 @@ address	symbol	status	leaf_given
 0084fea0	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ
 0084ff90	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ	RELOCATION_MATCH	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ
 00ab6b10	?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z	RELOCATION_MATCH	?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z
+00905690	?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+00905c30	?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z

@@ -71,6 +71,11 @@ public:
     // FABLE_RETAIL_CTCWEAPON_READYPROJECTILE spelling (in neither PDB). Declaration only.
     void ResetAiming();                                      // 0x005DA4E0
 #endif
+#ifdef FABLE_RETAIL_CTCWEAPON_SETAIMING
+    // Opt-in (MC1, row 0x00905C30 NCombatSequenceOnStartModules::OnStartContinueAiming): Ego_r.pdb + FableWin.pdb ?SetAiming@CTCWeapon@@QAEXXZ,
+    // out of line at 0x005DA4D0 (landed). Declaration only.
+    void SetAiming();                                        // 0x005DA4D0
+#endif
 #ifdef FABLE_RETAIL_CTCWEAPON_AIMING
     // Opt-in (agentNF26, 2026-11-12): Ego_r.pdb + FableWin.pdb ?IsAimedForLongEnough@CTCWeapon@@QBE_NM@Z and
     // ?SetAimingTimeOverride@CTCWeapon@@QAEXXZ, out of line at 0x005DA490 / 0x005DA4C0 (Ego_r donor order IsAimedForLongEnough /

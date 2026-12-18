@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 103 landed candidate objects
+orphan check: symbol cache 103 hits, 0 compiled ($S/orphan_cache)
+  ?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared

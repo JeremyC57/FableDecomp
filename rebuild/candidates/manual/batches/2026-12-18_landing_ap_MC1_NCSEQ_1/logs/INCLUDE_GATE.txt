@@ -1,0 +1,3 @@
+includer	00905690	rebuild/src/compiled/00/90/NCombatSequenceIsValidModules_IsToLoadRangedWeapon_00905690.cpp	../src/compiled/00/90/global_GetPRangedWeaponFromCreature_00905600.cpp	rebuild/src/compiled/00/90/global_GetPRangedWeaponFromCreature_00905600.cpp	carried
+includer	00905c30	rebuild/src/compiled/00/90/NCombatSequenceOnStartModules_OnStartContinueAiming_00905c30.cpp	../src/compiled/00/90/global_GetPRangedWeaponFromCreature_00905600.cpp	rebuild/src/compiled/00/90/global_GetPRangedWeaponFromCreature_00905600.cpp	carried
+include_gate: 1 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 7 file(s)

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00905690   RELOCATION_MATCH PASS   IsToLoadRangedWeapon
+00905c30   RELOCATION_MATCH PASS   OnStartContinueAiming
+00905600   RELOCATION_MATCH PASS   GetPRangedWeaponFromCreature
+
+WINS: 3
+  00905690 RELOCATION_MATCH NCombatSequenceIsValidModules::?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+  00905c30 RELOCATION_MATCH NCombatSequenceOnStartModules::?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z
+  00905600 RELOCATION_MATCH _global::?GetPRangedWeaponFromCreature@?A0x3295c2ae@@YIPAVCThing@@ABVCThingCreatureBase@@@Z

@@ -415398,6 +415398,20 @@ $catalog = @(
         TestSource = '00/ab/CJoystickDX_EnumAndInit_00ab6b10_test.cpp'
         PassPattern = '00ab6b10_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00905690'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsToLoadRangedWeapon_00905690.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsToLoadRangedWeapon_00905690_test.cpp'
+        PassPattern = '00905690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00905c30'
+        Module = 'NCombatSequenceOnStartModules'
+        Source = '00/90/NCombatSequenceOnStartModules_OnStartContinueAiming_00905c30.cpp'
+        TestSource = '00/90/NCombatSequenceOnStartModules_OnStartContinueAiming_00905c30_test.cpp'
+        PassPattern = '00905c30_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

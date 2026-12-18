@@ -1,0 +1,3 @@
+address	name	evidence
+00905690	NCombatSequenceIsValidModules::IsToLoadRangedWeapon	MC1_NCSEQ_1: referenced only by the landed CCombatSequenceBase::StatRegisterClass (0x008B08B0 module-table store); Ego_r.pdb + FableWin.pdb ?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+00905c30	NCombatSequenceOnStartModules::OnStartContinueAiming	MC1_NCSEQ_1: referenced only by the landed CCombatSequenceBase::StatRegisterClass (0x008B08B0 module-table store); Ego_r.pdb + FableWin.pdb ?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z
