@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 12 landed candidate objects
+orphan check: symbol cache 12 hits, 0 compiled ($S/orphan_cache)
+  ?AddChildAndSetOffsets@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared

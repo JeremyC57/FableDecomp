@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp: gains SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+NOTE	rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp: gains SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+NOTE	rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp: gains SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+NOTE	rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp: new local class CComponent (no shared header)
+NOTE	rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp: new local class CSpellContainerList (no shared header)
+NOTE	rebuild/tests/00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp: new local class CUIState (no shared header)

@@ -31281,3 +31281,4 @@ address	symbol	status	leaf_given
 00d2d410	?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z
 00cb2440	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z	RELOCATION_MATCH	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z
 00d68ae0	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ
+005453d0	?AddChildAndSetOffsets@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddChildAndSetOffsets@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

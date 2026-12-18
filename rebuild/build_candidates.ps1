@@ -415363,6 +415363,13 @@ $catalog = @(
         TestSource = '00/d6/NScriptCQGuildTrainingWoodsWillScript_DoMission_00d68ae0_test.cpp'
         PassPattern = '00d68ae0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '005453d0'
+        Module = 'NUISystem::CSpellContainerList'
+        Source = '00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0.cpp'
+        TestSource = '00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp'
+        PassPattern = '005453d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

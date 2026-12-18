@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005453d0   RELOCATION_MATCH PASS   AddChildAndSetOffsets
+
+WINS: 1
+  005453d0 RELOCATION_MATCH NUISystem::CSpellContainerList::?AddChildAndSetOffsets@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
