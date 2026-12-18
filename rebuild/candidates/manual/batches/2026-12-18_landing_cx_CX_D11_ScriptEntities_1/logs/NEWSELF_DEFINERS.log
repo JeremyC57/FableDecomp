@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 145 landed candidate objects
+orphan check: symbol cache 145 hits, 0 compiled ($S/orphan_cache)
+  ?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared

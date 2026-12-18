@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00d7dd50   MATCH            PASS   OnPredicateFail
+00d7f0e0   MATCH            PASS   OnPredicateFail
+00d9e9d0   MATCH            PASS   OnPredicateFail
+00de1990   RELOCATION_MATCH PASS   OnPredicateFail
+00de1b00   RELOCATION_MATCH PASS   OnPredicateFail
+00e2bd50   MATCH            PASS   OnPredicateFail
+00ecb080   RELOCATION_MATCH PASS   OnPredicateFail
+
+WINS: 7
+  00d7dd50 MATCH _unattributed::?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+  00d7f0e0 MATCH _unattributed::?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+  00d9e9d0 MATCH _unattributed::?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+  00de1990 RELOCATION_MATCH _unattributed::?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00de1b00 RELOCATION_MATCH _unattributed::?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+  00e2bd50 MATCH _unattributed::?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
+  00ecb080 RELOCATION_MATCH _unattributed::?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ

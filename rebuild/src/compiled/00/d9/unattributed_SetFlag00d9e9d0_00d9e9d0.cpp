@@ -1,25 +1,19 @@
-// CClass_00d9e9d0::SetFlag_00d9e9d0() -- sets the byte flag at +0x4d of the object at +0x14
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D9E9D0, oracle length 8 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[ecx+0x14] ; mov byte ptr [eax+0x4d],1 ; ret
-// Setter through one pointer member: loads the object at +0x14 and writes 1 into its byte at
-// +0x4d. Class and member names are descriptive (vtable-slot label for the class when there is
-// one). One of 8 bodies of this shape.
-struct CTarget {
-    unsigned char _pad[0x4d];
-    bool m_flag;                           // +0x4d
-};
+// Leaf: ?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+// Retail 0x00D9E9D0 in CQ_MinionCampScript
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#include "engine/C3DVector.h"
+#include "engine/CRGBColour.h"
+#include "engine/CQ_MinionCampScript.h"
 
-struct CClass_00d9e9d0 {
-    virtual void v00();
-    virtual void SetFlag_00d9e9d0();
-    unsigned char _pad[0x10];
-    CTarget* m_target;                     // +0x14
-};
+namespace NScript {
 
-void CClass_00d9e9d0::SetFlag_00d9e9d0()
+void CQ_MinionCampScript::CBriarRose::OnPredicateFail()
 {
-    m_target->m_flag = true;
+    ParentClass.MissionFailed = true;
 }
+
+} // namespace NScript

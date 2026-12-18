@@ -1,0 +1,8 @@
+?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z
+?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
+?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ

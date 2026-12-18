@@ -24828,9 +24828,9 @@ address	symbol	status	leaf_given
 00d7a8a0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HeroSoulsScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d7aa00	??_G?$CActiveEntityScript@VCQ_HeroSoulsScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_HeroSoulsScript@NScript@@@@UAEPAXI@Z
 00d7d730	?WatchForAudioInArena@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForAudioInArena
-00d7dd50	?DecrementThrough_00d7dd50@CClass_00d7dd50@@QAEXXZ	MATCH	OnPredicateFail
+00d7dd50	?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
 00d7dd80	?Main@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	Main
-00d7f0e0	?DecrementThrough_00d7f0e0@CClass_00d7f0e0@@QAEXXZ	MATCH	OnPredicateFail
+00d7f0e0	?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
 00d7fe90	?WatchForRoundsInArena@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForRoundsInArena@CQ_HeroSoulsArenaScript@NScript@@QAEXXZ
 00d80ae0	?GetJackSpeech@CQ_HeroSoulsArenaScript@NScript@@QAE?AVCCharString@@J@Z	RELOCATION_MATCH	GetJackSpeech
 00d80ba0	?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
@@ -24866,7 +24866,7 @@ address	symbol	status	leaf_given
 00d9d8f0	?Fire_CDispatcher_00d9d8f0@CDispatcher_00d9d8f0@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00d9d8f0
 00d9e5e0	?Main@CQ_MinionCampScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00d9e9c0	?Get@T@@QAEHXZ	MATCH	GetParentScript
-00d9e9d0	?SetFlag_00d9e9d0@CClass_00d9e9d0@@UAEXXZ	MATCH	OnPredicateFail
+00d9e9d0	?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
 00d9ec50	?IsAssignedAsHeroAttacker@CQ_MinionCampScript@NScript@@QAE_NABVCScriptThing@@@Z	RELOCATION_MATCH	IsAssignedAsHeroAttacker
 00d9ecf0	?SetTarget@CMC_MinionGuard@@QAEXABVCScriptThing@@@Z	RELOCATION_MATCH	SetTarget
 00d9f1a0	?Run@T@@QAEXXZ	RELOCATION_MATCH	OnPredicateFail
@@ -24927,8 +24927,8 @@ address	symbol	status	leaf_given
 00de1280	?GossipSetup@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	GossipSetup
 00de14a0	?WatchForTermination@CQ_RansomVictimScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForTermination
 00de1770	?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	RELOCATION_MATCH	EndMission
-00de1990	?Query__00de1990@CNamedQuery_00de1990@@QAEXXZ	RELOCATION_MATCH	OnPredicateFail
-00de1b00	?Query__00de1b00@CNamedQuery_00de1b00@@QAEXXZ	RELOCATION_MATCH	OnPredicateFail
+00de1990	?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ
+00de1b00	?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
 00de3f90	?MakeNPCComment@CQ_RansomVictimScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ENPCComment@@@Z	RELOCATION_MATCH	?MakeNPCComment@CQ_RansomVictimScript@NScript@@QAE_NABVCCharString@@ABVCScriptThing@@W4ENPCComment@@@Z
 00de4480	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_RansomVictimScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_RansomVictimScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00de45e0	??_G?$CActiveEntityScript@VCQ_RansomVictimScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_RansomVictimScript@NScript@@@@UAEPAXI@Z
@@ -25033,7 +25033,7 @@ address	symbol	status	leaf_given
 00e2a900	?PlayCutscene@CQS_ScytheInfoScript@@QAEXVCCharString@@_N@Z	RELOCATION_MATCH	?PlayCutscene@CQS_ScytheInfoScript@
 00e2b090	?Main@CV_AmbushScamScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CV_AmbushScamScript@NScript@@UAEXXZ
 00e2ba50	?WatchForQuestFinished@CV_AmbushScamScript@@QAEXXZ	RELOCATION_MATCH	WatchForQuestFinished
-00e2bd50	?SetFlag_00e2bd50@CClass_00e2bd50@@UAEXXZ	MATCH	OnPredicateFail
+00e2bd50	?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
 00e2c100	?Main@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
 00e2e520	?WatchForHeroAttack@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	WatchForHeroAttack
 00e2e900	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_AmbushScamScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
@@ -25076,7 +25076,7 @@ address	symbol	status	leaf_given
 00e403d0	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z	RELOCATION_MATCH	?GetLHTSTag@CBordelloLady@CV_BordelloScript@NScript@@AAE?AVCCharString@@ABV4@@Z
 00e44a40	?IsHeroWearingBeard@CV_BordelloScript@@QAE_NXZ	RELOCATION_MATCH	IsHeroWearingBeard
 00e44cc0	?IsHeroWearingTash@CV_BordelloScript@@QAE_NXZ	RELOCATION_MATCH	IsHeroWearingTash
-00e46d00	?PersistTransfer_OverheardBanditConversation_00e46d00@CPersistable_00e46d00@@UAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	OnPersist
+00e46d00	?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z
 00e47610	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_BanditCampPathScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_BanditCampPathScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e47770	??_G?$CActiveEntityScript@VCV_BanditCampPathScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_BanditCampPathScript@NScript@@@@UAEPAXI@Z
 00e479b0	?Main@CV_BanditTollScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CV_BanditTollScript@NScript@@UAEXXZ
@@ -25312,7 +25312,7 @@ address	symbol	status	leaf_given
 00ec5140	?WatchForRockTrollHit@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?WatchForRockTrollHit@CV_RockTrollFirstEncounterScript@NScript@@QAEXVCScriptThing@@@Z
 00ec52f0	?Fire_CDispatcher_00ec52f0@CDispatcher_00ec52f0@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00ec52f0
 00ec80c0	?Init@CWitch@@QAEXXZ	RELOCATION_MATCH	?Init@CWitch
-00ecb080	?Query__00ecb080@CNamedQuery_00ecb080@@QAEXXZ	RELOCATION_MATCH	OnPredicateFail
+00ecb080	?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
 00ecd390	?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CWomanToAttract@CV_SickChildScript@NScript@@
 00ecd600	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_SickChildScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_SickChildScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ecd780	??_G?$CActiveEntityScript@VCV_SickChildScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_SickChildScript@NScript@@@@UAEPAXI@Z

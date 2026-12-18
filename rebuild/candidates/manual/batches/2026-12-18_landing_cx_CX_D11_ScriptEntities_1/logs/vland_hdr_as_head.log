@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00e46d00   RELOCATION_MATCH PASS   OnPersist
+
+WINS: 1
+  00e46d00 RELOCATION_MATCH _unattributed::?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z

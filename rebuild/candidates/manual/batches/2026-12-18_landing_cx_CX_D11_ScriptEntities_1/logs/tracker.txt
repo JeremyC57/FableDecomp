@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00d7dd50	standin	->	agree_pdb	1	?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+MOVE	00d7f0e0	standin	->	agree_pdb	1	?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+MOVE	00d9e9d0	standin	->	agree_pdb	1	?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+MOVE	00de1990	standin	->	agree_pdb	1	?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ
+MOVE	00de1b00	standin	->	agree_pdb	1	?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ
+MOVE	00e2bd50	standin	->	agree_pdb	1	?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ
+MOVE	00e46d00	standin	->	agree_pdb	1	?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z
+MOVE	00ecb080	standin	->	agree_pdb	1	?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

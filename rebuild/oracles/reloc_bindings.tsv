@@ -46172,3 +46172,11 @@ __real@40c90fdb	0128f608	00b4ac10
 ??M@YI_NABVCEmitterKey@@0@Z	00c38380	00c2c270
 ?PickDelay@CEmitterDelay@@QAEJM@Z	00c2d100	00c61ca0
 ?SyncVoice3D@CSoundEmitter@@QAEXXZ	00c37ad0	00c37bf0
+?OnPredicateFail@CSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	00d7dd50	00d7dd50
+?OnPredicateFail@CHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ	00d7f0e0	00d7f0e0
+?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ	00d9e9d0	00d9e9d0
+?OnPredicateFail@CVictimsFather@CQ_RansomVictimScript@NScript@@EAEXXZ	00de1990	00de1990
+?OnPredicateFail@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	00de1b00	00de1b00
+?OnPredicateFail@CAS_Trickster@CV_AmbushScamScript@NScript@@EAEXXZ	00e2bd50	00e2bd50
+?OnPersist@CV_BanditCampPathScript@NScript@@UAEXAAVCPersistContext@@@Z	00e46d00	00e46d00
+?OnPredicateFail@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ	00ecb080	00ecb080
