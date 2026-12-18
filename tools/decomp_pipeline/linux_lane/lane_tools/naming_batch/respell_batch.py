@@ -180,8 +180,8 @@ def write_left(out, left, mode='a'):
         if new: f.write('owner\ttarget\tX\tP\treason\n')
         for ln, why in left: f.write('\t'.join([ln['owner'], ln['target'], ln['X'], ln['P'], why]) + '\n')
 
-def _flagstrip(x):   # (PLAN4 tools) the gate's own flag reading: land_check drops /O2 /Oy /W3 anywhere; `none` is the landed spelling of no flags
-    return ' '.join(t for t in x.split() if t not in ('/O2', '/Oy', '/W3', 'none'))
+def _flagstrip(x):   # (PLAN4 tools) the gate's own flag reading: land_check drops /O2 /Oy /W3 anywhere; `none` and `(none)` are the landed spellings of no flags
+    return ' '.join(t for t in x.split() if t not in ('/O2', '/Oy', '/W3', 'none', '(none)'))   # (P3) 72 landed rows spell no flags `(none)`
 
 def normalize_comments(o, sp, kv, lns, P_):
     txt = open(sp, newline='').read(); orig = txt
