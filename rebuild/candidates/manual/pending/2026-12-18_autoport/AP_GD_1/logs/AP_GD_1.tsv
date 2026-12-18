@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006ce710	E1	respell	X_self	self_other	??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z	006ce710	
+006cdd50	B5	respell	P_self	binder_other	??1CGroundNavigatorExternalInterface@@UAE@XZ	006ce710	
+008c3b70	E1	respell	X_self	self_other	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z	008c3b70	
+008e4d20	E1	respell	X_self	self_other	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z	008e4d20	
+008e4d40	E1	respell	X_self	self_other	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z	008e4d40	
+008e4d60	E1	respell	X_self	self_other	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z	008e4d60	
+009785f0	E1	respell	X_self	self_other	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z	009785f0	
+00978610	E1	respell	X_self	self_other	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z	00978610	
+00978630	E1	respell	X_self	self_other	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z	00978630	

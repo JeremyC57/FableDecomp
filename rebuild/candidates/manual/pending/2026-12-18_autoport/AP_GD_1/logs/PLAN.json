@@ -1,0 +1,161 @@
+{
+ "plans": [
+  {
+   "addr": "006ce710",
+   "sym": "??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z",
+   "cls": "CGroundNavigatorExternalInterface",
+   "parent": "006ce670",
+   "pairs": {
+    "?CGroundNavigatorExternalInterface_dtor@@YIXPAVCGroundNavigatorExternalInterface@@@Z": "??1CGroundNavigatorExternalInterface@@UAE@XZ"
+   },
+   "callee": "006cdd50",
+   "fixes": [],
+   "slot": [
+    [
+     "CGroundNavigatorExternalInterface",
+     "0125ec9c",
+     "23"
+    ]
+   ],
+   "sets": []
+  },
+  {
+   "addr": "008c3b70",
+   "sym": "??_GCCombatAction_WillHealRelease@@UAEPAXI@Z",
+   "cls": "CCombatAction_WillHealRelease",
+   "parent": "008c3cb0",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "008c3930"
+   ],
+   "slot": [
+    [
+     "CCombatAction_WillHealRelease",
+     "01280644",
+     "0"
+    ]
+   ],
+   "sets": [
+    "fablewin_pdb_names"
+   ]
+  },
+  {
+   "addr": "008e4d20",
+   "sym": "??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z",
+   "cls": "CCombatAction_Guildmaster_HealFollowersRelease",
+   "parent": "008e5070",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "008e4860"
+   ],
+   "slot": [
+    [
+     "CCombatAction_Guildmaster_HealFollowersRelease",
+     "012869bc",
+     "0"
+    ]
+   ],
+   "sets": []
+  },
+  {
+   "addr": "008e4d40",
+   "sym": "??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z",
+   "cls": "CCombatAction_Guildmaster_ShieldFollowersRelease",
+   "parent": "008e50a0",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "008e48d0"
+   ],
+   "slot": [
+    [
+     "CCombatAction_Guildmaster_ShieldFollowersRelease",
+     "01286b04",
+     "0"
+    ]
+   ],
+   "sets": []
+  },
+  {
+   "addr": "008e4d60",
+   "sym": "??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z",
+   "cls": "CCombatAction_Guildmaster_SpeedUpFollowersRelease",
+   "parent": "008e50d0",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "008e4940"
+   ],
+   "slot": [
+    [
+     "CCombatAction_Guildmaster_SpeedUpFollowersRelease",
+     "01286c4c",
+     "0"
+    ]
+   ],
+   "sets": [
+    "fablewin_pdb_names"
+   ]
+  },
+  {
+   "addr": "009785f0",
+   "sym": "??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z",
+   "cls": "CCombatAction_Guildmaster_HealFollowersInto",
+   "parent": "00978650",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "009784a0"
+   ],
+   "slot": [
+    [
+     "CCombatAction_Guildmaster_HealFollowersInto",
+     "0129846c",
+     "0"
+    ]
+   ],
+   "sets": []
+  },
+  {
+   "addr": "00978610",
+   "sym": "??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z",
+   "cls": "CCombatAction_Guildmaster_ShieldFollowersInto",
+   "parent": "00978680",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "00978510"
+   ],
+   "slot": [
+    [
+     "CCombatAction_Guildmaster_ShieldFollowersInto",
+     "012985b4",
+     "0"
+    ]
+   ],
+   "sets": []
+  },
+  {
+   "addr": "00978630",
+   "sym": "??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z",
+   "cls": "CCombatAction_Guildmaster_SpeedUpFollowersInto",
+   "parent": "009786b0",
+   "pairs": {},
+   "callee": "0062e900",
+   "fixes": [
+    "00978580"
+   ],
+   "slot": [
+    [
+     "CCombatAction_Guildmaster_SpeedUpFollowersInto",
+     "012986fc",
+     "0"
+    ]
+   ],
+   "sets": []
+  }
+ ],
+ "skipped": []
+}

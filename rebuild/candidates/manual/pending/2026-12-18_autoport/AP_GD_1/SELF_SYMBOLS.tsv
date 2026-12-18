@@ -1,0 +1,7 @@
+008c3b70	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
+008e4d20	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+008e4d40	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+008e4d60	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
+009785f0	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+00978610	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+00978630	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z

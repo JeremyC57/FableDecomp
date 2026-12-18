@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z	008c3b70	008c3b70	respell_batch AP_GD_1: the PDB spelling, bound by 008c3b70
+add	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z	008e4d20	008e4d20	respell_batch AP_GD_1: the PDB spelling, bound by 008e4d20
+add	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z	008e4d40	008e4d40	respell_batch AP_GD_1: the PDB spelling, bound by 008e4d40
+add	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z	008e4d60	008e4d60	respell_batch AP_GD_1: the PDB spelling, bound by 008e4d60
+add	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z	009785f0	009785f0	respell_batch AP_GD_1: the PDB spelling, bound by 009785f0
+add	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z	00978610	00978610	respell_batch AP_GD_1: the PDB spelling, bound by 00978610
+add	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z	00978630	00978630	respell_batch AP_GD_1: the PDB spelling, bound by 00978630

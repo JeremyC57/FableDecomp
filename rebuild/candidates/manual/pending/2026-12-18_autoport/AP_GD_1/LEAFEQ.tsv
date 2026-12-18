@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+008c3930	??0CCombatAction_WillHealRelease@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_WillHealRelease@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+008c3b70	?CCombatAction_WillHealRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillHealRelease@@HI@Z	??_GCCombatAction_WillHealRelease@@UAEPAXI@Z
+008e4860	??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+008e48d0	??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_Guildmaster_ShieldFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+008e4940	??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_Guildmaster_SpeedUpFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+008e4d20	?CCombatAction_Guildmaster_HealFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersRelease@@HI@Z	??_GCCombatAction_Guildmaster_HealFollowersRelease@@UAEPAXI@Z
+008e4d40	?CCombatAction_Guildmaster_ShieldFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_ShieldFollowersRelease@@HI@Z	??_GCCombatAction_Guildmaster_ShieldFollowersRelease@@UAEPAXI@Z
+008e4d60	?CCombatAction_Guildmaster_SpeedUpFollowersRelease_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_SpeedUpFollowersRelease@@HI@Z	??_GCCombatAction_Guildmaster_SpeedUpFollowersRelease@@UAEPAXI@Z
+009784a0	??0CCombatAction_Guildmaster_HealFollowersInto@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_Guildmaster_HealFollowersInto@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+00978510	??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_Guildmaster_ShieldFollowersInto@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+00978580	??0CCombatAction_Guildmaster_SpeedUpFollowersInto@@QAE@AAVCThingCreatureBase@@@Z	??0CCombatAction_Guildmaster_SpeedUpFollowersInto@@QAE@AAVCThingCreatureBase@@@Z	??1CCreatureActionBase@@UAE@XZ	??1CCombatActionBase@@UAE@XZ
+009785f0	?CCombatAction_Guildmaster_HealFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersInto@@HI@Z	??_GCCombatAction_Guildmaster_HealFollowersInto@@UAEPAXI@Z
+00978610	?CCombatAction_Guildmaster_ShieldFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_ShieldFollowersInto@@HI@Z	??_GCCombatAction_Guildmaster_ShieldFollowersInto@@UAEPAXI@Z
+00978630	?CCombatAction_Guildmaster_SpeedUpFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_SpeedUpFollowersInto@@HI@Z	??_GCCombatAction_Guildmaster_SpeedUpFollowersInto@@UAEPAXI@Z
