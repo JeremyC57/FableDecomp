@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+0055acf0	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ; vtable slot 147 of NUISystem::CClickable 0x0124BD2C (object locator offset 0, RTTI .?AVCClickable@NUISystem@@); the row's only other spelling was its own stand-in self	B
+0055af60	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ	pdb	Ego_r.pdb + FableWin.pdb ?OnLeftClicked@CClickable@NUISystem@@UAEXXZ; vtable slot 146 of NUISystem::CClickable 0x0124BD2C; CKeyRedefiner 0x0124ADBC slot 146 is its forwarder 0x00557850 (binder ForwardTarget_0055af60, parked, not in this kit)	B
+0055b8f0	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z	pdb	Ego_r.pdb + FableWin.pdb ?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z (protected virtual const, global C2DBoxI); vtable slot 142 of NUISystem::CHoverable 0x0124BFB4 and of every derived component vtable (10 vtables); declared in engine/NUISystem_CClickable.h	B

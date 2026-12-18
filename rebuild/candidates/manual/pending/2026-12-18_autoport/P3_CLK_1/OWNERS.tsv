@@ -1,0 +1,4 @@
+address	leaf
+0055acf0	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ
+0055af60	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ
+0055b8f0	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z

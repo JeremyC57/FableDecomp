@@ -1,0 +1,4 @@
+old	new	address	note
+?OnLeftUnclicked@CClickable_Retail@@QAEXXZ	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ	0055acf0	the self (respell_batch)
+?OnLeftClicked@CClickable_Retail@@QAEXXZ	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ	0055af60	the self (respell_batch)
+?IsHovered@CHoverable@NUISystem@@QBE_NAAUC2DBoxI@2@@Z	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z	0055b8f0	the self (respell_batch)

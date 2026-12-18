@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0055af60	?OnLeftClicked@CClickable_Retail@@QAEXXZ	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ
+0055b8f0	?IsHovered@CHoverable@NUISystem@@QBE_NAAUC2DBoxI@2@@Z	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z

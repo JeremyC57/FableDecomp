@@ -1,0 +1,2 @@
+symbol	reason
+?IsHovered@CHoverable@NUISystem@@QBE_NAAUC2DBoxI@2@@Z	respell_batch: the text census greps `CHoverable::IsHovered`, which also matches 1 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0055B8F0

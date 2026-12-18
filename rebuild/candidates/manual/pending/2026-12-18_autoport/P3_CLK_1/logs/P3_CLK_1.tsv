@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0055acf0	B6b	respell	X_self	clk	?OnLeftUnclicked@CClickable@NUISystem@@UAEXXZ	0055acf0	
+0055af60	B6b	respell	X_self	clk	?OnLeftClicked@CClickable@NUISystem@@UAEXXZ	0055af60	
+0055b8f0	F1	respell	X_self	clk	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z	0055b8f0	
