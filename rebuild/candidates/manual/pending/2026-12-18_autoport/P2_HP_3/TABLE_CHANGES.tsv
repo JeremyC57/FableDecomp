@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	00cb7940	00d00fd0	respell_batch P2_HP_3: every binder of this spelling is respelt (00d00fd0)
+delete	?IsActiveThreadTerminating@CQ_MinionCampScript@NScript@@QAE_NXZ	00cb7940	00da2490	respell_batch P2_HP_3: every binder of this spelling is respelt (00da2490)
+delete	?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	00cb7940	00efafc0	respell_batch P2_HP_3: every binder of this spelling is respelt (00efafc0)
+delete	?IsActiveThreadTerminating@CV_AssassinAttacksScript@NScript@@QAE_NXZ	00cb7940	00e37cf0	respell_batch P2_HP_3: every binder of this spelling is respelt (00e37cf0)
+delete	?IsActiveThreadTerminating@CV_SwordInTheStoneScript@NScript@@QAEEXZ	00cb7940	00ed57e0	respell_batch P2_HP_3: every binder of this spelling is respelt (00ed57e0)
+delete	?IsActiveThreadTerminating@CV_TalentlessBardScript@NScript@@QAEEXZ	00cb7940	00ed7c70	respell_batch P2_HP_3: every binder of this spelling is respelt (00ed7c70)
+delete	?IsActiveThreadTerminating@CV_TempleOfLightScript@NScript@@QAEEXZ	00cb7940	00edbc30	respell_batch P2_HP_3: every binder of this spelling is respelt (00edbc30)

@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00cb7940	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	pdb	Ego_r.pdb 0x00C991C0 / FableWin.pdb 0x0358A400 ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ; tracker pdb_spelling; engine/CScriptBase.h declares it (0x00CB7940); its seven stand-in binders (0x00D00FD0, 0x00DA2490, 0x00E37CF0, 0x00ED57E0, 0x00ED7C70, 0x00EDBC30, 0x00EFAFC0, which spelled it on local NScript script-class or CScriptBase_Retail models) go	C

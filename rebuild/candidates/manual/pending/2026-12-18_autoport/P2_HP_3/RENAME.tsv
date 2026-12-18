@@ -1,0 +1,8 @@
+old	new	address	note
+?IsActiveThreadTerminating@CQ_BanditCampScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00d00fd0	the call / reference to 0x00CB7940 (respell_batch)
+?IsActiveThreadTerminating@CQ_MinionCampScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00da2490	the call / reference to 0x00CB7940 (respell_batch)
+?IsActiveThreadTerminating@CV_AssassinAttacksScript@NScript@@QAE_NXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00e37cf0	the call / reference to 0x00CB7940 (respell_batch)
+?IsActiveThreadTerminating@CV_SwordInTheStoneScript@NScript@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00ed57e0	the call / reference to 0x00CB7940 (respell_batch)
+?IsActiveThreadTerminating@CV_TalentlessBardScript@NScript@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00ed7c70	the call / reference to 0x00CB7940 (respell_batch)
+?IsActiveThreadTerminating@CV_TempleOfLightScript@NScript@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00edbc30	the call / reference to 0x00CB7940 (respell_batch)
+?IsActiveThreadTerminating@CScriptBase_Retail@@QAEEXZ	?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00efafc0	the call / reference to 0x00CB7940 (respell_batch)

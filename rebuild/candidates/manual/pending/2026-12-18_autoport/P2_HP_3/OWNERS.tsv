@@ -1,0 +1,8 @@
+address	leaf
+00d00fd0	?WatchForCostume@CQ_BanditCampScript@NScript@@QAEXXZ
+00da2490	?PauseChantTimer@CQ_MinionCampScript@NScript@@QAEXXZ
+00e37cf0	?InitialiseRegionSpecificInfo@CV_AssassinAttacksScript@NScript@@QAEXXZ
+00ed57e0	?WatchForSwordPickup@CV_SwordInTheStoneScript@NScript@@QAEXXZ
+00ed7c70	?GetQuestIndex@CV_TalentlessBardScript@NScript@@QAEJVCCharString@@@Z
+00edbc30	?WatchForDonationConditions@CV_TempleOfLightScript@NScript@@QAEXXZ
+00efafc0	?Main@CDanyalTestScriptsScript@NScript@@UAEXXZ
