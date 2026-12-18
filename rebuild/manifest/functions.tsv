@@ -58737,3 +58737,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006431e0	std::fill	std	unknown	undefined	0		0			discovered	function_partition							
 00643430	std::uninitialized_fill_n	std	unknown	undefined	0		0			discovered	function_partition							
 006433d0	std::__uninitialized_copy	std	unknown	undefined	0		0			discovered	function_partition							
+0087bbd0	NCameraModes::CScriptedControl::IsShortenOnOcclusion	NCameraModes::CScriptedControl	unknown	undefined	0		0			discovered	function_partition							
+0087bbe0	NCameraModes::CScriptedControl::IsStretchAroundHero	NCameraModes::CScriptedControl	unknown	undefined	0		0			discovered	function_partition							
+0064427c	NPlayerGui::CDrawRenown::ClearPrimitivesIfNecessary	NPlayerGui::CDrawRenown	unknown	undefined	0		0			discovered	function_partition							
+00644295	NPlayerGui::CDrawMorality::ClearPrimitivesIfNecessary	NPlayerGui::CDrawMorality	unknown	undefined	0		0			discovered	function_partition							
+00733200	CTCCombat::DrawPreparePrimitivesForRendering	CTCCombat	unknown	undefined	0		0			discovered	function_partition							
+007f4e70	CTCStockItem::DrawPreparePrimitivesForRendering	CTCStockItem	unknown	undefined	0		0			discovered	function_partition							
+0097c730	NEntityEvents::CEventCreatureCharging::GetType	NEntityEvents::CEventCreatureCharging	unknown	undefined	0		0			discovered	function_partition							
+00a42810	CLipSyncDataBankEntry::CData::IsResourceLoaded	CLipSyncDataBankEntry::CData	unknown	undefined	0		0			discovered	function_partition							

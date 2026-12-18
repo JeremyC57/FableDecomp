@@ -1,0 +1,8 @@
+NOTE	rebuild/src/compiled/00/87/NCameraModesCScriptedControl_IsShortenOnOcclusion_0087bbd0.cpp: new local class CBase (no shared header)
+NOTE	rebuild/src/compiled/00/87/NCameraModesCScriptedControl_IsShortenOnOcclusion_0087bbd0.cpp: new local class CScriptModuleBase (no shared header)
+NOTE	rebuild/src/compiled/00/87/NCameraModesCScriptedControl_IsShortenOnOcclusion_0087bbd0.cpp: new local class CScriptedControl (no shared header)
+NOTE	rebuild/src/compiled/00/87/NCameraModesCScriptedControl_IsStretchAroundHero_0087bbe0.cpp: new local class CBase (no shared header)
+NOTE	rebuild/src/compiled/00/87/NCameraModesCScriptedControl_IsStretchAroundHero_0087bbe0.cpp: new local class CScriptModuleBase (no shared header)
+NOTE	rebuild/src/compiled/00/87/NCameraModesCScriptedControl_IsStretchAroundHero_0087bbe0.cpp: new local class CScriptedControl (no shared header)
+NOTE	rebuild/src/compiled/00/64/NPlayerGuiCDrawRenown_ClearPrimitivesIfNecessary_0064427c.cpp: new local class CDrawRenown (no shared header)
+NOTE	rebuild/src/compiled/00/64/NPlayerGuiCDrawMorality_ClearPrimitivesIfNecessary_00644295.cpp: new local class CDrawMorality (no shared header)

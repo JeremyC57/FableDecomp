@@ -31259,3 +31259,11 @@ address	symbol	status	leaf_given
 006431e0	??$fill@PAW4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@0ABW412@@Z	MATCH	??$fill@PAW4MinimapTheme@CMinimapData@@W412@@std@@YIXPAW4MinimapTheme@CMinimapData@@0ABW412@@Z
 00643430	??$uninitialized_fill_n@PAW4MinimapTheme@CMinimapData@@IW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@IABW412@@Z	MATCH	??$uninitialized_fill_n@PAW4MinimapTheme@CMinimapData@@IW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@IABW412@@Z
 006433d0	??$__uninitialized_copy@PAW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAW4MinimapTheme@CMinimapData@@PAW412@@std@@YIPAW4MinimapTheme@CMinimapData@@PAW412@00ABU__false_type@0@@Z
+0087bbd0	?IsShortenOnOcclusion@CScriptedControl@NCameraModes@@UBE_NXZ	RELOCATION_MATCH	?IsShortenOnOcclusion@CScriptedControl@NCameraModes@@UBE_NXZ
+0087bbe0	?IsStretchAroundHero@CScriptedControl@NCameraModes@@UBE_NXZ	RELOCATION_MATCH	?IsStretchAroundHero@CScriptedControl@NCameraModes@@UBE_NXZ
+0064427c	?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ
+00644295	?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ
+00733200	?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+007f4e70	?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0097c730	?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ	RELOCATION_MATCH	?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ
+00a42810	?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ	RELOCATION_MATCH	?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ

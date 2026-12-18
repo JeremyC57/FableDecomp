@@ -1,0 +1,9 @@
+0087bbd0	??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ	listed: unbooked, unreached
+0087bbe0	??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ	listed: unbooked, unreached
+0064427c	??C?$CCountedPointer@VCStatBar@NPlayerGui@@@@QBEPAVCStatBar@NPlayerGui@@XZ	listed: unbooked, unreached
+0064427c	?IsNull@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QBE_NXZ	listed: unbooked, unreached
+00644295	??C?$CCountedPointer@VCStatBar@NPlayerGui@@@@QBEPAVCStatBar@NPlayerGui@@XZ	listed: unbooked, unreached
+00644295	?IsNull@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QBE_NXZ	listed: unbooked, unreached
+00a42810	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ	listed: unbooked, unreached
+00a42810	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	listed: unbooked, unreached
+00a42810	?IsNull@?$CCountedPointer@VCLipSyncSampleData@@@@QBE_NXZ	listed: unbooked, unreached

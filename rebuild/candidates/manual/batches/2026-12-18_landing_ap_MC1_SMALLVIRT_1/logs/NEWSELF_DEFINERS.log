@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 15881 landed candidate objects
+orphan check: symbol cache 15876 hits, 5 compiled ($S/orphan_cache)
+  ?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsShortenOnOcclusion@CScriptedControl@NCameraModes@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsStretchAroundHero@CScriptedControl@NCameraModes@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared

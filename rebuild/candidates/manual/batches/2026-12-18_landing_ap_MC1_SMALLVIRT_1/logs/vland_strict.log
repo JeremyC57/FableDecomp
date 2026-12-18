@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0087bbd0   MATCH            PASS   IsShortenOnOcclusion
+0087bbe0   MATCH            PASS   IsStretchAroundHero
+0064427c   MATCH            PASS   ClearPrimitivesIfNecessary
+00644295   MATCH            PASS   ClearPrimitivesIfNecessary
+00733200   MATCH            PASS   DrawPreparePrimitivesForRendering
+007f4e70   MATCH            PASS   DrawPreparePrimitivesForRendering
+0097c730   MATCH            PASS   GetType
+00a42810   RELOCATION_MATCH PASS   IsResourceLoaded
+
+WINS: 8
+  0087bbd0 MATCH NCameraModes::CScriptedControl::?IsShortenOnOcclusion@CScriptedControl@NCameraModes@@UBE_NXZ
+  0087bbe0 MATCH NCameraModes::CScriptedControl::?IsStretchAroundHero@CScriptedControl@NCameraModes@@UBE_NXZ
+  0064427c MATCH NPlayerGui::CDrawRenown::?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ
+  00644295 MATCH NPlayerGui::CDrawMorality::?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ
+  00733200 MATCH CTCCombat::?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  007f4e70 MATCH CTCStockItem::?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0097c730 MATCH NEntityEvents::CEventCreatureCharging::?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ
+  00a42810 RELOCATION_MATCH CLipSyncDataBankEntry::CData::?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ

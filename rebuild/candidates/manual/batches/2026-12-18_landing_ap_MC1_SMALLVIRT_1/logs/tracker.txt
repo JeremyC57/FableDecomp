@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	0064427c	-	->	agree_pdb	1	?ClearPrimitivesIfNecessary@CDrawRenown@NPlayerGui@@UAEXXZ
+MOVE	00644295	-	->	agree_pdb	1	?ClearPrimitivesIfNecessary@CDrawMorality@NPlayerGui@@UAEXXZ
+MOVE	00733200	-	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	007f4e70	-	->	agree_pdb	1	?DrawPreparePrimitivesForRendering@CTCStockItem@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+MOVE	0087bbd0	-	->	agree_pdb	1	?IsShortenOnOcclusion@CScriptedControl@NCameraModes@@UBE_NXZ
+MOVE	0087bbe0	-	->	agree_pdb	1	?IsStretchAroundHero@CScriptedControl@NCameraModes@@UBE_NXZ
+MOVE	0097c730	-	->	agree_pdb	1	?GetType@CEventCreatureCharging@NEntityEvents@@UBE?AW4EEventType@2@XZ
+MOVE	00a42810	-	->	agree_pdb	1	?IsResourceLoaded@CData@CLipSyncDataBankEntry@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

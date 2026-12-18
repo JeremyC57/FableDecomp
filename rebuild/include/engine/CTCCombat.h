@@ -32,6 +32,12 @@ void SetStruck(const NHitLocations::CHitLocation&,CHitParameters&);void OnHit(co
 public:
  static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_COMBAT; }
  bool IsAbleToBeKnockedDown() const;
+#ifdef FABLE_RETAIL_CTCCOMBAT_DRAWPREPARE
+ // Add-only opt-in (missing-code kit MC1_SMALLVIRT_1, row 0x00733200): Ego_r.pdb / FableWin.pdb
+ // ?DrawPreparePrimitivesForRendering@CTCCombat@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot 11 override (retail vtable
+ // 0x0126724C slot 11 = 0x00733200, rtti-vtables.tsv). Declaration only: no layout change, no new slot.
+ virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);   // 11 0x00733200
+#endif
 #ifdef FABLE_RETAIL_COMBAT_BLOCK_ADDITION_PASS33
  void AddThingToAlwaysBlock(const CThing* thing);
 #endif

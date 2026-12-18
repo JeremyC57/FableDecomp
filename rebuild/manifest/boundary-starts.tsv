@@ -608,3 +608,11 @@ address	module	name	length	evidence
 006431e0	std	fill	31	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x0064374D, 0x006437A7); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
 00643430	std	uninitialized_fill_n	34	MC2_MMVEC_1: called from _M_fill_insert 0x006436C0 (0x00643766); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
 006433d0	std	__uninitialized_copy	38	MC2_MMVEC_1: called only from _M_fill_insert 0x006436C0 (0x00643718, 0x00643786); inside the manifest gap of the previous row; extent = ret + int3 padding to the next start
+0087bbd0	NCameraModes::CScriptedControl	IsShortenOnOcclusion	11	MC1_SMALLVIRT_1: CScriptedControl vtable 0x0125C58C slot 6 points here; 11 byte(s) to the final ret/jmp, int3 padding or the next row after
+0087bbe0	NCameraModes::CScriptedControl	IsStretchAroundHero	11	MC1_SMALLVIRT_1: CScriptedControl vtable 0x0125C58C slot 8 points here; 11 byte(s) to the final ret/jmp, int3 padding or the next row after
+0064427c	NPlayerGui::CDrawRenown	ClearPrimitivesIfNecessary	25	MC1_SMALLVIRT_1: CDrawRenown vtable 0x0125A550 slot 0 points here; 25 byte(s) to the final ret/jmp, int3 padding or the next row after
+00644295	NPlayerGui::CDrawMorality	ClearPrimitivesIfNecessary	25	MC1_SMALLVIRT_1: CDrawMorality vtable 0x0125A55C slot 0 points here; 25 byte(s) to the final ret/jmp, int3 padding or the next row after
+00733200	CTCCombat	DrawPreparePrimitivesForRendering	3	MC1_SMALLVIRT_1: CTCCombat vtable slot at 0x01267278 points here; 3 byte(s) to the final ret/jmp, int3 padding or the next row after
+007f4e70	CTCStockItem	DrawPreparePrimitivesForRendering	3	MC1_SMALLVIRT_1: CTCStockItem vtable slot at 0x01240C48 points here; 3 byte(s) to the final ret/jmp, int3 padding or the next row after
+0097c730	NEntityEvents::CEventCreatureCharging	GetType	6	MC1_SMALLVIRT_1: CEventCreatureCharging vtable 0x012989D4 slot 1 points here; 6 byte(s) to the final ret/jmp, int3 padding or the next row after
+00a42810	CLipSyncDataBankEntry::CData	IsResourceLoaded	29	MC1_SMALLVIRT_1: CLipSyncDataBankEntry::CData vtable slot at 0x0129D3B4 points here; 29 byte(s) to the final ret/jmp, int3 padding or the next row after
