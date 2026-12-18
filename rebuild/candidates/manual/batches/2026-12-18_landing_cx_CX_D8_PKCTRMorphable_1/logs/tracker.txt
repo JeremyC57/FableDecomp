@@ -1,0 +1,27 @@
+moves 24 expected 24
+
+MOVE	00c17d90	standin	->	agree_descriptive	1	?Reserve@PKCTRMorphable@@UAEXJ@Z
+MOVE	00c17e60	standin	->	agree_descriptive	1	?Add@PKCTRMorphable@@UAEXPAX0@Z
+MOVE	00c17f30	standin	->	agree_descriptive	1	?Remove@PKCTRMorphable@@UAEXPAX0@Z
+MOVE	00c18000	standin	->	agree_descriptive	1	?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z
+MOVE	00c180d0	standin	->	agree_descriptive	1	?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z
+MOVE	00c181a0	standin	->	agree_descriptive	1	?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z
+MOVE	00c18270	standin	->	agree_descriptive	1	?GetCount@PKCTRMorphable@@UAEJXZ
+MOVE	00c18340	standin	->	agree_descriptive	1	?GetFirst@PKCTRMorphable@@UAEPAXXZ
+MOVE	00c18410	standin	->	agree_descriptive	1	?GetLast@PKCTRMorphable@@UAEPAXXZ
+MOVE	00c184e0	standin	->	agree_descriptive	1	?ForEach@PKCTRMorphable@@UAEXPAX@Z
+MOVE	00c186d0	standin	->	agree_descriptive	1	?IsArray@PKCTRMorphable@@UAEHXZ
+MOVE	00c187a0	standin	->	agree_descriptive	1	?IsTree@PKCTRMorphable@@UAEHXZ
+MOVE	01211f47	standin	->	agree_std	1	?Reserve@PKCTRMorphable@@UAEXJ@Z
+MOVE	01211f59	standin	->	agree_std	1	?Add@PKCTRMorphable@@UAEXPAX0@Z
+MOVE	01211f6b	standin	->	agree_std	1	?Remove@PKCTRMorphable@@UAEXPAX0@Z
+MOVE	01211f7d	standin	->	agree_std	1	?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z
+MOVE	01211f8f	standin	->	agree_std	1	?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z
+MOVE	01211fa1	standin	->	agree_std	1	?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z
+MOVE	01211fb3	standin	->	agree_std	1	?GetCount@PKCTRMorphable@@UAEJXZ
+MOVE	01211fc5	standin	->	agree_std	1	?GetFirst@PKCTRMorphable@@UAEPAXXZ
+MOVE	01211fd7	standin	->	agree_std	1	?GetLast@PKCTRMorphable@@UAEPAXXZ
+MOVE	01211fe9	standin	->	agree_std	1	?ForEach@PKCTRMorphable@@UAEXPAX@Z
+MOVE	0121202b	standin	->	agree_std	1	?IsArray@PKCTRMorphable@@UAEHXZ
+MOVE	0121203d	standin	->	agree_std	1	?IsTree@PKCTRMorphable@@UAEHXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

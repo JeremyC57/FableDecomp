@@ -1,11 +1,35 @@
-// CUnprovenMorphableHandle_00C185B0::Slot4(argument) -- report a missing implementation and forward to the matching interface slot.
-// Leaf: ?Slot4@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z
+// PKCTRMorphable::Reserve forwards slot 4 of the retail table at 0x012B2DEC.
+// Leaf: ?Reserve@PKCTRMorphable@@UAEXJ@Z
 // Flags: /EHsc
-// Identity: descriptive; own virtualtarget in fourteen-slot derived vtable012B2DEC slot4 delegates same slot on Implementation+4; own diagnostic original filename .\PKCTRMorphable.cpp line74 and exact misspelling Error: NULL implimentation; related constructor00C185B0 proves original polymorphic base at0 with actual dtor00C17AD0 writing abstract fourteen-pure-slot basevtable012B2DB0. Original owner/interface/API names and parameter/return source types unproven; explicit void-pointer ABI projection only. Actual CString operator<<text00C0DEC0/long00C0DF00, destructor00C0BA40, CDebugBreak00C16750, _afxPchNil0139C900 and g_pfnAssertHook0143BB2C established existing libpk family.
-// Layout: genuine fourteen-slot abstract base and derived implementation-pointer+4, avoiding opaque fake vptr. Unknown unused slot signatures remain explicitly descriptive projections; only selected slot is called. No shared libpk header. Scoped real CString temporary is destroyed before empty debug-break temporary; after reporting implementation is re-read, preserving callback repair behavior.
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
-class CUnprovenMorphableInterface_012B2DB0{public:virtual void Slot0()=0;virtual void Slot1()=0;virtual void Slot2()=0;virtual void Slot3()=0;virtual void Slot4 (void*)=0;virtual void Slot5()=0;virtual void Slot6()=0;virtual void Slot7()=0;virtual void Slot8()=0;virtual void Slot9 (void*)=0;virtual void Slot10()=0;virtual void Slot11()=0;virtual void Slot12()=0;virtual void Slot13 (void*)=0;};class CUnprovenMorphableHandle_00C185B0:public CUnprovenMorphableInterface_012B2DB0{public:CUnprovenMorphableInterface_012B2DB0* Implementation;virtual void Slot4(void*);};void CUnprovenMorphableHandle_00C185B0::Slot4(void* argument){if(!Implementation){{CString text;text << ".\\PKCTRMorphable.cpp" << "(" << (long)74 << ") : " << "Error: NULL implimentation" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}Implementation->Slot4(argument);}
+// The diagnostic at PKCTRMorphable.cpp line 74 precedes the call on the implementation at +4.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#include "libpk/PKCTRMorphable.h"
+
+extern char* _afxPchNil;
+typedef void (__fastcall* AssertHook)(const char*);
+extern AssertHook g_pfnAssertHook;
+
+class CString {
+public:
+    char* m_pchData;
+    CString() : m_pchData(_afxPchNil) { }
+    ~CString();
+    CString& __fastcall operator<<(const char*);
+    CString& __fastcall operator<<(long);
+};
+
+struct CDebugBreak { CDebugBreak(); };
+
+void PKCTRMorphable::Reserve(long count)
+{
+    if (!Implementation) {
+        {
+            CString text;
+            text << ".\\PKCTRMorphable.cpp" << "(" << 74L << ") : " << "Error: NULL implimentation" << "\n";
+            if (g_pfnAssertHook)
+                g_pfnAssertHook(text.m_pchData);
+        }
+        CDebugBreak();
+    }
+    Implementation->Reserve(count);
+}

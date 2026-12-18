@@ -1,0 +1,12 @@
+?Add@PKCTRMorphable@@UAEXPAX0@Z
+?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z
+?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z
+?ForEach@PKCTRMorphable@@UAEXPAX@Z
+?GetCount@PKCTRMorphable@@UAEJXZ
+?GetFirst@PKCTRMorphable@@UAEPAXXZ
+?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z
+?GetLast@PKCTRMorphable@@UAEPAXXZ
+?IsArray@PKCTRMorphable@@UAEHXZ
+?IsTree@PKCTRMorphable@@UAEHXZ
+?Remove@PKCTRMorphable@@UAEXPAX0@Z
+?Reserve@PKCTRMorphable@@UAEXJ@Z

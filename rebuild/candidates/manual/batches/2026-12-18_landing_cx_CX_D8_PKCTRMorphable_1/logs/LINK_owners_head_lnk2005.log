@@ -1,0 +1,12 @@
+01211f47.obj : error LNK2005: "public: virtual void __thiscall CUnprovenMorphableHandle_00C185B0::Slot4(void *)" (?Slot4@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z) already defined in 00c17d90.obj
+01211f59.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot05(long,long)" (?Slot05@CMorphableNode_00c185b0@@UAEXJJ@Z) already defined in 00c17e60.obj
+01211f6b.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot06(long,long)" (?Slot06@CMorphableNode_00c185b0@@UAEXJJ@Z) already defined in 00c17f30.obj
+01211f7d.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot07(long,long)" (?Slot07@CMorphableNode_00c185b0@@UAEXJJ@Z) already defined in 00c18000.obj
+01211f8f.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot08(long,long)" (?Slot08@CMorphableNode_00c185b0@@UAEXJJ@Z) already defined in 00c180d0.obj
+01211fa1.obj : error LNK2005: "public: virtual void __thiscall CUnprovenMorphableHandle_00C185B0::Slot9(void *)" (?Slot9@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z) already defined in 00c181a0.obj
+01211fb3.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot10(void)" (?Slot10@CMorphableNode_00c185b0@@UAEXXZ) already defined in 00c18270.obj
+01211fc5.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot11(void)" (?Slot11@CMorphableNode_00c185b0@@UAEXXZ) already defined in 00c18340.obj
+01211fd7.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot12(void)" (?Slot12@CMorphableNode_00c185b0@@UAEXXZ) already defined in 00c18410.obj
+01211fe9.obj : error LNK2005: "public: virtual void __thiscall CUnprovenMorphableHandle_00C185B0::Slot13(void *)" (?Slot13@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z) already defined in 00c184e0.obj
+0121202b.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot00(void)" (?Slot00@CMorphableNode_00c185b0@@UAEXXZ) already defined in 00c186d0.obj
+0121203d.obj : error LNK2005: "public: virtual void __thiscall CMorphableNode_00c185b0::Slot01(void)" (?Slot01@CMorphableNode_00c185b0@@UAEXXZ) already defined in 00c187a0.obj

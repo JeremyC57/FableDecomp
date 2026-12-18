@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15731 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Slot00@CMorphableNode_00c185b0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Slot01@CMorphableNode_00c185b0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Slot05@CMorphableNode_00c185b0@@UAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Slot06@CMorphableNode_00c185b0@@UAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Slot07@CMorphableNode_00c185b0@@UAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Slot08@CMorphableNode_00c185b0@@UAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Slot10@CMorphableNode_00c185b0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Slot11@CMorphableNode_00c185b0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Slot12@CMorphableNode_00c185b0@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Slot13@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Slot4@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Slot9@CUnprovenMorphableHandle_00C185B0@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

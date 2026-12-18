@@ -1,13 +1,10 @@
-// CMorphableNode_00c185b0::Slot05(long a, long b) -- libpk PKCTRMorphable.cpp forwarder: log "Error: NULL implimentation" (line 80) when there is no implementation, then forward to its slot 5
-// Leaf: ?Slot05@CMorphableNode_00c185b0@@UAEXJJ@Z
+// PKCTRMorphable::Add forwards slot 5 of the retail table at 0x012B2DEC.
+// Leaf: ?Add@PKCTRMorphable@@UAEXPAX0@Z
 // Flags: /EHsc
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00c17e60, 206 bytes, thiscall, `ret 8`, EH-framed (handler 0x01211F61).
-// Identity (descriptive): slot 5 of vtable 0x012B2DEC (entry 0x012B2E00), the vtable the landed constructor CMorphableNode_00c185b0 0x00C185B0 stores (PKCTRMorphable.cpp, libpk: no PDB, no RTTI); it logs line 80 of .\PKCTRMorphable.cpp and calls slot 5 (+0x14) of the +4 implementation with both arguments; class and implementation keep the landed constructor's descriptive names, the method is named by its slot.
-// Callees: the log line's chained `__fastcall` appenders 0x00C0DEC0 (text) / 0x00C0DF00 (number), its destructor 0x00C0BA40,
-//   the trace temporary 0x00C16750; globals: the shared buffer 0x0139C900, the sink 0x0143BB2C (spellings of the landed
-//   twin CAutoDeletePointer::GetChecked 0x00C09920 / PKCAutoFile::GetChecked 0x00C31DB0).
-// Shape (family L121): the twin's log block (state 0 -> -1, the trace temporary on a dead frame byte), then the
-//   implementation's virtual called with the two arguments.
+// The diagnostic at PKCTRMorphable.cpp line 80 precedes the call on the implementation at +4.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#include "libpk/PKCTRMorphable.h"
+
 class CString { public:
     char* m_pBuffer;
     CString(char* buffer) : m_pBuffer(buffer) { }
@@ -19,28 +16,9 @@ struct CDebugBreak { CDebugBreak(); };                     // 0x00C16750
 extern char* _afxPchNil;                               // 0x0139C900
 extern void (__fastcall* g_pfnErrorReport)(const char*);   // 0x0143BB2C
 
-struct CNodeBase_00c185b0 {                                // the implementation (tree or flat node)
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05(long a, long b);                // slot 5 (+0x14)
-};
-
-struct CMorphableNode_00c185b0 {                           // vtable 0x012B2DEC, 8 bytes
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05(long a, long b);                // slot 5 (vtable entry 0x012B2E00)
-    CNodeBase_00c185b0* m_pNode;                           // +4
-};
-
-void CMorphableNode_00c185b0::Slot05(long a, long b)
+void PKCTRMorphable::Add(void* owner, void* item)
 {
-    if (m_pNode == 0) {
+    if (Implementation == 0) {
         {
             CString s(_afxPchNil);
             s << ".\\PKCTRMorphable.cpp" << "(" << 80 << ") : " << "Error: NULL implimentation" << "\n";
@@ -49,5 +27,5 @@ void CMorphableNode_00c185b0::Slot05(long a, long b)
         }
         CDebugBreak();
     }
-    m_pNode->Slot05(a, b);
+    Implementation->Add(owner, item);
 }

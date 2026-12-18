@@ -1,9 +1,120 @@
+// Exercise the landed unit, including the return path after the diagnostic hook repairs the implementation.
 #include <stdio.h>
 #include <string.h>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-extern char* _afxPchNil;typedef void(__fastcall* AssertHook)(const char*);extern AssertHook g_pfnAssertHook;
-class CString{public:char* m_pchData;CString():m_pchData(_afxPchNil){}~CString();CString& __fastcall operator<<(const char*);CString& __fastcall operator<<(long);};struct CDebugBreak{CDebugBreak();};
-class CUnprovenMorphableInterface_012B2DB0{public:virtual void Slot0()=0;virtual void Slot1()=0;virtual void Slot2()=0;virtual void Slot3()=0;virtual void Slot4 (void*)=0;virtual void Slot5()=0;virtual void Slot6()=0;virtual void Slot7()=0;virtual void Slot8()=0;virtual void Slot9 (void*)=0;virtual void Slot10()=0;virtual void Slot11()=0;virtual void Slot12()=0;virtual void Slot13 (void*)=0;};class CUnprovenMorphableHandle_00C185B0:public CUnprovenMorphableInterface_012B2DB0{public:CUnprovenMorphableInterface_012B2DB0* Implementation;virtual void Slot13(void*);};void CUnprovenMorphableHandle_00C185B0::Slot13(void* argument){if(!Implementation){{CString text;text << ".\\PKCTRMorphable.cpp" << "(" << (long)128 << ") : " << "Error: NULL implimentation" << "\n";if(g_pfnAssertHook)g_pfnAssertHook(text.m_pchData);}CDebugBreak();}Implementation->Slot13(argument);}
-char* _afxPchNil=(char*)"";AssertHook g_pfnAssertHook;static int bad,invoked,destroyed,broken,logged;static void* expectedArg;static char built[512];static CUnprovenMorphableHandle_00C185B0* expectedOwner;static CUnprovenMorphableInterface_012B2DB0* repair;CString& CString::operator<<(const char* p){if(m_pchData==_afxPchNil)built[0]=0;strcat(built,p);m_pchData=built;return *this;}CString& CString::operator<<(long n){char b[32];sprintf(b,"%ld",n);return (*this)<<b;}CString::~CString(){++destroyed;}CDebugBreak::CDebugBreak(){if(destroyed!=broken+1)bad=1;++broken;expectedOwner->Implementation=repair;}static void __fastcall Log(const char* p){++logged;if(strcmp(p,".\\PKCTRMorphable.cpp(128) : Error: NULL implimentation\n"))bad=1;}class Impl:public CUnprovenMorphableInterface_012B2DB0{public:virtual void Slot0(){}virtual void Slot1(){}virtual void Slot2(){}virtual void Slot3(){}virtual void Slot4 (void* argument){}virtual void Slot5(){}virtual void Slot6(){}virtual void Slot7(){}virtual void Slot8(){}virtual void Slot9 (void* argument){}virtual void Slot10(){}virtual void Slot11(){}virtual void Slot12(){}virtual void Slot13 (void* argument){if(argument!=expectedArg)bad=1;++invoked;}};class Owner:public CUnprovenMorphableHandle_00C185B0{public:virtual void Slot0(){}virtual void Slot1(){}virtual void Slot2(){}virtual void Slot3(){}virtual void Slot4 (void*){}virtual void Slot5(){}virtual void Slot6(){}virtual void Slot7(){}virtual void Slot8(){}virtual void Slot9 (void*){}virtual void Slot10(){}virtual void Slot11(){}virtual void Slot12(){}};int main(){Owner owner;Impl impl;expectedOwner=&owner;repair=&impl;int value;expectedArg=&value;owner.Implementation=&impl;g_pfnAssertHook=Log;owner.Slot13(&value);if(invoked!=1 || logged || broken || destroyed || bad)goto fail;owner.Implementation=0;owner.Slot13(&value);if(invoked!=2 || logged!=1 || broken!=1 || destroyed!=1 || bad)goto fail;g_pfnAssertHook=0;owner.Implementation=0;owner.Slot13(&value);if(invoked!=3 || logged!=1 || broken!=2 || destroyed!=2 || bad)goto fail;puts("01211fe9_TEST PASS");return 0;fail:puts("00c184e0_TEST FAIL");return 1;}
+#include "../src/compiled/00/c1/CUnprovenMorphableHandle00C185B0_Slot13_00c184e0.cpp"
+
+char* _afxPchNil = (char*)"";
+AssertHook g_pfnAssertHook;
+static PKCTRMorphable* receiver;
+static PKCContainer_00c17b70* repair;
+static char message[128];
+static int calls, logged, breaks, destroyed, bad;
+static int value;
+
+CString& CString::operator<<(const char* text)
+{
+    if (m_pchData == _afxPchNil)
+        message[0] = 0;
+    strcat(message, text);
+    m_pchData = message;
+    return *this;
+}
+
+CString& CString::operator<<(long number)
+{
+    char buffer[32];
+    sprintf(buffer, "%ld", number);
+    return *this << buffer;
+}
+
+CString::~CString()
+{
+    ++destroyed;
+}
+
+CDebugBreak::CDebugBreak()
+{
+    if (destroyed != breaks + 1)
+        bad = 1;
+    ++breaks;
+    receiver->Implementation = repair;
+}
+
+static void __fastcall Log(const char* text)
+{
+    ++logged;
+    if (strcmp(text, ".\\PKCTRMorphable.cpp(128) : Error: NULL implimentation\n"))
+        bad = 1;
+}
+
+// Complete both fixture vtables. Dispatch to a different slot fails the test.
+PKCTRMorphable::PKCTRMorphable(long) : Implementation(0) { }
+PKCTRMorphable::~PKCTRMorphable() { }
+PKCContainer_00c17b70::~PKCContainer_00c17b70() { }
+int PKCTRMorphable::IsArray() { bad = 1; return 0; }
+int PKCTRMorphable::IsTree() { bad = 1; return 0; }
+void PKCTRMorphable::MorphToArray(void*) { bad = 1; }
+void PKCTRMorphable::MorphToTree(void*) { bad = 1; }
+void PKCTRMorphable::Reserve(long) { bad = 1; }
+void PKCTRMorphable::Add(void*, void*) { bad = 1; }
+void PKCTRMorphable::Remove(void*, void*) { bad = 1; }
+void* PKCTRMorphable::Find(void*, const void*) { bad = 1; return 0; }
+void* PKCTRMorphable::FindByKey(void*, const void*) { bad = 1; return 0; }
+void* PKCTRMorphable::GetItemByIndex(long) { bad = 1; return 0; }
+long PKCTRMorphable::GetCount() { bad = 1; return 0; }
+void* PKCTRMorphable::GetFirst() { bad = 1; return 0; }
+void* PKCTRMorphable::GetLast() { bad = 1; return 0; }
+int PKCContainer_00c17b70::IsArray() { bad = 1; return 0; }
+int PKCContainer_00c17b70::IsTree() { bad = 1; return 0; }
+void PKCContainer_00c17b70::MorphToArray(void*) { bad = 1; }
+void PKCContainer_00c17b70::MorphToTree(void*) { bad = 1; }
+void PKCContainer_00c17b70::Reserve(long) { bad = 1; }
+void PKCContainer_00c17b70::Add(void*, void*) { bad = 1; }
+void PKCContainer_00c17b70::Remove(void*, void*) { bad = 1; }
+void* PKCContainer_00c17b70::Find(void*, const void*) { bad = 1; return 0; }
+void* PKCContainer_00c17b70::FindByKey(void*, const void*) { bad = 1; return 0; }
+void* PKCContainer_00c17b70::GetItemByIndex(long) { bad = 1; return 0; }
+long PKCContainer_00c17b70::GetCount() { bad = 1; return 0; }
+void* PKCContainer_00c17b70::GetFirst() { bad = 1; return 0; }
+void* PKCContainer_00c17b70::GetLast() { bad = 1; return 0; }
+
+void PKCContainer_00c17b70::ForEach(void* argument)
+{
+    if (argument != &value)
+        bad = 1;
+    ++calls;
+}
+
+static bool CheckForwarding()
+{
+    PKCTRMorphable owner(0);
+    PKCContainer_00c17b70 impl;
+    receiver = &owner;
+    repair = &impl;
+    g_pfnAssertHook = Log;
+
+    owner.Implementation = &impl;
+    owner.ForEach(&value);
+    if (bad || calls != 1 || destroyed || breaks || logged)
+        return false;
+
+    owner.Implementation = 0;
+    owner.ForEach(&value);
+    if (bad || calls != 2 || destroyed != 1 || breaks != 1 || logged != 1)
+        return false;
+
+    g_pfnAssertHook = 0;
+    owner.Implementation = 0;
+    owner.ForEach(&value);
+    return !bad && calls == 3 && destroyed == 2 && breaks == 2 && logged == 1;
+}
+
+int main()
+{
+    if (!CheckForwarding()) {
+        puts("01211fe9_TEST FAIL");
+        return 1;
+    }
+    puts("01211fe9_TEST PASS");
+    return 0;
+}

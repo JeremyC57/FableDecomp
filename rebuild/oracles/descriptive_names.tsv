@@ -2839,3 +2839,15 @@ address	symbol	basis	note
 00c30ca0	?TransferAllFrom@CLoadLog@@UAEXPAV?$PKCTRList@UCLoadMessage@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
 00c3aeb0	?TransferAllFrom@CDriverIndexList@@UAEXPAV?$PKCTRList@USDriverIndexNode@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
 00c3b440	?TransferAllFrom@CSampleIndexMap@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c186d0	?IsArray@PKCTRMorphable@@UAEHXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c187a0	?IsTree@PKCTRMorphable@@UAEHXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c17d90	?Reserve@PKCTRMorphable@@UAEXJ@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c17e60	?Add@PKCTRMorphable@@UAEXPAX0@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c17f30	?Remove@PKCTRMorphable@@UAEXPAX0@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c18000	?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c180d0	?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c181a0	?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c18270	?GetCount@PKCTRMorphable@@UAEJXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c18340	?GetFirst@PKCTRMorphable@@UAEPAXXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c18410	?GetLast@PKCTRMorphable@@UAEPAXXZ	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence
+00c184e0	?ForEach@PKCTRMorphable@@UAEXPAX@Z	one-source:libpk/PKCTRMorphable.h and retail table 012b2dec	no PDB / RTTI name found; insufficient naming evidence

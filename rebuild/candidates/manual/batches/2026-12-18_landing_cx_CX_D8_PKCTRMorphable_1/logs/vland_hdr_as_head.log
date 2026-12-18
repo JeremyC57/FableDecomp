@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00c17d90   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c17d90   WARN STANDIN_LEAF ?Reserve@PKCTRMorphable@@UAEXJ@Z (catalog CUnprovenMorphableHandle_00C185B0::Slot4; names another function)
+00c17d90   RELOCATION_MATCH PASS   Slot4
+00c17e60   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c17e60   WARN STANDIN_LEAF ?Add@PKCTRMorphable@@UAEXPAX0@Z (catalog CMorphableNode_00c185b0::Slot05; names another function)
+00c17e60   RELOCATION_MATCH PASS   Slot05
+00c17f30   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c17f30   WARN STANDIN_LEAF ?Remove@PKCTRMorphable@@UAEXPAX0@Z (catalog CMorphableNode_00c185b0::Slot06; names another function)
+00c17f30   RELOCATION_MATCH PASS   Slot06
+00c18000   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c18000   WARN STANDIN_LEAF ?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z (catalog CMorphableNode_00c185b0::Slot07; names another function)
+00c18000   RELOCATION_MATCH PASS   Slot07
+00c180d0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c180d0   WARN STANDIN_LEAF ?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z (catalog CMorphableNode_00c185b0::Slot08; names another function)
+00c180d0   RELOCATION_MATCH PASS   Slot08
+00c181a0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c181a0   WARN STANDIN_LEAF ?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z (catalog CUnprovenMorphableHandle_00C185B0::Slot9; names another function)
+00c181a0   RELOCATION_MATCH PASS   Slot9
+00c18270   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c18270   WARN STANDIN_LEAF ?GetCount@PKCTRMorphable@@UAEJXZ (catalog CMorphableNode_00c185b0::Slot10; names another function)
+00c18270   RELOCATION_MATCH PASS   Slot10
+00c18340   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c18340   WARN STANDIN_LEAF ?GetFirst@PKCTRMorphable@@UAEPAXXZ (catalog CMorphableNode_00c185b0::Slot11; names another function)
+00c18340   RELOCATION_MATCH PASS   Slot11
+00c18410   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c18410   WARN STANDIN_LEAF ?GetLast@PKCTRMorphable@@UAEPAXXZ (catalog CMorphableNode_00c185b0::Slot12; names another function)
+00c18410   RELOCATION_MATCH PASS   Slot12
+00c184e0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c184e0   WARN STANDIN_LEAF ?ForEach@PKCTRMorphable@@UAEXPAX@Z (catalog CUnprovenMorphableHandle_00C185B0::Slot13; names another function)
+00c184e0   RELOCATION_MATCH PASS   Slot13
+00c186d0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c186d0   WARN STANDIN_LEAF ?IsArray@PKCTRMorphable@@UAEHXZ (catalog CMorphableNode_00c185b0::Slot00; names another function)
+00c186d0   RELOCATION_MATCH PASS   Slot00
+00c187a0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c187a0   WARN STANDIN_LEAF ?IsTree@PKCTRMorphable@@UAEHXZ (catalog CMorphableNode_00c185b0::Slot01; names another function)
+00c187a0   RELOCATION_MATCH PASS   Slot01
+01211f47   RELOCATION_MATCH PASS   Unwind@01211f47
+01211f59   RELOCATION_MATCH PASS   Unwind@01211f59
+01211f6b   RELOCATION_MATCH PASS   Unwind@01211f6b
+01211f7d   RELOCATION_MATCH PASS   Unwind@01211f7d
+01211f8f   RELOCATION_MATCH PASS   Unwind@01211f8f
+01211fa1   RELOCATION_MATCH PASS   Unwind@01211fa1
+01211fb3   RELOCATION_MATCH PASS   Unwind@01211fb3
+01211fc5   RELOCATION_MATCH PASS   Unwind@01211fc5
+01211fd7   RELOCATION_MATCH PASS   Unwind@01211fd7
+01211fe9   RELOCATION_MATCH PASS   Unwind@01211fe9
+0121202b   RELOCATION_MATCH PASS   Unwind@0121202b
+0121203d   RELOCATION_MATCH PASS   Unwind@0121203d
+
+WINS: 24
+  00c17d90 RELOCATION_MATCH CUnprovenMorphableHandle_00C185B0::?Reserve@PKCTRMorphable@@UAEXJ@Z
+  00c17e60 RELOCATION_MATCH CMorphableNode_00c185b0::?Add@PKCTRMorphable@@UAEXPAX0@Z
+  00c17f30 RELOCATION_MATCH CMorphableNode_00c185b0::?Remove@PKCTRMorphable@@UAEXPAX0@Z
+  00c18000 RELOCATION_MATCH CMorphableNode_00c185b0::?Find@PKCTRMorphable@@UAEPAXPAXPBX@Z
+  00c180d0 RELOCATION_MATCH CMorphableNode_00c185b0::?FindByKey@PKCTRMorphable@@UAEPAXPAXPBX@Z
+  00c181a0 RELOCATION_MATCH CUnprovenMorphableHandle_00C185B0::?GetItemByIndex@PKCTRMorphable@@UAEPAXJ@Z
+  00c18270 RELOCATION_MATCH CMorphableNode_00c185b0::?GetCount@PKCTRMorphable@@UAEJXZ
+  00c18340 RELOCATION_MATCH CMorphableNode_00c185b0::?GetFirst@PKCTRMorphable@@UAEPAXXZ
+  00c18410 RELOCATION_MATCH CMorphableNode_00c185b0::?GetLast@PKCTRMorphable@@UAEPAXXZ
+  00c184e0 RELOCATION_MATCH CUnprovenMorphableHandle_00C185B0::?ForEach@PKCTRMorphable@@UAEXPAX@Z
+  00c186d0 RELOCATION_MATCH CMorphableNode_00c185b0::?IsArray@PKCTRMorphable@@UAEHXZ
+  00c187a0 RELOCATION_MATCH CMorphableNode_00c185b0::?IsTree@PKCTRMorphable@@UAEHXZ
+  01211f47 RELOCATION_MATCH _global::Unwind@01211f47
+  01211f59 RELOCATION_MATCH _global::Unwind@01211f59
+  01211f6b RELOCATION_MATCH _global::Unwind@01211f6b
+  01211f7d RELOCATION_MATCH _global::Unwind@01211f7d
+  01211f8f RELOCATION_MATCH _global::Unwind@01211f8f
+  01211fa1 RELOCATION_MATCH _global::Unwind@01211fa1
+  01211fb3 RELOCATION_MATCH _global::Unwind@01211fb3
+  01211fc5 RELOCATION_MATCH _global::Unwind@01211fc5
+  01211fd7 RELOCATION_MATCH _global::Unwind@01211fd7
+  01211fe9 RELOCATION_MATCH _global::Unwind@01211fe9
+  0121202b RELOCATION_MATCH _global::Unwind@0121202b
+  0121203d RELOCATION_MATCH _global::Unwind@0121203d
