@@ -19,6 +19,14 @@ _raw = (E('FABLE_LANE') or 'P1').upper()
 LANE = {'A': 'P1', 'C': 'P2', 'B': 'P3'}.get(_raw, _raw)
 if LANE not in PRODUCERS: raise SystemExit('p5cfg: FABLE_LANE %r is not one of P1 P2 P3 CODEX (or A B C)' % _raw)
 PLAN5_LANE = PRODUCERS[LANE]
+# PLAN7 (2026-12-18): two Claude producers cover the three Claude lanes. FABLE_LANE_ALSO names further Claude producers (P1 P2 P3, or
+# A B C) whose records, RESERVED lines and SHARED_ROWS lanes count as this producer's own in reserved.py. Units still come from the
+# producer's PLAN7 queue; work in flight in the other producer travels through FABLE_PAUSE_FILES (its inflight file) and the pending scan.
+ALSO = [{'A': 'P1', 'C': 'P2', 'B': 'P3'}.get(x, x) for x in (E('FABLE_LANE_ALSO') or '').upper().replace(',', ' ').split()]
+for _x in ALSO:
+    if _x not in ('P1', 'P2', 'P3') or LANE == 'CODEX': raise SystemExit('p5cfg: FABLE_LANE_ALSO %r: only P1 P2 P3, and not for CODEX' % _x)
+MINE = [LANE] + [x for x in ALSO if x != LANE]
+MINE5 = {PRODUCERS[x] for x in MINE}
 ROOT = os.path.abspath(E('FABLE_ROOT') or TOOLS_REPO)                # the worktree the tools read, edit and reset
 WORK = os.path.abspath(E('FABLE_P5_WORK') or os.path.join(TOOLS_REPO, 'work', 'pipeline5'))   # caches, kit work, gate logs (work/ is gitignored)
 KITS_OUT = os.path.abspath(E('FABLE_KITS_OUT') or os.path.join(WORK, 'kits'))
@@ -43,7 +51,7 @@ def queue_file(producer): return os.path.join(QUEUE, ('codex' if producer == 'CO
 
 def exports():
     """What the shell tools and subprocesses need, as a dict (S defaults to WORK: land_check.sh refuses to run without it)."""
-    return dict(FABLE_LANE=LANE, FABLE_ROOT=ROOT, FABLE_P5_WORK=WORK, FABLE_KITS_OUT=KITS_OUT, FABLE_PENDING=PENDING, FABLE_KIT_PREFIX=PREFIX,
+    return dict(FABLE_LANE=LANE, FABLE_LANE_ALSO=' '.join(ALSO), FABLE_ROOT=ROOT, FABLE_P5_WORK=WORK, FABLE_KITS_OUT=KITS_OUT, FABLE_PENDING=PENDING, FABLE_KIT_PREFIX=PREFIX,
                 FABLE_CENSUS_CACHE=CENSUS, CENSUS_CACHE=E('CENSUS_CACHE') or CENSUS, FABLE_GATE_SLOT=GATE_SLOT, FABLE_EXE=EXE,
                 FABLE_VC71_ENV=VC71_ENV, FABLE_REMOTE=REMOTE, FABLE_BRANCH=BRANCH, FABLE_PAUSE_FILES=' '.join(PAUSE_FILES),
                 FABLE_PENDING_SCAN=' '.join(PENDING_SCAN), FABLE_SCRATCH_OK='1' if SCRATCH_OK else '', S=E('S') or WORK)

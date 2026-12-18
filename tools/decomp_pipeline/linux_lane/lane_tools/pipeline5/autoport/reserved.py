@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """reserved.py: addresses the pipeline must not touch, for the producer in FABLE_LANE (PLAN6 TOOL-2: P1, P2, P3 or CODEX; the PLAN5
-letters A / C / B are aliases of P1 / P2 / P3).
+letters A / C / B are aliases of P1 / P2 / P3). FABLE_LANE_ALSO (PLAN7) adds further Claude producers whose records count as own.
   Ownership (who may stage an address):
   - plan6/queue/<producer>.tsv (P1.tsv, P2.tsv, P3.tsv, codex.tsv). Addresses listed in a line's addresses_or_count column (or its
     notes) belong to that producer. Every other unit (class:, group:, module:, tail:, closed:, and every unit of codex.tsv, which has
@@ -57,20 +57,20 @@ def _load():
     adr = {}; hdr = {}
     for l in open(P + '/RESERVED.tsv', errors='replace').read().splitlines()[1:]:
         q = l.split('\t')
-        if len(q) < 3 or q[2].upper() == L5: continue
+        if len(q) < 3 or q[2].upper() in C.MINE5: continue
         if q[0] in ('address', 'row'): adr.setdefault(q[1].lower(), 'plan5/RESERVED.tsv %s %s %s' % (q[0], q[2], q[3] if len(q) > 3 else ''))
         elif q[0] == 'header': hdr[q[1]] = 'plan5/RESERVED.tsv header %s' % q[2]
         else: raise SystemExit('reserved.py: unknown RESERVED kind %r' % q[0])
     own = owners()
     for a, (prod, src) in own.items():
-        if prod != LANE: adr.setdefault(a, 'producer %s: %s' % (prod, src))
+        if prod not in C.MINE: adr.setdefault(a, 'producer %s: %s' % (prod, src))
     for a, u, f in _assign('parked'):
         if a not in own: adr.setdefault(a, 'plan5/assign/parked/%s' % os.path.basename(f))
     sr = P + '/SHARED_ROWS.tsv'
     if os.path.exists(sr):
         for r in csv.DictReader(open(sr, errors='replace'), delimiter='\t'):
             lanes = [x.strip().upper() for x in (r.get('lanes') or '').split(',')]
-            if L5 not in lanes: adr.setdefault((r.get('row') or '').lower(), 'plan5/SHARED_ROWS.tsv row of lanes %s' % ','.join(lanes))
+            if not C.MINE5 & set(lanes): adr.setdefault((r.get('row') or '').lower(), 'plan5/SHARED_ROWS.tsv row of lanes %s' % ','.join(lanes))
     for f in C.PAUSE_FILES:
         if not os.path.exists(f): raise SystemExit('reserved.py: FABLE_PAUSE_FILES names %s, which is missing' % f)
         for x in re.finditer(r'(?<![0-9A-Za-z_])(?:0x)?(0[01][0-9A-Fa-f]{6})(?![0-9A-Za-z])', open(f, errors='replace').read()):

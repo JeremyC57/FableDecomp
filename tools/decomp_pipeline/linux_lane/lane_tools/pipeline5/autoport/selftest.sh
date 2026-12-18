@@ -78,6 +78,22 @@ ra_a = probe('A', [ra]); check('alias A = P1 refuses the RESERVED address', ra_a
 ca = probe('CODEX')['own_free']
 pf = C.WORK + '/selftest_pause.md'; os.makedirs(C.WORK, exist_ok=True); open(pf, 'w').write('in flight: 0x%s\n' % ca.upper())
 r = probe('CODEX', [ca], pf); os.unlink(pf); check('lane CODEX FABLE_PAUSE_FILES address refused', r.get(ca) and 'in flight' in r[ca], r.get(ca))
+# PLAN7: FABLE_LANE_ALSO makes the other Claude producers' records own; CODEX records and RESERVED lines stay refused
+def probe_also(lane, also, extra=()):
+    e = dict(os.environ, FABLE_LANE=lane, FABLE_LANE_ALSO=also, FABLE_PAUSE_FILES='')
+    q = subprocess.run([sys.executable, '-c', PROBE, A] + list(extra), capture_output=True, text=True, env=e)
+    return {'error': (q.stdout + q.stderr)[-300:]} if q.returncode else json.loads(q.stdout.strip().splitlines()[-1])
+r2 = probe('P2'); r3 = probe('P3')
+x2 = r2.get('own_free'); x3 = r3.get('own_free')
+r = probe_also('P1', 'P2,P3', [x2, x3, ra])
+if 'error' in r: check('lane P1 + ALSO P2,P3 probe', False, r['error'])
+else:
+    check('lane P1 + ALSO P2,P3: a P2 record allowed', x2 and r.get(x2) is None, '%s %s' % (x2, r.get(x2)))
+    check('lane P1 + ALSO P2,P3: a P3 record allowed', x3 and r.get(x3) is None, '%s %s' % (x3, r.get(x3)))
+    x, w = r['other_CODEX']; check('lane P1 + ALSO: CODEX record still refused', x and w, '%s %s' % (x, w))
+    check('lane P1 + ALSO: RESERVED.tsv address still refused', r.get(ra) and 'RESERVED' in r[ra], r.get(ra))
+q = subprocess.run([sys.executable, '-c', PROBE, A], capture_output=True, text=True, env=dict(os.environ, FABLE_LANE='CODEX', FABLE_LANE_ALSO='P1'))
+check('FABLE_LANE_ALSO refused for CODEX', q.returncode != 0 and 'FABLE_LANE_ALSO' in q.stdout + q.stderr, (q.stdout + q.stderr)[-120:])
 if full:
     try: AP.port(ra if C.LANE != 'CODEX' else fa, '?X@Y@@QAEXXZ', tmp + '/o'); g = False; m = 'not refused'
     except AP.Left as e: g = e.reason == 'reserved'; m = e.reason + ': ' + e.detail
