@@ -1,0 +1,17 @@
+addr       parity           behav  name
+006e7270   RELOCATION_MATCH PASS   EndFadeScreen
+006e7300   MATCH            PASS   IsCameraPosOnScreen
+0088f980   MATCH            PASS   SetGuildSealRecallLocation
+008933f0   RELOCATION_MATCH PASS   MsgOnRegionLoaded
+00893ec0   RELOCATION_MATCH PASS   MsgOnHeroSlept
+008941a0   RELOCATION_MATCH PASS   MsgOnTavernGameFinished
+00894370   RELOCATION_MATCH PASS   MsgIsGameInfoClickedPast
+
+WINS: 7
+  006e7270 RELOCATION_MATCH CGameScriptInterface::?EndFadeScreen@CGameScriptInterface@@IAEXXZ
+  006e7300 MATCH CGameScriptInterface::?IsCameraPosOnScreen@CGameScriptInterface@@UBE_NABVC3DVector@@@Z
+  0088f980 MATCH CGameScriptInterface::?SetGuildSealRecallLocation@CGameScriptInterface@@UBEXABVC3DVector@@M@Z
+  008933f0 RELOCATION_MATCH CGameScriptInterface::?MsgOnRegionLoaded@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
+  00893ec0 RELOCATION_MATCH CGameScriptInterface::?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z
+  008941a0 RELOCATION_MATCH CGameScriptInterface::?MsgOnTavernGameFinished@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+  00894370 RELOCATION_MATCH CGameScriptInterface::?MsgIsGameInfoClickedPast@CGameScriptInterface@@UBE_NXZ

@@ -1,0 +1,25 @@
+moves 22 expected 22
+
+MOVE	004af670	split_fixable	->	agree_pdb	1	?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z
+MOVE	006e7270	split_fixable	->	agree_pdb	1	?EndFadeScreen@CGameScriptInterface@@IAEXXZ
+MOVE	006e7300	rtti_identified	->	agree_pdb	1	?IsCameraPosOnScreen@CGameScriptInterface@@UBE_NABVC3DVector@@@Z
+MOVE	006e7510	split_fixable	->	agree_pdb	1	?GetMinWorldFrameForMessages@CGameScriptInterface@@IBEJXZ
+MOVE	006e7530	split_fixable	->	agree_pdb	1	?GetMaxWorldFrameForMessages@CGameScriptInterface@@IBEJXZ
+MOVE	0088e500	rtti_identified	->	agree_pdb	1	?FixMovieSequenceCamera@CGameScriptInterface@@UBEX_N@Z
+MOVE	0088f980	rtti_identified	->	agree_pdb	1	?SetGuildSealRecallLocation@CGameScriptInterface@@UBEXABVC3DVector@@M@Z
+MOVE	0088fa80	rtti_identified	->	agree_pdb	1	?SetPlayerUsingMeleeDummies@CGameScriptInterface@@UAEX_N@Z
+MOVE	0088faa0	rtti_identified	->	agree_pdb	1	?SetPlayerUsingRangedDummies@CGameScriptInterface@@UAEX_N@Z
+MOVE	0088fad0	rtti_identified	->	agree_pdb	1	?GetPlayerUsingWillDummies@CGameScriptInterface@@UAE_NXZ
+MOVE	0088fbc0	rtti_identified	->	agree_pdb	1	?SetSpotTheAdditionBeaten@CGameScriptInterface@@UAEX_N@Z
+MOVE	0088fc00	rtti_identified	->	agree_pdb	1	?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z
+MOVE	00890960	rtti_identified	->	agree_pdb	1	?GetNextInOpinionAttitudeGraph@CGameScriptInterface@@UBE?AW4EOpinionAttitudeType@@W42@@Z
+MOVE	00891490	rtti_identified	->	agree_pdb	1	?RemoveQuestCardFromGuild@CGameScriptInterface@@UBEXABVCCharString@@@Z
+MOVE	00893ec0	rtti_identified	->	agree_pdb	1	?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z
+MOVE	00893f80	rtti_identified	->	agree_pdb	1	?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z
+MOVE	00894300	rtti_identified	->	agree_pdb	1	?MsgIsQuestionAnsweredYesOrNo@CGameScriptInterface@@UBEJXZ
+MOVE	008a0e80	rtti_identified	->	agree_pdb	1	?IsThingABed@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+MOVE	008a0eb0	rtti_identified	->	agree_pdb	1	?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+MOVE	008a0ee0	rtti_identified	->	agree_pdb	1	?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+MOVE	008a0f10	rtti_identified	->	agree_pdb	1	?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+MOVE	008a0f40	rtti_identified	->	agree_pdb	1	?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

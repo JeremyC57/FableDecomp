@@ -1,68 +1,45 @@
-// CGameScriptInterface::MsgOnRegionLoaded(CCharString& name) -- the name of the region of the most recent "region loaded" message seen or heard this frame
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008933F0. Message type 0x26.
-// Callees: the frame getters, FindMostRecentMessage @ 0x008ABED0, CWorld virtual slot 13 (PeekWorldMap, +0x34), CWorldMap::GetRegion @ 0x004FC180 (name at +0x18), CCharString::operator= @ 0x0099EFB0.
-// Shape (shared by the Msg family): the two frame getters 0x006E7510 / 0x006E7530 (both labelled GetMaxWorldFrameForMessages), the 0x14-byte frame holds the IsOfType filter at +8, the CanBeSeenOrHeard filter at +0xc..+0x10 and the Bind2 pair of pointers at +0x14..+0x18; CMessageEventManager::FindMostRecentMessage<CFilter_Bind2<IsOfType, CanBeSeenOrHeard>> @ 0x008ABED0 through CWorld+0x60 (engine/CWorld.h).
-// Leaf: MsgOnRegionLoaded
-class CCharString { public:
-    void* m_pData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    const CCharString& operator=(const char* text);           // 0x0099EFE0
-    ~CCharString();                                  // 0x0099EAE0
-};
-struct CMessageEvent_Retail {
-    unsigned char _pad[0x3c];
-    long          m_extraData;                      // +0x3c (the message's payload word: region/quest index, feat id, record pointer ...)
-};
-class CMessageEventFilter_IsOfType { public:
-    long m_type;
-    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
-};
-class CMessageEventFilter_CanBeSeenOrHeard { public:
-    long m_frame;
-    long m_maxFrame;
-    CMessageEventFilter_CanBeSeenOrHeard(long frame, long maxFrame) : m_frame(frame), m_maxFrame(maxFrame) { }
-};
-template<class A, class B> class CFilter_Bind2 { public:   // the bound filter holds POINTERS to its operands
-    const A* m_pFirst;
-    const B* m_pSecond;
-    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
-};
-template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CSeenOrHeardFilter;
-struct CMessageEventManager_Retail {
-    CMessageEvent_Retail* FindMostRecentMessage(const CSeenOrHeardFilter& filter);   // 0x008ABED0
-};
-class CWorldMap;
-struct CDefinitionManager_Retail;
-struct CPlayerManager_Retail;
-class CRegion { public:
-    unsigned char _pad[0x18];
-    CCharString   m_name;                           // +0x18
-};
-class CWorldMap { public:
-public:
-    const CRegion& GetRegion(long) const;   // 0x004FC180
-};
-class CWorld { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012();
-    virtual CWorldMap* PeekWorldMap();       // slot 13 (+0x34)
-    unsigned char                _pad04[0x5c];
-    CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
-};
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// CGameScriptInterface::MsgOnRegionLoaded(CCharString&) const @ 0x008933F0: the latest MESSAGE_EVENT_REGION_LOADED (0x26) message in the frame window; out = the name of the region its ExtraData indexes.
+// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
+// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+// Leaf: ?MsgOnRegionLoaded@CGameScriptInterface@@UBE_NAAVCCharString@@@Z
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
+#define FABLE_RETAIL_VISITED_REGIONS_PASS32
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
 #include "engine/CGameScriptInterface.h"
+#include "fable_string.h"
+#include "engine/CWorld.h"
+#include "engine/CMessageEvent.h"
+#include "engine/CMessageEventFilters.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CFilter_Bind2.h"
+#include "engine/CRegion.h"
+#include "engine/CWorldMap.h"
 
-bool CGameScriptInterface::MsgOnRegionLoaded(CCharString& name) const
+bool CGameScriptInterface::MsgOnRegionLoaded(CCharString& region_name) const
 {
-    long frame = GetMinWorldFrameForMessages();
-    long maxFrame = GetMaxWorldFrameForMessages();
-    CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
-    CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x26) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
+    long first = GetMinWorldFrameForMessages();
+    long last = GetMaxWorldFrameForMessages();
+    CMessageEventManager& manager = World->GetMessageEventManager();
+    const CMessageEvent* message = manager.FindMostRecentMessage(
+        CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
+            CMessageEventFilter_IsOfType(MESSAGE_EVENT_REGION_LOADED), CMessageEventFilter_OccuredBetween(first, last)));
     if (message) {
-        name = World->PeekWorldMap()->GetRegion(message->m_extraData).m_name;
+        region_name = World->PeekWorldMap().GetRegion(message->ExtraData).GetName();
         return true;
     }
     return false;

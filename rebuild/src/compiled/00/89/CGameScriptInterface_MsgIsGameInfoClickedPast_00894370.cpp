@@ -1,26 +1,39 @@
+// CGameScriptInterface::MsgIsGameInfoClickedPast() const @ 0x00894370: whether a MESSAGE_EVENT_GAME_INFO_CLICK_PAST (0x12) message is in the frame window.
+// The frame window is [GetMinWorldFrameForMessages, GetMaxWorldFrameForMessages]; the search is CMessageEventManager::FindMostRecentMessage
+// <CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween> > (0x008ABED0), as the landed MsgOnHeroUsedGuildSeal 0x00893E20.
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
 // Leaf: ?MsgIsGameInfoClickedPast@CGameScriptInterface@@UBE_NXZ
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDALL
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
+#define FABLE_RETAIL_VISITED_REGIONS_PASS32
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT_DECL
 #include "engine/CGameScriptInterface.h"
-struct Msg { int type; int a; int b; };
-struct Range { Msg* p1; int* p2; };
-struct Frame { Msg m; Range r; };
-
-struct Obj { int Dispatch(Range* r); };
-extern int __fastcall GetThing1(void);
-extern int __fastcall GetThing2(void* self);
+#include "fable_string.h"
+#include "engine/CWorld.h"
+#include "engine/CMessageEvent.h"
+#include "engine/CMessageEventFilters.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CFilter_Bind2.h"
 
 bool CGameScriptInterface::MsgIsGameInfoClickedPast() const
 {
-    void* self = (void*)this;
-    int e = GetThing1();
-    int a = GetThing2(self);
-    Obj* obj = *(Obj**)((*(int*)((char*)self + 4)) + 0x60);
-    Frame f;
-    f.r.p1 = &f.m;
-    f.m.b = a;
-    f.m.a = e;
-    f.m.type = 0x12;
-    f.r.p2 = &f.m.a;
-    return obj->Dispatch(&f.r);
+    long first = GetMinWorldFrameForMessages();
+    long last = GetMaxWorldFrameForMessages();
+    CMessageEventManager& manager = World->GetMessageEventManager();
+    if (manager.FindMostRecentMessage(
+            CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_OccuredBetween>(
+                CMessageEventFilter_IsOfType(MESSAGE_EVENT_GAME_INFO_CLICK_PAST), CMessageEventFilter_OccuredBetween(first, last))))
+        return true;
+    return false;
 }
-// Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_MsgIsGameInfoClickedPast -> CGameScriptInterface::MsgIsGameInfoClickedPast, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

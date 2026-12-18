@@ -1,23 +1,28 @@
-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+// Leaf: ?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
 
-struct CDoorThingView {
-    unsigned char _pad_0x00[0x24];
-    unsigned char TypeFlags;
-    unsigned char _pad_0x25[0x91 - 0x25];
-    unsigned char StateFlags;
-};
-
-struct CGameScriptInterfaceDoorVTable {
-    unsigned char _pad_0x00[0x2c];
-    CDoorThingView* (__fastcall *GetThing)(CGameScriptInterface* self);
-};
-
-bool __stdcall CGameScriptInterface_IsThingADoor(CGameScriptInterface* self)
+bool CGameScriptInterface::IsThingADoor(const CScriptThing& thing) const
 {
-    CGameScriptInterfaceDoorVTable* vtable =
-        (CGameScriptInterfaceDoorVTable*)self->__vftable;
-    CDoorThingView* thing = vtable->GetThing(self);
-    if (thing && !(thing->StateFlags & 1) && (thing->TypeFlags & 0x40))
+    CThing* target = thing.GetPThing();
+    if (target && !target->IsDead() && target->HasTC(TCI_DOOR))
         return true;
     return false;
 }

@@ -76111,7 +76111,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e7270'
-        Module = '_global'
+        Module = 'CGameScriptInterface'
         Source = '00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7270.cpp'
         TestSource = '00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7270_test.cpp'
         PassPattern = 'PASS_006e7270'

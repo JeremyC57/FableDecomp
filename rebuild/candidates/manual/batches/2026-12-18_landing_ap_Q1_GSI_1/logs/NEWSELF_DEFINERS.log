@@ -1,0 +1,22 @@
+orphan check: 19 symbols to census (--symbols)
+orphan check: 2975 landed candidate objects
+orphan check: symbol cache 2975 hits, 0 compiled ($S/orphan_cache)
+  ?EndFadeScreen@CGameScriptInterface@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?FixMovieSequenceCamera@CGameScriptInterface@@UBEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextInOpinionAttitudeGraph@CGameScriptInterface@@UBE?AW4EOpinionAttitudeType@@W42@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlayerUsingWillDummies@CGameScriptInterface@@UAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsCameraPosOnScreen@CGameScriptInterface@@UBE_NABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingABed@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgIsQuestionAnsweredYesOrNo@CGameScriptInterface@@UBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveQuestCardFromGuild@CGameScriptInterface@@UBEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGuildSealRecallLocation@CGameScriptInterface@@UBEXABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlayerUsingMeleeDummies@CGameScriptInterface@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlayerUsingRangedDummies@CGameScriptInterface@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSpotTheAdditionBeaten@CGameScriptInterface@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTradingPriceMult@CGameScriptInterface@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared

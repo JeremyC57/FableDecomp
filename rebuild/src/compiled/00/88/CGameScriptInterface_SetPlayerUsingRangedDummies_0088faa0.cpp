@@ -1,11 +1,14 @@
-// Leaf: ?CGameScriptInterface_SetPlayerUsingRangedDummies@@YIXPAVCGameScriptInterface@@HE@Z
-class CGameScriptInterface;
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+// Leaf: ?SetPlayerUsingRangedDummies@CGameScriptInterface@@UAEX_N@Z
+#define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCAISCRATCHPAD_SCRIPT_FLAGS
+#include "engine/CGameScriptInterface.h"
 #include "engine/ETCInterfaceType.h"
-#include "engine/CTCAIScratchpad.h"   // CTCAIScratchpad script flags (Ego_d.pdb static members)
-// PlayerUsingRangedDummies: was extern unsigned char g_PlayerUsingRangedDummies;
-void __fastcall CGameScriptInterface_SetPlayerUsingRangedDummies(CGameScriptInterface* self, int edx_dummy, unsigned char val)
+#include "engine/CTCAIScratchpad.h"
+
+void CGameScriptInterface::SetPlayerUsingRangedDummies(bool using_dummies)
 {
-    *(unsigned char*)&CTCAIScratchpad::PlayerUsingRangedDummies = val;
+    CTCAIScratchpad::PlayerUsingRangedDummies = using_dummies;
 }

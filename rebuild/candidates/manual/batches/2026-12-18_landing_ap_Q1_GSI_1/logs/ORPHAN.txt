@@ -1,0 +1,38 @@
+orphan check: 34 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15681 live self addresses added)
+orphan check: 34 symbols lose their last address
+orphan check: 13714 landed candidate objects
+orphan check: symbol cache 13714 hits, 0 compiled ($S/orphan_cache)
+  ?CGameScriptInterface_FixMovieSequenceCamera@@YIXPAVCGameScriptInterface@@PAXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_GetNextInOpinionAttitudeGraph@@YGHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_GetPlayerUsingWillDummies@@YA_NPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsCameraPosOnScreen@@YI_NPAVCGameScriptInterface@@HPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsThingABed@@YG_NPAVCGameScriptInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsThingAChest@@YG_NPAUThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsThingADoor@@YG_NPAVCGameScriptInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsThingSearchable@@YG_NPBVCGameScriptInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_IsThingSmashable@@YG_NPAVCGameScriptInterface@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_RemoveQuestCardFromGuild@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_SetGuildSealRecallLocation@@YIXPAVCGameScriptInterface@@HPBUVec3@@H@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_SetPlayerUsingMeleeDummies@@YGXE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_SetPlayerUsingRangedDummies@@YIXPAVCGameScriptInterface@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_SetSpotTheAdditionBeaten@@YIXPAVCGameScriptInterface@@HE@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGameScriptInterface_SetTradingPriceMult@@YGXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dispatch@Obj@@QAEHPAURange@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindMostRecentMessage@MessageManager893ec0@@QAEPAUMessage893ec0@@PAUBoundFilter893ec0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetA@@YIPAXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetB@@YIPAXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFrameForMessages_006e7510@CGameScriptInterface_Methods@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetMaxWorldFrameForMessages@CGameScriptInterface_Methods@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetThing1@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetThing2@@YIHPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MsgOnHeroSlept@CGameScriptInterface_Methods@@QBE_NAA_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Post@Router@@QAEPAXPAUGSI_MsgArg@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Query@GsiDispatcher@@QAEPAUGsiResult@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?check@Str@@QAEDH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ctor@Str@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor@Str@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@Guild@@QAEHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?remove@Guild@@QAEXPAUStr@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @CGameScriptInterface_MsgIsQuestionAnsweredYesOrNo@8: 0 landed objects define or reference it, 0 not cleared
+  @Gsi_A@4: 0 landed objects define or reference it, 0 not cleared
+  @Gsi_B@4: 0 landed objects define or reference it, 0 not cleared

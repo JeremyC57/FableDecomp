@@ -1,23 +1,28 @@
-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+// Leaf: ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
 
-struct CSmashableThingView {
-    unsigned char _pad_0x00[0x28];
-    unsigned int TypeFlags;
-    unsigned char _pad_0x2c[0x65];
-    unsigned char StateFlags;
-};
-
-struct CGameScriptInterfaceSmashableVTable {
-    void* Slots[11];
-    CSmashableThingView* (__fastcall* GetThing)(void* self);
-};
-
-bool __stdcall CGameScriptInterface_IsThingSmashable(CGameScriptInterface* self)
+bool CGameScriptInterface::IsThingSmashable(const CScriptThing& thing) const
 {
-    CGameScriptInterfaceSmashableVTable* vtable =
-        (CGameScriptInterfaceSmashableVTable*)self->__vftable;
-    CSmashableThingView* thing = vtable->GetThing(self);
-    if (thing && !(thing->StateFlags & 1) && (thing->TypeFlags & 0x4000))
+    CThing* target = thing.GetPThing();
+    if (target && !target->IsDead() && target->HasTC(TCI_SMASHABLE))
         return true;
     return false;
 }

@@ -1,0 +1,12 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??$GFDebugPDynamicCast@PAVCThing@@PAV1@@@YIPAVCThing@@PAV0@0@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_OccuredBetween@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+??0CMessageEventFilter_OccuredBetween@@QAE@JJ@Z
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?GetTypeFlags@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetTypeFlags@CThing@@SIKXZ

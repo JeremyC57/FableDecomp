@@ -1,32 +1,28 @@
-struct Thing;
-struct ThingVtbl {
-    void* slot0;
-    void* slot4;
-    void* slot8;
-    void* slotc;
-    void* slot10;
-    void* slot14;
-    void* slot18;
-    void* slot1c;
-    void* slot20;
-    void* slot24;
-    void* slot28;
-    Thing* (__fastcall* getThing)(void* self); // +0x2c
-};
-struct Thing {
-    ThingVtbl* vt;      // +0x0
-    unsigned char _p0[0x20];
-    unsigned int field24; // +0x24
-    unsigned char _p24[0x69]; // to 0x91
-    unsigned char flags91; // +0x91
-};
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+// Leaf: ?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
 
-bool __stdcall CGameScriptInterface_IsThingAChest(Thing* self)
+bool CGameScriptInterface::IsThingAChest(const CScriptThing& thing) const
 {
-    Thing* t = self->vt->getThing(self);
-    if (t != 0
-        && (t->flags91 & 0x1) == 0
-        && (t->field24 & 0x10000000) != 0)
+    CThing* target = thing.GetPThing();
+    if (target && !target->IsDead() && target->HasTC(TCI_CONTAINER))
         return true;
     return false;
 }

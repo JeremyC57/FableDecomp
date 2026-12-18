@@ -1,0 +1,10 @@
+# leaf ?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	00410de0	b,c	pickany	63	63	n	n	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	004118c0	b	pickany	58	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z

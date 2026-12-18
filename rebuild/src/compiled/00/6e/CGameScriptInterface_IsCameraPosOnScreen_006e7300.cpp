@@ -1,34 +1,25 @@
-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CamObj {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual bool onScreen(void* pos); // slot index 3 => 0xc
-};
+// PLAN7 Q1 (2026-12-18): the body now defines the member on engine/CGameScriptInterface.h under its PDB name (Ego_r.pdb / FableWin.pdb),
+// with the callee classes from their shared headers in place of the row-local stand-ins (kit Q1_GSI_1 proves it against HEAD).
+// Leaf: ?IsCameraPosOnScreen@CGameScriptInterface@@UBE_NABVC3DVector@@@Z
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CAIGAMECAMERABASE
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
+#include "engine/CGameScriptInterface.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CWorld.h"
+#include "engine/CAIGameCameraBase.h"
+#include "engine/CGameCameraManager.h"
 
-class CWorld { public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual bool getCam(CamObj** out); // slot index 10 => 0x28
-    unsigned char _pad[0x30]; // vptr at +0, then pad to +0x34
-    CWorld* PCurrentGameCamera;               // +0x34
-};
-
-
-bool __fastcall CGameScriptInterface_IsCameraPosOnScreen(CGameScriptInterface* self, int edx_unused, void* pos)
+bool CGameScriptInterface::IsCameraPosOnScreen(const C3DVector& pos) const
 {
-    CamObj* cam;
-    CWorld* m = self->World->PCurrentGameCamera;
-    if (m->getCam(&cam)) {
-        if (cam->onScreen(pos))
+    const CGameCameraManager* camera_manager;
+    if (World->GetGameCamera()->GetCameraManager(&camera_manager)) {
+        if (camera_manager->IsPosInViewingFrustrum(pos))
             return true;
     }
     return false;

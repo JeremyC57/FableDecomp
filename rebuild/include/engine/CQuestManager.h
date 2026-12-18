@@ -130,6 +130,15 @@ public:
     void OnDeactivateEntity(CThing& thing, bool levelUnloading);        // 0x004AFB00
 private:
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_AVAILABLEQUESTCARDTYPES
+public:
+    // Opt-in (PLAN7 Q1, row 0x00891490 CGameScriptInterface::RemoveQuestCardFromGuild): Ego_r.pdb / FableWin.pdb
+    // ?GetAvailableQuestCardDefNameFromScriptName@CQuestManager@@QBEABVCCharString@@ABV2@@Z (retail 0x004AF670) and
+    // ?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z (retail 0x004B02F0). Declarations only, no layout change.
+    const CCharString& GetAvailableQuestCardDefNameFromScriptName(const CCharString& script_name) const;   // 0x004AF670
+    void RemoveAvailableQuestCardType(const CCharString& def_name);                                         // 0x004B02F0
+private:
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ONREGIONLOADED
 public:
     // Opt-in (Account B, row 0x00500540 CWorldMap::LoadRegion): Ego_r.pdb 0x004B5200 and FableWin.pdb 0x01C5E290
