@@ -1,29 +1,17 @@
-// CHandleBasedMemoryPool::Unlock  0x00a02710
-// Leaf: ?CHandleBasedMemoryPool_Unlock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z
-// __fastcall void Unlock(long index)
-// self+0x438 = pointer to array of Entry*; index*4 into it -> Entry*
-// Entry+0xf = "locked" byte flag; if set, clear it and decrement self+0x18 (locked count)
-
-struct Entry {
-    char pad[0xf];
-    unsigned char locked;   // +0xf
-};
-
-class CHandleBasedMemoryPool { public:
-    char pad0[0x18];
-    int lockedCount;        // +0x18
-    char pad1[0x438 - 0x1c];
-    Entry** table;          // +0x438
-};
-
-// Model __fastcall: this in ecx, index on stack.
-// Two leading register params (ecx=self, edx=dummy) force `index` onto the stack,
-// and returning a stdcall-cleaned frame via the extra stack arg yields `ret 4`.
-void __fastcall CHandleBasedMemoryPool_Unlock(CHandleBasedMemoryPool* self, int edxDummy, long index)
+// CHandleBasedMemoryPool::Unlock(long handle) -- clear the lock byte of the handle's area and drop the pool lock count
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A02710.
+// PLAN7 Q1 (2026-12-18): the row moves onto engine/CHandleBasedMemoryPool.h (FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG: Ego_r.pdb CHeader /
+// CHandleInfo names, the Handles CArray) under its Ego_r.pdb / FableWin.pdb spelling, with the free-list and handle members of the opt-in
+// FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREELISTS, in place of the row-local pool / header models. Kit Q1_HBP_1 proves it against HEAD.
+// Leaf: ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREELISTS
+#include "engine/CHandleBasedMemoryPool.h"
+void CHandleBasedMemoryPool::Unlock(long handle)
 {
-    Entry* e = self->table[index];
-    if (e->locked) {
-        e->locked = 0;
-        self->lockedCount--;
+    CHeader* area = Handles[handle].Header;
+    if (area->Locked) {
+        area->Locked = 0;
+        LockCount--;
     }
 }

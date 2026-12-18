@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00a02710	split_fixable	->	agree_pdb	1	?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

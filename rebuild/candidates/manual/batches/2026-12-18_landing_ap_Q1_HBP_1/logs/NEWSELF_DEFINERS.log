@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 543 landed candidate objects
+orphan check: symbol cache 538 hits, 0 compiled ($S/orphan_cache)
+  ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z: 9 landed objects define or reference it, 9 not cleared

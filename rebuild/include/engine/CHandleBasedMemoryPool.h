@@ -91,6 +91,32 @@ private:
     void UpdateLargestFreeArea();                            // 0x00A01F80 ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
     bool TestIfAreaIsGrowable(CHeader* area, long size);     // 0x00A02020 ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
     bool GrowFreeArea(CHeader*& area);                       // 0x00A02C00 ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREELISTS
+    // Opt-in (PLAN7 Q1, rows 0x00A01E40 CombineAreas, 0x00A02470 CombineAdjacentAreas, 0x00A02C00 GrowFreeArea, 0x00A02710 Unlock,
+    // 0x00A026D0 GetSizeFromHandle, 0x00A028B0 InternalSetResource): Ego_r.pdb / FableWin.pdb
+    // ?InsertFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z (0x00A01DA0) and ?RemoveFreeArea@CHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+    // (out of line at 0x00A01E00; expanded in CombineAreas, so its body is given here), and the public / protected handle members
+    // ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z (0x00A02710), ?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z (0x00A026D0) and ?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z
+    // (0x00A028B0). No layout change.
+    void InsertFreeArea(CHeader* area);                      // 0x00A01DA0
+    void RemoveFreeArea(CHeader* area)                       // 0x00A01E00
+    {
+        if (area->RefAvailable && area->Status == 'N') {
+            area->Status = 0;
+            *area->RefAvailable = area->NextAvailable;
+            if (area->NextAvailable)
+                area->NextAvailable->RefAvailable = area->RefAvailable;
+            area->RefAvailable = 0;
+            area->NextAvailable = 0;
+        }
+    }
+public:
+    void Unlock(long handle);                                // 0x00A02710
+    unsigned long GetSizeFromHandle(long handle);            // 0x00A026D0
+protected:
+    void InternalSetResource(long handle, void* resource);   // 0x00A028B0 ?InternalSetResource@CHandleBasedMemoryPool@@IAEXJPAX@Z
+private:
+#endif
 public:
     void*                     Buffer;                        // +0x04
     void*                     UnalignedBuffer;               // +0x08
