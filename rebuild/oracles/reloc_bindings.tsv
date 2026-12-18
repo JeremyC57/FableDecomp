@@ -24,7 +24,6 @@ __ftol2	00bfea70	00405f40
 ?g_pointer_013b7d4c@@3UCCountedPointerStatic@@A	013b7d4c	00406df0
 ?Save@CUserProfileManager@@QAEXXZ	0040a740	0040b690
 ?Inner@CBankFileAsyncData@@QAEXPAXI@Z	0040e130	0040f470
-?Assign@ULSlot@@QAEXK@Z	0099b720	0040f5b0
 ?g_vtbl_CTCInventoryItem@@3PAXA	0122e0fc	00412020
 @BaseOnDie@4	0099a300	00412020
 @SomeCleanup@4	009e9390	00412020
@@ -7860,7 +7859,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a540	00406780
 ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z	00407330	0040bb30
 ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ	00410ed0	0040bb30
-?_M_reallocate_map@?$CRetailDeque@W4ETutorialCategory@@@@QAEXI_N@Z	00411630	004127e0
 ?resize@?$CRetailVector@VCActionInputControl@@@@QAEXIABVCActionInputControl@@@Z	004129f0	00412c70
 ?TransferBinaryIn@?$CPersistTraits@K@@QBEXAAUCMemoryDataInputStreamReader@@PAK@Z	0040fef0	00412d20
 ?resize@?$CRetailVector@K@@QAEXIABK@Z	00412a50	00412d20
@@ -46159,3 +46157,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0ee0	008a0ee0
 ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0f10	008a0f10
 ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0f40	008a0f40
+?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z	00411630	00411630

@@ -1,7 +1,9 @@
 // std::deque::_M_reallocate_map(unsigned int nodes_to_add, bool add_at_front) -- (deque<ETutorialCategory>) grow or recentre the node map: slide the node pointers inside the old map when it is more than twice the needed node count, else allocate size + max(size, nodes_to_add) + 2, copy the node pointers to the centre and free the old map; then re-point start and finish
-// Leaf: ?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXI_N@Z
+// Leaf: ?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00411630, 318 bytes, thiscall, `ret 8`.
 // Identity (proven): 4-byte element (0x80-byte node); callers deque<ETutorialCategory>::_M_push_back_aux_v 0x004127E0 (landed) and 0x00411D9E; bound as the stand-in ?_M_reallocate_map@?$CRetailDeque@W4ETutorialCategory@@@@QAEXI_N@Z (review at landing).
+// Naming (PLAN7 Q2 PILOT-T2): the member is protected, as STLport 4.6 _deque.h and the shared stlport/fable_deque.h declare it (IAE);
+//   the caller 0x004127E0 now names it from that header.
 // Callees: memmove 0x00BFEAE6 (__copy_trivial / __copy_trivial_backward of the node pointers), malloc 0x00BFEA0E, free 0x00BFEA14.
 // Shape (family M017, representative 0x00411630): the landed deque<C2DVector> TU model (0x00A0EE50: STLport 4.6 _deque.h with
 //   _STLP_alloc_proxy map members, inline iterator steps, the trivial `__copy_trivial` node moves) instantiated for
@@ -165,7 +167,9 @@ public:
     void _M_fill_insert(iterator __pos, size_type __n, const value_type& __x);          // 0x00A0FAA0
     void _M_push_front_aux_v(const value_type& __t);                                     // 0x00A0F3B0
     void _M_pop_back_aux();
+protected:                                              // STLport 4.6 _deque.h: _M_reallocate_map is protected (fable_deque.h)
     void _M_reallocate_map(size_type __nodes_to_add, bool __add_at_front);
+public:
     void _M_reserve_map_at_back(size_type __nodes_to_add = 1)
     {
         if (__nodes_to_add + 1 > this->_M_map_size._M_data - (this->_M_finish._M_node - this->_M_map._M_data))

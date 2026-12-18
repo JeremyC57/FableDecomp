@@ -105,7 +105,7 @@ address	symbol	status	leaf_given
 0040e130	?Vector_FreeElements@@YGXPAPAX0@Z	RELOCATION_MATCH	Vector_FreeElements
 0040e1e0	??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ	RELOCATION_MATCH	??$GetDefaultVal@VCCharString@@
 0040e290	??$__copy@PAVCWideString@@PAV1@H@std@@YIPAVCWideString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCWideString@@
-0040e2d0	?Copy_SElement28_0040e2d0@@YIPAUSElement28@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	__copy
+0040e2d0	??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 0040e350	?Copy_CActionInputControl@@YIPAVCActionInputControl@@PBV1@0PAV1@ABUrandom_access_iterator_tag@@PAH@Z	MATCH	Copy_CActionInputControl
 0040e480	?Get@T@@QAEHXZ	MATCH	sub_0040e480
 0040e710	?TransferIn@?$CPersistTraits@VCWideString@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCWideString@@@Z	RELOCATION_MATCH	TransferIn
@@ -122,7 +122,7 @@ address	symbol	status	leaf_given
 0040f390	?Buffer_RellocateAndUpdateWritePointer@@YIPAXPAUBufferRelocateOverlay@@PAX11@Z	RELOCATION_MATCH	Buffer_RellocateAndUpdateWritePointer
 0040f470	?CBankFileAsyncData_FreeBuffer@@YIXPAVCBankFileAsyncData@@@Z	RELOCATION_MATCH	FreeBuffer
 0040f560	?PopFrontAux@CRetailDeque_0040f560@@QAEXXZ	RELOCATION_MATCH	PopFrontAux
-0040f5b0	?Fill_n@@YIPAKPAKIK@Z	RELOCATION_MATCH	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+0040f5b0	??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z
 0040f6b0	?_M_insert_overflow@?$vector@DV?$allocator@D@std@@@std@@IAEXPADABDABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@DV?$allocator@D@std@@@std@@IAEXPADABDABU__true_type@2@I_N@Z
 0040f7e0	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
 0040f870	?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
@@ -160,7 +160,7 @@ address	symbol	status	leaf_given
 00412210	??1?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@W4ETutorialCategory@@
 004122d0	?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXIABD@Z	RELOCATION_MATCH	?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXIABD@Z
 004126e0	?_M_fill_insert@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXPAVCWideString@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VCWideString@@
-004127e0	?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@QAEXABW4ETutorialCategory@@@Z	RELOCATION_MATCH	?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@
+004127e0	?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z	RELOCATION_MATCH	?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z
 00412880	?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z
 00412970	?push_back@CRetailVector_00412970@@QAEXABUSInputRecord_00412970@@@Z	RELOCATION_MATCH	push_back
 00412aa0	?resize@?$vector@VCActionInputControl@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@
@@ -177,7 +177,7 @@ address	symbol	status	leaf_given
 00413700	?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ
 004138d0	?GFParseCommandLine@@YIXPBD@Z	RELOCATION_MATCH	?GFParseCommandLine@@
 00414ce0	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ	RELOCATION_MATCH	?Get@?$CTBaseSingleton@VCCodeSectionManager@@@@SIAAVCCodeSectionManager@@XZ
-00414de0	??0CIndexBuffer@@QAE@H@Z	MATCH	??0CIndexBuffer@
+00414de0	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	MATCH	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
 00414e00	??$_Destroy@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z	RELOCATION_MATCH	_Destroy<CCharString *>
 00414e30	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	RELOCATION_MATCH	??0CStringParser@@
 00414ef0	?CCombatWheel_ResetRings@@YIXPAURingVec@@@Z	RELOCATION_MATCH	ResetRings
@@ -252,7 +252,7 @@ address	symbol	status	leaf_given
 0041c760	?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0041c7b0	?Step@Iter@@QAEXXZ	MATCH	operator--
 0041c7e0	?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	MATCH	_S_minimum
-0041c820	?IsEquivalent@CP@@QBE_NPBU1@@Z	MATCH	IsEquivalent
+0041c820	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	MATCH	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
 0041c830	?NotEqual@CP@@QBE_NPBU1@@Z	MATCH	??9?$pair@
 0041c8c5	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
 0041c965	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z	MATCH	?SetSpellToAssign@CTCInventoryAbilities@@QAEXW4EHeroAbility@@@Z
@@ -280,7 +280,7 @@ address	symbol	status	leaf_given
 00427dc9	?CreateLevelSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBColour@@@Z	RELOCATION_MATCH	?CreateLevelSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBColour@@@Z
 00427f31	?CreateStaticSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z	RELOCATION_MATCH	CreateStaticSlider
 0042819a	?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z	RELOCATION_MATCH	?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z
-0042899b	@op_dec_post_0042899b@16	MATCH	operator--
+0042899b	??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z	MATCH	??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z
 00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z
 00428d80	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00428ef4	?Self@T@@QAEPAU1@H@Z	MATCH	sub_00428ef4
@@ -31195,3 +31195,5 @@ address	symbol	status	leaf_given
 00851890	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetProfileName@CVirtualKeyboard@@QBE?AVCWideString@@XZ
 006e7270	?EndFadeScreen@CGameScriptInterface@@IAEXXZ	RELOCATION_MATCH	?EndFadeScreen@CGameScriptInterface@@IAEXXZ
 00893f80	?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z	RELOCATION_MATCH	?MsgOnHeroCastSpell@CGameScriptInterface@@UBE_NAAW4EHeroAbility@@@Z
+00411630	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z	RELOCATION_MATCH	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z
+00429cea	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ	RELOCATION_MATCH	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ

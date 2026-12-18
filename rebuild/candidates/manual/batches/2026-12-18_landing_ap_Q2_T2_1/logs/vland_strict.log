@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0040e2d0   MATCH            PASS   __copy
+0040f5b0   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z (catalog std::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+0040f5b0   RELOCATION_MATCH PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+00411630   RELOCATION_MATCH PASS   _M_reallocate_map
+004127e0   RELOCATION_MATCH PASS   _M_push_back_aux_v
+0041c820   WARN STANDIN_LEAF ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z (catalog CPixelFormat::IsEquivalent; names another function)
+0041c820   MATCH            PASS   IsEquivalent
+0042899b   WARN STANDIN_LEAF ??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z (catalog std::_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>_>::operator--; names another function)
+0042899b   MATCH            PASS   operator--
+00429cea   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00429cea
+
+WINS: 7
+  0040e2d0 MATCH std::??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0040f5b0 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z
+  00411630 RELOCATION_MATCH std::deque::?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z
+  004127e0 RELOCATION_MATCH std::deque<ETutorialCategory>::?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z
+  0041c820 MATCH CPixelFormat::??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+  0042899b MATCH ::??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z
+  00429cea RELOCATION_MATCH _global::??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ

@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	0040e2d0	split_unknown	->	agree_std	1	??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	0040f5b0	split_unknown	->	agree_std	1	??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z
+MOVE	00411630	split_unknown	->	agree_std	1	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z
+MOVE	004127e0	split_unknown	->	agree_std	1	?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z
+MOVE	00414de0	split_unknown	->	agree_std	1	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z
+MOVE	0041c820	split_unknown	->	agree_std	1	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+MOVE	0042899b	split_unknown	->	agree_std	1	??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z
+MOVE	00429cea	split_unknown	->	agree_std	1	??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

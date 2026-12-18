@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/42/global_operator_0042899b_test.cpp: new local class Iter (no shared header)
+NOTE	rebuild/tests/00/42/global_operator_0042899b_test.cpp: new local class NodeBase (no shared header)

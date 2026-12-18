@@ -1,0 +1,8 @@
+selection	2	2	same
+size	101	101	same
+value	0	0	same
+bytes	306474dad4ae884bd883d326afd71df4bef9773a	306474dad4ae884bd883d326afd71df4bef9773a	same
+relocs	2	2	same
+  reloc	+24	type 20	?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z
+  reloc	+2e	type 20	_malloc
+IDENTICAL

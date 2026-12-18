@@ -1,5 +1,5 @@
 // std::deque<ETutorialCategory>::_M_push_back_aux_v(const ETutorialCategory& value) -- STLport deque push_back slow path: grow the map if no slot is left past the finish node, allocate the next 0x80-byte node, construct the value at the old finish and move finish to the new node
-// Leaf: ?_M_push_back_aux_v@?$CRetailDeque@W4ETutorialCategory@@@@
+// Leaf: ?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004127E0, 101 bytes. Callees: deque::_M_reallocate_map(1,
 // false) 0x00411630 (manifest Std_Deque_Resize_WithGap), malloc 0x00BFEA0E (the node allocator:
 // 0x80 bytes = 32 four-byte elements).
@@ -19,51 +19,14 @@
 // only direct caller is CUserProfileManager::GiveTutorialForCategory (0x0040BB16), whose inline
 // push_back fast path writes the deque at CUserProfileManager+0x98 (PendingTutorialCategories);
 // 0x004129E0 / 0x00412C00 tail-jump here. The manifest name Std_Deque_PushBack_ChunkAlloc is descriptive.
-#include <stddef.h>
+// Naming (PLAN7 Q2 PILOT-T2): was a row-local CRetailDeque<ETutorialCategory> model. Now the shared stlport/fable_deque.h deque (the
+//   0x0059B576 recipe: FABLE_STLPORT_DEQUE_PUSH_BACK + _AUX_NOINLINE), so the self is the protected STLport member that the landed
+//   caller 0x0040B790 already binds (?_M_push_back_aux_v@?$deque@..@std@@IAEXABW4ETutorialCategory@@@Z), and the callee is the protected
+//   _M_reallocate_map of 0x00411630.
+#define FABLE_STLPORT_DEQUE_PUSH_BACK
+#define FABLE_STLPORT_DEQUE_PUSH_BACK_AUX_NOINLINE
+#include "stlport/fable_deque.h"
+#define FABLE_RETAIL_TUTORIAL_CATEGORIES_PASS26                 // the Ego_d enum (no other definition of ETutorialCategory)
+#include "engine/ETutorialCategory.h"
 
-inline void* operator new(size_t, void* where) { return where; }
-
-extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
-
-enum ETutorialCategory { TUTORIAL_CATEGORY_NONE = 0 };
-
-template <class T>
-struct CRetailDequeIterator {                     // STLport _Deque_iterator<T, ...>, 16 bytes
-    T* _M_cur;
-    T* _M_first;
-    T* _M_last;
-    T** _M_node;
-    void _M_set_node(T** newNode)
-    {
-        _M_last = (_M_first = *(_M_node = newNode)) + 0x80 / sizeof(T);
-    }
-};
-
-template <class T>
-struct CRetailDeque {                             // STLport deque<T>, 40 bytes
-    CRetailDequeIterator<T> _M_start;             // +0x00
-    CRetailDequeIterator<T> _M_finish;            // +0x10
-    T** _M_map;                                   // +0x20
-    size_t _M_map_size;                           // +0x24
-    void _M_reallocate_map(size_t nodesToAdd, bool addAtFront);   // 0x00411630
-    void _M_reserve_map_at_back(size_t nodesToAdd = 1)
-    {
-        if (nodesToAdd + 1 > _M_map_size - (_M_finish._M_node - _M_map))
-            _M_reallocate_map(nodesToAdd, false);
-    }
-    T* _M_allocate_node() { return (T*)malloc(0x80); }
-    void _M_push_back_aux_v(const T& value);
-};
-
-template <class T>
-void CRetailDeque<T>::_M_push_back_aux_v(const T& value)
-{
-    T copy = value;
-    _M_reserve_map_at_back();
-    *(_M_finish._M_node + 1) = _M_allocate_node();
-    new (_M_finish._M_cur) T(copy);
-    _M_finish._M_set_node(_M_finish._M_node + 1);
-    _M_finish._M_cur = _M_finish._M_first;
-}
-
-template struct CRetailDeque<ETutorialCategory>;
+template void std::deque<ETutorialCategory>::_M_push_back_aux_v(const ETutorialCategory& t);

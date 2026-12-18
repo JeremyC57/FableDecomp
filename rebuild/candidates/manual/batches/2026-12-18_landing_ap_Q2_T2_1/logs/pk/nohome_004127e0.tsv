@@ -1,0 +1,5 @@
+??$_Construct@W4ETutorialCategory@@W41@@std@@YAXPAW4ETutorialCategory@@ABW41@@Z
+?_M_reserve_map_at_back@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI@Z
+?_M_set_node@?$_Deque_iterator_base@W4ETutorialCategory@@@std@@QAEXPAPAW4ETutorialCategory@@@Z
+?allocate@?$allocator@W4ETutorialCategory@@@std@@QAEPAW4ETutorialCategory@@IPBX@Z
+?buffer_size@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@SAIXZ

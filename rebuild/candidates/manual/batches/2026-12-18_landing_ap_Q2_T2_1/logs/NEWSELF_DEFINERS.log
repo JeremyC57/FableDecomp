@@ -1,0 +1,14 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: operator ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z: 13897 class-token rows, 9702 define or spell it (preprocessed text)
+orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ: 14062 class-token rows, 8987 define or spell it (preprocessed text)
+orphan check: operator ??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z: 25826 class-token rows, 5988 define or spell it (preprocessed text)
+orphan check: 34749 landed candidate objects
+orphan check: symbol cache 34740 hits, 0 compiled ($S/orphan_cache)
+  ??$__copy@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$uninitialized_fill_n@PAVCWideString@@IV1@@std@@YIPAVCWideString@@PAV1@IABV1@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z: 90 landed objects define or reference it, 90 not cleared
+  ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z: 386 landed objects define or reference it, 386 not cleared
+  ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAEAAU01@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??F?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU01@H@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_push_back_aux_v@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXABW4ETutorialCategory@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z: 1 landed objects define or reference it, 1 not cleared
