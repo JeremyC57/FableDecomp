@@ -1,0 +1,6 @@
+0057a5be	?SoberUp@CTCHeroStats@@QAEXXZ	RELOCATION_MATCH	?SoberUp@CTCHeroStats@@QAEXXZ
+0057a6b8	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ	RELOCATION_MATCH	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ
+0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	RELOCATION_MATCH	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ
+0057ab6a	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z	RELOCATION_MATCH	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
+0057bb8d	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z	RELOCATION_MATCH	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+0057bc6e	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z	RELOCATION_MATCH	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z

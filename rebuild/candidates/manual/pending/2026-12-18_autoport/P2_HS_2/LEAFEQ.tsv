@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats_Retail@@QBEMXZ	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ
+0057ab6a	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats_Retail@@QBEJJ@Z	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
+008986d0	?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ	?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ	?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z
+00898940	?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ	?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ	?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z

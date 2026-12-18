@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0057aad9	B6b	respell	X_self	self_other	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	0057aad9	
+0057ab6a	B6b	respell	X_self	self_other	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z	0057ab6a	
+0057a5be	B6d	respell	X_self	self_other	?SoberUp@CTCHeroStats@@QAEXXZ	0057a5be,008995d0	
+0057b26f	B3	respell	P_self	binder_alias	?ForceStaminaTo@CTCHeroStats@@QAEXM@Z	008995d0	
+0057c999	B3	respell	P_self	binder_alias	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z	008986d0,00898940	
+0057a6b8	B6a	respell	X_self	self_other	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ	0057a6b8,0057be71	
+0057bc6e	B6a	respell	X_self	self_other	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z	0057bc6e,006d0180	
+0057bb8d	B6a	respell	X_self	self_other	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z	0057bb8d	

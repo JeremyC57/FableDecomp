@@ -1,0 +1,12 @@
+address	leaf
+0057a5be	?SoberUp@CTCHeroStats@@QAEXXZ
+0057a6b8	?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMorality@@XZ
+0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ
+0057ab6a	?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats@@QBEJJ@Z
+0057bb8d	?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+0057bc6e	?SetMarriageState@CTCHeroStats@@AAEXPBVCThingAICreature@@W4EMarriageState@@@Z
+0057be71	?CheckForNewExpressions@CTCHeroStats@@QAEXXZ
+006d0180	?Divorce@CTCWife@@QAEXXZ
+008986d0	?ConfiscateAllHeroItems@CGameScriptInterface@@UBEXXZ
+00898940	?ReturnAllConfiscatedItemsToHero@CGameScriptInterface@@UBEXXZ
+008995d0	?SetHeroAsTeenager@CGameScriptInterface@@UBEX_N@Z

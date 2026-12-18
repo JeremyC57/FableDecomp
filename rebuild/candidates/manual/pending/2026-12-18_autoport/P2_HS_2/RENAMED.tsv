@@ -1,0 +1,7 @@
+old_symbol	target
+?CTCHeroStats_SoberUp@@YIXPAVCTCHeroStats@@@Z	0057a5be
+?GetMoralityCategory@CTCHeroStats@@QBE?AW4EMoralityCategory@@XZ	0057a6b8
+?GetPercentageThroughRenownLevel@CTCHeroStats_Retail@@QBEMXZ	0057aad9
+?GetMaxBoastingCrowdForRenownLevel@CTCHeroStats_Retail@@QBEJJ@Z	0057ab6a
+?AddNewMarriage@CTCHeroStats@@QAEXPAVCThingCreatureBase@@PAVCThing@@W4EMarriageState@@@Z	0057bb8d
+?SetMarriageState@CTCHeroStats@@QAEXPAVCThingAICreature@@W4EMarriageState@@@Z	0057bc6e

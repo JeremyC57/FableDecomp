@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?GetMoralityCategory@CTCHeroStats@@QAEJXZ	0057a6b8	0057be71	respell_batch P2_HS_2: every binder of this spelling is respelt (0057be71)
+delete	?GetSex@CThingCreatureBase@@QAEJXZ	00661ff0	0057bb8d	respell_batch P2_HS_2: every binder of this spelling is respelt (0057bb8d)
+delete	?ResetTrainingStatus_0057a5be@CTCHeroStats@@QAEXXZ	0057a5be	008995d0	respell_batch P2_HS_2: every binder of this spelling is respelt (008995d0)
+delete	?SetAge_0057b26f@CTCHeroStats@@QAEXM@Z	0057b26f	008995d0	respell_batch P2_HS_2: every binder of this spelling is respelt (008995d0)
+delete	?SetMarriageState@CTCHeroStats@@QAEXPAVCThing@@J@Z	0057bc6e	006d0180	respell_batch P2_HS_2: every binder of this spelling is respelt (006d0180)
+delete	?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	0057c999	008986d0	respell_batch P2_HS_2: every binder of this spelling is respelt (008986d0,00898940)
+add	?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z	0057c999	008986d0	respell_batch P2_HS_2: the PDB spelling, bound by 008986d0
