@@ -105,3 +105,4 @@ order	unit	route	addresses_or_count	est_moves	depends_on	notes
 104	closed:P2:HELD:E3	HELD	5	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
 105	closed:P2:S:D6	S	34	0		no kits: parked D6 shared stand-in names riding in this producer's class units: wait for the D6 pilot
 106	closed:P2:X:R0	X	3	0		no kits: R0 / U0: coordinator
+107	addr:P2:CBankFile:BF3	L	00a62110 00a5f2f0 00a62050 00a633a0	4		handoff from P1 (coordinator 2026-12-18): the CShaderDataBank / CStreamingFontDataBank / CFontDataBank Close self and CloseX callee records of kit P2_BF_3 move to P2 (plan5/assign/c/HANDOFF_P2_BF3.tsv); explicit listing, removed from batch:P1:R1:002 and batch:P1:R2:003

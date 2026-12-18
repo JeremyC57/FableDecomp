@@ -1078,3 +1078,11 @@ form of 0x0069E980 / 0x004A6AB0 / 0x004AE8A0 / 0x008427E0 (`#define CWorld CWorl
 leaked `...Hdr` spelling would change a mangled name and fail it), the `#undef` follows the include block, and the kit adds no new
 row-local class. It is a bridge, not an end state: the row's local model is still header-port work, and a later kit that retypes the
 row onto the header removes the rename.
+
+## 2026-12-18 coordinator ruling: GetSubDef<T> binders that need the template body form (PLAN6 unit 003, P2)
+A binder row may take the GETSUBDEF_BODY form (the noinline template body VC7.1 needs to see that the out slot does not escape,
+the 0x005D9A10 form) when its only gained NEQ copy is `?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ` against the size-mode
+home 0x00485033. First choice: one scoped size-body opt-in for that Release (the NF357 `_SIZE_BODY` form), so body-form rows emit
+the home's 24-byte copy and gain nothing; land it only if it clears every GetSubDef body-form binder it touches. Fallback, only if
+that opt-in does not clear them: the 2026-11-24 debt rule, because landed rows already emit the identical 27-byte copy (P4B_R13A
+OUTSIDE_COPIES): a T3 emitter line plus a `// Pick-any:` note per row. Rows whose binders disagree on T (0x0042B0A2) stay out.
