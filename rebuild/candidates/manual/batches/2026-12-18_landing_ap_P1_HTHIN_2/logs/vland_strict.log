@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0075d580   RELOCATION_MATCH PASS   UpdateCameraParams
+0075cfe0   RELOCATION_MATCH PASS   GetKeyCamera
+
+WINS: 2
+  0075d580 RELOCATION_MATCH CTCCameraPointScriptedSpline::?UpdateCameraParams@CTCCameraPointScriptedSpline@@QAEMMAAVC3DVector@@0AAM1AA_NPBV2@PBVCRightHandedSet@@@Z
+  0075cfe0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z

@@ -1,0 +1,23 @@
+# leaf ?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPauseTime@CKeyCamera@CTCCameraPointScriptedSpline@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCCardinalSpline@@@@QBEPAVCCardinalSpline@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCCardinalSpline@@@@QBE_NXZ
+EQ	EQ	0075ee70	a2,b,c	pickany	29	29	n	n	?size@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@VCCharString@@@std@@@std@@QAEPAU?$_List_node@VCCharString@@@2@IPBX@Z
+EQ	EQ	0048dae0	a2,b	pickany	40	40	n	n	??$GFLimit@MMM@@YIXAAMABM1@Z
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEAAVCKeyCamera@CTCCameraPointScriptedSpline@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?_M_create_node@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEPAU?$_List_node@VCCharString@@@2@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?insert@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@U32@ABVCCharString@@@Z
+EQ	EQ	0075f660	a2,b	pickany	51	51	n	n	?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+EQ	EQ	0075d580	b	strong	809	809	n	n	?UpdateCameraParams@CTCCameraPointScriptedSpline@@QAEMMAAVC3DVector@@0AAM1AA_NPBV2@PBVCRightHandedSet@@@Z

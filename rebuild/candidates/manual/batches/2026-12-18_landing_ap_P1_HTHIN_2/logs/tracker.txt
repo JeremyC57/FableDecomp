@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0057a43e	split_fixable	->	agree_pdb	1	?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ
+MOVE	00b2af50	split_fixable	->	agree_pdb	1	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

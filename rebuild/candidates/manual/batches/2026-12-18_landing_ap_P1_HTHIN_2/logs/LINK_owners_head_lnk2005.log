@@ -1,0 +1,1 @@
+0075cfe0.obj : error LNK2005: "public: long __thiscall CTCCameraPointScriptedSpline::GetKeyCamera(float)const " (?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z) already defined in 0075d580.obj

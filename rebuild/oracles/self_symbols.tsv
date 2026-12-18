@@ -5166,7 +5166,7 @@ address	symbol	status	leaf_given
 0057a28b	?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0057a3a2	?CHeroMarriageInfo@@YIPAUMI@@PAU1@HPBU1@@Z	MATCH	??0CHeroMarriageInfo@
 0057a3cd	?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z	RELOCATION_MATCH	TransferBinaryOut
-0057a43e	?GetModifierScalingType@CAppearanceModifierDef@@QBEJXZ	MATCH	GetModifierScalingType
+0057a43e	?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ	MATCH	?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ
 0057a545	??1CAggregate_0057a545@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_0057a545@
 0057a56c	?InformOfEvent@CTCHeroStats@@QAEXABVCBase@NHeroStatModifierEvent@@@Z	MATCH	InformOfEvent
 0057a5dd	??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	MATCH	??0MirroredCriminalStatus
@@ -20746,7 +20746,7 @@ address	symbol	status	leaf_given
 00b2ad60	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ	MATCH	?OnReleaseDefaultPoolResources@CEngineSurfaceCompositionManager@@UAEXXZ
 00b2ad90	?ProcessLoading@CEngineSurfaceCompositionManager_Retail@@QAEX_NN@Z	RELOCATION_MATCH	ProcessLoading
 00b2ae60	?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z	RELOCATION_MATCH	?FindIndexInCompletedBank@CEngineSurfaceCompositionManager@@ABEKABVCEngineTextureMorph@@@Z
-00b2af50	?CalcColourDifference@CEngineSurfaceCompositionManager_Methods@@QAEMABVCRGBColour@@0@Z	MATCH	CalcColourDifference
+00b2af50	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z	MATCH	?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z
 00b2afd0	?UpdateResourceSize@CCompositeSurfaceCache_Retail@@QAEXXZ	RELOCATION_MATCH	UpdateResourceSize
 00b2b120	?ReleaseTexture@CCompositeSurfaceCache_Retail@@QAEXXZ	RELOCATION_MATCH	ReleaseTexture
 00b2b790	?GetGraphicInfo@CEngineSurfaceCompositionManager@@AAEPBVCGraphicInfoFrame@@K@Z	RELOCATION_MATCH	GetGraphicInfo

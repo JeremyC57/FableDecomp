@@ -1,0 +1,15 @@
+??0?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C3DVector@@QAE@XZ
+??A?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEAAVCKeyCamera@CTCCameraPointScriptedSpline@@I@Z
+??C?$CCountedPointer@VCCardinalSpline@@@@QBEPAVCCardinalSpline@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPauseTime@CKeyCamera@CTCCameraPointScriptedSpline@@QBEMXZ
+?IsNull@?$CCountedPointer@VCCardinalSpline@@@@QBE_NXZ
+?_M_create_node@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEPAU?$_List_node@VCCharString@@@2@ABVCCharString@@@Z
+?allocate@?$allocator@U?$_List_node@VCCharString@@@std@@@std@@QAEPAU?$_List_node@VCCharString@@@2@IPBX@Z
+?begin@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@XZ
+?end@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@XZ
+?insert@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE?AU?$_List_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@U32@ABVCCharString@@@Z

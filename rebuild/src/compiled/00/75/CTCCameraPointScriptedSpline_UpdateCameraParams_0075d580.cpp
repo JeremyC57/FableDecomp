@@ -34,7 +34,7 @@
 #include "engine/CTCCameraPointScriptedSpline.h"
 
 // CTCCameraPointScriptedSpline::GetKeyCamera 0x0075CFE0 (landed row; its definition precedes UpdateCameraParams in the retail TU, see Shape).
-long CTCCameraPointScriptedSpline::GetKeyCamera(float t) const
+inline long CTCCameraPointScriptedSpline::GetKeyCamera(float t) const
 {
     if (t >= 1.0f)
         return KeyCameras.size() - 1;

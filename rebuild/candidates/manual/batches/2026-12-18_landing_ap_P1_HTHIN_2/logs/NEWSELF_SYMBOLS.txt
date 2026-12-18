@@ -1,0 +1,3 @@
+?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z
+?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z
+?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ

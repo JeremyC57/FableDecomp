@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0057a43e   MATCH            PASS   GetModifierScalingType
+0075cfe0   RELOCATION_MATCH PASS   GetKeyCamera
+00b2af50   MATCH            PASS   CalcColourDifference
+
+WINS: 3
+  0057a43e MATCH CAppearanceModifierDef::?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ
+  0075cfe0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z
+  00b2af50 MATCH CEngineSurfaceCompositionManager::?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z

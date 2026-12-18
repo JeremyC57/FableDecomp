@@ -1,0 +1,4 @@
+# leaf ?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEABVCAppearanceModifierScalingDef@@I@Z
+EQ	EQ	0057fb86	b	strong	53	53	n	n	?GetTypeBalancedAttractiveness@CAppearanceModifierDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z

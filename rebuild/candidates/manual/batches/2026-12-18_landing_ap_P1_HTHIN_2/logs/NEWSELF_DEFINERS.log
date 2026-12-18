@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 26 landed candidate objects
+orphan check: symbol cache 25 hits, 1 compiled ($S/orphan_cache)
+  ?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetKeyCamera@CTCCameraPointScriptedSpline@@QBEJM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ: 3 landed objects define or reference it, 3 not cleared

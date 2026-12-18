@@ -1,0 +1,3 @@
+SAME	0x0057A43E new self (pickany) v 0x0057FBBB (pickany): ?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x0057A43E new self (pickany) v 0x0057FBF0 (pickany): ?GetModifierScalingType@CAppearanceModifierDef@@ABE?AW4EAppearanceModifierScalingType@@XZ [comdat_cmp IDENTICAL]
+SAME	0x00B2AF50 new self (pickany) v 0x00B2B9B0 (pickany): ?CalcColourDifference@CEngineSurfaceCompositionManager@@AAEMABVCRGBColour@@0@Z [comdat_cmp IDENTICAL]
