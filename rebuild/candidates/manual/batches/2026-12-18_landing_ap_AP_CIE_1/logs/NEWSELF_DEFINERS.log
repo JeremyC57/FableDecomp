@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 3878 landed candidate objects
+orphan check: symbol cache 3878 hits, 0 compiled ($S/orphan_cache)
+  ?CollectPrimitiveStatsForArea@CIEngine@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?ProcessPrimitiveStats@CIEngine@@UBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?Release@CIEngine@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K0ABVCEnginePrimitive@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@KABVCEnginePrimitive@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?StartStaticMapUpdatePass@CIEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z: 4 landed objects define or reference it, 4 not cleared

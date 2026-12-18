@@ -1,0 +1,7 @@
+?CIEngine_CollectPrimitiveStatsForArea@@YGXHHHH@Z	00b23430
+?CIEngine_ProcessPrimitiveStats@@YGXHHHH@Z	00b23440
+?CIEngine_Release@@YIXPAUCIEngine_Deletable@@@Z	00b232e0
+?CIEngine_SetChildPrimitive@@YGXHHHH@Z	00b233d0
+?CIEngine_SetChildPrimitive@@YGXHHHHH@Z	00b233e0
+?CIEngine_StartStaticMapUpdatePass@@YGXHHHH@Z	00b23480
+?CIEngine_UpdateTextureMorphCache@@YGXHHHH@Z	00b235e0
