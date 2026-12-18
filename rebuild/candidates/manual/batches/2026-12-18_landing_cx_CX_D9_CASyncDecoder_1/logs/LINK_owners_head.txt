@@ -1,0 +1,21 @@
+rc=145 LNK2005/LNK1169 lines=20
+01214acf.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214ad7.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214ae2.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214aed.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214afb.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01214b09.obj : error LNK2005: "public: __thiscall CActivationReceptor_00c38b20::CActivationReceptor_00c38b20(void)" (??0CActivationReceptor_00c38b20@@QAE@XZ) already defined in 00c39130.obj
+01215850.obj : error LNK2005: "public: long __thiscall CMailboxQueue_00c48960::ProcessMessage_CMailboxQueue_00c48960(void *)" (?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z) already defined in 00c48960.obj
+01215870.obj : error LNK2005: "public: long __thiscall CMailboxQueue_00c48a00::ProcessMessage_CMailboxQueue_00c48a00(void *)" (?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z) already defined in 00c48a00.obj
+01215890.obj : error LNK2005: "public: long __thiscall CMailboxQueue_00c48aa0::ProcessMessage_CMailboxQueue_00c48aa0(void *)" (?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z) already defined in 00c48aa0.obj
+012158b0.obj : error LNK2005: "public: long __thiscall CMailboxQueue_00c48b40::ProcessMessage_CMailboxQueue_00c48b40(void *)" (?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z) already defined in 00c48b40.obj
+012158d0.obj : error LNK2005: "public: long __thiscall CMailboxQueue_00c48be0::ProcessMessage_CMailboxQueue_00c48be0(void *)" (?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z) already defined in 00c48be0.obj
+012158f0.obj : error LNK2005: "public: long __thiscall CMailboxQueue_00c48c80::ProcessMessage(void *)" (?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z) already defined in 00c48c80.obj
+01215910.obj : error LNK2005: "public: virtual void __thiscall CAsyncDecoder_00c48640::Run(void)" (?Run@CAsyncDecoder_00c48640@@UAEXXZ) already defined in 00c47f10.obj
+01215918.obj : error LNK2005: "public: virtual void __thiscall CAsyncDecoder_00c48640::Run(void)" (?Run@CAsyncDecoder_00c48640@@UAEXXZ) already defined in 00c47f10.obj
+01215920.obj : error LNK2005: "public: virtual void __thiscall CAsyncDecoder_00c48640::Run(void)" (?Run@CAsyncDecoder_00c48640@@UAEXXZ) already defined in 00c47f10.obj
+0121592b.obj : error LNK2005: "public: virtual void __thiscall CAsyncDecoder_00c48640::Run(void)" (?Run@CAsyncDecoder_00c48640@@UAEXXZ) already defined in 00c47f10.obj
+012159e1.obj : error LNK2005: "public: __thiscall CAsyncDecoder_00c48640::CAsyncDecoder_00c48640(void)" (??0CAsyncDecoder_00c48640@@QAE@XZ) already defined in 00c48640.obj
+012159e9.obj : error LNK2005: "public: __thiscall CAsyncDecoder_00c48640::CAsyncDecoder_00c48640(void)" (??0CAsyncDecoder_00c48640@@QAE@XZ) already defined in 00c48640.obj
+012159f4.obj : error LNK2005: "public: __thiscall CAsyncDecoder_00c48640::CAsyncDecoder_00c48640(void)" (??0CAsyncDecoder_00c48640@@QAE@XZ) already defined in 00c48640.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D9_CASyncDecoder_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

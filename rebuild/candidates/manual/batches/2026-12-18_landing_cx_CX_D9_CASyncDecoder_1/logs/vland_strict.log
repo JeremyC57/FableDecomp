@@ -1,0 +1,75 @@
+addr       parity           behav  name
+00c39130   WARN RELOC_NAME: ??0CASyncDecoder@@QAE@XZ -> 00c48640 labelled '_global::CScriptDefinitionManager_Initialize'
+00c39130   RELOCATION_MATCH PASS   CActivationReceptor_00c38b20
+00c47f00   RELOCATION_MATCH PASS   Issue
+00c47f10   WARN RELOC_NAME: ?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ -> 00c48860 labelled '_global::PKCMailbox_ProcessMessage'
+00c47f10   WARN RELOC_NAME: ?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ -> 00c47ec0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?SeekArgs@SDecoderRequest@@QAEAAUSSeekArgs@@XZ -> 00c47ed0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?GetPosition@CPKDecompressedStream@@QAEJXZ -> 00c62780 labelled 'CEditWorld::DrawGetWorldMap'
+00c47f10   WARN RELOC_NAME: ?GetUserData@CPKDecompressedStream@@QAEJXZ -> 00c628c0 labelled 'CEditWorld::DrawGetWorldMap'
+00c47f10   WARN RELOC_NAME: ?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ -> 00c47ee0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ??1C16BitSamplePtr@@QAE@XZ -> 00c62a20 labelled '_global::Nop_ret0_00c62a20'
+00c47f10   WARN RELOC_NAME: ?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ -> 00c47eb0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?GetChannels@CPKDecompressedStream@@QAEJXZ -> 00c628f0 labelled '_unattributed::GetIndex'
+00c47f10   WARN RELOC_NAME: ?GetRate@CPKDecompressedStream@@QAEJXZ -> 00c628d0 labelled 'CAIBrain::GetCurrentStateGroupDebugText'
+00c47f10   WARN RELOC_NAME: ?GetUnitSize@CPKDecompressedStream@@QAEJXZ -> 00c628a0 labelled 'CAIBrain::GetCurrentStateGroupDebugText'
+00c47f10   WARN RELOC_NAME: ??1CIntelligentPointer_00c16900@@QAE@XZ -> 00c167c0 labelled 'CFileInstaller::CActiveFile::OnReadFinished'
+00c47f10   WARN RELOC_NAME: ?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ -> 00c47ef0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c47f10   WARN RELOC_NAME: ?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z -> 00c48c80 labelled '_global::SyncQueue_TryEnqueueLocked_E'
+00c47f10   RELOCATION_MATCH PASS   Run
+00c48960   RELOCATION_MATCH PASS   ProcessMessage_CMailboxQueue_00c48960
+00c48a00   RELOCATION_MATCH PASS   ProcessMessage_CMailboxQueue_00c48a00
+00c48aa0   RELOCATION_MATCH PASS   ProcessMessage_CMailboxQueue_00c48aa0
+00c48b40   RELOCATION_MATCH PASS   ProcessMessage_CMailboxQueue_00c48b40
+00c48be0   RELOCATION_MATCH PASS   ProcessMessage_CMailboxQueue_00c48be0
+00c48c80   WARN STANDIN_LEAF ?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z (catalog _global::SyncQueue_TryEnqueueLocked_E; names another function)
+00c48c80   RELOCATION_MATCH PASS   SyncQueue_TryEnqueueLocked_E
+01214acf   RELOCATION_MATCH PASS   Unwind@01214acf
+01214ad7   RELOCATION_MATCH PASS   Unwind@01214ad7
+01214ae2   RELOCATION_MATCH PASS   Unwind@01214ae2
+01214aed   RELOCATION_MATCH PASS   Unwind@01214aed
+01214afb   RELOCATION_MATCH PASS   Unwind@01214afb
+01214b09   RELOCATION_MATCH PASS   Unwind@01214b09
+01215850   RELOCATION_MATCH PASS   Unwind@01215850
+01215870   RELOCATION_MATCH PASS   Unwind@01215870
+01215890   RELOCATION_MATCH PASS   Unwind@01215890
+012158b0   RELOCATION_MATCH PASS   Unwind@012158b0
+012158d0   RELOCATION_MATCH PASS   Unwind@012158d0
+012158f0   RELOCATION_MATCH PASS   Unwind@012158f0
+01215910   RELOCATION_MATCH PASS   Unwind@01215910
+01215918   RELOCATION_MATCH PASS   Unwind@01215918
+01215920   RELOCATION_MATCH PASS   Unwind@01215920
+0121592b   RELOCATION_MATCH PASS   Unwind@0121592b
+012159e1   RELOCATION_MATCH PASS   Unwind@012159e1
+012159e9   RELOCATION_MATCH PASS   Unwind@012159e9
+012159f4   RELOCATION_MATCH PASS   Unwind@012159f4
+
+WINS: 28
+  00c39130 RELOCATION_MATCH CActivationReceptor_00c38b20::??0CActivationReceptor_00c38b20@@QAE@XZ
+  00c47f00 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood_00c48300::?Issue@CAIStateGroup_BirdFlyToFood_00c48300@@QAEXPAUSActionRequest_00c48300@@@Z
+  00c47f10 RELOCATION_MATCH CAsyncDecoder_00c48640::?Run@CASyncDecoder@@UAEXXZ
+  00c48960 RELOCATION_MATCH _unattributed::?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z
+  00c48a00 RELOCATION_MATCH _unattributed::?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z
+  00c48aa0 RELOCATION_MATCH _unattributed::?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z
+  00c48b40 RELOCATION_MATCH _unattributed::?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z
+  00c48be0 RELOCATION_MATCH _unattributed::?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z
+  00c48c80 RELOCATION_MATCH _unattributed::?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z
+  01214acf RELOCATION_MATCH _global::Unwind@01214acf
+  01214ad7 RELOCATION_MATCH _global::Unwind@01214ad7
+  01214ae2 RELOCATION_MATCH _global::Unwind@01214ae2
+  01214aed RELOCATION_MATCH _global::Unwind@01214aed
+  01214afb RELOCATION_MATCH _global::Unwind@01214afb
+  01214b09 RELOCATION_MATCH _global::Unwind@01214b09
+  01215850 RELOCATION_MATCH _global::Unwind@01215850
+  01215870 RELOCATION_MATCH _global::Unwind@01215870
+  01215890 RELOCATION_MATCH _global::Unwind@01215890
+  012158b0 RELOCATION_MATCH _global::Unwind@012158b0
+  012158d0 RELOCATION_MATCH _global::Unwind@012158d0
+  012158f0 RELOCATION_MATCH _global::Unwind@012158f0
+  01215910 RELOCATION_MATCH _global::Unwind@01215910
+  01215918 RELOCATION_MATCH _global::Unwind@01215918
+  01215920 RELOCATION_MATCH _global::Unwind@01215920
+  0121592b RELOCATION_MATCH _global::Unwind@0121592b
+  012159e1 RELOCATION_MATCH _global::Unwind@012159e1
+  012159e9 RELOCATION_MATCH _global::Unwind@012159e9
+  012159f4 RELOCATION_MATCH _global::Unwind@012159f4

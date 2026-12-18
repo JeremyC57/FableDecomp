@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15759 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 0 hits, 2 compiled ($S/orphan_cache)
+  ??0CAsyncDecoder_00c48640@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run@CAsyncDecoder_00c48640@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

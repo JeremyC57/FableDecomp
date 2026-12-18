@@ -1,4 +1,6 @@
-// CMailboxQueue_00c48c80::ProcessMessage(void*) -- EH-framed: under a scoped lock over `this`, 1 when the mailbox at +0x18 has a pending item (virtual slot 3), else the semaphore at +0x1c is released (@ 0x00C2A150), the message pushed into the mailbox (virtual slot 1) and 0 returned
+// Leaf: ?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// CDecoderExitReplyMailbox::ProcessMessage(void*) -- EH-framed: under a scoped lock over `this`, 1 when the mailbox at +0x18 has a pending item (virtual slot 3), else the semaphore at +0x1c is released (@ 0x00C2A150), the message pushed into the mailbox (virtual slot 1) and 0 returned
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C2A150 ?Release@PKCSemaphore@@QAEXXZ (was ?Release@CSemaphore_00c48c80@@QAEXXZ)
@@ -17,14 +19,14 @@ struct CMailbox_00c48c80 {
 
 #include "libpk/PKCSemaphore.h"
 
-struct CMailboxQueue_00c48c80 {
+struct CDecoderExitReplyMailbox {
     unsigned char _pad[0x18];
     CMailbox_00c48c80* m_pMailbox;             // +0x18
     PKCSemaphore m_semaphore;           // +0x1c
     long ProcessMessage(void* message);
 };
 
-long CMailboxQueue_00c48c80::ProcessMessage(void* message)
+long CDecoderExitReplyMailbox::ProcessMessage(void* message)
 {
     PKCProtectionInstance lock((PKCCriticalSection*)this);
     if (m_pMailbox->HasPending())

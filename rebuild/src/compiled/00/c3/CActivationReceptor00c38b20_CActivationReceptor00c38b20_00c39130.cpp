@@ -91,10 +91,10 @@ struct CInstanceStopChannel {       // 0x2C
     CInstanceStopChannel() : m_entry(this, (void*)1) {}
     ~CInstanceStopChannel();                                 // 0x00C39CE0
 };
-struct CAsyncDecoder_00c48640 {                          // +0xFC registry, 0x3C bytes
+struct CASyncDecoder {                          // +0xFC registry, 0x3C bytes
     unsigned char _body[0x3c];
-    CAsyncDecoder_00c48640();                            // 0x00C48640
-    ~CAsyncDecoder_00c48640();                           // 0x00C48290
+    CASyncDecoder();                            // 0x00C48640
+    ~CASyncDecoder();                           // 0x00C48290
 };
 struct CInterpolatedFloat {                              // +0x138, 0x34 bytes
     float m_current;
@@ -111,7 +111,7 @@ struct CActivationReceptor_00c38b20 : CInstanceFinalChannel {   // 0x180 bytes
     CInstanceStartChannel m_94;                               // +0x94
     CInstanceStopChannel m_cc;                               // +0xCC (entry +0xD8)
     long m_state;                                        // +0xF8
-    CAsyncDecoder_00c48640 m_registry;                   // +0xFC
+    CASyncDecoder m_registry;                   // +0xFC
     CInterpolatedFloat m_138;                            // +0x138
     ISink_00c38b20* m_pSink;                             // +0x16C
     long m_170;                                          // +0x170

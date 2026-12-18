@@ -17296,7 +17296,7 @@ _bitreverse	00c962b0	00c96320
 ??$__lower_bound@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@H@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@0ABV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@PAH@Z	00b85240	00b86140
 ??$__rotate@PAVCSortElement@CEngineSubPrimitiveRenderer@@HV12@@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@00PAH0@Z	00b85660	00b86140
 ??$__upper_bound@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@H@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@0ABV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@PAH@Z	00b85280	00b86140
-??0CAsyncDecoder_00c48640@@QAE@XZ	00c48640	00c39130
+??0CASyncDecoder@@QAE@XZ	00c48640	00c39130
 ??0CInterpolatedFloat@@QAE@MM@Z	00c3a970	00c39130
 ??0CScriptEntry_00c39290@@QAE@PAX0@Z	00c39290	00c39130
 ??0CScriptEntry_00c39450@@QAE@PAX0@Z	00c39450	00c39130
@@ -20148,7 +20148,7 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?GetQuickAccessItemDef@CTCInventory@@QBE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z	00581ddb	0064d92a
 ?GetAbilityMaximumLevelWithRenown@CTCInventoryAbilities@@QAEJW4EHeroAbility@@@Z	005ee6bf	006d7b80
 ??_7CUIMiscThingsDef@NUISystem@@6B@	01230eec	004304e0
-?ProcessMessage_CMailboxQueue_00c48960@CMailboxQueue_00c48960@@QAEJPAX@Z	00c48960	00c47f00
+?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	00c48960	00c47f00
 ?OctaveRampStep@@YAMMMM@Z	00c59de0	00c5a700
 ??_ECMap@@UAEPAXI@Z	008278b0	00827880
 ??$remove_if@VCIsMarkerBoundToThing@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXVCIsMarkerBoundToThing@CMiniMapDisplay@@@Z	0082c770	0082a380
@@ -29634,8 +29634,8 @@ __imp__recvfrom@24	01440518	008f9320
 ??0CPKDecompressedStream@@QAE@PAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@@Z	00c62920	00c47f10
 ??1CIntelligentPointer_00c16900@@QAE@XZ	00c167c0	00c47f10
 ??1CPKDecompressedStream@@QAE@XZ	00c62750	00c47f10
-?CloseReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48a00@@XZ	00c47ec0	00c47f10
-?ExitReply@SDecoderRequest@@QAEAAPAUCMailboxQueue_00c48c80@@XZ	00c47ef0	00c47f10
+?CloseReply@SDecoderRequest@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ	00c47ec0	00c47f10
+?ExitReply@SDecoderRequest@@QAEAAPAUCDecoderExitReplyMailbox@@XZ	00c47ef0	00c47f10
 ?Get@CIntelligentPointer_00c16900@@QBEPBGXZ	00c168a0	00c47f10
 ?GetChannels@CPKDecompressedStream@@QAEJXZ	00c628f0	00c47f10
 ?GetData@CCodaFrame@@QAEPAFXZ	00c491d0	00c47f10
@@ -29644,11 +29644,11 @@ __imp__recvfrom@24	01440518	008f9320
 ?GetUnitSize@CPKDecompressedStream@@QAEJXZ	00c628a0	00c47f10
 ?GetUserData@CPKDecompressedStream@@QAEJXZ	00c628c0	00c47f10
 ?OpenArgs@SDecoderRequest@@QAEAAUSOpenArgs@@XZ	00c47eb0	00c47f10
-?ProcessMessage@CMailboxQueue_00c48c80@@QAEJPAX@Z	00c48c80	00c47f10
-?ProcessMessage_CMailboxQueue_00c48a00@CMailboxQueue_00c48a00@@QAEJPAX@Z	00c48a00	00c47f10
-?ProcessMessage_CMailboxQueue_00c48aa0@CMailboxQueue_00c48aa0@@QAEJPAX@Z	00c48aa0	00c47f10
-?ProcessMessage_CMailboxQueue_00c48b40@CMailboxQueue_00c48b40@@QAEJPAX@Z	00c48b40	00c47f10
-?ProcessMessage_CMailboxQueue_00c48be0@CMailboxQueue_00c48be0@@QAEJPAX@Z	00c48be0	00c47f10
+?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	00c48c80	00c47f10
+?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	00c48a00	00c47f10
+?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	00c48aa0	00c47f10
+?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	00c48b40	00c47f10
+?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	00c48be0	00c47f10
 ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z	00c62790	00c47f10
 ?ReadArgs@SDecoderRequest@@QAEAAUSReadArgs@@XZ	00c47ee0	00c47f10
 ?Seek@CPKDecompressedStream@@QAEJJMJ@Z	00c626a0	00c47f10

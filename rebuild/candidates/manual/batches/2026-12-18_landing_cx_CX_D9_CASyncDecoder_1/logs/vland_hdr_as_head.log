@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00c48640   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c48640   WARN RELOC_NAME: ??0CDecoderBase_00c48640@@QAE@XZ -> 00c485e0 labelled '_unattributed::CScriptDefinitionManager_00c485e0'
+00c48640   WARN STANDIN_LEAF ??0CASyncDecoder@@QAE@XZ (catalog _global::CScriptDefinitionManager_Initialize; names another function)
+00c48640   RELOCATION_MATCH PASS   CScriptDefinitionManager_Initialize
+012159e1   RELOCATION_MATCH PASS   Unwind@012159e1
+012159e9   RELOCATION_MATCH PASS   Unwind@012159e9
+012159f4   RELOCATION_MATCH PASS   Unwind@012159f4
+
+WINS: 4
+  00c48640 RELOCATION_MATCH _unattributed::??0CASyncDecoder@@QAE@XZ
+  012159e1 RELOCATION_MATCH _global::Unwind@012159e1
+  012159e9 RELOCATION_MATCH _global::Unwind@012159e9
+  012159f4 RELOCATION_MATCH _global::Unwind@012159f4

@@ -1,0 +1,8 @@
+??0CASyncDecoder@@QAE@XZ
+?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z
+?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z
+?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z
+?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z
+?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z
+?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z
+?Run@CASyncDecoder@@UAEXXZ

@@ -1,11 +1,11 @@
-// CAsyncDecoder_00c48640::Run() -- the asynchronous decoder thread's request loop: take each 0x40-byte request from the +0x18 mailbox and serve it by type -- (2) close: delete the decoded stream and acknowledge; (3) seek: seek the stream, answer {ok, position, user data} (not ok without a stream or on a negative position); (4) read: read the frame's samples into it through a 16-bit sample cursor, store the count read (0 on error) and answer {frame, position, user data}; (1) open: create the decompressed stream from the request's opener, name and segment, answer {ok, channels, rate, unit size} (deleting the stream when any is invalid); (5) exit: note the reply queue -- until an exit arrives, then acknowledge it
-// Leaf: ?Run@CAsyncDecoder_00c48640@@UAEXXZ
+// CASyncDecoder::Run() -- the asynchronous decoder thread's request loop: take each 0x40-byte request from the +0x18 mailbox and serve it by type -- (2) close: delete the decoded stream and acknowledge; (3) seek: seek the stream, answer {ok, position, user data} (not ok without a stream or on a negative position); (4) read: read the frame's samples into it through a 16-bit sample cursor, store the count read (0 on error) and answer {frame, position, user data}; (1) open: create the decompressed stream from the request's opener, name and segment, answer {ok, channels, rate, unit size} (deleting the stream when any is invalid); (5) exit: note the reply queue -- until an exit arrives, then acknowledge it
+// Leaf: ?Run@CASyncDecoder@@UAEXXZ
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C47F10, 784 bytes, thiscall, plain `ret`, ebp frame with `and esp,-8`, EH frame
 //   (state 0 = the request, 1 = the sample cursor, 2 = the open request copy, 3 = the `new` temporary); 5-entry jump table
 //   0x00C4820C over type - 1.
 // Identity: libpk .\CASyncDecoder.cpp: slot 5 of the decoder vtable 0x012B8020 (the landed ctor 0x00C48640 names the class
-//   CAsyncDecoder_00c48640); its requests are the 0x40-byte records the landed client methods 0x00C48300 / 0x00C483A0 /
+//   CASyncDecoder); its requests are the 0x40-byte records the landed client methods 0x00C48300 / 0x00C483A0 /
 //   0x00C48430 / 0x00C484B0 / 0x00C48560 build (types 3 / 4 / 5 / 1 / 2) and post through 0x00C47F00 to this +0x18 mailbox.
 //   The manifest label "CTCHeroStats_ProcessStateTransition" is propagated and wrong. Descriptive names (no PDB / RTTI).
 // Callees: CMailbox_00c48860::Take 0x00C48860 (by-value result; landed with a one-word result type); the request views
@@ -67,20 +67,20 @@ class CPKDecompressedStream { public:                      // 0x14 bytes
     long GetChannels();                                     // 0x00C628F0
 };
 
-struct CMailboxQueue_00c48a00 { long ProcessMessage_CMailboxQueue_00c48a00(void* message); };   // 0x00C48A00
-struct CMailboxQueue_00c48aa0 { long ProcessMessage_CMailboxQueue_00c48aa0(void* message); };   // 0x00C48AA0
-struct CMailboxQueue_00c48b40 { long ProcessMessage_CMailboxQueue_00c48b40(void* message); };   // 0x00C48B40
-struct CMailboxQueue_00c48be0 { long ProcessMessage_CMailboxQueue_00c48be0(void* message); };   // 0x00C48BE0
-struct CMailboxQueue_00c48c80 { long ProcessMessage(void* message); };                          // 0x00C48C80
+struct CDecoderCloseReplyMailbox { long ProcessMessage(void* message); };   // 0x00C48A00
+struct CDecoderSeekReplyMailbox { long ProcessMessage(void* message); };   // 0x00C48AA0
+struct CDecoderReadReplyMailbox { long ProcessMessage(void* message); };   // 0x00C48B40
+struct CDecoderOpenReplyMailbox { long ProcessMessage(void* message); };   // 0x00C48BE0
+struct CDecoderExitReplyMailbox { long ProcessMessage(void* message); };                          // 0x00C48C80
 
 struct SOpenArgs {                                          // the request viewed from +4
     PKCFileManager*              m_opener;                 // +0x00
     PKCBufferedReaderParams      m_segment;                 // +0x04
     CIntelligentPointer_00c16900 m_name;                    // +0x10
-    CMailboxQueue_00c48be0*      m_reply;                   // +0x18
+    CDecoderOpenReplyMailbox*      m_reply;                   // +0x18
 };
-struct SSeekArgs { long m_mode; float m_amount; long m_userData; CMailboxQueue_00c48aa0* m_reply; };
-struct SReadArgs { CCodaFrame* m_frame; CMailboxQueue_00c48b40* m_reply; };
+struct SSeekArgs { long m_mode; float m_amount; long m_userData; CDecoderSeekReplyMailbox* m_reply; };
+struct SReadArgs { CCodaFrame* m_frame; CDecoderReadReplyMailbox* m_reply; };
 
 struct SDecoderRequest {                                    // 0x40 bytes
     long                         m_type;                    // +0x00
@@ -88,10 +88,10 @@ struct SDecoderRequest {                                    // 0x40 bytes
     CIntelligentPointer_00c16900 m_name;                    // +0x14
     unsigned char                _1c[0x40 - 0x1c];
     SOpenArgs& OpenArgs();                                  // 0x00C47EB0 (+0x04)
-    CMailboxQueue_00c48a00*& CloseReply();                  // 0x00C47EC0 (+0x20)
+    CDecoderCloseReplyMailbox*& CloseReply();                  // 0x00C47EC0 (+0x20)
     SSeekArgs& SeekArgs();                                  // 0x00C47ED0 (+0x24)
     SReadArgs& ReadArgs();                                  // 0x00C47EE0 (+0x34)
-    CMailboxQueue_00c48c80*& ExitReply();                   // 0x00C47EF0 (+0x3c)
+    CDecoderExitReplyMailbox*& ExitReply();                   // 0x00C47EF0 (+0x3c)
 };
 
 struct CMailbox_00c48860 {
@@ -104,26 +104,26 @@ struct SReadReply { CCodaFrame* m_frame; long m_position; long m_userData; };
 struct SOpenReply { bool m_ok; long m_channels; long m_rate; long m_unitSize; };
 struct SExitReply { long m_result; };
 
-class CAsyncDecoder_00c48640 { public:
+class CASyncDecoder { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void Run();                                     // slot 5
     unsigned char     _pad04[0x18 - 4];
     CMailbox_00c48860 m_requests;                           // +0x18
 };
 
-void CAsyncDecoder_00c48640::Run()
+void CASyncDecoder::Run()
 {
-    CMailboxQueue_00c48c80* exitReply = 0;
+    CDecoderExitReplyMailbox* exitReply = 0;
     CPKDecompressedStream* stream = 0;
     do {
         SDecoderRequest request = m_requests.Take();
         switch (request.m_type) {
         case 2: {
-            CMailboxQueue_00c48a00*& reply = request.CloseReply();
+            CDecoderCloseReplyMailbox*& reply = request.CloseReply();
             delete stream;
             stream = 0;
             SCloseReply ack;
-            reply->ProcessMessage_CMailboxQueue_00c48a00(&ack);
+            reply->ProcessMessage(&ack);
             break;
         }
         case 3: {
@@ -141,7 +141,7 @@ void CAsyncDecoder_00c48640::Run()
             }
             reply.m_ok = false;
         send:
-            args.m_reply->ProcessMessage_CMailboxQueue_00c48aa0(&reply);
+            args.m_reply->ProcessMessage(&reply);
             break;
         }
         case 4: {
@@ -159,7 +159,7 @@ void CAsyncDecoder_00c48640::Run()
             reply.m_position = position < 0 ? 0 : position;
             reply.m_frame = args.m_frame;
             reply.m_userData = stream->GetUserData();
-            args.m_reply->ProcessMessage_CMailboxQueue_00c48b40(&reply);
+            args.m_reply->ProcessMessage(&reply);
             break;
         }
         case 1: {
@@ -179,7 +179,7 @@ void CAsyncDecoder_00c48640::Run()
                 delete stream;
                 stream = 0;
             }
-            args.m_reply->ProcessMessage_CMailboxQueue_00c48be0(&reply);
+            args.m_reply->ProcessMessage(&reply);
             break;
         }
         case 5:

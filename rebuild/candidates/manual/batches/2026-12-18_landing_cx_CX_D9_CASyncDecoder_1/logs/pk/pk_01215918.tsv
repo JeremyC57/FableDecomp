@@ -1,0 +1,10 @@
+# leaf ?Run@CASyncDecoder@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SDecoderRequest@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCPKDecompressedStream@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??0SOpenArgs@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SOpenArgs@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1182
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1183
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1184
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1185
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Run@CASyncDecoder@@UAEXXZ

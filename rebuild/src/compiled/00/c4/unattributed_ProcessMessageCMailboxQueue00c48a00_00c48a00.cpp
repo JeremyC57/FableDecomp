@@ -1,4 +1,6 @@
-// CMailboxQueue_00c48a00::ProcessMessage(void*) -- under a scoped queue lock (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0): 1 when the mailbox at +0x18 has a pending item (virtual slot 3), else release the semaphore at +0x1C (@ 0x00C2A150), push the message (virtual slot 1) and return 0; EH-framed
+// Leaf: ?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// CDecoderCloseReplyMailbox::ProcessMessage(void*) -- under a scoped queue lock (ctor @ 0x00C0FFC0, dtor @ 0x00C0FFE0): 1 when the mailbox at +0x18 has a pending item (virtual slot 3), else release the semaphore at +0x1C (@ 0x00C2A150), push the message (virtual slot 1) and return 0; EH-framed
 // Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C2A150 ?Release@PKCSemaphore@@QAEXXZ (was ?Release@CSemaphore@@QAEXXZ)
@@ -15,7 +17,7 @@
 // The manifest label is propagated; the queue class is named by address. One of 8
 // bodies of this shape.
 #include "libpk/PKCProtectionInstance.h"
-struct CMailboxQueue_00c48a00;
+struct CDecoderCloseReplyMailbox;
 
 
 #include "libpk/PKCSemaphore.h"
@@ -27,14 +29,14 @@ struct CMailbox {
     virtual void* Peek();                  // slot 3
 };
 
-struct CMailboxQueue_00c48a00 {
+struct CDecoderCloseReplyMailbox {
     unsigned char _pad[0x18];
     CMailbox* m_pMailbox;                  // +0x18
     PKCSemaphore m_semaphore;                // +0x1C
-    long ProcessMessage_CMailboxQueue_00c48a00(void* message);
+    long ProcessMessage(void* message);
 };
 
-long CMailboxQueue_00c48a00::ProcessMessage_CMailboxQueue_00c48a00(void* message)
+long CDecoderCloseReplyMailbox::ProcessMessage(void* message)
 {
     PKCProtectionInstance lock((PKCCriticalSection*)this);
     if (m_pMailbox->Peek())

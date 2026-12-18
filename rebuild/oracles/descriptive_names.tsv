@@ -2739,3 +2739,11 @@ address	symbol	basis	note
 00c2fee0	?TransferAllFrom@?$CRecordList@USSampleHeader@@@@UAEXPAV?$PKCTRList@USSampleHeader@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
 00c30030	?TransferAllFrom@?$CRecordList@USDriverRecord@@@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
 00c30d50	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z	string:0x012B1D14 "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h"	no PDB / RTTI name found; insufficient naming evidence
+00c48640	??0CASyncDecoder@@QAE@XZ	string:0x012B8038 ".\CASyncDecoder.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c47f10	?Run@CASyncDecoder@@UAEXXZ	string:0x012B8038 ".\CASyncDecoder.cpp"	no PDB / RTTI name found; insufficient naming evidence
+00c48960	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+00c48a00	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+00c48aa0	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+00c48b40	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+00c48be0	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence
+00c48c80	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z	one-source:CASyncDecoder request loop 00c47f10 and mailbox calls, ProcessMessage at 00c49b90	no PDB / RTTI name found; insufficient naming evidence

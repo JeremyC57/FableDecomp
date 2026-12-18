@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ??0CASyncDecoder@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run@CASyncDecoder@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

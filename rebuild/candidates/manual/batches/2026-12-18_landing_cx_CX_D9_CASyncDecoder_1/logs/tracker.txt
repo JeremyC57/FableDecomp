@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00c47f10	standin	->	agree_descriptive	1	?Run@CASyncDecoder@@UAEXXZ
+MOVE	00c48640	standin	->	agree_descriptive	1	??0CASyncDecoder@@QAE@XZ
+MOVE	00c48960	standin	->	agree_descriptive	1	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z
+MOVE	00c48a00	standin	->	agree_descriptive	1	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z
+MOVE	00c48aa0	standin	->	agree_descriptive	1	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z
+MOVE	00c48b40	standin	->	agree_descriptive	1	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z
+MOVE	00c48be0	standin	->	agree_descriptive	1	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z
+MOVE	00c48c80	standin	->	agree_descriptive	1	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z
+MOVE	01215850	standin	->	agree_std	1	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z
+MOVE	01215870	standin	->	agree_std	1	?ProcessMessage@CDecoderCloseReplyMailbox@@QAEJPAX@Z
+MOVE	01215890	standin	->	agree_std	1	?ProcessMessage@CDecoderSeekReplyMailbox@@QAEJPAX@Z
+MOVE	012158b0	standin	->	agree_std	1	?ProcessMessage@CDecoderReadReplyMailbox@@QAEJPAX@Z
+MOVE	012158d0	standin	->	agree_std	1	?ProcessMessage@CDecoderOpenReplyMailbox@@QAEJPAX@Z
+MOVE	012158f0	standin	->	agree_std	1	?ProcessMessage@CDecoderExitReplyMailbox@@QAEJPAX@Z
+MOVE	01215910	standin	->	agree_std	1	?Run@CASyncDecoder@@UAEXXZ
+MOVE	01215918	standin	->	agree_std	1	?Run@CASyncDecoder@@UAEXXZ
+MOVE	01215920	standin	->	agree_std	1	?Run@CASyncDecoder@@UAEXXZ
+MOVE	0121592b	standin	->	agree_std	1	?Run@CASyncDecoder@@UAEXXZ
+MOVE	012159e1	standin	->	agree_std	1	??0CASyncDecoder@@QAE@XZ
+MOVE	012159e9	standin	->	agree_std	1	??0CASyncDecoder@@QAE@XZ
+MOVE	012159f4	standin	->	agree_std	1	??0CASyncDecoder@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
