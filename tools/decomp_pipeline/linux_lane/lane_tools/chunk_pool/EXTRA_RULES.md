@@ -1050,6 +1050,12 @@ Measured on the full link probe (`docs/journal/2026-12/2026-12-18_full_link_prob
 2. **`inline` on a copy** is allowed only where the home is not strong (a strong self plus a pick-any copy is LNK2005).
 3. **Home change** (the body moves to the class header as an opt-in and the home becomes an Option S thin row, as for 0x004FB310):
    pilot on 20 homes first, then the owner decides on the rest (about 430 homes).
+4. **Pick-any copy against a strong home** (owner, 2026-12-18, "do it"): a row whose copy is an in-class / pick-any COMDAT (selection 2)
+   that clashes with a strong home (non-COMDAT or COMDAT NODUPLICATES) may also become a declaration, under the same (a)-(d) and the
+   decl tool's checks (rest of the object equal, row+home link without /FORCE, home defines the symbol). Scoped to exactly that case:
+   a pick-any copy against a pick-any home stays as it is, and an edit inside a shared `#define` is refused (rewrite only the class's
+   own use, as the homes 0x00CA96F0 / 0x00CA9700 do with DECLARE_IUNKNOWN). The retail-faithful alternative (the home back to an
+   in-class body) remains the rule 3 route.
 
 ## 2026-12-18 owner decision: proven new virtuals on a shared header (header-port tool, "Allow proven virtuals")
 Amends C7-H1 ("a new virtual is never an add-only claim") and extends F1-H1 to a slot the class introduces. A row whose self is a
