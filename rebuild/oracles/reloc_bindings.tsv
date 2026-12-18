@@ -43714,7 +43714,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@ABW4EAnimComponent@@@Z	005dfa50	005e0300
 ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	0040f020	006412b0
 ?LowerBound@CInterfaceMap_Retail@@QAEPAUSEntry@1@PBJ@Z	0040f020	008a0260
-?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z	0040f020	006cdc20
 ?M_00881860@Sub@@QAEXPAX0@Z	00881860	006b8390
 ?MakeNoise@CThing@@QAEXABVCCharString@@@Z	00662110	007cc4d0
 ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe4e0	00dbde40
@@ -46158,3 +46157,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0f10	008a0f10
 ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	008a0f40	008a0f40
 ?_M_reallocate_map@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXI_N@Z	00411630	00411630
+?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cd7b0	006cd7b0
+?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ	006cdb20	006cdb20
+?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdbd0	006cdbd0
+?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdc20	006cdc20
+?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	006cdc70	006cdc70
+?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ	006cdd00	006cdd00

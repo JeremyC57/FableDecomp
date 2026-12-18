@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 5938 landed candidate objects
+orphan check: symbol cache 5938 hits, 0 compiled ($S/orphan_cache)
+  ?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	006cd7b0	rtti_identified	->	agree_pdb	1	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+MOVE	006cdb20	rtti_identified	->	agree_pdb	1	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ
+MOVE	006cdbd0	rtti_identified	->	agree_pdb	1	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+MOVE	006cdc20	rtti_identified	->	agree_pdb	1	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+MOVE	006cdc70	rtti_identified	->	agree_pdb	1	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ
+MOVE	006cdd00	rtti_identified	->	agree_pdb	1	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

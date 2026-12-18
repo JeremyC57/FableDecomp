@@ -8311,7 +8311,7 @@ address	symbol	status	leaf_given
 006cd240	?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ	MATCH	?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ
 006cd3b0	??$GetPBestThing@V?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@VCThingCompare_Nearest@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@ABVCThingCompare_Nearest@@PAPAVCThingGameObject@@@Z	RELOCATION_MATCH	??$GetPBestThing@V?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@VCThingCompare_Nearest@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@ABVCThingCompare_Nearest@@PAPAVCThingGameObject@@@Z
 006cd540	?GetClassTypeName@CTCCreatureNavigation@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureNavigation@@UBE?AVCCharString@@XZ
-006cd7b0	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAXXZ	RELOCATION_MATCH	GetPNavigatorObstacles
+006cd7b0	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	RELOCATION_MATCH	?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
 006cd7f0	?ScalarDeletingDestructor@CTCCreatureNavigation@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006cd890	??0CGroundNavigatorExternalInterface@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CGroundNavigatorExternalInterface
 006cd990	?FindPosZAtIncludingThemes@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z	RELOCATION_MATCH	?FindPosZAtIncludingThemes@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z
@@ -8322,11 +8322,11 @@ address	symbol	status	leaf_given
 006cda90	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ	MATCH	?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ
 006cdab0	?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ	MATCH	?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ
 006cdae0	?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface_Methods@@QBEMJ@Z	MATCH	PeekNavigatorMaxSpeed
-006cdb20	?IsDead@CGroundNavigatorExternalInterface_Methods@@QBE_NXZ	MATCH	IsDead
-006cdbd0	?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	RELOCATION_MATCH	GetNavigatorObstacles
-006cdc20	?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QAEPAXXZ	RELOCATION_MATCH	GetNavigatorObstacles
-006cdc70	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ	RELOCATION_MATCH	GetPThingToNotAvoid
-006cdd00	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface_Methods@@QBEMXZ	RELOCATION_MATCH	GetProximityForDirectApproach
+006cdb20	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ	MATCH	?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ
+006cdbd0	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	RELOCATION_MATCH	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+006cdc20	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	RELOCATION_MATCH	?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+006cdc70	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	RELOCATION_MATCH	?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ
+006cdd00	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ	RELOCATION_MATCH	?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ
 006cdd50	??1CGroundNavigatorExternalInterface@@UAE@XZ	RELOCATION_MATCH	??1CGroundNavigatorExternalInterface
 006ce210	??0?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z	MATCH	??0?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@ABV?$allocator@PBVCThingCreatureBase@@@1@@Z
 006ce220	??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAE@XZ

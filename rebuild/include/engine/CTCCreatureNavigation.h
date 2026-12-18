@@ -98,6 +98,25 @@ private:
     CThingCreatureBase& GetParentCreature() const { return static_cast<CThingCreatureBase&>(*ParentThing); }
 public:
     virtual void FrameUpdate();                                          // slot 9 0x006CC800
+#ifdef FABLE_RETAIL_CTCCREATURENAVIGATION_ACCESSORS
+    // Opt-in (PLAN7 Q1, rows 0x006CDBD0 / 0x006CDC20 / 0x006CDD00 CGroundNavigatorExternalInterface): the FableWin.pdb public inline accessors
+    // ?GetAgents@CTCCreatureNavigation@@QAEAAV?$vector@PBVCSteeringAgent@@...@std@@XZ, ?GetAgents@...@@QBEABV?$vector@...@std@@XZ and
+    // ?GetProximityForDirectApproach@CTCCreatureNavigation@@QBEMXZ (inline in retail: the navigator rows read +0x40 / +0x58 in place).
+    // Declarations with bodies only; no layout change.
+    std::vector<const CSteeringAgent*>& GetAgents() { return Agents; }
+    const std::vector<const CSteeringAgent*>& GetAgents() const { return Agents; }
+    float GetProximityForDirectApproach() const { return ProximityForDirectApproach; }
+#if defined(FABLE_RETAIL_GROUP_ACTION_NAVIGATION) && !defined(FABLE_RETAIL_GROUND_AVOIDANCE_PASS32)
+    // FableWin.pdb ?GetPThingToNotAvoid@CTCCreatureNavigation@@QBEPBVCThing@@XZ, the same inline body as the PASS32 opt-in above
+    // (which drags the C3DVector Normalise chain in); one of the two is declared.
+    const CThing* GetPThingToNotAvoid() const { return PThingToNotAvoid.Get(); }
+#endif
+#ifdef FABLE_RETAIL_CNAVIGATORBASE
+    // FableWin.pdb ?GetSteeringAgent@CTCCreatureNavigation@@QBEPBVCSteeringAgent@@XZ (inline: PNavigator->SteeringAgent, +0x0c then +0x20;
+    // its callee ?GetSteeringAgent@CNavigatorBase@@QAEPBVCSteeringAgent@@XZ is inline too and is not declared in engine/CNavigatorBase.h).
+    const CSteeringAgent* GetSteeringAgent() const { return PNavigator->SteeringAgent; }
+#endif
+#endif
 #endif
 public:
 #ifdef FABLE_RETAIL_KID_EVADE_LIFETIMES_PASS23

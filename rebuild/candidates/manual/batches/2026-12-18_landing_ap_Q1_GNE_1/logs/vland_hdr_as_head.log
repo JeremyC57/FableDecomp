@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006cd7b0   RELOCATION_MATCH PASS   GetPNavigatorObstacles
+006cdb20   MATCH            PASS   IsDead
+006cdbd0   RELOCATION_MATCH PASS   GetNavigatorObstacles
+006cdc20   RELOCATION_MATCH PASS   GetNavigatorObstacles
+006cdc70   RELOCATION_MATCH PASS   GetPThingToNotAvoid
+006cdd00   RELOCATION_MATCH PASS   GetProximityForDirectApproach
+
+WINS: 6
+  006cd7b0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEPAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+  006cdb20 MATCH CGroundNavigatorExternalInterface::?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ
+  006cdbd0 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+  006cdc20 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ
+  006cdc70 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ
+  006cdd00 RELOCATION_MATCH CGroundNavigatorExternalInterface::?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ

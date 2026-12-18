@@ -1,0 +1,3 @@
+# leaf ?GetPThingToNotAvoid@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??$GetInterface@UCTCCreatureNavigation_Retail@@@CThingCreatureBase@@QAEXPAPAUCTCCreatureNavigation_Retail@@J@Z

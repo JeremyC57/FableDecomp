@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15679 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 103 landed candidate objects
+orphan check: symbol cache 103 hits, 0 compiled ($S/orphan_cache)
+  ?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetNavigatorObstacles@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPNavigatorObstacles@CGroundNavigatorExternalInterface@@QAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPThingToNotAvoid@CGroundNavigatorExternalInterface_Methods@@QBEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetProximityForDirectApproach@CGroundNavigatorExternalInterface_Methods@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsDead@CGroundNavigatorExternalInterface_Methods@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@CTCMap_Retail@@QAEPAUSTCEntry_Retail@@PBJ@Z: 0 landed objects define or reference it, 0 not cleared
