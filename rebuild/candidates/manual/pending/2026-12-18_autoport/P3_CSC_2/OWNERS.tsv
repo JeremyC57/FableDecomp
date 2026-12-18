@@ -1,0 +1,11 @@
+address	leaf
+0041d21b	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+00550c50	?Update@CTable@NUISystem@@UAEXM@Z
+00550dc0	?Draw@CTable@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+00551340	?GetDataFromDef@CTable@NUISystem@@QAEXXZ
+00551ea0	?ConstructSpritesToDraw@CTable@NUISystem@@MAEXXZ
+00553520	??$find@W4ETableSprites@NUISystem@@@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@2@@1@ABW4ETableSprites@NUISystem@@@Z
+00553fd0	??_ECTable@NUISystem@@W3AEPAXI@Z
+00553fe0	??_ECTable@NUISystem@@WBI@AEPAXI@Z
+00554030	??A?$map@W4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@U?$less@W4ETableSprites@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@5@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@ABW4ETableSprites@NUISystem@@@Z
+005540d0	??_GCTable@NUISystem@@UAEPAXI@Z

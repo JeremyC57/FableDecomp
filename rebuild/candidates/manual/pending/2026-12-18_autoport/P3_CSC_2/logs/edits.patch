@@ -1,0 +1,47 @@
+diff --git a/rebuild/include/engine/NUISystem_CTable.h b/rebuild/include/engine/NUISystem_CTable.h
+index 97187dbede..8682238456 100644
+--- a/rebuild/include/engine/NUISystem_CTable.h
++++ b/rebuild/include/engine/NUISystem_CTable.h
+@@ -38,6 +38,12 @@ protected:
+ public:
+     virtual void Draw(CIEngine&, CEnginePrimitiveHandle*, long, long*, CComponent*);          // 0x00550DC0
+ #endif
++#ifdef FABLE_RETAIL_CTABLE_FORWARDS
++    // Opt-in (PLAN6 producer P3, kit P3_CSC_2; F1-H1, override of an existing NUISystem::CChangingStateComponent slot, declaration only, no new slot, no layout change):
++    // Ego_r.pdb + FableWin.pdb ?Update@CTable@NUISystem@@UAEXM@Z: vtable 0x0124A224 slot 1 = 0x00550C50, a jmp to the base body 0x0052C7E0.
++public:
++    virtual void Update(float);                                     // 1 0x00550C50
++#endif
+ protected:
+     std::map<ETableSprites, CCountedPointer<CComponent> > Sprites;  // +0x15c
+     std::vector<unsigned long>* PHorizontalSeparations;             // +0x168
+diff --git a/rebuild/src/compiled/00/55/NUISystemCTable_Update_00550c50.cpp b/rebuild/src/compiled/00/55/NUISystemCTable_Update_00550c50.cpp
+index 3c1da2a3e9..b13aa4be39 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCTable_Update_00550c50.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCTable_Update_00550c50.cpp
+@@ -1,3 +1,21 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0052c7e0();
+-extern "C" void CTable_Update() { ForwardTarget_0052c7e0(); }
+\ No newline at end of file
++// NUISystem::CTable::Update(float) -- the CTable override: forwards to NUISystem::CChangingStateComponent::Update (0x0052C7E0), compiled as a tail call
++// Leaf: ?Update@CTable@NUISystem@@UAEXM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00550C50, 5 bytes (`jmp rel32` to 0x0052C7E0). Virtual slot 1 of the NUISystem::CTable vtable 0x0124A224
++//   (rebuild/manifest/rtti-vtables.tsv); the base body 0x0052C7E0 is slot 1 of the NUISystem::CChangingStateComponent vtable.
++// Names (PLAN6 producer P3): Ego_r.pdb + FableWin.pdb ?Update@CTable@NUISystem@@UAEXM@Z; the callee binds the base member's PDB spelling. Was a free extern "C"
++//   forwarder to the placeholder ForwardTarget_0052c7e0.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_CUIDEF
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTABLE_FORWARDS
++#include "engine/NUISystem_CTable.h"
++
++void NUISystem::CTable::Update(float dt)
++{
++    NUISystem::CChangingStateComponent::Update(dt);
++}
