@@ -414790,6 +414790,13 @@ $catalog = @(
         TestSource = '00/db/NScriptCQNewOakValeIntroScriptCNOVIAffairWoman_Main_00db1f00_test.cpp'
         PassPattern = '00db1f00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cfbdf0'
+        Module = 'NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost'
+        Source = '00/cf/NScriptCQAwakeningTheOracleScriptCNecropolisGhost_Main_00cfbdf0.cpp'
+        TestSource = '00/cf/NScriptCQAwakeningTheOracleScriptCNecropolisGhost_Main_00cfbdf0_test.cpp'
+        PassPattern = '00cfbdf0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

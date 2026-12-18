@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cfbdf0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00cfbdf0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ

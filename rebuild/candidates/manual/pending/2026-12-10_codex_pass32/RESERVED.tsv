@@ -169,7 +169,7 @@ address	name	set	length	note
 00cbf7fe	PlayCutsceneSound	UNMATCHED	465	landed 2026-12-12 batches/2026-12-12_landing_c32x_k1n (was: Codex pass 32 (owner 2026-12-10))
 00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	UNMATCHED	2768	Codex pass 32 (owner 2026-12-10)
 00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	UNMATCHED	6176	Codex pass 32 (owner 2026-12-10)
-00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	UNMATCHED	2320	Codex pass 32 (owner 2026-12-10)
+00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	UNMATCHED	2320	landed 2026-12-18 batches/2026-12-18_landing_adv_a11_cfbdf0 (was: Codex pass 32 (owner 2026-12-10))
 00d0ee70	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	UNMATCHED	2000	Codex pass 32 (owner 2026-12-10)
 00d34b30	std::vector<CScriptThing>::_M_fill_insert	UNMATCHED	480	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00d67890	NScript::CQ_GuildTrainingWoodsWillScript::Main	UNMATCHED	3440	landed 2026-12-11 batches/2026-12-11_landing_c32x_d67890 (was: Codex pass 32, owner 2026-12-10)
