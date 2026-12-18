@@ -38903,13 +38903,13 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00a7d850	??$__copy_backward@PAU?$pair@_K_N@std@@PAU12@H@std@@YIPAU?$pair@_K_N@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	std::__copy_backward<struct std::pair<unsigned __int64,bool>*,struct std::pair<unsigned __int64,bool>*,int>	split_unknown	T3		open	
 00a7d8a0	??$__copy_backward@PAU?$pair@_KPAVCANavQuadTreeNode@@@std@@PAU12@H@std@@YIPAU?$pair@_KPAVCANavQuadTreeNode@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	std::__copy_backward<struct std::pair<unsigned __int64,class CANavQuadTreeNode*>*,struct std::pair<unsigned __int64,class CANavQuadTreeNode*>*,int>	split_unknown	T3		open	
 00a7d900	??_GCNavQuadTreeNode@@UAEPAXI@Z	CNavQuadTreeNode::`scalar deleting destructor'	agree_pdb		egod,egor,fablewin	pdb	
-00a7d920	?CNavBlockedQuadTreeNode_HasNeighbours@@YI_NXZ	CNavBlockedQuadTreeNode_HasNeighbours	rtti_identified	T3		open	
-00a7d930	?CNavBlockedQuadTreeNode_GetRegionID@@YIHXZ	CNavBlockedQuadTreeNode_GetRegionID	rtti_identified	T3		open	
-00a7d940	?CNavBlockedQuadTreeNode_GetNodeType@@YIHXZ	CNavBlockedQuadTreeNode_GetNodeType	rtti_identified	T3		open	
+00a7d920	?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ	CNavBlockedQuadTreeNode::HasNeighbours	agree_pdb		fablewin	pdb	
+00a7d930	?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ	CNavBlockedQuadTreeNode::GetRegionID	agree_pdb		fablewin	pdb	
+00a7d940	?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ	CNavBlockedQuadTreeNode::GetNodeType	agree_pdb		fablewin	pdb	
 00a7d950	?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	CNavBlockedQuadTreeNode::MakeRegion	agree_pdb		fablewin	pdb	
 00a7d960	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	CNavBlockedQuadTreeNode::AddNavigableNodeNeighbouringSwitchableNodeToRegion	agree_pdb		fablewin	pdb	
-00a7d970	?CNavBlockedQuadTreeNode_RemoveRegionZero@@YI_NXZ	CNavBlockedQuadTreeNode_RemoveRegionZero	rtti_identified	T3		open	
-00a7d980	?CNavBlockedQuadTreeNode_ConvertIndexesToPointers@@YGXH@Z	CNavBlockedQuadTreeNode_ConvertIndexesToPointers	rtti_identified	T3		open	
+00a7d970	?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ	CNavBlockedQuadTreeNode::RemoveRegionZero	agree_pdb		fablewin	pdb	
+00a7d980	?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z	CNavBlockedQuadTreeNode::ConvertIndexesToPointers	agree_pdb		fablewin	pdb	
 00a7d990	??_GCNavBlockedQuadTreeNode@@UAEPAXI@Z	CNavBlockedQuadTreeNode::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
 00a7d9c0	?SetTarget@CRelativeTarget_00a7d9c0@@QAEXPBVC3DVector@@@Z	CRelativeTarget_00a7d9c0::SetTarget	standin	T3		open	
 00a7dad0	??1CThingComponentSet@@QAE@XZ	CThingComponentSet::~CThingComponentSet	agree_pdb		egor,fablewin	pdb	
@@ -41572,7 +41572,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b231e0	?DeleteSplineRandomOffsetData@@YIXPAUCSplineRandomOffsetData@@@Z	DeleteSplineRandomOffsetData	split_unknown	T3		open	
 00b23240	?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	CCountedPointer<class NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData>::Reset	split_fixable	T3		open	
 00b232d0	?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	CIEngine::Initialise	agree_pdb		egor,fablewin	pdb	
-00b232e0	?CIEngine_Release@@YIXPAUCIEngine_Deletable@@@Z	CIEngine_Release	rtti_identified	T3		open	
+00b232e0	?Release@CIEngine@@UAEXXZ	CIEngine::Release	agree_pdb		fablewin	pdb	
 00b232f0	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z	CIEngine::SetEnvironmentalEffectsAlwaysUpdate	agree_pdb		fablewin	pdb	
 00b23300	?SetWorld@CIEngine@@UAEXPBVCIDrawWorld@@@Z	CIEngine::SetWorld	agree_pdb		fablewin	pdb	
 00b23310	?WorldFrameUpdate@CIEngine@@UAEX_N@Z	CIEngine::WorldFrameUpdate	agree_pdb		fablewin	pdb	
@@ -41587,18 +41587,18 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b233a0	?SetPrimitiveAnimation@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitiveAnimation@@@Z	CIEngine::SetPrimitiveAnimation	agree_pdb		fablewin	pdb	
 00b233b0	?SetPrimitivePosition@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitivePosition@@@Z	CIEngine::SetPrimitivePosition	agree_pdb		fablewin	pdb	
 00b233c0	?AddChildPrimitive@CIEngine@@UAEKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	CIEngine::AddChildPrimitive	agree_pdb		fablewin	pdb	
-00b233d0	?CIEngine_SetChildPrimitive@@YGXHHHH@Z	CIEngine_SetChildPrimitive	rtti_identified	T3		open	
-00b233e0	?CIEngine_SetChildPrimitive@@YGXHHHHH@Z	CIEngine_SetChildPrimitive	rtti_identified	T3		open	
+00b233d0	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@KABVCEnginePrimitive@@K@Z	CIEngine::SetChildPrimitive	agree_pdb		fablewin	pdb	
+00b233e0	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K0ABVCEnginePrimitive@@K@Z	CIEngine::SetChildPrimitive	agree_pdb		egor,fablewin	pdb	
 00b233f0	?GetChildPrimitiveHandle@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K0@Z	CIEngine::GetChildPrimitiveHandle	agree_pdb		fablewin	pdb	
 00b23400	?ClearChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K@Z	CIEngine::ClearChildPrimitive	agree_pdb		fablewin	pdb	
 00b23410	?ClearAllChildPrimitives@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@@Z	CIEngine::ClearAllChildPrimitives	agree_pdb		fablewin	pdb	
 00b23420	?SetAttachedPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@ABVCEnginePrimitiveAttachmentInfo@@ABV2@JK@Z	CIEngine::SetAttachedPrimitive	agree_pdb		egor,fablewin	pdb	
-00b23430	?CIEngine_CollectPrimitiveStatsForArea@@YGXHHHH@Z	CIEngine_CollectPrimitiveStatsForArea	rtti_identified	T3		open	
-00b23440	?CIEngine_ProcessPrimitiveStats@@YGXHHHH@Z	CIEngine_ProcessPrimitiveStats	rtti_identified	T3		open	
+00b23430	?CollectPrimitiveStatsForArea@CIEngine@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	CIEngine::CollectPrimitiveStatsForArea	agree_pdb		fablewin	pdb	
+00b23440	?ProcessPrimitiveStats@CIEngine@@UBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z	CIEngine::ProcessPrimitiveStats	agree_pdb		fablewin	pdb	
 00b23450	?GetEditorAnimation@CIEngine@@UBEPBVC3DAnimationInfo@@ABVCWideString@@@Z	CIEngine::GetEditorAnimation	agree_pdb		fablewin	pdb	
 00b23460	?AddCustomMorphTexture@CIEngine@@UBEKAAVCTexture@@ABVCCharString@@@Z	CIEngine::AddCustomMorphTexture	agree_pdb		egor,fablewin	pdb	
 00b23470	?GetStaticMapUpdatePassCount@CIEngine@@UAEJXZ	CIEngine::GetStaticMapUpdatePassCount	agree_pdb		fablewin	pdb	
-00b23480	?CIEngine_StartStaticMapUpdatePass@@YGXHHHH@Z	CIEngine_StartStaticMapUpdatePass	rtti_identified	T3		open	
+00b23480	?StartStaticMapUpdatePass@CIEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z	CIEngine::StartStaticMapUpdatePass	agree_pdb		fablewin	pdb	
 00b23490	?IsStaticMapNeedingUpdate@CIEngine@@UBE_NJABVCCharString@@K@Z	CIEngine::IsStaticMapNeedingUpdate	agree_pdb		egor,fablewin	pdb	
 00b234a0	?UpdateStaticMap@CIEngine@@UAEXJABVCCharString@@KJ@Z	CIEngine::UpdateStaticMap	agree_pdb		fablewin	pdb	
 00b234b0	?CloseStaticMapFile@CIEngine@@UAEXXZ	CIEngine::CloseStaticMapFile	agree_pdb		fablewin	pdb	
@@ -41620,7 +41620,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b235b0	?CutsceneAddCameraAngle@CIEngine@@UAEXABVCCamera@@@Z	CIEngine::CutsceneAddCameraAngle	agree_pdb		fablewin	pdb	
 00b235c0	?ChangeCameraAngle@CIEngine@@UAEXXZ	CIEngine::ChangeCameraAngle	agree_pdb		fablewin	pdb	
 00b235d0	?IsPreloaded@CIEngine@@UBE_NXZ	CIEngine::IsPreloaded	agree_pdb		fablewin	pdb	
-00b235e0	?CIEngine_UpdateTextureMorphCache@@YGXHHHH@Z	CIEngine_UpdateTextureMorphCache	rtti_identified	T3		open	
+00b235e0	?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	CIEngine::UpdateTextureMorphCache	agree_pdb		fablewin	pdb	
 00b235f0	?SetScreenColourFilter@CIEngine@@UAEXABVCEngineColourFilterSettings@@@Z	CIEngine::SetScreenColourFilter	agree_pdb		fablewin	pdb	
 00b23600	?SetSpotlightShadowMode@CIEngine@@UAEX_N@Z	CIEngine::SetSpotlightShadowMode	agree_pdb		fablewin	pdb	
 00b23610	?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z	CIEngine::SetSeaBodyToRender	agree_pdb		fablewin	pdb	
@@ -42098,10 +42098,10 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b3aa30	?SetObjectTransform@CEngineInternalPrimitiveBase@@UAE_NABVCMatrix3x4@@@Z	CEngineInternalPrimitiveBase::SetObjectTransform	agree_pdb		fablewin	pdb	
 00b3aa40	?SetAnimation@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitiveAnimation@@@Z	CEngineInternalPrimitiveBase::SetAnimation	agree_pdb		fablewin	pdb	
 00b3aa50	?SetPosition@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitivePosition@@@Z	CEngineInternalPrimitiveBase::SetPosition	agree_pdb		fablewin	pdb	
-00b3aa60	?CEngineInternalPrimitiveBase_SetMeshEffect@@YGXH@Z	CEngineInternalPrimitiveBase_SetMeshEffect	rtti_identified	T3		open	
-00b3aa70	?CEngineInternalPrimitiveBase_GetMeshEffect@@YI_NPAXHH@Z	CEngineInternalPrimitiveBase_GetMeshEffect	rtti_identified	T3		open	
+00b3aa60	?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	CEngineInternalPrimitiveBase::SetMeshEffect	agree_pdb		fablewin	pdb	
+00b3aa70	?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z	CEngineInternalPrimitiveBase::GetMeshEffect	agree_pdb		fablewin	pdb	
 00b3aa80	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ	CEngineInternalPrimitiveBase::GetAsOcclusionPrimitive	agree_pdb		fablewin	pdb	
-00b3aa90	?CEngineInternalPrimitiveBase_CollectStats@@YGXHHH@Z	CEngineInternalPrimitiveBase_CollectStats	rtti_identified	T3		open	
+00b3aa90	?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z	CEngineInternalPrimitiveBase::CollectStats	agree_pdb		fablewin	pdb	
 00b3aaa0	?WasRendered@CEngineInternalPrimitiveBase@@MBE_NXZ	CEngineInternalPrimitiveBase::WasRendered	agree_pdb		egor,fablewin	pdb	
 00b3aac0	?PeekSceneFilterFlags@CEnginePrimitiveAttachmentManager@@UBEKXZ	CEnginePrimitiveAttachmentManager::PeekSceneFilterFlags	agree_pdb		fablewin	pdb	
 00b3aad0	??_GCEnginePrimitiveAttachmentManager@@W3AEPAXI@Z	CEnginePrimitiveAttachmentManager::`scalar deleting destructor'	agree_pdb		egod	pdb	
@@ -42918,8 +42918,8 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00b8fd40	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z	CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults	split_fixable	T1		open	
 00b8fd80	?Update@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveBase::Update	agree_pdb		egor,fablewin	pdb	
 00b8fd90	?AddChildPrimitive@CEngineInternalPrimitiveBase@@UAEKABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveBase::AddChildPrimitive	agree_pdb		egor,fablewin	pdb	
-00b8fda0	?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHH@Z	CEngineInternalPrimitiveBase_SetChildPrimitive	rtti_identified	T3		open	
-00b8fdb0	?CEngineInternalPrimitiveBase_SetChildPrimitive@@YGXHHHH@Z	CEngineInternalPrimitiveBase_SetChildPrimitive	rtti_identified	T3		open	
+00b8fda0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveBase::SetChildPrimitive	agree_pdb		egor,fablewin	pdb	
+00b8fdb0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveBase::SetChildPrimitive	agree_pdb		egor,fablewin	pdb	
 00b8fdc0	?GetChildPrimitiveHandle@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@@Z	CEngineInternalPrimitiveBase::GetChildPrimitiveHandle	agree_pdb		egor,fablewin	pdb	
 00b8fdd0	?ClearChildPrimitive@CEngineInternalPrimitiveBase@@UAEXK@Z	CEngineInternalPrimitiveBase::ClearChildPrimitive	agree_pdb		egor,fablewin	pdb	
 00b8fde0	?ClearAllChildPrimitives@CEngineInternalPrimitiveBase@@UAEXXZ	CEngineInternalPrimitiveBase::ClearAllChildPrimitives	agree_pdb		egor,fablewin	pdb	
@@ -50374,6 +50374,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00cfbd80	?GetParentScript@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::GetParentScript	agree_pdb		fablewin	pdb	
 00cfbd90	?Init@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Init	agree_pdb		egor,fablewin	pdb	
 00cfbdd0	??_GCNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
+00cfbdf0	?Main@CNecropolisGhost@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	agree_pdb		egor,fablewin	pdb	
 00cfc700	?Alloc@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::Alloc	agree_pdb		egor,fablewin	pdb	
 00cfc7a0	?GetParentScript@CNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::GetParentScript	agree_pdb		fablewin	pdb	
 00cfc7b0	??_GCNecropolisGate@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z	NScript::CQ_AwakeningTheOracleScript::CNecropolisGate::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
@@ -51866,6 +51867,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00d9c600	?GetParentScript@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::GetParentScript	agree_pdb		fablewin	pdb	
 00d9c610	?Init@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Init	agree_pdb		egor,fablewin	pdb	
 00d9c660	??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
+00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main	agree_pdb		egor,fablewin	pdb	
 00d9ce80	?Alloc@CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	NScript::CQ_HobbeToothContestScript::CSpawnNewHobbe::Alloc	agree_pdb		egor,fablewin	pdb	
 00d9cf20	?GetParentScript@CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CQ_HobbeToothContestScript::CSpawnNewHobbe::GetParentScript	agree_pdb		fablewin	pdb	
 00d9cf30	?Init@CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@EAEXXZ	NScript::CQ_HobbeToothContestScript::CSpawnNewHobbe::Init	agree_pdb		fablewin	pdb	
@@ -52120,6 +52122,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00db1e50	?GetParentScript@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::GetParentScript	agree_pdb		fablewin	pdb	
 00db1e60	??_GCNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
 00db1e80	?Init@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Init	agree_pdb		egor,fablewin	pdb	
+00db1f00	?Main@CNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@EAEXXZ	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main	agree_pdb		egor,fablewin	pdb	
 00db29a0	?Alloc@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWife::Alloc	agree_pdb		egor,fablewin	pdb	
 00db2a40	?GetParentScript@CNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWife::GetParentScript	agree_pdb		fablewin	pdb	
 00db2a50	??_GCNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWife::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
@@ -52505,6 +52508,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00ddc980	?Main@CPrisonRacer@CQ_PrisonRaceScript@NScript@@EAEXXZ	NScript::CQ_PrisonRaceScript::CPrisonRacer::Main	agree_pdb		egor,fablewin	pdb	
 00ddcf50	?MakeRacerComment@CQ_PrisonRaceScript@NScript@@QAE_NABVCScriptThing@@ABVCCharString@@@Z	NScript::CQ_PrisonRaceScript::MakeRacerComment	agree_pdb		egor,fablewin	pdb	
 00ddd030	?Main@CPrisonRaceWarden@CQ_PrisonRaceScript@NScript@@EAEXXZ	NScript::CQ_PrisonRaceScript::CPrisonRaceWarden::Main	agree_pdb		egor,fablewin	pdb	
+00ddd430	?Main@CPrisonRaceStartingGuard@CQ_PrisonRaceScript@NScript@@EAEXXZ	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main	agree_pdb		egor,fablewin	pdb	
 00dddc30	?Alloc@CQ_PrisonRaceScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	NScript::CQ_PrisonRaceScript::Alloc	agree_pdb		egor,fablewin	pdb	
 00dddc70	??_GCQ_PrisonRaceScript@NScript@@UAEPAXI@Z	NScript::CQ_PrisonRaceScript::`scalar deleting destructor'	agree_pdb		egod,fablewin	pdb	
 00dddc90	??0CQ_PrisonWardenGameScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	NScript::CQ_PrisonWardenGameScript::CQ_PrisonWardenGameScript	agree_pdb		fablewin	pdb	
@@ -54655,6 +54659,7 @@ address	symbol	name	status	tier	pdb_sets	basis	catalog_standin
 00eb5450	?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Alloc	agree_pdb		egor,fablewin	pdb	
 00eb54f0	?GetParentScript@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@UBEPAVCScriptBase@@XZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::GetParentScript	agree_pdb		fablewin	pdb	
 00eb5500	?Init@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Init	agree_pdb		egor,fablewin	pdb	
+00eb55d0	?Main@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@EAEXXZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Main	agree_pdb		egor,fablewin	pdb	
 00eb5750	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::DoAskingHeroToTalkToAssassin	agree_pdb		egor,fablewin	pdb	
 00eb5d50	?DoSayingThankYouToHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::DoSayingThankYouToHero	agree_pdb		egor,fablewin	pdb	
 00eb6200	?AttackHero@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::AttackHero	agree_pdb		egor,fablewin	pdb	

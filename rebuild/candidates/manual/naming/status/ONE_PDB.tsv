@@ -4617,8 +4617,13 @@ address	set	witnessed_by_other_row	symbol
 00a7b940	fablewin	y	?GetRegionID@CNavQuadTreeNode@@UBEJXZ
 00a7b950	fablewin	y	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
 00a7d010	fablewin	y	??$fill@PAPAVCANavQuadTreeNode@@PAV1@@std@@YIXPAPAVCANavQuadTreeNode@@0ABQAV1@@Z
+00a7d920	fablewin	n	?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ
+00a7d930	fablewin	n	?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ
+00a7d940	fablewin	n	?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
 00a7d950	fablewin	n	?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a7d960	fablewin	n	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+00a7d970	fablewin	n	?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ
+00a7d980	fablewin	n	?ConvertIndexesToPointers@CNavBlockedQuadTreeNode@@MAEXABV?$map@JPAVCANavQuadTreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@3@@std@@@Z
 00a7dbf0	fablewin	y	?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z
 00a7f2a0	fablewin	n	?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
 00a7f2b0	fablewin	n	?GetNodeType@CNavNavigableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
@@ -4815,6 +4820,7 @@ address	set	witnessed_by_other_row	symbol
 00b230e0	fablewin	y	?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
 00b23110	fablewin	n	??_GCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEPAXI@Z
 00b23170	fablewin	y	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z
+00b232e0	fablewin	n	?Release@CIEngine@@UAEXXZ
 00b232f0	fablewin	y	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z
 00b23300	fablewin	y	?SetWorld@CIEngine@@UAEXPBVCIDrawWorld@@@Z
 00b23310	fablewin	y	?WorldFrameUpdate@CIEngine@@UAEX_N@Z
@@ -4828,11 +4834,15 @@ address	set	witnessed_by_other_row	symbol
 00b233a0	fablewin	y	?SetPrimitiveAnimation@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitiveAnimation@@@Z
 00b233b0	fablewin	y	?SetPrimitivePosition@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitivePosition@@@Z
 00b233c0	fablewin	y	?AddChildPrimitive@CIEngine@@UAEKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z
+00b233d0	fablewin	n	?SetChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@KABVCEnginePrimitive@@K@Z
 00b233f0	fablewin	y	?GetChildPrimitiveHandle@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K0@Z
 00b23400	fablewin	y	?ClearChildPrimitive@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@K@Z
 00b23410	fablewin	y	?ClearAllChildPrimitives@CIEngine@@UAEXAAVCEnginePrimitiveHandle@@@Z
+00b23430	fablewin	n	?CollectPrimitiveStatsForArea@CIEngine@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z
+00b23440	fablewin	n	?ProcessPrimitiveStats@CIEngine@@UBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z
 00b23450	fablewin	y	?GetEditorAnimation@CIEngine@@UBEPBVC3DAnimationInfo@@ABVCWideString@@@Z
 00b23470	fablewin	y	?GetStaticMapUpdatePassCount@CIEngine@@UAEJXZ
+00b23480	fablewin	n	?StartStaticMapUpdatePass@CIEngine@@UAEXABVCWideString@@JABVCStaticMapGenerationVisibiilityInfo@@ABV?$CArray@VCCharString@@@@@Z
 00b234a0	fablewin	y	?UpdateStaticMap@CIEngine@@UAEXJABVCCharString@@KJ@Z
 00b234b0	fablewin	y	?CloseStaticMapFile@CIEngine@@UAEXXZ
 00b234c0	fablewin	y	?AddMap@CIEngine@@UAEXJJ@Z
@@ -4851,6 +4861,7 @@ address	set	witnessed_by_other_row	symbol
 00b235b0	fablewin	y	?CutsceneAddCameraAngle@CIEngine@@UAEXABVCCamera@@@Z
 00b235c0	fablewin	y	?ChangeCameraAngle@CIEngine@@UAEXXZ
 00b235d0	fablewin	y	?IsPreloaded@CIEngine@@UBE_NXZ
+00b235e0	fablewin	n	?UpdateTextureMorphCache@CIEngine@@UAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
 00b235f0	fablewin	y	?SetScreenColourFilter@CIEngine@@UAEXABVCEngineColourFilterSettings@@@Z
 00b23600	fablewin	y	?SetSpotlightShadowMode@CIEngine@@UAEX_N@Z
 00b23610	fablewin	n	?SetSeaBodyToRender@CIEngine@@UAEXVCCharString@@@Z
@@ -5002,7 +5013,10 @@ address	set	witnessed_by_other_row	symbol
 00b3aa30	fablewin	y	?SetObjectTransform@CEngineInternalPrimitiveBase@@UAE_NABVCMatrix3x4@@@Z
 00b3aa40	fablewin	y	?SetAnimation@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitiveAnimation@@@Z
 00b3aa50	fablewin	y	?SetPosition@CEngineInternalPrimitiveBase@@UAEXABVCEnginePrimitivePosition@@@Z
+00b3aa60	fablewin	n	?SetMeshEffect@CEngineInternalPrimitiveBase@@UAEXABV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
+00b3aa70	fablewin	n	?GetMeshEffect@CEngineInternalPrimitiveBase@@UBE_NAAV?$CIVCountedPointer@VCEngineMeshEffect@@@@@Z
 00b3aa80	fablewin	y	?GetAsOcclusionPrimitive@CEngineInternalPrimitiveBase@@UAEPAVCEngineInternalPrimitiveOcclusionBase@@XZ
+00b3aa90	fablewin	n	?CollectStats@CEngineInternalPrimitiveBase@@UBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
 00b3aac0	fablewin	n	?PeekSceneFilterFlags@CEnginePrimitiveAttachmentManager@@UBEKXZ
 00b3aad0	egod	n	??_GCEnginePrimitiveAttachmentManager@@W3AEPAXI@Z
 00b3aae0	fablewin	n	??0CEngineInternalAttachedPrimitiveInfo@@QAE@XZ
