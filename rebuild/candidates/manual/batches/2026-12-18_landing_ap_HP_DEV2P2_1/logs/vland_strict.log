@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0048a1a0   RELOCATION_MATCH PASS   InitPlayerHeroLogBook
+0088bbb0   RELOCATION_MATCH PASS   InitCreaturePosition
+00891fa0   WARN RELOC_NAME: ?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00891fa0   RELOCATION_MATCH PASS   MiniMapSetMarkerGraphic
+
+WINS: 3
+  0048a1a0 RELOCATION_MATCH CPlayer::?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+  0088bbb0 RELOCATION_MATCH CAIBrain::?InitCreaturePosition@CAIBrain@@QAEXXZ
+  00891fa0 RELOCATION_MATCH CGameScriptInterface::?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z

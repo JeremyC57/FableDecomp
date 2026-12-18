@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00437ce0	split_fixable	->	agree_pdb	1	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ
+MOVE	0048a1a0	split_fixable	->	agree_pdb	1	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+MOVE	005daa00	split_fixable	->	agree_pdb	1	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
+MOVE	00a55a30	split_fixable	->	agree_pdb	1	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

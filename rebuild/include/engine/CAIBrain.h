@@ -187,6 +187,12 @@ private:
     void InitStateGroups(CDefPointer<const CBrainDef> pbrain_def);
 #endif
 #endif
+#ifdef FABLE_RETAIL_CAIBRAIN_SELFROWS_HP_DEV2P2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x0088BBB0: ?InitCreaturePosition@CAIBrain@@QAEXXZ
+public:
+    void InitCreaturePosition();
+#endif
 };
 #pragma pack(pop)
 

@@ -1,0 +1,5 @@
+?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	00437ce0
+?InitCreaturePosition@CAIBrain_Methods@@QAEXXZ	0088bbb0
+?InitPlayerHeroLogBook@CPlayer_Methods@@QAEXXZ	0048a1a0
+?IsMeleeWeapon@CTCWeapon_Getters@@QBE_NXZ	005daa00
+?ToInteger@C2DBox@@QBE?AVC2DBoxI@@XZ	00a55a30

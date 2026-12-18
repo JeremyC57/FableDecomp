@@ -1949,7 +1949,7 @@ address	symbol	status	leaf_given
 00488ab0	?Update@CPlayer@@QAEXXZ	RELOCATION_MATCH	?Update@CPlayer@@QAEXXZ
 00488b20	?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z	RELOCATION_MATCH	?LocateCharacterStartHolySite@CPlayer@@ABE_NPAPBVCThingHolySite@@@Z
 0048a070	?InitCharacterAs@CPlayer_Methods@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	InitCharacterAs
-0048a1a0	?InitPlayerHeroLogBook@CPlayer_Methods@@QAEXXZ	RELOCATION_MATCH	InitPlayerHeroLogBook
+0048a1a0	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ	RELOCATION_MATCH	?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
 0048a210	?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z	RELOCATION_MATCH	PlayerInit
 0048a3d0	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0048a400	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -5878,7 +5878,7 @@ address	symbol	status	leaf_given
 005da7d0	?GetWeaponType@CTCWeapon@@QBE?AW4EWeaponType@@XZ	MATCH	GetWeaponType@CTCWeapon
 005da7f0	?GetWeaponClass@@YIHPAUCCategory@@@Z	MATCH	GetWeaponClass
 005da850	?GetAnimationSpeedValue@CTCWeapon_Getters@@QBEMXZ	MATCH	GetAnimationSpeedValue
-005daa00	?IsMeleeWeapon@CTCWeapon_Getters@@QBE_NXZ	MATCH	IsMeleeWeapon
+005daa00	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ	MATCH	?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
 005dabe0	?GetAnimationGroupName@CTCWeapon@@QBEABVCCharString@@XZ	RELOCATION_MATCH	GetAnimationGroupName
 005dad10	?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z	RELOCATION_MATCH	?IsBlockBrokenOnBlock@CTCWeapon@@QBE_NABVCThing@@PBV2@1@Z
 005dad60	?IsCapableOfStealthAttackBy@CTCWeapon_Getters@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	IsCapableOfStealthAttackBy
@@ -13045,7 +13045,7 @@ address	symbol	status	leaf_given
 0088ba40	?ForceReset@CAIBrain@@QAE_NPAVCBrainOutput@@@Z	RELOCATION_MATCH	ForceReset
 0088bac0	?IsReadyToRunStateGroupWithHigherScriptPriorityThan@CAIBrain@@QAE_NJJ@Z	RELOCATION_MATCH	IsReadyToRunStateGroupWithHigherScriptPriorityThan
 0088bb60	?ForceResetWithOutput@CAIBrain_0088bb60@@QAEXXZ	RELOCATION_MATCH	ForceReset
-0088bbb0	?InitCreaturePosition@CAIBrain_Methods@@QAEXXZ	RELOCATION_MATCH	InitCreaturePosition
+0088bbb0	?InitCreaturePosition@CAIBrain@@QAEXXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIBrain@@QAEXXZ
 0088bcb0	?Update@CAIBrain@@QAE_NJAAVCBrainOutput@@@Z	RELOCATION_MATCH	Update
 0088c440	?Copy_SElement12_0088c440@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement12_0088c440
 0088c780	??$__unguarded_linear_insert@PAUSKeyedPair@@U1@USKeyGreater@@@std@@YIXPAUSKeyedPair@@U1@USKeyGreater@@@Z	MATCH	??$__unguarded_linear_insert@

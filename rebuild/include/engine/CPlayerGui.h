@@ -75,6 +75,9 @@ namespace NHeroInformationScreens { class CManager; }
 // Ego_r.pdb CSubtitleRenderer SubtitleRenderer at +0x18 (after World, PlayerManager, InputInterface, Component, Graphics), 0x120
 // bytes in retail; FableWin.pdb ?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ is inline in Ego_r.pdb and retail
 // (CTCTavernGame::FrameUpdate reads the singleton's byte +0xFD = +0x18 + DisplayingText +0xE5 in place, 0x005EBA74).
+#ifdef FABLE_RETAIL_CPLAYERGUI_HPORT_00437CE0
+class CMiniMapDisplay;   // hport: types the opt-in declaration names
+#endif
 class CPlayerGui : public CTBaseSingletonNoDefaultAlloc<CPlayerGui> {
 #ifdef FABLE_RETAIL_PLAYERGUI_FORMAT_STRING_PASS32
 public:
@@ -512,6 +515,11 @@ public:
     // 0x0044A350, first of the seven Set*AsDisplaying (retail 0x004376B0..0x00437770 in the same order; this one reads PMoney +0x2CC).
     // The DRAWPREPAREPRIMITIVES opt-in declares the same member.
     void SetMoneyAsDisplaying();                                         // 0x004376B0
+#endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_HPORT_00437CE0
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ).
+public:
+    CMiniMapDisplay& GetMiniMap();
 #endif
 };
 FABLE_STATIC_ASSERT_AT(291, sizeof(CPlayerGui)==0x338);

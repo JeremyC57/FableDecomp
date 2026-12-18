@@ -1,0 +1,19 @@
+addr       parity           behav  name
+005daa00   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005daa00   WARN SHARED_HEADER_AVAILABLE CWeaponDef (engine/CWeaponDef.h)
+005daa00   MATCH            PASS   IsMeleeWeapon
+00730f90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CDoorDef (engine/CDoorDef.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00730f90   WARN SHARED_HEADER_AVAILABLE CTCDoor (engine/CTCDoor.h)
+00730f90   RELOCATION_MATCH PASS   UpdateOpenStatusTriggerTypePerson
+
+WINS: 2
+  005daa00 MATCH CTCWeapon::?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
+  00730f90 RELOCATION_MATCH CTCDoor::?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ

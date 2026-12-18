@@ -41332,7 +41332,6 @@ _sc_fDefaultShortReverbInputGain	012bf158	00c780c0
 ?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z	0064a3ed	0064f885
 ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z	00654593	007e62d0
 ?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	00446720	0049124e
-?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ	00437ce0	00891fa0
 ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ	00438570	00643d8c
 ?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d68a0	00bdc450
 ??$Find@PAJJ@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	0050e540	007fefe0
@@ -43916,7 +43915,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?SwordPullCutscene@CV_SwordInTheStoneScript@NScript@@QAEXXZ	00ed5830	00ed57e0
 ?TeleportOutHero@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ	00d64080	00d63dc0
 ?TeleportOutHero@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ	00d66f50	00d66ca0
-?ToInteger@C2DBox@@QBE?AVC2DBoxI@@XZ	00a55a30	00730f90
 ?Transfer@CPersistContext@@QAEXAAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004657f2	00466b37
 ?Transfer@CPersistContext@@QAEXAAVCHeroAbilityStatPackage@@@Z	00463ca6	00463bff
 ?Transfer@PKSerialiseCParser@@QAE_NPAXK@Z	00c31b30	00c31b50

@@ -1,0 +1,16 @@
+# leaf ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@UCQuestDesc@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$less@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@USCategoryEntries@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAUCQuestDesc@@U?$allocator@UCQuestDesc@@@@@@QAE@ABU?$allocator@UCQuestDesc@@@@PAUCQuestDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_root@?$_Rb_tree@JUSCategoryEntries@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_leftmost@?$_Rb_tree@JUSCategoryEntries@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_rightmost@?$_Rb_tree@JUSCategoryEntries@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@USCategoryEntries@@@@U?$allocator@U?$_Rb_tree_node@USCategoryEntries@@@@@@@@QAE@ABU?$allocator@U?$_Rb_tree_node@USCategoryEntries@@@@@@PAU?$_Rb_tree_node@USCategoryEntries@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_Rb_tree_node@USCategoryEntries@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@UCQuestDesc@@@@QAE@ABU?$allocator@UCQuestDesc@@@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$_Rb_tree@JUSCategoryEntries@@@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0?$_Rb_tree_base@USCategoryEntries@@@@QAE@ABU?$allocator@USCategoryEntries@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@UCQuestDesc@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$_Rb_tree@JUSCategoryEntries@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??0CHeroLogBookRetail@@QAE@XZ

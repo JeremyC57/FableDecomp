@@ -215,6 +215,12 @@ public:
 public:
     bool IsBlockBrokenOnBlock(class CThing const & attacker, class CThing const * blocker, class CThing const * other) const;
 #endif
+#ifdef FABLE_RETAIL_CTCWEAPON_SELFROWS_HP_DEV2P2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x005DAA00: ?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
+public:
+    bool IsMeleeWeapon() const;
+#endif
 };
 #pragma pack(pop)
 

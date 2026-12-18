@@ -1,0 +1,15 @@
+??0?$_Rb_tree@JUSCategoryEntries@@@@QAE@XZ
+??0?$_Rb_tree_base@USCategoryEntries@@@@QAE@ABU?$allocator@USCategoryEntries@@@@@Z
+??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@USCategoryEntries@@@@U?$allocator@U?$_Rb_tree_node@USCategoryEntries@@@@@@@@QAE@ABU?$allocator@U?$_Rb_tree_node@USCategoryEntries@@@@@@PAU?$_Rb_tree_node@USCategoryEntries@@@@@Z
+??0?$_STLP_alloc_proxy@PAUCQuestDesc@@U?$allocator@UCQuestDesc@@@@@@QAE@ABU?$allocator@UCQuestDesc@@@@PAUCQuestDesc@@@Z
+??0?$_Vector_base@UCQuestDesc@@@@QAE@ABU?$allocator@UCQuestDesc@@@@@Z
+??0?$allocator@U?$_Rb_tree_node@USCategoryEntries@@@@@@QAE@XZ
+??0?$allocator@UCQuestDesc@@@@QAE@XZ
+??0?$allocator@USCategoryEntries@@@@QAE@XZ
+??0?$less@J@@QAE@XZ
+??0?$vector@UCQuestDesc@@@@QAE@XZ
+??0CHeroLogBookRetail@@QAE@XZ
+?_M_empty_initialize@?$_Rb_tree@JUSCategoryEntries@@@@AAEXXZ
+?_M_leftmost@?$_Rb_tree@JUSCategoryEntries@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+?_M_rightmost@?$_Rb_tree@JUSCategoryEntries@@@@IBEAAPAU_Rb_tree_node_base@@XZ
+?_M_root@?$_Rb_tree@JUSCategoryEntries@@@@IBEAAPAU_Rb_tree_node_base@@XZ

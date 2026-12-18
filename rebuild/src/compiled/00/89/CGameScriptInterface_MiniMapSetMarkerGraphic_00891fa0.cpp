@@ -3,6 +3,23 @@
 // Callees: the script thing validated through its virtual slot 75 (+0x12c), the thing fetched through slot 11 (+0x2c), the symbol id lookup @ 0x006E77F0 (labelled LTextSystem::GetIDFromSymbol; `this` unused), CGameUI::GetMiniMapDisplay @ 0x00437CE0 (label propagated) on the singleton @ 0x013B8790, CMiniMapDisplay::SetMarkerGraphic @ 0x0082A340. Shape: the script thing in esi, the interface in edi reused for the id (`jle` on it), the thing fetched into a local before the id is pushed, `ret 8`.
 // Leaf: ?MiniMapSetMarkerGraphic@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+#define FABLE_RETAIL_CPLAYERGUI_HPORT_00437CE0
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerGui.h"
 #include "fable_compiler.h"
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
@@ -69,21 +86,8 @@ struct CThing_Retail {
 #include "engine/CScriptThing.h"
 typedef unsigned short wchar_t;                // VC7.1 without /Zc:wchar_t: the type of L""
 struct CCharStringData_Retail { const char* m_pData; unsigned long m_length; };   // CBasicString<char>: PData, StringLength
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);         // 0x0099B720
-    ~CWideString();                                // 0x0099B510
-    bool operator!=(const wchar_t* text) const;    // 0x0099B150
-};
-class CCharString { public:
-    CCharStringData_Retail* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                 // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    CWideString ToWideString() const;               // 0x0099E480
-    const char* GetString() const { return m_pData == 0 ? "" : m_pData->m_pData; }   // inline: "" @ 0x0129AAF4 without a data block (the null case falls through)
-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
-};
+
+
 struct CThing_Retail;
 struct CFontBank_Retail;
 class CRGBColour;
@@ -125,7 +129,7 @@ void CGameScriptInterface::MiniMapSetMarkerGraphic(const CScriptThing& thing, co
         long id = GetScriptSpriteBySymbol(symbol);
         if (id > 0) {
             CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
-            g_pGameUI_013b8790->GetMiniMapDisplay()->SetMarkerGraphic(t, id);
+            reinterpret_cast<CMiniMapDisplay_Retail*>(&reinterpret_cast<CPlayerGui*>(g_pGameUI_013b8790)->CPlayerGui::GetMiniMap())->SetMarkerGraphic(t, id);
         }
     }
 }

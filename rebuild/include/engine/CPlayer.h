@@ -657,6 +657,12 @@ public:
 public:
     void PrepareForLoad();                                                // 0x00487550
 #endif
+#ifdef FABLE_RETAIL_CPLAYER_SELFROWS_HP_DEV2P2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x0048A1A0: ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+private:
+    void InitPlayerHeroLogBook();
+#endif
 };
 #pragma pack(pop)
 

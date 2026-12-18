@@ -1,11 +1,12 @@
+// Leaf: ?IsMeleeWeapon@CTCWeapon@@QBE_NXZ
 // CTCWeapon::IsMeleeWeapon() const -- the weapon def's class is one of the two melee classes (1 or 2)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005DAA00, length 49 bytes (+ int3 padding).
 // Callees: CWeaponDef virtual slot 1 (+0x04, destroy when the count drops to zero).
 // Layout: engine/CTCWeapon.h (WeaponDef +0x0c); CWeaponDef Class +0x2c (Ego_r.pdb, same offset in retail).
 // Shape: the class read through a counted def-pointer copy (released before the compares), then two compares with
 // separate `xor eax,eax` / `mov eax,1` tails.
+#define FABLE_RETAIL_CTCWEAPON_SELFROWS_HP_DEV2P2_1
 #include "engine/CTCWeapon.h"
-
 class CDefPointeeBase { public:                                    // completes the header's forward declaration
     virtual void v00();
     virtual void Destroy();                                 // slot 1 (+0x04): called when the count drops to zero
@@ -41,11 +42,7 @@ struct CWeaponDefPointer {                                  // CDefPointer<const
 
 class CThing;
 
-struct CTCWeapon_Getters : CTCWeapon {
-    bool IsMeleeWeapon() const;
-};
-
-bool CTCWeapon_Getters::IsMeleeWeapon() const
+bool CTCWeapon::IsMeleeWeapon() const
 {
     EWeaponClass weaponClass;
     {

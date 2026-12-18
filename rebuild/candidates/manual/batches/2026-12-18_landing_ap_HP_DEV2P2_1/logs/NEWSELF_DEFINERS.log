@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 2061 landed candidate objects
+orphan check: symbol cache 2059 hits, 2 compiled ($S/orphan_cache)
+  ?InitCreaturePosition@CAIBrain@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsMeleeWeapon@CTCWeapon@@QBE_NXZ: 12 landed objects define or reference it, 12 not cleared

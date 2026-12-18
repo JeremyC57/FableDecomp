@@ -1,0 +1,3 @@
+?InitCreaturePosition@CAIBrain@@QAEXXZ
+?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+?IsMeleeWeapon@CTCWeapon@@QBE_NXZ

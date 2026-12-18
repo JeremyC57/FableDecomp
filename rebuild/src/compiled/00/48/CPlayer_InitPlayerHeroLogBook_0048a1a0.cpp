@@ -1,3 +1,4 @@
+// Leaf: ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
 // CPlayer::InitPlayerHeroLogBook() -- give the player a fresh, empty hero log book (no quests, no entries) held by its counted pointer
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0048A1A0, length 107 bytes.
 // Callees: operator new @ 0x00BFEA1A (0x1c bytes), malloc @ 0x00BFEA0E (the 0x20-byte map header node),
@@ -9,8 +10,8 @@
 // _Rb_tree_base header proxy built with 0 then assigned the malloc'd header, _M_node_count(0), and
 // _M_empty_initialize() writing colour/parent/leftmost/rightmost through the re-read header pointer. The null `new`
 // result takes its own `xor esi,esi` arm (VC duplicates the Reset call).
+#define FABLE_RETAIL_CPLAYER_SELFROWS_HP_DEV2P2_1
 #include "engine/CPlayer.h"
-
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 
 template <class T>
@@ -107,11 +108,7 @@ struct CHeroLogBookPointer {                                // CCountedPointer<C
     void Reset(CHeroLogBookRetail* book);                   // 0x0048D8B0
 };
 
-struct CPlayer_Methods : CPlayer {
-    void InitPlayerHeroLogBook();
-};
-
-void CPlayer_Methods::InitPlayerHeroLogBook()
+void CPlayer::InitPlayerHeroLogBook()
 {
     reinterpret_cast<CHeroLogBookPointer*>(&this->PHeroLogBook_Data)->Reset(new CHeroLogBookRetail);
 }

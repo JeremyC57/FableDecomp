@@ -15,6 +15,8 @@
 //   x87 stack: `fld st0 ; fadd st3`); C2DBox has a user copy ctor (minY copied at once, maxY stored from the FPU); both
 //   filters are argument temporaries of the Bind2 filter; the out pointer lives in an inner block, so the else arm reuses
 //   its slot for the elapsed-frames temp; the world pointer is read before the frames-per-second copy.
+#define FABLE_RETAIL_C2DBOXF_HPORT_00A55A30
+#include "engine/C2DBoxF.h"
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -97,7 +99,7 @@ void CTCDoor::UpdateOpenStatusTriggerTypePerson()
     CThingCreatureBase* found;
     {
         CThingCreatureBase* creature = 0;
-        PeekThingSearchTools().GetPFirstThingInRoughArea(box.ToInteger(), CFilter_Bind2<CThingFilter_InArea, CThingFilter_IsWithinZRange>(CThingFilter_InArea(box), CThingFilter_IsWithinZRange(pos.Z, 1.0f)), &creature);
+        PeekThingSearchTools().GetPFirstThingInRoughArea(reinterpret_cast<const C2DBoxF*>(&(box))->C2DBoxF::ToC2DBoxI(), CFilter_Bind2<CThingFilter_InArea, CThingFilter_IsWithinZRange>(CThingFilter_InArea(box), CThingFilter_IsWithinZRange(pos.Z, 1.0f)), &creature);
         found = creature;
     }
     if (found) {

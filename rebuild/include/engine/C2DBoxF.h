@@ -10,6 +10,9 @@
 class C2DVector;
 #endif
 // Original public fields and user default constructor from Ego_r TPI.
+#ifdef FABLE_RETAIL_C2DBOXF_HPORT_00A55A30
+class C2DBoxI;   // hport: types the opt-in declaration names
+#endif
 class C2DBoxF { public: float TLX,TLY,BRX,BRY; C2DBoxF() {}
 #ifdef FABLE_RETAIL_C2DBOXF_SETTLPOS
  // Retail opt-in (Codex pass22): both PDBs and donor020DF960..020DF983; original helper expands in0064BFBA.
@@ -119,6 +122,11 @@ class C2DBoxF { public: float TLX,TLY,BRX,BRY; C2DBoxF() {}
  class C2DVector GetBLPos() const;
 #endif
 #endif
+#endif
+#ifdef FABLE_RETAIL_C2DBOXF_HPORT_00A55A30
+    // hport opt-in (add-only, off by default): the retail declaration this header lacks (PDB spelling ?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ).
+public:
+    C2DBoxI ToC2DBoxI() const;
 #endif
 };
 #if defined(FABLE_RETAIL_C2DBOXF) && defined(FABLE_RETAIL_C2DBOXF_GETTRPOS_PASS30)

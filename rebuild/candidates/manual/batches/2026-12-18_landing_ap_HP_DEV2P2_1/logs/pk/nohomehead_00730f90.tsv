@@ -1,0 +1,8 @@
+??0?$CFilter_Bind2@VCThingFilter_InArea@@VCThingFilter_IsWithinZRange@@@@QAE@ABVCThingFilter_InArea@@ABVCThingFilter_IsWithinZRange@@@Z
+??0C2DBox@@QAE@ABU0@@Z
+??0C2DBox@@QAE@MMM@Z
+??0C2DVector@@QAE@ABVC3DVector@@@Z
+??0CThingFilter_InArea@@QAE@ABUC2DBox@@@Z
+??0CThingFilter_IsWithinZRange@@QAE@MM@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
