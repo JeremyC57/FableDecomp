@@ -1070,3 +1070,11 @@ guarded opt-in that declares that virtual on the header, when all hold:
   (d) the opt-in is guarded like F1-H1 (off by default; only the kit's rows and includers measured with it on turn it on), and the
       kit carries a proof TSV (row, class, slot N, vftable address, PDB set, introducing-slot evidence).
 A virtual whose slot (a) cannot place exactly, or that would move another slot, stays refused ("edit kind not yet ruled").
+
+## 2026-12-18 coordinator ruling: a scoped rename around a shared-header include (kit P2_AIS_1)
+A row that still keeps its own local model of a class the header chain also defines may include the header under a scoped
+rename of the header's spelling, `#define C3DVector C3DVectorHdr` ... `#include "engine/..."` ... `#undef C3DVector`, the landed
+form of 0x0069E980 / 0x004A6AB0 / 0x004AE8A0 / 0x008427E0 (`#define CWorld CWorldPdb`), when all hold: the row is object-equal (a
+leaked `...Hdr` spelling would change a mangled name and fail it), the `#undef` follows the include block, and the kit adds no new
+row-local class. It is a bridge, not an end state: the row's local model is still header-port work, and a later kit that retypes the
+row onto the header removes the rename.
