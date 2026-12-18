@@ -1,0 +1,7 @@
+addr       parity           behav  name
+007a7d10   WARN SHARED_HEADER_AVAILABLE CTCBattleCharge (engine/CTCBattleCharge.h)
+007a7d10   WARN STANDIN_LEAF ?CancelMove@CTCBattleCharge@@QAEXXZ (catalog CWorldMap::PrepareForLoad; names another function)
+007a7d10   RELOCATION_MATCH PASS   PrepareForLoad
+
+WINS: 1
+  007a7d10 RELOCATION_MATCH CTCBattleCharge::?CancelMove@CTCBattleCharge@@QAEXXZ

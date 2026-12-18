@@ -10741,7 +10741,7 @@ address	symbol	status	leaf_given
 007a74a0	?CleanUpEffects@CTCBattleCharge@@QAEXXZ	RELOCATION_MATCH	CleanUpEffects
 007a7be0	?OnRemove@CTCBattleCharge@@UAEXXZ	RELOCATION_MATCH	?OnRemove@CTCBattleCharge@@UAEXXZ
 007a7bf0	?FinishMove@CTCBattleCharge@@QAEXPAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	FinishMove
-007a7d10	?CancelCharge@CTCBattleCharge@@QAEXXZ	RELOCATION_MATCH	PrepareForLoad
+007a7d10	?CancelMove@CTCBattleCharge@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCBattleCharge@@QAEXXZ
 007a8e50	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QAEXXZ
 007a9000	??1?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@QAE@XZ
 007a90f0	??$GetDef@VCSpecialAbilitiesBattleChargeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCSpecialAbilitiesBattleChargeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesBattleChargeDef@@@@@Z

@@ -1,3 +1,4 @@
+// Leaf: ?CancelMove@CTCBattleCharge@@QAEXXZ
 // CTCBattleCharge::CancelCharge() -- ends the battle charge for the owning creature without a hit (FinishMove(owner, false))
 // Retail: Fable.exe @ 0x007A7D10, 12 bytes. Catalog label CWorldMap::PrepareForLoad is wrong: the body calls
 // CTCBattleCharge::FinishMove(CThingCreatureBase*, bool) 0x007A7BF0 (landed) on its own `this` with the component's
@@ -10,10 +11,10 @@ public:
     void*   __vftable;                                   // +0x00
     CThing* Thing;                                       // +0x04 CTCBase owner
     void FinishMove(CThingCreatureBase* creature, bool hitSomething);   // 0x007A7BF0
-    void CancelCharge();
+    void CancelMove();
 };
 
-void CTCBattleCharge::CancelCharge()
+void CTCBattleCharge::CancelMove()
 {
     FinishMove((CThingCreatureBase*)Thing, false);
 }

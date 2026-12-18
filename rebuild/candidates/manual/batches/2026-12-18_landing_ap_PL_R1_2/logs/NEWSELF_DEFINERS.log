@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 3 landed candidate objects
+orphan check: symbol cache 3 hits, 0 compiled ($S/orphan_cache)
+  ?CancelMove@CTCBattleCharge@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
