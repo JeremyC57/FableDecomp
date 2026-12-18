@@ -1,0 +1,23 @@
+action	line	source	address	note
+strike	501	nf303	0x006E7510	resolved by kit Q1_GSI_1: every binder of the stand-in (00893ec0, 00893f80, 00894300, 00894370) now calls the PDB spelling on engine/CGameScriptInterface.h; tracker split_fixable -> agree_pdb
+strike	502	nf303	0x006E7530	resolved by kit Q1_GSI_1: every binder of the stand-in (00893ec0, 00893f80, 00894300, 00894370) now calls the PDB spelling on engine/CGameScriptInterface.h; tracker split_fixable -> agree_pdb
+strike	1270	alias1	0x00893EC0	resolved by kit Q1_GSI_1: self respell to ?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z, which now compiles on the shared header (leafeq against HEAD)
+strike	1377	nf318	0x00893EC0	resolved by kit Q1_GSI_1 (ruling A): the 006E7510/006E7530 binders port to GetMinWorldFrameForMessages / GetMaxWorldFrameForMessages in this kit, and 0x00893EC0 calls FindMostRecentMessage on engine/CMessageEventManager.h; the row proves leafeq against HEAD
+strike	1513	nf321	0x00893EC0	resolved by kit Q1_GSI_1 (ruling A): the 006E7510/006E7530 binders port to GetMinWorldFrameForMessages / GetMaxWorldFrameForMessages in this kit, and 0x00893EC0 calls FindMostRecentMessage on engine/CMessageEventManager.h; the row proves leafeq against HEAD
+strike	1711	nf324	0x006E7300	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1732	nf324	0x0088E500	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1733	nf324	0x0088F980	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1734	nf324	0x0088FA80	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1735	nf324	0x0088FAA0	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1736	nf324	0x0088FAD0	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1737	nf324	0x0088FBC0	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1738	nf324	0x0088FC00	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1742	nf324	0x00890960	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1744	nf324	0x00891490	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1746	nf324	0x00893F80	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1749	nf324	0x008A0E80	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1750	nf324	0x008A0EB0	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1751	nf324	0x008A0EE0	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1752	nf324	0x008A0F10	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+strike	1753	nf324	0x008A0F40	resolved by kit Q1_GSI_1: member port onto engine/CGameScriptInterface.h under the PDB name and types; tracker -> agree_pdb
+amend	877	nf311	0x008ABED0	the five binders this line names (0x008933f0 / 0x00893ec0 / 0x00893f80 / 0x00894300 / 0x00894370) are ported by kit Q1_GSI_1; 0x008ABED0 does not move yet: further rows still call the CanBeSeenOrHeard stand-in (00893470 008934f0 00893610 00893870 008938f0 008939d0 00893a50 00893b00 00893ba0 00893c00 00893d80 00893ff0 00894080 00894110 00894250 008943c0 0089ac80 0089ae30 008a9ae0); next kit Q1_GSI_2
