@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 8169 landed candidate objects
+orphan check: symbol cache 8161 hits, 8 compiled ($S/orphan_cache)
+  ?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ: 4 landed objects define or reference it, 4 not cleared

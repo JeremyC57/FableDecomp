@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004fb310   RELOCATION_MATCH PASS   PeekDefinitionManager
+
+WINS: 1
+  004fb310 RELOCATION_MATCH CWorldMap::?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00415fbc	split_fixable	->	agree_pdb	1	?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ
+MOVE	004fb310	split_fixable	->	agree_pdb	1	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

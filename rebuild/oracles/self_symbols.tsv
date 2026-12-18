@@ -4045,7 +4045,7 @@ address	symbol	status	leaf_given
 004fb2d0	?CWorldMap_DrawGetGranularity@@YIHPBE@Z	MATCH	DrawGetGranularity
 004fb2e0	?IsMapChangeable@CWorldMap@@UBE_NJ@Z	MATCH	?IsMapChangeable@CWorldMap@@UBE_NJ@Z
 004fb2f0	?IsPosChangeable@CWorldMap@@UBE_NABVC2DCoordI@@@Z	MATCH	IsPosChangeable@CWorldMap
-004fb310	?Run@T@@QAEXXZ	RELOCATION_MATCH	PeekDefinitionManager
+004fb310	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ	RELOCATION_MATCH	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ
 004fb320	?CreateStaticMaps@CWorldMap@@QAEXABVCWideString@@AAVCIEngine@@@Z	MATCH	?CreateStaticMaps@CWorldMap@@QAEXABVCWideString@@AAVCIEngine@@@Z
 004fb330	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z	RELOCATION_MATCH	?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
 004fb3e0	?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveBinary

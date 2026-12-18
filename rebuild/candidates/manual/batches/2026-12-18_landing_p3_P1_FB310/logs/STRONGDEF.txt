@@ -1,0 +1,4 @@
+HEAD	004fb310 (pickany) v 0x005130A0 (strong): ??$GetSubDef@VCShopDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCShopDef@@@@@Z [the landed parent unit 0x00502E90 carries it]
+HEAD	004fb310 (strong) v 0x00502B00 (strong): ?AddToRelevantBuilding@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$al [the landed parent unit 0x00502E90 carries it]
+HEAD	004fb310 (strong) v 0x004FF750 (strong): ?CreateRelevantPersonAndUpdateStats@@YIPAVCThingAICreature@@MMJJAAJ0ABVC3DVector@@ABVCThingAICreatureInit@@PAV [the landed parent unit 0x00502E90 carries it]
+HEAD	004fb310 (strong) v 0x005029A0 (strong): ?GetRelevantBuilding@@YIPAVCThingBuilding@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocat [the landed parent unit 0x00502E90 carries it]
