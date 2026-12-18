@@ -1,0 +1,4 @@
+address	name	evidence
+0084fdc0	NCameraModes::CCameraPointModeBase::Update	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 1 (and the derived camera-point mode vtables); Ego_r.pdb + FableWin.pdb ?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ
+0084fea0	NCameraModes::CCameraPointModeBase::OnInit	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 21 (and the derived camera-point mode vtables); Ego_r.pdb + FableWin.pdb ?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ
+0084ff90	NCameraModes::CCameraPointModeBase::GetPhysicsMode	MC1_CAMPOINT_1: CCameraPointModeBase vtable 0x0124DDDC slot 26 (and the derived camera-point mode vtables); Ego_r.pdb + FableWin.pdb ?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ

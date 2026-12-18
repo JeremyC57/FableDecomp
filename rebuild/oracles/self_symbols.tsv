@@ -31282,3 +31282,6 @@ address	symbol	status	leaf_given
 00cb2440	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z	RELOCATION_MATCH	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z
 00d68ae0	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoMission@CQ_GuildTrainingWoodsWillScript@NScript@@QAEXXZ
 005453d0	?AddChildAndSetOffsets@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddChildAndSetOffsets@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0084fdc0	?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ
+0084fea0	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ
+0084ff90	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ	RELOCATION_MATCH	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ

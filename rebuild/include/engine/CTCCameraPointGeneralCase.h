@@ -34,7 +34,20 @@ public:
  static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CAMERA_POINT; }
 #endif
 public:
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_CUT_ACCESSORS
+ // Opt-in (MC1, row 0x0084FEA0 NCameraModes::CCameraPointModeBase::OnInit): FableWin.pdb / Ego_r.pdb public const accessors
+ // ?IsCutInto@ / ?IsCutOutOf@ @CTCCameraPointDefinitionBase@@QBE_NXZ and ?GetFOV@CTCCameraPointDefinitionBase@@QBEMXZ, inline in
+ // retail (the row reads CutInto +0x0c, CutOutOf +0x0d and FOV +0x10 of the component in place); the interface type 63 for PeekTC.
+ // Default path unchanged.
+#ifndef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
+ static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CAMERA_POINT; }
+#endif
+ bool IsCutInto()const { return CutInto; }
+ bool IsCutOutOf()const { return CutOutOf; }
+ float GetFOV()const { return FOV; }
+#else
  float GetFOV()const;
+#endif
 #ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
  bool IsSelfTerminate() const { return SelfTerminate; }
 #endif

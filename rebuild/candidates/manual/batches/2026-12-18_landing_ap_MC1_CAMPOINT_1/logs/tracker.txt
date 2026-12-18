@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0084fdc0	-	->	agree_pdb	1	?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ
+MOVE	0084fea0	-	->	agree_pdb	1	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ
+MOVE	0084ff90	-	->	agree_pdb	1	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

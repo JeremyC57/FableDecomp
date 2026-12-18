@@ -58759,3 +58759,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb2440	_global::WA_ImmGetCompositionString	_global	unknown	undefined	0		0			discovered	function_partition							
 00d68ae0	NScript::CQ_GuildTrainingWoodsWillScript::DoMission	NScript::CQ_GuildTrainingWoodsWillScript	unknown	undefined	0		0			discovered	function_partition							
 005453d0	NUISystem::CSpellContainerList::AddChildAndSetOffsets	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
+0084fdc0	NCameraModes::CCameraPointModeBase::Update	NCameraModes::CCameraPointModeBase	unknown	undefined	0		0			discovered	function_partition							
+0084fea0	NCameraModes::CCameraPointModeBase::OnInit	NCameraModes::CCameraPointModeBase	unknown	undefined	0		0			discovered	function_partition							
+0084ff90	NCameraModes::CCameraPointModeBase::GetPhysicsMode	NCameraModes::CCameraPointModeBase	unknown	undefined	0		0			discovered	function_partition							

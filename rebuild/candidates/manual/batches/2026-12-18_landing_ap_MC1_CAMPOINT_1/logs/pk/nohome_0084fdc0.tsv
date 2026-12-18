@@ -1,0 +1,7 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetStaticCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@XZ
+?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?SetObservedPos@CBase@NCameraModes@@QAEXABVC3DVector@@@Z
+?SetPosition@CBase@NCameraModes@@QAEXABVC3DVector@@@Z

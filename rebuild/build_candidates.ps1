@@ -415370,6 +415370,27 @@ $catalog = @(
         TestSource = '00/54/NUISystemCSpellContainerList_AddChildAndSetOffsets_005453d0_test.cpp'
         PassPattern = '005453d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0084fdc0'
+        Module = 'NCameraModes::CCameraPointModeBase'
+        Source = '00/84/NCameraModesCCameraPointModeBase_Update_0084fdc0.cpp'
+        TestSource = '00/84/NCameraModesCCameraPointModeBase_Update_0084fdc0_test.cpp'
+        PassPattern = '0084fdc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0084fea0'
+        Module = 'NCameraModes::CCameraPointModeBase'
+        Source = '00/84/NCameraModesCCameraPointModeBase_OnInit_0084fea0.cpp'
+        TestSource = '00/84/NCameraModesCCameraPointModeBase_OnInit_0084fea0_test.cpp'
+        PassPattern = '0084fea0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0084ff90'
+        Module = 'NCameraModes::CCameraPointModeBase'
+        Source = '00/84/NCameraModesCCameraPointModeBase_GetPhysicsMode_0084ff90.cpp'
+        TestSource = '00/84/NCameraModesCCameraPointModeBase_GetPhysicsMode_0084ff90_test.cpp'
+        PassPattern = '0084ff90_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,3 @@
+?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ
+?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ
+?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ

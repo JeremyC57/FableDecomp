@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/84/NCameraModesCCameraPointModeBase_Update_0084fdc0.cpp: new local class CCameraPointModeBase (no shared header)
+NOTE	rebuild/tests/00/84/NCameraModesCCameraPointModeBase_Update_0084fdc0_test.cpp: new local class V (no shared header)
+NOTE	rebuild/src/compiled/00/84/NCameraModesCCameraPointModeBase_OnInit_0084fea0.cpp: new local class CCameraPointModeBase (no shared header)
+NOTE	rebuild/src/compiled/00/84/NCameraModesCCameraPointModeBase_GetPhysicsMode_0084ff90.cpp: new local class CCameraPointModeBase (no shared header)
+NOTE	rebuild/tests/00/84/NCameraModesCCameraPointModeBase_GetPhysicsMode_0084ff90_test.cpp: new local class L (no shared header)

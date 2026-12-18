@@ -485,7 +485,20 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SINGLECUT
     CCamera OldCamera;
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SINGLECUT_FLAG_FIRST
+    // Nested opt-in (MC1, row 0x0084FEA0 NCameraModes::CCameraPointModeBase::OnInit): FableWin.pdb ?SetSingleCut@CGameCameraManager@@QAEXXZ
+    // (debug 0x021FD860) sets SingleCut, then copies Camera into OldCamera; retail 0x0084FF62 keeps that order (`mov [eax+0B0h],dl` before
+    // the `rep movsd`). The default body below is the landed includers' spelling; CMoveOnCylinder::OnInit 0x0085C7D0 grades the same with
+    // either order, so the two could be unified in a later sweep that rechecks the includers.
+    void SetSingleCut() { SingleCut=true; OldCamera=Camera; }
+#else
     void SetSingleCut() { OldCamera=Camera; SingleCut=true; }
+#endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_SETCAMERAANGLECHANGE
+    // Nested opt-in (MC1, row 0x0084FEA0 NCameraModes::CCameraPointModeBase::OnInit): FableWin.pdb
+    // ?SetCameraAngleChange@CGameCameraManager@@QAEX_N@Z (debug 0x021FD840), inline in retail (the row stores AngleChange +0xbc in place).
+    void SetCameraAngleChange(bool angle_change) { AngleChange=angle_change; }
+#endif
 #else
     unsigned char      OldCamera[0x38];                      // +0x3c CCamera
 #endif
