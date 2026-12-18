@@ -1,0 +1,48 @@
+addr       parity           behav  name
+00c34b60   MATCH            PASS   GetItemAt_00c34b60
+00c34b70   MATCH            PASS   GetItemAt_00c34b70
+00c34c40   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z -> 00c1e640 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>::Expand'
+00c34c40   WARN STANDIN_LEAF ?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z (catalog CVtable_012b4fec::InsertAt; names another function)
+00c34c40   RELOCATION_MATCH PASS   InsertAt
+00c34c80   WARN STANDIN_LEAF ?Remove@CEntryList@@UAEXKK@Z (catalog CVtable_012b4fec::RemoveAt; names another function)
+00c34c80   RELOCATION_MATCH PASS   RemoveAt
+00c34df0   WARN STANDIN_LEAF ?GetColumnCount@CRowTable@@UAEKK@Z (catalog CUnprovenTwoLevelCollection_00C34DD0::InnerCount; names another function)
+00c34df0   RELOCATION_MATCH PASS   InnerCount
+00c34e20   WARN RELOC_NAME: ?GetAt@?$CPtrArray@PAUCTableEntry@@@@QAEPAUCTableEntry@@K@Z -> 00c42ab0 labelled 'CSmallVector<CANavQuadTreeNode_const*,8>::operator[]'
+00c34e20   WARN STANDIN_LEAF ?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z (catalog CItemGridTable_012b501c::GetAt; names another function)
+00c34e20   RELOCATION_MATCH PASS   GetAt
+00c34e40   WARN RELOC_NAME: ?RandomValue@?$CUnprovenPointerArray12_00C42A60@X@@QAEPAXXZ -> 00c42a70 labelled 'CShuffleBag_00c42a70::PickNext'
+00c34e40   WARN STANDIN_LEAF ?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z (catalog CUnprovenTwoLevelCollection_00C34DD0::RandomValue; names another function)
+00c34e40   RELOCATION_MATCH PASS   RandomValue
+00c34f30   WARN RELOC_NAME: ?Grow@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXK@Z -> 00c34d40 labelled 'CUnprovenPointerArray<CUnprovenPointerElement_00C34D40>::Expand'
+00c34f30   WARN STANDIN_LEAF ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z (catalog CItemGridTable_012b501c::Insert; names another function)
+00c34f30   RELOCATION_MATCH PASS   Insert
+00c34ff0   WARN STANDIN_LEAF ?Remove@CRowTable@@UAEXKK@Z (catalog CItemGridTable_012b501c::Remove; names another function)
+00c34ff0   RELOCATION_MATCH PASS   Remove
+00c350f0   MATCH            PASS   Insert
+00c35120   MATCH            PASS   GetColumnCount
+00c35160   MATCH            PASS   StoreConstant_00c35160
+0121209a   RELOCATION_MATCH PASS   Unwind@0121209a
+012141fa   RELOCATION_MATCH PASS   Unwind@012141fa
+01214230   RELOCATION_MATCH PASS   Unwind@01214230
+01214242   RELOCATION_MATCH PASS   Unwind@01214242
+0121439d   RELOCATION_MATCH PASS   Unwind@0121439d
+
+WINS: 17
+  00c34b60 MATCH _unattributed::?GetAt@CEntryList@@UAEPAUCTableEntry@@KK@Z
+  00c34b70 MATCH _unattributed::?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z
+  00c34c40 RELOCATION_MATCH CVtable_012b4fec::?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z
+  00c34c80 RELOCATION_MATCH CVtable_012b4fec::?Remove@CEntryList@@UAEXKK@Z
+  00c34df0 RELOCATION_MATCH CUnprovenTwoLevelCollection_00C34DD0::?GetColumnCount@CRowTable@@UAEKK@Z
+  00c34e20 RELOCATION_MATCH CItemGridTable_012b501c::?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z
+  00c34e40 RELOCATION_MATCH CUnprovenTwoLevelCollection_00C34DD0::?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z
+  00c34f30 RELOCATION_MATCH CItemGridTable_012b501c::?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
+  00c34ff0 RELOCATION_MATCH CItemGridTable_012b501c::?Remove@CRowTable@@UAEXKK@Z
+  00c350f0 MATCH CSingleItemTable_012b504c::?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z
+  00c35120 MATCH CSingleItemTable_012b504c::?GetColumnCount@CSingleItemTable@@UAEKK@Z
+  00c35160 MATCH _unattributed::?Remove@CSingleItemTable@@UAEXKK@Z
+  0121209a RELOCATION_MATCH _global::Unwind@0121209a
+  012141fa RELOCATION_MATCH _global::Unwind@012141fa
+  01214230 RELOCATION_MATCH _global::Unwind@01214230
+  01214242 RELOCATION_MATCH _global::Unwind@01214242
+  0121439d RELOCATION_MATCH _global::Unwind@0121439d

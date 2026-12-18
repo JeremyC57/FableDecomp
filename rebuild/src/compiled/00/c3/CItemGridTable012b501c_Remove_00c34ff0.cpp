@@ -1,5 +1,5 @@
-// CItemGridTable_012b501c::Remove(unsigned long row, unsigned long column) -- slot 8: drop one entry of a row; a row left empty is removed from the row list and deleted
-// Leaf: ?Remove@CItemGridTable_012b501c@@UAEXKK@Z
+// CRowTable::Remove(unsigned long row, unsigned long column) -- slot 8: drop one entry of a row; a row left empty is removed from the row list and deleted
+// Leaf: ?Remove@CRowTable@@UAEXKK@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C34FF0, 71 bytes, thiscall `ret 8`.
 // Identity: slot 8 (Remove(row, column), CItemTable slot layout of the landed Validate 0x00C348F0) of vtable 0x012B501C;
 //   the landed CPtrArray<CPlaybackEntry*>::Remove 0x00C35080 names this as its caller. Descriptive (libpk, no PDB/RTTI).
@@ -25,7 +25,7 @@ struct CPtrArray {
 class CPlaybackEntry : public CPtrArray<CTableEntry*> {   // one row of the grid
 };
 
-class CItemGridTable_012b501c {             // vtable 0x012B501C
+class CRowTable {             // vtable 0x012B501C
 public:
     virtual unsigned long GetType();                                         // slot 0
     virtual long v01();                                                      // slot 1
@@ -39,7 +39,7 @@ public:
     CPtrArray<CPlaybackEntry*> m_rows;      // +4
 };
 
-void CItemGridTable_012b501c::Remove(unsigned long row, unsigned long column)
+void CRowTable::Remove(unsigned long row, unsigned long column)
 {
     CPlaybackEntry* entry = m_rows.m_data[row];
     entry->RemoveAt(column);

@@ -1,0 +1,12 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15696 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 0 hits, 1 compiled ($S/orphan_cache)
+  ?ForEachChecked@CPointerArray_00c327b0@@QAEXPAUIVisitor_00c327b0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChecked@CPointerArray_00c324f0@@QAEPAXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemAt_00c34b60@CClass_00c34b60@@QAEPAXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemAt_00c34b70@CClass_00c34b70@@QAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CItemGridTable_012b501c@@UAEJKPAUCTableEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StoreConstant_00c35160@CClass_00c35160@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WarnNotMorphable_00c191b0@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WarnNotMorphable_00c328b0@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared

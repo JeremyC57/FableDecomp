@@ -1,0 +1,4 @@
+# leaf ?WarnNotMorphable_00c191b0@@YGXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L319
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?WarnNotMorphable_00c191b0@@YGXPAX@Z

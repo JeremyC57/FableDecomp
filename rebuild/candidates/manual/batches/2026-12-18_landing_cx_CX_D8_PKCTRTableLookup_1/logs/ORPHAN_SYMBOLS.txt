@@ -1,0 +1,8 @@
+?ForEachChecked@CPointerArray_00c327b0@@QAEXPAUIVisitor_00c327b0@@@Z	00c327b0,01214230
+?GetChecked@CPointerArray_00c324f0@@QAEPAXK@Z	00c324f0,012141fa
+?GetItemAt_00c34b60@CClass_00c34b60@@QAEPAXJJ@Z	00c34b60
+?GetItemAt_00c34b70@CClass_00c34b70@@QAEPAXJ@Z	00c34b70
+?Insert@CItemGridTable_012b501c@@UAEJKPAUCTableEntry@@@Z	0121439d
+?StoreConstant_00c35160@CClass_00c35160@@QAEXJJ@Z	00c35160
+?WarnNotMorphable_00c191b0@@YGXPAX@Z	00c191b0,0121209a
+?WarnNotMorphable_00c328b0@@YGXPAX@Z	00c328b0,01214242

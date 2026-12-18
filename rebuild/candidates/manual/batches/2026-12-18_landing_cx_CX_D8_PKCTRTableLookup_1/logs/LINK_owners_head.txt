@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+0121209a.obj : error LNK2005: "void __stdcall WarnNotMorphable_00c191b0(void *)" (?WarnNotMorphable_00c191b0@@YGXPAX@Z) already defined in 00c191b0.obj
+012141fa.obj : error LNK2005: "public: void * __thiscall CPointerArray_00c324f0::GetChecked(unsigned long)" (?GetChecked@CPointerArray_00c324f0@@QAEPAXK@Z) already defined in 00c324f0.obj
+01214230.obj : error LNK2005: "public: void __thiscall CPointerArray_00c327b0::ForEachChecked(struct IVisitor_00c327b0 *)" (?ForEachChecked@CPointerArray_00c327b0@@QAEXPAUIVisitor_00c327b0@@@Z) already defined in 00c327b0.obj
+01214242.obj : error LNK2005: "void __stdcall WarnNotMorphable_00c328b0(void *)" (?WarnNotMorphable_00c328b0@@YGXPAX@Z) already defined in 00c328b0.obj
+0121439d.obj : error LNK2005: "public: virtual long __thiscall CItemGridTable_012b501c::Insert(unsigned long,struct CTableEntry *)" (?Insert@CItemGridTable_012b501c@@UAEJKPAUCTableEntry@@@Z) already defined in 00c34f30.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_cx_CX_D8_PKCTRTableLookup_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

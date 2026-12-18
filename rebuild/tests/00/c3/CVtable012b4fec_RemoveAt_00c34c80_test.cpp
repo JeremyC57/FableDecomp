@@ -1,6 +1,6 @@
 #include <cstdio>
 
-// Behaviour model of CVtable_012b4fec::RemoveAt (0x00C34C80): remove the item at index by value.
+// Behaviour model of CEntryList::Remove (0x00C34C80): remove the item at index by value.
 template <class T>
 struct CPtrArray {
     T* m_data; unsigned int m_capacity; unsigned int m_count;
@@ -15,16 +15,16 @@ struct CPtrArray {
         --m_count;
     }
 };
-struct List { CPtrArray<int*> m_items; void RemoveAt(unsigned int index, int) { m_items.Remove(m_items.m_data[index]); } };
+struct List { CPtrArray<int*> m_items; void Remove(unsigned long index, unsigned long) { m_items.Remove(m_items.m_data[index]); } };
 
 int main()
 {
 
     List l; l.m_items.m_data = 0; l.m_items.m_capacity = 0; l.m_items.m_count = 0; int a, b, c;
     l.m_items.Add(&a); l.m_items.Add(&b); l.m_items.Add(&c);
-    l.RemoveAt(1, 0);
+    l.Remove(1, 0);
     if (l.m_items.m_count != 2 || l.m_items.m_data[0] != &a || l.m_items.m_data[1] != &c) { std::printf("00c34c80_TEST FAIL\n"); return 1; }
-    l.RemoveAt(0, 0);
+    l.Remove(0, 0);
     if (l.m_items.m_count != 1 || l.m_items.m_data[0] != &c) { std::printf("00c34c80_TEST FAIL\n"); return 1; }
     delete[] l.m_items.m_data;
     std::printf("00c34c80_TEST PASS\n");

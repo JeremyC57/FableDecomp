@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00c191b0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c191b0   WARN STANDIN_LEAF ?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z (catalog _global::NScript_LogMorphabilityWarning; names another function)
+00c191b0   RELOCATION_MATCH PASS   NScript_LogMorphabilityWarning
+00c324f0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c324f0   WARN STANDIN_LEAF ?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z (catalog _global::PKCTRArray_GetAtIndexChecked; names another function)
+00c324f0   RELOCATION_MATCH PASS   PKCTRArray_GetAtIndexChecked
+00c327b0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c327b0   WARN STANDIN_LEAF ?ForEach@PKCTRArray@@UAEXPAX@Z (catalog _global::PKCTRArray_ForEachChecked; names another function)
+00c327b0   RELOCATION_MATCH PASS   PKCTRArray_ForEachChecked
+00c328b0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c328b0   WARN STANDIN_LEAF ?MorphToTree@PKCTRArray@@UAEXPAX@Z (catalog _global::PKCTRArray_WarningNonMorphable; names another function)
+00c328b0   RELOCATION_MATCH PASS   PKCTRArray_WarningNonMorphable
+0121209a   RELOCATION_MATCH PASS   Unwind@0121209a
+012141fa   RELOCATION_MATCH PASS   Unwind@012141fa
+01214230   RELOCATION_MATCH PASS   Unwind@01214230
+01214242   RELOCATION_MATCH PASS   Unwind@01214242
+
+WINS: 8
+  00c191b0 RELOCATION_MATCH _global::?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z
+  00c324f0 RELOCATION_MATCH _unattributed::?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z
+  00c327b0 RELOCATION_MATCH _unattributed::?ForEach@PKCTRArray@@UAEXPAX@Z
+  00c328b0 RELOCATION_MATCH _global::?MorphToTree@PKCTRArray@@UAEXPAX@Z
+  0121209a RELOCATION_MATCH _global::Unwind@0121209a
+  012141fa RELOCATION_MATCH _global::Unwind@012141fa
+  01214230 RELOCATION_MATCH _global::Unwind@01214230
+  01214242 RELOCATION_MATCH _global::Unwind@01214242

@@ -1,4 +1,4 @@
-// Test for 0x00C35120 CSingleItemTable_012b504c::GetColumnCount: 1 with an entry, else 0.
+// Test for 0x00C35120 CSingleItemTable::GetColumnCount: 1 with an entry, else 0.
 #include <cstdio>
 struct CTableEntry { int id; };
 struct CSingle { CTableEntry* m_pEntry; unsigned int GetColumnCount(unsigned int) { return m_pEntry != 0; } };

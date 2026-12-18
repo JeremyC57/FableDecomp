@@ -1,0 +1,4 @@
+# leaf ?Insert@CItemGridTable_012b501c@@UAEJKPAUCTableEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?Add@?$CPtrArray@PAVCPlaybackEntry@@@@QAEXPAVCPlaybackEntry@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L379
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Insert@CItemGridTable_012b501c@@UAEJKPAUCTableEntry@@@Z

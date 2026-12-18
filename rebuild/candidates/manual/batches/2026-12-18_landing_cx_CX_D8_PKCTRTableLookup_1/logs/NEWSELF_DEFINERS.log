@@ -1,0 +1,19 @@
+orphan check: 16 symbols to census (--symbols)
+orphan check: 578 landed candidate objects
+orphan check: symbol cache 564 hits, 14 compiled ($S/orphan_cache)
+  ?ForEach@PKCTRArray@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAt@CEntryList@@UAEPAUCTableEntry@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetColumnCount@CRowTable@@UAEKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetColumnCount@CSingleItemTable@@UAEKK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?MorphToTree@PKCTRArray@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@CEntryList@@UAEXKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Remove@CRowTable@@UAEXKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Remove@CSingleItemTable@@UAEXKK@Z: 0 landed objects define or reference it, 0 not cleared

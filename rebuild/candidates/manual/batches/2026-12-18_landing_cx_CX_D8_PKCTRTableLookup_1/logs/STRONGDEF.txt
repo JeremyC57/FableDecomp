@@ -1,0 +1,4 @@
+HEAD	00c324f0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	00c327b0 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	012141fa (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ
+HEAD	01214230 (pickany) v 0x00C08880 (strong): ??0CString@@QAE@XZ

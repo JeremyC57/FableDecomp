@@ -1,4 +1,4 @@
-// Test for 0x00C34FF0 CItemGridTable_012b501c::Remove: an emptied row leaves the row list and is deleted.
+// Test for 0x00C34FF0 CRowTable::Remove: an emptied row leaves the row list and is deleted.
 #include <cstdio>
 static int g_deleted = 0;
 template <class T> struct CPtrArray {

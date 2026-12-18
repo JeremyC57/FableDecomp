@@ -1,4 +1,4 @@
-// Test for 0x00C350F0 CSingleItemTable_012b504c::Insert: -2 past row 0, -1 when occupied, else 0 and stored.
+// Test for 0x00C350F0 CSingleItemTable::Insert: -2 past row 0, -1 when occupied, else 0 and stored.
 #include <cstdio>
 struct CTableEntry { int id; };
 struct CSingle { CTableEntry* m_pEntry;

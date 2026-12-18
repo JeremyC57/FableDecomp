@@ -1,0 +1,24 @@
+moves 21 expected 21
+
+MOVE	00c191b0	standin	->	agree_descriptive	1	?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z
+MOVE	00c324f0	standin	->	agree_descriptive	1	?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z
+MOVE	00c327b0	standin	->	agree_descriptive	1	?ForEach@PKCTRArray@@UAEXPAX@Z
+MOVE	00c328b0	standin	->	agree_descriptive	1	?MorphToTree@PKCTRArray@@UAEXPAX@Z
+MOVE	00c34b60	standin	->	agree_descriptive	1	?GetAt@CEntryList@@UAEPAUCTableEntry@@KK@Z
+MOVE	00c34b70	standin	->	agree_descriptive	1	?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z
+MOVE	00c34c40	standin	->	agree_descriptive	1	?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z
+MOVE	00c34c80	standin	->	agree_descriptive	1	?Remove@CEntryList@@UAEXKK@Z
+MOVE	00c34df0	standin	->	agree_descriptive	1	?GetColumnCount@CRowTable@@UAEKK@Z
+MOVE	00c34e20	standin	->	agree_descriptive	1	?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z
+MOVE	00c34e40	standin	->	agree_descriptive	1	?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z
+MOVE	00c34f30	standin	->	agree_descriptive	1	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
+MOVE	00c34ff0	standin	->	agree_descriptive	1	?Remove@CRowTable@@UAEXKK@Z
+MOVE	00c350f0	standin	->	agree_descriptive	1	?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z
+MOVE	00c35120	standin	->	agree_descriptive	1	?GetColumnCount@CSingleItemTable@@UAEKK@Z
+MOVE	00c35160	standin	->	agree_descriptive	1	?Remove@CSingleItemTable@@UAEXKK@Z
+MOVE	0121209a	standin	->	agree_std	1	?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z
+MOVE	012141fa	standin	->	agree_std	1	?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z
+MOVE	01214230	standin	->	agree_std	1	?ForEach@PKCTRArray@@UAEXPAX@Z
+MOVE	01214242	standin	->	agree_std	1	?MorphToTree@PKCTRArray@@UAEXPAX@Z
+MOVE	0121439d	standin	->	agree_std	1	?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

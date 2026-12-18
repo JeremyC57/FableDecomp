@@ -1,4 +1,4 @@
-// Behaviour test for 0x00C34F30 CItemGridTable_012b501c::Insert
+// Behaviour test for 0x00C34F30 CRowTable::Insert
 #include <cstdio>
 struct Row { int* m_data; unsigned int m_capacity; unsigned int m_count; int m_store[8];
     Row() : m_data(m_store), m_capacity(8), m_count(0) {}

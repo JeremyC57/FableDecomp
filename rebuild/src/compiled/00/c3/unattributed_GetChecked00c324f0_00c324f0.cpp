@@ -1,8 +1,6 @@
-// CPointerArray_00c324f0::GetChecked(unsigned long) -- EH-framed: 0 for an index at or beyond the count at +0xc; a null slot of the block at +4 logs `.\PKCTRArray.cpp(190) : Error: Null item` through a stack string (in its own block, state 0; chained `__fastcall` builders, optional sink @ 0x0143BB2C, release @ 0x00C0BA40) and lands an empty trace temporary in the dead argument slot (@ 0x00C16750); returns the slot
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C324F0, oracle length 229 bytes. Built under /EHsc.
-// Retail bytes:  ... mov eax,[esi+0Ch] ; push edi ; mov edi,[esp+1Ch] ; cmp edi,eax ; jb inrange ; pop edi ; xor eax,eax ; ... ret 4 ; inrange: mov eax,[esi+4] ; cmp dword ptr [eax+edi*4],0 ; jne get ; mov ecx,[g_pchNil] ; mov [esp+8],ecx ; mov edx,offset file ; lea ecx,[esp+8] ; mov dword ptr [esp+14h],0 ; call Append ; ... AppendNumber(0BEh) ... ; mov eax,[g_pfnLogSink] ; test eax,eax ; je rel ; mov ecx,[esp+8] ; call eax ; rel: lea ecx,[esp+8] ; mov dword ptr [esp+14h],-1 ; call ~CString ; lea ecx,[esp+1Ch] ; call CTrace::CTrace ; get: mov edx,[esi+4] ; mov eax,[edx+edi*4] ; ... ret 4
-// The out-of-range return keeps its own epilogue. The manifest label is a description; the
-// class is named by address.
+// Leaf: ?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail 0x00C324F0. Slot 9 at 012b4e80. Checks the index against the count at +0xc and diagnoses a null element at source line 190. The PKCTRList.h implementation slot map and the PKCTRArray.cpp diagnostic identify this operation.
 extern char* _afxPchNil;            // 0x0139C900
 typedef void (__fastcall* PFNLOGSINK_00c324f0)(const char* text);
 extern PFNLOGSINK_00c324f0 g_pfnLogSink_0143bb2c;   // 0x0143BB2C
@@ -19,17 +17,16 @@ struct CDebugBreak {                   // empty temporary (a debug-break helper)
     CDebugBreak();                         // 0x00C16750
 };
 
-struct CPointerArray_00c324f0 {
-    long m_0;
+struct PKCTRArray {
     void** m_pData;                        // +4
     long m_8;
     unsigned long m_count;                 // +0xc
-    void* GetChecked(unsigned long index);
+    virtual void* GetItemByIndex(long index);
 };
 
-void* CPointerArray_00c324f0::GetChecked(unsigned long index)
+void* PKCTRArray::GetItemByIndex(long index)
 {
-    if (index >= m_count)
+    if (static_cast<unsigned long>(index) >= m_count)
         return 0;
     if (m_pData[index] == 0) {
         {

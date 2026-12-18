@@ -1,4 +1,4 @@
-// Test for 0x00C34E20 CItemGridTable_012b501c::GetAt: row lookup through the outer array, column through the row.
+// Test for 0x00C34E20 CRowTable::GetAt: row lookup through the outer array, column through the row.
 #include <cstdio>
 struct CTableEntry { int id; };
 struct CRow { CTableEntry** m_data; unsigned int m_capacity; unsigned int m_count;

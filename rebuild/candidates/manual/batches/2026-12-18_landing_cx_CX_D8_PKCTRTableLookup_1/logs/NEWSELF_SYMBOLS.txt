@@ -1,0 +1,16 @@
+?ForEach@PKCTRArray@@UAEXPAX@Z
+?GetAt@CEntryList@@UAEPAUCTableEntry@@KK@Z
+?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z
+?GetByIndex@CEntryList@@UAEPAUCTableEntry@@K@Z
+?GetByIndex@CRowTable@@UAEPAUCTableEntry@@K@Z
+?GetColumnCount@CRowTable@@UAEKK@Z
+?GetColumnCount@CSingleItemTable@@UAEKK@Z
+?GetItemByIndex@PKCTRArray@@UAEPAXJ@Z
+?Insert@CEntryList@@UAEJKPAUCTableEntry@@@Z
+?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
+?Insert@CSingleItemTable@@UAEJKPAUCTableEntry@@@Z
+?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z
+?MorphToTree@PKCTRArray@@UAEXPAX@Z
+?Remove@CEntryList@@UAEXKK@Z
+?Remove@CRowTable@@UAEXKK@Z
+?Remove@CSingleItemTable@@UAEXKK@Z

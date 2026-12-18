@@ -1,5 +1,5 @@
-// CItemGridTable_012b501c::GetAt(unsigned long row, unsigned long column) -- slot 6 of the two-level item table: the row's entry list (rows at +4), then its column-th entry
-// Leaf: ?GetAt@CItemGridTable_012b501c@@UAEPAUCTableEntry@@KK@Z
+// CRowTable::GetAt(unsigned long row, unsigned long column) -- slot 6 of the two-level item table: the row's entry list (rows at +4), then its column-th entry
+// Leaf: ?GetAt@CRowTable@@UAEPAUCTableEntry@@KK@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C34E20, 23 bytes, thiscall `ret 8`.
 // Identity: slot 6 of vtable 0x012B501C (one of the four tables derived from the abstract CItemTable 0x012B3444 whose
 //   slot layout the landed Validate 0x00C348F0 / Find 0x00C34930 record: slot 6 GetAt(row, column)). Descriptive class
@@ -22,7 +22,7 @@ struct CPtrArray {
 class CPlaybackEntry : public CPtrArray<CTableEntry*> {   // one row of the grid
 };
 
-class CItemGridTable_012b501c {             // vtable 0x012B501C
+class CRowTable {             // vtable 0x012B501C
 public:
     virtual unsigned long GetType();                                         // slot 0
     virtual long v01();                                                      // slot 1
@@ -34,7 +34,7 @@ public:
     CPtrArray<CPlaybackEntry*> m_rows;      // +4
 };
 
-CTableEntry* CItemGridTable_012b501c::GetAt(unsigned long row, unsigned long column)
+CTableEntry* CRowTable::GetAt(unsigned long row, unsigned long column)
 {
     CPlaybackEntry* entry = m_rows.m_data[row];
     return entry->GetAt(column);

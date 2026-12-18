@@ -1,11 +1,11 @@
-// CItemGridTable_012b501c::Insert(unsigned long row, CTableEntry* entry) -- slot 3 of the two-level item table: append entry to an existing row, or (row past the end) build a new row holding entry and append the row; returns 0
-// Leaf: ?Insert@CItemGridTable_012b501c@@UAEJKPAUCTableEntry@@@Z
+// CRowTable::Insert(unsigned long row, CTableEntry* entry) -- slot 3 of the two-level item table: append entry to an existing row, or (row past the end) build a new row holding entry and append the row; returns 0
+// Leaf: ?Insert@CRowTable@@UAEJKPAUCTableEntry@@@Z
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C34F30, 180 bytes, thiscall `ret 8`, EH-framed (state 0 frees the new row if its
 //   constructor throws).
 // Identity (descriptive; libpk has no PDB or RTTI): slot 3 of vtable 0x012B501C (its only reference, 0x012B5028), the
 //   CItemTable slot layout the landed Validate 0x00C348F0 records (slot 3 Insert(row, entry)) and the landed siblings
-//   GetAt 0x00C34E20 / Remove 0x00C34FF0 of CItemGridTable_012b501c use. Catalog gapscan name is a placeholder.
+//   GetAt 0x00C34E20 / Remove 0x00C34FF0 of CRowTable use. Catalog gapscan name is a placeholder.
 // Callees: scalar operator new 0x00BFEA1A; the row constructor 0x00C42A60 (12-byte CPtrArray<CTableEntry*> row: three
 //   zero words) and the row's out-of-line Add 0x00C42B50 (the landed wrapper over the array's inline Add); the row
 //   array's Grow 0x00C34D40 (CPtrArray<CPlaybackEntry*>, as the landed Add 0x00C35050 / Remove 0x00C35080).
@@ -39,7 +39,7 @@ public:
     void Add(CTableEntry* entry);           // 0x00C42B50
 };
 
-class CItemGridTable_012b501c {             // vtable 0x012B501C
+class CRowTable {             // vtable 0x012B501C
 public:
     virtual unsigned long GetType();                                         // slot 0
     virtual long v01();                                                      // slot 1
@@ -53,7 +53,7 @@ public:
     CPtrArray<CPlaybackEntry*> m_rows;      // +4
 };
 
-long CItemGridTable_012b501c::Insert(unsigned long row, CTableEntry* entry)
+long CRowTable::Insert(unsigned long row, CTableEntry* entry)
 {
     unsigned long count = m_rows.m_count;
     if (row < count) {
