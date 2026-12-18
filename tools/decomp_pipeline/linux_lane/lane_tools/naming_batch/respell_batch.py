@@ -364,7 +364,9 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     W = lambda fn, hdr, rows: open(os.path.join(out, fn), 'w').write(hdr + ''.join('\t'.join(r) + '\n' for r in rows))
     W('FILES.tsv', 'staged_path\tsha1\tlines\tscratch_location\tkind\thead_sha1\n', files)
     P_ = json.load(open(os.path.join(out, '_work', 'head_pairs.json')))['pairs']
-    W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or '')) for o in ok])
+    # (P2_VIL_4) an owner reached only by map-only HAND lines has no '#self' in head_pairs.json: its leaf is its unchanged self (self_symbols.tsv)
+    sself = {q[0]: q[1] for q in (l.split('\t') for l in open('rebuild/oracles/self_symbols.tsv', encoding='utf-8', errors='replace').read().splitlines()[1:]) if len(q) > 1}
+    W('OWNERS.tsv', 'address\tleaf\n', [(o, selfs[o][1] if o in selfs else (P_.get(o + '#self') or sself.get(o, ''))) for o in ok])
     W('RENAME.tsv', 'old\tnew\taddress\tnote\n', [(x, p, o, ('the self' if s else ('the call / reference to 0x' + t.upper()) if t else 'a definition inside the object with no retail target (HAND, map only)') + ' (respell_batch)') for x, p, o, t, s in renames])
     W('LEAFEQ.tsv', 'address\thead_leaf\tnew_leaf\tmap_old\tmap_new\n', [tuple(x) for x in leafeq])
     # tools02d: the self line keeps the row's HEAD grade (an objeq-equal respell does not change it; S2_HDRA's MATCH rows), else RELOCATION_MATCH
@@ -374,6 +376,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # table: per (X, T) respelt
     done = collections.defaultdict(set)
     for x, p, o, t, s in renames:
+        if x == p: continue   # (P2_VIL_4) an identity HAND line (old == new) respells nothing: no table delete for its binding
         if re.fullmatch(r'[0-9a-f]{8}', t or ''): done[(x, t)].add(o)
     tch, moves_pred = [], {}
     tabset = {(q[0], q[1]) for q in tab if len(q) > 1}
