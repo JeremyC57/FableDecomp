@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00d153f0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d153f0   RELOCATION_MATCH PASS   Alloc
+00d15940   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15940   RELOCATION_MATCH PASS   Alloc
+00d15fc0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15fc0   RELOCATION_MATCH PASS   Alloc
+00d160b0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d160b0   RELOCATION_MATCH PASS   Alloc
+00d161a0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d161a0   RELOCATION_MATCH PASS   Alloc
+00d16290   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16290   RELOCATION_MATCH PASS   Alloc
+00d16380   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16380   RELOCATION_MATCH PASS   Alloc
+00d154e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d15a20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16180   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 14
+  00d153f0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::?Alloc@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d15940 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::?Alloc@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d15fc0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d160b0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?Alloc@CBH_Hostage1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d161a0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?Alloc@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d16290 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d16380 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::?Alloc@CBH_GangLeader@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d154e0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::??_GCBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d15a20 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::??_GCBH_GangGrunt@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16090 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16180 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::??_GCBH_Hostage1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16270 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::??_GCBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16360 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16440 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::??_GCBH_GangLeader@CQ_BountyHuntScript@NScript@@UAEPAXI@Z

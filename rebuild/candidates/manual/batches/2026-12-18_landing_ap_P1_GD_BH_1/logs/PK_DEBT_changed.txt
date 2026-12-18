@@ -1,0 +1,7 @@
+00d153f0 no-home debt copy changed: ??_GCBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d15940 no-home debt copy changed: ??_GCBH_GangGrunt@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d15fc0 no-home debt copy changed: ??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d160b0 no-home debt copy changed: ??_GCBH_Hostage1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d161a0 no-home debt copy changed: ??_GCBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16290 no-home debt copy changed: ??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+00d16380 no-home debt copy changed: ??_GCBH_GangLeader@CQ_BountyHuntScript@NScript@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+00d153f0	??_GCBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d154e0, reached)
+00d15940	??_GCBH_GangGrunt@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d15a20, reached)
+00d15fc0	??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d16090, reached)
+00d160b0	??_GCBH_Hostage1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d16180, reached)
+00d161a0	??_GCBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d16270, reached)
+00d16290	??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d16360, reached)
+00d16380	??_GCBH_GangLeader@CQ_BountyHuntScript@NScript@@UAEPAXI@Z	booked addr EQ (00d16440, reached)
