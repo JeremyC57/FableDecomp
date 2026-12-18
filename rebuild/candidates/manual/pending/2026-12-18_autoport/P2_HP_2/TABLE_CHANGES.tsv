@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ	0082e0e0	00502e90	respell_batch P2_HP_2: every binder of this spelling is respelt (00502e90)
+delete	?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	00782390	007ebbc0	respell_batch P2_HP_2: every binder of this spelling is respelt (007ebbc0)
+rewitness	?WaitForState@CVideoSys@@QAEXJ@Z	00a3b0f0	00a3b330	respell_batch P2_HP_2: the witness is respelt; 1 binders remain
+delete	?gcf_helper@@YINPAUS@@@Z	008571c0	008f2c60	respell_batch P2_HP_2: every binder of this spelling is respelt (008f2c60)
+add	?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z	00782390	007ebbc0	respell_batch P2_HP_2: the PDB spelling, bound by 007ebbc0

@@ -1,0 +1,8 @@
+address	leaf
+004fb310	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ
+00502e90	?PopulateRegionWithVillagers@CWorldMap@@QAEXAAVCThing@@@Z
+007ebbc0	?OnActionUse@CTCActionUseAcceptBoast@@UAEXAAVCThing@@@Z
+008f2c60	?GetCurrentFrameFinishTimeApproximation@@YINPAUS@@@Z
+00a3b0f0	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z
+00a3b1c0	?Pause@CVideoSys@@QAE_NXZ
+00a3b1f0	?Stop@CVideoSys@@QAE_NXZ

@@ -1,0 +1,8 @@
+old	new	address	note
+?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ	?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ	004fb310	a definition inside the object with no retail target (HAND, map only) (respell_batch)
+?GetIsAvailableForResidency@CThingBuilding@@QBE_NXZ	?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ	00502e90	the call / reference to 0x0082E0E0 (respell_batch)
+?OnBoastAccepted@CTCBoastingPosition_Calls@@QAEXPAVCThingCreatureBase@@@Z	?OnBoastAccepted@CTCBoastingPosition@@QAEXAAVCThingCreatureBase@@@Z	007ebbc0	the call / reference to 0x00782390 (respell_batch)
+?gcf_helper@@YINPAUS@@@Z	?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ	008f2c60	the call / reference to 0x008571C0 (respell_batch)
+?WaitForState@CVideoSys@@QAEXJ@Z	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	00a3b0f0	the self (respell_batch)
+?WaitForState@CVideoSys@@QAEXJ@Z	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	00a3b1c0	the call / reference to 0x00A3B0F0 (respell_batch)
+?WaitForState@CVideoSys@@QAEXJ@Z	?WaitForState@CVideoSys@@QAEXW4_FilterState@@@Z	00a3b1f0	the call / reference to 0x00A3B0F0 (respell_batch)
