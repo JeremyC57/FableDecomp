@@ -93,6 +93,7 @@ def header_class_defs(root=None):
     tok = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|^[ \t]*#[^\n]*(?:\\\n[^\n]*)*'
                      r'|\bnamespace\s+([A-Za-z_]\w*)\s*\{|\b(?:class|struct)\s+(?:__declspec\([^)]*\)\s*)?((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)\s*(?:final\s*)?(?::[^;{()]*)?\{|[{}]', re.S | re.M)
     for dp, dn, fn in os.walk(inc):
+        if os.path.relpath(dp, inc).replace(os.sep, '/') == '.': dn[:] = [d for d in dn if d != 'candidates']   # (coordinator 2026-12-18) candidates/ holds per-row helper headers, not shared class definitions (CCharString in build_number_compiled.h); a clash with one fails the compile, never lands
         dn.sort()
         for f in sorted(fn):
             if not f.endswith(('.h', '.hpp', '.inl')): continue
