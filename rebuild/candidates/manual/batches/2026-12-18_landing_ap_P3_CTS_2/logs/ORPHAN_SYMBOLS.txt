@@ -1,0 +1,8 @@
+??1CDraggableInto@NUISystem@@QAE@XZ	0052ccf0
+??1CTextSlider@NUISystem@@QAE@XZ	00549a00
+??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@	01248a8c
+??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@	01248a60
+??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@	01248a68
+?Dtor@CTextSlider@@QAEXXZ	00549a00
+?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z	0054a440
+?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ	005356a0

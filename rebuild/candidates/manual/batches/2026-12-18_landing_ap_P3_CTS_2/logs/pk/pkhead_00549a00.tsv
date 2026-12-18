@@ -1,0 +1,11 @@
+# leaf ??1CTextSlider@NUISystem@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QBEPAV?$CCountedPointer@VCAction@NUISystem@@@@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_G?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@V?$CCountedPointer@VCAction@NUISystem@@@@@@QBEAAV?$CCountedPointer@VCAction@NUISystem@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?v000@CTextSlider@NUISystem@@W3AEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?v000@CTextSlider@NUISystem@@WBI@AEXXZ

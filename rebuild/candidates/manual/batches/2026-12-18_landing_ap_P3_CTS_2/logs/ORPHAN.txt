@@ -1,0 +1,12 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15683 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 25378 landed candidate objects
+orphan check: symbol cache 25377 hits, 1 compiled ($S/orphan_cache)
+  ??1CDraggableInto@NUISystem@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CTextSlider@NUISystem@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTextSlider@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

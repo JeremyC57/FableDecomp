@@ -4704,10 +4704,10 @@ address	symbol	status	leaf_given
 00548790	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ
 00548b50	?AdjustValueToProfile@CTextSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	AdjustValueToProfile
 005491a0	?RevertValue@CTextSlider@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RevertValue@CTextSlider@NUISystem@@UAEXXZ
-00549a00	??1CTextSlider@NUISystem@@QAE@XZ	RELOCATION_MATCH	??1CTextSlider@NUISystem
+00549a00	??1CTextSlider@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CTextSlider@NUISystem@@UAE@XZ
 0054a140	??$__uninitialized_copy@PAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCAction@NUISystem@@@@PAV1@00ABU__false_type@0@@Z
 0054a2a0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@
-0054a440	?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0054a440	??_GCTextSlider@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTextSlider@NUISystem@@UAEPAXI@Z
 0054a480	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z
 0054a4f0	?GetMusicVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0054a510	?GetCameraSensitivity@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity

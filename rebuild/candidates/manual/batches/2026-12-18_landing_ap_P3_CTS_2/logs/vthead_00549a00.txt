@@ -1,0 +1,4 @@
+??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

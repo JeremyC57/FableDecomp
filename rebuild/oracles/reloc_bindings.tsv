@@ -23493,8 +23493,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?PlayingMovie@CMovie@NUISystem@@2PAV12@A	013b8ab4	00547e40
 ?Process@CVideoSys@@QAE_NXZ	00a3b430	00547e40
 ?g_pVideoSys@@3PAVCVideoSys@@A	013b8abc	00547e40
-??1CDraggableInto@NUISystem@@QAE@XZ	0052ccf0	00549a00
-?clear@?$CRetailList@V?$CCountedPointer@VCAction@NUISystem@@@@@@QAEXXZ	005356a0	00549a00
 ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	0052e890	0055c5d0
 ??1CAttractorList@@QAE@XZ	0056cf20	0056e0e0
 ??_7CBase@NCameraModes@@6B@	0124dd74	0056e0e0
@@ -36112,9 +36110,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CIntelligentThingPointer@@6B@	01238c6c	008455c0
 ??_7CIntelligentPointer@@6B@	0123e7d8	0079fe90
 ??_7CIntelligentPointerCreature@@6B@	0123e7e0	009683a0
-??_7CTextSlider@NUISystem@@6BCDraggableInterface@1@@	01248a60	00549a00
-??_7CTextSlider@NUISystem@@6BCDrawableInterface@1@@	01248a68	00549a00
-??_7CTextSlider@NUISystem@@6BCComponentInterface@1@@	01248a8c	00549a00
 ??_7CBankFile@@6B@	0129b54c	009cd480
 ?g_scale_0129c81c@@3MA	0129c81c	00c62350
 ??_7CInputProcessManager@@6B@	0129ca38	00a0d810
@@ -43372,7 +43367,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCTurncoat@@QAEXXZ	007c7960	007c8100
 ?Dtor@CTavernGameDef@@QAEXXZ	004e108c	004e2d54
 ?Dtor@CText@@QAEXXZ	0054f6e0	00550030
-?Dtor@CTextSlider@@QAEXXZ	00549a00	0054a440
 ?Dtor@CThingHolySiteDef@@QAEXXZ	00454b4c	0045943c
 ?Dtor@CThingObjectDef@@QAEXXZ	00454b4c	004592ec
 ?Dtor@CThingVillageDef@@QAEXXZ	00454b4c	004594e6
@@ -46180,3 +46174,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Update@CTable@NUISystem@@UAEXM@Z	00550c50	00550c50
 ?OnLeftClicked@CKeyRedefiner@NUISystem@@MAEXXZ	00557850	00557850
 ?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	00548790	00548790
+??1CTextSlider@NUISystem@@UAE@XZ	00549a00	00549a00
+??_GCTextSlider@NUISystem@@UAEPAXI@Z	0054a440	0054a440

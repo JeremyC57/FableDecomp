@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00549a00   RELOCATION_MATCH PASS   ~CTextSlider
+0054a390   WARN RELOC_NAME: ??_ECTextSlider@NUISystem@@UAEPAXI@Z -> 0054a440 labelled 'NUISystem::CTextSlider::`scalar_deleting_destructor''
+0054a390   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0054a3a0   WARN RELOC_NAME: ??_ECTextSlider@NUISystem@@UAEPAXI@Z -> 0054a440 labelled 'NUISystem::CTextSlider::`scalar_deleting_destructor''
+0054a3a0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0054a440   WARN STANDIN_LEAF ??_GCTextSlider@NUISystem@@UAEPAXI@Z (catalog NUISystem::CTextSlider::`scalar_deleting_destructor'; names another function)
+0054a440   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00549a00 RELOCATION_MATCH NUISystem::CTextSlider::??1CTextSlider@NUISystem@@UAE@XZ
+  0054a390 RELOCATION_MATCH NUISystem::CTextSlider::??_ECTextSlider@NUISystem@@W3AEPAXI@Z
+  0054a3a0 RELOCATION_MATCH NUISystem::CTextSlider::??_ECTextSlider@NUISystem@@WBI@AEPAXI@Z
+  0054a440 RELOCATION_MATCH NUISystem::CTextSlider::??_GCTextSlider@NUISystem@@UAEPAXI@Z

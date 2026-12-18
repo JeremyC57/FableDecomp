@@ -1,0 +1,2 @@
+??1CTextSlider@NUISystem@@UAE@XZ
+??_GCTextSlider@NUISystem@@UAEPAXI@Z

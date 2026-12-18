@@ -1,0 +1,6 @@
+0054a390 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0@Z
+0054a390 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@00@Z
+0054a390 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+0054a3a0 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@0@Z
+0054a3a0 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCAction@NUISystem@@@@V1@@std@@YAXPAV?$CCountedPointer@VCAction@NUISystem@@@@00@Z
+0054a3a0 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ

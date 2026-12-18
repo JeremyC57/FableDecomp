@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00549a00	split_unknown	->	agree_pdb	1	??1CTextSlider@NUISystem@@UAE@XZ
+MOVE	0054a440	split_fixable	->	agree_pdb	1	??_GCTextSlider@NUISystem@@UAEPAXI@Z
+MOVE	01248a60	split_fixable	->	agree_pdb	1	
+MOVE	01248a68	split_fixable	->	agree_pdb	1	
+MOVE	01248a8c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
