@@ -6868,7 +6868,7 @@ address	symbol	status	leaf_given
 00657037	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z
 006571d0	?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 006571f0	_Forward	RELOCATION_MATCH	vfunc_2
-00657220	_CDrawAbilityButtonsPC_DrawAbilityList	RELOCATION_MATCH	DrawAbilityList
+00657220	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	RELOCATION_MATCH	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
 00657240	?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ	RELOCATION_MATCH	IsShowingScreenshotMessage
 00657470	?MoveCursor@CDrawMouseCursor@NPlayerGui@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	MoveCursor
 00657550	?ClearPrimitivesIfNecessary@CDrawQuickAccessIconsPC@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearPrimitivesIfNecessary

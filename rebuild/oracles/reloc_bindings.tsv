@@ -44548,7 +44548,6 @@ _ForwardTarget_005bca05	005bca05	005bcf4c
 _ForwardTarget_005ea400	005ea400	007d7c30
 _ForwardTarget_005fc510	005fc510	005fc610
 _ForwardTarget_00615420	00615420	00616870
-_ForwardTarget_0064db2b	0064db2b	00657220
 _ForwardTarget_00651b04	00651b04	006571f0
 _ForwardTarget_006a4ba0	006a4ba0	00661a60
 _ForwardTarget_007280c0	007280c0	007283f0
@@ -46200,3 +46199,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Initialise@CMesh@NUISystem@@UAEXXZ	00550060	00550060
 ?Initialise@CDraggableInto@NUISystem@@UAEXXZ	00558d80	00558d80
 ?Initialise@CScrollBarOutside@NUISystem@@UAEXXZ	005590a0	005590a0
+?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	00657220	00657220
+?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z	0064db2b	00657220

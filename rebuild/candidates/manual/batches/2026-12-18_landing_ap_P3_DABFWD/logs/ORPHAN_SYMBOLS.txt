@@ -1,0 +1,2 @@
+_CDrawAbilityButtonsPC_DrawAbilityList	00657220
+_ForwardTarget_0064db2b	0064db2b

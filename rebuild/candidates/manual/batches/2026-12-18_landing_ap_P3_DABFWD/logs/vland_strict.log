@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00657220   RELOCATION_MATCH PASS   DrawAbilityList
+
+WINS: 1
+  00657220 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z

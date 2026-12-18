@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0064db2b	split_fixable	->	agree_pdb	1	?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+MOVE	00657220	agree_unverified	->	agree_pdb	1	?DrawAbilityList@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
