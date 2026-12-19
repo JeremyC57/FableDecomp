@@ -1,0 +1,4 @@
+start	length	name	evidence
+00404a70	8	NUISystem::CIME::Callback_free	MC3_CIME_1: stored by CIME::Initialise 0x00405650 (code pointer); 8 bytes to the ret, int3 padding to the next 16-byte start; Ego_r.pdb + FableWin.pdb ?Callback_free@CIME@NUISystem@@SIXPAX@Z
+00404d50	183	NUISystem::CIME::Callback_DrawRect	MC3_CIME_1: stored by CIME::Initialise 0x00405650 (code pointer); 183 bytes to the ret, int3 padding to the next 16-byte start; Ego_r.pdb + FableWin.pdb ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z
+00404f00	21	NUISystem::CIME::Callback_OnChar	MC3_CIME_1: stored by CIME::Initialise 0x00405650 (code pointer); 21 bytes to the ret, int3 padding to the next 16-byte start; Ego_r.pdb + FableWin.pdb ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z
