@@ -1,0 +1,2 @@
+old	new	address	note
+?DrawGetEnvironment@@YIHPBE@Z	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ	00814be0	the self (respell_batch)

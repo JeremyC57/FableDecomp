@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00814be0	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ	pdb	Ego_r.pdb 0x0080D5E0 + FableWin.pdb 0x024E67C0 ?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ	A

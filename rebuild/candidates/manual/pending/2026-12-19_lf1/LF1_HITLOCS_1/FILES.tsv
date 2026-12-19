@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/81/global_DrawGetEnvironment_00814be0.cpp	3ef48c69a608ca418a2d0bf326fb17c329882ab4	46	stage/rebuild/src/compiled/00/81/global_DrawGetEnvironment_00814be0.cpp	replace	fe04d8ca3628476ea5ef8b36dc6b3612e47de6db
+rebuild/tests/00/81/global_DrawGetEnvironment_00814be0_test.cpp	7e53c92fea4df773d4e6fe2c3896cf5516a5402c	43	stage/rebuild/tests/00/81/global_DrawGetEnvironment_00814be0_test.cpp	replace	ba3673c635a15320d685a6ed5425ccbb91a3bea4

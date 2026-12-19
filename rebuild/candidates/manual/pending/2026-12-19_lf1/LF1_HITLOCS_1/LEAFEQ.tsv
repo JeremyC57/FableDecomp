@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00814be0	?DrawGetEnvironment@@YIHPBE@Z	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ
