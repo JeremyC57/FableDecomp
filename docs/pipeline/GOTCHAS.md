@@ -790,3 +790,4 @@
 - **wine cl.exe hangs on a hit `#error`** (2026-12-18, MC1): VC7.1 under wine never exits when the preprocessor reaches an `#error` (e.g. engine/CTCCombat.h without FABLE_RETAIL_DEF_CLASS_BASE). Run a `cpp` pre-pass, or a timeout, and kill only your own cl PID.
 - (MC4, 2026-12-19) engine/CConversation.h also needs FABLE_RETAIL_CDEFSTRINGTABLE: without it wine cl hangs on the #error (same as CVillageDef.h, line 15).
 - (LF1, 2026-12-19) Never write an old mangled stand-in spelling (e.g. `?AddChildPrimitive@@YIHXZ`) in a row comment: land_check step 3b greps mangled strings in rows outside the kit and reads it as a residual binder (RESIDUAL). Name stand-ins unmangled in comments.
+- (LF1, 2026-12-19) Same trap, class-scoped: never write an old stand-in as `Class::member` (e.g. `T::Get`) in a row comment either; the 3b residual grep is `\bClass::member\b` over rebuild/src. Name only the bare member.
