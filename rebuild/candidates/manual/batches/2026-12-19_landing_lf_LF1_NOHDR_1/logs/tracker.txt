@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00445e30	split_fixable	->	agree_pdb	1	?IsEventAssignableSpecialMoveButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@@Z
+MOVE	00446110	split_unknown	->	agree_pdb	1	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+MOVE	005bc4b6	split_fixable	->	agree_pdb	1	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z
+MOVE	00661cc0	split_fixable	->	agree_pdb	1	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ
+MOVE	00687c70	split_fixable	->	agree_pdb	1	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
+MOVE	00687ce0	split_fixable	->	agree_pdb	1	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+MOVE	00746810	split_fixable	->	agree_pdb	1	?Clear@CTCBed@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

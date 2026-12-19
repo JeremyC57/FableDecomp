@@ -4682,7 +4682,7 @@ address	name	length	bytes
 00842c30	CCreatureAction_PerformExpression::IsToReplaceItemIfRemoved	13	8b81a80000008a8086000000c3
 00842c40	CCreatureAction_PerformExpressionExtended::IsToReplaceItemIfRemoved	13	8b81a80000008a8086000000c3
 00810f50	NEntityEvents::CIsHitEventBlocked::operator()	13	8b4424048b48088a4126c20400
-00746810	NScript::CQ_GuildTrainingScript::CMeleeApprentice::Init	13	32c0c6410c0188410d88410ec3
+00746810	CTCBed::Clear	13	32c0c6410c0188410d88410ec3
 007e7360	CScriptGameResourceObjectScriptedThingBase::ClearCommands	13	8b490885c974058b01ff6028c3
 007e7370	CScriptGameResourceObjectScriptedThingBase::WaitWhilePerformingTasks	13	8b490885c974058b01ff602cc3
 007e7400	CScriptGameResourceObjectScriptedThingBase::ClearAllActions	13	8b490885c974058b01ff6054c3
@@ -10788,9 +10788,9 @@ address	name	length	bytes
 006869d0	CTCBase::GetDefinitionManager	8	8b4904e9b80fe4ff
 00686ae0	CTCBase::GetThingManager	6	a11c8a3b01c3
 00686af0	CTCBase::GetThingManager	6	a11c8a3b01c3
-00687c70	_global::Forward_IsEventAssignableSpecialMoveButton_via0x24_00687c70	8	8b4924e9b8e1dbff
+00687c70	CInputProcessGameBase::IsEventAssignableSpecialMoveButton	8	8b4924e9b8e1dbff
 00687c80	CInputProcessGameBase::IsEventQuickAccessItemButton	8	8b4924e978e3dbff
-00687ce0	_global::Forward_IsEventContextSensitiveItemButton_via0x24_00687ce0	8	8b4924e928e4dbff
+00687ce0	CInputProcessGameBase::IsEventContextSensitiveItemButton	8	8b4924e928e4dbff
 00687cf0	CInputProcessGameBase::IsEventGameAction	8	8b4924e9d8dedbff
 00687d00	CInputProcessGameBase::GetControlMovementFromGameActionEvent	8	8b4924e928dfdbff
 00689c20	CInputProcessInventoryMagicScreen::ProcessInput	5	e99bf8ffff
@@ -13509,7 +13509,7 @@ address	name	length	bytes
 00830100	CTCPhysicsStandard::CanCollideWithLandscape	12	8a81c8010000c0e8052401c3
 00a4c1c0	C3DAnimation2::Sizeof	12	8b4930e81804010083c07cc3
 00690ac0	CInputProcessCutScene::ProcessWhilePaused	12	a190873b018a80f9000000c3
-005bc4b6	_global::SetMember_dword0x70_005bc4b6	10	8b442404894170c20400
+005bc4b6	NInventory::CTCInventoryBase::SetSelectedCategoryIndex	10	8b442404894170c20400
 00a3bcd0	FUN_00a3bcd0	3	33c0c3
 00a3bce0	FUN_00a3bce0	3	c20400
 00a3bcf0	FUN_00a3bcf0	1	c3

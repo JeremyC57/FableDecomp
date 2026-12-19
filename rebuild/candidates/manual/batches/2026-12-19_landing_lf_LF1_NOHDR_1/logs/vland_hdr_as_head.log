@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00446110   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+00446110   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00446110   MATCH            PASS   IsEventContextSensitiveItemButton
+
+WINS: 1
+  00446110 MATCH CGamePlayerInterface::?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z

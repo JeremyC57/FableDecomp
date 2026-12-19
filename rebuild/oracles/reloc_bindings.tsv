@@ -43733,8 +43733,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?RunEntityThreads@CScriptBase@@IAEXXZ	00cb8170	00cb8220
 ?RunSpawnedFunctions@CScriptBase@@IAEXXZ	00cb7c40	00cb8220
 ?Run_00434ba0@Sub@@QAEXXZ	00434ba0	006e7280
-?Run_00445e30@Sub@@QAEXXZ	00445e30	00687c70
-?Run_00446110@Sub@@QAEXXZ	00446110	00687ce0
 ?Run_00643ea2@Sub@@QAEXXZ	00643ea2	004378e0
 ?Run_00643fe4@Sub@@QAEXXZ	00643fe4	00437a30
 ?Run_00646709@Sub@@QAEXXZ	00646709	00437ff0
@@ -46149,3 +46147,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	008fa280
 ??_7?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@6B@	012d6bf0	00d9d4f0
 ?ReleaseSurface@CRegionMinimap@@QAEXXZ	0066c7a0	0066c7a0
+?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00446110	00446110
+?IsEventAssignableSpecialMoveButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@@Z	00445e30	00687c70

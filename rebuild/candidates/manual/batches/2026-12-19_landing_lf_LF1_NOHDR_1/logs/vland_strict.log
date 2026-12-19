@@ -1,0 +1,13 @@
+addr       parity           behav  name
+005bc4b6   MATCH            PASS   SetSelectedCategoryIndex
+00661cc0   RELOCATION_MATCH PASS   GetPersonalSpaceRadius
+00687c70   RELOCATION_MATCH PASS   IsEventAssignableSpecialMoveButton
+00687ce0   RELOCATION_MATCH PASS   IsEventContextSensitiveItemButton
+00746810   MATCH            PASS   Clear
+
+WINS: 5
+  005bc4b6 MATCH _global::?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z
+  00661cc0 RELOCATION_MATCH _global::?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ
+  00687c70 RELOCATION_MATCH _global::?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
+  00687ce0 RELOCATION_MATCH _global::?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+  00746810 MATCH CMeleeApprentice::?Clear@CTCBed@@QAEXXZ

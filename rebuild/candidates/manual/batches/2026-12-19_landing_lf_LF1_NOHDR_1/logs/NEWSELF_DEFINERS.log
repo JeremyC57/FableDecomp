@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 2980 landed candidate objects
+orphan check: symbol cache 2980 hits, 0 compiled ($S/orphan_cache)
+  ?Clear@CTCBed@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ: 6 landed objects define or reference it, 6 not cleared
+  ?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z: 2 landed objects define or reference it, 2 not cleared

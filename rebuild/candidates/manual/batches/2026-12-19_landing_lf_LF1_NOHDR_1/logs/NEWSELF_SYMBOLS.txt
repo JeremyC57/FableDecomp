@@ -1,0 +1,6 @@
+?Clear@CTCBed@@QAEXXZ
+?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ
+?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
+?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z
