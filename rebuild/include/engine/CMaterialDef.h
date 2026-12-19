@@ -30,6 +30,11 @@ public: long GetRandomSwordHitParticleEffect() const;
 // ?GetRandomSlideFootParticleEffect@CMaterialDef@@QBEJXZ (retail 0x008EE5A0, landed; labels_familypass6 L093). Declaration only; no layout change.
 public: long GetRandomSlideFootParticleEffect() const;
 #endif
+#ifdef FABLE_RETAIL_CMATERIALDEF_GETRANDOMWINDBLOWINGDUSTEFFECT
+// MC2 opt-in (2026-12-19, row 0x007A56B0 CTCForcePushPower::FrameUpdate): Ego_r.pdb + FableWin.pdb ?GetRandomWindBlowingDustEffect@CMaterialDef@@QBEJXZ
+// (retail 0x008EE6C0, landed). Declaration only; no layout change.
+public: long GetRandomWindBlowingDustEffect() const;
+#endif
 #ifdef FABLE_RETAIL_CMATERIALDEF_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

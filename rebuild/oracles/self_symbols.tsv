@@ -31384,3 +31384,4 @@ address	symbol	status	leaf_given
 00ca6310		LIBRARY_MATCH	?OnStopStreaming@CBaseRenderer@@UAEJXZ
 00ca6320		LIBRARY_MATCH	?OnWaitStart@CBaseRenderer@@UAEXXZ
 00ca6330		LIBRARY_MATCH	?OnWaitEnd@CBaseRenderer@@UAEXXZ
+007a56b0	?FrameUpdate@CTCForcePushPower@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCForcePushPower@@UAEXXZ

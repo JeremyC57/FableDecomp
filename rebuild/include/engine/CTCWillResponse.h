@@ -13,6 +13,11 @@ public:
  static bool FABLE_FASTCALL IsThingEpicSpellable(const CThing*);            // 0x007E46D0
  static bool FABLE_FASTCALL IsThingEpicPowerExplodable(const CThing*);      // 0x007E4680
 #endif
+#ifdef FABLE_RETAIL_CTCWILLRESPONSE_FORCEPUSHABLE
+ // MC2 opt-in (2026-12-19, row 0x007A56B0 CTCForcePushPower::FrameUpdate): Ego_r.pdb + FableWin.pdb
+ // ?IsThingForcePushable@CTCWillResponse@@SI_NPBVCThing@@@Z (retail 0x007E4430, landed). Declaration only; no layout change.
+ static bool FABLE_FASTCALL IsThingForcePushable(const CThing*);   // 0x007E4430
+#endif
  static void FABLE_FASTCALL SetThingIsForcePushable(CThing*,bool);
  static void FABLE_FASTCALL SetThingAsNotBloodyWillableAtAll(CThing*,bool);
 private:

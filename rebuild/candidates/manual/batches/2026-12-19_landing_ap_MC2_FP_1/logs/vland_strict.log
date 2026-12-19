@@ -1,0 +1,6 @@
+addr       parity           behav  name
+007a56b0   WARN RELOC_NAME: ?IsTargetable@CTCTargeted@@QBE_NXZ -> 007ea280 labelled 'CScriptBase::IsActiveThreadTerminating'
+007a56b0   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  007a56b0 RELOCATION_MATCH CTCForcePushPower::?FrameUpdate@CTCForcePushPower@@UAEXXZ

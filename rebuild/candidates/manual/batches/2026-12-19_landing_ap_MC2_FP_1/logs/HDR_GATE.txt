@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/7a/CTCForcePushPower_FrameUpdate_007a56b0.cpp: new local class CSpecialAbilitiesForcePushDataDef (no shared header)
+NOTE	rebuild/src/compiled/00/7a/CTCForcePushPower_FrameUpdate_007a56b0.cpp: new local class CTCForcePushPower (no shared header)
+NOTE	rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp: new local class Def (no shared header)
+NOTE	rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp: new local class ForcePushPower (no shared header)
+NOTE	rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp: new local class V3 (no shared header)
+NOTE	rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp: new local class World (no shared header)

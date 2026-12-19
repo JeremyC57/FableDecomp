@@ -1,0 +1,3 @@
+007a56b0 pk debt (EXTRA_RULES 2026-11-24): ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ @ 00485033 object-identical to landed 0097f3a0's copy
+007a56b0 pk debt (EXTRA_RULES 2026-11-24): ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ @ 0048550c object-identical to landed 0097f3a0's copy
+007a56b0 pk debt (EXTRA_RULES 2026-11-24): ??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z @ 00660e23 object-identical to landed 00795300's copy

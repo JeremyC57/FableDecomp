@@ -416021,6 +416021,13 @@ $catalog = @(
         TestSource = '00/e1/NScriptCQREscortTraderScript_WatchForBanditDead_00e1f520_test.cpp'
         PassPattern = '00e1f520_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007a56b0'
+        Module = 'CTCForcePushPower'
+        Source = '00/7a/CTCForcePushPower_FrameUpdate_007a56b0.cpp'
+        TestSource = '00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp'
+        PassPattern = '007a56b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

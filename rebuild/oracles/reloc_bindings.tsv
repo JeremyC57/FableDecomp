@@ -46158,3 +46158,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z	00736df0	007374f0
 ?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z	00b2de90	00b2e340
 ?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z	00ba7990	00ba7cf0
+??$GetAllThingsInRoughArea@VCThingPhysical@@V?$list@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_In3DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_In3DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@@Z	007a63d0	007a56b0
+??$GetSubDef@VCSpecialAbilitiesForcePushDataDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDataDef@@@@@Z	007a61d0	007a56b0
