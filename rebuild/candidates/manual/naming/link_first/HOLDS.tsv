@@ -1,0 +1,24 @@
+address	kind	note	from
+00f29f70	collision	??4CRegionScriptDef: real home 0x00F29F70 (Copy 0x00F29F60 tail-jumps, 4 longs) but landed 0x007D79C0 strongly defines that spelling; 0x007D79C0 is really ??4CCardDef (2 longs +0x3C/+0x40), whose respell clashes with 7 implicit pick-any copies (0x004EC03F, 0x004FA0A9, 0x004FA1A8, 0x004FA22C, 0x004FA277, 0x004FA3E3, 0x007D75A0; the last is 102 B v retail 63). Drafts $S/missing_code/k7	MC1 2026-12-18
+0065d2df	pickany_differ	DeleteData<CVillageTaskCarryCrate>: owner 0x00659C7E emits a differing copy (class model); sources $S/missing_code/k2	MC1 2026-12-18
+0065700a	pickany_differ	DeleteData<CQuestInfoElementCounter>: owner 0x0064FA0F emits a differing copy; sources $S/missing_code/k2	MC1 2026-12-18
+0097c740	pickany_differ	??_GCEventCreatureCharging: landed 0x0097BDA0 header declares the dtor out of line; retail inlines it	MC1 2026-12-18
+0048bc40	inline_comdat	IsIncludedInThingScans: 150+ landed objects emit pick-any copies; needs the 0x0041C780 inline-COMDAT recipe	Q2 2026-12-18
+004c7930	inline_comdat	IsLevelLess: 3 landed objects emit pick-any copies; needs the 0x0041C780 recipe	Q2 2026-12-18
+00f09830	split_alias	WatchForContactDeath: landed CAT_BanditContact::Init 0x00F09640 binds a CScriptThingRuntime stand-in spelling (as for twin 0x00F09950); port Init onto engine/CScriptThing.h clears both	MC2 2026-12-18
+0084fea0	two_body_inline	CGameCameraManager::SetSingleCut has two inline bodies (default copy-first; opt-in SINGLECUT_FLAG_FIRST flag-first as retail and FableWin); unify to flag-first after rechecking the 6 text-differing includers	MC1 2026-12-18
+00d9d4f0	split_fixable	CQ_HobbeToothWhisper::Init binds the CScriptThingRuntime stand-in spelling (NAME_FIXES.tsv); caller 0x00D9D650 CheckToSeeIfWhisperHit (MC2_WHIS_1) uses the real spelling; same case as 0x00F09640	MC2
+00dbe890	missing_code_hold	WatchBarrels: per-site inline split of ~vector<CScriptThing> 0x008AC970, 596 v 647 B; inline_depth(0), /d2inlT 30..200, both, do-while all fail; residue in p8_mc2 STATE_MC2.md	MC2
+004fff1a	bounds	786 B after CWorldMap::Update 0x004FF920 is its tail (no prologue, live regs); landed extent looks short: recheck Update extent/manifest bounds, not a missing row	MC2
+009a64b0	split_fixable	CSystemManager::InitWindow binds stand-in ?SystemManagerWndProc@@YGJPAXIIJ@Z for WinProcedure 0x009A5B60 (MC2_WP_1 NAME_FIXES); respell caller	MC2
+009a5a30	self_respell	SetHasInputFocus self row is a free __fastcall stand-in ?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z; PDB ?SetHasInputFocus@CSystemManager@@AAEX_N@Z (member, signature change); caller 0x009A5B60	MC2
+00a5fa70	self_respell	CInkeyBuffer::AddChar self row ?AddChar@CInkeyBuffer@@QAEXGE@Z vs PDB (wchar_t,bool) lane mangling ?AddChar@CInkeyBuffer@@QAEXG_N@Z (wchar_t case as descriptive 00540320); caller 0x009A5B60	MC2
+00a5fb70	missing_code_hold	CCountedPointer<CJoystick>::DeleteData matches with FABLE_RETAIL_CJOYSTICK_VIRTUALS, but landed CInputManagerDX ctor 0x00A60050 models CJoystick locally (dtor only, 8 local models) and emits a differing pick-any copy; retype 0x00A60050 onto shared input headers first (MC3_DELDATA_2 README)	MC3
+0065e1db	self_respell	CCountedPointer<T> ctor self leaf is a stand-in ??0CCountedPointer_<addr>@@... ; PDB form ??0?$CCountedPointer@V<T>@@@@QAE@PAV<T>@@@Z (signature change; MC3_CALLBACK_1 report)	MC3
+0065e25a	self_respell	CCountedPointer<T> ctor self leaf is a stand-in ??0CCountedPointer_<addr>@@... ; PDB form ??0?$CCountedPointer@V<T>@@@@QAE@PAV<T>@@@Z (signature change; MC3_CALLBACK_1 report)	MC3
+0065e29d	self_respell	CCountedPointer<T> ctor self leaf is a stand-in ??0CCountedPointer_<addr>@@... ; PDB form ??0?$CCountedPointer@V<T>@@@@QAE@PAV<T>@@@Z (signature change; MC3_CALLBACK_1 report)	MC3
+007374f0	self_respell	CCountedPointer<T> ctor self leaf is a stand-in ??0CCountedPointer_<addr>@@... ; PDB form ??0?$CCountedPointer@V<T>@@@@QAE@PAV<T>@@@Z (signature change; MC3_CALLBACK_1 report)	MC3
+00b2e340	self_respell	CCountedPointer<T> ctor self leaf is a stand-in ??0CCountedPointer_<addr>@@... ; PDB form ??0?$CCountedPointer@V<T>@@@@QAE@PAV<T>@@@Z (signature change; MC3_CALLBACK_1 report)	MC3
+00ba7cf0	self_respell	CCountedPointer<T> ctor self leaf is a stand-in ??0CCountedPointer_<addr>@@... ; PDB form ??0?$CCountedPointer@V<T>@@@@QAE@PAV<T>@@@Z (signature change; MC3_CALLBACK_1 report)	MC3
+00c5daa0	missing_code_hold	CDSoundAccelerationQuery::FindDeviceInterfaceCallback: caller 0x00C5DB40 spells the param UDSPROPERTY_ (dsound.h tag _DSPROPERTY_) and models CDSoundAccelerationQuery locally though engine/CDSoundAccelerationQuery.h exists; retype 0x00C5DB40 first	MC3
+008bcb80	self_respell	CCreatureAction_BuildUpWillLightningSpell ctor landed as PAV, both PDBs spell AAV (param type); respell row and the VM_CTOR declaration in CCreatureAction_BuildUpWillLightningSpell.h together; caller 0x007A2640 (MC2_WL_1 NAME_FIXES)	MC2
