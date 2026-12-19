@@ -1,0 +1,1 @@
+gated at 0a34ced1173b3be63e3fd8951d32314755878e6d (origin/FullDecomp), KIT_MC2_SA_1_GATES_PASS, 2026-12-19

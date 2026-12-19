@@ -1,0 +1,2 @@
+start	length	name	evidence
+0065700a	12	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>::DeleteData	LF2_QUESTCOUNTER_1: count-block delete function stored by the landed 0x006570FA (code pointer); 12 bytes to the ret, then the next start 0x00657016

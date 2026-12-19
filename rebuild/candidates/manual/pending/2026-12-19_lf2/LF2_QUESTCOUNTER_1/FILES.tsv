@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/65/CCountedPointer_DeleteData_0065700a.cpp	f879a3b81cfd4f5ff8c7f9d18cfa8fd83c038419	19	rebuild/candidates/manual/pending/2026-12-19_lf2/LF2_QUESTCOUNTER_1/stage/rebuild/src/compiled/00/65/CCountedPointer_DeleteData_0065700a.cpp	new row source	
+rebuild/tests/00/65/CCountedPointer_DeleteData_0065700a_test.cpp	2ffa2f7890c4334245491c9d6350ef03aa02d0d2	14	rebuild/candidates/manual/pending/2026-12-19_lf2/LF2_QUESTCOUNTER_1/stage/rebuild/tests/00/65/CCountedPointer_DeleteData_0065700a_test.cpp	new row test	
+rebuild/include/engine/NPlayerGui_CDrawQuestInfo.h	2986e81a9ffe749902b1fb98085757730f787b40	264	rebuild/candidates/manual/pending/2026-12-19_lf2/LF2_QUESTCOUNTER_1/stage/rebuild/include/engine/NPlayerGui_CDrawQuestInfo.h	replace	0c7eb507705c4ed11492b0c4f1319f23e39666bf
+rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddCounter_0064fa0f.cpp	e6240a1a3a7fc40b19c73298d7875ef197976afe	46	rebuild/candidates/manual/pending/2026-12-19_lf2/LF2_QUESTCOUNTER_1/stage/rebuild/src/compiled/00/64/NPlayerGuiCDrawQuestInfo_AddCounter_0064fa0f.cpp	replace	9d47e78c54c2e8db1d0f070eb8e26be60032fd31
