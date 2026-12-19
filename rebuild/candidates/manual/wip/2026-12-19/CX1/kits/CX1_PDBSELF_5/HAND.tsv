@@ -1,0 +1,3 @@
+owner	old	new	target
+00bdf0d0	?erase@CRetailVector_SBlockEntry16@@QAEPAUSBlockEntry16@@PAU2@0@Z	?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z	00515bc0
+0055a3d0	_ForwardTarget_0055ac90	?Initialise@CClickable@NUISystem@@UAEXXZ	0055ac90

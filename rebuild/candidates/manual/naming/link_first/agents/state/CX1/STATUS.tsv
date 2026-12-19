@@ -1,0 +1,24 @@
+CX1_MINIMAP_1	a	landed
+CX1_ANON_1	a	reported, committed+queued (anon-across-TU bucket: renamed, not cleared)
+CX1_PDBSELF_1	a	reported, landed 7dc2ab3cff
+CX1_FWD_1	a	reported, queued 4a7bf91e06
+CX1_CODAFREE_1	a	reported, queued b0dd007f6e (00c3c370 clears with CODAFREE_2 except 00c3cd00)
+CX1_ANON_2	a	landed ca904e9e2a
+CX1_PDBSELF_2	a	reported 14:4x (CX1c, base d0eeeb824c)
+CX1_CODAFREE_2	a	landed 5e4add26dc
+CX1_PDBSELF_3	a	reported 09:12
+CX1_DELDATA_1	a	reported 15:2x GATES_PASS (CX1c, base 4b52f20ccf)
+CX1_DEFDTOR_1	b	q23 CHAIN_STOP pk 20:36: owners 00456795/004583bd gain NEQ ??_G<Def> copies (unbooked, reached by the leaf: book or bind); not reported; was: approved by owner ruling (implicit destructors outside rule 3); in queue
+CX1_CPTR_1	built	q23 not reached (chain stopped at owner wind-down 20:36); was: +005c1e91 caller copy (q13 strongdef), queued q15
+CX1_GFSER_1	built	q23 not reached (chain stopped at owner wind-down 20:36); was: tests forward-declare element types (q14 header policy), queued q15
+CX1_PDBSELF_4	a	reported 15:0x Release half (CX1c, base 286118c08c)
+CX1_CPTR_2	c	HOLD 0067fc10 (+caller 0067f810): see holds.tsv
+CX1_PDBSELF_5	built	q23 not reached (chain stopped at owner wind-down 20:36); was: built by CX1c (6 PDB singles + binders), queued q14
+CX1_INVDRAW_1	w	merged into INVDRAW_2 (coordinator ruling (ii) 15:1x)
+CX1_INVDRAW_2	a	built by CX1c (ruling (ii): self 005bc6d6 + 7 callers + Draw), queued q15
+CX1_PKLIST_1	built	q23 not reached (chain stopped at owner wind-down 20:36); was: PKCTRList<CListItem> pilot: 7 respells + new ctor 00c09de0
+CX1_CHUNKSAVE_1	b	q23 CHAIN_STOP tracker 20:33: own row 00aa7580 failed objeq_rename (new object also emits ??_7/??_G, 4 sections) and leafeq; LEFT, tracker split_unknown->split_fixable; not reported; was: 00aa7580 ~CChunkedFileSaver + 2 callers
+CX1_PKLIST_4	built	q24 not run (waits for PKLIST_1 pass); was: 4 PKCTRList instances (SSampleHeader, SDriverRecord, CEventRecord, CBufferedSample): destructors, deleting destructors and list forwarders define thei
+CX1_PKLIST_5	built	q24 not run (waits for PKLIST_1 pass); was: 3 PKCTRList instances (SRegionNode, CAmbientTrigger, CAmbientChannel): destructors, deleting destructors and list forwarders define their template-mem
+CX1_PKLIST_2	built	q24 not run (waits for PKLIST_1 pass); was: PKCTRList instances CDriver CEvent CEventScript CLoadMessage
+CX1_PKLIST_3	built	q24 not run (waits for PKLIST_1 pass); was: PKCTRList instances SDriverIndexNode SSampleIndexNode

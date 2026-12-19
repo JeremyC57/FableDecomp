@@ -57,7 +57,8 @@ t = ['# %s: %s' % (kit, m['title']), '',
      '**Headers.** ' + m['header'], '']
 t += m.get('notes', [])
 if oe: t += ['', '**Oracle names (%d).** ORACLE_EDITS.tsv sets the auto-re-candidates name of ' % len(oe) + ', '.join('0x%s (`%s` -> `%s`)' % (x[0].upper(), x[2], x[3]) for x in oe) + '.']
-t += ['', '**Link items cleared (%d).** %s' % (len(rows), m.get('link', 'the target row now defines the caller spelling, so its callers bind the retail target row (group-2 wrong binding).')), '',
+t += (['', '**Link items renamed (%d).** %s' % (len(m['renamed']), ' '.join(m['renamed']))] if m.get('renamed') else [])   # CX1c: ruled alias-group items
+t += ['', '**Link items cleared (%d).** %s' % (m.get('cleared_n', len(rows)), m.get('link', 'the target row now defines the caller spelling, so its callers bind the retail target row (group-2 wrong binding).')), '',
       '**Reservation check.** `reserved.py --kit` (stock): RESERVED_OK.', '',
       '**Moves (%d).** ' % len(mv) + '; '.join('%s %s -> %s' % tuple(x[:3]) for x in mv) + '.', '', '**Left.** 0 lines (LEFT.tsv).', '',
       '## Landing',

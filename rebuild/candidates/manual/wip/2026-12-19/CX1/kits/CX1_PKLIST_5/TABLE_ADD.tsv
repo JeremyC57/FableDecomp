@@ -1,0 +1,3 @@
+add	??_7?$PKCTRList@USRegionNode@@@@6B@	012b7d68	00c469d0	CX1_PKLIST_5: the vftable PKCTRList<SRegionNode>'s constructor 0x00C469D0 stores (its only code reference); slot 4 = 0x00C46AC0, slots 5-15 = the list forwarders (logs/vt_012b7d68_hand.txt)
+add	??_7?$PKCTRList@VCAmbientTrigger@@@@6B@	012b7e68	00c47600	CX1_PKLIST_5: the vftable PKCTRList<CAmbientTrigger>'s constructor 0x00C47600 stores (its only code reference); slot 4 = 0x00C476F0, slots 5-15 = the list forwarders (logs/vt_012b7e68_hand.txt)
+add	??_7?$PKCTRList@VCAmbientChannel@@@@6B@	012b7ea8	00c47710	CX1_PKLIST_5: the vftable PKCTRList<CAmbientChannel>'s constructor 0x00C47710 stores (its only code reference); slot 4 = 0x00C47800, slots 5-15 = the list forwarders (logs/vt_012b7ea8_hand.txt)

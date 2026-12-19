@@ -1,3 +1,13 @@
 CX1b (Opus successor to CX1), 2026-12-19: created or edited NO scripts or tools.
-Files CX1b wrote: /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/STATE_CX1.md (appended "CX1b" sections), this file.
-CX1's tools are listed in /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/TOOLS_CX1.txt (all under /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/).
+Files CX1b wrote: $S/p9_cx1/STATE_CX1.md (appended "CX1b" sections), this file.
+CX1's tools are listed in $S/p9_cx1/TOOLS_CX1.txt (all under $S/p9_cx1/tools/).
+
+## mk_cx1.sh OWNERS_ADD.in hook (CX1c, 2026-12-19; approved by main)
+Kit file OWNERS_ADD.in lists one address per line: landed rows whose src/ copy changes only the pick-any COMDAT copies they emit (for example the optimize("s") Def ctors whose implicit dtor copies must match the new dtor rows). These rows have no respell pair, so respell_batch reverts them with LEFT "no kit pair is respelt" and leaves them unstaged. The gate then compiles their HEAD copies and stops at 6b strongdef.
+For each address, the hook (after the build):
+- copies src/<a>.cpp to stage/<landed path>;
+- adds a FILES.tsv line of kind `replace` with the HEAD sha1;
+- adds an OWNERS.tsv line (address, leaf from rebuild/oracles/self_symbols.tsv, else the source's // Leaf: line);
+- adds a LEAFEQ.tsv line (address, leaf, leaf), so step 7d proves the row's own COMDAT is unchanged;
+- drops the address's LEFT line.
+Used by CX1_DEFDTOR_1 (00456795 00457e90 004583bd) and CX1_CPTR_1 (005c1e91).

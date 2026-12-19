@@ -1,0 +1,16 @@
+// GFSerialiseVectorBinaryOut(CDataOutputStream& out, std::vector<CDefIndex>& v) -- write the element count, then every element as a long
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+#pragma optimize("s",on)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E89C5, 50 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
+// Names (CX1, link-first group 1): FableWin.pdb 0x01C08703 (one PDB). Four rows have these bytes; which element type each one is follows from
+//   the address order: the retail neighbours are CContainerRewardHeroDef::Transfer 0x004E8987 and the vector<CDefIndex> erase 0x004E8AC5; FableWin has the same run (this, GFSerialiseVectorBinaryIn<CDefIndex>, CPersistTraits<CDefIndex>).
+// Callees: CDataOutputStream::WriteSLONG(long) 0x00993EB0 (count, then each element).
+// Shape: the shared template body in engine/CPersistContext.h (opt-in FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY): a CPersistTraits<T> local,
+//   the count as a long, then traits.TransferBinaryOut(stream, element) per element; this row is the explicit instantiation for its T.
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#include "engine/CDefIndex.h"
+#include "engine/CPersistContext.h"
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex>& value);

@@ -1,0 +1,22 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c469c0	CX1	respell	X_self	self_other	??1?$PKCTRList@USRegionNode@@@@UAE@XZ	00c469c0,00c46ac0	
+00c46ac0	CX1	respell	X_self	self_other	??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z	00c46ac0	
+00c469f0	CX1	respell	X_self	self_other	?MorphToArray@?$PKCTRList@USRegionNode@@@@UAEXXZ	00c469f0	
+00c46a00	CX1	respell	X_self	self_other	?MorphToTree@?$PKCTRList@USRegionNode@@@@UAEXXZ	00c46a00	
+00c46a10	CX1	respell	X_self	self_other	?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z	00c46a10	
+00c46a30	CX1	respell	X_self	self_other	?Remove@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z	00c46a30	
+00c46a50	CX1	respell	X_self	self_other	?Add@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z	00c46a50	
+00c475e0	CX1	respell	X_self	self_other	??1?$PKCTRList@VCAmbientTrigger@@@@UAE@XZ	00c475e0,00c476f0	
+00c476f0	CX1	respell	X_self	self_other	??_G?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z	00c476f0	
+00c47620	CX1	respell	X_self	self_other	?MorphToArray@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ	00c47620	
+00c47630	CX1	respell	X_self	self_other	?MorphToTree@?$PKCTRList@VCAmbientTrigger@@@@UAEXXZ	00c47630	
+00c47640	CX1	respell	X_self	self_other	?Find@?$PKCTRList@VCAmbientTrigger@@@@UAEPAVCAmbientTrigger@@PBV2@@Z	00c47640	
+00c47660	CX1	respell	X_self	self_other	?Remove@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z	00c47660	
+00c47680	CX1	respell	X_self	self_other	?Add@?$PKCTRList@VCAmbientTrigger@@@@UAEXPAVCAmbientTrigger@@@Z	00c47680	
+00c475f0	CX1	respell	X_self	self_other	??1?$PKCTRList@VCAmbientChannel@@@@UAE@XZ	00c475f0,00c47800	
+00c47800	CX1	respell	X_self	self_other	??_G?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z	00c47800	
+00c47730	CX1	respell	X_self	self_other	?MorphToArray@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	00c47730	
+00c47740	CX1	respell	X_self	self_other	?MorphToTree@?$PKCTRList@VCAmbientChannel@@@@UAEXXZ	00c47740	
+00c47750	CX1	respell	X_self	self_other	?Find@?$PKCTRList@VCAmbientChannel@@@@UAEPAVCAmbientChannel@@PBV2@@Z	00c47750	
+00c47770	CX1	respell	X_self	self_other	?Remove@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	00c47770	
+00c47790	CX1	respell	X_self	self_other	?Add@?$PKCTRList@VCAmbientChannel@@@@UAEXPAVCAmbientChannel@@@Z	00c47790	

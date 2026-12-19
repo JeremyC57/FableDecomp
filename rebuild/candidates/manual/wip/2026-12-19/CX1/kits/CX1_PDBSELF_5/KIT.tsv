@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00bddb90	CX1	respell	X_self	self_other	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddb90,00bdf0d0	
+00bddc00	CX1	respell	X_self	self_other	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddc00,00bddd50	
+00bdc4f0	CX1	respell	X_self	self_other	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ	00bdc4f0,00b3ef40	
+00af2910	CX1	respell	X_self	self_other	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	00af2910,00af8170	
+0055a3d0	CX1	respell	X_self	self_other	?Initialise@CDraggable@NUISystem@@UAEXXZ	0055a3d0,005595f0	
+00bddd50	CX1	respell	X_self	self_other	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ	00bddd50	
+00bdf0d0	CX1	respell	X_self	self_other	?ClearCache@CLocalDetailCacheMap@@QAEXXZ	00bdf0d0	
+005595f0	CX1	respell	X_self	self_other	?Initialise@CScrollBar@NUISystem@@UAEXXZ	005595f0	

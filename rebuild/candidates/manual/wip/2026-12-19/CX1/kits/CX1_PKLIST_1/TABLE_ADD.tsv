@@ -1,0 +1,1 @@
+add	??_7?$PKCTRList@UCListItem@@@@6B@	012b1bc0	00c09de0	CX1_PKLIST_1: the vftable PKCTRList<CListItem>'s constructor 0x00C09DE0 stores (`mov dword ptr [eax],12B1BC0h`, its only code reference); slot 4 = 0x00C09E00, slots 5-15 = the list forwarders (logs/vt_012b1bc0_hand.txt)

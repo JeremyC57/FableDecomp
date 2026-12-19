@@ -1,0 +1,820 @@
+diff --git a/rebuild/include/engine/CSoundDef.h b/rebuild/include/engine/CSoundDef.h
+index aec62bd2ff..e58079105b 100644
+--- a/rebuild/include/engine/CSoundDef.h
++++ b/rebuild/include/engine/CSoundDef.h
+@@ -14,16 +14,29 @@ class CAtmosBankEntry { public: unsigned long ID; CDefString Filename; };
+ // reads its STLport start / finish at +0x60 / +0x64 and divides the byte span by 12 (`imul 2AAAAAABh ; sar edx,1`). Same offsets.
+ class CMusicSetEntry { public: long NormalMusicID; long DangerMusicID; long LoopCount; };
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
++// Retail opt-in (CX1, 2026-12-19, row 0x00458476, the compiler-generated ~CSoundDef): all five entry lists typed as the Ego_r.pdb vectors, so the
++// implicit destructor frees each (retail frees +0x6C, +0x60, +0x54, +0x48, +0x3C). Needs FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES for CMusicSetEntry.
++// Same offsets and size; element records from Ego_r.pdb (CMusicEntry 16 bytes, CReverbEnvironmentEntry 84 bytes).
++class CMusicEntry { public: unsigned long ID; CDefString Filename; float Gain; bool CacheToHD; };
++class CReverbEnvironmentEntry { public: float Params[21]; };
++#endif
+ class CSoundDef : public CParentDefClassBase {
+ public:
+     std::vector<CSoundBankEntry> SoundBankEntries;
+     std::vector<CAtmosBankEntry> AtmosBankEntries;
++#ifdef FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
++    std::vector<CMusicEntry> MusicEntries;                          // +0x54
++    std::vector<CMusicSetEntry> MusicSetEntries;                    // +0x60
++    std::vector<CReverbEnvironmentEntry> ReverbEnvironmentEntries;  // +0x6C
++#else
+ #ifdef FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+     unsigned char MusicEntries[12];
+     std::vector<CMusicSetEntry> MusicSetEntries;                    // +0x60
+     unsigned char ReverbEnvironmentEntries[12];
+ #else
+     unsigned char MusicEntries[12],MusicSetEntries[12],ReverbEnvironmentEntries[12];
++#endif
+ #endif
+     float AtmosListenerDampingMin,AtmosListenerDampingRange,DistanceModelCurve;
+ #ifdef FABLE_RETAIL_CSOUNDDEF_ALLOC
+diff --git a/rebuild/src/compiled/00/45/CCameraManagerDef_CCameraManagerDef_00456795.cpp b/rebuild/src/compiled/00/45/CCameraManagerDef_CCameraManagerDef_00456795.cpp
+index b3b755b828..fd845fcfe1 100644
+--- a/rebuild/src/compiled/00/45/CCameraManagerDef_CCameraManagerDef_00456795.cpp
++++ b/rebuild/src/compiled/00/45/CCameraManagerDef_CCameraManagerDef_00456795.cpp
+@@ -5,31 +5,22 @@
+ // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
+ //   engine/CParentDefClassBase.h retail model.
+ // Layout: Ego_r.pdb CCameraManagerDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
+-//   are smaller than the Ego_r Dinkumware ones). No engine header models CCameraManagerDef, so it is declared here.
++//   are smaller than the Ego_r Dinkumware ones).
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+ #include "stlport/fable_containers.h"
+-class CPersistContext;
+-
+-class CCameraManagerDef : public CParentDefClassBase {
+-public:
+-    static CDefClassBase* FABLE_FASTCALL Alloc();
+-    CCameraManagerDef();                                   // 0x00456795
+-    virtual void Transfer(CPersistContext&);
+-    virtual void Copy(const CDefClassBase*);
+-    virtual unsigned long GetSizeofClass();
+-    std::vector<long> CameraList;
+-    std::vector<long> SpecialityCameraList;
+-    long InitialMode;
+-    long ZTargetMode;
+-    long ProjectileWeaponMode;
+-    float BaseHeightToKeepAboveFlatLandscape;
+-    float BaseHeightToKeepAboveWater;
+-    float MaxHeightRelativeToGround;
+-    float MaxHeightStepForPointAcceptance;
+-    float AngleBetweenGroundNormalAndVerticalForLandscapeToBeConsideredNotFlat;
+-};
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
++#define FABLE_RETAIL_CCAMERAMANAGERDEF_DEF_OVERRIDES
++#include "engine/CCameraManagerDef.h"
+ 
++// CX1 (2026-12-19): the class is the shared engine/CCameraManagerDef.h (DEF_OVERRIDES declares this constructor and the three overrides),
++//   and the unit is size-optimised, as its destructor 0x004567DB (same unit, emitted here with the vtable): with the speed form the
++//   implicit destructor copy this object emits differs from that row's; the constructor bytes are the same either way.
++#pragma optimize("s",on)
+ CCameraManagerDef::CCameraManagerDef()
+ {
+ }
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004567db.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004567db.cpp
+index f54fe71414..2bd735096c 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004567db.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004567db.cpp
+@@ -1,24 +1,27 @@
++// CCameraManagerDef::~CCameraManagerDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CCameraManagerDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x004567DB. Identity: its only caller is the scalar deleting destructor 0x004567BF in slot 0 of vtable 0x01233BE4,
++//   RTTI .?AVCCameraManagerDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CCameraManagerDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CCameraManagerDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CCameraManagerDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CCameraManagerDef.h model.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-class CPatchTesselationEdgeStrip { public:
+-    char pad0[0x3c];
+-    void* p3c;
+-    char pad1[0x48 - 0x3c - 4];
+-    void* p48;
+-};
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_HEIGHTLIMITS_PASS24
++#include "engine/CCameraManagerDef.h"
+ 
+-
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCCameraManagerDef(CCameraManagerDef* def)
+ {
+-    if (self->p48)
+-        free(self->p48);
+-    if (self->p3c)
+-        free(self->p3c);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CCameraManagerDef::~CCameraManagerDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457132.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457132.cpp
+index 7d47f5c9df..a9d8d27fbe 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457132.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457132.cpp
+@@ -1,36 +1,53 @@
++// CSpecialAbilitiesBattleChargeDef::~CSpecialAbilitiesBattleChargeDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x00457132. Identity: its only caller is the scalar deleting destructor 0x00457116 in slot 0 of vtable 0x012340C4,
++//   RTTI .?AVCSpecialAbilitiesBattleChargeDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesBattleChargeDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesBattleChargeDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesBattleChargeDef, so it is declared here.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++class CPersistContext;
+ 
+-struct CPatchTesselationEdgeStripBase {
++class CSpecialAbilitiesBattleChargeDef : public CParentDefClassBase {
++public:
++    static CDefClassBase* FABLE_FASTCALL Alloc();
++    CSpecialAbilitiesBattleChargeDef();
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    float RunSpeed;
++    std::vector<float> DashDistance;
++    std::vector<float> RadiusOfEffect;
++    std::vector<float> BattleChargeDamage;
++    float BattleChargeCombatMultiplierFactor;
++    float BattleChargeRadialStartSeconds;
++    float BattleChargeRadialEndSeconds;
++    float BattleChargeRadialThreshold;
++    float BattleChargeRadialLength;
++    float BattleChargeRadialIntensity;
++    float BattleChargeRadialFade;
++    float BattleChargeRadialRange;
++    float BattleChargeRadialTwist;
++    float PoseDelaySecs;
++    float ChargeDelay;
++    std::vector<long> NumPeopleHit;
++    float DragonExtraGumphRadiusMultiplier;
++    float DragonExtraGumphRadius;
+ };
+ 
+-
+-class CPatchTesselationEdgeStrip { public:
+-    char pad00[0x40];
+-    void* p40;   /* +0x40 */
+-    char pad44[0x4c-0x44];
+-    void* p4c;   /* +0x4c */
+-    char pad50[0x58-0x50];
+-    void* p58;   /* +0x58 */
+-    char pad5c[0x90-0x5c];
+-    void* p90;   /* +0x90 */
+-};
+-
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesBattleChargeDef(CSpecialAbilitiesBattleChargeDef* def)
+ {
+-    if (self->p90)
+-        free(self->p90);
+-    if (self->p58)
+-        free(self->p58);
+-    if (self->p4c)
+-        free(self->p4c);
+-    if (self->p40)
+-        free(self->p40);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesBattleChargeDef::~CSpecialAbilitiesBattleChargeDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_0045720a.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_0045720a.cpp
+index ac90959dc0..c89dfabd37 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_0045720a.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_0045720a.cpp
+@@ -1,33 +1,29 @@
++// CSpecialAbilitiesMultiStrikeDef::~CSpecialAbilitiesMultiStrikeDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x0045720A. Identity: its only caller is the scalar deleting destructor 0x004571EE in slot 0 of vtable 0x0123412C,
++//   RTTI .?AVCSpecialAbilitiesMultiStrikeDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesMultiStrikeDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesMultiStrikeDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CSpecialAbilitiesMultiStrikeDef.h model.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-struct CSub { };
+-extern void __fastcall CSub_dtor(CSub* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
++// The member vector<CCharString> is destroyed by the out-of-line STLport COMDAT 0x00414EA0 (retail `call 0x00414EA0` at 0x00457213); declared
++// without a body so this TU references that copy and emits none of its own (a copy built here differs from 0x00414EA0: pk_all NEQ).
++template<> std::vector<CCharString, std::allocator<CCharString> >::~vector();
+ 
+-class CPatchTesselationEdgeStrip { public:
+-    char pad0[0x60];
+-    void* p60;
+-    char pad1[0x08];
+-    void* p6c;
+-    char pad2[0x08];
+-    void* p78;
+-    char pad3[0x08];
+-    void* p84;
+-    char pad4[0x08];
+-    CSub sub90;
+-};
+-
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesMultiStrikeDef(CSpecialAbilitiesMultiStrikeDef* def)
+ {
+-    CSub_dtor(&self->sub90);
+-    if (self->p84) free(self->p84);
+-    if (self->p78) free(self->p78);
+-    if (self->p6c) free(self->p6c);
+-    if (self->p60) free(self->p60);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesMultiStrikeDef::~CSpecialAbilitiesMultiStrikeDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004572a7.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004572a7.cpp
+index 167ab87e7e..02ac2f465d 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004572a7.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004572a7.cpp
+@@ -1,23 +1,42 @@
++// CSpecialAbilitiesMultiArrowDef::~CSpecialAbilitiesMultiArrowDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x004572A7. Identity: its only caller is the scalar deleting destructor 0x0045728B in slot 0 of vtable 0x01234194,
++//   RTTI .?AVCSpecialAbilitiesMultiArrowDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesMultiArrowDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesMultiArrowDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesMultiArrowDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesMultiArrowDef, so it is declared here.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-struct CBase { int base_pad; };
+-class CPatchTesselationEdgeStrip { public:
+-    char pad[0x68];
+-    void* p68;   /* +0x68 */
+-    char pad2[0x74 - 0x68 - 4];
+-    void* p74;   /* +0x74 */
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++class CPersistContext;
++
++class CSpecialAbilitiesMultiArrowDef : public CParentDefClassBase {
++public:
++    static CDefClassBase* FABLE_FASTCALL Alloc();
++    CSpecialAbilitiesMultiArrowDef();
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    long NumberOfShots[4];
++    long NumberInVolley[4];
++    float AmmoEffectCreationDelaySecs;
++    CDefString CastSound;
++    float BowHighlightWidth;
++    std::vector<long> BowHighlightColor;
++    std::vector<float> MultiArrowPerArrowDamageMultiplier;
+ };
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesMultiArrowDef(CSpecialAbilitiesMultiArrowDef* def)
+ {
+-    if (self->p74)
+-        free(self->p74);
+-    if (self->p68)
+-        free(self->p68);
+-    ((CParentDefClassBase*)((CBase*)self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesMultiArrowDef::~CSpecialAbilitiesMultiArrowDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004576db.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004576db.cpp
+index b5dcde0067..2b2ddead7f 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004576db.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004576db.cpp
+@@ -1,25 +1,27 @@
++// CSpecialAbilitiesForcePushDef::~CSpecialAbilitiesForcePushDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesForcePushDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x004576DB. Identity: its only caller is the scalar deleting destructor 0x004576BF in slot 0 of vtable 0x012342CC,
++//   RTTI .?AVCSpecialAbilitiesForcePushDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesForcePushDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesForcePushDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesForcePushDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CSpecialAbilitiesForcePushDef.h model.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-class CPatchTesselationEdgeStrip { public:
+-    unsigned char _pad0[0x78];
+-    void* p78;   // +0x78
+-    unsigned char _pad1[0x8c-0x7c];
+-    void* p8c;   // +0x8c
+-    unsigned char _pad2[0x98-0x90];
+-    void* p98;   // +0x98
+-};
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#define FABLE_RETAIL_CSPECIALABILITIESFORCEPUSHDEF
++#include "engine/CSpecialAbilitiesForcePushDef.h"
+ 
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesForcePushDef(CSpecialAbilitiesForcePushDef* def)
+ {
+-    if (self->p98) free(self->p98);
+-    if (self->p8c) free(self->p8c);
+-    if (self->p78) free(self->p78);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesForcePushDef::~CSpecialAbilitiesForcePushDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004579c2.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004579c2.cpp
+index 32730f1f26..af6ab8f16e 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004579c2.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004579c2.cpp
+@@ -1,24 +1,27 @@
++// CSpecialAbilitiesHealLifeDef::~CSpecialAbilitiesHealLifeDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesHealLifeDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x004579C2. Identity: its only caller is the scalar deleting destructor 0x004579A6 in slot 0 of vtable 0x0123446C,
++//   RTTI .?AVCSpecialAbilitiesHealLifeDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesHealLifeDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesHealLifeDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesHealLifeDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CSpecialAbilitiesHealLifeDef.h model.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-struct CBase { };
+-class CPatchTesselationEdgeStrip { public:
+-    unsigned char _pad0[0x3c];
+-    void* p3c;   // +0x3c
+-    unsigned char _pad2[0x48-0x40];
+-    void* p48;   // +0x48
+-    unsigned char _pad3[0x54-0x4c];
+-    void* p54;   // +0x54
+-};
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#define FABLE_RETAIL_CTCHEALLIFE_START_ORIGINAL
++#include "engine/CSpecialAbilitiesHealLifeDef.h"
++
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesHealLifeDef(CSpecialAbilitiesHealLifeDef* def)
+ {
+-    if (self->p54) free(self->p54);
+-    if (self->p48) free(self->p48);
+-    if (self->p3c) free(self->p3c);
+-    ((CParentDefClassBase*)((CBase*)self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesHealLifeDef::~CSpecialAbilitiesHealLifeDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457e03.cpp b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457e03.cpp
+index a4feb719aa..b46073e4f3 100644
+--- a/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457e03.cpp
++++ b/rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_00457e03.cpp
+@@ -1,30 +1,43 @@
++// CSpecialAbilitiesSummonSpellDef::~CSpecialAbilitiesSummonSpellDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-// ~CPatchTesselationEdgeStrip
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x00457E03. Identity: its only caller is the scalar deleting destructor 0x00457DE7 in slot 0 of vtable 0x01234674,
++//   RTTI .?AVCSpecialAbilitiesSummonSpellDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesSummonSpellDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesSummonSpellDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesSummonSpellDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesSummonSpellDef, so it is declared here.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-struct CMember { void* v; void __fastcall dtor(); };
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++class CPersistContext;
+ 
+-class CPatchTesselationEdgeStrip { public:
+-    unsigned char _pad_0x0[0x3c];
+-    void* p3c;      // +0x3c
+-    unsigned char _pad_0x40[0x18]; // to 0x58
+-    void* p58;      // +0x58
+-    unsigned char _pad_0x5c[0x8];  // to 0x64
+-    CMember m64;    // +0x64
+-    CMember m68;    // +0x68
++class CSpecialAbilitiesSummonSpellDef : public CParentDefClassBase {
++public:
++    static CDefClassBase* FABLE_FASTCALL Alloc();
++    CSpecialAbilitiesSummonSpellDef();
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    std::vector<float> TimeOfSummon;
++    CDefString BaseSummonCreatureName;
++    float FadeInTime;
++    float FadeOutTime;
++    long ResetCreatureManaCost;
++    std::vector<long> SummonTintColour;
++    CCharString EyeLeftDummyPointName;
++    CCharString EyeRightDummyPointName;
+ };
+ 
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* self)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesSummonSpellDef(CSpecialAbilitiesSummonSpellDef* def)
+ {
+-    self->m68.dtor();
+-    self->m64.dtor();
+-    if (self->p58) free(self->p58);
+-    if (self->p3c) free(self->p3c);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesSummonSpellDef::~CSpecialAbilitiesSummonSpellDef();
++}
+diff --git a/rebuild/src/compiled/00/45/CSpecialAbilitiesCreatureTintDef_CSpecialAbilitiesCreatureTintDef_004583bd.cpp b/rebuild/src/compiled/00/45/CSpecialAbilitiesCreatureTintDef_CSpecialAbilitiesCreatureTintDef_004583bd.cpp
+index b5a40fdfec..43d6de0385 100644
+--- a/rebuild/src/compiled/00/45/CSpecialAbilitiesCreatureTintDef_CSpecialAbilitiesCreatureTintDef_004583bd.cpp
++++ b/rebuild/src/compiled/00/45/CSpecialAbilitiesCreatureTintDef_CSpecialAbilitiesCreatureTintDef_004583bd.cpp
+@@ -23,6 +23,9 @@ public:
+     std::vector<long> Color;
+ };
+ 
++// CX1 (2026-12-19): the unit is size-optimised, as its destructor 0x004583FA (same unit, emitted here with the vtable): with the
++//   speed form the implicit destructor copy this object emits differs from that row's; the constructor bytes are the same either way.
++#pragma optimize("s",on)
+ CSpecialAbilitiesCreatureTintDef::CSpecialAbilitiesCreatureTintDef()
+ {
+ }
+diff --git a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004583fa.cpp b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004583fa.cpp
+index f7a18d2b36..6d4201a7e8 100644
+--- a/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004583fa.cpp
++++ b/rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004583fa.cpp
+@@ -1,21 +1,38 @@
++// CSpecialAbilitiesCreatureTintDef::~CSpecialAbilitiesCreatureTintDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: OnDie
+-// CTCInventoryItem::OnDie @ 004583fa
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x004583FA. Identity: its only caller is the scalar deleting destructor 0x004583DE in slot 0 of vtable 0x0123494C,
++//   RTTI .?AVCSpecialAbilitiesCreatureTintDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesCreatureTintDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesCreatureTintDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). No engine header models CSpecialAbilitiesCreatureTintDef, so it is declared here.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-class CTCInventoryItem { public:
+-    char pad[0x44];
+-    void* f44;
+-};
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++class CPersistContext;
+ 
+-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
++class CSpecialAbilitiesCreatureTintDef : public CParentDefClassBase {
++public:
++    static CDefClassBase* FABLE_FASTCALL Alloc();
++    CSpecialAbilitiesCreatureTintDef();
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++    float FadeInTimeSecs;
++    float FadeOutTimeSecs;
++    std::vector<long> Color;
++};
+ 
+-void __fastcall OnDie(CTCInventoryItem* self)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesCreatureTintDef(CSpecialAbilitiesCreatureTintDef* def)
+ {
+-    if (self->f44)
+-        free(self->f44);
+-    ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesCreatureTintDef::~CSpecialAbilitiesCreatureTintDef();
++}
+diff --git a/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00457ae4.cpp b/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00457ae4.cpp
+index ab938c6c5d..0965d8b993 100644
+--- a/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00457ae4.cpp
++++ b/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00457ae4.cpp
+@@ -1,37 +1,26 @@
++// CSpecialAbilitiesTurncoatSpellDef::~CSpecialAbilitiesTurncoatSpellDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-#include "rebuild_abi.h"
+-
+-// operator delete (retail 0x7a6f30) — relocation-masked call target
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x00457AE4. Identity: its only caller is the scalar deleting destructor 0x00457AC8 in slot 0 of vtable 0x0123453C,
++//   RTTI .?AVCSpecialAbilitiesTurncoatSpellDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSpecialAbilitiesTurncoatSpellDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSpecialAbilitiesTurncoatSpellDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CSpecialAbilitiesTurncoatSpellDef.h model.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-
+-class CPatchTesselationEdgeStrip;
+-// base destructor tail-called at end (relocation-masked target)
+-
+-class CPatchTesselationEdgeStrip { public:
+-    char pad00[0x3c];
+-    void* p3c;   // +0x3c
+-    char pad40[0x48 - 0x40];
+-    void* p48;   // +0x48
+-    char pad4c[0x54 - 0x4c];
+-    void* p54;   // +0x54
+-    char pad58[0x60 - 0x58];
+-    void* p60;   // +0x60
+-    char pad64[0x6c - 0x64];
+-    void* p6c;   // +0x6c
+-};
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "engine/CSpecialAbilitiesTurncoatSpellDef.h"
+ 
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr)
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSpecialAbilitiesTurncoatSpellDef(CSpecialAbilitiesTurncoatSpellDef* def)
+ {
+-    if (thisptr->p6c) { free(thisptr->p6c); }
+-    if (thisptr->p60) { free(thisptr->p60); }
+-    if (thisptr->p54) { free(thisptr->p54); }
+-    if (thisptr->p48) { free(thisptr->p48); }
+-    if (thisptr->p3c) { free(thisptr->p3c); }
+-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSpecialAbilitiesTurncoatSpellDef::~CSpecialAbilitiesTurncoatSpellDef();
++}
+diff --git a/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00458476.cpp b/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00458476.cpp
+index 8000282c6f..2cca728762 100644
+--- a/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00458476.cpp
++++ b/rebuild/src/compiled/00/45/global_CPatchTesselationEdgeStrip_00458476.cpp
+@@ -1,40 +1,28 @@
++// CSoundDef::~CSoundDef() -- the compiler-generated destructor: the members' destructors in reverse order (STLport vectors free their storage), then the out-of-line ~CParentDefClassBase
++// Leaf: ??1CSoundDef@@UAE@XZ
+ #pragma optimize("s",on)
+-// Leaf: ?CPatchTesselationEdgeStrip_dtor@@YIXPAVCPatchTesselationEdgeStrip@@@Z
+-#include "rebuild_abi.h"
+-
+-// operator delete (relocation-masked target)
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
++// Retail: Fable.exe @ 0x00458476. Identity: its only caller is the scalar deleting destructor 0x0045845A in slot 0 of vtable 0x012349B4,
++//   RTTI .?AVCSoundDef@@ : CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??1CSoundDef@@UAE@XZ.
++// Compiler-generated (owner ruling 2026-12-19, EXTRA_RULES): the Ego_r.pdb and FableWin.pdb type records flag ~CSoundDef compiler-generated
++//   (LF_ONEMETHOD attr 0x107, compgenx; plan4_lane/p4a/vft1/pdb/meth.py), and the retail body stores no vftable of its own.
++// Callees: free 0x00BFEA14 (the STLport malloc allocator), CParentDefClassBase::~CParentDefClassBase 0x00430300 (Ego_r.pdb / FableWin.pdb ??1CParentDefClassBase@@UAE@XZ), the shared
++//   engine/CParentDefClassBase.h retail model.
++// Layout: Ego_r.pdb CSoundDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
++//   are smaller than the Ego_r Dinkumware ones). The class is the shared engine/CSoundDef.h model.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CParentDefClassBase.h"
+-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-
+-// base-class destructor tail-called at end (relocation-masked target)
+-class CPatchTesselationEdgeStrip;
+-
+-class CPatchTesselationEdgeStrip { public:
+-    char _pad[0x6c + 4];
+-};
+-
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr)
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
++#define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
++#include "engine/CSoundDef.h"
++
++// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable); a qualified
++// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
++void DestroyCSoundDef(CSoundDef* def)
+ {
+-    void* p;
+-
+-    p = *(void**)((char*)thisptr + 0x6c);
+-    if (p) free(p);
+-
+-    p = *(void**)((char*)thisptr + 0x60);
+-    if (p) free(p);
+-
+-    p = *(void**)((char*)thisptr + 0x54);
+-    if (p) free(p);
+-
+-    p = *(void**)((char*)thisptr + 0x48);
+-    if (p) free(p);
+-
+-    p = *(void**)((char*)thisptr + 0x3c);
+-    if (p) free(p);
+-
+-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
+-}
+\ No newline at end of file
++    def->CSoundDef::~CSoundDef();
++}
+diff --git a/rebuild/tests/00/45/CTCInventoryItem_OnDie_004583fa_test.cpp b/rebuild/tests/00/45/CTCInventoryItem_OnDie_004583fa_test.cpp
+index eb7d145164..0718350b2d 100644
+--- a/rebuild/tests/00/45/CTCInventoryItem_OnDie_004583fa_test.cpp
++++ b/rebuild/tests/00/45/CTCInventoryItem_OnDie_004583fa_test.cpp
+@@ -22,20 +22,24 @@ CParentDefClassBase::~CParentDefClassBase()
+     CTCInventoryItem* self = (CTCInventoryItem*)this; (void)self; g_base_called++;
+ }
+ 
+-void __fastcall OnDie(CTCInventoryItem* self);
++// CX1 kit DEFDTOR_1: the row is now the compiler-generated destructor ??1CSpecialAbilitiesCreatureTintDef@@UAE@XZ (no free stand-in any more); the test reaches it
++// through the row's own Destroy function, which calls it qualified.
++class CSpecialAbilitiesCreatureTintDef;                                  // the row's class (engine/CSpecialAbilitiesCreatureTintDef.h); only its address is passed here
++void DestroyCSpecialAbilitiesCreatureTintDef(CSpecialAbilitiesCreatureTintDef* def);   // defined by the row: calls the compiler-generated destructor qualified
++static void CallDtor(void* object) { DestroyCSpecialAbilitiesCreatureTintDef((CSpecialAbilitiesCreatureTintDef*)object); }
+ 
+ int main()
+ {
+     g_free_hook = 1;   // from here on free() is the hooked MSVCR71 free (0x00BFEA14)
+     // case 1: f44 non-null -> free called, base called
+     CTCInventoryItem a; a.f44 = (void*)0x1234;
+-    OnDie(&a);
++    CallDtor(&a);
+     bool ok1 = (g_freed == 1) && (g_last_free == (void*)0x1234) && (g_base_called == 1);
+ 
+     // case 2: f44 null -> no free, base still called
+     g_freed = 0; g_base_called = 0; g_last_free = 0;
+     CTCInventoryItem b; b.f44 = 0;
+-    OnDie(&b);
++    CallDtor(&b);
+     bool ok2 = (g_freed == 0) && (g_base_called == 1);
+ 
+     if (ok1 && ok2)
+diff --git a/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00457ae4_test.cpp b/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00457ae4_test.cpp
+index a3b5d95f5c..6545042bad 100644
+--- a/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00457ae4_test.cpp
++++ b/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00457ae4_test.cpp
+@@ -2,7 +2,11 @@
+ #include "rebuild_abi.h"
+ 
+ class CPatchTesselationEdgeStrip;
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr);
++// CX1 kit DEFDTOR_1: the row is now the compiler-generated destructor ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ (no free stand-in any more); the test reaches it
++// through the row's own Destroy function, which calls it qualified.
++class CSpecialAbilitiesTurncoatSpellDef;                                  // the row's class (engine/CSpecialAbilitiesTurncoatSpellDef.h); only its address is passed here
++void DestroyCSpecialAbilitiesTurncoatSpellDef(CSpecialAbilitiesTurncoatSpellDef* def);   // defined by the row: calls the compiler-generated destructor qualified
++static void CallDtor(void* object) { DestroyCSpecialAbilitiesTurncoatSpellDef((CSpecialAbilitiesTurncoatSpellDef*)object); }
+ 
+ static int g_freed = 0;
+ // spy on the MSVCR71 free thunk (0x00BFEA14) the source calls; it never releases (test objects live on the stack)
+@@ -39,7 +43,7 @@ int main() {
+     obj.p54 = 0;          // exercise the null-skip path
+     obj.p60 = (void*)4;
+     obj.p6c = (void*)5;
+-    g_armed = 1; CPatchTesselationEdgeStrip_dtor(&obj); g_armed = 0;
++    g_armed = 1; CallDtor(&obj); g_armed = 0;
+     if (g_freed == 4 && g_base == 1) {
+         printf("OK_00457ae4_DTOR\n");
+     } else {
+diff --git a/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00458476_test.cpp b/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00458476_test.cpp
+index 6261a85723..fc8a7e3f73 100644
+--- a/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00458476_test.cpp
++++ b/rebuild/tests/00/45/global_CPatchTesselationEdgeStrip_00458476_test.cpp
+@@ -2,7 +2,11 @@
+ #include <cstdio>
+ 
+ class CPatchTesselationEdgeStrip { public: char _pad[0x6c + 4]; };
+-void __fastcall CPatchTesselationEdgeStrip_dtor(CPatchTesselationEdgeStrip* thisptr);
++// CX1 kit DEFDTOR_1: the row is now the compiler-generated destructor ??1CSoundDef@@UAE@XZ (no free stand-in any more); the test reaches it
++// through the row's own Destroy function, which calls it qualified.
++class CSoundDef;                                  // the row's class (engine/CSoundDef.h); only its address is passed here
++void DestroyCSoundDef(CSoundDef* def);   // defined by the row: calls the compiler-generated destructor qualified
++static void CallDtor(void* object) { DestroyCSoundDef((CSoundDef*)object); }
+ 
+ static int g_deletes = 0;
+ static int g_base = 0;
+@@ -32,7 +36,7 @@ int main()
+     *(void**)(b + 0x48) = 0;
+     *(void**)(b + 0x3c) = &v;
+ 
+-    g_armed = 1; CPatchTesselationEdgeStrip_dtor(&obj); g_armed = 0;
++    g_armed = 1; CallDtor(&obj); g_armed = 0;
+ 
+     if (g_deletes == 3 && g_base == 1)
+         printf("OK_458476\n");

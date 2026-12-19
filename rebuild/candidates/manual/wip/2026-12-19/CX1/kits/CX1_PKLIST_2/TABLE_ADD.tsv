@@ -1,0 +1,4 @@
+add	??_7?$PKCTRList@UCDriver@@@@6B@	012b2288	00c0f180	CX1_PKLIST_2: the vftable PKCTRList<CDriver>'s constructor 0x00C0F180 stores (its only code reference); slot 4 = 0x00C0F270, slots 5-15 = the list forwarders (logs/vt_012b2288_hand.txt)
+add	??_7?$PKCTRList@UCEvent@@@@6B@	012b2848	00c15180	CX1_PKLIST_2: the vftable PKCTRList<CEvent>'s constructor 0x00C15180 stores (its only code reference); slot 4 = 0x00C15270, slots 5-15 = the list forwarders (logs/vt_012b2848_hand.txt)
+add	??_7?$PKCTRList@VCEventScript@@@@6B@	012b2888	00c15290	CX1_PKLIST_2: the vftable PKCTRList<CEventScript>'s constructor 0x00C15290 stores (its only code reference); slot 4 = 0x00C15380, slots 5-15 = the list forwarders (logs/vt_012b2888_hand.txt)
+add	??_7?$PKCTRList@UCLoadMessage@@@@6B@	012b4c30	00c30ac0	CX1_PKLIST_2: the vftable PKCTRList<CLoadMessage>'s constructor 0x00C30AC0 stores (its only code reference); slot 4 = 0x00C30BB0, slots 5-15 = the list forwarders (logs/vt_012b4c30_hand.txt)

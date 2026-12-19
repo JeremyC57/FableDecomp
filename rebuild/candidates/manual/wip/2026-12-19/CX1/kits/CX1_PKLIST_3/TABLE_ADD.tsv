@@ -1,0 +1,2 @@
+add	??_7?$PKCTRList@USDriverIndexNode@@@@6B@	012b54e8	00c3acd0	CX1_PKLIST_3: the vftable PKCTRList<SDriverIndexNode>'s constructor 0x00C3ACD0 stores (its only code reference); slot 4 = 0x00C3ADC0, slots 5-15 = the list forwarders (logs/vt_012b54e8_hand.txt)
+add	??_7?$PKCTRList@USSampleIndexNode@@@@6B@	012b55c0	00c3b260	CX1_PKLIST_3: the vftable PKCTRList<SSampleIndexNode>'s constructor 0x00C3B260 stores (its only code reference); slot 4 = 0x00C3B350, slots 5-15 = the list forwarders (logs/vt_012b55c0_hand.txt)

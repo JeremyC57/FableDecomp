@@ -213,3 +213,93 @@ Kit status and next step:
 - Rest of the 952 list: as in the survey above (groups 2/3, non-libpk collisions, libpk block); ~233 vftable-slot ??_G rows held "awaiting rule-3 pilot decision".
 In-flight file $S/p7_inflight/CX1.txt still lists every address of the open kits above (keep until they are reported or dropped).
 Only in CX1b's head: nothing beyond the above.
+
+## CX1c (Opus, third producer) took over 2026-12-19 14:33 (container restarted; no CX1/CX1b process alive)
+- Landed since the stop: CX1_ANON_2 (ca904e9e2a), CX1_CODAFREE_2 (5e4add26dc), LF_CODAFREE_3 (00c3cd00 cleared), LF_SPAWN1_1, MCH_JAMES_1, MCH_WILLENFLAME_1.
+- $W synced to d0eeeb824c. Stash "CX1 orphaned chain (q8-q10)" kept: it is only PDBSELF_2 applied mid-gate; kits are rebuilt from kits/ dirs.
+- q11 = run_kits PDBSELF_2 DEFDTOR_1 CPTR_1 at d0eeeb824c (kits/run_q11.out). Then GFSER_1, PDBSELF_4 (Release), INVDRAW_1, DELDATA_1.
+### CX1c progress (15:05)
+- Tools added by CX1c: tools/tryc.sh + tools/symdiffc.sh (try / symbol diff against proot_c = git archive of the tip include tree + kit
+  opt-ins, so tries never read $W while a build runs; re-make proot_c when the tip moves). mk_cx1.sh: LEFT_ADD.tsv appended to LEFT.tsv.
+  finish_cx1.py: META `renamed` (list) -> "Link items renamed (n)" and `cleared_n` overrides the cleared count.
+- Ruling (main, 15:00): binders that are template instances / small rows are respelt in the same kit; for real-function binders keep the old
+  spelling, MOVES_ADD split_unknown->split_fixable, LEFT_ADD line "binder respell left for a follow-up kit", README "renamed" not "cleared".
+  Follow-up kit later: 008113c0 (->008119a0), 009d58d0 (->009d6a60), 00461acd (->00461b5c).
+- PDBSELF_2 reported (d0eeeb824c). PDBSELF_4 (Release) reported (286118c08c). CPTR_2 (0067fc10) HOLD, 7 attempts in holds.tsv.
+- q12: INVDRAW_1 gating (expect tracker stop on 005bc6d6 split_fixable -> MOVES_ADD written, rebuild). q13 queued: GFSER_1 (005665b0 dropped,
+  pragma moved before the instantiation), DEFDTOR_1 (HAND lines 0045720a/00457e03, vector<CCharString> dtor specialisation decl, 3 tests),
+  DELDATA_1 (+6 Reset binders), CPTR_1 (+4 binders, 3 ruled follow-ups, 005c1981 VECTOR_DTOR_OUTOFLINE, ORACLE_EDITS.in).
+### CX1c progress (16:0x)
+- DELDATA_1 GATES_PASS (reported; landed 48f8c6e344). Tools: CXROOT=<root> picks the include root for tryc/clerr/symdiffc/runtest
+  (env.sh exports PROOT, so do not use that name). proot_t = git archive of 4b52f20ccf include tree + INVDRAW/PDBSELF_5 patches.
+- q13 results: GFSER_1 regrade LINK_FAIL (tests called the old stand-in) -> new tests; DEFDTOR_1 header-policy gain (local classes in
+  tests) -> tests now forward-declare and call the row's Destroy<C>; CPTR_1 strongdef stop: landed Reset 0x005C1E91 (local vector
+  skeleton) emitted a DIFFERENT DeleteData<vector<CCharString>> copy -> 005c1e91 added to CPTR_1 (shared STLport vector, copy IDENTICAL).
+- q14 (GFSER_1, DEFDTOR_1, PDBSELF_5): GFSER_1 BUILD_FAILED again (tests defined CDefIndex/CDefString) -> forward declarations.
+- Ruling (main, 15:1x) on 005bc6d6: (ii) full fix. INVDRAW_1 merged into CX1_INVDRAW_2: self 005bc6d6 on the PDB name; binders
+  0055d5d0, 0056f090 (Experience, new opt-in), 00581ebd (CTCInventory), 0059c7c7 (Trade), 005faf50 (Map, new opt-in, /GS), 0061b3c0,
+  plus 005bc4d8/0072dac0. All RELOCATION_MATCH on the shared headers; 005bc6d6 test links the row.
+- q15 queued after q14: GFSER_1, CPTR_1, INVDRAW_2. Next: PKCTRList pilot, then the (b) binder follow-up kit.
+
+## CX1c (19:3x, after the usage-limit break)
+- Chain had stopped (no processes); wt_cx1 reset clean; q17 = CPTR_1 INVDRAW_2 DEFDTOR_1 PDBSELF_5 GFSER_1 (run_q17.out).
+- CX1_PKLIST_1 built (kits/CX1_PKLIST_1; sources kitwork/pk): 7 respells + NEW row 00c09de0 (new/), TABLE_ADD ??_7 binding,
+  VT_ACCEPT + logs (vtnortti, vt_*.expected, vt_012b1bc0_hand.txt), DESCRIPTIVE_ADD, ORACLE_EDITS.in. Queued q18 after q17 (run_q18.out).
+- mk_cx1.sh now stages new rows (NEW_ROWS.in/BOUNDS.in/LABELS.in/SELF_NEW.in + new/<a>.cpp,_test.cpp) and copies TABLE_ADD,
+  DESCRIPTIVE_ADD, VT_ACCEPT.tsv, logs/ (backup mk_cx1.sh.bak_pk).
+- Next: other PKCTRList instances ~4 per kit (cheapest first), interleaved with non-libpk list items; (b) follow-up after CPTR_1 lands.
+- NAME_FIXES candidate (CX1c 20:0x): landed self/binding 00c2dde0 = ??1?$PKCTRList@UCSegment@@@@UAE@XZ (witness 00c2dfc0) is the CSegmentList destructor:
+  00c2dfc0 is slot 4 of 0x012B4788 (concrete CSegmentList table: slots 0-3 CSegmentNameComparator, slot 16 TransferAllFrom@CSegmentList 0x00C2DEB0).
+  PKCTRList<CSegment>::~PKCTRList is 0x00C2DCC0 (called by ??_G 0x00C2DDC0, slot 4 of the abstract table 0x012B4740, ctor 0x00C2DCD0).
+  So the CSegment PKCTRList instance is held until 00c2dde0/00c2dfc0 are respelt (one name per address).
+- PKLIST_2 (CDriver CEvent CEventScript CLoadMessage) and PKLIST_3 (SDriverIndexNode SSampleIndexNode) built (kitwork/pk2/gen.py + mkpk.py),
+  all rows graded (fwd MATCH, dtor/??_G/ctor RELOCATION_MATCH, tests PASS, ??_G copies IDENTICAL); waiting for the pilot to gate before queueing.
+  Note for main: for 4 of the 6 tables RETAIL_LONGER's next dword is slot 0 of the list's stack-visitor table (code-referenced in its ForEach), not _purecall.
+
+## 20:10 DEFDTOR_1 strongdef fix
+- q17 DEFDTOR_1 CHAIN_STOP 6b: the ctor owners 00456795/00457e90/004583bd had no respell pair, so respell_batch reverted them (LEFT "no kit pair") and the gate compiled the HEAD copies.
+- Fix: mk_cx1.sh OWNERS_ADD.in (backup tools/mk_cx1.sh.bak_own) stages them as FILES replace + OWNERS + LEAFEQ (leaf from self_symbols, else the Leaf line) and drops their LEFT lines.
+- Requeued as q20 (waiter pid 10750, waits for run_q19 ALL_DONE). CPTR_1 got OWNERS_ADD.in 005c1e91 (main told).
+- CSegmentList collision reported to main (00c2e030 is already ??1CSegmentList, table 012B47D0). Awaiting a class name for 012B4788 before PKLIST_SEG.
+- 20:15 main ruled: (A) the 012B4788 class is CSegmentListBase (descriptive): 00c2dde0 ??1CSegmentListBase@@UAE@XZ, 00c2dfc0 ??_G, ctor 00C2DE90 ??0CSegmentListBase@@QAE@XZ; add-only in the header if the landed CSegmentList rows keep their bytes, else declaration-only; TransferAllFrom@CSegmentList and the other landed spellings stay. OWNERS_ADD approved (documented in TOOLS_CX1b.txt); CPTR_1 005c1e91 via OWNERS_ADD approved.
+- 20:40 main: PKLIST_SEG NOT approved (six unresolved externals); CSegment instance + CSegmentListBase held (holds.tsv 00c2dde0 line, full analysis). DEFDTOR_1 at 10 rows approved; 00457ed6 + 00457e90 held (alignment 16 vs 1). gen.py unchanged (no CSegment instance).
+- 20:32 chain: q23 = CHUNKSAVE_1 DEFDTOR_1 PDBSELF_5 GFSER_1 CPTR_1 PKLIST_1 (run_q23.out), then q24 = PKLIST_2..5 if PKLIST_1 passes (run_q24.out); one bash chain pid 15877.
+  Fixes since q17: PDBSELF_5 (00aa7580 moved to CHUNKSAVE_1; HAND 0055a3d0 callee CClickable::Initialise), GFSER_1 (4 caller respells via template
+  specialisation declarations, LEAFEQ because VC7.1 adds /alternatename; 0074de50 LEFT + MOVES_ADD for 004e89c5), CPTR_1 (005c1e91 full Leaf line:
+  strict-leaf regrade fails on a cut-short Leaf), PKLIST_1 (census refreshed for 16 residual-hit rows via census/drv.py on proot_t; HAND line
+  ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ for every PKCTRList dtor row, also in mkpk.py). mk_cx1.sh now git-cleans untracked rebuild/src, rebuild/tests and
+  labels_cx1_* after p5_reset (a stopped gate leaves new-row files; that dirtied q19/q20/q21).
+- PKLIST_4 (SSampleHeader SDriverRecord CEventRecord CBufferedSample) and PKLIST_5 (SRegionNode CAmbientTrigger CAmbientChannel) built: gen.py + mkpk.py;
+  all rows graded (grade_p45.out), ??_G copies IDENTICAL, binders only the ??_G rows, residual census complete. tools/resid_miss.py finds residual rows missing census.
+
+## CX1c wind-down (20:36-20:45, owner order via main)
+Chain stopped: killed my own pids 15877 (q23->q24 bash chain) and 15879 (run_kits.sh q23) at 20:36:27 while the DEFDTOR_1 gate ran; let that gate
+(gd_gate 18872/18876) finish (20:36:45), then reset $S/wt_cx1 (only the regenerable DEFDTOR_1 kit build was in it; no stash needed). No CX1 process left.
+Tip of wt_cx1: 5758d601c8 (INVDRAW_2 landed). Queue logs: kits/run_q23.out (CHUNKSAVE_1, DEFDTOR_1 ran), run_q24.out (never ran).
+
+Kit status (kits/STATUS.tsv is authoritative):
+- passed+reported this lane: INVDRAW_2 (landed 15278ad3e7), earlier PDBSELF_2/3/4, DELDATA_1 (see STATUS.tsv).
+- CX1_CHUNKSAVE_1  STOPPED q23 tracker: own row 00aa7580 (??1T -> ??1CChunkedFileSaver@@UAE@XZ) fails objeq_rename (the new object also
+  emits ??_7CChunkedFileSaver / ??_G pick-any copies: 4 sections vs 1) and the self leafeq also failed (not yet diagnosed: run
+  kit/leafeq.py on the HEAD vs new objects with leaf ??1T@@QAE@XZ / ??1CChunkedFileSaver@@UAE@XZ). Possible fix: keep the destructor
+  defined but stop emitting the vftable (declare a non-inline virtual elsewhere), or a HAND/leafeq map. Callers 00a9a2c0/00a9ce00 bind it.
+- CX1_DEFDTOR_1    STOPPED q23 pk (step 5): OWNERS_ADD owners 00456795 / 004583bd now emit NEQ ??_GCCameraManagerDef@@UAEPAXI@Z /
+  ??_GCSpecialAbilitiesCreatureTintDef@@UAEPAXI@Z copies "unbooked and reached by the leaf (book it or bind it)": the ??_G retail
+  addresses are in the ctor's vftable slot; book them (pk-debt / bind to their retail ??_G rows) or drop OWNERS_ADD and accept LEFT.
+  gate log: $S/p9_cx1/gate/CX1_DEFDTOR_1.log lines 59-68.
+- CX1_PDBSELF_5, CX1_GFSER_1, CX1_CPTR_1, CX1_PKLIST_1: built, all fixes in (see 20:32 section), never gated (chain stopped).
+- CX1_PKLIST_2..5: built and graded; queue only after PKLIST_1 passes (they reuse its pattern and HAND line).
+- holds: holds.tsv (34 lines: CPTR_2/0067fc10, 00457ed6+00457e90 alignment, 00c2dde0 CSegment/CSegmentListBase, 15 placeholder-item
+  PKCTRList instances x2, 007aed40).
+- ACCOUNT.tsv refreshed 20:4x: a 27, b 12, c 32, built 44, w 1, open (-) 836 of 952.
+
+Next steps, in order:
+1. Requeue q25 = CX1_PDBSELF_5 CX1_GFSER_1 CX1_CPTR_1 CX1_PKLIST_1 (bash tools/run_kits.sh ... > kits/run_q25.out), then PKLIST_2..5 if PKLIST_1 passes.
+   Report each GATES_PASS to main (kit path, gate line, rows, queue subject; GFSER_1: 0074de50 left as (b) follow-up; PDBSELF_5: 00aa7580 moved to CHUNKSAVE_1).
+2. Fix DEFDTOR_1 (??_G booking, above) and CHUNKSAVE_1 (vftable emission / leafeq), requeue each.
+3. (b) follow-up kit: 008113c0, 009d58d0, 00461acd, 0074de50 (after CPTR_1 lands).
+4. Bulk classification of the rest (836 open): kitwork/gdel_survey.tsv (263 ??_G/vecdel: 71 rows sit in a vftable bound to a real class name
+   (CSalRender*, CVSConstant*, CReverb*, CSample, CMemorySample, CRowTable, PKCDeferredBank, ...), 149 in placeholder vftables, 10 unbound, 33 unreferenced)
+   -> holds tagged `awaiting rule-3 pilot decision (gthin)` with a one-line reason unless the class vftable can be emitted; kitwork/dtor_survey.tsv
+   (141 dtor rows, mostly placeholder base vtables) likewise. Named candidates: 00c14770 CTCBaseShell, 00c10730/60/70/a0/d0 (CItemVisitor family),
+   0067f560 CPhysicalPrimitiveBase, 00a2b6d0 ??_GCMeshData@C3DMeshInfo.

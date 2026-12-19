@@ -1,0 +1,35 @@
+CX1c (third LF producer, 2026-12-19): tools added or changed. All paths absolute; P=$S/p9_cx1.
+(CX1's original tools: $S/p9_cx1/TOOLS_CX1.txt. OWNERS_ADD detail: $S/p9_cx1/TOOLS_CX1b.txt.)
+
+CHANGED
+- $S/p9_cx1/tools/mk_cx1.sh  (kit builder; backups mk_cx1.sh.bak_pk = before new-row staging, mk_cx1.sh.bak_own = before OWNERS_ADD)
+  * line 7: after p5_reset, git clean of untracked rebuild/src, rebuild/tests and labels_cx1_* (a stopped gate leaves new-row files; that dirtied q19-q21).
+  * new-row staging: kit files NEW_ROWS.in / BOUNDS.in / LABELS.in / SELF_NEW.in + new/<a>.cpp, new/<a>_test.cpp.
+  * copies kit TABLE_ADD, DESCRIPTIVE_ADD, VT_ACCEPT.tsv, PLACEHOLDER_OK.tsv, logs/ into the kit out (MOVES_ADD / LEFT_ADD were already there).
+  * OWNERS_ADD.in hook (approved by main): landed owners whose copy changes only their pick-any COMDAT copies are staged as replace + OWNERS + LEAFEQ (own leaf), LEFT dropped.
+- $S/p9_cx1/tools/finish_cx1.py  (README from META.json; honours META "renamed" list for split_unknown->split_fixable rows; backup kitwork/finish_cx1.py.cx1)
+
+ADDED (tools/)
+- $S/p9_cx1/tools/tryc.sh        try.sh against proot_c / CXROOT (git archive of tip + kit opt-ins); output tryc/<srcbase>/<addr>.obj. Safe while a build runs.
+- $S/p9_cx1/tools/symdiffc.sh    symdiff.sh against proot_c and the tip commit.
+- $S/p9_cx1/tools/clerr.sh       compile-error view of one source against CXROOT (wraps CX1's clerr.py).
+- $S/p9_cx1/tools/runtest.sh, runtest.py, runtestv.py   compile+link+run a behaviour test against a tryc object (verify_and_land.behaviour_of; v = verbose).
+- $S/p9_cx1/tools/headself.py    open.tsv items whose self changed at HEAD (fixed by another kit).
+- $S/p9_cx1/tools/show.sh        tip source of a landed row.
+- $S/p9_cx1/tools/slotcls.py     for ??_G addresses: vftables holding them + RTTI class.
+- $S/p9_cx1/tools/vt.py          .rdata dwords holding an address + surrounding code-pointer run (vftable guess).
+- $S/p9_cx1/tools/vtstarts.py    imm32-referenced dword VAs in a range (vftable starts) with referencing code and slots.
+- $S/p9_cx1/tools/resid_miss.py  landed rows the residual census (land_check 3b) greps for but whose census-cache entry is missing;
+                                  refresh them with: FABLE_ROOT=$S/p9_cx1/proot_t S=$S CENSUS_TAG=cx1c python3 $S/census/drv.py 0 1 ADDRFILE
+
+ADDED (kitwork/)
+- $S/p9_cx1/kitwork/rd.py              retail read helper: python3 rd.py by|dw VA N (needs FABLE_EXE after sourcing env.sh).
+- $S/p9_cx1/kitwork/pk/                PKCTRList<CListItem> pilot sources (CX1_PKLIST_1).
+- $S/p9_cx1/kitwork/pk2/gen.py         generates PKCTRList<T> instance rows (dtor, ??_G, 5 forwarders, ctor) + tests from the pilot shape; INST table holds
+                                        (T, kind, vftable, ctor, dtor/??_G/forwarder addresses). No CSegment entry (held).
+- $S/p9_cx1/kitwork/pk2/mkpk.py        builds kits/<KIT> from gen.py output for a list of INST names (KIT/HAND.in incl. the ??_7T@@6B@ -> ??_7CTypedListBase@@6B@ line,
+                                        META, NEW_ROWS, VT_ACCEPT + vtnortti logs).
+- $S/p9_cx1/kitwork/pk2/grade_all.sh, grade_p45.sh   grade every generated row with tryc.sh + run its test (grade_p45.out: 56 rows MATCH/RELOCATION_MATCH, tests PASS).
+- $S/p9_cx1/kitwork/dtor_survey.tsv, gdel_survey.tsv  surveys of open dtor rows (141) and ??_G / vector-deleting rows (263: 230 in a vftable slot, 33 unreferenced).
+
+Not changed: run_kits.sh, post_gate.sh, account.py (CX1's).
