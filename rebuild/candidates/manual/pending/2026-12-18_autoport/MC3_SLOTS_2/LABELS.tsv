@@ -1,0 +1,11 @@
+address	name	evidence
+00548af0	NUISystem::CTextSlider::Update	MC3_SLOTS_2: slot 1 of vtable 0x01248A8C (RTTI); ?Update@CTextSlider@NUISystem@@UAEXM@Z (PDB name set; see the row header)
+00b11bd0	NParticleEngine::CPSCEmitterGeneric::GetUpdateParam	MC3_SLOTS_2: slot 1 of vtable 0x012A002C (RTTI); ?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z (PDB name set; see the row header)
+004e0ae1	CTCGatherPointBase::IsComponentSerialisable	MC3_SLOTS_2: slot 23 of vtable 0x012421E4 (RTTI); ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ (PDB name set; see the row header)
+004e0ae4	CTCGatherPointBase::Init	MC3_SLOTS_2: slot 29 of vtable 0x012421E4 (RTTI); ?Init@CTCGatherPointBase@@MAEXXZ (PDB name set; see the row header)
+004e0ae5	CTCGatherPointBase::OnSerialiseLeaf	MC3_SLOTS_2: slot 30 of vtable 0x012421E4 (RTTI); ?OnSerialiseLeaf@CTCGatherPointBase@@MAEXAAVCPersistContext@@@Z (PDB name set; see the row header)
+007891f7	CTCTrapBase::InitTrap	MC3_SLOTS_2: slot 28 of vtable 0x0126B7FC (RTTI); ?InitTrap@CTCTrapBase@@MAEXXZ (PDB name set; see the row header)
+004ddaa9	CTCTargetingAI::HasFrameUpdate	MC3_SLOTS_2: slot 8 of vtable 0x012411FC (RTTI); ?HasFrameUpdate@CTCTargetingAI@@UBE_NXZ (PDB name set; see the row header)
+004ddaac	CTCTargetingBase::GetPTargetedThing	MC3_SLOTS_2: slot 33 of vtable 0x01271E74 (and the AI / Spirit vtables) (RTTI); ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ (PDB name set; see the row header)
+00802640	CTCTargetingPlayer::GetPBestThingForProjectileTargetingLock	MC3_SLOTS_2: slot 30 of vtable 0x0124280C (RTTI); ?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ (PDB name set; see the row header)
+00691fd0	CInputProcessDebugControls::ProcessInput	MC3_SLOTS_2: slot 4 of vtable 0x01237F9C (RTTI); ?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z (PDB name set; see the row header)

@@ -1,0 +1,6 @@
+00548af0	??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z	listed: unbooked, unreached
+00548af0	??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+00548af0	?begin@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@XZ	listed: unbooked, unreached
+00b11bd0	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00b11bd0	??YC3DVector@@QAEABV0@ABV0@@Z	listed: unbooked, unreached
+00b11bd0	?Clear@C3DVector@@QAEXXZ	listed: unbooked, unreached

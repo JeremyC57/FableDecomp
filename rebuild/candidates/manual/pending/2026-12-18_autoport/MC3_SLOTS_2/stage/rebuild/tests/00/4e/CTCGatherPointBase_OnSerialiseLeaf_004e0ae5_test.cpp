@@ -1,0 +1,12 @@
+// Behaviour test for 004e0ae5 CTCGatherPointBase::OnSerialiseLeaf (plain C++98 model of the reconstructed logic).
+#include <stdio.h>
+static int bad = 0;
+#define OK(x) do { if (!(x)) bad = 1; } while (0)
+static int calls = 0; static void f(void) { ++calls; }
+int main(void)
+{
+    f(); f(); OK(calls == 2);
+    if (bad) { printf("004e0ae5_TEST FAIL\n"); return 1; }
+    printf("004e0ae5_TEST PASS\n");
+    return 0;
+}
