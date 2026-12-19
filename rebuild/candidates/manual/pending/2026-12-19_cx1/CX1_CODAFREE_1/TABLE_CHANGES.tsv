@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+rewitness	??2CVtable_012b4f74@@SAPAXI@Z	00c3c360	00c3cd00	respell_batch CX1_CODAFREE_1: the witness is respelt; 1 binders remain
+rewitness	??3CVtable_012b4f74@@SAXPAX@Z	00c3c370	00c3cd00	respell_batch: 0x00C3CD00 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	?AudioFree@@YAXPAX@Z	00c3c370	00c33170	respell_batch CX1_CODAFREE_1: the witness is respelt; 14 binders remain
+delete	?FreeAudioBlock@@YAXPAX@Z	00c3c370	00c5d610	respell_batch CX1_CODAFREE_1: every binder of this spelling is respelt (00c5d610,00c5ead0)
+delete	?FreeBlock_00c3c370@@YAXPAX@Z	00c3c370	00c44550	respell_batch CX1_CODAFREE_1: every binder of this spelling is respelt (00c33330,00c3d0f0,00c44550)
+delete	?FreeBuffer_00c3c370@@YAXPAX@Z	00c3c370	00c3c450	respell_batch CX1_CODAFREE_1: every binder of this spelling is respelt (00c3c450)
+delete	?MixerFree@@YAXPAX@Z	00c3c370	00c775e0	respell_batch CX1_CODAFREE_1: every binder of this spelling is respelt (00c775e0)
+delete	?ReleaseOwnedMemory@@YAXPAX@Z	00c3c370	00c44170	respell_batch CX1_CODAFREE_1: every binder of this spelling is respelt (00c44170)
+delete	?ReleaseStorage@@YAXPAX@Z	00c3c370	00c6a8b0	respell_batch CX1_CODAFREE_1: every binder of this spelling is respelt (00c6a8b0)

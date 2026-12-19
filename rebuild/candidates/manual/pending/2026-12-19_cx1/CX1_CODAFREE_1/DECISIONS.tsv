@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00c3c370	_CodaFree	pdb	the target row's own self is _CodaFree (C linkage, grade toolchain/SDK: the GameCODA SDK Memory.obj body, per the row and engine/CodaMemory.h); one address, one name: the callers' eight different C++ stand-ins were defined by no row	CODEX
+00c3c360	_CodaMalloc	pdb	the target row's own self is _CodaMalloc (same SDK object); row 0x00C3C4E0 called it as a class operator new stand-in	CODEX

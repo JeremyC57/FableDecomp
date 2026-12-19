@@ -1,0 +1,402 @@
+diff --git a/rebuild/src/compiled/00/c3/CListenerState_vectordeletingdestructor_00c3d0f0.cpp b/rebuild/src/compiled/00/c3/CListenerState_vectordeletingdestructor_00c3d0f0.cpp
+index 31894815ea..edda1c610f 100644
+--- a/rebuild/src/compiled/00/c3/CListenerState_vectordeletingdestructor_00c3d0f0.cpp
++++ b/rebuild/src/compiled/00/c3/CListenerState_vectordeletingdestructor_00c3d0f0.cpp
+@@ -2,17 +2,17 @@
+ // Leaf: ??_ECListenerState@@UAEPAXI@Z
+ // Flags: /EHsc
+ // Identity: descriptive owner, proven compiler-helper role; Own vector deleting target flags2 array arm calls compiler EH-vector destructor00bfeed8 with exact stride128, own plain destructor00c3cec0, array cookie count and adjusted allocation pointer; flags1 invokes original custom deallocator00c3c370. Exact target is compiler generated from ordinary virtual destructor plus array new; no hand-written flags/iteration wrapper. Complete original object5868 -> CPooledNode8778 chain proven node full dtor4cf40 final5868store. Listener constructor3cea0 callsnode; dtor3cec0 cleanup40800 thennode4cf40. Full original128-byte typed listener model shared with N310/N311; custom class deallocation declarations bind actual common free address. Inactive original allocator member ownership/name not claimed.
+-// Deallocation: scalar and array class operators inline to the same observed custom allocator routine00c3c370; FreeBlock_00c3c370 is descriptive. This avoids giving one retail callee four incompatible class-operator identities. Original class ownership of allocator APIs remains unproven.
++// Deallocation: scalar and array class operators inline to the same observed custom allocator routine00c3c370; CodaFree is descriptive. This avoids giving one retail callee four incompatible class-operator identities. Original class ownership of allocator APIs remains unproven.
+ // Layout: complete observed bases and typed data preserve retail size. Every unrecovered library type/member name explicit; ordinary C++ new[] makes the actual helper materialize. No applicable shared engine header.
+ #include "fable_compiler.h"
+ #ifndef _MSC_VER
+ #define __forceinline inline
+ #endif
+-void FreeBlock_00c3c370(void*);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+ class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+ class CUnprovenFloat3_00C40970{public:float X,Y,Z;};
+-class CListenerState:public CPooledNode{public:CUnprovenFloat3_00C40970 Vector0C,Vector18;int Integer24,Integer28,Integer2C;float Float30,Float34,Float38;int Integer3C;float Scalar40;int Integer44;float Scalar48,Scalar4C,Scalar50,Scalar54,Scalar58,Scalar5C,Scalar60,Scalar64;int Integer68,Integer6C;unsigned int UnprovenWord70;int Integer74;unsigned long DirtyFlags;void* EffectHandle;CListenerState();virtual ~CListenerState();void SetVector0C(const CUnprovenFloat3_00C40970*);void SetVector18(const CUnprovenFloat3_00C40970*);void SetInteger44(int);void SetInteger6C(int);static FABLE_FORCEINLINE void operator delete(void* p){FreeBlock_00c3c370(p);}static FABLE_FORCEINLINE void operator delete[](void* p){FreeBlock_00c3c370(p);}};
++class CListenerState:public CPooledNode{public:CUnprovenFloat3_00C40970 Vector0C,Vector18;int Integer24,Integer28,Integer2C;float Float30,Float34,Float38;int Integer3C;float Scalar40;int Integer44;float Scalar48,Scalar4C,Scalar50,Scalar54,Scalar58,Scalar5C,Scalar60,Scalar64;int Integer68,Integer6C;unsigned int UnprovenWord70;int Integer74;unsigned long DirtyFlags;void* EffectHandle;CListenerState();virtual ~CListenerState();void SetVector0C(const CUnprovenFloat3_00C40970*);void SetVector18(const CUnprovenFloat3_00C40970*);void SetInteger44(int);void SetInteger6C(int);static FABLE_FORCEINLINE void operator delete(void* p){CodaFree(p);}static FABLE_FORCEINLINE void operator delete[](void* p){CodaFree(p);}};
+ #ifdef _MSC_VER
+ typedef char NodeSize[sizeof(CPooledNode)==12?1:-1];typedef char ParameterSize[sizeof(CListenerState)==128?1:-1];
+ #endif
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp b/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp
+index 28ee117eca..c7cbb04f04 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenBackendAudioSource00C331A0_vectordeletingdestructor_00c33330.cpp
+@@ -2,20 +2,20 @@
+ // Leaf: ??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z
+ // Flags: /EHsc
+ // Identity: descriptive owner, proven compiler-helper role; Own vector deleting target flags2 array arm calls compiler EH-vector destructor00bfeed8 with exact stride64, own plain destructor00c331a0, array cookie count and adjusted allocation pointer; flags1 invokes original custom deallocator00c3c370. Exact target is compiler generated from ordinary virtual destructor plus array new; no hand-written flags/iteration wrapper. Complete original object5868 -> CPooledNode8778 chain proven node full dtor4cf40 final5868store. Additional counted-node5860/RefCount0c -> audio source4f74/seven-word descriptor10..28/Flags2c -> backend source4f84/token30..3f. Counted dtor3c5c0 tailcallsnode; resource33120 cleanup3c450 then counted dtor; backend331a0 cleanup3c720 then resource33120. Descriptor is not WAVEFORMATEX; Format full32-bit incl80000000 and Channels+4, Bytes+c, Data+18 are own observed. Token handle/flags proven OpenAL helper4d9b0.
+-// Deallocation: scalar and array class operators inline to the same observed custom allocator routine00c3c370; FreeBlock_00c3c370 is descriptive. This avoids giving one retail callee four incompatible class-operator identities. Original class ownership of allocator APIs remains unproven.
++// Deallocation: scalar and array class operators inline to the same observed custom allocator routine00c3c370; CodaFree is descriptive. This avoids giving one retail callee four incompatible class-operator identities. Original class ownership of allocator APIs remains unproven.
+ // Layout: complete observed bases and typed data preserve retail size. Every unrecovered library type/member name explicit; ordinary C++ new[] makes the actual helper materialize. No applicable shared engine header.
+ #include "fable_compiler.h"
+ #ifndef _MSC_VER
+ #define __forceinline inline
+ #endif
+-void FreeBlock_00c3c370(void*);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ class CUnprovenLibraryObject_012B5868{public:virtual ~CUnprovenLibraryObject_012B5868();};
+ class CPooledNode:public CUnprovenLibraryObject_012B5868{public:CPooledNode* Prev;CPooledNode* Next;CPooledNode();virtual ~CPooledNode();};
+ class CUnprovenCountedPooledNode_00C3C590:public CPooledNode{public:unsigned int RefCount;CUnprovenCountedPooledNode_00C3C590();virtual ~CUnprovenCountedPooledNode_00C3C590();virtual void Cleanup();};
+ struct CUnprovenAudioDescriptor28{unsigned int Format,Channels,Rate,Bytes,Unproven10,Unproven14;void* Data;};
+ class CUnprovenAudioSource:public CUnprovenCountedPooledNode_00C3C590{public:CUnprovenAudioDescriptor28 Descriptor;unsigned int Flags;CUnprovenAudioSource();virtual ~CUnprovenAudioSource();virtual void Cleanup();virtual int Load(const CUnprovenAudioDescriptor28*);virtual int Read(void*);};
+ struct CUnprovenAudioBackendToken16{unsigned int Handle,Unproven04,Flags,Unproven0C;};
+-class CUnprovenBackendAudioSource_00C331A0:public CUnprovenAudioSource{public:CUnprovenAudioBackendToken16 BackendToken;CUnprovenBackendAudioSource_00C331A0();virtual ~CUnprovenBackendAudioSource_00C331A0();virtual void Cleanup();virtual int Load(const CUnprovenAudioDescriptor28*);static FABLE_FORCEINLINE void operator delete(void* p){FreeBlock_00c3c370(p);}static FABLE_FORCEINLINE void operator delete[](void* p){FreeBlock_00c3c370(p);}};
++class CUnprovenBackendAudioSource_00C331A0:public CUnprovenAudioSource{public:CUnprovenAudioBackendToken16 BackendToken;CUnprovenBackendAudioSource_00C331A0();virtual ~CUnprovenBackendAudioSource_00C331A0();virtual void Cleanup();virtual int Load(const CUnprovenAudioDescriptor28*);static FABLE_FORCEINLINE void operator delete(void* p){CodaFree(p);}static FABLE_FORCEINLINE void operator delete[](void* p){CodaFree(p);}};
+ #ifdef _MSC_VER
+ typedef char ExactDescriptor[sizeof(CUnprovenAudioDescriptor28)==28?1:-1];typedef char ExactSource[sizeof(CUnprovenAudioSource)==48?1:-1];typedef char ExactBackendSource[sizeof(CUnprovenBackendAudioSource_00C331A0)==64?1:-1];
+ #endif
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenObject00c3d8b0_vectordeletingdestructor_00c3d8b0.cpp b/rebuild/src/compiled/00/c3/CUnprovenObject00c3d8b0_vectordeletingdestructor_00c3d8b0.cpp
+index 3c6f08875d..7ea106f92c 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenObject00c3d8b0_vectordeletingdestructor_00c3d8b0.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenObject00c3d8b0_vectordeletingdestructor_00c3d8b0.cpp
+@@ -7,13 +7,13 @@
+ //   destructor 0x00C3D0D0, the class operator delete / delete[] -- both the audio free 0x00C3C370 (inline forwarders).
+ // Shape (family L127): the compiler-generated vector deleting destructor; VC7.1 emits it (rather than an alias of the
+ //   scalar ??_G) only when the TU holds an array new of the class, hence the anchor below.
+-void __cdecl AudioFree(void* block);                   // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ class CUnprovenObject_00c3d8b0 {                          // vtable 0x012B7B88
+ public:
+     CUnprovenObject_00c3d8b0();
+     virtual ~CUnprovenObject_00c3d8b0();                   // 0x00C3D0D0
+-    static void operator delete(void* p) { AudioFree(p); }
+-    static void operator delete[](void* p) { AudioFree(p); }
++    static void operator delete(void* p) { CodaFree(p); }
++    static void operator delete[](void* p) { CodaFree(p); }
+     unsigned char _body[0x1bc - 4];
+ };
+ CUnprovenObject_00c3d8b0::CUnprovenObject_00c3d8b0()
+diff --git a/rebuild/src/compiled/00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910.cpp b/rebuild/src/compiled/00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910.cpp
+index 3b486759e9..cac94b49b7 100644
+--- a/rebuild/src/compiled/00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910.cpp
++++ b/rebuild/src/compiled/00/c3/CUnprovenObject00c3d910_vectordeletingdestructor_00c3d910.cpp
+@@ -7,13 +7,13 @@
+ //   destructor 0x00C3D0E0, the class operator delete / delete[] -- both the audio free 0x00C3C370 (inline forwarders).
+ // Shape (family L127): the compiler-generated vector deleting destructor; VC7.1 emits it (rather than an alias of the
+ //   scalar ??_G) only when the TU holds an array new of the class, hence the anchor below.
+-void __cdecl AudioFree(void* block);                   // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ class CUnprovenObject_00c3d910 {                          // vtable 0x012B5AB0
+ public:
+     CUnprovenObject_00c3d910();
+     virtual ~CUnprovenObject_00c3d910();                   // 0x00C3D0E0
+-    static void operator delete(void* p) { AudioFree(p); }
+-    static void operator delete[](void* p) { AudioFree(p); }
++    static void operator delete(void* p) { CodaFree(p); }
++    static void operator delete[](void* p) { CodaFree(p); }
+     unsigned char _body[0x1dc - 4];
+ };
+ CUnprovenObject_00c3d910::CUnprovenObject_00c3d910()
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp
+index 481af4da22..947b05e0f5 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f74_Close_00c3c450.cpp
+@@ -23,7 +23,7 @@ struct CNotificationManager {
+ 
+ extern CNotificationManager* g_pNotificationManager;       // 0x0143BB5C
+ 
+-void __cdecl FreeBuffer_00c3c370(void* buffer);                     // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ struct CVtable_012b4f74 {
+     virtual void v00();                                    // slot 0: deleting destructor 0x00C33170
+@@ -42,7 +42,7 @@ void CVtable_012b4f74::Close()
+         if (IsRegisteredA() && IsRegisteredB())
+             g_pNotificationManager->Unregister(this);
+         if ((m_state & 2) && m_pBuffer)
+-            FreeBuffer_00c3c370(m_pBuffer);
++            CodaFree(m_pBuffer);
+         m_state = 0;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f74_SetupEventNotification_00c3c4e0.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f74_SetupEventNotification_00c3c4e0.cpp
+index e33f5befee..17725e0d77 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f74_SetupEventNotification_00c3c4e0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f74_SetupEventNotification_00c3c4e0.cpp
+@@ -4,7 +4,7 @@
+ // catalog files this row under CTCHeroStats (propagated); it is slot 2 of the no-RTTI library vtable 0x012B4F74 (the
+ // one the base ctor 0x00C3C3B0 stores; it zeroes this descriptor and the flags), in the 0x00C3xxxx library module, so
+ // the class is named after its vtable. The member name is the catalog's; the real one is unknown.
+-// Callees: the class's operator new @ 0x00C3C360 and operator delete @ 0x00C3C370 (__cdecl statics over two CRT
++// Callees: CodaMalloc @ 0x00C3C360 and CodaFree @ 0x00C3C370 (__cdecl statics over two CRT
+ // imports; the same pair serves `new` of the derived 0x40-byte object in 0x00C3CD00).
+ // Shape: a caller-supplied buffer releases any owned one and clears the "owned" bit (2); without one the owned buffer
+ // is reused when the size matches, else freed and reallocated (-5 on failure); both owning paths share the
+@@ -22,11 +22,10 @@ struct SNotificationDesc {                           // 28 bytes
+     void*         Buffer;                            // +0x18
+ };
+ 
++#include "engine/CodaMemory.h"   // CodaMalloc / CodaFree (the GameCODA SDK Memory.obj names the target rows 0x00C3C360 / 0x00C3C370 define; C linkage)
+ class CVtable_012b4f74 {
+ public:
+     virtual void v00();
+-    static void* __cdecl operator new(unsigned int size);   // 0x00C3C360
+-    static void __cdecl operator delete(void* block);       // 0x00C3C370
+     unsigned char     _pad_0x04[0x0C];
+     SNotificationDesc m_desc;                        // +0x10
+     unsigned long     m_flags;                       // +0x2C
+@@ -41,15 +40,15 @@ long CVtable_012b4f74::SetupEventNotification(const SNotificationDesc* desc)
+             buffer = m_desc.Buffer;
+         } else {
+             if (m_flags & 2)
+-                operator delete(m_desc.Buffer);
+-            buffer = operator new(desc->Size);
++                CodaFree(m_desc.Buffer);
++            buffer = CodaMalloc(desc->Size);
+             if (buffer == 0)
+                 return -5;
+         }
+         m_flags |= 2;
+     } else {
+         if (m_flags & 2)
+-            operator delete(m_desc.Buffer);
++            CodaFree(m_desc.Buffer);
+         m_flags &= ~2;
+     }
+     if (m_desc.Mode == 0x80000000)
+diff --git a/rebuild/src/compiled/00/c4/CBankFile_scalardeletingdestructor_00c4f200.cpp b/rebuild/src/compiled/00/c4/CBankFile_scalardeletingdestructor_00c4f200.cpp
+index dc3788d176..1759ed1f55 100644
+--- a/rebuild/src/compiled/00/c4/CBankFile_scalardeletingdestructor_00c4f200.cpp
++++ b/rebuild/src/compiled/00/c4/CBankFile_scalardeletingdestructor_00c4f200.cpp
+@@ -4,12 +4,12 @@ class CBankFile { public:
+ };
+ 
+ void __fastcall CBankFile_dtor_00c4f220(CBankFile* file);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CBankFile_scalar_deleting_destructor(CBankFile* file, int edx_unused, unsigned int flags)
+ {
+     CBankFile_dtor_00c4f220(file);
+     if (flags & 1)
+-        free_engine(file);
++        CodaFree(file);
+     return file;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
+index 0f303098af..cbd4832d7e 100644
+--- a/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
++++ b/rebuild/src/compiled/00/c4/CMarkedBufferOwner_DestructorExtended_00c44170.cpp
+@@ -23,7 +23,7 @@ typedef void (__stdcall* PFNMARK)(CMarkedBufferOwner*,void*,void*);
+ #include "engine/CEAXListener.h" // +0xe4: the GameCODA CEAXListener (D3); RemoveSource 0x00C5FF60
+ struct CRegistrationContext {unsigned char ContextPrefix[0xe4];CEAXListener* Registrations;};
+ extern CRegistrationContext* gRegistrationContext; //0143bb70
+-void __cdecl ReleaseOwnedMemory(void*); //00c3c370 calls configured free callback
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ struct CMarkedBufferOwner {
+  virtual ~CMarkedBufferOwner(); //slot0 retail00c3cfc0
+  virtual bool IsAllocated(); //slot1 retail00c3cfa0
+@@ -53,6 +53,6 @@ void CMarkedBufferOwner::Close(){
+  }
+  if(Handle&0x2000){
+   if(gRegistrationContext)gRegistrationContext->Registrations->RemoveSource(RegistrationID);
+-  if(OwnedMemory){ReleaseOwnedMemory(OwnedMemory);OwnedMemory=0;}
++  if(OwnedMemory){CodaFree(OwnedMemory);OwnedMemory=0;}
+  }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CircularQueue_Release_00c44550.cpp b/rebuild/src/compiled/00/c4/CircularQueue_Release_00c44550.cpp
+index 4a86a27bac..42879feb73 100644
+--- a/rebuild/src/compiled/00/c4/CircularQueue_Release_00c44550.cpp
++++ b/rebuild/src/compiled/00/c4/CircularQueue_Release_00c44550.cpp
+@@ -11,7 +11,7 @@
+ //   CircularQueue::Allocate 0x00C44360 allocates it).
+ // Shape: the three zero stores are immediates after the free's `add esp,4`.
+ // Label correction: was the July placeholder CMarkedBuffer_00c44550::Release (m_pBlock / m_pCursor / m_pBuffer) calling ClearMarks.
+-void __cdecl FreeBlock_00c3c370(void* block);      // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ class CSoundBuffer;
+ 
+@@ -32,7 +32,7 @@ void CircularQueue::Release()
+ {
+     if (m_capacity) {
+         Clear();
+-        FreeBlock_00c3c370(m_items);
++        CodaFree(m_items);
+         m_items = 0;
+         m_times = 0;
+         m_capacity = 0;
+diff --git a/rebuild/src/compiled/00/c5/CAudioWaveOut_Initialize_00c5d7f0.cpp b/rebuild/src/compiled/00/c5/CAudioWaveOut_Initialize_00c5d7f0.cpp
+index d33d38589c..065b2f1de4 100644
+--- a/rebuild/src/compiled/00/c5/CAudioWaveOut_Initialize_00c5d7f0.cpp
++++ b/rebuild/src/compiled/00/c5/CAudioWaveOut_Initialize_00c5d7f0.cpp
+@@ -36,7 +36,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall waveOutOpen(void** phwo
+ extern "C" __declspec(dllimport) unsigned long __stdcall waveOutPrepareHeader(void* hwo, WAVEHDR_32* pwh, unsigned long cbwh);   // IAT 0x01440484
+ extern "C" __declspec(dllimport) unsigned long __stdcall waveOutWrite(void* hwo, WAVEHDR_32* pwh, unsigned long cbwh);           // IAT 0x01440488
+ void* __cdecl AudioAlloc(unsigned long size);   // 0x00C3C360
+-void __cdecl AudioFree(void* block);            // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void __stdcall WaveOutProc(void* hwo, unsigned int msg, unsigned long instance, unsigned long p1, unsigned long p2);   // 0x00C5D720
+ 
+ struct CAudioWaveOut {
+@@ -78,7 +78,7 @@ bool CAudioWaveOut::Initialize(unsigned long channels, unsigned long bufferBytes
+     Headers = (WAVEHDR_32*)AudioAlloc(BufferCount * sizeof(WAVEHDR_32));
+     if (Headers == 0) {
+         WaveOut = 0;
+-        AudioFree(Buffer);
++        CodaFree(Buffer);
+         Buffer = 0;
+         return false;
+     }
+@@ -95,17 +95,17 @@ bool CAudioWaveOut::Initialize(unsigned long channels, unsigned long bufferBytes
+             Headers[i].reserved = 0;
+             if (waveOutPrepareHeader(WaveOut, &Headers[i], sizeof(WAVEHDR_32)) != 0) {
+                 WaveOut = 0;
+-                AudioFree(Buffer);
++                CodaFree(Buffer);
+                 Buffer = 0;
+-                AudioFree(Headers);
++                CodaFree(Headers);
+                 Headers = 0;
+                 return false;
+             }
+             if (waveOutWrite(WaveOut, &Headers[i], sizeof(WAVEHDR_32)) != 0) {
+                 WaveOut = 0;
+-                AudioFree(Buffer);
++                CodaFree(Buffer);
+                 Buffer = 0;
+-                AudioFree(Headers);
++                CodaFree(Headers);
+                 Headers = 0;
+                 return false;
+             }
+diff --git a/rebuild/src/compiled/00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40.cpp b/rebuild/src/compiled/00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40.cpp
+index c827836108..9fba377f77 100644
+--- a/rebuild/src/compiled/00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40.cpp
++++ b/rebuild/src/compiled/00/c5/CCreatureActionSummonerFlameSlice_scalardeletingdestructor_00c5da40.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z
+ class CCreatureAction_SummonerFlameSlice { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* CCreatureAction_SummonerFlameSlice::ScalarDeletingDestructor(unsigned flags) {
+     this->Dtor();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CWaveOutDevice_Close_00c5d610.cpp b/rebuild/src/compiled/00/c5/CWaveOutDevice_Close_00c5d610.cpp
+index 68ac7bf059..3561fb109c 100644
+--- a/rebuild/src/compiled/00/c5/CWaveOutDevice_Close_00c5d610.cpp
++++ b/rebuild/src/compiled/00/c5/CWaveOutDevice_Close_00c5d610.cpp
+@@ -14,7 +14,7 @@ struct WAVEHDR { unsigned char _body[0x20]; };
+ extern "C" __declspec(dllimport) unsigned int __stdcall waveOutReset(HWAVEOUT device);
+ extern "C" __declspec(dllimport) unsigned int __stdcall waveOutUnprepareHeader(HWAVEOUT device, WAVEHDR* header, unsigned int size);
+ extern "C" __declspec(dllimport) unsigned int __stdcall waveOutClose(HWAVEOUT device);
+-void __cdecl FreeAudioBlock(void* block);          // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ struct CWaveOutDevice {
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+@@ -37,11 +37,11 @@ void CWaveOutDevice::Close()
+         m_headerCount = 0;
+     }
+     if (m_pHeaders != 0) {
+-        FreeAudioBlock(m_pHeaders);
++        CodaFree(m_pHeaders);
+         m_pHeaders = 0;
+     }
+     if (m_pSamples != 0) {
+-        FreeAudioBlock(m_pSamples);
++        CodaFree(m_pSamples);
+         m_pSamples = 0;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp b/rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp
+index 6d44301720..4d9c9bb02e 100644
+--- a/rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp
++++ b/rebuild/src/compiled/00/c5/CWound00c5eca0_Kill_00c5ead0.cpp
+@@ -14,7 +14,7 @@
+ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);                                  // IAT 0x0143FE30
+ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                                      // IAT 0x0143FDE0
+ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long ms); // IAT 0x0143FEAC
+-void __cdecl FreeAudioBlock(void* block);                                                                  // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ struct GUID {
+     unsigned long  Data1;
+@@ -72,15 +72,15 @@ void CWound_00c5eca0::Kill()
+     if (m_pEvents != 0) {
+         for (unsigned long i = 0; i < m_eventCount; ++i)
+             CloseHandle(m_pEvents[i]);
+-        FreeAudioBlock(m_pEvents);
++        CodaFree(m_pEvents);
+         m_pEvents = 0;
+     }
+     if (m_pBlocks != 0) {
+-        FreeAudioBlock(m_pBlocks);
++        CodaFree(m_pBlocks);
+         m_pBlocks = 0;
+     }
+     if (m_pSamples != 0) {
+-        FreeAudioBlock(m_pSamples);
++        CodaFree(m_pSamples);
+         m_pSamples = 0;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp b/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp
+index 07f5c011be..81ba75791c 100644
+--- a/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp
++++ b/rebuild/src/compiled/00/c6/NScriptCQGuildTrainingSkillScript_BeginScript_00c6a8b0.cpp
+@@ -11,7 +11,7 @@
+ struct Configuration {unsigned long Ignored,A,B,C,D,E,F,G,H,I,J;};
+ struct Backend {virtual void Begin()=0;};
+ extern Backend* Backend_0143ccdc;extern int CacheEnabled_0143cce0;
+-void __cdecl ReleaseStorage(void*); //00c3c370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* __cdecl AllocateStorage(unsigned long); //00c3c360
+ struct BufferState {
+  unsigned char BeforeCurrent[0x18];int Current;unsigned char BeforeSaved[4];int Saved;
+@@ -24,7 +24,7 @@ struct BufferState {
+ };
+ bool BufferState::Configure(const Configuration* in){
+  if(CacheEnabled_0143cce0>0&&in->B==B&&in->A==A&&in->C==C&&in->D==D&&in->E==E&&in->F==F)return true;
+- Ready=false;Scratch.Release();if(Allocation){ReleaseStorage(Allocation);Allocation=0;}
++ Ready=false;Scratch.Release();if(Allocation){CodaFree(Allocation);Allocation=0;}
+  A=in->A;B=in->B;C=in->C;D=in->D;E=in->E;F=in->F;G=in->G;H=in->H;I=in->I;J=in->J;
+  Backend_0143ccdc->Begin();
+  if(!ReallocateStateBuffers())return false;
+diff --git a/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp b/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp
+index 86e0578757..70554c2dd1 100644
+--- a/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp
++++ b/rebuild/src/compiled/00/c7/CMixerStream_AllocatePlanes_00c775e0.cpp
+@@ -1,7 +1,7 @@
+ // CMixerStream::AllocatePlanes() -- (re)allocate the stream's three equal byte planes as one zeroed block of 3 * planeSize bytes; false when the allocation fails
+ // Leaf: ?AllocatePlanes@CMixerStream@@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C775E0, length 109 bytes (+ int3 padding), plain `ret`, bool in al.
+-// Callees: the libpk allocator wrappers MixerAlloc 0x00C3C360 / MixerFree 0x00C3C370 (__cdecl, `add esp,4`; both
++// Callees: the libpk allocator wrappers MixerAlloc 0x00C3C360 / CodaFree 0x00C3C370 (__cdecl, `add esp,4`; both
+ // forward to hooks at 0x0139C97C / 0x0139C980). Caller: the software mixer's stream setup at 0x00C6A96F (`mov
+ // ecx,esi`), which tests al and bails out on false.
+ // Library: libpk software mixer (no PDB/RTTI); class and member names are descriptive. The manifest's
+@@ -12,7 +12,7 @@
+ #include <string.h>
+ 
+ void* __cdecl MixerAlloc(unsigned long size);      // 0x00C3C360
+-void __cdecl MixerFree(void* block);               // 0x00C3C370
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ struct CMixerStream {
+     unsigned char _unk00[4];
+@@ -26,7 +26,7 @@ struct CMixerStream {
+ bool CMixerStream::AllocatePlanes()
+ {
+     if (m_pPlaneA != 0) {
+-        MixerFree(m_pPlaneA);
++        CodaFree(m_pPlaneA);
+         m_pPlaneA = 0;
+         m_pPlaneB = 0;
+         m_pPlaneC = 0;
