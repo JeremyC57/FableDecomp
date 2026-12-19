@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a99fd0	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z	00a99fd0	
+00a99fe0	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z	00a99fe0	
+00a9a000	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z	00a9a000	
+00a9cb20	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	00a9cb20	
+00a9cb50	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	00a9cb50	
+00b94f90	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z	00b94f90	

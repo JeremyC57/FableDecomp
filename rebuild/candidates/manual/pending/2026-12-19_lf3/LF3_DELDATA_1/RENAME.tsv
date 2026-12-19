@@ -1,0 +1,7 @@
+old	new	address	note
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z	00a99fd0	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z	00a99fe0	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z	00a9a000	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	00a9cb20	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	00a9cb50	the self (respell_batch)
+?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z	00b94f90	the self (respell_batch)

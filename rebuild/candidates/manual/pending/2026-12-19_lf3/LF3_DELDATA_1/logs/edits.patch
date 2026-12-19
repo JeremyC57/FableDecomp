@@ -1,0 +1,160 @@
+diff --git a/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFile_DeleteData_00a9a000.cpp b/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFile_DeleteData_00a9a000.cpp
+index 26388e63b0..f03e60ac4c 100644
+--- a/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFile_DeleteData_00a9a000.cpp
++++ b/rebuild/src/compiled/00/a9/CCountedPointerC3DAnimFile_DeleteData_00a9a000.cpp
+@@ -1,9 +1,12 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<C3DAnimFile>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<C3DAnimFile*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9A000, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00A99420 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#include "engine/C3DAnimFile.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<C3DAnimFile>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/a9/CCountedPointerC3DMeshFile_DeleteData_00a9cb50.cpp b/rebuild/src/compiled/00/a9/CCountedPointerC3DMeshFile_DeleteData_00a9cb50.cpp
+index 26388e63b0..2519fa926e 100644
+--- a/rebuild/src/compiled/00/a9/CCountedPointerC3DMeshFile_DeleteData_00a9cb50.cpp
++++ b/rebuild/src/compiled/00/a9/CCountedPointerC3DMeshFile_DeleteData_00a9cb50.cpp
+@@ -1,9 +1,12 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<C3DMeshFile>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<C3DMeshFile*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9CB50, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00A9B640 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#include "engine/C3DMeshFile.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<C3DMeshFile>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/a9/CCountedPointerCChunkedFileSuperChunk_DeleteData_00a99fd0.cpp b/rebuild/src/compiled/00/a9/CCountedPointerCChunkedFileSuperChunk_DeleteData_00a99fd0.cpp
+index 26388e63b0..7bf2d066f6 100644
+--- a/rebuild/src/compiled/00/a9/CCountedPointerCChunkedFileSuperChunk_DeleteData_00a99fd0.cpp
++++ b/rebuild/src/compiled/00/a9/CCountedPointerCChunkedFileSuperChunk_DeleteData_00a99fd0.cpp
+@@ -1,9 +1,12 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CChunkedFileSuperChunk>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<CChunkedFileSuperChunk*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A99FD0, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00A98E60 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#include "engine/CChunkedFileSuperChunk.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<CChunkedFileSuperChunk>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/a9/global_DeleteData_00a99fe0.cpp b/rebuild/src/compiled/00/a9/global_DeleteData_00a99fe0.cpp
+index 26388e63b0..973a5e4aff 100644
+--- a/rebuild/src/compiled/00/a9/global_DeleteData_00a99fe0.cpp
++++ b/rebuild/src/compiled/00/a9/global_DeleteData_00a99fe0.cpp
+@@ -1,9 +1,12 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<C3DAnimFileRootChunk>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<C3DAnimFileRootChunk*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A99FE0, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00A99420 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#include "engine/C3DAnimFileRootChunk.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<C3DAnimFileRootChunk>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/a9/global_DeleteData_00a9cb20.cpp b/rebuild/src/compiled/00/a9/global_DeleteData_00a9cb20.cpp
+index 26388e63b0..f6911ec57f 100644
+--- a/rebuild/src/compiled/00/a9/global_DeleteData_00a9cb20.cpp
++++ b/rebuild/src/compiled/00/a9/global_DeleteData_00a9cb20.cpp
+@@ -1,9 +1,12 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<C3DMeshFileRootChunk>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<C3DMeshFileRootChunk*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A9CB20, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00A9B640 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++#define FABLE_RETAIL_CCHUNKEDFILECHUNK
++#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
++#include "engine/C3DMeshFileRootChunk.h"
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<C3DMeshFileRootChunk>::DeleteData(void*);
+diff --git a/rebuild/src/compiled/00/b9/global_DeleteData_00b94f90.cpp b/rebuild/src/compiled/00/b9/global_DeleteData_00b94f90.cpp
+index 26388e63b0..3bfab2612a 100644
+--- a/rebuild/src/compiled/00/b9/global_DeleteData_00b94f90.cpp
++++ b/rebuild/src/compiled/00/b9/global_DeleteData_00b94f90.cpp
+@@ -1,9 +1,10 @@
+-struct AutoTinyVirtualObject
+-// Leaf: DeleteData
+-{
+-    virtual ~AutoTinyVirtualObject();
+-};
+-void __fastcall DeleteData(AutoTinyVirtualObject* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// CCountedPointer<CEngineSceneGrid>::DeleteData(void* data) -- the counted pointer's deleter: `delete static_cast<CEngineSceneGrid*>(data)` through the virtual (scalar deleting) destructor
++// Leaf: ?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B94F90, 11 bytes: test ecx,ecx ; je ; mov eax,[ecx] ; push 1 ; call [eax] ; ret (polymorphic T).
++// Name (LF3 link-first, 2026-12-19): FableWin.pdb ?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z (static __fastcall; one PDB name set, used as proven);
++//   the landed caller 0x00B94540 (Info = new CCPPointerInfo(1, DeleteData, Data)) binds this spelling here; same form as the landed
++//   CCountedPointer<CFontDataBank>::DeleteData 0x009E2960. Was the shared stand-in ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z (17 rows).
++class CEngineSceneGrid { public: virtual ~CEngineSceneGrid(); };   // no shared header: only the polymorphic root the deleter needs (vtable slot 0)
++#include "engine/CCountedPointer.h"
++
++template void FABLE_FASTCALL CCountedPointer<CEngineSceneGrid>::DeleteData(void*);

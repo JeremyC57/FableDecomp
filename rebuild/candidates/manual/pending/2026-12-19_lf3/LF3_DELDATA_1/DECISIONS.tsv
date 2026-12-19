@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+00a99fd0	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z	pdb	FableWin.pdb static __fastcall deleter (one PDB name set, used as proven); landed caller 0x00A98E60 binds it here	A
+00a99fe0	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z	pdb	FableWin.pdb static __fastcall deleter (one PDB name set, used as proven); landed caller 0x00A99420 binds it here	A
+00a9a000	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z	pdb	FableWin.pdb static __fastcall deleter (one PDB name set, used as proven); landed caller 0x00A99420 binds it here	A
+00a9cb20	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	pdb	FableWin.pdb static __fastcall deleter (one PDB name set, used as proven); landed caller 0x00A9B640 binds it here	A
+00a9cb50	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	pdb	FableWin.pdb static __fastcall deleter (one PDB name set, used as proven); landed caller 0x00A9B640 binds it here	A
+00b94f90	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z	pdb	FableWin.pdb static __fastcall deleter (one PDB name set, used as proven); landed caller 0x00B94540 binds it here	A

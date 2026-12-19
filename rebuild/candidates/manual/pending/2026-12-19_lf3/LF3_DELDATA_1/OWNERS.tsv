@@ -1,0 +1,7 @@
+address	leaf
+00a99fd0	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+00a99fe0	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
+00a9a000	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
+00a9cb20	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
+00a9cb50	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
+00b94f90	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z

@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+00a99fe0	CCountedPointer<C3DAnimFileRootChunk>	DeleteData	DeleteViaVtable0_00a99fe0	_global
+00a9cb20	CCountedPointer<C3DMeshFileRootChunk>	DeleteData	DeleteViaVtable0_00a9cb20	_global
+00b94f90	CCountedPointer<CEngineSceneGrid>	DeleteData	DeleteViaVtable0_00b94f90	_global
