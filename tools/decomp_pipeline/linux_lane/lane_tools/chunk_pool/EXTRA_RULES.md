@@ -1162,6 +1162,12 @@ its own vftable. Scope: destructors only. Other home changes (an in-class body m
 the ~233 held vftable-slot ??_G rows keep their own hold.
 
 ## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
+**Status: PENDING coordinator verification** (owner, after this was written: "Just be sure before you apply the rule"). No home-change kit outside the granted pilot slots gates until main sends "RULE 3 CONFIRMED". Before confirming, main must:
+(i) land the 9 granted pilot homes (2, 7, 12-18) as ordinary kits and check each one's shape;
+(ii) re-grade every pilot home and every copy and caller row at HEAD after the census;
+(iii) classify each landed home's shape from its stage diff; homes 5-6 are explicit instantiations and are not evidence;
+(iv) link home, copy and caller objects without /FORCE:MULTIPLE (zero LNK2005, callers bound to the home).
+**Scope limit, binding even after confirmation:** a home change may retire only copies that comdat_cmp reads IDENTICAL to the home (selection, bytes, relocation names), as every pilot copy was. A copy that differs from the retail target is the owner's "different classes, differing -> each class's own version" case: find its own address and name, never collapse it into the home.
 Owner: "What if we consider it a 19 pilot instead of 20 and try it now", then "If you believe the 9 are enough to prove it, then approve".
 Evidence: 10 of the 19 pilot homes landed (1 0x004AB000, 3 0x00660848, 4 0x00658301, 5 0x00F06370, 6 0x00D9D8F0, 8 0x0056A860,
 9 0x0056A880, 10 0x00639B70, 11 0x0048DA30, 19 0x004AA8B0), every one through the full gate. No later fix or revert touched any of them.
