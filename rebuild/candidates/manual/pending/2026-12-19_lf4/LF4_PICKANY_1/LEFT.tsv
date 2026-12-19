@@ -1,0 +1,4 @@
+owner	target	X	P	reason
+00702280	00702280	?CTCQuestCard_IsCore@@YI_NPAVCTCQuestCard@@@Z	?IsCore@CTCQuestCard@@QBE_NXZ	header policy: gains SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h); SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+00766050	00766050	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NJ@Z	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	objeq_rename and leafeq fail: OBJEQ_RENAME FAIL (1 map lines, 10 sections, 41 symbols)
+007660c0	007660c0	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NJ@Z	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	objeq_rename and leafeq fail: OBJEQ_RENAME FAIL (1 map lines, 10 sections, 41 symbols)
