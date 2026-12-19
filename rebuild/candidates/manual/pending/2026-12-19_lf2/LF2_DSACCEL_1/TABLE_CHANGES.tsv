@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAUDSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5daa0	00c5db40	LF2_DSACCEL_1: the caller 0x00C5DB40 now spells the parameter by the dsound.h tag (as dsEnumDevices 0x00C5E220)
+add	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5daa0	00c5db40	LF2_DSACCEL_1: the callback row self, passed by 0x00C5DB40

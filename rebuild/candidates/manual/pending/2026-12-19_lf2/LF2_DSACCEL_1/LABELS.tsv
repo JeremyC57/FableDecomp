@@ -1,0 +1,2 @@
+address	name	evidence
+00c5daa0	CDSoundAccelerationQuery::FindDeviceInterfaceCallback	LF2_DSACCEL_1: the enumeration callback the landed 0x00C5DB40 FindDeviceInterface passes (DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA::Callback); descriptive

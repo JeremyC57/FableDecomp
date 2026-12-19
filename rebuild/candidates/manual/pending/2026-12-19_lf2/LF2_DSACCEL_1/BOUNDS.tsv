@@ -1,0 +1,2 @@
+start	length	name	evidence
+00c5daa0	129	CDSoundAccelerationQuery::FindDeviceInterfaceCallback	LF2_DSACCEL_1: callback pointer stored by the landed 0x00C5DB40; 129 bytes to the last `ret 8`, then int3 padding / 0x00C5DB30
