@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0.cpp	7eec9ad4d2dd6ac8f3aaa7b4d5e1c3367b2f9d02	164	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FO_1/stage/rebuild/src/compiled/00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0.cpp	new row source	
+rebuild/tests/00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0_test.cpp	7423a77317bd94b35b21e11295a9b0887c0fe456	76	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FO_1/stage/rebuild/tests/00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0_test.cpp	new row test	
+rebuild/include/engine/NScript_CV_FishingCompetitionScript.h	16767442f56a993a6c61cef8a3b742d0d752d16d	92	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FO_1/stage/rebuild/include/engine/NScript_CV_FishingCompetitionScript.h	replace	5a7f461103750ba6d37435964de3b8a55c9fabe5
