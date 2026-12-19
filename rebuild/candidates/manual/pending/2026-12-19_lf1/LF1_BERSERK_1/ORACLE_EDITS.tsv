@@ -1,0 +1,2 @@
+address	field	old	new
+0078bef0	name	CTCShotDefinitionBase::CanBeHitByMeleeStrike	CTCBerserk::CanBerserkBlock

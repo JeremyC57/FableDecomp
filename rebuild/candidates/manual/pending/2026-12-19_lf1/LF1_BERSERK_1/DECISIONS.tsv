@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0078bef0	?CanBerserkBlock@CTCBerserk@@QBE_NXZ	pdb	Ego_r.pdb 0x00792F50 + FableWin.pdb 0x0267ACC0, right after the landed GetWeaponTrailAttack / GetWeaponTrailKnockDown in both PDBs and in retail	A

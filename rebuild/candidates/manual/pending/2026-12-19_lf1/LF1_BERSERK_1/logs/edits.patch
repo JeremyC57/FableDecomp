@@ -1,0 +1,65 @@
+diff --git a/rebuild/include/engine/CTCBerserk.h b/rebuild/include/engine/CTCBerserk.h
+index 64a7e6a4f4..c64b3bd9fb 100644
+--- a/rebuild/include/engine/CTCBerserk.h
++++ b/rebuild/include/engine/CTCBerserk.h
+@@ -22,6 +22,12 @@ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_BERSERK
+ long GetWeaponTrailAttack() const;                                       // 0x0078BED0
+ long GetWeaponTrailKnockDown() const;                                    // 0x0078BEE0
+ #endif
++#ifdef FABLE_RETAIL_CTCBERSERK_CANBERSERKBLOCK
++ // LF1 opt-in (link-first, row 0x0078BEF0): Ego_r.pdb 0x00792F50 / FableWin.pdb 0x0267ACC0 ?CanBerserkBlock@CTCBerserk@@QBE_NXZ, right after
++ // the two weapon-trail getters (`mov eax,[ecx+68h] ; mov al,[eax+180h] ; ret`: PDef->CanBlockWhileBerserked). Declaration only.
++public:
++bool CanBerserkBlock() const;                                            // 0x0078BEF0
++#endif
+ #ifdef FABLE_RETAIL_CTCBERSERK_INITABILITY_PASS29
+ public: void InitAbility();
+ #endif
+diff --git a/rebuild/src/compiled/00/78/CTCShotDefinitionBase_CanBeHitByMeleeStrike_0078bef0.cpp b/rebuild/src/compiled/00/78/CTCShotDefinitionBase_CanBeHitByMeleeStrike_0078bef0.cpp
+index 436fda109a..634d5c6fac 100644
+--- a/rebuild/src/compiled/00/78/CTCShotDefinitionBase_CanBeHitByMeleeStrike_0078bef0.cpp
++++ b/rebuild/src/compiled/00/78/CTCShotDefinitionBase_CanBeHitByMeleeStrike_0078bef0.cpp
+@@ -1,24 +1,20 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x180 of the object at +0x68
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0078BEF0, oracle length 10 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 0x68] ; mov al, byte ptr [eax + 0x180] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x180];
+-    unsigned char m_value;                 // +0x180
+-};
++// CTCBerserk::CanBerserkBlock -- LF1 link-first respell (group 1)
++// Leaf: ?CanBerserkBlock@CTCBerserk@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0078BEF0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb 0x00792F50 + FableWin.pdb 0x0267ACC0 ?CanBerserkBlock@CTCBerserk@@QBE_NXZ, right after the landed GetWeaponTrailAttack / GetWeaponTrailKnockDown 0x0078BED0 / 0x0078BEE0 in both PDB orders (PDef +0x68 -> CSpecialAbilitiesBerserkDef::CanBlockWhileBerserked +0x180).
++//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
++#include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_CTCBERSERK_HIT_EFFECT
++#define FABLE_RETAIL_CTCBERSERK_CANBERSERKBLOCK
++#include "engine/CTCBerserk.h"
++#include "engine/CSpecialAbilitiesBerserkDef.h"
+ 
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x68];
+-    CTarget* m_object;                     // +0x68
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++bool CTCBerserk::CanBerserkBlock() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PDef->CanBlockWhileBerserked;
++}

@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+007bee20	?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ	pdb	Ego_r.pdb 0x007BDD00 + FableWin.pdb 0x026FBA40; body reads CThingShotDef::IsBlockable through PShotDef	A
