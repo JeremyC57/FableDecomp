@@ -1,0 +1,5 @@
+0059b6c2.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 0059b6bc.obj
+0059b6c8.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 0059b6bc.obj
+0059b6ce.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 0059b6bc.obj
+0059b6d4.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 0059b6bc.obj
+0059b6da.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 0059b6bc.obj

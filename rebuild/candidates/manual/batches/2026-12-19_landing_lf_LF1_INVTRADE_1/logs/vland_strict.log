@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0059b6bc   MATCH            PASS   GetSellItemIconString
+0059b6c2   MATCH            PASS   GetSellItemDescriptionString
+0059b6c8   MATCH            PASS   GetBuyItemIconString
+0059b6ce   MATCH            PASS   GetBuyItemDescriptionString
+0059b6d4   MATCH            PASS   GetWantedItemIconString
+0059b6da   MATCH            PASS   GetWantedItemDescriptionString
+
+WINS: 6
+  0059b6bc MATCH CTCInventoryTrade::?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+  0059b6c2 MATCH CTCInventoryTrade::?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+  0059b6c8 MATCH CTCInventoryTrade::?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+  0059b6ce MATCH CTCInventoryTrade::?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+  0059b6d4 MATCH CTCInventoryTrade::?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+  0059b6da MATCH CTCInventoryTrade::?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ

@@ -1,0 +1,6 @@
+?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ

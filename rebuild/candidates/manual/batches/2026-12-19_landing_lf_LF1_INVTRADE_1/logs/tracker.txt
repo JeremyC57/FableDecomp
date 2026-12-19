@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0059b6bc	split_fixable	->	agree_pdb	1	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+MOVE	0059b6c2	split_fixable	->	agree_pdb	1	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+MOVE	0059b6c8	split_fixable	->	agree_pdb	1	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+MOVE	0059b6ce	split_fixable	->	agree_pdb	1	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+MOVE	0059b6d4	split_fixable	->	agree_pdb	1	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+MOVE	0059b6da	split_fixable	->	agree_pdb	1	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

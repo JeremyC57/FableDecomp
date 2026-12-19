@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 87 landed candidate objects
+orphan check: symbol cache 87 hits, 0 compiled ($S/orphan_cache)
+  ?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared

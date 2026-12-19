@@ -81,6 +81,18 @@ public:
     void ApplyHairCard(const CHairCardDef& hairCard);                              // 0x0059D9C2 QAEXABVCHairCardDef@@@Z
     void ApplyTattooCard(long itemDefIndex);                                       // 0x005AD305 QAEXJ@Z
     void RefreshDescriptions();                                                    // 0x005AE6AF QAEXXZ
+#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
+    // Opt-in (LF1 link-first, 2026-12-19, rows 0x0059B6BC..0x0059B6DA): Ego_r.pdb (0x00607D8A..0x00607DA8, 6 bytes apart, as retail) and
+    // FableWin.pdb ?Get<Sell|Buy|Wanted>Item<Icon|Description>String@CTCInventoryTrade@@SIABVCCharString@@XZ (public static), out of line in
+    // the trade TU, each returning one of the TU's anonymous-namespace UI name strings (SELL_ITEM_ICON_STRING 0x013B8B88 ..). Declarations only.
+public:
+    static const CCharString& FABLE_FASTCALL GetSellItemIconString();             // 0x0059B6BC
+    static const CCharString& FABLE_FASTCALL GetSellItemDescriptionString();      // 0x0059B6C2
+    static const CCharString& FABLE_FASTCALL GetBuyItemIconString();              // 0x0059B6C8
+    static const CCharString& FABLE_FASTCALL GetBuyItemDescriptionString();       // 0x0059B6CE
+    static const CCharString& FABLE_FASTCALL GetWantedItemIconString();           // 0x0059B6D4
+    static const CCharString& FABLE_FASTCALL GetWantedItemDescriptionString();    // 0x0059B6DA
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
     virtual void RemoveItemFromInventory(long itemDefIndex, long count);           // slot 79 0x0059C747 (UAEXJJ@Z override)
 #endif
