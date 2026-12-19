@@ -7816,7 +7816,6 @@ __SEH_epilog	004013c7	00401312
 __SEH_prolog	0040138c	00401312
 ___rtc_taa	01369060	00401312
 ___rtc_tzz	01369160	00401312
-?FileInstallerSingletonRelease@@YIXXZ	00406df0	00401b80
 ?Uninitialise@CThreadedFileManager@@QAEXXZ	0098e0d0	00401b80
 ?UninitializeStreamingFontTextureCache@@YIXXZ	009a1660	00401b80
 ?g_BankFileManager@@3UCBankFileManager@@A	013ca79c	00401b80
@@ -46134,3 +46133,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetSafeSectorSize@CAFile@@SIJXZ	00997b30	00502170
 ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	0082fec0	0082fec0
 ?IsBusy@CTexture@@QBE_NXZ	009f9d50	009f9d50
+?Release@CUserProfileManager@@SIXXZ	00406df0	00401b80

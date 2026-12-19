@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00401b80   WARN SHARED_HEADER_AVAILABLE CGame (engine/CGame.h)
+00401b80   WARN SHARED_HEADER_AVAILABLE CBankFileManager (engine/CBankFileManager.h)
+00401b80   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00401b80   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+00401b80   RELOCATION_MATCH PASS   GFUninitialise
+
+WINS: 1
+  00401b80 RELOCATION_MATCH _global::?GFUninitialise@@YAXXZ

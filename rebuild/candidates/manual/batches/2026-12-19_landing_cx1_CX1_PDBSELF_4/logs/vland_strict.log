@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00406df0   RELOCATION_MATCH PASS   Release
+
+WINS: 1
+  00406df0 RELOCATION_MATCH _global::?Release@CUserProfileManager@@SIXXZ

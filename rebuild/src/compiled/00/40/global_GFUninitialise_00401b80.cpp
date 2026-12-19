@@ -1,5 +1,5 @@
 // _global::GFUninitialise() -- engine shutdown: tear the global services down in reverse start-up order, ending with a tail call into the engine-side manager's Uninitialise
-// Leaf: GFUninitialise
+// Leaf: ?GFUninitialise@@YAXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00401B80, 64 bytes. Callees: CGame::Uninitialise
 // 0x00412F60 (on GGame 0x013B83D0; tail-jumps to CInitBaseClass::Uninitialise 0x0099A360), file-installer singleton Release 0x00406DF0,
 // CBankFileManager::Close 0x009A7990 (global 0x013CA79C), GFGetSystemManager 0x009A4EC0 ->
@@ -41,14 +41,15 @@ extern CGame GGame;                               // 0x013B83D0 (Ego_r / FableWi
 extern CBankFileManager g_BankFileManager;        // 0x013CA79C
 extern CThreadedFileManager g_ThreadedFileManager;   // 0x013BC870
 
-void __fastcall FileInstallerSingletonRelease();              // 0x00406DF0
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
+#include "engine/CUserProfileManager.h"                     // CX1: 0x00406DF0 is Ego_r.pdb / FableWin.pdb ?Release@CUserProfileManager@@SIXXZ
 CSystemManager* __fastcall GFGetSystemManager();             // 0x009A4EC0
 void __fastcall UninitializeStreamingFontTextureCache();     // 0x009A1660
 
 void __cdecl GFUninitialise()
 {
     GGame.Uninitialise();
-    FileInstallerSingletonRelease();
+    CUserProfileManager::Release();
     g_BankFileManager.Close();
     GFGetSystemManager()->Uninitialise();
     g_ThreadedFileManager.Uninitialise();

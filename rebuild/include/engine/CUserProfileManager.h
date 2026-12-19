@@ -100,6 +100,12 @@ public:
     unsigned char _pad_tut_d8[0x140-0xd8];
 #endif
     static CUserProfileManager& __fastcall Get();                         // 0x0040D2A0
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
+    // Opt-in (CX1, row 0x00406DF0): Ego_r.pdb 0x00405E00 / FableWin.pdb ?Release@CUserProfileManager@@SIXXZ (static __fastcall, no arguments), out
+    // of line in retail at 0x00406DF0 (drops the static counted pointer 0x013B7D4C; between ClampResolution 0x00406D90 and CreateSaveGame
+    // 0x00406E30, as in Ego_r). Declaration only.
+    static void __fastcall Release();                                     // 0x00406DF0
+#endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
     // NF235 opt-in (2026-11-22, q12656; row 0x00496070 ~ the CFrontendGameComponent ctor, which expands CFrontendGameComponent::LoadProfile
     // 0x00494410): Ego_r.pdb + FableWin.pdb ?GetDefaultProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ (0x004065D0) and
