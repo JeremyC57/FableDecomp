@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/ca/libvorbis_floor1inverse1_00ca3150_test.cpp: new local class Info (no shared header)
+NOTE	rebuild/tests/00/ca/libvorbis_floor1inverse1_00ca3150_test.cpp: new local class Look (no shared header)

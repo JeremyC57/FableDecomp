@@ -415426,6 +415426,14 @@ $catalog = @(
         TestSource = '00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp'
         PassPattern = '00d9d650_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ca3150'
+        Module = 'libvorbis'
+        Source = '00/ca/libvorbis_floor1inverse1_00ca3150.cpp'
+        TestSource = '00/ca/libvorbis_floor1inverse1_00ca3150_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /TC /Gr'
+        PassPattern = '00ca3150_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

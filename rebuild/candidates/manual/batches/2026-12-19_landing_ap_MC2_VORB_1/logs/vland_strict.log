@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ca3150   RELOCATION_MATCH PASS   floor1_inverse1
+
+WINS: 1
+  00ca3150 RELOCATION_MATCH libvorbis::@floor1_inverse1@8
