@@ -1,0 +1,2 @@
+start	length	name	evidence
+00b11c70	1603	NParticleEngine::CPSCEmitterGeneric::Update	MC2_EM_1: the CPSCBase::Update slot of the CPSCEmitterGeneric vtable (ptr 0x012A0050); FableWin.pdb + Ego_r.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
