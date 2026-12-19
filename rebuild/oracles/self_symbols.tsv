@@ -17227,7 +17227,7 @@ address	symbol	status	leaf_given
 009a4f20	?ProcessWindowMessages@CSystemManager@@AAEXXZ	RELOCATION_MATCH	?ProcessWindowMessages@CSystemManager@@AAEXXZ
 009a5000	?IsMouseButton4Pressed@CSystemManager@@QAE_NXZ	MATCH	GetCanItemBeQuickAssigned
 009a5270	?SetAsActive@CSystemManager@@AAEX_N@Z	MATCH	?SetAsActive@CSystemManager@@AAEX_N@Z
-009a52b0	?Hook@T@@QAEXXZ	MATCH	OnPreDeviceReset
+009a52b0	?OnPreDeviceReset@CSystemManager@@QAEXXZ	MATCH	?OnPreDeviceReset@CSystemManager@@QAEXXZ
 009a52f0	?InitGUIDFromName@CSystemManager@@AAEXPBD@Z	MATCH	?InitGUIDFromName@CSystemManager@@AAEXPBD@Z
 009a5340	?InitApplicationName@CSystemManager@@AAEXXZ	RELOCATION_MATCH	?InitApplicationName@CSystemManager@@AAEXXZ
 009a5490	?InitSystemColours@CSystemManager@@AAEXXZ	RELOCATION_MATCH	?InitSystemColours@CSystemManager@@AAEXXZ
@@ -31498,3 +31498,4 @@ address	symbol	status	leaf_given
 00401374		LIBRARY_MATCH	__matherr
 00c5daa0	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	RELOCATION_MATCH	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
 00401377		LIBRARY_MATCH	__setargv
+009a52c0	?OnPostDeviceReset@CSystemManager@@QAE_NXZ	RELOCATION_MATCH	?OnPostDeviceReset@CSystemManager@@QAE_NXZ

@@ -186,6 +186,15 @@ public:
  // after GFGetSystemManager 0x009A4EC0 and passes it to DirectInput8Create). Body descriptive (the PDB keeps no source). No layout change.
  HINSTANCE__* GetWinInstanceHandle(){return WinInstanceHandle;}
 #endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_SELFROWS_HP_G1PP2_1
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x009A52B0: ?OnPreDeviceReset@CSystemManager@@QAEXXZ
+public:
+    void OnPreDeviceReset();
+    // row 0x009A52C0: ?OnPostDeviceReset@CSystemManager@@QAE_NXZ
+public:
+    bool OnPostDeviceReset();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(100, sizeof(CSystemManager)==0x180);
 CSystemManager* __fastcall GFGetSystemManager();

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009a52b0   MATCH            PASS   OnPreDeviceReset
+009a52c0   MATCH            PASS   OnPostDeviceReset
+
+WINS: 2
+  009a52b0 MATCH _gapscan::?OnPreDeviceReset@CSystemManager@@QAEXXZ
+  009a52c0 MATCH _global::?OnPostDeviceReset@CSystemManager@@QAE_NXZ

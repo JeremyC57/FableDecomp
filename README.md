@@ -103,7 +103,7 @@ parity, coverage, and naming reports:
 | Reconstruction | Landed byte-matching genuine C++, original catalog | 49,570 (100.00%) |
 | Reconstruction | Retail function bytes reproduced by genuine C++ | 10,177,160 (99.76%) |
 | Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 358 |
-| Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 455 |
+| Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 456 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |
 | Reconstruction | — of the `toolchain_library` rows, third-party vendor code rebuilt from unmodified source (`// Vendor-library:`) | 13 |
 | Reconstruction | — landed hand-written rows the unmodified vendor build also proves (`// Vendor-proof:` line) | 604 |

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009a52b0	split_fixable	->	agree_pdb	1	?OnPreDeviceReset@CSystemManager@@QAEXXZ
+MOVE	009a52c0	split_fixable	->	agree_pdb	1	?OnPostDeviceReset@CSystemManager@@QAE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

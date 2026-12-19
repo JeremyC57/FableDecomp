@@ -1,0 +1,2 @@
+?OnPostDeviceReset@CSystemManager@@QAE_NXZ
+?OnPreDeviceReset@CSystemManager@@QAEXXZ
