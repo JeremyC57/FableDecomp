@@ -58794,3 +58794,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ed1780	NScript::CV_SingingStonesScript::CManWithDoorName::GetParentScript	NScript::CV_SingingStonesScript::CManWithDoorName	unknown	undefined	0		0			discovered	function_partition							
 00ed1790	NScript::CV_SingingStonesScript::CManWithDoorName::Init	NScript::CV_SingingStonesScript::CManWithDoorName	unknown	undefined	0		0			discovered	function_partition							
 00ed39a0	NScript::CV_SingingStonesScript::Alloc	NScript::CV_SingingStonesScript	unknown	undefined	0		0			discovered	function_partition							
+00b11c70	NParticleEngine::CPSCEmitterGeneric::Update	NParticleEngine::CPSCEmitterGeneric	unknown	undefined	0		0			discovered	function_partition							

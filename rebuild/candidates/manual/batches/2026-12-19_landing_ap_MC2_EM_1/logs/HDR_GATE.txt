@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_Update_00b11c70_test.cpp: new local class Model (no shared header)
+NOTE	rebuild/tests/00/b1/CPSCEmitterGeneric_CalcIsFinishedGeneratingParticles_00b10220_test.cpp: new local class EmitterModel (no shared header)

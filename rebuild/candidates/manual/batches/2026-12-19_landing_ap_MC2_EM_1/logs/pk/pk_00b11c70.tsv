@@ -1,0 +1,6 @@
+# leaf ?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentEmitter@CParticleSystem@NParticleEngine@@QBEABVCParticleEmitter@2@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+NOADDR	NOADDR	-	-	static	55	-	n	n	?RoundToDecimals@@YAMMJ@Z
+NOADDR	NOADDR	-	-	static	21	-	n	n	?GetUnitFloat@NParticleEngine@@YAMABKM@Z

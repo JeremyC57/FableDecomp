@@ -20547,7 +20547,7 @@ address	symbol	status	leaf_given
 00b0f9f0	?_M_insert_overflow@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@
 00b0fb40	?Insert@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEXABKABV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@Z	RELOCATION_MATCH	?Insert@?$CVectorMap@
 00b0fbe0	?GetComponentCost@CPSCEmitterGeneric@@QAEXHHHH@Z	MATCH	GetComponentCost
-00b10220	?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@@QBE_NXZ	RELOCATION_MATCH	CalcIsFinishedGeneratingParticles
+00b10220	?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ	RELOCATION_MATCH	?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ
 00b102c0	?GetRandomRadius@CPSCEmitterGeneric@@QBEMPAK@Z	RELOCATION_MATCH	GetRandomRadius
 00b109b0	?GetApproximateSplineLength@CPSCEmitterGeneric@NParticleEngine@@UAEMXZ	RELOCATION_MATCH	vfunc_31
 00b12ef0	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
@@ -31317,3 +31317,4 @@ address	symbol	status	leaf_given
 00ed1780	?GetParentScript@CManWithDoorName@CV_SingingStonesScript@NScript@@UBEPAVCScriptBase@@XZ	RELOCATION_MATCH	?GetParentScript@CManWithDoorName@CV_SingingStonesScript@NScript@@UBEPAVCScriptBase@@XZ
 00ed1790	?Init@CManWithDoorName@CV_SingingStonesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CManWithDoorName@CV_SingingStonesScript@NScript@@EAEXXZ
 00ed39a0	?Alloc@CV_SingingStonesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_SingingStonesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00b11c70	?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	RELOCATION_MATCH	?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z

@@ -415616,6 +415616,13 @@ $catalog = @(
         TestSource = '00/ed/NScriptCVSingingStonesScript_Alloc_00ed39a0_test.cpp'
         PassPattern = '00ed39a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00b11c70'
+        Module = 'NParticleEngine::CPSCEmitterGeneric'
+        Source = '00/b1/NParticleEngineCPSCEmitterGeneric_Update_00b11c70.cpp'
+        TestSource = '00/b1/NParticleEngineCPSCEmitterGeneric_Update_00b11c70_test.cpp'
+        PassPattern = '00b11c70_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

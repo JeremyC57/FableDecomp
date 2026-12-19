@@ -1,6 +1,8 @@
+// Behaviour test for 0x00B10220 NParticleEngine::CPSCEmitterGeneric::CalcIsFinishedGeneratingParticles (model of the row's logic, a
+// file-local EmitterModel with the row's offsets: LifeTimer +0x28, UseEmitterLifeSecs bit 23 of +0x30, EmitterLifeSecs +0x40).
 #include "fable_compiler.h"
 #include <cstdio>
-struct CPSCEmitterGeneric { unsigned char _pad00[0x28]; long m_particlesGenerated; unsigned char _pad2c[4]; unsigned long m_flags; unsigned char _pad34[0xc]; unsigned long m_packedLifetime; bool CalcIsFinishedGeneratingParticles() const; };
+struct EmitterModel { unsigned char _pad00[0x28]; long m_particlesGenerated; unsigned char _pad2c[4]; unsigned long m_flags; unsigned char _pad34[0xc]; unsigned long m_packedLifetime; bool CalcIsFinishedGeneratingParticles() const; };
 static long g_clock = 0;
 namespace NParticleEngine { long __fastcall GetTickRate() { return g_clock; } }
 #include "engine/GFFloatToLongNear.h"
@@ -11,7 +13,7 @@ static FABLE_FORCEINLINE float RoundToDecimals(float value, long decimals)
     float scaled = value * scale;
     return GFFloatToLongNear(scaled) / scale;
 }
-bool CPSCEmitterGeneric::CalcIsFinishedGeneratingParticles() const
+bool EmitterModel::CalcIsFinishedGeneratingParticles() const
 {
     float elapsed = (float)NParticleEngine::GetTickRate();
     if (m_flags & 0x800000)
@@ -25,7 +27,7 @@ bool CPSCEmitterGeneric::CalcIsFinishedGeneratingParticles() const
 }
 int main()
 {
-    CPSCEmitterGeneric e = {}; e.m_flags = 0; e.m_particlesGenerated = 1000; e.m_packedLifetime = 0x7fff; g_clock = 1;
+    EmitterModel e = {}; e.m_flags = 0; e.m_particlesGenerated = 1000; e.m_packedLifetime = 0x7fff; g_clock = 1;
     bool ok = !e.CalcIsFinishedGeneratingParticles();                 // not lifetime-limited
     e.m_flags = 0x800000; ok = ok && e.CalcIsFinishedGeneratingParticles();   // 1000 > 300*1
     g_clock = 4; ok = ok && !e.CalcIsFinishedGeneratingParticles();            // 1000 > 1200 is false

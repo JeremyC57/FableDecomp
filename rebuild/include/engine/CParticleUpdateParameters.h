@@ -56,6 +56,12 @@ public:
   return false;
  }
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_GETUPDATEPARAMDESC
+ // Opt-in (MC2, row 0x00B11C70 CPSCEmitterGeneric::Update): FableWin.pdb / Ego_r.pdb
+ // ?GetUpdateParamDesc@?$CParticleUpdateParameters@KK@NParticleEngine@@QBE_NAAV?$CParticleUpdateParamDesc@KK@2@ABK@Z (out of line,
+ // 0x00B15B50). Declaration only: no layout change.
+ bool GetUpdateParamDesc(CParticleUpdateParamDesc<K,V>& desc,const K& key)const;
+#endif
  CVectorMap<K,C3DVector,CParticleUpdateCCompareVector<K> > VectorParams;
  CVectorMap<K,CParticleUpdateParamDesc<K,V>,CParticleUpdateCCompareParamDesc<K> > UpdateParams;
 };

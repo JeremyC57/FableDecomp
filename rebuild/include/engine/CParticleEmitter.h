@@ -102,6 +102,12 @@ public:
  bool IsDead() const { return Dead; }
  void Kill();                                                          // 0x00AEE8C0
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_ISPARTICLECREATIONDISABLED
+ // Opt-in (MC2, row 0x00B11C70 CPSCEmitterGeneric::Update): FableWin.pdb / Ego_r.pdb
+ // ?IsParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QBE_NXZ (inline in retail: bit 6 of the +0x40 word,
+ // `mov al,[edx+40h] ; shr al,6 ; test al,1` at 0x00B1218B). No layout change.
+ bool IsParticleCreationDisabled() const { return ParticleCreationDisabled; }
+#endif
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_UPDATE
  bool IsEmitter2D()const{return Emitter2D;}
  void Update();

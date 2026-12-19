@@ -87,6 +87,16 @@ private:
     float GetRandomRadius(unsigned long* seed) const;                                  // 0x00B102C0
     void GenerateParticle(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, float creationTime);
 #endif
+#ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_UPDATE
+ // Opt-in (MC2, row 0x00B11C70): FableWin.pdb / Ego_r.pdb
+ // ?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z (the CPSCBase slot)
+ // and the private ?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ (out of line, 0x00B10220).
+ // Declarations only: no layout change.
+public:
+    virtual void Update(CParticleSystem& system, const CParticleUpdateParameters<unsigned long, unsigned long>& params, bool& alive);
+private:
+    bool CalcIsFinishedGeneratingParticles() const;                                    // 0x00B10220
+#endif
  };
 }
 FABLE_STATIC_ASSERT_AT(53, sizeof(NParticleEngine::CPSCEmitterGeneric)==0x50);

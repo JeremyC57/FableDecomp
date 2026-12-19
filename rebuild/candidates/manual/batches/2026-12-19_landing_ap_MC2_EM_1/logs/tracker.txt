@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00b10220	agree_unverified	->	agree_pdb	1	?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ
+MOVE	00b11c70	-	->	agree_pdb	1	?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

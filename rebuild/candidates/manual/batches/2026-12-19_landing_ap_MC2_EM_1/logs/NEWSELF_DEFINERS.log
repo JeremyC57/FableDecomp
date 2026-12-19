@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 20474 landed candidate objects
+orphan check: symbol cache 20456 hits, 18 compiled ($S/orphan_cache)
+  ?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z: 0 landed objects define or reference it, 0 not cleared

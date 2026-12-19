@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b11c70   RELOCATION_MATCH PASS   Update
+00b10220   RELOCATION_MATCH PASS   CalcIsFinishedGeneratingParticles
+
+WINS: 2
+  00b11c70 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+  00b10220 RELOCATION_MATCH CPSCEmitterGeneric::?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@NParticleEngine@@ABE_NXZ
