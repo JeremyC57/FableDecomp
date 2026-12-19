@@ -2,8 +2,8 @@
 // Leaf: ?RegisterPSCs@CPSCManager@NParticleEngine@@IAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF8170, length 1051 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCharString::CCharString(const CCharString&)
-// @ 0x0099EC30, CCharString::~CCharString @ 0x0099EAE0, CVectorMap<CCharString, CRegisteredPSCInfo>::Add @ 0x00AF2910
-// (label correction: manifest says CTCSkeletalMorph::AddSkeletalMorph, propagated; see the landed 0x00AF2910 source).
+// @ 0x0099EC30, CCharString::~CCharString @ 0x0099EAE0, CPSCManager::RegisterPSC @ 0x00AF2910 (Ego_r / FableWin
+// ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z; the manifest's CTCSkeletalMorph::AddSkeletalMorph is propagated).
 // Alloc factories: CPSCRenderSprite 0x00AF7D10, CPSCRenderMesh 0x00AF7D80, CPSCSingleSprite 0x00AF7DF0,
 // CPSCUpdateNormal 0x00AF7E60, CPSCEmitterGeneric 0x00AF7ED0, CPSCOrbit 0x00AF7F40, CPSCAttractor 0x00AF7FB0,
 // CPSCLight 0x00AF8020, CPSCSpline 0x00AF8090, CPSCDecalRenderer 0x00AF8100 (manifest labels them
@@ -55,12 +55,12 @@ struct CRegisteredPSCMap {         // CVectorMap<CCharString, CRegisteredPSCInfo
     void* m_end;
     unsigned char Compare;
     bool Dirty;
-    void Add(const CCharString& key, const CRegisteredPSCInfo& info);   // 0x00AF2910
 };
 
 class CPSCManager { public:
     CRegisteredPSCMap RegisteredPSCs;   // +0x00
     protected:
+    void RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info);   // 0x00AF2910
     void RegisterPSCs();
     public:
 };
@@ -71,61 +71,61 @@ void CPSCManager::RegisterPSCs()
         CCharString guiName("Sprite Renderer");
         CRegisteredPSCInfo info(&CPSCRenderSprite::Alloc, PSC_TYPE_1, guiName);
         CCharString name("CPSCRenderSprite");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Mesh Renderer");
         CRegisteredPSCInfo info(&CPSCRenderMesh::Alloc, PSC_TYPE_1, guiName);
         CCharString name("CPSCRenderMesh");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Single Sprite");
         CRegisteredPSCInfo info(&CPSCSingleSprite::Alloc, PSC_TYPE_2, guiName);
         CCharString name("CPSCSingleSprite");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Generic Particle System");
         CRegisteredPSCInfo info(&CPSCUpdateNormal::Alloc, PSC_TYPE_4, guiName);
         CCharString name("CPSCUpdateNormal");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Generic Emitter");
         CRegisteredPSCInfo info(&CPSCEmitterGeneric::Alloc, PSC_TYPE_3, guiName);
         CCharString name("CPSCEmitterGeneric");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Orbit");
         CRegisteredPSCInfo info(&CPSCOrbit::Alloc, PSC_TYPE_2, guiName);
         CCharString name("CPSCOrbit");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Attractor");
         CRegisteredPSCInfo info(&CPSCAttractor::Alloc, PSC_TYPE_2, guiName);
         CCharString name("CPSCAttractor");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Light");
         CRegisteredPSCInfo info(&CPSCLight::Alloc, PSC_TYPE_2, guiName);
         CCharString name("CPSCLight");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Spline");
         CRegisteredPSCInfo info(&CPSCSpline::Alloc, PSC_TYPE_2, guiName);
         CCharString name("CPSCSpline");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
     {
         CCharString guiName("Decal Renderer");
         CRegisteredPSCInfo info(&CPSCDecalRenderer::Alloc, PSC_TYPE_2, guiName);
         CCharString name("CPSCDecalRenderer");
-        RegisteredPSCs.Add(name, info);
+        RegisterPSC(name, info);
     }
 }
 

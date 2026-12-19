@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp: new local class CPSCManager (no shared header)
+NOTE	rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp: new local class CRegisteredPSCInfo (no shared header)

@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 500 landed candidate objects
+orphan check: symbol cache 500 hits, 0 compiled ($S/orphan_cache)
+  ?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCache@CLocalDetailCacheMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CDraggable@NUISystem@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Initialise@CScrollBar@NUISystem@@UAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z: 0 landed objects define or reference it, 0 not cleared

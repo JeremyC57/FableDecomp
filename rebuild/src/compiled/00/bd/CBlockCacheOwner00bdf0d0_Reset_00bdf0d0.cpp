@@ -1,43 +1,30 @@
-// CBlockCacheOwner_00bdf0d0::Reset() -- release the cached element's block through the manager
-// and drop every entry of the 16-byte-element vector
+// CLocalDetailCacheMap::ClearCache() -- clear the quad tree's cache through the file-block manager, then empty the area-update list
+// Leaf: ?ClearCache@CLocalDetailCacheMap@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDF0D0, length 33 bytes (+ int3 padding).
-// Callees: CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager*) @ 0x00BDDB90 on the
-// element at +0x0c with the manager pointer at +0x04 (the manifest names the callee; this body's
-// own label "CContainmentVolume::SaveBinary" is propagated and rejected), and the vector's
-// erase(first, last) @ 0x00515BC0 (copies 16-byte elements down and resets `last`; the manifest's
-// "Vector_RemoveAt" label) on the vector at +0x58 with its own begin/end -- `clear()`.
-// Layout: +0x04 manager pointer, +0x0c the quad-tree element (0x4c bytes), +0x58 { first, last }.
-// Shape: no vtable touched; the vector's `last` is read into edx before `first` into eax and
-// both are pushed, the second call's `this` is the member address.
-class CEngineStaticMapFileBlockManager;
+// Identity: Ego_r.pdb (0x00A921E0) and FableWin.pdb (0x02E3B460) ?ClearCache@CLocalDetailCacheMap@@QAEXXZ; the body works on the
+//   PDB layout (FileBlockManager +0x04, QuadTree +0x0c, AreaUpdateList +0x58) and calls the element's ClearCache, so it is the
+//   map's own ClearCache (the old "CContainmentVolume::SaveBinary" label is propagated and rejected).
+// Callees: CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager*) @ 0x00BDDB90 and
+//   vector<C2DBoxI>::erase(first, last) @ 0x00515BC0 (out of line; clear() is erase(begin(), end())).
+// Layout: engine/CLocalDetailCacheMap.h.
+// Shape: no vtable touched; the vector's last is read into edx before first into eax and both are pushed.
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CLocalDetailCacheMap.h"
+#include "engine/CEngineStaticMapFileBlockManager.h"
 
-struct CQuadTreeElement_Retail {               // 0x4c bytes at +0x0c
-    unsigned char _body[0x4c];
-    void ClearCache(CEngineStaticMapFileBlockManager* manager);   // 0x00BDDB90
-};
+template<> C2DBoxI* std::vector<C2DBoxI, std::allocator<C2DBoxI> >::erase(C2DBoxI* first, C2DBoxI* last);   // 0x00515BC0, out of line
 
-struct SBlockEntry16 {                         // 16-byte element
-    unsigned char _body[0x10];
-};
-
-struct CRetailVector_SBlockEntry16 {           // first / last (the end-of-storage word follows, unused here)
-    SBlockEntry16* first;
-    SBlockEntry16* last;
-    SBlockEntry16* erase(SBlockEntry16* eraseFirst, SBlockEntry16* eraseLast);   // 0x00515BC0
-    void clear() { erase(first, last); }
-};
-
-struct CBlockCacheOwner_00bdf0d0 {
-    virtual void v00();
-    CEngineStaticMapFileBlockManager* m_pManager;      // +0x04
-    unsigned char                     _pad08[4];       // +0x08
-    CQuadTreeElement_Retail           m_element;       // +0x0c
-    CRetailVector_SBlockEntry16       m_entries;       // +0x58
-    void Reset();
-};
-
-void CBlockCacheOwner_00bdf0d0::Reset()
+void CLocalDetailCacheMap::ClearCache()
 {
-    m_element.ClearCache(m_pManager);
-    m_entries.clear();
+    QuadTree.ClearCache(FileBlockManager);
+    AreaUpdateList.clear();
 }

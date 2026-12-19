@@ -1,29 +1,42 @@
-// CVectorMap_NamedEntry::Add(const CCharString&, const SNamedEntry&) -- CVectorMap<CCharString, {long, long, CCharString}>: appends a {name, entry} pair to the vector at +0 and marks the map dirty (+0xd)
-// Leaf: Add
+// NParticleEngine::CPSCManager::RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info) -- add one particle-system component class to the manager's vector map (CVectorMap<CCharString, CRegisteredPSCInfo>::Insert expanded: append the {name, info} pair and mark the map dirty at +0xd)
+// Leaf: ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF2910, length 91 bytes (+5 int3 padding).
+// Identity: Ego_r.pdb (0x00AB5C10) and FableWin.pdb (0x02F10180)
+//   ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z; its one caller is
+//   CPSCManager::RegisterPSCs (0x00AF8170), ten calls with the manager as `this`. The byte-identical 0x00AF3A40 (next to the pair vector's
+//   push_back 0x00AF39C0) is the map's own Insert (FableWin ?Insert@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@...),
+//   expanded here because RegisteredPSCs sits at +0.
 // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30, the pair vector's push_back @ 0x00AF39C0,
-// CCharString::~CCharString @ 0x0099EAE0.
-// Label correction: the manifest "CTCSkeletalMorph::AddSkeletalMorph" is propagated (see 0x006FCF40 for the CVectorMap
-// family: vector at +0, empty Compare +0xc, Dirty +0xd). 0x00AF2910 and 0x00AF3A40 are byte-identical apart from the
-// call displacement (the same instantiation emitted in two translation units, both calling 0x00AF39C0).
+//   CCharString::~CCharString @ 0x0099EAE0.
+// Layout (Ego_r.pdb): CPSCManager { CVectorMap<CCharString, CRegisteredPSCInfo> RegisteredPSCs +0 (vector +0, Compare +0xc, Dirty +0xd) };
+//   CRegisteredPSCInfo = { AllocFunc +0, EPSCType ComponentType +4, CCharString GUIName +8 } (12 bytes).
 // Shape: the 20-byte pair temporary is built by an inline pair constructor: the out-of-line CCharString key copy, then
-// the entry's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
-// copy); inner scope so the two string destructors (entry first, key second) precede the Dirty store.
+//   the info's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
+//   copy); inner scope so the two string destructors (info first, key second) precede the Dirty store.
 class CCharString { public:
     void* m_pData;
     CCharString(const CCharString& other);   // 0x0099EC30
     ~CCharString();                          // 0x0099EAE0
 };
 
-struct SNamedEntry {
-    long        m_word0;
-    long        m_word4;
-    CCharString m_name;
+namespace NParticleEngine {
+
+class CPSCBase;
+typedef CPSCBase* (__fastcall *PSCAllocFunc)();
+enum EPSCType { PSC_TYPE_0, PSC_TYPE_1, PSC_TYPE_2, PSC_TYPE_3, PSC_TYPE_4 };
+
+class CRegisteredPSCInfo { public:
+    PSCAllocFunc AllocFunc;        // +0x00
+    EPSCType     ComponentType;    // +0x04
+    CCharString  GUIName;          // +0x08
 };
-struct SNamedEntryPair {
+
+}
+
+struct SNamedEntryPair {           // std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> (20 bytes)
     CCharString first;
-    SNamedEntry second;
-    SNamedEntryPair(const CCharString& key, const SNamedEntry& value) : first(key), second(value) { }
+    NParticleEngine::CRegisteredPSCInfo second;
+    SNamedEntryPair(const CCharString& key, const NParticleEngine::CRegisteredPSCInfo& value) : first(key), second(value) { }
 };
 
 struct SNamedEntryPairVector {
@@ -33,18 +46,23 @@ struct SNamedEntryPairVector {
     void PushBack(const SNamedEntryPair& pair);   // 0x00AF39C0
 };
 
-struct CVectorMap_NamedEntry {
-    SNamedEntryPairVector m_vector;               // +0x00
+namespace NParticleEngine {
+
+class CPSCManager { public:
+    SNamedEntryPairVector RegisteredPSCs;   // +0x00 CVectorMap<CCharString, CRegisteredPSCInfo>: the vector
     unsigned char Compare;                   // +0x0c (empty CKeyPairCompareLess)
     bool          Dirty;                     // +0x0d
-    void Add(const CCharString& key, const SNamedEntry& value);
+protected:
+    void RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info);
 };
 
-void CVectorMap_NamedEntry::Add(const CCharString& key, const SNamedEntry& value)
+void CPSCManager::RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info)
 {
     {
-        SNamedEntryPair pair(key, value);
-        m_vector.PushBack(pair);
+        SNamedEntryPair pair(name, info);
+        RegisteredPSCs.PushBack(pair);
     }
     Dirty = true;
+}
+
 }

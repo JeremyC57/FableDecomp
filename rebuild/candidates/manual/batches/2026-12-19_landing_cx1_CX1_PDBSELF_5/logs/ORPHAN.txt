@@ -1,0 +1,14 @@
+orphan check: 10 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15637 live self addresses added)
+orphan check: 10 symbols lose their last address
+orphan check: 21 landed candidate objects
+orphan check: symbol cache 21 hits, 0 compiled ($S/orphan_cache)
+  ?Add@CRegisteredPSCMap@NParticleEngine@@QAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CEngineScene_00bdc4f0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearCache@CQuadTreeElement_Retail@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Method@SubObj@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CRetailVector_SBlockEntry16@@QAEPAUSBlockEntry16@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  _CScrollBar_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0055a3d0: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_0055ac90: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,8 @@
+?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+?ClearCache@CLocalDetailCacheMap@@QAEXXZ
+?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ
+?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ
+?Initialise@CDraggable@NUISystem@@UAEXXZ
+?Initialise@CScrollBar@NUISystem@@UAEXXZ
+?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z

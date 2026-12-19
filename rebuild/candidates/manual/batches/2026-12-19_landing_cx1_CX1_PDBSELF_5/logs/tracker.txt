@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	005595f0	agree_unverified	->	agree_pdb	1	?Initialise@CScrollBar@NUISystem@@UAEXXZ
+MOVE	0055a3d0	standin	->	agree_pdb	1	?Initialise@CDraggable@NUISystem@@UAEXXZ
+MOVE	0055ac90	split_fixable	->	agree_pdb	1	?Initialise@CClickable@NUISystem@@UAEXXZ
+MOVE	00af2910	split_unknown	->	agree_pdb	1	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
+MOVE	00bdc4f0	split_unknown	->	agree_pdb	1	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ
+MOVE	00bddb90	split_unknown	->	agree_pdb	1	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+MOVE	00bddc00	split_unknown	->	agree_pdb	1	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+MOVE	00bddd50	split_fixable	->	agree_pdb	1	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ
+MOVE	00bdf0d0	standin	->	agree_pdb	1	?ClearCache@CLocalDetailCacheMap@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

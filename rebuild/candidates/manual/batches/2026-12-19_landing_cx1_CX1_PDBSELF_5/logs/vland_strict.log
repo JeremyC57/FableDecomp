@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005595f0   RELOCATION_MATCH PASS   Initialise
+0055a3d0   RELOCATION_MATCH PASS   Initialise
+00af2910   RELOCATION_MATCH PASS   RegisterPSC
+00bdf0d0   RELOCATION_MATCH PASS   ClearCache
+
+WINS: 4
+  005595f0 RELOCATION_MATCH NUISystem::CScrollBar::?Initialise@CScrollBar@NUISystem@@UAEXXZ
+  0055a3d0 RELOCATION_MATCH NUISystem::CDraggable::?Initialise@CDraggable@NUISystem@@UAEXXZ
+  00af2910 RELOCATION_MATCH CVectorMap_NamedEntry::?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
+  00bdf0d0 RELOCATION_MATCH CBlockCacheOwner_00bdf0d0::?ClearCache@CLocalDetailCacheMap@@QAEXXZ

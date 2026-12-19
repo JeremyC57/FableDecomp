@@ -1,0 +1,1 @@
+00bddc00.obj : error LNK2005: "public: void __thiscall CQuadTreeElement::ClearCache(class CEngineStaticMapFileBlockManager *)" (?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z) already defined in 00bddb90.obj

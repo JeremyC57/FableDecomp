@@ -22,6 +22,9 @@
 class CDataInputStream;
 class CLocalDetailObjectCollectionType;
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+#include "engine/C2DBoxI.h"
+#endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
 // Retail opt-in (FIX5, row 0x00BDE390 CLocalDetailCacheMap::CQuadTreeElement::LoadStaticContents; add-only, default off). Needs
 // FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS. Declares the element's LoadStaticContents / UnloadStaticContents / ClearLoadRequest, the
@@ -56,6 +59,16 @@ public:
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
     class CQuadTreeElement;
     class CObjectCacheGroupCollection;
+#endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+    // Retail opt-in (CX1c, rows 0x00BDDD50 / 0x00BDF0D0; default layout unchanged): Ego_r.pdb (0x00A8F380 / 0x00A921E0) and FableWin.pdb (0x02E3B2E0 /
+    // 0x02E3B460) ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ and ?ClearCache@CLocalDetailCacheMap@@QAEXXZ. Needs
+    // FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS (QuadTree typed) and types AreaUpdateList as the retail vector<C2DBoxI>.
+#ifndef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+#error FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE needs FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+#endif
+    void CloseStaticMap();
+    void ClearCache();
 #endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
     // The nested classes take the default packing (the enclosing pack(1) would shrink CQuadTreeElement to 73 bytes).
@@ -118,6 +131,15 @@ public:
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
         void CalcBoundingSphereAndFadeDistanceFromChildren();
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+        // Retail opt-in (CX1c, rows 0x00BDDB90 / 0x00BDDC00; add-only): Ego_r.pdb
+        // ?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ (0x00BDDA50; expanded in both rows),
+        // ?ClearCache@..@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z (0x00BDDB90) and ?Clear@..@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+        // (0x00BDDC00); Ego_r address order 0x00A8F1A0 / 0x00A8F1D0 / 0x00A8F240 matches the retail order and sizes.
+        void RemoveObjectCollections();
+        void ClearCache(CEngineStaticMapFileBlockManager* block_manager);
+        void Clear(CEngineStaticMapFileBlockManager* block_manager);
+#endif
     private:
         CObjectCacheGroupCollection* ObjectCacheGroupCollections;
         CQuadTreeElement* Children[4];
@@ -156,7 +178,11 @@ public:
 #else
     unsigned char                     QuadTree[0x4c];        // +0x0c CQuadTreeElement
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
+    std::vector<C2DBoxI>              AreaUpdateList;        // +0x58 vector<C2DBoxI,std::allocator<C2DBoxI>_>
+#else
     unsigned char                     AreaUpdateList[0xc];   // +0x58 vector<C2DBoxI,std::allocator<C2DBoxI>_>
+#endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
     CObjectTypeCollectionPalette      CollectionTypePalette; // +0x64
 #else

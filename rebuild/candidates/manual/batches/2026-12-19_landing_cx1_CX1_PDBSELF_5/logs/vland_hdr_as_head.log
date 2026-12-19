@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCRenderSprite (engine/CPSCRenderSprite.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCSingleSprite (engine/CPSCSingleSprite.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCUpdateNormal (engine/CPSCUpdateNormal.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCEmitterGeneric (engine/CPSCEmitterGeneric.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCAttractor (engine/CPSCAttractor.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCLight (engine/CPSCLight.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCSpline (engine/CPSCSpline.h)
+00af8170   WARN SHARED_HEADER_AVAILABLE CPSCDecalRenderer (engine/CPSCDecalRenderer.h)
+00af8170   RELOCATION_MATCH PASS   RegisterPSCs
+00b3ef40   WARN SHARED_HEADER_AVAILABLE CLocalDetailCacheMap (engine/CLocalDetailCacheMap.h)
+00b3ef40   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b3ef40   RELOCATION_MATCH PASS   CloseStaticMap
+00bdc4f0   RELOCATION_MATCH PASS   CloseStaticMap
+00bddb90   RELOCATION_MATCH PASS   ClearCache
+00bddc00   RELOCATION_MATCH PASS   Clear
+00bddd50   RELOCATION_MATCH PASS   CloseStaticMap
+
+WINS: 6
+  00af8170 RELOCATION_MATCH NParticleEngine::CPSCManager::?RegisterPSCs@CPSCManager@NParticleEngine@@IAEXXZ
+  00b3ef40 RELOCATION_MATCH CEngineMap::?CloseStaticMap@CEngineMap@@QAEXXZ
+  00bdc4f0 RELOCATION_MATCH CMemoryDataOutputStream::?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ
+  00bddb90 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+  00bddc00 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+  00bddd50 RELOCATION_MATCH CLocalDetailCacheMap::?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ

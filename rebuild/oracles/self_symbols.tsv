@@ -4851,7 +4851,7 @@ address	symbol	status	leaf_given
 005590b0	?Set@T@@QAEXH@Z	MATCH	vfunc_152
 00559360	??0CScrollBarOutside@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CScrollBarOutside
 005595c0	?ScalarDeletingDestructor@CScrollBarOutside@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-005595f0	_CScrollBar_Initialise	RELOCATION_MATCH	Initialise
+005595f0	?Initialise@CScrollBar@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CScrollBar@NUISystem@@UAEXXZ
 00559690	?Set@T@@QAEXH@Z	MATCH	SetAmountActionsUp
 005596a0	?Set@T@@QAEXH@Z	MATCH	SetAmountActionsDown
 005596b0	?Set@T@@QAEXH@Z	MATCH	SetMaxAmountActionsUp
@@ -20399,7 +20399,7 @@ address	symbol	status	leaf_given
 00af21e0	?CParticleDataBank_scalar_deleting_destructor@@YIPAXPAUCParticleDataBank@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00af2330	??0CParticleUpdateParamCallback@@QAE@XZ	RELOCATION_MATCH	??0CParticleUpdateParamCallback@
 00af2360	?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00af2910	?Add@CVectorMap_NamedEntry@@QAEXABVCCharString@@ABUSNamedEntry@@@Z	RELOCATION_MATCH	Add
+00af2910	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	RELOCATION_MATCH	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
 00af2970	??0CPSCManager@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CPSCManager
 00af29c0	?StartUpdate@CPSCBase@@QAEXH@Z	MATCH	StartUpdate
 00af29d0	?Update@CPSCBase@@QAEXHHH@Z	MATCH	Update
@@ -21668,7 +21668,7 @@ address	symbol	status	leaf_given
 00bdc2d0	?RenderForeground@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	RenderForeground
 00bdc3c0	?OnMapVisibilityChanged@CEngineLandscapeMap@@QAEX_N@Z	RELOCATION_MATCH	OnMapVisibilityChanged
 00bdc450	?Clear@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	Clear
-00bdc4f0	?M@S@@QAEXXZ	RELOCATION_MATCH	Clear
+00bdc4f0	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ
 00bdc510	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ	RELOCATION_MATCH	?UpdateForeground@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@XZ
 00bdc980	?GetEdgeStrip@CEngineLandscapeMap@@QAEPAVCPatchTesselationEdgeStrip@@JJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	RELOCATION_MATCH	GetEdgeStrip
 00bdcbb0	?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJJ@Z	RELOCATION_MATCH	InvalidateEdge
@@ -21682,11 +21682,11 @@ address	symbol	status	leaf_given
 00bdd9a0	?UnloadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	RELOCATION_MATCH	UnloadContents
 00bdda50	?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ	MATCH	RemoveObjectCollections
 00bdda80	?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMPAVCEngineCamera@@K@Z	RELOCATION_MATCH	RenderUpdate
-00bddb90	?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	RELOCATION_MATCH	ClearCache
-00bddc00	?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	RELOCATION_MATCH	ClearCache
+00bddb90	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	RELOCATION_MATCH	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	RELOCATION_MATCH	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
 00bddcb0	?OnPostRelocation@CQuadTreeElement@@QAEXXZ	RELOCATION_MATCH	OnPostRelocation
 00bddd10	?CanRelocateData@CQuadTreeElement@@QBE_NJ@Z	MATCH	CanRelocateData
-00bddd50	?CloseStaticMap@@YIXPAVCLocalDetailCacheMap@@@Z	RELOCATION_MATCH	CloseStaticMap
+00bddd50	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ	RELOCATION_MATCH	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ
 00bddd70	?Render@CLocalDetailCacheMap_Methods@@QAEXPAVCEngineCamera@@M@Z	RELOCATION_MATCH	Render
 00bddd90	?Get@T@@QAEHXZ	MATCH	sub_00bddd90
 00bddda0	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	RELOCATION_MATCH	??1CObjectTypeCollection
@@ -21705,7 +21705,7 @@ address	symbol	status	leaf_given
 00bdedd0	?Load@CObjectTypeCollectionPalette@CLocalDetailCacheMap@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	Load
 00bdefc0	??0CLocalDetailCacheMap@@QAE@PAVCEngineMap@@@Z	RELOCATION_MATCH	??0CLocalDetailCacheMap
 00bdf010	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z	RELOCATION_MATCH	?OpenStaticMap@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@AAVCDataInputStream@@@Z
-00bdf0d0	?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ	RELOCATION_MATCH	Reset
+00bdf0d0	?ClearCache@CLocalDetailCacheMap@@QAEXXZ	RELOCATION_MATCH	?ClearCache@CLocalDetailCacheMap@@QAEXXZ
 00bdf600	??$__copy_backward@PAVC3DBoundingSphere@@PAV1@H@std@@YIPAVC3DBoundingSphere@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	??$__copy_backward@PAVC3DBoundingSphere@@PAV1@H@std@@
 00bdf6d0	?RenderUpdate@CLocalDetailPrimitiveBase@@QAEXHHHHH@Z	MATCH	RenderUpdate
 00bdf720	??_GCMovableResource@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
@@ -31549,3 +31549,4 @@ address	symbol	status	leaf_given
 007a4660	?FrameUpdate@CTCWillEnflame@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWillEnflame@@UAEXXZ
 009f9d50	?IsBusy@CTexture@@QBE_NXZ	RELOCATION_MATCH	?IsBusy@CTexture@@QBE_NXZ
 005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	RELOCATION_MATCH	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+0055a3d0	?Initialise@CDraggable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CDraggable@NUISystem@@UAEXXZ

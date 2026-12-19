@@ -1,0 +1,8 @@
+00af2910	??0CRegisteredPSCInfo@NParticleEngine@@QAE@ABV01@@Z	listed: unbooked, unreached
+00af2910	??0SNamedEntryPair@@QAE@ABVCCharString@@ABVCRegisteredPSCInfo@NParticleEngine@@@Z	listed: unbooked, unreached
+00af2910	??1CRegisteredPSCInfo@NParticleEngine@@QAE@XZ	listed: unbooked, unreached
+00bddb90	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	listed: unbooked, unreached
+00bddc00	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	listed: unbooked, unreached
+00bdf0d0	?begin@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@XZ	listed: unbooked, unreached
+00bdf0d0	?clear@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00bdf0d0	?end@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@XZ	listed: unbooked, unreached

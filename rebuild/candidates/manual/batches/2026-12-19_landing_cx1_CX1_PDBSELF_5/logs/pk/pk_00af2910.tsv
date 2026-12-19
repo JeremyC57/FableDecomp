@@ -1,0 +1,5 @@
+# leaf ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CRegisteredPSCInfo@NParticleEngine@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CRegisteredPSCInfo@NParticleEngine@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1SNamedEntryPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0SNamedEntryPair@@QAE@ABVCCharString@@ABVCRegisteredPSCInfo@NParticleEngine@@@Z

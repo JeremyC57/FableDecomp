@@ -150,6 +150,13 @@ public:
 public:
     void RenderBackground();
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMAP_CLOSESTATICMAP
+    // Retail opt-in (CX1c, row 0x00BDC4F0; add-only): Ego_r.pdb / FableWin.pdb ?Clear@CEngineLandscapeMap@@QAEXXZ (0x00BDC450) and
+    // ?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ (0x00BDC4F0).
+public:
+    void Clear();
+    void CloseStaticMap();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(138, offsetof(CEngineLandscapeMap, MapFileEntry) == 0x18);
 FABLE_STATIC_ASSERT_AT(139, offsetof(CEngineLandscapeMap, MapFileHeader) == 0x24);

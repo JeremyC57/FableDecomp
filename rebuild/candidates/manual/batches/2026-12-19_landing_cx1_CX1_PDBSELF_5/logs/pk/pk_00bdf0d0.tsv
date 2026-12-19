@@ -1,0 +1,4 @@
+# leaf ?ClearCache@CLocalDetailCacheMap@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEXXZ

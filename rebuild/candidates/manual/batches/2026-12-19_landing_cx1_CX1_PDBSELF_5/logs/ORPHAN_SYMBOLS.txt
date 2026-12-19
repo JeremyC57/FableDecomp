@@ -1,0 +1,10 @@
+?Add@CRegisteredPSCMap@NParticleEngine@@QAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	00af2910
+?Clear@CEngineScene_00bdc4f0@@QAEXXZ	00bdc4f0
+?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddb90,00bddc00
+?ClearCache@CQuadTreeElement_Retail@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddb90
+?Method@SubObj@@QAEXH@Z	00bddc00
+?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ	00bdf0d0
+?erase@CRetailVector_SBlockEntry16@@QAEPAUSBlockEntry16@@PAU2@0@Z	00515bc0
+_CScrollBar_Initialise	005595f0
+_ForwardTarget_0055a3d0	0055a3d0
+_ForwardTarget_0055ac90	0055ac90
