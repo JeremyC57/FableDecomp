@@ -1,0 +1,1 @@
+NEXTFIX	00d4efe0 (pickany) v 0x004AB060 (strong): ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z [identical to the NODUPLICATES home; its selection fix is the next kit (HOME_FIX_NEXT.txt)]

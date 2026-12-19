@@ -31489,3 +31489,4 @@ address	symbol	status	leaf_given
 00aab9d0	?Is3D@CSoundEmitterLH@@UBE_NXZ	RELOCATION_MATCH	?Is3D@CSoundEmitterLH@@UBE_NXZ
 00aab9e0	?IsPlaying@CSoundEmitterLH@@UBE_NXZ	RELOCATION_MATCH	?IsPlaying@CSoundEmitterLH@@UBE_NXZ
 00aab9f0	?IsActive@CSoundEmitterLH@@UBE_NXZ	RELOCATION_MATCH	?IsActive@CSoundEmitterLH@@UBE_NXZ
+00d4efe0	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ

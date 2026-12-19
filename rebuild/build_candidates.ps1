@@ -416760,6 +416760,13 @@ $catalog = @(
         TestSource = '00/aa/CSoundEmitterLH_IsActive_00aab9f0_test.cpp'
         PassPattern = '00aab9f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d4efe0'
+        Module = 'NScript::CQ_GuildTrainingScript::CWillApprentice'
+        Source = '00/d4/NScriptCQGuildTrainingScriptCWillApprentice_Main_00d4efe0.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScriptCWillApprentice_Main_00d4efe0_test.cpp'
+        PassPattern = '00d4efe0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

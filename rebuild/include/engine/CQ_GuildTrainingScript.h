@@ -229,6 +229,24 @@ protected:
 }
 FABLE_STATIC_ASSERT_AT(201, sizeof(NScript::CQ_GuildTrainingScript::CCombatApprentice) == 0x24);
 #endif
+#if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_WILLAPPRENTICE) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
+// Retail opt-in (MC2_WA_1, row 0x00D4EFE0 CWillApprentice::Main): the will apprentice entity script (needs
+// FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for the nested declaration). Ego_r.pdb layout (struct_layouts_egor.tsv CWillApprentice,
+// 28 bytes = the landed Alloc 0x00D43280 new size): ParentClass +0x14 (pointer), PMasterData +0x18. Entity vtable 0x012CE348: 0 scalar
+// deleting dtor 0x00D43340, 1 Main 0x00D4EFE0, 2 Init 0x00D43330, 3 GetParentScript 0x00D43320, 4-6 the CEntityScriptBase defaults
+// (Ego_r.pdb / FableWin.pdb ?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ: private). Declarations only.
+namespace NScript {
+class CQ_GuildTrainingScript::CWillApprentice : public CEntityScriptBase {
+private:
+    virtual void Main();                                                 // 0x00D4EFE0
+    virtual void Init();                                                 // 0x00D43330
+protected:
+    CQ_GuildTrainingScript* ParentClass;                                 // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+};
+}
+FABLE_STATIC_ASSERT_AT(248, sizeof(NScript::CQ_GuildTrainingScript::CWillApprentice) == 0x1c);
+#endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_SPEEDFRIEND) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // NF186 opt-in (q4863, ??_G 0x00D40890): the speed-friend entity script (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for the nested
 // declaration). Ego_r.pdb layout (struct_layouts_egor.tsv CSpeedFriend, 28 bytes; entity offsets equal retail's): ParentClass +0x14,
