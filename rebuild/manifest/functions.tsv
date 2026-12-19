@@ -58893,3 +58893,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35490	CVirtualPlayer::SetRecord	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
 00558d10	NUISystem::CNavButton::vectordeletingdestructor	NUISystem::CNavButton	unknown	undefined	0		0			discovered	function_partition							
 00558d20	NUISystem::CNavButton::vectordeletingdestructoradjustor24	NUISystem::CNavButton	unknown	undefined	0		0			discovered	function_partition							
+00cdd040	CPersistContext_TransferableVector<bool>::Size	CPersistContext_TransferableVector<bool>	unknown	undefined	0		0			discovered	function_partition							
+00cdd070	CPersistContext_TransferableVector<bool>::TransferOut	CPersistContext_TransferableVector<bool>	unknown	undefined	0		0			discovered	function_partition							
+00f33660	CPersistContext_TransferableVectorOfSubComponents<CConversation>::Size	CPersistContext_TransferableVectorOfSubComponents<CConversation>	unknown	undefined	0		0			discovered	function_partition							
+00f33680	CPersistContext_TransferableVectorOfSubComponents<CConversation>::AreDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CConversation>	unknown	undefined	0		0			discovered	function_partition							
+00f336a0	CPersistContext_TransferableVectorOfSubComponents<CConversation>::SetDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CConversation>	unknown	undefined	0		0			discovered	function_partition							
+00f336d0	CPersistContext_TransferableVectorOfSubComponents<CConversation>::Transfer	CPersistContext_TransferableVectorOfSubComponents<CConversation>	unknown	undefined	0		0			discovered	function_partition							

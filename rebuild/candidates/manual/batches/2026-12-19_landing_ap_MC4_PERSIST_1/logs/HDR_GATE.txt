@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/cd/CPersistContextTransferableVectorbool_Size_00cdd040_test.cpp: new local class E (no shared header)
+NOTE	rebuild/tests/00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Size_00f33660_test.cpp: new local class E (no shared header)
+NOTE	rebuild/tests/00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_AreDefaultValsApplied_00f33680_test.cpp: new local class E (no shared header)
+NOTE	rebuild/tests/00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_SetDefaultValsApplied_00f336a0_test.cpp: new local class E (no shared header)
+NOTE	rebuild/tests/00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Transfer_00f336d0_test.cpp: new local class E (no shared header)

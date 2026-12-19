@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00cdd040   MATCH            PASS   Size
+00cdd070   RELOCATION_MATCH PASS   TransferOut
+00f33660   MATCH            PASS   Size
+00f33680   MATCH            PASS   AreDefaultValsApplied
+00f336a0   MATCH            PASS   SetDefaultValsApplied
+00f336d0   MATCH            PASS   Transfer
+
+WINS: 6
+  00cdd040 MATCH CPersistContext_TransferableVector<bool>::?Size@?$CPersistContext_TransferableVector@_N@@EAEJXZ
+  00cdd070 RELOCATION_MATCH CPersistContext_TransferableVector<bool>::?TransferOut@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00f33660 MATCH CPersistContext_TransferableVectorOfSubComponents<CConversation>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ
+  00f33680 MATCH CPersistContext_TransferableVectorOfSubComponents<CConversation>::?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z
+  00f336a0 MATCH CPersistContext_TransferableVectorOfSubComponents<CConversation>::?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z
+  00f336d0 MATCH CPersistContext_TransferableVectorOfSubComponents<CConversation>::?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z

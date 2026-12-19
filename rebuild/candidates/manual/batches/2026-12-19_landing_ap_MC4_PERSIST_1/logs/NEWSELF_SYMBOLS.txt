@@ -1,0 +1,6 @@
+?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z
+?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z
+?Size@?$CPersistContext_TransferableVector@_N@@EAEJXZ
+?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ
+?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z
+?TransferOut@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z

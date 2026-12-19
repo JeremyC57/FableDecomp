@@ -766,3 +766,9 @@ address	module	name	length	evidence
 00c35490	CVirtualPlayer	SetRecord	3	MC4_LIBPK_1: table 0x012B37DC slot 7; 3 bytes to the ret / jmp, then int3 padding
 00558d10	NUISystem::CNavButton	vectordeletingdestructor	8	MC3_NAVBUTTON_1: 8 bytes `sub ecx,4h ; jmp 0x00558D30`, then int3 padding to the next start
 00558d20	NUISystem::CNavButton	vectordeletingdestructoradjustor24	8	MC3_NAVBUTTON_1: 8 bytes `sub ecx,18h ; jmp 0x00558D30`, then int3 padding to the next start
+00cdd040	CPersistContext_TransferableVector<bool>	Size	9	MC4_PERSIST_1: vtable 0x012C2EDC; 9 bytes to the ret, then int3 padding
+00cdd070	CPersistContext_TransferableVector<bool>	TransferOut	45	MC4_PERSIST_1: vtable 0x012C2EDC; 45 bytes to the ret, then int3 padding
+00f33660	CPersistContext_TransferableVectorOfSubComponents<CConversation>	Size	28	MC4_PERSIST_1: vtable 0x01301C2C; 28 bytes to the ret, then int3 padding
+00f33680	CPersistContext_TransferableVectorOfSubComponents<CConversation>	AreDefaultValsApplied	24	MC4_PERSIST_1: vtable 0x01301C2C; 24 bytes to the ret, then int3 padding
+00f336a0	CPersistContext_TransferableVectorOfSubComponents<CConversation>	SetDefaultValsApplied	38	MC4_PERSIST_1: vtable 0x01301C2C; 38 bytes to the ret, then int3 padding
+00f336d0	CPersistContext_TransferableVectorOfSubComponents<CConversation>	Transfer	28	MC4_PERSIST_1: vtable 0x01301C2C; 28 bytes to the ret, then int3 padding

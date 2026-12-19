@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 783 landed candidate objects
+orphan check: symbol cache 783 hits, 0 compiled ($S/orphan_cache)
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Size@?$CPersistContext_TransferableVector@_N@@EAEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 1 landed objects define or reference it, 1 not cleared

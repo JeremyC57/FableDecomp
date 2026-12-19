@@ -416571,6 +416571,48 @@ $catalog = @(
         TestSource = '00/55/NUISystemCNavButton_vectordeletingdestructoradjustor24_00558d20_test.cpp'
         PassPattern = '00558d20_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cdd040'
+        Module = 'CPersistContext_TransferableVector<bool>'
+        Source = '00/cd/CPersistContextTransferableVectorbool_Size_00cdd040.cpp'
+        TestSource = '00/cd/CPersistContextTransferableVectorbool_Size_00cdd040_test.cpp'
+        PassPattern = '00cdd040_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cdd070'
+        Module = 'CPersistContext_TransferableVector<bool>'
+        Source = '00/cd/CPersistContextTransferableVectorbool_TransferOut_00cdd070.cpp'
+        TestSource = '00/cd/CPersistContextTransferableVectorbool_TransferOut_00cdd070_test.cpp'
+        PassPattern = '00cdd070_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f33660'
+        Module = 'CPersistContext_TransferableVectorOfSubComponents<CConversation>'
+        Source = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Size_00f33660.cpp'
+        TestSource = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Size_00f33660_test.cpp'
+        PassPattern = '00f33660_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f33680'
+        Module = 'CPersistContext_TransferableVectorOfSubComponents<CConversation>'
+        Source = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_AreDefaultValsApplied_00f33680.cpp'
+        TestSource = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_AreDefaultValsApplied_00f33680_test.cpp'
+        PassPattern = '00f33680_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f336a0'
+        Module = 'CPersistContext_TransferableVectorOfSubComponents<CConversation>'
+        Source = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_SetDefaultValsApplied_00f336a0.cpp'
+        TestSource = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_SetDefaultValsApplied_00f336a0_test.cpp'
+        PassPattern = '00f336a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f336d0'
+        Module = 'CPersistContext_TransferableVectorOfSubComponents<CConversation>'
+        Source = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Transfer_00f336d0.cpp'
+        TestSource = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Transfer_00f336d0_test.cpp'
+        PassPattern = '00f336d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

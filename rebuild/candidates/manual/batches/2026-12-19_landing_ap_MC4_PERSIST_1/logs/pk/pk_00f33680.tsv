@@ -1,0 +1,4 @@
+# leaf ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?AreDefaultValsApplied@CDefClassBase@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEAAVCConversation@@I@Z

@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00cdd040	-	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@_N@@EAEJXZ
+MOVE	00cdd070	-	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	00f33660	-	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ
+MOVE	00f33680	-	->	agree_pdb	1	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z
+MOVE	00f336a0	-	->	agree_pdb	1	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z
+MOVE	00f336d0	-	->	agree_pdb	1	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

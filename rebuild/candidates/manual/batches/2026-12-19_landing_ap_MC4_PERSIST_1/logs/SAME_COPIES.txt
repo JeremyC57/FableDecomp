@@ -1,0 +1,8 @@
+SAME	0x00F33660 new self (pickany) v 0x00F2D6E0 (pickany): ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ [comdat_cmp IDENTICAL]
+SAME	0x00F33660 new self (pickany) v 0x00F334E0 (pickany): ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ [comdat_cmp IDENTICAL]
+SAME	0x00F33680 new self (pickany) v 0x00F2D6E0 (pickany): ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z [comdat_cmp IDENTICAL]
+SAME	0x00F33680 new self (pickany) v 0x00F334E0 (pickany): ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z [comdat_cmp IDENTICAL]
+SAME	0x00F336A0 new self (pickany) v 0x00F2D6E0 (pickany): ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z [comdat_cmp IDENTICAL]
+SAME	0x00F336A0 new self (pickany) v 0x00F334E0 (pickany): ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z [comdat_cmp IDENTICAL]
+SAME	0x00F336D0 new self (pickany) v 0x00F2D6E0 (pickany): ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z [comdat_cmp IDENTICAL]
+SAME	0x00F336D0 new self (pickany) v 0x00F334E0 (pickany): ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z [comdat_cmp IDENTICAL]
