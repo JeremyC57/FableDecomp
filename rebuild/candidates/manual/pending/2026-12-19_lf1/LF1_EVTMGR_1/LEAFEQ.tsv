@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+006f90b0	_GetGlobal	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ	?g_value_013babb4@@3HA	?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+006f90c0	_GetGlobal	?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ	?g_value_013babbc@@3HA	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A

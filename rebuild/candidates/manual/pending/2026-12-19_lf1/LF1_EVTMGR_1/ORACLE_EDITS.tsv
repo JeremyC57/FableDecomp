@@ -1,0 +1,2 @@
+address	field	old	new
+006f90b0	name	_global::GetGlobal_013babb4_006f90b0	NAnimationEvents::GetGameEventManager

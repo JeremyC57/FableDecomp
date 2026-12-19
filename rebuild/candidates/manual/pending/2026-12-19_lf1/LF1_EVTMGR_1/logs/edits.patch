@@ -1,0 +1,274 @@
+diff --git a/rebuild/include/engine/NAnimationEvents_CManager.h b/rebuild/include/engine/NAnimationEvents_CManager.h
+index 861d60b1fc..1682e6585c 100644
+--- a/rebuild/include/engine/NAnimationEvents_CManager.h
++++ b/rebuild/include/engine/NAnimationEvents_CManager.h
+@@ -16,6 +16,9 @@
+ #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+ #include "engine/CVectorMap.h"
+ #endif
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++#include "engine/CCountedPointer.h"
++#endif
+ class CMeshDataBank;
+ namespace NAnimationEvents {
+ class CManager {
+@@ -60,9 +63,21 @@ private:
+     void SaveBinary(const CWideString&);
+ #endif
+ };
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++// LF1 opt-in (link-first, rule 3 pilot homes 16 / 17 of 20, homes 0x006F90B0 / 0x006F90C0): Ego_r.pdb 0x0071E730 / 0x0071E740 + FableWin.pdb
++// 0x023FAC20 / 0x023FAC40 ?Get{Game,Sound}EventManager@NAnimationEvents@@YIAAVCManager@1@XZ, inline in retail (SaveAnimationEvents
++// 0x006F9EE0 and 0x006FABF0 read the counted pointers' object words in place) with one out-of-line copy each, which the homes emit as
++// pick-any COMDATs. The counted-pointer globals: Ego_r.pdb 0x01010F40 / 0x01010F50 + FableWin.pdb 0x03FF2FD0 / 0x03FF3000 dynamic initializers
++// for 'PGameEventManager' / 'PSoundEventManager', and Ego_d ?P{Game,Sound}EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A.
++extern CCountedPointer<CManager> PGameEventManager;                      // 0x013BABB4
++extern CCountedPointer<CManager> PSoundEventManager;                     // 0x013BABBC
++inline CManager& FABLE_FASTCALL GetGameEventManager() { return *PGameEventManager; }     // 0x006F90B0
++inline CManager& FABLE_FASTCALL GetSoundEventManager() { return *PSoundEventManager; }   // 0x006F90C0
++#else
+ #ifdef FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
+ CManager& FABLE_FASTCALL GetGameEventManager();
+ #endif
+ CManager& FABLE_FASTCALL GetSoundEventManager();                         // 0x006F90C0
++#endif
+ }
+ #endif // FABLE_ENGINE_NANIMATIONEVENTS_CMANAGER_H
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp b/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
+index 6d3595322a..e31003c65b 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEvents_InitialiseManagers_006faa90.cpp
+@@ -6,7 +6,7 @@
+ // Callees: operator new 0x00BFEA1A (0x40 bytes), NResourceDirectoryNames::GetDefDir() 0x0041A080 (hidden result in ecx),
+ //   operator+(const CWideString&, const wchar_t*) 0x0099BF30, CSymbolMap::CSymbolMap 0x009E5200, CSymbolMap::LoadFromFile
+ //   0x009E5C90, CCountedPointer<CManager>::Reset(CManager*) 0x006FD460, ~CWideString 0x0099B510.
+-// Data: the counted manager pointers 0x013BABB4 (game events) / 0x013BABBC (sound events) -- descriptive names, as in
++// Data: the counted manager pointers PGameEventManager 0x013BABB4 / PSoundEventManager 0x013BABBC (Ego_r.pdb 0x01010F40 / 0x01010F50 and FableWin.pdb 0x03FF2FD0 / 0x03FF3000 name their dynamic initializers; Ego_d carves the ?P...EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A spellings), as in
+ //   the landed Save/LoadAnimationEvents; CManager vtable 0x01264974.
+ // Layout: retail NAnimationEvents::CManager (0x40 bytes): vptr, the mesh bank +4, EventSymbolMap +8 (CSymbolMap, 0x24),
+ //   AnimToExtraEventsMap +0x2c (CVectorMap: 12-byte vector, comparator +0x38, Dirty +0x39), DifferentToSavedCopy +0x3c,
+@@ -64,12 +64,12 @@ public:
+     bool UseEmbeddedEvents;                               // +0x3d
+ };
+ 
+-extern CCountedPointer<CManager> GameEventManager;        // 0x013BABB4 (descriptive name)
+-extern CCountedPointer<CManager> SoundEventManager;       // 0x013BABBC (descriptive name)
++extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
++extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
+ 
+ void __fastcall InitialiseManagers(const CMeshDataBank& bank)
+ {
+-    GameEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"game_animation_events.h", true));
+-    SoundEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"sound_animation_events.h", false));
++    PGameEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"game_animation_events.h", true));
++    PSoundEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"sound_animation_events.h", false));
+ }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEvents_LoadAnimationEvents_006fabf0.cpp b/rebuild/src/compiled/00/6f/NAnimationEvents_LoadAnimationEvents_006fabf0.cpp
+index 18aaf1fc19..8c9d55e451 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEvents_LoadAnimationEvents_006fabf0.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEvents_LoadAnimationEvents_006fabf0.cpp
+@@ -8,7 +8,7 @@
+ //   0x009E9F40 (__fastcall: text ecx, the float on the stack, a in dl, b on the stack), CWideString(const wchar_t*)
+ //   0x0099B6B0, NResourceDirectoryNames::GetMiscDir() 0x0041A0A0 (hidden result in ecx), operator+(const CWideString&,
+ //   const CWideString&) 0x0099BE70, CManager::Load 0x006FA4E0, ~CWideString 0x0099B510.
+-// Data: the counted manager pointers 0x013BABB4 (game events) / 0x013BABBC (sound events) -- descriptive names, as in
++// Data: the counted manager pointers PGameEventManager 0x013BABB4 / PSoundEventManager 0x013BABBC (Ego_r.pdb 0x01010F40 / 0x01010F50 and FableWin.pdb 0x03FF2FD0 / 0x03FF3000 name their dynamic initializers; Ego_d carves the ?P...EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A spellings), as in
+ //   the landed SaveAnimationEvents.
+ // Shape: per manager, `if (displayProgress) DisplayProgress("Loading ...", -1.0f, false, false);` then
+ //   `GetXManager().Load(GetMiscDir() + CWideString(L"..."))`.
+@@ -43,11 +43,11 @@ public:
+     bool Load(const CWideString& fileName);               // 0x006FA4E0
+ };
+ 
+-extern CCountedPointer<CManager> GameEventManager;        // 0x013BABB4 (descriptive name)
+-extern CCountedPointer<CManager> SoundEventManager;       // 0x013BABBC (descriptive name)
++extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
++extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
+ 
+-inline CManager& __fastcall GetGameEventManager() { return *GameEventManager; }     // 0x006F90B0 (inlined here)
+-inline CManager& __fastcall GetSoundEventManager() { return *SoundEventManager; }   // 0x006F90C0 (inlined here)
++inline CManager& __fastcall GetGameEventManager() { return *PGameEventManager; }     // 0x006F90B0 (inlined here)
++inline CManager& __fastcall GetSoundEventManager() { return *PSoundEventManager; }   // 0x006F90C0 (inlined here)
+ 
+ void __fastcall LoadAnimationEvents(bool displayProgress)
+ {
+diff --git a/rebuild/src/compiled/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0.cpp b/rebuild/src/compiled/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0.cpp
+index fe682330ae..f8710c1add 100644
+--- a/rebuild/src/compiled/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0.cpp
++++ b/rebuild/src/compiled/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0.cpp
+@@ -5,7 +5,7 @@
+ // Callees: CWideString(const wchar_t*) 0x0099B6B0, NResourceDirectoryNames::GetMiscDir() 0x0041A0A0 (__fastcall,
+ //   hidden result in ecx), operator+(const CWideString&, const CWideString&) 0x0099BE70 (__fastcall), CManager::Save
+ //   0x006F9BE0, ~CWideString 0x0099B510.
+-// Data: the two counted manager pointers 0x013BABB4 (game events) / 0x013BABBC (sound events) -- descriptive names;
++// Data: the two counted manager pointers PGameEventManager 0x013BABB4 / PSoundEventManager 0x013BABBC (Ego_r.pdb 0x01010F40 / 0x01010F50 and FableWin.pdb 0x03FF2FD0 / 0x03FF3000 name their dynamic initializers; Ego_d carves the ?P...EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A spellings);
+ //   the inline accessors 0x006F90B0 / 0x006F90C0 return `*pointer`.
+ // Shape: one statement per manager, `GetXManager().Save(GetMiscDir() + CWideString(L"..."))`: VC builds the literal
+ //   string first, then the directory, then the sum, and destroys the three temporaries in reverse.
+@@ -31,11 +31,11 @@ public:
+     void Save(const CWideString& fileName);               // 0x006F9BE0
+ };
+ 
+-extern CCountedPointer<CManager> GameEventManager;        // 0x013BABB4 (descriptive name)
+-extern CCountedPointer<CManager> SoundEventManager;       // 0x013BABBC (descriptive name)
++extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
++extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
+ 
+-inline CManager& __fastcall GetGameEventManager() { return *GameEventManager; }     // 0x006F90B0 (inlined here)
+-inline CManager& __fastcall GetSoundEventManager() { return *SoundEventManager; }   // 0x006F90C0 (inlined here)
++inline CManager& __fastcall GetGameEventManager() { return *PGameEventManager; }     // 0x006F90B0 (inlined here)
++inline CManager& __fastcall GetSoundEventManager() { return *PSoundEventManager; }   // 0x006F90C0 (inlined here)
+ 
+ void __fastcall SaveAnimationEvents()
+ {
+diff --git a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp
+index b10c61dbce..1af37043ca 100644
+--- a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp
++++ b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp
+@@ -1,4 +1,23 @@
+-// Global getter: `mov eax,[g]; ret`. Free function, no `this`.
+-// Leaf: _GetGlobal
+-extern int g_value_013babb4;
+-extern "C" int GetGlobal() { return g_value_013babb4; }
+\ No newline at end of file
++// NAnimationEvents::GetGameEventManager() -- the game animation-event manager (the counted pointer's object).
++// Leaf: ?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F90B0.
++// Name evidence: Ego_r.pdb 0x0071E730 + FableWin.pdb 0x023FAC20 ?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ (Ego_r / FableWin order Game, Sound = retail).
++//   Was a stand-in global getter.
++// TU (rule 3 pilot home 16 of 20, coordinator ruling 2026-12-19): the accessor is the inline body of
++//   engine/NAnimationEvents_CManager.h (FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE), which retail expands in 0x006F9EE0 / 0x006FABF0
++//   (their landed rows emit identical pick-any copies); this row emits the same pick-any copy, so the copies meet a pick-any home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
++
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the header's inline accessor (the leaf only), so this object emits it as a
++// pick-any COMDAT. The helper is internal to this TU (?A0x... namespace) and unreferenced.
++typedef NAnimationEvents::CManager& (FABLE_FASTCALL *GetGameEventManagerFunction)();
++GetGameEventManagerFunction ReferenceGetGameEventManager()
++{
++    return &NAnimationEvents::GetGameEventManager;
++}
++}
+diff --git a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp
+index ce1170b45b..8c98f1da13 100644
+--- a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp
++++ b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp
+@@ -1,4 +1,23 @@
+-// Global getter: `mov eax,[g]; ret`. Free function, no `this`.
+-// Leaf: _GetGlobal
+-extern int g_value_013babbc;
+-extern "C" int GetGlobal() { return g_value_013babbc; }
+\ No newline at end of file
++// NAnimationEvents::GetSoundEventManager() -- the sound animation-event manager (the counted pointer's object).
++// Leaf: ?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F90C0.
++// Name evidence: Ego_r.pdb 0x0071E740 + FableWin.pdb 0x023FAC40 ?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ (Ego_r / FableWin order Game, Sound = retail).
++//   Was a stand-in global getter.
++// TU (rule 3 pilot home 17 of 20, coordinator ruling 2026-12-19): the accessor is the inline body of
++//   engine/NAnimationEvents_CManager.h (FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE), which retail expands in 0x006F9EE0 / 0x006FABF0
++//   (their landed rows emit identical pick-any copies); this row emits the same pick-any copy, so the copies meet a pick-any home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
++
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the header's inline accessor (the leaf only), so this object emits it as a
++// pick-any COMDAT. The helper is internal to this TU (?A0x... namespace) and unreferenced.
++typedef NAnimationEvents::CManager& (FABLE_FASTCALL *GetSoundEventManagerFunction)();
++GetSoundEventManagerFunction ReferenceGetSoundEventManager()
++{
++    return &NAnimationEvents::GetSoundEventManager;
++}
++}
+diff --git a/rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp b/rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp
+index d633635215..ba903b2967 100644
+--- a/rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp
++++ b/rebuild/tests/00/6f/NAnimationEvents_InitialiseManagers_006faa90_test.cpp
+@@ -32,8 +32,8 @@ struct CCountedPointer {                              // sole owner here: Reset
+     CManager* Data;
+     void Reset(CManager* p) { if (Data != p) { delete Data; Data = p; } }
+ };
+-CCountedPointer GameEventManager = { 0 };
+-CCountedPointer SoundEventManager = { 0 };
++CCountedPointer PGameEventManager = { 0 };
++CCountedPointer PSoundEventManager = { 0 };
+ 
+ const char* GetDefDir() { return "data/defs/"; }
+ 
+@@ -42,10 +42,10 @@ void InitialiseManagers(const CMeshDataBank& bank)
+     char path[128];
+     std::strcpy(path, GetDefDir());
+     std::strcat(path, "game_animation_events.h");
+-    GameEventManager.Reset(new CManager(bank, path, true));
++    PGameEventManager.Reset(new CManager(bank, path, true));
+     std::strcpy(path, GetDefDir());
+     std::strcat(path, "sound_animation_events.h");
+-    SoundEventManager.Reset(new CManager(bank, path, false));
++    PSoundEventManager.Reset(new CManager(bank, path, false));
+ }
+ 
+ }
+@@ -56,8 +56,8 @@ int main()
+     int bad = 0;
+     CMeshDataBank bank1 = { 1 }, bank2 = { 2 };
+     InitialiseManagers(bank1);
+-    CManager* g = GameEventManager.Data;
+-    CManager* s = SoundEventManager.Data;
++    CManager* g = PGameEventManager.Data;
++    CManager* s = PSoundEventManager.Data;
+     if (!g || !s || g == s || g_live != 2) bad = 1;
+     else {
+         if (g->MeshBank != &bank1 || s->MeshBank != &bank1) bad = 2;
+@@ -67,9 +67,9 @@ int main()
+         if (g->DifferentToSavedCopy || s->DifferentToSavedCopy || g->ExtraFirst || s->ExtraEnd || g->ExtraDirty) bad = 6;
+     }
+     InitialiseManagers(bank2);                        // re-initialising replaces both managers
+-    if (g_live != 2 || GameEventManager.Data->MeshBank != &bank2 || SoundEventManager.Data->MeshBank != &bank2) bad = 7;
+-    GameEventManager.Reset(0);
+-    SoundEventManager.Reset(0);
++    if (g_live != 2 || PGameEventManager.Data->MeshBank != &bank2 || PSoundEventManager.Data->MeshBank != &bank2) bad = 7;
++    PGameEventManager.Reset(0);
++    PSoundEventManager.Reset(0);
+     if (g_live != 0) bad = 8;
+     if (bad) { std::printf("006faa90_TEST FAIL\n"); return 1; }
+     std::printf("006faa90_TEST PASS\n");
+diff --git a/rebuild/tests/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0_test.cpp b/rebuild/tests/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0_test.cpp
+index a781ecb404..5a7b37a63d 100644
+--- a/rebuild/tests/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0_test.cpp
++++ b/rebuild/tests/00/6f/NAnimationEvents_SaveAnimationEvents_006f9ee0_test.cpp
+@@ -53,11 +53,11 @@ void CManager::Save(const CWideString& fileName)
+     SaveOrder = ++gSaves;
+ }
+ 
+-CCountedPointer<CManager> GameEventManager;
+-CCountedPointer<CManager> SoundEventManager;
++CCountedPointer<CManager> PGameEventManager;
++CCountedPointer<CManager> PSoundEventManager;
+ 
+-inline CManager& GetGameEventManager() { return *GameEventManager; }
+-inline CManager& GetSoundEventManager() { return *SoundEventManager; }
++inline CManager& GetGameEventManager() { return *PGameEventManager; }
++inline CManager& GetSoundEventManager() { return *PSoundEventManager; }
+ 
+ void SaveAnimationEvents()
+ {
+@@ -71,8 +71,8 @@ int main()
+     NAnimationEvents::CManager game, sound;
+     game.Saved[0] = sound.Saved[0] = 0;
+     game.SaveOrder = sound.SaveOrder = 0;
+-    NAnimationEvents::GameEventManager.Data = &game;
+-    NAnimationEvents::SoundEventManager.Data = &sound;
++    NAnimationEvents::PGameEventManager.Data = &game;
++    NAnimationEvents::PSoundEventManager.Data = &sound;
+     NAnimationEvents::SaveAnimationEvents();
+     int ok = !std::strcmp(game.Saved, "Data\\Misc\\game_animation_events.txt") &&
+              !std::strcmp(sound.Saved, "Data\\Misc\\sound_animation_events.txt") && game.SaveOrder == 1 && sound.SaveOrder == 2 &&

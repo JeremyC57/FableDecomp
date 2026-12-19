@@ -1,0 +1,6 @@
+address	leaf
+006f90b0	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+006f90c0	?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+006f9ee0	?SaveAnimationEvents@NAnimationEvents@@YIXXZ
+006faa90	?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z
+006fabf0	?LoadAnimationEvents@NAnimationEvents@@YIX_N@Z
