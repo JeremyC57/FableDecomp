@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+006a4cf0	?OnDie@CThingPhysical@@MAEXXZ	pdb	symbol map P1: ref,refx; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C
+007283f0	?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ	pdb	symbol map P1: ref; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C

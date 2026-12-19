@@ -1,0 +1,110 @@
+diff --git a/rebuild/include/engine/CTCRandomAppearanceMorph.h b/rebuild/include/engine/CTCRandomAppearanceMorph.h
+index 25545e2065..1c447e65f9 100644
+--- a/rebuild/include/engine/CTCRandomAppearanceMorph.h
++++ b/rebuild/include/engine/CTCRandomAppearanceMorph.h
+@@ -18,6 +18,12 @@ private:
+  unsigned long Seed;
+  std::vector<NGraphicAppearance::CPrimitive*> PrimHandles;
+  CTCSkeletalMorph* PTCSkeletalMorph;
++#ifdef FABLE_RETAIL_CTCRANDOMAPPEARANCEMORPH_SELFROWS_HP_G1PP2_2
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x007283F0: ?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ
++public:
++    void UpdateDecapitationStatus();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(17, sizeof(CTCRandomAppearanceMorph)==0x2c);
+ #endif
+diff --git a/rebuild/include/engine/CThingPhysical.h b/rebuild/include/engine/CThingPhysical.h
+index 771b21f97a..21449056c6 100644
+--- a/rebuild/include/engine/CThingPhysical.h
++++ b/rebuild/include/engine/CThingPhysical.h
+@@ -277,6 +277,12 @@ private:
+     void InternalModifyHealth(float amount, bool from_hit);                          // 0x006A62E0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGPHYSICAL_SELFROWS_HP_G1PP2_2
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x006A4CF0: ?OnDie@CThingPhysical@@MAEXXZ
++protected:
++    virtual void OnDie();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(152, sizeof(CThingPhysical)==0xc0);
+ #else
+diff --git a/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp b/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp
+index 904416565e..50d4c1f89c 100644
+--- a/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp
++++ b/rebuild/src/compiled/00/6a/CParticleSystem_Kill_006a4cf0.cpp
+@@ -1,4 +1,15 @@
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+ // Leaf: _Forward
++#define FABLE_RETAIL_CTHINGPHYSICAL_SELFROWS_HP_G1PP2_2
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "fable_string.h"
++#include "engine/CThingPhysical.h"
+ extern "C" void ForwardTarget_004c7d50();
+-extern "C" void Forward() { ForwardTarget_004c7d50(); }
+\ No newline at end of file
++
++void CThingPhysical::OnDie()
++{ ForwardTarget_004c7d50(); }
+diff --git a/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_UpdateMorphSet_007283f0.cpp b/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_UpdateMorphSet_007283f0.cpp
+index 6778c0e73b..b55035690d 100644
+--- a/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_UpdateMorphSet_007283f0.cpp
++++ b/rebuild/src/compiled/00/72/CTCRandomAppearanceMorph_UpdateMorphSet_007283f0.cpp
+@@ -1,3 +1,47 @@
+ // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
++#define FABLE_RETAIL_CTCRANDOMAPPEARANCEMORPH_SELFROWS_HP_G1PP2_2
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_ORIGINAL_CTOR_PASS26
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
++#define FABLE_RETAIL_CCREATUREDEF_RANDOMMORPH_PASS26
++#define FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_GETRANDOMMORPHSET
++#define FABLE_RETAIL_CTCSKELETALMORPH_RANDOM_PASS26
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
++#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_VECTOR_CHAIN_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#include "fable_string.h"
++#include "engine/CRandomAppearanceMorph.h"
++#include "engine/CCreatureDef.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThing.h"
++#include "engine/CTCDecapitation.h"
++#include "engine/CTCRandomAppearanceMorph.h"
++#include "engine/CTCSkeletalMorph.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ extern "C" void ForwardTarget_007280c0();
+-extern "C" void Forward() { ForwardTarget_007280c0(); }
+\ No newline at end of file
++
++void CTCRandomAppearanceMorph::UpdateDecapitationStatus()
++{ ForwardTarget_007280c0(); }

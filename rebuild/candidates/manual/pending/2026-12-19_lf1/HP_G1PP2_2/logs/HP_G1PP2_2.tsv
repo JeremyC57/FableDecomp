@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006a4cf0	E3	respell	X_self	self_other	?OnDie@CThingPhysical@@MAEXXZ	006a4cf0	
+007283f0	E3	respell	X_self	self_other	?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ	007283f0	
