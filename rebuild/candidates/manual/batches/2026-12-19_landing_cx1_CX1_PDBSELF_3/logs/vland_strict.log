@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004378e0   WARN STANDIN_LEAF ?Run@T@@QAEXXZ (catalog _global::Forward_Init_via0x160_004378e0; generic placeholder)
+004378e0   RELOCATION_MATCH PASS   Forward_Init_via0x160_004378e0
+00643ea2   MATCH            PASS   ForceToBeNotCentered
+
+WINS: 2
+  004378e0 RELOCATION_MATCH _global::?Run@T@@QAEXXZ
+  00643ea2 MATCH CMeleeApprentice::?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ

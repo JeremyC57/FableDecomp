@@ -88,6 +88,11 @@ public:
     // UpdateMiniMapMarkers' tail jump through PDrawMiniMap (+0x160). Declaration only; no layout change.
     void UpdateMarkers(bool);                                            // 0x00643E9A
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
+    // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,
+    // retail 0x00643EA2, between UpdateMarkers 0x00643E9A and CDrawAutoPickups::Update 0x00643EB1). Declaration only.
+    void ForceToBeNotCentered();                                         // 0x00643EA2
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP13_DECLS
     // HP13 opt-in (2026-11-29, RHP12-3 / RHP7-6): add-only declarations of non-virtual members, each spelled character for character in
     // Ego_r.pdb and FableWin.pdb (the CPlayerGui MiniMap forwards at 0x00437830 / 0x00437840 / 0x00437860 / 0x00437880 / 0x004378D0 call
@@ -156,6 +161,11 @@ public:
 #endif
     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
+    // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,
+    // retail 0x00643EA2, between UpdateMarkers 0x00643E9A and CDrawAutoPickups::Update 0x00643EB1). Declaration only.
+    void ForceToBeNotCentered();                                         // 0x00643EA2
+#endif
 protected:
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_GETMINIMAP_PASS33
 public:

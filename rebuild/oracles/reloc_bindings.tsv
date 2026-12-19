@@ -43715,7 +43715,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?ResumeForCutscene@CTCSummonSpell@@QAEXXZ	0079a6a0	0072bec0
 ?RunEntityThreads@CScriptBase@@IAEXXZ	00cb8170	00cb8220
 ?RunSpawnedFunctions@CScriptBase@@IAEXXZ	00cb7c40	00cb8220
-?Run_00643ea2@Sub@@QAEXXZ	00643ea2	004378e0
 ?Run_00643fe4@Sub@@QAEXXZ	00643fe4	00437a30
 ?Run_00646709@Sub@@QAEXXZ	00646709	00437ff0
 ?Run_0064dfde@Sub@@QAEXXZ	0064dfde	004378b0
@@ -46141,3 +46140,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0064d3a5	00437910
 ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	006a4dc0	006a4dc0
 ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280	006e7280
+?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	00643ea2	004378e0

@@ -6675,7 +6675,7 @@ address	symbol	status	leaf_given
 00643e2e	?SetAsActive@CDrawMiniMap@@QAEX_N@Z	MATCH	SetAsActive
 00643e52	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	RELOCATION_MATCH	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
 00643e9a	?GetTarget_00643e9a@CClass_00643e9a@@UAEPAVCBaseObject@@XZ	RELOCATION_MATCH	UpdateMarkers
-00643ea2	?Init@@YIXPAUS@@@Z	MATCH	Init
+00643ea2	?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	MATCH	?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ
 00643eb2	?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z	RELOCATION_MATCH	?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z
 00643f13	?DisplayQuestInfo@CDrawQuestInfo@NPlayerGui@@QAEX_N@Z	RELOCATION_MATCH	DisplayQuestInfo
 00643f79	?Hook@T@@QAEXHH@Z	MATCH	sub_00643f79

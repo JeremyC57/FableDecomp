@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 19 landed candidate objects
+orphan check: symbol cache 19 hits, 0 compiled ($S/orphan_cache)
+  ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

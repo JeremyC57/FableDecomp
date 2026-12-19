@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00643ea2	split_unknown	->	agree_pdb	1	?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

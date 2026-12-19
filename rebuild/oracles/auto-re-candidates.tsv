@@ -4788,7 +4788,7 @@ address	name	length	bytes
 005db250	CAnimComponentCombatHandedness::SetDefaultValue	15	c7410802000000c7410c00000000c3
 005db2b0	CAnimComponentCombatComboChain::SetDefaultValue	15	c7410c19fcffffc74108f7fcffffc3
 005fad30	CWADFile::Close	15	33c0898114020000898188010000c3
-00643ea2	NScript::CQ_GuildTrainingScript::CMeleeApprentice::Init	15	c6814501000000c6814401000001c3
+00643ea2	NPlayerGui::CDrawMiniMap::ForceToBeNotCentered	15	c6814501000000c6814401000001c3
 006463f0	CRenderTarget::DetachTarget	15	83c1408b0139007405e930f60000c3
 0065ed8e	CVillageTaskTorch::IsAnyCreatureAssignedToTask	15	83c110e8ba2d3a00f7d81bc0f7d8c3
 0065ed9d	CVillageTaskTorch::IsValid	15	83c108e8ab2d3a00f7d81bc0f7d8c3
