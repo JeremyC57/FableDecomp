@@ -1858,3 +1858,16 @@ against CODAApi.lib, or stay compiled C++?
   only commit 79be397605 (2026-12-11), so the header ports of 2026-12-18 did not cause it. Open: rerun the row through
   `verify_and_land.py --recheck-landed` to tell a census-grader artifact from a real regression; if real, find the byte and fix the row.
 - Tracker at the census root agrees with the main-clone tracker within 2 addresses (agree_std 5,927 v 5,925).
+
+## 2026-12-19 — 0x007A4660 CTCWillEnflame::FrameUpdate: missing-code hold stays FINAL (loop-prevention record)
+- DIFFER 2284 v 2284, one instruction: in the object loop the OnHit argument `lea ecx,[esp+7Ch]` is scheduled after the
+  SetCreateParticleEffectOnHit store and the vtable load (retail: before them). Three agents (MC2/MC2b, MCH/MCHb, MCHc), 100+ distinct sources.
+- Only an unreferenced label matches. It matches when placed anywhere from the start of the object-loop body to the setter, and
+  nowhere outside the body. It does not land: compiler residue, no retail evidence (coordinator ruling B).
+- Debug-build evidence: tc_will_enflame.obj has identical line numbers in Ego_r.pdb and FableWin.pdb (86..299). In the object loop
+  (lines 244-261): no repeated or out-of-order lines, no S_BLOCK32 boundary between AddDamageWithAttribute (257) and the setter (260),
+  and no user S_LABEL32. Ego_d.pdb / Ego_d.exe is the launcher only (29 modules); the game library is absent.
+- Ruled out: EH (no frame), compiler flags, the QFE 4035 / RTM toolsets, the exact PDB statement list.
+- Open lead: the retail OnHit vtable slot is +0x104 against +0x110 in both PDB builds, so retail's headers or inline bodies differed from
+  the PDB revision. Removing the willable test (line 250) also puts the lea first, so that test's inline body is the likeliest place.
+  Notes: the scratch hold file HOLD_007a4660.md (not in the repo).
