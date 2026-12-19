@@ -5,8 +5,8 @@
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E959D, 88 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CDataOutputStream::WriteFloat @ 0x00993EE0, WriteLong @ 0x00993EB0 (x4), and the same-TU
-//   GFSerialiseVectorBinaryOut<4-byte element> @ 0x004E95F5 (__fastcall: stream in ecx, vector in edx; landed as
-//   "GFSerialiseVectorBinaryOut<float>", it writes the count and each element through WriteLong) for both arrays.
+//   GFSerialiseVectorBinaryOut<CDefString> @ 0x004E95F5 (__fastcall: stream in ecx, vector in edx; it writes the count and each
+//   element through WriteLong) for both arrays, bound as that template instance (CX1c, 2026-12-19; was a free stand-in).
 // Layout: PDB CObjectAugmentationParticleSet lists 0x34 bytes with 16-byte CArray<CDefString> members, but the retail
 //   traits ctor @ 0x004E9627 and this body use 0x2C bytes: StartPoint +0x14 and EndPoint +0x20 are 12-byte STLport
 //   vectors (begin/end/end-of-storage, empty allocator). Local model with the PDB member names.
@@ -28,7 +28,8 @@ class CObjectAugmentationParticleSet { public:
     CArray<CDefString> EndPoint;                        // +0x20
 };
 
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* stream, const CArray<CDefString>* vec);  // 0x004E95F5
+template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, const std::vector<T, std::allocator<T> >& value);  // 0x004E95F5 for T = CDefString
+template<> void __fastcall GFSerialiseVectorBinaryOut<CDefString>(CDataOutputStream& stream, const std::vector<CDefString, std::allocator<CDefString> >& value);   // declared, not defined: the object references the retail instance
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CObjectAugmentationParticleSet> {
@@ -45,6 +46,6 @@ void CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut(CDataOutp
     out->WriteSLONG(value->ParticleEffectToBlendTo);
     out->WriteSLONG(value->AttackParticleEffect);
     out->WriteSLONG(value->AttackParticleEffectToBlendTo);
-    GFSerialiseVectorBinaryOut(stream, &value->StartPoint);
-    GFSerialiseVectorBinaryOut(stream, &value->EndPoint);
+    GFSerialiseVectorBinaryOut<CDefString>(*stream, value->StartPoint);
+    GFSerialiseVectorBinaryOut<CDefString>(*stream, value->EndPoint);
 }

@@ -11806,7 +11806,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4CEntitySoundDef@@QAEAAV0@ABV0@@Z	00463ba2	00463b9d
 ??4CSoundMap@@QAEAAV0@ABV0@@Z	0045cfad	00463ba2
 ?GFSerialiseVectorBinaryIn_CRGBColour_00463f9c@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	00463f9c	00463f3c
-?GFSerialiseVectorBinaryOut_float_00463f6a@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	00463f6a	00463f3c
 ??4CThingObjectDef@@QAEAAV0@ABV0@@Z	004642fa	004642f5
 ??4CThingBaseDef@@QAEAAV0@ABV0@@Z	00463950	004642fa
 ?base_clone@CThingSwitchDef@@QAEXPBVCDefClassBase@@@Z	00463950	004644fa
@@ -11861,7 +11860,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?resize@?$vector@VCObjectFamilyEntry@@@std@@QAEXIABVCObjectFamilyEntry@@@Z	0046c430	0046c31c
 ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStream@@PAJ@Z	0040fe60	0046c3b9
 ?GFSerialiseVectorBinaryIn_CRGBColour_0046caf4@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	0046caf4	0046ca94
-?GFSerialiseVectorBinaryOut_float_0046cac2@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046cac2	0046ca94
 ??$_Destroy@U__false_type@std@@@std@@YIXPAVCAbilityButtonGuiDef@@0ABU__false_type@0@@Z	00450a58	0046f06a
 ?_M_allocate_and_copy@?$vector@VCAbilityButtonGuiDef@@@std@@IAEPAVCAbilityButtonGuiDef@@IPAV3@0@Z	0046f4a4	0046f06a
 ?_M_clear@?$vector@VCAbilityButtonGuiDef@@@std@@IAEXXZ	0046f191	0046f06a
@@ -12118,8 +12116,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CTCBoastingPodium@@QAE@AAVCThing@@@Z	004e7513	004e7e19
 ??0CTCHitLocations@@QAE@AAVCThing@@@Z	004e75d9	004e7e46
 ?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	004e89f7	004e8997
-?GFSerialiseVectorBinaryOut_float_004e89c5@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	004e89c5	004e8997
-?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@PBV?$CArray@VCDefString@@@@@Z	004e95f5	004e959d
 ??$_Construct@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@ABV1@@Z	004e9c39	004e9ad3
 ??$__copy_ptrs@VCShopItemDef@@@std@@YIPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@0@@Z	004e9bda	004e9ad3
 ??$__destroy_aux@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@0ABU__false_type@0@@Z	004da5bd	004e9ad3
@@ -46134,3 +46130,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ClearCache@CLocalDetailCacheMap@@QAEXXZ	00bdf0d0	00bdf0d0
 ?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z	00515bc0	00bdf0d0
 ?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	004349e0	004349e0
+??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z	00463f6a	00463f3c
+??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z	0046cac2	0046ca94
+??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89c5	004e8997
+??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004e95f5	004e959d

@@ -1,0 +1,13 @@
+HEAD	00682810 (pickany) v 0x00419650 (strong): ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ
+HEAD	0068dd00 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	0068dd00 (pickany) v 0x004159E0 (strong): ?AddUBYTE@CGameEvent@@QAEXE@Z
+HEAD	0068dd00 (pickany) v 0x00A01B20 (strong): ?ClearData@CBaseIntelligentPointer@@ABEXXZ
+HEAD	006ac390 (pickany) v 0x00593666 (strong): ??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@
+HEAD	0074c130 (pickany) v 0x0042B0A2 (strong): ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z
+HEAD	0074e860 (pickany) v 0x0074F6A0 (strong): ??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@
+HEAD	0074e860 (pickany) v 0x006AE320 (strong): ??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z
+HEAD	0074ec50 (pickany) v 0x0074F6A0 (strong): ??$GetSubDef@VCContainerRewardHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCContainerRewardHeroDef@@@@@
+HEAD	0074ec50 (pickany) v 0x006AE320 (strong): ??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@Z
+HEAD	007c99f0 (strong) v 0x007CA250 (pickany): ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@V?$allocator@V?$CDefPointer@$
+HEAD	007ef200 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	00846710 (pickany) v 0x00415D90 (strong): ?ToWideString@CDefString@@QBE?AVCWideString@@XZ

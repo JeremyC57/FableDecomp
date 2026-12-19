@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?TransferBinaryOut@?$CPersistTraits@W4EWeaponClass@@@@QAEXAAVCDataOutputStream@@W4EWeaponClass@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEPAW4EWeaponClass@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAW4EWeaponClass@@I@Z

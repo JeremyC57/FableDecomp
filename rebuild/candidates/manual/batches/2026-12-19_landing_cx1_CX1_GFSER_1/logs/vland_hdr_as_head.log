@@ -1,0 +1,39 @@
+addr       parity           behav  name
+00463f3c   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463f3c   WARN RELOC_NAME: ?GFSerialiseVectorBinaryIn_CRGBColour_00463f9c@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z -> 00463f9c labelled 'GFSerialiseVectorBinaryIn<EWeaponClass>'
+00463f3c   RELOCATION_MATCH PASS   TransferBinary_00463f3c
+0046ca94   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0046ca94   WARN RELOC_NAME: ?GFSerialiseVectorBinaryIn_CRGBColour_0046caf4@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z -> 0046caf4 labelled 'GFSerialiseVectorBinaryIn<EActionRegisteredType>'
+0046ca94   RELOCATION_MATCH PASS   TransferBinary_0046ca94
+004db072   WARN SHARED_HEADER_AVAILABLE CTCExpression (engine/CTCExpression.h)
+004db072   RELOCATION_MATCH PASS   GetClassTypeName
+004e0667   WARN SHARED_HEADER_AVAILABLE COpinionOfHeroDef (engine/COpinionOfHeroDef.h)
+004e0667   MATCH            PASS   Copy
+004e8997   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e8997   WARN RELOC_NAME: ?GFSerialiseVectorBinaryIn_CRGBColour_004e89f7@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z -> 004e89f7 labelled 'GFSerialiseVectorBinaryIn<CDefIndex>'
+004e8997   RELOCATION_MATCH PASS   TransferBinary_004e8997
+004e959d   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004e959d   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004e959d   RELOCATION_MATCH PASS   TransferBinaryOut
+005c3a95   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+005c3a95   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005c3a95   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005c3a95   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c3a95   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+005c3a95   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+005c3a95   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c3a95   RELOCATION_MATCH PASS   OnSerialise
+0074e860   WARN SHARED_HEADER_AVAILABLE CContainerRewardHeroDef (engine/CContainerRewardHeroDef.h)
+0074e860   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0074e860   WARN RELOC_NAME: ?erase@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QAEPAU?$pair@JVCCharString@@@2@PAU32@0@Z -> 0074fb20 labelled 'std::std::vector_CopyAssignSegment'
+0074e860   RELOCATION_MATCH PASS   GetRewardItems
+
+WINS: 8
+  00463f3c RELOCATION_MATCH CPersistContext::?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z
+  0046ca94 RELOCATION_MATCH CPersistContext::?TransferBinary_0046ca94@CPersistContext@@QAEXPAUSValue@@@Z
+  004db072 RELOCATION_MATCH CTCExpression::?GetClassTypeName@CTCExpression@@UBE?AVCCharString@@XZ
+  004e0667 MATCH COpinionOfHeroDef::?Copy@COpinionOfHeroDef@@UAEXPBVCDefClassBase@@@Z
+  004e8997 RELOCATION_MATCH CPersistContext::?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z
+  004e959d RELOCATION_MATCH CPersistTraits<CObjectAugmentationParticleSet>::?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
+  005c3a95 RELOCATION_MATCH CTCInventoryWeapons::?OnSerialise@CTCInventoryWeapons@@MAEXAAVCPersistContext@@_N@Z
+  0074e860 RELOCATION_MATCH CTCContainerRewardHero::?GetRewardItems@CTCContainerRewardHero@@IAEXAAV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAJ@Z

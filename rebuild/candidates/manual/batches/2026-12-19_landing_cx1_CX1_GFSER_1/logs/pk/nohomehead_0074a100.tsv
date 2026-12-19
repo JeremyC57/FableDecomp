@@ -1,0 +1,13 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??BCDefIndex@@QBEJXZ
+??C?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QBEPBVCCreatureGenerationFamilyDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QBEPBVCCreatureGenerationFamilyDef@@XZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?_M_range_check@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QBEXI@Z
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+?size@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QBEIXZ

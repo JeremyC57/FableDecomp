@@ -1,0 +1,40 @@
+0074ace0.obj ??_7CCreatureAction_UndeadRiseUp@@6B@ retail 01268f44 slots 70 BAD notes 0
+  0 OK 0074de10 ??_ECCreatureAction_UndeadRiseUp@@UAEPAXI@Z ??_G bytes EQ (30)
+  3 BAD 0074dcb0 ?PerformAction@CCombatActionBase@@UAEXXZ want ?CCreatureAction_UndeadRiseUp_PerformAction@@YIXXZ
+  4 BAD 008ec470 ?FinishAction@CCreatureActionBase@@UAEXXZ want ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
+  6 BAD 0062ea00 ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ want ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+  7 BAD 008565b0 ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ want ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+  8 BAD 0074db80 ?GetAnimationTransitionInTime@CCreatureActionBase@@UBEJXZ want ?GetAnimationTransitionInTime@CCreatureAction_RiseUp@@UBEJXZ
+  10 BAD 0062ea20 ?GetAnimExtraFlags@CCreatureActionBase@@UBEKXZ want ?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ
+  11 BAD 0074df80 ?Clone@CCombatActionBase@@MBEPAVCCreatureActionBase@@XZ want ?Clone@CCreatureAction_UndeadRiseUp@@QAEPAVCCombatActionBase@@XZ
+  12 BAD 008ec220 ?Initialise@CCombatActionBase@@UAEXXZ want ?Initialise@CCreatureAction_UndeadRiseUp@@UAEXXZ
+  13 BAD 00856f80 ?IsStrikeEvent@CCreatureActionBase@@UBE_NJ@Z want ?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z
+  14 BAD 00856fe0 ?IsStrikeEventActive@CCreatureActionBase@@UBE_NXZ want ?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ
+  15 BAD 0062ea30 ?IsStrikeAction@CCreatureActionBase@@UBE_NXZ want ?IsStrikeAction@CCombatActionBase@@UBE_NXZ
+  17 BAD 00857030 ?IsStrikeEventFinishedBeingActive@CCreatureActionBase@@UBE_NXZ want ?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ
+  18 BAD 008562e0 ?IsVitalStrike@CCreatureActionBase@@UBE_NXZ want ?IsVitalStrike@CCombatActionBase@@MBE_NXZ
+  19 BAD 0074dcc0 ?IsKnockdownStrike@CCreatureActionBase@@UBE_NXZ want ?CCreatureAction_UndeadRiseUp_IsKnockdownStrike@@YI_NXZ
+  20 BAD 008562d0 ?IsBlockCounter@CCreatureActionBase@@UBE_NXZ want ?IsBlockCounter@CCombatActionBase@@MBE_NXZ
+  21 BAD 008565c0 ?IsMeleeFlourish@CCreatureActionBase@@UBE_NXZ want ?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ
+  22 BAD 00857150 ?IsActionWithStrikeEventHelperName@CCreatureActionBase@@UBE_NXZ want ?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ
+  23 BAD 008570d0 ?GetStrikeEventHelperName@CCreatureActionBase@@UBE?AVCCharString@@XZ want ?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ
+  24 BAD 0074db90 ?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ want ?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ
+  27 BAD 00856170 ?IsActionReadyForInterruption@CCreatureActionBase@@UBE_NXZ want ?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ
+  28 BAD 00856190 ?IsActionReadyForInterruptionByMovement@CCreatureActionBase@@UBE_NABVC3DVector@@@Z want ?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z
+  29 BAD 0074dcd0 ?IsBlockable@CCreatureActionBase@@UBE_NXZ want ?CCreatureAction_UndeadRiseUp_IsBlockable@@YI_NXZ
+  43 BAD 00857d10 ?GetWeaponTrailUsedInStrikeAction@CCreatureActionBase@@UBEPAVCTCWeaponTrail@@AAJ@Z want ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+  44 BAD 00856dd0 ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ want ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+  45 BAD 0074dce0 ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ want ?IsToEvadeAllHits@CCreatureAction_UndeadRiseUp@@UBE_NXZ
+  51 BAD 00858cc0 ?OnBlowBlocked@CCreatureActionBase@@UAEX_N@Z want ?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
+  53 BAD 008579d0 ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ want ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
+  54 BAD 00857cb0 ?IsDecapitatingAttack@CCreatureActionBase@@UBE_NXZ want ?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ
+  56 BAD 008ec3f0 ?FrameUpdate@CCreatureActionBase@@MAEXXZ want ?FrameUpdate@CCreatureAction_UndeadRiseUp@@UAEXXZ
+  57 BAD 008562f0 ?IsUsingAnimationMovement@CCreatureActionBase@@MBE_NXZ want ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ
+  59 BAD 00856300 ?IsMovementUsingPhysics@CCreatureActionBase@@MBE_NXZ want ?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ
+  60 BAD 00856d30 ?UpdateActionMoveToPos@CCreatureActionBase@@MAEXXZ want ?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ
+  61 BAD 00856240 ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ want ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+  62 BAD 008571c0 ?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ want ?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ
+  68 BAD 008ec260 ?OnAnimationLoaded@CCreatureActionBase@@MAEXXZ want ?OnAnimationLoaded@CCreatureAction_UndeadRiseUp@@UAEXXZ
+  69 BAD 0074dcf0 ?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ want ?CCreatureAction_UndeadRiseUp_WaitForMeshToLoad@@YI_NXZ
+  RETAIL_LONGER next dword 008575c0 is a manifest function start
+GATE2 BAD

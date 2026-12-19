@@ -1,22 +1,16 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-// GFSerialiseVectorBinaryOut<float> @ 0x004E89C5 (retail, 50 bytes): write a 4-byte-element vector to a binary stream.
-// The stream (a CDataOutputStream) arrives in ecx, the vector's {first, last} in edx.
-//   count = (last - first) >> 2 goes out through CDataOutputStream::WriteLong(long) @ 0x00993EB0,
-//   then every element's raw dword (`push [first+i*4] ; call`) through the same WriteLong.
-// engine/CDataOutputStream.h is data-only; CDataOutputStream is the lane's method carrier
-// (as in the landed 0x00B17F70). WriteULong(unsigned long) is the separate body at 0x00993EA0.
+// GFSerialiseVectorBinaryOut(CDataOutputStream& out, std::vector<CDefIndex>& v) -- write the element count, then every element as a long
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E89C5, 50 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
+// Names (CX1, link-first group 1): FableWin.pdb 0x01C08703 (one PDB). Four rows have these bytes; which element type each one is follows from
+//   the address order: the retail neighbours are CContainerRewardHeroDef::Transfer 0x004E8987 and the vector<CDefIndex> erase 0x004E8AC5; FableWin has the same run (this, GFSerialiseVectorBinaryIn<CDefIndex>, CPersistTraits<CDefIndex>).
+// Callees: CDataOutputStream::WriteSLONG(long) 0x00993EB0 (count, then each element).
+// Shape: the shared template body in engine/CPersistContext.h (opt-in FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY): a CPersistTraits<T> local,
+//   the count as a long, then traits.TransferBinaryOut(stream, element) per element; this row is the explicit instantiation for its T.
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
 #include "engine/CDataOutputStream.h"
-struct FloatVecRange {
-    long* first;   // +0x00  begin
-    long* last;    // +0x04  end
-};
-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* /*edx*/ vec)
-{
-    FloatVecRange* r = (FloatVecRange*)vec;
-    long count = (long)(((char*)r->last - (char*)r->first) >> 2);
-    thisptr->WriteSLONG(count);
-    for (long i = 0; i < count; ++i) {
-        thisptr->WriteSLONG(*(long*)((char*)r->first + i * 4));
-    }
-}
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+#include "engine/CDefIndex.h"
+#include "engine/CPersistContext.h"
+#pragma optimize("s",on)   // the instance only: the inline helpers it pulls in (CDefString() = 0x0042D9D0) keep the speed form
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex>& value);

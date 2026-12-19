@@ -1,0 +1,6 @@
+??$_Destroy@PAVCDefIndex@@@std@@YAXPAVCDefIndex@@0@Z
+??$_Destroy@VCDefIndex@@@std@@YAXPAVCDefIndex@@@Z
+??$__destroy@PAVCDefIndex@@V1@@std@@YAXPAVCDefIndex@@00@Z
+??$__destroy_aux@PAVCDefIndex@@@std@@YAXPAVCDefIndex@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCDefIndex@@@std@@QAEXPAVCDefIndex@@I@Z

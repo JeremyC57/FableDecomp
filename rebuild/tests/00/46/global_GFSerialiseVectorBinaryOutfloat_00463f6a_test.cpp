@@ -1,47 +1,30 @@
-#include "rebuild_abi.h"
+// Test for 0x00463F6A: GFSerialiseVectorBinaryOut<EWeaponClass> writes the element count, then each 4-byte element as a long (CDataOutputStream::WriteSLONG).
 #include <stdio.h>
 
-/* Retail advances the range in 4-byte strides (ebx*4, span>>2) and pushes each
-   element as a raw dword value; model the element sink as WriteElem(int). */
-struct FloatVecRange {
-    int* first;
-    int* last;
-};
-
-/* Spy for CDataOutputStream::WriteSLONG(0x00993EB0): the first call carries the count, the rest the elements. */
+// Spy for CDataOutputStream::WriteSLONG (0x00993EB0): the first call carries the count, the rest the elements.
 class CDataOutputStream { public:
+    int  calls;
     int  seenCount;
     int  elemSum;
     int  elemCnt;
-    int  calls;
     void WriteSLONG(long value);
 };
-
 void CDataOutputStream::WriteSLONG(long value) { if (calls++ == 0) seenCount = value; else { elemSum += value; ++elemCnt; } }
 
-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* vec);
+enum EWeaponClass { EWEAPONCLASS_0 };
+namespace std { template<class T> class allocator; template<class T, class A> class vector; }
+template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);
+
+struct SRetailVector { long* first; long* last; long* end; };   // STLport vector layout: start, finish, end of storage
 
 int main(void)
 {
-    int data[3];
-    data[0] = 10;
-    data[1] = 20;
-    data[2] = 30;
-
-    FloatVecRange r;
-    r.first = &data[0];
-    r.last  = &data[3];
-
-    CDataOutputStream s;
-    s.calls = 0;
-    s.seenCount = -1;
-    s.elemSum = 0;
-    s.elemCnt = 0;
-
-    GFSerialiseVectorBinaryOut_float(&s, &r);
-
+    long data[3] = { 10, 20, 30 };
+    SRetailVector v = { &data[0], &data[3], &data[3] };
+    CDataOutputStream s = { 0, -1, 0, 0 };
+    GFSerialiseVectorBinaryOut<EWeaponClass>(s, *(std::vector<EWeaponClass, std::allocator<EWeaponClass> >*)&v);
     if (s.seenCount == 3 && s.elemCnt == 3 && s.elemSum == 60)
-        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");
+        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");   // the catalog PassPattern of this row
     else
         printf("FAIL count=%d cnt=%d sum=%d\n", s.seenCount, s.elemCnt, s.elemSum);
     return 0;

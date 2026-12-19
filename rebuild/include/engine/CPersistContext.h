@@ -427,6 +427,33 @@ template<class V,class K> void CPersistContext::TransferMap(std::map<K,V,std::le
     }
 }
 #endif
+#ifdef FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
+// Retail opt-in (CX1 kit GFSER_1, rows 0x00463F6A / 0x0046CAC2 / 0x004E89C5 / 0x004E95F5; the body of the landed 0x005665B0): the shared body of the global
+// function template ??$GFSerialiseVectorBinaryOut@<T>@@YIXAAVCDataOutputStream@@AAV?$vector@<T>V?$allocator@<T>@std@@@std@@@Z (Ego_r.pdb /
+// FableWin.pdb; __fastcall, stream in ecx, vector in edx). Many retail TUs hold an instance, so the definition was in a header there:
+// a CPersistTraits<T> local, the element count as a long, then traits.TransferBinaryOut(stream, element) for each element (STLport
+// operator[] re-reads _M_start every pass). FableWin.pdb also names instances that take the vector by const reference
+// (...@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@..., 0x017AF53F / 0x01C0C0EB): the second overload, same body.
+// A row defines the opt-in and writes `template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<T>(CDataOutputStream&, std::vector<T>&);`.
+// Needs the real std::vector (stlport/fable_containers.h), engine/CDataOutputStream.h and the traits of T at the point of instantiation.
+#include "engine/CPersistTraits.h"
+template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,std::vector<T,std::allocator<T> >& value)
+{
+    CPersistTraits<T> traits;
+    long count = value.size();
+    stream.WriteSLONG(count);
+    for (long i = 0; i < count; ++i)
+        traits.TransferBinaryOut(stream,value[i]);
+}
+template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,const std::vector<T,std::allocator<T> >& value)
+{
+    CPersistTraits<T> traits;
+    long count = value.size();
+    stream.WriteSLONG(count);
+    for (long i = 0; i < count; ++i)
+        traits.TransferBinaryOut(stream,value[i]);
+}
+#endif
 #endif
 #if defined(FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY) && !defined(FABLE_ENGINE_CPERSISTCONTEXT_TRANSFER_BODY_H)
 #define FABLE_ENGINE_CPERSISTCONTEXT_TRANSFER_BODY_H

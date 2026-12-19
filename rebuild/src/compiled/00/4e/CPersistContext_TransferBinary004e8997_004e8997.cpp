@@ -1,10 +1,13 @@
+// Leaf: ?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z
 #pragma optimize("s",on)
-// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut_float @ 0x004E89C5 on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x004E89F7 on the load stream
+// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut<CDefIndex> @ 0x004E89C5 on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x004E89F7 on the load stream
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E8997, oracle length 46 bytes.
+// CX1c (2026-12-19): the save call binds the template instance GFSerialiseVectorBinaryOut<CDefIndex> (engine/CPersistContext.h's
+//   declaration, the self of 0x004E89C5) instead of a free stand-in; the value is that vector (cast from the opaque SValue the row keeps).
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut_float ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
+// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut<CDefIndex> ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
 // Persist transfer of one value: after the CRC check with the (empty) key the mode at +0x18
 // selects the direction -- 2 (load) hands the load stream (+0x24) and the value to the
 // `__fastcall` reader @ 0x004E89F7, anything else hands the save stream (+0x28) and the value to
@@ -15,7 +18,11 @@ class CDataOutputStream;
 class CMemoryDataInputStream;
 struct SValue;
 
-void __fastcall GFSerialiseVectorBinaryOut_float_004e89c5(CDataOutputStream* stream, SValue* value);        // 0x004E89C5
+#include "stlport/fable_containers.h"
+#include "rebuild_abi.h"
+#include "engine/CDefIndex.h"
+template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x004E89C5 for T = CDefIndex
+template<> void __fastcall GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);   // declared, not defined: the object references the retail instance
 void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_004e89f7(CMemoryDataInputStream* stream, SValue* value);   // 0x004E89F7
 
 class CPersistContext { public:
@@ -36,7 +43,7 @@ void CPersistContext::TransferBinary_004e8997(SValue* value)
         GFSerialiseVectorBinaryIn_CRGBColour_004e89f7(m_pLoadStream, value);
         break;
     default:                               // save: the stream at +0x28
-        GFSerialiseVectorBinaryOut_float_004e89c5(m_pSaveStream, value);
+        GFSerialiseVectorBinaryOut<CDefIndex>(*m_pSaveStream, *reinterpret_cast<std::vector<CDefIndex>*>(value));
         break;
     }
 }

@@ -1,6 +1,6 @@
 // CCreatureAction_PerformExpression::FinishAction() -- end of an expression: once the expression has run its time, an extended expression whose button is still held is replaced by a PerformExpressionExtended (moving the removed item across); otherwise the removed-item pointer is cleared. Then the base finish, and (unless replaced) emote/sound/script clean-up; the "expression performed" event to the target and the hero's FOLLOW/WAIT opinion deeds; finally the out-of animation
 // Grade: RELOCATION_MATCH (VC7.1 RTM, default flags; graded with FABLE_HDR_OVERLAY = an overlay dir without fable_string.h, as Q25)
-// Leaf: FinishAction
+// Leaf: ?FinishAction@CCreatureAction_PerformExpression@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00846DD0, 1685 bytes (`ret`); vtable slot of CCreatureAction_PerformExpression (Ego_r / FableWin
 //   ?FinishAction@CCreatureAction_PerformExpression@@MAEXXZ). Sibling of the Q25 row 0x00847520 (PerformExpressionExtended::FinishAction).
 // Callees: CCreatureActionBase::FinishAction 0x00694430, GetFramesRunning 0x006925C0, IsToReplaceItemIfRemoved (virtual), IS_THING_ALIVE

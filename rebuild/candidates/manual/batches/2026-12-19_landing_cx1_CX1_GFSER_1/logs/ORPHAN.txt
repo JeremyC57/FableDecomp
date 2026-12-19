@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15635 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 848 landed candidate objects
+orphan check: symbol cache 848 hits, 0 compiled ($S/orphan_cache)
+  ?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@PBV?$CArray@VCDefString@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_float_00463f6a@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_float_0046cac2@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GFSerialiseVectorBinaryOut_float_004e89c5@@YIXPAVCDataOutputStream@@PAUSValue@@@Z: 0 landed objects define or reference it, 0 not cleared

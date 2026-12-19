@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a_test.cpp: new local class SRetailVector (no shared header)
+NOTE	rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2_test.cpp: new local class SRetailVector (no shared header)
+NOTE	rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5_test.cpp: new local class SRetailVector (no shared header)
+NOTE	rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5_test.cpp: new local class SRetailVector (no shared header)

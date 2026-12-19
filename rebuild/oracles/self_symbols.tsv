@@ -1509,7 +1509,7 @@ address	symbol	status	leaf_given
 00463ca6	??$TransferMap@JW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@JW4EHeroTrainableStatType@@@CPersistContext@@QAEXAAV?$map@
 00463cdb	?WriteState_00463cdb@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	less<EHeroTrainableStatType>>
 00463f3c	?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_00463f3c
-00463f6a	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
+00463f6a	??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
 004640d1	?erase@?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEPAW4EWeaponClass@@PAW43@0@Z	MATCH	?erase@?$vector@W4EWeaponClass@@
 004642f5	?CThingObjectDef_Copy@@YIXPAVCThingObjectDef@@0@Z	MATCH	Copy
 004642fa	??4CThingObjectDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CThingObjectDef
@@ -1627,7 +1627,7 @@ address	symbol	status	leaf_given
 0046c46e	?erase@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEPAVCObjectFamilyEntry@@PAV3@0@Z	MATCH	?erase@?$vector@VCObjectFamilyEntry@@
 0046c5f8	?_M_insert_overflow@?$vector@VCObjectFamilyEntry@@@std@@QAEXPAVCObjectFamilyEntry@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCObjectFamilyEntry@@
 0046ca94	?TransferBinary_0046ca94@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_0046ca94
-0046cac2	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
+0046cac2	??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
 0046cbc2	?erase@?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEPAW4EActionRegisteredType@@PAW43@0@Z	MATCH	?erase@?$vector@W4EActionRegisteredType@@
 0046eb9e	?_M_allocate_and_copy@?$vector@VC2DVector@@U?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@IPBV3@0@Z	RELOCATION_MATCH	_M_allocate_and_copy
 0046ebe4	??4CRetailTree_0046ec57@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CRetailTree_0046ec57@
@@ -3896,14 +3896,14 @@ address	symbol	status	leaf_given
 004e8743	?erase@?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@QAEPAW4EVillageTaskType@@PAW43@0@Z	MATCH	?erase@?$vector@W4EVillageTaskType@@
 004e8967	?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCInventoryClothing@@SIPAVCTCBase@@AAVCThing@@@Z
 004e8997	?TransferBinary_004e8997@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_004e8997
-004e89c5	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
+004e89c5	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
 004e8ac5	?erase@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEPAVCDefIndex@@PAV3@0@Z	MATCH	?erase@?$vector@VCDefIndex@@
 004e90da	??$TransferMap@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@@std@@@4@@std@@@Z	RELOCATION_MATCH	??$TransferMap@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@
 004e910f	??$GFSerialiseMapBinaryOut@VCWeaponTrailGraphicSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4EObjectAugmentationType@@VCWeaponTrailGraphicSet@@U?$less@W4EObjectAugmentationType@@@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseMapBinaryOut
 004e9321	??$TransferMap@JW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@JU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@JW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@
 004e9356	?WriteState_004e9356@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	less<EObjectAugmentationType>>
 004e959d	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z	RELOCATION_MATCH	?TransferBinaryOut@?$CPersistTraits@VCObjectAugmentationParticleSet@@@@QAEXAAVCDataOutputStream@@ABVCObjectAugmentationParticleSet@@@Z
-004e95f5	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
+004e95f5	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
 004e9627	?CDateAndTime@@YIPAV0@PAV0@@Z	MATCH	??0CDateAndTime@
 004e980e	?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z
 004e9813	??4CShopDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CShopDef

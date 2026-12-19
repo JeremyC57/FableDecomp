@@ -1,0 +1,4 @@
+?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@PBV?$CArray@VCDefString@@@@@Z	004e95f5
+?GFSerialiseVectorBinaryOut_float_00463f6a@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	00463f6a
+?GFSerialiseVectorBinaryOut_float_0046cac2@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046cac2
+?GFSerialiseVectorBinaryOut_float_004e89c5@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	004e89c5

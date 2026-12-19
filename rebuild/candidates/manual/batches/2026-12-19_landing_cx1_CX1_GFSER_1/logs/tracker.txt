@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00463f6a	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
+MOVE	0046cac2	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
+MOVE	004e89c5	split_unknown	->	split_fixable	2	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
+MOVE	004e95f5	split_unknown	->	agree_pdb	1	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
