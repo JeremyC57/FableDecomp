@@ -1160,3 +1160,22 @@ Measured for the 11 (2026-12-19): both PDBs flag ~CCameraManagerDef, ~CSoundDef 
 (~CThingBaseDef too; ~CDefClassBase is compgen=0, and its retail body 0x00430300 is the one that stores a vptr); no retail body stores
 its own vftable. Scope: destructors only. Other home changes (an in-class body moved to a header, a home made thin) stay rule 3, and
 the ~233 held vftable-slot ??_G rows keep their own hold.
+
+## 2026-12-19 night owner decision: rule 3 home changes approved at scale (pilot closed at 19 homes)
+Owner: "What if we consider it a 19 pilot instead of 20 and try it now", then "If you believe the 9 are enough to prove it, then approve".
+Evidence: 10 of the 19 pilot homes landed (1 0x004AB000, 3 0x00660848, 4 0x00658301, 5 0x00F06370, 6 0x00D9D8F0, 8 0x0056A860,
+9 0x0056A880, 10 0x00639B70, 11 0x0048DA30, 19 0x004AA8B0), every one through the full gate. No later fix or revert touched any of them.
+Slot 20 is dropped. Homes 2, 7 and 12-18 land as ordinary kits.
+1. **Approved shapes**, now allowed without a pilot slot:
+   - the inline + address-of scaffolding pick-any home (r16 / ET_1 form, homes 8-11 and 19);
+   - the Option S thin home (home 4);
+   - the PeekTC / selection-fix home forms (homes 1 and 3).
+   Rule 3 in the 2026-12-18 section ("pilot on 20 homes first") is closed.
+2. **Not yet approved: gthin**, a ??_G / vector deleting destructor home made thin (CX1's ~233 vftable-slot ??_G rows and the dtor survey).
+   No pilot home had that shape. It gets a mini-pilot of 5 homes in CX1d's lane, then main rules on the rest.
+3. **Guardrails, unchanged by scale:**
+   - every home change passes the full gate on its own (leaf byte- and relocation-identical, 6b strongdef and reloc_identity clean, row
+     link without LNK2005), and stays plain portable C++ (no __asm / naked / _emit, no new volatile);
+   - every kit lists its home changes in README (address, class, form, copies retired);
+   - a shape that fails the gate on two homes in a row stops for that family and goes to main with the residue;
+   - explicit template instantiations from a shared header stay outside rule 3, as before.
