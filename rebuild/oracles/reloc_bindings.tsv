@@ -125,17 +125,11 @@ _EraseTreeNode	0042a34e	0042adb6
 ?CActiveFile_Base_OnReadFinished@@YIXPAUCActiveFile@@@Z	00440730	00441670
 ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	004440c0
 ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	00444590
-?Destroy_004437e0@@YIXPAX@Z	004437e0	00444600
 ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820	00444670
 ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890	00444750
-?Destroy_004438b0@@YIXPAX@Z	004438b0	004447c0
-?Destroy_00443980@@YIXPAX@Z	00443980	00444910
 ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z	004439c0	00444980
-?Destroy_004439e0@@YIXPAX@Z	004439e0	004449f0
 ?DeleteData@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@SIXPAX@Z	00443aa0	00444b40
-?Destroy_00443ac0@@YIXPAX@Z	00443ac0	00444bb0
 ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	00443b00	00444c20
-?Destroy_00443b20@@YIXPAX@Z	00443b20	00444c90
 ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd40	00444e10
 ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	00445120
 ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z	00444e10	00445270
@@ -46134,3 +46128,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	0082fec0	0082fec0
 ?IsBusy@CTexture@@QBE_NXZ	009f9d50	009f9d50
 ?Release@CUserProfileManager@@SIXXZ	00406df0	00401b80
+?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z	004437e0	004437e0
+?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z	004438b0	004438b0
+?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z	00443980	00443980
+?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z	004439e0	004439e0
+?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z	00443ac0	00443ac0
+?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z	00443b20	00443b20

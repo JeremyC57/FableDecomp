@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	004437e0	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z
+MOVE	004438b0	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z
+MOVE	00443980	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z
+MOVE	004439e0	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z
+MOVE	00443ac0	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z
+MOVE	00443b20	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z
+MOVE	00444600	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z
+MOVE	004447c0	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z
+MOVE	00444910	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z
+MOVE	004449f0	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z
+MOVE	00444bb0	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z
+MOVE	00444c90	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

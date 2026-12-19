@@ -1,0 +1,15 @@
+orphan check: 12 symbols to census (--symbols)
+orphan check: 22981 landed candidate objects
+orphan check: symbol cache 22981 hits, 0 compiled ($S/orphan_cache)
+  ?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z: 1 landed objects define or reference it, 1 not cleared

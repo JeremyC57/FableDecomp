@@ -1,0 +1,5 @@
+004438b0.obj : error LNK2005: "void __fastcall Catch_0047e8cc(struct CatchCleanupOverlay *)" (?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z) already defined in 004437e0.obj
+00443980.obj : error LNK2005: "void __fastcall Catch_0047e8cc(struct CatchCleanupOverlay *)" (?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z) already defined in 004437e0.obj
+004439e0.obj : error LNK2005: "void __fastcall Catch_0047e8cc(struct CatchCleanupOverlay *)" (?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z) already defined in 004437e0.obj
+00443ac0.obj : error LNK2005: "void __fastcall Catch_0047e8cc(struct CatchCleanupOverlay *)" (?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z) already defined in 004437e0.obj
+00443b20.obj : error LNK2005: "void __fastcall Catch_0047e8cc(struct CatchCleanupOverlay *)" (?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z) already defined in 004437e0.obj

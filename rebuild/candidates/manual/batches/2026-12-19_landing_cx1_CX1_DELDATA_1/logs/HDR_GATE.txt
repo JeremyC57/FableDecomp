@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/44/global_Catch0047e8cc_004437e0.cpp: new local class CDrawAutoPickups (no shared header)
+NOTE	rebuild/src/compiled/00/44/global_Catch0047e8cc_00443980.cpp: new local class CDrawWorldTime (no shared header)
+NOTE	rebuild/src/compiled/00/44/global_Catch0047e8cc_00443b20.cpp: new local class CDrawMouseCursor (no shared header)
