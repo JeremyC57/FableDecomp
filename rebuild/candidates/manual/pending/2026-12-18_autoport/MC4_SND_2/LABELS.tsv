@@ -1,0 +1,10 @@
+address	name	evidence
+00a3ea20	CSoundManagerLH::GetGainFader	MC4_SND_2: vtable 0x0129D2C4 (RTTI CSoundManagerLH) slot 47; ?GetGainFader@CSoundManagerLH@@UAEMK@Z (descriptive line)
+00a3ea80	CSoundManagerLH::GetInstantGainFader	MC4_SND_2: vtable 0x0129D2C4 (RTTI CSoundManagerLH) slot 48; ?GetInstantGainFader@CSoundManagerLH@@UAEMK@Z (descriptive line)
+00a3eae0	CSoundManagerLH::SendLibCommand	MC4_SND_2: vtable 0x0129D2C4 (RTTI CSoundManagerLH) slot 43; ?SendLibCommand@CSoundManagerLH@@UAEXABVCCharString@@@Z (descriptive line)
+00a3e920	CSoundManagerLH::StopAllAtmos	MC4_SND_2: vtable 0x0129D2C4 (RTTI CSoundManagerLH) slot 42; ?StopAllAtmos@CSoundManagerLH@@UAEXXZ (descriptive line)
+00a3e850	CSoundManagerLH::InitAtmos	MC4_SND_2: vtable 0x0129D2C4 (RTTI CSoundManagerLH) slot 36; ?InitAtmos@CSoundManagerLH@@UAEXPAVCAtmosMap@CASoundManager@@MMJ@Z (descriptive line)
+00a3e6a0	CSoundManagerLH::SetReverbParameters	MC4_SND_2: vtable 0x0129D2C4 (RTTI CSoundManagerLH) slot 29; ?SetReverbParameters@CSoundManagerLH@@UAEXABVCReverbParameters@@@Z (descriptive line)
+00aab9d0	CSoundEmitterLH::Is3D	MC4_SND_2: vtable 0x0129E6EC (RTTI CSoundEmitterLH) slot 18; ?Is3D@CSoundEmitterLH@@UBE_NXZ (descriptive line)
+00aab9e0	CSoundEmitterLH::IsPlaying	MC4_SND_2: vtable 0x0129E6EC (RTTI CSoundEmitterLH) slot 19; ?IsPlaying@CSoundEmitterLH@@UBE_NXZ (descriptive line)
+00aab9f0	CSoundEmitterLH::IsActive	MC4_SND_2: vtable 0x0129E6EC (RTTI CSoundEmitterLH) slot 20; ?IsActive@CSoundEmitterLH@@UBE_NXZ (descriptive line)

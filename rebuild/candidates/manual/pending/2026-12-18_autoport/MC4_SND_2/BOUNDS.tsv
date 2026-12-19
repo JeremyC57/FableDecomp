@@ -1,0 +1,10 @@
+start	length	name	evidence
+00a3ea20	90	CSoundManagerLH::GetGainFader	MC4_SND_2: vtable 0x0129D2C4 slot 47; 90 bytes to the ret, then int3 padding to the next start
+00a3ea80	90	CSoundManagerLH::GetInstantGainFader	MC4_SND_2: vtable 0x0129D2C4 slot 48; 90 bytes to the ret, then int3 padding to the next start
+00a3eae0	50	CSoundManagerLH::SendLibCommand	MC4_SND_2: vtable 0x0129D2C4 slot 43; 50 bytes to the ret, then int3 padding to the next start
+00a3e920	91	CSoundManagerLH::StopAllAtmos	MC4_SND_2: vtable 0x0129D2C4 slot 42; 91 bytes to the ret, then int3 padding to the next start
+00a3e850	201	CSoundManagerLH::InitAtmos	MC4_SND_2: vtable 0x0129D2C4 slot 36; 201 bytes to the ret, then int3 padding to the next start
+00a3e6a0	191	CSoundManagerLH::SetReverbParameters	MC4_SND_2: vtable 0x0129D2C4 slot 29; 191 bytes to the ret, then int3 padding to the next start
+00aab9d0	4	CSoundEmitterLH::Is3D	MC4_SND_2: vtable 0x0129E6EC slot 18; 4 bytes to the ret, then int3 padding to the next start
+00aab9e0	4	CSoundEmitterLH::IsPlaying	MC4_SND_2: vtable 0x0129E6EC slot 19; 4 bytes to the ret, then int3 padding to the next start
+00aab9f0	4	CSoundEmitterLH::IsActive	MC4_SND_2: vtable 0x0129E6EC slot 20; 4 bytes to the ret, then int3 padding to the next start

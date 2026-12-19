@@ -1,0 +1,3 @@
+start	length	name	evidence
+005455d0	8	NUISystem::CSpellContainerList::vectordeletingdestructor	MC3_SPELLLIST_1: 8 bytes `sub ecx,4h ; jmp 0x005455F0`, then int3 padding to the next start
+005455e0	8	NUISystem::CSpellContainerList::vectordeletingdestructoradjustor24	MC3_SPELLLIST_1: 8 bytes `sub ecx,18h ; jmp 0x005455F0`, then int3 padding to the next start

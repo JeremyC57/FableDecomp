@@ -1,0 +1,2 @@
+address	landed_spelling	proven_spelling	binder	note
+012475c4	??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@	??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@	00544c10 (defines the old spelling from its local model)	RTTI base CUIInterface @0 of .?AVCSpellContainerList@NUISystem@@; the shared header and the ported owner 0x00544B70 emit the CUIInterface spelling; respelling (porting) the destructor row 0x00544C10 to engine/NUISystem_CSpellContainerList.h returns 0x012475C4 to one spelling
