@@ -5776,8 +5776,6 @@ __aullshr	00bfecf0	00779340
 ??_7CTCCameraPointScriptedSpline@@6B@	0126a0bc	0075dd10
 ?GetSubDef@CDefClassBase@@QAE_NAAUCHighlightItemDefPointer@@@Z	0077d080	0077cbe0
 ?sort@std@@YIXPAUTHitLocationIntersectionElement@@0UCHitLocationIntersectionLess@@@Z	00818c20	008169b0
-??2CVtable_012b4f74@@SAPAXI@Z	00c3c360	00c3cd00
-??3CVtable_012b4f74@@SAXPAX@Z	00c3c370	00c3cd00
 ??0CVtable_012b4f84@@QAE@XZ	00c3c660	00c3cd00
 ?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z	00c3c9b0	00c3cd00
 ?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ	00c3c9a0	00c3cd00

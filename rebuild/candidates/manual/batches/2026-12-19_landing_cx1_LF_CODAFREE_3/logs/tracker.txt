@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00c3c370	split_unknown	->	agree_unverified	1	_CodaFree
+addresses that gain a spelling outside EXPECTED_MOVES: 0

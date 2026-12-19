@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c3cd00   WARN SHARED_HEADER_AVAILABLE CCodaContext (engine/CCodaContext.h)
+00c3cd00   WARN RELOC_NAME: ?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ -> 00c3c9a0 labelled 'CNodePool::GetFree'
+00c3cd00   WARN RELOC_NAME: ??0CVtable_012b4f84@@QAE@XZ -> 00c3c660 labelled '_unattributed::CAIStateGroupBase_00c3c660'
+00c3cd00   WARN RELOC_NAME: ?Initialise@CVtable_012b4f84@@QAEJPAX@Z -> 00c3c6b0 labelled 'CVtable_012b4f74::Setup'
+00c3cd00   WARN RELOC_NAME: ?RemoveHead@CObjectPool_0143bc00@@QAEXXZ -> 00c3ca30 labelled 'CNodePool::PopFree'
+00c3cd00   WARN RELOC_NAME: ?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z -> 00c3c9b0 labelled 'CNodePool::PushActive'
+00c3cd00   RELOCATION_MATCH PASS   CreateCombatAction
+01214f40   RELOCATION_MATCH PASS   Unwind@01214f40
+
+WINS: 2
+  00c3cd00 RELOCATION_MATCH CVtable_012b4f84::?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z
+  01214f40 RELOCATION_MATCH _global::Unwind@01214f40
