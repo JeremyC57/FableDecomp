@@ -1,0 +1,4 @@
+address	landed_spelling	proven_spelling	binder	note
+0055aef0	?OnUnhovered@CClickable_Retail@@QAEXXZ	?OnUnhovered@CClickable@NUISystem@@MAEXXZ	00558b90 (vftable slot 144)	Ego_r + FableWin; slot 144 of every CClickable-derived vftable without an override
+0055af30	?OnDeactivate@CClickable_Retail@@QAEXXZ	?OnDeactivate@CClickable@NUISystem@@MAEXXZ	00558b90 (vftable slot 141)	Ego_r + FableWin
+0055ad30	?OnRightUnclicked@CClickable@@QAEXXZ	?OnRightUnclicked@CClickable@NUISystem@@UAEXXZ	00558b90 (vftable slot 149)	Ego_r + FableWin
