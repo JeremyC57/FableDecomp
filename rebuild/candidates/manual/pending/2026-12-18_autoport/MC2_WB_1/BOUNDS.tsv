@@ -1,0 +1,2 @@
+start	length	name	evidence
+00dbe890	647	NScript::CQ_NewOakValeIntroScript::WatchBarrels	MC2_WB_1: Ego_r.pdb 0x00DE7C90 + FableWin.pdb 0x03806A40; 647 B; manifest gap; extent = the ret before the int3 padding at the next start
