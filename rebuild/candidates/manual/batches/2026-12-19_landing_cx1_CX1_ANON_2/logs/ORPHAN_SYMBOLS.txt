@@ -1,0 +1,2 @@
+??0CCreatureAction_KrakenHighAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	00925780
+?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	00697a50

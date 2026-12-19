@@ -77,6 +77,10 @@ struct CTools {                                     // retail CTools is 0x20 byt
 // onwards -- retail CTools is 0x20, retail std::vector is 12 bytes and the STLport list 4 bytes -- so the header's offsets
 // (CurrentMode +0x9c, UsingCameraManually +0x144, PDef +0x14c) do not match the bytes (+0x98, +0x12c, +0x134); the member
 // names are the PDB's.
+// CX1 (link-first group 3): 0x00697A50 is the file-static Ego_r.pdb / FableWin.pdb
+//   ?IsCameraModeInterruptable@?A0x..@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z (the target row defines it in an unnamed namespace; the by-value
+//   counted pointer goes on the stack and the callee pops it, so the call bytes are unchanged).
+namespace { bool __fastcall IsCameraModeInterruptable(CCountedPointer<const NCameraModes::CBase> mode); }   // 0x00697A50
 class CGameCameraManager { public:
     void* __vftable;                                // +0x00
     unsigned char Camera[0x38];                     // +0x04 CCamera
@@ -94,7 +98,6 @@ class CGameCameraManager { public:
     unsigned char _pad_0x12e[2];                    // +0x12e
     CDefPointer PCameraManagerSet;                  // +0x130 CDefPointer<const CCameraManagerSetDef>
     CDefPointer PDef;                               // +0x134 CDefPointer<const CCameraManagerDef>
-    static bool __stdcall IsCameraModeInterruptable(CCountedPointer<NCameraModes::CBase> mode);   // 0x00697A50
 private:
     bool IsObservedThingInMelee() const;            // 0x006994F0 (Ego_r.pdb ABE: private const; NF70 q10745)
 public:
@@ -107,7 +110,7 @@ public:
 
 void CGameCameraManager::UpdateObservedThingInMelee()
 {
-    if (!IsCameraModeInterruptable(CurrentMode) && PendingMode.m_pObject == 0)
+    if (!IsCameraModeInterruptable(reinterpret_cast<const CCountedPointer<const NCameraModes::CBase>&>(CurrentMode)) && PendingMode.m_pObject == 0)
         return;
     if (IsObservedThingInMelee()) {
         if (!ObservedThingInMelee)

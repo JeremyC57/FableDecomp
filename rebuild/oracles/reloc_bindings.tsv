@@ -13141,7 +13141,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_KrakenLowAttackOutOf@@QAE@AAVCThingCreatureBase@@@Z	00925680	00924670
 ??0CCreatureAction_KrakenLowAttackInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00925560	00924720
 ??0CCreatureAction_KrakenLowChargeLoop@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	009254c0	00924720
-??0CCreatureAction_KrakenHighAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	00925780	00924a90
 ??0CCreatureAction_KrakenHighAttackOutOf@@QAE@AAVCThingCreatureBase@@@Z	00925820	00924a90
 ?__unguarded_linear_insert@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@V2@P6I_N11@Z@Z	009265c0	009267a0
 ?GetPosition@CTCAvoidRegionExit@@QAE?AVC3DVector@@XZ	0092bd80	0092bcb0
@@ -30235,7 +30234,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z	0042a34e	00694020
 ?Remove_copy_if@@YIPAUCActionEventPointer@@PAU1@00UCIsActionEventDone@@@Z	00696240	00694020
 ?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEIABQAX@Z	0058119b	00694020
-?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	00697a50	0069ac30
 ?RemoveCombatCameraMode@CGameCameraManager@@QAEXXZ	0069a920	0069ac30
 ?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d10	006ad9d0
 ?UpdatePlayerControl@CThingPlayerCreature@@QAEXXZ	006ad970	006ad9d0
@@ -46141,3 +46139,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	006a4dc0	006a4dc0
 ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280	006e7280
 ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	00643ea2	004378e0
+?IsCameraModeInterruptable@?A0xb3d85a5d@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	00697a50	0069ac30

@@ -1,0 +1,6 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15640 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: 15 landed candidate objects
+orphan check: symbol cache 15 hits, 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_KrakenHighAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z: 0 landed objects define or reference it, 0 not cleared

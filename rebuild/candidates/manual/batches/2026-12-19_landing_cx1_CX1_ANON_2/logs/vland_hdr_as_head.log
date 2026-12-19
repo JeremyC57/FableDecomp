@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0069ac30   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0069ac30   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+0069ac30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0069ac30   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0069ac30   RELOCATION_MATCH PASS   UpdateObservedThingInMelee
+0069b650   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0069b650   RELOCATION_MATCH PASS   UpdateObservedThingInBuilding
+00924a90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00924a90   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00924a90   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 3
+  0069ac30 RELOCATION_MATCH CGameCameraManager::?UpdateObservedThingInMelee@CGameCameraManager@@AAEXXZ
+  0069b650 RELOCATION_MATCH CGameCameraManager::?UpdateObservedThingInBuilding@CGameCameraManager@@AAEXXZ
+  00924a90 RELOCATION_MATCH CCreatureAction_KrakenHighAttackInto::?FinishAction@CCreatureAction_KrakenHighAttackInto@@UAEXXZ

@@ -1,0 +1,3 @@
+# leaf ?UpdateObservedThingInMelee@CGameCameraManager@@AAEXXZ  source_a=yes  
+EQ	EQ	0056c050	b	pickany	25	25	n	n	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z
+NEQ	NEQ	0056c8d0	b	pickany	40	53	n	n	??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ

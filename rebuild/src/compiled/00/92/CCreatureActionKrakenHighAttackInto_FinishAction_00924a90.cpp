@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenHighAttackInto::FinishAction() -- base FinishAction, then make the high attack loop (loop 0) the owner's current action while the target is alive, else the high attack "out of" action
-// Leaf: ?FinishAction@
+// Leaf: ?FinishAction@CCreatureAction_KrakenHighAttackInto@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924A90, length 175 bytes (+ int3 padding), vtable slot 4 of 0x01290F1C
 // (RTTI `?A0x29922355::CCreatureAction_KrakenHighAttackInto`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenHighAttackInto@?A0xe2035276@@UAEXXZ).
@@ -46,11 +46,15 @@ class CCombatActionBase { public:                      // retail sizeof 0x114
         return PTarget.Get() && !PTarget.Get()->IsDead();
     }
 };
+// CX1 (link-first group 3): the class is file-local in retail; Ego_r.pdb / FableWin.pdb spell its constructor
+//   ??0CCreatureAction_KrakenHighAttackLoop@?A0x..@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z (the target row 0x00925780 defines it so).
+namespace {
 struct CCreatureAction_KrakenHighAttackLoop : CCombatActionBase {    // vtable 0x0129107C
     bool Interrupt;                             // +0x114 (PDB +0x12c)
     long LoopNum;                               // +0x118 (PDB +0x130)
     CCreatureAction_KrakenHighAttackLoop(CThingCreatureBase& creature, CThing& target, long loopNum, bool interrupt);   // 0x00925780
 };
+}
 struct CCreatureAction_KrakenHighAttackOutOf : CCombatActionBase {   // vtable 0x012911DC
     CCreatureAction_KrakenHighAttackOutOf(CThingCreatureBase& creature);   // 0x00925820
 };

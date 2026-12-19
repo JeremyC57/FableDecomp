@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00697a50	split_fixable	->	agree_pdb	1	?IsCameraModeInterruptable@?A0x84e766cf@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z
+MOVE	00925780	split_fixable	->	agree_pdb	1	??0CCreatureAction_KrakenHighAttackLoop@?A0xfea79a3a@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,5 @@
+0069ac30	??0?$CCountedPointer@$$CBVCBase@NCameraModes@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+0069ac30	??1?$CCountedPointer@$$CBVCBase@NCameraModes@@@@QAE@XZ	listed: unbooked, unreached
+0069b650	??0?$CCountedPointer@$$CBVCBase@NCameraModes@@@@QAE@ABV0@@Z	listed: unbooked, unreached
+0069b650	??1?$CCountedPointer@$$CBVCBase@NCameraModes@@@@QAE@XZ	listed: unbooked, unreached
+00924a90	??1CCreatureAction_KrakenHighAttackLoop@?A0xecb2f97d@@UAE@XZ	listed: unbooked, unreached

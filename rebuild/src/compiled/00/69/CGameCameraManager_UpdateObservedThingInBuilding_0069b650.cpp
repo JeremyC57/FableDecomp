@@ -24,6 +24,10 @@ class CBaseObjectPointer;
 namespace NCameraModes { class CBase; }
 #include "engine/CCountedPointer.h"
 
+// CX1 (link-first group 3): 0x00697A50 is the file-static Ego_r.pdb / FableWin.pdb
+//   ?IsCameraModeInterruptable@?A0x..@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z (the target row defines it in an unnamed namespace; the by-value
+//   counted pointer goes on the stack and the callee pops it, so the call bytes are unchanged).
+namespace { bool __fastcall IsCameraModeInterruptable(CCountedPointer<const NCameraModes::CBase> mode); }   // 0x00697A50
 class CGameCameraManager { public:
     void*         __vftable;                                // +0x00
     unsigned char _pad04[0x94];                             // +0x04
@@ -34,7 +38,6 @@ class CGameCameraManager { public:
     bool          ObservedThingInBuilding;                  // +0xaa
     unsigned char _padab[0x55];                             // +0xab
     CIntelligentPointer<CThing> PObservedThing;                 // +0x100
-    static bool __stdcall IsCameraModeInterruptable(CCountedPointer<NCameraModes::CBase> mode);   // 0x00697A50
     void PushBuildingCameraMode();                          // 0x0069AD10
     void RemoveBuildingCameraMode();                        // 0x0069B610
     private:
@@ -44,7 +47,7 @@ class CGameCameraManager { public:
 
 void CGameCameraManager::UpdateObservedThingInBuilding()
 {
-    if (!IsCameraModeInterruptable(CurrentMode) && PendingMode.Data == 0)
+    if (!IsCameraModeInterruptable(reinterpret_cast<const CCountedPointer<const NCameraModes::CBase>&>(CurrentMode)) && PendingMode.Data == 0)
         return;
     const CThingBuilding* building;
     if (PObservedThing.Get() && !PObservedThing.Get()->IsDead()
