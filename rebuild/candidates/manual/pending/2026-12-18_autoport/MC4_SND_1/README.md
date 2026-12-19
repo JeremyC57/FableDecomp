@@ -41,3 +41,5 @@ header `engine/CSoundManagerLH.h` (new opt-in `FABLE_RETAIL_CSOUNDMANAGERLH_LHA_
 ## Landing
 - Base commit: see logs/GATED_AT.txt.
 - Kit MC4_SND_2 (the other six CSoundManagerLH slots and the three CSoundEmitterLH flag getters) builds on these headers.
+- Queue subject: `land: MC4_SND_1, twenty CSoundManagerLH setter and getter slots get byte-matching rows (missing-code kit MC4_SND_1)`
+- Body: `Twenty CASoundManager overrides of CSoundManagerLH (0x00A3E3A0..0x00A3E9D0) that vtables reference but no row reproduced now land as MATCH rows with tests. Names follow the CASoundManager slot names with the Anniversary 360 PDB publics (descriptive lines, 0x00A3F340 precedent). Guarded add-only opt-ins in CSoundManagerLH.h, LHA_CEngine.h and LHA_CSystem.h plus six new LHA headers from the FableWin TPI; existing asserts pinned.`
