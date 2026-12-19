@@ -1,0 +1,7 @@
+old	new	address	note
+?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	009e2ba0	the call / reference to 0x00A635E0 (respell_batch)
+?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	009e2c10	the call / reference to 0x00A5F090 (respell_batch)
+?GetAbilityLevel@S@@QAEJH@Z	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	00a5f090	the self (respell_batch)
+?GetAbilityLevel@S@@QAEJH@Z	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fa0	the self (respell_batch)
+?GetAbilityLevel@S@@QAEJH@Z	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	the self (respell_batch)
+?GetAbilityLevel@S@@QAEJH@Z	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	00a635e0	the self (respell_batch)

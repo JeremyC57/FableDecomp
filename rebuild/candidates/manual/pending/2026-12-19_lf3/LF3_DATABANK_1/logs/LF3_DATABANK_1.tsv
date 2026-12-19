@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a5f090	LF3	respell	X_self	self_other	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	00a5f090,009e2c10	
+00a61fa0	LF3	respell	X_self	self_other	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fa0	
+00a61fb0	LF3	respell	X_self	self_other	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	
+00a635e0	LF3	respell	X_self	self_other	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	00a635e0,009e2ba0	

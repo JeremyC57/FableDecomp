@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635e0	009e2ba0	respell_batch LF3_DATABANK_1: every binder of this spelling is respelt (009e2ba0)
+delete	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10	respell_batch LF3_DATABANK_1: every binder of this spelling is respelt (009e2c10)
+add	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	00a635e0	009e2ba0	respell_batch LF3_DATABANK_1: the PDB spelling, bound by 009e2ba0
+add	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10	respell_batch LF3_DATABANK_1: the PDB spelling, bound by 009e2c10
+add	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	00a61fb0	respell_batch LF3_DATABANK_1: the PDB spelling, bound by 00a61fb0

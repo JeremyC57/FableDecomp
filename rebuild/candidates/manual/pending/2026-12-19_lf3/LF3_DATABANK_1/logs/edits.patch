@@ -1,0 +1,209 @@
+diff --git a/rebuild/include/engine/CFontDataBank.h b/rebuild/include/engine/CFontDataBank.h
+index 741ba93336..1fe63c4f0e 100644
+--- a/rebuild/include/engine/CFontDataBank.h
++++ b/rebuild/include/engine/CFontDataBank.h
+@@ -14,6 +14,12 @@ class CCharStringData;
+ #pragma pack(push, 1)
+ class CFontDataBank {
+ public:
++#ifdef FABLE_RETAIL_CFONTDATABANK_FONTINFO
++    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A635D0 / 0x00A635E0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
++    // both PDBs (GetFontInfo, then PeekFontInfo), each `return Fonts[index];` (CArray<CFontDataBankEntry*> at +0x120). Declarations only.
++    class CFontDataBankEntry* GetFontInfo(unsigned long index) const;                     // 0x00A635D0
++    const class CFontDataBankEntry* PeekFontInfo(unsigned long index) const;              // 0x00A635E0
++#endif
+ #ifdef FABLE_RETAIL_CFONTDATABANK_VIRTUAL_DTOR
+     // Retail opt-in (agentFAM10, 2026-11-12, row 0x009E2960 CCountedPointer<CFontDataBank>::DeleteData): the vptr as the class's own -- vtable
+     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.
+diff --git a/rebuild/include/engine/CShaderDataBank.h b/rebuild/include/engine/CShaderDataBank.h
+index a67b41e367..a89c0b6449 100644
+--- a/rebuild/include/engine/CShaderDataBank.h
++++ b/rebuild/include/engine/CShaderDataBank.h
+@@ -33,6 +33,12 @@ class CShaderPreParser;
+ #pragma pack(push, 1)
+ class CShaderDataBank {
+ public:
++#ifdef FABLE_RETAIL_CSHADERDATABANK_SHADERS
++    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A61FA0 / 0x00A61FB0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
++    // both PDBs (GetVertexShader, then GetPixelShader), each `return Shaders[index];` (CArray<CShaderBankEntry*> at +0x110). Declarations only.
++    class CShaderBankEntry* GetVertexShader(unsigned long index) const;                   // 0x00A61FA0
++    class CShaderBankEntry* GetPixelShader(unsigned long index) const;                    // 0x00A61FB0
++#endif
+     void*             __vftable;                             // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char     _pad_0x04[0x4];                        // +0x04
+     unsigned char     _pad_0x08[0x30];                       // +0x08
+diff --git a/rebuild/include/engine/CStreamingFontDataBank.h b/rebuild/include/engine/CStreamingFontDataBank.h
+index 2d75d6f21f..60a0e7b869 100644
+--- a/rebuild/include/engine/CStreamingFontDataBank.h
++++ b/rebuild/include/engine/CStreamingFontDataBank.h
+@@ -20,6 +20,12 @@ class CCharStringData;
+ #pragma pack(push, 1)
+ class CStreamingFontDataBank {
+ public:
++#ifdef FABLE_RETAIL_CSTREAMINGFONTDATABANK_FONTINFO
++    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A5F090 / 0x00A5F0A0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
++    // both PDBs (PeekFontInfo, then GetFontInfo), each `return Fonts[index];` (CArray<CStreamingFontDataBankEntry*> at +0x178). Declarations only.
++    const class CStreamingFontDataBankEntry* PeekFontInfo(unsigned long index) const;     // 0x00A5F090
++    class CStreamingFontDataBankEntry* GetFontInfo(unsigned long index) const;            // 0x00A5F0A0
++#endif
+ #ifdef FABLE_RETAIL_CSTREAMINGFONTDATABANK
+     // Retail opt-in (Codex pass 11): non-virtual members called out of line by 0x009A3640 InitializeStreamingFontTextureCache
+     // (Ego_r ?StreamGlyph@CStreamingFontDataBank@@ / ?ReadData@CStreamingFontDataBank@@); the layout stays the flattened default.
+diff --git a/rebuild/src/compiled/00/9e/CFontManager_GetStaticFont_009e2ba0.cpp b/rebuild/src/compiled/00/9e/CFontManager_GetStaticFont_009e2ba0.cpp
+index 7581dd3753..529e2ffd9e 100644
+--- a/rebuild/src/compiled/00/9e/CFontManager_GetStaticFont_009e2ba0.cpp
++++ b/rebuild/src/compiled/00/9e/CFontManager_GetStaticFont_009e2ba0.cpp
+@@ -4,12 +4,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E2BA0, length 104 bytes (twin of 0x009E2C10 GetStreamingFont).
+ // Identity: the manifest label "CManager::GetEmbeddedEventNames" is wrong -- the PDB symbols (egor_signatures) list
+ //   ?GetStaticFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@K@Z; CFontBank::PManager (+0xc) receives `this`.
+-// Callees: CFontDataBank::GetFontInfo @ 0x00A635E0 (manifest label CTCInventoryAbilities::GetAbilityLevel is a byte-twin), CFontDataBankEntry::AcquireFont @ 0x00A634F0, operator delete @ 0x00BFE9BC.
++// Callees: CFontDataBank::PeekFontInfo @ 0x00A635E0 (manifest label CTCInventoryAbilities::GetAbilityLevel is a byte-twin), CFontDataBankEntry::AcquireFont @ 0x00A634F0, operator delete @ 0x00BFE9BC.
+ // Layout (PDB CFontManager): PFontDataBank (+0x04) CCountedPointer whose Data is the bank; CFontBank (PDB, 0x10) PManager +0x0c.
+ // Shape: `CCountedPointer<T> p = ...; return p;` -- VC7.1 has no NRVO, so the hidden-result copy (count +1) and the local's release
+ //   (count -1, delete function + operator delete on zero) both appear; the local's hidden-return slot is pushed before GetFontInfo's argument.
+ // Name (NF222, family q12402): the callee 0x00A634F0 is ?AcquireFont@CFontDataBankEntry@@QBE?AV?$CCountedPointer@VCFontBank@@@@XZ (const;
+ //   Ego_d / Ego_r / FableWin.pdb), the spelling its self row binds in the same hand-back; was the non-const QAE spelling.
++// Name (LF3 link-first, 2026-12-19): the bank accessor at 0x00A635E0 is ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z (Ego_r.pdb + FableWin.pdb order,
++//   kit LF3_DATABANK_1); was the GetFontInfo spelling, which belongs to its byte-identical neighbour. Letters only, bytes unchanged.
+ void __cdecl operator delete(void* p);             // 0x00BFE9BC
+ #include "engine/CCountedPointer.h"
+ class CFontManager;
+@@ -23,7 +25,7 @@ class CFontDataBankEntry { public:
+     CCountedPointer<CFontBank> AcquireFont() const;   // 0x00A634F0
+ };
+ class CFontDataBank { public:
+-    CFontDataBankEntry* GetFontInfo(unsigned long index) const;   // 0x00A635E0
++    const CFontDataBankEntry* PeekFontInfo(unsigned long index) const;   // 0x00A635E0
+ };
+ class CFontManager { public:
+     void*                          _vptr;
+@@ -32,7 +34,7 @@ class CFontManager { public:
+ };
+ CCountedPointer<CFontBank> CFontManager::GetStaticFont(unsigned long index)
+ {
+-    CCountedPointer<CFontBank> font = PFontDataBank->GetFontInfo(index)->AcquireFont();
++    CCountedPointer<CFontBank> font = PFontDataBank->PeekFontInfo(index)->AcquireFont();
+     font->PManager = this;
+     return font;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/CFontManager_GetStreamingFont_009e2c10.cpp b/rebuild/src/compiled/00/9e/CFontManager_GetStreamingFont_009e2c10.cpp
+index 3e81ab346e..7d0014137f 100644
+--- a/rebuild/src/compiled/00/9e/CFontManager_GetStreamingFont_009e2c10.cpp
++++ b/rebuild/src/compiled/00/9e/CFontManager_GetStreamingFont_009e2c10.cpp
+@@ -4,12 +4,14 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E2C10, length 104 bytes (twin of 0x009E2BA0 GetStaticFont).
+ // Identity: the manifest label "CManager::GetEmbeddedEventNames" is wrong -- the PDB symbols (egor_signatures) list
+ //   ?GetStreamingFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@K@Z; CFontBank::PManager (+0xc) receives `this`.
+-// Callees: CStreamingFontDataBank::GetFontInfo @ 0x00A5F090 (manifest label CTCInventoryAbilities::GetAbilityLevel is a byte-twin), CStreamingFontDataBankEntry::AcquireFont @ 0x00A5F1C0 (manifest CFontDataBankEntry::AcquireFont), operator delete @ 0x00BFE9BC.
++// Callees: CStreamingFontDataBank::PeekFontInfo @ 0x00A5F090 (manifest label CTCInventoryAbilities::GetAbilityLevel is a byte-twin), CStreamingFontDataBankEntry::AcquireFont @ 0x00A5F1C0 (manifest CFontDataBankEntry::AcquireFont), operator delete @ 0x00BFE9BC.
+ // Layout (PDB CFontManager): PStreamingFontDataBank (+0x0c) CCountedPointer whose Data is the bank; CFontBank (PDB, 0x10) PManager +0x0c.
+ // Shape: `CCountedPointer<T> p = ...; return p;` -- VC7.1 has no NRVO, so the hidden-result copy (count +1) and the local's release
+ //   (count -1, delete function + operator delete on zero) both appear; the local's hidden-return slot is pushed before GetFontInfo's argument.
+ // Name (NF222, family q12402): the callee 0x00A5F1C0 is ?AcquireFont@CStreamingFontDataBankEntry@@QBE?AV?$CCountedPointer@VCFontBank@@@@XZ (const;
+ //   Ego_d / Ego_r / FableWin.pdb), the spelling its self row binds in the same hand-back; was the non-const QAE spelling.
++// Name (LF3 link-first, 2026-12-19): the bank accessor at 0x00A5F090 is ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z (Ego_r.pdb + FableWin.pdb order,
++//   kit LF3_DATABANK_1); was the GetFontInfo spelling, which belongs to its byte-identical neighbour. Letters only, bytes unchanged.
+ void __cdecl operator delete(void* p);             // 0x00BFE9BC
+ #include "engine/CCountedPointer.h"
+ class CFontManager;
+@@ -23,7 +25,7 @@ class CStreamingFontDataBankEntry { public:
+     CCountedPointer<CFontBank> AcquireFont() const;   // 0x00A5F1C0
+ };
+ class CStreamingFontDataBank { public:
+-    CStreamingFontDataBankEntry* GetFontInfo(unsigned long index) const;   // 0x00A5F090
++    const CStreamingFontDataBankEntry* PeekFontInfo(unsigned long index) const;   // 0x00A5F090
+ };
+ class CFontDataBank;
+ class CFontManager { public:
+@@ -34,7 +36,7 @@ class CFontManager { public:
+ };
+ CCountedPointer<CFontBank> CFontManager::GetStreamingFont(unsigned long index)
+ {
+-    CCountedPointer<CFontBank> font = PStreamingFontDataBank->GetFontInfo(index)->AcquireFont();
++    CCountedPointer<CFontBank> font = PStreamingFontDataBank->PeekFontInfo(index)->AcquireFont();
+     font->PManager = this;
+     return font;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f090.cpp b/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f090.cpp
+index 6dc6e7702d..8c0ec44984 100644
+--- a/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f090.cpp
++++ b/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f090.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[376]; int* arr; long GetAbilityLevel(int ab); };
+-long S::GetAbilityLevel(int ab){ return this->arr[ab]; }
+\ No newline at end of file
++// CStreamingFontDataBank::PeekFontInfo(unsigned long index) const -- the bank's entry `index`: `return Fonts[index];` (CArray<CStreamingFontDataBankEntry*> at +0x178)
++// Leaf: ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5F090, 14 bytes: mov eax,[ecx+178h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*4] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z (public const). Both PDBs place PeekFontInfo directly before GetFontInfo (Ego_r 0x00BFF5F0 / 0x00BFF600), as retail 0x00A5F090 / 0x00A5F0A0; MAP P1 puts GetFontInfo on 0x00A5F0A0.
++//   Was the shared stand-in ?GetAbilityLevel@S@@QAEJH@Z (six byte-identical bank getters 0x00A5F090..0x00A635E0, a strong duplicate).
++#define FABLE_RETAIL_CSTREAMINGFONTDATABANK_FONTINFO
++#include "engine/CStreamingFontDataBank.h"
++
++const CStreamingFontDataBankEntry* CStreamingFontDataBank::PeekFontInfo(unsigned long index) const
++{
++    return (*reinterpret_cast<CStreamingFontDataBankEntry* const* const*>(Fonts))[index];
++}
+diff --git a/rebuild/src/compiled/00/a6/CShaderDataBank_GetVertexShader_00a61fa0.cpp b/rebuild/src/compiled/00/a6/CShaderDataBank_GetVertexShader_00a61fa0.cpp
+index 0a02bc8f84..96a18c4469 100644
+--- a/rebuild/src/compiled/00/a6/CShaderDataBank_GetVertexShader_00a61fa0.cpp
++++ b/rebuild/src/compiled/00/a6/CShaderDataBank_GetVertexShader_00a61fa0.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[272]; int* arr; long GetAbilityLevel(int ab); };
+-long S::GetAbilityLevel(int ab){ return this->arr[ab]; }
+\ No newline at end of file
++// CShaderDataBank::GetVertexShader(unsigned long index) const -- the bank's entry `index`: `return Shaders[index];` (CArray<CShaderBankEntry*> at +0x110)
++// Leaf: ?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61FA0, 14 bytes: mov eax,[ecx+110h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*4] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z (public const). Both PDBs place GetVertexShader directly before GetPixelShader (Ego_r 0x00BDE7E0 / 0x00BDE7F0), as retail 0x00A61FA0 / 0x00A61FB0; MAP P1; the landed caller 0x00A5D510 binds this spelling here.
++//   Was the shared stand-in ?GetAbilityLevel@S@@QAEJH@Z (six byte-identical bank getters 0x00A5F090..0x00A635E0, a strong duplicate).
++#define FABLE_RETAIL_CSHADERDATABANK_SHADERS
++#include "engine/CShaderDataBank.h"
++
++CShaderBankEntry* CShaderDataBank::GetVertexShader(unsigned long index) const
++{
++    return (*reinterpret_cast<CShaderBankEntry* const* const*>(Shaders))[index];
++}
+diff --git a/rebuild/src/compiled/00/a6/CShaderRenderManager_LookupShaderData_00a61fb0.cpp b/rebuild/src/compiled/00/a6/CShaderRenderManager_LookupShaderData_00a61fb0.cpp
+index 0a02bc8f84..83486189e4 100644
+--- a/rebuild/src/compiled/00/a6/CShaderRenderManager_LookupShaderData_00a61fb0.cpp
++++ b/rebuild/src/compiled/00/a6/CShaderRenderManager_LookupShaderData_00a61fb0.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[272]; int* arr; long GetAbilityLevel(int ab); };
+-long S::GetAbilityLevel(int ab){ return this->arr[ab]; }
+\ No newline at end of file
++// CShaderDataBank::GetPixelShader(unsigned long index) const -- the bank's entry `index`: `return Shaders[index];` (CArray<CShaderBankEntry*> at +0x110)
++// Leaf: ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61FB0, 14 bytes: mov eax,[ecx+110h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*4] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z (public const). Both PDBs place GetPixelShader directly after GetVertexShader (Ego_r 0x00BDE7E0 / 0x00BDE7F0), as retail 0x00A61FA0 / 0x00A61FB0; MAP P1 (reference evidence) names this address.
++//   Was the shared stand-in ?GetAbilityLevel@S@@QAEJH@Z (six byte-identical bank getters 0x00A5F090..0x00A635E0, a strong duplicate).
++#define FABLE_RETAIL_CSHADERDATABANK_SHADERS
++#include "engine/CShaderDataBank.h"
++
++CShaderBankEntry* CShaderDataBank::GetPixelShader(unsigned long index) const
++{
++    return (*reinterpret_cast<CShaderBankEntry* const* const*>(Shaders))[index];
++}
+diff --git a/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635e0.cpp b/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635e0.cpp
+index 109d41930b..0f2d7c0b04 100644
+--- a/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635e0.cpp
++++ b/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635e0.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[288]; int* arr; long GetAbilityLevel(int ab); };
+-long S::GetAbilityLevel(int ab){ return this->arr[ab]; }
+\ No newline at end of file
++// CFontDataBank::PeekFontInfo(unsigned long index) const -- the bank's entry `index`: `return Fonts[index];` (CArray<CFontDataBankEntry*> at +0x120)
++// Leaf: ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A635E0, 14 bytes: mov eax,[ecx+120h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*4] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z (public const). Both PDBs place PeekFontInfo directly after GetFontInfo (Ego_r 0x00C05360 / 0x00C05370), as retail 0x00A635D0 / 0x00A635E0; MAP P1 puts GetFontInfo on 0x00A635D0.
++//   Was the shared stand-in ?GetAbilityLevel@S@@QAEJH@Z (six byte-identical bank getters 0x00A5F090..0x00A635E0, a strong duplicate).
++#define FABLE_RETAIL_CFONTDATABANK_FONTINFO
++#include "engine/CFontDataBank.h"
++
++const CFontDataBankEntry* CFontDataBank::PeekFontInfo(unsigned long index) const
++{
++    return (*reinterpret_cast<CFontDataBankEntry* const* const*>(Fonts))[index];
++}

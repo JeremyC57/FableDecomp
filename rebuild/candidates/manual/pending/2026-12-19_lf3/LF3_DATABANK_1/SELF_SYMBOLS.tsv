@@ -1,0 +1,4 @@
+00a5f090	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	MATCH	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z
+00a61fa0	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	MATCH	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+00a61fb0	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	MATCH	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+00a635e0	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	MATCH	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z

@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00a5f090	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	pdb	Ego_r.pdb + FableWin.pdb ?PeekFontInfo@CStreamingFontDataBank (public const); both PDBs place PeekFontInfo directly before GetFontInfo, as retail 0x00A5F090 / 0x00A5F0A0; MAP P1 puts GetFontInfo on 0x00A5F0A0	A
+00a61fa0	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	pdb	Ego_r.pdb + FableWin.pdb ?GetVertexShader@CShaderDataBank (public const); PDB order Vertex, Pixel = retail 0x00A61FA0 / 0x00A61FB0; MAP P1; landed caller 0x00A5D510 binds it here	A
+00a61fb0	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	pdb	Ego_r.pdb + FableWin.pdb ?GetPixelShader@CShaderDataBank (public const); PDB order Vertex, Pixel = retail 0x00A61FA0 / 0x00A61FB0; MAP P1 names this address	A
+00a635e0	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	pdb	Ego_r.pdb + FableWin.pdb ?PeekFontInfo@CFontDataBank (public const); PDB order Get, Peek = retail 0x00A635D0 / 0x00A635E0; MAP P1 puts GetFontInfo on 0x00A635D0	A
