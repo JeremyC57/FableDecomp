@@ -1,0 +1,2 @@
+start	length	name	evidence
+007a56b0	1998	CTCForcePushPower::FrameUpdate	MC2_FP_1: the CTCBase::FrameUpdate override of CTCForcePushPower; Ego_r.pdb 0x007AA7A0 + FableWin.pdb 0x026BF090; 1998 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start

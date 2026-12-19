@@ -1,0 +1,5 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/7a/CTCForcePushPower_FrameUpdate_007a56b0.cpp	42083d8afbdd7e718058f1bb218e3ee87edc2172	278	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FP_1/stage/rebuild/src/compiled/00/7a/CTCForcePushPower_FrameUpdate_007a56b0.cpp	new row source	
+rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp	56ac1fd78c284b9d38d339c9c22bb8e3391a4189	140	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FP_1/stage/rebuild/tests/00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp	new row test	
+rebuild/include/engine/CMaterialDef.h	ad45f4bc8f78a2df674cc089122e792250e3f80c	64	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FP_1/stage/rebuild/include/engine/CMaterialDef.h	replace	8695a5ec4bf97794483161d35585a573700b07d0
+rebuild/include/engine/CTCWillResponse.h	bae651a85d16009565e4a293e4fdc685531b4086	28	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_FP_1/stage/rebuild/include/engine/CTCWillResponse.h	replace	1ea7d3d6fee2e118ec9c5aa16b11e4168872aefb
