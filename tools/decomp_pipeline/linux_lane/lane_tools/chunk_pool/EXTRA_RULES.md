@@ -1142,3 +1142,21 @@ The coordinator reruns the script against the main clone before queueing. NO_ROW
   TABLE_CHANGES, SELF_SYMBOLS, OPTION_S), of a kit whose header change is a guarded opt-in that the includer does not define, and that
   land_check step 4b measures equal to HEAD, is not a reservation hit (RESERVED_INCLUDER_OK, listed in the README). A row of another
   unlanded pending or gated kit stays a hit.
+
+## 2026-12-19 owner decision: compiler-generated destructors land in their implicit form, outside the rule 3 pilot (CX1_DEFDTOR_1)
+Owner (2026-12-19, asked about 11 def destructors that a strong-to-pick-any change would land): "do it whichever way you believe retail
+did it", then "make sure you are reasonably certain". A destructor the original compiler generated is a pick-any COMDAT in retail, so a
+row that reproduces it as the implicit destructor (the class declares no destructor; an emission harness, as for the landed siblings
+0x00458111 CSpecialAbilitiesDivineWrathDef and 0x004554C6, makes VC7.1 emit the COMDAT) is the retail form, not a rule 3 home change,
+and takes no pilot slot. All four of these must hold, each cited in the row and kit:
+1. **PDB flag:** the class's type record in Ego_r.pdb or FableWin.pdb lists the destructor with the compiler-generated attribute (CV
+   field attribute bit 8, compgenx). `plan4_lane/p4a/vft1/pdb/msf.py <pdb> <out.tpi>` then `meth.py <out.tpi> '^<Class>$'` prints it
+   (llvm-pdbutil refuses these PDBs). A user-declared destructor (compgen=0) never qualifies.
+2. **Retail bytes:** the retail function stores no vftable of its own class (a user-declared `~T(){}` stores the vptr first; GOTCHAS
+   lines from agentFAM10, Q28, F2 and wf7). A base-class vptr store reached through an inlined base destructor is allowed.
+3. **Match:** the implicit form is RELOCATION_MATCH, and the gate's step 5, strongdef and link steps are clean.
+4. **Name:** the destructor's PDB spelling (and the class from the RTTI vftable whose slot 0 is the deleting destructor that calls it).
+Measured for the 11 (2026-12-19): both PDBs flag ~CCameraManagerDef, ~CSoundDef and the nine ~CSpecialAbilities*Def compgen=1
+(~CThingBaseDef too; ~CDefClassBase is compgen=0, and its retail body 0x00430300 is the one that stores a vptr); no retail body stores
+its own vftable. Scope: destructors only. Other home changes (an in-class body moved to a header, a home made thin) stay rule 3, and
+the ~233 held vftable-slot ??_G rows keep their own hold.
