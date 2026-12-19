@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp	a69e6d97fc2f3d4e782fa341a0d90642179fb6a1	409	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WHAL_1/stage/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp	new row source	
+rebuild/tests/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80_test.cpp	77bb937d71dee3f2828d28b03c1d81f9866c047e	86	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WHAL_1/stage/rebuild/tests/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80_test.cpp	new row test	
