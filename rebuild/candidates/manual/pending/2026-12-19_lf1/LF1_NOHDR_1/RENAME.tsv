@@ -1,0 +1,9 @@
+old	new	address	note
+?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QAE_NABVCGameEvent@@PAK@Z	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00446110	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	005bc4b6	the self (respell_batch)
+_GetGlobal	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	the self (respell_batch)
+?Run@T@@QAEXXZ	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687c70	the self (respell_batch)
+?Run_00445e30@Sub@@QAEXXZ	?IsEventAssignableSpecialMoveButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@@Z	00687c70	the call / reference to 0x00445E30 (respell_batch)
+?Run@T@@QAEXXZ	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	00687ce0	the self (respell_batch)
+?Run_00446110@Sub@@QAEXXZ	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00687ce0	the call / reference to 0x00446110 (respell_batch)
+?Init@@YIXPAUS@@@Z	?Clear@CTCBed@@QAEXXZ	00746810	the self (respell_batch)

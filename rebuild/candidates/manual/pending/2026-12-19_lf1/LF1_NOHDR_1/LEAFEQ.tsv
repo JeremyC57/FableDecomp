@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00446110	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QAE_NABVCGameEvent@@PAK@Z	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
