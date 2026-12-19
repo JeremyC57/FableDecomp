@@ -1,0 +1,9 @@
+start	length	name	evidence
+005498e0	136	NUISystem::CTextSlider::AddActionOnBack	MC3_UISLOTS_1: slot 68 of vtable 0x01248A8C; 136 bytes to the ret 4, then int3 padding / the next start
+00549970	136	NUISystem::CTextSlider::AddActionOnSelected	MC3_UISLOTS_1: slot 67 of vtable 0x01248A8C; 136 bytes to the ret 4, then int3 padding / the next start
+0054b240	136	NUISystem::CSlider::AddActionOnBack	MC3_UISLOTS_1: slot 68 of vtable 0x01248D04; 136 bytes to the ret 4, then int3 padding / the next start
+0054b2d0	136	NUISystem::CSlider::AddActionOnSelected	MC3_UISLOTS_1: slot 67 of vtable 0x01248D04; 136 bytes to the ret 4, then int3 padding / the next start
+0055bdf0	136	NUISystem::CHoverable::AddActionOnHovered	MC3_UISLOTS_1: slot 78 of vtable 0x0124BFB4 (and every CHoverable-derived vtable); 136 bytes to the ret 4, then int3 padding / the next start
+0055be80	136	NUISystem::CHoverable::AddActionOnUnhovered	MC3_UISLOTS_1: slot 79 of vtable 0x0124BFB4 (and every CHoverable-derived vtable); 136 bytes to the ret 4, then int3 padding / the next start
+005455a0	13	NUISystem::CSpellContainerList::SetNextSpellContainerAlpha	MC3_UISLOTS_1: slot 149 of vtable 0x012475C4; 13 bytes to the ret 4, then int3 padding / the next start
+005455b0	24	NUISystem::CSpellContainerList::SetNextSpellContainerPosition	MC3_UISLOTS_1: slot 150 of vtable 0x012475C4; 24 bytes to the ret 4, then int3 padding / the next start
