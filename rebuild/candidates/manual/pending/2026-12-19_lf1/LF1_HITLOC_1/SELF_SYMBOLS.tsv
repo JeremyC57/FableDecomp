@@ -1,0 +1,7 @@
+00815230	?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ	MATCH	?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ
+00815240	?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ	MATCH	?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
+00815270	?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ	MATCH	?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ
+00815280	?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ	MATCH	?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ
+00815290	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+008152a0	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+008152b0	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ

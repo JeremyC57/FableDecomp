@@ -1,0 +1,8 @@
+old	new	address	note
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ	00815230	the self (respell_batch)
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ	00815240	the self (respell_batch)
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ	00815270	the self (respell_batch)
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ	00815280	the self (respell_batch)
+?M@C00815290@@QAEKXZ	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	00815290	the self (respell_batch)
+?M@C008152a0@@QAEKXZ	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	008152a0	the self (respell_batch)
+?M@C008152b0@@QAEKXZ	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	008152b0	the self (respell_batch)

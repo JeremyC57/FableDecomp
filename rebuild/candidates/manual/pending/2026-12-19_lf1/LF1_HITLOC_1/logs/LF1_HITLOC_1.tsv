@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00815230	LF1	respell	X_self	self_other	?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ	00815230	
+00815240	LF1	respell	X_self	self_other	?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ	00815240	
+00815270	LF1	respell	X_self	self_other	?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ	00815270	
+00815280	LF1	respell	X_self	self_other	?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ	00815280	
+00815290	LF1	respell	X_self	self_other	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	00815290	
+008152a0	LF1	respell	X_self	self_other	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	008152a0	
+008152b0	LF1	respell	X_self	self_other	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	008152b0	
