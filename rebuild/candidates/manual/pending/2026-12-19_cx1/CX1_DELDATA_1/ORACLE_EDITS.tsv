@@ -1,0 +1,7 @@
+address	field	old	new
+004437e0	name	Catch@0047e8cc	CCountedPointer<NPlayerGui::CDrawAutoPickups>::DeleteData
+004438b0	name	Catch@0047e8cc	CCountedPointer<NPlayerGui::CDrawScriptScreenText>::DeleteData
+00443980	name	Catch@0047e8cc	CCountedPointer<NPlayerGui::CDrawWorldTime>::DeleteData
+004439e0	name	Catch@0047e8cc	CCountedPointer<NPlayerGui::CDrawLetterBoxBlackBars>::DeleteData
+00443ac0	name	Catch@0047e8cc	CCountedPointer<NPlayerGui::CDrawSpiritScores>::DeleteData
+00443b20	name	Catch@0047e8cc	CCountedPointer<NPlayerGui::CDrawMouseCursor>::DeleteData

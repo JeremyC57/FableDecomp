@@ -1,0 +1,13 @@
+old_symbol	target
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	004437e0
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	004438b0
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	00443980
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	004439e0
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	00443ac0
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	00443b20
+?Reset@CCountedPointer_004437e0@@QAEXPAX@Z	00444600
+?Reset@CCountedPointer_004438b0@@QAEXPAX@Z	004447c0
+?Reset@CCountedPointer_00443980@@QAEXPAX@Z	00444910
+?Reset@CCountedPointer_004439e0@@QAEXPAX@Z	004449f0
+?Reset@CCountedPointer_00443ac0@@QAEXPAX@Z	00444bb0
+?Reset@CCountedPointer_00443b20@@QAEXPAX@Z	00444c90

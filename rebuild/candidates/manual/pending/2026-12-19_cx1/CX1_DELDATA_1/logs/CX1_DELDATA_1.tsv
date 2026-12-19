@@ -1,0 +1,13 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004437e0	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z	004437e0,00444600	
+004438b0	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z	004438b0,004447c0	
+00443980	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z	00443980,00444910	
+004439e0	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z	004439e0,004449f0	
+00443ac0	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z	00443ac0,00444bb0	
+00443b20	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z	00443b20,00444c90	
+00444600	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z	00444600	
+004447c0	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z	004447c0	
+00444910	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z	00444910	
+004449f0	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z	004449f0	
+00444bb0	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z	00444bb0	
+00444c90	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z	00444c90	

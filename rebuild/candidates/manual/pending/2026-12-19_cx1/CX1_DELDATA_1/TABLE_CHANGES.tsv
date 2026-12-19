@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?Destroy_004437e0@@YIXPAX@Z	004437e0	00444600	respell_batch CX1_DELDATA_1: every binder of this spelling is respelt (00444600)
+delete	?Destroy_004438b0@@YIXPAX@Z	004438b0	004447c0	respell_batch CX1_DELDATA_1: every binder of this spelling is respelt (004447c0)
+delete	?Destroy_00443980@@YIXPAX@Z	00443980	00444910	respell_batch CX1_DELDATA_1: every binder of this spelling is respelt (00444910)
+delete	?Destroy_004439e0@@YIXPAX@Z	004439e0	004449f0	respell_batch CX1_DELDATA_1: every binder of this spelling is respelt (004449f0)
+delete	?Destroy_00443ac0@@YIXPAX@Z	00443ac0	00444bb0	respell_batch CX1_DELDATA_1: every binder of this spelling is respelt (00444bb0)
+delete	?Destroy_00443b20@@YIXPAX@Z	00443b20	00444c90	respell_batch CX1_DELDATA_1: every binder of this spelling is respelt (00444c90)
+add	?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z	004437e0	004437e0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 004437e0
+add	?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z	004438b0	004438b0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 004438b0
+add	?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z	00443980	00443980	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 00443980
+add	?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z	004439e0	004439e0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 004439e0
+add	?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z	00443ac0	00443ac0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 00443ac0
+add	?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z	00443b20	00443b20	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 00443b20
