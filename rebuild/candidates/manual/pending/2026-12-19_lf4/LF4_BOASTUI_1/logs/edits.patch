@@ -1,0 +1,210 @@
+diff --git a/rebuild/src/compiled/00/56/CTCBoastUI_Deactivate_0056a880.cpp b/rebuild/src/compiled/00/56/CTCBoastUI_Deactivate_0056a880.cpp
+index 1cffd95ca7..9f752f435a 100644
+--- a/rebuild/src/compiled/00/56/CTCBoastUI_Deactivate_0056a880.cpp
++++ b/rebuild/src/compiled/00/56/CTCBoastUI_Deactivate_0056a880.cpp
+@@ -1,4 +1,10 @@
+ // CTCBoastUI::Deactivate() -- a pending activation is cancelled; when the UI is already active it hands the camera back to automatic control, marks Quitting and closes the player GUI
++// Leaf: ?Deactivate@CTCBoastUI@@QAEXXZ
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x005E1350 + FableWin.pdb 0x0239EBD0 ?Deactivate@CTCBoastUI@@QAEXXZ, the spelling the retail callers
++//   (five call sites: 0x00426C07, AllowUIToOpen 0x0056A945, 0x005E4784, 0x00782899, 0x008A0CA4) bind at 0x0056A880; was the local
++//   `Deactivate` of a made-up CTCBoastUI_Retail model. Now on the shared engine/CTCBoastUI.h retail branch.
++// Selection: `inline` + the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES home", r16 /
++//   0x008C3510 form): BoastTaken 0x0056A980 inlines Deactivate and still emits a pick-any copy, comdat_cmp IDENTICAL to this row's.
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
+ //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
+@@ -9,12 +15,17 @@
+ // @ 0x004374B0 (tail jump; manifest "CPlayerGui::Open" is propagated, the landed 0x005BD597 names it Close).
+ // Globals: the engine singleton @ 0x013B86A0 (+0x24 -> +0x34 = the camera manager) and the player GUI
+ // @ 0x013B8790.
+-// Layout: engine/CTCBoastUI.h (Ego_r.pdb) with the retail 12-byte map and vector: Active +0x18,
+-// Quitting +0x28, AllowedToOpen +0x29, ActivationRequested +0x2a, ActivateLater +0x2b (PDB +0x1c,
+-// +0x30..+0x33), so the header offsets do not fit and the class is modelled locally (as the landed
+-// RequestActivate 0x0056A860).
++// Layout: engine/CTCBoastUI.h retail branch (FABLE_RETAIL_CTCBOASTUI: the retail 12-byte map and vector, Active +0x18,
++// Quitting +0x28, AllowedToOpen +0x29, ActivationRequested +0x2a, ActivateLater +0x2b).
+ // Shape: nested ifs; the inner else clears ActivationRequested; the Close call is the last statement
+ // so it becomes the sibling-call jmp with the global loaded into ecx.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBOASTUI
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#include "engine/CTCBoastUI.h"
+ class CGameCameraManager { public:
+     void SetAutomaticCameraControl();                       // 0x00699090
+ };
+@@ -34,30 +45,13 @@ private: public:                                       // the engine singleton b
+     CGameWorldCalls* m_pWorld;                              // +0x24
+ };
+ 
+-#include "engine/CCountedPointer.h"
+-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
+-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
+-public:
+-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
+-};
++#include "engine/CTBaseSingletonNoDefaultAlloc.h"   // CPlayerGui singleton: private static PClass 0x013B8790, inline Get()
+ class CPlayerGui { public:
+ public:
+     void Open();   // 0x004374B0
+ };
+ 
+-struct CTCBoastUI_Retail {
+-    void*         __vftable;                                // +0x00
+-    unsigned char _pad04[0x18 - 0x04];                      // CTCBase, BoastGroups (12-byte map)
+-    bool          Active;                                   // +0x18 (PDB +0x1c)
+-    unsigned char _pad19[0x28 - 0x19];                      // Components (12-byte vector)
+-    bool          Quitting;                                 // +0x28 (PDB +0x30)
+-    bool          AllowedToOpen;                            // +0x29 (PDB +0x31)
+-    bool          ActivationRequested;                      // +0x2a (PDB +0x32)
+-    bool          ActivateLater;                            // +0x2b (PDB +0x33)
+-    void Deactivate();
+-};
+-
+-void CTCBoastUI_Retail::Deactivate()
++inline void CTCBoastUI::Deactivate()
+ {
+     if (ActivationRequested) {
+         if (Active) {
+@@ -68,4 +62,8 @@ void CTCBoastUI_Retail::Deactivate()
+             ActivationRequested = false;
+         }
+     }
+-}
+\ No newline at end of file
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef void (CTCBoastUI::*DeactivatePtr)();
++DeactivatePtr AddressOfDeactivate() { return &CTCBoastUI::Deactivate; }
++}
+diff --git a/rebuild/src/compiled/00/56/CTCBoastUI_RequestActivate_0056a860.cpp b/rebuild/src/compiled/00/56/CTCBoastUI_RequestActivate_0056a860.cpp
+index 422f92a313..1b4d44302e 100644
+--- a/rebuild/src/compiled/00/56/CTCBoastUI_RequestActivate_0056a860.cpp
++++ b/rebuild/src/compiled/00/56/CTCBoastUI_RequestActivate_0056a860.cpp
+@@ -1,15 +1,26 @@
+-// Leaf: ?CTCBoastUI_RequestActivate@@YIXPAVCTCBoastUI@@@Z
+-class CTCBoastUI { public:
+-    char pad0[0x18];
+-    unsigned char f18;
+-    char pad19[0x0f];
+-    unsigned char f28;
+-    unsigned char f29;
+-    unsigned char f2a;
+-};
++// CTCBoastUI::RequestActivate -- ask for the boast UI to open, unless it is already requested, active or quitting
++// Leaf: ?RequestActivate@CTCBoastUI@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056A860, 26 bytes (`ret` at 0x0056A879).
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb CTCBoastUI::RequestActivate (engine/CTCBoastUI.h retail branch declares it at
++//   0x0056A860); the one retail call, CTCBoastingArea::OnHeroEnteringArea 0x0078281D, binds 0x0056A860 under this spelling. Was the free stand-in `CTCBoastUI_RequestActivate`
++//   with a local pad model; now on the shared class header (ActivationRequested +0x2A, Active +0x18, Quitting +0x28). FableWin.pdb 0x0239F190
++//   has the same spelling (Ego_r 0x005E12B0, just before Deactivate 0x005E1350, as retail 0x0056A860 before 0x0056A880).
++// Selection: `inline` + the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES home", r16 /
++//   0x008C3510 form): AllowUIToOpen 0x0056A930 inlines RequestActivate and still emits a pick-any copy, comdat_cmp IDENTICAL to this row's.
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBOASTUI
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#include "engine/CTCBoastUI.h"
+ 
+-void __fastcall CTCBoastUI_RequestActivate(CTCBoastUI *boastUI)
++inline void CTCBoastUI::RequestActivate()
+ {
+-    if (!boastUI->f2a && !boastUI->f18 && !boastUI->f28)
+-        boastUI->f2a = 1;
+-}
+\ No newline at end of file
++    if (!ActivationRequested && !Active && !Quitting)
++        ActivationRequested = true;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef void (CTCBoastUI::*RequestActivatePtr)();
++RequestActivatePtr AddressOfRequestActivate() { return &CTCBoastUI::RequestActivate; }
++}
+diff --git a/rebuild/tests/00/56/CTCBoastUI_RequestActivate_0056a860_test.cpp b/rebuild/tests/00/56/CTCBoastUI_RequestActivate_0056a860_test.cpp
+index 96e8fb938c..271bec30aa 100644
+--- a/rebuild/tests/00/56/CTCBoastUI_RequestActivate_0056a860_test.cpp
++++ b/rebuild/tests/00/56/CTCBoastUI_RequestActivate_0056a860_test.cpp
+@@ -1,50 +1,46 @@
++// Behaviour test for 0x0056A860 CTCBoastUI::RequestActivate: a request is recorded only when none is pending, the UI is not
++// active and it is not quitting (host model of the three flags at their retail offsets).
+ #include <stdio.h>
+ 
+ class CTCBoastUI { public:
+     char pad0[0x18];
+-    unsigned char f18;
++    bool Active;                  // +0x18
+     char pad19[0x0f];
+-    unsigned char f28;
+-    unsigned char f29;
+-    unsigned char f2a;
++    bool Quitting;                // +0x28
++    bool AllowedToOpen;           // +0x29
++    bool ActivationRequested;     // +0x2a
++    void RequestActivate()
++    {
++        if (!ActivationRequested && !Active && !Quitting)
++            ActivationRequested = true;
++    }
+ };
+ 
+-void __fastcall CTCBoastUI_RequestActivate(CTCBoastUI *boastUI)
+-{
+-    if (!boastUI->f2a && !boastUI->f18 && !boastUI->f28)
+-        boastUI->f2a = 1;
+-}
+-
+-static void call_ra(CTCBoastUI *p)
+-{
+-    CTCBoastUI_RequestActivate(p);   // __fastcall: p goes in ecx, as the retail caller passes it
+-}
+-
+ int main()
+ {
+     CTCBoastUI o;
+     int ok = 1;
+ 
+-    /* Case 1: all zero -> f2a becomes 1 */
+-    o.f18 = 0; o.f28 = 0; o.f2a = 0;
+-    call_ra(&o);
+-    if (o.f2a != 1) ok = 0;
++    /* Case 1: all clear -> the request is recorded */
++    o.Active = false; o.Quitting = false; o.ActivationRequested = false;
++    o.RequestActivate();
++    if (!o.ActivationRequested) ok = 0;
+ 
+-    /* Case 2: f18 set -> no activation */
+-    o.f18 = 1; o.f28 = 0; o.f2a = 0;
+-    call_ra(&o);
+-    if (o.f2a != 0) ok = 0;
++    /* Case 2: already active -> no request */
++    o.Active = true; o.Quitting = false; o.ActivationRequested = false;
++    o.RequestActivate();
++    if (o.ActivationRequested) ok = 0;
+ 
+-    /* Case 3: f28 set -> no activation */
+-    o.f18 = 0; o.f28 = 5; o.f2a = 0;
+-    call_ra(&o);
+-    if (o.f2a != 0) ok = 0;
++    /* Case 3: quitting -> no request */
++    o.Active = false; o.Quitting = true; o.ActivationRequested = false;
++    o.RequestActivate();
++    if (o.ActivationRequested) ok = 0;
+ 
+-    /* Case 4: f2a already set -> stays set, unchanged path */
+-    o.f18 = 0; o.f28 = 0; o.f2a = 1;
+-    call_ra(&o);
+-    if (o.f2a != 1) ok = 0;
++    /* Case 4: already requested -> stays requested */
++    o.Active = false; o.Quitting = false; o.ActivationRequested = true;
++    o.RequestActivate();
++    if (!o.ActivationRequested) ok = 0;
+ 
+     if (ok) { printf("OK_0x0056a860\n"); return 0; }
+     printf("BAD_0x0056a860\n"); return 1;
+-}
+\ No newline at end of file
++}

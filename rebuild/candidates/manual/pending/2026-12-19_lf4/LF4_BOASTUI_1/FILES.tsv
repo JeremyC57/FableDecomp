@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/56/CTCBoastUI_RequestActivate_0056a860.cpp	40a85e10d937093ba5f31658ec9003ba2545b184	26	stage/rebuild/src/compiled/00/56/CTCBoastUI_RequestActivate_0056a860.cpp	replace	d3122e78952a5127e8fc20ad044b3696e31bc780
+rebuild/tests/00/56/CTCBoastUI_RequestActivate_0056a860_test.cpp	a92a7a45410ebfb7b2f37932aaf5383bfa373d99	46	stage/rebuild/tests/00/56/CTCBoastUI_RequestActivate_0056a860_test.cpp	replace	4ac21d443507beb78fe0c7a30096770ec017869c
+rebuild/src/compiled/00/56/CTCBoastUI_Deactivate_0056a880.cpp	1a88886a10a58bd3d4a283f91623440fa891d322	69	stage/rebuild/src/compiled/00/56/CTCBoastUI_Deactivate_0056a880.cpp	replace	96eb42fea6f76055dc541ddc65ed672d6aca91f1

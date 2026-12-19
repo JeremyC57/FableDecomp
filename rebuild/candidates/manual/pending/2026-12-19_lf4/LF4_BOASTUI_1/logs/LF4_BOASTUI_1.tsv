@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0056a860	LF4	respell	X_self	self_other	?RequestActivate@CTCBoastUI@@QAEXXZ	0056a860	
+0056a880	LF4	respell	X_self	self_other	?Deactivate@CTCBoastUI@@QAEXXZ	0056a880	
