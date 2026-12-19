@@ -1,0 +1,38 @@
+selection	2	2	same
+size	656	656	same
+value	0	0	same
+bytes	0713c750054dfaa1cd7245f5de2d8b08dada0ef8	0713c750054dfaa1cd7245f5de2d8b08dada0ef8	same
+relocs	32	32	same
+  reloc	+13	type 6	??_7CIsThingAlive@NScript@@6B@
+  reloc	+18	type 20	??0CScriptThing@@QAE@ABV0@@Z
+  reloc	+24	type 20	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+  reloc	+30	type 6	??_7CIsThingAlive@NScript@@6B@
+  reloc	+35	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+44	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+55	type 20	??0CBaseObject@@IAE@XZ
+  reloc	+61	type 6	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+  reloc	+76	type 20	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+  reloc	+83	type 20	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+  reloc	+ab	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+ce	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+dd	type 6	??_C@_0P@BAMHFMAK@TraderToEscort?$AA@
+  reloc	+e6	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+104	type 20	??1CCharString@@QAE@XZ
+  reloc	+15d	type 20	?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z
+  reloc	+170	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+191	type 20	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z
+  reloc	+1ab	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+1cc	type 20	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z
+  reloc	+1d7	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+1e6	type 6	??_C@_0CD@ICICGMFN@SND_MAN_05_NONSPEECH_AMBUSHLAUGH@
+  reloc	+1ef	type 20	??0CCharString@@QAE@PBDJ@Z
+  reloc	+1fe	type 20	?GFIntToCharString@@YI?AVCCharString@@J@Z
+  reloc	+208	type 20	??YCCharString@@QAEABV0@ABV0@@Z
+  reloc	+211	type 20	??1CCharString@@QAE@XZ
+  reloc	+23b	type 20	?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z
+  reloc	+244	type 20	??1CCharString@@QAE@XZ
+  reloc	+267	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+274	type 20	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+  reloc	+27d	type 20	??1CScriptThing@@UAE@XZ
+  reloc	+286	type 20	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+IDENTICAL

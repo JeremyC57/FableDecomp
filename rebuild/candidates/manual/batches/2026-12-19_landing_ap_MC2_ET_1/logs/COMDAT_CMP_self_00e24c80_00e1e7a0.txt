@@ -1,0 +1,17 @@
+selection	2	2	same
+size	291	291	same
+value	0	0	same
+bytes	b21d9ddec2036a0cfa1daa319c1632dc79788e76	b21d9ddec2036a0cfa1daa319c1632dc79788e76	same
+relocs	11	11	same
+  reloc	+6	type 20	??0CScriptBase@@QAE@XZ
+  reloc	+1d	type 6	??_7CQR_EscortTraderScript@NScript@@6B@
+  reloc	+22	type 20	??0CCharString@@QAE@XZ
+  reloc	+28	type 6	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+  reloc	+39	type 6	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+  reloc	+4a	type 6	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+  reloc	+5e	type 6	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+  reloc	+83	type 20	??0CCharString@@QAE@XZ
+  reloc	+9b	type 20	??0CCharString@@QAE@XZ
+  reloc	+10c	type 20	??0CCharString@@QAE@XZ
+  reloc	+117	type 20	??0CCharString@@QAE@XZ
+IDENTICAL

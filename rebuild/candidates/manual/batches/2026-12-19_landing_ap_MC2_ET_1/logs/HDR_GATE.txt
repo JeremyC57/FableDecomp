@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/e2/NScriptCQREscortTraderScriptCTraderToEscort_Main_00e20600_test.cpp: new local class Actor (no shared header)
+NOTE	rebuild/tests/00/e2/NScriptCQREscortTraderScriptCTraderToEscort_Main_00e20600_test.cpp: new local class Game (no shared header)
+NOTE	rebuild/tests/00/e2/NScriptCQREscortTraderScriptCTraderToEscort_Main_00e20600_test.cpp: new local class TraderProbe (no shared header)

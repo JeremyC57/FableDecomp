@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00e1e850	standin	->	agree_pdb	1	?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ
+MOVE	00e20600	-	->	agree_pdb	1	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

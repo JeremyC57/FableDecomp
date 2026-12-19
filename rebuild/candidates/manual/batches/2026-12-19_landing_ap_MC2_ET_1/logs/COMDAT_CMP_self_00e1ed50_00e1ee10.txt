@@ -1,0 +1,12 @@
+selection	2	2	same
+size	145	145	same
+value	0	0	same
+bytes	fb4e12dcfbfc02fef2bbf05c7fb9e493eb5bf261	fb4e12dcfbfc02fef2bbf05c7fb9e493eb5bf261	same
+relocs	6	6	same
+  reloc	+a	type 20	??2@YAPAXI@Z
+  reloc	+27	type 6	??_7CEntityScriptBase@@6B@
+  reloc	+2c	type 20	??0CScriptThing@@QAE@ABV0@@Z
+  reloc	+36	type 6	??_7CAttackingBandit@CQR_EscortTraderScript@NScript@@6B@
+  reloc	+4d	type 20	??2@YAPAXI@Z
+  reloc	+63	type 6	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
+IDENTICAL

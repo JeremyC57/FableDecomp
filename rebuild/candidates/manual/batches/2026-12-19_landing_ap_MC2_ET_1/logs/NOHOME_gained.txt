@@ -1,0 +1,327 @@
+00e20600	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e20600	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e20600	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e20600	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e20600	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e20600	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e20600	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e20600	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e20600	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e20600	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e20600	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e20600	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e20600	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e20600	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e20600	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e20600	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e20600	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e20600	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e20600	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e20600	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, reached)
+00e20600	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e20600	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e20600	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, reached)
+00e20600	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e20600	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, reached)
+00e20600	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1db00	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1db00	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1db00	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1db00	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1db00	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1db00	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1db00	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1db00	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1db00	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1db00	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1db00	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e1db00	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1db00	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1db00	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1db00	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1db00	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1db00	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1db00	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1db00	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1db00	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1db00	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1db00	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1db00	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1db00	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e1db00	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1db00	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e24c30	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e24c30	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e24c30	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e24c30	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e24c30	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e24c30	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e24c30	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e24c30	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e24c30	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c30	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c30	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e24c30	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c30	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c30	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e24c30	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e24c30	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e24c30	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c30	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c30	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c30	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e24c30	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e24c30	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e24c30	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e24c30	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e24c30	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e24c30	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1e7a0	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1e7a0	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1e7a0	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1e7a0	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1e7a0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1e7a0	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1e7a0	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1e7a0	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1e7a0	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e7a0	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1e7a0	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1e7a0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1e7a0	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1e7a0	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e7a0	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e7a0	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e7a0	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, reached)
+00e1e7a0	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1e7a0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1e7a0	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, reached)
+00e1e7a0	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, reached)
+00e1e7a0	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1ed50	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1ed50	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1ed50	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1ed50	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1ed50	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1ed50	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1ed50	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1ed50	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1ed50	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ed50	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1ed50	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1ed50	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1ed50	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1ed50	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ed50	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ed50	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ed50	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1ed50	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1ed50	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1ed50	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1ed50	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1ed50	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1e840	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1e840	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1e840	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1e840	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1e840	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1e840	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1e840	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1e840	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1e840	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e840	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1e840	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1e840	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1e840	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1e840	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e840	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e840	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e840	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1e840	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1e840	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1e840	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1e840	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1e840	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1edf0	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1edf0	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1edf0	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1edf0	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1edf0	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1edf0	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1edf0	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1edf0	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1edf0	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1edf0	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1edf0	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1edf0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1edf0	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1edf0	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1edf0	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1edf0	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1edf0	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1edf0	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1edf0	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1edf0	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1edf0	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1edf0	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1ee30	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1ee30	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1ee30	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1ee30	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1ee30	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1ee30	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1ee30	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1ee30	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1ee30	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee30	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1ee30	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e1ee30	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1ee30	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1ee30	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee30	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1ee30	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1ee30	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee30	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee30	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee30	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1ee30	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1ee30	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1ee30	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1ee30	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e1ee30	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1ee30	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1ee00	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1ee00	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1ee00	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1ee00	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1ee00	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1ee00	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1ee00	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1ee00	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1ee00	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee00	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1ee00	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee00	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1ee00	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1ee00	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee00	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee00	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee00	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1ee00	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1ee00	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1ee00	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1ee00	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1ee00	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1e850	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1e850	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1e850	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1e850	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1e850	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1e850	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1e850	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1e850	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1e850	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e850	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1e850	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e1e850	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1e850	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1e850	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1e850	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1e850	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1e850	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e850	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e850	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e850	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1e850	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1e850	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1e850	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1e850	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e1e850	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1e850	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e24c60	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e24c60	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e24c60	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e24c60	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e24c60	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e24c60	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e24c60	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e24c60	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e24c60	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c60	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c60	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e24c60	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c60	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c60	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e24c60	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e24c60	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e24c60	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c60	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c60	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c60	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e24c60	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e24c60	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e24c60	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e24c60	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e24c60	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e24c60	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e24c80	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e24c80	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e24c80	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e24c80	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e24c80	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e24c80	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c80	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e24c80	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c80	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e24c80	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e24c80	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c80	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e24c80	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e24c80	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e24c80	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e24c80	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, unreached)
+00e24c80	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1e860	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1e860	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1e860	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1e860	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1e860	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1e860	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1e860	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1e860	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1e860	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e860	??0CAttackingBandit@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1e860	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1e860	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1e860	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1e860	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e860	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e860	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1e860	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1e860	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1e860	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1e860	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1e860	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1e860	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached
+00e1ee10	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z	listed: unbooked, unreached
+00e1ee10	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z	listed: unbooked, unreached
+00e1ee10	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z	listed: unbooked, unreached
+00e1ee10	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z	listed: unbooked, unreached
+00e1ee10	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	listed: unbooked, unreached
+00e1ee10	??0?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@PAVCCharString@@@Z	listed: unbooked, unreached
+00e1ee10	??0?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@ABV?$allocator@VCCharString@@@1@@Z	listed: unbooked, unreached
+00e1ee10	??0?$allocator@VCCharString@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00e1ee10	??0?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee10	??0CTraderToEscort@CQR_EscortTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e1ee10	??0__false_type@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee10	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1ee10	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ	listed: unbooked, unreached
+00e1ee10	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee10	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee10	??1?$allocator@VCCharString@@@std@@QAE@XZ	listed: unbooked, unreached
+00e1ee10	??R?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBE_NXZ	booked addr EQ (00e23f00, unreached)
+00e1ee10	??_F?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00e1ee10	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z	listed: unbooked, unreached
+00e1ee10	??_G?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z	booked addr EQ (00e245a0, unreached)
+00e1ee10	?Clone@?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UBEPAVCPredicateBase@2@XZ	booked addr EQ (00e247a0, unreached)
+00e1ee10	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z	listed: unbooked, unreached

@@ -24696,7 +24696,7 @@ address	symbol	status	leaf_given
 00d0d910	?Main@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
 00d0ec50	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d0ede0	??_G?$CActiveEntityScript@VCQ_BanditCampBossBattleScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_BanditCampBossBattleScript@NScript@@@@UAEPAXI@Z
-00d129c0	?Main@CQ_BanditCampHoldingScriptScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
+00d129c0	?Main@CQ_BanditCampHoldingScriptScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CQ_BanditCampHoldingScriptScript@NScript@@UAEXXZ
 00d12d00	?Init@CQ_BountyHuntScript@NScript@@QAEXXZ	RELOCATION_MATCH	?Init@CQ_BountyHuntScript@NScript@@
 00d15090	?WatchForQuestFailure@CQ_BountyHuntScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForQuestFailure
 00d150f0	?WatchForQuestSuccess@CQ_BountyHuntScript@@QAEXXZ	RELOCATION_MATCH	WatchForQuestSuccess
@@ -25005,7 +25005,7 @@ address	symbol	status	leaf_given
 00e1df50	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ	MATCH	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ
 00e1e040	?TransferBinaryIn_00e1e040@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn
 00e1e110	?Main@CQR_EscortTraderScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
-00e1e850	?Hook@T@@QAEXXZ	MATCH	sub_00e1e850
+00e1e850	?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ
 00e1e920	?Get@T@@QAEHXZ	MATCH	sub_00e1e920
 00e1e960	?Main@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CM_BanditTrigger@CQR_EscortTraderScript@NScript@@EAEXXZ
 00e1f0c0	?DoMission@CQR_EscortTraderScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DoMission@CQR_EscortTraderScript@NScript@@QAEXXZ
@@ -31524,3 +31524,15 @@ address	symbol	status	leaf_given
 005bc4b6	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	RELOCATION_MATCH	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z
 00687c70	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	RELOCATION_MATCH	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
 00687ce0	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	RELOCATION_MATCH	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+00e20600	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ
+00e1db00	??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e1e7a0	?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e1ed50	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e1e840	?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ	MATCH	?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ
+00e1edf0	?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ	MATCH	?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ
+00e1ee30	?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+00e1ee00	?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+00e24c60	??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z
+00e24c80	??1CQR_EscortTraderScript@NScript@@UAE@XZ	RELOCATION_MATCH	??1CQR_EscortTraderScript@NScript@@UAE@XZ
+00e1e860	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z
+00e1ee10	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z

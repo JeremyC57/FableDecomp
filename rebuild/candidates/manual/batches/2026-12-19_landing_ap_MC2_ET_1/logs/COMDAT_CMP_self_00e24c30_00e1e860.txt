@@ -1,0 +1,8 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	d6d74d432bde0e03505b8f2bf4fb9c1c970b9e2b	d6d74d432bde0e03505b8f2bf4fb9c1c970b9e2b	same
+relocs	2	2	same
+  reloc	+c	type 20	??2@YAPAXI@Z
+  reloc	+1c	type 20	??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+IDENTICAL

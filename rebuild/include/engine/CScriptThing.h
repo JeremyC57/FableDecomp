@@ -104,7 +104,19 @@ public:
     virtual bool IsUnconscious() const;                                                                      // 61 0x004AAFA0
     virtual bool IsUsable() const;                                                                           // 62 0x004AAFC0
     virtual bool IsBeingCarriedBy(const CCharString&) const;                                                 // 63 0x004AAFE0
+#ifdef FABLE_RETAIL_CSCRIPTTHING_INLINE_ISOPENDOOR
+    // Opt-in (kit MC2_ET_1, EXTRA_RULES 2026-12-18 rule 3 pilot home 1 of 20): slot 64 as an in-class body, so a TU that emits this
+    // vtable emits the pick-any copy the home 0x004AB000 now also emits (rows 0x004AB000, 0x00D129C0, 0x00E20600 and its unit).
+    // Body of 0x004AB000: the pointee's own slot 64, or false for a null PImp.
+    virtual bool IsOpenDoor() const {                                                                        // 64 0x004AB000
+        const CScriptThing* imp = PImp.Data;
+        if (imp == 0)
+            return false;
+        return imp->IsOpenDoor();
+    }
+#else
     virtual bool IsOpenDoor() const;                                                                         // 64 0x004AB000
+#endif
     virtual bool IsSummonedCreature() const;                                                                 // 65 0x004AB020
     virtual void SetAsUsable(bool);                                                                          // 66 0x004AB040
     virtual void SetFriendsWithEverythingFlag(bool);                                                         // 67 0x004AB060

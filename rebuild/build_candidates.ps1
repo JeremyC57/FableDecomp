@@ -112157,7 +112157,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e1e850'
-        Module = '_gapscan'
+        Module = 'NScript::CQR_EscortTraderScript::CTraderToEscort'
         Source = '00/e1/gapscan_sub00e1e850_00e1e850.cpp'
         TestSource = '00/e1/gapscan_sub00e1e850_00e1e850_test.cpp'
         PassPattern = 'PASS_00e1e850'
@@ -416825,6 +416825,13 @@ $catalog = @(
         Source = '00/65/CCountedPointer_DeleteData_0065d2df.cpp'
         TestSource = '00/65/CCountedPointer_DeleteData_0065d2df_test.cpp'
         PassPattern = '0065d2df_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e20600'
+        Module = 'NScript::CQR_EscortTraderScript::CTraderToEscort'
+        Source = '00/e2/NScriptCQREscortTraderScriptCTraderToEscort_Main_00e20600.cpp'
+        TestSource = '00/e2/NScriptCQREscortTraderScriptCTraderToEscort_Main_00e20600_test.cpp'
+        PassPattern = '00e20600_TEST PASS'
     }
 )
 

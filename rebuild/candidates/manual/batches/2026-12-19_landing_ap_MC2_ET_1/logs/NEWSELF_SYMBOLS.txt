@@ -1,0 +1,15 @@
+??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+??1CQR_EscortTraderScript@NScript@@UAE@XZ
+??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z
+??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z
+??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z
+?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ
+?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ
+?IsOpenDoor@CScriptThing@@UBE_NXZ
+?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ
+?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ

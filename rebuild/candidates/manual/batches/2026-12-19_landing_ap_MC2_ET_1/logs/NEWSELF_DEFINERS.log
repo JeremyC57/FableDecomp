@@ -1,0 +1,18 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 5431 landed candidate objects
+orphan check: symbol cache 5431 hits, 0 compiled ($S/orphan_cache)
+  ??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CQR_EscortTraderScript@NScript@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCQR_EscortTraderScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTraderToEscort@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetParentScript@CAttackingBandit@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetParentScript@CTraderToEscort@CQR_EscortTraderScript@NScript@@UBEPAVCScriptBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsOpenDoor@CScriptThing@@UBE_NXZ: 855 landed objects define or reference it, 855 not cleared
+  ?Main@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CTraderToEscort@CQR_EscortTraderScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared

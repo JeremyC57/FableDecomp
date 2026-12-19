@@ -1,0 +1,2 @@
+# leaf ?Main@CQ_BanditCampHoldingScriptScript@NScript@@UAEXXZ  source_a=yes  
+NEQ	NEQ	004ab000	b,c	pickany	21	18	n	n	?IsOpenDoor@CScriptThing@@UBE_NXZ
