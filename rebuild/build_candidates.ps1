@@ -41628,10 +41628,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00caf070'
-        Module = 'CRenderManager2D'
-        Source = '00/ca/CRenderManager2D_AddLineToDrawBuffer_00caf070.cpp'
-        TestSource = '00/ca/CRenderManager2D_AddLineToDrawBuffer_00caf070_test.cpp'
-        PassPattern = 'RB_caf070_OK'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_CPosPassThru_00caf070.cpp'
+        Grade = 'toolchain_library'
     }
     [pscustomobject]@{
         Address = '009fc540'
@@ -56276,17 +56275,15 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cafcc0'
-        Module = '_global'
-        Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cafcc0.cpp'
-        TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cafcc0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00cafcc0_TEST PASS'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_scalardeletingdestructor_00cafcc0.cpp'
+        Grade = 'toolchain_library'
     }
     [pscustomobject]@{
         Address = '00cafd70'
-        Module = 'CLockedAudioObject00cafd90'
-        Source = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cafd70.cpp'
-        TestSource = '00/ca/CLandscapeBackgroundPatch_vectordeletingdestructor_00cafd70_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00cafd70_TEST PASS'
+        Module = 'CRendererPosPassThru'
+        Source = '00/ca/CRendererPosPassThru_scalardeletingdestructor_00cafd70.cpp'
+        Grade = 'toolchain_library'
     }
     [pscustomobject]@{
         Address = '00cbd4f0'
@@ -209271,10 +209268,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cafd90'
-        Module = 'CLockedAudioObject00cafd90'
-        Source = '00/ca/CLockedAudioObject00cafd90_CLockedAudioObject00cafd90_00cafd90.cpp'
-        TestSource = '00/ca/CLockedAudioObject00cafd90_CLockedAudioObject00cafd90_00cafd90_test.cpp'
-        PassPattern = '00cafd90_TEST PASS'
+        Module = 'CRendererPosPassThru'
+        Source = '00/ca/CRendererPosPassThru_CRendererPosPassThru_00cafd90.cpp'
+        Grade = 'toolchain_library'
     }
     [pscustomobject]@{
         Address = '0046649a'

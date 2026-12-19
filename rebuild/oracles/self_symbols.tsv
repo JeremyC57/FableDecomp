@@ -24153,7 +24153,7 @@ address	symbol	status	leaf_given
 00caef80	?func_00caef80@CSelfAccessor_00caef80@@QAEPAU1@XZ	MATCH	func_00caef80
 00caef90	?func_00caef90@CSelfAccessor_00caef90@@QAEPAU1@XZ	MATCH	func_00caef90
 00caefa0	?func_00caefa0@CSelfAccessor_00caefa0@@QAEPAU1@XZ	MATCH	func_00caefa0
-00caf070	@Handle_caf070@4	RELOCATION_MATCH	AddLineToDrawBuffer
+00caf070		LIBRARY_MATCH	??1CPosPassThru@@UAE@XZ
 00caf090	?GetCurrentPosition@CPosPassThru@@UAGJPA_J@Z	RELOCATION_MATCH	?GetCurrentPosition@CPosPassThru
 00caf160	?GetPreroll@CPosPassThru@@UAGJPA_J@Z	RELOCATION_MATCH	?GetPreroll@CPosPassThru
 00caf580	??1CCmdQueue@@UAE@XZ	RELOCATION_MATCH	??1CCmdQueue
@@ -24162,7 +24162,7 @@ address	symbol	status	leaf_given
 00caf820	?Set@CLockedUpdater_00caf820@@QAEJJJ@Z	RELOCATION_MATCH	Set
 00caf890	?Open@CEngineProfileLog@@QAEJXZ	RELOCATION_MATCH	Open
 00cafd60		LIBRARY_MISMATCH	`vector deleting destructor'`adjustor{8}'
-00cafd90	??1CLockedAudioObject00cafd90@@UAE@XZ	RELOCATION_MATCH	??1CLockedAudioObject00cafd90
+00cafd90		LIBRARY_MATCH	??1CRendererPosPassThru@@UAE@XZ
 00cafe90	?InsertTrackNodeSorted@CEditControlCentre@@QAEJPAUCScheduledItem@@@Z	RELOCATION_MATCH	InsertTrackNodeSorted
 00caff70	?RemoveTrackNode@CEditControlCentre_00caff70@@QAEJPAUCTrackNode_00caff70@@@Z	RELOCATION_MATCH	RemoveTrackNode
 00cb0040	?SetRenderEffect@CRenderEffectHolder_00cb0040@@QAEJPAUIEffect_00cb0040@@@Z	RELOCATION_MATCH	SetRenderEffect
@@ -31378,3 +31378,5 @@ address	symbol	status	leaf_given
 00cafca0		LIBRARY_MATCH	?Release@CPosPassThru@@W3AGKXZ
 00caa7f0		LIBRARY_MATCH	?NonDelegatingQueryInterface@CBaseMediaFilter@@UAGJABU_GUID@@PAPAX@Z
 00cafcb0		LIBRARY_MATCH	??_ECPosPassThru@@W7AEPAXI@Z
+00cafcc0		LIBRARY_MATCH	??_GCPosPassThru@@UAEPAXI@Z
+00cafd70		LIBRARY_MATCH	??_GCRendererPosPassThru@@UAEPAXI@Z
