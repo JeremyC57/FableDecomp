@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??_7CEventBase@@6B@	0124f2c4	0057a502	LF2_CHARGING_1: 0x0057A502 now builds NEntityEvents::CEventBase, whose table is the PDB-named ??_7CEventBase@NEntityEvents@@6B@ (already bound at 0x0124F2C4, witness 0x00810FE0)

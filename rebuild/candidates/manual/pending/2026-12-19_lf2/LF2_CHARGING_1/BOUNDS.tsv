@@ -1,0 +1,2 @@
+start	length	name	evidence
+0097c740	31	NEntityEvents::CEventCreatureCharging::scalar deleting destructor	LF2_CHARGING_1: vtable 0x012989D4 slot 0; 31 bytes to `ret 4` at 0x0097C75C, then int3 padding to the turn-attack ctor 0x0097C760

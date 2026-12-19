@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0097c740	NEntityEvents::CEventCreatureCharging	scalar deleting destructor	31	f644240401568bf1c706c4f22401740956e86622280083c4048bc65ec20400	00/97/NEntityEventsCEventCreatureCharging_scalardeletingdestructor_0097c740.cpp	00/97/NEntityEventsCEventCreatureCharging_scalardeletingdestructor_0097c740_test.cpp	0097c740_TEST PASS			add
