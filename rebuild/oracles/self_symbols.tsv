@@ -31335,3 +31335,6 @@ address	symbol	status	leaf_given
 00cb2230	?SendCompString_Ansi@@YIXXZ	RELOCATION_MATCH	?SendCompString_Ansi@@YIXXZ
 007a2640	?FrameUpdate@CTCWillLightning@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWillLightning@@UAEXXZ
 0079fd90	?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ	RELOCATION_MATCH	?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ
+0048bc70	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z	RELOCATION_MATCH	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z
+005bc68d	?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ
+00dca590	?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z

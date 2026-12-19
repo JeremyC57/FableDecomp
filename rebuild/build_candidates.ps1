@@ -415737,6 +415737,27 @@ $catalog = @(
         TestSource = '00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp'
         PassPattern = '007a2640_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0048bc70'
+        Module = '_global'
+        Source = '00/48/global_IsThingScriptNamed_0048bc70.cpp'
+        TestSource = '00/48/global_IsThingScriptNamed_0048bc70_test.cpp'
+        PassPattern = '0048bc70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005bc68d'
+        Module = 'NInventory::CTCInventoryBase'
+        Source = '00/5b/CTCInventoryBase_ProcessButtonXPressed_005bc68d.cpp'
+        TestSource = '00/5b/CTCInventoryBase_ProcessButtonXPressed_005bc68d_test.cpp'
+        PassPattern = '005bc68d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dca590'
+        Module = 'NScript::CQ_OpeningGraveyardSecretPassageScript'
+        Source = '00/dc/NScriptCQOpeningGraveyardSecretPassageScript_FadeObjectUp_00dca590.cpp'
+        TestSource = '00/dc/NScriptCQOpeningGraveyardSecretPassageScript_FadeObjectUp_00dca590_test.cpp'
+        PassPattern = '00dca590_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

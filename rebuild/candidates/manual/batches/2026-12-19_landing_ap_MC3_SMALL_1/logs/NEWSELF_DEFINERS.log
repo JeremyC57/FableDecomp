@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 724 landed candidate objects
+orphan check: symbol cache 724 hits, 0 compiled ($S/orphan_cache)
+  ?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ: 12 landed objects define or reference it, 12 not cleared

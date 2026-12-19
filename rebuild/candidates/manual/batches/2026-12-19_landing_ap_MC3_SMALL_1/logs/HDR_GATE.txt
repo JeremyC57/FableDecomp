@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/48/global_IsThingScriptNamed_0048bc70_test.cpp: new local class T (no shared header)

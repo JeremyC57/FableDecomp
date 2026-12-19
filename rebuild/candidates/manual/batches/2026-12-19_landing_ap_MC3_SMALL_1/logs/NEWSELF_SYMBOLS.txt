@@ -1,0 +1,3 @@
+?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z
+?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z
+?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ

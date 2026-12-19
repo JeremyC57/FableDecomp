@@ -58811,3 +58811,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb25f0	_global::SendCompString	_global	unknown	undefined	0		0			discovered	function_partition							
 00cb2230	_global::SendCompString_Ansi	_global	unknown	undefined	0		0			discovered	function_partition							
 007a2640	CTCWillLightning::FrameUpdate	CTCWillLightning	unknown	undefined	0		0			discovered	function_partition							
+0048bc70	_global::IsThingScriptNamed	_global	unknown	undefined	0		0			discovered	function_partition							
+005bc68d	NInventory::CTCInventoryBase::ProcessButtonXPressed	NInventory::CTCInventoryBase	unknown	undefined	0		0			discovered	function_partition							
+00dca590	NScript::CQ_OpeningGraveyardSecretPassageScript::FadeObjectUp	NScript::CQ_OpeningGraveyardSecretPassageScript	unknown	undefined	0		0			discovered	function_partition							

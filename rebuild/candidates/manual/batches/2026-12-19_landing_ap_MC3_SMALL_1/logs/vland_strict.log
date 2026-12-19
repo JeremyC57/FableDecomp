@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0048bc70   RELOCATION_MATCH PASS   IsThingScriptNamed
+005bc68d   MATCH            PASS   ProcessButtonXPressed
+00dca590   RELOCATION_MATCH PASS   FadeObjectUp
+
+WINS: 3
+  0048bc70 RELOCATION_MATCH _global::?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z
+  005bc68d MATCH NInventory::CTCInventoryBase::?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ
+  00dca590 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z
