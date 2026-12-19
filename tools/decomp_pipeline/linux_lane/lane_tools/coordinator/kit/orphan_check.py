@@ -198,7 +198,8 @@ def compile_row(a, o):
 CACHE = os.environ.get('ORPHAN_CACHE') or os.path.join(os.environ.get('S', ''), 'orphan_cache'); os.makedirs(CACHE, exist_ok=True); KEEP = int(os.environ.get('ORPHAN_CACHE_KEEP', '2'))
 def ppkey(a):   # the cache key: the preprocessed text plus the catalog flags and the source path
     f = 'rebuild/src/compiled/' + ent[a]['Source']
-    return hashlib.sha1((pptext(a) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f).encode()).hexdigest()
+    c = ent[a].get('Compiler', '')   # cc.py compiles a row with its catalog toolset (2026-12-19); '' keeps the earlier keys valid
+    return hashlib.sha1((pptext(a) + '\n##FLAGS##\n' + ent[a].get('CompilerFlags', '') + '\n' + f + ('\n##TOOLSET##' + c if c else '')).encode()).hexdigest()
 stat = {'hit': 0, 'compiled': 0}
 def symbols(a):
     k = os.path.join(CACHE, f'{a}.{ppkey(a)}.tsv')
