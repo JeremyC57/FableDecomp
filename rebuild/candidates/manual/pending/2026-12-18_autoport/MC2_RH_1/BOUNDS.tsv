@@ -1,0 +1,2 @@
+start	length	name	evidence
+00f21880	5364	NScript::CQ_ArenaScript::CRoth::Main	MC2_RH_1: Ego_r.pdb 0x00CF5970 (register_scripts.obj) + FableWin.pdb 0x03655C30; entity vtable 0x012F8F98 slot 1; 5364 B incl. two jump tables; manifest gap; extent = the ret before the int3 padding at the next start
