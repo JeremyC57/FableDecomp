@@ -1,0 +1,4 @@
+address	field	old	new
+0055b9f0	Module	NUISystem::CDraggable	NUISystem::CHoverable
+0055b9f0	Source	00/55/NUISystemCDraggable_ChangePosition_0055b9f0.cpp	00/55/NUISystemCHoverable_ChangePosition_0055b9f0.cpp
+0055b9f0	TestSource	00/55/NUISystemCDraggable_ChangePosition_0055b9f0_test.cpp	00/55/NUISystemCHoverable_ChangePosition_0055b9f0_test.cpp

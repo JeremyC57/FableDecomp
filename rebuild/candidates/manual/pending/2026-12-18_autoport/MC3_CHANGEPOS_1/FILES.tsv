@@ -1,0 +1,7 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/55/NUISystemCDraggable_ChangePosition_0055a630.cpp	c88885a0c52c92cfa70b7f652c61036bad2001da	12	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CHANGEPOS_1/stage/rebuild/src/compiled/00/55/NUISystemCDraggable_ChangePosition_0055a630.cpp	new row source	
+rebuild/tests/00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp	a5d27c7e39fbbf5deb33924970975447dfc05c01	13	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CHANGEPOS_1/stage/rebuild/tests/00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp	new row test	
+rebuild/src/compiled/00/55/NUISystemCDraggable_ChangePosition_0055b9f0.cpp	-	-	-	delete	c4951936b04d2092a88ad54f5eff78dde199ea51
+rebuild/src/compiled/00/55/NUISystemCHoverable_ChangePosition_0055b9f0.cpp	634096251aaed1b7060332d162967c3657779264	14	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CHANGEPOS_1/stage/rebuild/src/compiled/00/55/NUISystemCHoverable_ChangePosition_0055b9f0.cpp	renamed row source	
+rebuild/tests/00/55/NUISystemCDraggable_ChangePosition_0055b9f0_test.cpp	-	-	-	delete	c4db8559bfcb86a480892a218c2085ad1e0ed96c
+rebuild/tests/00/55/NUISystemCHoverable_ChangePosition_0055b9f0_test.cpp	134e8885decd7be7b274cd840987397174331953	9	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CHANGEPOS_1/stage/rebuild/tests/00/55/NUISystemCHoverable_ChangePosition_0055b9f0_test.cpp	renamed row test	

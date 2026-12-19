@@ -1,0 +1,3 @@
+address	name	evidence
+0055a630	NUISystem::CDraggable::ChangePosition	MC3_CHANGEPOS_1: slot 31 of CDraggable vtable 0x0124BA94 and CScrollBar 0x0124B7E4 (RTTI); ?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z (Ego_r + FableWin vtable slot names, neighbour slots agree)
+0055b9f0	NUISystem::CHoverable::ChangePosition	MC3_CHANGEPOS_1: slot 31 of every CHoverable-derived vtable without an override (CMenuEntry 0x0124662C, CFrontEndButton 0x01249554, CKeyRedefiner 0x0124ADBC, CNavButton 0x0124B04C, CClickable 0x0124BD2C, CHoverable 0x0124BFB4); ?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z (Ego_r + FableWin vtable slot names); was ?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z

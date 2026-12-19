@@ -1,0 +1,2 @@
+start	length	name	evidence
+0055a630	39	NUISystem::CDraggable::ChangePosition	MC3_CHANGEPOS_1: slot 31 of vtable 0x0124BA94; 39 bytes to the ret 0Ch, then int3 padding / the next start

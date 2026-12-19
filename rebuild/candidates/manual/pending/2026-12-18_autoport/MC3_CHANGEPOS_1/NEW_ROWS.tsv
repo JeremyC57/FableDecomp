@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0055a630	NUISystem::CDraggable	ChangePosition	39	8b44240c8b542404568bf18b4c240c5051528bcee8a71300008b068bceff90640200005ec20c00	00/55/NUISystemCDraggable_ChangePosition_0055a630.cpp	00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp	0055a630_TEST PASS			add

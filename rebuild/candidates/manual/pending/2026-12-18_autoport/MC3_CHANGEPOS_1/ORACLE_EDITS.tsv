@@ -1,0 +1,2 @@
+address	field	old	new
+0055b9f0	name	NUISystem::CDraggable::ChangePosition	NUISystem::CHoverable::ChangePosition
