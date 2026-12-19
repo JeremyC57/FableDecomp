@@ -416875,6 +416875,13 @@ $catalog = @(
         TestSource = '00/d9/NScriptCQHobbeCaveScriptCJames_Main_00d95910_test.cpp'
         PassPattern = '00d95910_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007a4660'
+        Module = 'CTCWillEnflame'
+        Source = '00/7a/CTCWillEnflame_FrameUpdate_007a4660.cpp'
+        TestSource = '00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp'
+        PassPattern = '007a4660_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

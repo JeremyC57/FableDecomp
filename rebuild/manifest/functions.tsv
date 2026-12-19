@@ -58933,3 +58933,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cdd050	CPersistContext_TransferableVector<bool>::TransferIn	CPersistContext_TransferableVector<bool>	unknown	undefined	0		0			discovered	function_partition							
 00f29f70	CRegionScriptDef::operator=	CRegionScriptDef	unknown	undefined	0		0			discovered	function_partition							
 00d95910	NScript::CQ_HobbeCaveScript::CJames::Main	NScript::CQ_HobbeCaveScript::CJames	unknown	undefined	0		0			discovered	function_partition							
+007a4660	CTCWillEnflame::FrameUpdate	CTCWillEnflame	unknown	undefined	0		0			discovered	function_partition							

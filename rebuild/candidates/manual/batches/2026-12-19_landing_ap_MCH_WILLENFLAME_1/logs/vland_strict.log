@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007a4660   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  007a4660 RELOCATION_MATCH CTCWillEnflame::?FrameUpdate@CTCWillEnflame@@UAEXXZ

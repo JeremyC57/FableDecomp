@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 2223 landed candidate objects
+orphan check: symbol cache 2223 hits, 0 compiled ($S/orphan_cache)
+  ?FrameUpdate@CTCWillEnflame@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

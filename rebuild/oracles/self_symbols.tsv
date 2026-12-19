@@ -31546,3 +31546,4 @@ address	symbol	status	leaf_given
 00cdd050	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 00f29f70	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z
 00d95910	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
+007a4660	?FrameUpdate@CTCWillEnflame@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWillEnflame@@UAEXXZ

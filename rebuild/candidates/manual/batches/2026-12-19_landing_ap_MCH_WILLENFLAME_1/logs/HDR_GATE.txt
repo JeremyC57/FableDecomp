@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/7a/CTCWillEnflame_FrameUpdate_007a4660.cpp: new local class CTCWillEnflame (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp: new local class Spell (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp: new local class V3 (no shared header)
