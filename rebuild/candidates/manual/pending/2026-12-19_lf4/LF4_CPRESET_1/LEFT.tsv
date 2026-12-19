@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+008ab230	008ab230	?Reset@CCountedPointer_008aa7e0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	pk_all: NEQ pick-any copy ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThing @ 007e70e0 in this TU is new under its name (HEAD debt renamed: it needs its own fix first, or a replace line and a coordinator call)

@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00695a00	?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z	pdb	FableWin.pdb 0x01DBB980 ?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z (one PDB set); the landed callers bind 0x00695A00 under it	C
+006d6260	?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z	pdb	FableWin.pdb 0x02496180 + Ego_r.pdb ?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z; the landed callers bind 0x006D6260 under it	C
