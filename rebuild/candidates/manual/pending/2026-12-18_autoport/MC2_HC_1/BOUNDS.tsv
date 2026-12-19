@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d0fe80	2921	NScript::CQ_BanditCampBossBattleScript::ProcessHostageCutscenes	MC2_HC_1: Ego_r.pdb 0x00D14720 + FableWin.pdb 0x0368C0E0 + Ego_d.pdb; 2921 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
