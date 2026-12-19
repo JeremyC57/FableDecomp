@@ -95,7 +95,13 @@ public: virtual CThingCreatureBase * GetPBestEnemyCreatureForAttack() const;
 public: virtual CThing * GetPBestThingForProjectileTargetingLock() const;
 public: virtual CThingCreatureBase * GetPBestCreatureForInteractionTypeWithinRangeLimit(ECreatureInteractionType,float,float) const;
 public: virtual CThingCreatureBase * GetPBestCreatureForInteractionType(ECreatureInteractionType) const;
+#ifdef FABLE_RETAIL_CTCTARGETINGBASE_GETPTARGETEDTHING_INLINE
+// Opt-in (MC3, row 0x004DDAAC): Ego_r.pdb ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ is inline in retail (0x00802610 inlines
+// it as `lea ecx,[esi+25h] ; jmp GetPItem`; 0x004DDAAC is its pick-any copy, vtable 0x01271E74 slot 33). Needs CIntelligentPointer.h.
+public: virtual CThing * GetPTargetedThing() const { return (CThing*)reinterpret_cast<const CBaseIntelligentPointer*>(PTargetedThing)->GetPItem(); }
+#else
 public: virtual CThing * GetPTargetedThing() const;
+#endif
 public: virtual void SetPTargetedThing(CThing *);
 public: virtual CThing * GetPProjectileTargetedThing() const;
 public: virtual CThing * GetPTargetLockedThing() const;

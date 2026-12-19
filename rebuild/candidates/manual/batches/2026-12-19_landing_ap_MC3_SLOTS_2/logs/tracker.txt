@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	004ddaa9	-	->	agree_pdb	1	?HasFrameUpdate@CTCTargetingAI@@UBE_NXZ
+MOVE	004ddaac	-	->	agree_pdb	1	?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ
+MOVE	004e0ae1	-	->	agree_pdb	1	?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+MOVE	004e0ae4	-	->	agree_pdb	1	?Init@CTCGatherPointBase@@MAEXXZ
+MOVE	004e0ae5	-	->	agree_pdb	1	?OnSerialiseLeaf@CTCGatherPointBase@@MAEXAAVCPersistContext@@@Z
+MOVE	00548af0	-	->	agree_pdb	1	?Update@CTextSlider@NUISystem@@UAEXM@Z
+MOVE	00691fd0	-	->	agree_pdb	1	?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+MOVE	007891f7	-	->	agree_pdb	1	?InitTrap@CTCTrapBase@@MAEXXZ
+MOVE	00802640	-	->	agree_pdb	1	?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ
+MOVE	00b11bd0	-	->	agree_pdb	1	?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

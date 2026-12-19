@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00548af0   RELOCATION_MATCH PASS   Update
+00b11bd0   RELOCATION_MATCH PASS   GetUpdateParam
+004e0ae1   MATCH            PASS   IsComponentSerialisable
+004e0ae4   MATCH            PASS   Init
+004e0ae5   MATCH            PASS   OnSerialiseLeaf
+007891f7   MATCH            PASS   InitTrap
+004ddaa9   MATCH            PASS   HasFrameUpdate
+004ddaac   RELOCATION_MATCH PASS   GetPTargetedThing
+00802640   RELOCATION_MATCH PASS   GetPBestThingForProjectileTargetingLock
+00691fd0   MATCH            PASS   ProcessInput
+
+WINS: 10
+  00548af0 RELOCATION_MATCH NUISystem::CTextSlider::?Update@CTextSlider@NUISystem@@UAEXM@Z
+  00b11bd0 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+  004e0ae1 MATCH CTCGatherPointBase::?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+  004e0ae4 MATCH CTCGatherPointBase::?Init@CTCGatherPointBase@@MAEXXZ
+  004e0ae5 MATCH CTCGatherPointBase::?OnSerialiseLeaf@CTCGatherPointBase@@MAEXAAVCPersistContext@@@Z
+  007891f7 MATCH CTCTrapBase::?InitTrap@CTCTrapBase@@MAEXXZ
+  004ddaa9 MATCH CTCTargetingAI::?HasFrameUpdate@CTCTargetingAI@@UBE_NXZ
+  004ddaac RELOCATION_MATCH CTCTargetingBase::?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ
+  00802640 RELOCATION_MATCH CTCTargetingPlayer::?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ
+  00691fd0 MATCH CInputProcessDebugControls::?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

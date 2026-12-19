@@ -1,0 +1,13 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 25558 landed candidate objects
+orphan check: symbol cache 25557 hits, 1 compiled ($S/orphan_cache)
+  ?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasFrameUpdate@CTCTargetingAI@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CTCGatherPointBase@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?InitTrap@CTCTrapBase@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnSerialiseLeaf@CTCGatherPointBase@@MAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CTextSlider@NUISystem@@UAEXM@Z: 2 landed objects define or reference it, 2 not cleared

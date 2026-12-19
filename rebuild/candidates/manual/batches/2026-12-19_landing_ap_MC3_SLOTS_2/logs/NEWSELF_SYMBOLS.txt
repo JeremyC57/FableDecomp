@@ -1,0 +1,10 @@
+?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ
+?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ
+?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z
+?HasFrameUpdate@CTCTargetingAI@@UBE_NXZ
+?Init@CTCGatherPointBase@@MAEXXZ
+?InitTrap@CTCTrapBase@@MAEXXZ
+?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+?OnSerialiseLeaf@CTCGatherPointBase@@MAEXAAVCPersistContext@@@Z
+?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+?Update@CTextSlider@NUISystem@@UAEXM@Z

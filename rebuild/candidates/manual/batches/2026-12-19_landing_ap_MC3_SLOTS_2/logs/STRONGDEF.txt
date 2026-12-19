@@ -1,0 +1,1 @@
+SAME	0x004DDAAC new self (pickany) v 0x00802610 (pickany): ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ [comdat_cmp IDENTICAL]

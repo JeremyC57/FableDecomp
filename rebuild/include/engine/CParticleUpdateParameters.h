@@ -55,6 +55,10 @@ public:
   }
   return false;
  }
+#elif defined(FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_GETUPDATEPARAM_DECL)
+ // Opt-in (MC3, row 0x00B11BD0 CPSCEmitterGeneric::GetUpdateParam): the same member called out of line (0x00AF3080, landed), as retail
+ // does there. Declaration only: no layout change.
+ bool GetUpdateParam(C3DVector& out,const K& key,float time,bool local,unsigned long flags)const;
 #endif
 #ifdef FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_GETUPDATEPARAMDESC
  // Opt-in (MC2, row 0x00B11C70 CPSCEmitterGeneric::Update): FableWin.pdb / Ego_r.pdb

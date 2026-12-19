@@ -722,3 +722,13 @@ address	module	name	length	evidence
 00a3e980	CSoundManagerLH	SetPitchFader	68	MC4_SND_1: vtable 0x0129D2C4 slot 45; 68 bytes to the ret, then int3 padding to the next start
 00a3e9d0	CSoundManagerLH	SetGainFader	72	MC4_SND_1: vtable 0x0129D2C4 slot 46; 72 bytes to the ret, then int3 padding to the next start
 00e801a0	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	Main	2653	MC2_FO_1: Ego_r.pdb 0x00EE1D10 + FableWin.pdb 0x039EA3A0; 2653 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
+00548af0	NUISystem::CTextSlider	Update	84	MC3_SLOTS_2: slot 1 of vtable 0x01248A8C; 84 bytes to the ret / jmp, then padding or the next packed start
+00b11bd0	NParticleEngine::CPSCEmitterGeneric	GetUpdateParam	159	MC3_SLOTS_2: slot 1 of vtable 0x012A002C; 159 bytes to the ret / jmp, then padding or the next packed start
+004e0ae1	CTCGatherPointBase	IsComponentSerialisable	3	MC3_SLOTS_2: slot 23 of vtable 0x012421E4; 3 bytes to the ret / jmp, then padding or the next packed start
+004e0ae4	CTCGatherPointBase	Init	1	MC3_SLOTS_2: slot 29 of vtable 0x012421E4; 1 bytes to the ret / jmp, then padding or the next packed start
+004e0ae5	CTCGatherPointBase	OnSerialiseLeaf	3	MC3_SLOTS_2: slot 30 of vtable 0x012421E4; 3 bytes to the ret / jmp, then padding or the next packed start
+007891f7	CTCTrapBase	InitTrap	1	MC3_SLOTS_2: slot 28 of vtable 0x0126B7FC; 1 bytes to the ret / jmp, then padding or the next packed start
+004ddaa9	CTCTargetingAI	HasFrameUpdate	3	MC3_SLOTS_2: slot 8 of vtable 0x012411FC; 3 bytes to the ret / jmp, then padding or the next packed start
+004ddaac	CTCTargetingBase	GetPTargetedThing	8	MC3_SLOTS_2: slot 33 of vtable 0x01271E74 (and the AI / Spirit vtables); 8 bytes to the ret / jmp, then padding or the next packed start
+00802640	CTCTargetingPlayer	GetPBestThingForProjectileTargetingLock	8	MC3_SLOTS_2: slot 30 of vtable 0x0124280C; 8 bytes to the ret / jmp, then padding or the next packed start
+00691fd0	CInputProcessDebugControls	ProcessInput	3	MC3_SLOTS_2: slot 4 of vtable 0x01237F9C; 3 bytes to the ret / jmp, then padding or the next packed start

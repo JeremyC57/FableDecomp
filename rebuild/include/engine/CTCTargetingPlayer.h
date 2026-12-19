@@ -146,6 +146,12 @@ public:
 public:
     virtual CThing* GetPBestThingForMeleeAttack() const;   // slot 28, 0x008031E0
 #endif
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_PROJECTILELOCK
+// Retail opt-in (MC3, row 0x00802640): Ego_r.pdb / FableWin.pdb ?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ,
+// slot 30 of the vtable 0x0124280C. Declaration only (an override of the CTCTargetingBase virtual); no layout change.
+public:
+    virtual CThing* GetPBestThingForProjectileTargetingLock() const;   // slot 30, 0x00802640
+#endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_MAXDISTANCE
 // Retail opt-in (agentC25, row 0x007C0690 NThingShot::CTCShotDefinitionBase::Init): Ego_r.pdb / FableWin.pdb ?GetMaxTargetingDistance@CTCTargetingPlayer@@QBEMXZ
 // (Ego_r 0x007FD220, FableWin 0x024CE410), out of line in retail at 0x00802390 (fld [ecx+48h] ; ret: MaxTargetingDistance +0x48). Declaration only.

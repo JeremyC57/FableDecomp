@@ -58850,3 +58850,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a3e980	CSoundManagerLH::SetPitchFader	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
 00a3e9d0	CSoundManagerLH::SetGainFader	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
 00e801a0	NScript::CV_FishingCompetitionScript::CFishCompOrganiser::Main	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	unknown	undefined	0		0			discovered	function_partition							
+00548af0	NUISystem::CTextSlider::Update	NUISystem::CTextSlider	unknown	undefined	0		0			discovered	function_partition							
+00b11bd0	NParticleEngine::CPSCEmitterGeneric::GetUpdateParam	NParticleEngine::CPSCEmitterGeneric	unknown	undefined	0		0			discovered	function_partition							
+004e0ae1	CTCGatherPointBase::IsComponentSerialisable	CTCGatherPointBase	unknown	undefined	0		0			discovered	function_partition							
+004e0ae4	CTCGatherPointBase::Init	CTCGatherPointBase	unknown	undefined	0		0			discovered	function_partition							
+004e0ae5	CTCGatherPointBase::OnSerialiseLeaf	CTCGatherPointBase	unknown	undefined	0		0			discovered	function_partition							
+007891f7	CTCTrapBase::InitTrap	CTCTrapBase	unknown	undefined	0		0			discovered	function_partition							
+004ddaa9	CTCTargetingAI::HasFrameUpdate	CTCTargetingAI	unknown	undefined	0		0			discovered	function_partition							
+004ddaac	CTCTargetingBase::GetPTargetedThing	CTCTargetingBase	unknown	undefined	0		0			discovered	function_partition							
+00802640	CTCTargetingPlayer::GetPBestThingForProjectileTargetingLock	CTCTargetingPlayer	unknown	undefined	0		0			discovered	function_partition							
+00691fd0	CInputProcessDebugControls::ProcessInput	CInputProcessDebugControls	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,75 @@
+[step 0] 03:31:00 +1s
+[step 0b] 03:31:11 +12s
+[step 0e] 03:31:12 +13s
+header snapshot: 20 staged sources / tests (20 new); HDR_AS_HEAD 0 rows
+[step 1] 03:31:13 +14s
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 24 file(s)
+placeholder_gate: 24 staged files, 0 new placeholder identifiers
+[step 1e] 03:31:14 +15s
+header policy: 20 staged sources / tests, 0 gained warnings, 8 notes (HDR_GATE.txt)
+[step 1b] 03:31:15 +16s
+catalog edits 0
+oracle edits 0
+rows: 10; owners: 0
+[step 2] 03:31:15 +16s
+catalog 10 manifest 10 oracle 10
+bounds added 10
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 03:31:19 +20s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 10 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1029, now 1029; widened or new 0
+respelt selves 10; descriptive lines left on an old spelling 0
+[step 3d] 03:31:20 +21s
+orphan check: 0 symbols lose their last address
+[step 3b] 03:31:21 +22s
+# residual binders: 0
+[step 4] 03:31:21 +22s
+regrade 10 / 10 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 03:31:32 +33s
+header includers to check 283 via 10 headers
+header equivalence: 283 includers, 3 differ (kit rows only: yes)
+[step 4w] 03:31:40 +41s
+datum witnesses: none
+[step 4p] 03:31:40 +41s
+einit proc anchors: none; einit thunks: none
+[step 5] 03:31:40 +41s
+00548af0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00b11bd0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+004e0ae1 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e0ae4 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004e0ae5 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007891f7 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004ddaa9 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+004ddaac no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00802640 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00691fd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 7 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 6 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 03:31:46 +47s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 03:31:47 +48s
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 10 new selves (orphan cache census)
+strong-definition pre-check: 10 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 10 new selves (0 homes define no copy, 0 anonymous-namespace), 240 candidate objects read (150 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 03:36:55 +356s
+option S: the row link drops the parent objects 
+link: 10 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 03:36:55 +356s
+[step 7d] 03:36:55 +356s
+[step 7b] 03:36:55 +356s
+[step 8] 03:36:55 +356s
+moves 10 expected 10
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 03:37:05 +366s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 03:37:05 +366s
+[step end] 03:37:05 +366s
+steps (s): 0=11 0b=1 0e=1 1=1 1e=1 1b=0 2=4 3=1 3d=1 3b=0 4=11 4b=8 4w=0 4p=0 5=6 6=1 6b=308 7=0 7c=0 7d=0 7b=0 8=10 9=0 10=0 total=366
+KIT_MC3_SLOTS_2_GATES_PASS

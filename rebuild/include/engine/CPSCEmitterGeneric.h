@@ -97,6 +97,14 @@ public:
 private:
     bool CalcIsFinishedGeneratingParticles() const;                                    // 0x00B10220
 #endif
+#ifdef FABLE_RETAIL_CPSCEMITTERGENERIC_GETUPDATEPARAM
+ // Opt-in (MC3, row 0x00B11BD0): Ego_r.pdb / FableWin.pdb
+ // ?GetUpdateParam@CPSCEmitterGeneric@NParticleEngine@@UAE_NAAVC3DVector@@KM_NABV?$CParticleUpdateParameters@KK@2@K@Z, the CPSCBase slot
+ // (vtable 0x012A002C slot 1). Declaration only: no layout change.
+public:
+    virtual bool GetUpdateParam(C3DVector& dest, unsigned long index, float interp, bool tangent,
+                                const CParticleUpdateParameters<unsigned long, unsigned long>& params, unsigned long nested);
+#endif
  };
 }
 FABLE_STATIC_ASSERT_AT(53, sizeof(NParticleEngine::CPSCEmitterGeneric)==0x50);

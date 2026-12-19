@@ -416262,6 +416262,76 @@ $catalog = @(
         TestSource = '00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0_test.cpp'
         PassPattern = '00e801a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00548af0'
+        Module = 'NUISystem::CTextSlider'
+        Source = '00/54/NUISystemCTextSlider_Update_00548af0.cpp'
+        TestSource = '00/54/NUISystemCTextSlider_Update_00548af0_test.cpp'
+        PassPattern = '00548af0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b11bd0'
+        Module = 'NParticleEngine::CPSCEmitterGeneric'
+        Source = '00/b1/NParticleEngineCPSCEmitterGeneric_GetUpdateParam_00b11bd0.cpp'
+        TestSource = '00/b1/NParticleEngineCPSCEmitterGeneric_GetUpdateParam_00b11bd0_test.cpp'
+        PassPattern = '00b11bd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0ae1'
+        Module = 'CTCGatherPointBase'
+        Source = '00/4e/CTCGatherPointBase_IsComponentSerialisable_004e0ae1.cpp'
+        TestSource = '00/4e/CTCGatherPointBase_IsComponentSerialisable_004e0ae1_test.cpp'
+        PassPattern = '004e0ae1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0ae4'
+        Module = 'CTCGatherPointBase'
+        Source = '00/4e/CTCGatherPointBase_Init_004e0ae4.cpp'
+        TestSource = '00/4e/CTCGatherPointBase_Init_004e0ae4_test.cpp'
+        PassPattern = '004e0ae4_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0ae5'
+        Module = 'CTCGatherPointBase'
+        Source = '00/4e/CTCGatherPointBase_OnSerialiseLeaf_004e0ae5.cpp'
+        TestSource = '00/4e/CTCGatherPointBase_OnSerialiseLeaf_004e0ae5_test.cpp'
+        PassPattern = '004e0ae5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007891f7'
+        Module = 'CTCTrapBase'
+        Source = '00/78/CTCTrapBase_InitTrap_007891f7.cpp'
+        TestSource = '00/78/CTCTrapBase_InitTrap_007891f7_test.cpp'
+        PassPattern = '007891f7_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004ddaa9'
+        Module = 'CTCTargetingAI'
+        Source = '00/4d/CTCTargetingAI_HasFrameUpdate_004ddaa9.cpp'
+        TestSource = '00/4d/CTCTargetingAI_HasFrameUpdate_004ddaa9_test.cpp'
+        PassPattern = '004ddaa9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004ddaac'
+        Module = 'CTCTargetingBase'
+        Source = '00/4d/CTCTargetingBase_GetPTargetedThing_004ddaac.cpp'
+        TestSource = '00/4d/CTCTargetingBase_GetPTargetedThing_004ddaac_test.cpp'
+        PassPattern = '004ddaac_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00802640'
+        Module = 'CTCTargetingPlayer'
+        Source = '00/80/CTCTargetingPlayer_GetPBestThingForProjectileTargetingLock_00802640.cpp'
+        TestSource = '00/80/CTCTargetingPlayer_GetPBestThingForProjectileTargetingLock_00802640_test.cpp'
+        PassPattern = '00802640_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00691fd0'
+        Module = 'CInputProcessDebugControls'
+        Source = '00/69/CInputProcessDebugControls_ProcessInput_00691fd0.cpp'
+        TestSource = '00/69/CInputProcessDebugControls_ProcessInput_00691fd0_test.cpp'
+        PassPattern = '00691fd0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

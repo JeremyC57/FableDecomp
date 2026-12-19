@@ -1,0 +1,8 @@
+NOTE	rebuild/tests/00/54/NUISystemCTextSlider_Update_00548af0_test.cpp: new local class C (no shared header)
+NOTE	rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_GetUpdateParam_00b11bd0_test.cpp: new local class V (no shared header)
+NOTE	rebuild/tests/00/4d/CTCTargetingBase_GetPTargetedThing_004ddaac_test.cpp: new local class O (no shared header)
+NOTE	rebuild/tests/00/4d/CTCTargetingBase_GetPTargetedThing_004ddaac_test.cpp: new local class P (no shared header)
+NOTE	rebuild/tests/00/4d/CTCTargetingBase_GetPTargetedThing_004ddaac_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/80/CTCTargetingPlayer_GetPBestThingForProjectileTargetingLock_00802640_test.cpp: new local class O (no shared header)
+NOTE	rebuild/tests/00/80/CTCTargetingPlayer_GetPBestThingForProjectileTargetingLock_00802640_test.cpp: new local class P (no shared header)
+NOTE	rebuild/tests/00/80/CTCTargetingPlayer_GetPBestThingForProjectileTargetingLock_00802640_test.cpp: new local class T (no shared header)
