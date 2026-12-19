@@ -1,0 +1,2 @@
+address	field	old	new
+004349e0	name	_global::GetMember_byte0xec_004349e0	CDisplayEngine::IsInitialFadeActive

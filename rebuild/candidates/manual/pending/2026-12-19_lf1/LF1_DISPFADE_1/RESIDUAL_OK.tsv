@@ -1,0 +1,2 @@
+symbol	reason
+?Get@T@@QAEDXZ	respell_batch: the text census greps `T::Get`, which also matches 226 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004349E0

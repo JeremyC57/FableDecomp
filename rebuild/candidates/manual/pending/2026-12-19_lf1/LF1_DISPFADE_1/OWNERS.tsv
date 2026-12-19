@@ -1,0 +1,4 @@
+address	leaf
+004349e0	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ
+00488a80	?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+00488ab0	?Update@CPlayer@@QAEXXZ
