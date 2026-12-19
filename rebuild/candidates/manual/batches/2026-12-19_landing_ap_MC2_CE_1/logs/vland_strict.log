@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d0ee70   RELOCATION_MATCH PASS   CheckForFirstAreaMassacre
+
+WINS: 1
+  00d0ee70 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
