@@ -1,0 +1,17 @@
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail vftable not found
+??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@ retail vftable not found
+??_7CAttackingBandit@CQR_EscortTraderScript@NScript@@6B@ retail vftable not found
+??_7CEntityScriptBase@@6B@ retail vftable not found
+??_7CIsThingAlive@NScript@@6B@ retail vftable not found
+??_7CPredicateBase@NScript@@6B@ retail vftable not found
+??_7CQR_EscortTraderScript@NScript@@6B@ retail vftable not found
+00e1e840.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e1e840.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e1e840.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e1e840.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+??_7CTraderToEscort@CQR_EscortTraderScript@NScript@@6B@ retail vftable not found
+GATE2 BAD

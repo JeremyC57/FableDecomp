@@ -1,0 +1,2 @@
+start	length	name	evidence
+00e20600	14510	NScript::CQR_EscortTraderScript::CTraderToEscort::Main	MC2_ET_1: Ego_r.pdb 0x00E6B7B0 + FableWin.pdb 0x039079C0; entity vtable 0x012E151C slot 1; 14510 B to the next start 0x00E23EB0; Codex pass 33 owner-checks/escort-nav63; manifest gap; extent = the ret before the int3 padding at the next start

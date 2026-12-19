@@ -1,0 +1,2 @@
+symbol	reason
+?Hook@T@@QAEXXZ	generic gapscan stand-in spelling: 0 reloc_bindings lines bind it to 0x00E1E850; the 284 grep hits are 57 other gapscan rows that define their own local `struct T { void Hook(); }` self (other addresses, e.g. 0x0084FBF0 / 0x007A5440) and comment-only `Was ... T::Hook` notes; none calls 0x00E1E850

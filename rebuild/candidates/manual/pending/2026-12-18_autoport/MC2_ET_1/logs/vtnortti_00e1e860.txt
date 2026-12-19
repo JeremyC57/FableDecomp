@@ -1,0 +1,38 @@
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2eec
+00e1e860.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 BAD notes 0
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd270 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012e1b70
+00e1e860.obj ??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@ retail 012e1b70 slots 3 OK notes 0
+  2 OK 00e245a0 ??_E?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAEPAXI@Z ??_G bytes EQ (53)
+??_7CAttackingBandit@CQR_EscortTraderScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012e1554
+00e1e860.obj ??_7CAttackingBandit@CQR_EscortTraderScript@NScript@@6B@ retail 012e1554 slots 7 OK notes 0
+  0 OK 00e1ee10 ??_ECAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CEntityScriptBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c3224
+00e1e860.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CIsThingAlive@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c32f0
+00e1e860.obj ??_7CIsThingAlive@NScript@@6B@ retail 012c32f0 slots 3 BAD notes 0
+  2 OK 00cdf160 ??_ECIsThingAlive@NScript@@UAEPAXI@Z ??_G bytes EQ (45)
+  RETAIL_LONGER next dword 00cdf240 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CPredicateBase@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2ff4
+00e1e860.obj ??_7CPredicateBase@NScript@@6B@ retail 012c2ff4 slots 3 BAD notes 0
+  2 OK 00cddb40 ??_ECPredicateBase@NScript@@UAEPAXI@Z ??_G bytes EQ (31)
+  RETAIL_LONGER next dword 00cde330 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CQR_EscortTraderScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012e12e0
+00e1e860.obj ??_7CQR_EscortTraderScript@NScript@@6B@ retail 012e12e0 slots 5 BAD notes 0
+  0 OK 00e24c60 ??_ECQR_EscortTraderScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00e1dcd0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00e1e860.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00e1e860.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e1e860.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00e1e860.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+  0 OK 004ab170 ??_ECScriptThing@@UAEPAXI@Z ??_G bytes EQ (87)
+??_7CTraderToEscort@CQR_EscortTraderScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012e151c
+00e1e860.obj ??_7CTraderToEscort@CQR_EscortTraderScript@NScript@@6B@ retail 012e151c slots 7 BAD notes 0
+  0 OK 00e1e860 ??_ECTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00e1e940 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

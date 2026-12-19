@@ -1,0 +1,2 @@
+address	field	old	new
+00e1e850	name	sub_00e1e850	NScript::CQR_EscortTraderScript::CTraderToEscort::OnPredicateFail
