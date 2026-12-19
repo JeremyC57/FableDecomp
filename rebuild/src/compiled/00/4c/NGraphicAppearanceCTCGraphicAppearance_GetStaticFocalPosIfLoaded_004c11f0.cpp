@@ -1,5 +1,5 @@
 // NGraphicAppearance::CTCGraphicAppearance::GetStaticFocalPosIfLoaded(C3DVector& position) const -- the owner's static focal point ("focus_eye_01" helper): from the cached offset when known, else looked up once (caching the offset from the render position); false when the helper is unavailable
-// Leaf: GetStaticFocalPosIfLoaded
+// Leaf: ?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DVector@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C11F0, length 219 bytes (+ int3 padding). __fastcall, `ret 4`.
 //         Ego_r.pdb: `?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DVector@@@Z`.
@@ -16,7 +16,7 @@ class CCharString;
 
 #include "engine/C3DVector.h"
 
-C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
+namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static)
 
 extern const CCharString MAIN_FOCAL_POSITION_NAME;          // 0x013BAC48 "focus_eye_01"
 
@@ -57,3 +57,4 @@ bool CTCGraphicAppearance::GetStaticFocalPosIfLoaded(C3DVector& position) const
 }
 
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x004BBF00 is the file-static `GetRenderPositionForThing(const CThing&, float)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetRenderPositionForThing@?A0xc76c19b4@@YI?AVC3DVector@@ABVCThing@@M@Z; the sibling callers 0x004C1060 / 0x004C0560 / 0x004C10E0 / 0x004C08C0 / 0x004C0C80 already bind the anonymous-namespace form); the call now binds it in an anonymous namespace with the PDB signature (was a declaration outside the anonymous namespace; same bytes).

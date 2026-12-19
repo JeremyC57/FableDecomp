@@ -65,7 +65,7 @@
 #include "engine/GFRandom.h"
 
 class CAnimateThing;
-void __fastcall AddCombinationIdles(CThingCreatureBase* creature, CAnimateThing& anim);   // 0x008619C0
+namespace { void __fastcall AddCombinationIdles(const CThingCreatureBase& creature, CAnimateThing& anim); }   // 0x008619C0 (file-static)
 
 void CModeStandBase::AnimUpdate(CAnimateThing& anim)
 {
@@ -81,7 +81,7 @@ void CModeStandBase::AnimUpdate(CAnimateThing& anim)
         if (creature->GetMaxWalkingSpeed(creature->GetPos() + creature->GetPhysicsTC()->GetFacingVector()) >= speed) {
             if (IdleCounter > GetNoFramesBeforePlayingCombinationIdleAnims((NCreatureMode::EMode)GetType())) {
                 if (GFRandom(3, GetWorld().GetWorldSeed()) == 0) {
-                    AddCombinationIdles(creature, anim);
+                    AddCombinationIdles(*creature, anim);
                     IdleCounter = 0;
                 }
             }
@@ -89,3 +89,4 @@ void CModeStandBase::AnimUpdate(CAnimateThing& anim)
     } else
         UpdateIdleAnim(anim);
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x008619C0 is the file-static `AddCombinationIdles(const CThingCreatureBase&, CAnimateThing&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?AddCombinationIdles@?A0x9eb7a2f3@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking the creature by pointer; same bytes).

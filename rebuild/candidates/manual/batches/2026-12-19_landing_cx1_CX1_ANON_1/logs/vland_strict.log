@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004c11f0   RELOCATION_MATCH PASS   GetStaticFocalPosIfLoaded
+00862ec0   RELOCATION_MATCH PASS   AnimUpdate
+
+WINS: 2
+  004c11f0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DVector@@@Z
+  00862ec0 RELOCATION_MATCH CModeStandBase::?AnimUpdate@CModeStandBase@@UAEXAAVCAnimateThing@@@Z

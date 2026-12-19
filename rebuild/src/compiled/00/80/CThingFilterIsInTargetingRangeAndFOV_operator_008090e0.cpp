@@ -1,5 +1,5 @@
 // CThingFilter_IsInTargetingRangeAndFOV::operator()(CThing* thing) const -- a thing passes when it is (almost) at the targeting position, or within the targeting range for it and either inside the targeting cone or the targeter's live lock target
-// Leaf: ??RCThingFilter_IsInTargetingRangeAndFOV
+// Leaf: ??RCThingFilter_IsInTargetingRangeAndFOV@@QBE_NPAVCThing@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation); local free operator- removed (the header member operator- is the same inline member-wise computation).
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Grade: RELOCATION_MATCH -- the lock-target test is IS_THING_ALIVE as `template<class T> bool IS_THING_ALIVE(T* const&)` (retail's own IS_THING_ALIVE<T*> signature, 0x0040DCE0), which tests the member in eax; the radius argument goes through an inline Targeter->GetPhysicsTC() accessor so all IsInFOV ctor arguments load before the pushes
@@ -24,7 +24,7 @@ class CTCPhysicsBase { public:
 template<class T> inline bool IS_THING_ALIVE(T* const& thing) { return thing && !thing->IsDead(); }
 
 extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
-float __fastcall GetTargetingRangeForTarget(CThing* target, CThing* targeter, CThing* carried);   // 0x00802B60
+namespace { float __fastcall GetTargetingRangeForTarget(const CThing& target, const CThing& targeter, const CThing* carried); }   // 0x00802B60 (file-static)
 
 // agentNF55 (round 7): the local CThingFilter_IsInFOV model is gone; the shared engine/CThingFilter_IsInFOV.h (ctor opt-in
 // FABLE_RETAIL_CTHINGFILTER_ISINFOV_CTOR, 0x006A7150) and its const CThing& overload: 0x006A7390 is Ego_r.pdb
@@ -51,7 +51,7 @@ bool CThingFilter_IsInTargetingRangeAndFOV::operator()(CThing* thing) const
     float distanceSquared = (thing->GetPos() - Position).GetSquaredMagnitude();
     if (distanceSquared < DELTA_NOTIONAL_ZERO)
         return true;
-    float range = GetTargetingRangeForTarget(thing, Targeter, PCarriedThing);
+    float range = GetTargetingRangeForTarget(*thing, *Targeter, PCarriedThing);
     if (distanceSquared < range * range) {
         if (CThingFilter_IsInFOV(Position, FacingVector, TargetingFOV, Targeter->GetPhysicsTC()->Radius, AngleTest3D)(*thing)
             || (IS_THING_ALIVE(PTargetLockThing) && PTargetLockThing == thing))
@@ -59,3 +59,4 @@ bool CThingFilter_IsInTargetingRangeAndFOV::operator()(CThing* thing) const
     }
     return false;
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x00802B60 is the file-static `GetTargetingRangeForTarget(const CThing&, const CThing&, const CThing*)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetTargetingRangeForTarget@?A0x58ed6966@@YIMABVCThing@@0PBV2@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking three pointers; same bytes).

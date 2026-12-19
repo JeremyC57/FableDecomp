@@ -1,0 +1,1 @@
+HEAD	004bc4f0 (strong) v 0x004C3200 (strong): ??1C3DMeshObject@@UAE@XZ

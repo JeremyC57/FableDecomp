@@ -1,5 +1,5 @@
 // NGraphicAppearance::CTCGraphicAppearance::GetMeshObject(const CMeshInfo& info, float interpolation, C3DMeshObject& out) const -- build the mesh object for a mesh entry at the owner's interpolated render position and orientation (the current orientation when interpolation == 1), scaled by the entry, the appearance and 1/100, into the caller's object
-// Leaf: ?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@
+// Leaf: ?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004BC4F0, 303 bytes, thiscall `ret 0Ch`. Ego_r.pdb
 //   `?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z`; the catalog label
@@ -84,7 +84,9 @@ public:
 #include "engine/CThing.h"
 
 namespace NGraphicAppearance {
-C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
+}
+namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static, global anonymous namespace)
+namespace NGraphicAppearance {
 
 class CMeshInfo {
 public:
@@ -114,3 +116,4 @@ void CTCGraphicAppearance::GetMeshObject(const CMeshInfo& info, float interpolat
 }
 
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x004BBF00 is the file-static `GetRenderPositionForThing(const CThing&, float)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetRenderPositionForThing@?A0xc76c19b4@@YI?AVC3DVector@@ABVCThing@@M@Z; the sibling callers 0x004C1060 / 0x004C0560 / 0x004C10E0 / 0x004C08C0 / 0x004C0C80 already bind the anonymous-namespace form); the call now binds it in an anonymous namespace with the PDB signature (was a declaration outside the anonymous namespace; same bytes).

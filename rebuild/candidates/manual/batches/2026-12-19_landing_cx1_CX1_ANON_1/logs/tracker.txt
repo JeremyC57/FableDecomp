@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0068d5f0	split_fixable	->	agree_pdb	1	?PreProcessStickVector@?A0x134acde1@@YIXAAVC2DVector@@@Z
+MOVE	00802b60	split_fixable	->	agree_pdb	1	?GetTargetingRangeForTarget@?A0x8cf622b5@@YIMABVCThing@@0PBV2@@Z
+MOVE	00859040	split_fixable	->	agree_pdb	1	?GetThingDoingDamageFromCreatureAndEventName@?A0x296f1dfd@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z
+MOVE	008619c0	split_fixable	->	agree_pdb	1	?AddCombinationIdles@?A0x38b2fdb5@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

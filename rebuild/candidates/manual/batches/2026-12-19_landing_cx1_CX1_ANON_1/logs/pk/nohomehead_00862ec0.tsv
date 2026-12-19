@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@MMM@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?IsAllEntitesPauseMode@CThingManager@@QBE_NXZ
+?IsNonScriptedEntitesPauseMode@CThingManager@@QBE_NXZ
+?PeekMovementVector@CThingCreatureBase@@QBEABVC3DVector@@XZ
+?sqrt@@YAMM@Z
+_sqrtf

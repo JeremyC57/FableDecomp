@@ -1,5 +1,5 @@
 // CCombatActionBase::SetupCombatStrikeEvents() -- build one CStrikeEvent per strike-start event of the action's animation (weapon doing the damage, its weapon-trail strike index, the first helper point name, the start frame), then give each strike event the nearest matching end frame (dropping the events without one), shift both frames by the anim delay and record the last end frame
-// Leaf: SetupCombatStrikeEvents
+// Leaf: ?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
@@ -101,8 +101,10 @@ __declspec(noinline) bool __fastcall ParseStrikeEventName(const CCharString& eve
     return StrikeEventNameHasFlag(eventName, 4);
 }
 #pragma auto_inline(on)
-CThing* __fastcall GetThingDoingDamageFromCreatureAndEventName(CThing* creature, const CCharString& eventName,
-                                                               bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00859040
+namespace {
+CThing* __fastcall GetThingDoingDamageFromCreatureAndEventName(CThing& creature, const CCharString& eventName,
+                                                               bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00859040 (file-static)
+}
 namespace {
 void __fastcall GetHelperPointNamesFromStrikeEventName(const CCharString& eventName, std::vector<CCharString>& names,
                                                        bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00858E00
@@ -208,7 +210,7 @@ void CCombatActionBase::SetupCombatStrikeEvents()
             if (startFrame == 0)
                 startFrame = 1;
             CThing* creature = ((CThing*)PCreature.GetPItem());
-            CThing* weapon = GetThingDoingDamageFromCreatureAndEventName(creature, it->Name, isWeapon, legacy, primaryLegacy);
+            CThing* weapon = GetThingDoingDamageFromCreatureAndEventName(*creature, it->Name, isWeapon, legacy, primaryLegacy);
             if (weapon && !weapon->IsDead()) {
                 CTCWeaponTrail* trail;
                 if (weapon->GetTC(TCI_WEAPON_TRAIL, &trail)) {
@@ -243,3 +245,4 @@ void CCombatActionBase::SetupCombatStrikeEvents()
     }
     LastStrikeEventEndTime = lastEndTime;
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x00859040 is the file-static `GetThingDoingDamageFromCreatureAndEventName(CThing&, const CCharString&, bool, bool, bool)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetThingDoingDamageFromCreatureAndEventName@?A0xad05d24c@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking the creature by pointer; same bytes).

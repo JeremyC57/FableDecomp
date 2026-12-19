@@ -55,7 +55,7 @@ public:
     }
     void Kill(bool immediately);                        // 0x004C9B80
 };
-float __fastcall GetUpdateTimeForThing(CThing* thing, CWorld* world);   // 0x00787C62 (file-static in the PDB)
+namespace { float __fastcall GetUpdateTimeForThing(const CThing& thing, const CWorld& world); }   // 0x00787C62 (file-static in the PDB)
 class CFadeInFadeOutBase { public:                             // 0x1c
     bool          Active;                               // +0x00
     float         FadeInTime;                           // +0x04
@@ -98,7 +98,7 @@ struct CTCMeleeTrap : CTCTrapBase {
 void CTCMeleeTrap::UpdateAnimation()
 {
     CThing* thing = ParentThing;
-    CAnimFrameTime time(GetUpdateTimeForThing(thing, (&GetWorld())));
+    CAnimFrameTime time(GetUpdateTimeForThing(*thing, GetWorld()));
     CAnimateThing& animation = ParentThing->PeekTC<CTCAnimationComplex>(0x5a)->GetAnimation();
     if (!PlayingContinuous && Triggered) {
         if (TrapOpener.IsOpen()) {
@@ -114,3 +114,4 @@ void CTCMeleeTrap::UpdateAnimation()
     }
     animation.UpdateFrameLogic(time);
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x00787C62 is the file-static `GetUpdateTimeForThing(const CThing&, const CWorld&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetUpdateTimeForThing@?A0xedf0dd2a@@YIMABVCThing@@ABVCWorld@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking two pointers; same bytes).

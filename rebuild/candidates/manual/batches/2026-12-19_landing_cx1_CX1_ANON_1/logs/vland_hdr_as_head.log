@@ -1,0 +1,41 @@
+addr       parity           behav  name
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004bc4f0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004bc4f0   RELOCATION_MATCH PASS   GetMeshObject
+0068d700   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0068d700   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0068d700   WARN SHARED_HEADER_AVAILABLE CAIGameCameraBase (engine/CAIGameCameraBase.h)
+0068d700   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0068d700   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+0068d700   WARN SHARED_HEADER_AVAILABLE CInputProcessFirstPersonLookAround (engine/CInputProcessFirstPersonLookAround.h)
+0068d700   WARN RELOC_NAME: ?SetFirstPersonLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z -> 00697b60 labelled '_global::Forward_OnEngineSurveyLMBHeld_via0x98_00697b60'
+0068d700   RELOCATION_MATCH PASS   ProcessInput
+00788555   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCMeleeTrap (engine/CTCMeleeTrap.h)
+00788555   RELOCATION_MATCH PASS   UpdateAnimation
+008090e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008090e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsInTargetingRangeAndFOV (engine/CThingFilter_IsInTargetingRangeAndFOV.h)
+008090e0   RELOCATION_MATCH PASS   operator()
+00859a70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00859a70   WARN RELOC_NAME: ?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ -> 006f90b0 labelled '_global::GetGlobal_013babb4_006f90b0'
+00859a70   WARN RELOC_NAME: ?ParseStrikeEventName@@YI_NABVCCharString@@AA_N111@Z -> 00856780 labelled '`anonymous namespace'::IsValidStrikeEventName'
+00859a70   RELOCATION_MATCH PASS   SetupCombatStrikeEvents
+
+WINS: 5
+  004bc4f0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetMeshObject@CTCGraphicAppearance@NGraphicAppearance@@IBEXABVCMeshInfo@2@MAAVC3DMeshObject@@@Z
+  0068d700 RELOCATION_MATCH CInputProcessFirstPersonLookAround::?ProcessInput@CInputProcessFirstPersonLookAround@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  00788555 RELOCATION_MATCH CTCMeleeTrap::?UpdateAnimation@CTCMeleeTrap@@AAEXXZ
+  008090e0 RELOCATION_MATCH CThingFilter_IsInTargetingRangeAndFOV::??RCThingFilter_IsInTargetingRangeAndFOV@@QBE_NPAVCThing@@@Z
+  00859a70 RELOCATION_MATCH CCombatActionBase::?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ

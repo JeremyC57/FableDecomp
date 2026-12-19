@@ -1,0 +1,4 @@
+?AddCombinationIdles@@YIXPAVCThingCreatureBase@@AAVCAnimateThing@@@Z	008619c0
+?GetTargetingRangeForTarget@@YIMPAVCThing@@00@Z	00802b60
+?GetThingDoingDamageFromCreatureAndEventName@@YIPAVCThing@@PAV1@ABVCCharString@@_N22@Z	00859040
+?PreProcessStickVector@@YIXPAVC2DVector@@@Z	0068d5f0
