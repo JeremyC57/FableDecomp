@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00c5daa0	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	style	the DirectSound private-property enumeration callback of the descriptive CDSoundAccelerationQuery::FindDeviceInterface 0x00C5DB40 (libpk / GameCODA light descriptive name, owner 2026-11-04/11-12 vendor rule; twin of dsEnumDevices 0x00C5E220); absent from Ego_r / FableWin / Ego_d name sets, refs/fse_api_manifest.json and the retail strings; descriptive (what it does)
