@@ -1,0 +1,5 @@
+address	verdict
+00544b70	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 162 slots against retail 0x012475C4 / 0x012475A0 / 0x01247598, every slot the retail function; thin rows are the owner unit 0x00544b70)
+005455d0	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 162 slots against retail 0x012475C4 / 0x012475A0 / 0x01247598, every slot the retail function; thin rows are the owner unit 0x00544b70)
+005455e0	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 162 slots against retail 0x012475C4 / 0x012475A0 / 0x01247598, every slot the retail function; thin rows are the owner unit 0x00544b70)
+005455f0	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 162 slots against retail 0x012475C4 / 0x012475A0 / 0x01247598, every slot the retail function; thin rows are the owner unit 0x00544b70)

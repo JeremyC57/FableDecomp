@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+005455d0	NUISystem::CSpellContainerList	vectordeletingdestructor	8	83e904e918000000	00/54/NUISystemCSpellContainerList_vectordeletingdestructor_005455d0.cpp	00/54/NUISystemCSpellContainerList_vectordeletingdestructor_005455d0_test.cpp	005455d0_TEST PASS			add
+005455e0	NUISystem::CSpellContainerList	vectordeletingdestructoradjustor24	8	83e918e908000000	00/54/NUISystemCSpellContainerList_vectordeletingdestructoradjustor24_005455e0.cpp	00/54/NUISystemCSpellContainerList_vectordeletingdestructoradjustor24_005455e0_test.cpp	005455e0_TEST PASS			add

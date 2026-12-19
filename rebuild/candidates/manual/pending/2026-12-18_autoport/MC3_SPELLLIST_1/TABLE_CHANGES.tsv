@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@	012475c4	00544b70	shared-header primary vftable spelling (RTTI base CUIInterface @0), emitted by the ported owner
+add	??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@	01247598	00544b70	shared-header +0x18 vftable spelling (RTTI base CActionParam), emitted by the ported owner
+add	??_ECSpellContainerList@NUISystem@@UAEPAXI@Z	005455f0	00544b70	the ??_G weak alias the two adjustor thunks jump to (FableWin.pdb name), as ??_ECNavButton / ??_ECIconText
+delete	??_7CSpellContainerList@NUISystem@@6BIComponentA@1@@	012475a0	00544b70	local-model spelling of the old owner source
+delete	??_7CSpellContainerList@NUISystem@@6BIComponentB@1@@	01247598	00544b70	local-model spelling of the old owner source
+delete	?Dtor@CSpellContainerList@@QAEXXZ	00544c10	005455f0	local-model call of the old ??_G source; the thin row calls ??1CSpellContainerList@NUISystem@@UAE@XZ, the landed self of 0x00544C10
