@@ -10,10 +10,10 @@ static const _GUID nullGuid = { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 static const _GUID DSPROPSETID_DirectSoundDevice = { 0x84624F82, 0x25EC, 0x11D1, { 0xA4, 0xD8, 0x00, 0xC0, 0x4F, 0xC2, 0x8A, 0xCA } };
 static bool same(const _GUID& a, const _GUID& b) { return std::memcmp(&a, &b, sizeof(_GUID)) == 0; }
 
-struct DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA {
+struct _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA {
     int Type; int DataFlow; _GUID DeviceId; const char* Description; const char* Module; const char* Interface; unsigned long WaveDeviceId;
 };
-typedef int (*LPFNDIRECTSOUNDDEVICEENUMERATECALLBACKA)(DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);
+typedef int (*LPFNDIRECTSOUNDDEVICEENUMERATECALLBACKA)(_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);
 struct DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA { LPFNDIRECTSOUNDDEVICEENUMERATECALLBACKA Callback; void* Context; };
 enum { DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A = 7 };
 
@@ -25,8 +25,8 @@ struct IKsPropertySet {
     {
         if (!same(set, DSPROPSETID_DirectSoundDevice) || id != DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A || size != sizeof(DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA)) return -1;
         DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA* d = (DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA*)data;
-        DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA a = { 0, 0, g_devA, "A", "a.sys", "\\\\?\\devA", 0 };
-        DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA b = { 0, 0, g_devB, "B", "b.sys", "\\\\?\\devB", 1 };
+        _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA a = { 0, 0, g_devA, "A", "a.sys", "\\\\?\\devA", 0 };
+        _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA b = { 0, 0, g_devB, "B", "b.sys", "\\\\?\\devB", 1 };
         if (d->Callback(&a, d->Context)) d->Callback(&b, d->Context);
         *returned = size;
         return 0;
@@ -58,11 +58,11 @@ class CDSoundAccelerationQuery {
 public:
     char m_interfacePath[0x104];
     struct SEnumContext { _GUID DeviceGuid; CDSoundAccelerationQuery* Owner; };
-    static int FindDeviceInterfaceCallback(DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);
+    static int FindDeviceInterfaceCallback(_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);
     void FindDeviceInterface(const _GUID* deviceGuid);
 };
 // the retail callback 0x00C5DAA0 (not this row; reproduced so the enumeration has an effect)
-int CDSoundAccelerationQuery::FindDeviceInterfaceCallback(DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context)
+int CDSoundAccelerationQuery::FindDeviceInterfaceCallback(_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context)
 {
     SEnumContext* c = (SEnumContext*)context;
     if (description->DataFlow == 0 && (same(c->DeviceGuid, nullGuid) || same(c->DeviceGuid, description->DeviceId))) {

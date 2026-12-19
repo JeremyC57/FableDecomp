@@ -17212,7 +17212,6 @@ _icomp	00ca1bc0	00ca1be0
 _read_buf	00c00d50	00c01090
 ?g_soundLock@@3VPKCCriticalSection@@A	0143bafc	00c27890
 _CODA_IsSourcePlaying@4	00c35ca0	00c27890
-?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAUDSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5daa0	00c5db40
 _CLSID_DirectSoundPrivate	012beec0	00c5db40
 _DSPROPSETID_DirectSoundDevice	012beeb0	00c5db40
 _IID_IClassFactory	012c06a4	00c5db40
@@ -46160,3 +46159,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@	01247598	00544b70
 ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z	005455f0	00544b70
 ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	00a5fb70	00a5fc30
+?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5daa0	00c5db40

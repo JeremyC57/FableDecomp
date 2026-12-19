@@ -416788,6 +416788,13 @@ $catalog = @(
         TestSource = '00/65/CCountedPointer_DeleteData_0065700a_test.cpp'
         PassPattern = '0065700a_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c5daa0'
+        Module = 'CDSoundAccelerationQuery'
+        Source = '00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0.cpp'
+        TestSource = '00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0_test.cpp'
+        PassPattern = '00c5daa0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

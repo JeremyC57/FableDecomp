@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00c5daa0	agree_unverified	->	agree_descriptive	1	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
