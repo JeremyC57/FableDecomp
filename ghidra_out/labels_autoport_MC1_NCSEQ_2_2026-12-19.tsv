@@ -1,0 +1,3 @@
+address	name	evidence
+009056f0	NCombatSequenceIsValidModules::IsToFireRangedWeaponAtTarget	MC1_NCSEQ_2: referenced only by the landed CCombatSequenceBase::StatRegisterClass (0x008B08B0 module-table store); Ego_r.pdb + FableWin.pdb ?IsToFireRangedWeaponAtTarget@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+00905a20	NCombatSequenceIsValidModules::IsTargetInLineOfSight	MC1_NCSEQ_2: referenced only by the landed CCombatSequenceBase::StatRegisterClass (0x008B08B0 module-table store); Ego_r.pdb + FableWin.pdb ?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z

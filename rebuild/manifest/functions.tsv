@@ -58769,3 +58769,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d9d650	NScript::CQ_HobbeToothContestScript::CheckToSeeIfWhisperHit	NScript::CQ_HobbeToothContestScript	unknown	undefined	0		0			discovered	function_partition							
 00ca3150	libvorbis::floor1_inverse1	libvorbis	unknown	undefined	0		0			discovered	function_partition							
 0054d170	NUISystem::CFrontEndList::AddScrollingChildAndSetOffsets	NUISystem::CFrontEndList	unknown	undefined	0		0			discovered	function_partition							
+009056f0	NCombatSequenceIsValidModules::IsToFireRangedWeaponAtTarget	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
+00905a20	NCombatSequenceIsValidModules::IsTargetInLineOfSight	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							

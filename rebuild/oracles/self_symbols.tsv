@@ -31292,3 +31292,5 @@ address	symbol	status	leaf_given
 00d9d650	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z
 00ca3150	@floor1_inverse1@8	RELOCATION_MATCH	@floor1_inverse1@8
 0054d170	?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+009056f0	?IsToFireRangedWeaponAtTarget@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsToFireRangedWeaponAtTarget@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
+00905a20	?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z

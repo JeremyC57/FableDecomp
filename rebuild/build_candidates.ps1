@@ -415441,6 +415441,20 @@ $catalog = @(
         TestSource = '00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp'
         PassPattern = '0054d170_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009056f0'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsToFireRangedWeaponAtTarget_009056f0.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsToFireRangedWeaponAtTarget_009056f0_test.cpp'
+        PassPattern = '009056f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00905a20'
+        Module = 'NCombatSequenceIsValidModules'
+        Source = '00/90/NCombatSequenceIsValidModules_IsTargetInLineOfSight_00905a20.cpp'
+        TestSource = '00/90/NCombatSequenceIsValidModules_IsTargetInLineOfSight_00905a20_test.cpp'
+        PassPattern = '00905a20_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
