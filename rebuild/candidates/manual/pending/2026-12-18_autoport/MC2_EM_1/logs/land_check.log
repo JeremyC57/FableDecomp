@@ -1,0 +1,73 @@
+[gate_slot] slot 2 01:06:50 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_p2_root/rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_EM_1 $S/p8_mc2/gate_MC2_EM_1
+[step 0] 01:06:51 +1s
+[step 0b] 01:07:00 +10s
+[step 0e] 01:07:01 +11s
+header snapshot: 4 staged sources / tests (2 new); HDR_AS_HEAD 0 rows
+[step 1] 01:07:02 +12s
+include_gate: 2 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 7 file(s)
+placeholder_gate: 7 staged files, 0 new placeholder identifiers
+[step 1e] 01:07:04 +14s
+header policy: 4 staged sources / tests, 0 gained warnings, 2 notes (HDR_GATE.txt)
+[step 1b] 01:07:04 +14s
+catalog edits 0
+oracle edits 0
+rows: 1; owners: 1
+[step 2] 01:07:04 +14s
+catalog 1 manifest 1 oracle 1
+bounds added 1
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 01:07:06 +16s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 1 replaced (in-place rows) 1
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1029, now 1029; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 01:07:06 +16s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15675 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 10 landed candidate objects
+orphan check: symbol cache 10 hits, 0 compiled ($S/orphan_cache)
+  ?CalcIsFinishedGeneratingParticles@CPSCEmitterGeneric@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 01:07:22 +32s
+# residual binders: 0
+[step 4] 01:07:23 +33s
+regrade 2 / 2 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 01:07:28 +38s
+header includers to check 132 via 6 headers
+header equivalence: 132 includers, 2 differ (kit rows only: yes)
+[step 4w] 01:07:32 +42s
+datum witnesses: none
+[step 4p] 01:07:32 +42s
+einit proc anchors: none; einit thunks: none
+[step 5] 01:07:32 +42s
+00b11c70 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00b10220 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+pk_all EQ 0 NOADDR 7 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 3 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 01:07:34 +44s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 01:07:34 +44s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 2 new selves (orphan cache census)
+strong-definition pre-check: 2 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 2 new selves (0 homes define no copy, 0 anonymous-namespace), 87 candidate objects read (85 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 01:11:21 +271s
+option S: the row link drops the parent objects 
+link: 1 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 01:11:22 +272s
+[step 7d] 01:11:22 +272s
+[step 7b] 01:11:22 +272s
+owner link: 1 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 01:11:22 +272s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 01:11:31 +281s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 01:11:31 +281s
+[step end] 01:11:31 +281s
+steps (s): 0=9 0b=1 0e=1 1=2 1e=0 1b=0 2=2 3=0 3d=16 3b=1 4=5 4b=4 4w=0 4p=0 5=2 6=0 6b=227 7=1 7c=0 7d=0 7b=0 8=9 9=0 10=0 total=281
+KIT_MC2_EM_1_GATES_PASS
