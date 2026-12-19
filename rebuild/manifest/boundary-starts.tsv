@@ -685,3 +685,6 @@ address	module	name	length	evidence
 0048bc70	_global	IsThingScriptNamed	65	MC3_SMALL_1: code pointer / call target of the landed 0x00488B20, 0x004A0940 and the find_if 0x0048CC60; 65 bytes to the ret, then the next start
 005bc68d	NInventory::CTCInventoryBase	ProcessButtonXPressed	1	MC3_SMALL_1: vftable 0x01253DBC slot 52 (and three derived vftables); 1 bytes to the ret, then the next start
 00dca590	NScript::CQ_OpeningGraveyardSecretPassageScript	FadeObjectUp	202	MC3_SMALL_1: spawned (CSpawnedFunc1) by the landed CSecretPassageSkeleton::Main 0x00DC93F0; 202 bytes to the ret, then the next start
+009a5260	CSystemManager	DefaultErrorFunc	3	MC3_NAMEFIX_1: stored into ErrorFunc (+0x174) by the landed CSystemManager::Initialise 0x009A6610; 3 bytes to the ret, then int3 padding / the next start
+00d16af0	NScript::CQ_BountyHuntScript	WatchForDeputy2Killed	184	MC3_NAMEFIX_1: registered by the landed CBH_GangDeputy2::Init 0x00D169E0; 184 bytes to the ret, then int3 padding / the next start
+00e1f520	NScript::CQR_EscortTraderScript	WatchForBanditDead	183	MC3_NAMEFIX_1: registered by the landed CAttackingBandit::Init 0x00E1F3E0; 183 bytes to the ret, then int3 padding / the next start

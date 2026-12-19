@@ -165,6 +165,13 @@ private:
  void SetAsActive(bool active);                                                                        // 0x009A5270
 public:
 #endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_DEFAULTERRORFUNC
+private:
+ // Opt-in (row 0x009A5260, kit MC3_NAMEFIX_1): Ego_r.pdb + FableWin.pdb ?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z, the private
+ // static __fastcall default for ErrorFunc (+0x174, bool (__fastcall*)(ESystemCode)) that Initialise 0x009A6610 stores. Declaration only.
+ static bool __fastcall DefaultErrorFunc(ESystemCode code);                                          // 0x009A5260
+public:
+#endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_PROFILEMANAGER
 public:
  // Opt-in (wfA2, row 0x00435530 CDisplayEngine::DoRender): Ego_r.pdb ?GetProfileManager@CSystemManager@@QAEPAVCProfileManager@@XZ, inline in

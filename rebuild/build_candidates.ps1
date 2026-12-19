@@ -415758,6 +415758,27 @@ $catalog = @(
         TestSource = '00/dc/NScriptCQOpeningGraveyardSecretPassageScript_FadeObjectUp_00dca590_test.cpp'
         PassPattern = '00dca590_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009a5260'
+        Module = 'CSystemManager'
+        Source = '00/9a/CSystemManager_DefaultErrorFunc_009a5260.cpp'
+        TestSource = '00/9a/CSystemManager_DefaultErrorFunc_009a5260_test.cpp'
+        PassPattern = '009a5260_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d16af0'
+        Module = 'NScript::CQ_BountyHuntScript'
+        Source = '00/d1/NScriptCQBountyHuntScript_WatchForDeputy2Killed_00d16af0.cpp'
+        TestSource = '00/d1/NScriptCQBountyHuntScript_WatchForDeputy2Killed_00d16af0_test.cpp'
+        PassPattern = '00d16af0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e1f520'
+        Module = 'NScript::CQR_EscortTraderScript'
+        Source = '00/e1/NScriptCQREscortTraderScript_WatchForBanditDead_00e1f520.cpp'
+        TestSource = '00/e1/NScriptCQREscortTraderScript_WatchForBanditDead_00e1f520_test.cpp'
+        PassPattern = '00e1f520_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

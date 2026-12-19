@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009a5260   MATCH            PASS   DefaultErrorFunc
+00d16af0   RELOCATION_MATCH PASS   WatchForDeputy2Killed
+00e1f520   RELOCATION_MATCH PASS   WatchForBanditDead
+
+WINS: 3
+  009a5260 MATCH CSystemManager::?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z
+  00d16af0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+  00e1f520 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z

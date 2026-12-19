@@ -1,0 +1,3 @@
+?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z
+?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z

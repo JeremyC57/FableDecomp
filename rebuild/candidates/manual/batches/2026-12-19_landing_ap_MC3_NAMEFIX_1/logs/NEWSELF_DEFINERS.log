@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 160 landed candidate objects
+orphan check: symbol cache 160 hits, 0 compiled ($S/orphan_cache)
+  ?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	009a5260	agree_unverified	->	split_fixable	2	?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z
+MOVE	00d16af0	agree_unverified	->	split_fixable	2	?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00e1f520	agree_unverified	->	split_fixable	2	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
