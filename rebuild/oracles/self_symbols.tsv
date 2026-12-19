@@ -31295,3 +31295,4 @@ address	symbol	status	leaf_given
 009056f0	?IsToFireRangedWeaponAtTarget@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsToFireRangedWeaponAtTarget@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
 00905a20	?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
 009a5b60	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z	RELOCATION_MATCH	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z
+00ed3370	?Main@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ

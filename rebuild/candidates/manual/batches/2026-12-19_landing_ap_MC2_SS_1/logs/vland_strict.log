@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ed3370   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00ed3370 RELOCATION_MATCH NScript::CV_SingingStonesScript::CSingingStone::?Main@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ

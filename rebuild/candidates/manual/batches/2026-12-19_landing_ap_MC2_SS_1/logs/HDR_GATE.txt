@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/ed/NScriptCVSingingStonesScriptCSingingStone_Main_00ed3370_test.cpp: new local class Frame (no shared header)
+NOTE	rebuild/tests/00/ed/NScriptCVSingingStonesScriptCSingingStone_Main_00ed3370_test.cpp: new local class Parent (no shared header)

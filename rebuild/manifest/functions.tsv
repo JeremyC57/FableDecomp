@@ -58772,3 +58772,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009056f0	NCombatSequenceIsValidModules::IsToFireRangedWeaponAtTarget	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
 00905a20	NCombatSequenceIsValidModules::IsTargetInLineOfSight	NCombatSequenceIsValidModules	unknown	undefined	0		0			discovered	function_partition							
 009a5b60	CSystemManager::WinProcedure	CSystemManager	unknown	undefined	0		0			discovered	function_partition							
+00ed3370	NScript::CV_SingingStonesScript::CSingingStone::Main	NScript::CV_SingingStonesScript::CSingingStone	unknown	undefined	0		0			discovered	function_partition							

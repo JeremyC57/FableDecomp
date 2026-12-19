@@ -415462,6 +415462,13 @@ $catalog = @(
         TestSource = '00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp'
         PassPattern = '009a5b60_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ed3370'
+        Module = 'NScript::CV_SingingStonesScript::CSingingStone'
+        Source = '00/ed/NScriptCVSingingStonesScriptCSingingStone_Main_00ed3370.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScriptCSingingStone_Main_00ed3370_test.cpp'
+        PassPattern = '00ed3370_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
