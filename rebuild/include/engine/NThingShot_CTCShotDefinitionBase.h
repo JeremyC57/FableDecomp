@@ -73,6 +73,12 @@ public:
 #endif
     bool IsAbleToBeDeflected() const;                                   // 0x007BED60
 #endif
+#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISBLOCKABLE
+    // LF1 opt-in (link-first, row 0x007BEE20): Ego_r.pdb 0x007BDD00 / FableWin.pdb 0x026FBA40 ?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+    // (`mov eax,[ecx+38h] ; mov al,[eax+91h] ; ret`: the CThingShotDef IsBlockable +0x91 behind PShotDef +0x38). Declaration only: no layout change.
+public:
+    bool IsBlockable() const;                                           // 0x007BEE20
+#endif
 #ifdef FABLE_RETAIL_PREDICTIVE_SUBSHOT_PASS26
     CThing* GetPShooter() const { return PShooter.Get(); }
 #endif

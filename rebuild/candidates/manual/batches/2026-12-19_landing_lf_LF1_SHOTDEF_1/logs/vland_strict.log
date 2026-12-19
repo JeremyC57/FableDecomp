@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007bee20   MATCH            PASS   IsBlockable
+
+WINS: 1
+  007bee20 MATCH CTCShotDefinitionBase::?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ

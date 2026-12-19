@@ -1,0 +1,2 @@
+007bee20	??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	listed: unbooked, unreached
+007bee20	?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	listed: unbooked, unreached

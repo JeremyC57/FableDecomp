@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	007bee20	split_fixable	->	agree_pdb	1	?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
