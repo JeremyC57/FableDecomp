@@ -1,0 +1,8 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	836cc6b685c907a1c130073ac18d9d39f7a8ff4e	836cc6b685c907a1c130073ac18d9d39f7a8ff4e	same
+relocs	2	2	same
+  reloc	+8	type 6	??_7CBaseClass@@6B@
+  reloc	+e	type 6	??_7CScriptThing@@6B@
+IDENTICAL

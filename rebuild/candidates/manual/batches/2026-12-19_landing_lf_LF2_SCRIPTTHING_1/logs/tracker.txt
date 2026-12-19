@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00d16af0	split_fixable	->	agree_pdb	1	?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00d9d650	split_fixable	->	agree_pdb	1	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00d9d8f0	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00e1f520	split_fixable	->	agree_pdb	1	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00f06370	standin	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ
+MOVE	00f09830	split_fixable	->	agree_pdb	1	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	00f09950	split_fixable	->	agree_pdb	1	?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+MOVE	012d6bf0	agree_unverified	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

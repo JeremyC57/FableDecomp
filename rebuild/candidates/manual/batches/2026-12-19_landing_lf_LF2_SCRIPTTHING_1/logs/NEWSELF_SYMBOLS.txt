@@ -1,0 +1,6 @@
+?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ
+?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ
+?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ

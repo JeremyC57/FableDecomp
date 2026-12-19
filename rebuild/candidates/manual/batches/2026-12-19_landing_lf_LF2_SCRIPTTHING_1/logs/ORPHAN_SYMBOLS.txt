@@ -1,0 +1,12 @@
+??_7CEvent_00d9d8f0@@6B@	01238c8c
+??_7CEvent_00f06370@@6B@	01238c8c
+??_7CSpawnedFuncWhisper@@6B@	012d6bf0
+?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50
+?Add@CQ_HobbeToothContestScript@NScript@@QAEXPAUCSpawnedFuncWhisper@@ABVCCharString@@@Z	00cb7e50
+?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00d9d650
+?Fire_CDispatcher_00d9d8f0@CDispatcher_00d9d8f0@@QAEXXZ	00d9d8f0
+?Fire_CDispatcher_00f06370@CDispatcher_00f06370@@QAEXXZ	00f06370
+?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00e1f520
+?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00f09830
+?WatchForDeputy2Killed@CQ_AmbushTradersScript@@QAEXUCScriptThingRuntime@@@Z	00d16af0
+?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00f09950

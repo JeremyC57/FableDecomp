@@ -51071,7 +51071,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d9d010	`scalar deleting destructor'	NScript::CQ_HobbeToothContestScript::CQ_HobbeToothWhisper	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d9\CLandscapeBackgroundPatch_vectordeletingdestructor_00d9d010.cpp
 00d9d030	Main	NScript::CQ_HobbeToothContestScript::CQ_HobbeToothWhisper	__thiscall	void	1	CQ_HobbeToothWhisper *	1	yes	accepted									
 00d9d4f0	Init	NScript::CQ_HobbeToothContestScript::CQ_HobbeToothWhisper	__thiscall	void	1	CQ_HobbeToothWhisper *	1	yes	accepted									
-00d9d8f0	Fire_CDispatcher_00d9d8f0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00d9d8f0	SuspendableProcess	CSpawnedFunc1<NScript::CQ_HobbeToothContestScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00d9d930	CreateActiveEntityScript	CEntityScriptBinding<NScript::CQ_HobbeToothContestScript>	unknown	undefined	0		0	yes	accepted									
 00d9da40	SuspendableProcess	CActiveEntityScript<NScript::CQ_HobbeToothContestScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
 00d9da90	`scalar deleting destructor'	CSpawnedFunc1<NScript::CQ_HobbeToothContestScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d9\CEngineSubPrimitiveText_scalardeletingdestructor_00d9da90.cpp
@@ -55102,7 +55102,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f05f30	Init	NScript::CQ_AmbushTradersScript::CAT_BanditAlly	unknown	undefined	0		0			discovered	gapscan							
 00f060d0	SetBanditAllegiences	NScript::CQ_AmbushTradersScript	__thiscall	void	2	CQ_AmbushTradersScript *,CScriptThing *	1	yes	accepted									
 00f061e0	WatchForHeroAttackOnBandit	NScript::CQ_AmbushTradersScript	__thiscall	void	2	CQ_AmbushTradersScript *,CScriptThing	1	yes	accepted									
-00f06370	Fire_CDispatcher_00f06370	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00f06370	SuspendableProcess	CSpawnedFunc1<NScript::CQ_AmbushTradersScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00f063b0	Main	NScript::CQ_AmbushTradersScript::CAT_BanditAlly	unknown	undefined	0		0			discovered	gapscan							
 00f079d0	SwitchBanditAllegience	CAT_BanditAlly	__thiscall	void	1	CAT_BanditAlly *	1	yes	accepted									
 00f07a80	AddBanditHealthBar	NScript::CQ_AmbushTradersScript	__thiscall	long	2	CQ_AmbushTradersScript *,CScriptThing *	1	yes	accepted									

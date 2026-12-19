@@ -24863,7 +24863,7 @@ address	symbol	status	leaf_given
 00d97360	?Fire_CDispatcher_00d97360@CDispatcher_00d97360@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00d97360
 00d9b8f0	?HeroKilledHobbe@CQ_HobbeToothContestScript@NScript@@QAEXXZ	RELOCATION_MATCH	HeroKilledHobbe
 00d9bb50	?WhisperKilledHobbe@CQ_HobbeToothContestScript@NScript@@QAEXXZ	RELOCATION_MATCH	WhisperKilledHobbe
-00d9d8f0	?Fire_CDispatcher_00d9d8f0@CDispatcher_00d9d8f0@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00d9d8f0
+00d9d8f0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ
 00d9e5e0	?Main@CQ_MinionCampScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00d9e9c0	?Get@T@@QAEHXZ	MATCH	GetParentScript
 00d9e9d0	?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
@@ -25413,7 +25413,7 @@ address	symbol	status	leaf_given
 00f051d0	?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ
 00f060d0	?SetBanditAllegiences@CQ_AmbushTradersScript@NScript@@QAEXABVCScriptThing@@@Z	RELOCATION_MATCH	SetBanditAllegiences
 00f061e0	?WatchForHeroAttackOnBandit@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	WatchForHeroAttackOnBandit
-00f06370	?Fire_CDispatcher_00f06370@CDispatcher_00f06370@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00f06370
+00f06370	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ
 00f079d0	?SwitchBanditAllegience@CAT_BanditAlly@@QAEXXZ	MATCH	SwitchBanditAllegience
 00f07a80	?AddBanditHealthBar@CQ_AmbushTradersScript@NScript@@QAEJABVCScriptThing@@@Z	RELOCATION_MATCH	AddBanditHealthBar
 00f07b80	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	WatchForBanditSpeechMarkers
@@ -31515,3 +31515,7 @@ address	symbol	status	leaf_given
 00658301	??0CVillageTaskBase@@QAE@XZ	RELOCATION_MATCH	??0CVillageTaskBase@@QAE@XZ
 0056a860	?RequestActivate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?RequestActivate@CTCBoastUI@@QAEXXZ
 004c7d90	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ	RELOCATION_MATCH	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ
+00f09640	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00d9d4f0	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+00d169e0	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+00e1f3e0	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ

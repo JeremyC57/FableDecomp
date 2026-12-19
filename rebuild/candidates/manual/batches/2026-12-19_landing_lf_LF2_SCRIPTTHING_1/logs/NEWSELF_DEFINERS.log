@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 844 landed candidate objects
+orphan check: symbol cache 844 hits, 0 compiled ($S/orphan_cache)
+  ?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ: 8 landed objects define or reference it, 8 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared

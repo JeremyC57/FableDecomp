@@ -5432,7 +5432,6 @@ __imp__CoTaskMemFree@4	01440630	00cb1cc0
 ??_7CScriptThingRuntime@@6B@	01238c8c	00d169e0
 ??_7CSpawnedFuncPhase3@@6B@	012ca5e0	00d169e0
 ?Add@CQ_AmbushTradersScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00d169e0
-?WatchForDeputy2Killed@CQ_AmbushTradersScript@@QAEXUCScriptThingRuntime@@@Z	00d16af0	00d169e0
 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	007e74d0	00d2c530
 ??_7CIsThingAlive@NScript@@6B@	012c32f0	00d2c530
 _rand	00bfeb16	00d2c530
@@ -5440,7 +5439,6 @@ _rand	00bfeb16	00d2c530
 ?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	00cd2770	00d37330
 ??_7CIsThingConscious@NScript@@6B@	012c2fe8	00d408b0
 ??_7CEvent_00d97360@@6B@	01238c8c	00d97360
-??_7CEvent_00d9d8f0@@6B@	01238c8c	00d9d8f0
 ?g_pScriptTimerManager@@3PAUCTimerManager@@A	0143e8f8	00d9e9e0
 ?GetAlphaChange@CFadeinSummoner@@QAEMXZ	00d9fe40	00d9fd80
 ?size@CRetailList_CScriptThing@@QBEIXZ	00da0ed0	00da0e40
@@ -5461,7 +5459,6 @@ _rand	00bfeb16	00d2c530
 ??_7CScriptThingConstructorView@@6B@	01238c8c	00ed76e0
 ??_7CEvent_00ed9960@@6B@	01238c8c	00ed9960
 ??_7CEvent_00ef8cc0@@6B@	01238c8c	00ef8cc0
-??_7CEvent_00f06370@@6B@	01238c8c	00f06370
 ??0CArenaCreatureDefVector@@QAE@ABU0@@Z	00f25d20	00f25f50
 ??_7CArenaWaveDef@@6B@	012fb2f0	00f25c60
 ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	00f25f90	00f25ca0
@@ -6234,9 +6231,6 @@ __imp__WaitMessage@0	01440380	009a6370
 ?ClearPTargetLockedThing@CTCTargetingPlayer@@QAEXXZ	00802650	00635840
 ?SetBoneIndex@C3DGroup2@@QAEXJ@Z	00ac4070	00ae37d0
 ?MonitorEnemies@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	00d6be20	00d6be20
-??_7CSpawnedFuncWhisper@@6B@	012d6bf0	00d9d4f0
-?Add@CQ_HobbeToothContestScript@NScript@@QAEXPAUCSpawnedFuncWhisper@@ABVCCharString@@@Z	00cb7e50	00d9d4f0
-?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00d9d650	00d9d4f0
 ?PhaseOne@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ	00df5000	00df4e00
 ?WatchForLeaving@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ	00df4f80	00df4e00
 ?DoMission@CQ_CinemaTestScript@NScript@@QAEXXZ	00f01eb0	00f018b0
@@ -19873,14 +19867,10 @@ _mdct_butterflies@12	00c9c400	00c9c620
 ?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d16fd0	00d16dc0
 ?WatchForLeaderKilled@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	00d17090	00d16dc0
 ??_7CBaseClassNative@@6B@	01231710	00d408b0
-?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00e1f3e0
-?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00e1f520	00e1f3e0
 ?Add@CV_AssassinAttacksScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z	00cb7e50	00e38f80
 ?WatchForAssassinDead@CV_AssassinAttacksScript@NScript@@QAEXVCScriptThing@@@Z	00e39140	00e38f80
 ?GetStatueAngle@CV_StatueMasterScript@NScript@@QAEMXZ	00ed43d0	00ed41d0
 ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	00f08a30
-?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00f09830	00f09640
-?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z	00f09950	00f09640
 ??_7CV_AmbushScamScript@NScript@@6B@	012e2428	00e2ab60
 ??1CV_AmbushScamScript@NScript@@UAE@XZ	00e32310	00e322f0
 ??_7CV_SingingStonesScript@NScript@@6B@	012f2b0c	00ed0e60
@@ -46158,3 +46148,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	007aed40	007aed40
 ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e
 ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	008fa280
+??_7?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@6B@	012d6bf0	00d9d4f0

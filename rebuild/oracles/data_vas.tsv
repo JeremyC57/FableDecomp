@@ -3636,7 +3636,7 @@ va	section	kind	evidence
 0x012D6B64	.rdata	bound	??_7COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@6B@ (witness 00d9c560)
 0x012D6BB8	.rdata	bound	??_7CSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@6B@ (witness 00d9ce80)
 0x012D6BD4	.rdata	bound	??_7CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@6B@ (witness 00d9cf60)
-0x012D6BF0	.rdata	bound	??_7CSpawnedFuncWhisper@@6B@ (witness 00d9d4f0)
+0x012D6BF0	.rdata	bound	??_7?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@6B@ (witness 00d9d4f0)
 0x012D6C44	.rdata	bound	??_7CActiveEntityScript@EntityScriptBinding_00d9d930@@6B@ (witness 00d9d930)
 0x012D6C60	.rdata	bound	??_7CQ_MinionCampScript@NScript@@6B@ (witness 00d9e210)
 0x012D6CAC	.rdata	bound	??_7?$CSpawnedFunc@VCQ_MinionCampScript@NScript@@@@6B@ (witness 00d9e520)

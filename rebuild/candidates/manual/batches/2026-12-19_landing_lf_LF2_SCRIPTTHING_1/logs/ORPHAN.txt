@@ -1,0 +1,16 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15657 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 154 landed candidate objects
+orphan check: symbol cache 154 hits, 0 compiled ($S/orphan_cache)
+  ??_7CEvent_00d9d8f0@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CEvent_00f06370@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpawnedFuncWhisper@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CQ_HobbeToothContestScript@NScript@@QAEXPAUCSpawnedFuncWhisper@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00d9d8f0@CDispatcher_00d9d8f0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Fire_CDispatcher_00f06370@CDispatcher_00f06370@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForDeputy2Killed@CQ_AmbushTradersScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForHeroAttackOnContact@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z: 0 landed objects define or reference it, 0 not cleared

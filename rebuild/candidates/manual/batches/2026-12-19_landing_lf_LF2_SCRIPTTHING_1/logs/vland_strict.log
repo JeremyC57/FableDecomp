@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00f09640   RELOCATION_MATCH PASS   Init
+00d9d4f0   RELOCATION_MATCH PASS   Init
+00d169e0   RELOCATION_MATCH PASS   Init
+00e1f3e0   RELOCATION_MATCH PASS   Init
+00f06370   RELOCATION_MATCH PASS   SuspendableProcess
+00d9d8f0   RELOCATION_MATCH PASS   SuspendableProcess
+
+WINS: 6
+  00f09640 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::CAT_BanditContact::?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ
+  00d9d4f0 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CQ_HobbeToothWhisper::?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+  00d169e0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+  00e1f3e0 RELOCATION_MATCH NScript::CQR_EscortTraderScript::CAttackingBandit::?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+  00f06370 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_AmbushTradersScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ
+  00d9d8f0 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_HobbeToothContestScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ

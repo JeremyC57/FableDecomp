@@ -1,0 +1,1 @@
+$S/land_lf_LF2_SCRIPTTHING_1/own_head/00f09640.obj $S/land_lf_LF2_SCRIPTTHING_1/own_head/00d9d4f0.obj $S/land_lf_LF2_SCRIPTTHING_1/own_head/00d169e0.obj $S/land_lf_LF2_SCRIPTTHING_1/own_head/00e1f3e0.obj $S/land_lf_LF2_SCRIPTTHING_1/own_head/00f06370.obj $S/land_lf_LF2_SCRIPTTHING_1/own_head/00d9d8f0.obj

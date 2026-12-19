@@ -179256,7 +179256,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d9d8f0'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CQ_HobbeToothContestScript,CScriptThing>'
         Source = '00/d9/unattributed_FireCDispatcher00d9d8f0_00d9d8f0.cpp'
         TestSource = '00/d9/unattributed_FireCDispatcher00d9d8f0_00d9d8f0_test.cpp'
         PassPattern = '00d9d8f0_TEST PASS'
@@ -179410,7 +179410,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f06370'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CQ_AmbushTradersScript,CScriptThing>'
         Source = '00/f0/unattributed_FireCDispatcher00f06370_00f06370.cpp'
         TestSource = '00/f0/unattributed_FireCDispatcher00f06370_00f06370_test.cpp'
         PassPattern = '00f06370_TEST PASS'
