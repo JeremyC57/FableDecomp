@@ -1,0 +1,6 @@
+?CallWith_008fa2f0@CClass_008fa2f0@@QAEXXZ	008fa2f0
+?CallWith_008fa300@CClass_008fa300@@QAEXXZ	008fa300
+?DtorHelper_008fa280@T@@QAEXH@Z	008fa280
+?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z	008fa280
+?Method@CClass_008fa2f0@@QAEXJ@Z	008fa280
+?Method@CClass_008fa300@@QAEXJ@Z	008fa280

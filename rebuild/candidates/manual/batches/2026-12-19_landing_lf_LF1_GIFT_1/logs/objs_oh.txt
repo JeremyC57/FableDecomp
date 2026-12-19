@@ -1,0 +1,1 @@
+$S/land_lf_LF1_GIFT_1/own_head/008fa280.obj $S/land_lf_LF1_GIFT_1/own_head/008fa2e0.obj $S/land_lf_LF1_GIFT_1/own_head/008fa2f0.obj $S/land_lf_LF1_GIFT_1/own_head/008fa300.obj

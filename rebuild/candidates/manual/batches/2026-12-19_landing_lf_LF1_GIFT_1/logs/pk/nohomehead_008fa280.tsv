@@ -1,0 +1,16 @@
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCGiftDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCGiftDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCGiftDef@@@@QBEPBVCGiftDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCGiftDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCGiftDef@@@@QBEPBVCGiftDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetPDef@CThing@@QBEABV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCGiftDef@@@@QAEXXZ
+?StatGetTypeName@CGiftDef@@SI?AVCCharString@@XZ

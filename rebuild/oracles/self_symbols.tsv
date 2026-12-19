@@ -15183,10 +15183,10 @@ address	symbol	status	leaf_given
 008f9e60	?Start@CTimedTrigger_008f9e60@@QAEXJ@Z	RELOCATION_MATCH	Start
 008f9f30	?ListSentinel_Ctor_szc_008f9f30@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_008f9f30
 008fa040	?ListSentinel_Ctor_szc_008fa040@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_008fa040
-008fa280	?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z	RELOCATION_MATCH	IsGiftOfType
-008fa2e0	?Dest_val@@YIXPAUT@@@Z	RELOCATION_MATCH	CFlash>
-008fa2f0	?CallWith_008fa2f0@CClass_008fa2f0@@QAEXXZ	RELOCATION_MATCH	IsFriendly
-008fa300	?CallWith_008fa300@CClass_008fa300@@QAEXXZ	RELOCATION_MATCH	IsOffensive
+008fa280	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	RELOCATION_MATCH	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z
+008fa2e0	?IsRomantic@CTCGift@@QBE_NXZ	RELOCATION_MATCH	?IsRomantic@CTCGift@@QBE_NXZ
+008fa2f0	?IsFriendly@CTCGift@@QBE_NXZ	RELOCATION_MATCH	?IsFriendly@CTCGift@@QBE_NXZ
+008fa300	?IsOffensive@CTCGift@@QBE_NXZ	RELOCATION_MATCH	?IsOffensive@CTCGift@@QBE_NXZ
 008fa7e0	?GetVelocity@CPhysicsForceModelBase@@QBE?AVC3DVector@@XZ	MATCH	GetVelocity
 008faa80	?DoCreatureEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	RELOCATION_MATCH	?DoCreatureEvasion@CPhysicsForceModelBase@
 008fadb0	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	RELOCATION_MATCH	?DoGroundEvasion@CPhysicsForceModelBase@

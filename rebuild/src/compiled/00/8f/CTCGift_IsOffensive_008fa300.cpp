@@ -1,18 +1,17 @@
-// CClass_008fa300::CallWith_008fa300() -- calls the member method @ 0x008FA280 with the constant 2
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA300, oracle length 8 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  push 2 ; call 0x8fa280 ; ret 
-// Tiny-body shape `CallWith` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CClass_008fa300 {
-    void Method(long value);               // 0x008FA280
-    void CallWith_008fa300();
-};
-
-void CClass_008fa300::CallWith_008fa300()
+// CTCGift::IsOffensive -- LF1 link-first respell (group 1)
+// Leaf: ?IsOffensive@CTCGift@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA300
+// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb CTCGift predicate (IsRomantic / IsFriendly / IsOffensive), each a one-line call of the private HasGiftType (0x008FA280) with gift type 1 / 0 / 2; FableWin places the three right after HasGiftType in this order.
+//   Was the stand-in `CallWith_008fa300` (made-up CClass_008fa300 view).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
+#define FABLE_RETAIL_CTCGIFT_HASGIFTTYPE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCGift.h"
+bool CTCGift::IsOffensive() const
 {
-    Method(2);
+    return HasGiftType(static_cast<EGiftType>(2));
 }

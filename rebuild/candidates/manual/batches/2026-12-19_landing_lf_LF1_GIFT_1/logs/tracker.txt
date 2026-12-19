@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	008fa280	split_unknown	->	agree_pdb	1	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z
+MOVE	008fa2e0	split_fixable	->	agree_pdb	1	?IsRomantic@CTCGift@@QBE_NXZ
+MOVE	008fa2f0	split_fixable	->	agree_pdb	1	?IsFriendly@CTCGift@@QBE_NXZ
+MOVE	008fa300	split_fixable	->	agree_pdb	1	?IsOffensive@CTCGift@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled ($S/orphan_cache)
+  ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsFriendly@CTCGift@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsOffensive@CTCGift@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsRomantic@CTCGift@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared

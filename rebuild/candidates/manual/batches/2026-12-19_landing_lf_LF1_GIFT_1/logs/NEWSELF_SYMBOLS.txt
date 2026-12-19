@@ -1,0 +1,4 @@
+?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z
+?IsFriendly@CTCGift@@QBE_NXZ
+?IsOffensive@CTCGift@@QBE_NXZ
+?IsRomantic@CTCGift@@QBE_NXZ

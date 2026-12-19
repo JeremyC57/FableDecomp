@@ -2909,8 +2909,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?Close@LSocket@@QAE_NXZ	008f8c70	008f9780
 ?g_Sockets@@3UCSocketList@@A	013bb000	008f9780
 __imp__GetTickCount@0	0143fdfc	008f9e60
-?Method@CClass_008fa2f0@@QAEXJ@Z	008fa280	008fa2f0
-?Method@CClass_008fa300@@QAEXJ@Z	008fa280	008fa300
 ??_7CAIStateGroupBase@@6B@	01288c60	008fd255
 ??1CAIStateGroupBase@@UAE@XZ	008fd288	008fd2ca
 ??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	008fd2ca
@@ -43307,7 +43305,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CXMVPlayer@@QAEXXZ	009bdb40	009be1b0
 ?Dtor@CYesNo@@QAEXXZ	0052ccf0	004298f3
 ?Dtor@T@@QAEXXZ	00f35b40	00ecca10
-?DtorHelper_008fa280@T@@QAEXH@Z	008fa280	008fa2e0
 ?Dtor_004aa840@T@@QAEXXZ	004aa840	00cd2ccc
 ?Dtor_004ac800@T@@QAEXXZ	004ac800	004aca70
 ?Dtor_004b9b90@T@@QAEXXZ	004b9b90	004ba740
@@ -46160,3 +46157,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	00a61fb0
 ?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	007aed40	007aed40
 ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e
+?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	008fa280

@@ -1,5 +1,5 @@
-// CTCGift::IsGiftOfType(EGiftType type) -- fetch the owner's CGiftDef sub-definition and compare its Type; false when the thing has no gift def
-// Leaf: ?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z
+// CTCGift::HasGiftType(EGiftType type) -- fetch the owner's CGiftDef sub-definition and compare its Type; false when the thing has no gift def
+// Leaf: ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA280, length 83 bytes.
 // Callees: CDefClassBase::GetSubDef<CGiftDef> @ 0x006D3EF0 (it builds CCharString("CGiftDef"); manifest label
 // "GetSubDef<CAICreatureWillPowerIndicatorDef>", propagated), the def's virtual Destroy (slot 1) on the last release.
@@ -19,6 +19,8 @@
 //   FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY doing the stand-in's job (the def slot does not escape). That body's pick-any COMDAT is
 //   object-identical to the home 0x006D3EF0's and the witness's. The CThing / CTCGift models stay as landed, with the +0x70 word typed
 //   CDefPointer<const CThingBaseDef> (CThing.h's member type).
+// Name fix (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z (private const; FableWin
+//   0x02839440 just before IsRomantic / IsFriendly / IsOffensive, the three wrappers that call it). Was the made-up IsGiftOfType (QAE).
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -42,10 +44,11 @@ class CThing { public:
 class CTCGift { public:
     unsigned char _pad_0x00[0x04];                      // vptr
     CThing*       ParentThing;                          // +0x04 (CTCBase)
-    bool IsGiftOfType(EGiftType type);
+private:
+    bool HasGiftType(EGiftType type) const;
 };
 
-bool CTCGift::IsGiftOfType(EGiftType type)
+bool CTCGift::HasGiftType(EGiftType type) const
 {
     CDefPointer<const CGiftDef> def;
     if (ParentThing->GetPDef()->GetSubDef(&def))

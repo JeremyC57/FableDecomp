@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008fa280   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008fa280   WARN SHARED_HEADER_AVAILABLE CTCGift (engine/CTCGift.h)
+008fa280   RELOCATION_MATCH PASS   HasGiftType
+
+WINS: 1
+  008fa280 RELOCATION_MATCH CTCGift::?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z

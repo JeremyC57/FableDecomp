@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008fa2e0   RELOCATION_MATCH PASS   IsRomantic
+008fa2f0   RELOCATION_MATCH PASS   IsFriendly
+008fa300   RELOCATION_MATCH PASS   IsOffensive
+
+WINS: 3
+  008fa2e0 RELOCATION_MATCH _Dest_val<std::allocator<NCreatureHitNotification::CFlash>,NCreatureHitNotification::?IsRomantic@CTCGift@@QBE_NXZ
+  008fa2f0 RELOCATION_MATCH CTCGift::?IsFriendly@CTCGift@@QBE_NXZ
+  008fa300 RELOCATION_MATCH CTCGift::?IsOffensive@CTCGift@@QBE_NXZ
