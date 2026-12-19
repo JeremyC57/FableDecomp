@@ -1,0 +1,9 @@
+address	from	to
+00f09830	split_fixable	agree_pdb
+00f09950	split_fixable	agree_pdb
+00d9d650	split_fixable	agree_pdb
+00d16af0	split_fixable	agree_pdb
+00e1f520	split_fixable	agree_pdb
+012d6bf0	agree_unverified	agree_pdb
+00f06370	standin	agree_pdb
+00d9d8f0	standin	agree_pdb
