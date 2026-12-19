@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 9990 landed candidate objects
+orphan check: symbol cache 9990 hits, 0 compiled ($S/orphan_cache)
+  ??_GCEventBase@NEntityEvents@@UAEPAXI@Z: 35 landed objects define or reference it, 35 not cleared
+  ??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateCombat@CAIStateGroup_ScorpionKing@@IAEXXZ: 1 landed objects define or reference it, 1 not cleared

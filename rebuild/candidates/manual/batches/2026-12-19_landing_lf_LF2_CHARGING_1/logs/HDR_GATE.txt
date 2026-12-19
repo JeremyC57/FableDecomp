@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/97/NEntityEventsCEventCreatureCharging_scalardeletingdestructor_0097c740_test.cpp: new local class Event (no shared header)

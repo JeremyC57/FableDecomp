@@ -1,0 +1,3 @@
+??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z
+?UpdateCombat@CAIStateGroup_ScorpionKing@@IAEXXZ

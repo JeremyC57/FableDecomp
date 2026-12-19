@@ -416812,6 +416812,13 @@ $catalog = @(
         TestSource = '00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard2_Main_00cf0d20_test.cpp'
         PassPattern = '00cf0d20_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0097c740'
+        Module = 'NEntityEvents::CEventCreatureCharging'
+        Source = '00/97/NEntityEventsCEventCreatureCharging_scalardeletingdestructor_0097c740.cpp'
+        TestSource = '00/97/NEntityEventsCEventCreatureCharging_scalardeletingdestructor_0097c740_test.cpp'
+        PassPattern = '0097c740_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

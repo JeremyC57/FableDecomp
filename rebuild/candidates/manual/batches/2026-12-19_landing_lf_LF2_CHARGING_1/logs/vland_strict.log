@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0097c740   RELOCATION_MATCH PASS   scalar deleting destructor
+0097bda0   WARN RELOC_NAME: ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z -> 0091f990 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+0097bda0   RELOCATION_MATCH PASS   UpdateCombat
+0057a502   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  0097c740 RELOCATION_MATCH NEntityEvents::CEventCreatureCharging::??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z
+  0097bda0 RELOCATION_MATCH CAIStateGroup_ScorpionKing::?UpdateCombat@CAIStateGroup_ScorpionKing@@IAEXXZ
+  0057a502 RELOCATION_MATCH NEntityEvents::CEventBase::??_GCEventBase@NEntityEvents@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+0097bda0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0097bda0.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 OK notes 0
+  0 OK 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (29)
+0097bda0.obj ??_7CEventCreatureCharging@NEntityEvents@@6B@ retail 012989d4 slots 5 OK notes 0
+  0 OK 0097c740 ??_ECEventCreatureCharging@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

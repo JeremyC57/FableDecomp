@@ -31505,3 +31505,6 @@ address	symbol	status	leaf_given
 0041cf1f	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z	RELOCATION_MATCH	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z
 0041cf33	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z	RELOCATION_MATCH	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z
 0041cf40	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	RELOCATION_MATCH	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ
+0097c740	??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z
+0097bda0	?UpdateCombat@CAIStateGroup_ScorpionKing@@IAEXXZ	RELOCATION_MATCH	?UpdateCombat@CAIStateGroup_ScorpionKing@@IAEXXZ
+0057a502	??_GCEventBase@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventBase@NEntityEvents@@UAEPAXI@Z

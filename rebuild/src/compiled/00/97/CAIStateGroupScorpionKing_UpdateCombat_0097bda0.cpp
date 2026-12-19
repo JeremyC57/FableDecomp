@@ -79,6 +79,11 @@
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
+// LF2_CHARGING_1: the event's ~CEventCreatureCharging / ~CEventBase are inline and empty in retail (its deleting destructor 0x0097C740, emitted
+//   by this unit, calls neither), so the opt-in below gives the inline forms.
+// Inline-budget: the opt-in's class-scoped optimize("s") region around NEntityEvents::CEventBase is the lever for the ??_GCEventBase copy
+//   (row device, not retail: IDENTICAL to the home 0x0057A502; see the header).
+#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CAIStateGroup_ScorpionKing.h"

@@ -1230,7 +1230,6 @@ _puts	00bfeaf2	00565360
 ?AllocateInsertNode_0057929a@@YGPAUInsertNode_0057929a@@K@Z	00578f1a	0057929a
 ?InsertRange@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1ABUSTag_00579786@@@Z	005794c3	00579786
 ?helper@@YGPAUEWeaponClass@@PAUVec@@PAUTemp@@@Z	00579ef5	00579f8a
-??_7CEventBase@@6B@	0124f2c4	0057a502
 ?GetMoralityPercentage@CTCHeroStats@@QBEMXZ	0057a690	0057a6b8
 ?erase@CHousePositionVector@@QAEPAUCHousePosition@@PAU2@@Z	0057fd32	0057adf7
 ?clear_0057f5e1@CThingList@@QAEXXZ	0057f5e1	0057ae53

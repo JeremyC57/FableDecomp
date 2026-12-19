@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0057a502	agree_std	->	agree_pdb	1	??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+MOVE	0097c740	-	->	agree_pdb	1	??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z
+MOVE	0124f2c4	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

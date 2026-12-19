@@ -14,16 +14,30 @@ namespace NEntityEvents {
 enum EEventType;                                                         // MS forward enum
 #ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
 #define FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
+#ifdef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
+// Fidelity: row device, not retail (kit LF2_CHARGING_1). VC7.1 compiles a class's implicit deleting destructor under the optimise state
+// at the class definition. Retail's 0x0097BDA0 unit emitted a speed-form ??_GCEventBase that the linker dropped for the home 0x0057A502
+// (29 bytes, `pop ecx`, a size-mode unit). This region makes our copy that home's body (comdat_cmp IDENTICAL), so the link-first gate
+// holds. It covers CEventBase only: ??_GCEventCreatureCharging 0x0097C740 keeps the speed form (`add esp,4`), as retail has it.
+#pragma optimize("s", on)
+#endif
 class CEventBase {
 public:
     CEventBase() : WorldFrame(0) { }
     virtual ~CEventBase();                                               // slot 0
+#ifdef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
+    virtual EEventType GetType() const = 0;                              // slot 1: retail vtable 0x0124F2C4 slot 1 is _purecall 0x00BFEA08
+#else
     virtual EEventType GetType() const;                                  // slot 1
+#endif
     virtual void OnAdd(const CTCEntityEvents& events);                   // slot 2
     virtual long GetLifeTime() const;                                    // slot 3
     virtual bool IsReadyToDie() const;                                   // slot 4
     long WorldFrame;                                                     // +0x04
 };
+#ifdef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
+#pragma optimize("", on)
+#endif
 #endif
 class CEventCreatureCharging : public CEventBase {
 public:
@@ -32,5 +46,15 @@ public:
     virtual EEventType GetType() const;
 };
 } // namespace NEntityEvents
-FABLE_STATIC_ASSERT(sizeof(NEntityEvents::CEventCreatureCharging) == 8);
+FABLE_STATIC_ASSERT_AT(35, sizeof(NEntityEvents::CEventCreatureCharging) == 8);   // pinned at its HEAD line (kit LF2_CHARGING_1)
+#ifdef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
+// Opt-in (row 0x0097BDA0, kit LF2_CHARGING_1): both destructors inline and empty, as retail has them. The deleting destructor
+// 0x0097C740 (??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z, 31 bytes) only stores the CEventBase vtable 0x0124F2C4 and frees the
+// object; it calls no ~CEventCreatureCharging / ~CEventBase. These are inline definitions of the destructors the class declares. The
+// includer must take CEventBase from this header (FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED not set before it), as 0x0097BDA0 and
+// 0x0057A502 do. The includer's own optimize pragmas are reset by the region above (`optimize("", on)`), so a size-mode includer
+// restates its pragma after the include.
+inline NEntityEvents::CEventBase::~CEventBase() { }
+inline NEntityEvents::CEventCreatureCharging::~CEventCreatureCharging() { }
+#endif
 #endif // FABLE_ENGINE_NENTITYEVENTS_CEVENTCREATURECHARGING_H

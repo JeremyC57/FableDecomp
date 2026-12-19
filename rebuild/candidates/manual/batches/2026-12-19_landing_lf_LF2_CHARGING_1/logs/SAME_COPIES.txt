@@ -1,0 +1,5 @@
+SAME	0x0097C740 new self (pickany) v 0x0057A502 (pickany): ??_GCEventCreatureCharging@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0057A502 new self (pickany) v 0x007B3120 (pickany): ??_GCEventBase@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0057A502 new self (pickany) v 0x009041A0 (pickany): ??_GCEventBase@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0057A502 new self (pickany) v 0x0097BDA0 (pickany): ??_GCEventBase@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x0057A502 new self (pickany) v 0x0097C740 (pickany): ??_GCEventBase@NEntityEvents@@UAEPAXI@Z [comdat_cmp IDENTICAL]
