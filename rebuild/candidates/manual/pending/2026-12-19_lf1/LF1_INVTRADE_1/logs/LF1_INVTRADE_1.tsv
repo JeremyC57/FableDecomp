@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0059b6bc	LF1	respell	X_self	self_other	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6bc	
+0059b6c2	LF1	respell	X_self	self_other	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6c2	
+0059b6c8	LF1	respell	X_self	self_other	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6c8	
+0059b6ce	LF1	respell	X_self	self_other	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6ce	
+0059b6d4	LF1	respell	X_self	self_other	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6d4	
+0059b6da	LF1	respell	X_self	self_other	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6da	

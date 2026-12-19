@@ -1,0 +1,257 @@
+diff --git a/rebuild/include/engine/CTCInventoryTrade.h b/rebuild/include/engine/CTCInventoryTrade.h
+index c583bbe689..dd13e026ff 100644
+--- a/rebuild/include/engine/CTCInventoryTrade.h
++++ b/rebuild/include/engine/CTCInventoryTrade.h
+@@ -81,6 +81,18 @@ public:
+     void ApplyHairCard(const CHairCardDef& hairCard);                              // 0x0059D9C2 QAEXABVCHairCardDef@@@Z
+     void ApplyTattooCard(long itemDefIndex);                                       // 0x005AD305 QAEXJ@Z
+     void RefreshDescriptions();                                                    // 0x005AE6AF QAEXXZ
++#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++    // Opt-in (LF1 link-first, 2026-12-19, rows 0x0059B6BC..0x0059B6DA): Ego_r.pdb (0x00607D8A..0x00607DA8, 6 bytes apart, as retail) and
++    // FableWin.pdb ?Get<Sell|Buy|Wanted>Item<Icon|Description>String@CTCInventoryTrade@@SIABVCCharString@@XZ (public static), out of line in
++    // the trade TU, each returning one of the TU's anonymous-namespace UI name strings (SELL_ITEM_ICON_STRING 0x013B8B88 ..). Declarations only.
++public:
++    static const CCharString& FABLE_FASTCALL GetSellItemIconString();             // 0x0059B6BC
++    static const CCharString& FABLE_FASTCALL GetSellItemDescriptionString();      // 0x0059B6C2
++    static const CCharString& FABLE_FASTCALL GetBuyItemIconString();              // 0x0059B6C8
++    static const CCharString& FABLE_FASTCALL GetBuyItemDescriptionString();       // 0x0059B6CE
++    static const CCharString& FABLE_FASTCALL GetWantedItemIconString();           // 0x0059B6D4
++    static const CCharString& FABLE_FASTCALL GetWantedItemDescriptionString();    // 0x0059B6DA
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+     virtual void RemoveItemFromInventory(long itemDefIndex, long count);           // slot 79 0x0059C747 (UAEXJJ@Z override)
+ #endif
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp
+index 13dc09b1b6..9d9041acd0 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemDescriptionString_0059b6ce.cpp
+@@ -1,5 +1,29 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryTrade::GetBuyItemDescriptionString() -- returns the trade TU's anonymous-namespace UI name string BUY_ITEM_DESC_STRING
++// Leaf: ?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6CE, 6 bytes: mov eax,0013B8B80h ; ret
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
++//   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
++//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
++// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of BUY_ITEM_DESC_STRING), which this row cannot name,
++//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryTrade.h"
++
++const CCharString& __fastcall CTCInventoryTrade::GetBuyItemDescriptionString()
+ {
+-    return 20679552;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B80);
++}
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp
+index 3f7d2aa0fa..714c0855ad 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetBuyItemIconString_0059b6c8.cpp
+@@ -1,5 +1,29 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryTrade::GetBuyItemIconString() -- returns the trade TU's anonymous-namespace UI name string BUY_ITEM_ICON_STRING
++// Leaf: ?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6C8, 6 bytes: mov eax,0013B8B8Ch ; ret
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
++//   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
++//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
++// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of BUY_ITEM_ICON_STRING), which this row cannot name,
++//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryTrade.h"
++
++const CCharString& __fastcall CTCInventoryTrade::GetBuyItemIconString()
+ {
+-    return 20679564;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B8C);
++}
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp
+index bd96523457..65e8dfe257 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemDescriptionString_0059b6c2.cpp
+@@ -1,5 +1,29 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryTrade::GetSellItemDescriptionString() -- returns the trade TU's anonymous-namespace UI name string SELL_ITEM_DESC_STRING
++// Leaf: ?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6C2, 6 bytes: mov eax,0013B8B7Ch ; ret
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
++//   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
++//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
++// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of SELL_ITEM_DESC_STRING), which this row cannot name,
++//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryTrade.h"
++
++const CCharString& __fastcall CTCInventoryTrade::GetSellItemDescriptionString()
+ {
+-    return 20679548;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B7C);
++}
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp
+index 1fe97aa7ce..73d490e143 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetSellItemIconString_0059b6bc.cpp
+@@ -1,5 +1,29 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryTrade::GetSellItemIconString() -- returns the trade TU's anonymous-namespace UI name string SELL_ITEM_ICON_STRING
++// Leaf: ?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6BC, 6 bytes: mov eax,0013B8B88h ; ret
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
++//   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
++//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
++// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of SELL_ITEM_ICON_STRING), which this row cannot name,
++//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryTrade.h"
++
++const CCharString& __fastcall CTCInventoryTrade::GetSellItemIconString()
+ {
+-    return 20679560;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B88);
++}
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp
+index 8a1c0efb44..b0d6d2403f 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemDescriptionString_0059b6da.cpp
+@@ -1,5 +1,29 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryTrade::GetWantedItemDescriptionString() -- returns the trade TU's anonymous-namespace UI name string WANTED_ITEM_DESC_STRING
++// Leaf: ?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6DA, 6 bytes: mov eax,0013B8B84h ; ret
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
++//   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
++//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
++// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of WANTED_ITEM_DESC_STRING), which this row cannot name,
++//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryTrade.h"
++
++const CCharString& __fastcall CTCInventoryTrade::GetWantedItemDescriptionString()
+ {
+-    return 20679556;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B84);
++}
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp
+index 781f9e6aea..787867af0d 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_GetWantedItemIconString_0059b6d4.cpp
+@@ -1,5 +1,29 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryTrade::GetWantedItemIconString() -- returns the trade TU's anonymous-namespace UI name string WANTED_ITEM_ICON_STRING
++// Leaf: ?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6D4, 6 bytes: mov eax,0013B8B90h ; ret
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
++//   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
++//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
++// Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of WANTED_ITEM_ICON_STRING), which this row cannot name,
++//   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_CTCINVENTORYTRADE_ITEMSTRINGS
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventoryTrade.h"
++
++const CCharString& __fastcall CTCInventoryTrade::GetWantedItemIconString()
+ {
+-    return 20679568;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B90);
++}

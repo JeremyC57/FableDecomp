@@ -1,0 +1,7 @@
+address	leaf
+0059b6bc	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6c2	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6c8	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6ce	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6d4	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ
+0059b6da	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ

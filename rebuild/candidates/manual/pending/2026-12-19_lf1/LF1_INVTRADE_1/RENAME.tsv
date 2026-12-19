@@ -1,0 +1,7 @@
+old	new	address	note
+?AddChildPrimitive@@YIHXZ	?GetSellItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6bc	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6c2	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetBuyItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6c8	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetBuyItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6ce	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetWantedItemIconString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6d4	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetWantedItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ	0059b6da	the self (respell_batch)
