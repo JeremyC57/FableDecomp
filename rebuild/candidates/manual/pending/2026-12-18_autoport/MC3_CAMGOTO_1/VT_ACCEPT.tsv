@@ -1,0 +1,3 @@
+address	verdict
+0084fcf0	GATE2 BAD (two placeholder self spellings in the vftables: slot 2 GetType 0x0084FD10 ?Get@T@@QAEHXZ and CSubComponentBase slot 1 Reset 0x0084FBF0 ?Hook@T@@QAEXXZ, NAME_FIXES.tsv; every other slot matches retail, the ??_G bytes EQ)
+008500b0	GATE2 BAD (two placeholder self spellings in the vftables: slot 2 GetType 0x0084FD10 ?Get@T@@QAEHXZ and CSubComponentBase slot 1 Reset 0x0084FBF0 ?Hook@T@@QAEXXZ, NAME_FIXES.tsv; every other slot matches retail, the ??_G bytes EQ)

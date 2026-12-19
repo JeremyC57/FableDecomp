@@ -1,0 +1,3 @@
+address	name	evidence
+0084fcf0	NCameraModes::CPhysicsTargetModelGoTo::CPhysicsTargetModelGoTo	MC3_CAMGOTO_1: stores vftable 0x01275918 (RTTI .?AVCPhysicsTargetModelGoTo@NCameraModes@@) over Owner / CameraManager; FableWin.pdb name (one PDB; arguments and ret 8 agree)
+008500b0	NCameraModes::CPhysicsTargetModelGoTo::scalardeletingdestructor	MC3_CAMGOTO_1: slot 3 of vftable 0x01275918 (RTTI .?AVCPhysicsTargetModelGoTo@NCameraModes@@); FableWin.pdb ??_ECPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z (the ??_G alias)
