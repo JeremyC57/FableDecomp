@@ -1,0 +1,14 @@
+start	length	name	evidence
+00c0f450	8	PKCTRList<CUnprovenListItem_012b2308>::GetLast	MC4_LIBPK_1: table 0x012B2308 (and the concrete lists 0x012B23F0 / 0x012B2518) slot 12; 8 bytes to the ret / jmp, then int3 padding
+00c0f460	8	PKCTRList<CUnprovenListItem_012b2308>::GetItemByIndex	MC4_LIBPK_1: table 0x012B2308 (and the concrete lists 0x012B23F0 / 0x012B2518) slot 13; 8 bytes to the ret / jmp, then int3 padding
+00c0f470	8	PKCTRList<CUnprovenListItem_012b2308>::Reserve	MC4_LIBPK_1: table 0x012B2308 (and the concrete lists 0x012B23F0 / 0x012B2518) slot 14; 8 bytes to the ret / jmp, then int3 padding
+00c0f480	8	PKCTRList<CUnprovenListItem_012b2308>::GetCount	MC4_LIBPK_1: table 0x012B2308 (and the concrete lists 0x012B23F0 / 0x012B2518) slot 15; 8 bytes to the ret / jmp, then int3 padding
+00c29dd0	40	CSoundEventGroup::Set3DPosition	MC4_LIBPK_1: table 0x012B40A4 slot 5; 40 bytes to the ret / jmp, then int3 padding
+00c29e00	47	CSoundEventGroup::SetPositionParameters	MC4_LIBPK_1: table 0x012B40A4 slot 6; 47 bytes to the ret / jmp, then int3 padding
+00c29e30	40	CSoundEventGroup::ApplyPan	MC4_LIBPK_1: table 0x012B40A4 slot 7; 40 bytes to the ret / jmp, then int3 padding
+00c29e60	8	CSoundEventGroup::GetPosition	MC4_LIBPK_1: table 0x012B40A4 slot 9; 8 bytes to the ret / jmp, then int3 padding
+00c29ea0	8	CSoundEventGroup::GetPlaybackKind	MC4_LIBPK_1: table 0x012B40A4 slot 10; 8 bytes to the ret / jmp, then int3 padding
+00c29e70	40	CSoundEventGroup::QueryPlaying	MC4_LIBPK_1: table 0x012B40A4 slot 11; 40 bytes to the ret / jmp, then int3 padding
+00c35470	3	CVirtualPlayer::SetGain	MC4_LIBPK_1: table 0x012B37DC slot 1; 3 bytes to the ret / jmp, then int3 padding
+00c35480	3	CVirtualPlayer::SetDistance	MC4_LIBPK_1: table 0x012B37DC slot 6; 3 bytes to the ret / jmp, then int3 padding
+00c35490	3	CVirtualPlayer::SetRecord	MC4_LIBPK_1: table 0x012B37DC slot 7; 3 bytes to the ret / jmp, then int3 padding

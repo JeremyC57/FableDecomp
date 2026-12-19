@@ -1,0 +1,2 @@
+address	landed_spelling	proven_spelling	binder	note
+00c0f440	?GetFirst_00c0f440@CVtable_012b2308@@UAEPAXXZ	?GetFirst@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@XZ	-	descriptive respell, not PDB-proven: 0x012B2308 is a 28th PKCTRList<T> instance (slots 0..3 _purecall, slot 4 deleting dtor, slots 11..15 the five forwarders 0x2C/0x30/0x24/0x10/0x28); slot 11 is GetFirst as in the 27 landed instances; this kit lands slots 12..15 under the template spelling

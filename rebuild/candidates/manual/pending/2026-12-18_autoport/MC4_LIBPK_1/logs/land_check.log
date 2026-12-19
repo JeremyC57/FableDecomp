@@ -1,0 +1,77 @@
+[gate_slot] slot 1 04:07:44 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_p3_root/rebuild/candidates/manual/pending/2026-12-19_mc4/MC4_LIBPK_1 $S/p8_mc4/gate/MC4_LIBPK_1
+[step 0] 04:07:44 +0s
+[step 0b] 04:07:52 +8s
+[step 0e] 04:07:52 +8s
+header snapshot: 26 staged sources / tests (26 new); HDR_AS_HEAD 0 rows
+[step 1] 04:07:53 +9s
+include_gate: 0 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 26 file(s)
+placeholder_gate: 26 staged files, 0 new placeholder identifiers
+[step 1e] 04:07:53 +9s
+header policy: 26 staged sources / tests, 0 gained warnings, 21 notes (HDR_GATE.txt)
+[step 1b] 04:07:54 +10s
+catalog edits 0
+oracle edits 0
+rows: 13; owners: 0
+[step 2] 04:07:54 +10s
+catalog 13 manifest 13 oracle 13
+bounds added 13
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 04:07:58 +14s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 13 replaced (in-place rows) 0
+descriptive lines added/replaced 13 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1029, now 1029; widened or new 0
+respelt selves 13; descriptive lines left on an old spelling 0
+[step 3d] 04:07:59 +15s
+orphan check: 0 symbols lose their last address
+[step 3b] 04:07:59 +15s
+# residual binders: 0
+[step 4] 04:07:59 +15s
+regrade 13 / 13 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 04:08:08 +24s
+[step 4w] 04:08:08 +24s
+datum witnesses: none
+[step 4p] 04:08:08 +24s
+einit proc anchors: none; einit thunks: none
+[step 5] 04:08:08 +24s
+00c0f450 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f460 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f470 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c0f480 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c29dd0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c29e00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c29e30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c29e60 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c29ea0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c29e70 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c35470 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c35480 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00c35490 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 0 NOADDR 0 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 0 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 04:08:17 +33s
+vtgate2: 0 objects with a vftable, 0 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 04:08:17 +33s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 13 new selves (orphan cache census)
+strong-definition pre-check: 13 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 13 new selves (0 homes define no copy, 0 anonymous-namespace), 256 candidate objects read (100 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 04:09:10 +86s
+option S: the row link drops the parent objects 
+link: 13 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 04:09:10 +86s
+[step 7d] 04:09:10 +86s
+[step 7b] 04:09:10 +86s
+[step 8] 04:09:10 +86s
+moves 13 expected 13
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 04:09:20 +96s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 04:09:20 +96s
+[step end] 04:09:20 +96s
+steps (s): 0=8 0b=0 0e=1 1=0 1e=1 1b=0 2=4 3=1 3d=0 3b=0 4=9 4b=0 4w=0 4p=0 5=9 6=0 6b=53 7=0 7c=0 7d=0 7b=0 8=10 9=0 10=0 total=96
+KIT_MC4_LIBPK_1_GATES_PASS
