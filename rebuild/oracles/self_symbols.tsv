@@ -19967,9 +19967,9 @@ address	symbol	status	leaf_given
 00abc040	?WriteToFile@C3DMeshFileUniqueVerticesChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
 00abc080	?CountVertices@C3DMeshFileSubMeshChunk@@QBEKXZ	RELOCATION_MATCH	CountVertices@C3DMeshFileSubMeshChunk
 00abc1b0	?CountTriangles@C3DMeshFileSubMeshChunk@@QBEKXZ	RELOCATION_MATCH	CountTriangles@C3DMeshFileSubMeshChunk
-00abc370	?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ	MATCH	GetList
+00abc370	?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ	MATCH	?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ
 00abc390	?WriteToFile@C3DMeshFilePrimitiveChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	WriteToFile
-00abc420	?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ	MATCH	GetList
+00abc420	?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ	MATCH	?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ
 00abc440	?GetList@C3DMeshFileTrianglesChunk@@QBEPBVC3DTriangle2@@XZ	MATCH	GetList
 00abc650	??0C3DMeshFileGroupChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFileGroupChunk@
 00abc6e0	?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ	RELOCATION_MATCH	?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ
@@ -20055,8 +20055,8 @@ address	symbol	status	leaf_given
 00ac3bd0	?LoadBinary@C3DClothPrimitive@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	LoadBinary
 00ac3e00	??0C3DClothPrimitive@@QAE@PBVC3DMeshFileClothChunk@@@Z	RELOCATION_MATCH	??0C3DClothPrimitive
 00ac4070	?SetBoneIndex@C3DGroup2@@QAEXJ@Z	MATCH	?SetBoneIndex@C3DGroup2@@QAEXJ@Z
-00ac4080	?GetList@GroupChunk8@@QAEPAXXZ	MATCH	GetList
-00ac40a0	?GetList@GroupChunk8@@QAEPAXXZ	MATCH	GetList
+00ac4080	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ	MATCH	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
+00ac40a0	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ	MATCH	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ
 00ac40c0	??0C3DGroup2@@QAE@XZ	MATCH	??0C3DGroup2@
 00ac4150	??0C3DGroup2@@QAE@ABVC3DMeshFileGroupChunk@@@Z	RELOCATION_MATCH	??0C3DGroup2
 00ac41d0	?Resize@CSimulationTable_00ac41d0@@QAEXK@Z	RELOCATION_MATCH	Resize

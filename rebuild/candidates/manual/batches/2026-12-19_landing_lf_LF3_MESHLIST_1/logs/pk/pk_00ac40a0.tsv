@@ -1,0 +1,3 @@
+# leaf ?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEPBVC3DVertexBlend2@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ

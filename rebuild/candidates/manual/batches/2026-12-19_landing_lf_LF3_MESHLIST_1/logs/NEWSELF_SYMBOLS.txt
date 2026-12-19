@@ -1,0 +1,4 @@
+?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ
+?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ
+?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
+?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ

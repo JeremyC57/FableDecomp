@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ac4080   WARN STANDIN_LEAF ?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ (catalog C3DMeshFileGroupChunk::GetList; names another function)
+00ac4080   MATCH            PASS   GetList
+00ac40a0   WARN STANDIN_LEAF ?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ (catalog C3DMeshFileGroupChunk::GetList; names another function)
+00ac40a0   MATCH            PASS   GetList
+
+WINS: 2
+  00ac4080 MATCH C3DMeshFileGroupChunk::?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
+  00ac40a0 MATCH C3DMeshFileGroupChunk::?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00abc370   MATCH            PASS   GetList
+00abc420   WARN STANDIN_LEAF ?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ (catalog C3DMeshFileGroupChunk::GetList; names another function)
+00abc420   MATCH            PASS   GetList
+
+WINS: 2
+  00abc370 MATCH C3DMeshFileGroupChunk::?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ
+  00abc420 MATCH C3DMeshFileGroupChunk::?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ

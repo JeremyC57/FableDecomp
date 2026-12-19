@@ -1,0 +1,2 @@
+00abc420.obj : error LNK2005: "public: void * __thiscall C3DMeshFileGroupChunk::GetList(void)" (?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ) already defined in 00abc370.obj
+00ac40a0.obj : error LNK2005: "public: void * __thiscall GroupChunk8::GetList(void)" (?GetList@GroupChunk8@@QAEPAXXZ) already defined in 00ac4080.obj

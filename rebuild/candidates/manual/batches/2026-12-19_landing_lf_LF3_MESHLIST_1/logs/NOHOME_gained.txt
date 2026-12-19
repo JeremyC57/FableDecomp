@@ -1,0 +1,8 @@
+00abc370	?begin@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEPBVC3DVertexBlend2@@XZ	listed: unbooked, unreached
+00abc370	?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00abc420	?begin@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QBEPBVC3DVertex2@@XZ	listed: unbooked, unreached
+00abc420	?size@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00ac4080	?begin@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@XZ	listed: unbooked, unreached
+00ac4080	?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00ac40a0	?begin@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEPBVC3DVertexBlend2@@XZ	listed: unbooked, unreached
+00ac40a0	?size@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
