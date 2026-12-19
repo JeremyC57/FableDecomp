@@ -1,0 +1,19 @@
+start	length	name	evidence
+00d0b2d0	145	NScript::CQ_BanditCampBossBattleScript::CCROWDBANDITS::Alloc	MC3_ENTITY_1: bound by the landed script Main 0x00D038E0 ("CROWDBANDITS" binding); 145 bytes to the ret, int3 padding to the next start
+00d0b370	4	NScript::CQ_BanditCampBossBattleScript::CCROWDBANDITS::GetParentScript	MC3_ENTITY_1: slot 3 of entity vtable 0x012C95F0; 4 bytes to the ret, int3 padding to the next start
+00d0b380	60	NScript::CQ_BanditCampBossBattleScript::CCROWDBANDITS::OnPredicateFail	MC3_ENTITY_1: slot 5 of entity vtable 0x012C95F0; 60 bytes to the ret, int3 padding to the next start
+00d407c0	145	NScript::CQ_GuildTrainingScript::CSpeedFriend::Alloc	MC3_ENTITY_1: bound by the landed CQ_GuildTrainingScript::Main ("SpeedFriend" binding); 145 bytes to the ret, int3 padding to the next start
+00d40860	4	NScript::CQ_GuildTrainingScript::CSpeedFriend::GetParentScript	MC3_ENTITY_1: slot 3 of entity vtable 0x012CDF28; 4 bytes to the ret, int3 padding to the next start
+00d40870	1	NScript::CQ_GuildTrainingScript::CSpeedFriend::Init	MC3_ENTITY_1: slot 2 of entity vtable 0x012CDF28; 1 bytes to the ret, int3 padding to the next start
+00d40880	1	NScript::CQ_GuildTrainingScript::CSpeedFriend::OnPredicateFail	MC3_ENTITY_1: slot 5 of entity vtable 0x012CDF28; 1 bytes to the ret, int3 padding to the next start
+00e5b2d0	145	NScript::CV_BeggarAndChildScript::CBeggarBully::Alloc	MC3_ENTITY_1: bound by the landed CV_BeggarAndChildScript::Main 0x00E57E60 ("BeggarBully" binding); 145 bytes to the ret, int3 padding to the next start
+00e5b370	4	NScript::CV_BeggarAndChildScript::CBeggarBully::GetParentScript	MC3_ENTITY_1: slot 3 of entity vtable 0x012E6C1C; 4 bytes to the ret, int3 padding to the next start
+00e5b380	1	NScript::CV_BeggarAndChildScript::CBeggarBully::Init	MC3_ENTITY_1: slot 2 of entity vtable 0x012E6C1C; 1 bytes to the ret, int3 padding to the next start
+00ea4ff0	145	NScript::CV_LostTraderScript::CLostTraderBrother::Alloc	MC3_ENTITY_1: bound by the landed CV_LostTraderScript::Main ("LostTraderBrother" binding); 145 bytes to the ret, int3 padding to the next start
+00ea5090	4	NScript::CV_LostTraderScript::CLostTraderBrother::GetParentScript	MC3_ENTITY_1: slot 3 of entity vtable 0x012EE034; 4 bytes to the ret, int3 padding to the next start
+00ecc960	145	NScript::CV_SickChildScript::CTalkingTrader2::Alloc	MC3_ENTITY_1: bound by the landed CV_SickChildScript::Main ("TalkingTrader2" binding); 145 bytes to the ret, int3 padding to the next start
+00ecca00	4	NScript::CV_SickChildScript::CTalkingTrader2::GetParentScript	MC3_ENTITY_1: slot 3 of entity vtable 0x012F2348; 4 bytes to the ret, int3 padding to the next start
+00ed16e0	145	NScript::CV_SingingStonesScript::CManWithDoorName::Alloc	MC3_ENTITY_1: bound by the landed CV_SingingStonesScript::Main 0x00ED10A0 ("ManWithDoorName" binding); 145 bytes to the ret, int3 padding to the next start
+00ed1780	4	NScript::CV_SingingStonesScript::CManWithDoorName::GetParentScript	MC3_ENTITY_1: slot 3 of entity vtable 0x012F2C98; 4 bytes to the ret, int3 padding to the next start
+00ed1790	20	NScript::CV_SingingStonesScript::CManWithDoorName::Init	MC3_ENTITY_1: slot 2 of entity vtable 0x012F2C98; 20 bytes to the ret, int3 padding to the next start
+00ed39a0	40	NScript::CV_SingingStonesScript::Alloc	MC3_ENTITY_1: referenced by the script registration (missing109); 40 bytes to the last ret, int3 padding to the next 16-byte start

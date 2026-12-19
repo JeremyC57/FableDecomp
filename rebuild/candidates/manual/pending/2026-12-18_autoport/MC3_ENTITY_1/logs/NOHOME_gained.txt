@@ -1,0 +1,30 @@
+00d0b2d0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00d0b2d0	??0CCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d0b2d0	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d0b2d0	??_GCCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z	booked addr EQ (00d0b3c0, reached)
+00d0b2d0	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, reached)
+00d407c0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00d407c0	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d407c0	??0CSpeedFriend@CQ_GuildTrainingScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d407c0	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, reached)
+00d407c0	??_GCSpeedFriend@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z	booked addr EQ (00d40890, reached)
+00e5b2d0	??0CBeggarBully@CV_BeggarAndChildScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e5b2d0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00e5b2d0	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e5b2d0	??_GCBeggarBully@CV_BeggarAndChildScript@NScript@@UAEPAXI@Z	booked addr EQ (00e5b390, reached)
+00e5b2d0	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, reached)
+00ea4ff0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00ea4ff0	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ea4ff0	??0CLostTraderBrother@CV_LostTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ea4ff0	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, reached)
+00ea4ff0	??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z	booked addr EQ (00ea5130, reached)
+00ecc960	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00ecc960	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ecc960	??0CTalkingTrader2@CV_SickChildScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ecc960	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, reached)
+00ecc960	??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z	booked addr EQ (00ecca10, reached)
+00ed16e0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00ed16e0	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ed16e0	??0CManWithDoorName@CV_SingingStonesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00ed16e0	??_GCEntityScriptBase@@UAEPAXI@Z	booked addr EQ (00cdebf0, reached)
+00ed16e0	??_GCManWithDoorName@CV_SingingStonesScript@NScript@@UAEPAXI@Z	booked addr EQ (00ed17b0, reached)

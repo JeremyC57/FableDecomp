@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	??_7CCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@6B@	012c95f0	00d0b2d0	MC3_ENTITY_1: the entity vftable this Alloc stores (no RTTI in retail; like ??_7CBH_GangDeputy1 0x012CA554 witness 0x00D15FC0)
+add	??_7CSpeedFriend@CQ_GuildTrainingScript@NScript@@6B@	012cdf28	00d407c0	MC3_ENTITY_1: the entity vftable this Alloc stores (no RTTI in retail; like ??_7CBH_GangDeputy1 0x012CA554 witness 0x00D15FC0)
+add	??_7CBeggarBully@CV_BeggarAndChildScript@NScript@@6B@	012e6c1c	00e5b2d0	MC3_ENTITY_1: the entity vftable this Alloc stores (no RTTI in retail; like ??_7CBH_GangDeputy1 0x012CA554 witness 0x00D15FC0)
+add	??_7CLostTraderBrother@CV_LostTraderScript@NScript@@6B@	012ee034	00ea4ff0	MC3_ENTITY_1: the entity vftable this Alloc stores (no RTTI in retail; like ??_7CBH_GangDeputy1 0x012CA554 witness 0x00D15FC0)
+add	??_7CTalkingTrader2@CV_SickChildScript@NScript@@6B@	012f2348	00ecc960	MC3_ENTITY_1: the entity vftable this Alloc stores (no RTTI in retail; like ??_7CBH_GangDeputy1 0x012CA554 witness 0x00D15FC0)
+add	??_7CManWithDoorName@CV_SingingStonesScript@NScript@@6B@	012f2c98	00ed16e0	MC3_ENTITY_1: the entity vftable this Alloc stores (no RTTI in retail; like ??_7CBH_GangDeputy1 0x012CA554 witness 0x00D15FC0)
