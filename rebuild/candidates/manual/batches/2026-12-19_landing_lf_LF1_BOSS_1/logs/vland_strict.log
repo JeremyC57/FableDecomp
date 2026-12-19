@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007aed40   MATCH            PASS   Getter_007aed40
+
+WINS: 1
+  007aed40 MATCH CTCBoss::?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ

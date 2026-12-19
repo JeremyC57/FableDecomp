@@ -46159,3 +46159,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	00a635e0	009e2ba0
 ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10
 ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	00a61fb0
+?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	007aed40	007aed40
