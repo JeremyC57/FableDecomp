@@ -415434,6 +415434,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /TC /Gr'
         PassPattern = '00ca3150_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0054d170'
+        Module = 'NUISystem::CFrontEndList'
+        Source = '00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170.cpp'
+        TestSource = '00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp'
+        PassPattern = '0054d170_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

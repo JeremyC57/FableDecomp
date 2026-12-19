@@ -1,0 +1,1 @@
+?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

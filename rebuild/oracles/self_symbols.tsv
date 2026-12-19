@@ -31291,3 +31291,4 @@ address	symbol	status	leaf_given
 00548f40	?ChangeState@CTextSlider@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CTextSlider@NUISystem@@UAEXK@Z
 00d9d650	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z
 00ca3150	@floor1_inverse1@8	RELOCATION_MATCH	@floor1_inverse1@8
+0054d170	?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0054d170	-	->	agree_pdb	1	?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

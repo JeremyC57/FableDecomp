@@ -1,0 +1,9 @@
+selection	2	2	same
+size	137	137	same
+value	0	0	same
+bytes	a4029cd24b6c169d9cf4dbb38f31fbb3e9e9f014	a4029cd24b6c169d9cf4dbb38f31fbb3e9e9f014	same
+relocs	3	3	same
+  reloc	+43	type 20	??0CUIState@NUISystem@@QAE@XZ
+  reloc	+53	type 20	??0CUIState@NUISystem@@QAE@ABV01@@Z
+  reloc	+69	type 20	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCUIState@NUISystem@@@2@@Z
+IDENTICAL

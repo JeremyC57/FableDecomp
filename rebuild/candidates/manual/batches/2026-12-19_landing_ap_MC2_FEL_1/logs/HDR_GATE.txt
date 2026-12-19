@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp: gains SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+NOTE	rebuild/tests/00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp: gains SHARED_HEADER_AVAILABLE CFrontEndList (engine/CFrontEndList.h)
+NOTE	rebuild/tests/00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp: gains SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+NOTE	rebuild/tests/00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp: new local class CCP (no shared header)
+NOTE	rebuild/tests/00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp: new local class CComponent (no shared header)
+NOTE	rebuild/tests/00/54/NUISystemCFrontEndList_AddScrollingChildAndSetOffsets_0054d170_test.cpp: new local class CUIState (no shared header)

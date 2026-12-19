@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0054d170   RELOCATION_MATCH PASS   AddScrollingChildAndSetOffsets
+
+WINS: 1
+  0054d170 RELOCATION_MATCH NUISystem::CFrontEndList::?AddScrollingChildAndSetOffsets@CFrontEndList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
