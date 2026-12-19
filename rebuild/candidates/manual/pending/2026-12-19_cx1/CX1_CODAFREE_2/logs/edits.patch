@@ -1,0 +1,638 @@
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp
+index 9429adc510..8f523177b4 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c33170.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c33120(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c33120();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp
+index 925baff336..cd550895e6 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c600.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3c5c0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3c5c0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
+index c35f409a68..7b14b9e6be 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3c810.cpp
+@@ -3,12 +3,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c331a0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c331a0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cb00.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cb00.cpp
+index 2cf6e9fecc..0f62af4cbf 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cb00.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cb00.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3caa0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3caa0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cbb0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cbb0.cpp
+index f0d2478fb4..716caad6e7 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cbb0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cbb0.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3cb30(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3cb30();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp
+index 1741af7cb4..7126b3f032 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3cfc0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c3cf40(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c3cf40(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp
+index 2dcf6b31cb..9133a22b90 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e380.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3e2a0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3e2a0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e3e0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e3e0.cpp
+index 39b1dca32b..849d776dec 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e3e0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e3e0.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3e3c0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3e3c0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e4f0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e4f0.cpp
+index cacab82852..8cd59b1d53 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e4f0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3e4f0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c3e510(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c3e510(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
+index c5014d1590..6f9fd07fb4 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f090.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3f030(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3f030();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp
+index 8dc6ce22b0..79776b50df 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f360.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c3f380(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c3f380(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp
+index a1168dd7ef..a3780d6edc 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f690.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c3f680(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c3f680();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp
+index 8e9d5efcaf..733edd4363 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c3f7d0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c3f7f0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c3f7f0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp
+index ab89f9459f..c3ef3fb08c 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c449a0.cpp
+@@ -3,12 +3,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c3d0d0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c3d0d0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c54780.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c54780.cpp
+index 8e4c8517d2..c91940de10 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c54780.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c54780.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c54110(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c54110();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0.cpp
+index cbf5be6077..09969a1950 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554c0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c554e0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c554e0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554f0.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554f0.cpp
+index 0ab0e9b81d..c03e916bbf 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554f0.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c554f0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c55510(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c55510(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55520.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55520.cpp
+index c052b05c29..a1ae940497 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55520.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55520.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c55540(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c55540(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55550.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55550.cpp
+index c9796a3711..c457ce3ef4 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55550.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55550.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c55570(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c55570(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55580.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55580.cpp
+index 4815be237b..7034cca140 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55580.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55580.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c555a0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c555a0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c555b0.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c555b0.cpp
+index 43e5c94723..85e68ae72e 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c555b0.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c555b0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c555d0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c555d0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660.cpp
+index 00ef139aa8..8470fc691e 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55660.cpp
+@@ -3,12 +3,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c55130(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c55130(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp
+index 111209c269..0511d35e12 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c55820.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c557f0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c557f0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
+index 65242d450c..fb6d047947 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c565d0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c56370(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c56370(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp
+index 878defe400..dc06e97fdc 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57440.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c57410(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c57410();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp
+index f2ab1b1641..65c8e1475b 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c57d60.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c577b0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c577b0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp
+index 9843b65325..ffb88efd5f 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5edf0.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c5eca0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c5eca0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
+index 386da0d183..5b3575c315 100644
+--- a/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
++++ b/rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5ef40.cpp
+@@ -2,9 +2,9 @@
+ // Leaf: ?VecDel@T@@QAEPAXI@Z
+ struct T { void Dtor_00c5eef0(); void* VecDel(unsigned flags); };
+ void __cdecl operator delete(void* p);
+-void __cdecl AudioFree(void* block);            // 0x00C3C370 (audio free; retail calls it here, not operator delete)
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ void* T::VecDel(unsigned flags) {
+     this->Dtor_00c5eef0();
+-    if (flags & 1) AudioFree(this);
++    if (flags & 1) CodaFree(this);
+     return this;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp
+index aeb77eb8aa..32d0d6d637 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ac30.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c6ac20(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c6ac20(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
+index 7d924c34b9..8f903478bc 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ad90.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c6ac50(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c6ac50(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6d350.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6d350.cpp
+index bedb110d22..2cdf83141c 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6d350.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6d350.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c6cac0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c6cac0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6e1d0.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6e1d0.cpp
+index 1b1cda0231..4b2bccec4e 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6e1d0.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6e1d0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c6da30(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c6da30(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ecb0.cpp b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ecb0.cpp
+index c5c5dd737e..0d096efae0 100644
+--- a/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ecb0.cpp
++++ b/rebuild/src/compiled/00/c6/CLandscapeBackgroundPatch_vectordeletingdestructor_00c6ecb0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c6e780(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c6e780(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
+index d297772baa..2361f6b3c6 100644
+--- a/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
++++ b/rebuild/src/compiled/00/c7/CLandscapeBackgroundPatch_vectordeletingdestructor_00c71cd0.cpp
+@@ -4,12 +4,12 @@ class CLandscapeBackgroundPatch { public:
+ };
+ 
+ void __fastcall CLandscapeBackgroundPatch_dtor_00c71cf0(CLandscapeBackgroundPatch* self);
+-extern void free_engine(void* p);
++#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
+ 
+ void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+ {
+     CLandscapeBackgroundPatch_dtor_00c71cf0(self);
+     if (flags & 1)
+-        free_engine(self);
++        CodaFree(self);
+     return self;
+ }
+\ No newline at end of file
