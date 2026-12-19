@@ -58852,3 +58852,5 @@ address	name	length	bytes
 00c35470	CVirtualPlayer::SetGain	3	c20800
 00c35480	CVirtualPlayer::SetDistance	3	c20400
 00c35490	CVirtualPlayer::SetRecord	3	c20400
+00558d10	NUISystem::CNavButton::vectordeletingdestructor	8	83e904e918000000
+00558d20	NUISystem::CNavButton::vectordeletingdestructoradjustor24	8	83e918e908000000

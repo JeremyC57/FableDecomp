@@ -764,3 +764,5 @@ address	module	name	length	evidence
 00c35470	CVirtualPlayer	SetGain	3	MC4_LIBPK_1: table 0x012B37DC slot 1; 3 bytes to the ret / jmp, then int3 padding
 00c35480	CVirtualPlayer	SetDistance	3	MC4_LIBPK_1: table 0x012B37DC slot 6; 3 bytes to the ret / jmp, then int3 padding
 00c35490	CVirtualPlayer	SetRecord	3	MC4_LIBPK_1: table 0x012B37DC slot 7; 3 bytes to the ret / jmp, then int3 padding
+00558d10	NUISystem::CNavButton	vectordeletingdestructor	8	MC3_NAVBUTTON_1: 8 bytes `sub ecx,4h ; jmp 0x00558D30`, then int3 padding to the next start
+00558d20	NUISystem::CNavButton	vectordeletingdestructoradjustor24	8	MC3_NAVBUTTON_1: 8 bytes `sub ecx,18h ; jmp 0x00558D30`, then int3 padding to the next start

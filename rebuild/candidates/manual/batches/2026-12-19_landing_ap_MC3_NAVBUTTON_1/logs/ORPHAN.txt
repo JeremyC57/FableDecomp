@@ -1,0 +1,7 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15670 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 16 landed candidate objects
+orphan check: symbol cache 16 hits, 0 compiled ($S/orphan_cache)
+  ??_7CNavButton@NUISystem@@6BCComponentInterface@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CNavButton@NUISystem@@6BCEventSinkInterface@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CNavButton@NUISystem@@6BCObserver_Retail@1@@: 0 landed objects define or reference it, 0 not cleared

@@ -416557,6 +416557,20 @@ $catalog = @(
         TestSource = '00/c3/CVirtualPlayer_SetRecord_00c35490_test.cpp'
         PassPattern = '00c35490_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00558d10'
+        Module = 'NUISystem::CNavButton'
+        Source = '00/55/NUISystemCNavButton_vectordeletingdestructor_00558d10.cpp'
+        TestSource = '00/55/NUISystemCNavButton_vectordeletingdestructor_00558d10_test.cpp'
+        PassPattern = '00558d10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00558d20'
+        Module = 'NUISystem::CNavButton'
+        Source = '00/55/NUISystemCNavButton_vectordeletingdestructoradjustor24_00558d20.cpp'
+        TestSource = '00/55/NUISystemCNavButton_vectordeletingdestructoradjustor24_00558d20_test.cpp'
+        PassPattern = '00558d20_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

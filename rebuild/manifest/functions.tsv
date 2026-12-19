@@ -58891,3 +58891,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c35470	CVirtualPlayer::SetGain	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
 00c35480	CVirtualPlayer::SetDistance	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
 00c35490	CVirtualPlayer::SetRecord	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
+00558d10	NUISystem::CNavButton::vectordeletingdestructor	NUISystem::CNavButton	unknown	undefined	0		0			discovered	function_partition							
+00558d20	NUISystem::CNavButton::vectordeletingdestructoradjustor24	NUISystem::CNavButton	unknown	undefined	0		0			discovered	function_partition							

@@ -31460,3 +31460,5 @@ address	symbol	status	leaf_given
 00c35470	?SetGain@CVirtualPlayer@@UAEXPAUCSoundEventManager@@M@Z	RELOCATION_MATCH	?SetGain@CVirtualPlayer@@UAEXPAUCSoundEventManager@@M@Z
 00c35480	?SetDistance@CVirtualPlayer@@UAEXM@Z	RELOCATION_MATCH	?SetDistance@CVirtualPlayer@@UAEXM@Z
 00c35490	?SetRecord@CVirtualPlayer@@UAEXPAUCSoundPosition@@@Z	RELOCATION_MATCH	?SetRecord@CVirtualPlayer@@UAEXPAUCSoundPosition@@@Z
+00558d10	??_ECNavButton@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECNavButton@NUISystem@@W3AEPAXI@Z
+00558d20	??_ECNavButton@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECNavButton@NUISystem@@WBI@AEPAXI@Z

@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00558d10	-	->	agree_pdb	1	??_GCNavButton@NUISystem@@W3AEPAXI@Z
+MOVE	00558d20	-	->	agree_std	1	??_GCNavButton@NUISystem@@WBI@AEPAXI@Z
+MOVE	0124b01c	split_fixable	->	agree_pdb	1	
+MOVE	0124b024	split_fixable	->	agree_pdb	1	
+MOVE	0124b04c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

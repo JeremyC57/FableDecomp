@@ -1,0 +1,3 @@
+00558d10	??_GCNavButton@NUISystem@@UAEPAXI@Z	booked addr EQ (00558d30, reached)
+00558d20	??_GCNavButton@NUISystem@@UAEPAXI@Z	booked addr EQ (00558d30, reached)
+00558b90	??_GCNavButton@NUISystem@@UAEPAXI@Z	booked addr EQ (00558d30, reached)

@@ -10,7 +10,11 @@ namespace NUISystem {
 class CNavButton : public CClickable {
 public:
     CNavButton(long);                                                       // 0x00558B90
+#ifdef FABLE_RETAIL_CNAVBUTTON_VTABLE   // MC3 opt-in (owner 0x00558B90; thunks 0x00558D10 / 0x00558D20)
+    virtual ~CNavButton() {}                       // Ego_r ??1CNavButton@NUISystem@@UAE@XZ, inline and empty (??_G 0x00558D30 stores the three vptrs, then ~CClickable)
+    virtual void ChangeState(unsigned long state); // primary slot 48 = 0x00558C70, Ego_r ?ChangeState@CNavButton@NUISystem@@UAEXK@Z
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CNavButton) == 0x194);
+FABLE_STATIC_ASSERT_AT(15, sizeof(NUISystem::CNavButton) == 0x194);
 #endif

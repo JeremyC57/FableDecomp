@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00558d10   WARN RELOC_NAME: ??_ECNavButton@NUISystem@@UAEPAXI@Z -> 00558d30 labelled 'NUISystem::CNavButton::`scalar deleting destructor''
+00558d10   WARN STANDIN_LEAF ??_ECNavButton@NUISystem@@W3AEPAXI@Z (catalog NUISystem::CNavButton::vectordeletingdestructor; names another function)
+00558d10   RELOCATION_MATCH PASS   vectordeletingdestructor
+00558d20   WARN RELOC_NAME: ??_ECNavButton@NUISystem@@UAEPAXI@Z -> 00558d30 labelled 'NUISystem::CNavButton::`scalar deleting destructor''
+00558d20   WARN STANDIN_LEAF ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z (catalog NUISystem::CNavButton::vectordeletingdestructoradjustor24; names another function)
+00558d20   RELOCATION_MATCH PASS   vectordeletingdestructoradjustor24
+00558b90   RELOCATION_MATCH PASS   CNavButton
+
+WINS: 3
+  00558d10 RELOCATION_MATCH NUISystem::CNavButton::??_ECNavButton@NUISystem@@W3AEPAXI@Z
+  00558d20 RELOCATION_MATCH NUISystem::CNavButton::??_ECNavButton@NUISystem@@WBI@AEPAXI@Z
+  00558b90 RELOCATION_MATCH NUISystem::CNavButton::??0CNavButton@NUISystem@@QAE@J@Z
