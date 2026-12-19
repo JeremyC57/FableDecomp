@@ -205,7 +205,7 @@ address	name	set	length	note
 00985a60	CAIStateGroup_OpinionReactionRoot::?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	T1B	752	landed 2026-12-11 batches/2026-12-11_landing_c32x_r1 (was: Codex pass 32, owner 2026-12-10)
 00986830	CAIStateGroup_OpinionReactionRoot::?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	T1B	733	landed 2026-12-11 batches/2026-12-11_landing_c32x_r1 (was: Codex pass 32, owner 2026-12-10)
 00d0fe80	NScript::CQ_BanditCampBossBattleScript::?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	2921	landed 2026-12-19 batches/2026-12-19_landing_adv_MC2_HC_1 (was: Codex pass 32 (owner 2026-12-10))
-00d109f0	NScript::CQ_BanditCampBossBattleScript::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	3890	Codex pass 32 (owner 2026-12-10)
+00d109f0	NScript::CQ_BanditCampBossBattleScript::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	T1B	3890	landed 2026-12-19 batches/2026-12-19_landing_adv_MC2_BK_1 (was: Codex pass 32 (owner 2026-12-10))
 00d27d20	NScript::CQ_EndGameScript::?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ	T1B	4683	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00d767f0	NScript::CQ_HangingTreeGoodScript::?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	T1B	2884	landed 2026-12-14 batches/2026-12-14_landing_pass33_g08 (was: Codex pass 32 (owner 2026-12-10))
 00e200b0	NScript::CQR_EscortTraderScript::?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	T1B	339	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))

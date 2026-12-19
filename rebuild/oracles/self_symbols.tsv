@@ -31394,3 +31394,4 @@ address	symbol	status	leaf_given
 005455a0	?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z
 005455b0	?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z	RELOCATION_MATCH	?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z
 00d0fe80	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+00d109f0	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/d1/NScriptCQBanditCampBossBattleScript_BanditKingMissionProcess_00d109f0_test.cpp: new local class FixtureThing (no shared header)
+NOTE	rebuild/tests/00/d1/NScriptCQBanditCampBossBattleScript_BanditKingMissionProcess_00d109f0_test.cpp: new local class Game (no shared header)

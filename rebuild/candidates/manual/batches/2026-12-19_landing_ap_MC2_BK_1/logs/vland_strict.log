@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d109f0   RELOCATION_MATCH PASS   BanditKingMissionProcess
+
+WINS: 1
+  00d109f0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
