@@ -1,0 +1,2 @@
+start	length	name	evidence
+00e93eb0	5321	NScript::CV_HauntedHouseScript::Main	MC2_HH_1: Ego_r.pdb 0x00EFA350 (register_scripts.obj) + FableWin.pdb 0x03A1DB10; script vtable 0x012ECB94 slot 2; 5321 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
