@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80.cpp: new local class SpeechMovie (no shared header)
+NOTE	rebuild/tests/00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80_test.cpp: new local class Actor (no shared header)
+NOTE	rebuild/tests/00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80_test.cpp: new local class MovieCount (no shared header)
+NOTE	rebuild/tests/00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80_test.cpp: new local class State (no shared header)
+NOTE	rebuild/tests/00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80_test.cpp: new local class Thing (no shared header)

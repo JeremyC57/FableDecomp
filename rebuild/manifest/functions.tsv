@@ -58826,3 +58826,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055be80	NUISystem::CHoverable::AddActionOnUnhovered	NUISystem::CHoverable	unknown	undefined	0		0			discovered	function_partition							
 005455a0	NUISystem::CSpellContainerList::SetNextSpellContainerAlpha	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
 005455b0	NUISystem::CSpellContainerList::SetNextSpellContainerPosition	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
+00d0fe80	NScript::CQ_BanditCampBossBattleScript::ProcessHostageCutscenes	NScript::CQ_BanditCampBossBattleScript	unknown	undefined	0		0			discovered	function_partition							

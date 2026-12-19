@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d0fe80   RELOCATION_MATCH PASS   ProcessHostageCutscenes
+
+WINS: 1
+  00d0fe80 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ

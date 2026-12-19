@@ -697,3 +697,4 @@ address	module	name	length	evidence
 0055be80	NUISystem::CHoverable	AddActionOnUnhovered	136	MC3_UISLOTS_1: slot 79 of vtable 0x0124BFB4 (and every CHoverable-derived vtable); 136 bytes to the ret 4, then int3 padding / the next start
 005455a0	NUISystem::CSpellContainerList	SetNextSpellContainerAlpha	13	MC3_UISLOTS_1: slot 149 of vtable 0x012475C4; 13 bytes to the ret 4, then int3 padding / the next start
 005455b0	NUISystem::CSpellContainerList	SetNextSpellContainerPosition	24	MC3_UISLOTS_1: slot 150 of vtable 0x012475C4; 24 bytes to the ret 4, then int3 padding / the next start
+00d0fe80	NScript::CQ_BanditCampBossBattleScript	ProcessHostageCutscenes	2921	MC2_HC_1: Ego_r.pdb 0x00D14720 + FableWin.pdb 0x0368C0E0 + Ego_d.pdb; 2921 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start

@@ -416084,6 +416084,14 @@ $catalog = @(
         TestSource = '00/54/NUISystemCSpellContainerList_SetNextSpellContainerPosition_005455b0_test.cpp'
         PassPattern = '005455b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d0fe80'
+        Module = 'NScript::CQ_BanditCampBossBattleScript'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScript_ProcessHostageCutscenes_00d0fe80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
+        PassPattern = '00d0fe80_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
