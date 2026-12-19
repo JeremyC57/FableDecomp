@@ -3,6 +3,17 @@
 2026-12-18. Joins the naming tracker (`naming_status.py` NAMES.tsv at `0678a6ce2f`) with the full-link probe
 (`docs/journal/2026-12/2026-12-18_full_link_probe.md`, tree `7d81a868`). Script: `classify.py S NAMES.tsv`.
 
+## Refresh 2026-12-19 (fresh build at 6147f33c8e, tracker at d0e45ee6c1)
+
+All 55,498 objects rebuilt at head (0 compile failures) and rescanned (`link_probe2`, COFF-only analysis, generated alias table
+8,658 lines). Open addresses by group, same rules as below: **collision 3,520, wrong binding 1,651, unresolved no-alias 84**
+(groups 1-3: 5,255), alias-fixes 5,777, identical copies 18, cosmetic 11,182 (cosmetic now includes the named-unproven addresses).
+Done-status addresses still in groups 1-3: 139. Group 1 by status: standin 2,398, split_unknown 801, split_fixable 242, other 79.
+Group 2: split_unknown 1,057, split_fixable 558, other 36. Link probe totals: 17,023 unique unresolved symbols before the alias
+table; strong duplicate definitions at different addresses 384; pick-any copies that differ at different addresses 30.
+`HOLDS.tsv` lists the link breakers the missing-code round found and left for this queue (caller respells, self respells that change
+a signature, retypes onto shared headers that unblock a held unit). The tables in the sections below are the 2026-12-18 snapshot.
+
 ## The rule
 
 The linker does not care whether a name is right. It cares about two things:
