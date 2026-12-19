@@ -1,0 +1,36 @@
+addr       parity           behav  name
+00502170   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00502170   WARN SHARED_HEADER_AVAILABLE CWADBank (engine/CWADBank.h)
+00502170   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00502170   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00502170   RELOCATION_MATCH PASS   CreateWorldLevelWad
+00911630   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00911630   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00911630   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00911630   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00911630   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00911630   RELOCATION_MATCH PASS   Update
+00933aa0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00933aa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00933aa0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00933aa0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00933aa0   RELOCATION_MATCH PASS   FindNewCuriosityPos
+00933ae0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00933ae0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00933ae0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00933ae0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00933ae0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00933ae0   RELOCATION_MATCH PASS   IsRunnable
+00a69810   WARN SHARED_HEADER_AVAILABLE CManagedTextureData (engine/CManagedTextureData.h)
+00a69810   RELOCATION_MATCH PASS   IsBusy
+00a69830   WARN SHARED_HEADER_AVAILABLE CManagedTextureData (engine/CManagedTextureData.h)
+00a69830   WARN SHARED_HEADER_AVAILABLE CPreallocTexturePool (engine/CPreallocTexturePool.h)
+00a69830   RELOCATION_MATCH PASS   Allocate
+
+WINS: 6
+  00502170 RELOCATION_MATCH CWorldMap::?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+  00911630 RELOCATION_MATCH CAIStateGroup_Guard::?Update@CAIStateGroup_Guard@@UAEXXZ
+  00933aa0 RELOCATION_MATCH CAIStateGroup_MinionCuriosity::?FindNewCuriosityPos@CAIStateGroup_MinionCuriosity@@AAE_NXZ
+  00933ae0 RELOCATION_MATCH CAIStateGroup_MinionCuriosity::?IsRunnable@CAIStateGroup_MinionCuriosity@@UAE_NXZ
+  00a69810 RELOCATION_MATCH CManagedTextureData::?IsBusy@CManagedTextureData@@QAE_NXZ
+  00a69830 RELOCATION_MATCH CPreallocTexturePool::?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ

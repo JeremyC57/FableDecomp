@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	0082fec0	split_unknown	->	agree_pdb	1	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
+MOVE	00997b30	split_unknown	->	agree_pdb	1	?GetSafeSectorSize@CAFile@@SIJXZ
+MOVE	009f9d50	split_unknown	->	agree_pdb	1	?IsBusy@CTexture@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

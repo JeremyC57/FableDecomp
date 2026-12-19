@@ -1,3 +1,4 @@
+// Leaf: ?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ
 // CPreallocTexturePool::Allocate() -- find a reusable pooled texture: up to Count times take the least-recently-used resource, mark it most-recently-used, skip it while its load is still pending (unless pending loads may be stolen), and return it once it can be released from its current owner
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A69830, length 125 bytes.
 // Callees: CResource::SetAsMRU @ 0x009FC4A0, the load request's still-loading test @ 0x009F9D50 (the manifest's
@@ -12,9 +13,13 @@ struct CResourceNode {                                      // intrusive list no
     CResourceNode* m_pNext;                                 // +0x10
 };
 
-struct CLoadRequest {
-    bool IsStillLoading();                                      // 0x009F9D50
-};
+// CX1 (link-first group 1): the +0x20 object is a CTexture; its busy test 0x009F9D50 is Ego_r.pdb / FableWin.pdb ?IsBusy@CTexture@@QBE_NXZ
+// (shared engine/CTexture.h, opt-in FABLE_RETAIL_CTEXTURE_ISBUSY).
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CTEXTURE_ISBUSY
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "engine/CTexture.h"
 
 struct CTextureOwner {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -24,7 +29,7 @@ struct CTextureOwner {
 
 class CManagedTextureData : public CResourceNode { public:
     unsigned char  _pad14[0x20 - 0x14];
-    CLoadRequest*  m_pLoadRequest;                          // +0x20
+    CTexture*      m_pLoadRequest;                          // +0x20
     unsigned char  _pad24[0x30 - 0x24];
     CTextureOwner* m_pOwner;                                // +0x30
     unsigned char  _pad34[0x48 - 0x34];
@@ -54,7 +59,7 @@ CManagedTextureData* CPreallocTexturePool::Allocate()
         if (tex != &m_Head && tex) {
             tex->SetAsMRU();
             if (tex->m_bLoadPending) {
-                tex->m_bLoadPending = tex->m_pLoadRequest->IsStillLoading();
+                tex->m_bLoadPending = tex->m_pLoadRequest->IsBusy();
                 if (tex->m_bLoadPending && !CTextureManager::GetReuseBusyTextures())
                     continue;
             }

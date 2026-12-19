@@ -1455,7 +1455,7 @@ address	name	length	bytes
 00a03b60	CInputEvent::GetDeviceNumber	4	8b4124c3
 00a0be80	CCamera::GetFOVFlags	4	8b4128c3
 00a39c10	CWADFile::GetPosition	4	8b410cc3
-00997b30	_global::ReturnConst_2048_00997b30	6	b800080000c3
+00997b30	CAFile::GetSafeSectorSize	6	b800080000c3
 009a4ec0	GFGetSystemManager	6	b818a63c01c3
 009fd0b0	CGraphicDataBank::GetDataFormatVersion	6	b87a000000c3
 00a23ac0	CMeshDataBank::GetDataFormatVersion	6	b8cd000000c3
@@ -1659,7 +1659,7 @@ address	name	length	bytes
 007ee860	CCreatureAction_OpenChest::IsToReplaceItemIfRemoved	3	b001c3
 007f05e0	CCombatAction_GenericStrikeResponseKnockdownRecoverBase::GetAnimationTransitionInTime	3	33c0c3
 007f0630	CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath::IsPreventingQuickAccessItemUsage	3	b001c3
-0082fec0	_global::ReturnZero_ret0_0082fec0	3	33c0c3
+0082fec0	CThingAICreature::PeekPLoudestDetectableSound	3	33c0c3
 0084b220	CCreatureAction_BlowHorn::IsToHaveEmptyHands	3	b001c3
 0084b230	CCreatureAction_BlowHorn::IsToReplaceItemIfRemoved	3	b001c3
 0084b2f0	CCreatureAction_UseLamp::IsToReplaceItemIfRemoved	3	b001c3
@@ -3903,7 +3903,7 @@ address	name	length	bytes
 0097c8b0	CCreatureAction_ScorpionUnblockableRightTurnAttack::IsBlockable	3	32c0c3
 0097c8d0	CCreatureAction_ScorpionUnblockableRightTurnAttack::IsToFaceMovementDirection	3	32c0c3
 0097cb00	CAIStateGroup_CreatureFindCover::IsRunnableLeaf	3	32c0c3
-009f9d50	_global::ReturnFalse_ret0_009f9d50	3	32c0c3
+009f9d50	CTexture::IsBusy	3	32c0c3
 00a19ba0	CANavQuadTreeNode::IsSwitchable	3	32c0c3
 00a63130	CVertexBufferWin32::DoIsBusy	3	32c0c3
 00a7b930	CNavQuadTreeNode::HasNeighbours	3	32c0c3

@@ -1,0 +1,1 @@
+HEAD	00502170 (pickany) v 0x0050B420 (strong): ??0CWADBank@@QAE@XZ

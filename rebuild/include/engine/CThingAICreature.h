@@ -79,6 +79,12 @@ public:
 #endif
 
 public:
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
+    // Opt-in (CX1, row 0x0082FEC0): Ego_r.pdb 0x00536CA0 / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
+    // (out of line, retail 0x0082FEC0 `xor eax,eax ; ret`, between DrawIsDisplayingInformation 0x0082FE90 and GetMaxRunningSpeed 0x0082FED0).
+    // Declaration only.
+    const CThingGameObject* PeekPLoudestDetectableSound() const;         // 0x0082FEC0
+#endif
 #ifdef FABLE_RETAIL_KID_MOTHER_REFERENCE_PASS23
     // Both original public const PeekMotherCreature declarations; native+180 intelligent pointer.
     const CThingAICreature* PeekMotherCreature()const{return MotherCreature.Get();}
@@ -565,6 +571,11 @@ public:
     unsigned char       CanBeMarried[0x1];                   // +0x1c9 bitfield group: bool:1
     unsigned char       _pad_0x1ca[0x2];                     // +0x1ca
     unsigned char       Suspenders[0xc];                     // +0x1cc set<void_*,std::less<void_*>,std::allocator<void_*>_>
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
+    // Opt-in (CX1, rows 0x00911630 / 0x00933AA0 on this flat form): the declaration of the FABLE_RETAIL_CTHINGAICREATURE form above (Ego_r.pdb /
+    // FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ, retail 0x0082FEC0). Declaration only.
+    const class CThingGameObject* PeekPLoudestDetectableSound() const;   // 0x0082FEC0
+#endif
 };
 #pragma pack(pop)
 

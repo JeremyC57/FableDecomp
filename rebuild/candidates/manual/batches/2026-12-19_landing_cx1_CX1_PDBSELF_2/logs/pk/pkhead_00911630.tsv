@@ -1,0 +1,7 @@
+# leaf ?Update@CAIStateGroup_Guard@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerTarget@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerTarget@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CIntelligentPointerConstThing@@QAE@ABVCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerConstThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerTarget@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerConstThing@@UAEPAXI@Z

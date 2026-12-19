@@ -1,0 +1,3 @@
+?GetSafeSectorSize@CAFile@@SIJXZ
+?IsBusy@CTexture@@QBE_NXZ
+?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ

@@ -1,0 +1,9 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15639 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?CheckBusy@CTextureResource@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetDefaultBankBlockSize@@YAKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPGuardTarget@CThingGuard@@QAEPAVCThing@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillLoading@CLoadRequest@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared

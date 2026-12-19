@@ -1,0 +1,5 @@
+?CheckBusy@CTextureResource@@QAE_NXZ	009f9d50
+?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	0082fec0
+?GetDefaultBankBlockSize@@YAKXZ	00997b30
+?GetPGuardTarget@CThingGuard@@QAEPAVCThing@@XZ	0082fec0
+?IsStillLoading@CLoadRequest@@QAE_NXZ	009f9d50

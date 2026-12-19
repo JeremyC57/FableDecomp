@@ -1,0 +1,3 @@
+# leaf ?IsRunnable@CAIStateGroup_MinionCuriosity@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasInterface@CThingCreatureBase@@QAEKJ@Z
+NOADDR	NOADDR	-	-	strong	61	-	n	n	?FindNewCuriosityPos@CAIStateGroup_MinionCuriosity@@QAE_NXZ

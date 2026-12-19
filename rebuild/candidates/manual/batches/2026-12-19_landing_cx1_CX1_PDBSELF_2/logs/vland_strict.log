@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0082fec0   MATCH            PASS   PeekPLoudestDetectableSound
+00997b30   MATCH            PASS   GetSafeSectorSize
+009f9d50   MATCH            PASS   IsBusy
+
+WINS: 3
+  0082fec0 MATCH _global::?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
+  00997b30 MATCH _global::?GetSafeSectorSize@CAFile@@SIJXZ
+  009f9d50 MATCH _global::?IsBusy@CTexture@@QBE_NXZ

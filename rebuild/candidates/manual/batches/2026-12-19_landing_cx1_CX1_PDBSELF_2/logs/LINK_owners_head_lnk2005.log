@@ -1,0 +1,1 @@
+00997b30.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 0082fec0.obj

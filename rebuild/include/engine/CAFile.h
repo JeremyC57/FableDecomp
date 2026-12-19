@@ -80,6 +80,11 @@ public:
     static void __fastcall SplitPath(const CCharString&,CCharString*,CCharString*,CCharString*,CCharString*);
     static bool __fastcall PathExists(const CWideString&);
     static bool __fastcall IsPathFile(const CWideString&);
+#ifdef FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
+    // Opt-in (CX1, row 0x00997B30): Ego_r.pdb 0x00AFF5D0 / FableWin.pdb ?GetSafeSectorSize@CAFile@@SIJXZ (static __fastcall, no arguments;
+    // retail 0x00997B30 `mov eax,800h ; ret`, between ConvertDirectoryAndFilenameToPath 0x009979E0 and NFile::GetItemFromPath). Declaration only.
+    static long __fastcall GetSafeSectorSize();                       // 0x00997B30
+#endif
 #ifdef FABLE_RETAIL_CAFILE_CONVERTDIRECTORYANDFILENAMETOPATH
     // Retail opt-in (wfE7, row 0x00B3CB30): Ego_r.pdb / FableWin.pdb ?ConvertDirectoryAndFilenameToPath@CAFile@@SI?AVCWideString@@ABV2@0@Z
     // (retail 0x009979E0, landed; static __fastcall, hidden result). Declaration only.

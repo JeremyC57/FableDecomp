@@ -18,18 +18,14 @@
 //   virtual Ego_r.pdb / FableWin.pdb ?Close@CBankFileAsync@@UAEXXZ (was QAEXXZ); the call on the local CWADBank stays direct.
 //   The defined-symbol set is unchanged (objdump -t); the row's pick-any ??_7CWADBank@@6B@ COMDAT gains the Close slot.
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-};
+// CX1: CCharString / CWideString from the shared fable_string.h and CAFile from engine/CAFile.h (opt-in FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE:
+//   Ego_r.pdb / FableWin.pdb ?GetSafeSectorSize@CAFile@@SIJXZ, 0x00997B30); the row-local string models are gone.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
+#include "fable_string.h"
+#include "engine/CAFile.h"
 namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b); }   // 0x009E9F40
-unsigned long GetDefaultBankBlockSize();                // 0x00997B30
 extern bool GAllowDataGeneration;                          // 0x01375459 (Ego_r / FableWin / Ego_d publics; NF236: was g_WADBuildEnabled)
 extern bool g_WADBuildLevels;                           // 0x0137545A
 template <class T> struct vector {                      // STLport vector (12 bytes)
@@ -88,7 +84,7 @@ void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideStr
     GetLevelFilesFromWorldFile(worldFile, levelFiles);
     NProgressDisplay::DisplayProgress("Opening WAD bank", -1.0f, false, false);
     CWADBank bank;
-    bank.OpenFileReadWrite(wadFile, 0, GetDefaultBankBlockSize());
+    bank.OpenFileReadWrite(wadFile, 0, CAFile::GetSafeSectorSize());
     reinterpret_cast<CBankFile*>(&(bank))->BeginUpdateEntries();
     unsigned long count = levelFiles.size();
     for (unsigned long i = 1; i < count; ++i) {

@@ -3849,8 +3849,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?ReleaseTexture@CVolumeTexture@@IAEXXZ	00a67f60	00a68060
 ?RemoveTexture@CRenderStatistics@@QAEXPAXM@Z	00a0aa70	00a68060
 ?Uninitialise@CVolumeTexture@@QAEXXZ	00a68060	00a682a0
-?CheckBusy@CTextureResource@@QAE_NXZ	009f9d50	00a69810
-?IsStillLoading@CLoadRequest@@QAE_NXZ	009f9d50	00a69830
 ?SetAsMRU@CManagedTextureData@@QAEXXZ	009fc4a0	00a69830
 ??_7CManagedTextureData@@6B@	0129dc24	00a69980
 ?GetUnusedFrames@CManagedTextureData_Calls@@QBEKXZ	009fbf70	00a69ed0
@@ -13119,7 +13117,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0090fd20
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@UCMessageEventFilter_IsForThing@@@@@Z	00910cf0	00910d50
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	00910d50
-?GetPGuardTarget@CThingGuard@@QAEPAVCThing@@XZ	0082fec0	00911630
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00911a00
 ??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingAICreature@@@CThingSearchTools_Methods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@PAPAVCThingAICreature@@@Z	00914aa0	00914c60
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	00914c60
@@ -13146,7 +13143,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@QAE_NPAVCThingCreatureBase@@@Z	0092e890	0092e950
 ?SetCriminalHandler@CTCVillage@@QAEXPAVCThing@@@Z	00933280	009331e0
 ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	00933310
-?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	0082fec0	00933aa0
 ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z	0092be70	00936070
 ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z	00916b10	00939af0
 ??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z	00939a50	00939af0
@@ -33018,7 +33014,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?_M_insert_overflow@CTutorialCategoryVector@@QAEXPAW4ETutorialCategory@@ABW42@ABU__true_type@@I_N@Z	00411a10	00408a70
 ??$sort@PAVCWideString@@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0U?$less@VCWideString@@@0@@Z	004977d0	00495890
 ?AddFile@CWADBank@@QAEXABVCWideString@@@Z	00a3a410	00502170
-?GetDefaultBankBlockSize@@YAKXZ	00997b30	00502170
 ?GetLevelFilesFromWorldFile@CWorldMap@@QAEXABVCWideString@@AAU?$vector@VCWideString@@@@@Z	00501d30	00502170
 ?OpenFileReadWrite@CBankFileAsync@@QAEXABVCWideString@@KK@Z	009d5200	00502170
 ?g_WADBuildLevels@@3_NA	0137545a	00502170
@@ -46136,3 +46131,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280	006e7280
 ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	00643ea2	004378e0
 ?IsCameraModeInterruptable@?A0xb3d85a5d@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	00697a50	0069ac30
+?GetSafeSectorSize@CAFile@@SIJXZ	00997b30	00502170
+?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	0082fec0	0082fec0
+?IsBusy@CTexture@@QBE_NXZ	009f9d50	009f9d50

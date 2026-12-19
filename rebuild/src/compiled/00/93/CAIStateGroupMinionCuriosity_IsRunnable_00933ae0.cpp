@@ -1,8 +1,9 @@
+// Leaf: ?IsRunnable@CAIStateGroup_MinionCuriosity@@UAE_NXZ
 // CAIStateGroup_MinionCuriosity::IsRunnable() -- runnable when the creature has a perceive component (interface
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // 0x34) and FindNewCuriosityPos() (inlined) finds a live curiosity thing.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00933AE0, length 70 bytes (+ int3 padding).
-// Callees: the creature's curiosity-target query @ 0x0082FEC0 (CThing*), CThing::GetPosition @ 0x006A4D00.
+// Callees: CThingAICreature::PeekPLoudestDetectableSound @ 0x0082FEC0 (returns a thing), CThing::GetPosition @ 0x006A4D00.
 // Shape: the interface presence test is the inline bitset test alone (type 0x34 = bit 20 of the dword at
 // +0x24, tested on the creature already in ecx as a BRANCH on the raw masked dword), then the FindNewCuriosityPos body inlined from the same
 // translation unit: `if (t && !(t->flags91 & 1)) { CuriosityPos = t->GetPosition(); return true; } return
@@ -23,8 +24,11 @@ class CThingCreatureBase { public:
     unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
     // raw masked value, not a bool: the caller branches on it (a bool result comes out as `shr ; test dl,1`)
     unsigned long HasInterface(long interfaceType) { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
-    CThing* GetCuriosityThing();            // 0x0082FEC0
 };
+// CX1: 0x0082FEC0 is Ego_r.pdb / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ, declared by the shared header
+//   (the row-local creature model above keeps its layout; the call goes through a cast).
+#define FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
+#include "engine/CThingAICreature.h"
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -45,7 +49,7 @@ struct CAIStateGroup_MinionCuriosity : CAIStateGroupBase {
 
 bool CAIStateGroup_MinionCuriosity::FindNewCuriosityPos()
 {
-    CThing* thing = PBrain->Creature->GetCuriosityThing();
+    CThing* thing = (CThing*)reinterpret_cast<const CThingAICreature*>(PBrain->Creature)->PeekPLoudestDetectableSound();
     if (thing && !(thing->m_flags91 & 1)) {
         CuriosityPos = thing->PeekPos();
         return true;

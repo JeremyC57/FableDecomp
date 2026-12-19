@@ -12069,7 +12069,7 @@ address	symbol	status	leaf_given
 0082fb90	??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAEAAVCThingPosAndOrientation@CScriptedMapBrush@@AB_K@Z	RELOCATION_MATCH	??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@
 0082fe00	?EndCutFade@CThingCreature@@QAEXXZ	RELOCATION_MATCH	EndCutFade
 0082fe60	?GetTargetPosition@CThingAICreature@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	GetTargetPosition
-0082fec0	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
+0082fec0	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	MATCH	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
 008300d0	?CanCollideWithLandscape_a@CTCPhysicsStandard@@QAEEXZ	MATCH	CanCollideWithLandscape
 008300e0	?CTCPhysicsStandard_CanCollideWithLandscape@@YI_NPAUCTCPhysicsStandard@@PAX@Z	MATCH	CanCollideWithLandscape
 008300f0	?CanCollideWithLandscape@CTCPhysicsStandard@@QAI_NPAX@Z	MATCH	CanCollideWithLandscape
@@ -17120,7 +17120,7 @@ address	symbol	status	leaf_given
 00997330	?reserve@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@D
 00997800	?ReplacePathExtension@@YI?AVCWideString@@ABV1@0@Z	RELOCATION_MATCH	ReplacePathExtension
 009979e0	?ConvertDirectoryAndFilenameToPath@CAFile@@SI?AVCWideString@@ABV2@0@Z	RELOCATION_MATCH	ConvertDirectoryAndFilenameToPath
-00997b30	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
+00997b30	?GetSafeSectorSize@CAFile@@SIJXZ	MATCH	?GetSafeSectorSize@CAFile@@SIJXZ
 00997e90	?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ParserReadPastSeparator@CAFile@@CI_NAAVCStringParser@@@Z
 00998010	?ParserReadPastComponent@CAFile@@CI_NAAVCStringParser@@AAVCCharString@@@Z	RELOCATION_MATCH	?ParserReadPastComponent@CAFile@@CI_NAAVCStringParser@@AAVCCharString@@@Z
 00998210	?ParserIsDriveLabelNext@CAFile@@CI_NAAVCStringParser@@@Z	RELOCATION_MATCH	?ParserIsDriveLabelNext@CAFile@@CI_NAAVCStringParser@@@Z
@@ -31547,3 +31547,4 @@ address	symbol	status	leaf_given
 00f29f70	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z
 00d95910	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
 007a4660	?FrameUpdate@CTCWillEnflame@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWillEnflame@@UAEXXZ
+009f9d50	?IsBusy@CTexture@@QBE_NXZ	RELOCATION_MATCH	?IsBusy@CTexture@@QBE_NXZ

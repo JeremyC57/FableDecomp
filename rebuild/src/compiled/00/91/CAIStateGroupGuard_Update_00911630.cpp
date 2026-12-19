@@ -144,9 +144,9 @@ enum EAIActionRepeat { AI_ACTION_REPEAT_NONE, AI_ACTION_REPEAT_ONCE };
 enum EAIActionReturn { AI_ACTION_RETURN_NONE, AI_ACTION_RETURN_1, AI_ACTION_RETURN_SUCCEEDED };
 enum EMovementType { MOVEMENT_TYPE_0, MOVEMENT_TYPE_1, MOVEMENT_TYPE_2, MOVEMENT_TYPE_WALK };
 
-struct CThingGuard {
-    CThing* GetPGuardTarget();                  // 0x0082FEC0
-};
+// CX1: Ego_r.pdb / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ (0x0082FEC0), declared by the shared header
+#define FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
+#include "engine/CThingAICreature.h"
 
 struct CAIStateGroupBaseA : CAIStateGroupBase {
     EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointerConstThing target, long frames, float speed);   // 0x0097D6F0
@@ -160,7 +160,7 @@ struct CAIStateGroup_Guard : CAIStateGroupBaseA {
 
 void CAIStateGroup_Guard::Update()
 {
-    CIntelligentPointerTarget target(((CThingGuard*)PBrain->PCreature)->GetPGuardTarget());
+    CIntelligentPointerTarget target((CThing*)((const CThingAICreature*)PBrain->PCreature)->PeekPLoudestDetectableSound());
     if (((CThing*)target.GetPItem())) {
         if (AIAction_LookAtThing(AI_ACTION_REPEAT_ONCE, target, 0x11, 0.0027777f) == AI_ACTION_RETURN_SUCCEEDED) {
             bool arrived = false;
