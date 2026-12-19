@@ -1,0 +1,21 @@
+start	length	name	evidence
+00a3e3a0	4	CSoundManagerLH::Get2DEmitter	MC4_SND_1: vtable 0x0129D2C4 slot 9; 4 bytes to the ret, then int3 padding to the next start
+00a3e3b0	4	CSoundManagerLH::GetReceiver	MC4_SND_1: vtable 0x0129D2C4 slot 11; 4 bytes to the ret, then int3 padding to the next start
+00a3e540	24	CSoundManagerLH::SetPlatform2DGain	MC4_SND_1: vtable 0x0129D2C4 slot 44; 24 bytes to the ret, then int3 padding to the next start
+00a3e560	24	CSoundManagerLH::SetOutputPCMBufferCount	MC4_SND_1: vtable 0x0129D2C4 slot 19; 24 bytes to the ret, then int3 padding to the next start
+00a3e580	24	CSoundManagerLH::SetOutputPCMBufferSampleSize	MC4_SND_1: vtable 0x0129D2C4 slot 20; 24 bytes to the ret, then int3 padding to the next start
+00a3e5a0	24	CSoundManagerLH::SetOutputPCMPreloadBufferCount	MC4_SND_1: vtable 0x0129D2C4 slot 21; 24 bytes to the ret, then int3 padding to the next start
+00a3e5c0	24	CSoundManagerLH::SetDiskByteGranularity	MC4_SND_1: vtable 0x0129D2C4 slot 22; 24 bytes to the ret, then int3 padding to the next start
+00a3e5e0	24	CSoundManagerLH::SetDiskFrontBufferCount	MC4_SND_1: vtable 0x0129D2C4 slot 23; 24 bytes to the ret, then int3 padding to the next start
+00a3e600	24	CSoundManagerLH::SetDiskBackBufferCount	MC4_SND_1: vtable 0x0129D2C4 slot 24; 24 bytes to the ret, then int3 padding to the next start
+00a3e620	24	CSoundManagerLH::SetAtmosMapBlendTime	MC4_SND_1: vtable 0x0129D2C4 slot 25; 24 bytes to the ret, then int3 padding to the next start
+00a3e640	24	CSoundManagerLH::SetDistanceModelRolloff	MC4_SND_1: vtable 0x0129D2C4 slot 26; 24 bytes to the ret, then int3 padding to the next start
+00a3e660	24	CSoundManagerLH::SetAtmosSFXDampingDistance	MC4_SND_1: vtable 0x0129D2C4 slot 27; 24 bytes to the ret, then int3 padding to the next start
+00a3e680	24	CSoundManagerLH::SetAtmosSFXDampingWeight	MC4_SND_1: vtable 0x0129D2C4 slot 28; 24 bytes to the ret, then int3 padding to the next start
+00a3e760	27	CSoundManagerLH::SetReverbLevel	MC4_SND_1: vtable 0x0129D2C4 slot 30; 27 bytes to the ret, then int3 padding to the next start
+00a3e780	27	CSoundManagerLH::SetReverbTailWaitTimeMS	MC4_SND_1: vtable 0x0129D2C4 slot 31; 27 bytes to the ret, then int3 padding to the next start
+00a3e7a0	27	CSoundManagerLH::SetReverbFadeUpTimeMS	MC4_SND_1: vtable 0x0129D2C4 slot 32; 27 bytes to the ret, then int3 padding to the next start
+00a3e7c0	27	CSoundManagerLH::SetReverbFadeDownTimeMS	MC4_SND_1: vtable 0x0129D2C4 slot 33; 27 bytes to the ret, then int3 padding to the next start
+00a3e7e0	24	CSoundManagerLH::SetHRTFHemisphereMirroring	MC4_SND_1: vtable 0x0129D2C4 slot 34; 24 bytes to the ret, then int3 padding to the next start
+00a3e980	68	CSoundManagerLH::SetPitchFader	MC4_SND_1: vtable 0x0129D2C4 slot 45; 68 bytes to the ret, then int3 padding to the next start
+00a3e9d0	72	CSoundManagerLH::SetGainFader	MC4_SND_1: vtable 0x0129D2C4 slot 46; 72 bytes to the ret, then int3 padding to the next start
