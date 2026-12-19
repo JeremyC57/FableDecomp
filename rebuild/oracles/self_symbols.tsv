@@ -31495,3 +31495,4 @@ address	symbol	status	leaf_given
 00d4c720	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
 0065700a	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
 0064fa0f	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	RELOCATION_MATCH	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z
+00401374		LIBRARY_MATCH	__matherr

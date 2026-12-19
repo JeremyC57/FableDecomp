@@ -168,6 +168,10 @@ $catalog = @(
         Grade = 'toolchain_library'
     },
     [pscustomobject]@{
+        Address = '00401374'; Module = '_global'; Source = '00/40/Global_Matherr_00401374.cpp'
+        Grade = 'toolchain_library'
+    },
+    [pscustomobject]@{
         Address = '00405ba0'; Module = 'std'; Source = '00/40/Global_StdMoveBackward_00405ba0.cpp'
         TestSource = '00/40/Global_StdMoveBackward_00405ba0_test.cpp'; PassPattern = '00405ba0_TEST PASS'
     },
