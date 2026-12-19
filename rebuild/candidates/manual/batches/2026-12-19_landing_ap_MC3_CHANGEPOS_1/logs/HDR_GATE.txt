@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp: new local class Dr (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp: new local class H (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp: new local class V (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCHoverable_ChangePosition_0055b9f0_test.cpp: gains SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)

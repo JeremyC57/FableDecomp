@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 120 landed candidate objects
+orphan check: symbol cache 120 hits, 0 compiled ($S/orphan_cache)
+  ?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z: 5 landed objects define or reference it, 5 not cleared
+  ?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z: 20 landed objects define or reference it, 20 not cleared

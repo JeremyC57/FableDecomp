@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0055a630   RELOCATION_MATCH PASS   ChangePosition
+0055b9f0   RELOCATION_MATCH PASS   ChangePosition
+
+WINS: 2
+  0055a630 RELOCATION_MATCH NUISystem::CDraggable::?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  0055b9f0 RELOCATION_MATCH NUISystem::CHoverable::?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z

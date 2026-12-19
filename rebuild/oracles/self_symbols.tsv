@@ -4878,7 +4878,7 @@ address	symbol	status	leaf_given
 0055b890	?Update@CHoverable@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 0055b8f0	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z	RELOCATION_MATCH	?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z
 0055b9d0	?CHoverable_ProcessEvent@@YIXPAXHH@Z	MATCH	ProcessEvent
-0055b9f0	?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+0055b9f0	?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z
 0055ba20	??0CHoverable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CHoverable@
 0055bb40	?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z	RELOCATION_MATCH	?GIsAnyAlreadyHovered@
 0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
@@ -31396,3 +31396,4 @@ address	symbol	status	leaf_given
 00d0fe80	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
 00d109f0	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
 00d0ee70	?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+0055a630	?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z

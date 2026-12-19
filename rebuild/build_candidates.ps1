@@ -199008,9 +199008,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055b9f0'
-        Module = 'NUISystem::CDraggable'
-        Source = '00/55/NUISystemCDraggable_ChangePosition_0055b9f0.cpp'
-        TestSource = '00/55/NUISystemCDraggable_ChangePosition_0055b9f0_test.cpp'
+        Module = 'NUISystem::CHoverable'
+        Source = '00/55/NUISystemCHoverable_ChangePosition_0055b9f0.cpp'
+        TestSource = '00/55/NUISystemCHoverable_ChangePosition_0055b9f0_test.cpp'
         PassPattern = '0055b9f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -416107,6 +416107,13 @@ $catalog = @(
         TestSource = '00/d0/NScriptCQBanditCampBossBattleScript_CheckForFirstAreaMassacre_00d0ee70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
         PassPattern = '00d0ee70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0055a630'
+        Module = 'NUISystem::CDraggable'
+        Source = '00/55/NUISystemCDraggable_ChangePosition_0055a630.cpp'
+        TestSource = '00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp'
+        PassPattern = '0055a630_TEST PASS'
     }
 )
 

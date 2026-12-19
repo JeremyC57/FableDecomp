@@ -1,0 +1,2 @@
+?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z
