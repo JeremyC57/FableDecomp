@@ -1,0 +1,2 @@
+start	length	name	evidence
+00a5fb70	12	CCountedPointer<CJoystick>::DeleteData	LF2_INPUTDX_1: count-block delete function stored by the landed 0x00A5FC30 CCountedPointer<CJoystick>(T*) (code pointer); 12 bytes to the ret, then padding / the next start

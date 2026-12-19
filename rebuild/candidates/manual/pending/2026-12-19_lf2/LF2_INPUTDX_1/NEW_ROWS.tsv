@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00a5fb70	CCountedPointer<CJoystick>	DeleteData	12	85c974078b016a01ff5024c3	00/a5/CCountedPointer_DeleteData_00a5fb70.cpp	00/a5/CCountedPointer_DeleteData_00a5fb70_test.cpp	00a5fb70_TEST PASS			add

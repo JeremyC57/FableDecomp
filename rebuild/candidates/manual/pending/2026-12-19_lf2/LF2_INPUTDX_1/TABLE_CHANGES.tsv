@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?CountedDestroy_00a5fb70@@YIXPAX@Z	00a5fb70	00a5fc30	LF2_INPUTDX_1: the caller 0x00A5FC30 is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	00a5fb70	00a5fc30	LF2_INPUTDX_1: the Ego_r.pdb + FableWin.pdb spelling, stored by 0x00A5FC30
+add	?SetExclusiveMode@CInputManager@@UAE_N_N@Z	009f4e70	00a60050	LF2_INPUTDX_1: ??_7CInputManagerDX slot 1 (retail 0x0129D620 -> 0x009F4E70), the shared CInputManager.h virtual now in the owner object
+add	?Update@CInputManager@@UAEXXZ	009f57a0	00a60050	LF2_INPUTDX_1: ??_7CInputManagerDX slot 2 (retail 0x0129D620 -> 0x009F57A0), the shared CInputManager.h virtual now in the owner object

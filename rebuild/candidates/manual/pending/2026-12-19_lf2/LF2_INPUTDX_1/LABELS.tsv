@@ -1,0 +1,2 @@
+address	name	evidence
+00a5fb70	CCountedPointer<CJoystick>::DeleteData	LF2_INPUTDX_1: stored by the landed 0x00A5FC30 CCountedPointer<CJoystick>(CJoystick*) (respelt in this kit); Ego_r.pdb + FableWin.pdb ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z
