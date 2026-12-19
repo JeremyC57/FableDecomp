@@ -405,7 +405,12 @@ with open(os.path.join(out, 'STRONGDEF.txt'), 'w') as f:
     for s in noself: f.write('NOCOPY\t0x%s: the home object defines no copy of its new self\n' % s.upper())
     for s in anon: f.write('ANON\t0x%s: an anonymous-namespace self, unique to its unit (no other unit can define it)\n' % s.upper())
     for s in sorted(set(nocomp)): f.write('NOCOMPILE\t0x%s: no catalog entry, or it does not compile here (not read)\n' % s.upper())
-    for s in debt: f.write('HEAD\t' + s + '\n')
+    if sum(len(('HEAD\t' + s + '\n').encode()) for s in debt) <= _CAP // 2:
+        for s in debt: f.write('HEAD\t' + s + '\n')
+    else:   # (2026-12-19, CX1_CODAFREE_2: 6,060 HEAD-debt pairs on two shared stand-ins, 688 KB) HEAD debt spills like OUTSIDE / SAME
+        hf = _spill('HEAD_DEBT', 'HEAD', debt); per = {}
+        for s in debt: k = s.rsplit(': ', 1)[-1]; per[k] = per.get(k, 0) + 1
+        for k in sorted(per): f.write('HEAD\t%d pre-existing strong-v-strong pairs on %s, listed in %s\n' % (per[k], k, ', '.join(hf)))
     for s in inlink: f.write('LINKED\t' + s + '\n')
     for s in nextfix: f.write('NEXTFIX\t' + s + '\n')
 open(os.path.join(out, 'NEXTFIX_SYMBOLS.txt'), 'w').write(''.join(s + '\n' for s in sorted(nextsyms)))
