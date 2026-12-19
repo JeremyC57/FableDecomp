@@ -1,0 +1,2 @@
+old	new	address	note
+?DrawGetEnvironment@@YIHPBE@Z	?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	007aed40	the self (respell_batch)

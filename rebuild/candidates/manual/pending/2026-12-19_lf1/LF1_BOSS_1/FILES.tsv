@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/7a/global_DrawGetEnvironment_007aed40.cpp	7b1e27733350653c7a9e2e3faa970fc02ad7850e	21	stage/rebuild/src/compiled/00/7a/global_DrawGetEnvironment_007aed40.cpp	replace	213d6fb82caf7c62550c0d1ea31eacd2156ba792
+rebuild/include/engine/CTCBoss.h	dfc3ededfcaad757f3611c195432e0963435a1f5	107	stage/rebuild/include/engine/CTCBoss.h	replace	a25cd329d6e5e7abb55450ea090c1d897f8ae62f

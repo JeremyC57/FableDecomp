@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+007aed40	?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	pdb	Ego_r.pdb 0x007B0690 + FableWin.pdb 0x026D1390, between the landed IncrementStrikesSinceHitHero and ResetStrikesSinceHitHero in both PDBs and retail	A
