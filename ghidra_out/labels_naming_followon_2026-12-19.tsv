@@ -34,3 +34,5 @@ address	name	evidence
 00cafc80	CPosPassThru::QueryInterface`adjustor{4}'	MC3_STRMBASE_2: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ?QueryInterface@CPosPassThru@@W3AGJABU_GUID@@PAPAX@Z (lib_verify --source MATCH)
 00cafc90	CPosPassThru::AddRef`adjustor{4}'	MC3_STRMBASE_2: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ?AddRef@CPosPassThru@@W3AGKXZ (lib_verify --source MATCH)
 00cafca0	CPosPassThru::Release`adjustor{4}'	MC3_STRMBASE_2: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ?Release@CPosPassThru@@W3AGKXZ (lib_verify --source MATCH)
+00caa7f0	CBaseMediaFilter::NonDelegatingQueryInterface	MC3_STRMBASE_3: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/amfilter.cpp section ?NonDelegatingQueryInterface@CBaseMediaFilter@@UAGJABU_GUID@@PAPAX@Z (lib_verify --source MATCH)
+00cafcb0	CPosPassThru::`vector deleting destructor'`adjustor{8}'	MC3_STRMBASE_3: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ??_ECPosPassThru@@W7AEPAXI@Z (lib_verify --source MATCH)

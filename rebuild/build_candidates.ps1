@@ -387188,6 +387188,18 @@ $catalog = @(
         Grade = 'toolchain_library'
     }
     [pscustomobject]@{
+        Address = '00caa7f0'
+        Module = 'CBaseMediaFilter'
+        Source = '00/ca/CBaseMediaFilter_NonDelegatingQueryInterface_00caa7f0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafcb0'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_vectordeletingdestructoradjustor8_00cafcb0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
         Address = '00ca7d60'
         Module = 'CBasePin'
         Source = '00/ca/CBasePin_NonDelegatingAddRef_00ca7d60.cpp'

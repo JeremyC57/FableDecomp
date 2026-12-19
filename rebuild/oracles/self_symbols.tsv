@@ -31376,3 +31376,5 @@ address	symbol	status	leaf_given
 00cafc80		LIBRARY_MATCH	?QueryInterface@CPosPassThru@@W3AGJABU_GUID@@PAPAX@Z
 00cafc90		LIBRARY_MATCH	?AddRef@CPosPassThru@@W3AGKXZ
 00cafca0		LIBRARY_MATCH	?Release@CPosPassThru@@W3AGKXZ
+00caa7f0		LIBRARY_MATCH	?NonDelegatingQueryInterface@CBaseMediaFilter@@UAGJABU_GUID@@PAPAX@Z
+00cafcb0		LIBRARY_MATCH	??_ECPosPassThru@@W7AEPAXI@Z
