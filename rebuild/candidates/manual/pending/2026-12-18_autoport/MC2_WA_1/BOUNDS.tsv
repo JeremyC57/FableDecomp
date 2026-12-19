@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d4efe0	5652	NScript::CQ_GuildTrainingScript::CWillApprentice::Main	MC2_WA_1: Ego_r.pdb 0x00D62C40 (register_scripts.obj) + FableWin.pdb 0x03734DD0; entity vtable 0x012CE348 slot 1; 5652 B incl. the grade jump table; manifest gap; extent = the ret before the int3 padding at the next start

@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillApprentice_Main_00d4efe0.cpp	c7a3144137710ce67cfbf179675c5b9a4e228f04	310	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WA_1/stage/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCWillApprentice_Main_00d4efe0.cpp	new row source	
+rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCWillApprentice_Main_00d4efe0_test.cpp	4ee6c5e8b38356c7181ea3ed752563f2ecadf904	68	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WA_1/stage/rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCWillApprentice_Main_00d4efe0_test.cpp	new row test	
+rebuild/include/engine/CQ_GuildTrainingScript.h	1fd43a6502b5f62301be6404afb616cc07d5d25f	292	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WA_1/stage/rebuild/include/engine/CQ_GuildTrainingScript.h	replace	5440f69661b9ce7e6c49f49c15d9a7fc1c6b692d
