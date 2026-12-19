@@ -1,0 +1,6 @@
+old_symbol	target
+?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	009f16d0
+?DrawGetEnvironment@@YIHPBE@Z	009f16e0
+?Get@T@@QAEHXZ	009f1750
+?DrawGetEnvironment@@YIHPBE@Z	00a0d3b0
+?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	00a0d3c0

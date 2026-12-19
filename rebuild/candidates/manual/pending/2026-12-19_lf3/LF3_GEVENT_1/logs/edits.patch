@@ -1,0 +1,123 @@
+diff --git a/rebuild/src/compiled/00/9f/CGameEventPackage_GetNoEvents_009f16e0.cpp b/rebuild/src/compiled/00/9f/CGameEventPackage_GetNoEvents_009f16e0.cpp
+index 2072b4e5fd..68a83490d9 100644
+--- a/rebuild/src/compiled/00/9f/CGameEventPackage_GetNoEvents_009f16e0.cpp
++++ b/rebuild/src/compiled/00/9f/CGameEventPackage_GetNoEvents_009f16e0.cpp
+@@ -1,5 +1,14 @@
+-int __fastcall DrawGetEnvironment(const unsigned char* self)
+-// Leaf: DrawGetEnvironment
++// CGameEventPackage::GetNoEvents() const -- the event count (+4)
++// Leaf: ?GetNoEvents@CGameEventPackage@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F16E0, 4 bytes: mov eax,[ecx+4] ; ret
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetNoEvents@CGameEventPackage@@QBEKXZ (public const), MAP P1; the shared header already declares it at
++//   this address (NF52) and the landed caller 0x00434A60 binds this spelling here.
++//   Was the shared stand-in ?DrawGetEnvironment@@YIHPBE@Z (11 rows, a strong duplicate).
++#define FABLE_RETAIL_CGAMEEVENTPACKAGE
++#define FABLE_RETAIL_CGAMEEVENTPACKAGE_GETEVENTS
++#include "engine/CGameEventPackage.h"
++
++unsigned long CGameEventPackage::GetNoEvents() const
+ {
+-    return *reinterpret_cast<const int*>(self + 4);
+-}
+\ No newline at end of file
++    return NoEvents;
++}
+diff --git a/rebuild/src/compiled/00/9f/CGraphicDataBank_GetBlankTexture_009f16d0.cpp b/rebuild/src/compiled/00/9f/CGraphicDataBank_GetBlankTexture_009f16d0.cpp
+index 3ce3677b1c..35d62f0f65 100644
+--- a/rebuild/src/compiled/00/9f/CGraphicDataBank_GetBlankTexture_009f16d0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicDataBank_GetBlankTexture_009f16d0.cpp
+@@ -1,3 +1,14 @@
+-class CTexture; enum ETextureType {};
+-class CGraphicDataBank { public: CTexture* GetBlankTexture(ETextureType t); };
+-CTexture* CGraphicDataBank::GetBlankTexture(ETextureType t){ return (CTexture*)((char*)this + (int)t*40 + 8); }
+\ No newline at end of file
++// CGameEventPackage::GetEvent(unsigned long index) const -- the address of event `index` (CGameEvent Events[40] at +8, 40 bytes each)
++// Leaf: ?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F16D0, 14 bytes: mov eax,[esp+4] ; lea eax,[eax+eax*4] ; lea eax,[ecx+eax*8+8] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z (public const), MAP P1; the shared header already
++//   declares it at this address (NF52) and the landed caller 0x00434A60 binds this spelling here.
++//   Was the shared stand-in ?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z (also defined by 0x00A0D3C0, a strong duplicate).
++#define FABLE_RETAIL_CGAMEEVENTPACKAGE
++#define FABLE_RETAIL_CGAMEEVENTPACKAGE_GETEVENTS
++#include "engine/CGameEventPackage.h"
++
++const CGameEvent* CGameEventPackage::GetEvent(unsigned long index) const
++{
++    return &Events[index];
++}
+diff --git a/rebuild/src/compiled/00/9f/CInputEvent_GetKey_009f1750.cpp b/rebuild/src/compiled/00/9f/CInputEvent_GetKey_009f1750.cpp
+index 133cb1bf60..c5adf47984 100644
+--- a/rebuild/src/compiled/00/9f/CInputEvent_GetKey_009f1750.cpp
++++ b/rebuild/src/compiled/00/9f/CInputEvent_GetKey_009f1750.cpp
+@@ -1,10 +1,13 @@
+-// Member getter at this+0x0. __fastcall this=ecx. pack(1) keeps the field at
+-// Leaf: ?Get@T@@QAEHXZ
+-// the retail byte offset (natural alignment would shift an odd one).
+-#pragma pack(push,1)
+-struct T {
+-    int field;
+-    int Get();
+-};
+-#pragma pack(pop)
+-int T::Get() { return this->field; }
+\ No newline at end of file
++// CGameEventPackageSet::GetNoPackages() const -- the package count (+0)
++// Leaf: ?GetNoPackages@CGameEventPackageSet@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F1750, 3 bytes: mov eax,[ecx] ; ret
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetNoPackages@CGameEventPackageSet@@QBEKXZ (public const); the shared header declares it
++//   (FABLE_RETAIL_CGAMEEVENTPACKAGESET_ACCESSORS, native calls 0x009F1730 / 0x009F1750) and the landed caller 0x0041726D binds this spelling here.
++//   Was the shared stand-in ?Get@T@@QAEHXZ (141 rows, a strong duplicate).
++#define FABLE_RETAIL_CGAMEEVENTPACKAGESET_ACCESSORS
++#include "engine/CGameEventPackageSet.h"
++
++unsigned long CGameEventPackageSet::GetNoPackages() const
++{
++    return NoPackages;
++}
+diff --git a/rebuild/src/compiled/00/a0/CGraphicDataBank_GetBlankTexture_00a0d3c0.cpp b/rebuild/src/compiled/00/a0/CGraphicDataBank_GetBlankTexture_00a0d3c0.cpp
+index 3ce3677b1c..8b6ef7b639 100644
+--- a/rebuild/src/compiled/00/a0/CGraphicDataBank_GetBlankTexture_00a0d3c0.cpp
++++ b/rebuild/src/compiled/00/a0/CGraphicDataBank_GetBlankTexture_00a0d3c0.cpp
+@@ -1,3 +1,14 @@
+-class CTexture; enum ETextureType {};
+-class CGraphicDataBank { public: CTexture* GetBlankTexture(ETextureType t); };
+-CTexture* CGraphicDataBank::GetBlankTexture(ETextureType t){ return (CTexture*)((char*)this + (int)t*40 + 8); }
+\ No newline at end of file
++// CProcessedInput::GetGameEvent(unsigned long index) const -- game event `index` (CGameEvent GameEvents[4] at +8, 40 bytes each)
++// Leaf: ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D3C0, 14 bytes: mov eax,[esp+4] ; lea eax,[eax+eax*4] ; lea eax,[ecx+eax*8+8] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z (public const), MAP P1, declared by the shared
++//   header; the landed caller 0x00446A30 binds this spelling here.
++//   Was the shared stand-in ?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z (also defined by 0x009F16D0, a strong duplicate).
++#define FABLE_RETAIL_EXPRESSION_FRAME
++#define FABLE_RETAIL_PROCESS_ROLLING_PASS30
++#include "engine/CProcessedInput.h"
++
++const CGameEvent& CProcessedInput::GetGameEvent(unsigned long index) const
++{
++    return GameEvents[index];
++}
+diff --git a/rebuild/src/compiled/00/a0/CProcessedInput_GetPriority_00a0d3b0.cpp b/rebuild/src/compiled/00/a0/CProcessedInput_GetPriority_00a0d3b0.cpp
+index 21c6268224..18f9382aa2 100644
+--- a/rebuild/src/compiled/00/a0/CProcessedInput_GetPriority_00a0d3b0.cpp
++++ b/rebuild/src/compiled/00/a0/CProcessedInput_GetPriority_00a0d3b0.cpp
+@@ -1,5 +1,14 @@
+-int __fastcall DrawGetEnvironment(const unsigned char* self)
+-// Leaf: DrawGetEnvironment
++// CProcessedInput::GetPriority() -- the input priority (+0xAC)
++// Leaf: ?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D3B0, 7 bytes: mov eax,[ecx+0ACh] ; ret
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ (public, non-const), declared by the shared
++//   header; the landed caller 0x00446330 binds this spelling here.
++//   Was the shared stand-in ?DrawGetEnvironment@@YIHPBE@Z (11 rows, a strong duplicate).
++#define FABLE_RETAIL_EXPRESSION_FRAME
++#define FABLE_RETAIL_PROCESS_ROLLING_PASS30
++#include "engine/CProcessedInput.h"
++
++EGameEventPriority CProcessedInput::GetPriority()
+ {
+-    return *reinterpret_cast<const int*>(self + 172);
+-}
+\ No newline at end of file
++    return Priority;
++}

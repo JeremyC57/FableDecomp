@@ -1,0 +1,6 @@
+symbol	reason
+?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	respell_batch: the text census greps `CGraphicDataBank::GetBlankTexture`, which also matches 5 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009F16D0
+?DrawGetEnvironment@@YIHPBE@Z	respell_batch: the text census greps `?::?`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009F16E0
+?Get@T@@QAEHXZ	respell_batch: the text census greps `T::Get`, which also matches 230 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009F1750
+?DrawGetEnvironment@@YIHPBE@Z	respell_batch: the text census greps `?::?`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A0D3B0
+?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	respell_batch: the text census greps `CGraphicDataBank::GetBlankTexture`, which also matches 5 other landed rows and 5 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A0D3C0

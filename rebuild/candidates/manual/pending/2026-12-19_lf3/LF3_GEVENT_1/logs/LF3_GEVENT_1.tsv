@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009f16d0	LF3	respell	X_self	self_other	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	009f16d0	
+009f16e0	LF3	respell	X_self	self_other	?GetNoEvents@CGameEventPackage@@QBEKXZ	009f16e0	
+009f1750	LF3	respell	X_self	self_other	?GetNoPackages@CGameEventPackageSet@@QBEKXZ	009f1750	
+00a0d3b0	LF3	respell	X_self	self_other	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ	00a0d3b0	
+00a0d3c0	LF3	respell	X_self	self_other	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	00a0d3c0	
