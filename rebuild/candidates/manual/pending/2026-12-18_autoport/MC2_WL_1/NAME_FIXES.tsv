@@ -1,0 +1,2 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+008bcb80	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	Ego_r.pdb 0x008F51B0 + FableWin.pdb 0x02A1EB60 (creature by reference; same bytes, both push the pointer). Parameter-type respell of a self row: left to the link-first track; MC2_WL_1 0x007A2640 calls the landed spelling through the guarded header opt-in FABLE_RETAIL_CCREATUREACTION_BUILDUPWILLLIGHTNINGSPELL_VM_CTOR (respell that declaration with the row)	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z

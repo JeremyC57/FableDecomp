@@ -1,0 +1,2 @@
+start	length	name	evidence
+007a2640	1636	CTCWillLightning::FrameUpdate	MC2_WL_1: slot 9 (CTCBase::FrameUpdate) of the CTCWillLightning vtable 0x0126C724 (ptr 0x0126C748); Ego_r.pdb 0x007A7F60 + FableWin.pdb 0x026B66D0; 1636 B incl. the 5-entry state jump table 0x007A2C90..0x007A2CA4; manifest gap; extent = ret + jump table to the int3 padding before the next start

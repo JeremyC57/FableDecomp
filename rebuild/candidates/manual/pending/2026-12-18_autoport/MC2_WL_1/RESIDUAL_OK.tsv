@@ -1,0 +1,2 @@
+symbol	reason
+?IsTargetValid@CLightningBeam@@QAE_NXZ	the only hit, rebuild/src/compiled/00/79/CTCWillLightningCLightningBeam_Deactivate_0079fe90.cpp line 14, is a comment naming 0x0079FD90 as a former model sharer; that row neither defines nor calls the symbol (no reloc_bindings line left)
