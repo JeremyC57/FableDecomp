@@ -808,3 +808,4 @@ address	module	name	length	evidence
 00dbe890	NScript::CQ_NewOakValeIntroScript	WatchBarrels	647	MC2_WB_1: Ego_r.pdb 0x00DE7C90 + FableWin.pdb 0x03806A40; 647 B; manifest gap; extent = the ret before the int3 padding at the next start
 00cdd050	CPersistContext_TransferableVector<bool>	TransferIn	22	MCH_PERSIST_2: vtable 0x012C2EDC slot 3; 22 bytes to the tail jmp 0x00403FF0, then int3 padding
 00f29f70	CRegionScriptDef	operator=	45	MCH_CARDDEF_2: 45 bytes to the ret 4, then int3 padding to CRegionScriptDef::Alloc 0x00F29FA0
+00d95910	NScript::CQ_HobbeCaveScript::CJames	Main	6238	MCH_JAMES_1: Ego_r.pdb 0x00DBE670 + FableWin.pdb 0x037D0E10; entity vtable 0x012D5A1C slot 1; 6238 B to the ret at 0x00D9716D; manifest gap; extent = the ret before the int3 padding at the next start 0x00D97170

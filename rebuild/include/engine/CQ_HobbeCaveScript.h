@@ -225,6 +225,25 @@ protected:
     bool AttackWarning;                                                  // +0x1C
 };
 #endif
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CJAMES_MAIN
+// Retail opt-in (MCH_JAMES_1, row 0x00D95910 CJames::Main): Ego_r.pdb CJames (40 bytes = the retail Alloc 0x00D8FFA0 new size):
+//   ParentClass +0x14 (pointer), PMasterData +0x18, JamesHealthID +0x1C, ShoutForHelp +0x20 (CTimer, constructed in the Alloc at
+//   0x00D8FFDC), ReachedGrannysHouse +0x24. Retail vtable 0x012D5A1C stored by the Alloc: 0 scalar deleting dtor 0x00D900B0, 1 Main
+//   0x00D95910, 2 Init 0x00D900E0, 3 GetParentScript 0x00D90040, 4 CEntityScriptBase::OnPersist 0x00CDEBC0, 5 OnPredicateFail
+//   0x00D90050 (Ego_r.pdb / FableWin.pdb ?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ: private). Declarations only.
+class CQ_HobbeCaveScript::CJames : public CEntityScriptBase {
+private:
+    virtual void Main();                                                 // slot 1  0x00D95910
+    virtual void Init();                                                 // slot 2  0x00D900E0
+    virtual void OnPredicateFail();                                      // slot 5  0x00D90050
+protected:
+    CQ_HobbeCaveScript* ParentClass;                                     // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    long JamesHealthID;                                                  // +0x1C
+    CTimer ShoutForHelp;                                                 // +0x20
+    bool ReachedGrannysHouse;                                            // +0x24
+};
+#endif
 }
 FABLE_STATIC_ASSERT_AT(170, sizeof(NScript::CQ_HobbeCaveScript) == 0x78);
 #ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_HOBBEROAMING
@@ -242,6 +261,9 @@ FABLE_STATIC_ASSERT_AT(182, sizeof(NScript::CQ_HobbeCaveScript::CGranny) == 0x28
 #endif
 #ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CNYMPH_MAIN
 FABLE_STATIC_ASSERT_AT(244, sizeof(NScript::CQ_HobbeCaveScript::CNymph) == 0x20);
+#endif
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CJAMES_MAIN
+FABLE_STATIC_ASSERT_AT(245, sizeof(NScript::CQ_HobbeCaveScript::CJames) == 0x28);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

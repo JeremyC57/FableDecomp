@@ -416868,6 +416868,13 @@ $catalog = @(
         TestSource = '00/f2/CRegionScriptDef_operator_00f29f70_test.cpp'
         PassPattern = '00f29f70_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d95910'
+        Module = 'NScript::CQ_HobbeCaveScript::CJames'
+        Source = '00/d9/NScriptCQHobbeCaveScriptCJames_Main_00d95910.cpp'
+        TestSource = '00/d9/NScriptCQHobbeCaveScriptCJames_Main_00d95910_test.cpp'
+        PassPattern = '00d95910_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
