@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?DtorHelper_008fa280@T@@QAEXH@Z	008fa280	008fa2e0	respell_batch LF1_GIFT_1: every binder of this spelling is respelt (008fa2e0)
+delete	?Method@CClass_008fa2f0@@QAEXJ@Z	008fa280	008fa2f0	respell_batch LF1_GIFT_1: every binder of this spelling is respelt (008fa2f0)
+delete	?Method@CClass_008fa300@@QAEXJ@Z	008fa280	008fa300	respell_batch LF1_GIFT_1: every binder of this spelling is respelt (008fa300)
+add	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	008fa280	respell_batch LF1_GIFT_1: the PDB spelling, bound by 008fa280

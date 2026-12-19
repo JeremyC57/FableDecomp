@@ -1,0 +1,5 @@
+address	leaf
+008fa280	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z
+008fa2e0	?IsRomantic@CTCGift@@QBE_NXZ
+008fa2f0	?IsFriendly@CTCGift@@QBE_NXZ
+008fa300	?IsOffensive@CTCGift@@QBE_NXZ

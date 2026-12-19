@@ -1,0 +1,4 @@
+owner	old	new	target
+008fa2e0	?DtorHelper_008fa280@T@@QAEXH@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280
+008fa2f0	?Method@CClass_008fa2f0@@QAEXJ@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280
+008fa300	?Method@CClass_008fa300@@QAEXJ@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280

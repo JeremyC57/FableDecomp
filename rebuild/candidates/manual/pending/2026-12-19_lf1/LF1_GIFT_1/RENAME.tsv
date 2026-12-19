@@ -1,0 +1,8 @@
+old	new	address	note
+?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	the self (respell_batch)
+?Dest_val@@YIXPAUT@@@Z	?IsRomantic@CTCGift@@QBE_NXZ	008fa2e0	the self (respell_batch)
+?DtorHelper_008fa280@T@@QAEXH@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa2e0	the call / reference to 0x008FA280 (respell_batch)
+?CallWith_008fa2f0@CClass_008fa2f0@@QAEXXZ	?IsFriendly@CTCGift@@QBE_NXZ	008fa2f0	the self (respell_batch)
+?Method@CClass_008fa2f0@@QAEXJ@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa2f0	the call / reference to 0x008FA280 (respell_batch)
+?CallWith_008fa300@CClass_008fa300@@QAEXXZ	?IsOffensive@CTCGift@@QBE_NXZ	008fa300	the self (respell_batch)
+?Method@CClass_008fa300@@QAEXJ@Z	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa300	the call / reference to 0x008FA280 (respell_batch)
