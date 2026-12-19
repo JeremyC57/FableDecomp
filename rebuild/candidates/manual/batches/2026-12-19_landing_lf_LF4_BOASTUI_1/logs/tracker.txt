@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0056a860	split_fixable	->	agree_pdb	1	?RequestActivate@CTCBoastUI@@QAEXXZ
+MOVE	0056a880	split_fixable	->	agree_pdb	1	?Deactivate@CTCBoastUI@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

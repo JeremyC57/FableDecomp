@@ -1,0 +1,2 @@
+SAME	0x0056A860 new self (pickany) v 0x0056A930 (pickany): ?RequestActivate@CTCBoastUI@@QAEXXZ [comdat_cmp IDENTICAL]
+SAME	0x0056A880 new self (pickany) v 0x0056A980 (pickany): ?Deactivate@CTCBoastUI@@QAEXXZ [comdat_cmp IDENTICAL]

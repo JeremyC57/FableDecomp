@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0056a860   MATCH            PASS   RequestActivate
+0056a880   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0056a880   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056a880   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0056a880   RELOCATION_MATCH PASS   Deactivate
+
+WINS: 2
+  0056a860 MATCH CTCBoastUI::?RequestActivate@CTCBoastUI@@QAEXXZ
+  0056a880 RELOCATION_MATCH CTCBoastUI::?Deactivate@CTCBoastUI@@QAEXXZ

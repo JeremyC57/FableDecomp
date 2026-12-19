@@ -5018,7 +5018,7 @@ address	symbol	status	leaf_given
 0056a760	?Get@T@@QAEHXZ	MATCH	sub_0056a760
 0056a810	?GetAddr@T@@QAEPAUSub@@XZ	MATCH	sub_0056a810
 0056a840	?OnCreate@CTCBoastUI@@UAEXXZ	MATCH	OnCreate
-0056a880	?Deactivate@CTCBoastUI_Retail@@QAEXXZ	RELOCATION_MATCH	Deactivate
+0056a880	?Deactivate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?Deactivate@CTCBoastUI@@QAEXXZ
 0056a930	?AllowUIToOpen@CTCBoastUI@@QAEX_N@Z	RELOCATION_MATCH	AllowUIToOpen
 0056a980	?BoastTaken@CTCBoastUI@@QAEXPBUCBoast@@@Z	RELOCATION_MATCH	BoastTaken
 0056ac10	??0CTCBoastUI@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	CTCBoastUI
@@ -31513,3 +31513,4 @@ address	symbol	status	leaf_given
 008152b0	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
 0065d2df	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z
 00658301	??0CVillageTaskBase@@QAE@XZ	RELOCATION_MATCH	??0CVillageTaskBase@@QAE@XZ
+0056a860	?RequestActivate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?RequestActivate@CTCBoastUI@@QAEXXZ

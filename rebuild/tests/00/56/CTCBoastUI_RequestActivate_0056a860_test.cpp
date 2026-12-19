@@ -1,49 +1,45 @@
+// Behaviour test for 0x0056A860 CTCBoastUI::RequestActivate: a request is recorded only when none is pending, the UI is not
+// active and it is not quitting (host model of the three flags at their retail offsets).
 #include <stdio.h>
 
 class CTCBoastUI { public:
     char pad0[0x18];
-    unsigned char f18;
+    bool Active;                  // +0x18
     char pad19[0x0f];
-    unsigned char f28;
-    unsigned char f29;
-    unsigned char f2a;
+    bool Quitting;                // +0x28
+    bool AllowedToOpen;           // +0x29
+    bool ActivationRequested;     // +0x2a
+    void RequestActivate()
+    {
+        if (!ActivationRequested && !Active && !Quitting)
+            ActivationRequested = true;
+    }
 };
-
-void __fastcall CTCBoastUI_RequestActivate(CTCBoastUI *boastUI)
-{
-    if (!boastUI->f2a && !boastUI->f18 && !boastUI->f28)
-        boastUI->f2a = 1;
-}
-
-static void call_ra(CTCBoastUI *p)
-{
-    CTCBoastUI_RequestActivate(p);   // __fastcall: p goes in ecx, as the retail caller passes it
-}
 
 int main()
 {
     CTCBoastUI o;
     int ok = 1;
 
-    /* Case 1: all zero -> f2a becomes 1 */
-    o.f18 = 0; o.f28 = 0; o.f2a = 0;
-    call_ra(&o);
-    if (o.f2a != 1) ok = 0;
+    /* Case 1: all clear -> the request is recorded */
+    o.Active = false; o.Quitting = false; o.ActivationRequested = false;
+    o.RequestActivate();
+    if (!o.ActivationRequested) ok = 0;
 
-    /* Case 2: f18 set -> no activation */
-    o.f18 = 1; o.f28 = 0; o.f2a = 0;
-    call_ra(&o);
-    if (o.f2a != 0) ok = 0;
+    /* Case 2: already active -> no request */
+    o.Active = true; o.Quitting = false; o.ActivationRequested = false;
+    o.RequestActivate();
+    if (o.ActivationRequested) ok = 0;
 
-    /* Case 3: f28 set -> no activation */
-    o.f18 = 0; o.f28 = 5; o.f2a = 0;
-    call_ra(&o);
-    if (o.f2a != 0) ok = 0;
+    /* Case 3: quitting -> no request */
+    o.Active = false; o.Quitting = true; o.ActivationRequested = false;
+    o.RequestActivate();
+    if (o.ActivationRequested) ok = 0;
 
-    /* Case 4: f2a already set -> stays set, unchanged path */
-    o.f18 = 0; o.f28 = 0; o.f2a = 1;
-    call_ra(&o);
-    if (o.f2a != 1) ok = 0;
+    /* Case 4: already requested -> stays requested */
+    o.Active = false; o.Quitting = false; o.ActivationRequested = true;
+    o.RequestActivate();
+    if (!o.ActivationRequested) ok = 0;
 
     if (ok) { printf("OK_0x0056a860\n"); return 0; }
     printf("BAD_0x0056a860\n"); return 1;

@@ -1,0 +1,10 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	e92201840bd3f758aae8bc9070e279ea5deb15d9	e92201840bd3f758aae8bc9070e279ea5deb15d9	same
+relocs	4	4	same
+  reloc	+12	type 6	?PMainGameComponent@CMainGameComponent@@1PAV1@A
+  reloc	+1d	type 20	?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ
+  reloc	+27	type 6	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A
+  reloc	+2d	type 20	?Open@CPlayerGui@@QAEXXZ
+IDENTICAL
