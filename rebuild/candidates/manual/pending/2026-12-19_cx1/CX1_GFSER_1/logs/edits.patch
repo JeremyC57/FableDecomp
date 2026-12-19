@@ -1,0 +1,660 @@
+diff --git a/rebuild/include/engine/CDefIndex.h b/rebuild/include/engine/CDefIndex.h
+index 135ba57d0a..e567fcbbd6 100644
+--- a/rebuild/include/engine/CDefIndex.h
++++ b/rebuild/include/engine/CDefIndex.h
+@@ -2,7 +2,14 @@
+ #define FABLE_CDEFINDEX_H
+ class CDefIndex {
+ public:
++#ifdef FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
++ // Opt-in (CX1 kit GFSER_1, row 0x004E89C5 GFSerialiseVectorBinaryOut<CDefIndex>): the default constructor is inline in retail (FableWin.pdb
++ // names ??0CDefIndex@@QAE@XZ 0x01934EFF; Ego_r.pdb has no out-of-line copy) and stores 0: the default element of
++ // GFSerialiseVectorBinaryIn<CDefIndex> 0x004E89F7 is `mov [ebp-8],esi` with esi = 0. The CPersistTraits<CDefIndex> local of 0x004E89C5 leaves no code.
++ CDefIndex():Val(0) { }
++#else
+  CDefIndex();
++#endif
+  CDefIndex(long val):Val(val) { }
+  operator long() const {return Val;}
+ private:
+diff --git a/rebuild/include/engine/CPersistContext.h b/rebuild/include/engine/CPersistContext.h
+index 36891c51c3..df00a824f6 100644
+--- a/rebuild/include/engine/CPersistContext.h
++++ b/rebuild/include/engine/CPersistContext.h
+@@ -427,6 +427,33 @@ template<class V,class K> void CPersistContext::TransferMap(std::map<K,V,std::le
+     }
+ }
+ #endif
++#ifdef FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
++// Retail opt-in (CX1 kit GFSER_1, rows 0x00463F6A / 0x0046CAC2 / 0x004E89C5 / 0x004E95F5; the body of the landed 0x005665B0): the shared body of the global
++// function template ??$GFSerialiseVectorBinaryOut@<T>@@YIXAAVCDataOutputStream@@AAV?$vector@<T>V?$allocator@<T>@std@@@std@@@Z (Ego_r.pdb /
++// FableWin.pdb; __fastcall, stream in ecx, vector in edx). Many retail TUs hold an instance, so the definition was in a header there:
++// a CPersistTraits<T> local, the element count as a long, then traits.TransferBinaryOut(stream, element) for each element (STLport
++// operator[] re-reads _M_start every pass). FableWin.pdb also names instances that take the vector by const reference
++// (...@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@..., 0x017AF53F / 0x01C0C0EB): the second overload, same body.
++// A row defines the opt-in and writes `template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<T>(CDataOutputStream&, std::vector<T>&);`.
++// Needs the real std::vector (stlport/fable_containers.h), engine/CDataOutputStream.h and the traits of T at the point of instantiation.
++#include "engine/CPersistTraits.h"
++template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,std::vector<T,std::allocator<T> >& value)
++{
++    CPersistTraits<T> traits;
++    long count = value.size();
++    stream.WriteSLONG(count);
++    for (long i = 0; i < count; ++i)
++        traits.TransferBinaryOut(stream,value[i]);
++}
++template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream,const std::vector<T,std::allocator<T> >& value)
++{
++    CPersistTraits<T> traits;
++    long count = value.size();
++    stream.WriteSLONG(count);
++    for (long i = 0; i < count; ++i)
++        traits.TransferBinaryOut(stream,value[i]);
++}
++#endif
+ #endif
+ #if defined(FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BODY) && !defined(FABLE_ENGINE_CPERSISTCONTEXT_TRANSFER_BODY_H)
+ #define FABLE_ENGINE_CPERSISTCONTEXT_TRANSFER_BODY_H
+diff --git a/rebuild/src/compiled/00/46/CPersistContext_TransferBinary00463f3c_00463f3c.cpp b/rebuild/src/compiled/00/46/CPersistContext_TransferBinary00463f3c_00463f3c.cpp
+index 10f721c97f..1300adc927 100644
+--- a/rebuild/src/compiled/00/46/CPersistContext_TransferBinary00463f3c_00463f3c.cpp
++++ b/rebuild/src/compiled/00/46/CPersistContext_TransferBinary00463f3c_00463f3c.cpp
+@@ -1,10 +1,12 @@
+ #pragma optimize("s",on)
+-// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut_float @ 0x00463F6A on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x00463F9C on the load stream
++// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut<EWeaponClass> @ 0x00463F6A on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x00463F9C on the load stream
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00463F3C, oracle length 46 bytes.
++// CX1c (2026-12-19): the save call binds the template instance GFSerialiseVectorBinaryOut<EWeaponClass> (engine/CPersistContext.h's
++//   declaration, the self of 0x00463F6A) instead of a free stand-in; the value is that vector (cast from the opaque SValue the row keeps).
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut_float ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
++// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut<EWeaponClass> ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
+ // Persist transfer of one value: after the CRC check with the (empty) key the mode at +0x18
+ // selects the direction -- 2 (load) hands the load stream (+0x24) and the value to the
+ // `__fastcall` reader @ 0x00463F9C, anything else hands the save stream (+0x28) and the value to
+@@ -15,7 +17,10 @@ class CDataOutputStream;
+ class CMemoryDataInputStream;
+ struct SValue;
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float_00463f6a(CDataOutputStream* stream, SValue* value);        // 0x00463F6A
++#include "stlport/fable_containers.h"
++#include "engine/EWeaponClass.h"
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x00463F6A for T = EWeaponClass
++template<> void __fastcall GFSerialiseVectorBinaryOut<EWeaponClass>(CDataOutputStream& stream, std::vector<EWeaponClass, std::allocator<EWeaponClass> >& value);   // declared, not defined: the object references the retail instance
+ void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_00463f9c(CMemoryDataInputStream* stream, SValue* value);   // 0x00463F9C
+ 
+ class CPersistContext { public:
+@@ -36,7 +41,7 @@ void CPersistContext::TransferBinary_00463f3c(SValue* value)
+         GFSerialiseVectorBinaryIn_CRGBColour_00463f9c(m_pLoadStream, value);
+         break;
+     default:                               // save: the stream at +0x28
+-        GFSerialiseVectorBinaryOut_float_00463f6a(m_pSaveStream, value);
++        GFSerialiseVectorBinaryOut<EWeaponClass>(*m_pSaveStream, *reinterpret_cast<std::vector<EWeaponClass>*>(value));
+         break;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CPersistContext_TransferBinary0046ca94_0046ca94.cpp b/rebuild/src/compiled/00/46/CPersistContext_TransferBinary0046ca94_0046ca94.cpp
+index 6467f59840..f086669216 100644
+--- a/rebuild/src/compiled/00/46/CPersistContext_TransferBinary0046ca94_0046ca94.cpp
++++ b/rebuild/src/compiled/00/46/CPersistContext_TransferBinary0046ca94_0046ca94.cpp
+@@ -1,10 +1,12 @@
+ #pragma optimize("s",on)
+-// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut_float @ 0x0046CAC2 on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x0046CAF4 on the load stream
++// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut<EActionRegisteredType> @ 0x0046CAC2 on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x0046CAF4 on the load stream
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0046CA94, oracle length 46 bytes.
++// CX1c (2026-12-19): the save call binds the template instance GFSerialiseVectorBinaryOut<EActionRegisteredType> (engine/CPersistContext.h's
++//   declaration, the self of 0x0046CAC2) instead of a free stand-in; the value is that vector (cast from the opaque SValue the row keeps).
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut_float ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
++// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut<EActionRegisteredType> ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
+ // Persist transfer of one value: after the CRC check with the (empty) key the mode at +0x18
+ // selects the direction -- 2 (load) hands the load stream (+0x24) and the value to the
+ // `__fastcall` reader @ 0x0046CAF4, anything else hands the save stream (+0x28) and the value to
+@@ -15,7 +17,10 @@ class CDataOutputStream;
+ class CMemoryDataInputStream;
+ struct SValue;
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float_0046cac2(CDataOutputStream* stream, SValue* value);        // 0x0046CAC2
++#include "stlport/fable_containers.h"
++#include "engine/EActionRegisteredType.h"
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x0046CAC2 for T = EActionRegisteredType
++template<> void __fastcall GFSerialiseVectorBinaryOut<EActionRegisteredType>(CDataOutputStream& stream, std::vector<EActionRegisteredType, std::allocator<EActionRegisteredType> >& value);   // declared, not defined: the object references the retail instance
+ void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_0046caf4(CMemoryDataInputStream* stream, SValue* value);   // 0x0046CAF4
+ 
+ class CPersistContext { public:
+@@ -36,7 +41,7 @@ void CPersistContext::TransferBinary_0046ca94(SValue* value)
+         GFSerialiseVectorBinaryIn_CRGBColour_0046caf4(m_pLoadStream, value);
+         break;
+     default:                               // save: the stream at +0x28
+-        GFSerialiseVectorBinaryOut_float_0046cac2(m_pSaveStream, value);
++        GFSerialiseVectorBinaryOut<EActionRegisteredType>(*m_pSaveStream, *reinterpret_cast<std::vector<EActionRegisteredType>*>(value));
+         break;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a.cpp
+index a292f9b477..de7dfd93a8 100644
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a.cpp
+@@ -1,22 +1,15 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-// GFSerialiseVectorBinaryOut<float> @ 0x00463F6A (retail, 50 bytes): write a 4-byte-element vector to a binary stream.
+-// The stream (a CDataOutputStream) arrives in ecx, the vector's {first, last} in edx.
+-//   count = (last - first) >> 2 goes out through CDataOutputStream::WriteLong(long) @ 0x00993EB0,
+-//   then every element's raw dword (`push [first+i*4] ; call`) through the same WriteLong.
+-// engine/CDataOutputStream.h is data-only; CDataOutputStream is the lane's method carrier
+-// (as in the landed 0x00B17F70). WriteULong(unsigned long) is the separate body at 0x00993EA0.
++// GFSerialiseVectorBinaryOut(CDataOutputStream& out, std::vector<EWeaponClass>& v) -- write the element count, then every element as a long
++// Leaf: ??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00463F6A, 50 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
++// Names (CX1, link-first group 1): FableWin.pdb 0x019C4B08 (one PDB). Four rows have these bytes; which element type each one is follows from
++//   the address order: the retail neighbours are the vector<EWeaponClass> erase 0x004640D1 and the def Transfer that calls it; FableWin has the same run (GetDefaultVal<CDefString>, this, GFSerialiseVectorBinaryIn<EWeaponClass>).
++// Callees: CDataOutputStream::WriteSLONG(long) 0x00993EB0 (count, then each element).
++// Shape: the shared template body in engine/CPersistContext.h (opt-in FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY): a CPersistTraits<T> local,
++//   the count as a long, then traits.TransferBinaryOut(stream, element) per element; this row is the explicit instantiation for its T.
++#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
+ #include "engine/CDataOutputStream.h"
+-struct FloatVecRange {
+-    long* first;   // +0x00  begin
+-    long* last;    // +0x04  end
+-};
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* /*edx*/ vec)
+-{
+-    FloatVecRange* r = (FloatVecRange*)vec;
+-    long count = (long)(((char*)r->last - (char*)r->first) >> 2);
+-    thisptr->WriteSLONG(count);
+-    for (long i = 0; i < count; ++i) {
+-        thisptr->WriteSLONG(*(long*)((char*)r->first + i * 4));
+-    }
+-}
++#include "stlport/fable_containers.h"
++#include "engine/EWeaponClass.h"
++#include "engine/CPersistContext.h"
++#pragma optimize("s",on)   // the instance only: the inline helpers it pulls in (CDefString() = 0x0042D9D0) keep the speed form
++template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<EWeaponClass>(CDataOutputStream& stream, std::vector<EWeaponClass>& value);
+diff --git a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2.cpp b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2.cpp
+index 741daced0e..04df2d75f6 100644
+--- a/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2.cpp
++++ b/rebuild/src/compiled/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2.cpp
+@@ -1,22 +1,15 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-// GFSerialiseVectorBinaryOut<float> @ 0x0046CAC2 (retail, 50 bytes): write a 4-byte-element vector to a binary stream.
+-// The stream (a CDataOutputStream) arrives in ecx, the vector's {first, last} in edx.
+-//   count = (last - first) >> 2 goes out through CDataOutputStream::WriteLong(long) @ 0x00993EB0,
+-//   then every element's raw dword (`push [first+i*4] ; call`) through the same WriteLong.
+-// engine/CDataOutputStream.h is data-only; CDataOutputStream is the lane's method carrier
+-// (as in the landed 0x00B17F70). WriteULong(unsigned long) is the separate body at 0x00993EA0.
++// GFSerialiseVectorBinaryOut(CDataOutputStream& out, std::vector<EActionRegisteredType>& v) -- write the element count, then every element as a long
++// Leaf: ??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046CAC2, 50 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
++// Names (CX1, link-first group 1): FableWin.pdb 0x019DBA77 (one PDB). Four rows have these bytes; which element type each one is follows from
++//   the address order: the retail neighbours are CCombatSequenceDef::Transfer 0x0046C6F0 and the vector<EActionRegisteredType> erase 0x0046CBC2; FableWin has the same run (the CCombatSequence GetDefaultVal / Transfer instances, this, GFSerialiseVectorBinaryIn<EActionRegisteredType>).
++// Callees: CDataOutputStream::WriteSLONG(long) 0x00993EB0 (count, then each element).
++// Shape: the shared template body in engine/CPersistContext.h (opt-in FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY): a CPersistTraits<T> local,
++//   the count as a long, then traits.TransferBinaryOut(stream, element) per element; this row is the explicit instantiation for its T.
++#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
+ #include "engine/CDataOutputStream.h"
+-struct FloatVecRange {
+-    long* first;   // +0x00  begin
+-    long* last;    // +0x04  end
+-};
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* /*edx*/ vec)
+-{
+-    FloatVecRange* r = (FloatVecRange*)vec;
+-    long count = (long)(((char*)r->last - (char*)r->first) >> 2);
+-    thisptr->WriteSLONG(count);
+-    for (long i = 0; i < count; ++i) {
+-        thisptr->WriteSLONG(*(long*)((char*)r->first + i * 4));
+-    }
+-}
++#include "stlport/fable_containers.h"
++#include "engine/EActionRegisteredType.h"
++#include "engine/CPersistContext.h"
++#pragma optimize("s",on)   // the instance only: the inline helpers it pulls in (CDefString() = 0x0042D9D0) keep the speed form
++template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<EActionRegisteredType>(CDataOutputStream& stream, std::vector<EActionRegisteredType>& value);
+diff --git a/rebuild/src/compiled/00/4e/CPersistContext_TransferBinary004e8997_004e8997.cpp b/rebuild/src/compiled/00/4e/CPersistContext_TransferBinary004e8997_004e8997.cpp
+index cd52f61a01..00ad062280 100644
+--- a/rebuild/src/compiled/00/4e/CPersistContext_TransferBinary004e8997_004e8997.cpp
++++ b/rebuild/src/compiled/00/4e/CPersistContext_TransferBinary004e8997_004e8997.cpp
+@@ -1,10 +1,12 @@
+ #pragma optimize("s",on)
+-// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut_float @ 0x004E89C5 on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x004E89F7 on the load stream
++// CPersistContext::TransferBinary(T*) -- CheckCRC(\"\"), then GFSerialiseVectorBinaryOut<CDefIndex> @ 0x004E89C5 on the save stream in mode 2, else GFSerialiseVectorBinaryIn_CRGBColour @ 0x004E89F7 on the load stream
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E8997, oracle length 46 bytes.
++// CX1c (2026-12-19): the save call binds the template instance GFSerialiseVectorBinaryOut<CDefIndex> (engine/CPersistContext.h's
++//   declaration, the self of 0x004E89C5) instead of a free stand-in; the value is that vector (cast from the opaque SValue the row keeps).
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut_float ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
++// Retail bytes:  push esi ; push offset "" ; mov esi,ecx ; call CPersistContext::CheckCRC ; mov eax,[esi+18h] ; mov edx,[value] ; dec eax ; dec eax ; je L ; mov ecx,[esi+28h] ; call GFSerialiseVectorBinaryOut<CDefIndex> ; jmp R ; L: mov ecx,[esi+24h] ; call GFSerialiseVectorBinaryIn_CRGBColour ; R: pop esi ; ret 4
+ // Persist transfer of one value: after the CRC check with the (empty) key the mode at +0x18
+ // selects the direction -- 2 (load) hands the load stream (+0x24) and the value to the
+ // `__fastcall` reader @ 0x004E89F7, anything else hands the save stream (+0x28) and the value to
+@@ -15,7 +17,11 @@ class CDataOutputStream;
+ class CMemoryDataInputStream;
+ struct SValue;
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float_004e89c5(CDataOutputStream* stream, SValue* value);        // 0x004E89C5
++#include "stlport/fable_containers.h"
++#include "rebuild_abi.h"
++#include "engine/CDefIndex.h"
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);   // 0x004E89C5 for T = CDefIndex
++template<> void __fastcall GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex, std::allocator<CDefIndex> >& value);   // declared, not defined: the object references the retail instance
+ void __fastcall GFSerialiseVectorBinaryIn_CRGBColour_004e89f7(CMemoryDataInputStream* stream, SValue* value);   // 0x004E89F7
+ 
+ class CPersistContext { public:
+@@ -36,7 +42,7 @@ void CPersistContext::TransferBinary_004e8997(SValue* value)
+         GFSerialiseVectorBinaryIn_CRGBColour_004e89f7(m_pLoadStream, value);
+         break;
+     default:                               // save: the stream at +0x28
+-        GFSerialiseVectorBinaryOut_float_004e89c5(m_pSaveStream, value);
++        GFSerialiseVectorBinaryOut<CDefIndex>(*m_pSaveStream, *reinterpret_cast<std::vector<CDefIndex>*>(value));
+         break;
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/CPersistTraitsCObjectAugmentationParticleSet_TransferBinaryOut_004e959d.cpp b/rebuild/src/compiled/00/4e/CPersistTraitsCObjectAugmentationParticleSet_TransferBinaryOut_004e959d.cpp
+index 57e52df364..1df4ab2f32 100644
+--- a/rebuild/src/compiled/00/4e/CPersistTraitsCObjectAugmentationParticleSet_TransferBinaryOut_004e959d.cpp
++++ b/rebuild/src/compiled/00/4e/CPersistTraitsCObjectAugmentationParticleSet_TransferBinaryOut_004e959d.cpp
+@@ -5,8 +5,8 @@
+ // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E959D, 88 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
+ // Callees: CDataOutputStream::WriteFloat @ 0x00993EE0, WriteLong @ 0x00993EB0 (x4), and the same-TU
+-//   GFSerialiseVectorBinaryOut<4-byte element> @ 0x004E95F5 (__fastcall: stream in ecx, vector in edx; landed as
+-//   "GFSerialiseVectorBinaryOut<float>", it writes the count and each element through WriteLong) for both arrays.
++//   GFSerialiseVectorBinaryOut<CDefString> @ 0x004E95F5 (__fastcall: stream in ecx, vector in edx; it writes the count and each
++//   element through WriteLong) for both arrays, bound as that template instance (CX1c, 2026-12-19; was a free stand-in).
+ // Layout: PDB CObjectAugmentationParticleSet lists 0x34 bytes with 16-byte CArray<CDefString> members, but the retail
+ //   traits ctor @ 0x004E9627 and this body use 0x2C bytes: StartPoint +0x14 and EndPoint +0x20 are 12-byte STLport
+ //   vectors (begin/end/end-of-storage, empty allocator). Local model with the PDB member names.
+@@ -28,7 +28,8 @@ class CObjectAugmentationParticleSet { public:
+     CArray<CDefString> EndPoint;                        // +0x20
+ };
+ 
+-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* stream, const CArray<CDefString>* vec);  // 0x004E95F5
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, const std::vector<T, std::allocator<T> >& value);  // 0x004E95F5 for T = CDefString
++template<> void __fastcall GFSerialiseVectorBinaryOut<CDefString>(CDataOutputStream& stream, const std::vector<CDefString, std::allocator<CDefString> >& value);   // declared, not defined: the object references the retail instance
+ 
+ template<class T> struct CPersistTraits;
+ template<> struct CPersistTraits<CObjectAugmentationParticleSet> {
+@@ -45,6 +46,6 @@ void CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut(CDataOutp
+     out->WriteSLONG(value->ParticleEffectToBlendTo);
+     out->WriteSLONG(value->AttackParticleEffect);
+     out->WriteSLONG(value->AttackParticleEffectToBlendTo);
+-    GFSerialiseVectorBinaryOut(stream, &value->StartPoint);
+-    GFSerialiseVectorBinaryOut(stream, &value->EndPoint);
++    GFSerialiseVectorBinaryOut<CDefString>(*stream, value->StartPoint);
++    GFSerialiseVectorBinaryOut<CDefString>(*stream, value->EndPoint);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5.cpp b/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5.cpp
+index 816f8e2a3e..7ed7be9870 100644
+--- a/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5.cpp
++++ b/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5.cpp
+@@ -1,22 +1,16 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-// GFSerialiseVectorBinaryOut<float> @ 0x004E89C5 (retail, 50 bytes): write a 4-byte-element vector to a binary stream.
+-// The stream (a CDataOutputStream) arrives in ecx, the vector's {first, last} in edx.
+-//   count = (last - first) >> 2 goes out through CDataOutputStream::WriteLong(long) @ 0x00993EB0,
+-//   then every element's raw dword (`push [first+i*4] ; call`) through the same WriteLong.
+-// engine/CDataOutputStream.h is data-only; CDataOutputStream is the lane's method carrier
+-// (as in the landed 0x00B17F70). WriteULong(unsigned long) is the separate body at 0x00993EA0.
++// GFSerialiseVectorBinaryOut(CDataOutputStream& out, std::vector<CDefIndex>& v) -- write the element count, then every element as a long
++// Leaf: ??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E89C5, 50 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
++// Names (CX1, link-first group 1): FableWin.pdb 0x01C08703 (one PDB). Four rows have these bytes; which element type each one is follows from
++//   the address order: the retail neighbours are CContainerRewardHeroDef::Transfer 0x004E8987 and the vector<CDefIndex> erase 0x004E8AC5; FableWin has the same run (this, GFSerialiseVectorBinaryIn<CDefIndex>, CPersistTraits<CDefIndex>).
++// Callees: CDataOutputStream::WriteSLONG(long) 0x00993EB0 (count, then each element).
++// Shape: the shared template body in engine/CPersistContext.h (opt-in FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY): a CPersistTraits<T> local,
++//   the count as a long, then traits.TransferBinaryOut(stream, element) per element; this row is the explicit instantiation for its T.
++#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
+ #include "engine/CDataOutputStream.h"
+-struct FloatVecRange {
+-    long* first;   // +0x00  begin
+-    long* last;    // +0x04  end
+-};
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* /*edx*/ vec)
+-{
+-    FloatVecRange* r = (FloatVecRange*)vec;
+-    long count = (long)(((char*)r->last - (char*)r->first) >> 2);
+-    thisptr->WriteSLONG(count);
+-    for (long i = 0; i < count; ++i) {
+-        thisptr->WriteSLONG(*(long*)((char*)r->first + i * 4));
+-    }
+-}
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
++#include "engine/CDefIndex.h"
++#include "engine/CPersistContext.h"
++#pragma optimize("s",on)   // the instance only: the inline helpers it pulls in (CDefString() = 0x0042D9D0) keep the speed form
++template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<CDefIndex>(CDataOutputStream& stream, std::vector<CDefIndex>& value);
+diff --git a/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5.cpp b/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5.cpp
+index 3340b85d7e..875af71c67 100644
+--- a/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5.cpp
++++ b/rebuild/src/compiled/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5.cpp
+@@ -1,22 +1,22 @@
+-#pragma optimize("s",on)
+-#include "rebuild_abi.h"
+-// GFSerialiseVectorBinaryOut<float> @ 0x004E95F5 (retail, 50 bytes): write a 4-byte-element vector to a binary stream.
+-// The stream (a CDataOutputStream) arrives in ecx, the vector's {first, last} in edx.
+-//   count = (last - first) >> 2 goes out through CDataOutputStream::WriteLong(long) @ 0x00993EB0,
+-//   then every element's raw dword (`push [first+i*4] ; call`) through the same WriteLong.
+-// engine/CDataOutputStream.h is data-only; CDataOutputStream is the lane's method carrier
+-// (as in the landed 0x00B17F70). WriteULong(unsigned long) is the separate body at 0x00993EA0.
++// GFSerialiseVectorBinaryOut(CDataOutputStream& out, const std::vector<CDefString>& v) -- write the element count, then every element through CPersistTraits<CDefString> (the string table index)
++// Leaf: ??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E95F5, 50 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`.
++// Names (CX1, link-first group 1): FableWin.pdb 0x01C0C0EB (one PDB). Four rows have these bytes; which element type each one is follows from
++//   the address order: the retail neighbour before it is CPersistTraits<CObjectAugmentationParticleSet>::TransferBinaryOut 0x004E959D, its caller; FableWin has the same pair (0x01C0C05F, this).
++// Callees: CDataOutputStream::WriteSLONG(long) 0x00993EB0 (count, then each element).
++// Shape: the shared template body in engine/CPersistContext.h (opt-in FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY): a CPersistTraits<T> local,
++//   the count as a long, then traits.TransferBinaryOut(stream, element) per element; this row is the explicit instantiation for its T.
++#define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT_BODY
+ #include "engine/CDataOutputStream.h"
+-struct FloatVecRange {
+-    long* first;   // +0x00  begin
+-    long* last;    // +0x04  end
+-};
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* /*edx*/ vec)
+-{
+-    FloatVecRange* r = (FloatVecRange*)vec;
+-    long count = (long)(((char*)r->last - (char*)r->first) >> 2);
+-    thisptr->WriteSLONG(count);
+-    for (long i = 0; i < count; ++i) {
+-        thisptr->WriteSLONG(*(long*)((char*)r->first + i * 4));
+-    }
+-}
++#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#include "engine/CPersistContext.h"
++#pragma optimize("s",on)   // the instance only: the inline helpers it pulls in (CDefString() = 0x0042D9D0) keep the speed form
++template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<CDefString>(CDataOutputStream& stream, const std::vector<CDefString>& value);
+diff --git a/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a_test.cpp b/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a_test.cpp
+index bc93337871..8c9d302573 100644
+--- a/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a_test.cpp
++++ b/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_00463f6a_test.cpp
+@@ -1,48 +1,31 @@
+-#include "rebuild_abi.h"
++// Test for 0x00463F6A: GFSerialiseVectorBinaryOut<EWeaponClass> writes the element count, then each 4-byte element as a long (CDataOutputStream::WriteSLONG).
+ #include <stdio.h>
+ 
+-/* Retail advances the range in 4-byte strides (ebx*4, span>>2) and pushes each
+-   element as a raw dword value; model the element sink as WriteElem(int). */
+-struct FloatVecRange {
+-    int* first;
+-    int* last;
+-};
+-
+-/* Spy for CDataOutputStream::WriteSLONG(0x00993EB0): the first call carries the count, the rest the elements. */
++// Spy for CDataOutputStream::WriteSLONG (0x00993EB0): the first call carries the count, the rest the elements.
+ class CDataOutputStream { public:
++    int  calls;
+     int  seenCount;
+     int  elemSum;
+     int  elemCnt;
+-    int  calls;
+     void WriteSLONG(long value);
+ };
+-
+ void CDataOutputStream::WriteSLONG(long value) { if (calls++ == 0) seenCount = value; else { elemSum += value; ++elemCnt; } }
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* vec);
++enum EWeaponClass { EWEAPONCLASS_0 };
++namespace std { template<class T> class allocator; template<class T, class A> class vector; }
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);
++
++struct SRetailVector { long* first; long* last; long* end; };   // STLport vector layout: start, finish, end of storage
+ 
+ int main(void)
+ {
+-    int data[3];
+-    data[0] = 10;
+-    data[1] = 20;
+-    data[2] = 30;
+-
+-    FloatVecRange r;
+-    r.first = &data[0];
+-    r.last  = &data[3];
+-
+-    CDataOutputStream s;
+-    s.calls = 0;
+-    s.seenCount = -1;
+-    s.elemSum = 0;
+-    s.elemCnt = 0;
+-
+-    GFSerialiseVectorBinaryOut_float(&s, &r);
+-
++    long data[3] = { 10, 20, 30 };
++    SRetailVector v = { &data[0], &data[3], &data[3] };
++    CDataOutputStream s = { 0, -1, 0, 0 };
++    GFSerialiseVectorBinaryOut<EWeaponClass>(s, *(std::vector<EWeaponClass, std::allocator<EWeaponClass> >*)&v);
+     if (s.seenCount == 3 && s.elemCnt == 3 && s.elemSum == 60)
+-        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");
++        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");   // the catalog PassPattern of this row
+     else
+         printf("FAIL count=%d cnt=%d sum=%d\n", s.seenCount, s.elemCnt, s.elemSum);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2_test.cpp b/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2_test.cpp
+index bc93337871..99520238b5 100644
+--- a/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2_test.cpp
++++ b/rebuild/tests/00/46/global_GFSerialiseVectorBinaryOutfloat_0046cac2_test.cpp
+@@ -1,48 +1,31 @@
+-#include "rebuild_abi.h"
++// Test for 0x0046CAC2: GFSerialiseVectorBinaryOut<EActionRegisteredType> writes the element count, then each 4-byte element as a long (CDataOutputStream::WriteSLONG).
+ #include <stdio.h>
+ 
+-/* Retail advances the range in 4-byte strides (ebx*4, span>>2) and pushes each
+-   element as a raw dword value; model the element sink as WriteElem(int). */
+-struct FloatVecRange {
+-    int* first;
+-    int* last;
+-};
+-
+-/* Spy for CDataOutputStream::WriteSLONG(0x00993EB0): the first call carries the count, the rest the elements. */
++// Spy for CDataOutputStream::WriteSLONG (0x00993EB0): the first call carries the count, the rest the elements.
+ class CDataOutputStream { public:
++    int  calls;
+     int  seenCount;
+     int  elemSum;
+     int  elemCnt;
+-    int  calls;
+     void WriteSLONG(long value);
+ };
+-
+ void CDataOutputStream::WriteSLONG(long value) { if (calls++ == 0) seenCount = value; else { elemSum += value; ++elemCnt; } }
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* vec);
++enum EActionRegisteredType { EACTIONREGISTEREDTYPE_0 };
++namespace std { template<class T> class allocator; template<class T, class A> class vector; }
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);
++
++struct SRetailVector { long* first; long* last; long* end; };   // STLport vector layout: start, finish, end of storage
+ 
+ int main(void)
+ {
+-    int data[3];
+-    data[0] = 10;
+-    data[1] = 20;
+-    data[2] = 30;
+-
+-    FloatVecRange r;
+-    r.first = &data[0];
+-    r.last  = &data[3];
+-
+-    CDataOutputStream s;
+-    s.calls = 0;
+-    s.seenCount = -1;
+-    s.elemSum = 0;
+-    s.elemCnt = 0;
+-
+-    GFSerialiseVectorBinaryOut_float(&s, &r);
+-
++    long data[3] = { 10, 20, 30 };
++    SRetailVector v = { &data[0], &data[3], &data[3] };
++    CDataOutputStream s = { 0, -1, 0, 0 };
++    GFSerialiseVectorBinaryOut<EActionRegisteredType>(s, *(std::vector<EActionRegisteredType, std::allocator<EActionRegisteredType> >*)&v);
+     if (s.seenCount == 3 && s.elemCnt == 3 && s.elemSum == 60)
+-        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");
++        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");   // the catalog PassPattern of this row
+     else
+         printf("FAIL count=%d cnt=%d sum=%d\n", s.seenCount, s.elemCnt, s.elemSum);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5_test.cpp b/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5_test.cpp
+index bc93337871..a311e56f44 100644
+--- a/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5_test.cpp
++++ b/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e89c5_test.cpp
+@@ -1,48 +1,31 @@
+-#include "rebuild_abi.h"
++// Test for 0x004E89C5: GFSerialiseVectorBinaryOut<CDefIndex> writes the element count, then each 4-byte element as a long (CDataOutputStream::WriteSLONG).
+ #include <stdio.h>
+ 
+-/* Retail advances the range in 4-byte strides (ebx*4, span>>2) and pushes each
+-   element as a raw dword value; model the element sink as WriteElem(int). */
+-struct FloatVecRange {
+-    int* first;
+-    int* last;
+-};
+-
+-/* Spy for CDataOutputStream::WriteSLONG(0x00993EB0): the first call carries the count, the rest the elements. */
++// Spy for CDataOutputStream::WriteSLONG (0x00993EB0): the first call carries the count, the rest the elements.
+ class CDataOutputStream { public:
++    int  calls;
+     int  seenCount;
+     int  elemSum;
+     int  elemCnt;
+-    int  calls;
+     void WriteSLONG(long value);
+ };
+-
+ void CDataOutputStream::WriteSLONG(long value) { if (calls++ == 0) seenCount = value; else { elemSum += value; ++elemCnt; } }
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* vec);
++class CDefIndex;                                 // engine/CDefIndex.h: only named here (the vector is passed by reference)
++namespace std { template<class T> class allocator; template<class T, class A> class vector; }
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);
++
++struct SRetailVector { long* first; long* last; long* end; };   // STLport vector layout: start, finish, end of storage
+ 
+ int main(void)
+ {
+-    int data[3];
+-    data[0] = 10;
+-    data[1] = 20;
+-    data[2] = 30;
+-
+-    FloatVecRange r;
+-    r.first = &data[0];
+-    r.last  = &data[3];
+-
+-    CDataOutputStream s;
+-    s.calls = 0;
+-    s.seenCount = -1;
+-    s.elemSum = 0;
+-    s.elemCnt = 0;
+-
+-    GFSerialiseVectorBinaryOut_float(&s, &r);
+-
++    long data[3] = { 10, 20, 30 };
++    SRetailVector v = { &data[0], &data[3], &data[3] };
++    CDataOutputStream s = { 0, -1, 0, 0 };
++    GFSerialiseVectorBinaryOut<CDefIndex>(s, *(std::vector<CDefIndex, std::allocator<CDefIndex> >*)&v);
+     if (s.seenCount == 3 && s.elemCnt == 3 && s.elemSum == 60)
+-        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");
++        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");   // the catalog PassPattern of this row
+     else
+         printf("FAIL count=%d cnt=%d sum=%d\n", s.seenCount, s.elemCnt, s.elemSum);
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5_test.cpp b/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5_test.cpp
+index bc93337871..328425dffa 100644
+--- a/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5_test.cpp
++++ b/rebuild/tests/00/4e/global_GFSerialiseVectorBinaryOutfloat_004e95f5_test.cpp
+@@ -1,48 +1,31 @@
+-#include "rebuild_abi.h"
++// Test for 0x004E95F5: GFSerialiseVectorBinaryOut<CDefString> writes the element count, then each 4-byte element as a long (CDataOutputStream::WriteSLONG).
+ #include <stdio.h>
+ 
+-/* Retail advances the range in 4-byte strides (ebx*4, span>>2) and pushes each
+-   element as a raw dword value; model the element sink as WriteElem(int). */
+-struct FloatVecRange {
+-    int* first;
+-    int* last;
+-};
+-
+-/* Spy for CDataOutputStream::WriteSLONG(0x00993EB0): the first call carries the count, the rest the elements. */
++// Spy for CDataOutputStream::WriteSLONG (0x00993EB0): the first call carries the count, the rest the elements.
+ class CDataOutputStream { public:
++    int  calls;
+     int  seenCount;
+     int  elemSum;
+     int  elemCnt;
+-    int  calls;
+     void WriteSLONG(long value);
+ };
+-
+ void CDataOutputStream::WriteSLONG(long value) { if (calls++ == 0) seenCount = value; else { elemSum += value; ++elemCnt; } }
+ 
+-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* vec);
++class CDefString;                                // engine/CDefString.h: only named here (the vector is passed by reference)
++namespace std { template<class T> class allocator; template<class T, class A> class vector; }
++template<class T> void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, const std::vector<T, std::allocator<T> >& value);
++
++struct SRetailVector { long* first; long* last; long* end; };   // STLport vector layout: start, finish, end of storage
+ 
+ int main(void)
+ {
+-    int data[3];
+-    data[0] = 10;
+-    data[1] = 20;
+-    data[2] = 30;
+-
+-    FloatVecRange r;
+-    r.first = &data[0];
+-    r.last  = &data[3];
+-
+-    CDataOutputStream s;
+-    s.calls = 0;
+-    s.seenCount = -1;
+-    s.elemSum = 0;
+-    s.elemCnt = 0;
+-
+-    GFSerialiseVectorBinaryOut_float(&s, &r);
+-
++    long data[3] = { 10, 20, 30 };
++    SRetailVector v = { &data[0], &data[3], &data[3] };
++    CDataOutputStream s = { 0, -1, 0, 0 };
++    GFSerialiseVectorBinaryOut<CDefString>(s, *(const std::vector<CDefString, std::allocator<CDefString> >*)&v);
+     if (s.seenCount == 3 && s.elemCnt == 3 && s.elemSum == 60)
+-        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");
++        printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");   // the catalog PassPattern of this row
+     else
+         printf("FAIL count=%d cnt=%d sum=%d\n", s.seenCount, s.elemCnt, s.elemSum);
+     return 0;
+-}
+\ No newline at end of file
++}

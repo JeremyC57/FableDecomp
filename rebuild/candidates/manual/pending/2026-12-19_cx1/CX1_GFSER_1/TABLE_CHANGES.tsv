@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@PBV?$CArray@VCDefString@@@@@Z	004e95f5	004e959d	respell_batch CX1_GFSER_1: every binder of this spelling is respelt (004e959d)
+delete	?GFSerialiseVectorBinaryOut_float_00463f6a@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	00463f6a	00463f3c	respell_batch CX1_GFSER_1: every binder of this spelling is respelt (00463f3c)
+delete	?GFSerialiseVectorBinaryOut_float_0046cac2@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	0046cac2	0046ca94	respell_batch CX1_GFSER_1: every binder of this spelling is respelt (0046ca94)
+delete	?GFSerialiseVectorBinaryOut_float_004e89c5@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	004e89c5	004e8997	respell_batch CX1_GFSER_1: every binder of this spelling is respelt (004e8997)
+add	??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z	00463f6a	00463f3c	respell_batch CX1_GFSER_1: the PDB spelling, bound by 00463f3c
+add	??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z	0046cac2	0046ca94	respell_batch CX1_GFSER_1: the PDB spelling, bound by 0046ca94
+add	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89c5	004e8997	respell_batch CX1_GFSER_1: the PDB spelling, bound by 004e8997
+add	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004e95f5	004e959d	respell_batch CX1_GFSER_1: the PDB spelling, bound by 004e959d

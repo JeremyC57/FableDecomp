@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+0074de50	004e89c5	?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCDefIndex@@@@@Z	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	binder respell left for a follow-up kit (CPersistContext::Transfer<CDefIndex> over a row-local vector<T> stand-in: binding the std::vector instance needs the row ported onto the shared STLport vector, which also respells its own self, its clear callee 0x0074D5D0 and its TransferableVector vtable; alias group, not cleared)
