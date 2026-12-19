@@ -13,6 +13,10 @@
 // a miss (end, or a larger key) yields the end entry, whose value is handed out regardless. The
 // frame pointer and `leave` come from this TU's settings: `#pragma optimize("y",off)` +
 // `("s",on)`. The constant 0xb5 is the interface type. One of 25 bodies.
+// Selection fix (kit LF2_CRATE_1, rule "A caller copy identical to a NODUPLICATES home", the 0x008C3510 form): the explicit
+//   specialization is `inline`, and an address-taking scaffolding helper emits its pick-any COMDAT. Retail has no call or address
+//   reference to 0x00660848 in .text (rel32 and absolute scan): it is an unreferenced pick-any copy a caller unit emitted. The
+//   ported 0x00659C7E unit emits a comdat_cmp IDENTICAL copy.
 #pragma optimize("y", off)              // frame pointer kept (`leave`), size-optimised TU
 #pragma optimize("s", on)
 
@@ -23,7 +27,7 @@
 class CTCCrateStack;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-template<>
+template<> inline
 bool CThing::PeekTC<const CTCCrateStack>(const CTCCrateStack** out) const
 {
     if (UsingComponents.test(TCI_CRATE_STACK)) {
@@ -36,4 +40,8 @@ bool CThing::PeekTC<const CTCCrateStack>(const CTCCrateStack** out) const
         return true;
     }
     return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CThing::*PeekTCConstCTCCrateStackPtr)(const CTCCrateStack**) const;
+PeekTCConstCTCCrateStackPtr AddressOfPeekTCConstCTCCrateStack() { return &CThing::PeekTC<const CTCCrateStack>; }
 }

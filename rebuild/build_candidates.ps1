@@ -416819,6 +416819,13 @@ $catalog = @(
         TestSource = '00/97/NEntityEventsCEventCreatureCharging_scalardeletingdestructor_0097c740_test.cpp'
         PassPattern = '0097c740_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0065d2df'
+        Module = 'CCountedPointer<CVillageTaskCarryCrate>'
+        Source = '00/65/CCountedPointer_DeleteData_0065d2df.cpp'
+        TestSource = '00/65/CCountedPointer_DeleteData_0065d2df_test.cpp'
+        PassPattern = '0065d2df_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

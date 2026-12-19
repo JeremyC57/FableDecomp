@@ -801,3 +801,4 @@ address	module	name	length	evidence
 00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker	Main	6164	MC2_CF_1: Ego_r.pdb + FableWin.pdb; entity vtable 0x012C657C slot 1; 6164 B incl. the chat switch tables; Codex pass 33 rows/00cf4ec0; manifest gap; extent = the ret before the int3 padding at the next start
 00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2	Main	2755	MC2_CF_1: Ego_r.pdb + FableWin.pdb; entity vtable 0x012C6174 slot 1; 2755 B; Codex pass 33 rows/00cf0d20; manifest gap; extent = the ret before the int3 padding at the next start
 0097c740	NEntityEvents::CEventCreatureCharging	scalar deleting destructor	31	LF2_CHARGING_1: vtable 0x012989D4 slot 0; 31 bytes to `ret 4` at 0x0097C75C, then int3 padding to the turn-attack ctor 0x0097C760
+0065d2df	CCountedPointer<CVillageTaskCarryCrate>	DeleteData	11	LF2_CRATE_1: count-block delete function stored by the landed 0x0065E33B (code pointer); 11 bytes to the ret, then padding / the next start

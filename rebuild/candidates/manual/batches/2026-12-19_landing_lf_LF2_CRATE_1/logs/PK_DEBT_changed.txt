@@ -1,0 +1,2 @@
+00659c7e no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCrateStackDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00658301 no-home debt copy changed: ??_GCVillageTaskBase@@UAEPAXI@Z

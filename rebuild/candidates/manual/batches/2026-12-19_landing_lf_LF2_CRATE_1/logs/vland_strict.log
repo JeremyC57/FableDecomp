@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0065d2df   MATCH            PASS   DeleteData
+00659c7e   RELOCATION_MATCH PASS   AddCrateTasksFromAndTo
+0065ef94   RELOCATION_MATCH PASS   CVillageTaskCarryCrate
+00660848   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z (catalog _unattributed::GetInterface_0xb5; names another function)
+00660848   RELOCATION_MATCH PASS   GetInterface_0xb5
+00658301   RELOCATION_MATCH PASS   CVillageTaskBase
+
+WINS: 5
+  0065d2df MATCH CCountedPointer<CVillageTaskCarryCrate>::?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z
+  00659c7e RELOCATION_MATCH CTCVillage::?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
+  0065ef94 RELOCATION_MATCH CVillageTaskCarryCrate::??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z
+  00660848 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+  00658301 RELOCATION_MATCH CVillageTaskBase::??0CVillageTaskBase@@QAE@XZ

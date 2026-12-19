@@ -58926,3 +58926,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0065700a	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>::DeleteData	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>	unknown	undefined	0		0			discovered	function_partition							
 00c5daa0	CDSoundAccelerationQuery::FindDeviceInterfaceCallback	CDSoundAccelerationQuery	unknown	undefined	0		0			discovered	function_partition							
 0097c740	NEntityEvents::CEventCreatureCharging::scalar deleting destructor	NEntityEvents::CEventCreatureCharging	unknown	undefined	0		0			discovered	function_partition							
+0065d2df	CCountedPointer<CVillageTaskCarryCrate>::DeleteData	CCountedPointer<CVillageTaskCarryCrate>	unknown	undefined	0		0			discovered	function_partition							

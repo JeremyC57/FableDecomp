@@ -1,0 +1,5 @@
+??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z
+??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+??0CVillageTaskBase@@QAE@XZ
+??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z
+?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z

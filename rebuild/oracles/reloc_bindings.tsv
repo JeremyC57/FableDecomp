@@ -33740,7 +33740,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?push_back@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z	00660587	00659800
 ??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z	0065f7b4	00659c7e
 ??0?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAE@PAVCVillageTaskCarryCrate@@@Z	0065e33b	00659c7e
-??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	0065ef94	00659c7e
 ?Clear@CCrateTaskList@@QAEXXZ	0065ff2d	00659c7e
 ?ReleaseData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAEXXZ	0065d5f8	00659c7e
 ?push_back@CCrateTaskList@@QAEXABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z	006605a1	00659c7e
@@ -46160,3 +46159,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10
 ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	00a61fb0
 ?GetStrikesSinceHitHero@CTCBoss@@QAEJXZ	007aed40	007aed40
+??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e

@@ -1,0 +1,2 @@
+address	name	evidence
+0065d2df	CCountedPointer<CVillageTaskCarryCrate>::DeleteData	LF2_CRATE_1: stored by the landed 0x0065E33B; reloc_bindings.tsv; FableWin.pdb ?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z (one PDB)

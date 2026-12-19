@@ -20,13 +20,13 @@ struct CVillageTask { virtual long TaskType() { return 0; } void* m_pVillage; CV
 class CVillageTaskCarryCrate : public CVillageTask { public:
     CIntelligentPointer CreatureAssignedToTask; CIntelligentPointer PCrateStack; bool Pickup; long Priority;
     virtual long TaskType() { return 5; }
-    CVillageTaskCarryCrate(CThing* crateStack, bool pickup, long priority) : PCrateStack(crateStack), Pickup(pickup), Priority(priority) {}
+    CVillageTaskCarryCrate(CThing& crateStack, bool pickup, long priority) : PCrateStack(&crateStack), Pickup(pickup), Priority(priority) {}
 };
 int main()
 {
     int ok = 1;
     CThing crate;
-    CVillageTaskCarryCrate t(&crate, true, 7);
+    CVillageTaskCarryCrate t(crate, true, 7);
     if (t.CreatureAssignedToTask.GetPItem() != 0 || t.PCrateStack.GetPItem() != &crate || !t.Pickup || t.Priority != 7) ok = 0;
     if (t.TaskType() != 5 || t.CreatureAssignedToTask.Kind() != 1 || g_live != 2) ok = 0;
     if (!ok) { std::printf("0065ef94_TEST FAIL\n"); return 1; }

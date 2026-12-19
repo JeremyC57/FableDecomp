@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 23740 landed candidate objects
+orphan check: symbol cache 23739 hits, 1 compiled ($S/orphan_cache)
+  ??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVillageTaskBase@@QAE@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared

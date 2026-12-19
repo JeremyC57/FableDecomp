@@ -6970,7 +6970,7 @@ address	symbol	status	leaf_given
 0065ee66	??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z	RELOCATION_MATCH	??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z
 0065ee9c	?GetTaskType@CVillageTaskPatrol@@UBE?AW4EVillageTaskType@@XZ	MATCH	?GetTaskType@CVillageTaskPatrol@@UBE?AW4EVillageTaskType@@XZ
 0065ef31	?GetTaskType@CVillageTaskPickCrops@@UBE?AW4EVillageTaskType@@XZ	MATCH	?GetTaskType@CVillageTaskPickCrops@@UBE?AW4EVillageTaskType@@XZ
-0065ef94	??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	RELOCATION_MATCH	??0CVillageTaskCarryCrate
+0065ef94	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	RELOCATION_MATCH	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z
 0065efd4	?GetTaskType@CVillageTaskCarryCrate@@UBE?AW4EVillageTaskType@@XZ	MATCH	?GetTaskType@CVillageTaskCarryCrate@@UBE?AW4EVillageTaskType@@XZ
 0065f056	??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	RELOCATION_MATCH	??RCNearestBuildingWithProperty
 0065f116	??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z	RELOCATION_MATCH	operator
@@ -31511,3 +31511,5 @@ address	symbol	status	leaf_given
 00815290	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
 008152a0	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
 008152b0	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ	RELOCATION_MATCH	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+0065d2df	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z
+00658301	??0CVillageTaskBase@@QAE@XZ	RELOCATION_MATCH	??0CVillageTaskBase@@QAE@XZ
