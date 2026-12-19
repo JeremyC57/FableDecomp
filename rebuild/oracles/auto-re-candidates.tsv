@@ -13517,7 +13517,7 @@ address	name	length	bytes
 00854540	NCameraModes::CScriptModuleUseLamp::`scalar deleting destructor'	48	568bf18d4e5ce8c5d61a008d4e54e8bdd61a008bcee8b6fdfffff644240801740956e855a43a0083c4048bc65ec20400
 005db340	CAnimComponentCombatMisc::SetDefaultValue	9	32c0884108884109c3
 0092ecc0	CAIStateGroup_MinionReactToPlayerInteraction::OnReplace	9	32c088412c88412dc3
-009f1750	_global::GetMember_dword0x0_009f1750	3	8b01c3
+009f1750	CGameEventPackageSet::GetNoPackages	3	8b01c3
 00a03b70	CInputEvent::GetKey	3	8b01c3
 00a5afa0	CCachedFile::Close	9	32c0884124884125c3
 00c1bd40	CFloatPair::GetX	3	d901c3

@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 2163 landed candidate objects
+orphan check: symbol cache 2163 hits, 0 compiled ($S/orphan_cache)
+  ?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z: 4 landed objects define or reference it, 4 not cleared
+  ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetNoEvents@CGameEventPackage@@QBEKXZ: 4 landed objects define or reference it, 4 not cleared
+  ?GetNoPackages@CGameEventPackageSet@@QBEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009f16d0   WARN STANDIN_LEAF ?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z (catalog CGraphicDataBank::GetBlankTexture; names another function)
+009f16d0   MATCH            PASS   GetBlankTexture
+00a0d3c0   WARN STANDIN_LEAF ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z (catalog CGraphicDataBank::GetBlankTexture; names another function)
+00a0d3c0   MATCH            PASS   GetBlankTexture
+
+WINS: 2
+  009f16d0 MATCH CGraphicDataBank::?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z
+  00a0d3c0 MATCH CGraphicDataBank::?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z

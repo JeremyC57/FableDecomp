@@ -35222,7 +35222,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f16f0	AddPackage	CGameEventPackageSet	__thiscall	void	2	CGameEventPackageSet *,CGameEventPackage *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\9f\0x009F16F0_CGameEventPackageSet_AddPackage.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\global_AddPackage_009f16f0.cpp
 009f1720	Clear	CGameEventPackageSet	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CBase_CBase_009f1720.cpp
 009f1730	GetEventFromStore	CMouse	__thiscall	CInputEvent *	2	CMouse *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CMouse_GetEventFromStore_009f1730.cpp
-009f1750	GetMember_dword0x0_009f1750	_global	__thiscall	EInputKey	1	CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CInputEvent_GetKey_009f1750.cpp
+009f1750	GetNoPackages	CGameEventPackageSet	__thiscall	EInputKey	1	CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CInputEvent_GetKey_009f1750.cpp
 009f1760	AddData	CGameEvent	unknown	undefined	0		0	yes	accepted									
 009f17a0	GetDataPackage	CGameEvent	unknown	undefined	0		0	yes	accepted									
 009f1810	CompressIntoBuffer	CGameEvent	__thiscall	long	2	CGameEvent *,uchar *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\9f\0x009F1810_CGameEvent_CompressIntoBuffer.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CGameEvent_CompressIntoBuffer_009f1810.cpp

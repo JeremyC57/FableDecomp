@@ -1,0 +1,2 @@
+00a0d3b0.obj : error LNK2005: "int __fastcall DrawGetEnvironment(unsigned char const *)" (?DrawGetEnvironment@@YIHPBE@Z) already defined in 009f16e0.obj
+00a0d3c0.obj : error LNK2005: "public: class CTexture * __thiscall CGraphicDataBank::GetBlankTexture(enum ETextureType)" (?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z) already defined in 009f16d0.obj

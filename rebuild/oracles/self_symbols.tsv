@@ -17935,8 +17935,8 @@ address	symbol	status	leaf_given
 009f1540	?CCodeSectionManager_ScalarDeletingDestructor@@YIPAXPAVCCodeSectionManager@@HI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 009f1560	??1CCodeSectionManager@@UAE@XZ	RELOCATION_MATCH	??1CCodeSectionManager
 009f1650	?AddEvent@CGameEventPackage@@QAEXABVCGameEvent@@@Z	MATCH	AddEvent
-009f16d0	?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	MATCH	GetBlankTexture
-009f16e0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
+009f16d0	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	MATCH	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z
+009f16e0	?GetNoEvents@CGameEventPackage@@QBEKXZ	MATCH	?GetNoEvents@CGameEventPackage@@QBEKXZ
 009f16f0	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z	MATCH	?AddPackage@CGameEventPackageSet@@QAEXPBVCGameEventPackage@@@Z
 009f1730	?M@S@@QAEPADH@Z	MATCH	GetEventFromStore
 009f17a0	?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z	MATCH	?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z
@@ -18294,8 +18294,8 @@ address	symbol	status	leaf_given
 00a0d2d0	?RemoveFromInterface@CAInputProcess@@QAEXXZ	RELOCATION_MATCH	?RemoveFromInterface@CAInputProcess@@QAEXXZ
 00a0d330	?SetPriority@CProcessedInput@@QAEXW4EGameEventPriority@@@Z	MATCH	AddExclusiveObserver
 00a0d340	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	MATCH	AddGameEvent
-00a0d3b0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
-00a0d3c0	?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	MATCH	GetBlankTexture
+00a0d3b0	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ	MATCH	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ
+00a0d3c0	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	MATCH	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z
 00a0d400	?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z	MATCH	?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z
 00a0d460	?AddQueuedProcessedInput@CInputProcessManager@@QAEXABVCProcessedInput@@@Z	MATCH	AddQueuedProcessedInput
 00a0d4a0	??0CInputProcessManager@@QAE@XZ	RELOCATION_MATCH	??0CInputProcessManager
@@ -31519,3 +31519,4 @@ address	symbol	status	leaf_given
 00d9d4f0	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ
 00d169e0	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
 00e1f3e0	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+009f1750	?GetNoPackages@CGameEventPackageSet@@QBEKXZ	RELOCATION_MATCH	?GetNoPackages@CGameEventPackageSet@@QBEKXZ

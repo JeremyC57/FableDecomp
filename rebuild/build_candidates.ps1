@@ -115860,7 +115860,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009f1750'
-        Module = '_global'
+        Module = 'CGameEventPackageSet'
         Source = '00/9f/CInputEvent_GetKey_009f1750.cpp'
         TestSource = '00/9f/CInputEvent_GetKey_009f1750_test.cpp'
         PassPattern = 'PASS_009f1750'

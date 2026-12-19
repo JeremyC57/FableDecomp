@@ -1,0 +1,5 @@
+?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z
+?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z
+?GetNoEvents@CGameEventPackage@@QBEKXZ
+?GetNoPackages@CGameEventPackageSet@@QBEKXZ
+?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ

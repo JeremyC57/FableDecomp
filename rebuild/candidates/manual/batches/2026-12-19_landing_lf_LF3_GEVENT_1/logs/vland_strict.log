@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009f16e0   MATCH            PASS   GetNoEvents
+009f1750   MATCH            PASS   GetNoPackages
+00a0d3b0   MATCH            PASS   GetPriority
+
+WINS: 3
+  009f16e0 MATCH CGameEventPackage::?GetNoEvents@CGameEventPackage@@QBEKXZ
+  009f1750 MATCH CGameEventPackageSet::?GetNoPackages@CGameEventPackageSet@@QBEKXZ
+  00a0d3b0 MATCH CProcessedInput::?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ

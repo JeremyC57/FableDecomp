@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	009f16d0	split_fixable	->	agree_pdb	1	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z
+MOVE	009f16e0	split_fixable	->	agree_pdb	1	?GetNoEvents@CGameEventPackage@@QBEKXZ
+MOVE	009f1750	split_fixable	->	agree_pdb	1	?GetNoPackages@CGameEventPackageSet@@QBEKXZ
+MOVE	00a0d3b0	split_fixable	->	agree_pdb	1	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ
+MOVE	00a0d3c0	split_fixable	->	agree_pdb	1	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
