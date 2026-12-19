@@ -1,0 +1,5 @@
+address	field	old	new
+0041cd89	name	_global::SetMember_dword0x64_0041cd89	NUISystem::CManager::SetDefinitionManager
+0041cf1f	name	_global::SetMember_byte0xc8_0041cf1f	NUISystem::CManager::SetDescriptionScrollingToMax
+0041cf33	name	_global::SetMember_dword0xc4_0041cf33	NUISystem::CManager::SetDescriptionScrollingOffset
+0041cf40	name	_global::GetMember_float0xc4_0041cf40	NUISystem::CManager::GetDescriptionScrollingOffset

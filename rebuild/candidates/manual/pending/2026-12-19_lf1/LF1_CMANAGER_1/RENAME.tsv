@@ -1,0 +1,5 @@
+old	new	address	note
+?Set@T@@QAEXH@Z	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z	0041cd89	the self (respell_batch)
+?Set@T@@QAEXD@Z	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z	0041cf1f	the self (respell_batch)
+?Set@T@@QAEXH@Z	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z	0041cf33	the self (respell_batch)
+?Get@T@@QAEMXZ	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	0041cf40	the self (respell_batch)

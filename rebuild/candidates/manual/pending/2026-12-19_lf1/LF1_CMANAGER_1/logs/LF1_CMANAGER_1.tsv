@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0041cd89	LF1	respell	X_self	self_other	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z	0041cd89	
+0041cf1f	LF1	respell	X_self	self_other	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z	0041cf1f	
+0041cf33	LF1	respell	X_self	self_other	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z	0041cf33	
+0041cf40	LF1	respell	X_self	self_other	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	0041cf40	

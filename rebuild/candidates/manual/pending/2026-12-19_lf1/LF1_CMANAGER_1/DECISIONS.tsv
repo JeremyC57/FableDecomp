@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+0041cd89	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z	pdb	Ego_r.pdb + FableWin.pdb NUISystem::CManager accessor; Ego_r order and spacing match retail 0x0041CD89 / 0x0041CF1F..0x0041CF40; landed callers bind the spelling	A
+0041cf1f	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z	pdb	Ego_r.pdb + FableWin.pdb NUISystem::CManager accessor; Ego_r order and spacing match retail 0x0041CD89 / 0x0041CF1F..0x0041CF40; landed callers bind the spelling	A
+0041cf33	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z	pdb	Ego_r.pdb + FableWin.pdb NUISystem::CManager accessor; Ego_r order and spacing match retail 0x0041CD89 / 0x0041CF1F..0x0041CF40; landed callers bind the spelling	A
+0041cf40	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	pdb	Ego_r.pdb + FableWin.pdb NUISystem::CManager accessor; Ego_r order and spacing match retail 0x0041CD89 / 0x0041CF1F..0x0041CF40; landed callers bind the spelling	A

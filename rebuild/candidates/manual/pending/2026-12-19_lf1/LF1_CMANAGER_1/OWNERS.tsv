@@ -1,0 +1,5 @@
+address	leaf
+0041cd89	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z
+0041cf1f	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z
+0041cf33	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z
+0041cf40	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ
