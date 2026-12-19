@@ -1,0 +1,27 @@
+diff --git a/rebuild/include/engine/NParticleEngine_ParticleInterpolation.h b/rebuild/include/engine/NParticleEngine_ParticleInterpolation.h
+index b77d55ab3a..0eb9247933 100644
+--- a/rebuild/include/engine/NParticleEngine_ParticleInterpolation.h
++++ b/rebuild/include/engine/NParticleEngine_ParticleInterpolation.h
+@@ -43,4 +43,22 @@ inline unsigned long FABLE_FASTCALL GFInterpolate(unsigned long from, unsigned l
+ }
+ }
+ #endif
++#ifdef FABLE_RETAIL_NPARTICLEENGINE_GFINTERPOLATEASFLAGS
++// Add-only opt-in (MC2, row 0x00B122C0 CPSCEmitterGeneric::InterpolateTo): FableWin.pdb / Ego_r.pdb ?GFInterpolateAsFlags@NParticleEngine@@YIJJJM@Z,
++// inline in retail: a flag / enum field is not blended but taken from the target past the halfway point (`fcomp 0.5 ; test ah,41h ; jne`,
++// 0x00B122C7, the EmitterType bits). Body descriptive (retail's select).
++#include "engine/GFFloatToLongNear.h"
++namespace NParticleEngine {
++inline long FABLE_FASTCALL GFInterpolateAsFlags(long from, long to, float interpolate)
++{
++    return interpolate > 0.5f ? to : from;
++}
++// FableWin.pdb / Ego_r.pdb ?GFInterpolate@NParticleEngine@@YIGGGM@Z (the unsigned short overload, inline: the 11-bit
++// NonUniformScalingZ at 0x00B1291B, both ends zero-extended, no 2^32 fix-up, rounded by the engine's float-to-long).
++inline unsigned short FABLE_FASTCALL GFInterpolate(unsigned short from, unsigned short to, float interpolate)
++{
++    return (unsigned short)GFFloatToLongNear(from * (1.0f - interpolate) + to * interpolate);
++}
++}
++#endif
+ #endif

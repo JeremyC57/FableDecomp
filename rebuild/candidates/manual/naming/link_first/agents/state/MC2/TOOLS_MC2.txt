@@ -81,3 +81,7 @@
 /tmp/claude-0/s/998039617953/scratchpad/p8_mc2.env	MC2 lane environment (FABLE_ROOT, work dir, kit prefix, gate slot, pause files); main changed FABLE_LANE_ALSO
 
 # Header overlays (inputs, not tools): p8_mc2/hdr_st, p8_mc2/ny/hdro, p8_mc2/hdr_weo, p8_mc2/hdr_we
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_whal1.py	kit builder for MC2_WHAL_1 (0x00F22D80)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_getname1.py	kit builder for MC2_GETNAME_1 (owner-only home fix 0x004AA8B0)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_wb1.py	kit builder for MC2_WB_1 (0x00DBE890)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/ja/try.sh	CJames 0x00D95910: q2 + nd on one source with the ja/hd2 overlay

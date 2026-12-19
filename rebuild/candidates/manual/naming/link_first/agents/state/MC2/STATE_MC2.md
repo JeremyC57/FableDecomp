@@ -200,3 +200,19 @@ Nothing committed or pushed by MC2b. All my processes are stopped (NY_1 gate kil
 ## Other
 - p7_inflight/MC2.txt now holds only 0x00d93c30 and 0x00f22d80.
 - Tools list: $S/p8_mc2/TOOLS_MC2.txt.
+
+## MC2b resumed 08:25 (owner: keep going until all work is landable)
+- MC2_NY_1 KIT_MC2_NY_1_GATES_PASS on aff44cca7d, reported to main 08:32. HOME_FIX_NEXT 0x004AA8B0 GetName (identical copy; rule 3 slot offered to main).
+- 0x00F22D80: RELOCATION_MATCH 10936 (src3/00f22d80.cpp; hang = CScriptDef.h without SUSPENDABLE_PROCESS/DEF_CLASS_BASE/CDEFSTRINGTABLE defines).
+  Test tests/00f22d80_test.cpp PASS. Kit MC2_WHAL_1 (tools/mkkit_whal1.py, whal/README.md with GATE_LINE) in gate: gate_whal1_run.out.
+  RETAIL BUG recorded in README (FIGHTING_HERO line unreachable, 0x00F24958).
+- Next: retries 0x00D95910 (holds_00d95910.md), 0x00DBE890, 0x007A4660 with Nymph findings.
+
+## MC2b final, 2026-12-19 (after the 08:25 resume)
+GATES_PASS and reported, all accepted and queued by main: MC2_ET_1 (landed 7e5c4798a2), MC2_NY_1 (aff44cca7d), MC2_WHAL_1 (0c23cb7fd6, 0x00F22D80),
+MC2_GETNAME_1 (a4f89dcf98, rule 3 pilot slot 19, home 0x004AA8B0), MC2_WB_1 (348e0450be, 0x00DBE890 off hold: donor `if (false) {} else for` head).
+Holds left (FABLE_HOLDS.tsv): 0x007A4660 (7 attempts; residue = one lea at the object-loop OnHit), 0x00D95910 (13 attempts; ebp constant hoist).
+0x004FFF1A is not a function start. p7_inflight/MC2.txt is empty. Gate trees deleted. Kit builders added: tools/mkkit_whal1.py, mkkit_getname1.py, mkkit_wb1.py;
+try scripts ja/try.sh, wa2/try.sh. RETAIL BUG reported: 0x00F24958 (FIGHTING_HERO line unreachable).
+Lesson worth keeping: before any hold on a script function, dump the FableWin donor and grep for `xor reg,reg; je` at loop heads; and CScriptDef.h needs
+FABLE_RETAIL_SUSPENDABLE_PROCESS + FABLE_RETAIL_DEF_CLASS_BASE + FABLE_RETAIL_CDEFSTRINGTABLE or cl hangs in the front end.

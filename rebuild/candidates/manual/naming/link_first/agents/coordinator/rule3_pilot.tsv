@@ -1,5 +1,5 @@
 n	home	symbol	producer	kit	status
-1	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	MC2	next after MC2_ET_1	queued (MC2_ET_1)
+1	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	MC2	next after MC2_ET_1	landed
 2	00814be0	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ	LF1	LF1_HITLOCS_1	ruled
 3	00660848	PeekTC<const CTCCrateStack> (0x008C3510 form)	LF2	LF2_CRATE_1	landed
 4	00658301	??0CVillageTaskBase (Option S thin of 0065ef94)	LF2	LF2_CRATE_1	landed
@@ -17,3 +17,4 @@ n	home	symbol	producer	kit	status
 14	00548690	CUserProfileManager::IsCameraResetting (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
 15	006cf900	CTCWife::IsInLoveWithHero (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
 18	007e0670	CTCHeroSpecialMovement::SetSprinting (inline + scaffolding)	LF4	LF4_SPRINT_1	reserved (after stop)
+19	004aa8b0	CScriptThing::GetName (inline + scaffolding, ET_1 form)	MC2	MC2_GETNAME_1	landed
