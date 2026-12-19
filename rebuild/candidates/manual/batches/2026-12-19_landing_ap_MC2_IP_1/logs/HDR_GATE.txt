@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0_test.cpp: new local class Model (no shared header)
+NOTE	rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0_test.cpp: new local class P (no shared header)

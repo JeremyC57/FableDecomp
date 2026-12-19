@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00b122c0	-	->	agree_pdb	1	?InterpolateTo@CPSCEmitterGeneric@NParticleEngine@@UAEXABVCPSCBase@2@M@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

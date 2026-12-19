@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	b7bae635b798f1891cc19f7a18bd08f4d8fc3744	b7bae635b798f1891cc19f7a18bd08f4d8fc3744	same
+relocs	1	1	same
+  reloc	+9	type 20	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

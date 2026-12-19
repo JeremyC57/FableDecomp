@@ -415623,6 +415623,13 @@ $catalog = @(
         TestSource = '00/b1/NParticleEngineCPSCEmitterGeneric_Update_00b11c70_test.cpp'
         PassPattern = '00b11c70_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00b122c0'
+        Module = 'NParticleEngine::CPSCEmitterGeneric'
+        Source = '00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0.cpp'
+        TestSource = '00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0_test.cpp'
+        PassPattern = '00b122c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

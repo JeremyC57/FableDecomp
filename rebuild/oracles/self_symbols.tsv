@@ -31318,3 +31318,4 @@ address	symbol	status	leaf_given
 00ed1790	?Init@CManWithDoorName@CV_SingingStonesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CManWithDoorName@CV_SingingStonesScript@NScript@@EAEXXZ
 00ed39a0	?Alloc@CV_SingingStonesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_SingingStonesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00b11c70	?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z	RELOCATION_MATCH	?Update@CPSCEmitterGeneric@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+00b122c0	?InterpolateTo@CPSCEmitterGeneric@NParticleEngine@@UAEXABVCPSCBase@2@M@Z	RELOCATION_MATCH	?InterpolateTo@CPSCEmitterGeneric@NParticleEngine@@UAEXABVCPSCBase@2@M@Z

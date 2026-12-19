@@ -666,3 +666,4 @@ address	module	name	length	evidence
 00ed1790	NScript::CV_SingingStonesScript::CManWithDoorName	Init	20	MC3_ENTITY_1: slot 2 of entity vtable 0x012F2C98; 20 bytes to the ret, int3 padding to the next start
 00ed39a0	NScript::CV_SingingStonesScript	Alloc	40	MC3_ENTITY_1: referenced by the script registration (missing109); 40 bytes to the last ret, int3 padding to the next 16-byte start
 00b11c70	NParticleEngine::CPSCEmitterGeneric	Update	1603	MC2_EM_1: the CPSCBase::Update slot of the CPSCEmitterGeneric vtable (ptr 0x012A0050); FableWin.pdb + Ego_r.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
+00b122c0	NParticleEngine::CPSCEmitterGeneric	InterpolateTo	3114	MC2_IP_1: the CPSCBase::InterpolateTo slot of the CPSCEmitterGeneric vtable (ptr 0x012A0064); FableWin.pdb + Ego_r.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
