@@ -416466,6 +416466,97 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /d2inlT73'
         PassPattern = '00e93eb0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c0f450'
+        Module = 'PKCTRList<CUnprovenListItem_012b2308>'
+        Source = '00/c0/PKCTRListCUnprovenListItem012b2308_GetLast_00c0f450.cpp'
+        TestSource = '00/c0/PKCTRListCUnprovenListItem012b2308_GetLast_00c0f450_test.cpp'
+        PassPattern = '00c0f450_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c0f460'
+        Module = 'PKCTRList<CUnprovenListItem_012b2308>'
+        Source = '00/c0/PKCTRListCUnprovenListItem012b2308_GetItemByIndex_00c0f460.cpp'
+        TestSource = '00/c0/PKCTRListCUnprovenListItem012b2308_GetItemByIndex_00c0f460_test.cpp'
+        PassPattern = '00c0f460_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c0f470'
+        Module = 'PKCTRList<CUnprovenListItem_012b2308>'
+        Source = '00/c0/PKCTRListCUnprovenListItem012b2308_Reserve_00c0f470.cpp'
+        TestSource = '00/c0/PKCTRListCUnprovenListItem012b2308_Reserve_00c0f470_test.cpp'
+        PassPattern = '00c0f470_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c0f480'
+        Module = 'PKCTRList<CUnprovenListItem_012b2308>'
+        Source = '00/c0/PKCTRListCUnprovenListItem012b2308_GetCount_00c0f480.cpp'
+        TestSource = '00/c0/PKCTRListCUnprovenListItem012b2308_GetCount_00c0f480_test.cpp'
+        PassPattern = '00c0f480_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c29dd0'
+        Module = 'CSoundEventGroup'
+        Source = '00/c2/CSoundEventGroup_Set3DPosition_00c29dd0.cpp'
+        TestSource = '00/c2/CSoundEventGroup_Set3DPosition_00c29dd0_test.cpp'
+        PassPattern = '00c29dd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c29e00'
+        Module = 'CSoundEventGroup'
+        Source = '00/c2/CSoundEventGroup_SetPositionParameters_00c29e00.cpp'
+        TestSource = '00/c2/CSoundEventGroup_SetPositionParameters_00c29e00_test.cpp'
+        PassPattern = '00c29e00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c29e30'
+        Module = 'CSoundEventGroup'
+        Source = '00/c2/CSoundEventGroup_ApplyPan_00c29e30.cpp'
+        TestSource = '00/c2/CSoundEventGroup_ApplyPan_00c29e30_test.cpp'
+        PassPattern = '00c29e30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c29e60'
+        Module = 'CSoundEventGroup'
+        Source = '00/c2/CSoundEventGroup_GetPosition_00c29e60.cpp'
+        TestSource = '00/c2/CSoundEventGroup_GetPosition_00c29e60_test.cpp'
+        PassPattern = '00c29e60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c29ea0'
+        Module = 'CSoundEventGroup'
+        Source = '00/c2/CSoundEventGroup_GetPlaybackKind_00c29ea0.cpp'
+        TestSource = '00/c2/CSoundEventGroup_GetPlaybackKind_00c29ea0_test.cpp'
+        PassPattern = '00c29ea0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c29e70'
+        Module = 'CSoundEventGroup'
+        Source = '00/c2/CSoundEventGroup_QueryPlaying_00c29e70.cpp'
+        TestSource = '00/c2/CSoundEventGroup_QueryPlaying_00c29e70_test.cpp'
+        PassPattern = '00c29e70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c35470'
+        Module = 'CVirtualPlayer'
+        Source = '00/c3/CVirtualPlayer_SetGain_00c35470.cpp'
+        TestSource = '00/c3/CVirtualPlayer_SetGain_00c35470_test.cpp'
+        PassPattern = '00c35470_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c35480'
+        Module = 'CVirtualPlayer'
+        Source = '00/c3/CVirtualPlayer_SetDistance_00c35480.cpp'
+        TestSource = '00/c3/CVirtualPlayer_SetDistance_00c35480_test.cpp'
+        PassPattern = '00c35480_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c35490'
+        Module = 'CVirtualPlayer'
+        Source = '00/c3/CVirtualPlayer_SetRecord_00c35490.cpp'
+        TestSource = '00/c3/CVirtualPlayer_SetRecord_00c35490_test.cpp'
+        PassPattern = '00c35490_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

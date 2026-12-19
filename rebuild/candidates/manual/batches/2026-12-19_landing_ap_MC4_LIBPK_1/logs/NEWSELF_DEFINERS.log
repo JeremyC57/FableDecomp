@@ -1,0 +1,16 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 602 landed candidate objects
+orphan check: symbol cache 602 hits, 0 compiled ($S/orphan_cache)
+  ?ApplyPan@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetCount@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLast@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPlaybackKind@CSoundEventGroup@@UAEJPAUCSoundEventManager@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetPosition@CSoundEventGroup@@UAEMPAUCSoundEventManager@@PAJ@Z: 2 landed objects define or reference it, 2 not cleared
+  ?QueryPlaying@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Reserve@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Set3DPosition@CSoundEventGroup@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetDistance@CVirtualPlayer@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGain@CVirtualPlayer@@UAEXPAUCSoundEventManager@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPositionParameters@CSoundEventGroup@@UAEXPAUCSoundEventManager@@MM@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetRecord@CVirtualPlayer@@UAEXPAUCSoundPosition@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,16 @@
+moves 13 expected 13
+
+MOVE	00c0f450	-	->	standin	1	?GetLast@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@XZ
+MOVE	00c0f460	-	->	standin	1	?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEPAVCUnprovenListItem_012b2308@@J@Z
+MOVE	00c0f470	-	->	standin	1	?Reserve@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEXJ@Z
+MOVE	00c0f480	-	->	standin	1	?GetCount@?$PKCTRList@VCUnprovenListItem_012b2308@@@@UAEJXZ
+MOVE	00c29dd0	-	->	agree_descriptive	1	?Set3DPosition@CSoundEventGroup@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+MOVE	00c29e00	-	->	agree_descriptive	1	?SetPositionParameters@CSoundEventGroup@@UAEXPAUCSoundEventManager@@MM@Z
+MOVE	00c29e30	-	->	agree_descriptive	1	?ApplyPan@CSoundEventGroup@@UAEXPAUCSoundEventManager@@M@Z
+MOVE	00c29e60	-	->	agree_descriptive	1	?GetPosition@CSoundEventGroup@@UAEMPAUCSoundEventManager@@PAJ@Z
+MOVE	00c29e70	-	->	agree_descriptive	1	?QueryPlaying@CSoundEventGroup@@UAE_NPAUCSoundEventManager@@@Z
+MOVE	00c29ea0	-	->	agree_descriptive	1	?GetPlaybackKind@CSoundEventGroup@@UAEJPAUCSoundEventManager@@@Z
+MOVE	00c35470	-	->	agree_descriptive	1	?SetGain@CVirtualPlayer@@UAEXPAUCSoundEventManager@@M@Z
+MOVE	00c35480	-	->	agree_descriptive	1	?SetDistance@CVirtualPlayer@@UAEXM@Z
+MOVE	00c35490	-	->	agree_descriptive	1	?SetRecord@CVirtualPlayer@@UAEXPAUCSoundPosition@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -58878,3 +58878,16 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f217e0	NScript::CQ_ArenaScript::CArenaCellDoorGuard::OnPersist	NScript::CQ_ArenaScript::CArenaCellDoorGuard	unknown	undefined	0		0			discovered	function_partition							
 00f21830	NScript::CQ_ArenaScript::CArenaCellDoorGuard2::OnPersist	NScript::CQ_ArenaScript::CArenaCellDoorGuard2	unknown	undefined	0		0			discovered	function_partition							
 00d92940	NScript::CQ_HobbeCaveScript::CGranny::Main	NScript::CQ_HobbeCaveScript::CGranny	unknown	undefined	0		0			discovered	function_partition							
+00c0f450	PKCTRList<CUnprovenListItem_012b2308>::GetLast	PKCTRList<CUnprovenListItem_012b2308>	unknown	undefined	0		0			discovered	function_partition							
+00c0f460	PKCTRList<CUnprovenListItem_012b2308>::GetItemByIndex	PKCTRList<CUnprovenListItem_012b2308>	unknown	undefined	0		0			discovered	function_partition							
+00c0f470	PKCTRList<CUnprovenListItem_012b2308>::Reserve	PKCTRList<CUnprovenListItem_012b2308>	unknown	undefined	0		0			discovered	function_partition							
+00c0f480	PKCTRList<CUnprovenListItem_012b2308>::GetCount	PKCTRList<CUnprovenListItem_012b2308>	unknown	undefined	0		0			discovered	function_partition							
+00c29dd0	CSoundEventGroup::Set3DPosition	CSoundEventGroup	unknown	undefined	0		0			discovered	function_partition							
+00c29e00	CSoundEventGroup::SetPositionParameters	CSoundEventGroup	unknown	undefined	0		0			discovered	function_partition							
+00c29e30	CSoundEventGroup::ApplyPan	CSoundEventGroup	unknown	undefined	0		0			discovered	function_partition							
+00c29e60	CSoundEventGroup::GetPosition	CSoundEventGroup	unknown	undefined	0		0			discovered	function_partition							
+00c29ea0	CSoundEventGroup::GetPlaybackKind	CSoundEventGroup	unknown	undefined	0		0			discovered	function_partition							
+00c29e70	CSoundEventGroup::QueryPlaying	CSoundEventGroup	unknown	undefined	0		0			discovered	function_partition							
+00c35470	CVirtualPlayer::SetGain	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
+00c35480	CVirtualPlayer::SetDistance	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
+00c35490	CVirtualPlayer::SetRecord	CVirtualPlayer	unknown	undefined	0		0			discovered	function_partition							
