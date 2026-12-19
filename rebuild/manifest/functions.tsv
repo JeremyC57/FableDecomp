@@ -51017,7 +51017,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d91e00	Main	NScript::CQ_HobbeCaveScript::CHobbeSpawn	__thiscall	void	1	CHobbeSpawn *	1	yes	accepted									
 00d92380	Main	NScript::CQ_HobbeCaveScript::CHobbeTorrent	__thiscall	void	1	CHobbeTorrent *	1	yes	accepted									
 00d97170	CheckJamesKilled	NScript::CQ_HobbeCaveScript	__thiscall	void	2	CQ_HobbeCaveScript *,CScriptThing	1	yes	accepted									
-00d97360	Fire_CDispatcher_00d97360	_unattributed	unknown	undefined	0		0			discovered	gapscan							
+00d97360	SuspendableProcess	CSpawnedFunc1<NScript::CQ_HobbeCaveScript,CScriptThing>	unknown	undefined	0		0			discovered	gapscan							
 00d973a0	`scalar deleting destructor'	CSpawnedFunc1<NScript::CQ_HobbeCaveScript,CScriptThing>	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\d9\CEngineSubPrimitiveText_scalardeletingdestructor_00d973a0.cpp
 00d973d0	Main	NScript::CQ_HobbeCaveScript::CBanditSacrifice	unknown	undefined	0		0			discovered	gapscan							
 00d99a30	CheckIfGotTreasure	NScript::CQ_HobbeCaveScript	unknown	undefined	0		0	yes	accepted									

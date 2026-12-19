@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d97360   RELOCATION_MATCH PASS   SuspendableProcess
+
+WINS: 1
+  00d97360 RELOCATION_MATCH CSpawnedFunc1<NScript::CQ_HobbeCaveScript,CScriptThing>::?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEXXZ

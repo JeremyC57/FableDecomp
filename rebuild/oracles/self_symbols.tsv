@@ -24860,7 +24860,7 @@ address	symbol	status	leaf_given
 00d90b30	?Main@CJamesCommentMarkerAdv@@QAEXXZ	RELOCATION_MATCH	?Main@CJamesCommentMarkerAdv@@
 00d91740	?RescuedBandit@CQ_HobbeCaveScript@NScript@@QAEXXZ	RELOCATION_MATCH	RescuedBandit
 00d97170	?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?CheckJamesKilled@CQ_HobbeCaveScript@NScript@@QAEXVCScriptThing@@@Z
-00d97360	?Fire_CDispatcher_00d97360@CDispatcher_00d97360@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00d97360
+00d97360	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEXXZ
 00d9b8f0	?HeroKilledHobbe@CQ_HobbeToothContestScript@NScript@@QAEXXZ	RELOCATION_MATCH	HeroKilledHobbe
 00d9bb50	?WhisperKilledHobbe@CQ_HobbeToothContestScript@NScript@@QAEXXZ	RELOCATION_MATCH	WhisperKilledHobbe
 00d9d8f0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ

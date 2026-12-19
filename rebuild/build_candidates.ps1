@@ -179249,7 +179249,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00d97360'
-        Module = '_unattributed'
+        Module = 'CSpawnedFunc1<NScript::CQ_HobbeCaveScript,CScriptThing>'
         Source = '00/d9/unattributed_FireCDispatcher00d97360_00d97360.cpp'
         TestSource = '00/d9/unattributed_FireCDispatcher00d97360_00d97360_test.cpp'
         PassPattern = '00d97360_TEST PASS'

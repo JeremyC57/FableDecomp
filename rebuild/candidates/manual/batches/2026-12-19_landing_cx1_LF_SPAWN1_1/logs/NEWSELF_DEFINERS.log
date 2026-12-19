@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 774 landed candidate objects
+orphan check: symbol cache 774 hits, 0 compiled ($S/orphan_cache)
+  ?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
