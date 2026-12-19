@@ -1,0 +1,16 @@
+# leaf ?resize@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXIABVCCardDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ
+NEQ	NEQ	007d79c0	c	pickany	33	63	n	y	??4CCardDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCCardDef@@@std@@YAXPAVCCardDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	y	??$__copy@PAVCCardDef@@PAV1@H@std@@YIPAVCCardDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	y	??$__destroy_aux@PAVCCardDef@@@std@@YAXPAVCCardDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PAVCCardDef@@PAV1@@std@@YAPAVCCardDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$__destroy@PAVCCardDef@@V1@@std@@YAXPAVCCardDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	y	??$_Destroy@PAVCCardDef@@@std@@YAXPAVCCardDef@@0@Z
+NEQ	NEQ	004fa1f0	a,b	pickany	52	60	y	y	?erase@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@PAV3@0@Z

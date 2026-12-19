@@ -11124,7 +11124,7 @@ address	symbol	status	leaf_given
 007d78a0	?insert@?$vector@PAVCCard@@@std@@QAEPAPAVCCard@@PAPAV3@ABQAV3@@Z	RELOCATION_MATCH	?insert@?$vector@
 007d7980	?GetClassTypeName@CTCTavernGameCardPairs@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCTavernGameCardPairs@@UBE?AVCCharString@@XZ
 007d79a0	?CTCTavernGameCardPairs_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameCardPairs@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007d79c0	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CRegionScriptDef
+007d79c0	??4CCardDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCardDef@@QAEAAV0@ABV0@@Z
 007d7a00	??0CCardDef@@QAE@XZ	RELOCATION_MATCH	??0CCardDef@
 007d7b40	?LeaveGame@CTCTavernGameSpotTheAddition@@UAEXXZ	RELOCATION_MATCH	?LeaveGame@CTCTavernGameSpotTheAddition@@UAEXXZ
 007d7b80	?EndCutFade@CTCTavernGame@@QAEXXZ	RELOCATION_MATCH	EndCutFade
@@ -31544,3 +31544,4 @@ address	symbol	status	leaf_given
 006a4dc0	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
 006e7280	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	RELOCATION_MATCH	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z
 00cdd050	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+00f29f70	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z

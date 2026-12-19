@@ -209187,9 +209187,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007d79c0'
-        Module = 'CRegionScriptDef'
-        Source = '00/7d/CRegionScriptDef_operator_007d79c0.cpp'
-        TestSource = '00/7d/CRegionScriptDef_operator_007d79c0_test.cpp'
+        Module = 'CCardDef'
+        Source = '00/7d/CCardDef_operator_007d79c0.cpp'
+        TestSource = '00/7d/CCardDef_operator_007d79c0_test.cpp'
         PassPattern = '007d79c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -416860,6 +416860,13 @@ $catalog = @(
         Source = '00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050.cpp'
         TestSource = '00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050_test.cpp'
         PassPattern = '00cdd050_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f29f70'
+        Module = 'CRegionScriptDef'
+        Source = '00/f2/CRegionScriptDef_operator_00f29f70.cpp'
+        TestSource = '00/f2/CRegionScriptDef_operator_00f29f70_test.cpp'
+        PassPattern = '00f29f70_TEST PASS'
     }
 )
 

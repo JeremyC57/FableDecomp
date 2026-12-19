@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00f29f70   RELOCATION_MATCH PASS   operator=
+007d79c0   RELOCATION_MATCH PASS   operator=
+004fa1a8   RELOCATION_MATCH PASS   resize
+
+WINS: 3
+  00f29f70 RELOCATION_MATCH CRegionScriptDef::??4CRegionScriptDef@@QAEAAV0@ABV0@@Z
+  007d79c0 RELOCATION_MATCH CCardDef::??4CCardDef@@QAEAAV0@ABV0@@Z
+  004fa1a8 RELOCATION_MATCH std::vector::?resize@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEXIABVCCardDef@@@Z

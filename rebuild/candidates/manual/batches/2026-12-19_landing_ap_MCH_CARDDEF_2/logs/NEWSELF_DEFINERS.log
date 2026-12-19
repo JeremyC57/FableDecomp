@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 9209 landed candidate objects
+orphan check: symbol cache 9208 hits, 1 compiled ($S/orphan_cache)
+  ??4CCardDef@@QAEAAV0@ABV0@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??4CRegionScriptDef@@QAEAAV0@ABV0@@Z: 2 landed objects define or reference it, 2 not cleared

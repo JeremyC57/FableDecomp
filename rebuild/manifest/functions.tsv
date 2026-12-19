@@ -58931,3 +58931,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f22d80	NScript::CQ_ArenaScript::CWhisperAlly::Main	NScript::CQ_ArenaScript::CWhisperAlly	unknown	undefined	0		0			discovered	function_partition							
 00dbe890	NScript::CQ_NewOakValeIntroScript::WatchBarrels	NScript::CQ_NewOakValeIntroScript	unknown	undefined	0		0			discovered	function_partition							
 00cdd050	CPersistContext_TransferableVector<bool>::TransferIn	CPersistContext_TransferableVector<bool>	unknown	undefined	0		0			discovered	function_partition							
+00f29f70	CRegionScriptDef::operator=	CRegionScriptDef	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/f2/CRegionScriptDef_operator_00f29f70_test.cpp: new local class P (no shared header)
+NOTE	rebuild/tests/00/f2/CRegionScriptDef_operator_00f29f70_test.cpp: new local class R (no shared header)
+NOTE	rebuild/tests/00/7d/CCardDef_operator_007d79c0_test.cpp: gains SHARED_HEADER_AVAILABLE CCardDef (engine/CCardDef.h)

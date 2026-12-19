@@ -1,0 +1,13 @@
+??$_Destroy@PAVCCardDef@@@std@@YAXPAVCCardDef@@0@Z
+??$_Destroy@VCCardDef@@@std@@YAXPAVCCardDef@@@Z
+??$__copy@PAVCCardDef@@PAV1@H@std@@YIPAVCCardDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCCardDef@@PAV1@@std@@YAPAVCCardDef@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCCardDef@@V1@@std@@YAXPAVCCardDef@@00@Z
+??$__destroy_aux@PAVCCardDef@@@std@@YAXPAVCCardDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@XZ
+?end@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAEPAVCCardDef@@XZ
+?size@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QBEIXZ

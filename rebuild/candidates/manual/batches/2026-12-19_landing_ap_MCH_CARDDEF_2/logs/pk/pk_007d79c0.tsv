@@ -1,0 +1,5 @@
+# leaf ??4CCardDef@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006313a0	b,c	pickany	27	27	n	n	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00431ed0	b,c	pickany	49	49	n	n	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceCardDefAssign@?A0x0b17679b@@YAP8CCardDef@@AEAAV2@ABV2@@ZXZ

@@ -1,0 +1,3 @@
+address	name	evidence
+00f29f70	CRegionScriptDef::operator=	MCH_CARDDEF_2: FableWin S_GPROC32 ??4CRegionScriptDef@@QAEAAV0@ABV0@@Z (register_defs.obj; one PDB); sole reference the tail jump of the landed CRegionScriptDef::Copy 0x00F29F60; reloc_bindings already binds the spelling here; Option S thin row of the CScriptDef::operator= 0x00F2A250 TU
+007d79c0	CCardDef::operator=	MCH_CARDDEF_2: the FableWin CCardDef trio ~CCardDef 0x007D7950 / operator= 0x007D79C0 / CCardDef() 0x007D7A00; Ego_r CCardDef = parent def base + CardName / CardVal, the two longs this body copies; ??4CCardDef@@QAEAAV0@ABV0@@Z (PDB name set); was ??4CRegionScriptDef@@QAEAAV0@ABV0@@Z (the real CRegionScriptDef::operator= is 0x00F29F70)
