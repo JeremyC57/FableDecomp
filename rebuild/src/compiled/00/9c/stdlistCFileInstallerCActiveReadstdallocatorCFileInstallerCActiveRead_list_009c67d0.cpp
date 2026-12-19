@@ -1,45 +1,13 @@
-#include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
-
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+// std::list<CFileInstaller::CActiveRead*>::~list() -- STLport 4.6 list destructor: free every node, reset the header to empty, then free the header node
+// Leaf: ??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009C67D0, thiscall, plain `ret` (the node loop calls free 0x00BFEA14 inline; no element destructor).
+// Name (LF3 link-first, 2026-12-19): the landed caller 0x009C6DE0 binds this exact spelling here; FableWin.pdb carries it (one PDB set, used as proven;
+//   list<T, allocator<T> > mangles alike in Dinkumware and STLport). Was the shared stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z
+//   (55 byte-identical list destructors, a strong duplicate).
+// Model: explicit instantiation of the shared header's destructor, the landed 0x004B8940 form without the out-of-line clear
+//   (FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST: clear + free in ~list).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CFileInstaller.h"                         // CPendingWrite / CActiveRead (Ego_r.pdb nested classes)
+template std::list<CFileInstaller::CActiveRead*, std::allocator<CFileInstaller::CActiveRead* > >::~list();

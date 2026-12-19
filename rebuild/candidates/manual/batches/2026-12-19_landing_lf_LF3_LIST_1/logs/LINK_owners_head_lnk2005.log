@@ -1,0 +1,4 @@
+00936910.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 0090b7d0.obj
+009c6730.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 0090b7d0.obj
+009c67d0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 0090b7d0.obj
+00a16cb0.obj : error LNK2005: "void __fastcall SortTreeRecursively_00436900(struct TreeList *)" (?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) already defined in 0090b7d0.obj

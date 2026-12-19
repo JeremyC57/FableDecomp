@@ -15861,7 +15861,7 @@ address	symbol	status	leaf_given
 0090b730	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
 0090b750	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 0090b7b0	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
-0090b7d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+0090b7d0	??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
 0090b8e0	?remove@?$list@PAVLSocket@@V?$allocator@PAVLSocket@@@std@@@std@@QAEXABQAVLSocket@@@Z	RELOCATION_MATCH	?remove@?$list@PAVLSocket@@
 0090b920	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
 0090b950	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
@@ -16256,7 +16256,7 @@ address	symbol	status	leaf_given
 00936750	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@PAVCThingDeadCreature@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00936860	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 009368f0	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
-00936910	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+00936910	??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
 00936950	??$GetPBestLeafThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z	RELOCATION_MATCH	GetPBestLeafThing
 00936a00	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
 00937b10	?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ	RELOCATION_MATCH	?FindUndiscoveredUnconsciousPerson@CAIStateGroup_MinionReactToUnconsciousPerson@@ABEPAVCThingCreatureBase@@XZ
@@ -17528,9 +17528,9 @@ address	symbol	status	leaf_given
 009c5650	?SetBuffers@CFileInstaller@@QAEXPAXJ@Z	RELOCATION_MATCH	SetBuffers
 009c6020	??1CBufferChunk@@QAE@XZ	RELOCATION_MATCH	??1CBufferChunk
 009c6710	??0list_T_0xc_009c6710@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_009c6710@std@@
-009c6730	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+009c6730	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
 009c67b0	?ListSentinel_Ctor_szc_009c67b0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListSentinel_Ctor_szc_009c67b0
-009c67d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+009c67d0	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
 009c68d0	??0list_T_0x8_009c68d0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_009c68d0@std@@
 009c6910	??0CRetailList_node0xb8@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0CRetailList_node0xb8@
 009c69c0	??$_M_insert_dispatch@U?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Const_traits@VCPendingWrite@CFileInstaller@@@std@@@std@@@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXU?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Nonconst_traits@VCPendingWrite@CFileInstaller@@@std@@@1@U?$_List_iterator@VCPendingWrite@CFileInstaller@@U?$_Const_traits@VCPendingWrite@CFileInstaller@@@std@@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@
@@ -18378,7 +18378,7 @@ address	symbol	status	leaf_given
 00a16050	?ActivateNavigationMap@CNavigatorManager@@QAEXJ@Z	RELOCATION_MATCH	ActivateNavigationMap
 00a16960	??0SNamedRecord_00a16960@@QAE@ABU0@@Z	RELOCATION_MATCH	??0SNamedRecord_00a16960@
 00a16c90	??0list_T_0x8_00a16c90@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00a16c90@std@@
-00a16cb0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+00a16cb0	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
 00a16cf0	??0list_T_0x20_00a16cf0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x20_00a16cf0@std@@
 00a16d50	?GetDefaultVal@CPhysicalPrimitiveInit@@QAEPAV1@XZ	RELOCATION_MATCH	GetDefaultVal<CPhysicalPrimitiveInit>
 00a16d70	??1CCountedRecord_00a16d70@@QAE@XZ	RELOCATION_MATCH	??1CCountedRecord_00a16d70@

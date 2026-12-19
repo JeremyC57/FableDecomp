@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0090b7d0   RELOCATION_MATCH PASS   ~list
+00936910   RELOCATION_MATCH PASS   ~list
+009c6730   RELOCATION_MATCH PASS   ~list
+009c67d0   RELOCATION_MATCH PASS   ~list
+00a16cb0   RELOCATION_MATCH PASS   ~list
+
+WINS: 5
+  0090b7d0 RELOCATION_MATCH std::list<LHNetworkLib::DatagrammPacket*,std::allocator<LHNetworkLib::DatagrammPacket*>>::??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
+  00936910 RELOCATION_MATCH std::list<CThingDeadCreature*,std::allocator<CThingDeadCreature*>>::??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+  009c6730 RELOCATION_MATCH std::list<CFileInstaller::CPendingWrite,std::allocator<CFileInstaller::CPendingWrite>>::??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
+  009c67d0 RELOCATION_MATCH std::list<CFileInstaller::CActiveRead*,std::allocator<CFileInstaller::CActiveRead*>>::??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+  00a16cb0 RELOCATION_MATCH std::list<std::pair<long,CNavigatorBase const*>,std::allocator<std::pair<long,CNavigatorBase const*>>>::??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ

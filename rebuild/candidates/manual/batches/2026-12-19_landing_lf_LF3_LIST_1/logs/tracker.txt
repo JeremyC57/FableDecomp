@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0090b7d0	split_fixable	->	agree_pdb	1	??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
+MOVE	00936910	split_fixable	->	agree_pdb	1	??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+MOVE	009c6730	split_fixable	->	agree_pdb	1	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
+MOVE	009c67d0	split_fixable	->	agree_pdb	1	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+MOVE	00a16cb0	split_fixable	->	agree_pdb	1	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
