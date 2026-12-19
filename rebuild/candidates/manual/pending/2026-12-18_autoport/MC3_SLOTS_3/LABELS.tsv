@@ -1,0 +1,6 @@
+address	name	evidence
+006a9510	CThingPlayerCreature::WorldUpdateBulletTime	MC3_SLOTS_3: slot 20 of vtable 0x012457FC (RTTI); ?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ (Ego_r + FableWin name sets; see the row header)
+00545370	NUISystem::CSpellContainerList::AddChild	MC3_SLOTS_3: slot 59 of vtable 0x012475C4 (RTTI); ?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z (Ego_r + FableWin name sets; see the row header)
+0055a740	NUISystem::CDraggable::OnUnhovered	MC3_SLOTS_3: slot 144 of vtable 0x0124BA94 (RTTI); ?OnUnhovered@CDraggable@NUISystem@@MAEXXZ (Ego_r + FableWin name sets; see the row header)
+0055a7c0	NUISystem::CDraggable::UpdateMouseCursor	MC3_SLOTS_3: slot 153 of vtable 0x0124BA94 (RTTI); ?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ (Ego_r + FableWin name sets; see the row header)
+0055a660	NUISystem::CDraggable::OnLeftUnclicked	MC3_SLOTS_3: slot 147 of vtable 0x0124BA94 (RTTI); ?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ (Ego_r + FableWin name sets; see the row header)

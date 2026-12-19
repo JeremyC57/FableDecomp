@@ -1,0 +1,6 @@
+start	length	name	evidence
+006a9510	5	CThingPlayerCreature::WorldUpdateBulletTime	MC3_SLOTS_3: slot 20 of vtable 0x012457FC; 5 bytes to the ret / jmp, then padding or the next start
+00545370	87	NUISystem::CSpellContainerList::AddChild	MC3_SLOTS_3: slot 59 of vtable 0x012475C4; 87 bytes to the ret / jmp, then padding or the next start
+0055a740	125	NUISystem::CDraggable::OnUnhovered	MC3_SLOTS_3: slot 144 of vtable 0x0124BA94; 125 bytes to the ret / jmp, then padding or the next start
+0055a7c0	201	NUISystem::CDraggable::UpdateMouseCursor	MC3_SLOTS_3: slot 153 of vtable 0x0124BA94; 201 bytes to the ret / jmp, then padding or the next start
+0055a660	224	NUISystem::CDraggable::OnLeftUnclicked	MC3_SLOTS_3: slot 147 of vtable 0x0124BA94; 224 bytes to the ret / jmp, then padding or the next start
