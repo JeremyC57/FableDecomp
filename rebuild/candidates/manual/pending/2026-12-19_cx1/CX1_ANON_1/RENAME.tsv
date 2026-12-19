@@ -1,0 +1,8 @@
+old	new	address	note
+?GetRenderPositionForThing@NGraphicAppearance@@YI?AVC3DVector@@ABVCThing@@M@Z	?GetRenderPositionForThing@?A0x28baedcf@@YI?AVC3DVector@@ABVCThing@@M@Z	004bc4f0	the call / reference to 0x004BBF00 (respell_batch)
+?GetRenderPositionForThing@@YI?AVC3DVector@@ABVCThing@@M@Z	?GetRenderPositionForThing@?A0x323a1a9a@@YI?AVC3DVector@@ABVCThing@@M@Z	004c11f0	the call / reference to 0x004BBF00 (respell_batch)
+?PreProcessStickVector@@YIXPAVC2DVector@@@Z	?PreProcessStickVector@?A0xe26aac0b@@YIXAAVC2DVector@@@Z	0068d700	the call / reference to 0x0068D5F0 (respell_batch)
+?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z	?GetUpdateTimeForThing@?A0xa6d5f000@@YIMABVCThing@@ABVCWorld@@@Z	00788555	the call / reference to 0x00787C62 (respell_batch)
+?GetTargetingRangeForTarget@@YIMPAVCThing@@00@Z	?GetTargetingRangeForTarget@?A0x988dcc5c@@YIMABVCThing@@0PBV2@@Z	008090e0	the call / reference to 0x00802B60 (respell_batch)
+?GetThingDoingDamageFromCreatureAndEventName@@YIPAVCThing@@PAV1@ABVCCharString@@_N22@Z	?GetThingDoingDamageFromCreatureAndEventName@?A0x5be7a080@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	00859a70	the call / reference to 0x00859040 (respell_batch)
+?AddCombinationIdles@@YIXPAVCThingCreatureBase@@AAVCAnimateThing@@@Z	?AddCombinationIdles@?A0x43d6e4f1@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	00862ec0	the call / reference to 0x008619C0 (respell_batch)

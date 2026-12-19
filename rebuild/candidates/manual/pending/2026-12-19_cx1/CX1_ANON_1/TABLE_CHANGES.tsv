@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	?AddCombinationIdles@@YIXPAVCThingCreatureBase@@AAVCAnimateThing@@@Z	008619c0	00862ec0	respell_batch CX1_ANON_1: every binder of this spelling is respelt (00862ec0)
+rewitness	?GetRenderPositionForThing@@YI?AVC3DVector@@ABVCThing@@M@Z	004bbf00	004bd2e0	respell_batch CX1_ANON_1: the witness is respelt; 1 binders remain
+rewitness	?GetRenderPositionForThing@NGraphicAppearance@@YI?AVC3DVector@@ABVCThing@@M@Z	004bbf00	004bc670	respell_batch CX1_ANON_1: the witness is respelt; 2 binders remain
+delete	?GetTargetingRangeForTarget@@YIMPAVCThing@@00@Z	00802b60	008090e0	respell_batch CX1_ANON_1: every binder of this spelling is respelt (008090e0)
+delete	?GetThingDoingDamageFromCreatureAndEventName@@YIPAVCThing@@PAV1@ABVCCharString@@_N22@Z	00859040	00859a70	respell_batch CX1_ANON_1: every binder of this spelling is respelt (00859a70)
+rewitness	?GetUpdateTimeForThing@@YIMPAVCThing@@PAVCWorld@@@Z	00787c62	007888b4	respell_batch CX1_ANON_1: the witness is respelt; 1 binders remain
+delete	?PreProcessStickVector@@YIXPAVC2DVector@@@Z	0068d5f0	0068d700	respell_batch CX1_ANON_1: every binder of this spelling is respelt (0068d700)
+add	?GetRenderPositionForThing@?A0x28baedcf@@YI?AVC3DVector@@ABVCThing@@M@Z	004bbf00	004bc4f0	respell_batch CX1_ANON_1: the PDB spelling, bound by 004bc4f0
+add	?GetRenderPositionForThing@?A0x323a1a9a@@YI?AVC3DVector@@ABVCThing@@M@Z	004bbf00	004c11f0	respell_batch CX1_ANON_1: the PDB spelling, bound by 004c11f0
+add	?PreProcessStickVector@?A0xe26aac0b@@YIXAAVC2DVector@@@Z	0068d5f0	0068d700	respell_batch CX1_ANON_1: the PDB spelling, bound by 0068d700
+add	?GetUpdateTimeForThing@?A0xa6d5f000@@YIMABVCThing@@ABVCWorld@@@Z	00787c62	00788555	respell_batch CX1_ANON_1: the PDB spelling, bound by 00788555
+add	?GetTargetingRangeForTarget@?A0x988dcc5c@@YIMABVCThing@@0PBV2@@Z	00802b60	008090e0	respell_batch CX1_ANON_1: the PDB spelling, bound by 008090e0
+add	?GetThingDoingDamageFromCreatureAndEventName@?A0x5be7a080@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	00859040	00859a70	respell_batch CX1_ANON_1: the PDB spelling, bound by 00859a70
+add	?AddCombinationIdles@?A0x43d6e4f1@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	008619c0	00862ec0	respell_batch CX1_ANON_1: the PDB spelling, bound by 00862ec0

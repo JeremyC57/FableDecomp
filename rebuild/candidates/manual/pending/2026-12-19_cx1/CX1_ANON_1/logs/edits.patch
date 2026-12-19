@@ -1,0 +1,192 @@
+diff --git a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp
+index b96470362a..18b931ad67 100644
+--- a/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp
++++ b/rebuild/src/compiled/00/4b/NGraphicAppearanceCTCGraphicAppearance_GetMeshObject_004bc4f0.cpp
+@@ -84,7 +84,9 @@ public:
+ #include "engine/CThing.h"
+ 
+ namespace NGraphicAppearance {
+-C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
++}
++namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static, global anonymous namespace)
++namespace NGraphicAppearance {
+ 
+ class CMeshInfo {
+ public:
+@@ -113,4 +115,5 @@ void CTCGraphicAppearance::GetMeshObject(const CMeshInfo& info, float interpolat
+         out = C3DMeshObject(meshInfo, position, physics->GetRHSet(interpolation), info.SizeX * Scale * 0.01f);
+ }
+ 
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x004BBF00 is the file-static `GetRenderPositionForThing(const CThing&, float)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetRenderPositionForThing@?A0xc76c19b4@@YI?AVC3DVector@@ABVCThing@@M@Z; the sibling callers 0x004C1060 / 0x004C0560 / 0x004C10E0 / 0x004C08C0 / 0x004C0C80 already bind the anonymous-namespace form); the call now binds it in an anonymous namespace with the PDB signature (was a declaration outside the anonymous namespace; same bytes).
+diff --git a/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetStaticFocalPosIfLoaded_004c11f0.cpp b/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetStaticFocalPosIfLoaded_004c11f0.cpp
+index 71f1778894..136afa62fb 100644
+--- a/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetStaticFocalPosIfLoaded_004c11f0.cpp
++++ b/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_GetStaticFocalPosIfLoaded_004c11f0.cpp
+@@ -16,7 +16,7 @@ class CCharString;
+ 
+ #include "engine/C3DVector.h"
+ 
+-C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation);   // 0x004BBF00 (file-static)
++namespace { C3DVector __fastcall GetRenderPositionForThing(const CThing& thing, float interpolation); }   // 0x004BBF00 (file-static)
+ 
+ extern const CCharString MAIN_FOCAL_POSITION_NAME;          // 0x013BAC48 "focus_eye_01"
+ 
+@@ -56,4 +56,5 @@ bool CTCGraphicAppearance::GetStaticFocalPosIfLoaded(C3DVector& position) const
+     return false;
+ }
+ 
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x004BBF00 is the file-static `GetRenderPositionForThing(const CThing&, float)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetRenderPositionForThing@?A0xc76c19b4@@YI?AVC3DVector@@ABVCThing@@M@Z; the sibling callers 0x004C1060 / 0x004C0560 / 0x004C10E0 / 0x004C08C0 / 0x004C0C80 already bind the anonymous-namespace form); the call now binds it in an anonymous namespace with the PDB signature (was a declaration outside the anonymous namespace; same bytes).
+diff --git a/rebuild/src/compiled/00/68/CInputProcessFirstPersonLookAround_ProcessInput_0068d700.cpp b/rebuild/src/compiled/00/68/CInputProcessFirstPersonLookAround_ProcessInput_0068d700.cpp
+index 3d11685756..c9d4d858de 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessFirstPersonLookAround_ProcessInput_0068d700.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessFirstPersonLookAround_ProcessInput_0068d700.cpp
+@@ -15,7 +15,7 @@ class CProcessedInput;
+ class C2DVector { public:
+     float x, y;
+ };
+-void __fastcall PreProcessStickVector(C2DVector* stick);   // 0x0068D5F0
++namespace { void __fastcall PreProcessStickVector(C2DVector& stick); }   // 0x0068D5F0 (file-static)
+ // Naming (NF160, 2026-11-20, q4300): the local CInputEvent model replaced by the shared engine/CInputEvent.h (Ego_r.pdb / FableWin.pdb
+ //   spellings): 0x00A03B40 GetEventType -> GetType.
+ #include "engine/CInputEvent.h"
+@@ -59,10 +59,11 @@ void CInputProcessFirstPersonLookAround::ProcessInput(const CInputEvent& event,
+         look.x += look.x;
+         look.y += look.y;
+     } else if (event.GetType() == 0x11) {
+-        PreProcessStickVector(&look);
++        PreProcessStickVector(look);
+     }
+     CAIGameCameraBase* source = World->GetCurrentGameCamera();
+     CGameCameraManager* camera = 0;
+     source->GetCameraManager(&camera);
+     camera->SetFirstPersonLookAroundVector(look);
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x0068D5F0 is the file-static `PreProcessStickVector(C2DVector&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?PreProcessStickVector@?A0xc5e6a41b@@YIXAAVC2DVector@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking a pointer; same bytes).
+diff --git a/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp b/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp
+index 4ce011411f..29c42497ab 100644
+--- a/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp
++++ b/rebuild/src/compiled/00/78/CTCMeleeTrap_UpdateAnimation_00788555.cpp
+@@ -55,7 +55,7 @@ public:
+     }
+     void Kill(bool immediately);                        // 0x004C9B80
+ };
+-float __fastcall GetUpdateTimeForThing(CThing* thing, CWorld* world);   // 0x00787C62 (file-static in the PDB)
++namespace { float __fastcall GetUpdateTimeForThing(const CThing& thing, const CWorld& world); }   // 0x00787C62 (file-static in the PDB)
+ class CFadeInFadeOutBase { public:                             // 0x1c
+     bool          Active;                               // +0x00
+     float         FadeInTime;                           // +0x04
+@@ -98,7 +98,7 @@ struct CTCMeleeTrap : CTCTrapBase {
+ void CTCMeleeTrap::UpdateAnimation()
+ {
+     CThing* thing = ParentThing;
+-    CAnimFrameTime time(GetUpdateTimeForThing(thing, (&GetWorld())));
++    CAnimFrameTime time(GetUpdateTimeForThing(*thing, GetWorld()));
+     CAnimateThing& animation = ParentThing->PeekTC<CTCAnimationComplex>(0x5a)->GetAnimation();
+     if (!PlayingContinuous && Triggered) {
+         if (TrapOpener.IsOpen()) {
+@@ -113,4 +113,5 @@ void CTCMeleeTrap::UpdateAnimation()
+         }
+     }
+     animation.UpdateFrameLogic(time);
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x00787C62 is the file-static `GetUpdateTimeForThing(const CThing&, const CWorld&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetUpdateTimeForThing@?A0xedf0dd2a@@YIMABVCThing@@ABVCWorld@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking two pointers; same bytes).
+diff --git a/rebuild/src/compiled/00/80/CThingFilterIsInTargetingRangeAndFOV_operator_008090e0.cpp b/rebuild/src/compiled/00/80/CThingFilterIsInTargetingRangeAndFOV_operator_008090e0.cpp
+index 0e08923305..e7f6dee46c 100644
+--- a/rebuild/src/compiled/00/80/CThingFilterIsInTargetingRangeAndFOV_operator_008090e0.cpp
++++ b/rebuild/src/compiled/00/80/CThingFilterIsInTargetingRangeAndFOV_operator_008090e0.cpp
+@@ -24,7 +24,7 @@ class CTCPhysicsBase { public:
+ template<class T> inline bool IS_THING_ALIVE(T* const& thing) { return thing && !thing->IsDead(); }
+ 
+ extern const float DELTA_NOTIONAL_ZERO;           // 0x0129BA3C (1e-4f)
+-float __fastcall GetTargetingRangeForTarget(CThing* target, CThing* targeter, CThing* carried);   // 0x00802B60
++namespace { float __fastcall GetTargetingRangeForTarget(const CThing& target, const CThing& targeter, const CThing* carried); }   // 0x00802B60 (file-static)
+ 
+ // agentNF55 (round 7): the local CThingFilter_IsInFOV model is gone; the shared engine/CThingFilter_IsInFOV.h (ctor opt-in
+ // FABLE_RETAIL_CTHINGFILTER_ISINFOV_CTOR, 0x006A7150) and its const CThing& overload: 0x006A7390 is Ego_r.pdb
+@@ -51,11 +51,12 @@ bool CThingFilter_IsInTargetingRangeAndFOV::operator()(CThing* thing) const
+     float distanceSquared = (thing->GetPos() - Position).GetSquaredMagnitude();
+     if (distanceSquared < DELTA_NOTIONAL_ZERO)
+         return true;
+-    float range = GetTargetingRangeForTarget(thing, Targeter, PCarriedThing);
++    float range = GetTargetingRangeForTarget(*thing, *Targeter, PCarriedThing);
+     if (distanceSquared < range * range) {
+         if (CThingFilter_IsInFOV(Position, FacingVector, TargetingFOV, Targeter->GetPhysicsTC()->Radius, AngleTest3D)(*thing)
+             || (IS_THING_ALIVE(PTargetLockThing) && PTargetLockThing == thing))
+             return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x00802B60 is the file-static `GetTargetingRangeForTarget(const CThing&, const CThing&, const CThing*)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetTargetingRangeForTarget@?A0x58ed6966@@YIMABVCThing@@0PBV2@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking three pointers; same bytes).
+diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70.cpp
+index b76a11c702..597b80d0a9 100644
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70.cpp
+@@ -101,8 +101,10 @@ __declspec(noinline) bool __fastcall ParseStrikeEventName(const CCharString& eve
+     return StrikeEventNameHasFlag(eventName, 4);
+ }
+ #pragma auto_inline(on)
+-CThing* __fastcall GetThingDoingDamageFromCreatureAndEventName(CThing* creature, const CCharString& eventName,
+-                                                               bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00859040
++namespace {
++CThing* __fastcall GetThingDoingDamageFromCreatureAndEventName(CThing& creature, const CCharString& eventName,
++                                                               bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00859040 (file-static)
++}
+ namespace {
+ void __fastcall GetHelperPointNamesFromStrikeEventName(const CCharString& eventName, std::vector<CCharString>& names,
+                                                        bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00858E00
+@@ -208,7 +210,7 @@ void CCombatActionBase::SetupCombatStrikeEvents()
+             if (startFrame == 0)
+                 startFrame = 1;
+             CThing* creature = ((CThing*)PCreature.GetPItem());
+-            CThing* weapon = GetThingDoingDamageFromCreatureAndEventName(creature, it->Name, isWeapon, legacy, primaryLegacy);
++            CThing* weapon = GetThingDoingDamageFromCreatureAndEventName(*creature, it->Name, isWeapon, legacy, primaryLegacy);
+             if (weapon && !weapon->IsDead()) {
+                 CTCWeaponTrail* trail;
+                 if (weapon->GetTC(TCI_WEAPON_TRAIL, &trail)) {
+@@ -242,4 +244,5 @@ void CCombatActionBase::SetupCombatStrikeEvents()
+         }
+     }
+     LastStrikeEventEndTime = lastEndTime;
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x00859040 is the file-static `GetThingDoingDamageFromCreatureAndEventName(CThing&, const CCharString&, bool, bool, bool)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetThingDoingDamageFromCreatureAndEventName@?A0xad05d24c@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking the creature by pointer; same bytes).
+diff --git a/rebuild/src/compiled/00/86/CModeStandBase_AnimUpdate_00862ec0.cpp b/rebuild/src/compiled/00/86/CModeStandBase_AnimUpdate_00862ec0.cpp
+index adbf2444f8..548f53d856 100644
+--- a/rebuild/src/compiled/00/86/CModeStandBase_AnimUpdate_00862ec0.cpp
++++ b/rebuild/src/compiled/00/86/CModeStandBase_AnimUpdate_00862ec0.cpp
+@@ -65,7 +65,7 @@
+ #include "engine/GFRandom.h"
+ 
+ class CAnimateThing;
+-void __fastcall AddCombinationIdles(CThingCreatureBase* creature, CAnimateThing& anim);   // 0x008619C0
++namespace { void __fastcall AddCombinationIdles(const CThingCreatureBase& creature, CAnimateThing& anim); }   // 0x008619C0 (file-static)
+ 
+ void CModeStandBase::AnimUpdate(CAnimateThing& anim)
+ {
+@@ -81,7 +81,7 @@ void CModeStandBase::AnimUpdate(CAnimateThing& anim)
+         if (creature->GetMaxWalkingSpeed(creature->GetPos() + creature->GetPhysicsTC()->GetFacingVector()) >= speed) {
+             if (IdleCounter > GetNoFramesBeforePlayingCombinationIdleAnims((NCreatureMode::EMode)GetType())) {
+                 if (GFRandom(3, GetWorld().GetWorldSeed()) == 0) {
+-                    AddCombinationIdles(creature, anim);
++                    AddCombinationIdles(*creature, anim);
+                     IdleCounter = 0;
+                 }
+             }
+@@ -89,3 +89,4 @@ void CModeStandBase::AnimUpdate(CAnimateThing& anim)
+     } else
+         UpdateIdleAnim(anim);
+ }
++// Naming (CX1 link-first, 2026-12-19): callee 0x008619C0 is the file-static `AddCombinationIdles(const CThingCreatureBase&, CAnimateThing&)` of this translation unit (Ego_r.pdb + FableWin.pdb ?AddCombinationIdles@?A0x9eb7a2f3@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking the creature by pointer; same bytes).
