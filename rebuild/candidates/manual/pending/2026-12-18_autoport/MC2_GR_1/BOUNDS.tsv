@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d92940	4842	NScript::CQ_HobbeCaveScript::CGranny::Main	MC2_GR_1: Ego_r.pdb 0x00DBAA20 + FableWin.pdb 0x037C8880; entity vtable 0x012D59E8 slot 1; 4842 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start

@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940.cpp	8bcca9f49c062e3429748ae495646bce24ea2024	260	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_GR_1/stage/rebuild/src/compiled/00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940.cpp	new row source	
+rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940_test.cpp	de70222383ad6170f08fe2e698d53be9328521f0	51	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_GR_1/stage/rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940_test.cpp	new row test	
+rebuild/include/engine/CQ_HobbeCaveScript.h	5f9e9461a2d3d5f1a04ddb53fea7c32c032552ce	227	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_GR_1/stage/rebuild/include/engine/CQ_HobbeCaveScript.h	replace	31a091886447e3233e69eaac6b7037a29435c1aa
