@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00cdca40	LF3	respell	X_self	self_other	??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ	00cdca40	
+00cdca50	LF3	respell	X_self	self_other	??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ	00cdca50	
+00cdca60	LF3	respell	X_self	self_other	??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ	00cdca60	
+00e1df50	LF3	respell	X_self	self_other	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ	00e1df50	

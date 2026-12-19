@@ -1,0 +1,5 @@
+old	new	address	note
+?Get@T@@QAEHXZ	??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ	00cdca40	the self (respell_batch)
+?Get@T@@QAEHXZ	??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ	00cdca50	the self (respell_batch)
+?Get@T@@QAEHXZ	??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ	00cdca60	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ	00e1df50	the self (respell_batch)
