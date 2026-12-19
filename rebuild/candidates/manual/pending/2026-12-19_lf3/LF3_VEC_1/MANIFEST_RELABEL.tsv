@@ -1,0 +1,2 @@
+address	module	name	manifest_name_now	manifest_module_now
+00af78d0	std::vector<CArray<long>,std::allocator<CArray<long>>>	~vector	~CRetailVector_SBufferEntry12	CRetailVector_SBufferEntry12
