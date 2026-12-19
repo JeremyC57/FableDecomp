@@ -31539,3 +31539,7 @@ address	symbol	status	leaf_given
 00d93c30	?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00f22d80	?Main@CWhisperAlly@CQ_ArenaScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CWhisperAlly@CQ_ArenaScript@NScript@@EAEXXZ
 00dbe890	?WatchBarrels@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchBarrels@CQ_NewOakValeIntroScript@NScript@@QAEXXZ
+00434ba0	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z	RELOCATION_MATCH	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
+00437910	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+006a4dc0	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
+006e7280	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	RELOCATION_MATCH	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z

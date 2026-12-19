@@ -28967,7 +28967,6 @@ _wcscpy	00bfed76	00999850
 ?g_maxNumberOfAttackers@@3JA	01375728	00747890
 ??$GetDef@$$CBVCOpinionSourceDef@@@CGameDefinitionManager@@QBE_NJAAU?$CDefSlot@$$CBVCOpinionSourceDef@@@@@Z	007719c0	007713c0
 ?GetAllActiveQuestInfo@CQuestManager@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@0@Z	004b2b70	00891530
-?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z	00437910	008a8440
 ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A	013b8790	008a8440
 ?resize@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXIABVCCharString@@@Z	0043332c	00e54990
 ?ProcessSongsAge@CV_TalentlessBardScript@NScript@@QAEXXZ	00eda8c0	00ed99d0
@@ -32560,7 +32559,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z	006ae830	006ac140
 ?GetThingSearchTools@CThing@@IAEAAVCThingSearchTools@@XZ	004c7a50	006ac140
 ?OnDie@CThingPhysical@@MAEXXZ	006a4cf0	007038d0
-?SetSpin_006a4dc0@CThing@@QAEXPBVC3DVector@@@Z	006a4dc0	007038d0
 ?Compare@@YIJPBD0@Z	00411570	008330d0
 ?GetSex@CThingAICreature@@QBE?AW4ESex@@XZ	00661ff0	008330d0
 ?AlertAllNearby@CCreatureAction_AlertAllNearbyToThing@@SIXABVCThingSearchTools@@ABVCThing@@AAVCThingCreatureBase@@M@Z	0084a720	0084a7e0
@@ -32800,7 +32798,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?IsChestOpen@CCreatureAction_OpenChest@@QAE_NXZ	006925a0	00842b60
 ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z	0084b100	00845900
 ?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	0084ace0	00846100
-?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	006a4dc0	00846410
 ??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	0084af30	00849380
 ?IsSpaceInInventoryForItem@CTCInventoryBase@NInventory@@QBE_NJ@Z	005bf2ed	00849380
 ?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z	004c6170	008579d0
@@ -33394,7 +33391,6 @@ __imp__CompareStringA@24	0143fef4	00cb28f0
 ?BuildBuffers@CEnginePrimitiveManagerParticleLineGroup@@AAEXXZ	00bc3e10	00bc4d90
 ??0MovieResource@@QAE@PAVCGameScriptInterface@@_N@Z	006e7630	0089b110
 ?SetImplementation@CScriptGameResourceObjectMovieBase@@QAEXPAV1@@Z	008ab970	0089b110
-?StartLetterBox@CGameScriptInterfaceMethods@@QAEXMMM@Z	006e7280	0089b110
 ?g_MovieCameraID@@3JA	01380c34	0089b110
 ?g_MovieState@@3JA	013bad00	0089b110
 ?g_MovieTransitionState@@3PAUMovieTransitionState@@A	013b8790	0089b110
@@ -43725,13 +43721,10 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?ResumeForCutscene@CTCSummonSpell@@QAEXXZ	0079a6a0	0072bec0
 ?RunEntityThreads@CScriptBase@@IAEXXZ	00cb8170	00cb8220
 ?RunSpawnedFunctions@CScriptBase@@IAEXXZ	00cb7c40	00cb8220
-?Run_00434ba0@Sub@@QAEXXZ	00434ba0	006e7280
 ?Run_00643ea2@Sub@@QAEXXZ	00643ea2	004378e0
 ?Run_00643fe4@Sub@@QAEXXZ	00643fe4	00437a30
 ?Run_00646709@Sub@@QAEXXZ	00646709	00437ff0
-?Run_0064d3a5@Sub@@QAEXXZ	0064d3a5	00437910
 ?Run_0064dfde@Sub@@QAEXXZ	0064dfde	004378b0
-?Run_006b0210@Sub@@QAEXXZ	006b0210	006a4dc0
 ?Run_00825440@Sub@@QAEXXZ	00825440	008201d0
 ?Run_0082d000@Sub@@QAEXXZ	0082d000	007ffd40
 ?Run_0084cf60@Sub@@QAEXXZ	0084cf60	00697b60
@@ -46150,3 +46143,7 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	005bc4cb	005bc4cb
 ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	007eabe0	0069fce0
 ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890	006bf890
+?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	00437910	00437910
+?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0064d3a5	00437910
+?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	006a4dc0	006a4dc0
+?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280	006e7280

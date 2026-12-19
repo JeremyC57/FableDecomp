@@ -1,0 +1,7 @@
+?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z	00437910
+?Run_00434ba0@Sub@@QAEXXZ	00434ba0
+?Run_0064d3a5@Sub@@QAEXXZ	0064d3a5
+?Run_006b0210@Sub@@QAEXXZ	006b0210
+?SetSpin_006a4dc0@CThing@@QAEXPBVC3DVector@@@Z	006a4dc0
+?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	006a4dc0
+?StartLetterBox@CGameScriptInterfaceMethods@@QAEXMMM@Z	006e7280

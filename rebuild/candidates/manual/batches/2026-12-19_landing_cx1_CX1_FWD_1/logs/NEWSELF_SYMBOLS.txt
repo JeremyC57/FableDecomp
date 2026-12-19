@@ -1,0 +1,4 @@
+?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
+?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z
+?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z

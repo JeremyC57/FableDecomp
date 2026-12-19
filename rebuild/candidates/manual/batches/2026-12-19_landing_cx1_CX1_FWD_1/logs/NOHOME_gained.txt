@@ -1,0 +1,2 @@
+00437910	??C?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QBEPAVCDrawPerceivers@NPlayerGui@@XZ	listed: unbooked, unreached
+006a4dc0	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ	listed: unbooked, unreached

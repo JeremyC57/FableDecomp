@@ -38,12 +38,11 @@ protected:
     // NF155 (q4259): Ego_r.pdb / FableWin.pdb ?GetPWorldSeed@CThing@@IBEPAKXZ (protected const, out of line at 0x004C7AE0, engine/CThing.h);
     // was the stand-in GetRandomSeed_004c7ae0.
     unsigned long* GetPWorldSeed() const;       // 0x004C7AE0
-public:
-    void SetSpin_006a4dc0(const C3DVector* spin);   // 0x006A4DC0
 };
 
 class CThingPhysical : public CThing {
 public:
+    void ApplyAcceleration(const C3DVector& acceleration);   // 0x006A4DC0 (CX1: Ego_r.pdb / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z)
     const C3DVector& PeekPos() const;    // 0x006A4D00
 protected:
     virtual void OnDie();                       // 0x006A4CF0 (slot 11): ?OnDie@CThingPhysical@@MAEXXZ (both PDBs)
@@ -70,7 +69,7 @@ void CThingObject::OnDie()
         spin.Z = GFFloatRandom(0.3f, GetPWorldSeed()) + 0.2f;
         CThingObject* created = Create(def->OnDeathObject, PeekPos(), -1, 0, 0, "");
         if (created)
-            created->SetSpin_006a4dc0(&spin);
+            created->ApplyAcceleration(spin);
     }
     CThingPhysical::OnDie();
 }

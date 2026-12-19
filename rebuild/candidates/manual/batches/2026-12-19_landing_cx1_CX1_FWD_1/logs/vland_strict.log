@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00437910   RELOCATION_MATCH PASS   GetPerceivedThings
+006a4dc0   RELOCATION_MATCH PASS   ApplyAcceleration
+
+WINS: 2
+  00437910 RELOCATION_MATCH _global::?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  006a4dc0 RELOCATION_MATCH _global::?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z

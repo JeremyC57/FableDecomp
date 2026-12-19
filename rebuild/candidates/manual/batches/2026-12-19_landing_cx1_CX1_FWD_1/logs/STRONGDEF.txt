@@ -1,0 +1,2 @@
+HEAD	00846410 (strong) v 0x0042B040 (pickany): ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+HEAD	00846410 (strong) v 0x0057FF92 (strong): ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z

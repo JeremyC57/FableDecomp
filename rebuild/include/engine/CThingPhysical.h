@@ -104,6 +104,12 @@ public:
     // Ego_r 0x00683E20 and FableWin 0x01F20B00, native 0x006A4DD0.
     float GetMapSizeZBelowAt(const C3DVector&) const;
 #endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
+    // Opt-in (CX1, row 0x006A4DC0): Ego_r.pdb 0x00683E10 / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z, out of line in
+    // retail at 0x006A4DC0 (mov ecx,[ecx+60h] ; jmp CTCPhysicsBase::ApplyAcceleration; between CanBlockNavigatingCreature 0x006A4D90 and
+    // GetMapSizeZBelowAt 0x006A4DD0, as in Ego_r). Declaration only.
+    void ApplyAcceleration(const C3DVector& acceleration);               // 0x006A4DC0
+#endif
 #ifdef FABLE_RETAIL_CTHINGPHYSICAL_SAVE_CALLED
 protected:
     // Ego_r and FableWin give the protected virtual Save. Native 0x00837586 calls 0x006A4BA0.
@@ -332,6 +338,11 @@ public:
     float         Health;                                    // +0xb4
     long          CanComeBetweenCameraAndObservedThing;      // +0xb8
     unsigned char AbleToBeEngagedInCombat[0x4];              // +0xbc bitfield group: uchar:1
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
+    // Opt-in (CX1, row 0x00846410 on this flat form): the declaration of the FABLE_RETAIL_CTHINGPHYSICAL form above (Ego_r.pdb / FableWin.pdb
+    // ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z, retail 0x006A4DC0). Declaration only.
+    void ApplyAcceleration(const class C3DVector& acceleration);         // 0x006A4DC0
+#endif
 };
 #pragma pack(pop)
 

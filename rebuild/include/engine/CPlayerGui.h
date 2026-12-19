@@ -316,6 +316,12 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
     void AddPerceivingThing(CThing& thing);                              // 0x004378F0
     void RemovePerceivingThing(CThing& thing);                           // 0x00437900
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
+    // Opt-in (CX1, row 0x00437910): Ego_r.pdb 0x0044A5B0 / FableWin.pdb
+    // ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z, out of line in retail at 0x00437910
+    // (mov ecx,[ecx+1B8h] ; jmp: the forwarder to PDrawPerceivers after AddPerceivingThing / RemovePerceivingThing, as in Ego_r). Declaration only.
+    void GetPerceivedThings(std::vector<const CThing*>& things);        // 0x00437910
+#endif
     // Chunk 734 (row 0x004A5A40 CWorld::UpdateFrame): Ego_r.pdb / FableWin.pdb ?Update@CPlayerGui@@QAEX_N@Z (retail 0x0043A080,
     // landed) and ?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z (0x004378C0, the forward to PDrawMiniMap +0x160), both on Get().
 #ifdef FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
@@ -728,6 +734,12 @@ public:
     CManager*                         PHeroInfoScreensManager_ptr; // +0x32c scoped_ptr<NHeroInformationScreens::CManager>::ptr
     bool                              DisplayBottomHalfGUI;  // +0x330
     unsigned char                     _pad_0x331[0x7];       // +0x331
+#ifdef FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
+    // Opt-in (CX1, row 0x008A8440 on this flat form): the declaration of the FABLE_RETAIL_CPLAYERGUI form above (Ego_r.pdb / FableWin.pdb
+    // ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z, retail 0x00437910). Declaration only; the
+    // includer brings std::vector.
+    void GetPerceivedThings(std::vector<const class CThing*>& things);  // 0x00437910
+#endif
 };
 #pragma pack(pop)
 

@@ -1,0 +1,6 @@
+00429b02	?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z
+0042ab58	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+0042b040	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+005791b5	?pop_back@?$list@JV?$allocator@J@std@@@std@@QAEXXZ
+0057ff92	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+00a01b50	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

@@ -98,8 +98,9 @@ class CPlayer { public:
     unsigned char _pad00[0x28];
     long          ID;                                        // +0x28
 };
+#define FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION   // CX1: Ego_r.pdb / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z (0x006A4DC0), the shared header
+#include "engine/CThingPhysical.h"
 class CThingObject { public:
-    void SetVelocity(const C3DVector& velocity);             // 0x006A4DC0
     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player, const CRightHandedSet* orientation,
                                            unsigned long flags, const CCharString& name);   // 0x00703210 (Ego_r/FableWin ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
 };
@@ -217,7 +218,7 @@ void CCreatureAction_Undress::PerformAction()
             thing = CThingObject::Create(item, position, player, 0, 0, name);
         }
         if (thing)
-            thing->SetVelocity(velocity);
+            reinterpret_cast<CThingPhysical*>(thing)->ApplyAcceleration(velocity);
         worn.pop_back();
     }
 }

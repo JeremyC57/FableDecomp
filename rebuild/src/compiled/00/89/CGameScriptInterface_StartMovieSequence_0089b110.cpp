@@ -4,6 +4,7 @@
 // Leaf: ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
 #include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX   // CX1: Ego_r.pdb / FableWin.pdb ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z (0x006E7280), declared by the shared header
 #include "engine/CGameScriptInterface.h"
 #include "engine/CPlayerManager.h"
 #define CPlayer CPlayerPdb
@@ -43,7 +44,6 @@ struct CGameScriptInterfaceMethods:CGameScriptInterface{
  typedef void(CGameScriptInterfaceMethods::*ConstVoidMethod)()const;
  void NewScriptFrame()const{(this->*static_cast<ConstVoidMethod*>(__vftable)[7])();} //006E7410
  void CancelAbilitiesForCutscene()const{(this->*static_cast<ConstVoidMethod*>(__vftable)[396])();} //0089D690
- void StartLetterBox(float,float,float); //006E7280 forwards to DisplayEngine00434BA0
  void StartMovieSequence(const CCharString&,CScriptGameResourceObjectMovieBase&);
 };
 FABLE_STATIC_ASSERT(sizeof(CGameScriptInterfaceMethods::ConstVoidMethod)==4);

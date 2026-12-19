@@ -1,0 +1,45 @@
+addr       parity           behav  name
+00434ba0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00434ba0   WARN SHARED_HEADER_AVAILABLE CLetterBoxModeInfo (engine/CLetterBoxModeInfo.h)
+00434ba0   MATCH            PASS   StartLetterBoxMode
+006e7280   RELOCATION_MATCH PASS   StartLetterBox
+007038d0   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+007038d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007038d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+007038d0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+007038d0   WARN RELOC_NAME: ?OnDie@CThingPhysical@@MAEXXZ -> 006a4cf0 labelled 'CThingPhysical::Kill'
+007038d0   RELOCATION_MATCH PASS   OnDie
+00846410   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CAppearanceModifierDef (engine/CAppearanceModifierDef.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00846410   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00846410   RELOCATION_MATCH PASS   PerformAction
+0089b110   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089b110   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089b110   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0089b110   WARN RELOC_NAME: ?g_MovieTransitionState@@3PAUMovieTransitionState@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+0089b110   WARN RELOC_NAME: ??0MovieResource@@QAE@PAVCGameScriptInterface@@_N@Z -> 006e7630 labelled 'CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie'
+0089b110   RELOCATION_MATCH PASS   StartMovieSequence
+008a8440   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008a8440   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008a8440   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a8440   WARN RELOC_NAME: ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+008a8440   RELOCATION_MATCH PASS   GetPerceivingHeroEntityList
+
+WINS: 6
+  00434ba0 MATCH CDisplayEngine::?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
+  006e7280 RELOCATION_MATCH CGameScriptInterface::?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z
+  007038d0 RELOCATION_MATCH CThingObject::?OnDie@CThingObject@@MAEXXZ
+  00846410 RELOCATION_MATCH CCreatureAction_Undress::?PerformAction@CCreatureAction_Undress@@UAEXXZ
+  0089b110 RELOCATION_MATCH CGameScriptInterface::?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
+  008a8440 RELOCATION_MATCH CGameScriptInterface::?GetPerceivingHeroEntityList@CGameScriptInterface@@UBE_NAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z

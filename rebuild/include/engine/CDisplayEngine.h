@@ -74,6 +74,11 @@ public:
     // out of line in retail at 0x004349D0 (the row's tail jump with DisplayEngine in ecx). Declaration only, no layout change.
     void EndLetterBoxMode();                                            // 0x004349D0
 #endif
+#ifdef FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE
+    // Opt-in (CX1, row 0x006E7280 CGameScriptInterface::StartLetterBox): Ego_r.pdb / FableWin.pdb ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z,
+    // out of line in retail at 0x00434BA0 (the row's tail jump with DisplayEngine in ecx). Declaration only, no layout change.
+    void StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio);   // 0x00434BA0
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYENGINE_ISLETTERBOXMODE
     // Retail opt-in (wf5, row 0x0064C869 NPlayerGui::CDrawSpiritTargetingCursor::Draw): FableWin.pdb ?IsLetterBoxMode@CDisplayEngine@@QBE_NXZ,
     // inline in retail (the row tests the first byte of LetterBox +0x70 in place: `cmp byte ptr [eax+70h],0`, 0x0064C94F). No layout change.

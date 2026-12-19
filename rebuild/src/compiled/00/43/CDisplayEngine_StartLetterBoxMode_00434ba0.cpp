@@ -1,5 +1,5 @@
 // CDisplayEngine::StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio) -- open the letter-box fade towards opaque black and set the bar ratio
-// Leaf: ?StartLetterBoxMode@CDisplayEngine_Methods@@QAEXMMM@Z
+// Leaf: ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
 // Retail: Fable.exe @ 0x00434BA0, 83 bytes, `ret 0Ch`; callers 0x00416349, 0x00434FEC, 0x007797DF, 0x006E7283 (tail jmp);
 // Ego_r.pdb ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z.
 // Body: LetterBox (+0x70, CLetterBoxModeInfo: a CFadeInFadeOutBase then float Ratio) .Open(fade_in_time, fade_out_time,
@@ -11,6 +11,7 @@
 // Shape: /O2 (16-aligned entry); Open defined in the class so VC7.1 inlines it as retail does. Inside Open the two times
 // come first, then Active / Closing / Opening / OpenTimer / CloseTimer / ToColour: other orders keep the fade-out time in a
 // register (esi) instead of re-reading the argument for CloseTimer.
+#define FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE
 #include "engine/CDisplayEngine.h"
 class CRGBColour { public:
     unsigned char B, G, R, A;
@@ -41,12 +42,9 @@ struct CFadeInFadeOutBase_Open {                         // CFadeInFadeOutBase w
 struct CLetterBoxModeInfo : CFadeInFadeOutBase_Open {
     float Ratio;                                         // +0x1c
 };
-struct CDisplayEngine_Methods : CDisplayEngine {
-    CLetterBoxModeInfo& GetLetterBox() { return *reinterpret_cast<CLetterBoxModeInfo*>(LetterBox); }
-    void StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio);
-};
-void CDisplayEngine_Methods::StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio)
+// CX1: the member is declared by the shared header (opt-in FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE), so the row defines the Ego_r.pdb name.
+void CDisplayEngine::StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio)
 {
-    GetLetterBox().Open(fade_in_time, fade_out_time, CRGBColour(0, 0, 0, 255));
-    GetLetterBox().Ratio = ratio;
+    reinterpret_cast<CLetterBoxModeInfo*>(LetterBox)->Open(fade_in_time, fade_out_time, CRGBColour(0, 0, 0, 255));
+    reinterpret_cast<CLetterBoxModeInfo*>(LetterBox)->Ratio = ratio;
 }

@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 21113 landed candidate objects
+orphan check: symbol cache 21107 hits, 6 compiled ($S/orphan_cache)
+  ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z: 1 landed objects define or reference it, 1 not cleared

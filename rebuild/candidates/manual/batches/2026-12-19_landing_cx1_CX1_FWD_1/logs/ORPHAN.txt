@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15640 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 1367 landed candidate objects
+orphan check: symbol cache 1367 hits, 0 compiled ($S/orphan_cache)
+  ?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run_00434ba0@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Run_0064d3a5@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Run_006b0210@Sub@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetSpin_006a4dc0@CThing@@QAEXPBVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StartLetterBox@CGameScriptInterfaceMethods@@QAEXMMM@Z: 0 landed objects define or reference it, 0 not cleared

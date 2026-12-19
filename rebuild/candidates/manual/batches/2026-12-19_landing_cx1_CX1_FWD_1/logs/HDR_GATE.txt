@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/70/CThingObject_OnDie_007038d0.cpp: 1 declarations added to the local model of CThingPhysical, which has a shared header
