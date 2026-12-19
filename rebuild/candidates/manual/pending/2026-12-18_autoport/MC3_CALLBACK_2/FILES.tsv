@@ -1,0 +1,7 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/c5/global_dsEnumDevices_00c5e220.cpp	4bd414e83ce9b012204f2067f926a2af790597da	43	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CALLBACK_2/stage/rebuild/src/compiled/00/c5/global_dsEnumDevices_00c5e220.cpp	new row source	
+rebuild/tests/00/c5/global_dsEnumDevices_00c5e220_test.cpp	664839c712e8804dd8d1887053cf1895ede8b338	13	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CALLBACK_2/stage/rebuild/tests/00/c5/global_dsEnumDevices_00c5e220_test.cpp	new row test	
+rebuild/src/compiled/00/cb/global_SendCompString_00cb25f0.cpp	a612c52f275f1518fcbfa255622bc7691853b7af	44	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CALLBACK_2/stage/rebuild/src/compiled/00/cb/global_SendCompString_00cb25f0.cpp	new row source	
+rebuild/tests/00/cb/global_SendCompString_00cb25f0_test.cpp	a653d940af5ff8618a777ace23229506c307b836	13	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CALLBACK_2/stage/rebuild/tests/00/cb/global_SendCompString_00cb25f0_test.cpp	new row test	
+rebuild/src/compiled/00/cb/global_SendCompStringAnsi_00cb2230.cpp	843d4aee460896324844079a7bf1608425ca39d4	44	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CALLBACK_2/stage/rebuild/src/compiled/00/cb/global_SendCompStringAnsi_00cb2230.cpp	new row source	
+rebuild/tests/00/cb/global_SendCompStringAnsi_00cb2230_test.cpp	67d027d0696fc907d96ea90178fd34fe8e2a3d75	13	rebuild/candidates/manual/pending/2026-12-19_mc3/MC3_CALLBACK_2/stage/rebuild/tests/00/cb/global_SendCompStringAnsi_00cb2230_test.cpp	new row test	
