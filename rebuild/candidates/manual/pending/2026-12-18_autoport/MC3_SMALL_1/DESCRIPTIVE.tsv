@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	0048bc70	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z	one-source:caller-binding	the find_if predicate of the holy-site searches; the landed callers 0x00488B20 / 0x004A0940 bind ?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z (reloc_bindings); absent from Ego_r / FableWin / Ego_d name sets, refs/fse_api_manifest.json and the retail strings; descriptive (what it does)

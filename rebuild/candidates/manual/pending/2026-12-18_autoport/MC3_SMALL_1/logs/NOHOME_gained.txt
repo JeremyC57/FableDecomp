@@ -1,0 +1,3 @@
+0048bc70	?GetScriptName@CThing@@QBEABVCCharString@@XZ	listed: unbooked, unreached
+0048bc70	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00dca590	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached

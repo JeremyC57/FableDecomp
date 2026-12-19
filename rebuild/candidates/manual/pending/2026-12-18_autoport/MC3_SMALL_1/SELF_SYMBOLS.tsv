@@ -1,0 +1,3 @@
+0048bc70	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z	RELOCATION_MATCH	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z
+005bc68d	?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ
+00dca590	?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z

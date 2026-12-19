@@ -1,0 +1,4 @@
+start	length	name	evidence
+0048bc70	65	_global::IsThingScriptNamed	MC3_SMALL_1: code pointer / call target of the landed 0x00488B20, 0x004A0940 and the find_if 0x0048CC60; 65 bytes to the ret, then the next start
+005bc68d	1	NInventory::CTCInventoryBase::ProcessButtonXPressed	MC3_SMALL_1: vftable 0x01253DBC slot 52 (and three derived vftables); 1 bytes to the ret, then the next start
+00dca590	202	NScript::CQ_OpeningGraveyardSecretPassageScript::FadeObjectUp	MC3_SMALL_1: spawned (CSpawnedFunc1) by the landed CSecretPassageSkeleton::Main 0x00DC93F0; 202 bytes to the ret, then the next start
