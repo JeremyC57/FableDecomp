@@ -416458,6 +416458,14 @@ $catalog = @(
         TestSource = '00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940_test.cpp'
         PassPattern = '00d92940_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e93eb0'
+        Module = 'NScript::CV_HauntedHouseScript'
+        Source = '00/e9/NScriptCVHauntedHouseScript_Main_00e93eb0.cpp'
+        TestSource = '00/e9/NScriptCVHauntedHouseScript_Main_00e93eb0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT73'
+        PassPattern = '00e93eb0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

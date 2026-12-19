@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 660 landed candidate objects
+orphan check: symbol cache 660 hits, 0 compiled ($S/orphan_cache)
+  ?Main@CV_HauntedHouseScript@NScript@@UAEXXZ: 4 landed objects define or reference it, 4 not cleared
