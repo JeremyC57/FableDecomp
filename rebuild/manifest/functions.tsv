@@ -58877,3 +58877,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f21780	NScript::CQ_ArenaScript::CShadow::OnPersist	NScript::CQ_ArenaScript::CShadow	unknown	undefined	0		0			discovered	function_partition							
 00f217e0	NScript::CQ_ArenaScript::CArenaCellDoorGuard::OnPersist	NScript::CQ_ArenaScript::CArenaCellDoorGuard	unknown	undefined	0		0			discovered	function_partition							
 00f21830	NScript::CQ_ArenaScript::CArenaCellDoorGuard2::OnPersist	NScript::CQ_ArenaScript::CArenaCellDoorGuard2	unknown	undefined	0		0			discovered	function_partition							
+00d92940	NScript::CQ_HobbeCaveScript::CGranny::Main	NScript::CQ_HobbeCaveScript::CGranny	unknown	undefined	0		0			discovered	function_partition							

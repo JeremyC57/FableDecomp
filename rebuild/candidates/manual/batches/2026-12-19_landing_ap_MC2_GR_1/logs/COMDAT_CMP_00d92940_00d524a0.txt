@@ -1,0 +1,10 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	fd1b9002715918eb758ca40cb1ac3b6ec52df970	fd1b9002715918eb758ca40cb1ac3b6ec52df970	same
+relocs	4	4	same
+  reloc	+7	type 20	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+  reloc	+f	type 6	??_7CScriptGameResourceObjectBase@@6B@
+  reloc	+14	type 20	??1CBaseObject@@MAE@XZ
+  reloc	+21	type 20	??3@YAXPAX@Z
+IDENTICAL

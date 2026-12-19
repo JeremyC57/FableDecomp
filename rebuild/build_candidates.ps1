@@ -416451,6 +416451,13 @@ $catalog = @(
         TestSource = '00/f2/NScriptCQArenaScriptCArenaCellDoorGuard2_OnPersist_00f21830_test.cpp'
         PassPattern = '00f21830_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d92940'
+        Module = 'NScript::CQ_HobbeCaveScript::CGranny'
+        Source = '00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940.cpp'
+        TestSource = '00/d9/NScriptCQHobbeCaveScriptCGranny_Main_00d92940_test.cpp'
+        PassPattern = '00d92940_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

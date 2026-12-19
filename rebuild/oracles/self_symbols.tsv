@@ -31445,3 +31445,4 @@ address	symbol	status	leaf_given
 00f21780	?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
 00f217e0	?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
 00f21830	?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+00d92940	?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ

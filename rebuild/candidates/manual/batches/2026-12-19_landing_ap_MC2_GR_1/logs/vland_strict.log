@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d92940   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d92940 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CGranny::?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ

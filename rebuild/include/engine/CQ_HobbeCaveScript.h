@@ -187,6 +187,26 @@ public:
     long NumberToGenerate;                                               // +0x1C
 };
 #endif
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CGRANNY_MAIN
+// Retail opt-in (MC2_GR_1, row 0x00D92940 CGranny::Main): Ego_r.pdb CGranny (40 bytes = the landed Alloc 0x00D8FC70 new size):
+//   ParentClass +0x14 (pointer), PMasterData +0x18, IntroducedMyself +0x1C, TimesTalkedTo +0x20, WaitingOutside +0x24. Retail vtable
+//   0x012D59E8 stored by the Alloc: 0 scalar deleting dtor 0x00D8FD70, 1 Main 0x00D92940, 2 Init 0x00D8FD90, 3 GetParentScript 0x00D8FD10,
+//   4 OnPersist 0x00D91DA0, 5 OnPredicateFail 0x00D8FD20 (Ego_r.pdb ?Main@CGranny@CQ_HobbeCaveScript@NScript@@EAEXXZ: private).
+//   Declarations only.
+class CQ_HobbeCaveScript::CGranny : public CEntityScriptBase {
+private:
+    virtual void Main();                                                 // slot 1  0x00D92940
+    virtual void Init();                                                 // slot 2  0x00D8FD90
+    virtual void OnPersist(CPersistContext&);                            // slot 4  0x00D91DA0
+    virtual void OnPredicateFail();                                      // slot 5  0x00D8FD20
+protected:
+    CQ_HobbeCaveScript* ParentClass;                                     // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    bool IntroducedMyself;                                               // +0x1C
+    long TimesTalkedTo;                                                  // +0x20
+    bool WaitingOutside;                                                 // +0x24
+};
+#endif
 }
 FABLE_STATIC_ASSERT_AT(170, sizeof(NScript::CQ_HobbeCaveScript) == 0x78);
 #ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_HOBBEROAMING
@@ -198,6 +218,9 @@ FABLE_STATIC_ASSERT_AT(175, sizeof(NScript::CQ_HobbeCaveScript::CBanditSacrifice
 
 #ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CHOBBESPAWN_MAIN
 FABLE_STATIC_ASSERT_AT(179, sizeof(NScript::CQ_HobbeCaveScript::CHobbeSpawn) == 0x20);
+#endif
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CGRANNY_MAIN
+FABLE_STATIC_ASSERT_AT(182, sizeof(NScript::CQ_HobbeCaveScript::CGranny) == 0x28);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

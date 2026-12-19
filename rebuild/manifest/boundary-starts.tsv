@@ -749,3 +749,4 @@ address	module	name	length	evidence
 00f21780	NScript::CQ_ArenaScript::CShadow	OnPersist	96	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
 00f217e0	NScript::CQ_ArenaScript::CArenaCellDoorGuard	OnPersist	67	MC4_SCRIPT_1: 67 bytes to the ret / jmp, then padding to the next start
 00f21830	NScript::CQ_ArenaScript::CArenaCellDoorGuard2	OnPersist	67	MC4_SCRIPT_1: 67 bytes to the ret / jmp, then padding to the next start
+00d92940	NScript::CQ_HobbeCaveScript::CGranny	Main	4842	MC2_GR_1: Ego_r.pdb 0x00DBAA20 + FableWin.pdb 0x037C8880; entity vtable 0x012D59E8 slot 1; 4842 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
