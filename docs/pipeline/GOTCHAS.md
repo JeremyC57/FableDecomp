@@ -793,3 +793,4 @@
 - (LF1, 2026-12-19) Same trap, class-scoped: never write an old stand-in as `Class::member` (e.g. `T::Get`) in a row comment either; the 3b residual grep is `\bClass::member\b` over rebuild/src. Name only the bare member.
 - NScript `Main` near-miss: before holding it, dump the FableWin donor and look for `xor reg,reg; je` at loop heads; write those heads `if (false) {} else for (;; Game.NewScriptFrame())` with the donor address cited (turned CNymph, CWhisperAlly, WatchBarrels into matches; MC2b 2026-12-19).
 - `engine/CScriptDef.h` needs FABLE_RETAIL_SUSPENDABLE_PROCESS, FABLE_RETAIL_DEF_CLASS_BASE and FABLE_RETAIL_CDEFSTRINGTABLE defined first, or VC7.1 cl hangs in the front end (MC2b 2026-12-19).
+- (2026-12-19) llvm-pdbutil refuses Ego_r/FableWin/Ego_d ("Too many directory blocks"); read their type records with plan4_lane/p4a/vft1/pdb/msf.py (TPI = stream 2) and meth.py, which prints each destructor's compiler-generated flag (compgenx).

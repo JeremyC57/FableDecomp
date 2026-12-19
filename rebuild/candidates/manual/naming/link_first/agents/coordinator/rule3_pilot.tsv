@@ -18,4 +18,4 @@ n	home	symbol	producer	kit	status
 15	006cf900	CTCWife::IsInLoveWithHero (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
 18	007e0670	CTCHeroSpecialMovement::SetSprinting (inline + scaffolding)	LF4	LF4_SPRINT_1	reserved (after stop)
 19	004aa8b0	CScriptThing::GetName (inline + scaffolding, ET_1 form)	MC2	MC2_GETNAME_1	landed
-20	007d79c0+00f29f70 (caller copy in 0x004FA1A8)	??4CCardDef (MC4_CARDDEF_1 strongdef stop)	MCH	MCH_CARDDEF_1	held for MCH, pending its plan
+20	-	-	-	-	free (MCH CARDDEF went the declaration-edit route, no home change)
