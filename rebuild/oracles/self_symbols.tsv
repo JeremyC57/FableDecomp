@@ -31296,3 +31296,6 @@ address	symbol	status	leaf_given
 00905a20	?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsTargetInLineOfSight@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
 009a5b60	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z	RELOCATION_MATCH	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z
 00ed3370	?Main@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CSingingStone@CV_SingingStonesScript@NScript@@EAEXXZ
+00404a70	?Callback_free@CIME@NUISystem@@SIXPAX@Z	RELOCATION_MATCH	?Callback_free@CIME@NUISystem@@SIXPAX@Z
+00404d50	?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z	RELOCATION_MATCH	?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z
+00404f00	?Callback_OnChar@CIME@NUISystem@@SIX_W@Z	RELOCATION_MATCH	?Callback_OnChar@CIME@NUISystem@@SIX_W@Z

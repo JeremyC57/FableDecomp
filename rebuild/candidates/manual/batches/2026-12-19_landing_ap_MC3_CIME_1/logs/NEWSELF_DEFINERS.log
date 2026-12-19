@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 6 landed candidate objects
+orphan check: symbol cache 6 hits, 0 compiled ($S/orphan_cache)
+  ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Callback_free@CIME@NUISystem@@SIXPAX@Z: 0 landed objects define or reference it, 0 not cleared

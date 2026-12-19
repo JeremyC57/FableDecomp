@@ -1,0 +1,6 @@
+00404d50	??0C2DBoxF@@QAE@MMMM@Z	listed: unbooked, unreached
+00404d50	??0CRGBColour@@QAE@EEEE@Z	listed: unbooked, unreached
+00404d50	??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ	listed: unbooked, unreached
+00404d50	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+00404d50	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+00404d50	?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ	listed: unbooked, unreached

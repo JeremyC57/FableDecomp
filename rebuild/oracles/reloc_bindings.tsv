@@ -32377,9 +32377,6 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z	0041bf60	0041afa0
 ??_7CIMEFont@NUISystem@@6B@	0122dcbc	00405650
 ?Callback_DrawFans@CIME@NUISystem@@SIXPBUIMEUI_VERTEX@@I@Z	00404e10	00405650
-?Callback_DrawRect@@YIXHHHHK@Z	00404d50	00405650
-?Callback_OnChar@@YIXG@Z	00404f00	00405650
-?Callback_free@@YIXPAX@Z	00404a70	00405650
 ?Callback_malloc@CIME@NUISystem@@SIPAXI@Z	00404a60	00405650
 ?ImeUiCallback_OnChar@@3P6IXG@ZA	0143e630	00405650
 ?ImeUi_EnableIme@@YIX_N@Z	00cb5130	00405650
@@ -46154,3 +46151,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ	006cdc20	006cdc20
 ?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ	006cdc70	006cdc70
 ?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ	006cdd00	006cdd00
+?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z	00404d50	00405650
+?Callback_OnChar@CIME@NUISystem@@SIX_W@Z	00404f00	00405650
+?Callback_free@CIME@NUISystem@@SIXPAX@Z	00404a70	00405650

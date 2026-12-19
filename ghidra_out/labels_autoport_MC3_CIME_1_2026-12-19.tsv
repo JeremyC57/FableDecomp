@@ -1,0 +1,4 @@
+address	name	evidence
+00404a70	NUISystem::CIME::Callback_free	MC3_CIME_1: ImeUi hook stored by the landed CIME::Initialise 0x00405650; Ego_r.pdb + FableWin.pdb ?Callback_free@CIME@NUISystem@@SIXPAX@Z
+00404d50	NUISystem::CIME::Callback_DrawRect	MC3_CIME_1: ImeUi hook stored by the landed CIME::Initialise 0x00405650; Ego_r.pdb + FableWin.pdb ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z
+00404f00	NUISystem::CIME::Callback_OnChar	MC3_CIME_1: ImeUi hook stored by the landed CIME::Initialise 0x00405650; Ego_r.pdb + FableWin.pdb ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z

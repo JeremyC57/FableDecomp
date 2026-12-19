@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/40/NUISystemCIME_CallbackDrawRect_00404d50_test.cpp: new local class Box (no shared header)
+NOTE	rebuild/tests/00/40/NUISystemCIME_CallbackDrawRect_00404d50_test.cpp: new local class Col (no shared header)
+NOTE	rebuild/tests/00/40/NUISystemCIME_CallbackOnChar_00404f00_test.cpp: new local class Box (no shared header)

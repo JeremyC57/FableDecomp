@@ -415469,6 +415469,27 @@ $catalog = @(
         TestSource = '00/ed/NScriptCVSingingStonesScriptCSingingStone_Main_00ed3370_test.cpp'
         PassPattern = '00ed3370_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00404a70'
+        Module = 'NUISystem::CIME'
+        Source = '00/40/NUISystemCIME_Callbackfree_00404a70.cpp'
+        TestSource = '00/40/NUISystemCIME_Callbackfree_00404a70_test.cpp'
+        PassPattern = '00404a70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00404d50'
+        Module = 'NUISystem::CIME'
+        Source = '00/40/NUISystemCIME_CallbackDrawRect_00404d50.cpp'
+        TestSource = '00/40/NUISystemCIME_CallbackDrawRect_00404d50_test.cpp'
+        PassPattern = '00404d50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00404f00'
+        Module = 'NUISystem::CIME'
+        Source = '00/40/NUISystemCIME_CallbackOnChar_00404f00.cpp'
+        TestSource = '00/40/NUISystemCIME_CallbackOnChar_00404f00_test.cpp'
+        PassPattern = '00404f00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -70,6 +70,14 @@ namespace NUISystem
         // (0x00404E10), public static __fastcall; both landed rows. Declarations only.
         static void* FABLE_FASTCALL Callback_malloc(unsigned int size);                                 // 0x00404A60
         static void FABLE_FASTCALL Callback_DrawFans(const IMEUI_VERTEX* vertices, unsigned int count); // 0x00404E10
+#ifdef FABLE_RETAIL_CIME_CALLBACKS_HOOKS
+        // MC3_CIME_1 opt-in (add-only): the other three ImeUi hooks CIME::Initialise 0x00405650 installs, Ego_r.pdb + FableWin.pdb
+        // ?Callback_free@CIME@NUISystem@@SIXPAX@Z (0x00404A70), ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z (0x00404D50) and
+        // ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z (0x00404F00; `_W`, the native wchar_t, hence __wchar_t). Declarations only.
+        static void FABLE_FASTCALL Callback_free(void* memory);                                                   // 0x00404A70
+        static void FABLE_FASTCALL Callback_DrawRect(int x1, int y1, int x2, int y2, unsigned long color);       // 0x00404D50
+        static void FABLE_FASTCALL Callback_OnChar(__wchar_t character);                                         // 0x00404F00
+#endif
 #endif
     private:
         void Reset();
@@ -99,6 +107,14 @@ namespace NUISystem
         // (0x00404E10), public static __fastcall; both landed rows. Declarations only.
         static void* FABLE_FASTCALL Callback_malloc(unsigned int size);                                 // 0x00404A60
         static void FABLE_FASTCALL Callback_DrawFans(const IMEUI_VERTEX* vertices, unsigned int count); // 0x00404E10
+#ifdef FABLE_RETAIL_CIME_CALLBACKS_HOOKS
+        // MC3_CIME_1 opt-in (add-only): the other three ImeUi hooks CIME::Initialise 0x00405650 installs, Ego_r.pdb + FableWin.pdb
+        // ?Callback_free@CIME@NUISystem@@SIXPAX@Z (0x00404A70), ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z (0x00404D50) and
+        // ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z (0x00404F00; `_W`, the native wchar_t, hence __wchar_t). Declarations only.
+        static void FABLE_FASTCALL Callback_free(void* memory);                                                   // 0x00404A70
+        static void FABLE_FASTCALL Callback_DrawRect(int x1, int y1, int x2, int y2, unsigned long color);       // 0x00404D50
+        static void FABLE_FASTCALL Callback_OnChar(__wchar_t character);                                         // 0x00404F00
+#endif
 #endif
 
     private:

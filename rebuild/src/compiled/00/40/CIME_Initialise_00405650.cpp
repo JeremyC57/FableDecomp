@@ -11,6 +11,7 @@
 #define FABLE_RETAIL_CSYSTEMMANAGER
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_CIME_CALLBACKS
+#define FABLE_RETAIL_CIME_CALLBACKS_HOOKS
 #include "fable_ime.h"
 #include "fable_string.h"
 #include "fable_compiler.h"
@@ -53,11 +54,12 @@ extern void* (FABLE_FASTCALL *ImeUiCallback_Malloc)(unsigned int); //0143E514 (D
 extern void (FABLE_FASTCALL *ImeUiCallback_Free)(void*); //0143CF08 (DirectX SDK ImeUi.cpp; as 0x00CB2310)
 extern void (FABLE_FASTCALL *ImeUiCallback_DrawFans)(const IMEUI_VERTEX*,unsigned int); //0143CDFC (SDK ImeUi.cpp callback pointer, chunk 685; naming wave 19)
 extern void (FABLE_FASTCALL *ImeUiCallback_OnChar)(wchar_t); //0143E630 (DXUT ImeUi.h; was g_ImeOnChar, Codex pass 12 respell)
-void FABLE_FASTCALL Callback_DrawRect(int,int,int,int,unsigned long); //00404D50
+// MC3_CIME_1 (2026-12-19): Callback_DrawRect 0x00404D50, Callback_free 0x00404A70 and Callback_OnChar 0x00404F00 are the PDB public statics
+//   CIME::Callback_DrawRect / Callback_free / Callback_OnChar (Ego_r + FableWin ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z,
+//   ?Callback_free@CIME@NUISystem@@SIXPAX@Z, ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z), fable_ime.h FABLE_RETAIL_CIME_CALLBACKS_HOOKS (were free
+//   functions here). OnChar takes the native __wchar_t (`_W`), so its store into the wchar_t hook casts; same bytes.
 // NF338: Callback_malloc 0x00404A60 (malloc importBFEA0E) is the PDB public static CIME::Callback_malloc (Ego_r + FableWin ?Callback_malloc@CIME@NUISystem@@SIPAXI@Z), fable_ime.h FABLE_RETAIL_CIME_CALLBACKS
-void FABLE_FASTCALL Callback_free(void*); //00404A70, freeBFEA14
 // NF338: Callback_DrawFans 0x00404E10 is the PDB public static CIME::Callback_DrawFans (Ego_r + FableWin ?Callback_DrawFans@CIME@NUISystem@@SIXPBUIMEUI_VERTEX@@I@Z), same opt-in
-void FABLE_FASTCALL Callback_OnChar(wchar_t); //00404F00
 bool FABLE_FASTCALL ImeUi_Initialize(HWND__*,bool); //00CB5180 (FableWin.pdb ?ImeUi_Initialize@@YI_NPAUHWND__@@_N@Z; naming wave 19)
 void FABLE_FASTCALL ImeUi_EnableIme(bool); //00CB5130
 void FABLE_FASTCALL ImeUi_FinalizeString(bool); //00CB2C60
@@ -86,7 +88,7 @@ void CIME::Initialise(HWND__* window) {
   ImeUiCallback_Malloc=Callback_malloc;
   ImeUiCallback_Free=Callback_free;
   ImeUiCallback_DrawFans=Callback_DrawFans;
-  ImeUiCallback_OnChar=Callback_OnChar;
+  ImeUiCallback_OnChar=(void (FABLE_FASTCALL *)(wchar_t))Callback_OnChar;
   window_=window;
   initialised_=ImeUi_Initialize(window_,false);
   if(initialised_) {

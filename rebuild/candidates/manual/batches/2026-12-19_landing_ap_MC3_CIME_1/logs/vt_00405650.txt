@@ -1,0 +1,4 @@
+00405650.obj ??_7CIMEFont@NUISystem@@6B@ retail 0122dcbc slots 5 BAD notes 0
+  0 BAD 00404940 ?SetHeight@CIMEFont@NUISystem@@UAEXI@Z want ?Set@T@@QAEXH@Z
+00405650.obj ??_7CImeUiFont_Base@@6B@ retail 0122dc6c slots 5 OK notes 0
+GATE2 BAD

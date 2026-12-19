@@ -1,0 +1,6 @@
+??0C2DBoxF@@QAE@MMMM@Z
+??0CRGBColour@@QAE@EEEE@Z
+??D?$scoped_ptr@VCRenderManager@@@boost@@QBEAAVCRenderManager@@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetRenderManager@CDisplayManager@@QAEAAVCRenderManager@@XZ
