@@ -1,0 +1,3 @@
+# leaf ?NotifyProc@CSalOutputKS@@CGKPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Enter@CSalMutex@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Leave@CSalMutex@@QAEXXZ

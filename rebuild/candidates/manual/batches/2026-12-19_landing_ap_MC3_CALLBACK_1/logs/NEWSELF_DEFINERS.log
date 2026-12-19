@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 117 landed candidate objects
+orphan check: symbol cache 117 hits, 0 compiled ($S/orphan_cache)
+  ?EndOfStreamTimer@@YGXIIKKK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?FullRange@@YGMJJJJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ?NotifyProc@CSalOutputKS@@CGKPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?NullAssertHook@@YIXPBD@Z: 1 landed objects define or reference it, 1 not cleared
+  ?WaveOutProc@@YGXPAXIKKK@Z: 1 landed objects define or reference it, 1 not cleared

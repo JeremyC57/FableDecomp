@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c089e0   MATCH            PASS   NullAssertHook
+00c271b0   RELOCATION_MATCH PASS   FullRange
+00c5d720   RELOCATION_MATCH PASS   WaveOutProc
+00c5e330   RELOCATION_MATCH PASS   NotifyProc
+00ca6f80   RELOCATION_MATCH PASS   EndOfStreamTimer
+
+WINS: 5
+  00c089e0 MATCH _global::?NullAssertHook@@YIXPBD@Z
+  00c271b0 RELOCATION_MATCH _global::?FullRange@@YGMJJJJ@Z
+  00c5d720 RELOCATION_MATCH _global::?WaveOutProc@@YGXPAXIKKK@Z
+  00c5e330 RELOCATION_MATCH CSalOutputKS::?NotifyProc@CSalOutputKS@@CGKPAX@Z
+  00ca6f80 RELOCATION_MATCH _global::?EndOfStreamTimer@@YGXIIKKK@Z

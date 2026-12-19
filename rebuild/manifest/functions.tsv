@@ -58802,3 +58802,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00736df0	CCountedPointer<CCombatAbilityData>::DeleteData	CCountedPointer<CCombatAbilityData>	unknown	undefined	0		0			discovered	function_partition							
 00b2de90	CCountedPointer<CGraphicBankStateBlock>::DeleteData	CCountedPointer<CGraphicBankStateBlock>	unknown	undefined	0		0			discovered	function_partition							
 00ba7990	CCountedPointer<CEngineSimulationBase>::DeleteData	CCountedPointer<CEngineSimulationBase>	unknown	undefined	0		0			discovered	function_partition							
+00c089e0	_global::NullAssertHook	_global	unknown	undefined	0		0			discovered	function_partition							
+00c271b0	_global::FullRange	_global	unknown	undefined	0		0			discovered	function_partition							
+00c5d720	_global::WaveOutProc	_global	unknown	undefined	0		0			discovered	function_partition							
+00c5e330	CSalOutputKS::NotifyProc	CSalOutputKS	unknown	undefined	0		0			discovered	function_partition							
+00ca6f80	_global::EndOfStreamTimer	_global	unknown	undefined	0		0			discovered	function_partition							

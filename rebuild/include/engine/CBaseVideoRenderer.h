@@ -289,6 +289,9 @@ public:
 #ifdef FABLE_RETAIL_CBASEVIDEORENDERER_OVERRIDES   // vendor naming V1: strmbase override declarations
     void ResetEndOfStreamTimer();                                           // renbase.cpp (inlined into ResetEndOfStream 0x00CA7030)
 #endif
+#ifdef FABLE_RETAIL_CBASERENDERER_TIMERCALLBACK   // MC3_CALLBACK_1 opt-in (row 0x00CA6F80 EndOfStreamTimer): renbase.h public member, landed row 0x00CA4C60
+    void TimerCallback();                                                   // 0x00CA4C60 ?TimerCallback@CBaseRenderer@@QAEXXZ
+#endif
 };
 enum QualityMessageType { Famine, Flood };
 struct tagQuality { QualityMessageType Type; long Proportion; REFERENCE_TIME Late; REFERENCE_TIME TimeStamp; };

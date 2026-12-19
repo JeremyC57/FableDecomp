@@ -415672,6 +415672,41 @@ $catalog = @(
         TestSource = '00/ba/CCountedPointer_DeleteData_00ba7990_test.cpp'
         PassPattern = '00ba7990_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c089e0'
+        Module = '_global'
+        Source = '00/c0/global_NullAssertHook_00c089e0.cpp'
+        TestSource = '00/c0/global_NullAssertHook_00c089e0_test.cpp'
+        PassPattern = '00c089e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c271b0'
+        Module = '_global'
+        Source = '00/c2/global_FullRange_00c271b0.cpp'
+        TestSource = '00/c2/global_FullRange_00c271b0_test.cpp'
+        PassPattern = '00c271b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c5d720'
+        Module = '_global'
+        Source = '00/c5/global_WaveOutProc_00c5d720.cpp'
+        TestSource = '00/c5/global_WaveOutProc_00c5d720_test.cpp'
+        PassPattern = '00c5d720_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c5e330'
+        Module = 'CSalOutputKS'
+        Source = '00/c5/CSalOutputKS_NotifyProc_00c5e330.cpp'
+        TestSource = '00/c5/CSalOutputKS_NotifyProc_00c5e330_test.cpp'
+        PassPattern = '00c5e330_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ca6f80'
+        Module = '_global'
+        Source = '00/ca/global_EndOfStreamTimer_00ca6f80.cpp'
+        TestSource = '00/ca/global_EndOfStreamTimer_00ca6f80_test.cpp'
+        PassPattern = '00ca6f80_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

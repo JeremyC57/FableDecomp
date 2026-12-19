@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	00c089e0	agree_unverified	->	agree_descriptive	1	?NullAssertHook@@YIXPBD@Z
+MOVE	00c271b0	agree_unverified	->	agree_descriptive	1	?FullRange@@YGMJJJJ@Z
+MOVE	00c5d720	agree_unverified	->	agree_descriptive	1	?WaveOutProc@@YGXPAXIKKK@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

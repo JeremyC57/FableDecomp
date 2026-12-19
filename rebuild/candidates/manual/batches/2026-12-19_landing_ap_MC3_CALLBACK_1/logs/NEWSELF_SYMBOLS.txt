@@ -1,0 +1,5 @@
+?EndOfStreamTimer@@YGXIIKKK@Z
+?FullRange@@YGMJJJJ@Z
+?NotifyProc@CSalOutputKS@@CGKPAX@Z
+?NullAssertHook@@YIXPBD@Z
+?WaveOutProc@@YGXPAXIKKK@Z

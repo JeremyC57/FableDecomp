@@ -31325,3 +31325,8 @@ address	symbol	status	leaf_given
 00736df0	?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z
 00b2de90	?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z
 00ba7990	?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z
+00c089e0	?NullAssertHook@@YIXPBD@Z	RELOCATION_MATCH	?NullAssertHook@@YIXPBD@Z
+00c271b0	?FullRange@@YGMJJJJ@Z	RELOCATION_MATCH	?FullRange@@YGMJJJJ@Z
+00c5d720	?WaveOutProc@@YGXPAXIKKK@Z	RELOCATION_MATCH	?WaveOutProc@@YGXPAXIKKK@Z
+00c5e330	?NotifyProc@CSalOutputKS@@CGKPAX@Z	RELOCATION_MATCH	?NotifyProc@CSalOutputKS@@CGKPAX@Z
+00ca6f80	?EndOfStreamTimer@@YGXIIKKK@Z	RELOCATION_MATCH	?EndOfStreamTimer@@YGXIIKKK@Z

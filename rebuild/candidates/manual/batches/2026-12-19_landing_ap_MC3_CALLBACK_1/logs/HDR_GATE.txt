@@ -1,0 +1,4 @@
+NOTE	rebuild/src/compiled/00/c5/global_WaveOutProc_00c5d720.cpp: new local class CAudioWaveOut (no shared header)
+NOTE	rebuild/src/compiled/00/c5/global_WaveOutProc_00c5d720.cpp: new local class CRITICAL_SECTION_18 (no shared header)
+NOTE	rebuild/src/compiled/00/c5/global_WaveOutProc_00c5d720.cpp: new local class WAVEHDR_32 (no shared header)
+NOTE	rebuild/tests/00/ca/global_EndOfStreamTimer_00ca6f80_test.cpp: new local class R (no shared header)
