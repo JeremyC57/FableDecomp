@@ -1,0 +1,3 @@
+SAME	0x0065700A new self (pickany) v 0x0064FA0F (pickany): ?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x0065700A new self (pickany) v 0x00656E8E (pickany): ?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x0065700A new self (pickany) v 0x006570FA (pickany): ?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z [comdat_cmp IDENTICAL]

@@ -31493,3 +31493,5 @@ address	symbol	status	leaf_given
 00a5fb70	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z
 00a60050	??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z	RELOCATION_MATCH	??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z
 00d4c720	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+0065700a	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+0064fa0f	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	RELOCATION_MATCH	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z

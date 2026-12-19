@@ -1,0 +1,11 @@
+# leaf ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QBEPAVCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@XZ
+EQ	EQ	00654b94	a,b	pickany	44	44	y	y	?ReleaseData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+EQ	EQ	00654bc0	a,b	pickany	25	25	y	y	??$?0VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@ABV?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+EQ	EQ	00656e8e	a2,c	pickany	31	31	n	y	??_GCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+EQ	EQ	0065700a	a2,b,c	pickany	12	12	n	y	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+EQ	EQ	006570fa	a,b,c	pickany	62	62	y	y	??0?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@Z

@@ -416781,6 +416781,13 @@ $catalog = @(
         TestSource = '00/d4/NScriptCQGuildTrainingScriptCSkillApprentice_Main_00d4c720_test.cpp'
         PassPattern = '00d4c720_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0065700a'
+        Module = 'CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>'
+        Source = '00/65/CCountedPointer_DeleteData_0065700a.cpp'
+        TestSource = '00/65/CCountedPointer_DeleteData_0065700a_test.cpp'
+        PassPattern = '0065700a_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

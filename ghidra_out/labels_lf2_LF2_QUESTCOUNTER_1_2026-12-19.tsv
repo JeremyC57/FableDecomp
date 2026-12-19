@@ -1,0 +1,2 @@
+address	name	evidence
+0065700a	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>::DeleteData	LF2_QUESTCOUNTER_1: stored by the landed 0x006570FA CCountedPointer<CQuestInfoElementCounter>(T*); FableWin.pdb ?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z

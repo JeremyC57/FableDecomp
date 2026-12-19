@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0065700a   WARN RELOC_NAME: ??_GCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z -> 00656e8e labelled 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter::`scalar_deleting_destructor''
+0065700a   RELOCATION_MATCH PASS   DeleteData
+0064fa0f   RELOCATION_MATCH PASS   AddCounter
+
+WINS: 2
+  0065700a RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>::?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
+  0064fa0f RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z

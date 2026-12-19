@@ -1,0 +1,7 @@
+selection	2	2	same
+size	12	12	same
+value	0	0	same
+bytes	97135429e4554c871b712d3b2375ae81bd9a6286	97135429e4554c871b712d3b2375ae81bd9a6286	same
+relocs	1	1	same
+  reloc	+7	type 20	??_GCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+IDENTICAL

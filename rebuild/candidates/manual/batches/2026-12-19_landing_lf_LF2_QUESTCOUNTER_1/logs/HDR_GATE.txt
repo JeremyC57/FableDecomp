@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/65/CCountedPointer_DeleteData_0065700a_test.cpp: new local class T (no shared header)

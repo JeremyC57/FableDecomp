@@ -10,38 +10,31 @@
 //   CCountedPointer<CQuestInfoElementCounter>&) 0x00654BC0 (built in the by-value argument slot), CDrawQuestInfo::AddElement 0x0064A3ED,
 //   ~CCountedPointer<CQuestInfoElementCounter> 0x00654B94.
 // Shape (family M177, representative 0x0064FA0F): the ID is read through the counted pointer before its destructor.
-//   `optimize("y", off)` + `optimize("s", on)`.
-#pragma optimize("y", off)
+//   `optimize("s", on)` for the TU, `optimize("y", off)` around AddCounter only (retail keeps the ebp frame there; the pick-any
+//   ??_GCQuestInfoElementCounter / DeleteData / CCountedPointer copies this TU emits are frameless, as 0x00656E8E / 0x0065700A / 0x006570FA).
 #pragma optimize("s", on)
-class CCharString;
-void* __cdecl operator new(unsigned int size);            // 0x00BFEA1A
+// Retyped (kit LF2_QUESTCOUNTER_1) onto the shared engine/NPlayerGui_CDrawQuestInfo.h (was a local CDrawQuestInfo model whose element
+//   classes had a virtual destructor, so the pick-any CCountedPointer<CQuestInfoElementCounter>::DeleteData copy this TU emits called slot 0;
+//   retail's, 0x0065700A, calls the counter's ??_G 0x00656E8E directly: the PDB element classes declare no destructor).
 // Name fix (NF383, 2026-11-24): the release this row calls at 0x00654B94 is ReleaseData, not the destructor: retail has no ICF and the
 //   44-byte body is jumped to by the 5-byte destructor COMDAT 0x00655371 (`jmp 0x00654B94`), the CComponent / CAction / CList pattern of
 //   engine/CCountedPointer.h (~CCountedPointer() { ReleaseData(); }; FableWin: ~CCountedPointer 17 bytes calls ReleaseData). The opt-in
 //   below makes the destructor that inline wrapper, so the call binds ?ReleaseData@ for CCountedPointer<CQuestInfoElementCounter>.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CDRAWQUESTINFO_ELEMENTS
+#define FABLE_RETAIL_CDRAWQUESTINFO_COUNTER
+#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLPUSHBACK
+#define FABLE_RETAIL_CDRAWQUESTINFO_ADDELEMENT
+#define FABLE_RETAIL_CDRAWQUESTINFO_ADDCOUNTER_SPRITE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
 namespace NPlayerGui {
-class CDrawQuestInfo {
-public:
-    class CQuestInfoElement {
-    public:
-        virtual ~CQuestInfoElement();
-        long ID;                                          // +0x04
-        long ScriptID;                                    // +0x08
-        float Scale;                                      // +0x0c
-        unsigned long PrimitiveHandles[3];                // +0x10 vector<CEnginePrimitiveHandle>
-    };
-    class CQuestInfoElementCounter : public CQuestInfoElement {
-    public:
-        CQuestInfoElementCounter(long sprite, long count, float scale);   // 0x00656BD8
-        unsigned char _body[0x2C - 0x1c];
-    };
-    long GetScriptSpriteBySymbol(const CCharString& symbol) const;   // 0x0064A37B   // naming step 3: ?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QBEJABVCCharString@@@Z (PDB access/const)
-    long AddCounter(const CCharString& sprite, long count, float scale);
-private:
-    void AddElement(CCountedPointer<CQuestInfoElement> element);   // 0x0064A3ED
-};
+#pragma optimize("y", off)
 long CDrawQuestInfo::AddCounter(const CCharString& sprite, long count, float scale)
 {
     long spriteIndex = GetScriptSpriteBySymbol(sprite);
@@ -50,3 +43,4 @@ long CDrawQuestInfo::AddCounter(const CCharString& sprite, long count, float sca
     return element->ID;
 }
 }
+#pragma optimize("y", on)
