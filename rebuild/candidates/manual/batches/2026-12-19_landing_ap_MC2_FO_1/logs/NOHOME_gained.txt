@@ -1,0 +1,7 @@
+00e801a0	??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	listed: unbooked, unreached
+00e801a0	??0?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@QAE@ABVCCharString@@KPAVCV_FishingCompetitionScript@NScript@@P823@AEXXZ@Z	listed: unbooked, unreached
+00e801a0	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00e801a0	??0CPredicateBase@NScript@@QAE@XZ	listed: unbooked, unreached
+00e801a0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e801a0	??1CPredicateBase@NScript@@UAE@XZ	booked emitter:00e799f0 IDENTICAL (unreached)
+00e801a0	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached

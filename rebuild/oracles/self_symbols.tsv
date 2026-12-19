@@ -31417,3 +31417,4 @@ address	symbol	status	leaf_given
 00a3e7e0	?SetHRTFHemisphereMirroring@CSoundManagerLH@@UAEX_N@Z	RELOCATION_MATCH	?SetHRTFHemisphereMirroring@CSoundManagerLH@@UAEX_N@Z
 00a3e980	?SetPitchFader@CSoundManagerLH@@UAEXKM@Z	RELOCATION_MATCH	?SetPitchFader@CSoundManagerLH@@UAEXKM@Z
 00a3e9d0	?SetGainFader@CSoundManagerLH@@UAEXKMM@Z	RELOCATION_MATCH	?SetGainFader@CSoundManagerLH@@UAEXKMM@Z
+00e801a0	?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ

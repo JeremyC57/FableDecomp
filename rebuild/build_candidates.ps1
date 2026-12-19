@@ -416255,6 +416255,13 @@ $catalog = @(
         TestSource = '00/a3/CSoundManagerLH_SetGainFader_00a3e9d0_test.cpp'
         PassPattern = '00a3e9d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e801a0'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
+        Source = '00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0.cpp'
+        TestSource = '00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0_test.cpp'
+        PassPattern = '00e801a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

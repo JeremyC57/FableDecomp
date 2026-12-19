@@ -1,0 +1,4 @@
+00e801a0 pk debt (EXTRA_RULES 2026-11-24): ??1CScriptGameResourceObjectMovieBase@@UAE@XZ @ 006e7b80 object-identical to landed 00d524a0's copy
+00e801a0 pk debt (EXTRA_RULES 2026-11-24): ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z @ 006e7bd0 object-identical to landed 00d524a0's copy
+00e801a0 pk debt (EXTRA_RULES 2026-11-24): ??1CSpawnedFuncBase@@UAE@XZ @ 00cdd4c0 object-identical to landed 00e33ea0's copy
+00e801a0 pk debt (EXTRA_RULES 2026-11-24): ??_GCIsThingAlive@NScript@@UAEPAXI@Z @ 00cdf160 object-identical to landed 00e33ea0's copy

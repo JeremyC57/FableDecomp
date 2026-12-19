@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00e801a0   WARN RELOC_NAME: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ -> 00e80cd0 labelled 'CGuiWindow::OnResize'
+00e801a0   WARN RELOC_NAME: ?PlayCutscene@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z -> 00e80d60 labelled '_global::CTCCarryable_Initialize'
+00e801a0   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00e801a0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ

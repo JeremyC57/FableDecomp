@@ -721,3 +721,4 @@ address	module	name	length	evidence
 00a3e7e0	CSoundManagerLH	SetHRTFHemisphereMirroring	24	MC4_SND_1: vtable 0x0129D2C4 slot 34; 24 bytes to the ret, then int3 padding to the next start
 00a3e980	CSoundManagerLH	SetPitchFader	68	MC4_SND_1: vtable 0x0129D2C4 slot 45; 68 bytes to the ret, then int3 padding to the next start
 00a3e9d0	CSoundManagerLH	SetGainFader	72	MC4_SND_1: vtable 0x0129D2C4 slot 46; 72 bytes to the ret, then int3 padding to the next start
+00e801a0	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	Main	2653	MC2_FO_1: Ego_r.pdb 0x00EE1D10 + FableWin.pdb 0x039EA3A0; 2653 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start

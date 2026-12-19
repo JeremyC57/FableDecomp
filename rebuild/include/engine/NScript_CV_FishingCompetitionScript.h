@@ -21,6 +21,11 @@ public:
 #ifdef FABLE_RETAIL_CV_FISHINGCOMPETITIONSCRIPT_CFISHCOMPORGANISER_ALLOC_INCLASS
  class CFishCompOrganiser;   // agent T1B1 opt-in, defined below
 #endif
+#ifdef FABLE_RETAIL_FISH_ORGANISER_MAIN
+ // Opt-in (MC2, row 0x00E801A0 CFishCompOrganiser::Main): Ego_r.pdb + FableWin.pdb ?SuspendCompetition@CV_FishingCompetitionScript@NScript@@QAEXXZ
+ // (landed row 0x00E80C00), the member the organiser spawns as a thread. Declaration only.
+ void SuspendCompetition();                                              // 0x00E80C00
+#endif
 #ifdef FABLE_RETAIL_CV_FISHINGCOMPETITIONSCRIPT_ENDCOMPETITION
  // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?EndCompetition@CV_FishingCompetitionScript@NScript@@QAEXXZ. Declaration only.
  void EndCompetition();                                                  // 0x00E7F140
@@ -47,6 +52,17 @@ class CV_FishingCompetitionScript::CFishCompOrganiser : public CEntityScriptBase
 public:
  static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CFishCompOrganiser(parent, data, me)); } // 0x00E7EEF0
  CFishCompOrganiser(CV_FishingCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E7EF70
+#ifdef FABLE_RETAIL_FISH_ORGANISER_MAIN
+private:
+ // Opt-in (MC2, row 0x00E801A0 Main): the private helpers Main calls. Ego_r.pdb + FableWin.pdb ?Initialize@..@@AAEXXZ (0x00E81D10),
+ // ?SpeakConversationLine@..@@AAEXVCCharString@@@Z (0x00E80CF0), ?AskForFish@..@@AAEXXZ (0x00E80F10); FableWin.pdb (one PDB)
+ // ?AbortActiveConversation@..@@AAEXXZ (0x00E80CD0: RemoveConversation(Conversation, false) when Conversation != -1).
+ void Initialize();                                                      // 0x00E81D10
+ void AbortActiveConversation();                                         // 0x00E80CD0
+ void SpeakConversationLine(CCharString);                                // 0x00E80CF0
+ void AskForFish();                                                      // 0x00E80F10
+public:
+#endif
  virtual CScriptBase* GetParentScript() const;
 private:
  virtual void Main();

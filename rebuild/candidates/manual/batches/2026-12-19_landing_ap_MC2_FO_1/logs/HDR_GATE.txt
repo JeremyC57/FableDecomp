@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/e8/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Main_00e801a0_test.cpp: new local class Org (no shared header)

@@ -58849,3 +58849,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a3e7e0	CSoundManagerLH::SetHRTFHemisphereMirroring	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
 00a3e980	CSoundManagerLH::SetPitchFader	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
 00a3e9d0	CSoundManagerLH::SetGainFader	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00e801a0	NScript::CV_FishingCompetitionScript::CFishCompOrganiser::Main	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	unknown	undefined	0		0			discovered	function_partition							
