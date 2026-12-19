@@ -1,0 +1,6 @@
+00cdd040	?Size@?$CPersistContext_TransferableVector@_N@@EAEJXZ	RELOCATION_MATCH	?Size@?$CPersistContext_TransferableVector@_N@@EAEJXZ
+00cdd070	?TransferOut@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+00f33660	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ	RELOCATION_MATCH	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEJXZ
+00f33680	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z	RELOCATION_MATCH	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z
+00f336a0	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z	RELOCATION_MATCH	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z
+00f336d0	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z	RELOCATION_MATCH	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z

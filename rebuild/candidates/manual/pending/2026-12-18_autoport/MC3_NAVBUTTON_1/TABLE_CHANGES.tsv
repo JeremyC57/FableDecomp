@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??_7CNavButton@NUISystem@@6BCEventSinkInterface@1@@	0124b01c	00558b90	local-model vftable spelling of the old 0x00558B90 source (CEventSinkInterface stand-in); the ported owner emits ??_7CNavButton@NUISystem@@6BCActionParam@1@@, already bound
+delete	??_7CNavButton@NUISystem@@6BCObserver_Retail@1@@	0124b024	00558b90	local-model vftable spelling of the old 0x00558B90 source; the ported owner emits ??_7CNavButton@NUISystem@@6BCObserver@1@@, already bound
+delete	??_7CNavButton@NUISystem@@6BCComponentInterface@1@@	0124b04c	00558b90	local-model vftable spelling of the old 0x00558B90 source; the ported owner emits ??_7CNavButton@NUISystem@@6BCUIInterface@1@@, already bound

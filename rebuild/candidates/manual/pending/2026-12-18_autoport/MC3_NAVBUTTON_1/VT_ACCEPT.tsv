@@ -1,0 +1,4 @@
+address	verdict
+00558b90	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 159 slots against retail 0x0124B04C / 0x0124B024 / 0x0124B01C; all match but three landed placeholder spellings of CClickable overrides, NAME_FIXES.tsv)
+00558d10	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 159 slots against retail 0x0124B04C / 0x0124B024 / 0x0124B01C; all match but three landed placeholder spellings of CClickable overrides, NAME_FIXES.tsv)
+00558d20	GATE2 BAD (multiple-inheritance vftables, unhandled by vtgate2: checked by hand, 159 slots against retail 0x0124B04C / 0x0124B024 / 0x0124B01C; all match but three landed placeholder spellings of CClickable overrides, NAME_FIXES.tsv)

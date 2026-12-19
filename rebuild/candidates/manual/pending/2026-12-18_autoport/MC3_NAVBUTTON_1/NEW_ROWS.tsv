@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00558d10	NUISystem::CNavButton	vectordeletingdestructor	8	83e904e918000000	00/55/NUISystemCNavButton_vectordeletingdestructor_00558d10.cpp	00/55/NUISystemCNavButton_vectordeletingdestructor_00558d10_test.cpp	00558d10_TEST PASS			add
+00558d20	NUISystem::CNavButton	vectordeletingdestructoradjustor24	8	83e918e908000000	00/55/NUISystemCNavButton_vectordeletingdestructoradjustor24_00558d20.cpp	00/55/NUISystemCNavButton_vectordeletingdestructoradjustor24_00558d20_test.cpp	00558d20_TEST PASS			add

@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??_GCNavButton@NUISystem@@UAEPAXI@Z	addr:00558d30	MC3_NAVBUTTON_1	slot 0 of the CNavButton vftable 0x0124B04C that the 0x00558B90 ctor stores (reached by its leaf and by the Option S thin rows 0x00558D10 / 0x00558D20 through the VC7.1 ??_E weak alias); the 50-byte scalar body grades EQ at 0x00558D30 (home row leaf ??_G, byte-identical copy; reloc_bindings binds its ??_E alias there, witness 0x00558BC0)

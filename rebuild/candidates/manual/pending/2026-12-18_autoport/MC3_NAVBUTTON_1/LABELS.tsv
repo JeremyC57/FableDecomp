@@ -1,0 +1,3 @@
+address	name	evidence
+00558d10	NUISystem::CNavButton::vectordeletingdestructor	MC3_NAVBUTTON_1: slot 0 of CNavButton vftable 0x0124B024 (RTTI .?AVCNavButton@NUISystem@@; adjustor +0x4 to the ??_G 0x00558D30, FableWin.pdb ??_ECNavButton@NUISystem@@UAEPAXI@Z); ??_ECNavButton@NUISystem@@W3AEPAXI@Z (VC7.1 thunk mangling; Ego_d.pdb has the +4 thunk ??_ECNavButton@NUISystem@@W3AEPAXI@Z)
+00558d20	NUISystem::CNavButton::vectordeletingdestructoradjustor24	MC3_NAVBUTTON_1: slot 0 of CNavButton vftable 0x0124B01C (RTTI .?AVCNavButton@NUISystem@@; adjustor +0x18 to the ??_G 0x00558D30, FableWin.pdb ??_ECNavButton@NUISystem@@UAEPAXI@Z); ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z (VC7.1 thunk mangling; Ego_d.pdb has the +4 thunk ??_ECNavButton@NUISystem@@W3AEPAXI@Z)

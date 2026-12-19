@@ -1,0 +1,3 @@
+start	length	name	evidence
+00558d10	8	NUISystem::CNavButton::vectordeletingdestructor	MC3_NAVBUTTON_1: 8 bytes `sub ecx,4h ; jmp 0x00558D30`, then int3 padding to the next start
+00558d20	8	NUISystem::CNavButton::vectordeletingdestructoradjustor24	MC3_NAVBUTTON_1: 8 bytes `sub ecx,18h ; jmp 0x00558D30`, then int3 padding to the next start
