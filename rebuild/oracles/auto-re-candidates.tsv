@@ -10614,7 +10614,7 @@ address	name	length	bytes
 00433fd0	CEngineDef::GetSizeofClass	6	b880000000c3
 00434110	CEngineVideoOptionsDef::GetSizeofClass	6	b878000000c3
 00434280	CConfigOptionsDefaultsDef::GetSizeofClass	6	b874000000c3
-004349e0	_global::GetMember_byte0xec_004349e0	7	8a81ec000000c3
+004349e0	CDisplayEngine::IsInitialFadeActive	7	8a81ec000000c3
 004349f0	CDisplayEngine::GetLetterBoxRatio	7	d9818c000000c3
 00437cd0	CPlayerGui::GetPHeroInfoScreensManager	7	8b812c030000c3
 004303c0	CParentDefClassBase::SetInstantiationName	10	8b442404894125c20400

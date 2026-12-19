@@ -202,6 +202,13 @@ public:
     // Ego_r 0x00446B60 and FableWin 0x01ADDD70. The latter returns !IsScreenFadeOut(), as does retail 0x00434D60.
     bool IsRenderingNormalScene() const;
 #endif
+#if defined(FABLE_RETAIL_CDISPLAYENGINE_ISINITIALFADEACTIVE_DECL) && !defined(FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY)
+    // LF1 opt-in (link-first, rule 3 pilot home 7 of 20, home 0x004349E0): Ego_r.pdb 0x004467D0 + FableWin.pdb 0x01ADC5C0
+    // ?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ, called out of line by CPlayer::InitialiseIfUninitialised 0x00488A80 and its twin
+    // 0x00488AB0 (`call 004349E0`). The body is the DORENDER_BODY inline (`mov al,[ecx+0ECh] ; ret`); this is its declaration for TUs
+    // that do not take that block. Declaration only, no layout change.
+    bool IsInitialFadeActive() const;                                    // 0x004349E0
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
     // Ego_r.pdb / FableWin.pdb names. Public: SetAboutToRun 0x00434CD0 / EndScreenFadeOut 0x00434C90 (?..@CDisplayEngine@@QAEXXZ, landed),
     // the inline ?IsInitialFadeActive@ / ?IsRenderingNormalScene@ / ?IsLetterBoxMode@CDisplayEngine@@QBE_NXZ (bytes tested in place in

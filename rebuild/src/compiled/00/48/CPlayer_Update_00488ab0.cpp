@@ -6,7 +6,7 @@
 // FABLE_RETAIL_PLAYER_SWITCHCHARACTERS declaration.)
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00488AB0, length 111 bytes.
-// Callees: the component loader's IsLoading @ 0x004349E0, CPlayer::SetupInitialPlayerMode @ 0x004887C0,
+// Callees: CDisplayEngine::IsInitialFadeActive @ 0x004349E0, CPlayer::SetupInitialPlayerMode @ 0x004887C0,
 // CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice), CThing::PeekPos @ 0x006A4D00, the world's GetWorldMap
 // (vtable slot 12, +0x30), CWorldMap::SetPlayerPos(long, const C3DVector&, ELoadType) @ 0x005063E0.
 // Layout: engine/CPlayer.h (Component +0x14, World +0x1C, Number +0x28, ControlledCreature +0x2C,
@@ -18,13 +18,14 @@
 #define FABLE_RETAIL_PLAYER_SWITCHCHARACTERS
 #include "engine/CPlayer.h"
 
-struct CLoaderCalls {
-    bool IsLoading();                                       // 0x004349E0
-};
+// LF1 (link-first, 2026-12-19): the component's +0x28 word is PDisplayEngine (CMainGameComponent, boost::scoped_ptr<CDisplayEngine>), and the
+//   out-of-line 0x004349E0 is Ego_r.pdb / FableWin.pdb ?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ (engine/CDisplayEngine.h declaration).
+#define FABLE_RETAIL_CDISPLAYENGINE_ISINITIALFADEACTIVE_DECL
+#include "engine/CDisplayEngine.h"
 
 struct CMainGameComponentCalls {
     unsigned char _pad_0x00[0x28];
-    CLoaderCalls* Loader;                                   // +0x28 (name inferred)
+    CDisplayEngine* PDisplayEngine;                                   // +0x28
 };
 
 class C3DVector;
@@ -59,7 +60,7 @@ static inline CBaseIntelligentPointer& ControlledCreaturePointer(CPlayer* player
 void CPlayer::Update()
 {
     if (!InitialPlayerModeSet) {                                  // CPlayer::InitialiseIfUninitialised (0x00488A80), in place
-        if (!reinterpret_cast<CMainGameComponentCalls*>(this->Component)->Loader->IsLoading()) {
+        if (!reinterpret_cast<CMainGameComponentCalls*>(this->Component)->PDisplayEngine->IsInitialFadeActive()) {
             InitialPlayerModeSet = true;
             SetupInitialPlayerMode();
         }

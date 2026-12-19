@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00488ab0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00488ab0   RELOCATION_MATCH PASS   Update
+
+WINS: 1
+  00488ab0 RELOCATION_MATCH CPlayer::?Update@CPlayer@@QAEXXZ

@@ -31551,3 +31551,4 @@ address	symbol	status	leaf_given
 005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	RELOCATION_MATCH	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
 0055a3d0	?Initialise@CDraggable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CDraggable@NUISystem@@UAEXXZ
 007331e0	?IsBlocking@CTCCombat@@QBE_NXZ	RELOCATION_MATCH	?IsBlocking@CTCCombat@@QBE_NXZ
+004349e0	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	RELOCATION_MATCH	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ

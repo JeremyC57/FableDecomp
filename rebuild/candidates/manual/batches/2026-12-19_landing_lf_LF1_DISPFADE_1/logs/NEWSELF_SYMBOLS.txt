@@ -1,0 +1,1 @@
+?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ

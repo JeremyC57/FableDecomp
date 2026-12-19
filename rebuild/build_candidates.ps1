@@ -74740,7 +74740,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004349e0'
-        Module = '_global'
+        Module = 'CDisplayEngine'
         Source = '00/43/CTCInventoryBase_GetCanItemBeQuickAssigned_004349e0.cpp'
         TestSource = '00/43/CTCInventoryBase_GetCanItemBeQuickAssigned_004349e0_test.cpp'
         PassPattern = 'PASS_004349e0'

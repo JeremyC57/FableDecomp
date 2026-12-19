@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004349e0   MATCH            PASS   IsInitialFadeActive
+00488a80   RELOCATION_MATCH PASS   InitialiseIfUninitialised
+
+WINS: 2
+  004349e0 MATCH CDisplayEngine::?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ
+  00488a80 RELOCATION_MATCH CPlayer::?InitialiseIfUninitialised@CPlayer@@QAEXXZ

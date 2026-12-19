@@ -11,27 +11,27 @@
 // engine/CPlayer.h: +0x14 Component (CMainGameComponent*), InitialPlayerModeSet (PDB +0x21E, the header member at retail +0x216).
 // The std::list PlayerModes (+0x210) is 8 bytes smaller in retail, so the flag is at +0x216,
 // as the header asserts. Once the component's loader (+0x28 of the component)
-// reports that nothing is still loading (0x004349E0, __fastcall, bool; its manifest label is a
-// propagated name), the player marks itself initialised and sets up its initial mode
+// reports that its initial fade is over (CDisplayEngine::IsInitialFadeActive 0x004349E0), the player marks itself initialised and sets up its initial mode
 // (0x004887C0, manifest: CPlayer::SetupInitialPlayerMode, tail call).
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_PLAYER_INITIALISEIFUNINITIALISED
 #define FABLE_RETAIL_PLAYER_SWITCHCHARACTERS
 #include "engine/CPlayer.h"
 
-struct CLoaderCalls {
-    bool IsLoading();               // 0x004349E0
-};
+// LF1 (link-first, 2026-12-19): the component's +0x28 word is PDisplayEngine (CMainGameComponent, boost::scoped_ptr<CDisplayEngine>), and the
+//   out-of-line 0x004349E0 is Ego_r.pdb / FableWin.pdb ?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ (engine/CDisplayEngine.h declaration).
+#define FABLE_RETAIL_CDISPLAYENGINE_ISINITIALFADEACTIVE_DECL
+#include "engine/CDisplayEngine.h"
 
 struct CMainGameComponentCalls {
     unsigned char _pad_0x00[0x28];
-    CLoaderCalls* Loader;           // +0x28 (name inferred)
+    CDisplayEngine* PDisplayEngine;           // +0x28
 };
 
 void CPlayer::InitialiseIfUninitialised()
 {
     if (!InitialPlayerModeSet) {
-        if (!reinterpret_cast<CMainGameComponentCalls*>(this->Component)->Loader->IsLoading()) {
+        if (!reinterpret_cast<CMainGameComponentCalls*>(this->Component)->PDisplayEngine->IsInitialFadeActive()) {
             InitialPlayerModeSet = true;
             SetupInitialPlayerMode();
         }

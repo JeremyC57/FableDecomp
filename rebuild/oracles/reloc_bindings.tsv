@@ -466,7 +466,6 @@ _FreeThing@4	00451b82	00453630
 ?AutoTinyFreeListAllocation@@YGXPAX@Z	004857e0	00485aef
 ?resize@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXIABVCDateAndTime@@@Z	004861f7	0048623f
 ?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
-?IsLoading@CLoaderCalls@@QAE_NXZ	004349e0	00488a80
 ?Reset@CHeroLogBookPointer@@QAEXPAUCHeroLogBookRetail@@@Z	0048d8b0	0048a1a0
 ?Erase@CRetailTree_erase0047c6a0@@QAEXPAUnode@1@@Z	0047c6a0	0048d6e0
 ?DestroyRange@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z	0047c800	0048d7c0
@@ -46134,3 +46133,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddc00	00bddc00
 ?ClearCache@CLocalDetailCacheMap@@QAEXXZ	00bdf0d0	00bdf0d0
 ?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z	00515bc0	00bdf0d0
+?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	004349e0	004349e0
