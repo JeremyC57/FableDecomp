@@ -1,0 +1,17 @@
+0055d5d0	??$GetTC@VCTCInventoryBase@NInventory@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInventoryBase@NInventory@@@Z	listed: unbooked, unreached
+0056f090	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z	listed: unbooked, unreached
+0056f090	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+0056f090	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00581ebd	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z	listed: unbooked, unreached
+00581ebd	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+00581ebd	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+0059c7c7	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z	listed: unbooked, unreached
+0059c7c7	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+0059c7c7	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+005faf50	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z	listed: unbooked, unreached
+005faf50	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+005faf50	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+0061b3c0	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z	listed: unbooked, unreached
+0061b3c0	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ	listed: unbooked, unreached
+0061b3c0	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+0072dac0	?IsInventoryOpen@CTCInventoryBase@NInventory@@QBE_NXZ	listed: unbooked, unreached

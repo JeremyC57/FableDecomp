@@ -1,0 +1,2 @@
+?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z

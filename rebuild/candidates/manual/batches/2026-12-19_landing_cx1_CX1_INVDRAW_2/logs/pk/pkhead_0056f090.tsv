@@ -1,0 +1,9 @@
+# leaf ?DrawPreparePrimitivesForRendering@CTCInventoryExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCount@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??1CFadeSettingsPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ

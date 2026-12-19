@@ -1,0 +1,8 @@
+??1CFadeSettingsPtr@@QAE@XZ
+??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ
+?DecRef@CRefCount@@QAEXXZ
+?GetRefCount@CRefCount@@QBEJXZ
+?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ

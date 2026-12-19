@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 25692 landed candidate objects
+orphan check: symbol cache 25692 hits, 0 compiled ($S/orphan_cache)
+  ?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared

@@ -1,5 +1,5 @@
 // CTCPhotojournalCapture::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- while the capture screen is open: tick and draw its UI components with the time since the last render, switch an engine flag off on the second frame, and from then on render the inventory backdrop
-// Leaf: DrawPreparePrimitivesForRendering
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCPhotojournalCapture@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -124,9 +124,6 @@ private: public:
     unsigned char   _pad00[0x28];
     CDisplayEngine* PDisplayEngine;                     // +0x28 scoped_ptr
 };
-class CTCInventory { public:                                   // interface 0x11 (NInventory::CTCInventoryBase)
-    void RenderUIBackdropQuad(float alpha);             // 0x005BC6D6
-};
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CWIDESTRING
 #include "engine/CThing.h"
@@ -139,6 +136,13 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 // Ego_r / FableWin U spelling of the self).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"
+// CX1 (2026-12-19): the interface-0x11 component is the shared NInventory::CTCInventoryBase (engine/NInventory_CTCInventoryBase.h), so the
+//   backdrop call binds its PDB spelling ?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z instead of a local CTCInventory stand-in.
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
 class CTCPhotojournalCapture : public CTCBase  { public:
     CWideString   Description;                          // +0x0c
@@ -166,7 +170,7 @@ void CTCPhotojournalCapture::DrawPreparePrimitivesForRendering(const CEnginePrim
         if (++FrameCounter == 2)
             CMainGameComponent::Get()->PDisplayEngine->Engine3D->SetEngineFlag76(false);
         if (FrameCounter >= 2) {
-            CTCInventory* inventory;
+            NInventory::CTCInventoryBase* inventory;
             if (ParentThing->GetTC(TCI_INVENTORY, &inventory))
                 inventory->RenderUIBackdropQuad(1.0f);
         }

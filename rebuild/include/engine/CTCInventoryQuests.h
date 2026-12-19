@@ -61,6 +61,12 @@ public:
     virtual void ProcessButtonBReleased();                                                         // 59 0x0061B5F0
     void DeactivateSelectedTestQuest();                                                            // 0x0061AC60
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_DRAWPREPAREPRIMITIVES
+    // CX1 link-first opt-in (2026-12-19, kit INVDRAW_1, row 0x0061B3C0): Ego_r.pdb + FableWin.pdb
+    // ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the override of CTCBase slot 11
+    // (vtable 0x012585B4 +0x2C = 0x0061B3C0). Declaration only, no layout change.
+    virtual void DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);       // 11 0x0061B3C0
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
     // Retail opt-in (chunk 1023, row 0x0061A6A0): the slot-4 override ?OnCreate@CTCInventoryQuests@@UAEXXZ (vtable 0x012585B4) and the
     // first members after the NHeroInformationScreens::CBase subobject (+0x130), Ego_r.pdb names and order at the retail offsets the

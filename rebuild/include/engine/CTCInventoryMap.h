@@ -313,6 +313,13 @@ public:
     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
     virtual bool IsInventoryScreen() const;
 #endif // FABLE_RETAIL_CTCINVENTORYMAP_HISCREEN
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_DRAWPREPAREPRIMITIVES
+// CX1 link-first opt-in (2026-12-19, row 0x005FAF50): Ego_r.pdb 0x0064B980 + FableWin.pdb 0x0208E5E0
+// ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot-11 override
+// (public virtual, out of line at 0x005FAF50). Declaration only (no layout change; the vtable exists).
+public:
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 11 0x005FAF50
+#endif // FABLE_RETAIL_CTCINVENTORYMAP_DRAWPREPAREPRIMITIVES
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_CLOSEINVENTORY
 // NF62 opt-in (2026-11-17, row 0x005FCE60): Ego_r.pdb / FableWin.pdb ?CloseInventory@CTCInventoryMap@@UAEXXZ (CTCInventoryMap vtable slot 31,
 // 0x01257B18 = 0x005FCE60; the override of NInventory::CTCInventoryBase::CloseInventory) and Ego_r.pdb ?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ

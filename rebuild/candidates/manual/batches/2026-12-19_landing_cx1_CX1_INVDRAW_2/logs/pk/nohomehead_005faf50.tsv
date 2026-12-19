@@ -1,0 +1,11 @@
+??1CFadeSettingsPtr@@QAE@XZ
+??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?DecRef@CRefCount@@QAEXXZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetRefCount@CRefCount@@QBEJXZ
+?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ
+?size@CComponentVector@@QBEKXZ

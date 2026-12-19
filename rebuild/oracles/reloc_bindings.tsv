@@ -5791,7 +5791,6 @@ __aullshr	00bfecf0	00779340
 ?FindQuestsForActiveRegion@CTCInventoryMap@@AAEXXZ	005fd0f0	00602f30
 ?FindTeleportsForActiveRegion@CTCInventoryMap@@AAEXXZ	005fd1d0	00602f30
 ?TeleportToActiveRegion@CTCInventoryMap@@AAEXXZ	005fbfa0	00602f30
-?RenderUIBackdropQuad@CTCInventory@@QAEXM@Z	005bc6d6	0055d5d0
 ??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	012585a0	0061a420
 ??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	012585b4	0061a420
 ??_7CTCRandomAppearanceMorph@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	01266520	00728000
@@ -31743,8 +31742,6 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ??RCThingFilter_IsAICreatureMatchingTypeAndFactionNearby@@QBE_NABVCThingAICreature@@@Z	00987040	00987430
 ?Clear@CEnginePrimitiveHandle@@QAEXXZ	0041be70	0043b050
 ?DrawActiveTestQuests@CTCInventoryQuests@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	0061ad60	0061b3c0
-?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8	0061b3c0
-?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	005bc6d6	0061b3c0
 ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	00644d0e
 ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	00655318	00645f8d
 ?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	0064b668	0064d62f
@@ -46134,3 +46131,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z	004439e0	004439e0
 ?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z	00443ac0	00443ac0
 ?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z	00443b20	00443b20
+?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	005bc6d6	0055d5d0
+?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8	005bc4d8

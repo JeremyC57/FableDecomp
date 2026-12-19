@@ -1,0 +1,2 @@
+HEAD	005faf50 (pickany) v 0x004159B0 (strong): ??0CGameEvent@@QAE@J@Z
+HEAD	005faf50 (pickany) v 0x004159E0 (strong): ?AddUBYTE@CGameEvent@@QAEXE@Z

@@ -13667,7 +13667,7 @@ address	name	length	bytes
 005297a0	CThingPhysical::IsFragile	3	32c0c3
 005819a7	_global::Nop_ret4_005819a7	3	c20400
 005bc4c0	NInventory::CTCInventoryBase::OnItemHighlighted	3	c20400
-005bc4d8	_global::Nop_ret8_005bc4d8	3	c20800
+005bc4d8	NInventory::CTCInventoryBase::Draw	3	c20800
 005bc68f	NInventory::CTCInventoryBase::ProcessButtonXReleased	1	c3
 00640040	CBaseIntelligentPointer::CBaseIntelligentPointer	16	8bc1c70000000000c7400400000000c3
 006619d0	CThingCreatureBase::CopyGameState	5	e96b6f1d00

@@ -1,0 +1,4 @@
+?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8
+?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z	005bc6d6
+?RenderUIBackdropQuad@CTCInventory@@QAEXM@Z	005bc6d6
+?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	005bc6d6

@@ -1,0 +1,8 @@
+??1CFadeSettingsPtr@@QAE@XZ
+??ACComponentVector@@QAEAAPAVCComponent@NUISystem@@K@Z
+??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ
+?DecRef@CRefCount@@QAEXXZ
+?GetRefCount@CRefCount@@QBEJXZ
+?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+?begin@CComponentVector@@QBEPAPAVCComponent@NUISystem@@XZ
+?size@CComponentVector@@QBEKXZ

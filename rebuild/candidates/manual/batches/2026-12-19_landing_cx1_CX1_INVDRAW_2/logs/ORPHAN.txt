@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15638 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 696 landed candidate objects
+orphan check: symbol cache 696 hits, 0 compiled ($S/orphan_cache)
+  ?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUIBackdropQuad@CTCInventory@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared

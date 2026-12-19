@@ -97,38 +97,21 @@ class CEnginePrimitiveHandle { public:
 // spelling of 0x0043F360 every other landed caller binds) instead of the local mem_fun_ref_t model and _For_each stand-in.
 #include "stlport/fable_algorithm.h"
 
-struct CTCBase_Draw {                                          // the polymorphic root (vptr +0x00, ParentThing +0x04, flags +0x08)
-    virtual void v00();
-    unsigned char    _pad04[0x08];
-};
-struct CTCInventoryBase : CTCBase_Draw {
-    CComponentVector Components;                               // +0x0c
-    bool             FirstRenderFrame;                         // +0x18
-    unsigned char    _pad19[0x50 - 0x19];
-    double           LastRenderTime;                           // +0x50
-    bool             InventoryOpen;                            // +0x58
-    unsigned char    _pad59[0x130 - 0x59];
-    void RenderUIBackdropQuad(float alpha);                    // 0x005BC6D6
-    void DrawInventoryFrame(const CEnginePrimitivePrepareInfo& info, bool informationScreen);   // 0x005BC4D8
-};
-namespace NHeroInformationScreens {
-class CBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual bool IsActive();                                   // slot 3 (+0x0C)
-};
-}
-class CTCInventoryQuests : public CTCInventoryBase, public NHeroInformationScreens::CBase { public:
-    std::vector<CEnginePrimitiveHandle> InventoryQuestCardSelectPrimitiveHandles;   // +0x134
-    unsigned char    _pad140[0x184 - 0x140];
-    float            AccumFadeTime;                            // +0x184
-    void DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info);   // 0x0061AD60
-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_OPENPC
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUESTS
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_DRAWPREPAREPRIMITIVES
+#include "engine/CDefPointer.h"
+#include "engine/CTCInventoryQuests.h"
 
 void CTCInventoryQuests::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     if (InventoryOpen) {
-        if (!IsActive()) {
+        if (!IsInventoryScreen()) {
             float deltaTime = (float)(GFGetTime() - LastRenderTime);
             LastRenderTime = GFGetTime();
             for (unsigned long i = 0; i < Components.size(); ++i) {
@@ -147,7 +130,7 @@ void CTCInventoryQuests::DrawPreparePrimitivesForRendering(const CEnginePrimitiv
             std::for_each(InventoryQuestCardSelectPrimitiveHandles.begin(), InventoryQuestCardSelectPrimitiveHandles.end(),
                           std::mem_fun_ref(&CEnginePrimitiveHandle::Clear));
             InventoryQuestCardSelectPrimitiveHandles.clear();
-            DrawInventoryFrame(info, IsActive());
+            Draw(info, IsInventoryScreen());
             DrawActiveTestQuests(info);
         }
     }

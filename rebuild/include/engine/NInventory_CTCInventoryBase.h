@@ -477,6 +477,12 @@ public:
  // propagated CItem name): whether the hero's inventory component can take one more of the item.
  bool IsSpaceInInventoryForItem(long itemDefIndex) const;              // 0x005BF2ED
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_DRAW
+ // CX1 link-first opt-in (2026-12-19, row 0x005BC4D8): Ego_r.pdb 0x0061F360 + FableWin.pdb 0x02369195
+ // ?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z, out of line in retail right after SetBuildingThing (an empty
+ // body, `ret 8`; GetCanItemBeUsed 0x005BC4DB and SetCanItemBeUsed 0x005BC4DF follow, as in Ego_r). Declaration only.
+ void Draw(const class CEnginePrimitivePrepareInfo& info, bool is_information_screen);   // 0x005BC4D8
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_CONTAINABLE
  // Retail opt-in (chunk 1009b, rows 0x005A3E47 / 0x005A79E6 CTCInventoryTrade::ConstructBuyActionsList(PC)): Ego_r.pdb + FableWin.pdb
  // ?GetAmountOfItemsContainable@CTCInventoryBase@NInventory@@QBEJJ@Z, out of line in retail at 0x005BF30D (0x20 after

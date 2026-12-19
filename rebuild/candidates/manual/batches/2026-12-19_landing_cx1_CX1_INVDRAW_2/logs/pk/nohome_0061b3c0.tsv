@@ -1,0 +1,13 @@
+??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YA?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z
+??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z
+??1CFadeSettingsPtr@@QAE@XZ
+??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+??CCFadeSettingsPtr@@QBEPAUCFadeSettingsObject@@XZ
+?DecRef@CRefCount@@QAEXXZ
+?GetRefCount@CRefCount@@QBEJXZ
+?ReleaseTemporary@CFadeSettingsObject@@QAEXXZ
+?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+?clear@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXXZ
+?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ

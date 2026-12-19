@@ -275,6 +275,13 @@ public:
     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
     virtual bool IsInventoryScreen() const;
 #endif // FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HISCREEN
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_DRAWPREPAREPRIMITIVES
+// CX1 link-first opt-in (2026-12-19, row 0x0056F090): Ego_r.pdb 0x005E49C0 + FableWin.pdb 0x023AFEED
+// ?DrawPreparePrimitivesForRendering@CTCInventoryExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot-11 override
+// (public virtual, out of line at 0x0056F090). Declaration only (no layout change; the vtable exists).
+public:
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 11 0x0056F090
+#endif
 };
 FABLE_STATIC_ASSERT_AT(183, sizeof(CTCInventoryExperience) == 0x270);
 #endif

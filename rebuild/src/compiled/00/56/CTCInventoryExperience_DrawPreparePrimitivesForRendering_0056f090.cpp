@@ -3,36 +3,17 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0056F090, 231 bytes, thiscall, `ret 4`, ebp frame.
 // Identity (proven): slot 11 of vtable 0x0124F11C (RTTI .?AVCTCInventoryExperience@@); Ego_r.pdb ?DrawPreparePrimitivesForRendering@CTCInventoryExperience@@...;
 //   AccumFadeTime (Ego_r.pdb +0x2B8) is the float at retail +0x254. The manifest's CTCInventory label is propagated.
-// Callees: GFGetTime() 0x009E1BC0 (`__fastcall`, double) twice, component slots 1 Update(float) / 2 Render(viewport, 0, 0, 0, 0),
+// Callees: GFGetTime() 0x009E1BC0 (`__fastcall`, double) twice, component slots 1 Update(float) / 2 Draw(engine, 0, 0, 0, 0),
 //   NUISystem::CManager::GetInstance 0x0041E5F2 and its slot 42 (+0xA8, the reference-counted fade settings by hidden
 //   pointer; FadeTime +0x234), CTCInventoryBase::RenderUIBackdropQuad(float) 0x005BC6D6.
 // Shape (family M139, representative 0x0056F090): the landed CTCInventoryQuests 0x0061B3C0 body without the information-screen
 //   branch, `optimize("y", off)` + `optimize("s", on)`; the fade settings temporary is homed in the dead deltaTime word and released through its
 //   inline `DecRef(); if (GetRefCount() == 0) Destroy();` (no clearing store: a temporary); the fraction lives in the dead info slot.
-// Header debt: CTCInventoryBase / the inventory TC modelled locally (the landed sibling's layout; AccumFadeTime by retail offset).
+// Layout: engine/CTCInventoryExperience.h (NInventory::CTCInventoryBase at +0, AccumFadeTime +0x254); the component draw is
+//   NUISystem::CUIInterface slot 2 Draw(engine, 0, 0, 0, 0) on the prepare info's Engine (+0x34), engine/NUISystem_CComponent.h.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 double __fastcall GFGetTime();                               // 0x009E1BC0
-struct CViewport;
-class CEnginePrimitivePrepareInfo { public:
-    unsigned char _pad00[0x34];
-    CViewport* PViewport;                                    // +0x34
-};
-namespace NUISystem {
-class CComponent { public:
-    virtual void v00();
-    virtual void Update(float deltaTime);                    // slot 1 (+4)
-    virtual void Render(CViewport* viewport, long a, long b, long c, long d);   // slot 2 (+8)
-};
-}
-struct CComponentVector {                                    // STLport vector<NUISystem::CComponent*>
-    NUISystem::CComponent** _M_start;
-    NUISystem::CComponent** _M_finish;
-    NUISystem::CComponent** _M_end_of_storage;
-    NUISystem::CComponent** begin() const { return _M_start; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
-};
 struct CRefCount {
     long RefCount;
     void DecRef() { --RefCount; }
@@ -109,23 +90,19 @@ class CManager { public:
     virtual CFadeSettingsPtr GetFadeSettings();             // slot 42 (+0xA8)
 };
 }
-struct CTCBase_Draw {
-    virtual void v00();
-    unsigned char _pad04[0x08];
-};
-struct CTCInventoryBase : CTCBase_Draw {
-    CComponentVector Components;                             // +0x0c
-    bool             FirstRenderFrame;                       // +0x18
-    unsigned char    _pad19[0x50 - 0x19];
-    double           LastRenderTime;                         // +0x50
-    bool             InventoryOpen;                          // +0x58 (the base pads to 0x60: double alignment)
-    void RenderUIBackdropQuad(float alpha);                  // 0x005BC6D6
-};
-class CTCInventoryExperience : public CTCInventoryBase { public:
-    unsigned char    _pad60[0x254 - 0x60];
-    float AccumFadeTime;                                     // +0x254
-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_DRAWPREPAREPRIMITIVES
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CEnginePrimitivePrepareInfo.h"
+#include "engine/CTCInventoryExperience.h"
+
 void CTCInventoryExperience::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     if (InventoryOpen) {
@@ -136,7 +113,7 @@ void CTCInventoryExperience::DrawPreparePrimitivesForRendering(const CEnginePrim
             if (FirstRenderFrame)
                 FirstRenderFrame = false;
             else
-                Components[i]->Render(info.PViewport, 0, 0, 0, 0);
+                Components[i]->Draw(*info.Engine, 0, 0, 0, 0);
         }
         AccumFadeTime += deltaTime;
         float alpha = AccumFadeTime / NUISystem::CManager::GetInstance()->GetFadeSettings()->FadeTime;

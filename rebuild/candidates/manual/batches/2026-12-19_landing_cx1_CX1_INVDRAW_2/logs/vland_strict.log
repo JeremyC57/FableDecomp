@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005bc4d8   MATCH            PASS   Draw
+
+WINS: 1
+  005bc4d8 MATCH _global::?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z

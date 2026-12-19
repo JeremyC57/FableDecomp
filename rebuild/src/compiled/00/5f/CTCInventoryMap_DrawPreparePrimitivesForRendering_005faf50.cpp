@@ -14,7 +14,7 @@
 //   CMainGameComponent::AddGameEvent @ 0x0041649C, and the else arm's callees exactly as the landed sibling
 //   CTCInventoryQuests::DrawPreparePrimitivesForRendering 0x0061B3C0 (GFGetTime 0x009E1BC0, component slots 1/2,
 //   CManager::GetInstance 0x0041E5F2 + slot 42, RenderUIBackdropQuad 0x005BC6D6).
-// Shape: the quests sibling's body as an `else if (InventoryOpen && !IsActive())`; the event is the inline CGameEvent(type) ctor
+// Shape: the quests sibling's body as an `else if (InventoryOpen && !IsInventoryScreen())`; the event is the inline CGameEvent(type) ctor
 //   (as 0x005BC527) plus an inline AddUBYTE whose by-value byte VC homes in the dead `info` argument slot.
 // Layout: retail CTCInventoryBase as the landed siblings (Components +0x0C, FirstRenderFrame +0x18, LastRenderTime +0x50,
 //   InventoryOpen +0x58), NHeroInformationScreens::CBase at +0x130; CTCInventoryMap AccumFadeTime +0x140 and QuestToBeDropped
@@ -35,14 +35,6 @@ class CComponent { public:
     virtual void Render(CViewport* viewport, long a, long b, long c, long d);   // slot 2 (+8)
 };
 }
-struct CComponentVector {                                      // STLport vector<NUISystem::CComponent*>
-    NUISystem::CComponent** _M_start;
-    NUISystem::CComponent** _M_finish;
-    NUISystem::CComponent** _M_end_of_storage;
-    NUISystem::CComponent** begin() const { return _M_start; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
-};
 
 struct CRefCount {
     long RefCount;
@@ -91,24 +83,7 @@ public: public:
 };
 }
 
-struct CTCBase_Draw {                                          // the polymorphic root (vptr +0x00, ParentThing +0x04, flags +0x08)
-    virtual void v00();
-    unsigned char    _pad04[0x08];
-};
-struct CTCInventoryBase : CTCBase_Draw {
-    CComponentVector Components;                               // +0x0c
-    bool             FirstRenderFrame;                         // +0x18
-    unsigned char    _pad19[0x50 - 0x19];
-    double           LastRenderTime;                           // +0x50
-    bool             InventoryOpen;                            // +0x58
-    unsigned char    _pad59[0x130 - 0x59];
-    void RenderUIBackdropQuad(float alpha);                    // 0x005BC6D6
-};
 namespace NHeroInformationScreens {
-class CBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual bool IsActive();                                   // slot 3 (+0x0C)
-};
 class CManager { public:
     void Close();                                              // 0x0066E73D (name unconfirmed)
 };
@@ -157,13 +132,16 @@ private: public:
     void AddGameEvent(const CGameEvent& event);                // 0x0041649C
 };
 
-class CTCInventoryMap : public CTCInventoryBase, public NHeroInformationScreens::CBase { public:
-    unsigned char    _pad134[0x140 - 0x134];                   // VisitedRegions (12-byte STLport vector)
-    float            AccumFadeTime;                            // +0x140
-    unsigned char    _pad144[0x1a4 - 0x144];
-    long             QuestToBeDropped;                         // +0x1A4
-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
-};
+
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYMAP_DRAWPREPAREPRIMITIVES
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTCInventoryMap.h"
 
 void CTCInventoryMap::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
@@ -174,7 +152,7 @@ void CTCInventoryMap::DrawPreparePrimitivesForRendering(const CEnginePrimitivePr
         CGameEvent event(9);
         event.AddUBYTE(0);
         CMainGameComponent::Get()->AddGameEvent(event);
-    } else if (InventoryOpen && !IsActive()) {
+    } else if (InventoryOpen && !IsInventoryScreen()) {
         float deltaTime = (float)(GFGetTime() - LastRenderTime);
         LastRenderTime = GFGetTime();
         for (unsigned long i = 0; i < Components.size(); ++i) {

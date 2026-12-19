@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	005bc4d8	split_unknown	->	agree_pdb	1	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+MOVE	005bc6d6	split_unknown	->	agree_pdb	1	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

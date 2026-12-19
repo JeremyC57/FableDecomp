@@ -5656,7 +5656,7 @@ address	symbol	status	leaf_given
 005bc501	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	MATCH	GetCanItemBeQuickAssigned
 005bc505	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z	RELOCATION_MATCH	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
 005bc5c6	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z	RELOCATION_MATCH	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z
-005bc6d6	?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z	RELOCATION_MATCH	RenderBackground
+005bc6d6	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	RELOCATION_MATCH	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z
 005bc6f9	?SetQuestPersistentFlag@CItem@@QAEX_N@Z	MATCH	SetQuestPersistentFlag
 005bc70a	?UpdateNonQuestPersistentRefCount@CItem_Methods@@QAEX_N@Z	MATCH	UpdateNonQuestPersistentRefCount@CItem_Methods
 005bc729	?IsQuestPersistent@CItem_Methods@@QBE_NXZ	MATCH	IsQuestPersistent@CItem_Methods
@@ -31548,3 +31548,4 @@ address	symbol	status	leaf_given
 00d95910	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CJames@CQ_HobbeCaveScript@NScript@@EAEXXZ
 007a4660	?FrameUpdate@CTCWillEnflame@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWillEnflame@@UAEXXZ
 009f9d50	?IsBusy@CTexture@@QBE_NXZ	RELOCATION_MATCH	?IsBusy@CTexture@@QBE_NXZ
+005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	RELOCATION_MATCH	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
