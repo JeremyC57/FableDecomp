@@ -1,0 +1,2 @@
+SAME	0x0048DA30 new self (pickany) v 0x0082B7E0 (pickany): ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ [comdat_cmp IDENTICAL]
+SAME	0x00639B70 new self (pickany) v 0x00639E40 (pickany): ?IsDrawing@CTCRegionDisplay@@QBE_NXZ [comdat_cmp IDENTICAL]

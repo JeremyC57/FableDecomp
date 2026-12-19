@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00639b70   RELOCATION_MATCH PASS   IsDrawing
+
+WINS: 1
+  00639b70 RELOCATION_MATCH CTCRegionDisplay::?IsDrawing@CTCRegionDisplay@@QBE_NXZ

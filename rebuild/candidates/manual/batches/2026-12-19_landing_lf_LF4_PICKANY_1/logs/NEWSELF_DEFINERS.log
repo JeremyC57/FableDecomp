@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 503 landed candidate objects
+orphan check: symbol cache 503 hits, 0 compiled ($S/orphan_cache)
+  ?IsDrawing@CTCRegionDisplay@@QBE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ: 10 landed objects define or reference it, 10 not cleared

@@ -1,0 +1,2 @@
+?IsDrawing@CTCRegionDisplay@@QBE_NXZ
+?IsOpen@CFadeInFadeOutBase@@QBE_NXZ

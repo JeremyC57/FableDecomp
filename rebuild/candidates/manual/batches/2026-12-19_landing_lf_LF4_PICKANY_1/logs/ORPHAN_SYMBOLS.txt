@@ -1,0 +1,2 @@
+?IsDrawing@CTCRegionDisplay@@QBEJXZ	00639b70
+?IsOpen@CFadeInFadeOutBase_Methods@@QAEJXZ	0048da30
