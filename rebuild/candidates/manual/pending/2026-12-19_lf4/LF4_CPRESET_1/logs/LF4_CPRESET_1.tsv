@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00695a00	LF4	respell	X_self	self_other	?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z	00695a00	
+006d6260	LF4	respell	X_self	self_other	?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z	006d6260	
+008ab230	LF4	respell	X_self	self_other	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z	008ab230	

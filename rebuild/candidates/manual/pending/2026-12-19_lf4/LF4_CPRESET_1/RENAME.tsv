@@ -1,0 +1,3 @@
+old	new	address	note
+?Reset@CCountedPointer_00694ef0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z	00695a00	the self (respell_batch)
+?Reset@CCountedPointer_006d6210@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z	006d6260	the self (respell_batch)
