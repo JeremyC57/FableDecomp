@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d9d650	667	NScript::CQ_HobbeToothContestScript::CheckToSeeIfWhisperHit	MC2_WHIS_1: spawned by CQ_HobbeToothWhisper::Init 0x00D9D4F0 (CSpawnedFunc1); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start

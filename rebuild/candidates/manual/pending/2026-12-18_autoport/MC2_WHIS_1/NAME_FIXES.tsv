@@ -1,0 +1,2 @@
+address	landed_spelling	proven_spelling	binder	note
+00d9d650	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXUCScriptThingRuntime@@@Z	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z	00d9d4f0	CQ_HobbeToothWhisper::Init 0x00D9D4F0 binds its CScriptThingRuntime stand-in spelling (reloc_bindings); a port of Init onto engine/CScriptThing.h clears it (not in this kit; same case as 0x00F09830 / Init 0x00F09640)
