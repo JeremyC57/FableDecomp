@@ -1,0 +1,2 @@
+SAME	0x00618660 new self (pickany) v 0x00606300 (pickany): ?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@ [comdat_cmp IDENTICAL]
+SAME	0x00618660 new self (pickany) v 0x006174F0 (pickany): ?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@ [comdat_cmp IDENTICAL]

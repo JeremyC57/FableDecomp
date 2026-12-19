@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00618660   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00618660 RELOCATION_MATCH CCountedPointer<std::vector<unsigned __int64,std::allocator<unsigned __int64>>>::?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@@@Z

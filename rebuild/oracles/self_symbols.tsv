@@ -6328,7 +6328,7 @@ address	symbol	status	leaf_given
 006181a0	?push_back@?$vector@_K@std@@QAEXAB_K@Z	RELOCATION_MATCH	?push_back@
 006182f0	?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00618550	?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@
-00618660	?Reset@CCountedPointer_006174f0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00618660	?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 006186f0	??$GetAllLeafThings@VCThingAICreature@@U?$vector@PAVCThingAICreature@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAU?$vector@PAVCThingAICreature@@@std@@@Z	RELOCATION_MATCH	GetAllLeafThings
 00618790	??$GetAllLeafThings@VCThingAICreature@@U?$vector@PAVCThingAICreature@@@std@@V?$CFilter_Bind2@VCThingFilter_EnemyCreature@@VCThingFilter_InMap@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_EnemyCreature@@VCThingFilter_InMap@@@@AAU?$vector@PAVCThingAICreature@@@std@@@Z	RELOCATION_MATCH	GetAllLeafThings
 00618860	?_M_fill_insert@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXPAVCUIMiniMapMarker@CTCInventoryMap@@IABV34@@Z	RELOCATION_MATCH	?_M_fill_insert@
