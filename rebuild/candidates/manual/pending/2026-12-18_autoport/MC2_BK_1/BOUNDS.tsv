@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d109f0	3890	NScript::CQ_BanditCampBossBattleScript::BanditKingMissionProcess	MC2_BK_1: Ego_r.pdb + FableWin.pdb 0x0368D940 + Ego_d.pdb; 3890 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
