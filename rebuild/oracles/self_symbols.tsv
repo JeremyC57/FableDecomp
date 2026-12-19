@@ -20469,7 +20469,7 @@ address	symbol	status	leaf_given
 00af70d0	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	RELOCATION_MATCH	ClearChildPrimitive
 00af7170	?ClearChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEXK@Z	RELOCATION_MATCH	ClearChildPrimitive
 00af7210	?Destroy@Vec@@QAEXXZ	RELOCATION_MATCH	allocator<CConversation>_>
-00af78d0	??1CRetailVector_SBufferEntry12@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_SBufferEntry12@
+00af78d0	??1?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ
 00af7910	?erase@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEPAV?$CArray@J@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$CArray@J@@
 00af7a10	?resize@CComponentInstanceVector@@QAEXI@Z	RELOCATION_MATCH	resize
 00af7a90	??0CParticle@NParticleEngine@@QAE@XZ	RELOCATION_MATCH	??0CParticle

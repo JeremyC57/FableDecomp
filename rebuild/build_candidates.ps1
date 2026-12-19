@@ -171643,7 +171643,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00af78d0'
-        Module = 'CRetailVector_SBufferEntry12'
+        Module = 'std::vector<CArray<long>,std::allocator<CArray<long>>>'
         Source = '00/af/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00af78d0.cpp'
         TestSource = '00/af/CRetailVectorSBufferEntry12_CRetailVectorSBufferEntry12_00af78d0_test.cpp'
         PassPattern = '00af78d0_TEST PASS'

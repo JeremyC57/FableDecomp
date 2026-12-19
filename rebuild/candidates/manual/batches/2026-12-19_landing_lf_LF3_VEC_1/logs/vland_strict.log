@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00af78d0   RELOCATION_MATCH PASS   ~vector
+
+WINS: 1
+  00af78d0 RELOCATION_MATCH std::vector<CArray<long>,std::allocator<CArray<long>>>::??1?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAE@XZ

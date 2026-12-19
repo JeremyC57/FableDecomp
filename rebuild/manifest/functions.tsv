@@ -40475,7 +40475,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00af7460	_M_insert_overflow	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>	unknown	undefined	0		0	yes	accepted									
 00af7570	_M_fill_insert	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>	unknown	undefined	0		0	yes	accepted									
 00af7730	insert	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>	unknown	undefined	0		0	yes	accepted									
-00af78d0	~CRetailVector_SBufferEntry12	CRetailVector_SBufferEntry12	unknown	undefined	0		0	yes	accepted									
+00af78d0	~vector	std::vector<CArray<long>,std::allocator<CArray<long>>>	unknown	undefined	0		0	yes	accepted									
 00af7910	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 00af7970	resize	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
 00af7a10	resize	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> >	__thiscall	void	3	CThingCreatureBase *,CCharString *,vector<CAnimationEntry_const*,std::allocator<CAnimationEntry_const*>_> *	1	yes	accepted									
