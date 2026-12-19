@@ -1,0 +1,4 @@
+00a3e850.obj ??_7CGameMap@LHA@@6B@ retail 0129d274 slots 2 OK notes 0
+00a3e850.obj ??_7CGameMapInterface@@6B@ retail 0129d288 slots 2 BAD notes 0
+  1 BAD 00a3f900 ?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z want ?GetFlagsAt@CGameMapInterface@@UAEJMM@Z
+GATE2 BAD
