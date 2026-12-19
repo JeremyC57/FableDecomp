@@ -733,3 +733,8 @@ address	module	name	length	evidence
 00802640	CTCTargetingPlayer	GetPBestThingForProjectileTargetingLock	8	MC3_SLOTS_2: slot 30 of vtable 0x0124280C; 8 bytes to the ret / jmp, then padding or the next packed start
 00691fd0	CInputProcessDebugControls	ProcessInput	3	MC3_SLOTS_2: slot 4 of vtable 0x01237F9C; 3 bytes to the ret / jmp, then padding or the next packed start
 00d4dea0	NScript::CQ_GuildTrainingScript::CBirdKiller	Main	4404	MC2_BKL_1: Ego_r.pdb; entity vtable 0x012CE310 slot 1; 4404 B to the last return pad; manifest gap; extent = the ret before the int3 padding at the next start
+006a9510	CThingPlayerCreature	WorldUpdateBulletTime	5	MC3_SLOTS_3: slot 20 of vtable 0x012457FC; 5 bytes to the ret / jmp, then padding or the next start
+00545370	NUISystem::CSpellContainerList	AddChild	87	MC3_SLOTS_3: slot 59 of vtable 0x012475C4; 87 bytes to the ret / jmp, then padding or the next start
+0055a740	NUISystem::CDraggable	OnUnhovered	125	MC3_SLOTS_3: slot 144 of vtable 0x0124BA94; 125 bytes to the ret / jmp, then padding or the next start
+0055a7c0	NUISystem::CDraggable	UpdateMouseCursor	201	MC3_SLOTS_3: slot 153 of vtable 0x0124BA94; 201 bytes to the ret / jmp, then padding or the next start
+0055a660	NUISystem::CDraggable	OnLeftUnclicked	224	MC3_SLOTS_3: slot 147 of vtable 0x0124BA94; 224 bytes to the ret / jmp, then padding or the next start

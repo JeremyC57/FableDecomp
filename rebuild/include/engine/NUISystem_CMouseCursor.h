@@ -26,6 +26,13 @@ public:
     // 0x0052E890, ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ). Declaration only.
     virtual C2DVector GetPosition() const;
 #endif
+#ifdef FABLE_RETAIL_CMOUSECURSOR_TURNTO
+    // Opt-in (MC3, rows 0x0055A740 / 0x0055A7C0 CDraggable): the three new virtuals of vtable 0x0124C22C, slots 149 TurnToHand 0x0055C810,
+    // 150 TurnToClosedHand 0x0055C860, 151 TurnToPointer 0x0055C5B0 (Ego_r.pdb ?TurnToHand@CMouseCursor@NUISystem@@UAEXXZ etc.). Declarations only.
+    virtual void TurnToHand();
+    virtual void TurnToClosedHand();
+    virtual void TurnToPointer();
+#endif
 };
 }
 #endif

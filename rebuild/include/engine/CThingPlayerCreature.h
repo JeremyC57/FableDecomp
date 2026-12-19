@@ -236,6 +236,12 @@ public:
     virtual bool WorldUpdate();                                          // 0x006AD9D0
     void UpdatePlayerControl();                                          // 0x006AD970
 #endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATE
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATEBULLETTIME
+public:
+    // Opt-in (MC3, row 0x006A9510): Ego_r.pdb / FableWin.pdb ?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ, slot 20 of the vtable
+    // 0x012457FC (the CThing slot-20 override). Declaration only: an override adds no slot and no layout.
+    virtual void WorldUpdateBulletTime();                                // 0x006A9510
+#endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATEBULLETTIME
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(178, sizeof(CThingPlayerCreature)==0x208);

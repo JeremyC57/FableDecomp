@@ -1,0 +1,6 @@
+??0?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QBEAAPAVCHoverable@NUISystem@@XZ
+??E?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QAEAAU01@XZ
+?GetMouseCursor@CManager@NUISystem@@QAEPAVCComponent@2@XZ
+?begin@?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@2@XZ
+?end@?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@2@XZ

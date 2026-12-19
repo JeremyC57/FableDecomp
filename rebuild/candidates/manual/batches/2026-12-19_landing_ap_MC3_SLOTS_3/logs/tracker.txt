@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00545370	-	->	agree_pdb	1	?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+MOVE	0055a660	-	->	agree_pdb	1	?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ
+MOVE	0055a740	-	->	agree_pdb	1	?OnUnhovered@CDraggable@NUISystem@@MAEXXZ
+MOVE	0055a7c0	-	->	agree_pdb	1	?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ
+MOVE	0055aef0	standin	->	split_fixable	2	?OnUnhovered@CClickable_Retail@@QAEXXZ
+MOVE	006a9510	-	->	agree_pdb	1	?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

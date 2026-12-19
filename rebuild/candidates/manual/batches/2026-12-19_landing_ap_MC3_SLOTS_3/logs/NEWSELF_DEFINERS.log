@@ -1,0 +1,8 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 6196 landed candidate objects
+orphan check: symbol cache 6196 hits, 0 compiled ($S/orphan_cache)
+  ?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?OnUnhovered@CDraggable@NUISystem@@MAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

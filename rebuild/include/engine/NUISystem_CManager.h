@@ -182,6 +182,12 @@ public: void SetMouseCursor(NUISystem::CComponent* cursor) { PMouseCursor = curs
 // inline in retail (the row reads PMouseCursor +0xB8 in place: `mov ecx,[eax+0B8h]`; landed 0x0055A5D0 / 0x0055A5B0 spell it the same). No layout change.
 public: NUISystem::CComponent* GetMouseCursor() { return PMouseCursor; }
 #endif
+#ifdef FABLE_RETAIL_CMANAGER_DROPCOMPONENT
+// Opt-in (MC3, row 0x0055A660 CDraggable::OnLeftUnclicked): FableWin.pdb ?DropComponent@CManager@NUISystem@@QAEXPAVCComponent@2@@Z and
+// ?GetDroppedComponent@CManager@NUISystem@@QAEPAVCComponent@2@XZ (one PDB), inline in retail (the row stores / reads PDropped +0xBC in place). No layout change.
+public: void DropComponent(NUISystem::CComponent* component) { PDropped = component; }
+public: NUISystem::CComponent* GetDroppedComponent() { return PDropped; }
+#endif
 protected: CCountedPointer<CGraphicDataBank> PGraphicsBank;
 protected: CCountedPointer<CMeshDataBank> PMeshBank;
 protected: CInputManager * PInputManager;

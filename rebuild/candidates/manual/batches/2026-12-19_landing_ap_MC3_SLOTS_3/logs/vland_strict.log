@@ -1,0 +1,13 @@
+addr       parity           behav  name
+006a9510   MATCH            PASS   WorldUpdateBulletTime
+00545370   RELOCATION_MATCH PASS   AddChild
+0055a740   RELOCATION_MATCH PASS   OnUnhovered
+0055a7c0   RELOCATION_MATCH PASS   UpdateMouseCursor
+0055a660   RELOCATION_MATCH PASS   OnLeftUnclicked
+
+WINS: 5
+  006a9510 MATCH CThingPlayerCreature::?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ
+  00545370 RELOCATION_MATCH NUISystem::CSpellContainerList::?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  0055a740 RELOCATION_MATCH NUISystem::CDraggable::?OnUnhovered@CDraggable@NUISystem@@MAEXXZ
+  0055a7c0 RELOCATION_MATCH NUISystem::CDraggable::?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ
+  0055a660 RELOCATION_MATCH NUISystem::CDraggable::?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ

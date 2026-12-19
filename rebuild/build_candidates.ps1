@@ -416339,6 +416339,41 @@ $catalog = @(
         TestSource = '00/d4/NScriptCQGuildTrainingScriptCBirdKiller_Main_00d4dea0_test.cpp'
         PassPattern = '00d4dea0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '006a9510'
+        Module = 'CThingPlayerCreature'
+        Source = '00/6a/CThingPlayerCreature_WorldUpdateBulletTime_006a9510.cpp'
+        TestSource = '00/6a/CThingPlayerCreature_WorldUpdateBulletTime_006a9510_test.cpp'
+        PassPattern = '006a9510_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00545370'
+        Module = 'NUISystem::CSpellContainerList'
+        Source = '00/54/NUISystemCSpellContainerList_AddChild_00545370.cpp'
+        TestSource = '00/54/NUISystemCSpellContainerList_AddChild_00545370_test.cpp'
+        PassPattern = '00545370_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0055a740'
+        Module = 'NUISystem::CDraggable'
+        Source = '00/55/NUISystemCDraggable_OnUnhovered_0055a740.cpp'
+        TestSource = '00/55/NUISystemCDraggable_OnUnhovered_0055a740_test.cpp'
+        PassPattern = '0055a740_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0055a7c0'
+        Module = 'NUISystem::CDraggable'
+        Source = '00/55/NUISystemCDraggable_UpdateMouseCursor_0055a7c0.cpp'
+        TestSource = '00/55/NUISystemCDraggable_UpdateMouseCursor_0055a7c0_test.cpp'
+        PassPattern = '0055a7c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0055a660'
+        Module = 'NUISystem::CDraggable'
+        Source = '00/55/NUISystemCDraggable_OnLeftUnclicked_0055a660.cpp'
+        TestSource = '00/55/NUISystemCDraggable_OnLeftUnclicked_0055a660_test.cpp'
+        PassPattern = '0055a660_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

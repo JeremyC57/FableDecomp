@@ -31429,3 +31429,8 @@ address	symbol	status	leaf_given
 00802640	?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ	RELOCATION_MATCH	?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ
 00691fd0	?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 00d4dea0	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ
+006a9510	?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ	RELOCATION_MATCH	?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ
+00545370	?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+0055a740	?OnUnhovered@CDraggable@NUISystem@@MAEXXZ	RELOCATION_MATCH	?OnUnhovered@CDraggable@NUISystem@@MAEXXZ
+0055a7c0	?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ	RELOCATION_MATCH	?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ
+0055a660	?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ

@@ -58861,3 +58861,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00802640	CTCTargetingPlayer::GetPBestThingForProjectileTargetingLock	CTCTargetingPlayer	unknown	undefined	0		0			discovered	function_partition							
 00691fd0	CInputProcessDebugControls::ProcessInput	CInputProcessDebugControls	unknown	undefined	0		0			discovered	function_partition							
 00d4dea0	NScript::CQ_GuildTrainingScript::CBirdKiller::Main	NScript::CQ_GuildTrainingScript::CBirdKiller	unknown	undefined	0		0			discovered	function_partition							
+006a9510	CThingPlayerCreature::WorldUpdateBulletTime	CThingPlayerCreature	unknown	undefined	0		0			discovered	function_partition							
+00545370	NUISystem::CSpellContainerList::AddChild	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
+0055a740	NUISystem::CDraggable::OnUnhovered	NUISystem::CDraggable	unknown	undefined	0		0			discovered	function_partition							
+0055a7c0	NUISystem::CDraggable::UpdateMouseCursor	NUISystem::CDraggable	unknown	undefined	0		0			discovered	function_partition							
+0055a660	NUISystem::CDraggable::OnLeftUnclicked	NUISystem::CDraggable	unknown	undefined	0		0			discovered	function_partition							

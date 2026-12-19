@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/55/NUISystemCDraggable_OnUnhovered_0055a740_test.cpp: new local class Item (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCDraggable_UpdateMouseCursor_0055a7c0_test.cpp: new local class Item (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCDraggable_OnLeftUnclicked_0055a660_test.cpp: new local class Item (no shared header)

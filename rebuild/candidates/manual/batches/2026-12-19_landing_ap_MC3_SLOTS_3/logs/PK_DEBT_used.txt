@@ -1,0 +1,2 @@
+00545370 pk debt (EXTRA_RULES 2026-11-24): ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z @ 00485dbc object-identical to landed 005e5f30's copy
+00545370 pk debt (EXTRA_RULES 2026-11-24): ?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z @ 00486024 object-identical to landed 005e5f30's copy

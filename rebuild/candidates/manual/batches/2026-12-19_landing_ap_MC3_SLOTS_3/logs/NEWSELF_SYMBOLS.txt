@@ -1,0 +1,5 @@
+?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+?OnLeftUnclicked@CDraggable@NUISystem@@UAEXXZ
+?OnUnhovered@CDraggable@NUISystem@@MAEXXZ
+?UpdateMouseCursor@CDraggable@NUISystem@@MAEXXZ
+?WorldUpdateBulletTime@CThingPlayerCreature@@UAEXXZ

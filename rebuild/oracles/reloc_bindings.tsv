@@ -46162,3 +46162,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$GetSubDef@VCSpecialAbilitiesForcePushDataDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDataDef@@@@@Z	007a61d0	007a56b0
 ?SuspendableProcess@?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEXXZ	00e7e1e0	00e801a0
 ??_G?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEPAXI@Z	00e7e1f0	00e801a0
+?OnUnhovered@CClickable@NUISystem@@MAEXXZ	0055aef0	0055a740
