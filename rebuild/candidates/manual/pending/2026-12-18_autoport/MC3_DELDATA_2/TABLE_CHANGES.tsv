@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?Destroy_0065d263@@YIXPAX@Z	0065d263	0065e1db	MC3_DELDATA_2: the caller 0x0065E1DB is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z	0065d263	0065e1db	MC3_DELDATA_2: the FableWin.pdb (one PDB) spelling, bound by 0065e1db
+delete	?Destroy_0065d290@@YIXPAX@Z	0065d290	0065e25a	MC3_DELDATA_2: the caller 0x0065E25A is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z	0065d290	0065e25a	MC3_DELDATA_2: the FableWin.pdb (one PDB) spelling, bound by 0065e25a
+delete	?Destroy_0065d29b@@YIXPAX@Z	0065d29b	0065e29d	MC3_DELDATA_2: the caller 0x0065E29D is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z	0065d29b	0065e29d	MC3_DELDATA_2: the FableWin.pdb (one PDB) spelling, bound by 0065e29d
+delete	?Destroy_00736df0@@YIXPAX@Z	00736df0	007374f0	MC3_DELDATA_2: the caller 0x007374F0 is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z	00736df0	007374f0	MC3_DELDATA_2: the FableWin.pdb (one PDB) spelling, bound by 007374f0
+delete	?Destroy_00b2de90@@YIXPAX@Z	00b2de90	00b2e340	MC3_DELDATA_2: the caller 0x00B2E340 is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z	00b2de90	00b2e340	MC3_DELDATA_2: the FableWin.pdb (one PDB) spelling, bound by 00b2e340
+delete	?CountedDestroy_00ba7990@@YIXPAX@Z	00ba7990	00ba7cf0	MC3_DELDATA_2: the caller 0x00BA7CF0 is respelt to the PDB static DeleteData
+add	?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z	00ba7990	00ba7cf0	MC3_DELDATA_2: the FableWin.pdb (one PDB) spelling, bound by 00ba7cf0
