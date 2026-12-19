@@ -1,0 +1,2 @@
+old	new	address	note
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?CanBerserkBlock@CTCBerserk@@QBE_NXZ	0078bef0	the self (respell_batch)
