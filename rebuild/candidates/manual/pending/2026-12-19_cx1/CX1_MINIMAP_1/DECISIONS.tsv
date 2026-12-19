@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+0066c7a0	?ReleaseSurface@CRegionMinimap@@QAEXXZ	pdb	Ego_r.pdb 0x006A1800 + FableWin.pdb 0x02185FB0 ?ReleaseSurface@CRegionMinimap@@QAEXXZ (public); symbol map P1 (cf, ref1); Codex proposal CXD_D12_CreatureActions_1 (re-checked at head); body releases RegionMinimapSurface (+0x24); caller 0x00829D90 calls it on the RegionMinimap member	CODEX

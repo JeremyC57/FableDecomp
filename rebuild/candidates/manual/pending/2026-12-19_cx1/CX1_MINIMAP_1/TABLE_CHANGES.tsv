@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?FreeData@CRegionMinimap@@QAEXXZ	0066c7a0	00829d90	respell_batch CX1_MINIMAP_1: every binder of this spelling is respelt (00829d90)
+add	?ReleaseSurface@CRegionMinimap@@QAEXXZ	0066c7a0	0066c7a0	respell_batch CX1_MINIMAP_1: the PDB spelling, bound by 0066c7a0

@@ -1,0 +1,3 @@
+old	new	address	note
+?DetachTarget@@YIXPAUS@@@Z	?ReleaseSurface@CRegionMinimap@@QAEXXZ	0066c7a0	the self (respell_batch)
+?FreeData@CRegionMinimap@@QAEXXZ	?ReleaseSurface@CRegionMinimap@@QAEXXZ	00829d90	the call / reference to 0x0066C7A0 (respell_batch)

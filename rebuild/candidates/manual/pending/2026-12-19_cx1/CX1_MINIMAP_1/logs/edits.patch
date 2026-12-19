@@ -1,0 +1,159 @@
+diff --git a/rebuild/include/engine/CRegionMinimap.h b/rebuild/include/engine/CRegionMinimap.h
+index 53b273878e..98aa385863 100644
+--- a/rebuild/include/engine/CRegionMinimap.h
++++ b/rebuild/include/engine/CRegionMinimap.h
+@@ -177,6 +177,12 @@ public:
+         RegionMinimapCellList.swap(temp);
+     }
+     void BuildRegionMinimapTGA(const CWideString& filename);                                            // 0x0066CD50
++#ifdef FABLE_RETAIL_CREGIONMINIMAP_RELEASESURFACE
++    // CX1 link-first opt-in (2026-12-19, row 0x0066C7A0): Ego_r.pdb 0x006A1800 / FableWin.pdb 0x02185FB0
++    // ?ReleaseSurface@CRegionMinimap@@QAEXXZ (public; out of line in retail at 0x0066C7A0, called by
++    // CMiniMapDisplay::InitialiseMiniMapFileLoading_Region 0x00829D90). Declaration only; no layout change.
++    void ReleaseSurface();                                                                              // 0x0066C7A0
++#endif
+ #ifdef FABLE_RETAIL_CREGIONMINIMAP_LOADTGAFILE
+     // NF205 opt-in (q11862, row 0x0066CA80): Ego_r.pdb 0x006A1770 / FableWin.pdb 0x02188CF0
+     // ?LoadRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWideString@@@Z (public; out of line in retail at 0x0066CA80; the landed caller
+diff --git a/rebuild/src/compiled/00/66/CRenderTarget_DetachTarget_0066c7a0.cpp b/rebuild/src/compiled/00/66/CRenderTarget_DetachTarget_0066c7a0.cpp
+index f7de36fff7..4828219a27 100644
+--- a/rebuild/src/compiled/00/66/CRenderTarget_DetachTarget_0066c7a0.cpp
++++ b/rebuild/src/compiled/00/66/CRenderTarget_DetachTarget_0066c7a0.cpp
+@@ -1,11 +1,40 @@
+-// 0x0066C7A0 -- release the CSurface at +0x24 (CRegionMinimap::RegionMinimapSurface, Ego_r.pdb) if it holds a D3D surface
+-// Leaf: ?DetachTarget@@YIXPAUS@@@Z
+-// Naming (NF142, 2026-11-20, q6305): the dt_helper(void*) stand-in replaced by engine/CSurface.h: the +0x24 member of the row's stand-in S
+-//   is the CSurface whose PD3DSurface (+0x28) the body tests, and the callee 0x009F2E20 is ?Uninitialise@CSurface@@QAEXXZ (Ego_r.pdb
+-//   0x00B46AF0 + FableWin.pdb 0x030C99C0). The own leaf (a propagated CRenderTarget::DetachTarget label on a free stand-in) is unchanged:
+-//   its caller 0x00829D90 binds ?FreeData@CRegionMinimap@@QAEXXZ, a name in no PDB (NOTES).
++// CRegionMinimap::ReleaseSurface() -- release the minimap's CSurface (RegionMinimapSurface, +0x24) if it holds a D3D surface
++// Leaf: ?ReleaseSurface@CRegionMinimap@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066C7A0, 16 bytes: `mov eax,[ecx+28h] ; test eax,eax ; je ; add ecx,24h ;
++//   jmp ?Uninitialise@CSurface@@QAEXXZ 0x009F2E20 ; ret`.
++// Name (CX1 link-first, 2026-12-19): Ego_r.pdb 0x006A1800 + FableWin.pdb 0x02185FB0 ?ReleaseSurface@CRegionMinimap@@QAEXXZ (public);
++//   symbol map P1 (call-flow and reference families); the only CRegionMinimap member in either PDB that releases the surface. Its
++//   caller CMiniMapDisplay::InitialiseMiniMapFileLoading_Region 0x00829D90 calls it on the RegionMinimap member (+0x54) after
++//   the texture is built. The row is now the member on the shared engine/CRegionMinimap.h
++//   (FABLE_RETAIL_CREGIONMINIMAP_RELEASESURFACE, declaration only).
++//   Was a free __fastcall stand-in over a row-local pad struct, a spelling another row (0x006463F0) also defined.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DCOORDI_INITIALISE
+ #define FABLE_RETAIL_CSURFACE
+ #define FABLE_RETAIL_CSURFACE_GETD3DSURFACE
+-#include "engine/CSurface.h"
+-struct S { char pad[0x24]; CSurface f24; };
+-void __fastcall DetachTarget(S* self){ if(self->f24.GetD3DSurface()) self->f24.Uninitialise(); }
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_CREGIONMINIMAP
++#define FABLE_RETAIL_CREGIONMINIMAP_POPULATE
++#define FABLE_RETAIL_CREGIONMINIMAP_BUILDTGA
++#define FABLE_RETAIL_CREGIONMINIMAP_RELEASESURFACE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CRegionMinimap.h"
++
++void CRegionMinimap::ReleaseSurface()
++{
++    if (RegionMinimapSurface.GetD3DSurface())
++        RegionMinimapSurface.Uninitialise();
++}
+diff --git a/rebuild/src/compiled/00/82/CMiniMapDisplay_InitialiseMiniMapFileLoadingRegion_00829d90.cpp b/rebuild/src/compiled/00/82/CMiniMapDisplay_InitialiseMiniMapFileLoadingRegion_00829d90.cpp
+index cfe575faf3..add8348d05 100644
+--- a/rebuild/src/compiled/00/82/CMiniMapDisplay_InitialiseMiniMapFileLoadingRegion_00829d90.cpp
++++ b/rebuild/src/compiled/00/82/CMiniMapDisplay_InitialiseMiniMapFileLoadingRegion_00829d90.cpp
+@@ -11,7 +11,7 @@
+ // Callees: CRegionMinimap 0x0066DBB0 Initialise / 0x0066CC40 InitialiseRegionMinimapSize / 0x0066CA80 LoadRegionMinimapTGAFile /
+ //   0x0066DC50 CreateRegionMinimapTGAFile (manifest "CParticleSimulation::Clear"; NF95 q11377 respell) / 0x0066C610 is-loaded (manifest
+ //   "C3DMeshInfo::HasPhysicsMesh") / 0x0066CB00 InitialiseTexture / 0x0066CAF0 texture getter (manifest "CModeBlock::GetAnimFilter")
+-//   / 0x0066C7A0 free data (manifest "CRenderTarget::DetachTarget"); PathExists 0x00999230 and CreateDirectory 0x009994A0
++//   / 0x0066C7A0 ReleaseSurface (manifest "CRenderTarget::DetachTarget"); PathExists 0x00999230 and CreateDirectory 0x009994A0
+ //   (__fastcall, const CWideString&); the world's slot 13 GetWorldMap via the main game component 0x013B86A0 (+0x24);
+ //   CCharString copy 0x0099EC30, operator+(const CCharString&, const char*) 0x0099F600 (__fastcall, manifest "AppendCString"),
+ //   ToWideString 0x0099E480, ~CCharString 0x0099EAE0, operator+(CWideString, CWideString) 0x0099BE70 and (CWideString,
+@@ -101,7 +101,7 @@ struct CRegionMinimap {
+     bool IsValid() const;                                                   // 0x0066C610
+     void InitialiseTexture();                                               // 0x0066CB00
+     CTexture* GetTexture() const;                                           // 0x0066CAF0
+-    void FreeData();                                                        // 0x0066C7A0
++    void ReleaseSurface();                                                  // 0x0066C7A0 (Ego_r.pdb / FableWin.pdb)
+ };
+ 
+ class CMiniMapDisplay { public:
+@@ -145,7 +145,8 @@ void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* re
+     if (RegionMinimap.IsValid()) {
+         RegionMinimap.InitialiseTexture();
+         RegionTexture = RegionMinimap.GetTexture();
+-        RegionMinimap.FreeData();
++        RegionMinimap.ReleaseSurface();
+     }
+ }
+ // Naming (NF494, 2026-11-29): callee 0x0066C610 ?IsLoaded@CRegionMinimap@@QBE_NXZ (no PDB set) -> ?IsValid@CRegionMinimap@@QBE_NXZ (unit of 0x0066C610).
++// Naming (CX1 link-first, 2026-12-19): callee 0x0066C7A0 is ?ReleaseSurface@CRegionMinimap@@QAEXXZ (Ego_r.pdb 0x006A1800 + FableWin.pdb 0x02185FB0); the row's earlier made-up `Free`+`Data` member name is in no PDB.
+diff --git a/rebuild/tests/00/66/CRenderTarget_DetachTarget_0066c7a0_test.cpp b/rebuild/tests/00/66/CRenderTarget_DetachTarget_0066c7a0_test.cpp
+index 8f6f9168d6..4a6565ba62 100644
+--- a/rebuild/tests/00/66/CRenderTarget_DetachTarget_0066c7a0_test.cpp
++++ b/rebuild/tests/00/66/CRenderTarget_DetachTarget_0066c7a0_test.cpp
+@@ -1,22 +1,42 @@
+ #include <cstdio>
+ #include <cstring>
+-// Behaviour test for 0x0066C7A0 (links the row object): the CSurface at +0x24 is uninitialised only when its PD3DSurface (+0x28) is set.
+-// NF142 (2026-11-20, q6305): rewritten on engine/CSurface.h, the header the row now uses (the old test was a standalone copy over the
+-//   dt_helper stand-in); CSurface::Uninitialise is the test's fixture. PassPattern unchanged.
++// Behaviour test for 0x0066C7A0 CRegionMinimap::ReleaseSurface (links the row object): the CSurface at +0x24 is uninitialised only
++// when its PD3DSurface (+0x28) is set.
++// CX1 link-first (2026-12-19): rewritten on engine/CRegionMinimap.h, the header the row now uses (the old test called the row's
++//   free stand-in over a pad struct); CSurface::Uninitialise is the test's fixture. PassPattern unchanged.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_C2DBOXI
++#define FABLE_RETAIL_C2DCOORDI_INITIALISE
+ #define FABLE_RETAIL_CSURFACE
+ #define FABLE_RETAIL_CSURFACE_GETD3DSURFACE
+-#include "engine/CSurface.h"
+-struct S { char pad[0x24]; CSurface f24; };
+-void __fastcall DetachTarget(S* self);
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_STLP_VECTOR_SWAP
++#define FABLE_RETAIL_CREGIONMINIMAP
++#define FABLE_RETAIL_CREGIONMINIMAP_POPULATE
++#define FABLE_RETAIL_CREGIONMINIMAP_BUILDTGA
++#define FABLE_RETAIL_CREGIONMINIMAP_RELEASESURFACE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CRegionMinimap.h"
+ 
+ static const void* g = 0;
+ void CSurface::Uninitialise() { g = this; }
+ 
+ int main(){
+- static double storage[(sizeof(S) + 7) / 8];
++ static double storage[(sizeof(CRegionMinimap) + 7) / 8];
+  char* raw = (char*)storage;
+  std::memset(storage, 0, sizeof storage);
+- DetachTarget((S*)raw); if(g){ std::printf("0066c7a0_TEST FAIL\n"); return 1;}
++ ((CRegionMinimap*)raw)->ReleaseSurface(); if(g){ std::printf("0066c7a0_TEST FAIL\n"); return 1;}
+  void* surface = (void*)1; std::memcpy(raw + 0x28, &surface, 4);
+- DetachTarget((S*)raw); if(g!=raw+0x24){ std::printf("0066c7a0_TEST FAIL\n"); return 1;}
++ ((CRegionMinimap*)raw)->ReleaseSurface(); if(g!=raw+0x24){ std::printf("0066c7a0_TEST FAIL\n"); return 1;}
+  std::printf("0066c7a0_TEST PASS\n"); return 0;}

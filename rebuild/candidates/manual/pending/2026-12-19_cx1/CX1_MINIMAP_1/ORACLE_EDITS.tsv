@@ -1,0 +1,2 @@
+address	field	old	new
+0066c7a0	name	CRenderTarget::DetachTarget	CRegionMinimap::ReleaseSurface
