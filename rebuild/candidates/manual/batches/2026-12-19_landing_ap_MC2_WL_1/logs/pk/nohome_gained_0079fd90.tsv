@@ -1,0 +1,9 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??$GetTC@VCTCTargetingAI@@@CThing@@QAE_NPAPAVCTCTargetingAI@@@Z
+??$GetTC@VCTCTargetingAI@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTargetingAI@@@Z
+??$GetTC@VCTCTargetingBase@@@CThing@@QAE_NPAPAVCTCTargetingBase@@@Z
+??$GetTC@VCTCTargetingBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTargetingBase@@@Z
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetScriptTargetOverride@CTCTargetingAI@@QBEPBVCThingCreatureBase@@XZ
+?StatGetInterfaceType@CTCTargetingBase@@SI?AW4ETCInterfaceType@@XZ

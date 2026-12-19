@@ -21,6 +21,9 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CDefPointer.h"
 #include "engine/C3DVector.h"
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
+#include "engine/CWillButtonHelperTimer.h"
+#endif
 class CThing;
 class CThingCreatureBase;
 class CSpecialAbilitiesLightningSpellDef;
@@ -51,6 +54,11 @@ public:
 #endif
         void UpdatePositions();                                          // Ego_r.pdb ?UpdatePositions@CLightningBeam@CTCWillLightning@@QAEXXZ
         void FrameUpdate(CIntelligentPointer<CThingCreatureBase> player, unsigned long* seed);   // 0x007A1B20
+#endif
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
+        // Opt-in (MC2_WL_1, row 0x007A2640 CTCWillLightning::FrameUpdate): declaration only. Ego_r.pdb 0x007A5270 + FableWin.pdb 0x026B29F0
+        // ?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ (public, const), out of line in retail at 0x0079FD90.
+        bool IsTargetValid() const;                                      // 0x0079FD90
 #endif
 #ifdef FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_ACTIVATE_PASS26
         // FableWin 0x026B81D0, called for ACTIVATING and DELAYING by Activate.
@@ -96,6 +104,26 @@ public:
 #ifdef FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_FRAMEUPDATE
     void StartLoopingSound();                                // 0x007A0400 (Ego_r.pdb ?StartLoopingSound@CTCWillLightning@@QAEXXZ)
 #endif
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
+    // Opt-in (MC2_WL_1, row 0x007A2640): declarations only, no layout change (m_tTimer below is typed as its Ego_r.pdb
+    // CWillButtonHelperTimer, same 0x34 bytes at +0x2c). Ego_r.pdb + FableWin.pdb spellings: ?FrameUpdate@CTCWillLightning@@UAEXXZ (the
+    // CTCBase slot-9 override), ?StopLoopingSound@CTCWillLightning@@QAEXXZ (public, 0x007A0490), the private ?InitialiseBeams@..@AAEXXZ
+    // (0x007A16F0), ?StartHandEffects@..@AAEXXZ (0x007A00E0), ?Deactivate@..@AAEXXZ (0x007A0310), ?AllBeamsInactive@..@AAE_NXZ (0x0079F7A0),
+    // ?MakeRandomBeam@..@AAEX_N@Z (0x007A1870), and the private FableWin-only (inline in Ego_r and retail) ?ChangeState@..@AAEXW4ELightningState@1@@Z
+    // (FableWin 0x026B66A0: m_fTimeBase = m_fTime, then the state; retail 0x007A27F6 / 0x007A29A9 store in place) and ?IsInactive@..@AAE_NXZ (FableWin 0x026B7A60:
+    // 0 or 6; retail 0x007A2A9F tests both in place).
+    virtual void FrameUpdate();                              // 0x007A2640
+    void StopLoopingSound();                                 // 0x007A0490
+private:
+    void InitialiseBeams();                                  // 0x007A16F0
+    void StartHandEffects();                                 // 0x007A00E0
+    void Deactivate();                                       // 0x007A0310
+    bool AllBeamsInactive();                                 // 0x0079F7A0
+    void MakeRandomBeam(bool right_hand);                    // 0x007A1870
+    void ChangeState(ELightningState state) { m_fTimeBase = m_fTime; m_lsState = state; }
+    bool IsInactive() { return m_lsState == 0 || m_lsState == 6; }
+public:
+#endif
     unsigned char    WeaponState[0x4];                       // +0x0c EWEAPON_STATE (CTCSpecialAbilities)
     bool             LeftHandAnim;                           // +0x10
     CIntelligentPointer<CThing> PItemRemoved;                // +0x11
@@ -103,7 +131,11 @@ public:
     long             PrimaryHandEffect;                      // +0x20
     long             SecondaryHandEffect;                    // +0x24
     CDefPointer<const CSpecialAbilitiesLightningSpellDef> m_lspDef;   // +0x28
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
+    CWillButtonHelperTimer m_tTimer;                         // +0x2c
+#else
     unsigned char    m_tTimer[0x34];                         // +0x2c CWillButtonHelperTimer
+#endif
     float            m_fTime;                                // +0x60
     float            m_fTimeBase;                            // +0x64
     std::list<CCountedPointer<CLightningBeam> > m_lbBeams;   // +0x68

@@ -1,4 +1,5 @@
-// Behaviour test for 0079fd90: body copied from src/0079fd90.cpp (CTCWillLightning::CLightningBeam::IsTargetValid), callees stubbed.
+// Behaviour test for 0079fd90: body copied from the row (CTCWillLightning::CLightningBeam::IsTargetValid() const), callees stubbed; the beam,
+// targeting component and AI script-target override are modelled by BeamModel / TargetingModel (GetPTargetedThing slot 33, PScriptTargetOverride +0x40).
 #include "fable_compiler.h"
 #include <cstdio>
 #include <cstring>
@@ -76,70 +77,70 @@ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
     }
     return false;
 }
-static CThing* g_virtualOwner = 0; static int g_getOwnerCalls = 0;
-struct CTCOwned : CTCBase {
+static CThing* g_targetedThing = 0; static int g_getTargetedCalls = 0;
+struct TargetingModel : CTCBase {
     virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
     virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
     virtual void v16() {} virtual void v17() {} virtual void v18() {} virtual void v19() {} virtual void v20() {} virtual void v21() {} virtual void v22() {} virtual void v23() {}
     virtual void v24() {} virtual void v25() {} virtual void v26() {} virtual void v27() {} virtual void v28() {} virtual void v29() {} virtual void v30() {} virtual void v31() {}
     virtual void v32() {}
-    virtual CThing* GetOwner() { ++g_getOwnerCalls; return g_virtualOwner; }
+    virtual CThing* GetPTargetedThing() { ++g_getTargetedCalls; return g_targetedThing; }
     unsigned char _pad04[0x40 - 0x04];
-    CBaseIntelligentPointer Owner;
+    CBaseIntelligentPointer PScriptTargetOverride;
 };
-struct CLightningBeam {
+struct BeamModel {
     long                    m_lsState;
     CBaseIntelligentPointer m_tpParticleHandle;
     CBaseIntelligentPointer m_tcpHome;
     CBaseIntelligentPointer m_tcpTarget;
-    bool IsTargetValid();
+    bool IsTargetValid() const;
 };
 
-bool CLightningBeam::IsTargetValid()
+bool BeamModel::IsTargetValid() const
 {
     if (IS_THING_ALIVE(m_tcpHome)) {
-        CTCOwned* owned;
-        if (m_tcpHome.GetPItem()->GetInterface(&owned, 8)) {
-            CThing* owner;
+        TargetingModel* targeting;
+        if (m_tcpHome.GetPItem()->GetInterface(&targeting, 8)) {
+            const CThing* target;
             if (m_tcpHome.GetPItem()->m_thingType == 1) {
-                CTCOwned* creatureOwned;
-                m_tcpHome.GetPItem()->GetInterface(&creatureOwned, 8);
-                owner = creatureOwned->Owner.GetPItem();
-                if (owner == 0)
-                    owner = owned->GetOwner();
+                TargetingModel* ai;
+                m_tcpHome.GetPItem()->GetInterface(&ai, 8);
+                target = ai->PScriptTargetOverride.GetPItem();
+                if (target == 0)
+                    target = targeting->GetPTargetedThing();
             } else {
-                owner = owned->GetOwner();
+                target = targeting->GetPTargetedThing();
             }
-            if (m_tcpTarget.GetPItem() != owner)
+            if (m_tcpTarget.GetPItem() != target)
                 return false;
         }
     }
     return true;
 }
-static CThing g_home, g_ownerThing, g_otherThing; static CTCOwned g_owned; static CInterfaceMap::SEntry g_entries[3];
+static CThing g_home, g_ownerThing, g_otherThing; static TargetingModel g_targeting; static CInterfaceMap::SEntry g_entries[3];
 int main()
 {
     memset(&g_home, 0, sizeof(g_home));
-    g_entries[0].type = 2; g_entries[1].type = 8; g_entries[1].component = &g_owned; g_entries[2].type = 0x20;
+    g_entries[0].type = 2; g_entries[1].type = 8; g_entries[1].component = &g_targeting; g_entries[2].type = 0x20;
     g_home.m_interfaces.first = g_entries; g_home.m_interfaces.last = g_entries + 3;
-    CLightningBeam beam; memset(&beam, 0, sizeof(beam));
+    BeamModel beam; memset(&beam, 0, sizeof(beam));
     // 1: no home -> valid
     g_getPItem = 0; CHECK(beam.IsTargetValid()); CHECK(g_getPItem == 1);
     // 2: dead home -> valid
     beam.m_tcpHome.m_pItem = &g_home; g_home.m_flags91 = 1; CHECK(beam.IsTargetValid()); g_home.m_flags91 = 0;
-    // 3: home without the owned component -> valid, no owner lookup
-    g_getOwnerCalls = 0; CHECK(beam.IsTargetValid()); CHECK(g_getOwnerCalls == 0);
+    // 3: home without the targeting component -> valid, no target lookup
+    g_getTargetedCalls = 0; CHECK(beam.IsTargetValid()); CHECK(g_getTargetedCalls == 0);
     g_home.m_presentBits[0] |= 1UL << 8;
-    // 4: non-creature home: the virtual owner decides
-    g_home.m_thingType = 0; g_virtualOwner = &g_ownerThing; beam.m_tcpTarget.m_pItem = &g_ownerThing;
-    g_getOwnerCalls = 0; CHECK(beam.IsTargetValid()); CHECK(g_getOwnerCalls == 1);
+    // 4: non-creature home: the virtual target decides
+    g_home.m_thingType = 0; g_targetedThing = &g_ownerThing; beam.m_tcpTarget.m_pItem = &g_ownerThing;
+    g_getTargetedCalls = 0; CHECK(beam.IsTargetValid()); CHECK(g_getTargetedCalls == 1);
     beam.m_tcpTarget.m_pItem = &g_otherThing; CHECK(!beam.IsTargetValid());
-    // 5: creature home with an Owner pointer: it wins over the virtual owner
-    g_home.m_thingType = 1; g_owned.Owner.m_pItem = &g_otherThing; g_getOwnerCalls = 0;
-    CHECK(beam.IsTargetValid()); CHECK(g_getOwnerCalls == 0);
+    // 5: creature home with an Owner pointer: it wins over the virtual target
+    g_home.m_thingType = 1; g_targeting.PScriptTargetOverride.m_pItem = &g_otherThing; g_getTargetedCalls = 0;
+    CHECK(beam.IsTargetValid()); CHECK(g_getTargetedCalls == 0);
     beam.m_tcpTarget.m_pItem = &g_ownerThing; CHECK(!beam.IsTargetValid());
-    // 6: creature home with a null Owner pointer: falls back to the virtual owner
-    g_owned.Owner.m_pItem = 0; g_getOwnerCalls = 0; CHECK(beam.IsTargetValid()); CHECK(g_getOwnerCalls == 1);
+    // 6: creature home with a null Owner pointer: falls back to the virtual target
+    g_targeting.PScriptTargetOverride.m_pItem = 0; g_getTargetedCalls = 0; CHECK(beam.IsTargetValid()); CHECK(g_getTargetedCalls == 1);
     beam.m_tcpTarget.m_pItem = 0; CHECK(!beam.IsTargetValid());
     if (fails == 0) printf("0079fd90_TEST PASS\n"); else printf("0079fd90_TEST FAIL\n");
     return fails;

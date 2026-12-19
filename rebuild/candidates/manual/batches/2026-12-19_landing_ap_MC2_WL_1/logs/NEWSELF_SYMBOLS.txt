@@ -1,0 +1,2 @@
+?FrameUpdate@CTCWillLightning@@UAEXXZ
+?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ

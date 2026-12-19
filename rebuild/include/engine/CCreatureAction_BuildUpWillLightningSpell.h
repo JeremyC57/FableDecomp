@@ -23,10 +23,17 @@ class CCreatureAction_BuildUpWillLightningSpell : public CCombatActionBase {
 public:
     virtual void PerformAction();                                         // slot 3 0x008B9450 ?PerformAction@CCreatureAction_BuildUpWillLightningSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE960 ?Clone@CCreatureAction_BuildUpWillLightningSpell@@UBEPAVCCreatureActionBase@@XZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_BUILDUPWILLLIGHTNINGSPELL_VM_CTOR
+    // Opt-in (MC2_WL_1, row 0x007A2640 CTCWillLightning::FrameUpdate): declaration only, no layout change. The user-declared constructor,
+    // out of line in retail at 0x008BCB80, in the landed row's spelling ??0CCreatureAction_BuildUpWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z
+    // so the caller links to it. Ego_r.pdb 0x008F51B0 + FableWin.pdb 0x02A1EB60 spell the creature by reference (..@@QAE@AAVCThingCreatureBase@@@Z): a
+    // parameter-type respell of that self row, handed back as a NAME_FIXES line (same bytes: both push the pointer).
+    CCreatureAction_BuildUpWillLightningSpell(CThingCreatureBase* creature);   // 0x008BCB80
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BuildUpWillLightningSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_BuildUpWillLightningSpell) == 0x114);   // pinned at its old line (MC2_WL_1)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BuildUpWillLightningSpell {

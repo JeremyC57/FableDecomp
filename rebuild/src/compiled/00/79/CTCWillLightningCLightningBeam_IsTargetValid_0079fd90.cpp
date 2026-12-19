@@ -1,61 +1,61 @@
-// CTCWillLightning::CLightningBeam::IsTargetValid() -- beam target check through the home thing's interface-8 component
-// Leaf: ?IsTargetValid@CLightningBeam@@QAE_NXZ
+// CTCWillLightning::CLightningBeam::IsTargetValid() const -- a beam stays valid unless its home is alive with a targeting component and
+// the beam's target is not what that home targets (an AI creature's script target override first, else the targeted thing)
+// Leaf: ?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+// MC2_WL_1 (2026-12-19): respelt from the local stand-in ?IsTargetValid@CLightningBeam@@QAE_NXZ to the Ego_r.pdb 0x007A5270 / FableWin.pdb
+//   0x026B29F0 spelling ?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ (the nested class, const), the spelling its caller
+//   CTCWillLightning::FrameUpdate 0x007A2640 binds; same bytes. The local CLightningBeam / CTCOwned / IS_THING_ALIVE stand-ins are gone:
+//   the beam is the shared engine/CTCWillLightning.h class, the interface-8 component the shared CTCTargetingBase (GetPTargetedThing,
+//   slot +0x84) and, for an AI creature (CClass type 1), CTCTargetingAI's inline GetScriptTargetOverride (PScriptTargetOverride +0x40;
+//   FableWin's donor calls both after a GetTC<CTCTargetingAI> whose result only feeds a debug assert, so retail ignores it).
 // Grade: see STATUS.tsv
-class CTCBase;
-class CThing;
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCTARGETINGAI_GETSCRIPTTARGETOVERRIDE
+#define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
+#define FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CThingGameObject.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/ThingAlive.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CTCTargetingAI.h"
+#include "engine/CTCWillLightning.h"
 
-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
-{
-    if (p.Get() != 0) {
-        if (!p.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
-struct CTCOwned {                               // the interface-8 component
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32();
-    virtual CThing* GetOwner();                 // slot 33 (+0x84)
-    unsigned char _pad04[0x40 - 0x04];
-    CIntelligentPointer<CThing> Owner;              // +0x40
-};
-struct CLightningBeam {
-    long                    m_lsState;          // +0x00 ELightningState
-    CIntelligentPointer<CThing> m_tpParticleHandle; // +0x04
-    CIntelligentPointer<CThing> m_tcpHome;          // +0x0c
-    CIntelligentPointer<CThing> m_tcpTarget;        // +0x14
-    bool IsTargetValid();
-};
-
-bool CLightningBeam::IsTargetValid()
+bool CTCWillLightning::CLightningBeam::IsTargetValid() const
 {
     if (IS_THING_ALIVE(m_tcpHome)) {
-        CTCOwned* owned;
-        if (m_tcpHome.Get()->GetTC(TCI_TARGETING, &owned)) {
-            CThing* owner;
-            if (m_tcpHome.Get()->GetType() == 1) {
-                CTCOwned* creatureOwned;
-                m_tcpHome.Get()->GetTC(TCI_TARGETING, &creatureOwned);
-                owner = creatureOwned->Owner.Get();
-                if (owner == 0)
-                    owner = owned->GetOwner();
+        CTCTargetingBase* targeting;
+        if (m_tcpHome->GetTC(&targeting)) {
+            const CThing* target;
+            if (m_tcpHome->GetType() == 1) {
+                CTCTargetingAI* ai;
+                m_tcpHome->GetTC(&ai);
+                target = (const CThing*)ai->GetScriptTargetOverride();
+                if (target == 0)
+                    target = targeting->GetPTargetedThing();
             } else {
-                owner = owned->GetOwner();
+                target = targeting->GetPTargetedThing();
             }
-            if (m_tcpTarget.Get() != owner)
+            if (m_tcpTarget.Get() != target)
                 return false;
         }
     }

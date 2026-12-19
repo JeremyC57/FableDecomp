@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0079fd90	agree_unverified	->	agree_pdb	1	?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ
+MOVE	007a2640	-	->	agree_pdb	1	?FrameUpdate@CTCWillLightning@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

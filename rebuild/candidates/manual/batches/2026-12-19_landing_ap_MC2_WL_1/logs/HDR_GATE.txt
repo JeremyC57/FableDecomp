@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp: new local class Beam (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp: new local class BeamList (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp: new local class Node (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp: new local class WillLightning (no shared header)
+NOTE	rebuild/tests/00/79/CTCWillLightningCLightningBeam_IsTargetValid_0079fd90_test.cpp: new local class BeamModel (no shared header)
+NOTE	rebuild/tests/00/79/CTCWillLightningCLightningBeam_IsTargetValid_0079fd90_test.cpp: new local class TargetingModel (no shared header)

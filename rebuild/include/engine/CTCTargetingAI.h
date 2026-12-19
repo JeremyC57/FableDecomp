@@ -64,6 +64,13 @@ public:
     // FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN.
     void SetScriptTargetOverride(CThingCreatureBase* target) { PScriptTargetOverride = target; }
 #endif
+#ifdef FABLE_RETAIL_CTCTARGETINGAI_GETSCRIPTTARGETOVERRIDE
+    // Opt-in (MC2_WL_1, row 0x0079FD90 CTCWillLightning::CLightningBeam::IsTargetValid): FableWin.pdb 0x026B2CE0
+    // ?GetScriptTargetOverride@CTCTargetingAI@@QBEPBVCThingCreatureBase@@XZ (public const; in both PDBs' method list, the _ATTACK branch above; called from
+    // ?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ at 0x026B2BE0), inline in retail: 0x0079FE45 `lea ecx,[eax+40h] ; call GetPItem`
+    // on PScriptTargetOverride. Body only; no layout change.
+    const CThingCreatureBase* GetScriptTargetOverride() const { return PScriptTargetOverride.Get(); }
+#endif
 protected:
     CIntelligentPointer<CThingCreatureBase> PBestEnemyCreatureForAttack; // +0x38
     CIntelligentPointer<CThingCreatureBase> PScriptTargetOverride;       // +0x40

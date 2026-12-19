@@ -1,0 +1,7 @@
+addr       parity           behav  name
+007a2640   RELOCATION_MATCH PASS   FrameUpdate
+0079fd90   RELOCATION_MATCH PASS   IsTargetValid
+
+WINS: 2
+  007a2640 RELOCATION_MATCH CTCWillLightning::?FrameUpdate@CTCWillLightning@@UAEXXZ
+  0079fd90 RELOCATION_MATCH CTCWillLightning::CLightningBeam::?IsTargetValid@CLightningBeam@CTCWillLightning@@QBE_NXZ

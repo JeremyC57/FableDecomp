@@ -415730,6 +415730,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00cb2230_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007a2640'
+        Module = 'CTCWillLightning'
+        Source = '00/7a/CTCWillLightning_FrameUpdate_007a2640.cpp'
+        TestSource = '00/7a/CTCWillLightning_FrameUpdate_007a2640_test.cpp'
+        PassPattern = '007a2640_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -46,9 +46,19 @@ public:
     void SetAICasting();
 #endif
     void SetAICasting(long);
+#ifdef FABLE_RETAIL_CWILLBUTTONHELPERTIMER_AI_INLINE
+    // Opt-in (MC2_WL_1, row 0x007A2640 CTCWillLightning::FrameUpdate): FableWin.pdb ?SetAIHoldingDown@CWillButtonHelperTimer@@QAEX_N@Z and
+    // ?QIsAICasting@CWillButtonHelperTimer@@QBE_NXZ (FableWin 0x026B7520 / 0x026B7540, called from ?FrameUpdate@CTCWillLightning@@UAEXXZ 0x026B66D0); no Ego_r.pdb /
+    // Fable.exe copy: inline in retail, which tests IsAICasting (+0x2e of the timer at CTCWillLightning +0x2c) and stores IsAIHoldingDown
+    // in place (0x007A26DF `mov al,[esi+5Ah]`, 0x007A26EB `mov byte ptr [esi+5Bh],0`).
+    void SetAIHoldingDown(bool holding) { IsAIHoldingDown = holding; }
+    bool QIsAIHoldingDown() const;
+    bool QIsAICasting() const { return IsAICasting; }
+#else
     void SetAIHoldingDown(bool);
     bool QIsAIHoldingDown() const;
     bool QIsAICasting() const;
+#endif
 private:
     long ButtonHeldDownTimer;
     long WillAccumulatedLevel;
@@ -64,7 +74,7 @@ private:
     bool IsAIHoldingDown;
     long LevelToCast;
 };
-FABLE_STATIC_ASSERT(sizeof(CWillButtonHelperTimer)==0x34);
+FABLE_STATIC_ASSERT_AT(67, sizeof(CWillButtonHelperTimer)==0x34);   // pinned at its old line (MC2_WL_1)
 #ifdef FABLE_RETAIL_CWILLBUTTONHELPERTIMER_GET_ACCUMULATED_LEVEL_PASS26
 // Both PDBs name this accessor. The checked copy reads WillAccumulatedLevel at +4.
 inline long CWillButtonHelperTimer::GetWillAccumulatedLevel() const {
