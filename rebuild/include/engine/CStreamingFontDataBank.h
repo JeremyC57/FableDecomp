@@ -20,6 +20,12 @@ class CCharStringData;
 #pragma pack(push, 1)
 class CStreamingFontDataBank {
 public:
+#ifdef FABLE_RETAIL_CSTREAMINGFONTDATABANK_FONTINFO
+    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A5F090 / 0x00A5F0A0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
+    // both PDBs (PeekFontInfo, then GetFontInfo), each `return Fonts[index];` (CArray<CStreamingFontDataBankEntry*> at +0x178). Declarations only.
+    const class CStreamingFontDataBankEntry* PeekFontInfo(unsigned long index) const;     // 0x00A5F090
+    class CStreamingFontDataBankEntry* GetFontInfo(unsigned long index) const;            // 0x00A5F0A0
+#endif
 #ifdef FABLE_RETAIL_CSTREAMINGFONTDATABANK
     // Retail opt-in (Codex pass 11): non-virtual members called out of line by 0x009A3640 InitializeStreamingFontTextureCache
     // (Ego_r ?StreamGlyph@CStreamingFontDataBank@@ / ?ReadData@CStreamingFontDataBank@@); the layout stays the flattened default.

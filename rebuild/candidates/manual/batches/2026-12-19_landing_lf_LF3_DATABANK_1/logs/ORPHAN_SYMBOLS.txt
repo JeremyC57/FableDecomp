@@ -1,0 +1,2 @@
+?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635e0
+?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f090

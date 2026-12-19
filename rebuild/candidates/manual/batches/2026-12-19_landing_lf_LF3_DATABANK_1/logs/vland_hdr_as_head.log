@@ -1,0 +1,56 @@
+addr       parity           behav  name
+009e2ba0   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+009e2ba0   WARN SHARED_HEADER_AVAILABLE CFontDataBankEntry (engine/CFontDataBankEntry.h)
+009e2ba0   WARN SHARED_HEADER_AVAILABLE CFontDataBank (engine/CFontDataBank.h)
+009e2ba0   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009e2ba0   WARN RELOC_NAME: ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z -> 00a635e0 labelled 'CTCInventoryAbilities::GetAbilityLevel'
+009e2ba0   RELOCATION_MATCH PASS   GetStaticFont
+009e2c10   WARN SHARED_HEADER_AVAILABLE CFontBank (engine/CFontBank.h)
+009e2c10   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBankEntry (engine/CStreamingFontDataBankEntry.h)
+009e2c10   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBank (engine/CStreamingFontDataBank.h)
+009e2c10   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009e2c10   WARN RELOC_NAME: ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z -> 00a5f090 labelled 'CTCInventoryAbilities::GetAbilityLevel'
+009e2c10   RELOCATION_MATCH PASS   GetStreamingFont
+009e2d00   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009e2d00   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009e2d00   RELOCATION_MATCH PASS   ~CFontManager
+00a5ef30   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00a5ef30   RELOCATION_MATCH PASS   ReadData
+00a5f010   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00a5f010   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00a5f010   RELOCATION_MATCH PASS   StreamGlyph
+00a5f090   WARN STANDIN_LEAF ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z (catalog CTCInventoryAbilities::GetAbilityLevel; names another function)
+00a5f090   MATCH            PASS   GetAbilityLevel
+00a5f0b0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a5f0b0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a5f0b0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00a5f0b0   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBankEntry (engine/CStreamingFontDataBankEntry.h)
+00a5f0b0   WARN SHARED_HEADER_AVAILABLE CStreamingFontDataBank (engine/CStreamingFontDataBank.h)
+00a5f0b0   MATCH            PASS   NotifyEntryRemoved
+00a5f9d0   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+00a5f9d0   RELOCATION_MATCH PASS   GetLastModifiedTime
+00a61fa0   MATCH            PASS   GetVertexShader
+00a61fb0   WARN STANDIN_LEAF ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z (catalog CShaderRenderManager::LookupShaderData; names another function)
+00a61fb0   MATCH            PASS   LookupShaderData
+00a635e0   WARN STANDIN_LEAF ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z (catalog CTCInventoryAbilities::GetAbilityLevel; names another function)
+00a635e0   MATCH            PASS   GetAbilityLevel
+00a635f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00a635f0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a635f0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00a635f0   WARN SHARED_HEADER_AVAILABLE CFontDataBankEntry (engine/CFontDataBankEntry.h)
+00a635f0   WARN SHARED_HEADER_AVAILABLE CFontDataBank (engine/CFontDataBank.h)
+00a635f0   MATCH            PASS   NotifyEntryRemoved
+
+WINS: 12
+  009e2ba0 RELOCATION_MATCH CFontManager::?GetStaticFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@K@Z
+  009e2c10 RELOCATION_MATCH CFontManager::?GetStreamingFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@K@Z
+  009e2d00 RELOCATION_MATCH CFontManager::??1CFontManager@@UAE@XZ
+  00a5ef30 RELOCATION_MATCH CStreamingFontDataBank::?ReadData@CStreamingFontDataBank@@QAEXPAXKK@Z
+  00a5f010 RELOCATION_MATCH CStreamingFontDataBank::?StreamGlyph@CStreamingFontDataBank@@QAE?AV?$CCountedPointer@VCBankFileAsyncData@@@@PAXKK_N@Z
+  00a5f090 MATCH CTCInventoryAbilities::?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z
+  00a5f0b0 MATCH CStreamingFontDataBank::?NotifyEntryRemoved@CStreamingFontDataBank@@MAEXK@Z
+  00a5f9d0 RELOCATION_MATCH CStreamingFontDataBank::?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z
+  00a61fa0 MATCH CShaderDataBank::?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+  00a61fb0 MATCH CShaderRenderManager::?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+  00a635e0 MATCH CTCInventoryAbilities::?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z
+  00a635f0 MATCH CFontDataBank::?NotifyEntryRemoved@CFontDataBank@@MAEXK@Z

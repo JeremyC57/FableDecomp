@@ -14,6 +14,12 @@ class CCharStringData;
 #pragma pack(push, 1)
 class CFontDataBank {
 public:
+#ifdef FABLE_RETAIL_CFONTDATABANK_FONTINFO
+    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A635D0 / 0x00A635E0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
+    // both PDBs (GetFontInfo, then PeekFontInfo), each `return Fonts[index];` (CArray<CFontDataBankEntry*> at +0x120). Declarations only.
+    class CFontDataBankEntry* GetFontInfo(unsigned long index) const;                     // 0x00A635D0
+    const class CFontDataBankEntry* PeekFontInfo(unsigned long index) const;              // 0x00A635E0
+#endif
 #ifdef FABLE_RETAIL_CFONTDATABANK_VIRTUAL_DTOR
     // Retail opt-in (agentFAM10, 2026-11-12, row 0x009E2960 CCountedPointer<CFontDataBank>::DeleteData): the vptr as the class's own -- vtable
     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.

@@ -1,5 +1,5 @@
 // CStreamingFontDataBank::GetLastModifiedTime(const CCharString&) -- streaming font banks keep no entry timestamps: returns the fixed date CDateAndTime(1, 1, 1, 1, 1, 0, 0)
-// Leaf: GetLastModifiedTime
+// Leaf: ?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5F9D0, 32 bytes; slot 18 of the CStreamingFontDataBank vtable
 // 0x0129D5CC (?GetLastModifiedTime@CStreamingFontDataBank@@MAE?AVCDateAndTime@@ABVCCharString@@@Z). Callee:
 // CDateAndTime::CDateAndTime(long x7) @ 0x009E9A70 (landed). Byte-identical to the landed 0x009CB710 body (same

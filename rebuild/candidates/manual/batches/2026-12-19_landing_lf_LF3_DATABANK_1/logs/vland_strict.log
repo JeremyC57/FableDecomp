@@ -1,0 +1,18 @@
+addr       parity           behav  name
+009a2000   RELOCATION_MATCH PASS   Preload
+009a3640   RELOCATION_MATCH PASS   InitializeStreamingFontTextureCache
+009a3c20   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+009a3c20   RELOCATION_MATCH PASS   CStreamingFontBank
+009e2960   MATCH            PASS   DeleteData
+009e2970   MATCH            PASS   DeleteData
+00a5f9c0   MATCH            PASS   IsDiskFile
+00a63ac0   MATCH            PASS   IsDiskFile
+
+WINS: 7
+  009a2000 RELOCATION_MATCH CStreamingFontBank::?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z
+  009a3640 RELOCATION_MATCH _global (anon namespace)::?InitializeStreamingFontTextureCache@?A0xfe46a155@@YIXPAVCStreamingFontDataBank@@@Z
+  009a3c20 RELOCATION_MATCH CStreamingFontBank::??0CStreamingFontBank@@QAE@PAVCStreamingFontDataBank@@K@Z
+  009e2960 MATCH CCountedPointer<CFontDataBank>::?DeleteData@?$CCountedPointer@VCFontDataBank@@@@SIXPAX@Z
+  009e2970 MATCH CCountedPointer<CStreamingFontDataBank>::?DeleteData@?$CCountedPointer@VCStreamingFontDataBank@@@@SIXPAX@Z
+  00a5f9c0 MATCH CStreamingFontDataBank::?IsDiskFile@CStreamingFontDataBank_Methods@@QAE_NHH@Z
+  00a63ac0 MATCH CFontDataBank::?IsDiskFile@CFontDataBank_Methods@@QAE_NHH@Z

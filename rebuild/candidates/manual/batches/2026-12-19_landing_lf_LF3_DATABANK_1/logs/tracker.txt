@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00a5f090	split_fixable	->	agree_pdb	1	?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z
+MOVE	00a61fa0	split_fixable	->	agree_pdb	1	?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+MOVE	00a61fb0	split_unknown	->	split_fixable	2	?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+MOVE	00a635e0	split_fixable	->	agree_pdb	1	?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

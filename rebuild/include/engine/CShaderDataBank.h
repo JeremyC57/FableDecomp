@@ -33,6 +33,12 @@ class CShaderPreParser;
 #pragma pack(push, 1)
 class CShaderDataBank {
 public:
+#ifdef FABLE_RETAIL_CSHADERDATABANK_SHADERS
+    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A61FA0 / 0x00A61FB0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
+    // both PDBs (GetVertexShader, then GetPixelShader), each `return Shaders[index];` (CArray<CShaderBankEntry*> at +0x110). Declarations only.
+    class CShaderBankEntry* GetVertexShader(unsigned long index) const;                   // 0x00A61FA0
+    class CShaderBankEntry* GetPixelShader(unsigned long index) const;                    // 0x00A61FB0
+#endif
     void*             __vftable;                             // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char     _pad_0x04[0x4];                        // +0x04
     unsigned char     _pad_0x08[0x30];                       // +0x08

@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 566 landed candidate objects
+orphan check: symbol cache 566 hits, 0 compiled ($S/orphan_cache)
+  ?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z: 1 landed objects define or reference it, 1 not cleared
+  ?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z: 0 landed objects define or reference it, 0 not cleared

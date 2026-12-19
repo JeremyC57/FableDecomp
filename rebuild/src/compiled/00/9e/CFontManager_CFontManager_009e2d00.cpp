@@ -1,3 +1,4 @@
+// Leaf: ??1CFontManager@@UAE@XZ
 // CFontManager::~CFontManager() -- close bank, delete vertex buffers, and release four counted owners.
 // Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
 // Retail009e2d00 length296. No manager header; PDB four counted pointers at4/C/14/1C,

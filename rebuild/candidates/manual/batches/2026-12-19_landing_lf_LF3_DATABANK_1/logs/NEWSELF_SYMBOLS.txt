@@ -1,0 +1,4 @@
+?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+?GetVertexShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z
+?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z
+?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z

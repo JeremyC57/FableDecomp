@@ -13279,8 +13279,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AddString@CDefStringTable@@QAEJABVCCharString@@@Z	009d4f90	009d5080
 ?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z	009d1160	009d5200
 ?Draw2DLine@CRenderManager2D@@QAE_NABVC2DVector@@0ABVCRGBColour@@K@Z	009dd960	009de140
-?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635e0	009e2ba0
-?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10
 ?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z	00a040d0	009e42e0
 ?DeallocateMemory@?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAEXXZ	009e79e0	009e5250
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@U21@USSymbolEntryLess@@@Z	009e66f0	009e6d10
@@ -46159,3 +46157,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z	005455f0	00544b70
 ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	00a5fb70	00a5fc30
 ?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5daa0	00c5db40
+?PeekFontInfo@CFontDataBank@@QBEPBVCFontDataBankEntry@@K@Z	00a635e0	009e2ba0
+?PeekFontInfo@CStreamingFontDataBank@@QBEPBVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10
+?GetPixelShader@CShaderDataBank@@QBEPAVCShaderBankEntry@@K@Z	00a61fb0	00a61fb0

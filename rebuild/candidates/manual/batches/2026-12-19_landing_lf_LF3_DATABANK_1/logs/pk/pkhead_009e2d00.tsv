@@ -1,0 +1,9 @@
+# leaf ??1CFontManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@CFontBufferArray@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CFontBufferArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Release@?$CFontCountedPointer@VCFontDataBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Release@?$CFontCountedPointer@X@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Reset@?$CFontCountedPointer@VCFontDataBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CFontCountedPointer@VCFontDataBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CFontCountedPointer@X@@QAE@XZ
+EQ	EQ	009e3560	c	pickany	30	30	n	y	??_GCFontManager@@UAEPAXI@Z
