@@ -1,0 +1,1 @@
+$S/land_lf_LF4_CPRESET_1/lv/00/69/00695a00/00695a00.obj $S/land_lf_LF4_CPRESET_1/lv/00/6d/006d6260/006d6260.obj

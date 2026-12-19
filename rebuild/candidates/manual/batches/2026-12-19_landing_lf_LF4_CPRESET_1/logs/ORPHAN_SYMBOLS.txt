@@ -1,0 +1,2 @@
+?Reset@CCountedPointer_00694ef0@@QAEXPAX@Z	00695a00
+?Reset@CCountedPointer_006d6210@@QAEXPAX@Z	006d6260

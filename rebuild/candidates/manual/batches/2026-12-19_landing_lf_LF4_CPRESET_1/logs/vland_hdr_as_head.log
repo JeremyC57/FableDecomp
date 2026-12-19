@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00695a00   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  00695a00 RELOCATION_MATCH CCountedPointer<NCreatureAction::CActionEventBase>::?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006d6260   RELOCATION_MATCH PASS   Reset
+
+WINS: 1
+  006d6260 RELOCATION_MATCH CCountedPointer_006d6210::?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z

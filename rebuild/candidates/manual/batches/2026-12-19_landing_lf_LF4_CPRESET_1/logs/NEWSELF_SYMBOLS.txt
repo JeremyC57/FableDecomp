@@ -1,0 +1,2 @@
+?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z
+?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z

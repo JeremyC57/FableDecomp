@@ -1,0 +1,2 @@
+SAME	0x00695A00 new self (pickany) v 0x006946C0 (pickany): ?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z [comdat_cmp IDENTICAL]
+SAME	0x006D6260 new self (pickany) v 0x006D5D30 (pickany): ?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z [comdat_cmp IDENTICAL]

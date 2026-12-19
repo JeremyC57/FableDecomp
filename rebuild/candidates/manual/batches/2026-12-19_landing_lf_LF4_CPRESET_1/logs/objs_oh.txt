@@ -1,0 +1,1 @@
+$S/land_lf_LF4_CPRESET_1/own_head/00695a00.obj $S/land_lf_LF4_CPRESET_1/own_head/006d6260.obj

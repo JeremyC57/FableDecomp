@@ -7705,7 +7705,7 @@ address	symbol	status	leaf_given
 006956e0	?CActionEventAddObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00695710	?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z	RELOCATION_MATCH	?Alloc@CActionEventRemoveObject@NCreatureAction@@UBEPAVCActionEventBase@2@JAAVCThingCreatureBase@@AAVCGameCameraManager@@@Z
 00695760	?CActionEventRemoveObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00695a00	?Reset@CCountedPointer_00694ef0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00695a00	?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z
 00695b20	??$for_each@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@VCDispatchActionEventIfActivationFrame@NCreatureAction@@@std@@YI?AVCDispatchActionEventIfActivationFrame@NCreatureAction@@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@0V12@@Z	MATCH	for_each
 00695b70	??$make_pair@JVCCharString@@@std@@YA?AU?$pair@JVCCharString@@@0@ABJABVCCharString@@@Z	RELOCATION_MATCH	make_pair
 00695b90	??$__uninitialized_copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABU__false_type@0@@Z
@@ -8398,7 +8398,7 @@ address	symbol	status	leaf_given
 006d6110	??0CBrainOutput@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CBrainOutput@
 006d61b0	??_GCBrainOutput@@QAEPAXI@Z	RELOCATION_MATCH	??_GCBrainOutput@@QAEPAXI@Z
 006d6210	?DeleteData@?$CCountedPointer@VCBrainOutput@@@@SIXPAX@Z	RELOCATION_MATCH	DeleteData
-006d6260	?Reset@CCountedPointer_006d6210@@QAEXPAX@Z	RELOCATION_MATCH	?Reset@CCountedPointer_006d6210@@QAEXPAX@Z
+006d6260	?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCBrainOutput@@@@QAEXPAVCBrainOutput@@@Z
 006d6330	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 006d6340	?ApplyPenaltyForDeath@CTCHeroExperience_Methods@@QAEXXZ	MATCH	ApplyPenaltyForDeath
 006d6370	?IsAbleToBreakDownDoors@CTCHeroExperience@@QBE_NXZ	RELOCATION_MATCH	IsAbleToBreakDownDoors
