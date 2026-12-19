@@ -31497,3 +31497,4 @@ address	symbol	status	leaf_given
 0064fa0f	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	RELOCATION_MATCH	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z
 00401374		LIBRARY_MATCH	__matherr
 00c5daa0	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	RELOCATION_MATCH	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
+00401377		LIBRARY_MATCH	__setargv

@@ -45,3 +45,4 @@ address	name	evidence
 00ca6320	CBaseRenderer::OnWaitStart	MC3_STRMBASE_5: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ?OnWaitStart@CBaseRenderer@@UAEXXZ (lib_verify --source MATCH)
 00ca6330	CBaseRenderer::OnWaitEnd	MC3_STRMBASE_5: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ?OnWaitEnd@CBaseRenderer@@UAEXXZ (lib_verify --source MATCH)
 00401374	_matherr	missing-code hold 00401374 (MC3): msvcrt.lib(build\intel\dll_obj\merr.obj) __matherr, the default user math-error hook WinMainCRTStartup passes to __setusermatherr (lib_verify --source MATCH)
+00401377	_setargv	re-grade: msvcrt.lib(build\intel\dll_obj\dllargv.obj) __setargv called by WinMainCRTStartup (lib_verify --source MATCH); was the ?Get@T@@QAEHXZ stand-in CEngineInternalPrimitiveBase::AddChildPrimitive

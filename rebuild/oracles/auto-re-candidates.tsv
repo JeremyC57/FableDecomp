@@ -10951,7 +10951,7 @@ address	name	length	bytes
 00437490	CUserProfileManager::GetHUDAlpha	18	8a410c84c07407d981e0000000c3d94120c3
 00416047	CMainGameComponent::SignalFrameUpdate	15	c64144008b0d90aa3c01e97ac65d00
 00415fc1	CMainGameComponent::ConvertSecondsToWF	18	db0550553701d84c2404e8a08a7e00c20400
-00401377	_global::ReturnZero_ret0_00401377	3	33c0c3
+00401377	_global::_setargv	3	33c0c3
 00415e83	CMainGameComponent::OnPreDeviceReset	1	c3
 00416225	CMainGameComponent::GetCurrentServerFrame	4	8b4148c3
 00416359	CMainGameComponent::GetPPlayerInterface	4	8b4120c3

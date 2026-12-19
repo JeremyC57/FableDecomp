@@ -77105,9 +77105,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00401377'
         Module = '_global'
-        Source = '00/40/CEngineInternalPrimitiveBase_AddChildPrimitive_00401377.cpp'
-        TestSource = '00/40/CEngineInternalPrimitiveBase_AddChildPrimitive_00401377_test.cpp'
-        PassPattern = 'PASS_00401377'
+        Source = '00/40/Global_SetArgv_00401377.cpp'
+        Grade = 'toolchain_library'
     }
     [pscustomobject]@{
         Address = '00415e83'

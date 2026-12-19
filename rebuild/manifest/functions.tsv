@@ -16,7 +16,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00401356	_initterm	MSVCR71.DLL	__cdecl	void	2	void *,void *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x00401356_MSVCR71.DLL_initterm.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\global_initterm_00401356.cpp
 0040135c	__setdefaultprecision	_global	__cdecl	void	0		1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\40\0x0040135C_global_setdefaultprecision.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\Global_SetDefaultPrecision_0040135c.cpp
 0040136e	__setusermatherr	MSVCR71.DLL	unknown	undefined	0		0			discovered	boundary							
-00401377	ReturnZero_ret0_00401377	_global	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\CEngineInternalPrimitiveBase_AddChildPrimitive_00401377.cpp
+00401377	_setargv	_global	__cdecl	int	0		1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\Global_SetArgv_00401377.cpp
 0040137a	__p__commode	MSVCR71.DLL	unknown	undefined	0		0			discovered	boundary							
 00401380	__p__fmode	MSVCR71.DLL	unknown	undefined	0		0			discovered	boundary							
 00401386	__set_app_type	MSVCR71.DLL	unknown	undefined	0		0			discovered	boundary							
