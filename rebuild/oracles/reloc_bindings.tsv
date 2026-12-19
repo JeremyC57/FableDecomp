@@ -8210,10 +8210,8 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$for_each@PBVCEvent@NAnimationEvents@@VCFillEventNames@2@@std@@YI?AVCFillEventNames@NAnimationEvents@@PBVCEvent@2@0V12@@Z	006fc8e0	006f9ac0
 ?LowerBound@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z	006faf80	006f9ac0
 ??$for_each@PBVCEvent@NAnimationEvents@@VCFillEvents@2@@std@@YI?AVCFillEvents@NAnimationEvents@@PBVCEvent@2@0V12@@Z	006fce00	006f9b50
-?GameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babb4	006f9ee0
 ?GetMiscDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	0041a0a0	006f9ee0
 ?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	006f9be0	006f9ee0
-?SoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babbc	006f9ee0
 ??_7CReactionFrequencyTraits_PeriodicFrequency@@6B@	01264b7c	006fed30
 ??_7CReactionFrequencyTraits_ControlledCount@@6B@	01264b94	006ff930
 ??_7CReactionFrequencyTraits_LinearTime@@6B@	01264b64	006ff930
@@ -44246,8 +44244,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_value_0129f19c@@3MA	0129f19c	00aeaa20
 ?g_value_01399504@@3HA	01399504	00aea9f0
 ?g_value_01399514@@3MA	01399514	00aeaa50
-?g_value_013babb4@@3HA	013babb4	006f90b0
-?g_value_013babbc@@3HA	013babbc	006f90c0
 ?g_value_013d2e0c@@3PAXA	013d2e0c	00aeaa90
 ?g_value_0143bb38@@3PAXA	0143bb38	00c1beb0
 ?g_value_0143e920@@3HA	0143e920	00cd3ef0
@@ -46134,3 +46130,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z	0046cac2	0046ca94
 ??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89c5	004e8997
 ??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004e95f5	004e959d
+?PGameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babb4	006f90b0
+?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babbc	006f90c0

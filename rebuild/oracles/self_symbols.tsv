@@ -8833,8 +8833,8 @@ address	symbol	status	leaf_given
 006f8aa0	?M@C006f8aa0@@QAEPAU1@XZ	MATCH	Func_IdentityReturnArg
 006f8ea0	??$__find_if@PBVCEvent@NAnimationEvents@@VCIsEventIndexEqualTo@2@@std@@YIPBVCEvent@NAnimationEvents@@PBV12@0VCIsEventIndexEqualTo@2@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find_if@PBVCEvent@NAnimationEvents@@
 006f8fa0	??_GCCharString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
-006f90b0	_GetGlobal	RELOCATION_MATCH	_GetGlobal
-006f90c0	_GetGlobal	RELOCATION_MATCH	_GetGlobal
+006f90b0	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ	RELOCATION_MATCH	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+006f90c0	?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ	RELOCATION_MATCH	?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
 006f9130	?GetEmbeddedEventTime@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z	RELOCATION_MATCH	GetEmbeddedEventTime
 006f9240	?GetEmbeddedEventNames@CAnimationEventQuery_006f9240@@QAEXJPAX@Z	RELOCATION_MATCH	GetEmbeddedEventNames
 006f92a0	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	RELOCATION_MATCH	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+006f9ee0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006f9ee0   RELOCATION_MATCH PASS   SaveAnimationEvents
+006faa90   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006faa90   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006faa90   RELOCATION_MATCH PASS   InitialiseManagers
+006fabf0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006fabf0   RELOCATION_MATCH PASS   LoadAnimationEvents
+
+WINS: 3
+  006f9ee0 RELOCATION_MATCH NAnimationEvents::?SaveAnimationEvents@NAnimationEvents@@YIXXZ
+  006faa90 RELOCATION_MATCH NAnimationEvents::?InitialiseManagers@NAnimationEvents@@YIXABVCMeshDataBank@@@Z
+  006fabf0 RELOCATION_MATCH NAnimationEvents::?LoadAnimationEvents@NAnimationEvents@@YIX_N@Z

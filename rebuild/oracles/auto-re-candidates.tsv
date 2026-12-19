@@ -10812,7 +10812,7 @@ address	name	length	bytes
 006e0de0	CTCDParticleEmitter::Detach	5	e90bfdffff
 006e7270	CGameScriptInterface::EndFadeScreen	8	8b490ce918dad4ff
 006e7280	CGameScriptInterface::StartLetterBox	8	8b490ce918d9d4ff
-006f90b0	_global::GetGlobal_013babb4_006f90b0	6	a1b4ab3b01c3
+006f90b0	NAnimationEvents::GetGameEventManager	6	a1b4ab3b01c3
 006f90c0	NAnimationEvents::GetSoundEventManager	6	a1bcab3b01c3
 007283f0	CTCRandomAppearanceMorph::UpdateMorphSet	5	e9cbfcffff
 00733180	_global::Forward_IsCombatant_via0x24_00733180	8	8b4924e9a8f2f2ff

@@ -32,8 +32,8 @@ struct CCountedPointer {                              // sole owner here: Reset 
     CManager* Data;
     void Reset(CManager* p) { if (Data != p) { delete Data; Data = p; } }
 };
-CCountedPointer GameEventManager = { 0 };
-CCountedPointer SoundEventManager = { 0 };
+CCountedPointer PGameEventManager = { 0 };
+CCountedPointer PSoundEventManager = { 0 };
 
 const char* GetDefDir() { return "data/defs/"; }
 
@@ -42,10 +42,10 @@ void InitialiseManagers(const CMeshDataBank& bank)
     char path[128];
     std::strcpy(path, GetDefDir());
     std::strcat(path, "game_animation_events.h");
-    GameEventManager.Reset(new CManager(bank, path, true));
+    PGameEventManager.Reset(new CManager(bank, path, true));
     std::strcpy(path, GetDefDir());
     std::strcat(path, "sound_animation_events.h");
-    SoundEventManager.Reset(new CManager(bank, path, false));
+    PSoundEventManager.Reset(new CManager(bank, path, false));
 }
 
 }
@@ -56,8 +56,8 @@ int main()
     int bad = 0;
     CMeshDataBank bank1 = { 1 }, bank2 = { 2 };
     InitialiseManagers(bank1);
-    CManager* g = GameEventManager.Data;
-    CManager* s = SoundEventManager.Data;
+    CManager* g = PGameEventManager.Data;
+    CManager* s = PSoundEventManager.Data;
     if (!g || !s || g == s || g_live != 2) bad = 1;
     else {
         if (g->MeshBank != &bank1 || s->MeshBank != &bank1) bad = 2;
@@ -67,9 +67,9 @@ int main()
         if (g->DifferentToSavedCopy || s->DifferentToSavedCopy || g->ExtraFirst || s->ExtraEnd || g->ExtraDirty) bad = 6;
     }
     InitialiseManagers(bank2);                        // re-initialising replaces both managers
-    if (g_live != 2 || GameEventManager.Data->MeshBank != &bank2 || SoundEventManager.Data->MeshBank != &bank2) bad = 7;
-    GameEventManager.Reset(0);
-    SoundEventManager.Reset(0);
+    if (g_live != 2 || PGameEventManager.Data->MeshBank != &bank2 || PSoundEventManager.Data->MeshBank != &bank2) bad = 7;
+    PGameEventManager.Reset(0);
+    PSoundEventManager.Reset(0);
     if (g_live != 0) bad = 8;
     if (bad) { std::printf("006faa90_TEST FAIL\n"); return 1; }
     std::printf("006faa90_TEST PASS\n");

@@ -1,0 +1,3 @@
+# leaf ?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCManager@NAnimationEvents@@@@QBEAAVCManager@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetSoundEventManager@?A0x9b15e15d@@YAP6IAAVCManager@NAnimationEvents@@XZXZ

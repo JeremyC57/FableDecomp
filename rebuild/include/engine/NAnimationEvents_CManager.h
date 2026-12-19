@@ -16,6 +16,9 @@
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
 #include "engine/CVectorMap.h"
 #endif
+#ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
+#include "engine/CCountedPointer.h"
+#endif
 class CMeshDataBank;
 namespace NAnimationEvents {
 class CManager {
@@ -60,9 +63,21 @@ private:
     void SaveBinary(const CWideString&);
 #endif
 };
+#ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
+// LF1 opt-in (link-first, rule 3 pilot homes 16 / 17 of 20, homes 0x006F90B0 / 0x006F90C0): Ego_r.pdb 0x0071E730 / 0x0071E740 + FableWin.pdb
+// 0x023FAC20 / 0x023FAC40 ?Get{Game,Sound}EventManager@NAnimationEvents@@YIAAVCManager@1@XZ, inline in retail (SaveAnimationEvents
+// 0x006F9EE0 and 0x006FABF0 read the counted pointers' object words in place) with one out-of-line copy each, which the homes emit as
+// pick-any COMDATs. The counted-pointer globals: Ego_r.pdb 0x01010F40 / 0x01010F50 + FableWin.pdb 0x03FF2FD0 / 0x03FF3000 dynamic initializers
+// for 'PGameEventManager' / 'PSoundEventManager', and Ego_d ?P{Game,Sound}EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A.
+extern CCountedPointer<CManager> PGameEventManager;                      // 0x013BABB4
+extern CCountedPointer<CManager> PSoundEventManager;                     // 0x013BABBC
+inline CManager& FABLE_FASTCALL GetGameEventManager() { return *PGameEventManager; }     // 0x006F90B0
+inline CManager& FABLE_FASTCALL GetSoundEventManager() { return *PSoundEventManager; }   // 0x006F90C0
+#else
 #ifdef FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
 CManager& FABLE_FASTCALL GetGameEventManager();
 #endif
 CManager& FABLE_FASTCALL GetSoundEventManager();                         // 0x006F90C0
+#endif
 }
 #endif // FABLE_ENGINE_NANIMATIONEVENTS_CMANAGER_H

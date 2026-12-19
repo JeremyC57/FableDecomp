@@ -8,7 +8,7 @@
 //   0x009E9F40 (__fastcall: text ecx, the float on the stack, a in dl, b on the stack), CWideString(const wchar_t*)
 //   0x0099B6B0, NResourceDirectoryNames::GetMiscDir() 0x0041A0A0 (hidden result in ecx), operator+(const CWideString&,
 //   const CWideString&) 0x0099BE70, CManager::Load 0x006FA4E0, ~CWideString 0x0099B510.
-// Data: the counted manager pointers 0x013BABB4 (game events) / 0x013BABBC (sound events) -- descriptive names, as in
+// Data: the counted manager pointers PGameEventManager 0x013BABB4 / PSoundEventManager 0x013BABBC (Ego_r.pdb 0x01010F40 / 0x01010F50 and FableWin.pdb 0x03FF2FD0 / 0x03FF3000 name their dynamic initializers; Ego_d carves the ?P...EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A spellings), as in
 //   the landed SaveAnimationEvents.
 // Shape: per manager, `if (displayProgress) DisplayProgress("Loading ...", -1.0f, false, false);` then
 //   `GetXManager().Load(GetMiscDir() + CWideString(L"..."))`.
@@ -43,11 +43,11 @@ public:
     bool Load(const CWideString& fileName);               // 0x006FA4E0
 };
 
-extern CCountedPointer<CManager> GameEventManager;        // 0x013BABB4 (descriptive name)
-extern CCountedPointer<CManager> SoundEventManager;       // 0x013BABBC (descriptive name)
+extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
+extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
 
-inline CManager& __fastcall GetGameEventManager() { return *GameEventManager; }     // 0x006F90B0 (inlined here)
-inline CManager& __fastcall GetSoundEventManager() { return *SoundEventManager; }   // 0x006F90C0 (inlined here)
+inline CManager& __fastcall GetGameEventManager() { return *PGameEventManager; }     // 0x006F90B0 (inlined here)
+inline CManager& __fastcall GetSoundEventManager() { return *PSoundEventManager; }   // 0x006F90C0 (inlined here)
 
 void __fastcall LoadAnimationEvents(bool displayProgress)
 {

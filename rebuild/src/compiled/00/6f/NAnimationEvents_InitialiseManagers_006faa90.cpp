@@ -6,7 +6,7 @@
 // Callees: operator new 0x00BFEA1A (0x40 bytes), NResourceDirectoryNames::GetDefDir() 0x0041A080 (hidden result in ecx),
 //   operator+(const CWideString&, const wchar_t*) 0x0099BF30, CSymbolMap::CSymbolMap 0x009E5200, CSymbolMap::LoadFromFile
 //   0x009E5C90, CCountedPointer<CManager>::Reset(CManager*) 0x006FD460, ~CWideString 0x0099B510.
-// Data: the counted manager pointers 0x013BABB4 (game events) / 0x013BABBC (sound events) -- descriptive names, as in
+// Data: the counted manager pointers PGameEventManager 0x013BABB4 / PSoundEventManager 0x013BABBC (Ego_r.pdb 0x01010F40 / 0x01010F50 and FableWin.pdb 0x03FF2FD0 / 0x03FF3000 name their dynamic initializers; Ego_d carves the ?P...EventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A spellings), as in
 //   the landed Save/LoadAnimationEvents; CManager vtable 0x01264974.
 // Layout: retail NAnimationEvents::CManager (0x40 bytes): vptr, the mesh bank +4, EventSymbolMap +8 (CSymbolMap, 0x24),
 //   AnimToExtraEventsMap +0x2c (CVectorMap: 12-byte vector, comparator +0x38, Dirty +0x39), DifferentToSavedCopy +0x3c,
@@ -64,12 +64,12 @@ public:
     bool UseEmbeddedEvents;                               // +0x3d
 };
 
-extern CCountedPointer<CManager> GameEventManager;        // 0x013BABB4 (descriptive name)
-extern CCountedPointer<CManager> SoundEventManager;       // 0x013BABBC (descriptive name)
+extern CCountedPointer<CManager> PGameEventManager;        // 0x013BABB4 (Ego_r / FableWin dynamic initializer, Ego_d ?PGameEventManager@NAnimationEvents@@3V...)
+extern CCountedPointer<CManager> PSoundEventManager;       // 0x013BABBC (Ego_r / FableWin dynamic initializer, Ego_d ?PSoundEventManager@NAnimationEvents@@3V...)
 
 void __fastcall InitialiseManagers(const CMeshDataBank& bank)
 {
-    GameEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"game_animation_events.h", true));
-    SoundEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"sound_animation_events.h", false));
+    PGameEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"game_animation_events.h", true));
+    PSoundEventManager.Reset(new CManager(bank, NResourceDirectoryNames::GetDefDir() + L"sound_animation_events.h", false));
 }
 }

@@ -1,0 +1,4 @@
+?GameEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babb4
+?SoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A	013babbc
+?g_value_013babb4@@3HA	013babb4
+?g_value_013babbc@@3HA	013babbc

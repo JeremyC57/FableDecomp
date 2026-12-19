@@ -53,11 +53,11 @@ void CManager::Save(const CWideString& fileName)
     SaveOrder = ++gSaves;
 }
 
-CCountedPointer<CManager> GameEventManager;
-CCountedPointer<CManager> SoundEventManager;
+CCountedPointer<CManager> PGameEventManager;
+CCountedPointer<CManager> PSoundEventManager;
 
-inline CManager& GetGameEventManager() { return *GameEventManager; }
-inline CManager& GetSoundEventManager() { return *SoundEventManager; }
+inline CManager& GetGameEventManager() { return *PGameEventManager; }
+inline CManager& GetSoundEventManager() { return *PSoundEventManager; }
 
 void SaveAnimationEvents()
 {
@@ -71,8 +71,8 @@ int main()
     NAnimationEvents::CManager game, sound;
     game.Saved[0] = sound.Saved[0] = 0;
     game.SaveOrder = sound.SaveOrder = 0;
-    NAnimationEvents::GameEventManager.Data = &game;
-    NAnimationEvents::SoundEventManager.Data = &sound;
+    NAnimationEvents::PGameEventManager.Data = &game;
+    NAnimationEvents::PSoundEventManager.Data = &sound;
     NAnimationEvents::SaveAnimationEvents();
     int ok = !std::strcmp(game.Saved, "Data\\Misc\\game_animation_events.txt") &&
              !std::strcmp(sound.Saved, "Data\\Misc\\sound_animation_events.txt") && game.SaveOrder == 1 && sound.SaveOrder == 2 &&

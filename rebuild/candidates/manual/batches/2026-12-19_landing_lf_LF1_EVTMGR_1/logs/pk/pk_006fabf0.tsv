@@ -1,0 +1,4 @@
+# leaf ?LoadAnimationEvents@NAnimationEvents@@YIX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCManager@NAnimationEvents@@@@QBEAAVCManager@NAnimationEvents@@XZ
+EQ	EQ	006f90b0	b,c	pickany	6	6	n	n	?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+EQ	EQ	006f90c0	b,c	pickany	6	6	n	n	?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
