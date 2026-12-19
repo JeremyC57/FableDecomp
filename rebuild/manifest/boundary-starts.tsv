@@ -678,3 +678,6 @@ address	module	name	length	evidence
 00c5d720	_global	WaveOutProc	45	MC3_CALLBACK_1: code pointer passed by the landed 0x00C5D7F0 CAudioWaveOut::Initialize (waveOutOpen CALLBACK_FUNCTION); 45 bytes to the ret, then int3 padding / the next start
 00c5e330	CSalOutputKS	NotifyProc	96	MC3_CALLBACK_1: code pointer passed by the landed 0x00C5E650 CSalOutputKS::CreateBuffer (notify thread); 96 bytes to the ret, then int3 padding / the next start
 00ca6f80	_global	EndOfStreamTimer	12	MC3_CALLBACK_1: code pointer passed by the landed 0x00CA6F90 CBaseRenderer::SendEndOfStream (timeSetEvent); 12 bytes to the ret, then int3 padding / the next start
+00c5e220	_global	dsEnumDevices	126	MC3_CALLBACK_2: code pointer stored by the landed 0x00C5E4E0 CSalOutputKS::Create (DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA::Callback); 126 bytes to the ret, then int3 padding / the next start
+00cb25f0	_global	SendCompString	115	MC3_CALLBACK_2: code pointer stored by the landed 0x00CB5180 ImeUi_Initialize (_SendCompString hook, Unicode window); 115 bytes to the ret, then int3 padding / the next start
+00cb2230	_global	SendCompString_Ansi	209	MC3_CALLBACK_2: code pointer stored by the landed 0x00CB5180 ImeUi_Initialize (_SendCompString hook, ANSI window); 209 bytes to the ret, then int3 padding / the next start

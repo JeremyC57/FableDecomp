@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/c5/global_dsEnumDevices_00c5e220.cpp: new local class DeviceDescription (no shared header)
+NOTE	rebuild/src/compiled/00/c5/global_dsEnumDevices_00c5e220.cpp: new local class _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA (no shared header)
+NOTE	rebuild/tests/00/c5/global_dsEnumDevices_00c5e220_test.cpp: new local class Ctx (no shared header)
+NOTE	rebuild/tests/00/c5/global_dsEnumDevices_00c5e220_test.cpp: new local class Desc (no shared header)
+NOTE	rebuild/tests/00/c5/global_dsEnumDevices_00c5e220_test.cpp: new local class G (no shared header)
+NOTE	rebuild/src/compiled/00/cb/global_SendCompString_00cb25f0.cpp: new local class HWND__ (no shared header)
+NOTE	rebuild/src/compiled/00/cb/global_SendCompStringAnsi_00cb2230.cpp: new local class HWND__ (no shared header)

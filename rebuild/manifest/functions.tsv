@@ -58807,3 +58807,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5d720	_global::WaveOutProc	_global	unknown	undefined	0		0			discovered	function_partition							
 00c5e330	CSalOutputKS::NotifyProc	CSalOutputKS	unknown	undefined	0		0			discovered	function_partition							
 00ca6f80	_global::EndOfStreamTimer	_global	unknown	undefined	0		0			discovered	function_partition							
+00c5e220	_global::dsEnumDevices	_global	unknown	undefined	0		0			discovered	function_partition							
+00cb25f0	_global::SendCompString	_global	unknown	undefined	0		0			discovered	function_partition							
+00cb2230	_global::SendCompString_Ansi	_global	unknown	undefined	0		0			discovered	function_partition							

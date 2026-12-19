@@ -415707,6 +415707,29 @@ $catalog = @(
         TestSource = '00/ca/global_EndOfStreamTimer_00ca6f80_test.cpp'
         PassPattern = '00ca6f80_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c5e220'
+        Module = '_global'
+        Source = '00/c5/global_dsEnumDevices_00c5e220.cpp'
+        TestSource = '00/c5/global_dsEnumDevices_00c5e220_test.cpp'
+        PassPattern = '00c5e220_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cb25f0'
+        Module = '_global'
+        Source = '00/cb/global_SendCompString_00cb25f0.cpp'
+        TestSource = '00/cb/global_SendCompString_00cb25f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00cb25f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cb2230'
+        Module = '_global'
+        Source = '00/cb/global_SendCompStringAnsi_00cb2230.cpp'
+        TestSource = '00/cb/global_SendCompStringAnsi_00cb2230_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00cb2230_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

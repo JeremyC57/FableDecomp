@@ -1,0 +1,4 @@
+address	name	evidence
+00c5e220	_global::dsEnumDevices	MC3_CALLBACK_2: code pointer stored by the landed 0x00C5E4E0 CSalOutputKS::Create (DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA::Callback); ?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z (descriptive)
+00cb25f0	_global::SendCompString	MC3_CALLBACK_2: code pointer stored by the landed 0x00CB5180 ImeUi_Initialize (_SendCompString hook, Unicode window); ?SendCompString@@YIXXZ (Ego_r + FableWin name, undecorated static)
+00cb2230	_global::SendCompString_Ansi	MC3_CALLBACK_2: code pointer stored by the landed 0x00CB5180 ImeUi_Initialize (_SendCompString hook, ANSI window); ?SendCompString_Ansi@@YIXXZ (descriptive)

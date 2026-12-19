@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c5e220   RELOCATION_MATCH PASS   dsEnumDevices
+00cb25f0   RELOCATION_MATCH PASS   SendCompString
+00cb2230   RELOCATION_MATCH PASS   SendCompString_Ansi
+
+WINS: 3
+  00c5e220 RELOCATION_MATCH _global::?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
+  00cb25f0 RELOCATION_MATCH _global::?SendCompString@@YIXXZ
+  00cb2230 RELOCATION_MATCH _global::?SendCompString_Ansi@@YIXXZ

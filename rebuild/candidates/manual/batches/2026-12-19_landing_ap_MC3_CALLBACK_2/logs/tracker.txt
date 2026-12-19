@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00c5e220	agree_unverified	->	agree_descriptive	1	?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
+MOVE	00cb2230	agree_unverified	->	agree_descriptive	1	?SendCompString_Ansi@@YIXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
