@@ -1,0 +1,7 @@
+selection	1	2	DIFF
+size	18	18	same
+value	0	0	same
+bytes	8caabb9b490ea1d069d71a8d6d9663a551b458c4	8caabb9b490ea1d069d71a8d6d9663a551b458c4	same
+relocs	1	1	same
+  reloc	+8	type 6	?NullString@CScriptThing@@1VCCharString@@A
+DIFFERENT

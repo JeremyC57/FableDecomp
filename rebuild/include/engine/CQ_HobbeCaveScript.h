@@ -207,6 +207,24 @@ protected:
     bool WaitingOutside;                                                 // +0x24
 };
 #endif
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CNYMPH_MAIN
+// Retail opt-in (MC2_NY_1, row 0x00D93C30 CNymph::Main): Ego_r.pdb CNymph (32 bytes = the landed Alloc 0x00D8FE30 new size):
+//   ParentClass +0x14 (pointer), PMasterData +0x18, AttackWarning +0x1C. Retail vtable 0x012D5A00 stored by the Alloc: 0 scalar deleting
+//   dtor 0x00D8FF80, 1 Main 0x00D93C30, 2 Init 0x00D8FEE0, 3 GetParentScript 0x00D8FED0, 4 CEntityScriptBase::OnPersist 0x00CDEBC0,
+//   5 OnPredicateFail 0x00D8FEF0 (Ego_r.pdb / FableWin.pdb ?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ: private). Declarations only.
+class CQ_HobbeCaveScript::CNymph : public CEntityScriptBase {
+private:
+    virtual void Main();                                                 // slot 1  0x00D93C30
+    virtual void Init();                                                 // slot 2  0x00D8FEE0
+    virtual void OnPredicateFail();                                      // slot 5  0x00D8FEF0
+public:
+    CQ_SunnyvaleMasterData* GetMasterData() { return PMasterData; }      // FableWin.pdb 0x037CBE30 (inline in retail)
+protected:
+    CQ_HobbeCaveScript* ParentClass;                                     // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    bool AttackWarning;                                                  // +0x1C
+};
+#endif
 }
 FABLE_STATIC_ASSERT_AT(170, sizeof(NScript::CQ_HobbeCaveScript) == 0x78);
 #ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_HOBBEROAMING
@@ -221,6 +239,9 @@ FABLE_STATIC_ASSERT_AT(179, sizeof(NScript::CQ_HobbeCaveScript::CHobbeSpawn) == 
 #endif
 #ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CGRANNY_MAIN
 FABLE_STATIC_ASSERT_AT(182, sizeof(NScript::CQ_HobbeCaveScript::CGranny) == 0x28);
+#endif
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CNYMPH_MAIN
+FABLE_STATIC_ASSERT_AT(244, sizeof(NScript::CQ_HobbeCaveScript::CNymph) == 0x20);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeCaveScriptCNymph_Main_00d93c30_test.cpp: new local class Nymph (no shared header)

@@ -1,0 +1,1 @@
+NEXTFIX	00d93c30 (pickany) v 0x004AA8B0 (strong): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [identical to the NODUPLICATES home; its selection fix is the next kit (HOME_FIX_NEXT.txt)]

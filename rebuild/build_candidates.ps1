@@ -416833,6 +416833,13 @@ $catalog = @(
         TestSource = '00/e2/NScriptCQREscortTraderScriptCTraderToEscort_Main_00e20600_test.cpp'
         PassPattern = '00e20600_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d93c30'
+        Module = 'NScript::CQ_HobbeCaveScript::CNymph'
+        Source = '00/d9/NScriptCQHobbeCaveScriptCNymph_Main_00d93c30.cpp'
+        TestSource = '00/d9/NScriptCQHobbeCaveScriptCNymph_Main_00d93c30_test.cpp'
+        PassPattern = '00d93c30_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

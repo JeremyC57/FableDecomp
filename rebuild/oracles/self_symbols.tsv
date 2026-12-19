@@ -31536,3 +31536,4 @@ address	symbol	status	leaf_given
 00e24c80	??1CQR_EscortTraderScript@NScript@@UAE@XZ	RELOCATION_MATCH	??1CQR_EscortTraderScript@NScript@@UAE@XZ
 00e1e860	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTraderToEscort@CQR_EscortTraderScript@NScript@@UAEPAXI@Z
 00e1ee10	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAttackingBandit@CQR_EscortTraderScript@NScript@@UAEPAXI@Z
+00d93c30	?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ

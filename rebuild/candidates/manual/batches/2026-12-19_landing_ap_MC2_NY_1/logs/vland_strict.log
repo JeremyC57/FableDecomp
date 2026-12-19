@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d93c30   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d93c30 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CNymph::?Main@CNymph@CQ_HobbeCaveScript@NScript@@EAEXXZ
