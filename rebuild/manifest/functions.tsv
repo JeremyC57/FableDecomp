@@ -58929,3 +58929,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0065d2df	CCountedPointer<CVillageTaskCarryCrate>::DeleteData	CCountedPointer<CVillageTaskCarryCrate>	unknown	undefined	0		0			discovered	function_partition							
 00d93c30	NScript::CQ_HobbeCaveScript::CNymph::Main	NScript::CQ_HobbeCaveScript::CNymph	unknown	undefined	0		0			discovered	function_partition							
 00f22d80	NScript::CQ_ArenaScript::CWhisperAlly::Main	NScript::CQ_ArenaScript::CWhisperAlly	unknown	undefined	0		0			discovered	function_partition							
+00dbe890	NScript::CQ_NewOakValeIntroScript::WatchBarrels	NScript::CQ_NewOakValeIntroScript	unknown	undefined	0		0			discovered	function_partition							

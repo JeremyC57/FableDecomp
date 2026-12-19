@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00dbe890   RELOCATION_MATCH PASS   WatchBarrels
+
+WINS: 1
+  00dbe890 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::?WatchBarrels@CQ_NewOakValeIntroScript@NScript@@QAEXXZ

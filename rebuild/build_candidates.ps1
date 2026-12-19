@@ -416847,6 +416847,13 @@ $catalog = @(
         TestSource = '00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80_test.cpp'
         PassPattern = '00f22d80_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00dbe890'
+        Module = 'NScript::CQ_NewOakValeIntroScript'
+        Source = '00/db/NScriptCQNewOakValeIntroScript_WatchBarrels_00dbe890.cpp'
+        TestSource = '00/db/NScriptCQNewOakValeIntroScript_WatchBarrels_00dbe890_test.cpp'
+        PassPattern = '00dbe890_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

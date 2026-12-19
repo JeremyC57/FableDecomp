@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/db/NScriptCQNewOakValeIntroScript_WatchBarrels_00dbe890_test.cpp: new local class Watch (no shared header)
