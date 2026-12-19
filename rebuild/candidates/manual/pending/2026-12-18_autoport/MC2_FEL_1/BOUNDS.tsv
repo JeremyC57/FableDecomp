@@ -1,0 +1,2 @@
+start	length	name	evidence
+0054d170	1259	NUISystem::CFrontEndList::AddScrollingChildAndSetOffsets	MC2_FEL_1: CFrontEndList vtable 0x01249224 slot 152 (0x01249484); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
