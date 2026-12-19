@@ -1,0 +1,3 @@
+??_7CEntityScriptBase@@6B@ retail vftable not found
+??_7CLostTraderBrother@CV_LostTraderScript@NScript@@6B@ retail vftable not found
+GATE2 BAD

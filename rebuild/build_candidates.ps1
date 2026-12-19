@@ -415490,6 +415490,132 @@ $catalog = @(
         TestSource = '00/40/NUISystemCIME_CallbackOnChar_00404f00_test.cpp'
         PassPattern = '00404f00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d0b2d0'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CCROWDBANDITS'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCCROWDBANDITS_Alloc_00d0b2d0.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCCROWDBANDITS_Alloc_00d0b2d0_test.cpp'
+        PassPattern = '00d0b2d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d0b370'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CCROWDBANDITS'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCCROWDBANDITS_GetParentScript_00d0b370.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCCROWDBANDITS_GetParentScript_00d0b370_test.cpp'
+        PassPattern = '00d0b370_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d0b380'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CCROWDBANDITS'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCCROWDBANDITS_OnPredicateFail_00d0b380.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCCROWDBANDITS_OnPredicateFail_00d0b380_test.cpp'
+        PassPattern = '00d0b380_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d407c0'
+        Module = 'NScript::CQ_GuildTrainingScript::CSpeedFriend'
+        Source = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_Alloc_00d407c0.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_Alloc_00d407c0_test.cpp'
+        PassPattern = '00d407c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d40860'
+        Module = 'NScript::CQ_GuildTrainingScript::CSpeedFriend'
+        Source = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_GetParentScript_00d40860.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_GetParentScript_00d40860_test.cpp'
+        PassPattern = '00d40860_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d40870'
+        Module = 'NScript::CQ_GuildTrainingScript::CSpeedFriend'
+        Source = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_Init_00d40870.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_Init_00d40870_test.cpp'
+        PassPattern = '00d40870_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d40880'
+        Module = 'NScript::CQ_GuildTrainingScript::CSpeedFriend'
+        Source = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_OnPredicateFail_00d40880.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScriptCSpeedFriend_OnPredicateFail_00d40880_test.cpp'
+        PassPattern = '00d40880_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5b2d0'
+        Module = 'NScript::CV_BeggarAndChildScript::CBeggarBully'
+        Source = '00/e5/NScriptCVBeggarAndChildScriptCBeggarBully_Alloc_00e5b2d0.cpp'
+        TestSource = '00/e5/NScriptCVBeggarAndChildScriptCBeggarBully_Alloc_00e5b2d0_test.cpp'
+        PassPattern = '00e5b2d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5b370'
+        Module = 'NScript::CV_BeggarAndChildScript::CBeggarBully'
+        Source = '00/e5/NScriptCVBeggarAndChildScriptCBeggarBully_GetParentScript_00e5b370.cpp'
+        TestSource = '00/e5/NScriptCVBeggarAndChildScriptCBeggarBully_GetParentScript_00e5b370_test.cpp'
+        PassPattern = '00e5b370_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5b380'
+        Module = 'NScript::CV_BeggarAndChildScript::CBeggarBully'
+        Source = '00/e5/NScriptCVBeggarAndChildScriptCBeggarBully_Init_00e5b380.cpp'
+        TestSource = '00/e5/NScriptCVBeggarAndChildScriptCBeggarBully_Init_00e5b380_test.cpp'
+        PassPattern = '00e5b380_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ea4ff0'
+        Module = 'NScript::CV_LostTraderScript::CLostTraderBrother'
+        Source = '00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Alloc_00ea4ff0.cpp'
+        TestSource = '00/ea/NScriptCVLostTraderScriptCLostTraderBrother_Alloc_00ea4ff0_test.cpp'
+        PassPattern = '00ea4ff0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ea5090'
+        Module = 'NScript::CV_LostTraderScript::CLostTraderBrother'
+        Source = '00/ea/NScriptCVLostTraderScriptCLostTraderBrother_GetParentScript_00ea5090.cpp'
+        TestSource = '00/ea/NScriptCVLostTraderScriptCLostTraderBrother_GetParentScript_00ea5090_test.cpp'
+        PassPattern = '00ea5090_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ecc960'
+        Module = 'NScript::CV_SickChildScript::CTalkingTrader2'
+        Source = '00/ec/NScriptCVSickChildScriptCTalkingTrader2_Alloc_00ecc960.cpp'
+        TestSource = '00/ec/NScriptCVSickChildScriptCTalkingTrader2_Alloc_00ecc960_test.cpp'
+        PassPattern = '00ecc960_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ecca00'
+        Module = 'NScript::CV_SickChildScript::CTalkingTrader2'
+        Source = '00/ec/NScriptCVSickChildScriptCTalkingTrader2_GetParentScript_00ecca00.cpp'
+        TestSource = '00/ec/NScriptCVSickChildScriptCTalkingTrader2_GetParentScript_00ecca00_test.cpp'
+        PassPattern = '00ecca00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed16e0'
+        Module = 'NScript::CV_SingingStonesScript::CManWithDoorName'
+        Source = '00/ed/NScriptCVSingingStonesScriptCManWithDoorName_Alloc_00ed16e0.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScriptCManWithDoorName_Alloc_00ed16e0_test.cpp'
+        PassPattern = '00ed16e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed1780'
+        Module = 'NScript::CV_SingingStonesScript::CManWithDoorName'
+        Source = '00/ed/NScriptCVSingingStonesScriptCManWithDoorName_GetParentScript_00ed1780.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScriptCManWithDoorName_GetParentScript_00ed1780_test.cpp'
+        PassPattern = '00ed1780_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed1790'
+        Module = 'NScript::CV_SingingStonesScript::CManWithDoorName'
+        Source = '00/ed/NScriptCVSingingStonesScriptCManWithDoorName_Init_00ed1790.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScriptCManWithDoorName_Init_00ed1790_test.cpp'
+        PassPattern = '00ed1790_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed39a0'
+        Module = 'NScript::CV_SingingStonesScript'
+        Source = '00/ed/NScriptCVSingingStonesScript_Alloc_00ed39a0.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScript_Alloc_00ed39a0_test.cpp'
+        PassPattern = '00ed39a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,20 @@
+moves 17 expected 17
+
+MOVE	00d0b370	-	->	agree_pdb	1	?GetParentScript@CCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+MOVE	00d0b380	-	->	agree_pdb	1	?OnPredicateFail@CCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+MOVE	00d40860	-	->	agree_pdb	1	?GetParentScript@CSpeedFriend@CQ_GuildTrainingScript@NScript@@UBEPAVCScriptBase@@XZ
+MOVE	00d40870	-	->	agree_pdb	1	?Init@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ
+MOVE	00d40880	-	->	agree_pdb	1	?OnPredicateFail@CSpeedFriend@CQ_GuildTrainingScript@NScript@@EAEXXZ
+MOVE	00e5b370	-	->	agree_pdb	1	?GetParentScript@CBeggarBully@CV_BeggarAndChildScript@NScript@@UBEPAVCScriptBase@@XZ
+MOVE	00e5b380	-	->	agree_pdb	1	?Init@CBeggarBully@CV_BeggarAndChildScript@NScript@@EAEXXZ
+MOVE	00ea5090	-	->	agree_pdb	1	?GetParentScript@CLostTraderBrother@CV_LostTraderScript@NScript@@UBEPAVCScriptBase@@XZ
+MOVE	00ecca00	-	->	agree_pdb	1	?GetParentScript@CTalkingTrader2@CV_SickChildScript@NScript@@UBEPAVCScriptBase@@XZ
+MOVE	00ed1780	-	->	agree_pdb	1	?GetParentScript@CManWithDoorName@CV_SingingStonesScript@NScript@@UBEPAVCScriptBase@@XZ
+MOVE	00ed1790	-	->	agree_pdb	1	?Init@CManWithDoorName@CV_SingingStonesScript@NScript@@EAEXXZ
+MOVE	012c95f0	-	->	agree_pdb	1	
+MOVE	012cdf28	-	->	agree_pdb	1	
+MOVE	012e6c1c	-	->	agree_pdb	1	
+MOVE	012ee034	-	->	agree_pdb	1	
+MOVE	012f2348	-	->	agree_pdb	1	
+MOVE	012f2c98	-	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

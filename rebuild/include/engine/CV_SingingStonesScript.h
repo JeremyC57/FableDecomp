@@ -37,6 +37,13 @@ public:
     bool DoorManAttackedByHero;                                          // +0x99
     bool DoorManHasBribe;                                                // +0x9a
     bool DoorManComplete;                                                // +0x9b
+#ifdef FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_ALLOC
+    // MC3_ENTITY_1 opt-in (add-only, row 0x00ED39A0): the script factory Ego_r.pdb + FableWin.pdb
+    //   ?Alloc@CV_SingingStonesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z and the ctor it
+    //   calls, the landed ??0CV_SingingStonesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z 0x00ED0E60. Declarations only.
+    CV_SingingStonesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);                       // 0x00ED0E60
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00ED39A0
+#endif
 #ifdef FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORSPOKENTODEMONDOORS
     // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForSpokenToDemonDoors@CV_SingingStonesScript@NScript@@QAEXXZ. Declaration only.
     void WatchForSpokenToDemonDoors();                                   // 0x00ED13B0

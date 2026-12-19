@@ -51,6 +51,17 @@ public:
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_LostTraderScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
+#ifdef FABLE_RETAIL_CV_LOSTTRADERSCRIPT_BROTHER_ENTITY
+        // MC3_ENTITY_1 opt-in (add-only, Alloc 0x00EA4FF0): FableWin.pdb ??0CLostTraderBrother@CV_LostTraderScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        //   (no retail address: Alloc expands it) and the private overrides of entity vtable 0x012EE034 (read from retail .rdata): 2 Init
+        //   0x00EA50A0, 4 OnPersist 0x00EA5990, 5 OnPredicateFail 0x00EA50E0 (Ego_r.pdb + FableWin.pdb ?Init / ?OnPersist / ?OnPredicateFail@
+        //   CLostTraderBrother@CV_LostTraderScript@NScript@@EAE..., all landed rows). Declarations only.
+        CLostTraderBrother(CV_LostTraderScript& parent, CScriptDataBase* data, const CScriptThing& me);
+    private:
+        virtual void Init();                                             // 0x00EA50A0
+        virtual void OnPersist(CPersistContext&);                        // 0x00EA5990
+        virtual void OnPredicateFail();                                  // 0x00EA50E0
+#endif
     private:
         virtual void Main();
     protected:
@@ -94,5 +105,5 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_LostTraderScript) == 0x58);
+FABLE_STATIC_ASSERT_AT(97, sizeof(NScript::CV_LostTraderScript) == 0x58);
 #endif

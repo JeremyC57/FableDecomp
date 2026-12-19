@@ -46154,3 +46154,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Callback_DrawRect@CIME@NUISystem@@SIXHHHHK@Z	00404d50	00405650
 ?Callback_OnChar@CIME@NUISystem@@SIX_W@Z	00404f00	00405650
 ?Callback_free@CIME@NUISystem@@SIXPAX@Z	00404a70	00405650
+??_7CCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@6B@	012c95f0	00d0b2d0
+??_7CSpeedFriend@CQ_GuildTrainingScript@NScript@@6B@	012cdf28	00d407c0
+??_7CBeggarBully@CV_BeggarAndChildScript@NScript@@6B@	012e6c1c	00e5b2d0
+??_7CLostTraderBrother@CV_LostTraderScript@NScript@@6B@	012ee034	00ea4ff0
+??_7CTalkingTrader2@CV_SickChildScript@NScript@@6B@	012f2348	00ecc960
+??_7CManWithDoorName@CV_SingingStonesScript@NScript@@6B@	012f2c98	00ed16e0
