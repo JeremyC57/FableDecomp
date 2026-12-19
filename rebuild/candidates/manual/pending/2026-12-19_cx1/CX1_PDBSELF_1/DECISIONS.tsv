@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+005bc4cb	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	pdb	Ego_r.pdb 0x0061F351 + FableWin.pdb 0x02368B5D; both PDBs place it right after GetBuildingThing, as retail does (0x005BC4C4 then 0x005BC4CB); writes pBuildingThing +0xB8; Codex CXD_C10_InventoryMaps_1 re-checked	CODEX
+006bf890	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	pdb	Ego_r.pdb 0x006F7A30 + FableWin.pdb 0x024B30A0; reads CBuyableHouseDef::InitiallyEmpty (+0x26) through PDef (+0x0C); caller 0x0072F9E0 calls it on interface 0xD5 (buyable house); Codex CXD_C10_GameAndEngineMethods_1 re-checked	CODEX
+007eabe0	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	pdb	Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030; returns CActionUseDef::SnapToActionPoint (+0x2C) through PActionUseDef (+0x0C); Codex CXD_D12_NPCData_1 re-checked	CODEX

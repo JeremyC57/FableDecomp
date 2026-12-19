@@ -1,0 +1,3 @@
+005bc4cb	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	MATCH	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
+006bf890	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	MATCH	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
+007eabe0	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	MATCH	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ

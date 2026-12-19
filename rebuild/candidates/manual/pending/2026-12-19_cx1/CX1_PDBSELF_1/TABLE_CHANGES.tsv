@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?CanBeUsedFromDummy@CTCActionUse@@QBE_NXZ	007eabe0	0069fce0	respell_batch CX1_PDBSELF_1: every binder of this spelling is respelt (0069fce0)
+delete	?IsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890	0072f9e0	respell_batch CX1_PDBSELF_1: every binder of this spelling is respelt (0072f9e0)
+delete	?SetCurrentShop@CTCShoppingComponent@@QAEXPAVCThing@@@Z	005bc4cb	00773b20	respell_batch CX1_PDBSELF_1: every binder of this spelling is respelt (00773b20)
+add	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	005bc4cb	005bc4cb	respell_batch CX1_PDBSELF_1: the PDB spelling, bound by 005bc4cb
+add	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	007eabe0	0069fce0	respell_batch CX1_PDBSELF_1: the PDB spelling, bound by 0069fce0
+add	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890	006bf890	respell_batch CX1_PDBSELF_1: the PDB spelling, bound by 006bf890

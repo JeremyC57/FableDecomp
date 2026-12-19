@@ -1,0 +1,8 @@
+address	leaf
+005bc4cb	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
+0069fce0	?FrameUpdate@CCreatureAction_UseObject@@UAEXXZ
+006bf890	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
+0072f9e0	?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
+00773b20	?OpenShoppingInterface@CTCShop@@QAEXXZ
+007eabe0	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ
+007eb110	?OnActionUse@CTCActionUsePickUp@@UAEXAAVCThing@@@Z

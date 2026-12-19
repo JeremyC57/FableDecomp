@@ -1,0 +1,3 @@
+symbol	reason
+?CanBeUsedFromDummy@CTCActionUse@@QBE_NXZ	respell_batch: the text census greps `CTCActionUse::CanBeUsedFromDummy`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007EABE0
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	respell_batch: the text census greps `CTCShotDefinitionBase::CanBeHitByMeleeStrike`, which also matches 10 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x006BF890

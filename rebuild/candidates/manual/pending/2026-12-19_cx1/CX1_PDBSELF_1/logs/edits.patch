@@ -1,0 +1,321 @@
+diff --git a/rebuild/include/engine/CTCActionUseBase.h b/rebuild/include/engine/CTCActionUseBase.h
+index 0b0640e1e7..a97fbd50e7 100644
+--- a/rebuild/include/engine/CTCActionUseBase.h
++++ b/rebuild/include/engine/CTCActionUseBase.h
+@@ -52,6 +52,13 @@ public:
+     // PActionUseDef, `add esi,0Ch ; push esi`). Declaration only: no layout change.
+     virtual void OnCreate();                                             // slot 4 0x007EAC10
+ #endif
++#ifdef FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT
++    // CX1 link-first opt-in (2026-12-19, row 0x007EABE0): Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030
++    // ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ, out of line in retail at 0x007EABE0 (`mov eax,[ecx+0Ch] ; mov al,[eax+2Ch]`:
++    // PActionUseDef->SnapToActionPoint; called by 0x0069FCE0). Declaration only.
++public:
++    bool SnapsToActionPoint() const;                                     // 0x007EABE0
++#endif
+ private:
+     CDefPointer<const CActionUseDef> PActionUseDef;                      // +0x0c
+     bool Usable;                                                         // +0x10
+diff --git a/rebuild/include/engine/CTCBuyableHouse.h b/rebuild/include/engine/CTCBuyableHouse.h
+index 7071b864d3..e99c0a6c1e 100644
+--- a/rebuild/include/engine/CTCBuyableHouse.h
++++ b/rebuild/include/engine/CTCBuyableHouse.h
+@@ -39,6 +39,12 @@ public:
+     // row; reloc_bindings binds the same symbol from 0x0082ACD0). Declaration only.
+     bool IsForSale() const;                                  // 0x006BF960
+ #endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETISINITIALLYEMPTY
++    // CX1 link-first opt-in (2026-12-19, row 0x006BF890): Ego_r.pdb 0x006F7A30 + FableWin.pdb 0x024B30A0
++    // ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ, out of line in retail at 0x006BF890 (`mov eax,[ecx+0Ch] ; mov al,[eax+26h]`:
++    // PDef->InitiallyEmpty; called twice by 0x0072F9E0). Declaration only.
++    bool GetIsInitiallyEmpty() const;                        // 0x006BF890
++#endif
+ #ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETPDEF
+     // Nested opt-in (wfE10-14, row 0x00502E90 CWorldMap::PopulateRegionWithVillagers): Ego_r.pdb / FableWin.pdb
+     // ?GetPDef@CTCBuyableHouse@@QBE?AV?$CDefPointer@$$CBVCBuyableHouseDef@@@@XZ, inline (retail 0x005033F4 copies PDef +0x0C into a
+diff --git a/rebuild/include/engine/NInventory_CTCInventoryBase.h b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+index 336eff434b..df5016d46a 100644
+--- a/rebuild/include/engine/NInventory_CTCInventoryBase.h
++++ b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+@@ -463,6 +463,12 @@ public:
+  // ?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ, out of line in retail at 0x005BC4C4 (`mov eax,[ecx+0B8h]`:
+  // pBuildingThing). The landed spellings GetShopThing / GetTradingThing / GetOwner for that address are propagated (NAME_FIXES).
+  CThing* GetBuildingThing() const;                                   // 0x005BC4C4
++#ifdef FABLE_RETAIL_CTCINVENTORYBASE_SETBUILDINGTHING
++ // CX1 link-first opt-in (2026-12-19, row 0x005BC4CB): Ego_r.pdb 0x0061F351 + FableWin.pdb 0x02368B5D
++ // ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z, out of line in retail right after GetBuildingThing
++ // (`mov eax,[esp+4] ; mov [ecx+0B8h],eax ; ret 4`: pBuildingThing). Declaration only.
++ void SetBuildingThing(CThing* thing);                                // 0x005BC4CB
++#endif
+  // Also chunk 867 (0x005A8C66): ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  // (0x005BF482): every owned (itemDefIndex, count) pair, the list the special-shop screens build their buy columns from.
+  void GetAllItems(std::vector<std::pair<long, long> >& items) const;
+diff --git a/rebuild/src/compiled/00/5b/CObservable_AddExclusiveObserver_005bc4cb.cpp b/rebuild/src/compiled/00/5b/CObservable_AddExclusiveObserver_005bc4cb.cpp
+index 0534637c34..b655dc1958 100644
+--- a/rebuild/src/compiled/00/5b/CObservable_AddExclusiveObserver_005bc4cb.cpp
++++ b/rebuild/src/compiled/00/5b/CObservable_AddExclusiveObserver_005bc4cb.cpp
+@@ -1,7 +1,23 @@
+-struct S { char pad[0xB8]; void* o; };
+-// Leaf: AddExclusiveObserver
+-void __fastcall AddExclusiveObserver(S* self, void* edx, void* arg)
++// NInventory::CTCInventoryBase::SetBuildingThing(CThing* thing) -- set the building (shop / house) thing this inventory screen belongs to
++// Leaf: ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC4CB, 13 bytes (`mov eax,[esp+4] ; mov [ecx+0B8h],eax ; ret 4`).
++// Name (CX1 link-first, 2026-12-19): Ego_r.pdb 0x0061F351 + FableWin.pdb 0x02368B5D ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
++//   (both PDBs place it right after GetBuildingThing, as retail does: 0x005BC4C4, then this row); it writes pBuildingThing (+0xB8, Ego_r.pdb
++//   member), the member GetBuildingThing 0x005BC4C4 reads. Its caller 0x00773B20 passes the shop thing through the trade inventory.
++//   Now the member on the shared engine/NInventory_CTCInventoryBase.h (FABLE_RETAIL_CTCINVENTORYBASE_SETBUILDINGTHING, declaration only).
++//   Was a free __fastcall stand-in over a row-local pad struct with a propagated CObservable label, a spelling another row also defined.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
++#define FABLE_RETAIL_CTCINVENTORYBASE_SETBUILDINGTHING
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++
++void NInventory::CTCInventoryBase::SetBuildingThing(CThing* thing)
+ {
+-    (void)edx;
+-    self->o = arg;
+-}
+\ No newline at end of file
++    pBuildingThing = thing;
++}
+diff --git a/rebuild/src/compiled/00/69/CCreatureActionUseObject_FrameUpdate_0069fce0.cpp b/rebuild/src/compiled/00/69/CCreatureActionUseObject_FrameUpdate_0069fce0.cpp
+index 78b73792c7..865a9f9997 100644
+--- a/rebuild/src/compiled/00/69/CCreatureActionUseObject_FrameUpdate_0069fce0.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionUseObject_FrameUpdate_0069fce0.cpp
+@@ -1,4 +1,4 @@
+-// CCreatureAction_UseObject::FrameUpdate() -- finish at once when the used thing is gone; while using the dummy point: keep the base FrameUpdate running until the creature has stopped moving/turning to it, then (with no proximity left and a usable CTCActionUse on the thing) snap the creature's physics to the dummy facing and position; finally the per-frame slot-4 and slot-3 virtuals
++// CCreatureAction_UseObject::FrameUpdate() -- finish at once when the used thing is gone; while using the dummy point: keep the base FrameUpdate running until the creature has stopped moving/turning to it, then (with no proximity left and a usable CTCActionUseBase on the thing) snap the creature's physics to the dummy facing and position; finally the per-frame slot-4 and slot-3 virtuals
+ // Leaf: ?FrameUpdate@CCreatureAction_UseObject@@UAEXXZ
+ // NF70 (round 7, land1117fu q10804): CCreatureActionBase::FrameUpdate is the protected virtual of Ego_r.pdb 0x0051A410 / FableWin.pdb
+ //   0x01DB65E0 (?FrameUpdate@CCreatureActionBase@@MAEXXZ, base vtable 0x01259D24 slot 56 = 0x00694020); declared so in the row's local base
+@@ -7,7 +7,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069FCE0, length 369 bytes (+ int3 padding).
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PUsedThing +0xa8, PCreature +8), this object's virtual slots 4 (+0x10) and
+ // 3 (+0x0c), CCreatureActionBase::FrameUpdate @ 0x00694020 (direct base call), CVectorMap::LowerBound (const instantiation) @ 0x004365B0
+-// (inlined const GetTC 0xD = CTCActionUse, bit 13 of +0x20), CTCActionUse::CanBeUsedFromDummy @ 0x007EABE0 (manifest
++// (inlined const GetTC 0xD = CTCActionUseBase, bit 13 of +0x20), CTCActionUseBase::SnapsToActionPoint @ 0x007EABE0 (manifest
+ // "CTCShotDefinitionBase::CanBeHitByMeleeStrike" is propagated), _CIfmod @ 0x00BFEB28, the physics component's virtual slots 66
+ // (+0x108: facing fraction) and 30 (+0x78: position).
+ // Globals: 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 1/(2pi) 0x01237F08, the double 1.0 0x01237F00.
+@@ -15,7 +15,7 @@
+ // +0xc0), DummyPos +0xcc, Proximity +0xd8, UsingDummy +0xdc, MovingToDummy +0xdd, TurningToDummy +0xde.
+ // Shape: IS_THING_ALIVE on PUsedThing; UsingDummy is read as the member in both `if`s (one CSE'd load in al, two tests: VC7.1 does not thread the second);
+ // `Proximity == 0.0f` is `fucompp ; test ah,44h ; jp`; the facing fraction is the DuckAndCover 0x008B6EE0 atan2/fmod wrap.
+-// The CTCActionUse test reads the used thing ONCE (one GetPItem for both the presence bit and the lookup): a forceinline
++// The CTCActionUseBase test reads the used thing ONCE (one GetPItem for both the presence bit and the lookup): a forceinline
+ // CanUseFromDummy(const CThing*) helper. The final SetPosition goes through a named creature local, so the physics
+ // pointer loads straight into ecx. Both fix the this/&PUsedThing esi/edi assignment. The physics vtable has
+ // SetFacingAngle at slot 66 (+0x108); the previous model declared one dummy slot too many.
+@@ -38,12 +38,11 @@ class CTCPhysicsBase { public:
+     virtual void SetFacingAngle(float fraction);   // slot 66 (+0x108)
+ };
+ 
+-struct CTCActionUse {                           // interface type 0xD
+-    bool CanBeUsedFromDummy() const;            // 0x007EABE0
+-};
++#define FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT
++#include "engine/CTCActionUseBase.h"                // interface type 0xD; bool SnapsToActionPoint() const 0x007EABE0 (the shared header, opt-in)
+ FABLE_FORCEINLINE bool CanUseFromDummy(const CThing* thing)
+ {
+-    return thing->HasTC(TCI_ON_ACTION_USE) && ((const CTCActionUse*)&thing->GetTC(TCI_ON_ACTION_USE))->CanBeUsedFromDummy();
++    return thing->HasTC(TCI_ON_ACTION_USE) && ((const CTCActionUseBase*)&thing->GetTC(TCI_ON_ACTION_USE))->SnapsToActionPoint();
+ }
+ class CBaseObject;
+ class CBaseObjectPointer;
+@@ -112,4 +111,5 @@ void CCreatureAction_UseObject::FrameUpdate()
+     }
+     FinishAction();
+     UpdateMovement();
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x007EABE0 is ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ (Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030: returns CActionUseDef::SnapToActionPoint); the interface 0xD component is modelled as its PDB base class, which declares the member. The row's earlier made-up names are in no PDB.
+diff --git a/rebuild/src/compiled/00/6b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_006bf890.cpp b/rebuild/src/compiled/00/6b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_006bf890.cpp
+index 34e2d2341e..0fd5e32fb2 100644
+--- a/rebuild/src/compiled/00/6b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_006bf890.cpp
++++ b/rebuild/src/compiled/00/6b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_006bf890.cpp
+@@ -1,25 +1,24 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x26 of the object pointed to by +0xc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF890, oracle length 7 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[ecx+0xc] ; mov al,[eax+0x26] ; ret
+-// Virtual getter through one pointer member: loads the object at +0xc and returns its byte at
+-// +0x26 in al. Classes and member names are descriptive (vtable-slot label for the class).
+-// One of 11 bodies of this shape.
+-struct CTarget {
+-    unsigned char _pad[0x26];
+-    unsigned char m_value;                 // +0x26
+-};
++// CTCBuyableHouse::GetIsInitiallyEmpty() const -- whether the house's definition marks it as initially empty (PDef->InitiallyEmpty)
++// Leaf: ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF890, 7 bytes (`mov eax,[ecx+0Ch] ; mov al,[eax+26h] ; ret`).
++// Name (CX1 link-first, 2026-12-19): Ego_r.pdb 0x006F7A30 + FableWin.pdb 0x024B30A0 ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ; the
++//   only CTCBuyableHouse member in either PDB that reads CBuyableHouseDef::InitiallyEmpty (+0x26, engine/CBuyableHouseDef.h) through
++//   PDef (+0x0C). Its caller 0x0072F9E0 calls it on the buyable-house component of the home and the work building.
++//   Now the member on the shared engine/CTCBuyableHouse.h (FABLE_RETAIL_CTCBUYABLEHOUSE_GETISINITIALLYEMPTY, declaration only).
++//   Was a row-local virtual of a made-up shot-definition view (a propagated label), a spelling two other rows also defined.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBUYABLEHOUSE
++#define FABLE_RETAIL_CTCBUYABLEHOUSE_GETISINITIALLYEMPTY
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CBuyableHouseDef.h"
++#include "engine/CTCBuyableHouse.h"
+ 
+-struct CTCShotDefinitionBase {
+-    virtual void v00();
+-    virtual unsigned char CanBeHitByMeleeStrike();
+-    unsigned char _pad[0x8];
+-    CTarget* m_target;                     // +0xc
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++bool CTCBuyableHouse::GetIsInitiallyEmpty() const
+ {
+-    return m_target->m_value;
+-}
+\ No newline at end of file
++    return PDef->InitiallyEmpty;
++}
+diff --git a/rebuild/src/compiled/00/72/CTCDummyVillager_CanBeRecreated_0072f9e0.cpp b/rebuild/src/compiled/00/72/CTCDummyVillager_CanBeRecreated_0072f9e0.cpp
+index 2848ac79b5..80eb2ee97b 100644
+--- a/rebuild/src/compiled/00/72/CTCDummyVillager_CanBeRecreated_0072f9e0.cpp
++++ b/rebuild/src/compiled/00/72/CTCDummyVillager_CanBeRecreated_0072f9e0.cpp
+@@ -4,7 +4,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072F9E0, 400 bytes (`ret`). Ego_r.pdb `?CanBeRecreated@CTCDummyVillager@@QAE_NXZ`.
+ // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (interfaces 0x23 village member, 0xd5 buyable house),
+ // CTCVillageMember::GetPVillage @ 0x007EE540, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThingBuilding::
+-// GetIsAvailableForResidency @ 0x0082E0E0, CTCBuyableHouse::IsInitiallyEmpty @ 0x006BF890 (byte twin label
++// GetIsAvailableForResidency @ 0x0082E0E0, CTCBuyableHouse::GetIsInitiallyEmpty @ 0x006BF890 (byte twin label
+ // CTCShotDefinitionBase::CanBeHitByMeleeStrike: PDef->InitiallyEmpty), CTCBase::GetWorld @ 0x00686A70.
+ // Layout: Ego_r.pdb CTCDummyVillager: HomeBuilding +0x10, WorkBuilding +0x20, DayToBeRecreated +0x40, Respawnable +0x48;
+ // CTCBuyableHouse OwnedByPlayer +0x11, Rented +0x12; the village's flag byte +0xb3 (retail offset; PDB name not pinned).
+@@ -31,7 +31,7 @@ class CTCBuyableHouse { public:                        // interface 0xd5
+     unsigned char _pad00[0x11];
+     bool          OwnedByPlayer;                // +0x11
+     bool          Rented;                       // +0x12
+-    bool IsInitiallyEmpty() const;              // 0x006BF890
++    bool GetIsInitiallyEmpty() const;              // 0x006BF890
+ };
+ class CBaseObject;
+ struct CBaseIntelligentPointer {
+@@ -90,7 +90,7 @@ bool CTCDummyVillager::CanBeRecreated()
+             CTCBuyableHouse* house = ((CTCBuyableHouse*)&home->GetTC(TCI_BUYABLE_HOUSE));
+             if (!HomeBuilding.GetPItem()->GetIsAvailableForResidency())
+                 return false;
+-            if ((house->OwnedByPlayer || house->IsInitiallyEmpty()) && !house->Rented) {
++            if ((house->OwnedByPlayer || house->GetIsInitiallyEmpty()) && !house->Rented) {
+                 long today = GetWorld().Clock->Day;
+                 DayToBeRecreated = Max(DayToBeRecreated, today);
+                 return false;
+@@ -101,7 +101,7 @@ bool CTCDummyVillager::CanBeRecreated()
+         CThingBuilding* work = WorkBuilding.GetPItem();
+         if (work->HasTC(TCI_BUYABLE_HOUSE)) {
+             CTCBuyableHouse* house = ((CTCBuyableHouse*)&work->GetTC(TCI_BUYABLE_HOUSE));
+-            if ((house->OwnedByPlayer || house->IsInitiallyEmpty()) && !house->Rented) {
++            if ((house->OwnedByPlayer || house->GetIsInitiallyEmpty()) && !house->Rented) {
+                 long today = GetWorld().Clock->Day;
+                 DayToBeRecreated = Max(DayToBeRecreated, today);
+                 return false;
+@@ -109,4 +109,5 @@ bool CTCDummyVillager::CanBeRecreated()
+         }
+     }
+     return true;
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x006BF890 is ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ (Ego_r.pdb 0x006F7A30 + FableWin.pdb 0x024B30A0); the row's earlier member name without `Get` is in no PDB.
+diff --git a/rebuild/src/compiled/00/77/CTCShop_OpenShoppingInterface_00773b20.cpp b/rebuild/src/compiled/00/77/CTCShop_OpenShoppingInterface_00773b20.cpp
+index c8d1bcf93b..47c0ec0df6 100644
+--- a/rebuild/src/compiled/00/77/CTCShop_OpenShoppingInterface_00773b20.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_OpenShoppingInterface_00773b20.cpp
+@@ -6,7 +6,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00773B20, 210 bytes (plain `ret`, /GS cookie 0x0139C8A8).
+ // Callees: CTCBase::PeekComponent @ 0x00686D60 (CMainGameComponent +0x1c PPlayerManager, Ego_r.pdb), CPlayerManager::GetMainPlayer
+ // const @ 0x00449960, CPlayer::GetPControlledCreature @ 0x00487DC0, the const-less interface LowerBound @ 0x0040F020, the interface 0x17
+-// component's shop setter @ 0x005BC4CB (`mov [ecx+0B8h],arg ; ret 4`, named SetCurrentShop -- the manifest's
++// component's shop setter @ 0x005BC4CB (`mov [ecx+0B8h],arg ; ret 4`, earlier given a made-up shop-setter name -- the manifest's
+ // CObservable::AddExclusiveObserver is propagated), CMemoryBuffer::Copy @ 0x009F1760, CTCBase::PeekPlayerManager const
+ // @ 0x00686D50, CPlayerManager::GetMainPlayerNumber @ 0x00449700, CMainGameComponent::AddGameEvent @ 0x0041649C on
+ // CMainGameComponent::Get() 0x013B86A0, __security_check_cookie @ 0x00BFE9F9.
+@@ -41,9 +41,9 @@ class CThing { public:
+     }
+ };
+ class CThingPlayerCreature : public CThing { };
+-struct CTCShoppingComponent {                           // the hero's interface 0x17 component (an inventory TC)
+-    void SetCurrentShop(CThing* shop);                  // 0x005BC4CB (+0xb8)
+-};
++namespace NInventory { struct CTCInventoryBase {        // the hero's interface 0x17 component (an inventory TC)
++    void SetBuildingThing(CThing* thing);               // 0x005BC4CB (+0xb8)
++}; }
+ class CPlayer { public:
+     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
+ };
+@@ -91,11 +91,12 @@ class CTCShop : public CTCBase { public:
+ void CTCShop::OpenShoppingInterface()
+ {
+     CThing* hero = PeekComponent().PPlayerManager->GetMainPlayer().GetPControlledCreature();
+-    CTCShoppingComponent* shopping;
++    NInventory::CTCInventoryBase* shopping;
+     if (hero && !(hero->m_flags91 & 1) && hero->GetInterface(0x17, (CTCBase**)&shopping))
+-        shopping->SetCurrentShop(ParentThing);
++        shopping->SetBuildingThing(ParentThing);
+     CGameEvent event(0x1a);
+     event.AddULONG(0xc);
+     event.Player = (signed char)PeekPlayerManager().GetMainPlayerNumber();
+     CMainGameComponent::Get()->AddGameEvent(event);
+-}
+\ No newline at end of file
++}
++// Naming (CX1 link-first, 2026-12-19): callee 0x005BC4CB is ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z (Ego_r.pdb 0x0061F351 + FableWin.pdb 0x02368B5D; writes pBuildingThing +0xB8); the row's earlier made-up component class and setter names are in no PDB.
+diff --git a/rebuild/src/compiled/00/7e/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007eabe0.cpp b/rebuild/src/compiled/00/7e/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007eabe0.cpp
+index 0911d8091e..9d884ee59c 100644
+--- a/rebuild/src/compiled/00/7e/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007eabe0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007eabe0.cpp
+@@ -1,10 +1,24 @@
+-struct CTCShotDefinitionBase {
+-// Leaf: CanBeHitByMeleeStrike
+-    char pad0[0xC];
+-    bool* pShot; // +0x0C
+-};
++// CTCActionUseBase::SnapsToActionPoint() const -- whether a creature using this object snaps to its action point (PActionUseDef->SnapToActionPoint)
++// Leaf: ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007EABE0, 7 bytes (`mov eax,[ecx+0Ch] ; mov al,[eax+2Ch] ; ret`).
++// Name (CX1 link-first, 2026-12-19): Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030 ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ; the
++//   body returns CActionUseDef::SnapToActionPoint (+0x2C, engine/CActionUseDef.h) through PActionUseDef (+0x0C). Its caller 0x0069FCE0
++//   uses the result to align a creature to the interaction dummy.
++//   Now the member on the shared engine/CTCActionUseBase.h (FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT, declaration only).
++//   Was a free __fastcall stand-in over a made-up shot-definition view (a propagated label), a spelling another row also defined.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CACTIONUSEDEF_VIRTUAL_MODEL
++#define FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CActionUseDef.h"
++#include "engine/CTCActionUseBase.h"
+ 
+-bool __fastcall CanBeHitByMeleeStrike(CTCShotDefinitionBase* self)
++bool CTCActionUseBase::SnapsToActionPoint() const
+ {
+-    return self->pShot[0x2C];
+-}
+\ No newline at end of file
++    return PActionUseDef->SnapToActionPoint;
++}

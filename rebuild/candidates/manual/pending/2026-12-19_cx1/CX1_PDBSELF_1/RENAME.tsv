@@ -1,0 +1,7 @@
+old	new	address	note
+?AddExclusiveObserver@@YIXPAUS@@PAX1@Z	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	005bc4cb	the self (respell_batch)
+?CanBeUsedFromDummy@CTCActionUse@@QBE_NXZ	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	0069fce0	the call / reference to 0x007EABE0 (respell_batch)
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890	the self (respell_batch)
+?IsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	0072f9e0	the call / reference to 0x006BF890 (respell_batch)
+?SetCurrentShop@CTCShoppingComponent@@QAEXPAVCThing@@@Z	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	00773b20	the call / reference to 0x005BC4CB (respell_batch)
+?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	007eabe0	the self (respell_batch)

@@ -1,0 +1,4 @@
+address	field	old	new
+005bc4cb	name	_global::SetMember_dword0xb8_005bc4cb	NInventory::CTCInventoryBase::SetBuildingThing
+006bf890	name	CTCShotDefinitionBase::CanBeHitByMeleeStrike	CTCBuyableHouse::GetIsInitiallyEmpty
+007eabe0	name	_global::GetMember_dword0xc_derefbyte0x2c_007eabe0	CTCActionUseBase::SnapsToActionPoint

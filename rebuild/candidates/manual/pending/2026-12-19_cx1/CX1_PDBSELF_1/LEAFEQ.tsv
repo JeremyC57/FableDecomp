@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+006bf890	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
+007eabe0	?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ
