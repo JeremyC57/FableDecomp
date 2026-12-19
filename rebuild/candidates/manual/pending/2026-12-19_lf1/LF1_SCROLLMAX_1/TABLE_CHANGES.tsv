@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?IsScrollUnclamped@CManager@NUISystem@@QAE_NXZ	0041cf2c	0053eda0	respell_batch LF1_SCROLLMAX_1: every binder of this spelling is respelt (0053eda0)
+add	?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	0041cf2c	0041cf2c	respell_batch LF1_SCROLLMAX_1: the PDB spelling, bound by 0041cf2c
