@@ -1,0 +1,2 @@
+start	length	name	evidence
+00f22d80	10936	NScript::CQ_ArenaScript::CWhisperAlly::Main	MC2_WHAL_1: Ego_r.pdb 0x00CF7310 (register_scripts.obj) + FableWin.pdb 0x0366A860; entity vtable 0x012F9D10 slot 1; 10936 B incl. the jump table; manifest gap; extent = the ret before the int3 padding at the next start
