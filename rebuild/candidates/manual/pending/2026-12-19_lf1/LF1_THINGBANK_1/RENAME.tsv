@@ -1,0 +1,3 @@
+old	new	address	note
+?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ	004c7a80	the self (respell_batch)
+?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ	004c7d90	the self (respell_batch)

@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/4c/CAnimateThing_GetMeshBank_004c7a80.cpp	94f7fb3951bd9832c2cc6d9923abf508019d4751	26	stage/rebuild/src/compiled/00/4c/CAnimateThing_GetMeshBank_004c7a80.cpp	replace	cd7b952cfb8a36cbe06a2a44bc14cfdf48ee0a8d
+rebuild/src/compiled/00/4c/CAnimateThing_GetMeshBank_004c7d90.cpp	50e71c574b9442277a797e643f1d027a0d7e4dfb	26	stage/rebuild/src/compiled/00/4c/CAnimateThing_GetMeshBank_004c7d90.cpp	replace	d5d50a142da47d30c427e116baefea06822c5bc4

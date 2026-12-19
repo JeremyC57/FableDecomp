@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004c7a80	LF1	respell	X_self	self_other	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ	004c7a80	
+004c7d90	LF1	respell	X_self	self_other	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ	004c7d90	
