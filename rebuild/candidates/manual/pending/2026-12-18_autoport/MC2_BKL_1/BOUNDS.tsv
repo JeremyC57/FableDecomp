@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d4dea0	4404	NScript::CQ_GuildTrainingScript::CBirdKiller::Main	MC2_BKL_1: Ego_r.pdb; entity vtable 0x012CE310 slot 1; 4404 B to the last return pad; manifest gap; extent = the ret before the int3 padding at the next start
