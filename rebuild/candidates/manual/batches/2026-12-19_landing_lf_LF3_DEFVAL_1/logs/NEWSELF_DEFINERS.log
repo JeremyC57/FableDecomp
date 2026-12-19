@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 714 landed candidate objects
+orphan check: symbol cache 714 hits, 0 compiled ($S/orphan_cache)
+  ??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ: 1 landed objects define or reference it, 1 not cleared

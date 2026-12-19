@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00cdca50.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 00cdca40.obj
+00cdca60.obj : error LNK2005: "public: int __thiscall T::Get(void)" (?Get@T@@QAEHXZ) already defined in 00cdca40.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_lf_LF3_DEFVAL_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

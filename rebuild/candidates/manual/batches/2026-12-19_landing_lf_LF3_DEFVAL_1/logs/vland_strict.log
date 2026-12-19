@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00e1df50   MATCH            PASS   EscortTraderQuestStage>
+
+WINS: 1
+  00e1df50 MATCH CPersistContext::??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ

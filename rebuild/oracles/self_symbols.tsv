@@ -24639,9 +24639,9 @@ address	symbol	status	leaf_given
 00cdbcc0	??1CRetailVector_SPairCMember_0099eae012@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_SPairCMember_0099eae012@
 00cdbf70	??0_Rb_tree_T_node0x24_00cdbf70@std@@QAE@XZ	RELOCATION_MATCH	??0_Rb_tree_T_node0x24_00cdbf70@std@@
 00cdc000	?DestroyAux_SStringListRecord1C_00cdc000@@YIXPAUSStringListRecord1C@@0ABUSFalseType@@@Z	RELOCATION_MATCH	DestroyAux_SStringListRecord1C_00cdc000
-00cdca40	?Get@T@@QAEHXZ	MATCH	GetDefaultVal<EGameflowPosition>
-00cdca50	?Get@T@@QAEHXZ	MATCH	ArcheryOpenState>
-00cdca60	?Get@T@@QAEHXZ	MATCH	GetDefaultVal<EPlaceInHeroSouls>
+00cdca40	??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ	MATCH	??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ
+00cdca50	??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ	MATCH	??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ
+00cdca60	??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ	MATCH	??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ
 00cdcb50	?TransferBinaryIn_00cdcb50@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn_00cdcb50
 00cdcc00	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	RELOCATION_MATCH	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
 00cdceb0	?TransferBinaryIn_00cdceb0@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn_00cdceb0
@@ -25002,7 +25002,7 @@ address	symbol	status	leaf_given
 00e1cd40	?CutsceneScreamers@CQ_WizardBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	CutsceneScreamers
 00e1d640	?EndMission@CQ_WizardBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	EndMission
 00e1d690	?CleanUp@CQ_WizardBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	CleanUp
-00e1df50	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
+00e1df50	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ	MATCH	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ
 00e1e040	?TransferBinaryIn_00e1e040@@YGXPAVCMemoryDataInputStream@@PAJ@Z	RELOCATION_MATCH	TransferBinaryIn
 00e1e110	?Main@CQR_EscortTraderScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00e1e850	?Hook@T@@QAEXXZ	MATCH	sub_00e1e850

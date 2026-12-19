@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00cdca40	split_fixable	->	agree_pdb	1	??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ
+MOVE	00cdca50	split_fixable	->	agree_pdb	1	??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ
+MOVE	00cdca60	split_fixable	->	agree_pdb	1	??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ
+MOVE	00e1df50	split_fixable	->	agree_pdb	1	??$GetDefaultVal@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@CPersistContext@@KI?AW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

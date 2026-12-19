@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00cdca40   MATCH            PASS   GetDefaultVal<EGameflowPosition>
+00cdca50   MATCH            PASS   ArcheryOpenState>
+00cdca60   MATCH            PASS   GetDefaultVal<EPlaceInHeroSouls>
+
+WINS: 3
+  00cdca40 MATCH CPersistContext::??$GetDefaultVal@W4EGameflowPosition@@@CPersistContext@@KI?AW4EGameflowPosition@@XZ
+  00cdca50 MATCH CPersistContext::??$GetDefaultVal@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@CPersistContext@@KI?AW4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@XZ
+  00cdca60 MATCH CPersistContext::??$GetDefaultVal@W4EPlaceInHeroSouls@@@CPersistContext@@KI?AW4EPlaceInHeroSouls@@XZ
