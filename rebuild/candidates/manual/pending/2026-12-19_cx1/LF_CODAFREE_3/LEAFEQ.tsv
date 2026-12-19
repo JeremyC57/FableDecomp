@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	??2CVtable_012b4f74@@SAPAXI@Z	_CodaMalloc

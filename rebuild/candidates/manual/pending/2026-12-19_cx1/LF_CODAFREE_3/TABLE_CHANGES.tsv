@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??2CVtable_012b4f74@@SAPAXI@Z	00c3c360	00c3cd00	LF_CODAFREE_3: the only binder 00c3cd00 now calls _CodaMalloc (defined by row 00c3c360)
+delete	??3CVtable_012b4f74@@SAXPAX@Z	00c3c370	00c3cd00	LF_CODAFREE_3: the only binder 00c3cd00 now references ??3CCodaObjectBase@@SAXPAX@Z (defined by row 00c33100)

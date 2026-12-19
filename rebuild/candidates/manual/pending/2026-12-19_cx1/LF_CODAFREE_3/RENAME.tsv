@@ -1,0 +1,3 @@
+old	new	address	note
+??2CVtable_012b4f74@@SAPAXI@Z	_CodaMalloc	00c3cd00	the new-expression: inline CCodaObjectBase::operator new forwards to CodaMalloc 0x00C3C360 (engine/CCodaObjectBase.h)
+??3CVtable_012b4f74@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	00c3cd00	the unwind funclet 0x01214F40: the out-of-line copy of the inline CCodaObjectBase::operator delete, row 0x00C33100 (retail calls 0x00C33100)
