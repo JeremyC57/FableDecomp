@@ -1,0 +1,168 @@
+diff --git a/rebuild/include/engine/CTCGift.h b/rebuild/include/engine/CTCGift.h
+index 8378c53e5b..a96ad1c9e8 100644
+--- a/rebuild/include/engine/CTCGift.h
++++ b/rebuild/include/engine/CTCGift.h
+@@ -2,6 +2,9 @@
+ #define FABLE_ENGINE_CTCGIFT_H
+ #ifdef FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
+ #include "engine/CTCBase.h"
++#ifdef FABLE_RETAIL_CTCGIFT_HASGIFTTYPE
++#include "engine/CGiftDef.h"   // EGiftType
++#endif
+ // Original RTTI and both PDBs identify CTCBase and the three const predicates.
+ class CTCGift : public CTCBase {
+ public:
+@@ -9,6 +12,13 @@ public:
+     bool IsFriendly() const;
+     bool IsRomantic() const;
+     bool IsOffensive() const;
++#ifdef FABLE_RETAIL_CTCGIFT_HASGIFTTYPE
++    // Opt-in (LF1 link-first, 2026-12-19, rows 0x008FA280 / 0x008FA2E0 / 0x008FA2F0 / 0x008FA300): Ego_r.pdb + FableWin.pdb
++    // ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z (private const), out of line at 0x008FA280; its only callers are the three predicates
++    // above (IsFriendly pushes 0, IsRomantic 1, IsOffensive 2). Declaration only.
++private:
++    bool HasGiftType(EGiftType type) const;                                     // 0x008FA280
++#endif
+ };
+ #endif
+ #endif
+diff --git a/rebuild/src/compiled/00/8f/CTCGift_IsFriendly_008fa2f0.cpp b/rebuild/src/compiled/00/8f/CTCGift_IsFriendly_008fa2f0.cpp
+index e698d3c88f..a59a5672fa 100644
+--- a/rebuild/src/compiled/00/8f/CTCGift_IsFriendly_008fa2f0.cpp
++++ b/rebuild/src/compiled/00/8f/CTCGift_IsFriendly_008fa2f0.cpp
+@@ -1,18 +1,17 @@
+-// CClass_008fa2f0::CallWith_008fa2f0() -- calls the member method @ 0x008FA280 with the constant 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA2F0, oracle length 8 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  push 0 ; call 0x8fa280 ; ret 
+-// Tiny-body shape `CallWith` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CClass_008fa2f0 {
+-    void Method(long value);               // 0x008FA280
+-    void CallWith_008fa2f0();
+-};
+-
+-void CClass_008fa2f0::CallWith_008fa2f0()
++// CTCGift::IsFriendly -- LF1 link-first respell (group 1)
++// Leaf: ?IsFriendly@CTCGift@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA2F0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb CTCGift predicate (IsRomantic / IsFriendly / IsOffensive), each a one-line call of the private HasGiftType (0x008FA280) with gift type 1 / 0 / 2; FableWin places the three right after HasGiftType in this order.
++//   Was the stand-in `CallWith_008fa2f0` (made-up CClass_008fa2f0 view).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
++#define FABLE_RETAIL_CTCGIFT_HASGIFTTYPE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCGift.h"
++bool CTCGift::IsFriendly() const
+ {
+-    Method(0);
+-}
+\ No newline at end of file
++    return HasGiftType(static_cast<EGiftType>(0));
++}
+diff --git a/rebuild/src/compiled/00/8f/CTCGift_IsGiftOfType_008fa280.cpp b/rebuild/src/compiled/00/8f/CTCGift_IsGiftOfType_008fa280.cpp
+index 81a0f13bac..8d47d0b572 100644
+--- a/rebuild/src/compiled/00/8f/CTCGift_IsGiftOfType_008fa280.cpp
++++ b/rebuild/src/compiled/00/8f/CTCGift_IsGiftOfType_008fa280.cpp
+@@ -1,5 +1,5 @@
+-// CTCGift::IsGiftOfType(EGiftType type) -- fetch the owner's CGiftDef sub-definition and compare its Type; false when the thing has no gift def
+-// Leaf: ?IsGiftOfType@CTCGift@@QAE_NW4EGiftType@@@Z
++// CTCGift::HasGiftType(EGiftType type) -- fetch the owner's CGiftDef sub-definition and compare its Type; false when the thing has no gift def
++// Leaf: ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA280, length 83 bytes.
+ // Callees: CDefClassBase::GetSubDef<CGiftDef> @ 0x006D3EF0 (it builds CCharString("CGiftDef"); manifest label
+ // "GetSubDef<CAICreatureWillPowerIndicatorDef>", propagated), the def's virtual Destroy (slot 1) on the last release.
+@@ -19,6 +19,8 @@
+ //   FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY doing the stand-in's job (the def slot does not escape). That body's pick-any COMDAT is
+ //   object-identical to the home 0x006D3EF0's and the witness's. The CThing / CTCGift models stay as landed, with the +0x70 word typed
+ //   CDefPointer<const CThingBaseDef> (CThing.h's member type).
++// Name fix (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z (private const; FableWin
++//   0x02839440 just before IsRomantic / IsFriendly / IsOffensive, the three wrappers that call it). Was the made-up IsGiftOfType (QAE).
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -42,10 +44,11 @@ class CThing { public:
+ class CTCGift { public:
+     unsigned char _pad_0x00[0x04];                      // vptr
+     CThing*       ParentThing;                          // +0x04 (CTCBase)
+-    bool IsGiftOfType(EGiftType type);
++private:
++    bool HasGiftType(EGiftType type) const;
+ };
+ 
+-bool CTCGift::IsGiftOfType(EGiftType type)
++bool CTCGift::HasGiftType(EGiftType type) const
+ {
+     CDefPointer<const CGiftDef> def;
+     if (ParentThing->GetPDef()->GetSubDef(&def))
+diff --git a/rebuild/src/compiled/00/8f/CTCGift_IsOffensive_008fa300.cpp b/rebuild/src/compiled/00/8f/CTCGift_IsOffensive_008fa300.cpp
+index c226b4ee62..58b8867d44 100644
+--- a/rebuild/src/compiled/00/8f/CTCGift_IsOffensive_008fa300.cpp
++++ b/rebuild/src/compiled/00/8f/CTCGift_IsOffensive_008fa300.cpp
+@@ -1,18 +1,17 @@
+-// CClass_008fa300::CallWith_008fa300() -- calls the member method @ 0x008FA280 with the constant 2
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA300, oracle length 8 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  push 2 ; call 0x8fa280 ; ret 
+-// Tiny-body shape `CallWith` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CClass_008fa300 {
+-    void Method(long value);               // 0x008FA280
+-    void CallWith_008fa300();
+-};
+-
+-void CClass_008fa300::CallWith_008fa300()
++// CTCGift::IsOffensive -- LF1 link-first respell (group 1)
++// Leaf: ?IsOffensive@CTCGift@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA300
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb CTCGift predicate (IsRomantic / IsFriendly / IsOffensive), each a one-line call of the private HasGiftType (0x008FA280) with gift type 1 / 0 / 2; FableWin places the three right after HasGiftType in this order.
++//   Was the stand-in `CallWith_008fa300` (made-up CClass_008fa300 view).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
++#define FABLE_RETAIL_CTCGIFT_HASGIFTTYPE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCGift.h"
++bool CTCGift::IsOffensive() const
+ {
+-    Method(2);
+-}
+\ No newline at end of file
++    return HasGiftType(static_cast<EGiftType>(2));
++}
+diff --git a/rebuild/src/compiled/00/8f/DestvalstdallocatorNCreatureHitNotificationCFlashNCreatureHitNotification_CFlash_008fa2e0.cpp b/rebuild/src/compiled/00/8f/DestvalstdallocatorNCreatureHitNotificationCFlashNCreatureHitNotification_CFlash_008fa2e0.cpp
+index a017f88c28..66f009e8e7 100644
+--- a/rebuild/src/compiled/00/8f/DestvalstdallocatorNCreatureHitNotificationCFlashNCreatureHitNotification_CFlash_008fa2e0.cpp
++++ b/rebuild/src/compiled/00/8f/DestvalstdallocatorNCreatureHitNotificationCFlashNCreatureHitNotification_CFlash_008fa2e0.cpp
+@@ -1,2 +1,17 @@
+-struct T { void DtorHelper_008fa280(int flag); };
+-void __fastcall Dest_val(T* self){ self->DtorHelper_008fa280(1); }
+\ No newline at end of file
++// CTCGift::IsRomantic -- LF1 link-first respell (group 1)
++// Leaf: ?IsRomantic@CTCGift@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA2E0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb CTCGift predicate (IsRomantic / IsFriendly / IsOffensive), each a one-line call of the private HasGiftType (0x008FA280) with gift type 1 / 0 / 2; FableWin places the three right after HasGiftType in this order.
++//   Was the stand-in `Dest_val`.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
++#define FABLE_RETAIL_CTCGIFT_HASGIFTTYPE
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCGift.h"
++bool CTCGift::IsRomantic() const
++{
++    return HasGiftType(static_cast<EGiftType>(1));
++}

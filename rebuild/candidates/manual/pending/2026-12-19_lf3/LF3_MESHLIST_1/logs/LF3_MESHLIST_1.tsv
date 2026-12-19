@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00abc370	LF3	respell	X_self	self_other	?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ	00abc370	
+00abc420	LF3	respell	X_self	self_other	?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ	00abc420	
+00ac4080	LF3	respell	X_self	self_other	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ	00ac4080	
+00ac40a0	LF3	respell	X_self	self_other	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ	00ac40a0	

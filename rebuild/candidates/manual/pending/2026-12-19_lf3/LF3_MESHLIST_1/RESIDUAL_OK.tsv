@@ -1,0 +1,5 @@
+symbol	reason
+?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ	respell_batch: the text census greps `C3DMeshFileGroupChunk::GetList`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00ABC370
+?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ	respell_batch: the text census greps `C3DMeshFileGroupChunk::GetList`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00ABC420
+?GetList@GroupChunk8@@QAEPAXXZ	respell_batch: the text census greps `GroupChunk8::GetList`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AC4080
+?GetList@GroupChunk8@@QAEPAXXZ	respell_batch: the text census greps `GroupChunk8::GetList`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00AC40A0

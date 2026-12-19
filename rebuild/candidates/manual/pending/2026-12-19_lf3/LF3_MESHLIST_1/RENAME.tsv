@@ -1,0 +1,5 @@
+old	new	address	note
+?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ	?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ	00abc370	the self (respell_batch)
+?GetList@C3DMeshFileGroupChunk@@QAEPAXXZ	?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ	00abc420	the self (respell_batch)
+?GetList@GroupChunk8@@QAEPAXXZ	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ	00ac4080	the self (respell_batch)
+?GetList@GroupChunk8@@QAEPAXXZ	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ	00ac40a0	the self (respell_batch)

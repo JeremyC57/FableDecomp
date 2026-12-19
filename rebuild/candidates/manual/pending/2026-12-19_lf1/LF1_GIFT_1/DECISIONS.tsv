@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+008fa280	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	pdb	Ego_r.pdb + FableWin.pdb; HasGiftType (private const) at FableWin 0x02839440 right before IsRomantic / IsFriendly / IsOffensive, each a one-line call of it with gift type 1 / 0 / 2	A
+008fa2e0	?IsRomantic@CTCGift@@QBE_NXZ	pdb	Ego_r.pdb + FableWin.pdb; HasGiftType (private const) at FableWin 0x02839440 right before IsRomantic / IsFriendly / IsOffensive, each a one-line call of it with gift type 1 / 0 / 2	A
+008fa2f0	?IsFriendly@CTCGift@@QBE_NXZ	pdb	Ego_r.pdb + FableWin.pdb; HasGiftType (private const) at FableWin 0x02839440 right before IsRomantic / IsFriendly / IsOffensive, each a one-line call of it with gift type 1 / 0 / 2	A
+008fa300	?IsOffensive@CTCGift@@QBE_NXZ	pdb	Ego_r.pdb + FableWin.pdb; HasGiftType (private const) at FableWin 0x02839440 right before IsRomantic / IsFriendly / IsOffensive, each a one-line call of it with gift type 1 / 0 / 2	A

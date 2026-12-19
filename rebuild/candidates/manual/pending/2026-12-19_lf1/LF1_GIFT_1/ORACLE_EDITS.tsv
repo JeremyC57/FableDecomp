@@ -1,0 +1,3 @@
+address	field	old	new
+008fa280	name	CTCGift::IsGiftOfType	CTCGift::HasGiftType
+008fa2e0	name	std::_Dest_val<std::allocator<NCreatureHitNotification::CFlash>,NCreatureHitNotification::CFlash>	CTCGift::IsRomantic

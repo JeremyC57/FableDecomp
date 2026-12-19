@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008fa280	LF1	respell	X_self	self_other	?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	
+008fa2e0	LF1	respell	X_self	self_other	?IsRomantic@CTCGift@@QBE_NXZ	008fa2e0	
+008fa2f0	LF1	respell	X_self	self_other	?IsFriendly@CTCGift@@QBE_NXZ	008fa2f0	
+008fa300	LF1	respell	X_self	self_other	?IsOffensive@CTCGift@@QBE_NXZ	008fa300	

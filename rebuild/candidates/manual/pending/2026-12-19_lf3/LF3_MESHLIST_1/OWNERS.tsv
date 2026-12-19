@@ -1,0 +1,5 @@
+address	leaf
+00abc370	?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ
+00abc420	?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ
+00ac4080	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
+00ac40a0	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ

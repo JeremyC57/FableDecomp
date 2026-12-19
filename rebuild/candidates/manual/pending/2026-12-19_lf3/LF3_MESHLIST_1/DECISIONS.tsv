@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00abc370	?GetList@C3DMeshFileGroupChunk@@QBEPBVC3DVertexBlend2@@XZ	pdb	Ego_r.pdb + FableWin.pdb public const; declared at this address by the shared header (wfA3 ACCESSORS opt-in); landed caller 0x00AC4150 binds it here	A
+00abc420	?GetList@C3DMeshFileVerticesChunk@@QBEPBVC3DVertex2@@XZ	pdb	Ego_r.pdb + FableWin.pdb public const; declared at this address by the shared header (C3DPRIMITIVE2_LOADER, ICF note); landed caller 0x00A91640 binds it here	A
+00ac4080	?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ	pdb	Ego_r.pdb + FableWin.pdb public; both PDBs place GetVertexBlends directly before PeekVertexBlends, as retail; landed caller 0x00AE3A60 binds it here	A
+00ac40a0	?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ	pdb	Ego_r.pdb + FableWin.pdb public const; PDB order Get, Peek as retail; landed caller 0x00AE0680 binds it here	A
