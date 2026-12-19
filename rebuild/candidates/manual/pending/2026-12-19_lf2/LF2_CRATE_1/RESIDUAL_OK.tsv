@@ -1,0 +1,2 @@
+symbol	reason
+??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	the one hit is the landed 0x00660D49 test, whose own host model of CVillageTaskCarryCrate declares and defines only the CThing& constructor (lines 2101 and 2619), the new spelling; no table line is left on the PAV spelling and no landed object defines or references it (step 3d)

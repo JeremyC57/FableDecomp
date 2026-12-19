@@ -1,0 +1,25 @@
+00659c7e	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCrateStack@@@Z	listed: unbooked, unreached
+00659c7e	??0?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	listed: unbooked, unreached
+00659c7e	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+00659c7e	??D?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThingMarker@@@@XZ	listed: unbooked, unreached
+00659c7e	??E?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEAAU01@XZ	listed: unbooked, unreached
+00659c7e	?Contains@?A0x6acc31c9@@YA_NABV?$vector@JV?$allocator@J@std@@@std@@J@Z	listed: unbooked, unreached
+00659c7e	?Get@?$CIntelligentPointer@VCThingMarker@@@@QBEPAVCThingMarker@@XZ	listed: unbooked, unreached
+00659c7e	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	listed: unbooked, unreached
+00659c7e	?StatGetInterfaceType@CTCCrateStack@@SI?AW4ETCInterfaceType@@XZ	listed: unbooked, unreached
+00659c7e	?StatGetTypeName@CCrateStackDef@@SI?AVCCharString@@XZ	listed: unbooked, unreached
+00659c7e	?begin@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@2@XZ	listed: unbooked, unreached
+00659c7e	?end@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@2@XZ	listed: unbooked, unreached
+00659c7e	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCrateStackDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	listed: unbooked, unreached
+0065ef94	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached
+0065ef94	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+0065ef94	??1CVillageTaskBase@@UAE@XZ	listed: unbooked, unreached
+0065ef94	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	booked addr EQ (0048a4f0, reached)
+0065ef94	??_GCVillageTaskBase@@UAEPAXI@Z	booked addr EQ (006582df, reached)
+0065ef94	??_GCVillageTaskCarryCrate@@UAEPAXI@Z	booked addr EQ (0065efd8, reached)
+00658301	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached
+00658301	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	listed: unbooked, unreached
+00658301	??1CVillageTaskBase@@UAE@XZ	listed: unbooked, unreached
+00658301	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	booked addr EQ (0048a4f0, unreached)
+00658301	??_GCVillageTaskCarryCrate@@UAEPAXI@Z	booked addr EQ (0065efd8, unreached)
+00658301	??_GCVillageTaskBase@@UAEPAXI@Z	booked addr EQ (006582df, reached)

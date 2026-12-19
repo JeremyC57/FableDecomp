@@ -1,0 +1,80 @@
+[gate_slot] slot 2 06:37:23 nice -n 10 bash tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh $S/wt_mc1/rebuild/candidates/manual/pending/2026-12-19_lf2/LF2_CRATE_1 $S/p9_lf2/gate/LF2_CRATE_1
+[step 0] 06:37:23 +0s
+[step 0b] 06:37:32 +9s
+[step 0e] 06:37:33 +10s
+header snapshot: 7 staged sources / tests (2 new); HDR_AS_HEAD 0 rows
+[step 1] 06:37:34 +11s
+include_gate: 5 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 10 file(s)
+placeholder_gate: 7 staged files, 0 new placeholder identifiers
+[step 1e] 06:37:37 +14s
+header policy: 7 staged sources / tests, 0 gained warnings, 1 notes (HDR_GATE.txt)
+[step 1b] 06:37:38 +15s
+catalog edits 0
+oracle edits 0
+rows: 1; owners: 4
+[step 2] 06:37:38 +15s
+catalog 1 manifest 1 oracle 1
+bounds added 1
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 06:37:40 +17s
+table lines 2 to apply; 0 adds already in the table
+{'delete': 1, 'add': 1} misses 0
+multi-target before 42 after 42 new []
+self_symbols lines added 2 replaced (in-place rows) 3
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1028, now 1028; widened or new 0
+respelt selves 3; descriptive lines left on an old spelling 0
+no-home bookings added 3 (already present 0 )
+[step 3d] 06:37:41 +18s
+orphan check: 1 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15663 live self addresses added)
+orphan check: 1 symbols lose their last address
+orphan check: 259 landed candidate objects
+orphan check: symbol cache 259 hits, 0 compiled ($S/orphan_cache)
+  ??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 06:37:51 +28s
+# residual binders: 0
+[step 4] 06:37:55 +32s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 06:38:01 +38s
+[step 4w] 06:38:01 +38s
+datum witnesses: none
+[step 4p] 06:38:01 +38s
+einit proc anchors: none; einit thunks: none
+[step 5] 06:38:01 +38s
+0065d2df no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00659c7e pk debt (EXTRA_RULES 2026-11-24): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z @ 004118c0 object-identical to landed 0065a41c's copy
+00659c7e no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCrateStackDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+00659c7e no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+0065ef94 no-home pick-any copies gained 6: booked and graded EQ 3, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00660848 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00658301 no-home debt copy changed: ??_GCVillageTaskBase@@UAEPAXI@Z
+00658301 no-home pick-any copies gained 6: booked and graded EQ 3, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 13 NOADDR 43 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 3; PK_DEBT copies object-identical to the landed emitter's: 1)
+no-home pick-any copies gained: 0 stopping, 19 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 06:38:10 +47s
+vtgate2: 2 objects with a vftable, 2 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 06:38:13 +50s
+new-self definers (N4_TOOLS3): 9 landed objects outside the kit define 3 of the 5 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 17 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 298 candidate objects read (280 landed compiled, 0 not compilable), 10 define the self: 10 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 06:45:58 +515s
+option S: the row link drops the parent objects 0065ef94 
+link: 1 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 06:45:59 +516s
+[step 7d] 06:45:59 +516s
+[step 7b] 06:45:59 +516s
+owner link: 4 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 06:45:59 +516s
+moves 1 expected 1
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 06:46:08 +525s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 06:46:09 +526s
+[step end] 06:46:09 +526s
+steps (s): 0=9 0b=1 0e=1 1=3 1e=1 1b=0 2=2 3=1 3d=10 3b=4 4=6 4b=0 4w=0 4p=0 5=9 6=3 6b=465 7=1 7c=0 7d=0 7b=0 8=9 9=1 10=0 total=526
+KIT_LF2_CRATE_1_GATES_PASS

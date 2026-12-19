@@ -1,0 +1,2 @@
+start	length	name	evidence
+0065d2df	11	CCountedPointer<CVillageTaskCarryCrate>::DeleteData	LF2_CRATE_1: count-block delete function stored by the landed 0x0065E33B (code pointer); 11 bytes to the ret, then padding / the next start

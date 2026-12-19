@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0CVillageTaskCarryCrate@@QAE@PAVCThing@@_NJ@Z	0065ef94	00659c7e	LF2_CRATE_1: the stand-in pointer spelling; FableWin.pdb + Ego_d take the stack by reference
+add	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e	LF2_CRATE_1: the PDB constructor 0x00659C7E calls (`call 0x0065EF94`)

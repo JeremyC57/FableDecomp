@@ -1,0 +1,5 @@
+0065d2df	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z
+00659c7e	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z	RELOCATION_MATCH	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
+0065ef94	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	RELOCATION_MATCH	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z
+00660848	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z	RELOCATION_MATCH	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+00658301	??0CVillageTaskBase@@QAE@XZ	RELOCATION_MATCH	??0CVillageTaskBase@@QAE@XZ

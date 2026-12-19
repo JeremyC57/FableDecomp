@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0065d2df	CCountedPointer<CVillageTaskCarryCrate>	DeleteData	11	85c974068b016a01ff10c3	00/65/CCountedPointer_DeleteData_0065d2df.cpp	00/65/CCountedPointer_DeleteData_0065d2df_test.cpp	0065d2df_TEST PASS			add

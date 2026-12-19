@@ -1,0 +1,4 @@
+symbol	shape	source	note
+??_GCVillageTaskCarryCrate@@UAEPAXI@Z	addr:0065efd8	LF2_CRATE_1	slot 0 of the CVillageTaskCarryCrate vftable 0x0125A950 that the 0x0065EF94 ctor stores (reached by the leaf); the size-mode scalar body grades EQ at 0x0065EFD8
+??_GCVillageTaskBase@@UAEPAXI@Z	addr:006582df	LF2_CRATE_1	slot 0 of the CVillageTaskBase vftable 0x0125A830 (reached from the 0x0065EF94 unit through the inline base destructor); grades EQ at 0x006582DF
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	addr:0048a4f0	LF2_CRATE_1	slot 0 of the CIntelligentPointer<const CThing> vftable 0x01237F1C that the 0x0065EF94 ctor stores (reached by the leaf); grades EQ at 0x0048A4F0, where reloc_bindings binds its ??_E alias (witness 0x00488D10)

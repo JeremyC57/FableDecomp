@@ -1,0 +1,5 @@
+address	leaf
+00659c7e	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
+0065ef94	??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z
+00660848	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
+00658301	??0CVillageTaskBase@@QAE@XZ
