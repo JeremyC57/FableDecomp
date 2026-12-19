@@ -4093,10 +4093,10 @@ address	name	length	bytes
 009edc50	CCountedPointer<CConsoleInputBase>::DeleteData	11	85c974068b016a01ff10c3
 00a110d0	_global::DeleteViaVtable0_00a110d0	11	85c974068b016a01ff10c3
 00a99fd0	CCountedPointer<CChunkedFileSuperChunk>::DeleteData	11	85c974068b016a01ff10c3
-00a99fe0	_global::DeleteViaVtable0_00a99fe0	11	85c974068b016a01ff10c3
+00a99fe0	CCountedPointer<C3DAnimFileRootChunk>::DeleteData	11	85c974068b016a01ff10c3
 00a99ff0	CCountedPointer<CChunkedFileChunk>::DeleteData	11	85c974068b016a01ff10c3
 00a9a000	CCountedPointer<C3DAnimFile>::DeleteData	11	85c974068b016a01ff10c3
-00a9cb20	_global::DeleteViaVtable0_00a9cb20	11	85c974068b016a01ff10c3
+00a9cb20	CCountedPointer<C3DMeshFileRootChunk>::DeleteData	11	85c974068b016a01ff10c3
 00a9cb50	CCountedPointer<C3DMeshFile>::DeleteData	11	85c974068b016a01ff10c3
 00ac1460	CCountedPointer<C3DMeshFileMapChunk>::DeleteData	11	85c974068b016a01ff10c3
 00acf3b0	CCountedPointer<C3DMeshFileGroupChunk>::DeleteData	11	85c974068b016a01ff10c3
@@ -4106,7 +4106,7 @@ address	name	length	bytes
 00b232e0	CIEngine::Release	11	85c974068b016a01ff10c3
 00b23990	CEngine::Release	11	85c974068b016a01ff10c3
 00b430a0	CCountedPointer<CStaticMapBankStateBlock>::DeleteData	11	85c974068b016a01ff10c3
-00b94f90	_global::DeleteViaVtable0_00b94f90	11	85c974068b016a01ff10c3
+00b94f90	CCountedPointer<CEngineSceneGrid>::DeleteData	11	85c974068b016a01ff10c3
 00cb8d10	CCountedPointer<class_CSpawnedFuncBase>::DeleteData	11	85c974068b016a01ff10c3
 00499a70	CProgressDisplay::SetToDisplayText	47	8a44240484c0568bf188467c7409e8dde0ffff5ec20400680ed722018d4e4ce84c555000c74644000000005ec20400
 00497b30	CProgressDisplay::GetPTextBank	35	a1a0863b0185c074078b401485c07512a11c873b0185c074078b406085c0750233c0c3

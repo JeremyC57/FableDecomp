@@ -19642,9 +19642,9 @@ address	symbol	status	leaf_given
 00a99840	?SaveAnimFileCompressed@C3DAnimFileSaver@X_00a99840@@QAEKAAUC3DAnimFile@2@AAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveAnimFileCompressed
 00a999b0	??0C3DAnimFileLoader@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimFileLoader
 00a99e30	?GetChunkDescription@C3DAnimFileRootChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DAnimFileRootChunk@@UBE?BVCCharString@@XZ
-00a99fd0	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
-00a99fe0	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
-00a9a000	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
+00a99fd0	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+00a99fe0	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
+00a9a000	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
 00a9a2c0	?C3DAnimFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileSaver@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a9a2e0	?ScalarDeletingDestructor@C3DAnimFileRootChunk@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a9a730	??_GC3DAnimFile@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DAnimFile@@UAEPAXI@Z
@@ -19660,8 +19660,8 @@ address	symbol	status	leaf_given
 00a9c8c0	?DestroyMembers@CObject_00a9c8c0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00a9c930	?DestroyMembers@CObject_00a9c930@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00a9c9c0	?GetChunkDescription@C3DMeshFileRootChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkDescription@C3DMeshFileRootChunk@@UBE?BVCCharString@@XZ
-00a9cb20	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
-00a9cb50	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
+00a9cb20	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
+00a9cb50	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
 00a9ce00	?C3DMeshFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DMeshFileSaver@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a9ce20	?ScalarDeletingDestructor@C3DMeshFileRootChunk@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00a9d2a0	??_GC3DMeshFile@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DMeshFile@@UAEPAXI@Z
@@ -21257,7 +21257,7 @@ address	symbol	status	leaf_given
 00b948e0	?ForEachUpdate@CEngineScene@@QAEXXZ	RELOCATION_MATCH	ForEachUpdate
 00b949a0	?Initialise@CEngineSceneMap@@QAEXPAVCEngineScene@@KABVC2DBoxF@@@Z	RELOCATION_MATCH	Initialise
 00b94d30	?AddPrimitive@CEngineScene@@QAEXPAVCEngineInternalPrimitiveBase@@K@Z	RELOCATION_MATCH	AddPrimitive
-00b94f90	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
+00b94f90	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z
 00b95570	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment
 00b95b20	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment
 00b95b70	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment

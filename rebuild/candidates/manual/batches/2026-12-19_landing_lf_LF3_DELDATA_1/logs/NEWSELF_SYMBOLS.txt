@@ -1,0 +1,6 @@
+?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z

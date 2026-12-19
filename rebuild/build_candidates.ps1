@@ -28847,7 +28847,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a99fe0'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DAnimFileRootChunk>'
         Source = '00/a9/global_DeleteData_00a99fe0.cpp'
         TestSource = '00/a9/global_DeleteData_00a99fe0_test.cpp'
         PassPattern = 'AUTO_TINY_00a99fe0_TEST PASS'
@@ -28868,7 +28868,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a9cb20'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DMeshFileRootChunk>'
         Source = '00/a9/global_DeleteData_00a9cb20.cpp'
         TestSource = '00/a9/global_DeleteData_00a9cb20_test.cpp'
         PassPattern = 'AUTO_TINY_00a9cb20_TEST PASS'
@@ -28941,7 +28941,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b94f90'
-        Module = '_global'
+        Module = 'CCountedPointer<CEngineSceneGrid>'
         Source = '00/b9/global_DeleteData_00b94f90.cpp'
         TestSource = '00/b9/global_DeleteData_00b94f90_test.cpp'
         PassPattern = 'AUTO_TINY_00b94f90_TEST PASS'

@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/b9/global_DeleteData_00b94f90.cpp: new local class CEngineSceneGrid (no shared header)

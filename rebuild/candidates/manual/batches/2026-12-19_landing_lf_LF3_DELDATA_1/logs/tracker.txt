@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00a99fd0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+MOVE	00a99fe0	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
+MOVE	00a9a000	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
+MOVE	00a9cb20	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
+MOVE	00a9cb50	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
+MOVE	00b94f90	split_fixable	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

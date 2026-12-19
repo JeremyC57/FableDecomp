@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 18815 landed candidate objects
+orphan check: symbol cache 18815 hits, 0 compiled ($S/orphan_cache)
+  ?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z: 2 landed objects define or reference it, 2 not cleared

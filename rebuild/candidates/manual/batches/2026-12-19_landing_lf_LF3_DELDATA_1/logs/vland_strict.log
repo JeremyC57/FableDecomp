@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00a99fd0   MATCH            PASS   DeleteData
+00a99fe0   MATCH            PASS   DeleteData
+00a9a000   MATCH            PASS   DeleteData
+00a9cb20   MATCH            PASS   DeleteData
+00a9cb50   MATCH            PASS   DeleteData
+00b94f90   MATCH            PASS   DeleteData
+
+WINS: 6
+  00a99fd0 MATCH CCountedPointer<CChunkedFileSuperChunk>::?DeleteData@?$CCountedPointer@VCChunkedFileSuperChunk@@@@SIXPAX@Z
+  00a99fe0 MATCH CCountedPointer<C3DAnimFileRootChunk>::?DeleteData@?$CCountedPointer@VC3DAnimFileRootChunk@@@@SIXPAX@Z
+  00a9a000 MATCH CCountedPointer<C3DAnimFile>::?DeleteData@?$CCountedPointer@VC3DAnimFile@@@@SIXPAX@Z
+  00a9cb20 MATCH CCountedPointer<C3DMeshFileRootChunk>::?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z
+  00a9cb50 MATCH CCountedPointer<C3DMeshFile>::?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z
+  00b94f90 MATCH CCountedPointer<CEngineSceneGrid>::?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z
