@@ -1,0 +1,1257 @@
+FAIL	BASIS	00401490	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00404940	assigned to PARKED, decision from A
+FAIL	BASIS	0040f020	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0040f8a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0040f9d0	assigned to PARKED, decision from A
+FAIL	LANE	00411250	assigned to PARKED, decision from A
+FAIL	BASIS	00411570	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	004115a0	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z
+FAIL	BASIS	004115a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	004133a0	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	0041956c	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvir is also at 00429c15
+FAIL	ONE_ADDRESS	00419764	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00455e59,00457b72,00457e77
+FAIL	BASIS	00419764	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0041be50	assigned to no lane, decision from A
+FAIL	LANE	0041c150	assigned to TRUTH, decision from A
+FAIL	BASIS	0041cfb2	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0042943a	?ShareData@?$CCountedPointer@$$CBVCFontBank@@@@QAEXPBVCFontBank@@PAVCCPPointerIn is also at 0042f9f2,00461b5c
+FAIL	STANDIN	004298f3	?Override_004298f3@CMulti_004298f3@@UAEXXZ
+FAIL	BASIS	004298f3	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0042990f	?Override_0042990f@CMulti_0042990f@@UAEXXZ
+FAIL	BASIS	0042990f	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0042992b	?Override_0042992b@CMulti_0042992b@@UAEXXZ
+FAIL	BASIS	0042992b	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00429c15	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvir is also at 0041956c
+FAIL	BASIS	0042a2ec	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0042b248	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0042b2ea	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0042b374	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0042b467	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0042cda6	?insert@?$map@VCCharString@@KU?$less@VCCharString@@@std@@@std@@QAE?AU?$_Rb_tree_ is also at 00cd367c
+FAIL	BASIS	0042d9e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	004365b0	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	00436ac0	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScala is also at 0049c370
+FAIL	BASIS	00436ac0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0043ffa0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00440990	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00440c40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00448380	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950@@@FableHeap
+FAIL	BASIS	00448380	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	004485e0	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00448950@@@FableHeap_00448950
+FAIL	BASIS	004485e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004498c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0044ba90	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00450ab2	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00450ba0	assigned to no lane, decision from A
+FAIL	ONE_ADDRESS	00450dab	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00450dab	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0045185f	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	0045185f	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00451981	??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@ is also at 004519c2,00451a03
+FAIL	ONE_ADDRESS	004519c2	??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@ is also at 00451981,00451a03
+FAIL	ONE_ADDRESS	00451a03	??1?$_Tree@V?$_Tmap_traits@JMU?$less@J@std@@V?$allocator@U?$pair@$$CBJM@std@@@2@ is also at 00451981,004519c2
+FAIL	ONE_ADDRESS	00451a44	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00451a44	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0045228f	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004532c3	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	004532c3	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004532e6	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	004532e6	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00453327	?_Tidy@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@ is also at 004dfa12
+FAIL	ONE_ADDRESS	00453483	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00453483	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00453554	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00455e59	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00457b72,00457e77
+FAIL	BASIS	00455e59	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004579c2	??1CBrainDef@@UAE@XZ is also at 00459abe
+FAIL	ONE_ADDRESS	00457ae4	??1CSoundDef@@UAE@XZ is also at 00458476
+FAIL	ONE_ADDRESS	00457b72	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00455e59,00457e77
+FAIL	BASIS	00457b72	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00457e77	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00455e59,00457b72
+FAIL	BASIS	00457e77	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00458476	??1CSoundDef@@UAE@XZ is also at 00457ae4
+FAIL	ONE_ADDRESS	0045855a	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00455e59,00457b72
+FAIL	BASIS	0045855a	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004588e2	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00455e59,00457b72
+FAIL	BASIS	004588e2	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00460c33	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00460c33	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00460d67	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00460d67	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00460ea7	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00460ea7	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00461009	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00461009	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0046131b	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	0046131b	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00461b5c	?ShareData@?$CCountedPointer@$$CBVCFontBank@@@@QAEXPBVCFontBank@@PAVCCPPointerIn is also at 0042943a,0042f9f2
+FAIL	ONE_ADDRESS	00461f3b	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00461f3b	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00462ca2	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00462ca2	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0046486f	??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$alloca is also at 00465820,00466a75,004e89c5
+FAIL	BASIS	00464ace	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00465820	??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$alloca is also at 0046486f,00466a75,004e89c5
+FAIL	ONE_ADDRESS	0046aade	??0CSoundBankEntry@@QAE@XZ is also at 0046abc4
+FAIL	ONE_ADDRESS	0046abc4	??0CSoundBankEntry@@QAE@XZ is also at 0046aade
+FAIL	ONE_ADDRESS	0046ece7	?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Se is also at 00431773
+FAIL	ONE_ADDRESS	0046ee0a	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	0046ee0a	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0046f68c	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	0046f68c	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00471954	??0CAnimationEntry@@QAE@ABV0@@Z is also at 004b73a0
+FAIL	ONE_ADDRESS	00472038	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	00472038	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00475026	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z is also at 00463334,0047550f
+FAIL	BASIS	00475026	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004753b1	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@@std@@YA is also at 00475c3b
+FAIL	ONE_ADDRESS	0047550f	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z is also at 00463334,00475026
+FAIL	BASIS	0047550f	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00475c3b	??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@@std@@YA is also at 004753b1
+FAIL	BASIS	00478751	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0047955b	?OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 004583fa,00953890,00b2aa50
+FAIL	BASIS	0047955b	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0048d400	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0049b060	assigned to PARKED, decision from A
+FAIL	LANE	0049b070	assigned to PARKED, decision from A
+FAIL	LANE	0049b0b0	assigned to PARKED, decision from A
+FAIL	LANE	0049b860	assigned to PARKED, decision from A
+FAIL	ONE_ADDRESS	0049c370	?InsertGrow@?$CRetailVector@PAUCListItem@@@@QAEXPAPAUCListItem@@ABQAU2@ABUSScala is also at 00436ac0
+FAIL	BASIS	0049c370	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004a88f0	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z is also at 0040dce0
+FAIL	BASIS	004a9cf0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	004aa410	assigned to PARKED, decision from A
+FAIL	BASIS	004ab490	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004ab8f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentP is also at 0069ce20
+FAIL	BASIS	004aba00	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	004acf90	??$GetAllThings@VCThing@@UCThingList@N_004ab4f0@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_
+FAIL	BASIS	004acf90	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004ad780	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004b73a0	??0CAnimationEntry@@QAE@ABV0@@Z is also at 00471954
+FAIL	BASIS	004b7550	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004b85d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004b8e40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004b8ff0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	004b9370	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z
+FAIL	BASIS	004b9370	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	004b96f0	??1CThingList@N_004b96f0@@QAE@XZ
+FAIL	BASIS	004b96f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004b99e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004ba4e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004ba640	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004baa50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004c12d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004c2070	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004c3760	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004c7a80	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	004cb770	assigned to PARKED, decision from A
+FAIL	LANE	004cbd30	assigned to PARKED, decision from A
+FAIL	BASIS	004cc290	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004cf810	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AA is also at 004a9cb0
+FAIL	BASIS	004cfa10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004cfa70	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004d04f0	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z is also at 004cbed0
+FAIL	BASIS	004d04f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	004d1250	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	004da5fe	??$destroy@U__false_type@X_004eae1e@@@X_004eae1e@@YIXPAUCShoveHaPennyRegionDef@0@0ABU__false_type@0@
+FAIL	BASIS	004da5fe	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004dd118	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,00567880
+FAIL	BASIS	004dd118	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004de60a	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00455e59,00457b72
+FAIL	BASIS	004de60a	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004df907	?_Tidy@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXXZ is also at 004dfa35
+FAIL	ONE_ADDRESS	004dfa12	?_Tidy@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@ is also at 00453327
+FAIL	ONE_ADDRESS	004dfa35	?_Tidy@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXXZ is also at 004df907
+FAIL	ONE_ADDRESS	004e1bbb	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	004e1bbb	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004e1bfb	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 004405d0,00440cb0,00440d40,00440e40
+FAIL	BASIS	004e1bfb	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	004e89c5	??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$alloca is also at 0046486f,00465820,00466a75
+FAIL	LANE	004e9f47	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	004e9f47	?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXIABVCM is also at 0046b681
+FAIL	ONE_ADDRESS	0050cdd0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cde0,0050ceb0,0050cec0,0050cf90
+FAIL	ONE_ADDRESS	0050cde0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050ceb0,0050cec0,0050cf90
+FAIL	ONE_ADDRESS	0050ceb0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050cec0,0050cf90
+FAIL	ONE_ADDRESS	0050cec0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cf90
+FAIL	ONE_ADDRESS	0050cf90	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050cfa0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050d030	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050d040	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050d0a0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050d120	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050d180	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	0050d230	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	BASIS	0050e540	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00512e60	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00513160	??$GetDef@VCArmourDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCArmourD is also at 00817b40
+FAIL	BASIS	00515cc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00526fe0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00527c10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00528650	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00528760	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00528930	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0052b510	?UninitializedFill@@YIPAUElement_0052c150@@PAU1@IABU1@ABUTag_0052c150@@@Z
+FAIL	BASIS	0052b510	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0052b5e0	??$copy@U__false_type@X_0052bff0@@@X_0052bff0@@YIPAUCEntityScriptInfo@CEntityRuntimePersistence@NThi
+FAIL	BASIS	0052b5e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0052b640	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0052bb40	??$uninitialized_copy@U__false_type@X_0052bff0@@@X_0052bff0@@YIPAUCEntityScriptInfo@CEntityRuntimePe
+FAIL	BASIS	0052bb40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0052bbe0	?UninitializedCopy@@YIPAUElement_0052c150@@PBU1@0PAU1@ABUTag_0052c150@@@Z
+FAIL	BASIS	0052bbe0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0052bca0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0052bd70	??$destroy@U__false_type@X_0052bff0@@@X_0052bff0@@YIXPAUCEntityScriptInfo@CEntityRuntimePersistence@
+FAIL	BASIS	0052bd70	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0052d770	assigned to no lane, decision from A
+FAIL	BASIS	005359d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00541870	assigned to no lane, decision from A
+FAIL	LANE	005440b0	assigned to no lane, decision from A
+FAIL	BASIS	005479a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00547ab0	assigned to no lane, decision from A
+FAIL	LANE	00558b30	assigned to no lane, decision from A
+FAIL	LANE	00559040	assigned to no lane, decision from A
+FAIL	STANDIN	00565400	?__uninitialized_copy@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PBU21@0PAU21@ABU__false_ty
+FAIL	BASIS	00565400	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00565440	?__uninitialized_fill_n@FableVector_00569450@@YIPAU?$pair@HVCWideString@@@1@PAU21@IABU21@ABU__false_
+FAIL	BASIS	00565440	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005657c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005659d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00566320	assigned to PARKED, decision from A
+FAIL	BASIS	00566430	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005664b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00567350	?DestroyRange@@YIXPAUElement_00568fc0@@0ABUTag_00568fc0@@@Z
+FAIL	BASIS	00567350	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00569940	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0056d0c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0057f754	assigned to PARKED, decision from A
+FAIL	BASIS	00580034	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00580159	assigned to PARKED, decision from A
+FAIL	BASIS	00581114	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0058199b	?AddChildPrimitive@@YIHXZ is also at 00581995,005819a1,0059b6bc,0059b6c2
+FAIL	BASIS	0058199b	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005819a1	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,0059b6bc,0059b6c2
+FAIL	BASIS	005819a1	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00582027	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0059299d	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00593666	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005936c2	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005947b6	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0059b6bc	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6c2
+FAIL	BASIS	0059b6bc	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0059b6c2	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	0059b6c2	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0059b6c8	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	0059b6c8	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0059b6ce	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	0059b6ce	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0059b6d4	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	0059b6d4	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0059b6da	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	0059b6da	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005b3325	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005b34bb	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	005b34bb	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005b34c1	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	005b34c1	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005b34c7	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	005b34c7	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005ba146	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005ba48a	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005ba986	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005baf28	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005bc99c	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005c08d3	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	005c0e41	assigned to PARKED, decision from A
+FAIL	BASIS	005c1121	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005c135e	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	005c20d8	assigned to PARKED, decision from A
+FAIL	BASIS	005c2929	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005c2954	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005c2de1	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	005c2de1	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005c2de7	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	005c2de7	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005cbdbd	??$IS_THING_DEAD@PAVCThing@@@@YI_NABQAVCThing@@@Z is also at 0065d639,006d4ce0
+FAIL	BASIS	005d8676	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	005d8cb0	assigned to PARKED, decision from A
+FAIL	BASIS	005dfa50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005e0e20	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005e18b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005e29d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	005e39e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	005eedcf	?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z is also at 00c22040,00c222b0
+FAIL	LANE	00614000	assigned to PARKED, decision from A
+FAIL	LANE	00614230	assigned to PARKED, decision from A
+FAIL	LANE	00614420	assigned to PARKED, decision from A
+FAIL	LANE	00614430	assigned to PARKED, decision from A
+FAIL	LANE	00614450	assigned to PARKED, decision from A
+FAIL	LANE	006144b0	assigned to PARKED, decision from A
+FAIL	BASIS	006148a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006153c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00615e10	assigned to PARKED, decision from A
+FAIL	BASIS	00617780	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00617860	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006178f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00618da0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00623390	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00624a30	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00640010	assigned to TRUTH, decision from A
+FAIL	BASIS	00654b0a	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00654b36	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006550e2	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00655164	assigned to PARKED, decision from A
+FAIL	BASIS	0065707e	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	006571f0	assigned to PARKED, decision from A
+FAIL	BASIS	0065d55f	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0065d639	??$IS_THING_DEAD@PAVCThing@@@@YI_NABQAVCThing@@@Z is also at 005cbdbd,006d4ce0
+FAIL	LANE	0065d750	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	0065d750	??0CNearestBuildingWithProperty@@QAE@ABV0@@Z is also at 00471c9a
+FAIL	LANE	0065e17c	assigned to PARKED, decision from A
+FAIL	BASIS	0065e412	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0065f1c8	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	0065f1c8	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0065f22c	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	0065f22c	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f4e2	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f50a	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f532	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f55a	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f582	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f5aa	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0065f604	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	006605fa	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	006605fa	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00660628	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	00660628	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0066063f	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	0066063f	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00660656	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	00660656	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00666d10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00669580	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00669d30	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0066a1c0	?OnReadFinished@@YIXPAUCActiveFile@@@Z is also at 00478a02,004ba460,004ba720,004dd118
+FAIL	BASIS	0066a1c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0066c3f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0066ecbe	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00677810	assigned to no lane, decision from A
+FAIL	LANE	0067a520	assigned to no lane, decision from A
+FAIL	BASIS	0067c720	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0067c8b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0067c9f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0067ca70	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0067fc10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00680e60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00685e00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00696130	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00696fe0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0069c740	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0069ce80	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0069e830	assigned to PARKED, decision from A
+FAIL	BASIS	006a2220	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006a3060	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006a3950	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	006a75d0	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z is also at 006c4560
+FAIL	BASIS	006ae830	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006b7130	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006b8ae0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	006bbee0	assigned to PARKED, decision from A
+FAIL	LANE	006c4560	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	006c4560	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z is also at 006a75d0
+FAIL	BASIS	006c77e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	006c9de0	assigned to PARKED, decision from A
+FAIL	STANDIN	006cab60	?__copy@FableAssign_006cade0@@YIPAUCCompositeBlendDesc@1@PBU21@0PAU21@ABU__false_type@1@@Z
+FAIL	BASIS	006cab60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006cd2f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006cd5a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006d3770	?UninitializedCopy@@YIPAUElement_006d4750@@PBU1@0PAU1@ABUTag_006d4750@@@Z
+FAIL	BASIS	006d3770	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006d37b0	?UninitializedFill@@YIPAUElement_006d4750@@PAU1@IABU1@ABUTag_006d4750@@@Z
+FAIL	BASIS	006d37b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	006d3810	assigned to PARKED, decision from A
+FAIL	LANE	006d4180	assigned to PARKED, decision from A
+FAIL	ONE_ADDRESS	006d4680	?reserve@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString is also at 00a55500
+FAIL	LANE	006d4aa0	assigned to PARKED, decision from A
+FAIL	BASIS	006d7080	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006e1b10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006e1c10	?__copy@FableAssign_006e2000@@YIPAU?$pair@IUC3DVector@FableAssign_006e2000@@@1@PBU21@0PAU21@ABU__fal
+FAIL	BASIS	006e1c10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006e1d80	?__uninitialized_copy@FableAssign_006e2000@@YIPAU?$pair@IUC3DVector@FableAssign_006e2000@@@1@PBU21@0
+FAIL	BASIS	006e1d80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006e66e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006e7b80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006eff60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f0250	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f0640	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f0e10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f0ef0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006f10f0	?UninitializedCopy@@YIPAUElement_006f3f00@@PBU1@0PAU1@ABUTag_006f3f00@@@Z
+FAIL	BASIS	006f10f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006f1180	?UninitializedFill@@YIPAUElement_006f3f00@@PAU1@IABU1@ABUTag_006f3f00@@@Z
+FAIL	BASIS	006f1180	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f14a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f2680	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f2b00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f3260	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f3f00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006f42e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006fade0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006faf20	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006fb1c0	?__uninitialized_copy@FableVector_006fc130@@YIPAU?$pair@VCCharString@@H@1@PBU21@0PAU21@ABU__false_ty
+FAIL	BASIS	006fb1c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	006fb200	?__uninitialized_fill_n@FableVector_006fc130@@YIPAU?$pair@VCCharString@@H@1@PAU21@IABU21@ABU__false_
+FAIL	BASIS	006fb200	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006fb8a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006fc6a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	006fcf90	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00704580	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00708e40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007091a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0070b8a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0070ba00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00710980	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00710f70	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0071b820	assigned to PARKED, decision from A
+FAIL	BASIS	0071c120	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0071cf70	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0071d3b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0071dbd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00720810	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00721600	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007222f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00722d30	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00725f10	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00726610	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooCl is also at 00727500
+FAIL	ONE_ADDRESS	00727500	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooCl is also at 00726610
+FAIL	BASIS	007323d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00737190	?__uninitialized_copy@FableIVVector_00739bc0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PB
+FAIL	BASIS	00737190	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00737cf0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00738810	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00738c20	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00739bc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00741fd0	assigned to PARKED, decision from A
+FAIL	BASIS	007421c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00744f80	assigned to PARKED, decision from A
+FAIL	BASIS	007485f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00749ac0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0074cd90	assigned to PARKED, decision from A
+FAIL	LANE	0074cda0	assigned to PARKED, decision from A
+FAIL	LANE	0074cdd0	assigned to PARKED, decision from A
+FAIL	BASIS	0074f7d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0074fae0	?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThi is also at 00436c80
+FAIL	BASIS	00751190	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00755d00	?TransferBinaryIn@?$CPersistTraits@U?$pair@HH@std@X_007565e0@@@X_007565e0@@QAEXAAUCMemoryDataInputSt
+FAIL	BASIS	00755d00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007572d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00757340	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0075d940	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007624e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00765cc0	assigned to no lane, decision from A
+FAIL	LANE	00768fa0	assigned to no lane, decision from A
+FAIL	BASIS	0076d4f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0076f700	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0076f740	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0076f780	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0076f7d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007719c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00777170	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00778610	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0077b240	assigned to PARKED, decision from A
+FAIL	LANE	0077b9a0	assigned to PARKED, decision from A
+FAIL	LANE	0077be30	assigned to PARKED, decision from A
+FAIL	LANE	0077c350	assigned to PARKED, decision from A
+FAIL	LANE	0077c3d0	assigned to PARKED, decision from A
+FAIL	LANE	0077c860	assigned to PARKED, decision from A
+FAIL	BASIS	0077d080	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0079bd80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007a0d90	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	007a5440	assigned to PARKED, decision from A
+FAIL	LANE	007a6160	assigned to PARKED, decision from A
+FAIL	LANE	007a6670	assigned to PARKED, decision from A
+FAIL	LANE	007a6690	assigned to PARKED, decision from A
+FAIL	LANE	007af940	assigned to TRUTH, decision from A
+FAIL	LANE	007b4010	assigned to PARKED, decision from A
+FAIL	LANE	007b41a0	assigned to PARKED, decision from A
+FAIL	BASIS	007b42d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	007b5310	assigned to PARKED, decision from A
+FAIL	BASIS	007bed30	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007cd760	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007ce1f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	007d9ef0	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 00412020,00419764,00455e59,00457b72
+FAIL	BASIS	007d9ef0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007e1d30	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007e5820	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	007e8330	assigned to PARKED, decision from A
+FAIL	BASIS	007e99f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007e9ae0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007f1ee0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	007f7970	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	007f9330	?GetSubDef_007f9330@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z
+FAIL	BASIS	007f9330	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	007fb230	assigned to PARKED, decision from A
+FAIL	BASIS	00800da0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008076d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0081bda0	?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z is also at 00720cb0,00a33780
+FAIL	BASIS	0081bda0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0081e960	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00822bf0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	00822ca0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	00822cb0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	00822d10	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	00822d90	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	00822e60	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	ONE_ADDRESS	00822ea0	?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z is also at 0050cdd0,0050cde0,0050ceb0,0050cec0
+FAIL	STANDIN	00825090	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80@@@FableHeap
+FAIL	BASIS	00825090	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00825270	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00825b80@@@FableHeap_00825b80
+FAIL	BASIS	00825270	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00825440	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008258d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00825ae0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00826450	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00827b00	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	00827b00	?LowerBound@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z is also at 00827b60
+FAIL	BASIS	00827b00	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00827b60	?LowerBound@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z is also at 00827b00
+FAIL	BASIS	00827b60	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00827f80	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@FableHeap
+FAIL	BASIS	00827f80	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00828160	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0
+FAIL	BASIS	00828160	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0082c720	?FindIf_0082c720@@YI?AUCMarkerIterator@@U1@0UCIsMarkerBoundToThing@@ABUbidirectional_iterator_tag_00
+FAIL	BASIS	0082c720	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	0084fbf0	assigned to PARKED, decision from A
+FAIL	LANE	0084fd10	assigned to PARKED, decision from A
+FAIL	BASIS	0085d680	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085d7a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085d870	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085db50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085e410	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085e440	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085e4c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0085eaa0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00867f60	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0086ab10	?__uninitialized_copy@FableVector_0086d370@@YIPAU?$pair@VCCharString@@H@1@PBU21@0PAU21@ABU__false_ty
+FAIL	BASIS	0086ab10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0086ab50	?__uninitialized_fill_n@FableVector_0086d370@@YIPAU?$pair@VCCharString@@H@1@PAU21@IABU21@ABU__false_
+FAIL	BASIS	0086ab50	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	0086c620	?__linear_insert@@YIXPAUSElement16@@0U1@USKeyLess@@@Z is also at 0076aae0
+FAIL	BASIS	0086c620	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0086d530	?UninitCopy@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@@Z
+FAIL	BASIS	0086d530	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0086d570	?UninitFill@@YIPAUElement_0086e4b0@@PAU1@IABU1@@Z
+FAIL	BASIS	0086d570	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0086d5a0	?CopyBackward@@YIPAUElement_0086e4b0@@PAU1@00ABUTag_0086e4b0@@PAH@Z
+FAIL	BASIS	0086d5a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0086d5e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0086d870	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0086d8c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0086d980	?Fill@@YIXPAUElement_0086e4b0@@0ABU1@@Z
+FAIL	BASIS	0086d980	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0086d9d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	008702d0	??0Entry_00870370@@QAE@XZ
+FAIL	BASIS	008702d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00885d90	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00885dd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00885e60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00889010	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00889230	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008893d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008895f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008ab5d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	008abf80	?GetObjectDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingObjectDefNativ
+FAIL	BASIS	008abf80	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	008abff0	?GetCreatureDef@CDefinitionManagerMethods@@QAE_NABVCCharString@@AAV?$CDefPointer@UCThingCreatureDefN
+FAIL	BASIS	008abff0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008ac970	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	008adf90	?push_back@CScriptThingVector@@QAEXABVCScriptThing@@@Z is also at 00cbd310
+FAIL	BASIS	008adf90	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	008af0a0	?GetEvent_008af0a0@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z
+FAIL	BASIS	008af0a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008c33e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	008c36a0	assigned to PARKED, decision from A
+FAIL	LANE	008c37b0	assigned to PARKED, decision from A
+FAIL	BASIS	008c5a50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008c78f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008c79b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008cbff0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008cd0d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008d46d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008d47a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	008d69d0	assigned to PARKED, decision from A
+FAIL	LANE	008d69f0	assigned to PARKED, decision from A
+FAIL	LANE	008d6aa0	assigned to PARKED, decision from A
+FAIL	BASIS	008e3300	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	008e3600	assigned to PARKED, decision from A
+FAIL	BASIS	008e6fb0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008ee890	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008f0450	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	008fc430	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	008feb05	assigned to PARKED, decision from A
+FAIL	STANDIN	0090dee0	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMess
+FAIL	BASIS	0090dee0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00916d50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00916ef0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00956590	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0095d4c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00978250	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00982db0	assigned to no lane, decision from A
+FAIL	BASIS	00987670	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0098c2f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0098ccc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0098dc30	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009922f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00997b30	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	00997b30	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	0099b3c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	0099f2e0	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z
+FAIL	BASIS	0099f2e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	009aace0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z is also at 00453630,0047c880,0047cae0,004ab570
+FAIL	BASIS	009aace0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009b4b80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009b71b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009b84c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	009c9cc0	?__uninitialized_fill_n@FableVector_009cad20@@YIPAU?$pair@HVCCharString@@@1@PAU21@IABU21@ABU__false_
+FAIL	BASIS	009c9cc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	009ca190	?__uninitialized_copy@FableVector_009cad20@@YIPAU?$pair@HVCCharString@@@1@PBU21@0PAU21@ABU__false_ty
+FAIL	BASIS	009ca190	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	009ca530	?__uninitialized_copy@FableIVVector_009cb5c0@@YIPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@1@PB
+FAIL	BASIS	009ca530	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009d1bb0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009d1d40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009d23f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009d2450	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009d2a40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009e11a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009ee0a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009ee100	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	009efff0	assigned to PARKED, decision from A
+FAIL	BASIS	009f0d90	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	009f33e0	?Lock@CSurface_Methods@@QAE?AVCSurfaceLockedRect@@K@Z
+FAIL	BASIS	009f33e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009f6c00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009f6c90	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	009f6e00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a02170	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00a0d3b0	?DrawGetEnvironment@@YIHPBE@Z is also at 00c2d900,00c38870,00c38880,00c38890
+FAIL	BASIS	00a0d3b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00a0d530	assigned to no lane, decision from A
+FAIL	LANE	00a0d5f0	assigned to no lane, decision from A
+FAIL	BASIS	00a2adc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00a2b610	assigned to PARKED, decision from A
+FAIL	LANE	00a2b6d0	assigned to PARKED, decision from A
+FAIL	ONE_ADDRESS	00a33780	?__linear_insert@@YIXPAUSKeyedRecord@@0U1@USKeyLess@@@Z is also at 00720cb0,0081bda0
+FAIL	BASIS	00a33780	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a45bc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00a5e900	??$FUN_00a5e900@U__true_type@ExternalRetry_00a90fc0@@@ExternalRetry_00a90fc0@@YIXPAUCStreamInfo@CVer
+FAIL	BASIS	00a5e900	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00a5f0a0	?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z is also at 00a5f090
+FAIL	BASIS	00a5f8e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a62740	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00a635d0	?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z is also at 00a635e0
+FAIL	BASIS	00a639e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a65e70	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a65ec0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a6b620	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00a6f0f0	??$PushHeap@U?$Pair_00a6fa20@VCCharString@@UPayload_00a6fa20@@@@UCompare_00a6fa20@@@@YIXPAU?$Pair_00
+FAIL	BASIS	00a6f0f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00a6fb40	??$AdjustHeap@U?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@UCompare_00a71a40@@@@YIXPAU?$Pair_
+FAIL	BASIS	00a6fb40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a7f830	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00a87090	??0?$vector@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z is also at 00710700
+FAIL	STANDIN	00a8d5c0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00a8ddc0@@@@IV1@@std@@YIPAV?$CCount
+FAIL	BASIS	00a95890	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a95b00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a95e10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a97a50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a9b030	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00a9b0c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00aa4460	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00aad110	assigned to PARKED, decision from A
+FAIL	BASIS	00aafe50	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00ab4450	?UninitializedCopy@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUTag_00ab4540@@@Z
+FAIL	BASIS	00ab4450	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00ab4490	?UninitializedFill@@YIPAVCStreamInfo@CVertexShaderInput@@PAV12@IABV12@ABUTag_00ab4540@@@Z
+FAIL	BASIS	00ab4490	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00abeb40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad04a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad1990	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad19c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad1a00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad4100	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad62e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad6360	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ad6b50	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00adac30	?_M_increment@_Rb_tree_iterator@RecutTree_00adba40@@QAEXXZ
+FAIL	BASIS	00adac30	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00adb670	?_M_insert@_Rb_tree@RecutTree_00adba40@@AAE?AU_Rb_tree_iterator@2@PAU_Rb_tree_node@2@0ABU?$pair@IUCG
+FAIL	BASIS	00adb670	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00adb740	?insert_unique@_Rb_tree@RecutTree_00adba40@@QAE?AU?$pair@U_Rb_tree_iterator@RecutTree_00adba40@@_N@s
+FAIL	BASIS	00adb740	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00ae4ea0	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@
+FAIL	STANDIN	00ae4ee0	??$__uninitialized_fill_n@PAVCUnprovenRecord_00ae6c70@@IV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1
+FAIL	BASIS	00ae9450	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ae94a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00aeb060	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00af0d00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00af0fa0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00af6120	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00b20b60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00b21a00	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00b2aa50	?OnDie@@YIXPAVCTCInventoryItem@@@Z is also at 004583fa,0047955b,00953890
+FAIL	BASIS	00b2aa50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00b2e340	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00b3abc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00b3ea70	?_M_insert_overflow@?$vector@VCTextureManagerPoolInfo@@V?$allocator@VCTextureMan is also at 0085e200
+FAIL	BASIS	00b59f60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00b83520	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00b93df0	?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ is also at 006c35e0
+FAIL	STANDIN	00b95f60	??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@PAV1@@std@@YIPAV?$CCounte
+FAIL	STANDIN	00b95fa0	??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCount
+FAIL	STANDIN	00b96150	??$uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00b97cb0@@@@IV1@@std@@YIPAV?$CCounted
+FAIL	BASIS	00ba9fd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00bac720	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00bbd7b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00bca100	assigned to PARKED, decision from A
+FAIL	ONE_ADDRESS	00bddc00	?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z is also at 00bddb90
+FAIL	BASIS	00bddc00	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00bddd90	assigned to PARKED, decision from A
+FAIL	BASIS	00bdfc00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00beeb80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00bef5c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00bf5db0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00bf5ea0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00bf5fe0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09770	??1CActionBase_00c09380@@UAE@XZ
+FAIL	BASIS	00c09770	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c098c0	??1CRoot_00c0a6d0@@QAE@XZ
+FAIL	BASIS	00c098c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c098f0	assigned to TRUTH, decision from A
+FAIL	STANDIN	00c098f0	??1?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAE@XZ
+FAIL	BASIS	00c098f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09ad0	??1CRequest_00c09110@@QAE@XZ
+FAIL	BASIS	00c09ad0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09b10	??1CParam_012b1b70@@QAE@XZ
+FAIL	BASIS	00c09b10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09b60	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c09b60	??1CBase_012b1ab0@@QAE@XZ is also at 00c09db0,00c0f040,00c0f050,00c0f060
+FAIL	BASIS	00c09b60	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09b70	??1CContainerB_00c10320@@QAE@XZ
+FAIL	BASIS	00c09b70	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09db0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c09db0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c0f040,00c0f050,00c0f060
+FAIL	BASIS	00c09db0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c09f30	??1CContainerA_00c10320@@QAE@XZ
+FAIL	BASIS	00c09f30	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0a0f0	??1CParam_012b1c88@@QAE@XZ
+FAIL	BASIS	00c0a0f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0a160	??1CContainer_00c09380@@QAE@XZ
+FAIL	BASIS	00c0a160	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0a400	??1CParam_012b1d44@@QAE@XZ
+FAIL	BASIS	00c0a400	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0e580	??1CDefBase_00c0ece0@@QAE@XZ
+FAIL	BASIS	00c0e580	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0ef40	??1CBuffer_00c0ece0@@QAE@XZ
+FAIL	BASIS	00c0ef40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f000	??1CTorrentVisitor_00c0ea70@@QAE@XZ
+FAIL	BASIS	00c0f000	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f040	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c0f040	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f050,00c0f060
+FAIL	BASIS	00c0f040	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f050	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c0f050	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f060
+FAIL	BASIS	00c0f050	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f060	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c0f060	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c0f060	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f4d0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c0f4d0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c0f4d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f530	??1CParam_012b2348@@QAE@XZ
+FAIL	BASIS	00c0f530	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f580	??1CContainerB_00c0ece0@@QAE@XZ
+FAIL	BASIS	00c0f580	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f730	??1CParam_012b2398@@QAE@XZ
+FAIL	BASIS	00c0f730	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f780	??1CContainerC_00c0ece0@@QAE@XZ
+FAIL	BASIS	00c0f780	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f930	??1CParam_012b23e8@@QAE@XZ
+FAIL	BASIS	00c0f930	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0f980	??1CContainerD_00c0ece0@@QAE@XZ
+FAIL	BASIS	00c0f980	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0fb30	??1CParam_012b2438@@QAE@XZ
+FAIL	BASIS	00c0fb30	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c0fe40	??1CContainerA_00c0ece0@@QAE@XZ
+FAIL	BASIS	00c0fe40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c10730	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c10760	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c10770	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c107a0	??1CClickVisitor_00c102b0@@QAE@XZ
+FAIL	BASIS	00c107a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c107d0	??1CReleaseVisitor_00c102b0@@QAE@XZ
+FAIL	BASIS	00c107d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c14770	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c147d0	??1CConstraintSlot_00c38470@@QAE@XZ
+FAIL	BASIS	00c147d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c15100	??1CParam_012b283c@@QAE@XZ
+FAIL	BASIS	00c15100	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c15170	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c15170	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c15170	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c153f0	??1CParam_012b28c8@@QAE@XZ
+FAIL	BASIS	00c153f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c15440	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c15440	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c15440	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c154a0	??1CParam_012b28d0@@QAE@XZ
+FAIL	BASIS	00c154a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c154f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c15950	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c15a40	??1CAInputProcessBase_00c16130@@QAE@XZ
+FAIL	BASIS	00c15a40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c162a0	??1CUnprovenHolder_00c162a0@@QAE@XZ
+FAIL	BASIS	00c162a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c16950	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c16c10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c16ce0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c16d90	?ProcessEntry@@YGXPBUSProcessorSettings_00c16ce0@@PAVCBankFile@@PAVCScriptHost@@PAVCLoadLog@@@Z
+FAIL	BASIS	00c16d90	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c16f00	?LoadLookupTableBank@@YGXPAVCLoadLog@@PAVCBankFile@@PAVCScriptHost@@PBUSProcessorSettings_00c16ce0@@
+FAIL	ONE_ADDRESS	00c16f00	?LoadLookupTableBank@@YGXPAVCLoadLog@@PAVCBankFile@@PAVCScriptHost@@PBUSProcesso is also at 01211e57,01211e62,01211e6d
+FAIL	BASIS	00c16f00	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c17400	?DeleteTrackNodeCommand@@YGXPAVCLoadLog@@PAUCScriptContext@@PAVCScriptHost@@PBUSProcessorSettings_00
+FAIL	BASIS	00c17400	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c174a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c17640	?Load@CProcessor_00c09110@@QAI_NPBGPAVCUnprovenPKObject_00c099f0@@PAUCBankLoadDesc_00c08d40@@@Z
+FAIL	BASIS	00c17640	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c17740	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c17850	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c17910	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c17ad0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c18a80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c18ad0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c19610	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c19680	?GetScope@CObjectMap_00c196a0@@QAEPAUCScope_00c196a0@@PAE@Z
+FAIL	BASIS	00c19680	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c19f00	??1CPartVisitor_00c19d90@@QAE@XZ
+FAIL	BASIS	00c19f00	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c19f10	??1CNodeVisitor_00c19d90@@QAE@XZ
+FAIL	BASIS	00c19f10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c19f60	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c1aea0	??1PKCCriticalSection@@QAE@XZ is also at 00c1c820
+FAIL	BASIS	00c1aea0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bb20	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bb40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bb60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bb80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bba0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bbc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bbd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bbe0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bbf0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bc00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bc10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c1bc70	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c1e600	??1CBlockHolder_00c1e850@@QAE@XZ
+FAIL	BASIS	00c1e600	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c1ed80	??1CBase@@UAE@XZ is also at 0099a2e0,00c1f550,00c1f5a0,00c1f5f0
+FAIL	BASIS	00c1ed80	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c1edb0	??1CBase_012b3444@@QAE@XZ
+FAIL	BASIS	00c1edb0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c1f550	??1CBase@@UAE@XZ is also at 0099a2e0,00c1ed80,00c1f5a0,00c1f5f0
+FAIL	BASIS	00c1f550	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c1f5a0	??1CBase@@UAE@XZ is also at 0099a2e0,00c1ed80,00c1f550,00c1f5f0
+FAIL	BASIS	00c1f5a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c1f5f0	??1CBase@@UAE@XZ is also at 0099a2e0,00c1ed80,00c1f550,00c1f5a0
+FAIL	BASIS	00c1f5f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c1fea0	??1CBase_00c202f0@@UAE@XZ
+FAIL	BASIS	00c1fea0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c21d80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c22790	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c227d0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c227d0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c227d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c227e0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c227e0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c227e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c227f0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c227f0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c227f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c22df0	??1CFileVisitor@@QAE@XZ is also at 00c22e20
+FAIL	BASIS	00c22df0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c22e20	??1CFileVisitor@@QAE@XZ is also at 00c22df0
+FAIL	BASIS	00c22e20	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c22e50	??1CVtable_012b3858@@UAE@XZ
+FAIL	BASIS	00c22e50	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c22eb0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c22eb0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c22eb0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c22ec0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c22ec0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c22ec0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c22ed0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c22ed0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c22ed0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c22ee0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c22ee0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c22ee0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c22ef0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c23120	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c23280	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c24310	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c24310	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c24310	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c24370	??1CParam_012b3aac@@QAE@XZ
+FAIL	BASIS	00c24370	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c243c0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c243c0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c243c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c24420	??1CParam_012b3ab4@@QAE@XZ
+FAIL	BASIS	00c24420	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c24470	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c24470	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c24470	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c244d0	??1CParam_012b3abc@@QAE@XZ
+FAIL	BASIS	00c244d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c24520	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c24680	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c247e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c24990	??1CParam_012b3ba0@@QAE@XZ
+FAIL	BASIS	00c24990	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c249e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c24b90	??1CParam_012b3bf0@@QAE@XZ
+FAIL	BASIS	00c24b90	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c25280	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c25320	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c253c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c258d0	?GetMagnitudeAndNormalise@C3DVector@@QAEMXZ is also at 00a14480
+FAIL	BASIS	00c25c60	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c26580	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z
+FAIL	BASIS	00c26580	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c265a0	?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ
+FAIL	BASIS	00c265a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c27ef0	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z
+FAIL	ONE_ADDRESS	00c27ef0	?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z is also at 00a01da0
+FAIL	BASIS	00c27ef0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c28050	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c28120	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c28290	?ResizeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z
+FAIL	ONE_ADDRESS	00c28290	?ResizeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@J@Z is also at 00a02410
+FAIL	BASIS	00c28290	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2ab40	??1CParam_012b4168@@QAE@XZ
+FAIL	BASIS	00c2ab40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2aba0	??1CParam_012b4170@@QAE@XZ
+FAIL	BASIS	00c2aba0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c2abd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2ac20	??1CVtable_012b4180@@UAE@XZ
+FAIL	BASIS	00c2ac20	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2ac70	??1CVtable_012b4188@@UAE@XZ
+FAIL	BASIS	00c2ac70	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2acd0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2acd0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2acd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2ace0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2ace0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2ace0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2acf0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2acf0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2acf0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b080	??1CParam_012b4250@@QAE@XZ
+FAIL	BASIS	00c2b080	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b120	??1CParam_012b4258@@QAE@XZ
+FAIL	BASIS	00c2b120	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b170	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2b170	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2b170	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b1d0	??1CParam_012b4260@@QAE@XZ
+FAIL	BASIS	00c2b1d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b220	??1CContainerB_00c2a8c0@@QAE@XZ
+FAIL	BASIS	00c2b220	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b380	??1CContainerC_00c2a8c0@@QAE@XZ
+FAIL	BASIS	00c2b380	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2b940	??1CContainerA_00c2a8c0@@QAE@XZ
+FAIL	BASIS	00c2b940	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2bee0	??1CParam_012b44b0@@QAE@XZ
+FAIL	BASIS	00c2bee0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2bf30	??1CVtable_012b44b8@@QAE@XZ
+FAIL	BASIS	00c2bf30	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2bf60	??1CVtable_012b44c0@@QAE@XZ
+FAIL	BASIS	00c2bf60	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2bfa0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2bfa0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2bfa0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2c0c0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2c0c0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2c0c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2c120	??1CParam_012b4508@@QAE@XZ
+FAIL	BASIS	00c2c120	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2c4d0	??1CContainerA_00c2bd90@@QAE@XZ
+FAIL	BASIS	00c2c4d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2cd40	??1CParam_012b4664@@QAE@XZ
+FAIL	BASIS	00c2cd40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c2cd90	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c2d030	assigned to TRUTH, decision from A
+FAIL	BASIS	00c2d030	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c2d900	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c38870,00c38880,00c38890
+FAIL	BASIS	00c2d900	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2de40	??1CParam_012b4780@@QAE@XZ
+FAIL	BASIS	00c2de40	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c2eba0	??1CString@@QAE@XZ is also at 00c0ba40
+FAIL	BASIS	00c2eba0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c2ecd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f070	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B850@@@@QAEPAVCUnprovenTransferRecord_00C3B850
+FAIL	BASIS	00c2f070	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f190	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B970@@@@QAEPAVCUnprovenTransferRecord_00C3B970
+FAIL	BASIS	00c2f190	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f2b0	?Release@?$PKCAutoDelete@VCUnprovenTransferRecord_00C3B7A0@@@@QAEPAVCUnprovenTransferRecord_00C3B7A0
+FAIL	BASIS	00c2f2b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f3b0	??1CUnprovenTransferVisitor_00C2ED90@@UAE@XZ
+FAIL	BASIS	00c2f3b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f3e0	??1CUnprovenTransferVisitor_00C2EDC0@@UAE@XZ
+FAIL	BASIS	00c2f3e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f410	??1CUnprovenTransferVisitor_00C2EDF0@@UAE@XZ
+FAIL	BASIS	00c2f410	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f970	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2f970	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2f970	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2f9d0	??1CParam_012b4a58@@QAE@XZ
+FAIL	BASIS	00c2f9d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2fbc0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2fbc0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2fbc0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2fc20	??1CParam_012b4a60@@QAE@XZ
+FAIL	BASIS	00c2fc20	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2fe10	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c2fe10	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c2fe10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c2fe70	??1CParam_012b4a68@@QAE@XZ
+FAIL	BASIS	00c2fe70	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c302b0	??1CRoot_00c304f0@@QAE@XZ
+FAIL	BASIS	00c302b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c30300	??1CRoot_00c305e0@@QAE@XZ
+FAIL	BASIS	00c30300	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c30350	??1CRoot_00c306d0@@QAE@XZ
+FAIL	BASIS	00c30350	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c30a40	??1CScriptVisitor_00c308a0@@QAE@XZ
+FAIL	BASIS	00c30a40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c30bd0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c30bd0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c30bd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c30c30	??1CParam_012b4c70@@QAE@XZ
+FAIL	BASIS	00c30c30	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c30e20	??1CContainerBase_00c30940@@QAE@XZ
+FAIL	BASIS	00c30e20	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c31e80	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c32160	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z
+FAIL	BASIS	00c32160	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c32220	?FindKeyIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z
+FAIL	BASIS	00c32220	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c33100	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	00c33100	??3@YAXPAX@Z is also at 00bfe9bc
+FAIL	STANDIN	00c34780	??1CChunkedFileChunk_00c347b0@@QAE@XZ
+FAIL	BASIS	00c34780	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c34aa0	??0CProfile@@QAE@XZ is also at 01214342
+FAIL	BASIS	00c34d00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c36690	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c366d0	??1CParam_012b50d4@@QAE@XZ
+FAIL	BASIS	00c366d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c36730	??1CParam_012b50dc@@QAE@XZ
+FAIL	BASIS	00c36730	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c36760	??1CVtable_012b50e4@@QAE@XZ
+FAIL	BASIS	00c36760	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c368b0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c368b0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c368b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c36910	??1CParam_012b5130@@QAE@XZ
+FAIL	BASIS	00c36910	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c36b00	??1CContainer_00c36590@@QAE@XZ
+FAIL	BASIS	00c36b00	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37360	??1CParam_012b51c8@@QAE@XZ
+FAIL	BASIS	00c37360	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37390	??1CVtable_012b51d0@@QAE@XZ
+FAIL	BASIS	00c37390	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c373d0	??1CParam_012b51d8@@QAE@XZ
+FAIL	BASIS	00c373d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37460	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c37460	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c37460	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37470	??1CContainer_00c37130@@QAE@XZ
+FAIL	BASIS	00c37470	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37bd0	??0CCreateEntryVisitor_00c37c40@@QAE@PAUCSoundEmitter_00c37c40@@@Z
+FAIL	BASIS	00c37bd0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37ec0	??1CSliderVisitor_00c37bf0@@QAE@XZ
+FAIL	BASIS	00c37ec0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c37f10	??1CCreateEntryVisitor_00c37c40@@UAE@XZ
+FAIL	BASIS	00c37f10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c38060	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c38060	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c38060	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c380c0	??1CParam_012b52d8@@QAE@XZ
+FAIL	BASIS	00c380c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c382b0	??1CContainer_00c37da0@@QAE@XZ
+FAIL	BASIS	00c382b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c383a0	??1CConstraintBase_00c38470@@QAE@XZ
+FAIL	BASIS	00c383a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c38870	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c2d900,00c38880,00c38890
+FAIL	BASIS	00c38870	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c38880	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c2d900,00c38870,00c38890
+FAIL	BASIS	00c38880	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c38890	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c2d900,00c38870,00c38880
+FAIL	BASIS	00c38890	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3ab20	?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ
+FAIL	BASIS	00c3ab20	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3ade0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c3ade0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c3ade0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3ae40	??1CParam_012b5528@@QAE@XZ
+FAIL	BASIS	00c3ae40	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3b040	??1CContainerBase_00c3ac40@@QAE@XZ
+FAIL	BASIS	00c3b040	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3b0b0	?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ
+FAIL	BASIS	00c3b0b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3b370	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c3b370	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c3b370	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3b3d0	??1CParam_012b5600@@QAE@XZ
+FAIL	BASIS	00c3b3d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c3b5d0	??1CContainerBase_00c3b1d0@@QAE@XZ
+FAIL	BASIS	00c3b5d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c3c830	assigned to TRUTH, decision from A
+FAIL	STANDIN	00c3c830	??1CBankFileBase_00c4f220@@QAE@XZ
+FAIL	BASIS	00c3c830	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c3d090	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c3d970	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c3ea80	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	00c3ea80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c40f50	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c42ac0	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c2d900,00c38870,00c38880
+FAIL	BASIS	00c42ac0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c45070	??1CDamageVisitor_00c44dc0@@QAE@XZ
+FAIL	BASIS	00c45070	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c450a0	??1CVtable_012b7bbc@@UAE@XZ
+FAIL	BASIS	00c450a0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c45210	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c45210	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c45210	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c45270	??1CParam_012b7c08@@QAE@XZ
+FAIL	BASIS	00c45270	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c452c0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c452c0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c452c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c456b0	??1CContainerA_00c44f80@@QAE@XZ
+FAIL	BASIS	00c456b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c45750	??1CContainerB_00c44f80@@QAE@XZ
+FAIL	BASIS	00c45750	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c464f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c46ae0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c46ae0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c46ae0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c46b40	??1CParam_012b7da8@@QAE@XZ
+FAIL	BASIS	00c46b40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c46d30	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47510	??1CVtable_012b7e50@@UAE@XZ
+FAIL	BASIS	00c47510	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47560	??1CVtable_012b7e58@@UAE@XZ
+FAIL	BASIS	00c47560	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c475b0	??1CVtable_012b7e60@@UAE@XZ
+FAIL	BASIS	00c475b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47820	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c47820	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c47820	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47880	??1CParam_012b7ee8@@QAE@XZ
+FAIL	BASIS	00c47880	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c478d0	??1CBase_012b1ab0@@QAE@XZ
+FAIL	ONE_ADDRESS	00c478d0	??1CBase_012b1ab0@@QAE@XZ is also at 00c09b60,00c09db0,00c0f040,00c0f050
+FAIL	BASIS	00c478d0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47930	??1CParam_012b7ef0@@QAE@XZ
+FAIL	BASIS	00c47930	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47d60	??1CContainerA_00c47340@@QAE@XZ
+FAIL	BASIS	00c47d60	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c47e00	??1CContainerB_00c47340@@QAE@XZ
+FAIL	BASIS	00c47e00	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c48740	assigned to TRUTH, decision from A
+FAIL	STANDIN	00c48740	??1SActionRequest_00c48300@@QAE@XZ
+FAIL	BASIS	00c48740	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c493e0	??1CStreamerBase_00c49650@@UAE@XZ
+FAIL	BASIS	00c493e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c49a70	??1CFrameQueue_00c49650@@QAE@XZ
+FAIL	BASIS	00c49a70	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c49fe0	?OldestIndex@?$PKCStaticQueue@W4CUnprovenStaticQueueWord_00C49E30@@@@QAEHXZ
+FAIL	BASIS	00c49fe0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c4bab0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c4bf80	?OldestIndex@?$PKCStaticQueue@W4CUnprovenStaticQueueWord_00C4BB20@@@@QAEHXZ
+FAIL	BASIS	00c4bf80	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c4c010	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c2d900,00c38870,00c38880
+FAIL	BASIS	00c4c010	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c4c020	?DrawGetEnvironment@@YIHPBE@Z is also at 00a0d3b0,00c2d900,00c38870,00c38880
+FAIL	BASIS	00c4c020	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c53ad0	??1CReverbConstants@@UAE@XZ is also at 00c4d1d1
+FAIL	BASIS	00c53ad0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c557f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c56e60	assigned to TRUTH, decision from A
+FAIL	STANDIN	00c56e60	??1CActionBase_00c5d790@@QAE@XZ
+FAIL	BASIS	00c56e60	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c5c130	?sal_levelToGain@@YAMH@Z is also at 00c54ae0
+FAIL	BASIS	00c5c130	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c5c980	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c5d1f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	LANE	00c5d550	assigned to TRUTH, decision from A
+FAIL	ONE_ADDRESS	00c5d550	??0CFireEffectCreationSet@@QAE@XZ is also at 004e0a05
+FAIL	BASIS	00c5d570	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c5e130	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c623f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c62e10	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00c69870	??1CTimerSlot_00c6ae90@@QAE@XZ
+FAIL	BASIS	00c69870	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c6adb0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c70a60	?Set@CPreTransposedBoneMatrix@@SAXPAU1@PBVCMatrix3x4@@@Z is also at 00c70040
+FAIL	BASIS	00c70a60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c73a00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c73e60	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c7b810	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c7b840	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c7b970	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c918c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00c91980	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00c9ec20	@ilog@4 is also at 00c9fe70,00ca1790
+FAIL	BASIS	00ca1e00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca2010	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca3a40	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca4870	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca48c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca53c0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca53f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca5510	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00ca85e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00caaac0	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00cacc80	??0CUnknown@@QAE@PBGPAUIUnknown@@@Z is also at 00cacb80
+FAIL	BASIS	00cacc80	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00caeea0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb01b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb1900	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb2710	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb27f0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb2820	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb2d90	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00cb93e0	??$PushHeap@U?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@UCompare_00cb9fa0@@@@YIXPAU?$Pair_00cb9fa0@_KUPe
+FAIL	BASIS	00cb93e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cb9840	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cba3e0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cba420	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cba700	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cbb1b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	STANDIN	00cbb3b0	??$AdjustHeap@U?$Pair_00cbc470@_KU?$CountedPointer_00cbc470@UObject_00cbc470@@@@@@UCompare_00cbc470@
+FAIL	BASIS	00cbb3b0	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cbbb70	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cbc470	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00cbc850	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00cdbfb0	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObject is also at 00cdbeb0
+FAIL	ONE_ADDRESS	00de1770	?EndMission@CV_ChapelOfEvilScript@@QAEXXZ is also at 00d27c00
+FAIL	BASIS	00de1770	no PDB set holds the name and the basis is 'pdb'
+FAIL	ONE_ADDRESS	00e1df50	?AddChildPrimitive@@YIHXZ is also at 00581995,0058199b,005819a1,0059b6bc
+FAIL	BASIS	00e1df50	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00f26f00	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00f27d10	no PDB set holds the name and the basis is 'pdb'
+FAIL	BASIS	00f380e0	no PDB set holds the name and the basis is 'pdb'
+checked 2465 decisions against 2485 ledger lines: {'BASIS': 729, 'LANE': 99, 'STANDIN': 231, 'ONE_ADDRESS': 197}

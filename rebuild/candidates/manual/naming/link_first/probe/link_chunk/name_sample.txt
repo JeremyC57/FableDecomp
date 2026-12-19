@@ -1,0 +1,120 @@
+## 0069d300 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  protected: void __thiscall std::vector<class CGameCameraManager::CQuake, class std::allocator<class CGameCameraManager::CQuake>>::_M_insert_overflow(class CGameCameraManager::CQuake *, class CGameCameraManager::CQuake const &, str
+  ROW  // vector<CQuake>::_M_insert_overflow(CQuake* position, const CQuake& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport non-POD growth of the camera manager's quake vector: allocate old + max(old, n), copy the 
+  LEAF  ?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@
+## 00515250 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  void __fastcall std::__destroy_aux<class CMapInfo *>(class CMapInfo *, class CMapInfo *, struct std::__false_type const &)
+  ROW  // _global::_Destroy_range_CMapInfo(CMapInfo* first, CMapInfo* last, SAllocator alloc) -- run the inlined ~CMapInfo over [first, last)
+  LEAF  _Destroy_range_CMapInfo
+## 007587a0 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> * __fastcall std::__copy_backward_ptrs<struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry>>(struct std::pair<enum EBodyLocation, class CWoundMorphs::CEn
+  ROW  // std::__copy_backward_ptrs(first, last, result, const __false_type&) -- (std::pair<EBodyLocation, CWoundMorphs::CEntry>) STLport backward copy of 44-byte records: n = last - first by the reciprocal divide, then `*--result = *--l
+  LEAF  ??$__copy_backward_ptrs@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@PAU12@@std@@YI
+## 00b2ec80 W1_caller pdb P2 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: __thiscall std::vector<class CGraphicFrame, class std::allocator<class CGraphicFrame>>::vector<class CGraphicFrame, class std::allocator<class CGraphicFrame>>(unsigned int)
+  ROW  // CSTLportVector<SHandle>::CSTLportVector(unsigned long count) -- STLport vector(n) of 4-byte handles: the three pointers nulled, count elements allocated (none for zero), finish / end-of-storage set, then every element copy-cons
+  LEAF  ??0?$CSTLportVector@
+## 0044b890 W3_caller pdb P1 | caller spelling at the retail target (census reference, link probe W3); no proven map tier
+  NEW  public: void __thiscall CPersistTraits<unsigned __int64>::TransferBinaryIn(class CMemoryDataInputStream &, unsigned __int64 &)
+  ROW  // CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStream*, unsigned __int64*) -- binary persist read of one 8-byte value
+  LEAF -
+## 0045775a D1 pdb P2 | symbol map P1: ref; link probe D1
+  NEW  public: virtual __thiscall CSpecialAbilitiesEnflameDef::~CSpecialAbilitiesEnflameDef(void)
+  ROW  #pragma optimize("s",on)
+  LEAF  OnDie
+## 009ca500 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  class NGameText::CDataBankTextEntry * __fastcall std::__uninitialized_fill_n<class NGameText::CDataBankTextEntry *, unsigned int, class NGameText::CDataBankTextEntry>(class NGameText::CDataBankTextEntry *, unsigned int, class NGam
+  ROW  // std::__uninitialized_fill_n(SCountedPointerLong*, unsigned int, const SCountedPointerLong&, const __false_type&) -- placement copy-construct n copies of an 8-byte {intrusive counted pointer, long} record (add-ref each copy), re
+  LEAF  ??$__uninitialized_fill_n@
+## 00493617 W1_caller pdb P2 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: __thiscall CSubtitleRenderer::CEmbeddedHighlight::CEmbeddedHighlight(class CSubtitleRenderer::CEmbeddedHighlight const &)
+  ROW  #pragma optimize("s",on)
+  LEAF -
+## 00708b60 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  class CTCHeroAttachableAppearanceModifiers::CModifierGraphic * __fastcall std::__uninitialized_copy<class CTCHeroAttachableAppearanceModifiers::CModifierGraphic>(class CTCHeroAttachableAppearanceModifiers::CModifierGraphic const *
+  ROW  // std::__uninitialized_copy<CModifierGraphic*,CModifierGraphic*>(first, last, result, const __false_type&) -- placement-copy [first, last) of hero appearance modifier graphics into raw storage, return the end of the built range
+  LEAF  ??$__uninitialized_copy@
+## 00a48670 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  class CLipSyncPhoneme * __fastcall std::__uninitialized_copy<class CLipSyncPhoneme *, class CLipSyncPhoneme *>(class CLipSyncPhoneme *, class CLipSyncPhoneme *, class CLipSyncPhoneme *, struct std::__false_type const &)
+  ROW  // std::__uninitialized_copy(const CLipSyncPhoneme* first, const CLipSyncPhoneme* last, CLipSyncPhoneme* result, const __false_type&) -- placement copy-construct lip-sync phonemes into raw storage, return the advanced result
+  LEAF  ??$__uninitialized_copy@
+## 004512da W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::_Rb_tree<enum EWeaponClass, enum EWeaponClass, struct std::_Identity<enum EWeaponClass>, struct std::less<enum EWeaponClass>, class std::allocator<enum EWeaponClass>>::clear(void)
+  ROW  #pragma optimize("s",on)
+  LEAF  OnKill
+## 008fe094 W1 pdb P3 | symbol map P1: ref; link probe W1
+  NEW  public: virtual __thiscall CAIStateGroup_MinionReactToCrime::~CAIStateGroup_MinionReactToCrime(void)
+  ROW  #include "rebuild_abi.h"
+  LEAF  @FableDestVal_008fe094@4
+## 00592ba7 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::_List_base<class NUISystem::CEditBox *, class std::allocator<class NUISystem::CEditBox *>>::clear(void)
+  ROW  #pragma optimize("s",on)
+  LEAF  ?Clear@List@@QAEXXZ
+## 00438000 D1 pdb P2 | symbol map P1: ref; link probe D1
+  NEW  public: void __thiscall CPlayerGui::Draw2DText(class CEnginePrimitivePrepareInfo const &)
+  ROW  // Forwarder to a member of the sub-object pointer at this+0x238. VC7.1 tail-calls
+  LEAF  ?Run@T@@QAEXXZ
+## 0047c6a0 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  private: void __thiscall std::_Rb_tree<enum CHeroLogBook::CHeroLogBookEntry::ECategory, struct std::pair<enum CHeroLogBook::CHeroLogBookEntry::ECategory const, class std::vector<class CHeroLogBook::CHeroLogBookEntry, class std::al
+  ROW  // std::_Rb_tree<ECategory, pair<const ECategory, vector<CHeroLogBookEntry> >, _Select1st, less<ECategory> >::_M_erase(_Rb_tree_node<value_type>* x) -- erase a subtree without rebalancing: recurse right, destroy the node's entry v
+  LEAF  ?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAEXPAU?$
+## 007ca250 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::vector<class CDefPointer<class CCreatureGenerationFamilyDef const>, class std::allocator<class CDefPointer<class CCreatureGenerationFamilyDef const>>>::_M_insert_overflow(class CDefPointer<class CCreat
+  ROW  // std::vector::_M_insert_overflow(pointer position, const value_type& value, const __false_type& tag, unsigned int count, bool atEnd) -- grow storage and insert counted elements.
+  LEAF  ?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@V?$allocator@V?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCCreatu
+## 00786de0 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  class CTCSkeletalMorph::CSkeletalMorph * __fastcall std::__uninitialized_fill_n<class CTCSkeletalMorph::CSkeletalMorph *, unsigned int, class CTCSkeletalMorph::CSkeletalMorph>(class CTCSkeletalMorph::CSkeletalMorph *, unsigned int
+  ROW  // std::__uninitialized_fill_n(CSkeletalMorph* first, unsigned long n, const CSkeletalMorph& x, const __false_type&) -- copy-construct n copies of a skeletal-morph entry {long, CCharString, float} into raw storage and return the e
+  LEAF  __uninitialized_fill_n
+## 004570b7 D1 pdb P2 | symbol map P1: ref; link probe D1
+  NEW  public: virtual __thiscall CSpecialAbilitiesAssassinRushDef::~CSpecialAbilitiesAssassinRushDef(void)
+  ROW  #pragma optimize("s",on)
+  LEAF  OnDie
+## 005bc0a3 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  protected: void __thiscall std::vector<class std::vector<struct std::pair<long, long>, class std::allocator<struct std::pair<long, long>>>, class std::allocator<class std::vector<struct std::pair<long, long>, class std::allocator<
+  ROW  #pragma optimize("s", on)
+  LEAF  OnReadFinished
+## 0048ca00 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: __thiscall std::_List_base<struct std::pair<class C2DVector, long>, class std::allocator<struct std::pair<class C2DVector, long>>>::~_List_base<struct std::pair<class C2DVector, long>, class std::allocator<struct std::pair
+  ROW  #include "rebuild_abi.h"
+  LEAF  SortTreeRecursively
+## 009f16e0 D1 pdb P2 | symbol map P1: ref; link probe D1
+  NEW  public: unsigned long __thiscall CGameEventPackage::GetNoEvents(void) const
+  ROW  int __fastcall DrawGetEnvironment(const unsigned char* self)
+  LEAF  DrawGetEnvironment
+## 0079ef30 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: struct std::_Rb_tree_iterator<class CThing *, struct std::_Nonconst_traits<class CThing *>> & __thiscall std::_Rb_tree_iterator<class CThing *, struct std::_Nonconst_traits<class CThing *>>::operator--(void)
+  ROW  // CRetailTreeIterator::Decrement() -- red-black tree iterator operator--: predecessor node
+  LEAF -
+## 004518a0 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: __thiscall std::_Rb_tree<enum ECombatCreatureType, struct std::pair<enum ECombatCreatureType const, long>, struct std::_Select1st<struct std::pair<enum ECombatCreatureType const, long>>, struct std::less<enum ECombatCreatu
+  ROW  #pragma optimize("s",on)
+  LEAF  OnReadFinished
+## 00a17400 W1_caller pdb P2 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::vector<class CANavQuadTreeNode const *, class std::allocator<class CANavQuadTreeNode const *>>::push_back(class CANavQuadTreeNode const *const &)
+  ROW  // CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x00A17190 for one element
+  LEAF -
+## 004db748 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::_Rb_tree<enum EQuestCardPrerequisite, struct std::pair<enum EQuestCardPrerequisite const, long>, struct std::_Select1st<struct std::pair<enum EQuestCardPrerequisite const, long>>, struct std::less<enum
+  ROW  #pragma optimize("s", on)
+  LEAF  OnKill
+## 00594e15 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::vector<struct std::pair<long, class CDefPointer<class CContextSensitiveItemDef const>>, class std::allocator<struct std::pair<long, class CDefPointer<class CContextSensitiveItemDef const>>>>::push_back
+  ROW  #pragma optimize("s",on)
+  LEAF -
+## 00ad6ae0 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  class QuadricOptimiserInternals::CUniqueVertex * __fastcall std::__uninitialized_copy<class QuadricOptimiserInternals::CUniqueVertex *, class QuadricOptimiserInternals::CUniqueVertex *>(class QuadricOptimiserInternals::CUniqueVert
+  ROW  // _global::UninitCopy_FlagSetPair_00ad6ae0(const SFlagSetPair_00ad6ae0* first, const SFlagSetPair_00ad6ae0* last, SFlagSetPair_00ad6ae0* result, const __false_type&) -- STLport __uninitialized_copy over 28-byte {flag, set<long>, 
+  LEAF  UninitCopy_FlagSetPair_00ad6ae0
+## 00ad4e20 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: void __thiscall std::vector<class QuadricOptimiserInternals::COptimisedVertex::CGroup, class std::allocator<class QuadricOptimiserInternals::COptimisedVertex::CGroup>>::_M_insert_overflow(class QuadricOptimiserInternals::C
+  ROW  // std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<QuadricOptimiserInternals::COptimisedVertex::CGroup>) STLport growth insert for an 8-byte el
+  LEAF  ?_M_insert_overflow@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@
+## 0045326d W1_caller pdb P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  public: __thiscall CHeroAbilityStatWeight::CHeroAbilityStatWeight(void)
+  ROW  // std::map<T_0045326d>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x0045177A); kept as the landed by-value method shape returning this
+  LEAF  ?map@map_T_0045326d@std@@
+## 00a39460 W1_caller std P3 | caller spelling at the retail target (census reference, link probe W1); no proven map tier
+  NEW  struct std::pair<unsigned long, long> * __fastcall std::copy<struct std::pair<unsigned long, long> *, struct std::pair<unsigned long, long> *>(struct std::pair<unsigned long, long> *, struct std::pair<unsigned long, long> *, struc
+  ROW  // std::copy(Input first, Input last, Output result) -- copy the record range forwards.
+  LEAF  ??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z

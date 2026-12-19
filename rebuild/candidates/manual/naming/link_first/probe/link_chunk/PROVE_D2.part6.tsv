@@ -1,0 +1,1204 @@
+3312	D2	i	00c67c00	?SetRoom@CEAXBuffer@@QAEJJ@Z	decl	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now internal_or_undef
+3312	D2	i	00c67c00	?SetRoom@CEAXBuffer@@QAEJJ@Z	inline	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now pickany
+3313	D2	i	00c68a50	?SetRoom@CEAXListener@@QAEJKJ@Z	decl	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now internal_or_undef
+3313	D2	i	00c68a50	?SetRoom@CEAXListener@@QAEJKJ@Z	inline	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now pickany
+3314	D2	i	00c67c00	?SetRoomHF@CEAXBuffer@@QAEJJ@Z	decl	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now internal_or_undef
+3314	D2	i	00c67c00	?SetRoomHF@CEAXBuffer@@QAEJJ@Z	inline	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now pickany
+3315	D2	i	00c68a50	?SetRoomHF@CEAXListener@@QAEJKJ@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3315	D2	i	00c68a50	?SetRoomHF@CEAXListener@@QAEJKJ@Z	inline	PASS	leaf EQ; copy now pickany
+3315	D2	i	00c68d70	?SetRoomHF@CEAXListener@@QAEJKJ@Z	decl	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now internal_or_undef
+3315	D2	i	00c68d70	?SetRoomHF@CEAXListener@@QAEJKJ@Z	inline	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now pickany
+3316	D2	i	00c68a50	?SetRoomLF@CEAXListener@@QAEJKJ@Z	decl	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now internal_or_undef
+3316	D2	i	00c68a50	?SetRoomLF@CEAXListener@@QAEJKJ@Z	inline	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now pickany
+3316	D2	i	00c68d70	?SetRoomLF@CEAXListener@@QAEJKJ@Z	decl	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now internal_or_undef
+3316	D2	i	00c68d70	?SetRoomLF@CEAXListener@@QAEJKJ@Z	inline	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now pickany
+3317	D2	i	00c67c00	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z	decl	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now internal_or_undef
+3317	D2	i	00c67c00	?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z	inline	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now pickany
+3318	D2	i	00c68a50	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3318	D2	i	00c68a50	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	inline	PASS	leaf EQ; copy now pickany
+3318	D2	i	00c68d70	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	decl	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now internal_or_undef
+3318	D2	i	00c68d70	?SetRoomRolloffFactor@CEAXListener@@QAEJKM@Z	inline	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now pickany
+3319	D2	i	0040cca0	?SetScreenAspectRatio@CUserProfileManager@@QAEXK_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3320	D2	i	007b8aa0	?SetSeatState@CTCTavernTable@@QAEXJ_N@Z	decl	LEAF_DIFF	leaf DIFF(94 v 111 bytes); copy now internal_or_undef
+3320	D2	i	007b8aa0	?SetSeatState@CTCTavernTable@@QAEXJ_N@Z	inline	PASS	leaf EQ; copy now pickany
+3321	D2	i	0040cca0	?SetShadowDetail@CUserProfileManager@@QAEXM_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3322	D2	i	0040cca0	?SetShowTargetingStatus@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(531 v 535 bytes); copy now internal_or_undef
+3323	D2	i	0040cca0	?SetShowingBuddyNames@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(537 v 535 bytes); copy now internal_or_undef
+3324	D2	ii	00a4c1f0	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	decl	LEAF_DIFF	leaf DIFF(547 v 1006 bytes); copy now internal_or_undef
+3324	D2	ii	00a4c1f0	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	inline	LEAF_DIFF	leaf DIFF(547 v 1006 bytes); copy now pickany
+3324	D2	ii	00a4d770	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	decl	LEAF_DIFF	leaf DIFF(731 v 420 bytes); copy now internal_or_undef
+3324	D2	ii	00a4d770	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	inline	LEAF_DIFF	leaf DIFF(202 v 420 bytes); copy now pickany
+3324	D2	ii	00a4d920	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	decl	LEAF_DIFF	leaf DIFF(732 v 1341 bytes); copy now internal_or_undef
+3324	D2	ii	00a4d920	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	inline	LEAF_DIFF	leaf DIFF(732 v 1341 bytes); copy now pickany
+3324	D2	ii	00a52760	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	decl	LEAF_DIFF	leaf DIFF(547 v 1004 bytes); copy now internal_or_undef
+3324	D2	ii	00a52760	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	inline	LEAF_DIFF	leaf DIFF(547 v 1004 bytes); copy now pickany
+3324	D2	ii	00a53860	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	decl	LEAF_DIFF	leaf DIFF(547 v 1005 bytes); copy now internal_or_undef
+3324	D2	ii	00a53860	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	inline	LEAF_DIFF	leaf DIFF(547 v 1005 bytes); copy now pickany
+3324	D2	ii	00a9eb90	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	decl	LEAF_DIFF	leaf DIFF(811 v 1337 bytes); copy now internal_or_undef
+3324	D2	ii	00a9eb90	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	inline	LEAF_DIFF	leaf DIFF(811 v 1337 bytes); copy now pickany
+3325	D2	ii	00a9f540	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(1789 v 2288 bytes); copy now internal_or_undef
+3325	D2	ii	00a9f540	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(1789 v 2288 bytes); copy now pickany
+3325	D2	ii	00aa0090	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(1884 v 2390 bytes); copy now internal_or_undef
+3325	D2	ii	00aa0090	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(1884 v 2390 bytes); copy now pickany
+3325	D2	ii	00aa0fa0	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(3980 v 4460 bytes); copy now internal_or_undef
+3325	D2	ii	00aa0fa0	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(3980 v 4460 bytes); copy now pickany
+3325	D2	ii	00aa2110	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(4044 v 4556 bytes); copy now internal_or_undef
+3325	D2	ii	00aa2110	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(4044 v 4556 bytes); copy now pickany
+3325	D2	ii	00b05620	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(82 v 495 bytes); copy now internal_or_undef
+3325	D2	ii	00b05620	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(82 v 495 bytes); copy now pickany
+3326	D2	i	00c68a50	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	decl	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now internal_or_undef
+3326	D2	i	00c68a50	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	inline	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now pickany
+3326	D2	i	00c68d70	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	decl	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now internal_or_undef
+3326	D2	i	00c68d70	?SetSlotAirAbsorptionHF@CEAXListener@@QAEJKM@Z	inline	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now pickany
+3327	D2	i	00c68a50	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	decl	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now internal_or_undef
+3327	D2	i	00c68a50	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	inline	LEAF_DIFF	leaf DIFF(800 v 798 bytes); copy now pickany
+3327	D2	i	00c68d70	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	decl	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now internal_or_undef
+3327	D2	i	00c68d70	?SetSlotHFReference@CEAXListener@@QAEJKM@Z	inline	LEAF_DIFF	leaf DIFF(544 v 542 bytes); copy now pickany
+3328	D2	i	00c689b0	?SetSlotLock@CEAXListener@@QAEJKJ@Z	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'SetSlotLoadEffect'
+3328	D2	i	00c689b0	?SetSlotLock@CEAXListener@@QAEJKJ@Z	inline	PASS	leaf EQ; copy now pickany
+3329	D2	i	0040cca0	?SetSoundVolume@CUserProfileManager@@QAEXM_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3331	D2	i	005eb180	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	decl	LEAF_DIFF	leaf DIFF(466 v 536 bytes); copy now internal_or_undef
+3331	D2	i	005eb180	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	inline	PASS	leaf EQ; copy now pickany
+3331	D2	i	005eb9e0	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	decl	LEAF_DIFF	leaf DIFF(1348 v 1472 bytes); copy now internal_or_undef
+3331	D2	i	005eb9e0	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z	inline	PASS	leaf EQ; copy now pickany
+3333	D2	i	0040cca0	?SetSubtitlingEnabled@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(537 v 535 bytes); copy now internal_or_undef
+3335	D2	i	0040cca0	?SetTextureDetail@CUserProfileManager@@QAEXM_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3336	D2	i	00745120	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	decl	LEAF_DIFF	leaf DIFF(1361 v 1538 bytes); copy now internal_or_undef
+3336	D2	i	00745120	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	inline	PASS	leaf EQ; copy now pickany
+3336	D2	i	00745730	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	decl	LEAF_DIFF	leaf DIFF(257 v 272 bytes); copy now internal_or_undef
+3336	D2	i	00745730	?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z	inline	PASS	leaf EQ; copy now pickany
+3337	D2	i	00745120	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	decl	LEAF_DIFF	leaf DIFF(1295 v 1538 bytes); copy now internal_or_undef
+3337	D2	i	00745120	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	inline	PASS	leaf EQ; copy now pickany
+3337	D2	i	00745730	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	decl	LEAF_DIFF	leaf DIFF(246 v 272 bytes); copy now internal_or_undef
+3337	D2	i	00745730	?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z	inline	PASS	leaf EQ; copy now pickany
+3338	D2	i	0040cca0	?SetTutorialSystemEnabled@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(537 v 535 bytes); copy now internal_or_undef
+3339	D2	i	00859ef0	?SetUpCombatAnimationNotes@CCombatActionBase@@IAEXXZ	decl	LEAF_DIFF	leaf DIFF(1163 v 1196 bytes); copy now internal_or_undef
+3339	D2	i	00859ef0	?SetUpCombatAnimationNotes@CCombatActionBase@@IAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3340	D2	ii	00928e20	?SetUser@CTCExclusiveUse@@QAEXPAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(457 v 505 bytes); copy now internal_or_undef
+3340	D2	ii	00928e20	?SetUser@CTCExclusiveUse@@QAEXPAVCThing@@@Z	inline	PASS	leaf EQ; copy now pickany
+3341	D2	i	0040cca0	?SetUsingHeadPhones@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(537 v 535 bytes); copy now internal_or_undef
+3342	D2	i	00989230	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	decl	LEAF_DIFF	leaf DIFF(622 v 636 bytes); copy now internal_or_undef
+3342	D2	i	00989230	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	inline	PASS	leaf EQ; copy now pickany
+3342	D2	i	00989760	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	decl	LEAF_DIFF	leaf DIFF(77 v 85 bytes); copy now internal_or_undef
+3342	D2	i	00989760	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	inline	PASS	leaf EQ; copy now pickany
+3342	D2	i	00989cb0	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	decl	LEAF_DIFF	leaf DIFF(2136 v 2188 bytes); copy now internal_or_undef
+3342	D2	i	00989cb0	?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z	inline	PASS	leaf EQ; copy now pickany
+3344	D2	i	0040cca0	?SetVerticalSyncEnabled@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(537 v 535 bytes); copy now internal_or_undef
+3345	D2	i	0040cca0	?SetVibrationEnabled@CUserProfileManager@@QAEX_N0@Z	decl	LEAF_DIFF	leaf DIFF(537 v 535 bytes); copy now internal_or_undef
+3347	D2	i	007aac50	?SetupFacingDirection@CTCAssassinRush@@AAEXAAVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(1351 v 1336 bytes); copy now internal_or_undef
+3347	D2	i	007aac50	?SetupFacingDirection@CTCAssassinRush@@AAEXAAVC3DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3348	D2	i	007a8700	?SetupFacingDirection@CTCBattleCharge@@AAEXAAVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(1258 v 1243 bytes); copy now internal_or_undef
+3348	D2	i	007a8700	?SetupFacingDirection@CTCBattleCharge@@AAEXAAVC3DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3349	D2	i	00ba2350	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	decl	LEAF_DIFF	leaf DIFF(9632 v 9632 bytes); copy now internal_or_undef
+3349	D2	i	00ba2350	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	inline	PASS	leaf EQ; copy now pickany
+3349	D2	i	00ba5260	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	decl	LEAF_DIFF	leaf DIFF(4056 v 4056 bytes); copy now internal_or_undef
+3349	D2	i	00ba5260	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	inline	PASS	leaf EQ; copy now pickany
+3349	D2	i	00ba6240	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	decl	LEAF_DIFF	leaf DIFF(2947 v 2937 bytes); copy now internal_or_undef
+3349	D2	i	00ba6240	?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z	inline	PASS	leaf EQ; copy now pickany
+3350	D2	i	00ba5260	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMeshMaterial@@AAVCEngineSubPrimitiveStaticMesh@@AAVC3DTextureStages@@JPAKPA_N@Z	decl	LEAF_DIFF	leaf DIFF(4060 v 4056 bytes); copy now internal_or_undef
+3350	D2	i	00ba5260	?SetupRenderModeShadersAndConstants@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NW4ERenderPassType@@PBVC3DMeshMaterial@@AAVCEngineSubPrimitiveStaticMesh@@AAVC3DTextureStages@@JPAKPA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3352	D2	i	00ba2350	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	decl	LEAF_DIFF	leaf DIFF(9632 v 9632 bytes); copy now internal_or_undef
+3352	D2	i	00ba2350	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3352	D2	i	00ba5260	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	decl	LEAF_DIFF	leaf DIFF(4056 v 4056 bytes); copy now internal_or_undef
+3352	D2	i	00ba5260	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3352	D2	i	00ba6240	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	decl	LEAF_DIFF	leaf DIFF(2947 v 2937 bytes); copy now internal_or_undef
+3352	D2	i	00ba6240	?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@JPA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3353	D2	i	00ba2350	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	decl	LEAF_DIFF	leaf DIFF(9632 v 9632 bytes); copy now internal_or_undef
+3353	D2	i	00ba2350	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3353	D2	i	00ba50a0	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3353	D2	i	00ba50a0	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3353	D2	i	00ba5260	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	decl	LEAF_DIFF	leaf DIFF(4056 v 4056 bytes); copy now internal_or_undef
+3353	D2	i	00ba5260	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3353	D2	i	00ba6240	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	decl	LEAF_DIFF	leaf DIFF(2947 v 2937 bytes); copy now internal_or_undef
+3353	D2	i	00ba6240	?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitiveStaticMesh@@AAVC3DTextureStages@@PBVC3DMeshMaterial@@PA_N@Z	inline	PASS	leaf EQ; copy now pickany
+3354	D2	ii	00ac3910	?Sizeof@C3DMeshPartitionElement@@QBEKXZ	decl	LEAF_DIFF	leaf DIFF(21 v 40 bytes); copy now internal_or_undef
+3354	D2	ii	00ac3910	?Sizeof@C3DMeshPartitionElement@@QBEKXZ	inline	PASS	leaf EQ; copy now pickany
+3355	D2	iii	00af12a0	?Sizeof@CBankFileAsyncData@@QBEKXZ	decl	LEAF_DIFF	leaf DIFF(150 v 144 bytes); copy now internal_or_undef
+3355	D2	iii	00af12a0	?Sizeof@CBankFileAsyncData@@QBEKXZ	inline	PASS	leaf EQ; copy now pickany
+3357	D2	ii	00a25bd0	?Sizeof@CMeshData@CPhysicsMeshInfo@@QBEKXZ	decl	LEAF_DIFF	leaf DIFF(277 v 321 bytes); copy now internal_or_undef
+3357	D2	ii	00a25bd0	?Sizeof@CMeshData@CPhysicsMeshInfo@@QBEKXZ	inline	PASS	leaf EQ; copy now pickany
+3358	D2	ii	00a90450	?Sizeof@CTriangleListArray@@QBEKXZ	decl	LEAF_DIFF	leaf DIFF(145 v 189 bytes); copy now pickany
+3358	D2	ii	00a90450	?Sizeof@CTriangleListArray@@QBEKXZ	inline	PASS	leaf EQ; copy now pickany
+3365	D2	i	006d6f60	?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 59 bytes); copy now strong
+3365	D2	i	006d6f60	?SpendExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 59 bytes); copy now strong
+3369	D2	iii	0083f420	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	decl	compile_error	 C2143: syntax error : missing ';' before '<class-head>'
+3369	D2	iii	0083f420	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	inline	PASS	leaf EQ; copy now pickany
+3369	D2	ii	00840b60	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	decl	compile_error	 C2143: syntax error : missing ';' before '<class-head>'
+3369	D2	ii	00840b60	?StartsWith@LHNetworkLib@@YI_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	inline	PASS	leaf EQ; copy now pickany
+3371	D2	i	006e2e60	?StopCurrentSpeech@CTCTalk@@AAEXPAVCTCSoundPlayer@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 109 bytes); copy now undefined
+3371	D2	i	006e2e60	?StopCurrentSpeech@CTCTalk@@AAEXPAVCTCSoundPlayer@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 109 bytes); copy now undefined
+3376	D2	i	0069a2a0	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(1405 v 1452 bytes); copy now internal_or_undef
+3376	D2	i	0069a2a0	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(1405 v 1452 bytes); copy now pickany
+3377	D2	i	0069a2a0	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(1244 v 1452 bytes); copy now internal_or_undef
+3377	D2	i	0069a2a0	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(1244 v 1452 bytes); copy now pickany
+3378	D2	i	0069a2a0	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(1336 v 1452 bytes); copy now internal_or_undef
+3378	D2	i	0069a2a0	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(1336 v 1452 bytes); copy now pickany
+3379	D2	i	0069a2a0	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(1405 v 1452 bytes); copy now internal_or_undef
+3379	D2	i	0069a2a0	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(1405 v 1452 bytes); copy now pickany
+3380	D2	i	00f3a890	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	decl	LEAF_DIFF	leaf DIFF(857 v 857 bytes); copy now internal_or_undef
+3380	D2	i	00f3a890	?TestRangeBias@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	inline	PASS	leaf EQ; copy now pickany
+3381	D2	i	00f3a890	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	decl	LEAF_DIFF	leaf DIFF(857 v 857 bytes); copy now internal_or_undef
+3381	D2	i	00f3a890	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	inline	PASS	leaf EQ; copy now pickany
+3397	D2	i	006b3b30	?TransitionToDefaultTheme@CEnvironment@@QAEXJJM@Z	decl	LEAF_DIFF	leaf DIFF(34 v 68 bytes); copy now internal_or_undef
+3397	D2	i	006b3b30	?TransitionToDefaultTheme@CEnvironment@@QAEXJJM@Z	inline	PASS	leaf EQ; copy now pickany
+3398	D2	i	006b3b80	?TransitionToDefaultThemeAllChannels@CEnvironment@@QAEXJM@Z	decl	LEAF_DIFF	leaf DIFF(691 v 734 bytes); copy now internal_or_undef
+3398	D2	i	006b3b80	?TransitionToDefaultThemeAllChannels@CEnvironment@@QAEXJM@Z	inline	PASS	leaf EQ; copy now pickany
+3400	D2	ii	008f17d0	?Turn@CCard@@QAEXXZ	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+3400	D2	ii	008f17d0	?Turn@CCard@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3401	D2	iii	0099be70	?UnassignString@CWideString@@IAEXXZ	decl	LEAF_DIFF	leaf DIFF(184 v 177 bytes); copy now internal_or_undef
+3401	D2	iii	0099be70	?UnassignString@CWideString@@IAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3402	D2	i	00a6a440	?Uninitialise@CTextureManager@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(120 v 136 bytes); copy now internal_or_undef
+3402	D2	i	00a6a440	?Uninitialise@CTextureManager@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3403	D2	i	00a63480	?Unload@CFontDataBankEntry@@UAEXXZ	decl	LEAF_DIFF	leaf DIFF(71 v 100 bytes); copy now internal_or_undef
+3403	D2	i	00a63480	?Unload@CFontDataBankEntry@@UAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3404	D2	i	00a5f150	?Unload@CStreamingFontDataBankEntry@@UAEXXZ	decl	LEAF_DIFF	leaf DIFF(71 v 100 bytes); copy now internal_or_undef
+3404	D2	i	00a5f150	?Unload@CStreamingFontDataBankEntry@@UAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3405	D2	i	00a0b9a0	?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	decl	LEAF_DIFF	leaf DIFF(106 v 115 bytes); copy now internal_or_undef
+3405	D2	i	00a0b9a0	?Unload_00a0b6c0@CSoundBankLH@@UAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3406	D2	i	009fb750	?Unlock@CTexture@@QAEXK@Z	decl	LEAF_DIFF	leaf DIFF(788 v 789 bytes); copy now internal_or_undef
+3406	D2	i	009fb750	?Unlock@CTexture@@QAEXK@Z	inline	PASS	leaf EQ; copy now pickany
+3408	D2	ii	007120d0	?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ	decl	LEAF_DIFF	leaf DIFF(- v 22 bytes); copy now undefined
+3408	D2	ii	007120d0	?Update@CAIStateGroup_RecoverStealableItem@@UAEXXZ	inline	LEAF_DIFF	leaf DIFF(- v 22 bytes); copy now undefined
+3410	D2	ii	006a6880	?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z	decl	LEAF_DIFF	leaf DIFF(76 v 111 bytes); copy now internal_or_undef
+3410	D2	ii	006a6880	?Update@CHealthOverTimeHelper@CThingPhysical@@QAEXAAV2@@Z	inline	PASS	leaf EQ; copy now pickany
+3411	D2	i	006d5d30	?UpdateAITurning@CThingAICreature@@IAEXABVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(897 v 897 bytes); copy now internal_or_undef
+3411	D2	i	006d5d30	?UpdateAITurning@CThingAICreature@@IAEXABVC3DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3413	D2	i	009fd660	?UpdateAvailableMemory@CGraphicDataBank@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(45 v 91 bytes); copy now internal_or_undef
+3413	D2	i	009fd660	?UpdateAvailableMemory@CGraphicDataBank@@AAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3414	D2	i	007e93c0	?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+3414	D2	i	007e93c0	?UpdateBestDist@CTCAvoidRegionExit@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3416	D2	i	0084dc10	?UpdateCameraStretchAroundHero@CBase@NCameraModes@@IBEXAAVC3DVector@@0@Z	decl	LEAF_DIFF	leaf DIFF(966 v 966 bytes); copy now internal_or_undef
+3416	D2	i	0084dc10	?UpdateCameraStretchAroundHero@CBase@NCameraModes@@IBEXAAVC3DVector@@0@Z	inline	PASS	leaf EQ; copy now pickany
+3417	D2	i	00ac96e0	?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z	decl	LEAF_DIFF	leaf DIFF(252 v 236 bytes); copy now internal_or_undef
+3417	D2	i	00ac96e0	?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+3417	D2	i	00acd960	?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z	decl	LEAF_DIFF	leaf DIFF(424 v 383 bytes); copy now internal_or_undef
+3417	D2	i	00acd960	?UpdateCost@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+3418	D2	iii	00762e10	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(317 v 311 bytes); copy now internal_or_undef
+3418	D2	iii	00762e10	?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3419	D2	i	0084dc10	?UpdateFixLookDirection@CBase@NCameraModes@@IBEXABVC3DVector@@0AAV3@M@Z	decl	LEAF_DIFF	leaf DIFF(966 v 966 bytes); copy now internal_or_undef
+3419	D2	i	0084dc10	?UpdateFixLookDirection@CBase@NCameraModes@@IBEXABVC3DVector@@0AAV3@M@Z	inline	PASS	leaf EQ; copy now pickany
+3421	D2	i	00753e90	?UpdateLookTimer@CTCLook@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(434 v 447 bytes); copy now internal_or_undef
+3421	D2	i	00753e90	?UpdateLookTimer@CTCLook@@AAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3422	D2	ii	00649e8b	?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z	decl	LEAF_DIFF	leaf DIFF(469 v 469 bytes); copy now internal_or_undef
+3422	D2	ii	00649e8b	?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z	inline	PASS	leaf EQ; copy now pickany
+3425	D2	i	00b484b0	?UpdateShadowScene@CEngineLightingManager@@QAEXABVCEngineCamera@@@Z	decl	LEAF_DIFF	leaf DIFF(1114 v 1177 bytes); copy now internal_or_undef
+3426	D2	ii	00bf6c80	?UpdateTesselation@CLandscapeBackgroundTreeNode@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(23 v 69 bytes); copy now internal_or_undef
+3426	D2	ii	00bf6c80	?UpdateTesselation@CLandscapeBackgroundTreeNode@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3427	D2	i	007079e0	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(195 v 234 bytes); copy now internal_or_undef
+3427	D2	i	007079e0	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3428	D2	ii	009ff220	?UploadToVolumeTexture@CGraphicInfoFrame@@ABE_NAAVCManagedTexture@@AAVCBankFileAsyncData@@K@Z	decl	LEAF_DIFF	leaf DIFF(476 v 540 bytes); copy now internal_or_undef
+3429	D2	i	00967d40	?WanderWithinTavern@CAIStateGroup_TavernServer@@QAE?AW4EAIActionReturn@@XZ	decl	LEAF_DIFF	leaf DIFF(736 v 760 bytes); copy now internal_or_undef
+3429	D2	i	00967d40	?WanderWithinTavern@CAIStateGroup_TavernServer@@QAE?AW4EAIActionReturn@@XZ	inline	PASS	leaf EQ; copy now pickany
+3430	D2	i	004900f5	?WordWrapText@CSubtitleRenderer@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z	decl	LEAF_DIFF	leaf DIFF(927 v 927 bytes); copy now internal_or_undef
+3431	D2	ii	00a10720	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	decl	LEAF_DIFF	leaf DIFF(147 v 222 bytes); copy now internal_or_undef
+3431	D2	ii	00a10720	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3431	D2	ii	00a10a60	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	decl	LEAF_DIFF	leaf DIFF(209 v 281 bytes); copy now internal_or_undef
+3431	D2	ii	00a10a60	?WordWrap_CanBreakLineAt@@YI_NPBG0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3435	D2	i	00995a80	?WriteULONG@CDataOutputStream@@QAEXK@Z	decl	LEAF_DIFF	leaf DIFF(76 v 86 bytes); copy now internal_or_undef
+3435	D2	i	00995a80	?WriteULONG@CDataOutputStream@@QAEXK@Z	inline	PASS	leaf EQ; copy now pickany
+3436	D2	i	008f70f0	?ZeroAllUnusedThemePaletteEntries@CMap@@IAEXXZ	decl	LEAF_DIFF	leaf DIFF(166 v 164 bytes); copy now internal_or_undef
+3436	D2	i	008f70f0	?ZeroAllUnusedThemePaletteEntries@CMap@@IAEXXZ	inline	LEAF_DIFF	leaf DIFF(166 v 164 bytes); copy now pickany
+3447	D2	iii	0045d7fe	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	decl	LEAF_DIFF	leaf DIFF(110 v 115 bytes); copy now internal_or_undef
+3447	D2	iii	0045d7fe	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	inline	PASS	leaf EQ; copy now pickany
+3447	D2	ii	00512ce0	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	decl	LEAF_DIFF	leaf DIFF(171 v 178 bytes); copy now internal_or_undef
+3447	D2	ii	00512ce0	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	inline	PASS	leaf EQ; copy now pickany
+3452	D2	iii	00736590	?clear@CDefPointerVector@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(143 v 176 bytes); copy now internal_or_undef
+3452	D2	iii	00736590	?clear@CDefPointerVector@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3457	D2	ii	006bb300	?floor@@YAMM@Z	decl	LEAF_DIFF	leaf DIFF(71 v 76 bytes); copy now internal_or_undef
+3457	D2	ii	006bb300	?floor@@YAMM@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3457	D2	iii	00c8cb70	?floor@@YAMM@Z	decl	LEAF_DIFF	leaf DIFF(379 v 382 bytes); copy now internal_or_undef
+3457	D2	iii	00c8cb70	?floor@@YAMM@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3461	D2	ii	00733f70	?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z	decl	LEAF_DIFF	leaf DIFF(230 v 219 bytes); copy now internal_or_undef
+3461	D2	ii	00733f70	?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z	inline	PASS	leaf EQ; copy now pickany
+3461	D2	ii	007340b0	?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z	decl	LEAF_DIFF	leaf DIFF(230 v 221 bytes); copy now internal_or_undef
+3461	D2	ii	007340b0	?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z	inline	PASS	leaf EQ; copy now pickany
+3488	D2	ii	00c9c870	@mdct_backward@12	decl	PASS	leaf EQ; copy now undefined
+3488	D2	ii	00c9c870	@mdct_backward@12	inline	PASS	leaf EQ; copy now undefined
+3488	D2	ii	00c9c870	@mdct_backward@12	static	PASS	leaf EQ; copy now undefined
+3489	D2	ii	00c9c620	@mdct_forward@12	decl	PASS	leaf EQ; copy now undefined
+3489	D2	ii	00c9c620	@mdct_forward@12	inline	PASS	leaf EQ; copy now undefined
+3489	D2	ii	00c9c620	@mdct_forward@12	static	PASS	leaf EQ; copy now undefined
+3490	D2	ii	00c8d690	@ogg_page_bos@4	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3490	D2	ii	00c8d690	@ogg_page_bos@4	inline	LEAF_DIFF	leaf DIFF(703 v 702 bytes); copy now pickany
+3490	D2	ii	00c8d690	@ogg_page_bos@4	static	LEAF_DIFF	leaf DIFF(718 v 702 bytes); copy now internal_or_undef
+3491	D2	ii	00c8d690	@ogg_page_continued@4	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3491	D2	ii	00c8d690	@ogg_page_continued@4	inline	LEAF_DIFF	leaf DIFF(703 v 702 bytes); copy now pickany
+3491	D2	ii	00c8d690	@ogg_page_continued@4	static	LEAF_DIFF	leaf DIFF(718 v 702 bytes); copy now internal_or_undef
+3492	D2	ii	00c8d690	@ogg_page_eos@4	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'ogg_int64_t'
+3492	D2	ii	00c8d690	@ogg_page_eos@4	inline	LEAF_DIFF	leaf DIFF(703 v 702 bytes); copy now pickany
+3492	D2	ii	00c8d690	@ogg_page_eos@4	static	LEAF_DIFF	leaf DIFF(718 v 702 bytes); copy now internal_or_undef
+3493	D2	ii	00c8d690	@ogg_page_granulepos@4	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3493	D2	ii	00c8d690	@ogg_page_granulepos@4	inline	PASS	leaf EQ; copy now pickany
+3493	D2	ii	00c8d690	@ogg_page_granulepos@4	static	LEAF_DIFF	leaf DIFF(703 v 702 bytes); copy now internal_or_undef
+3494	D2	ii	00c8d690	@ogg_page_pageno@4	decl	compile_error	 C2146: syntax error : missing ';' before identifier '_os_body_expand'
+3494	D2	ii	00c8d690	@ogg_page_pageno@4	inline	PASS	leaf EQ; copy now pickany
+3494	D2	ii	00c8d690	@ogg_page_pageno@4	static	LEAF_DIFF	leaf DIFF(702 v 702 bytes); copy now internal_or_undef
+3495	D2	ii	00c8d690	@ogg_page_serialno@4	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3495	D2	ii	00c8d690	@ogg_page_serialno@4	inline	PASS	leaf EQ; copy now pickany
+3495	D2	ii	00c8d690	@ogg_page_serialno@4	static	LEAF_DIFF	leaf DIFF(702 v 702 bytes); copy now internal_or_undef
+3496	D2	ii	00c8d690	@ogg_page_version@4	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3496	D2	ii	00c8d690	@ogg_page_version@4	inline	LEAF_DIFF	leaf DIFF(703 v 702 bytes); copy now pickany
+3496	D2	ii	00c8d690	@ogg_page_version@4	static	LEAF_DIFF	leaf DIFF(703 v 702 bytes); copy now internal_or_undef
+3502	D2	ii	00c8c3e0	@ov_info@8	decl	PASS	leaf EQ; copy now internal_or_undef
+3502	D2	ii	00c8c3e0	@ov_info@8	inline	PASS	leaf EQ; copy now pickany
+3502	D2	ii	00c8c3e0	@ov_info@8	static	LEAF_DIFF	leaf DIFF(416 v 416 bytes); copy now internal_or_undef
+3503	D2	iii	00c8a8b0	@ov_open_callbacks@16	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3503	D2	iii	00c8a8b0	@ov_open_callbacks@16	inline	PASS	leaf EQ; copy now undefined
+3503	D2	iii	00c8a8b0	@ov_open_callbacks@16	static	PASS	leaf EQ; copy now undefined
+3509	D2	iii	00c8a8b0	@ov_test_callbacks@16	decl	compile_error	 C2146: syntax error : missing ';' before identifier '_ov_initset_scaffold'
+3509	D2	iii	00c8a8b0	@ov_test_callbacks@16	inline	PASS	leaf EQ; copy now undefined
+3509	D2	iii	00c8a8b0	@ov_test_callbacks@16	static	PASS	leaf EQ; copy now undefined
+3510	D2	ii	00c8b770	@ov_time_total@8	decl	compile_error	 C2143: syntax error : missing ';' before 'string'
+3510	D2	ii	00c8b770	@ov_time_total@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3510	D2	ii	00c8b770	@ov_time_total@8	static	compile_error	 C2159: more than one storage class specified
+3510	D2	ii	00c8b880	@ov_time_total@8	decl	compile_error	 C2143: syntax error : missing ';' before 'string'
+3510	D2	ii	00c8b880	@ov_time_total@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3510	D2	ii	00c8b880	@ov_time_total@8	static	compile_error	 C2159: more than one storage class specified
+3510	D2	ii	00c8b9d0	@ov_time_total@8	decl	compile_error	 C2143: syntax error : missing ';' before 'string'
+3510	D2	ii	00c8b9d0	@ov_time_total@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3510	D2	ii	00c8b9d0	@ov_time_total@8	static	compile_error	 C2159: more than one storage class specified
+3515	D2	ii	00c8ff00	@vorbis_analysis_init@8	decl	PASS	leaf EQ; copy now undefined
+3515	D2	ii	00c8ff00	@vorbis_analysis_init@8	inline	PASS	leaf EQ; copy now undefined
+3515	D2	ii	00c8ff00	@vorbis_analysis_init@8	static	PASS	leaf EQ; copy now undefined
+3522	D2	ii	00c8de50	@vorbis_comment_query@12	decl	PASS	leaf EQ; copy now undefined
+3522	D2	ii	00c8de50	@vorbis_comment_query@12	inline	PASS	leaf EQ; copy now undefined
+3522	D2	ii	00c8de50	@vorbis_comment_query@12	static	PASS	leaf EQ; copy now undefined
+3523	D2	ii	00c8dd90	@vorbis_comment_query_count@8	decl	PASS	leaf EQ; copy now undefined
+3523	D2	ii	00c8dd90	@vorbis_comment_query_count@8	inline	PASS	leaf EQ; copy now undefined
+3523	D2	ii	00c8dd90	@vorbis_comment_query_count@8	static	PASS	leaf EQ; copy now undefined
+3525	D2	ii	00c8f5f0	@vorbis_synthesis_init@8	decl	PASS	leaf EQ; copy now undefined
+3525	D2	ii	00c8f5f0	@vorbis_synthesis_init@8	inline	PASS	leaf EQ; copy now undefined
+3525	D2	ii	00c8f5f0	@vorbis_synthesis_init@8	static	PASS	leaf EQ; copy now undefined
+3526	D2	ii	00c6b490	_FtoL	decl	compile_error	 C2143: syntax error : missing ';' before 'string'
+3526	D2	ii	00c6b490	_FtoL	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3526	D2	ii	00c6b490	_FtoL	static	compile_error	 C2159: more than one storage class specified
+400	D3	ii	00b03ca0	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z	decl	LEAF_DIFF	leaf DIFF(6478 v 6468 bytes); copy now internal_or_undef
+1026	D2	ii	00b03ca0	??0CEnginePrimitiveParticleMesh@@QAE@_KABVC3DVector@@ABVCRightHandedSet@@1ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	decl	LEAF_DIFF	leaf DIFF(6481 v 6468 bytes); copy now internal_or_undef
+1027	D2	ii	00b03ca0	??0CEnginePrimitiveParticleMeshGroup@@QAE@KABVCMatrix3x4@@W4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@@Z	decl	LEAF_DIFF	leaf DIFF(6468 v 6468 bytes); copy now internal_or_undef
+2681	D2	ii	00afcc30	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z	decl	LEAF_DIFF	leaf DIFF(5116 v 5274 bytes); copy now internal_or_undef
+2681	D2	ii	00b03ca0	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z	decl	LEAF_DIFF	leaf DIFF(6304 v 6468 bytes); copy now internal_or_undef
+2850	D2	ii	00b03ca0	?GetParticleWorldTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z	decl	LEAF_DIFF	leaf DIFF(6468 v 6468 bytes); copy now internal_or_undef
+2935	D2	ii	00b03ca0	?GetUnscaledWorldTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z	decl	LEAF_DIFF	leaf DIFF(6468 v 6468 bytes); copy now internal_or_undef
+3195	D2	ii	00afcc30	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	decl	LEAF_DIFF	leaf DIFF(5274 v 5274 bytes); copy now strong
+3195	D2	ii	00afcc30	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3195	D2	ii	00b03ca0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	decl	compile_error	 C2143: syntax error : missing ';' before ''template<''
+3196	D2	ii	00afcc30	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(5274 v 5274 bytes); copy now internal_or_undef
+3196	D2	ii	00afcc30	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3325	D2	iii	00b03ca0	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(6024 v 6468 bytes); copy now internal_or_undef
+3325	D2	iii	00b03ca0	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	PASS	leaf EQ; copy now pickany
+411	D3	ii	00c17640	??1CBankDataOwner@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c17640_140664238741826\00c08d40_inline_3.cpp(14) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+411	D3	ii	00c17640	??1CBankDataOwner@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c17640_140664238741826\00c08d40_inline_3.cpp(14) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c08d40	??0CString@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c17640_140664238741826\00c08d40_inline_3.cpp(14) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c08d40	??0CString@@QAE@XZ	inline	compile_error	 C2514: 'CString' : class has no constructors
+428	D3	ii	004a5e90	?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+428	D3	ii	004a5e90	?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+430	D3	ii	0040bca0	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+430	D3	ii	0040bca0	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+507	D3	ii	00c6fe10	?MixQuadsMMX_00c6fc80@@YAXPBFKPAJFF@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+507	D3	ii	00c6fe10	?MixQuadsMMX_00c6fc80@@YAXPBFKPAJFF@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+507	D3	ii	00c6fe10	?MixQuadsMMX_00c6fc80@@YAXPBFKPAJFF@Z	static	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1082	D2	iii	0047d78b	??0CGameEvent@@QAE@J@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1082	D2	iii	0047d78b	??0CGameEvent@@QAE@J@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1083	D2	ii	009f1ac0	??0CGameEventPackage@@QAE@XZ	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1083	D2	ii	009f1ac0	??0CGameEventPackage@@QAE@XZ	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c787a0	??0I16vec4@@QAE@T__m64@@@Z	decl	compile_error	 C1004: unexpected end of file found
+1568	D2	ii	00c787a0	??0I16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c79440	??0I16vec4@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c79440	??0I16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c79fd0	??0I16vec4@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c79fd0	??0I16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c7ab20	??0I16vec4@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1568	D2	ii	00c7ab20	??0I16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c78600	??0I32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c78600	??0I32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c78a10	??0I32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c78a10	??0I32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c79440	??0I32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c79440	??0I32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c79fd0	??0I32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1569	D2	ii	00c79fd0	??0I32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1570	D2	ii	00c79440	??0Is16vec4@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1570	D2	ii	00c79440	??0Is16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1570	D2	ii	00c79fd0	??0Is16vec4@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1570	D2	ii	00c79fd0	??0Is16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1570	D2	ii	00c7ab20	??0Is16vec4@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1570	D2	ii	00c7ab20	??0Is16vec4@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c78a10	??0Is32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c78a10	??0Is32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c79440	??0Is32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c79440	??0Is32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c79fd0	??0Is32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c79fd0	??0Is32vec2@@QAE@T__m64@@@Z	inline	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c7ab20	??0Is32vec2@@QAE@T__m64@@@Z	decl	compile_error	aude-0\s\998039617953\scratchpad\link_chunk\pd2\b_004a5e90_140664238741890\00c787a0_decl_11.cpp(13) : fatal error C1004: unexpected end of file found
+
+969	D2	ii	00908000	??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@0@Z	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+970	D2	ii	00908160	??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@@Z	decl	compile_error	 C1004: unexpected end of file found
+970	D2	ii	00908160	??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@@Z	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+971	D2	ii	0096af60	??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+971	D2	ii	0096af60	??0CCreatureAction_WhisperJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+974	D2	iii	00f29da0	??0CCutsceneDef@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+974	D2	iii	00f29da0	??0CCutsceneDef@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+974	D2	i	00f29dc0	??0CCutsceneDef@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+974	D2	i	00f29dc0	??0CCutsceneDef@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+976	D2	ii	00efb0f0	??0CDanyalTestScriptsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+976	D2	ii	00efb0f0	??0CDanyalTestScriptsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+977	D2	iii	00e016f0	??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+977	D2	i	00e01710	??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+977	D2	i	00e01710	??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+978	D2	i	00993b50	??0CDataInputStream@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+978	D2	i	00993b50	??0CDataInputStream@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+979	D2	ii	00993b50	??0CDataOutputStream@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+979	D2	ii	00993b50	??0CDataOutputStream@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+979	D2	ii	00994400	??0CDataOutputStream@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+979	D2	ii	00994400	??0CDataOutputStream@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+980	D2	ii	00c0c0c0	??0CDebugBreak@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+980	D2	ii	00c0c0c0	??0CDebugBreak@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+985	D2	ii	006f4a00	??0CDefendingCombatantInfo@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+985	D2	ii	006f4a00	??0CDefendingCombatantInfo@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+989	D2	i	0044fec7	??0CDragonActionHoverDef@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+989	D2	i	0044fec7	??0CDragonActionHoverDef@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+994	D2	iii	00c696a0	??0CDspGain@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+994	D2	iii	00c696a0	??0CDspGain@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+994	D2	ii	00c75a00	??0CDspGain@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+994	D2	ii	00c75a00	??0CDspGain@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+996	D2	ii	00c60a00	??0CEAXBufferList@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+996	D2	ii	00c60a00	??0CEAXBufferList@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+999	D2	ii	00eee980	??0CEmptyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+999	D2	ii	00eee980	??0CEmptyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1001	D2	iii	00b8c790	??0CEngineBillboardGenerator@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1001	D2	iii	00b8c790	??0CEngineBillboardGenerator@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1001	D2	iii	00b8c7a0	??0CEngineBillboardGenerator@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1001	D2	iii	00b8c7a0	??0CEngineBillboardGenerator@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1001	D2	i	00b8c7c0	??0CEngineBillboardGenerator@@QAE@XZ	decl	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1001	D2	i	00b8c7c0	??0CEngineBillboardGenerator@@QAE@XZ	inline	compile_error	laude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00908000_140664243824770\00908160_decl_1.cpp(52) : fatal error C1004: unexpected end of file found
+
+1571	D2	ii	00c7ab20	??0Is32vec2@@QAE@T__m64@@@Z	inline	compile_error	 C2514: 'Is32vec2' : class has no constructors
+1573	D2	iii	008f8a80	??0LAddress@LHNetworkLib@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1573	D2	iii	008f8a80	??0LAddress@LHNetworkLib@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1574	D2	ii	00c785d0	??0M64@@QAE@T__m64@@@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1574	D2	ii	00c785d0	??0M64@@QAE@T__m64@@@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1613	D2	ii	00aa8830	??1CChunkedFileChunk@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1613	D2	ii	00aa8830	??1CChunkedFileChunk@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1614	D2	ii	00aa8830	??1CChunkedFileRawDataChunk@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1614	D2	ii	00aa8830	??1CChunkedFileRawDataChunk@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1846	D2	i	00aa8830	?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1846	D2	i	00aa8830	?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1849	D2	iii	00492bab	?AddUBYTE@CGameEvent@@QAEXE@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1849	D2	iii	00492bab	?AddUBYTE@CGameEvent@@QAEXE@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1849	D2	ii	005bc527	?AddUBYTE@CGameEvent@@QAEXE@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1849	D2	ii	005bc527	?AddUBYTE@CGameEvent@@QAEXE@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1849	D2	ii	005faf50	?AddUBYTE@CGameEvent@@QAEXE@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1849	D2	ii	005faf50	?AddUBYTE@CGameEvent@@QAEXE@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2510	D2	i	0068e510	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2510	D2	i	0068e510	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2520	D2	ii	009f1ac0	?Clear@CGameEventPackage@@QAEXXZ	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2520	D2	ii	009f1ac0	?Clear@CGameEventPackage@@QAEXXZ	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2566	D2	i	00999970	?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2566	D2	i	00999970	?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2735	D2	i	0040bca0	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2735	D2	i	0040bca0	?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2753	D2	i	009e4da0	?GetDriveFromPath@CDriveManager@@AAEGPBG@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2753	D2	i	009e4da0	?GetDriveFromPath@CDriveManager@@AAEGPBG@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2971	D2	i	00c56a40	?Initialise@CAudioContext@@QAE_N_N@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3061	D2	i	004a34f0	?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3061	D2	i	004a34f0	?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3061	D2	i	004a5e90	?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3061	D2	i	004a5e90	?LoadGameState@CWorld@@QAE_NABVCWideString@@_N@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3193	D2	ii	0064d7a6	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3193	D2	ii	0064d7a6	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3334	D2	i	00be6880	?SetTargetVertexNormal@CLandscapeBackgroundPatch@@SIXAAVCTVertexLandscapeBackground@@K@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3334	D2	i	00be6880	?SetTargetVertexNormal@CLandscapeBackgroundPatch@@SIXAAVCTVertexLandscapeBackground@@K@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3367	D2	i	00997930	?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3367	D2	i	00997930	?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z	inline	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3462	D2	ii	00c78a10	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	decl	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3462	D2	ii	00c78a10	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	static	compile_error	nk_chunk\pd2\b_00c7ab20_140664238741954\00c7ab20_inline_0.cpp(42) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3503	D2	iii	00c8ab70	@ov_open_callbacks@16	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3503	D2	iii	00c8ab70	@ov_open_callbacks@16	inline	PASS	leaf EQ; copy now undefined
+3503	D2	iii	00c8ab70	@ov_open_callbacks@16	static	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8ab70	@ov_pcm_seek@12	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+3504	D2	ii	00c8ab70	@ov_pcm_seek@12	inline	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8ab70	@ov_pcm_seek@12	static	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8ae90	@ov_pcm_seek@12	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+3504	D2	ii	00c8ae90	@ov_pcm_seek@12	inline	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8ae90	@ov_pcm_seek@12	static	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8bb20	@ov_pcm_seek@12	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'vorbis_info'
+3504	D2	ii	00c8bb20	@ov_pcm_seek@12	inline	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8bb20	@ov_pcm_seek@12	static	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8bee0	@ov_pcm_seek@12	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'vorbis_info'
+3504	D2	ii	00c8bee0	@ov_pcm_seek@12	inline	PASS	leaf EQ; copy now undefined
+3504	D2	ii	00c8bee0	@ov_pcm_seek@12	static	PASS	leaf EQ; copy now undefined
+3505	D2	ii	00c8ab70	@ov_pcm_seek_page@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3505	D2	ii	00c8ab70	@ov_pcm_seek_page@12	inline	PASS	leaf EQ; copy now pickany
+3505	D2	ii	00c8ab70	@ov_pcm_seek_page@12	static	PASS	leaf EQ; copy now internal_or_undef
+3505	D2	ii	00c8b490	@ov_pcm_seek_page@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3505	D2	ii	00c8b490	@ov_pcm_seek_page@12	inline	PASS	leaf EQ; copy now pickany
+3505	D2	ii	00c8b490	@ov_pcm_seek_page@12	static	LEAF_DIFF	leaf DIFF(736 v 736 bytes); copy now internal_or_undef
+3505	D2	ii	00c8bb20	@ov_pcm_seek_page@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3505	D2	ii	00c8bb20	@ov_pcm_seek_page@12	inline	PASS	leaf EQ; copy now pickany
+3505	D2	ii	00c8bb20	@ov_pcm_seek_page@12	static	PASS	leaf EQ; copy now internal_or_undef
+3505	D2	ii	00c8bee0	@ov_pcm_seek_page@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3505	D2	ii	00c8bee0	@ov_pcm_seek_page@12	inline	PASS	leaf EQ; copy now pickany
+3505	D2	ii	00c8bee0	@ov_pcm_seek_page@12	static	PASS	leaf EQ; copy now internal_or_undef
+3506	D2	ii	00c8ae90	@ov_raw_seek@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3506	D2	ii	00c8ae90	@ov_raw_seek@12	inline	PASS	leaf EQ; copy now pickany
+3506	D2	ii	00c8ae90	@ov_raw_seek@12	static	PASS	leaf EQ; copy now internal_or_undef
+3506	D2	ii	00c8b490	@ov_raw_seek@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3506	D2	ii	00c8b490	@ov_raw_seek@12	inline	PASS	leaf EQ; copy now pickany
+3506	D2	ii	00c8b490	@ov_raw_seek@12	static	PASS	leaf EQ; copy now internal_or_undef
+3506	D2	ii	00c8bb20	@ov_raw_seek@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3506	D2	ii	00c8bb20	@ov_raw_seek@12	inline	PASS	leaf EQ; copy now pickany
+3506	D2	ii	00c8bb20	@ov_raw_seek@12	static	PASS	leaf EQ; copy now internal_or_undef
+3506	D2	ii	00c8bee0	@ov_raw_seek@12	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3506	D2	ii	00c8bee0	@ov_raw_seek@12	inline	PASS	leaf EQ; copy now pickany
+3506	D2	ii	00c8bee0	@ov_raw_seek@12	static	PASS	leaf EQ; copy now internal_or_undef
+3507	D2	ii	00c8bee0	@ov_read@28	decl	PASS	leaf EQ; copy now undefined
+3507	D2	ii	00c8bee0	@ov_read@28	inline	PASS	leaf EQ; copy now undefined
+3507	D2	ii	00c8bee0	@ov_read@28	static	PASS	leaf EQ; copy now undefined
+3508	D2	ii	00c8bb20	@ov_read_float@16	decl	PASS	leaf EQ; copy now undefined
+3508	D2	ii	00c8bb20	@ov_read_float@16	inline	PASS	leaf EQ; copy now undefined
+3508	D2	ii	00c8bb20	@ov_read_float@16	static	PASS	leaf EQ; copy now undefined
+3509	D2	iii	00c8ab70	@ov_test_callbacks@16	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3509	D2	iii	00c8ab70	@ov_test_callbacks@16	inline	PASS	leaf EQ; copy now undefined
+3509	D2	iii	00c8ab70	@ov_test_callbacks@16	static	PASS	leaf EQ; copy now undefined
+448	D3	ii	00c32cd0	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+448	D3	ii	00c32cd0	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+508	D3	ii	00cabb70	?NotifySample@CBaseAllocator@@QAEXXZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+508	D3	ii	00cabb70	?NotifySample@CBaseAllocator@@QAEXXZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+522	D3	ii	00ca67b0	?ResetEndOfStreamTimer@CBaseRenderer@@QAEXXZ	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'HRESULT'
+522	D3	ii	00ca67b0	?ResetEndOfStreamTimer@CBaseRenderer@@QAEXXZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+871	D2	ii	00ca4c60	??0CAutoLock@@QAE@PAVCCritSec@@@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+871	D2	ii	00ca4c60	??0CAutoLock@@QAE@PAVCCritSec@@@Z	inline	compile_error	 C2065: 'plock' : undeclared identifier
+871	D2	ii	00ca4cc0	??0CAutoLock@@QAE@PAVCCritSec@@@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+871	D2	ii	00ca4cc0	??0CAutoLock@@QAE@PAVCCritSec@@@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+871	D2	ii	00ca4e30	??0CAutoLock@@QAE@PAVCCritSec@@@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+871	D2	ii	00ca4e30	??0CAutoLock@@QAE@PAVCCritSec@@@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+895	D2	ii	00c109b0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+895	D2	ii	00c109b0	??0CCardPositionsDef@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+980	D2	ii	00c4aeb0	??0CDebugBreak@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+980	D2	ii	00c4aeb0	??0CDebugBreak@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c698d0	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c698d0	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c69930	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c69930	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c69990	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c69990	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c6a340	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c6a340	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c6a650	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c6a650	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c75530	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c75530	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c75980	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c75980	??0CDspGain@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1053	D2	ii	00cac170	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1053	D2	ii	00cac170	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1094	D2	ii	00c36fb0	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1094	D2	ii	00c36fb0	??0CGridFractionVisitor@@QAE@PAUCVector3@@@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1102	D2	iii	00c20230	??0CHashedItem@@QAE@K@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1102	D2	iii	00c20230	??0CHashedItem@@QAE@K@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1124	D2	ii	00c104f0	??0CItemList@@QAE@J@Z	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1124	D2	ii	00c104f0	??0CItemList@@QAE@J@Z	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1139	D2	i	00c3f030	??0CLimitedMixBuffer@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1139	D2	i	00c3f030	??0CLimitedMixBuffer@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c32cd0_140664238737154\00ca4c60_inline_7.cpp(50) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3462	D2	ii	00c79440	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	decl	LEAF_DIFF	leaf DIFF(6196 v 2948 bytes); copy now internal_or_undef
+3462	D2	ii	00c79440	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3462	D2	ii	00c79fd0	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	decl	LEAF_DIFF	leaf DIFF(6732 v 2884 bytes); copy now internal_or_undef
+3462	D2	ii	00c79fd0	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3462	D2	ii	00c7ab20	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	decl	LEAF_DIFF	leaf DIFF(6912 v 3236 bytes); copy now internal_or_undef
+3462	D2	ii	00c7ab20	?mul_add@@YA?AVIs32vec2@@ABVIs16vec4@@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3463	D2	ii	00c79440	?mul_high@@YA?AVIs16vec4@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3136 v 2948 bytes); copy now internal_or_undef
+3463	D2	ii	00c79440	?mul_high@@YA?AVIs16vec4@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3463	D2	ii	00c7ab20	?mul_high@@YA?AVIs16vec4@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3516 v 3236 bytes); copy now internal_or_undef
+3463	D2	ii	00c7ab20	?mul_high@@YA?AVIs16vec4@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3464	D2	ii	00c79440	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	decl	LEAF_DIFF	leaf DIFF(3152 v 2948 bytes); copy now internal_or_undef
+3464	D2	ii	00c79440	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3464	D2	ii	00c7ab20	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	decl	LEAF_DIFF	leaf DIFF(3536 v 3236 bytes); copy now internal_or_undef
+3464	D2	ii	00c7ab20	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3468	D2	ii	00c79440	?sat_add@@YA?AVIs16vec4@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3152 v 2948 bytes); copy now internal_or_undef
+3468	D2	ii	00c79440	?sat_add@@YA?AVIs16vec4@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3468	D2	ii	00c7ab20	?sat_add@@YA?AVIs16vec4@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3536 v 3236 bytes); copy now internal_or_undef
+3468	D2	ii	00c7ab20	?sat_add@@YA?AVIs16vec4@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3469	D2	ii	00c78a10	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3056 v 2596 bytes); copy now internal_or_undef
+3469	D2	ii	00c78a10	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3469	D2	ii	00c79440	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3348 v 2948 bytes); copy now internal_or_undef
+3469	D2	ii	00c79440	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3469	D2	ii	00c79fd0	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3324 v 2884 bytes); copy now internal_or_undef
+3469	D2	ii	00c79fd0	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3469	D2	ii	00c7ab20	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3696 v 3236 bytes); copy now internal_or_undef
+3469	D2	ii	00c7ab20	?unpack_high@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3470	D2	ii	00c78a10	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3056 v 2596 bytes); copy now internal_or_undef
+3470	D2	ii	00c78a10	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3470	D2	ii	00c79440	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3372 v 2948 bytes); copy now internal_or_undef
+3470	D2	ii	00c79440	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3470	D2	ii	00c79fd0	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3364 v 2884 bytes); copy now internal_or_undef
+3470	D2	ii	00c79fd0	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3470	D2	ii	00c7ab20	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	decl	LEAF_DIFF	leaf DIFF(3728 v 3236 bytes); copy now internal_or_undef
+3470	D2	ii	00c7ab20	?unpack_low@@YA?AVIs32vec2@@ABV1@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+3472	D2	ii	0099dcb0	@RetrieveString@16	decl	LEAF_DIFF	leaf DIFF(1295 v 1455 bytes); copy now internal_or_undef
+3472	D2	ii	0099dcb0	@RetrieveString@16	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3472	D2	ii	0099dcb0	@RetrieveString@16	static	compile_error	 C2159: more than one storage class specified
+3501	D2	ii	00c8ab70	@ov_halfrate@8	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+3501	D2	ii	00c8ab70	@ov_halfrate@8	inline	PASS	leaf EQ; copy now undefined
+3501	D2	ii	00c8ab70	@ov_halfrate@8	static	PASS	leaf EQ; copy now undefined
+1156	D2	ii	00c37000	??0CMaxValueVisitor@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1156	D2	ii	00c37000	??0CMaxValueVisitor@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1177	D2	ii	00c3dcd0	??0CMorphAction_00c3dcd0@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1177	D2	ii	00c3dcd0	??0CMorphAction_00c3dcd0@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1304	D2	ii	00c1ac40	??0CRequestQueue@@QAE@J@Z	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1311	D2	ii	00c6a650	??0CReverbDelay@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1311	D2	ii	00c6a650	??0CReverbDelay@@QAE@XZ	inline	compile_error	 C2514: 'CReverbDelay' : class has no constructors
+1312	D2	i	00c6a340	??0CReverbDiffuser@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1312	D2	i	00c6a340	??0CReverbDiffuser@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1313	D2	i	00c69990	??0CReverbDiffuserStage@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1313	D2	i	00c69990	??0CReverbDiffuserStage@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1314	D2	i	00c69930	??0CReverbFilterTap@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1314	D2	i	00c69930	??0CReverbFilterTap@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1315	D2	ii	00c6a650	??0CReverbPreDelay@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1315	D2	ii	00c6a650	??0CReverbPreDelay@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1317	D2	i	00c6a2e0	??0CReverbTapBank@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1317	D2	i	00c6a2e0	??0CReverbTapBank@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c099f0	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c099f0	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c0ad10	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c0ad10	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	i	00c0df50	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	i	00c0df50	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	i	00c0e0f0	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	i	00c0e0f0	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c0ffe0	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c0ffe0	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c13620	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c13620	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c13700	??0CString@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1362	D2	ii	00c13700	??0CString@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1538	D2	ii	00c2bcf0	??0CVtable_012b44b8@@QAE@PAX@Z	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1538	D2	ii	00c2bcf0	??0CVtable_012b44b8@@QAE@PAX@Z	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1539	D2	ii	00c2bd40	??0CVtable_012b44c0@@QAE@PAX@Z	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1539	D2	ii	00c2bd40	??0CVtable_012b44c0@@QAE@PAX@Z	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1540	D2	ii	00c363e0	??0CVtable_012b50e4@@QAE@PAX@Z	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1540	D2	ii	00c363e0	??0CVtable_012b50e4@@QAE@PAX@Z	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1541	D2	ii	00c36e00	??0CVtable_012b51d0@@QAE@PAX@Z	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1541	D2	ii	00c36e00	??0CVtable_012b51d0@@QAE@PAX@Z	inline	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1542	D2	ii	00c44e30	??0CVtable_012b7bbc@@QAE@PAX@Z	decl	compile_error	k_chunk\pd2\b_00c37000_140664238737218\00c6a650_inline_6.cpp(113) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1732	D2	iii	00c104f0	??1CVtable_012b1c40@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1733	D2	ii	00c6a650	??1CVtable_012b9584@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1733	D2	ii	00c6a650	??1CVtable_012b9584@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1733	D2	ii	00c6a780	??1CVtable_012b9584@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1733	D2	ii	00c6a780	??1CVtable_012b9584@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1739	D2	ii	00c3cf40	??1CircularQueue@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1739	D2	ii	00c3cf40	??1CircularQueue@@QAE@XZ	inline	compile_error	 C2514: 'CircularQueue' : class has no constructors
+2499	D2	i	009bf7e0	?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2499	D2	i	009bf7e0	?CalcPresentationIntervalTime@CDisplayManager@@AAEMJJ@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2515	D2	i	00cafa10	?CheckTime@CCmdQueue@@QAEHVCRefTime@@H@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2515	D2	i	00cafa10	?CheckTime@CCmdQueue@@QAEHVCRefTime@@H@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a070	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a070	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a110	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a110	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a370	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a370	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a870	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2635	D2	ii	00c1a870	?Find@PKCTRRedblackMap@@QAEJPBKPAPAX@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2933	D2	ii	00caf230	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2933	D2	ii	00caf230	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2945	D2	i	00c28870	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2945	D2	i	00c28870	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2979	D2	ii	00c1a510	?Insert@PKCTRRedblackMap_00c1b720@@QAEJPBKPBQAX@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2979	D2	ii	00c1a510	?Insert@PKCTRRedblackMap_00c1b720@@QAEJPBKPBQAX@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3053	D2	ii	00c5dd70	?IsWindows9x@@YA_NXZ	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3053	D2	ii	00c5dd70	?IsWindows9x@@YA_NXZ	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3053	D2	ii	00c5dd70	?IsWindows9x@@YA_NXZ	static	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3134	D2	i	00caf230	?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3134	D2	i	00caf230	?QueryInterface@CDeferredCommand@@UAGJABU_GUID@@PAPAX@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3136	D2	i	009bf7e0	?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3136	D2	i	009bf7e0	?ReadDeviceRefreshRate@CDisplayManager@@AAEJXZ	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3155	D2	iii	00c1a370	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3155	D2	iii	00c1a370	?Remove@PKCTRRedblackMap@@QAEJPBK@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3188	D2	i	00c4aeb0	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3188	D2	i	00c4aeb0	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3251	D2	i	00c3dde0	?SetError@CAudioSystem@@QAEXJ@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3251	D2	i	00c3dde0	?SetError@CAudioSystem@@QAEXJ@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3303	D2	i	00ca67b0	?SetRepaintStatus@CBaseRenderer@@QAEXH@Z	decl	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3303	D2	i	00ca67b0	?SetRepaintStatus@CBaseRenderer@@QAEXH@Z	inline	compile_error	nk_chunk\pd2\b_00c104f0_140664238737346\00c3cf40_inline_6.cpp(21) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3303	D2	i	00ca68f0	?SetRepaintStatus@CBaseRenderer@@QAEXH@Z	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'HRESULT'
+3303	D2	i	00ca68f0	?SetRepaintStatus@CBaseRenderer@@QAEXH@Z	inline	PASS	leaf EQ; copy now pickany
+3420	D2	i	00c28870	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+3420	D2	i	00c28870	?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+1542	D2	ii	00c44e30	??0CVtable_012b7bbc@@QAE@PAX@Z	inline	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now pickany
+1543	D2	ii	00c47210	??0CVtable_012b7e50@@QAE@PAX@Z	decl	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now internal_or_undef
+1543	D2	ii	00c47210	??0CVtable_012b7e50@@QAE@PAX@Z	inline	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now pickany
+1544	D2	ii	00c47260	??0CVtable_012b7e58@@QAE@PAX@Z	decl	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now internal_or_undef
+1544	D2	ii	00c47260	??0CVtable_012b7e58@@QAE@PAX@Z	inline	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now pickany
+1545	D2	ii	00c472b0	??0CVtable_012b7e60@@QAE@PAX@Z	decl	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now internal_or_undef
+1545	D2	ii	00c472b0	??0CVtable_012b7e60@@QAE@PAX@Z	inline	LEAF_DIFF	leaf DIFF(75 v 72 bytes); copy now pickany
+1629	D2	ii	00c698d0	??1CDspGain@@UAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+1629	D2	ii	00c698d0	??1CDspGain@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1629	D2	ii	00c69930	??1CDspGain@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(76 v 82 bytes); copy now internal_or_undef
+1629	D2	ii	00c69930	??1CDspGain@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1629	D2	ii	00c69990	??1CDspGain@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(76 v 82 bytes); copy now internal_or_undef
+1629	D2	ii	00c69990	??1CDspGain@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1629	D2	ii	00c6a280	??1CDspGain@@UAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+1629	D2	ii	00c6a280	??1CDspGain@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1629	D2	ii	00c6a2e0	??1CDspGain@@UAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+1629	D2	ii	00c6a2e0	??1CDspGain@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1629	D2	ii	00c6a340	??1CDspGain@@UAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+1629	D2	ii	00c6a340	??1CDspGain@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1629	D2	ii	00c6a650	??1CDspGain@@UAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+1629	D2	ii	00c6a650	??1CDspGain@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c6a780	??1CDspGain@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c6a780	??1CDspGain@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c75530	??1CDspGain@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c75530	??1CDspGain@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c75980	??1CDspGain@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c75980	??1CDspGain@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1659	D2	iii	00c104f0	??1CItemList@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1659	D2	iii	00c104f0	??1CItemList@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1679	D2	ii	00cb1890	??1CNodeCache@CBaseList@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1679	D2	ii	00cb1890	??1CNodeCache@CBaseList@@QAE@XZ	inline	compile_error	 C2514: 'CBaseList::CNodeCache' : class has no constructors
+1696	D2	ii	00c6a650	??1CReverbDelay@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1696	D2	ii	00c6a650	??1CReverbDelay@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1696	D2	ii	00c6a780	??1CReverbDelay@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1696	D2	ii	00c6a780	??1CReverbDelay@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1697	D2	ii	00c6a650	??1CReverbPreDelay@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1697	D2	ii	00c6a650	??1CReverbPreDelay@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1697	D2	ii	00c6a780	??1CReverbPreDelay@@UAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1697	D2	ii	00c6a780	??1CReverbPreDelay@@UAE@XZ	inline	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1732	D2	iii	00c104f0	??1CVtable_012b1c40@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00c44e30_140664238737282\00cb1890_inline_30.cpp(31) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+867	D2	ii	00f281e0	??0CArenaWaveDef@@QAE@ABV0@@Z	decl	LEAF_DIFF	leaf DIFF(447 v 481 bytes); copy now internal_or_undef
+1015	D2	ii	00b47bc0	??0CEngineLocalLightElement@@QAE@ABVC3DVector@@MMABVCRGBFloatColour@@K@Z	decl	LEAF_DIFF	leaf DIFF(1028 v 1028 bytes); copy now internal_or_undef
+1015	D2	ii	00b47bc0	??0CEngineLocalLightElement@@QAE@ABVC3DVector@@MMABVCRGBFloatColour@@K@Z	inline	PASS	leaf EQ; copy now pickany
+1018	D2	ii	00651273	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+1019	D2	ii	005502e0	??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	decl	LEAF_DIFF	leaf DIFF(1300 v 1288 bytes); copy now internal_or_undef
+1019	D2	ii	005502e0	??0CEnginePrimitive2DStaticMesh@@QAE@_KKABVC2DBoxF@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	inline	PASS	leaf EQ; copy now pickany
+1531	D2	ii	0065dce8	??0CVillageTaskBase@@QAE@XZ	decl	LEAF_DIFF	leaf DIFF(98 v 98 bytes); copy now internal_or_undef
+1531	D2	ii	0065dce8	??0CVillageTaskBase@@QAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1020	D2	ii	00542a30	??0CEnginePrimitive2DText@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	decl	LEAF_DIFF	leaf DIFF(1669 v 1714 bytes); copy now internal_or_undef
+1020	D2	ii	00542a30	??0CEnginePrimitive2DText@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	inline	PASS	leaf EQ; copy now pickany
+1140	D2	ii	0053ce87	??0CList@NUISystem@@QAE@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1140	D2	ii	0053ce87	??0CList@NUISystem@@QAE@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1140	D2	ii	0053ce8f	??0CList@NUISystem@@QAE@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1140	D2	ii	0053ce8f	??0CList@NUISystem@@QAE@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1140	D2	i	0053ce97	??0CList@NUISystem@@QAE@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 23 bytes); copy now undefined
+1140	D2	i	0053ce97	??0CList@NUISystem@@QAE@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 23 bytes); copy now undefined
+1140	D2	ii	0053ceae	??0CList@NUISystem@@QAE@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 38 bytes); copy now undefined
+1140	D2	ii	0053ceae	??0CList@NUISystem@@QAE@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 38 bytes); copy now undefined
+1140	D2	i	0053ced4	??0CList@NUISystem@@QAE@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 23 bytes); copy now undefined
+1140	D2	i	0053ced4	??0CList@NUISystem@@QAE@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 23 bytes); copy now undefined
+1140	D2	ii	0053cfa6	??0CList@NUISystem@@QAE@J@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+1140	D2	ii	0053cfa6	??0CList@NUISystem@@QAE@J@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+1307	D2	ii	00f37cc0	??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z	decl	LEAF_DIFF	leaf DIFF(46 v 98 bytes); copy now internal_or_undef
+1307	D2	ii	00f37cc0	??0CResourceEntry@CGPUScratchBufferTextureManager@@QAE@ABU01@@Z	inline	PASS	leaf EQ; copy now pickany
+1651	D2	ii	0054e1c0	??1CFrontEndButton@NUISystem@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+1651	D2	ii	0054e1c0	??1CFrontEndButton@NUISystem@@UAE@XZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+1735	D2	iii	0047a9f0	??1CWideString@@QAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+1735	D2	iii	0047a9f0	??1CWideString@@QAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1833	D2	i	00a9bbe0	?AddChunkType@C3DMeshFileLoader@@AAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@PAVCChunkedFileSuperChunk@@@Z	decl	LEAF_DIFF	leaf DIFF(3891 v 3281 bytes); copy now internal_or_undef
+1833	D2	i	00a9bbe0	?AddChunkType@C3DMeshFileLoader@@AAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@PAVCChunkedFileSuperChunk@@@Z	inline	PASS	leaf EQ; copy now pickany
+2446	D2	iii	0099c120	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	decl	LEAF_DIFF	leaf DIFF(189 v 177 bytes); copy now internal_or_undef
+2446	D2	iii	0099c120	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	inline	PASS	leaf EQ; copy now pickany
+2462	D2	i	00ab2160	?BuildBoneInfoTree@C3DAnimationBuilder@@AAE?AV?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@ABV?$CArray@V?$CCountedPointer@VC3DAnimFileSequenceChunk@@@@@@AAV?$CArray@V?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@@@@Z	decl	LEAF_DIFF	leaf DIFF(994 v 960 bytes); copy now internal_or_undef
+2522	D2	ii	00aca830	?Clear@CQuadric@QuadricOptimiserInternals@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(7144 v 7256 bytes); copy now internal_or_undef
+2522	D2	ii	00aca830	?Clear@CQuadric@QuadricOptimiserInternals@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+2650	D2	ii	006fa4e0	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	decl	LEAF_DIFF	leaf DIFF(1448 v 1444 bytes); copy now internal_or_undef
+2650	D2	ii	006fa4e0	?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	inline	PASS	leaf EQ; copy now pickany
+2660	D2	ii	007634e0	?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z	decl	LEAF_DIFF	leaf DIFF(639 v 627 bytes); copy now internal_or_undef
+2660	D2	ii	007634e0	?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z	inline	PASS	leaf EQ; copy now pickany
+2667	D2	ii	0064bfba	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	decl	LEAF_DIFF	leaf DIFF(2223 v 2223 bytes); copy now internal_or_undef
+2667	D2	ii	0064bfba	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	inline	PASS	leaf EQ; copy now pickany
+2673	D2	ii	008633b0	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	decl	LEAF_DIFF	leaf DIFF(917 v 917 bytes); copy now internal_or_undef
+2673	D2	ii	008633b0	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	inline	PASS	leaf EQ; copy now pickany
+2673	D2	ii	008633b0	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	static	LEAF_DIFF	leaf DIFF(917 v 917 bytes); copy now internal_or_undef
+2680	D2	ii	00a7af60	?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z	decl	LEAF_DIFF	leaf DIFF(2315 v 2503 bytes); copy now internal_or_undef
+2680	D2	ii	00a7af60	?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z	inline	PASS	leaf EQ; copy now pickany
+2680	D2	ii	00a7af60	?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z	static	PASS	leaf EQ; copy now internal_or_undef
+2690	D2	i	005eeff2	?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	decl	LEAF_DIFF	leaf DIFF(5592 v 5619 bytes); copy now internal_or_undef
+2690	D2	i	005eeff2	?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	inline	PASS	leaf EQ; copy now pickany
+2691	D2	i	005eeff2	?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	decl	LEAF_DIFF	leaf DIFF(5619 v 5619 bytes); copy now internal_or_undef
+2691	D2	i	005eeff2	?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z	inline	LEAF_DIFF	leaf DIFF(5619 v 5619 bytes); copy now pickany
+2694	D2	ii	007808b0	?GetAllFireHelpers@CFlammableDef@@QBEXAAV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(923 v 923 bytes); copy now internal_or_undef
+2723	D2	i	005eeff2	?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z	decl	LEAF_DIFF	leaf DIFF(5620 v 5619 bytes); copy now internal_or_undef
+2723	D2	i	005eeff2	?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z	inline	LEAF_DIFF	leaf DIFF(5620 v 5619 bytes); copy now pickany
+2726	D2	i	00963a50	?GetChargeDodgePos@CAIStateGroup_VersusScorpionKing@@AAEXAAVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(1695 v 1695 bytes); copy now internal_or_undef
+2740	D2	i	00816410	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	decl	LEAF_DIFF	leaf DIFF(1180 v 1174 bytes); copy now internal_or_undef
+2740	D2	i	00816410	?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z	inline	PASS	leaf EQ; copy now pickany
+2744	D2	i	00560d00	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(1868 v 1860 bytes); copy now internal_or_undef
+2744	D2	i	00560d00	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	inline	PASS	leaf EQ; copy now pickany
+2744	D2	i	00563480	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(1197 v 1178 bytes); copy now internal_or_undef
+2744	D2	i	00563480	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@AAEHAAV?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@ABVCCharString@@@Z	inline	PASS	leaf EQ; copy now pickany
+2755	D2	ii	007808b0	?GetEffectAtHelperPoint@CFlammableDef@@QBE_NABVCCharString@@AAJ@Z	decl	LEAF_DIFF	leaf DIFF(906 v 923 bytes); copy now pickany
+2768	D2	i	00aca830	?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z	decl	LEAF_DIFF	leaf DIFF(7272 v 7256 bytes); copy now internal_or_undef
+2768	D2	i	00aca830	?GetFaceNormal@COptimisedPrimitive@QuadricOptimiserInternals@@ABE?AVC3DVector@@ABVCOptimisedFace@2@@Z	inline	PASS	leaf EQ; copy now pickany
+2817	D2	i	005eeff2	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	decl	LEAF_DIFF	leaf DIFF(5633 v 5619 bytes); copy now internal_or_undef
+2817	D2	i	005eeff2	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	inline	PASS	leaf EQ; copy now pickany
+2823	D2	i	00e7fd50	?GetNextPrizeCategoryWeight@CV_FishingCompetitionScript@NScript@@QAEMXZ	decl	LEAF_DIFF	leaf DIFF(759 v 784 bytes); copy now internal_or_undef
+2884	D2	ii	00a2f740	?GetRoot@C3DMeshFile@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileRootChunk@@@@XZ	decl	LEAF_DIFF	leaf DIFF(3056 v 3051 bytes); copy now internal_or_undef
+2884	D2	ii	00a2f740	?GetRoot@C3DMeshFile@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileRootChunk@@@@XZ	inline	PASS	leaf EQ; copy now pickany
+2884	D2	ii	00a6d0e0	?GetRoot@C3DMeshFile@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileRootChunk@@@@XZ	decl	LEAF_DIFF	leaf DIFF(995 v 984 bytes); copy now internal_or_undef
+2884	D2	ii	00a6d670	?GetRoot@C3DMeshFile@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileRootChunk@@@@XZ	decl	LEAF_DIFF	leaf DIFF(987 v 969 bytes); copy now internal_or_undef
+2972	D2	i	00a8b990	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2972	D2	i	00a8b990	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	inline	PASS	leaf EQ; copy now pickany
+2980	D2	i	00ad9f10	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z	decl	LEAF_DIFF	leaf DIFF(806 v 806 bytes); copy now internal_or_undef
+2980	D2	i	00ad9f10	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z	inline	PASS	leaf EQ; copy now pickany
+3004	D2	i	00a77420	?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ	decl	LEAF_DIFF	leaf DIFF(98 v 96 bytes); copy now internal_or_undef
+3004	D2	i	00a77420	?IsEveryUniqueIDOpen@CNavSwitchableLeafNode@@ABE_NXZ	inline	LEAF_DIFF	leaf DIFF(98 v 96 bytes); copy now pickany
+3012	D2	i	00763060	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(1156 v 1146 bytes); copy now internal_or_undef
+3012	D2	i	00763060	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+3012	D2	ii	007634e0	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3012	D2	ii	007634e0	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+3018	D2	i	009456a0	?IsMealTime@CAIStateGroup_SitForMeal@@ABE_NXZ	decl	LEAF_DIFF	leaf DIFF(923 v 1006 bytes); copy now internal_or_undef
+3020	D2	ii	00a76c70	?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z	decl	LEAF_DIFF	leaf DIFF(17 v 72 bytes); copy now internal_or_undef
+3020	D2	ii	00a76c70	?IsNeighbourOf@CNavNavigableLeafNode@@UBE_NPBVCANavQuadTreeNode@@@Z	inline	PASS	leaf EQ; copy now pickany
+3027	D2	ii	00a58b50	?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(2211 v 2207 bytes); copy now internal_or_undef
+3027	D2	ii	00a58b50	?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3027	D2	ii	00a593f0	?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+3027	D2	ii	00a593f0	?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@ABVC2DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3499	D2	ii	00c8d9c0	@ogg_stream_reset@4	static	compile_error	 C2159: more than one storage class specified
+3511	D2	ii	00ca1360	@res1_forward@28	decl	PASS	leaf EQ; copy now undefined
+3511	D2	ii	00ca1360	@res1_forward@28	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3511	D2	ii	00ca1360	@res1_forward@28	static	compile_error	 C2159: more than one storage class specified
+3513	D2	iii	00c94490	@round_hypot@8	decl	LEAF_DIFF	leaf DIFF(312 v 276 bytes); copy now internal_or_undef
+3513	D2	iii	00c94490	@round_hypot@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3513	D2	iii	00c94490	@round_hypot@8	static	compile_error	 C2159: more than one storage class specified
+3514	D2	ii	00c94810	@unitnorm@4	decl	LEAF_DIFF	leaf DIFF(715 v 713 bytes); copy now internal_or_undef
+3514	D2	ii	00c94810	@unitnorm@4	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3514	D2	ii	00c94810	@unitnorm@4	static	compile_error	 C2159: more than one storage class specified
+3521	D2	ii	00c965c0	@vorbis_book_decodevs_add@16	decl	LEAF_DIFF	leaf DIFF(316 v 316 bytes); copy now undefined
+3521	D2	ii	00c965c0	@vorbis_book_decodevs_add@16	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3521	D2	ii	00c965c0	@vorbis_book_decodevs_add@16	static	compile_error	 C2159: more than one storage class specified
+1020	D2	ii	0054ef00	??0CEnginePrimitive2DText@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	decl	LEAF_DIFF	leaf DIFF(1128 v 1127 bytes); copy now internal_or_undef
+1020	D2	ii	0054ef00	??0CEnginePrimitive2DText@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@W4EEngineInterpolationSet@@@Z	inline	PASS	leaf EQ; copy now pickany
+1025	D2	ii	00b1f200	??0CEnginePrimitiveParticleDecal@@QAE@JABVC3DVector@@ABVC2DVector@@ABVCRGBColour@@ABVCRightHandedSet@@@Z	decl	compile_error	 C2143: syntax error : missing ';' before 'namespace'
+1025	D2	ii	00b1f200	??0CEnginePrimitiveParticleDecal@@QAE@JABVC3DVector@@ABVC2DVector@@ABVCRGBColour@@ABVCRightHandedSet@@@Z	inline	compile_error	r C1070: mismatched #if/#endif pair in file 'z:\tmp\claude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00b1f200_140664238735938\00b1f200_decl_0.cpp'
+
+2681	D2	ii	00b1f200	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z	decl	compile_error	r C1070: mismatched #if/#endif pair in file 'z:\tmp\claude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00b1f200_140664238735938\00b1f200_decl_0.cpp'
+
+3196	D2	ii	00b1f200	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	decl	compile_error	r C1070: mismatched #if/#endif pair in file 'z:\tmp\claude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00b1f200_140664238735938\00b1f200_decl_0.cpp'
+
+3196	D2	ii	00b1f200	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	inline	compile_error	r C1070: mismatched #if/#endif pair in file 'z:\tmp\claude-0\s\998039617953\scratchpad\link_chunk\pd2\b_00b1f200_140664238735938\00b1f200_decl_0.cpp'
+
+1033	D2	ii	0077bec0	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	decl	LEAF_DIFF	leaf DIFF(654 v 658 bytes); copy now internal_or_undef
+1033	D2	ii	0077bec0	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	inline	PASS	leaf EQ; copy now pickany
+3045	D2	i	00763060	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	decl	LEAF_DIFF	leaf DIFF(1164 v 1146 bytes); copy now internal_or_undef
+3045	D2	i	00763060	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	inline	PASS	leaf EQ; copy now pickany
+3045	D2	ii	007634e0	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3045	D2	ii	007634e0	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	inline	PASS	leaf EQ; copy now pickany
+3049	D2	i	0040b790	?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z	decl	LEAF_DIFF	leaf DIFF(901 v 918 bytes); copy now internal_or_undef
+3070	D2	iii	0099c120	?MakeOwnCopyOfData@CWideString@@IAEXXZ	decl	LEAF_DIFF	leaf DIFF(189 v 177 bytes); copy now internal_or_undef
+3070	D2	iii	0099c120	?MakeOwnCopyOfData@CWideString@@IAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3105	D2	i	00a8b990	?PackBoneNames@C3DMesh2@@AAE_NABV?$CArray@VCCharString@@@@@Z	decl	LEAF_DIFF	leaf DIFF(1608 v 1624 bytes); copy now internal_or_undef
+3105	D2	i	00a8b990	?PackBoneNames@C3DMesh2@@AAE_NABV?$CArray@VCCharString@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+3106	D2	i	00a2f740	?PackNames@C3DMeshStats@@AAEXAAV?$CArray@D@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@1@Z	decl	LEAF_DIFF	leaf DIFF(3054 v 3051 bytes); copy now internal_or_undef
+3106	D2	i	00a2f740	?PackNames@C3DMeshStats@@AAEXAAV?$CArray@D@@ABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@1@Z	inline	PASS	leaf EQ; copy now pickany
+3154	D2	ii	00accbf0	?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	decl	LEAF_DIFF	leaf DIFF(1264 v 1264 bytes); copy now internal_or_undef
+3154	D2	ii	00accbf0	?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	inline	LEAF_DIFF	leaf DIFF(1264 v 1264 bytes); copy now pickany
+3449	D2	ii	00441020	?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z	decl	LEAF_DIFF	leaf DIFF(254 v 277 bytes); copy now internal_or_undef
+3480	D2	ii	00c94490	@dipole_hypot@8	decl	LEAF_DIFF	leaf DIFF(307 v 276 bytes); copy now internal_or_undef
+3480	D2	ii	00c94490	@dipole_hypot@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3480	D2	ii	00c94490	@dipole_hypot@8	static	compile_error	 C2159: more than one storage class specified
+3482	D2	ii	00c9bc30	@drft_forward@8	decl	PASS	leaf EQ; copy now undefined
+3482	D2	ii	00c9bc30	@drft_forward@8	inline	PASS	leaf EQ; copy now undefined
+3482	D2	ii	00c9bc30	@drft_forward@8	static	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc10	@drft_init@8	decl	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc10	@drft_init@8	inline	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc10	@drft_init@8	static	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc30	@drft_init@8	decl	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc30	@drft_init@8	inline	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc30	@drft_init@8	static	PASS	leaf EQ; copy now undefined
+3486	D2	ii	00c9fea0	@icount@4	decl	PASS	leaf EQ; copy now internal_or_undef
+3486	D2	ii	00c9fea0	@icount@4	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3486	D2	ii	00c9fea0	@icount@4	static	compile_error	 C2159: more than one storage class specified
+3486	D2	ii	00c9ff80	@icount@4	decl	PASS	leaf EQ; copy now internal_or_undef
+3486	D2	ii	00c9ff80	@icount@4	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3486	D2	ii	00c9ff80	@icount@4	static	compile_error	 C2159: more than one storage class specified
+3497	D2	ii	00c8db20	@ogg_stream_packetout@8	decl	PASS	leaf EQ; copy now undefined
+3497	D2	ii	00c8db20	@ogg_stream_packetout@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3497	D2	ii	00c8db20	@ogg_stream_packetout@8	static	compile_error	 C2159: more than one storage class specified
+3498	D2	ii	00c8db10	@ogg_stream_packetpeek@8	decl	PASS	leaf EQ; copy now undefined
+3498	D2	ii	00c8db10	@ogg_stream_packetpeek@8	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3498	D2	ii	00c8db10	@ogg_stream_packetpeek@8	static	compile_error	 C2159: more than one storage class specified
+3499	D2	ii	00c8d9c0	@ogg_stream_reset@4	decl	LEAF_DIFF	leaf DIFF(22 v 14 bytes); copy now internal_or_undef
+3499	D2	ii	00c8d9c0	@ogg_stream_reset@4	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+1429	D2	ii	006a5d90	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	decl	LEAF_DIFF	leaf DIFF(1268 v 1268 bytes); copy now internal_or_undef
+1429	D2	ii	006a5d90	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	inline	PASS	leaf EQ; copy now pickany
+1546	D2	iii	00c70a30	??0CVtable_012bedcc@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c70a30_140664238736258\00c70a30_inline_1.cpp(24) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1546	D2	iii	00c70a30	??0CVtable_012bedcc@@QAE@XZ	inline	compile_error	 C2514: 'CVtable_012bedcc' : class has no constructors
+1547	D2	iii	00c71400	??0CVtable_012bede0@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c70a30_140664238736258\00c70a30_inline_1.cpp(24) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1547	D2	iii	00c71400	??0CVtable_012bede0@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c70a30_140664238736258\00c70a30_inline_1.cpp(24) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1107	D2	ii	00f277f0	??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z	decl	LEAF_DIFF	leaf DIFF(445 v 493 bytes); copy now internal_or_undef
+2701	D2	ii	00741d60	?GetAnimFilter@CModeDragonBase@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+2701	D2	ii	00741d60	?GetAnimFilter@CModeDragonBase@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	inline	PASS	leaf EQ; copy now pickany
+3083	D2	ii	00741d60	?OnActivate@CModeDragonBase@NCreatureMode@@UAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+3083	D2	ii	00741d60	?OnActivate@CModeDragonBase@NCreatureMode@@UAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3085	D2	ii	00741d60	?OnDeactivate@CModeDragonBase@NCreatureMode@@UAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+3085	D2	ii	00741d60	?OnDeactivate@CModeDragonBase@NCreatureMode@@UAEXXZ	inline	PASS	leaf EQ; copy now pickany
+1576	D2	ii	0057e2f1	??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	decl	LEAF_DIFF	leaf DIFF(2367 v 2373 bytes); copy now internal_or_undef
+1576	D2	ii	0057e2f1	??0MirroredCriminalStatus@CTCHeroStats@@QAE@XZ	inline	PASS	leaf EQ; copy now pickany
+2455	D2	ii	008ef520	?BackplaneFriction@Mass@@QAEXMM@Z	decl	compile_error	 C2143: syntax error : missing ';' before ''template<''
+2455	D2	ii	008ef520	?BackplaneFriction@Mass@@QAEXMM@Z	inline	LEAF_DIFF	leaf DIFF(996 v 998 bytes); copy now pickany
+2464	D2	i	00b53f60	?BuildBoxPositionMatrix@CEngineWeatherRenderer@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(416 v 411 bytes); copy now internal_or_undef
+2464	D2	i	00b53f60	?BuildBoxPositionMatrix@CEngineWeatherRenderer@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(416 v 411 bytes); copy now pickany
+3415	D2	i	00b53f60	?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(416 v 411 bytes); copy now internal_or_undef
+3415	D2	i	00b53f60	?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(416 v 411 bytes); copy now pickany
+2468	D2	i	00f3e120	?BuildVertexAndPolyMaps@CTriangleStripifier2@@AAEXABV?$CArray@G@@AAV?$CArray@V?$CArray@J@@@@AAV?$CArray@V?$CArray@G@@@@@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2468	D2	i	00f3e120	?BuildVertexAndPolyMaps@CTriangleStripifier2@@AAEXABV?$CArray@G@@AAV?$CArray@V?$CArray@J@@@@AAV?$CArray@V?$CArray@G@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+2630	D2	i	00f3e120	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2630	D2	i	00f3e120	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z	inline	PASS	leaf EQ; copy now pickany
+2631	D2	i	00f3e120	?FillInTriStrip@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV2@_NAA_N@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2631	D2	i	00f3e120	?FillInTriStrip@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV2@_NAA_N@Z	inline	PASS	leaf EQ; copy now pickany
+2816	D2	i	00f3e120	?GetMeshIslandSubsection@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@_N@@ABV?$CArray@V?$CArray@J@@@@AAV2@AAV?$CArray@J@@@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2816	D2	i	00f3e120	?GetMeshIslandSubsection@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@_N@@ABV?$CArray@V?$CArray@J@@@@AAV2@AAV?$CArray@J@@@Z	inline	PASS	leaf EQ; copy now pickany
+2500	D2	ii	00bf7bc0	?CalcShortestDistanceToPoint@C3DBoundingBox@@QBEMABVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(278 v 546 bytes); copy now internal_or_undef
+2501	D2	ii	00bf7bc0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(280 v 546 bytes); copy now internal_or_undef
+2511	D2	i	00b10b10	?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z	decl	LEAF_DIFF	leaf DIFF(4300 v 4276 bytes); copy now internal_or_undef
+2511	D2	i	00b10b10	?ChangeOrientation@CPSCEmitterGeneric@NParticleEngine@@AAE?AVC3DVector@@ABV3@@Z	inline	PASS	leaf EQ; copy now pickany
+2665	D2	ii	00652fa4	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	decl	compile_error	 C2143: syntax error : missing ';' before 'NPlayerGui::CDrawQuickAccessIcons::DrawIcon'
+2665	D2	ii	00652fa4	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	inline	PASS	leaf EQ; copy now pickany
+2624	D2	i	00435530	?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+2624	D2	i	00435530	?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	inline	PASS	leaf EQ; copy now pickany
+3113	D2	i	00439070	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	decl	LEAF_DIFF	leaf DIFF(2422 v 2613 bytes); copy now internal_or_undef
+3113	D2	i	00439070	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	inline	PASS	leaf EQ; copy now pickany
+2667	D2	ii	0064ca15	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	decl	LEAF_DIFF	leaf DIFF(514 v 508 bytes); copy now internal_or_undef
+2667	D2	ii	0064ca15	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	inline	PASS	leaf EQ; copy now pickany
+2831	D2	i	0057dc22	?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z	decl	LEAF_DIFF	leaf DIFF(498 v 498 bytes); copy now internal_or_undef
+2831	D2	i	0057dc22	?GetOutstandingFineAndFramesLeft@CTCHeroStats@@QAEXABVCCharString@@AAJ1@Z	inline	PASS	leaf EQ; copy now pickany
+2864	D2	i	005f64dd	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(512 v 508 bytes); copy now internal_or_undef
+2864	D2	i	005f64dd	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+2865	D2	i	005f6793	?GetPrioritisedExpressionDefs@CTCInventoryAbilities@@QBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(444 v 442 bytes); copy now internal_or_undef
+2865	D2	i	005f6793	?GetPrioritisedExpressionDefs@CTCInventoryAbilities@@QBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+2720	D2	i	007d3820	?GetCamera@CTCTavernGameCoinGolf@@QAEXAAVC3DVector@@0@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2720	D2	i	007d3820	?GetCamera@CTCTavernGameCoinGolf@@QAEXAAVC3DVector@@0@Z	inline	PASS	leaf EQ; copy now pickany
+2698	D2	ii	00ba1140	?GetAlphaIncludingDistanceFade@CEngineInternalPrimitiveBase@@QAEEM@Z	decl	LEAF_DIFF	leaf DIFF(2200 v 2344 bytes); copy now internal_or_undef
+2698	D2	ii	00bd71b0	?GetAlphaIncludingDistanceFade@CEngineInternalPrimitiveBase@@QAEEM@Z	decl	LEAF_DIFF	leaf DIFF(1925 v 2116 bytes); copy now internal_or_undef
+2745	D2	i	006c6040	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	decl	LEAF_DIFF	leaf DIFF(2345 v 2377 bytes); copy now internal_or_undef
+2745	D2	i	006c6040	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	inline	PASS	leaf EQ; copy now pickany
+2767	D2	i	00804020	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	decl	LEAF_DIFF	leaf DIFF(5555 v 5587 bytes); copy now internal_or_undef
+2767	D2	i	00804020	?GetFOVToBeInToBeTargetable@CTCTargetingPlayer@@IBEMXZ	inline	PASS	leaf EQ; copy now pickany
+2894	D2	ii	00b16aa0	?GetSplinePosition@COrbitState@CPSCOrbit@NParticleEngine@@QBE?AVC3DVector@@M@Z	decl	LEAF_DIFF	leaf DIFF(422 v 681 bytes); copy now internal_or_undef
+2794	D2	i	008575c0	?GetLastTimeThroughCurrentAnimation@CCombatActionBase@@IBEMXZ	decl	LEAF_DIFF	leaf DIFF(980 v 1032 bytes); copy now internal_or_undef
+2922	D2	i	008575c0	?GetTimeThroughCurrentAnimation@CCombatActionBase@@IBEMXZ	decl	LEAF_DIFF	leaf DIFF(986 v 1032 bytes); copy now internal_or_undef
+2951	D2	ii	00cb38e0	?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z	decl	LEAF_DIFF	leaf DIFF(2644 v 2644 bytes); copy now undefined
+2951	D2	ii	00cb38e0	?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z	inline	LEAF_DIFF	leaf DIFF(2644 v 2644 bytes); copy now undefined
+2951	D2	ii	00cb38e0	?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z	static	LEAF_DIFF	leaf DIFF(2644 v 2644 bytes); copy now undefined
+2952	D2	ii	00cb48a0	?ImeUi_RenderUI@@YIX_N0@Z	decl	LEAF_DIFF	leaf DIFF(2160 v 2160 bytes); copy now undefined
+2952	D2	ii	00cb48a0	?ImeUi_RenderUI@@YIX_N0@Z	inline	LEAF_DIFF	leaf DIFF(2160 v 2160 bytes); copy now undefined
+2952	D2	ii	00cb48a0	?ImeUi_RenderUI@@YIX_N0@Z	static	LEAF_DIFF	leaf DIFF(2160 v 2160 bytes); copy now undefined
+2983	D2	ii	00a5b870	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(203 v 801 bytes); copy now internal_or_undef
+2983	D2	ii	00a5b870	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(203 v 801 bytes); copy now pickany
+2983	D2	ii	00a5bba0	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(229 v 840 bytes); copy now internal_or_undef
+2983	D2	ii	00a5bba0	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(229 v 840 bytes); copy now pickany
+2983	D2	ii	00a5bef0	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(271 v 946 bytes); copy now internal_or_undef
+2983	D2	ii	00a5bef0	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(271 v 946 bytes); copy now pickany
+3056	D2	i	00be95f0	?KeepHistoryInRange@CEngineWaterSettings@@QBEXPAVC2DVector@@M@Z	decl	LEAF_DIFF	leaf DIFF(808 v 808 bytes); copy now internal_or_undef
+3056	D2	i	00be95f0	?KeepHistoryInRange@CEngineWaterSettings@@QBEXPAVC2DVector@@M@Z	inline	LEAF_DIFF	leaf DIFF(808 v 808 bytes); copy now pickany
+3108	D2	i	00998a30	?ParserIsDriveLabelNext@CAFile@@CI_NAAVCStringParser@@@Z	decl	LEAF_DIFF	leaf DIFF(474 v 512 bytes); copy now internal_or_undef
+3114	D2	i	00b41770	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z	decl	LEAF_DIFF	leaf DIFF(402 v 777 bytes); copy now internal_or_undef
+3114	D2	i	00b41770	?PeekLandscapeHeight@CEngineMap@@QBEMJJ@Z	inline	PASS	leaf EQ; copy now pickany
+3034	D2	i	0094fbb0	?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+3034	D2	i	0094fbb0	?IsStillRunnable@CAIStateGroup_JackDragon@@AAE_NXZ	inline	PASS	leaf EQ; copy now pickany
+3115	D2	i	00b3fc40	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	decl	LEAF_DIFF	leaf DIFF(528 v 528 bytes); copy now internal_or_undef
+3115	D2	i	00b3fc40	?PeekMapNormal@CEngineMap@@QBE?AVC3DVector@@JJ@Z	inline	PASS	leaf EQ; copy now pickany
+3126	D2	i	006de280	?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(1441 v 1581 bytes); copy now internal_or_undef
+3126	D2	i	006de280	?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z	inline	PASS	leaf EQ; copy now pickany
+3194	D2	ii	00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAK@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3194	D2	ii	00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAK@Z	inline	PASS	leaf EQ; copy now pickany
+3195	D2	ii	00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	decl	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3195	D2	ii	00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAM@Z	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3196	D2	ii	00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	decl	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3196	D2	ii	00b087c0	?ScaleParticleDimensions@CParticleSystem@NParticleEngine@@QBEXAAVC2DVector@@@Z	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+3200	D2	ii	00772bb0	?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(2415 v 2585 bytes); copy now internal_or_undef
+3200	D2	ii	00772bb0	?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z	inline	PASS	leaf EQ; copy now pickany
+3242	D2	i	009c53a0	?SetDirtyDiscError@CFileInstaller@@KIX_N@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3325	D2	ii	00b01900	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	decl	LEAF_DIFF	leaf DIFF(3335 v 3777 bytes); copy now internal_or_undef
+3325	D2	ii	00b01900	?SetSlerpFromIdentity@CQuaternion@@QAEXABV1@M@Z	inline	LEAF_DIFF	leaf DIFF(3335 v 3777 bytes); copy now pickany
+3164	D2	i	00b6fa40	?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3164	D2	i	00b6fa40	?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z	inline	PASS	leaf EQ; copy now pickany
+3164	D2	i	00b70230	?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z	decl	PASS	leaf EQ; copy now undefined
+3164	D2	i	00b70230	?RenderBackgroundList@CEngineWaterRenderer@@AAEXAAV?$CArray@PAVCEngineWaterBackgroundSubPatch@@@@M@Z	inline	PASS	leaf EQ; copy now undefined
+3351	D2	i	00b70230	?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(1289 v 2138 bytes); copy now internal_or_undef
+3351	D2	i	00b70230	?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ	inline	LEAF_DIFF	leaf DIFF(1289 v 2138 bytes); copy now pickany
+3366	D2	i	00998570	?SplitPath@CAFile@@SIXABVCCharString@@PAV2@111@Z	decl	LEAF_DIFF	leaf DIFF(1141 v 1201 bytes); copy now internal_or_undef
+3366	D2	i	00998570	?SplitPath@CAFile@@SIXABVCCharString@@PAV2@111@Z	inline	PASS	leaf EQ; copy now pickany
+3378	D2	i	00699e60	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(290 v 431 bytes); copy now internal_or_undef
+3475	D2	ii	00c95580	@_ilog@4	decl	LEAF_DIFF	leaf DIFF(901 v 910 bytes); copy now internal_or_undef
+3475	D2	ii	00c95580	@_ilog@4	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3475	D2	ii	00c95580	@_ilog@4	static	PASS	leaf EQ; copy now internal_or_undef
+3473	D2	ii	00c95c60	@_best@12	decl	PASS	leaf EQ; copy now undefined
+3473	D2	ii	00c95c60	@_best@12	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3473	D2	ii	00c95c60	@_best@12	static	PASS	leaf EQ; copy now undefined
+3473	D2	ii	00c95c80	@_best@12	decl	PASS	leaf EQ; copy now undefined
+3473	D2	ii	00c95c80	@_best@12	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3473	D2	ii	00c95c80	@_best@12	static	PASS	leaf EQ; copy now undefined
+3517	D2	ii	00c9da80	@vorbis_bitrate_addblock@4	decl	PASS	leaf EQ; copy now undefined
+3517	D2	ii	00c9da80	@vorbis_bitrate_addblock@4	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3517	D2	ii	00c9da80	@vorbis_bitrate_addblock@4	static	PASS	leaf EQ; copy now undefined
+3518	D2	ii	00c9cff0	@vorbis_bitrate_flushpacket@8	decl	PASS	leaf EQ; copy now undefined
+3518	D2	ii	00c9cff0	@vorbis_bitrate_flushpacket@8	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3518	D2	ii	00c9cff0	@vorbis_bitrate_flushpacket@8	static	PASS	leaf EQ; copy now undefined
+3519	D2	ii	00c95a10	@vorbis_book_codelen@8	decl	PASS	leaf EQ; copy now undefined
+3519	D2	ii	00c95a10	@vorbis_book_codelen@8	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3519	D2	ii	00c95a10	@vorbis_book_codelen@8	static	PASS	leaf EQ; copy now undefined
+3519	D2	ii	00c95c60	@vorbis_book_codelen@8	decl	PASS	leaf EQ; copy now undefined
+3519	D2	ii	00c95c60	@vorbis_book_codelen@8	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3519	D2	ii	00c95c60	@vorbis_book_codelen@8	static	PASS	leaf EQ; copy now undefined
+3520	D2	ii	00c95a10	@vorbis_book_codeword@8	decl	PASS	leaf EQ; copy now undefined
+3520	D2	ii	00c95a10	@vorbis_book_codeword@8	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3520	D2	ii	00c95a10	@vorbis_book_codeword@8	static	PASS	leaf EQ; copy now undefined
+3520	D2	ii	00c95c80	@vorbis_book_codeword@8	decl	PASS	leaf EQ; copy now undefined
+3520	D2	ii	00c95c80	@vorbis_book_codeword@8	inline	compile_error	 C2054: expected '(' to follow 'inline'
+3520	D2	ii	00c95c80	@vorbis_book_codeword@8	static	PASS	leaf EQ; copy now undefined

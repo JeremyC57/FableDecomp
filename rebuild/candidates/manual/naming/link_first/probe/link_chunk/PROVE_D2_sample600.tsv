@@ -1,0 +1,1301 @@
+item	class	sub	copy	symbol	edit	status	detail
+640	D2	i	006b6ff0	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	-	template_symbol	
+690	D2	i	00abffb0	??0C3DMeshFileMapChunk@@QAE@XZ	static	member_skip	
+718	D2	i	00901cd3	??0CAIStateGroup_BanditPlot@@QAE@XZ	-	def_not_in_row_source	
+734	D2	i	009033e4	??0CAIStateGroup_CreatureTakeCover@@QAE@XZ	-	def_not_in_row_source	
+754	D2	i	00902a0e	??0CAIStateGroup_HoverHornetQueenTakeDamage@@QAE@XZ	-	def_not_in_row_source	
+775	D2	i	00902753	??0CAIStateGroup_MazeTutorialBattle@@QAE@XZ	-	def_not_in_row_source	
+793	D2	i	00900d9e	??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ	-	def_not_in_row_source	
+811	D2	i	008febe1	??0CAIStateGroup_MinionWorkInInn@@QAE@XZ	-	def_not_in_row_source	
+828	D2	i	008ffe58	??0CAIStateGroup_ThrowLogsOnFire@@QAE@XZ	-	def_not_in_row_source	
+882	D2	i	0044f9af	??0CBonusItemDef@@QAE@XZ	-	def_not_in_row_source	
+972	D2	i	004da871	??0CCreatureNavigationDef@@QAE@XZ	-	def_not_in_row_source	
+1000	D2	i	004d835a	??0CEnemyDef@@QAE@XZ	-	def_not_in_row_source	
+1073	D2	i	004d910c	??0CFishDef@@QAE@XZ	-	def_not_in_row_source	
+1105	D2	i	004d7cff	??0CHeroDef@@QAE@XZ	-	def_not_in_row_source	
+1137	D2	i	00461f17	??0CLightningDef@@QAE@XZ	-	def_not_in_row_source	
+1184	D2	i	00a84f00	??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z	static	member_skip	
+1216	D2	i	00462945	??0CPlayerMovementDef@@QAE@XZ	-	def_not_in_row_source	
+1237	D2	i	00d12c50	??0CQ_BanditCampHoldingScriptScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	-	def_not_in_row_source	
+1254	D2	i	00d664d0	??0CQ_GuildTrainingWoodsDepartureScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	already_inline	
+1254	D2	i	00d664d0	??0CQ_GuildTrainingWoodsDepartureScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1268	D2	i	00dbefc0	??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1283	D2	i	00df4210	??0CQ_TentacleKrakenBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1310	D2	i	009ac7c0	??0CRetailBank@NBankFileManager@@QAE@XZ	static	member_skip	
+1351	D2	i	0044f85f	??0CSpecialAbilitiesDrainLifeDataDef@@QAE@XZ	-	def_not_in_row_source	
+1422	D2	i	006db7e0	??0CTCHeroExperience@@QAE@AAVCThing@@@Z	static	member_skip	
+1449	D2	i	00eefde0	??0CTestNewNav4Script@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	-	def_not_in_row_source	
+1482	D2	i	00e398a0	??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1498	D2	i	00e92900	??0CV_GuildMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1512	D2	i	00ec1840	??0CV_RandomPopulationSimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1562	D2	i	00cd4a60	??0CalextestData@NScript@@QAE@XZ	-	def_not_in_row_source	
+1593	D2	i	00aa5c20	??1C3DMeshFileXAnimatedPrimitiveBlockChunk@@UAE@XZ	-	def_not_in_row_source	
+1640	D2	i	00b33b50	??1CEnginePrimitiveRenderer@@UAE@XZ	-	def_not_in_row_source	
+1718	D2	i	0057cdb5	??1CTCHeroStats@@UAE@XZ	-	def_not_in_row_source	
+1776	D2	i	0099bb80	??4CWideString@@QAEABV0@PBG@Z	-	operator_or_special	
+1842	D2	i	00b33b50	?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z	static	member_skip	
+1863	D2	i	00f05760	?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1870	D2	i	00f045b0	?Alloc@CAT_Sentry@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1886	D2	i	00e389b0	?Alloc@CAssassinChest@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1895	D2	i	00d16070	?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1901	D2	i	00d16330	?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1914	D2	i	00d91090	?Alloc@CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1932	D2	i	00d242b0	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1943	D2	i	00d07e50	?Alloc@CCampHostage@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	-	def_not_in_row_source	
+1964	D2	i	00ef11d0	?Alloc@CCrate2@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1997	D2	i	00efe6c0	?Alloc@CDummy@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2011	D2	i	00d2d020	?Alloc@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2027	D2	i	00d9f650	?Alloc@CFadeinSummoner@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2045	D2	i	00ef41d0	?Alloc@CFollower@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2061	D2	i	00ef29a0	?Alloc@CGoalChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2079	D2	i	00e768a0	?Alloc@CHH_CellarDoor@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2093	D2	i	00d69ed0	?Alloc@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2109	D2	i	00d8f9f0	?Alloc@CHobbeLeader@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2128	D2	i	00ea0a90	?Alloc@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2143	D2	i	00e58d00	?Alloc@CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2170	D2	i	00da6710	?Alloc@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2194	D2	i	00d56740	?Alloc@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2207	D2	i	00eb54f0	?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2229	D2	i	00daee80	?Alloc@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2248	D2	i	00d9c600	?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2266	D2	i	00dd59e0	?Alloc@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2277	D2	i	00d40a80	?Alloc@CRaceMarker@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2297	D2	i	00d89140	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2324	D2	i	00d41cd0	?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2347	D2	i	00ed80f0	?Alloc@CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2366	D2	i	00ee0210	?Alloc@CTH_Whisper@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2385	D2	i	00e997b0	?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2400	D2	i	00ee73e0	?Alloc@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2422	D2	i	00e19140	?Alloc@CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2430	D2	i	00e11420	?Alloc@CWaspAttacker@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2447	D2	i	00a659c0	?AllocateMemoryFromExistingChunks@CMemoryAllocatorVariableSize@@QAEPAVCMemoryArea@1@K@Z	-	def_not_in_row_source	
+2466	D2	i	00a26aa0	?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ	static	member_skip	
+2497	D2	i	00a4d920	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z	static	member_skip	
+2517	D2	i	009bbcc0	?CleanOutLine@CPersistContext@@IAEXJJ@Z	static	member_skip	
+2539	D2	i	009feb80	?Close@CGraphicDataBank@@UAEXXZ	static	member_skip	
+2555	D2	i	005f59c7	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	inline	already_inline	
+2555	D2	i	005f59c7	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	static	member_skip	
+2568	D2	i	00a4d920	?ConvertTimeToFrames@C3DAnimation2@@QBEXMAAJAAM@Z	-	def_not_in_row_source	
+2583	D2	i	004537a5	?Copy@CPhysicsDef@@UAEXPBVCDefClassBase@@@Z	static	member_skip	
+2612	D2	i	004be4e0	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	static	member_skip	
+2625	D2	i	009ce5e0	?EntryExists@CBankFile@@QBE_NK@Z	-	def_not_in_row_source	
+2653	D2	i	00910da0	?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@QAEPAVCMessageEvent@@XZ	-	leaf_not_in_head_obj	
+2696	D2	i	005bfd5e	?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	static	member_skip	
+2717	D2	i	00878be0	?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z	static	member_skip	
+2724	D2	i	0059c6b0	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	static	member_skip	
+2732	D2	i	006e9700	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z	static	member_skip	
+2737	D2	i	0083d2e0	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	static	member_skip	
+2749	D2	i	009f33e0	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	-	def_not_in_row_source	
+2752	D2	i	0080ca20	?GetDistanceFromMeAsRatioOfDamageRadius@CTCDExplosion@@QBEMPBVCThing@@@Z	static	member_skip	
+2764	D2	i	00628000	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	static	member_skip	
+2782	D2	i	007da900	?GetHandValue@CTCTavernGameCardBlackjack@@QAEJPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@_N@Z	-	def_not_in_row_source	
+2797	D2	i	00a3b2a0	?GetLength@CVideoSys@@QAEMXZ	static	member_skip	
+2807	D2	i	004085a0	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	static	member_skip	
+2817	D2	i	005eeff2	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	static	member_skip	
+2827	D2	i	0084d7e0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	static	member_skip	
+2838	D2	i	00497b60	?GetPTextBank@CProgressDisplay@@ABEPBVCDataBank@NGameText@@XZ	inline	already_inline	
+2838	D2	i	00497b60	?GetPTextBank@CProgressDisplay@@ABEPBVCDataBank@NGameText@@XZ	static	member_skip	
+2851	D2	i	00cad8f0	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	static	member_skip	
+2853	D2	i	009f3470	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	inline	already_inline	
+2853	D2	i	009f3470	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	static	member_skip	
+2863	D2	i	006c1250	?GetPriceForNextDressLevel@CTCBuyableHouse@@QBEJXZ	static	member_skip	
+2883	D2	i	006e89b0	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	static	member_skip	
+2913	D2	i	009c8990	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	static	member_skip	
+2927	D2	i	006d68d0	?GetTrainableStatLevel@CTCHeroExperience@@QBEJW4EHeroTrainableStatType@@@Z	-	def_not_in_row_source	
+2939	D2	i	008eec70	?GetVel@Mass@@QBE?AVC2DVector@@V2@@Z	static	member_skip	
+2954	D2	i	00d90290	?Init@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	static	member_skip	
+2972	D2	i	00a8b6c0	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	static	member_skip	
+2990	D2	i	00a78e20	?IsAreaBlockedByLines@CNavQuadTree@@ABE_NABVC2DBoxF@@ABV?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@@Z	-	def_not_in_row_source	
+3015	D2	i	004c7da0	?IsLocal@CThing@@QBE_NXZ	inline	already_inline	
+3015	D2	i	004c7da0	?IsLocal@CThing@@QBE_NXZ	static	member_skip	
+3025	D2	i	006622d0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	static	member_skip	
+3037	D2	i	00955c90	?IsStillRunnable@CAIStateGroup_MazeTutorialBattle@@IAE_NXZ	inline	already_inline	
+3037	D2	i	00955c90	?IsStillRunnable@CAIStateGroup_MazeTutorialBattle@@IAE_NXZ	static	member_skip	
+3059	D2	i	00521cf0	?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z	static	member_skip	
+3093	D2	i	00cd4b80	?OnPersist@CDanyalTestScriptsData@NScript@@UAEXAAVCPersistContext@@@Z	-	def_not_in_row_source	
+3113	D2	i	0043b570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	static	member_skip	
+3126	D2	i	006de080	?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z	-	def_not_in_row_source	
+3141	D2	i	00caafc0	?Refresh@CEnumPins@@AAGJXZ	static	member_skip	
+3158	D2	i	00a0d3d0	?RemoveFromInterface@CAInputProcess@@QAEXXZ	inline	already_inline	
+3158	D2	i	00a0d3d0	?RemoveFromInterface@CAInputProcess@@QAEXXZ	static	member_skip	
+3181	D2	i	0056f497	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	static	member_skip	
+3207	D2	i	0040cca0	?SetAntialiasing@CUserProfileManager@@QAEXK_N@Z	inline	already_inline	
+3207	D2	i	0040cca0	?SetAntialiasing@CUserProfileManager@@QAEXK_N@Z	static	member_skip	
+3226	D2	i	00b31160	?SetCameraState@CEngineCamera@@QAEXABUCEngineCameraDesc@@_N1@Z	static	member_skip	
+3240	D2	i	00c67c00	?SetDirect@CEAXBuffer@@QAEJJ@Z	static	member_skip	
+3249	D2	i	00c68a50	?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z	static	member_skip	
+3265	D2	i	0040cca0	?SetHUDAlpha@CUserProfileManager@@QAEXM_N@Z	inline	already_inline	
+3265	D2	i	0040cca0	?SetHUDAlpha@CUserProfileManager@@QAEXM_N@Z	static	member_skip	
+3279	D2	i	0040cca0	?SetMusicVolume@CUserProfileManager@@QAEXM_N@Z	inline	already_inline	
+3279	D2	i	0040cca0	?SetMusicVolume@CUserProfileManager@@QAEXM_N@Z	static	member_skip	
+3297	D2	i	00c68a50	?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z	static	member_skip	
+560	D2	ii	0047a9f0	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	-	template_symbol	
+574	D2	ii	005b3aef	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	-	template_symbol	
+579	D2	ii	00589402	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	-	template_symbol	
+585	D2	ii	007355f0	??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z	-	template_symbol	
+598	D2	ii	005d9830	??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z	-	template_symbol	
+603	D2	ii	00951070	??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z	-	template_symbol	
+608	D2	ii	005ad571	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z	-	template_symbol	
+613	D2	ii	007c22f0	??$GetSubDef@VCThingMultiArrowShotDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThingMultiArrowShotDef@@@@@Z	-	template_symbol	
+622	D2	ii	0047db73	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	-	leaf_not_in_head_obj	
+640	D2	ii	0088a070	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	-	template_symbol	
+659	D2	ii	00ef5b50	??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z	-	template_symbol	
+664	D2	ii	00681cd0	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	-	template_symbol	
+679	D2	ii	00a2f740	??0C3DDummyObject@@QAE@ABVCMatrix3x4@@K@Z	-	def_not_in_row_source	
+708	D2	ii	006b0250	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z	static	member_skip	
+735	D2	ii	00902acc	??0CAIStateGroup_DeedReactionRoot@@QAE@XZ	-	def_not_in_row_source	
+771	D2	ii	0090270b	??0CAIStateGroup_MazeBase@@QAE@XZ	-	def_not_in_row_source	
+837	D2	ii	00a76a30	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z	-	def_not_in_row_source	
+857	D2	ii	0073fea0	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	static	member_skip	
+874	D2	ii	0099a310	??0CBaseClass@@QAE@XZ	-	leaf_not_in_head_obj	
+894	D2	ii	007d75a0	??0CCardDef@@QAE@XZ	-	def_not_in_row_source	
+923	D2	ii	00996230	??0CCompressorZlib@@QAE@XZ	-	def_not_in_row_source	
+943	D2	ii	0094fbb0	??0CCreatureAction_DragonHoverOutOf@@QAE@AAVCThingCreatureBase@@@Z	-	def_not_in_row_source	
+963	D2	ii	009250f0	??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z	static	member_skip	
+994	D2	ii	00c6a650	??0CDspGain@@QAE@XZ	static	member_skip	
+1018	D2	ii	0064ccb3	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	-	def_not_in_row_source	
+1033	D2	ii	0083b6b0	??0CEnginePrimitiveStaticMesh@@QAE@_KKABVC3DVector@@ABVCRightHandedSet@@M_NEVCRGBColour@@MW4EEngineInterpolationSet@@ABVCEnginePrimitiveThemeChannelDesc@@3@Z	-	def_not_in_row_source	
+1060	D2	ii	008ab930	??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z	static	member_skip	
+1093	D2	ii	00a016f0	??0CGraphicInfoFrame@@QAE@XZ	-	leaf_not_in_head_obj	
+1136	D2	ii	007f2dc0	??0CLightningBranch@CTCLightningNode@@QAE@AAVCThing@@@Z	-	def_not_in_row_source	
+1155	D2	ii	0082a890	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z	-	def_not_in_row_source	
+1190	D2	ii	004d88fc	??0COccupiableDef@@QAE@XZ	-	leaf_not_in_head_obj	
+1218	D2	ii	00641c30	??0CPrimitive@NGraphicAppearance@@QAE@W4EPrimitiveType@1@J@Z	-	def_not_in_row_source	
+1242	D2	ii	00f024a0	??0CQ_CinemaTestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1282	D2	ii	00cdd590	??0CQ_SunnyvaleMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1305	D2	ii	004664ff	??0CResource@@QAE@ABV0@@Z	-	def_not_in_row_source	
+1321	D2	ii	00b2d330	??0CScopedShadersEnable@@QAE@_N0@Z	-	def_not_in_row_source	
+1333	D2	ii	00853120	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z	static	member_skip	
+1365	D2	ii	0088b0c0	??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	-	def_not_in_row_source	
+1391	D2	ii	004dbfaf	??0CTCActionUseTorch@@QAE@AAVCThing@@@Z	static	member_skip	
+1429	D2	ii	007158f0	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	-	leaf_not_in_head_obj	
+1458	D2	ii	007fa450	??0CThingCompare_BestForTargeting2@@QAE@ABV0@@Z	-	leaf_not_in_head_obj	
+1490	D2	ii	00e6e280	??0CV_ChapelOfEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1525	D2	ii	00bc3c20	??0CVertexShader@@QAE@XZ	static	member_skip	
+1553	D2	ii	0076efa0	??0CWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@QAE@ABVC3DVector@@0M@Z	-	def_not_in_row_source	
+1569	D2	ii	00c788d0	??0I32vec2@@QAE@T__m64@@@Z	-	leaf_not_in_head_obj	
+1574	D2	ii	00c787d0	??0M64@@QAE@T__m64@@@Z	-	leaf_not_in_head_obj	
+1609	D2	ii	00a7af60	??1CCachedFile@@UAE@XZ	-	def_not_in_row_source	
+1629	D2	ii	00c698d0	??1CDspGain@@UAE@XZ	static	member_skip	
+1654	D2	ii	0041c260	??1CGraphicFrameData@@QAE@XZ	-	leaf_not_in_head_obj	
+1661	D2	ii	00bf73a0	??1CLandscapeBackgroundLoadTask@@QAE@XZ	static	member_skip	
+1681	D2	ii	004e2612	??1CObjectAugmentationParticleSet@@QAE@XZ	-	leaf_not_in_head_obj	
+1694	D2	ii	00b665e0	??1CRenderTarget@@UAE@XZ	-	def_not_in_row_source	
+1703	D2	ii	0055a390	??1CScrollBar@NUISystem@@UAE@XZ	static	member_skip	
+1729	D2	ii	00a5d800	??1CVertexShaderInput@@UAE@XZ	-	leaf_not_in_head_obj	
+1745	D2	ii	00579d97	??1SExpSpendUndo@@QAE@XZ	-	def_not_in_row_source	
+1762	D2	ii	005e07f0	??4CIVCountedPointer@@QAEAAU0@ABU0@@Z	-	leaf_not_in_head_obj	
+1774	D2	ii	004e1c8a	??4CRegisteredTCInfo@CTCBase@@QAEAAV01@ABV01@@Z	-	operator_or_special	
+1793	D2	ii	00c78a10	??H@YA?AVIs32vec2@@ABV0@0@Z	-	operator_or_special	
+1806	D2	ii	007fa0e0	??RCThingCompare_BestForTargeting2@@QAE_NPAVCThing@@0@Z	-	operator_or_special	
+1816	D2	ii	00877720	??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z	-	operator_or_special	
+1836	D2	ii	0055b040	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z	-	def_not_in_row_source	
+1860	D2	ii	00cfd6a0	?Alloc@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1889	D2	ii	00e1ee10	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1917	D2	ii	00d91580	?Alloc@CBanditSacrifice@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1945	D2	ii	00dfc0e0	?Alloc@CCampHostageDoor@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+1972	D2	ii	00e6fc20	?Alloc@CDF_Dragon@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2000	D2	ii	00d7f440	?Alloc@CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2028	D2	ii	00efe8b0	?Alloc@CFader@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2056	D2	ii	00d8a630	?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2084	D2	ii	00d7f860	?Alloc@CHSA_ScreamingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2112	D2	ii	00d8f4d0	?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2140	D2	ii	00ce0260	?Alloc@CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2168	D2	ii	00e93050	?Alloc@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2196	D2	ii	00da4af0	?Alloc@CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2224	D2	ii	00db80a0	?Alloc@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2252	D2	ii	00ec0a30	?Alloc@CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2280	D2	ii	00de1e00	?Alloc@CRansomHelper@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2308	D2	ii	00dc4c20	?Alloc@CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2336	D2	ii	00d7ec90	?Alloc@CSummoner1@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2364	D2	ii	00ee0a00	?Alloc@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2392	D2	ii	00e02d50	?Alloc@CTraderComment@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2421	D2	ii	00e192c0	?Alloc@CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	static	member_skip	
+2456	D2	ii	00a02730	?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	-	leaf_not_in_head_obj	
+2473	D2	ii	0042c6e4	?CTCBase_FindInterfaceType_0x12@CTC12@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2476	D2	ii	0042c4d6	?CTCBase_FindInterfaceType_0x16@CTC16@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2478	D2	ii	0042c77a	?CTCBase_FindInterfaceType_0x1b@CTC1b@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2483	D2	ii	0042c4d6	?CTCBase_FindInterfaceType_0xf6@CTCf6@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2486	D2	ii	0042c77a	?CTC_FindInterface_0x17@CTC17@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2527	D2	ii	00b2f9f0	?ClearHandles@CEnginePrimitiveOcclusionInfo@@AAEXXZ	static	member_skip	
+2574	D2	ii	00c1c460	?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ	-	def_not_in_row_source	
+2618	D2	ii	00c880a0	?EAX3SetGlobal@CSalOpenAL@@QAEHIPAXI@Z	-	def_not_in_row_source	
+2657	D2	ii	00a78800	?ForceRegionTo@CNavNavigableLeafNode@@IAEXPBVCNavRegion@@@Z	static	member_skip	
+2669	D2	ii	00a4b670	?GFFastCos@@YIMM@Z	-	def_not_in_row_source	
+2681	D2	ii	00b03ca0	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z	inline	already_inline	
+2681	D2	ii	00b03ca0	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z	static	member_skip	
+2689	D2	ii	00ba2350	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z	static	member_skip	
+2713	D2	ii	00c2d890	?GetBlockAlign@CAudioFormat@@QAEKXZ	-	leaf_not_in_head_obj	
+2756	D2	ii	00795300	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	-	def_not_in_row_source	
+2790	D2	ii	00b01900	?GetInterpolatedOrientation@CParticle@NParticleEngine@@QBE?AVCQuaternion@@M@Z	-	def_not_in_row_source	
+2837	D2	ii	00507070	?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	-	def_not_in_row_source	
+2860	D2	ii	00837b30	?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z	-	def_not_in_row_source	
+2882	D2	ii	006e9d90	?GetRing@CCombatWheel@@QAEPAUCCombatRing@@J@Z	-	leaf_not_in_head_obj	
+2904	D2	ii	0064e2cc	?GetTRPos@C2DBoxF@@QBE?AVC2DVector@@XZ	-	def_not_in_row_source	
+2938	D2	ii	00498410	?GetVStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@@Z	-	def_not_in_row_source	
+2975	D2	ii	00a4d920	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	static	member_skip	
+2992	D2	ii	00864250	?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z	-	leaf_not_in_head_obj	
+3029	D2	ii	00ad9770	?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	static	member_skip	
+3079	D2	ii	008f0eb0	?Move@CCard@@QAEXABVC3DVector@@_N@Z	static	member_skip	
+3118	D2	ii	00bf4570	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ	-	def_not_in_row_source	
+3171	D2	ii	00968bc0	?ReplaceJug@CTCTavernJug@@QAEXXZ	static	member_skip	
+3193	D2	ii	0064d7a6	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	static	member_skip	
+3212	D2	ii	0097dcb0	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	static	member_skip	
+3291	D2	ii	007f26b0	?SetPSourceOfFaction@CTCLightningNode@@QAEXPBVCThing@@@Z	-	def_not_in_row_source	
+3343	D2	ii	007bcf7f	?SetVelocity@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	-	def_not_in_row_source	
+3386	D2	ii	00524ec0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	-	template_symbol	
+3409	D2	ii	00435530	?Update@CFadeInFadeOutBase@@QAEXM@Z	-	def_not_in_row_source	
+3447	D2	ii	00512ce0	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	static	member_skip	
+3455	D2	ii	008552f0	?exp@@YAMM@Z	-	def_not_in_row_source	
+3464	D2	ii	00c79440	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	inline	already_inline	
+3476	D2	ii	00c9dd60	@_ve_envelope_search@4	-	leaf_not_in_head_obj	
+560	D2	iii	004804de	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	-	template_symbol	
+566	D2	iii	0079acc0	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	-	template_symbol	
+574	D2	iii	005b3c95	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z	-	leaf_not_in_head_obj	
+579	D2	iii	005b3c95	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	-	leaf_not_in_head_obj	
+588	D2	iii	00739030	??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z	-	template_symbol	
+597	D2	iii	00698a30	??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCEntitySoundDef@@@@@Z	-	leaf_not_in_head_obj	
+600	D2	iii	005b5be6	??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuitDef@@@@@Z	-	template_symbol	
+602	D2	iii	00772250	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z	-	leaf_not_in_head_obj	
+608	D2	iii	00772250	??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z	-	leaf_not_in_head_obj	
+616	D2	iii	00659164	??$GetSubDef@VCVillagePeopleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCVillagePeopleDef@@@@@Z	-	leaf_not_in_head_obj	
+622	D2	iii	0056fbed	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	-	template_symbol	
+626	D2	iii	004b05c0	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	-	template_symbol	
+626	D2	iii	00b1a870	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	-	template_symbol	
+629	D2	iii	00761c00	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z	-	template_symbol	
+630	D2	iii	00b22670	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z	-	template_symbol	
+634	D2	iii	004c84b0	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	-	template_symbol	
+643	D2	iii	005b2779	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	-	leaf_not_in_head_obj	
+658	D2	iii	0048608c	??$fill@PAVCDateAndTime@@V1@@std@@YIXPAVCDateAndTime@@0ABV1@@Z	-	leaf_not_in_head_obj	
+661	D2	iii	005334a0	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	-	template_symbol	
+664	D2	iii	00a50510	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	-	template_symbol	
+675	D2	iii	00bd9250	??0C3DAnimationInterpolator@@QAE@XZ	static	member_skip	
+700	D2	iii	00abee10	??0C3DMeshFileVerticesChunk@@QAE@XZ	static	member_skip	
+836	D2	iii	00a0d410	??0CAInputProcess@@QAE@XZ	static	member_skip	
+841	D2	iii	0061b610	??0CAction@NUISystem@@QAE@XZ	-	def_not_in_row_source	
+858	D2	iii	0073efd0	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z	-	def_not_in_row_source	
+866	D2	iii	00f25b40	??0CArenaRoundDef@@QAE@XZ	inline	already_inline	
+866	D2	iii	00f25b40	??0CArenaRoundDef@@QAE@XZ	static	member_skip	
+897	D2	iii	004fe630	??0CCharString@@QAE@PBDJ@Z	-	leaf_not_in_head_obj	
+906	D2	iii	0044fd55	??0CCombatAbilityFlourishCounterAttackDef@@QAE@XZ	-	def_not_in_row_source	
+919	D2	iii	0071fcf0	??0CCompositeBlendDesc@@QAE@ABV0@@Z	-	leaf_not_in_head_obj	
+931	D2	iii	00d907b0	??0CCounter@@QAE@XZ	-	leaf_not_in_head_obj	
+973	D2	iii	006765a0	??0CCreatureStatsDef@@QAE@XZ	-	leaf_not_in_head_obj	
+1001	D2	iii	00b8c7a0	??0CEngineBillboardGenerator@@QAE@XZ	static	member_skip	
+1022	D2	iii	006992a0	??0CEnginePrimitiveLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEnginePrimitiveBlendMode@@K_NW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	-	def_not_in_row_source	
+1040	D2	iii	00b5eb00	??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z	static	member_skip	
+1048	D2	iii	00b2f060	??0CEngineTextureMorph@@QAE@ABV0@@Z	-	leaf_not_in_head_obj	
+1069	D2	iii	00f342b0	??0CFireHeartPatternDef@@QAE@XZ	-	def_not_in_row_source	
+1082	D2	iii	0048dd94	??0CGameEvent@@QAE@J@Z	-	leaf_not_in_head_obj	
+1111	D2	iii	00f26f40	??0CHeroSoulsWaveDef@@QAE@XZ	inline	already_inline	
+1111	D2	iii	00f26f40	??0CHeroSoulsWaveDef@@QAE@XZ	static	member_skip	
+1149	D2	iii	00827880	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z	static	member_skip	
+1160	D2	iii	009ad6e0	??0CMemoryDataInputStream@@QAE@XZ	-	def_not_in_row_source	
+1179	D2	iii	00548540	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	static	member_skip	
+1193	D2	iii	006861c0	??0COpinionTransientOffset@@QAE@XZ	static	member_skip	
+1213	D2	iii	0041e6d3	??0CPixelFormat@@QAE@JJJJ@Z	-	def_not_in_row_source	
+1259	D2	iii	00d80c00	??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	already_inline	
+1259	D2	iii	00d80c00	??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1293	D2	iii	009e11a0	??0CQuickDrawTriInfo@@QAE@ABV0@@Z	-	def_not_in_row_source	
+1301	D2	iii	009e16e0	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	static	member_skip	
+1306	D2	iii	004e2de7	??0CResource@@QAE@XZ	-	def_not_in_row_source	
+1328	D2	iii	00cd4330	??0CScriptDefinitionManager@@QAE@XZ	static	member_skip	
+1341	D2	iii	00a62860	??0CShaderDataBank@@QAE@XZ	-	leaf_not_in_head_obj	
+1350	D2	iii	00cdd4a0	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	inline	already_inline	
+1350	D2	iii	00cdd4a0	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	static	member_skip	
+1364	D2	iii	009bbcc0	??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	-	def_not_in_row_source	
+1367	D2	iii	00f34c30	??0CSubDefClassBase@@QAE@XZ	-	def_not_in_row_source	
+1372	D2	iii	0051c590	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	-	def_not_in_row_source	
+1416	D2	iii	007e0db0	??0CTCEffectOnDie@@QAE@AAVCThing@@@Z	-	leaf_not_in_head_obj	
+1433	D2	iii	0079bdf0	??0CTCSummonSpell@@QAE@AAVCThing@@@Z	-	leaf_not_in_head_obj	
+1460	D2	iii	00803d60	??0CThingFilter_IsInFOV@@QAE@ABVC3DVector@@0MM_N@Z	-	def_not_in_row_source	
+1486	D2	iii	00e5d110	??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1520	D2	iii	00ee6c30	??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	static	member_skip	
+1523	D2	iii	00bc4d90	??0CVertexBufferBase@@QAE@XZ	static	member_skip	
+1546	D2	iii	00c70a30	??0CVtable_012bedcc@@QAE@XZ	static	member_skip	
+1572	D2	iii	0083f9b0	??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	static	member_skip	
+1579	D2	iii	00579e4e	??0SExpSpendUndo@@QAE@ABU0@@Z	-	def_not_in_row_source	
+1594	D2	iii	004bd160	??1C3DMeshObject@@UAE@XZ	static	member_skip	
+1598	D2	iii	0041e6d3	??1CAction@NUISystem@@QAE@XZ	-	def_not_in_row_source	
+1598	D2	iii	0059ed42	??1CAction@NUISystem@@QAE@XZ	-	def_not_in_row_source	
+1611	D2	iii	00c109b0	??1CCardPositionsDef@@UAE@XZ	-	def_not_in_row_source	
+1613	D2	iii	00aa5a60	??1CChunkedFileChunk@@UAE@XZ	-	def_not_in_row_source	
+1617	D2	iii	008b8310	??1CCombatActionBase@@UAE@XZ	-	def_not_in_row_source	
+1620	D2	iii	005460c0	??1CComponent@NUISystem@@UAE@XZ	-	def_not_in_row_source	
+1622	D2	iii	008435b0	??1CCreatureActionBase@@UAE@XZ	-	def_not_in_row_source	
+1622	D2	iii	009074c0	??1CCreatureActionBase@@UAE@XZ	-	def_not_in_row_source	
+1636	D2	iii	00477460	??1CEngineLocalDetailLayerDef@@UAE@XZ	static	member_skip	
+1638	D2	iii	0041c6f0	??1CEnginePrimitiveHandle@@UAE@XZ	-	def_not_in_row_source	
+1655	D2	iii	0055aa20	??1CHoverable@NUISystem@@UAE@XZ	-	def_not_in_row_source	
+1670	D2	iii	00550c20	??1CMesh@NUISystem@@UAE@XZ	static	member_skip	
+1676	D2	iii	00555130	??1CMorphingSprite@NUISystem@@UAE@XZ	static	member_skip	
+1709	D2	iii	0054c140	??1CSlider@NUISystem@@UAE@XZ	static	member_skip	
+1715	D2	iii	00770e50	??1CTCBase@@UAE@XZ	-	def_not_in_row_source	
+1725	D2	iii	0052ad50	??1CThingGameObject@@UAE@XZ	-	leaf_not_in_head_obj	
+1730	D2	iii	00a91180	??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ	-	leaf_not_in_head_obj	
+1741	D2	iii	00562e70	??1LHHttp2@LHNetworkLib@@QAE@XZ	-	def_not_in_row_source	
+1751	D2	iii	005e1020	??4CAnimationEntry@@QAEAAV0@ABV0@@Z	-	leaf_not_in_head_obj	
+1757	D2	iii	00440260	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	-	leaf_not_in_head_obj	
+1764	D2	iii	004769d0	??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z	-	operator_or_special	
+1785	D2	iii	00ece460	??9CCharString@@QBE_NABV0@@Z	-	operator_or_special	
+1788	D2	iii	00597bf2	??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4FRONTEND_SCREEN@@@Z	-	template_symbol	
+1789	D2	iii	009cd140	??BCCharString@@QBEPBDXZ	-	operator_or_special	
+1805	D2	iii	00968460	??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z	-	operator_or_special	
+1815	D2	iii	00750e30	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z	-	operator_or_special	
+1822	D2	iii	0099bff0	??YCWideString@@QAEABV0@ABV0@@Z	-	leaf_not_in_head_obj	
+2481	D2	iii	0042c77a	?CTCBase_FindInterfaceType_0xd0@CTCd0@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2484	D2	iii	0042c6e4	?CTCBase_FindInterfaceType_0xfc@CTCfc@@QAE_NPAH@Z	-	leaf_not_in_head_obj	
+2501	D2	iii	00b4ced0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	static	member_skip	
+2561	D2	iii	005379f5	?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z	-	def_not_in_row_source	
+2610	D2	iii	00b2a010	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	static	member_skip	
+2646	D2	iii	00abc080	?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@ABV2@@Z	-	leaf_not_in_head_obj	
+2715	D2	iii	00ba50a0	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	static	member_skip	
+2734	D2	iii	007fa450	?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z	-	leaf_not_in_head_obj	
+2743	D2	iii	00ab3870	?GetDataTypeSize@CVertexStreamFormat@@SIKW4EVertexStreamDataType@@@Z	-	def_not_in_row_source	
+2783	D2	iii	0083f420	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	static	member_skip	
+2835	D2	iii	00745840	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	-	def_not_in_row_source	
+2849	D2	iii	00b39fb0	?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC3DBoundingSphere@@M@Z	static	member_skip	
+2908	D2	iii	0061ac60	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z	-	leaf_not_in_head_obj	
+2997	D2	iii	0059697a	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	static	member_skip	
+3026	D2	iii	007e2790	?IsPerformingRegionLoad@CWorld@@QBE_NXZ	-	leaf_not_in_head_obj	
+3066	D2	iii	00787e12	?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z	static	member_skip	
+3112	D2	iii	00bf9fa0	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ	static	member_skip	
+3189	D2	iii	007e2f00	?Rotate@C3DVector@@QAEXABV1@M@Z	static	member_skip	
+3203	D2	iii	007100a0	?SetAlpha@CAnimSet@@QAEXM@Z	-	leaf_not_in_head_obj	
+3332	D2	iii	01229150	?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z	-	leaf_not_in_head_obj	
+3386	D2	iii	0045c95a	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	-	template_symbol	
+3409	D2	iii	0048e78e	?Update@CFadeInFadeOutBase@@QAEXM@Z	-	def_not_in_row_source	
+3440	D2	iii	00597228	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	-	template_symbol	
+3444	D2	iii	00597228	?_M_insert_overflow@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@IAEXPAVCCharString@@ABV3@ABU__false_type@2@I_N@Z	-	template_symbol	
+3457	D2	iii	00c8cb70	?floor@@YAMM@Z	inline	already_inline	
+3483	D2	iii	00c969d0	@drft_init@8	-	leaf_not_in_head_obj	
+3503	D2	iii	00c8a1d0	@ov_open_callbacks@16	-	leaf_not_in_head_obj	
+3509	D2	iii	00c89e80	@ov_test_callbacks@16	-	leaf_not_in_head_obj	
+386	D3	ii	008a9c40	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	-	template_symbol	
+392	D3	ii	00766330	??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NAAV?$CDefPointer@VCAugmentationDef@@@@@Z	-	leaf_not_in_head_obj	
+393	D3	ii	005a4cdd	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	-	template_symbol	
+393	D3	ii	005a94bd	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	-	template_symbol	
+394	D3	ii	007634e0	??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	-	template_symbol	
+397	D3	ii	00aeb6d0	??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	static	member_skip	
+403	D3	ii	008e72d0	??0CModeDragonBase@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	static	member_skip	
+406	D3	ii	00f08c30	??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z	-	def_not_in_row_source	
+411	D3	ii	00c16f00	??1CBankDataOwner@@QAE@XZ	-	leaf_not_in_head_obj	
+411	D3	ii	00c17640	??1CBankDataOwner@@QAE@XZ	static	member_skip	
+413	D3	ii	00b84190	??1CEngineClothSimulationMeshBase@@UAE@XZ	static	member_skip	
+415	D3	ii	00ca6190	??1CRendererInputPin@@UAE@XZ	static	member_skip	
+419	D3	ii	0054a3a0	??1CTextSlider@NUISystem@@UAE@XZ	static	member_skip	
+422	D3	ii	00561dc0	??1LHStringVector@@QAE@XZ	static	member_skip	
+423	D3	ii	00561980	??9@YA_NABULHString@@PBD@Z	-	operator_or_special	
+423	D3	ii	005621b0	??9@YA_NABULHString@@PBD@Z	-	operator_or_special	
+424	D3	ii	005e3a50	??MCBasicStringChar@@QBE_NABU0@@Z	-	operator_or_special	
+427	D3	ii	0099bf30	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	static	member_skip	
+428	D3	ii	004a5e90	?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z	static	member_skip	
+430	D3	ii	00409b70	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	static	member_skip	
+430	D3	ii	0040c790	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	static	member_skip	
+431	D3	ii	00b9d730	?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@M@Z	-	def_not_in_row_source	
+431	D3	ii	00baa4e0	?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@M@Z	-	def_not_in_row_source	
+431	D3	ii	00bbddd0	?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@M@Z	-	def_not_in_row_source	
+432	D3	ii	004b9250	?Compare@@YIJPBD0@Z	-	leaf_not_in_head_obj	
+432	D3	ii	009e6a70	?Compare@@YIJPBD0@Z	-	leaf_not_in_head_obj	
+433	D3	ii	00475861	?Compare_00411570@@YIJPBD0@Z	-	leaf_not_in_head_obj	
+439	D3	ii	006fb460	?DestroySymbolEntry@@YAXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@Z	-	leaf_not_in_head_obj	
+441	D3	ii	007e9410	?EqualRange@CExitWeightMap@@QAE?AUSExitWeightRange@@ABQAVCThing@@@Z	-	leaf_not_in_head_obj	
+442	D3	ii	007e9410	?Erase@CExitWeightMap@@QAEXUCExitWeightIterator@@0@Z	-	leaf_not_in_head_obj	
+448	D3	ii	00c32cd0	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	static	member_skip	
+450	D3	ii	005eef84	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	-	leaf_not_in_head_obj	
+452	D3	ii	00c25d50	?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ	-	leaf_not_in_head_obj	
+454	D3	ii	00561980	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	static	member_skip	
+454	D3	ii	005621b0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	static	member_skip	
+456	D3	ii	008f3100	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	static	member_skip	
+457	D3	ii	008e6c90	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	static	member_skip	
+458	D3	ii	0040a7f0	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	static	member_skip	
+459	D3	ii	00a9b550	?GetFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ	-	leaf_not_in_head_obj	
+461	D3	ii	00942ee0	?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	static	member_skip	
+463	D3	ii	006e8850	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	static	member_skip	
+463	D3	ii	006f2c00	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	-	leaf_not_in_head_obj	
+464	D3	ii	00caef50	?GetSeekingLongLong@CPosPassThru@@AAEJP8IMediaSeeking@@AGJPA_J@Z0@Z	-	def_not_in_row_source	
+464	D3	ii	00caf090	?GetSeekingLongLong@CPosPassThru@@AAEJP8IMediaSeeking@@AGJPA_J@Z0@Z	-	leaf_not_in_head_obj	
+464	D3	ii	00caf120	?GetSeekingLongLong@CPosPassThru@@AAEJP8IMediaSeeking@@AGJPA_J@Z0@Z	-	def_not_in_row_source	
+465	D3	ii	00950a30	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	static	member_skip	
+471	D3	ii	008455c0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+472	D3	ii	0080f870	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	-	leaf_not_in_head_obj	
+473	D3	ii	00730c00	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z	-	leaf_not_in_head_obj	
+475	D3	ii	007660c0	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z	-	leaf_not_in_head_obj	
+475	D3	ii	00766400	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z	-	leaf_not_in_head_obj	
+476	D3	ii	0071de80	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	static	member_skip	
+478	D3	ii	0061aa80	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	static	member_skip	
+483	D3	ii	00551bc0	?Grow@ChildrenVector@RetailUI@@QAEXPAUPointer@2@ABU32@ABUTag@2@K_N@Z	-	leaf_not_in_head_obj	
+485	D3	ii	00cb2710	?ImeUi_CancelCompString_caller@@YAXPAUHWND__@@_N@Z	-	leaf_not_in_head_obj	
+486	D3	ii	007fc7d0	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	static	member_skip	
+487	D3	ii	007fc7d0	?InitTentaclesOnly@CTCKraken@@AAEXXZ	static	member_skip	
+488	D3	ii	005621b0	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	static	member_skip	
+490	D3	ii	00bd27f0	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	static	member_skip	
+494	D3	ii	00c2e960	?IsSubEventName@@YI_NABVCString@@@Z	-	leaf_not_in_head_obj	
+496	D3	ii	00c3af90	?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	static	member_skip	
+497	D3	ii	00c3b520	?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ	static	member_skip	
+502	D3	ii	00911d90	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	-	leaf_not_in_head_obj	
+502	D3	ii	0092a220	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	static	member_skip	
+502	D3	ii	0093e090	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	static	member_skip	
+505	D3	ii	00419300	?MakeOne@@YAPAXXZ	-	leaf_not_in_head_obj	
+508	D3	ii	00cabb70	?NotifySample@CBaseAllocator@@QAEXXZ	static	member_skip	
+514	D3	ii	00429857	?Override_0042990f@CMulti_0042990f@@UAEXXZ	-	leaf_not_in_head_obj	
+520	D3	ii	004b2280	?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z	static	member_skip	
+522	D3	ii	00ca67b0	?ResetEndOfStreamTimer@CBaseRenderer@@QAEXXZ	static	member_skip	
+525	D3	ii	00745730	?SetThingIgnoreFOVLineOfSight@CTCPerceiveThing@@QAEX_N@Z	static	member_skip	
+527	D3	ii	00ca5610	?ThrottleWait@CBaseVideoRenderer@@QAEXXZ	-	leaf_not_in_head_obj	
+528	D3	ii	00466aa7	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	-	template_symbol	
+528	D3	ii	0046fa94	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	-	template_symbol	
+528	D3	ii	004e50c0	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	-	template_symbol	
+528	D3	ii	004e5673	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	-	template_symbol	
+528	D3	ii	004e62ca	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	-	template_symbol	
+530	D3	ii	005079c0	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	-	template_symbol	
+531	D3	ii	004616d6	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	-	template_symbol	
+531	D3	ii	00466889	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	-	template_symbol	
+531	D3	ii	004e6801	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	-	template_symbol	
+531	D3	ii	004e9642	?TransferBinaryIn@?$CPersistTraits@M@@QAEXAAVCMemoryDataInputStream@@AAM@Z	-	template_symbol	
+532	D3	ii	00521620	?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z	-	template_symbol	
+532	D3	ii	00524ec0	?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z	-	template_symbol	
+537	D3	ii	00f27d50	?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z	static	member_skip	
+539	D3	ii	0071dbd0	?_M_insert_overflow@CTextureLayerMap@@QAEXPAUCTextureLayerPair@@ABU2@ABU__false_type@@K_N@Z	-	leaf_not_in_head_obj	
+541	D3	ii	00594a73	?__uninitialized_fill_n@std@@YIPAVCFadeInFadeOutBase@@PAV2@IABV2@ABU__false_type@1@@Z	-	leaf_not_in_head_obj	
+545	D3	ii	01224c00	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	-	leaf_not_in_head_obj	
+545	D3	ii	0122ae50	?m_FormatBuffer@CSalSwBaseVoice@@1VCSalSwBuffer@@A	-	leaf_not_in_head_obj	
+548	D3	ii	00840740	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	-	def_not_in_row_source	
+549	D3	ii	00c8c580	@ov_pcm_seek_lap@12	-	leaf_not_in_head_obj	
+550	D3	ii	00c8c730	@ov_pcm_seek_page_lap@12	-	leaf_not_in_head_obj	
+551	D3	ii	00c8c580	@ov_raw_seek_lap@12	-	leaf_not_in_head_obj	
+552	D3	ii	00c9dd40	@todB_caller@8	-	leaf_not_in_head_obj	
+553	D3	ii	00c89c80	__ov_initprime_scaffold	-	leaf_not_in_head_obj	
+553	D3	ii	00c89d70	__ov_initprime_scaffold	-	leaf_not_in_head_obj	
+553	D3	ii	00c8a0a0	__ov_initprime_scaffold	-	leaf_not_in_head_obj	
+553	D3	ii	00c8a4b0	__ov_initprime_scaffold	-	leaf_not_in_head_obj	
+553	D3	ii	00c8a540	__ov_initprime_scaffold	-	leaf_not_in_head_obj	
+553	D3	ii	00c8c1d0	__ov_initprime_scaffold	-	leaf_not_in_head_obj	
+554	D3	ii	00c89cb0	__ov_initset_scaffold	-	leaf_not_in_head_obj	
+554	D3	ii	00c89e80	__ov_initset_scaffold	-	leaf_not_in_head_obj	
+554	D3	ii	00c8a1d0	__ov_initset_scaffold	-	leaf_not_in_head_obj	
+554	D3	ii	00c8a520	__ov_initset_scaffold	-	leaf_not_in_head_obj	
+555	D3	ii	00c04020	__tr_tally	-	leaf_not_in_head_obj	
+555	D3	ii	00c04340	__tr_tally	-	leaf_not_in_head_obj	
+555	D3	ii	00c05040	__tr_tally	-	leaf_not_in_head_obj	
+555	D3	ii	00c05130	__tr_tally	-	leaf_not_in_head_obj	
+555	D3	ii	00c052c0	__tr_tally	-	leaf_not_in_head_obj	
+385	D3	iii	004a3740	??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	-	template_symbol	
+385	D3	iii	005064c0	??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	-	template_symbol	
+385	D3	iii	006992a0	??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	-	template_symbol	
+387	D3	iii	0062cbb0	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	-	template_symbol	
+387	D3	iii	00834530	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	-	leaf_not_in_head_obj	
+388	D3	iii	005eede2	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	-	leaf_not_in_head_obj	
+389	D3	iii	00736640	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	-	template_symbol	
+389	D3	iii	007366c0	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	-	leaf_not_in_head_obj	
+390	D3	iii	00502e90	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	00662880	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	006628e0	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	00662930	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	006af3f0	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	006cc6b0	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	leaf_not_in_head_obj	
+390	D3	iii	0074b2b0	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	007fe040	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	00802b60	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	leaf_not_in_head_obj	
+390	D3	iii	00835b90	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+390	D3	iii	00894500	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	-	template_symbol	
+391	D3	iii	00530ec0	??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z	-	template_symbol	
+393	D3	iii	0059db82	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	-	leaf_not_in_head_obj	
+393	D3	iii	0059e6bd	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	-	leaf_not_in_head_obj	
+393	D3	iii	0059fafe	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	-	leaf_not_in_head_obj	
+393	D3	iii	005af64e	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	-	template_symbol	
+395	D3	iii	005b27d6	??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z	-	leaf_not_in_head_obj	
+398	D3	iii	00bb8690	??0CEngineInternalPrimitiveParticleDecalGroup@@QAE@XZ	-	def_not_in_row_source	
+399	D3	iii	00bc3c20	??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	static	member_skip	
+401	D3	iii	00b94540	??0CEngineSceneGrid@@AAE@K@Z	-	def_not_in_row_source	
+402	D3	iii	00a25bd0	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z	static	member_skip	
+405	D3	iii	00b12ef0	??0CPointVector@@QAE@ABU0@@Z	static	member_skip	
+408	D3	iii	007c8560	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z	static	member_skip	
+409	D3	iii	00a910e0	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ	-	leaf_not_in_head_obj	
+409	D3	iii	00a91180	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ	-	leaf_not_in_head_obj	
+409	D3	iii	00a914b0	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ	static	member_skip	
+410	D3	iii	00a910e0	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ	-	leaf_not_in_head_obj	
+410	D3	iii	00a92740	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ	-	leaf_not_in_head_obj	
+410	D3	iii	00a931f0	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ	static	member_skip	
+412	D3	iii	00ae8a80	??1CEmitterPointer@@QAE@XZ	-	leaf_not_in_head_obj	
+413	D3	iii	00b81e60	??1CEngineClothSimulationMeshBase@@UAE@XZ	-	leaf_not_in_head_obj	
+413	D3	iii	00b84030	??1CEngineClothSimulationMeshBase@@UAE@XZ	-	leaf_not_in_head_obj	
+420	D3	iii	004b26b0	??1CThingList@@QAE@XZ	-	leaf_not_in_head_obj	
+420	D3	iii	0063e950	??1CThingList@@QAE@XZ	static	member_skip	
+420	D3	iii	006ac140	??1CThingList@@QAE@XZ	static	member_skip	
+420	D3	iii	00944e80	??1CThingList@@QAE@XZ	static	member_skip	
+424	D3	iii	0047547d	??MCBasicStringChar@@QBE_NABU0@@Z	-	leaf_not_in_head_obj	
+424	D3	iii	004754c6	??MCBasicStringChar@@QBE_NABU0@@Z	-	leaf_not_in_head_obj	
+424	D3	iii	00475861	??MCBasicStringChar@@QBE_NABU0@@Z	-	leaf_not_in_head_obj	
+424	D3	iii	004758e3	??MCBasicStringChar@@QBE_NABU0@@Z	-	operator_or_special	
+424	D3	iii	004759ad	??MCBasicStringChar@@QBE_NABU0@@Z	-	operator_or_special	
+424	D3	iii	00475d07	??MCBasicStringChar@@QBE_NABU0@@Z	-	operator_or_special	
+424	D3	iii	00475d50	??MCBasicStringChar@@QBE_NABU0@@Z	-	operator_or_special	
+426	D3	iii	01229be0	?ActiveGossipCategories@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A	-	leaf_not_in_head_obj	
+432	D3	iii	004636cf	?Compare@@YIJPBD0@Z	-	leaf_not_in_head_obj	
+433	D3	iii	004affa0	?Compare_00411570@@YIJPBD0@Z	-	leaf_not_in_head_obj	
+433	D3	iii	004b0030	?Compare_00411570@@YIJPBD0@Z	-	leaf_not_in_head_obj	
+437	D3	iii	00a987b0	?DestroyLocalInput@@YAXXZ	-	leaf_not_in_head_obj	
+443	D3	iii	006d6870	?Find@@YIPAJPAJ0ABJABUCIteratorTag@@@Z	-	leaf_not_in_head_obj	
+444	D3	iii	00665510	?FindDef_s7r_0@@YAPAXXZ	-	leaf_not_in_head_obj	
+444	D3	iii	00730a00	?FindDef_s7r_0@@YAPAXXZ	-	leaf_not_in_head_obj	
+446	D3	iii	009226b0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	-	leaf_not_in_head_obj	
+446	D3	iii	0092c5a0	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	-	leaf_not_in_head_obj	
+466	D3	iii	00779d20	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	static	member_skip	
+467	D3	iii	007ed870	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	-	leaf_not_in_head_obj	
+468	D3	iii	00750540	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCChestDef@@@@@Z	-	leaf_not_in_head_obj	
+469	D3	iii	008c1f70	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	static	member_skip	
+471	D3	iii	008b8d30	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+471	D3	iii	008c0ea0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+471	D3	iii	008c1f70	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+471	D3	iii	008c4170	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	-	leaf_not_in_head_obj	
+471	D3	iii	008c8180	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+471	D3	iii	008c8380	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	-	leaf_not_in_head_obj	
+471	D3	iii	008c8550	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+471	D3	iii	008c87a0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+471	D3	iii	008c9fe0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	-	leaf_not_in_head_obj	
+471	D3	iii	008cb940	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	static	member_skip	
+474	D3	iii	005b37f7	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	static	member_skip	
+474	D3	iii	007502d0	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	static	member_skip	
+477	D3	iii	0077cd50	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z	-	leaf_not_in_head_obj	
+478	D3	iii	0061ad60	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	static	member_skip	
+479	D3	iii	0122a200	?GlobalList@LSocket@LHNetworkLib@@2V?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@A	-	leaf_not_in_head_obj	
+481	D3	iii	01229ca0	?Gossip@CTCAIScratchpad@@2V?$map@VCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@std@@@3@@std@@A	-	leaf_not_in_head_obj	
+482	D3	iii	0122ab50	?GroupVectorBufferPool@@3VCSimpleMemoryPool@@A	-	leaf_not_in_head_obj	
+484	D3	iii	00ad8c30	?HasGroup@CVertexGroupBlock@@QBE_NK@Z	-	def_not_in_row_source	
+484	D3	iii	00ad8ca0	?HasGroup@CVertexGroupBlock@@QBE_NK@Z	-	def_not_in_row_source	
+484	D3	iii	00ad9770	?HasGroup@CVertexGroupBlock@@QBE_NK@Z	-	def_not_in_row_source	
+484	D3	iii	00ad9980	?HasGroup@CVertexGroupBlock@@QBE_NK@Z	-	def_not_in_row_source	
+484	D3	iii	00ad9f10	?HasGroup@CVertexGroupBlock@@QBE_NK@Z	-	def_not_in_row_source	
+491	D3	iii	006d7120	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z	static	member_skip	
+492	D3	iii	01229c40	?IsGossipForPlayer@CTCAIScratchpad@@2V?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@A	-	leaf_not_in_head_obj	
+495	D3	iii	0122a0a0	?IsValidPredicates@CCombatSequenceBase@@1V?$map@W4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@ZU?$less@W4ECombatSequenceIsValidType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatSequenceIsValidType@@P6I_NABVCThingCreatureBase@@0@Z@std@@@4@@std@@A	-	leaf_not_in_head_obj	
+500	D3	iii	0122aa40	?LoadingCallbacks@CAsyncLoadingMemoryPool@@2V?$vector@PAVCAsyncLoadingProcessCallback@@V?$allocator@PAVCAsyncLoadingProcessCallback@@@std@@@std@@A	-	leaf_not_in_head_obj	
+501	D3	iii	00cb8960	?LowerBound@CEntityScriptMap@@QAEPAUCEntityScriptEntry@@AB_K@Z	-	leaf_not_in_head_obj	
+690	D2	i	00abffb0	??0C3DMeshFileMapChunk@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+690	D2	i	00abffb0	??0C3DMeshFileMapChunk@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1184	D2	i	00a84f00	??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1184	D2	i	00a84f00	??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1254	D2	i	00d664d0	??0CQ_GuildTrainingWoodsDepartureScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1268	D2	i	00dbefc0	??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1268	D2	i	00dbefc0	??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1283	D2	i	00df4210	??0CQ_TentacleKrakenBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1283	D2	i	00df4210	??0CQ_TentacleKrakenBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1310	D2	i	009ac7c0	??0CRetailBank@NBankFileManager@@QAE@XZ	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1310	D2	i	009ac7c0	??0CRetailBank@NBankFileManager@@QAE@XZ	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1422	D2	i	006db7e0	??0CTCHeroExperience@@QAE@AAVCThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1422	D2	i	006db7e0	??0CTCHeroExperience@@QAE@AAVCThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1482	D2	i	00e398a0	??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1482	D2	i	00e398a0	??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1498	D2	i	00e92900	??0CV_GuildMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1498	D2	i	00e92900	??0CV_GuildMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	 C2065: 'data' : undeclared identifier
+1512	D2	i	00ec1840	??0CV_RandomPopulationSimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1512	D2	i	00ec1840	??0CV_RandomPopulationSimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1842	D2	i	00b33b50	?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1842	D2	i	00b33b50	?AddPrimitiveManager@CEnginePrimitiveRenderer@@AAEXABV?$CCountedPointer@VCEnginePrimitiveManager@@@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1863	D2	i	00f05760	?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1863	D2	i	00f05760	?Alloc@CAT_BanditContactEnd@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1870	D2	i	00f045b0	?Alloc@CAT_Sentry@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1870	D2	i	00f045b0	?Alloc@CAT_Sentry@CQ_AmbushTradersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1886	D2	i	00e389b0	?Alloc@CAssassinChest@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1886	D2	i	00e389b0	?Alloc@CAssassinChest@CV_AssassinAttacksScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1895	D2	i	00d16070	?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1895	D2	i	00d16070	?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1901	D2	i	00d16330	?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1901	D2	i	00d16330	?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1914	D2	i	00d91090	?Alloc@CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1914	D2	i	00d91090	?Alloc@CBanditInRoomSample@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1932	D2	i	00d242b0	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1932	D2	i	00d242b0	?Alloc@CBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1964	D2	i	00ef11d0	?Alloc@CCrate2@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1964	D2	i	00ef11d0	?Alloc@CCrate2@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1997	D2	i	00efe6c0	?Alloc@CDummy@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1997	D2	i	00efe6c0	?Alloc@CDummy@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2011	D2	i	00d2d020	?Alloc@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	k_chunk\pd2\b_00abffb0_140109502382947\00e92900_inline_16.cpp(17) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2011	D2	i	00d2d020	?Alloc@CEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2027	D2	i	00d9f650	?Alloc@CFadeinSummoner@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2027	D2	i	00d9f650	?Alloc@CFadeinSummoner@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2045	D2	i	00ef41d0	?Alloc@CFollower@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2045	D2	i	00ef41d0	?Alloc@CFollower@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2061	D2	i	00ef29a0	?Alloc@CGoalChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2061	D2	i	00ef29a0	?Alloc@CGoalChest@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2079	D2	i	00e768a0	?Alloc@CHH_CellarDoor@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2079	D2	i	00e768a0	?Alloc@CHH_CellarDoor@CV_ExposeMayorScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2093	D2	i	00d69ed0	?Alloc@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2093	D2	i	00d69ed0	?Alloc@CHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2109	D2	i	00d8f9f0	?Alloc@CHobbeLeader@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2109	D2	i	00d8f9f0	?Alloc@CHobbeLeader@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2128	D2	i	00ea0a90	?Alloc@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2128	D2	i	00ea0a90	?Alloc@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2143	D2	i	00e58d00	?Alloc@CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2143	D2	i	00e58d00	?Alloc@CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2170	D2	i	00da6710	?Alloc@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2170	D2	i	00da6710	?Alloc@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2194	D2	i	00d56740	?Alloc@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2194	D2	i	00d56740	?Alloc@CMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2207	D2	i	00eb54f0	?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2207	D2	i	00eb54f0	?Alloc@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2229	D2	i	00daee80	?Alloc@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2229	D2	i	00daee80	?Alloc@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2248	D2	i	00d9c600	?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2248	D2	i	00d9c600	?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2266	D2	i	00dd59e0	?Alloc@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2266	D2	i	00dd59e0	?Alloc@CPrisoner@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2277	D2	i	00d40a80	?Alloc@CRaceMarker@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2277	D2	i	00d40a80	?Alloc@CRaceMarker@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2297	D2	i	00d89140	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2297	D2	i	00d89140	?Alloc@CSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2324	D2	i	00d41cd0	?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2324	D2	i	00d41cd0	?Alloc@CSkillTarget@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2347	D2	i	00ed80f0	?Alloc@CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2347	D2	i	00ed80f0	?Alloc@CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2366	D2	i	00ee0210	?Alloc@CTH_Whisper@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2366	D2	i	00ee0210	?Alloc@CTH_Whisper@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2385	D2	i	00e997b0	?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2385	D2	i	00e997b0	?Alloc@CThunder@CV_HeroDuelScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2400	D2	i	00ee73e0	?Alloc@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2400	D2	i	00ee73e0	?Alloc@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2422	D2	i	00e19140	?Alloc@CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2422	D2	i	00e19140	?Alloc@CWBWW_WhiteBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2430	D2	i	00e11420	?Alloc@CWaspAttacker@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	PASS	leaf EQ; copy now undefined
+2430	D2	i	00e11420	?Alloc@CWaspAttacker@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	PASS	leaf EQ; copy now undefined
+2466	D2	i	00a26aa0	?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ	decl	LEAF_DIFF	leaf DIFF(5 v 43 bytes); copy now internal_or_undef
+2466	D2	i	00a26aa0	?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ	inline	PASS	leaf EQ; copy now pickany
+2497	D2	i	00a4d920	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z	decl	LEAF_DIFF	leaf DIFF(118 v 1341 bytes); copy now internal_or_undef
+2497	D2	i	00a4d920	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z	inline	LEAF_DIFF	leaf DIFF(118 v 1341 bytes); copy now pickany
+2517	D2	i	009bbcc0	?CleanOutLine@CPersistContext@@IAEXJJ@Z	decl	LEAF_DIFF	leaf DIFF(1070 v 1106 bytes); copy now internal_or_undef
+2517	D2	i	009bbcc0	?CleanOutLine@CPersistContext@@IAEXJJ@Z	inline	PASS	leaf EQ; copy now pickany
+2539	D2	i	009feb80	?Close@CGraphicDataBank@@UAEXXZ	decl	PASS	leaf EQ; copy now undefined
+2539	D2	i	009feb80	?Close@CGraphicDataBank@@UAEXXZ	inline	PASS	leaf EQ; copy now undefined
+2555	D2	i	005f59c7	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	decl	LEAF_DIFF	leaf DIFF(2649 v 2652 bytes); copy now internal_or_undef
+2583	D2	i	004537a5	?Copy@CPhysicsDef@@UAEXPBVCDefClassBase@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 63 bytes); copy now undefined
+2583	D2	i	004537a5	?Copy@CPhysicsDef@@UAEXPBVCDefClassBase@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 63 bytes); copy now undefined
+2612	D2	i	004be4e0	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 163 bytes); copy now undefined
+2612	D2	i	004be4e0	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 163 bytes); copy now undefined
+2696	D2	i	005bfd5e	?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(432 v 425 bytes); copy now internal_or_undef
+2696	D2	i	005bfd5e	?GetAllSelectedItems@CTCInventoryBase@NInventory@@IBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+2717	D2	i	00878be0	?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z	decl	LEAF_DIFF	leaf DIFF(246 v 244 bytes); copy now internal_or_undef
+2717	D2	i	00878be0	?GetCamPosOffsetXY@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@M@Z	inline	LEAF_DIFF	leaf DIFF(246 v 244 bytes); copy now pickany
+2724	D2	i	0059c6b0	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	decl	LEAF_DIFF	leaf DIFF(47 v 45 bytes); copy now internal_or_undef
+2724	D2	i	0059c6b0	?GetCategoryIndexForTradeType@CTCInventoryTrade@@QAEJXZ	inline	LEAF_DIFF	leaf DIFF(47 v 45 bytes); copy now pickany
+2732	D2	i	006e9700	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z	decl	LEAF_DIFF	leaf DIFF(94 v 145 bytes); copy now internal_or_undef
+2732	D2	i	006e9700	?GetCombatantInfo@CCombatManager@@QBEABUCCombatantInfo@@ABVCThingCreatureBase@@@Z	inline	PASS	leaf EQ; copy now pickany
+2737	D2	i	0083d2e0	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	decl	LEAF_DIFF	leaf DIFF(372 v 372 bytes); copy now internal_or_undef
+2737	D2	i	0083d2e0	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	inline	PASS	leaf EQ; copy now pickany
+2752	D2	i	0080ca20	?GetDistanceFromMeAsRatioOfDamageRadius@CTCDExplosion@@QBEMPBVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(443 v 457 bytes); copy now internal_or_undef
+2752	D2	i	0080ca20	?GetDistanceFromMeAsRatioOfDamageRadius@CTCDExplosion@@QBEMPBVCThing@@@Z	inline	PASS	leaf EQ; copy now pickany
+2764	D2	i	00628000	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	decl	LEAF_DIFF	leaf DIFF(1318 v 1315 bytes); copy now internal_or_undef
+2764	D2	i	00628000	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	inline	PASS	leaf EQ; copy now pickany
+2797	D2	i	00a3b2a0	?GetLength@CVideoSys@@QAEMXZ	decl	compile_error	 C2146: syntax error : missing ';' before identifier 'GetProgress'
+2797	D2	i	00a3b2a0	?GetLength@CVideoSys@@QAEMXZ	inline	PASS	leaf EQ; copy now pickany
+2807	D2	i	004085a0	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	decl	PASS	leaf EQ; copy now undefined
+2807	D2	i	004085a0	?GetMaxShadowDetail@CUserProfileManager@@QBEMXZ	inline	PASS	leaf EQ; copy now undefined
+2827	D2	i	0084d7e0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+2827	D2	i	0084d7e0	?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ	inline	PASS	leaf EQ; copy now pickany
+708	D2	ii	006b0250	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+708	D2	ii	006b0250	??0C3DPositionInterpolator@@QAE@ABVC3DVector@@0@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+857	D2	ii	0073fea0	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+857	D2	ii	0073fea0	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+963	D2	ii	009250f0	??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+963	D2	ii	009250f0	??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1060	D2	ii	008ab930	??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1060	D2	ii	008ab930	??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z	inline	compile_error	 C2065: 'a' : undeclared identifier
+1242	D2	ii	00f024a0	??0CQ_CinemaTestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1242	D2	ii	00f024a0	??0CQ_CinemaTestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1282	D2	ii	00cdd590	??0CQ_SunnyvaleMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1282	D2	ii	00cdd590	??0CQ_SunnyvaleMasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1333	D2	ii	00853120	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1333	D2	ii	00853120	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1391	D2	ii	004dbfaf	??0CTCActionUseTorch@@QAE@AAVCThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1391	D2	ii	004dbfaf	??0CTCActionUseTorch@@QAE@AAVCThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1490	D2	ii	00e6e280	??0CV_ChapelOfEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1490	D2	ii	00e6e280	??0CV_ChapelOfEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1525	D2	ii	00bc3c20	??0CVertexShader@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1525	D2	ii	00bc3c20	??0CVertexShader@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1661	D2	ii	00bf73a0	??1CLandscapeBackgroundLoadTask@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1661	D2	ii	00bf73a0	??1CLandscapeBackgroundLoadTask@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1703	D2	ii	0055a390	??1CScrollBar@NUISystem@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1703	D2	ii	0055a390	??1CScrollBar@NUISystem@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1860	D2	ii	00cfd6a0	?Alloc@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1860	D2	ii	00cfd6a0	?Alloc@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1889	D2	ii	00e1ee10	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1889	D2	ii	00e1ee10	?Alloc@CAttackingBandit@CQR_EscortTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1917	D2	ii	00d91580	?Alloc@CBanditSacrifice@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1917	D2	ii	00d91580	?Alloc@CBanditSacrifice@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1945	D2	ii	00dfc0e0	?Alloc@CCampHostageDoor@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1945	D2	ii	00dfc0e0	?Alloc@CCampHostageDoor@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1972	D2	ii	00e6fc20	?Alloc@CDF_Dragon@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1972	D2	ii	00e6fc20	?Alloc@CDF_Dragon@CV_DemonDoorsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2000	D2	ii	00d7f440	?Alloc@CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2000	D2	ii	00d7f440	?Alloc@CDyingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2028	D2	ii	00efe8b0	?Alloc@CFader@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2028	D2	ii	00efe8b0	?Alloc@CFader@CBenTestScriptsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2056	D2	ii	00d8a630	?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2056	D2	ii	00d8a630	?Alloc@CGhostFisherman@CQ_HerosOldHouseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	compile_error	nk_chunk\pd2\b_006b0250_140109502382691\008ab930_inline_7.cpp(33) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2838	D2	i	00497b60	?GetPTextBank@CProgressDisplay@@ABEPBVCDataBank@NGameText@@XZ	decl	LEAF_DIFF	leaf DIFF(1020 v 1052 bytes); copy now internal_or_undef
+2851	D2	i	00cad8f0	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	decl	LEAF_DIFF	leaf DIFF(60 v 58 bytes); copy now internal_or_undef
+2851	D2	i	00cad8f0	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	inline	PASS	leaf EQ; copy now pickany
+2853	D2	i	009f3470	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	decl	LEAF_DIFF	leaf DIFF(146 v 162 bytes); copy now internal_or_undef
+2863	D2	i	006c1250	?GetPriceForNextDressLevel@CTCBuyableHouse@@QBEJXZ	decl	LEAF_DIFF	leaf DIFF(599 v 638 bytes); copy now internal_or_undef
+2863	D2	i	006c1250	?GetPriceForNextDressLevel@CTCBuyableHouse@@QBEJXZ	inline	PASS	leaf EQ; copy now pickany
+2883	D2	i	006e89b0	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	decl	LEAF_DIFF	leaf DIFF(350 v 344 bytes); copy now internal_or_undef
+2883	D2	i	006e89b0	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	inline	LEAF_DIFF	leaf DIFF(350 v 344 bytes); copy now pickany
+2913	D2	i	009c8990	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	decl	LEAF_DIFF	leaf DIFF(573 v 604 bytes); copy now internal_or_undef
+2913	D2	i	009c8990	?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z	inline	PASS	leaf EQ; copy now pickany
+2939	D2	i	008eec70	?GetVel@Mass@@QBE?AVC2DVector@@V2@@Z	decl	LEAF_DIFF	leaf DIFF(1060 v 1129 bytes); copy now internal_or_undef
+2939	D2	i	008eec70	?GetVel@Mass@@QBE?AVC2DVector@@V2@@Z	inline	PASS	leaf EQ; copy now pickany
+2954	D2	i	00d90290	?Init@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+2954	D2	i	00d90290	?Init@CBanditCommentMarker@CQ_HobbeCaveScript@NScript@@EAEXXZ	inline	PASS	leaf EQ; copy now pickany
+2972	D2	i	00a8b6c0	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	decl	LEAF_DIFF	leaf DIFF(314 v 348 bytes); copy now internal_or_undef
+2972	D2	i	00a8b6c0	?InitialiseBoneNamePointers@C3DMesh2@@AAEXK@Z	inline	PASS	leaf EQ; copy now pickany
+3015	D2	i	004c7da0	?IsLocal@CThing@@QBE_NXZ	decl	LEAF_DIFF	leaf DIFF(94 v 108 bytes); copy now internal_or_undef
+3025	D2	i	006622d0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	decl	compile_error	 C2143: syntax error : missing ';' before 'protected'
+3025	D2	i	006622d0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	inline	PASS	leaf EQ; copy now pickany
+3037	D2	i	00955c90	?IsStillRunnable@CAIStateGroup_MazeTutorialBattle@@IAE_NXZ	decl	LEAF_DIFF	leaf DIFF(911 v 970 bytes); copy now internal_or_undef
+3059	D2	i	00521cf0	?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z	decl	LEAF_DIFF	leaf DIFF(433 v 446 bytes); copy now internal_or_undef
+3059	D2	i	00521cf0	?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z	inline	PASS	leaf EQ; copy now pickany
+3113	D2	i	0043b570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	decl	LEAF_DIFF	leaf DIFF(3116 v 3661 bytes); copy now internal_or_undef
+3113	D2	i	0043b570	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	inline	PASS	leaf EQ; copy now pickany
+3141	D2	i	00caafc0	?Refresh@CEnumPins@@AAGJXZ	decl	LEAF_DIFF	leaf DIFF(260 v 276 bytes); copy now internal_or_undef
+3141	D2	i	00caafc0	?Refresh@CEnumPins@@AAGJXZ	inline	PASS	leaf EQ; copy now pickany
+3158	D2	i	00a0d3d0	?RemoveFromInterface@CAInputProcess@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(22 v 46 bytes); copy now internal_or_undef
+3181	D2	i	0056f497	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	decl	LEAF_DIFF	leaf DIFF(16 v 10 bytes); copy now internal_or_undef
+3181	D2	i	0056f497	?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	inline	LEAF_DIFF	leaf DIFF(16 v 10 bytes); copy now pickany
+3207	D2	i	0040cca0	?SetAntialiasing@CUserProfileManager@@QAEXK_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3226	D2	i	00b31160	?SetCameraState@CEngineCamera@@QAEXABUCEngineCameraDesc@@_N1@Z	decl	LEAF_DIFF	leaf DIFF(886 v 886 bytes); copy now internal_or_undef
+3226	D2	i	00b31160	?SetCameraState@CEngineCamera@@QAEXABUCEngineCameraDesc@@_N1@Z	inline	PASS	leaf EQ; copy now pickany
+3240	D2	i	00c67c00	?SetDirect@CEAXBuffer@@QAEJJ@Z	decl	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now internal_or_undef
+3240	D2	i	00c67c00	?SetDirect@CEAXBuffer@@QAEJJ@Z	inline	LEAF_DIFF	leaf DIFF(856 v 854 bytes); copy now pickany
+3249	D2	i	00c68a50	?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3249	D2	i	00c68a50	?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z	inline	PASS	leaf EQ; copy now pickany
+3265	D2	i	0040cca0	?SetHUDAlpha@CUserProfileManager@@QAEXM_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3279	D2	i	0040cca0	?SetMusicVolume@CUserProfileManager@@QAEXM_N@Z	decl	LEAF_DIFF	leaf DIFF(535 v 535 bytes); copy now internal_or_undef
+3297	D2	i	00c68a50	?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3297	D2	i	00c68a50	?SetReflectionsDelay@CEAXListener@@QAEJKM_N0@Z	inline	PASS	leaf EQ; copy now pickany
+3212	D2	ii	0097dcb0	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3212	D2	ii	0097dcb0	?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3447	D2	ii	00512ce0	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+3447	D2	ii	00512ce0	?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+675	D2	iii	00bd9250	??0C3DAnimationInterpolator@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+675	D2	iii	00bd9250	??0C3DAnimationInterpolator@@QAE@XZ	inline	compile_error	 C2514: 'C3DAnimationInterpolator' : class has no constructors
+700	D2	iii	00abee10	??0C3DMeshFileVerticesChunk@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+700	D2	iii	00abee10	??0C3DMeshFileVerticesChunk@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+836	D2	iii	00a0d410	??0CAInputProcess@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+836	D2	iii	00a0d410	??0CAInputProcess@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+866	D2	iii	00f25b40	??0CArenaRoundDef@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1001	D2	iii	00b8c7a0	??0CEngineBillboardGenerator@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1001	D2	iii	00b8c7a0	??0CEngineBillboardGenerator@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1040	D2	iii	00b5eb00	??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1040	D2	iii	00b5eb00	??0CEngineScreenEffectRadialBlurRenderer@@QAE@ABVCEngineInit@@@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1111	D2	iii	00f26f40	??0CHeroSoulsWaveDef@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1149	D2	iii	00827880	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1149	D2	iii	00827880	??0CMap@@QAE@ABVCGameDefinitionManager@@AAVCWorld@@PAKJABVC2DBoxI@@AAVCAFile@@PAVCASuspendableProcess@@@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1179	D2	iii	00548540	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1179	D2	iii	00548540	??0CMovie@NUISystem@@QAE@AAVCIEngine@@J@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1193	D2	iii	006861c0	??0COpinionTransientOffset@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1193	D2	iii	006861c0	??0COpinionTransientOffset@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1259	D2	iii	00d80c00	??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1301	D2	iii	009e16e0	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1301	D2	iii	009e16e0	??0CRenderManager2D@@QAE@AAVCDisplayManager@@ABVCWideString@@K@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1328	D2	iii	00cd4330	??0CScriptDefinitionManager@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1328	D2	iii	00cd4330	??0CScriptDefinitionManager@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1350	D2	iii	00cdd4a0	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1486	D2	iii	00e5d110	??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1486	D2	iii	00e5d110	??0CV_BeggarAndChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1520	D2	iii	00ee6c30	??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1520	D2	iii	00ee6c30	??0CV_TourGuideScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1523	D2	iii	00bc4d90	??0CVertexBufferBase@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1523	D2	iii	00bc4d90	??0CVertexBufferBase@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1572	D2	iii	0083f9b0	??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1572	D2	iii	0083f9b0	??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1594	D2	iii	004bd160	??1C3DMeshObject@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1594	D2	iii	004bd160	??1C3DMeshObject@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1636	D2	iii	00477460	??1CEngineLocalDetailLayerDef@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1636	D2	iii	00477460	??1CEngineLocalDetailLayerDef@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_0097dcb0_140109503754019\00bd9250_inline_5.cpp(30) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2084	D2	ii	00d7f860	?Alloc@CHSA_ScreamingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2084	D2	ii	00d7f860	?Alloc@CHSA_ScreamingVillager@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2112	D2	ii	00d8f4d0	?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2112	D2	ii	00d8f4d0	?Alloc@CHobbeTorrent@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2140	D2	ii	00ce0260	?Alloc@CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2140	D2	ii	00ce0260	?Alloc@CLadyGreysBed@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2168	D2	ii	00e93050	?Alloc@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 40 bytes); copy now undefined
+2168	D2	ii	00e93050	?Alloc@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 40 bytes); copy now undefined
+2196	D2	ii	00da4af0	?Alloc@CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2196	D2	ii	00da4af0	?Alloc@CMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2224	D2	ii	00db80a0	?Alloc@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2224	D2	ii	00db80a0	?Alloc@CNOVI_CreatedBeetle@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2252	D2	ii	00ec0a30	?Alloc@CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2252	D2	ii	00ec0a30	?Alloc@CPW_NecklaceDiggingSpot@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2280	D2	ii	00de1e00	?Alloc@CRansomHelper@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2280	D2	ii	00de1e00	?Alloc@CRansomHelper@CQ_RansomVictimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2308	D2	ii	00dc4c20	?Alloc@CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2308	D2	ii	00dc4c20	?Alloc@CSecretPassageGraveyardKeeper@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2336	D2	ii	00d7ec90	?Alloc@CSummoner1@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2336	D2	ii	00d7ec90	?Alloc@CSummoner1@CQ_HeroSoulsArenaScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2364	D2	ii	00ee0a00	?Alloc@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2364	D2	ii	00ee0a00	?Alloc@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2392	D2	ii	00e02d50	?Alloc@CTraderComment@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2392	D2	ii	00e02d50	?Alloc@CTraderComment@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2421	D2	ii	00e192c0	?Alloc@CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2421	D2	ii	00e192c0	?Alloc@CWBWW_SoldierBalverine@CQ_WhiteBalverineWWScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+2527	D2	ii	00b2f9f0	?ClearHandles@CEnginePrimitiveOcclusionInfo@@AAEXXZ	decl	LEAF_DIFF	leaf DIFF(38 v 67 bytes); copy now internal_or_undef
+2527	D2	ii	00b2f9f0	?ClearHandles@CEnginePrimitiveOcclusionInfo@@AAEXXZ	inline	PASS	leaf EQ; copy now pickany
+2657	D2	ii	00a78800	?ForceRegionTo@CNavNavigableLeafNode@@IAEXPBVCNavRegion@@@Z	decl	LEAF_DIFF	leaf DIFF(495 v 494 bytes); copy now internal_or_undef
+2657	D2	ii	00a78800	?ForceRegionTo@CNavNavigableLeafNode@@IAEXPBVCNavRegion@@@Z	inline	PASS	leaf EQ; copy now pickany
+2689	D2	ii	00ba2350	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z	decl	LEAF_DIFF	leaf DIFF(9632 v 9632 bytes); copy now internal_or_undef
+2689	D2	ii	00ba2350	?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z	inline	PASS	leaf EQ; copy now pickany
+2975	D2	ii	00a4d920	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	decl	compile_error	 C2761: 'void C3DAnimationSequenceData::InlineGetKeyframeInterpolate(C3DKeyframe &,unsigned long,float) const' : member function redeclaration not all
+2975	D2	ii	00a4d920	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	inline	LEAF_DIFF	leaf DIFF(202 v 1341 bytes); copy now pickany
+3029	D2	ii	00ad9770	?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	decl	LEAF_DIFF	leaf DIFF(282 v 280 bytes); copy now internal_or_undef
+3029	D2	ii	00ad9770	?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z	inline	PASS	leaf EQ; copy now pickany
+3079	D2	ii	008f0eb0	?Move@CCard@@QAEXABVC3DVector@@_N@Z	decl	LEAF_DIFF	leaf DIFF(430 v 506 bytes); copy now internal_or_undef
+3079	D2	ii	008f0eb0	?Move@CCard@@QAEXABVC3DVector@@_N@Z	inline	PASS	leaf EQ; copy now pickany
+3171	D2	ii	00968bc0	?ReplaceJug@CTCTavernJug@@QAEXXZ	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+3171	D2	ii	00968bc0	?ReplaceJug@CTCTavernJug@@QAEXXZ	inline	LEAF_DIFF	leaf DIFF(526 v 570 bytes); copy now pickany
+422	D3	ii	00561dc0	??1LHStringVector@@QAE@XZ	inline	PASS	leaf EQ; copy now pickany
+427	D3	ii	0099bf30	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	decl	LEAF_DIFF	leaf DIFF(184 v 177 bytes); copy now internal_or_undef
+427	D3	ii	0099bf30	?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z	inline	PASS	leaf EQ; copy now pickany
+430	D3	ii	00409b70	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	decl	LEAF_DIFF	leaf DIFF(1051 v 1105 bytes); copy now internal_or_undef
+430	D3	ii	00409b70	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	inline	PASS	leaf EQ; copy now pickany
+430	D3	ii	0040c790	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	decl	LEAF_DIFF	leaf DIFF(1243 v 1284 bytes); copy now internal_or_undef
+430	D3	ii	0040c790	?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z	inline	PASS	leaf EQ; copy now pickany
+432	D3	ii	00dcdf60	?Compare@@YIJPBD0@Z	decl	compile_error	 C2143: syntax error : missing ';' before '<class-head>'
+432	D3	ii	00dcdf60	?Compare@@YIJPBD0@Z	inline	PASS	leaf EQ; copy now pickany
+432	D3	ii	00dcdf60	?Compare@@YIJPBD0@Z	static	LEAF_DIFF	leaf DIFF(710 v 710 bytes); copy now internal_or_undef
+432	D3	ii	00f058d0	?Compare@@YIJPBD0@Z	decl	compile_error	 C2143: syntax error : missing ';' before '<class-head>'
+432	D3	ii	00f058d0	?Compare@@YIJPBD0@Z	inline	PASS	leaf EQ; copy now pickany
+432	D3	ii	00f058d0	?Compare@@YIJPBD0@Z	static	LEAF_DIFF	leaf DIFF(308 v 308 bytes); copy now internal_or_undef
+433	D3	ii	004759ad	?Compare_00411570@@YIJPBD0@Z	decl	compile_error	 C2143: syntax error : missing ';' before '<class-head>'
+433	D3	ii	004759ad	?Compare_00411570@@YIJPBD0@Z	inline	PASS	leaf EQ; copy now pickany
+433	D3	ii	004759ad	?Compare_00411570@@YIJPBD0@Z	static	LEAF_DIFF	leaf DIFF(164 v 164 bytes); copy now internal_or_undef
+433	D3	ii	00475d50	?Compare_00411570@@YIJPBD0@Z	decl	compile_error	 C2143: syntax error : missing ';' before '<class-head>'
+433	D3	ii	00475d50	?Compare_00411570@@YIJPBD0@Z	inline	PASS	leaf EQ; copy now pickany
+433	D3	ii	00475d50	?Compare_00411570@@YIJPBD0@Z	static	LEAF_DIFF	leaf DIFF(73 v 73 bytes); copy now internal_or_undef
+436	D3	ii	00444dd0	?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z	decl	PASS	leaf EQ; copy now undefined
+436	D3	ii	00444dd0	?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z	inline	PASS	leaf EQ; copy now undefined
+436	D3	ii	00444dd0	?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z	static	PASS	leaf EQ; copy now undefined
+444	D3	ii	005b5be6	?FindDef_s7r_0@@YAPAXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+444	D3	ii	005b5be6	?FindDef_s7r_0@@YAPAXXZ	inline	PASS	leaf EQ; copy now pickany
+444	D3	ii	005b5be6	?FindDef_s7r_0@@YAPAXXZ	static	PASS	leaf EQ; copy now internal_or_undef
+445	D3	ii	005b5be6	?FindDef_s7r_1@@YAPAXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+445	D3	ii	005b5be6	?FindDef_s7r_1@@YAPAXXZ	inline	PASS	leaf EQ; copy now pickany
+445	D3	ii	005b5be6	?FindDef_s7r_1@@YAPAXXZ	static	PASS	leaf EQ; copy now internal_or_undef
+454	D3	ii	00561980	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(1097 v 1078 bytes); copy now internal_or_undef
+454	D3	ii	00561980	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	inline	PASS	leaf EQ; copy now pickany
+454	D3	ii	005621b0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(1097 v 1078 bytes); copy now internal_or_undef
+454	D3	ii	005621b0	?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	inline	PASS	leaf EQ; copy now pickany
+456	D3	ii	008f3100	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	decl	LEAF_DIFF	leaf DIFF(519 v 513 bytes); copy now internal_or_undef
+456	D3	ii	008f3100	?GetDef@CDefinitionManager@@QAE_NJPAPAVCThingShotDef@@@Z	inline	PASS	leaf EQ; copy now pickany
+457	D3	ii	008e6c90	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	decl	LEAF_DIFF	leaf DIFF(221 v 210 bytes); copy now internal_or_undef
+457	D3	ii	008e6c90	?GetDef@CGameDefinitionManager@@QAE_NJPAUCDefPointerMultiStrike@@@Z	inline	PASS	leaf EQ; copy now pickany
+458	D3	ii	0040a7f0	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	decl	LEAF_DIFF	leaf DIFF(2024 v 1941 bytes); copy now internal_or_undef
+458	D3	ii	0040a7f0	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	inline	PASS	leaf EQ; copy now pickany
+461	D3	ii	00942ee0	?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(767 v 767 bytes); copy now internal_or_undef
+461	D3	ii	00942ee0	?GetPBestThing@CThingSearchTools@@QBE_NABVCThingFilter_HasDefGlobalIndex@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	inline	PASS	leaf EQ; copy now pickany
+463	D3	ii	006e8850	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	decl	LEAF_DIFF	leaf DIFF(53 v 337 bytes); copy now internal_or_undef
+463	D3	ii	006e8850	?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z	inline	PASS	leaf EQ; copy now pickany
+465	D3	ii	00950a30	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	decl	LEAF_DIFF	leaf DIFF(256 v 239 bytes); copy now internal_or_undef
+465	D3	ii	00950a30	?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	ii	008455c0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(650 v 641 bytes); copy now internal_or_undef
+471	D3	ii	008455c0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+476	D3	ii	0071de80	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(686 v 677 bytes); copy now internal_or_undef
+476	D3	ii	0071de80	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+478	D3	ii	0061aa80	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(182 v 176 bytes); copy now internal_or_undef
+478	D3	ii	0061aa80	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+486	D3	ii	007fc7d0	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+486	D3	ii	007fc7d0	?InitTentaclesAndHead@CTCKraken@@AAEXXZ	inline	PASS	leaf EQ; copy now pickany
+487	D3	ii	007fc7d0	?InitTentaclesOnly@CTCKraken@@AAEXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+487	D3	ii	007fc7d0	?InitTentaclesOnly@CTCKraken@@AAEXXZ	inline	PASS	leaf EQ; copy now pickany
+488	D3	ii	005621b0	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+488	D3	ii	005621b0	?Initialise@LHString@@QAEXPBD0ABUCStringAllocator@@@Z	inline	PASS	leaf EQ; copy now pickany
+490	D3	ii	00bd27f0	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	decl	LEAF_DIFF	leaf DIFF(176 v 176 bytes); copy now internal_or_undef
+490	D3	ii	00bd27f0	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	inline	PASS	leaf EQ; copy now pickany
+496	D3	ii	00c3af90	?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	decl	LEAF_DIFF	leaf DIFF(27 v 27 bytes); copy now internal_or_undef
+496	D3	ii	00c3af90	?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	inline	PASS	leaf EQ; copy now pickany
+497	D3	ii	00c3b520	?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ	decl	LEAF_DIFF	leaf DIFF(27 v 27 bytes); copy now internal_or_undef
+497	D3	ii	00c3b520	?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ	inline	PASS	leaf EQ; copy now pickany
+498	D3	ii	004e2869	?KillDefBase@@YAXPAVCDefClassBase@@@Z	decl	PASS	leaf EQ; copy now undefined
+498	D3	ii	004e2869	?KillDefBase@@YAXPAVCDefClassBase@@@Z	inline	PASS	leaf EQ; copy now undefined
+498	D3	ii	004e2869	?KillDefBase@@YAXPAVCDefClassBase@@@Z	static	PASS	leaf EQ; copy now undefined
+499	D3	ii	004e2869	?KillSubDef@@YAXPAVCSubDefClassBase@@@Z	decl	PASS	leaf EQ; copy now undefined
+499	D3	ii	004e2869	?KillSubDef@@YAXPAVCSubDefClassBase@@@Z	inline	PASS	leaf EQ; copy now undefined
+499	D3	ii	004e2869	?KillSubDef@@YAXPAVCSubDefClassBase@@@Z	static	PASS	leaf EQ; copy now undefined
+502	D3	ii	0092a220	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	decl	compile_error	 C2143: syntax error : missing ';' before '}'
+502	D3	ii	0092a220	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	inline	PASS	leaf EQ; copy now pickany
+502	D3	ii	0093e090	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	decl	LEAF_DIFF	leaf DIFF(402 v 428 bytes); copy now internal_or_undef
+502	D3	ii	0093e090	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z	inline	PASS	leaf EQ; copy now pickany
+520	D3	ii	004b2280	?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(527 v 527 bytes); copy now internal_or_undef
+520	D3	ii	004b2280	?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z	inline	PASS	leaf EQ; copy now pickany
+525	D3	ii	00745730	?SetThingIgnoreFOVLineOfSight@CTCPerceiveThing@@QAEX_N@Z	decl	LEAF_DIFF	leaf DIFF(257 v 272 bytes); copy now internal_or_undef
+525	D3	ii	00745730	?SetThingIgnoreFOVLineOfSight@CTCPerceiveThing@@QAEX_N@Z	inline	PASS	leaf EQ; copy now pickany
+537	D3	ii	00f27d50	?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+537	D3	ii	00f27d50	?_Construct@N00f27bc0@@YIXPAUCHeroSoulsWaveDef@1@PBU21@@Z	inline	PASS	leaf EQ; copy now pickany
+550	D3	ii	00c8c3e0	@ov_pcm_seek_page_lap@12	decl	PASS	leaf EQ; copy now undefined
+550	D3	ii	00c8c3e0	@ov_pcm_seek_page_lap@12	inline	PASS	leaf EQ; copy now undefined
+550	D3	ii	00c8c3e0	@ov_pcm_seek_page_lap@12	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+554	D3	ii	00c8a8b0	__ov_initset_scaffold	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+554	D3	ii	00c8a8b0	__ov_initset_scaffold	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+554	D3	ii	00c8a8b0	__ov_initset_scaffold	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+399	D3	iii	00bc3c20	??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+399	D3	iii	00bc3c20	??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+402	D3	iii	00a25bd0	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+402	D3	iii	00a25bd0	??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z	inline	compile_error	 C2143: syntax error : missing ')' before 'const'
+405	D3	iii	00b12ef0	??0CPointVector@@QAE@ABU0@@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+405	D3	iii	00b12ef0	??0CPointVector@@QAE@ABU0@@Z	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+408	D3	iii	007c8560	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+408	D3	iii	007c8560	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+409	D3	iii	00a914b0	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+409	D3	iii	00a914b0	??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+410	D3	iii	00a931f0	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+410	D3	iii	00a931f0	??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+420	D3	iii	0063e950	??1CThingList@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+420	D3	iii	0063e950	??1CThingList@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+420	D3	iii	006ac140	??1CThingList@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+420	D3	iii	006ac140	??1CThingList@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+420	D3	iii	00944e80	??1CThingList@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+420	D3	iii	00944e80	??1CThingList@@QAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b2fe0	?Compare_00411570@@YIJPBD0@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b2fe0	?Compare_00411570@@YIJPBD0@Z	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b2fe0	?Compare_00411570@@YIJPBD0@Z	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b3060	?Compare_00411570@@YIJPBD0@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b3060	?Compare_00411570@@YIJPBD0@Z	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b3060	?Compare_00411570@@YIJPBD0@Z	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b3260	?Compare_00411570@@YIJPBD0@Z	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b3260	?Compare_00411570@@YIJPBD0@Z	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+433	D3	iii	004b3260	?Compare_00411570@@YIJPBD0@Z	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+435	D3	iii	00c75a00	?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+435	D3	iii	00c75a00	?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+435	D3	iii	00c75a00	?Create_CReverbDiffuser@@YAPAVCReverbDiffuser@@XZ	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	0048a4d0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	0048a4d0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	0048a4d0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	0048a4f0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	0048a4f0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	0048a4f0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	compile_error	nk_chunk\pd2\b_00c8c3e0_140109372975459\00a25bd0_inline_7.cpp(69) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+440	D3	iii	004d6931	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+440	D3	iii	004d6931	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+440	D3	iii	004d6931	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+440	D3	iii	0050f3a0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0050f3a0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0050f3a0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00526050	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00526050	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00526050	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0065e3a3	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+440	D3	iii	0065e3a3	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+440	D3	iii	0065e3a3	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+440	D3	iii	0066c0e0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0066c0e0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0066c0e0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0069baf0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0069baf0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	0069baf0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00701ad0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00701ad0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00701ad0	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00718020	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00718020	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	00718020	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	008bd570	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	decl	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	008bd570	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	inline	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+440	D3	iii	008bd570	?EmitIntelligentPointerDeletingDestructor@@YAXXZ	static	LEAF_DIFF	leaf DIFF(- v 30 bytes); copy now undefined
+444	D3	iii	005fb7e0	?FindDef_s7r_0@@YAPAXXZ	decl	PASS	leaf EQ; copy now internal_or_undef
+444	D3	iii	005fb7e0	?FindDef_s7r_0@@YAPAXXZ	inline	PASS	leaf EQ; copy now pickany
+444	D3	iii	005fb7e0	?FindDef_s7r_0@@YAPAXXZ	static	PASS	leaf EQ; copy now internal_or_undef
+447	D3	iii	00aebaf0	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	decl	LEAF_DIFF	leaf DIFF(386 v 402 bytes); copy now internal_or_undef
+447	D3	iii	00aebaf0	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	inline	PASS	leaf EQ; copy now pickany
+447	D3	iii	00aebaf0	?FindString_004b8e40@@YIPAVCCharString@@PAV1@0ABV1@ABUSRandomAccessIteratorTag@@@Z	static	LEAF_DIFF	leaf DIFF(388 v 402 bytes); copy now internal_or_undef
+466	D3	iii	00779d20	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(239 v 239 bytes); copy now internal_or_undef
+466	D3	iii	00779d20	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+469	D3	iii	008c1f70	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(723 v 712 bytes); copy now internal_or_undef
+469	D3	iii	008c1f70	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	iii	008b8d30	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(501 v 501 bytes); copy now internal_or_undef
+471	D3	iii	008b8d30	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	iii	008c0ea0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(280 v 268 bytes); copy now internal_or_undef
+471	D3	iii	008c0ea0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	iii	008c1f70	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(723 v 712 bytes); copy now strong
+471	D3	iii	008c1f70	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	LEAF_EQ_BUT_strong	leaf EQ; copy now strong
+471	D3	iii	008c8180	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(513 v 506 bytes); copy now internal_or_undef
+471	D3	iii	008c8180	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	iii	008c8550	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(594 v 586 bytes); copy now internal_or_undef
+471	D3	iii	008c8550	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	iii	008c87a0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(434 v 434 bytes); copy now internal_or_undef
+471	D3	iii	008c87a0	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+471	D3	iii	008cb940	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(592 v 580 bytes); copy now internal_or_undef
+471	D3	iii	008cb940	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+474	D3	iii	005b37f7	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(765 v 760 bytes); copy now internal_or_undef
+474	D3	iii	005b37f7	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+474	D3	iii	007502d0	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	decl	LEAF_DIFF	leaf DIFF(416 v 407 bytes); copy now internal_or_undef
+474	D3	iii	007502d0	?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z	inline	PASS	leaf EQ; copy now pickany
+478	D3	iii	0061ad60	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	decl	LEAF_DIFF	leaf DIFF(1633 v 1631 bytes); copy now internal_or_undef
+478	D3	iii	0061ad60	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+491	D3	iii	006d7120	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z	decl	LEAF_DIFF	leaf DIFF(85 v 73 bytes); copy now internal_or_undef
+491	D3	iii	006d7120	?IsComboSuccess@CAttackHistoryCombo@@QBE_NABUCRetailList@@@Z	inline	LEAF_DIFF	leaf DIFF(85 v 73 bytes); copy now pickany
+503	D3	iii	004dbfe8	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dbfe8	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dbfe8	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc082	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc082	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc082	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc0bb	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc0bb	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc0bb	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc0f4	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc0f4	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc0f4	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc12d	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc12d	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc12d	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc166	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc166	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc166	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc19f	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc19f	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc19f	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc1d8	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc1d8	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc1d8	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc211	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc211	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc211	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc24a	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc24a	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc24a	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc2a0	?MakeOne@@YAPAXAAVCThing@@@Z	decl	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc2a0	?MakeOne@@YAPAXAAVCThing@@@Z	inline	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+503	D3	iii	004dc2a0	?MakeOne@@YAPAXAAVCThing@@@Z	static	LEAF_DIFF	leaf DIFF(- v 28 bytes); copy now undefined
+2817	D2	i	005eeff2	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	decl	LEAF_DIFF	leaf DIFF(5633 v 5619 bytes); copy now internal_or_undef
+2817	D2	i	005eeff2	?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ	inline	PASS	leaf EQ; copy now pickany
+2673	D2	ii	008633b0	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	decl	LEAF_DIFF	leaf DIFF(917 v 917 bytes); copy now internal_or_undef
+2673	D2	ii	008633b0	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	inline	PASS	leaf EQ; copy now pickany
+2673	D2	ii	008633b0	?GFGetAngleYZTo@@YIMABVC3DVector@@0@Z	static	LEAF_DIFF	leaf DIFF(917 v 917 bytes); copy now internal_or_undef
+3483	D2	iii	00c9bc30	@drft_init@8	decl	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc30	@drft_init@8	inline	PASS	leaf EQ; copy now undefined
+3483	D2	iii	00c9bc30	@drft_init@8	static	PASS	leaf EQ; copy now undefined
+994	D2	ii	00c6a650	??0CDspGain@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+994	D2	ii	00c6a650	??0CDspGain@@QAE@XZ	inline	compile_error	 C2514: 'CDspGain' : class has no constructors
+1629	D2	ii	00c698d0	??1CDspGain@@UAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1629	D2	ii	00c698d0	??1CDspGain@@UAE@XZ	inline	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+448	D3	ii	00c32cd0	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	decl	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+448	D3	ii	00c32cd0	?FindValueIndex@PKCTRArray@@QAEHPAVCUnprovenArrayComparator@@PBXPAH@Z	inline	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+508	D3	ii	00cabb70	?NotifySample@CBaseAllocator@@QAEXXZ	decl	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+508	D3	ii	00cabb70	?NotifySample@CBaseAllocator@@QAEXXZ	inline	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+522	D3	ii	00ca67b0	?ResetEndOfStreamTimer@CBaseRenderer@@QAEXXZ	decl	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+522	D3	ii	00ca67b0	?ResetEndOfStreamTimer@CBaseRenderer@@QAEXXZ	inline	compile_error	nk_chunk\pd2\b_00c6a650_140109374110627\00c6a650_inline_1.cpp(78) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+2681	D2	ii	00b03ca0	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z	decl	LEAF_DIFF	leaf DIFF(6304 v 6468 bytes); copy now internal_or_undef
+3193	D2	ii	0064d7a6	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	decl	LEAF_DIFF	leaf DIFF(407 v 388 bytes); copy now internal_or_undef
+3193	D2	ii	0064d7a6	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	inline	PASS	leaf EQ; copy now pickany
+3464	D2	ii	00c79440	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	decl	LEAF_DIFF	leaf DIFF(3152 v 2948 bytes); copy now internal_or_undef
+3464	D2	ii	00c79440	?pack_sat@@YA?AVIs16vec4@@ABVIs32vec2@@0@Z	static	PASS	leaf EQ; copy now internal_or_undef
+428	D3	ii	004a5e90	?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z	decl	LEAF_DIFF	leaf DIFF(279 v 1722 bytes); copy now internal_or_undef
+428	D3	ii	004a5e90	?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z	inline	PASS	leaf EQ; copy now pickany
+1546	D2	iii	00c70a30	??0CVtable_012bedcc@@QAE@XZ	decl	compile_error	nk_chunk\pd2\b_00c70a30_140109402978531\00c70a30_inline_1.cpp(24) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+
+1546	D2	iii	00c70a30	??0CVtable_012bedcc@@QAE@XZ	inline	compile_error	 C2514: 'CVtable_012bedcc' : class has no constructors
+411	D3	ii	00c17640	??1CBankDataOwner@@QAE@XZ	decl	PASS	leaf EQ; copy now internal_or_undef
+411	D3	ii	00c17640	??1CBankDataOwner@@QAE@XZ	inline	PASS	leaf EQ; copy now pickany
+1670	D2	iii	00550c20	??1CMesh@NUISystem@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1670	D2	iii	00550c20	??1CMesh@NUISystem@@UAE@XZ	inline	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1676	D2	iii	00555130	??1CMorphingSprite@NUISystem@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1676	D2	iii	00555130	??1CMorphingSprite@NUISystem@@UAE@XZ	inline	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1709	D2	iii	0054c140	??1CSlider@NUISystem@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+1709	D2	iii	0054c140	??1CSlider@NUISystem@@UAE@XZ	inline	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+2470	D2	iii	00cbfb7d	?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	decl	compile_error	 C2143: syntax error : missing ';' before '__fastcall'
+2470	D2	iii	00cbfb7d	?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	inline	PASS	leaf EQ; copy now pickany
+2470	D2	iii	00cbfb7d	?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	static	LEAF_DIFF	leaf DIFF(74782 v 74778 bytes); copy now internal_or_undef
+2501	D2	iii	00b4ced0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	decl	LEAF_DIFF	leaf DIFF(560 v 831 bytes); copy now internal_or_undef
+2501	D2	iii	00b4ced0	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	inline	LEAF_DIFF	leaf DIFF(560 v 831 bytes); copy now pickany
+2610	D2	iii	00b2a010	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+2610	D2	iii	00b2a010	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	inline	PASS	leaf EQ; copy now pickany
+2715	D2	iii	00ba50a0	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	decl	LEAF_DIFF	leaf DIFF(441 v 441 bytes); copy now internal_or_undef
+2715	D2	iii	00ba50a0	?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	inline	PASS	leaf EQ; copy now pickany
+2783	D2	iii	0083f420	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	decl	PASS	leaf EQ; copy now undefined
+2783	D2	iii	0083f420	?GetHeader@LHHttpHeaders@LHNetworkLib@@QAE?AV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z	inline	PASS	leaf EQ; copy now undefined
+2849	D2	iii	00b39fb0	?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC3DBoundingSphere@@M@Z	decl	LEAF_DIFF	leaf DIFF(284 v 284 bytes); copy now internal_or_undef
+2849	D2	iii	00b39fb0	?GetParentWorldSpaceBoundingSphereAnimatedMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVC3DBoundingSphere@@M@Z	inline	PASS	leaf EQ; copy now pickany
+2997	D2	iii	0059697a	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	decl	LEAF_DIFF	leaf DIFF(227 v 238 bytes); copy now internal_or_undef
+2997	D2	iii	0059697a	?IsCameraYZInverted@CUserProfileManager@@QBE_NXZ	inline	PASS	leaf EQ; copy now pickany
+3066	D2	iii	00787e12	?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3066	D2	iii	00787e12	?LookAtPos@CTCLook@@QAEXABVC3DVector@@J@Z	inline	PASS	leaf EQ; copy now pickany
+3112	D2	iii	00bf9fa0	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ	decl	LEAF_DIFF	leaf DIFF(325 v 325 bytes); copy now internal_or_undef
+3112	D2	iii	00bf9fa0	?PeekFadeEnd@CLocalDetailObjectCollectionType@@QBEMXZ	inline	PASS	leaf EQ; copy now pickany
+3189	D2	iii	007e2f00	?Rotate@C3DVector@@QAEXABV1@M@Z	decl	PASS	leaf EQ; copy now internal_or_undef
+3189	D2	iii	007e2f00	?Rotate@C3DVector@@QAEXABV1@M@Z	inline	PASS	leaf EQ; copy now pickany
+3457	D2	iii	00c8cb70	?floor@@YAMM@Z	decl	LEAF_DIFF	leaf DIFF(379 v 382 bytes); copy now internal_or_undef
+3457	D2	iii	00c8cb70	?floor@@YAMM@Z	static	PASS	leaf EQ; copy now internal_or_undef
+397	D3	ii	00aeb6d0	??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	decl	LEAF_DIFF	leaf DIFF(202 v 192 bytes); copy now internal_or_undef
+397	D3	ii	00aeb6d0	??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	inline	PASS	leaf EQ; copy now pickany
+403	D3	ii	008e72d0	??0CModeDragonBase@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	decl	LEAF_DIFF	leaf DIFF(107 v 186 bytes); copy now internal_or_undef
+403	D3	ii	008e72d0	??0CModeDragonBase@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	inline	compile_error	 C2065: 'thing' : undeclared identifier
+413	D3	ii	00b84190	??1CEngineClothSimulationMeshBase@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(36 v 75 bytes); copy now internal_or_undef
+413	D3	ii	00b84190	??1CEngineClothSimulationMeshBase@@UAE@XZ	inline	PASS	leaf EQ; copy now pickany
+415	D3	ii	00ca6190	??1CRendererInputPin@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(- v 10 bytes); copy now undefined
+415	D3	ii	00ca6190	??1CRendererInputPin@@UAE@XZ	inline	LEAF_DIFF	leaf DIFF(- v 10 bytes); copy now undefined
+419	D3	ii	0054a3a0	??1CTextSlider@NUISystem@@UAE@XZ	decl	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+419	D3	ii	0054a3a0	??1CTextSlider@NUISystem@@UAE@XZ	inline	LEAF_DIFF	leaf DIFF(- v 8 bytes); copy now undefined
+422	D3	ii	00561dc0	??1LHStringVector@@QAE@XZ	decl	LEAF_DIFF	leaf DIFF(1005 v 994 bytes); copy now internal_or_undef

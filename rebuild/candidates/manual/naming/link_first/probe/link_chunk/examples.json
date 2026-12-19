@@ -1,0 +1,2012 @@
+{
+"D3|iii": [
+[
+"385",
+"??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"00894ec0",
+"004a3740",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z",
+"?UpdateRegionLoad@CWorld@@IAEXXZ"
+],
+[
+"385",
+"??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"00894ec0",
+"005064c0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z",
+"?PostRegionLoad@CWorldMap@@UAEXJ@Z"
+],
+[
+"385",
+"??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"00894ec0",
+"006992a0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z",
+"?PreparePrimitivesForRendering@CGameCameraManager@@UBEXABVCEnginePrimitivePrepareInfo@@@Z"
+],
+[
+"387",
+"??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z",
+"008a89d0",
+"0062cbb0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?GetAllCreaturesExcludingHero@CGameScriptInterface@@UBEJAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z",
+"?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z"
+],
+[
+"387",
+"??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z",
+"008a89d0",
+"00834530",
+"DIFFER wS",
+"self_not_in_obj",
+"?GetAllCreaturesExcludingHero@CGameScriptInterface@@UBEJAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z",
+"?CombatStressTestDebug@?A0x"
+],
+[
+"388",
+"??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z",
+"008111f0",
+"005eede2",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z",
+"?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ"
+],
+[
+"389",
+"??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z",
+"007363a0",
+"00736640",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"OnCreate",
+"?AddMeleeFlourishAbility@CTCCombat@@QAEXJ@Z"
+],
+[
+"389",
+"??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z",
+"007363a0",
+"007366c0",
+"DIFFER SS",
+"self_not_in_obj",
+"OnCreate",
+"RemoveMeleeFlourishAbility"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"00502e90",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?PopulateRegionWithVillagers@CWorldMap@@QAEXAAVCThing@@@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"00662880",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?ConstructFromParams@CThingCreatureBase@@IAE_NJABVC3DVector@@JPAVCThingPhysical@@1ABVCCharString@@_N@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"006628e0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?SerialiseGameState@CThingCreatureBase@@UAE_NAAVCPersistContext@@@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"00662930",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?ConstructFromLevelScript@CThingCreatureBase@@UAE_NPBD@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"006af3f0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"006cc6b0",
+"DIFFER wS",
+"self_not_in_obj",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"OnCreate"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"0074b2b0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"007fe040",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?SummonCreatures@CTCAISummon@@QAEJPBVC3DVector@@@Z"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"00802b60",
+"DIFFER wS",
+"self_not_in_obj",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?GetTargetingRangeForTarget@?A0x"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"00835b90",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?PeekDefinition@CThingDeadCreature@@IBEABVCThingCreatureDef@@XZ"
+],
+[
+"390",
+"??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z",
+"00836260",
+"00894500",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?WorldUpdate@CThingDeadCreature@@UAE_NXZ",
+"?CreateCreatureOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z"
+],
+[
+"391",
+"??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z",
+"0041d21b",
+"00530ec0",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z",
+"?LoadAndReturnDef@CComponent@NUISystem@@UBE?AV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@XZ"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"0059db82",
+"DIFFER wS",
+"self_not_in_obj",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"0059e6bd",
+"DIFFER wS",
+"self_not_in_obj",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"RecurseRefreshEntriesAmountsAndAvailabilitiesPC"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"0059fafe",
+"DIFFER wS",
+"self_not_in_obj",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"RefreshEntriesAmountsAndAvailabilitiesPC"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"005af64e",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z"
+],
+[
+"395",
+"??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z",
+"005aecc0",
+"005b27d6",
+"DIFFER wS",
+"self_not_in_obj",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?erase@?$_Rb_tree@"
+],
+[
+"398",
+"??0CEngineInternalPrimitiveParticleDecalGroup@@QAE@XZ",
+"00bba1e0",
+"00bb8690",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??_GCEngineInternalPrimitiveParticleGroup@@UAEPAXI@Z",
+"?CreateInternalPrimitive@CEnginePrimitiveManagerParticleDecalGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z"
+],
+[
+"399",
+"??0CEnginePrimitiveManagerParticleMeshGroup@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z",
+"00bc3c00",
+"00bc3c20",
+"DIFFER SS",
+"leaf_no_reloc_to_copy",
+"??_GCEnginePrimitiveManagerParticleMeshGroup@@UAEPAXI@Z",
+"??1CEnginePrimitiveManagerParticleMeshGroup@@UAE@XZ"
+],
+[
+"401",
+"??0CEngineSceneGrid@@AAE@K@Z",
+"00b97a60",
+"00b94540",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??_GCEngineSceneGrid@@UAEPAXI@Z",
+"?ResizeLevels@CEngineSceneMap@@AAEXJ@Z"
+],
+[
+"402",
+"??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z",
+"00a2b630",
+"00a25bd0",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??1CMeshData@CPhysicsMeshInfo@@UAE@XZ",
+"?BeginLoading@CPhysicsMeshInfo@@QBEXXZ"
+],
+[
+"405",
+"??0CPointVector@@QAE@ABU0@@Z",
+"00762e10",
+"00b12ef0",
+"DIFFER SS",
+"leaf_relocs_to_copy",
+"?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z",
+"?WriteBinary@CPSCEmitterGeneric@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z"
+],
+[
+"408",
+"??0CTCHitOnCollision@@AAE@AAVCThing@@@Z",
+"007c8540",
+"007c8560",
+"DIFFER SS",
+"leaf_no_reloc_to_copy",
+"??_GCTCHitOnCollision@@UAEPAXI@Z",
+"??1CTCHitOnCollision@@UAE@XZ"
+],
+[
+"409",
+"??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ",
+"00a987b0",
+"00a910e0",
+"DIFFER wS",
+"self_not_in_obj",
+"??_GCVertexShaderInputAnimated",
+"?CalculateVertexSize@"
+],
+[
+"409",
+"??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ",
+"00a987b0",
+"00a91180",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??_GCVertexShaderInputAnimated",
+"?ConvertToVBFormatAnimated@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z"
+],
+[
+"409",
+"??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ",
+"00a987b0",
+"00a914b0",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??_GCVertexShaderInputAnimated",
+"?UploadToVertexBufferAnimated@C3DPrimitive2@@AAE_NK@Z"
+],
+[
+"410",
+"??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ",
+"00a98760",
+"00a910e0",
+"DIFFER wS",
+"self_not_in_obj",
+"??_GCVertexShaderInputStatic",
+"?CalculateVertexSize@"
+],
+[
+"410",
+"??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ",
+"00a98760",
+"00a92740",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??_GCVertexShaderInputStatic",
+"?ConvertToVBFormatStatic@C3DPrimitive2@@QAEXPAXKKPAVCVertexCompressionParams@@@Z"
+],
+[
+"410",
+"??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ",
+"00a98760",
+"00a931f0",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??_GCVertexShaderInputStatic",
+"?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z"
+],
+[
+"412",
+"??1CEmitterPointer@@QAE@XZ",
+"00aeb600",
+"00ae8a80",
+"DIFFER wS",
+"self_not_in_obj",
+"?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z",
+"GetEmitterTemplate_00ae8a80"
+],
+[
+"413",
+"??1CEngineClothSimulationMeshBase@@UAE@XZ",
+"00b84120",
+"00b81e60",
+"BYTES_EQ_RELOC_DIFF wS",
+"self_not_in_obj",
+"??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z",
+"??1CEngineClothSimulationStaticMesh"
+],
+[
+"413",
+"??1CEngineClothSimulationMeshBase@@UAE@XZ",
+"00b84120",
+"00b84030",
+"BYTES_EQ_RELOC_DIFF wS",
+"self_not_in_obj",
+"??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z",
+"??1CEngineClothSimulation2DAnimatedMesh"
+]
+],
+"D3|ii": [
+[
+"386",
+"??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"008a8890",
+"008a9c40",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?GetAllThingsWithDefName@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z",
+"?GetAllThingsWithDefNameByDistanceFrom@CGameScriptInterface@@UBEJABVCScriptThing@@ABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z"
+],
+[
+"388",
+"??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z",
+"008111f0",
+"00811830",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"??0CEventPerformedSpecialAbility@NEntityEvents@@QAE@W4EHeroAbility@@@Z",
+"??0CEventHitBySpecialAbility@NEntityEvents@@QAE@ABVCHitParameters@@W4EHeroAbility@@@Z"
+],
+[
+"392",
+"??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NAAV?$CDefPointer@VCAugmentationDef@@@@@Z",
+"00766260",
+"00766330",
+"IDENTICAL SS",
+"self_not_in_obj",
+"GetHealthToAddThisFrame",
+"GetStaminaToAddThisFrame"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"005a04f7",
+"IDENTICAL wS",
+"leaf_relocs_to_copy",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"005a4cdd",
+"IDENTICAL wS",
+"leaf_relocs_to_copy",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"005a5b31",
+"IDENTICAL wS",
+"leaf_relocs_to_copy",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"005a94bd",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?OpenInventory@CTCInventoryTrade@@UAEXXZ"
+],
+[
+"393",
+"??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z",
+"005aecc0",
+"005ac10e",
+"IDENTICAL wS",
+"leaf_relocs_to_copy",
+"?SellItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z",
+"?ConstructActualBuyInventoryPC@CTCInventoryTrade@@AAEXXZ"
+],
+[
+"394",
+"??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z",
+"00763060",
+"007634e0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z",
+"?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ"
+],
+[
+"396",
+"??0CComponentVector@@QAE@ABU0@@Z",
+"004c9560",
+"004c9690",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?OnCreate@CThing@@UAE_NXZ",
+"?InitialActivate@CThing@@UAEXXZ"
+],
+[
+"397",
+"??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z",
+"00aeb600",
+"00aeb6d0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z",
+"?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z"
+],
+[
+"400",
+"??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z",
+"00afcc30",
+"00b03ca0",
+"IDENTICAL wS",
+"leaf_relocs_to_copy",
+"?PreparePrimitives@CPSCRenderSprite@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z",
+"?PreparePrimitives@CPSCRenderMesh@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z"
+],
+[
+"403",
+"??0CModeDragonBase@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z",
+"00741d60",
+"008e72d0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??_GCModeDragonBase@NCreatureMode@@UAEPAXI@Z",
+"??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@MPAVCCreatureActionBase@@@Z"
+],
+[
+"404",
+"??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z",
+"009bbcc0",
+"009bc120",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?TransferSubComponentLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableSubComponentGenericType@@@Z",
+"?TransferVectorOfSubComponentsLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorOfSubComponentsGenericType@@@Z"
+],
+[
+"406",
+"??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AmbushTradersScript@NScript@@AEXVCScriptThing@@@ZPAV23@UCScriptThingRuntime@@@Z",
+"00f08a30",
+"00f08c30",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?Init@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ",
+"?Init@CAT_ConvoyMember@CQ_AmbushTradersScript@NScript@@EAEXXZ"
+],
+[
+"407",
+"??0CSpawnedFuncPhase3@@QAE@ABVCCharString@@KP8CQ_BountyHuntScript@NScript@@AEXUCScriptThingRuntime@@@ZPAV23@1@Z",
+"00d167c0",
+"00d16bb0",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?Init@CBH_Hostage1@CQ_BountyHuntScript@NScript@@EAEXXZ",
+"?Init@CBH_Hostage2@CQ_BountyHuntScript@NScript@@EAEXXZ"
+],
+[
+"411",
+"??1CBankDataOwner@@QAE@XZ",
+"00c16d90",
+"00c16f00",
+"IDENTICAL SS",
+"self_not_in_obj",
+"?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCScriptHost@@@Z",
+"?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z"
+],
+[
+"411",
+"??1CBankDataOwner@@QAE@XZ",
+"00c16d90",
+"00c17400",
+"IDENTICAL SS",
+"self_not_in_obj",
+"?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCScriptHost@@@Z",
+"?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCScriptHost@@PBUSBankRequest@@@Z"
+],
+[
+"411",
+"??1CBankDataOwner@@QAE@XZ",
+"00c16d90",
+"00c17640",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCScriptHost@@@Z",
+"?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z"
+],
+[
+"412",
+"??1CEmitterPointer@@QAE@XZ",
+"00aeb600",
+"00aeb6d0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@PBV32@0MABVC3DVector@@ABVCRightHandedSet@@@Z",
+"?CreateEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC3DVector@@_NABVCRightHandedSet@@@Z"
+],
+[
+"413",
+"??1CEngineClothSimulationMeshBase@@UAE@XZ",
+"00b84120",
+"00b84190",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z",
+"??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z"
+],
+[
+"415",
+"??1CRendererInputPin@@UAE@XZ",
+"00ca6170",
+"00ca6180",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z",
+"?AddRef@CBaseInputPin@@W3AGKXZ"
+],
+[
+"415",
+"??1CRendererInputPin@@UAE@XZ",
+"00ca6170",
+"00ca6190",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?QueryInterface@CBaseInputPin@@W3AGJABU_GUID@@PAPAX@Z",
+"?Release@CBaseInputPin@@W3AGKXZ"
+],
+[
+"416",
+"??1CResourceList@@UAE@XZ",
+"009fc690",
+"009fc700",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??1CResourceBank",
+"??_GCResourceList@@UAEPAXI@Z"
+],
+[
+"419",
+"??1CTextSlider@NUISystem@@UAE@XZ",
+"0054a390",
+"0054a3a0",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??_ECTextSlider@NUISystem@@W3AEPAXI@Z",
+"??_ECTextSlider@NUISystem@@WBI@AEPAXI@Z"
+],
+[
+"422",
+"??1LHStringVector@@QAE@XZ",
+"005615c0",
+"00561980",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ",
+"?DownloadMyClansLogos@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ"
+],
+[
+"422",
+"??1LHStringVector@@QAE@XZ",
+"005615c0",
+"00561dc0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ",
+"?DownloadMemberListForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ"
+],
+[
+"422",
+"??1LHStringVector@@QAE@XZ",
+"005615c0",
+"005621b0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ",
+"?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ"
+],
+[
+"423",
+"??9@YA_NABULHString@@PBD@Z",
+"005615c0",
+"00561980",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ",
+"?DownloadMyClansLogos@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ"
+],
+[
+"423",
+"??9@YA_NABULHString@@PBD@Z",
+"005615c0",
+"00561dc0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ",
+"?DownloadMemberListForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ"
+],
+[
+"423",
+"??9@YA_NABULHString@@PBD@Z",
+"005615c0",
+"005621b0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"?DownloadListOfMyClans@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ",
+"?DownloadLogosForThisClansMembers@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ"
+],
+[
+"424",
+"??MCBasicStringChar@@QBE_NABU0@@Z",
+"005e20c0",
+"005e3740",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z",
+"??$__introsort_loop@PAVCCharString@@V1@HU?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@00HU?$less@VCCharString@@@0@@Z"
+],
+[
+"424",
+"??MCBasicStringChar@@QBE_NABU0@@Z",
+"005e20c0",
+"005e3a50",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??$__insertion_sort@PAVCCharString@@U?$less@VCCharString@@@std@@@std@@YIXPAVCCharString@@0U?$less@VCCharString@@@0@@Z",
+"??$sort@PAVCCharString@@@std@@YIXPAVCCharString@@0@Z"
+],
+[
+"425",
+"??RCThingCompare_BestForTargeting2@@QAE_NABVCTargetPoint@NPlayerTargeting@@0@Z",
+"0080bab0",
+"0080bd30",
+"IDENTICAL SS",
+"self_not_in_obj",
+"??$__partial_sort@",
+"??$__introsort_loop@"
+],
+[
+"427",
+"?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z",
+"0099be70",
+"0099bf30",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??H@YI?AVCWideString@@ABV0@0@Z",
+"??H@YI?AVCWideString@@ABV0@PBG@Z"
+],
+[
+"427",
+"?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z",
+"0099be70",
+"0099bff0",
+"IDENTICAL SS",
+"self_not_in_obj",
+"??H@YI?AVCWideString@@ABV0@0@Z",
+"??H@YI?AVCWideString"
+],
+[
+"428",
+"?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z",
+"004a34f0",
+"004a5e90",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?AutoLoadRegionLeaving@CWorld@@QAE_NXZ",
+"?AutoLoadRespawn@CWorld@@QAE_NXZ"
+],
+[
+"429",
+"?CalcReflectToRefractBlendFactors@CEngineWaterSettings@@QAEXMM@Z",
+"00be9920",
+"00bea110",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??0CEngineWaterSettings@@QAE@XZ",
+"?UpdateConstants@CEngineWaterSettings@@QAEXABVCEngineComponentRenderParams@@@Z"
+],
+[
+"430",
+"?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z",
+"004093e0",
+"00409b70",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?SetDefaultValuesVideo@CUserProfileManager@@QAEXXZ",
+"?SetDefaultValuesForNewProfile@CUserProfileManager@@QAEXXZ"
+],
+[
+"430",
+"?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z",
+"004093e0",
+"0040bca0",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"?SetDefaultValuesVideo@CUserProfileManager@@QAEXXZ",
+"?LoadGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z"
+]
+],
+"D2|ii": [
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"0047a9f0",
+"IDENTICAL ww",
+"leaf_no_reloc_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?AddEntry@CHeroLogBook@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@1@_N@Z"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"00491ad2",
+"IDENTICAL Sw",
+"leaf_relocs_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?ProcessEmbeddedHighlightTags@CSubtitleRenderer@@AAEXXZ"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"0049ef50",
+"IDENTICAL ww",
+"leaf_no_reloc_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?GetPathNameForFileName@CWorld@@QBE?AVCWideString@@ABV2@@Z"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"00563920",
+"IDENTICAL ww",
+"leaf_no_reloc_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?DisplayScoreboardGUI@CTCHeroOnlineScoreboard@@AAEXXZ"
+],
+[
+"566",
+"??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z",
+"0079bd80",
+"008338d0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z",
+"?InitialiseFromDef@CThingAICreature@@IAEXXZ"
+],
+[
+"566",
+"??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z",
+"0079bd80",
+"008bc1a0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z",
+"?PerformAction@CCreatureAction_CastWillRaiseDeadSpell@@UAEXXZ"
+],
+[
+"567",
+"??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+"00669640",
+"00664d40",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"GetDef",
+"?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ"
+],
+[
+"567",
+"??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+"00669640",
+"00666310",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"GetDef",
+"?OnCreate@CThingCreatureBase@@MAE_NXZ"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"00749f00",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?Validate@CTCCreatureGenerator@@UBE_NAAVCCharString@@@Z"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"0074a100",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?GetNumGeneratedCreatures@CTCCreatureGenerator@@QBEJXZ"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"0074b2b0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"007c99f0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?FrameUpdate@CTCCreatureGeneratorCreator@@UAEXXZ"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"007fe040",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?SummonCreatures@CTCAISummon@@QAEJPBVC3DVector@@@Z"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"00974110",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?Summon@CAIStateGroup_JackOfBladesBase@@IAEXJ_N@Z"
+],
+[
+"569",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"00593666",
+"00582a16",
+"IDENTICAL wS",
+"self_not_in_obj",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"IsButtonHeldForExpression"
+],
+[
+"569",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"00593666",
+"006ac390",
+"IDENTICAL wS",
+"leaf_relocs_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?IsExpressionAvailable@CThingPlayerCreature@@QBE_NABVCCharString@@@Z"
+],
+[
+"569",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"00593666",
+"009041a0",
+"IDENTICAL SS",
+"leaf_relocs_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z"
+],
+[
+"570",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"005f81be",
+"005f4c8f",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z"
+],
+[
+"570",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"005f81be",
+"005f59c7",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?ConstructPCExpressionsList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z"
+],
+[
+"570",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"005f81be",
+"00627be0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z"
+],
+[
+"570",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"005f81be",
+"00628000",
+"IDENTICAL ww",
+"leaf_no_reloc_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?Activate@CTCQuickAccessMenu@@QAEXXZ"
+],
+[
+"570",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"005f81be",
+"006ac430",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"?LearnExpression@CThingPlayerCreature@@QAE_NABVCCharString@@J_N@Z"
+],
+[
+"572",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"006b25e0",
+"006b16b0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"?RegisterAtmosPalette@CAtmosProcess@@QAEXXZ"
+],
+[
+"572",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"006b25e0",
+"006bdc60",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"?Update@CMusicManager@@QAEXXZ"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"0057d23b",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?UpdateAppearanceStats@CTCHeroStats@@QAEX_N@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"00584b86",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"0058807d",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?OpenPCInventoryMenu@CTCInventory@@QAEXXZ"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"00590f0b",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"005b3aef",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?OnInitialActivate@CTCInventoryClothing@@UAEXXZ"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"005b76d1",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"005b8743",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"0041d8e7",
+"IDENTICAL Sw",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"0047a9f0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?AddEntry@CHeroLogBook@@QAEXABVCWideString@@00W4ECategory@CHeroLogBookEntry@1@_N@Z"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"0058578b",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?OpenInventory@CTCInventory@@UAEXXZ"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"005a04f7",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"005a29f4",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?ConstructSpecialShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAVCCharString@@@Z"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"005a8a5d",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?ConstructSpecialShopListPC@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@AAVCCharString@@@Z"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"005a94bd",
+"IDENTICAL ww",
+"leaf_no_reloc_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?OpenInventory@CTCInventoryTrade@@UAEXXZ"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"005a9cbe",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?ConstructTradeDescriptionWeapon@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@JK_N0@Z"
+],
+[
+"575",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"0042b312",
+"005aaf28",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z",
+"?ConstructTradeDescriptionClothing@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@JK_N0@Z"
+]
+],
+"D2|iii": [
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"004804de",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"004830a1",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?OpenInGameMenu@CTCInGameMenu@@QAEXXZ"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"00598463",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"005ce0e6",
+"DIFFER ww",
+"leaf_no_reloc_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z"
+],
+[
+"560",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"0040f0a0",
+"005d1f0c",
+"DIFFER ww",
+"leaf_no_reloc_to_copy",
+"??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z",
+"?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z"
+],
+[
+"561",
+"??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefName@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefName@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"008ac660",
+"00894ec0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefName@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefName@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z"
+],
+[
+"562",
+"??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"008ac700",
+"00894ec0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z",
+"?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z"
+],
+[
+"563",
+"??$GetAllThingsInRoughArea@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z",
+"006b2720",
+"006b1f30",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetAllThingsInRoughArea@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z",
+"?UpdateInsideBuildings@CAtmosProcess@@AAEXXZ"
+],
+[
+"564",
+"??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z",
+"008ad950",
+"008a86c0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z",
+"?GetAllCreaturesInAreaWithScriptName@CGameScriptInterface@@UBEJABVCCharString@@ABVC3DVector@@MAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z"
+],
+[
+"565",
+"??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z",
+"008ad710",
+"008a86c0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z",
+"?GetAllCreaturesInAreaWithScriptName@CGameScriptInterface@@UBEJABVCCharString@@ABVC3DVector@@MAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z"
+],
+[
+"566",
+"??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z",
+"0079bd80",
+"0079acc0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCBrainDef@@@@@Z",
+"?CreateMinion@CTCSummonSpell@@QAEXABVC3DVector@@PBV2@@Z"
+],
+[
+"567",
+"??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+"00669640",
+"007363a0",
+"DIFFER Sw",
+"self_not_in_obj",
+"GetDef",
+"OnCreate"
+],
+[
+"568",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"0074d220",
+"008c4fd0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z",
+"?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ"
+],
+[
+"570",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"005f81be",
+"007eefe0",
+"DIFFER Sw",
+"self_not_in_obj",
+"??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z",
+"OnCreate"
+],
+[
+"571",
+"??$GetDef@VCSoundDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundDef@@@@@Z",
+"004196b2",
+"00417a58",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCSoundDef@@@@@Z",
+"?InitSound@CMainGameComponent@@IAEXXZ"
+],
+[
+"572",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"006b25e0",
+"006b1a20",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"?UpdateDayNightAtmosSounds@CAtmosProcess@@AAEXXZ"
+],
+[
+"572",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"006b25e0",
+"006b1d30",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z"
+],
+[
+"572",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"006b25e0",
+"006b1f30",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"?UpdateInsideBuildings@CAtmosProcess@@AAEXXZ"
+],
+[
+"572",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"006b25e0",
+"007f53b0",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z",
+"?FrameUpdate@CTCSoundAtmosphere@@UAEXXZ"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"0041e6d3",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"005b3c95",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?OnItemAdded@CTCInventoryClothing@@MAEXJ_N0@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"005b413d",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?SetAsWearing@CTCInventoryClothing@@QAEXABVCCharString@@@Z"
+],
+[
+"574",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"0042b040",
+"005e4430",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z",
+"?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@PAVCTCQuestCard@@_N@Z"
+],
+[
+"576",
+"??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z",
+"005800d6",
+"0057de57",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z",
+"?PrepareToKickHeroToMostRecentSafeRegion@CTCHeroStats@@QAEXXZ"
+],
+[
+"576",
+"??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z",
+"005800d6",
+"0057df85",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@VCThingMarker@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasDefName@@VCThingFilter_HasScriptData@@@@PAPAVCThingMarker@@@Z",
+"?KickHeroToMostRecentSafeRegion@CTCHeroStats@@QAEXXZ"
+],
+[
+"577",
+"??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z",
+"0056d050",
+"0056be00",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z",
+"?GlobalUpdate@CTCBoastUI@@UAEX_N@Z"
+],
+[
+"577",
+"??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z",
+"0056d050",
+"0096a7a0",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z",
+"?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ"
+],
+[
+"577",
+"??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z",
+"0056d050",
+"0096c2e0",
+"DIFFER ww",
+"leaf_relocs_to_copy",
+"??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z",
+"?IsRunnable@CAIStateGroup_Thunder@@MAE_NXZ"
+],
+[
+"578",
+"??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z",
+"0042b0a2",
+"0041e6d3",
+"DIFFER SS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z",
+"?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z"
+],
+[
+"578",
+"??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z",
+"0042b0a2",
+"004bfc50",
+"DIFFER SS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z",
+"?OnCreate@CTCGraphicAppearance@NGraphicAppearance@@UAEXXZ"
+],
+[
+"579",
+"??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z",
+"0057ff92",
+"005b3c95",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z",
+"?OnItemAdded@CTCInventoryClothing@@MAEXJ_N0@Z"
+],
+[
+"579",
+"??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z",
+"0057ff92",
+"005b413d",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z",
+"?SetAsWearing@CTCInventoryClothing@@QAEXABVCCharString@@@Z"
+],
+[
+"579",
+"??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z",
+"0057ff92",
+"005b43a2",
+"DIFFER SS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z",
+"?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z"
+],
+[
+"580",
+"??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z",
+"0042b248",
+"0041e6d3",
+"DIFFER SS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z",
+"?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z"
+],
+[
+"580",
+"??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z",
+"0042b248",
+"007677e0",
+"DIFFER wS",
+"leaf_no_reloc_to_copy",
+"??$GetSubDef@VCAugmentationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAugmentationDef@@@@@Z",
+"?AttachAugmentationParticles@CTCObjectAugmentations@@AAEXXZ"
+],
+[
+"582",
+"??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z",
+"007e1d30",
+"00847be0",
+"DIFFER Sw",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z",
+"?PerformAction@CCreatureAction_Drink@@UAEXXZ"
+],
+[
+"583",
+"??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z",
+"005cc10e",
+"00705d40",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z",
+"?SetAsCarriedBy@CTCCarryable@@AAEXPAVCTCCarrying@@@Z"
+],
+[
+"585",
+"??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z",
+"007382b0",
+"00739250",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z",
+"??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ"
+],
+[
+"586",
+"??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z",
+"007381f0",
+"00739140",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z",
+"??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ"
+],
+[
+"587",
+"??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z",
+"00738370",
+"00739360",
+"DIFFER wS",
+"leaf_relocs_to_copy",
+"??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z",
+"??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ"
+]
+],
+"D2|i": [
+[
+"640",
+"??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z",
+"006b67a0",
+"006b6ff0",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z",
+"??$__destroy_aux@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@0ABU__false_type@0@@Z"
+],
+[
+"643",
+"??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z",
+"005b1afd",
+"005b1ff4",
+"IDENTICAL ww",
+"leaf_relocs_to_copy",
+"??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z",
+"??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@0@0@Z"
+],
+[
+"667",
+"??0C3DAnimFileBoneMaskChunk@@QAE@XZ",
+"00ab0700",
+"00a9a7c0",
+"DIFFER SS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileBoneMaskChunk@@QAE@XZ",
+"??1C3DAnimFileBoneMaskChunk@@UAE@XZ"
+],
+[
+"667",
+"??0C3DAnimFileBoneMaskChunk@@QAE@XZ",
+"00ab0700",
+"00ab0730",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileBoneMaskChunk@@QAE@XZ",
+"?CreateNewInstance@C3DAnimFileBoneMaskChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"668",
+"??0C3DAnimFileHelpersChunk@@QAE@XZ",
+"00aae090",
+"00aae0b0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileHelpersChunk@@QAE@XZ",
+"?CreateNewInstance@C3DAnimFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"669",
+"??0C3DAnimFileMovementVectorChunk@@QAE@XZ",
+"00aae2a0",
+"00aae400",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileMovementVectorChunk@@QAE@XZ",
+"?CreateNewInstance@C3DAnimFileMovementVectorChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"670",
+"??0C3DAnimFileObjectChunk@@QAE@XZ",
+"00ab0020",
+"00ab00c0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileObjectChunk@@QAE@XZ",
+"?CreateNewInstance@C3DAnimFileObjectChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"671",
+"??0C3DAnimFileSequenceChunk@@QAE@XZ",
+"00aaf730",
+"00aaf7a0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileSequenceChunk@@QAE@XZ",
+"?CreateNewInstance@C3DAnimFileSequenceChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"672",
+"??0C3DAnimFileTimingEventChunk@@QAE@XZ",
+"00aae170",
+"00aae250",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimFileTimingEventChunk@@QAE@XZ",
+"?CreateNewInstance@C3DAnimFileTimingEventChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"676",
+"??0C3DAnimationManager@@QAE@XZ",
+"00aa0f60",
+"00aa4170",
+"IDENTICAL SS",
+"leaf_no_reloc_to_copy",
+"??0C3DAnimationManager@@QAE@XZ",
+"??1C3DAnimationManager@@UAE@XZ"
+],
+[
+"684",
+"??0C3DMeshFileBoneChunk@@QAE@XZ",
+"00ab9da0",
+"00ab9f00",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileBoneChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileBoneChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"685",
+"??0C3DMeshFileClothChunk@@QAE@XZ",
+"00ac66a0",
+"00ac66e0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileClothChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileClothChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"686",
+"??0C3DMeshFileConvexVolumeChunk@@QAE@XZ",
+"00aaaa10",
+"00aaaa60",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileConvexVolumeChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileConvexVolumeChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"687",
+"??0C3DMeshFileGroupChunk@@QAE@XZ",
+"00abc650",
+"00abc6e0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileGroupChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileGroupChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"688",
+"??0C3DMeshFileHelperPointChunk@@QAE@XZ",
+"00aa9b20",
+"00aa9da0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileHelperPointChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileHelperPointChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"689",
+"??0C3DMeshFileHelpersChunk@@QAE@XZ",
+"00aa9650",
+"00aa9670",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileHelpersChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileHelpersChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"690",
+"??0C3DMeshFileMapChunk@@QAE@XZ",
+"00abfe50",
+"00abffb0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileMapChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileMapChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"691",
+"??0C3DMeshFileMaterialChunk@@QAE@XZ",
+"00ac0ab0",
+"00ac0fc0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileMaterialChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"692",
+"??0C3DMeshFileMaterialExtChunk@@QAE@XZ",
+"00ac02b0",
+"00ac03b0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileMaterialExtChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileMaterialExtChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"693",
+"??0C3DMeshFileMaterialListChunk@@QAE@XZ",
+"00abfb90",
+"00abfbb0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileMaterialListChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileMaterialListChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"694",
+"??0C3DMeshFilePrimitiveChunk@@QAE@XZ",
+"00abd080",
+"00abd0d0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFilePrimitiveChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"695",
+"??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ",
+"00abc470",
+"00abc500",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileSmoothingGroupsChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileSmoothingGroupsChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"696",
+"??0C3DMeshFileSubMeshChunk@@QAE@XZ",
+"00ab9a70",
+"00ab9b50",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileSubMeshChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileSubMeshChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"697",
+"??0C3DMeshFileTransformationChunk@@QAE@XZ",
+"00ab9be0",
+"00ab9ce0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileTransformationChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileTransformationChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"698",
+"??0C3DMeshFileTrianglesChunk@@QAE@XZ",
+"00abc860",
+"00abc8e0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileTrianglesChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"699",
+"??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ",
+"00abc560",
+"00abc5f0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileUniqueVerticesChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileUniqueVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"700",
+"??0C3DMeshFileVerticesChunk@@QAE@XZ",
+"00abc780",
+"00abc800",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0C3DMeshFileVerticesChunk@@QAE@XZ",
+"?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ"
+],
+[
+"711",
+"??0CAICreatureWillPowerIndicatorDef@@QAE@XZ",
+"004d5dfe",
+"004d926a",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAICreatureWillPowerIndicatorDef@@QAE@XZ",
+"?Alloc@CAICreatureWillPowerIndicatorDef@@SIPAVCDefClassBase@@XZ"
+],
+[
+"714",
+"??0CAIStateGroup_AvoidRegionExit@@QAE@XZ",
+"008fe8f0",
+"00901e45",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_AvoidRegionExit@@QAE@XZ",
+"?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"715",
+"??0CAIStateGroup_BalverineWander@@QAE@XZ",
+"008fde40",
+"009004a0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BalverineWander@@QAE@XZ",
+"?Alloc@CAIStateGroup_BalverineWander@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"716",
+"??0CAIStateGroup_BanditGossip@@QAE@XZ",
+"008fd3f8",
+"008fee49",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BanditGossip@@QAE@XZ",
+"?Alloc@CAIStateGroup_BanditGossip@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"717",
+"??0CAIStateGroup_BanditPlayDice@@QAE@XZ",
+"008fe7c3",
+"00901c93",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BanditPlayDice@@QAE@XZ",
+"?Alloc@CAIStateGroup_BanditPlayDice@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"718",
+"??0CAIStateGroup_BanditPlot@@QAE@XZ",
+"008fe7f0",
+"00901cd3",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BanditPlot@@QAE@XZ",
+"?Alloc@CAIStateGroup_BanditPlot@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"719",
+"??0CAIStateGroup_BeetleToggleHover@@QAE@XZ",
+"008fe3cd",
+"009011e6",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BeetleToggleHover@@QAE@XZ",
+"?Alloc@CAIStateGroup_BeetleToggleHover@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"720",
+"??0CAIStateGroup_BirdFlyToFood@@QAE@XZ",
+"008fd84e",
+"008ff88e",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BirdFlyToFood@@QAE@XZ",
+"?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"721",
+"??0CAIStateGroup_BirdGroundWander@@QAE@XZ",
+"008fd880",
+"008ff8ce",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BirdGroundWander@@QAE@XZ",
+"?Alloc@CAIStateGroup_BirdGroundWander@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"722",
+"??0CAIStateGroup_BirdStartled@@QAE@XZ",
+"008fd8b2",
+"008ff90e",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_BirdStartled@@QAE@XZ",
+"?Alloc@CAIStateGroup_BirdStartled@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"723",
+"??0CAIStateGroup_ButterflyWander@@QAE@XZ",
+"008ff7e0",
+"00902318",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_ButterflyWander@@QAE@XZ",
+"?Alloc@CAIStateGroup_ButterflyWander@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"724",
+"??0CAIStateGroup_ChickenBeg@@QAE@XZ",
+"008fd7c7",
+"008ff7a0",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_ChickenBeg@@QAE@XZ",
+"?Alloc@CAIStateGroup_ChickenBeg@@SIPAVCAIStateGroupBase@@XZ"
+],
+[
+"725",
+"??0CAIStateGroup_ChickenPanic@@QAE@XZ",
+"008fd7a2",
+"008ff760",
+"IDENTICAL wS",
+"leaf_no_reloc_to_copy",
+"??0CAIStateGroup_ChickenPanic@@QAE@XZ",
+"?Alloc@CAIStateGroup_ChickenPanic@@SIPAVCAIStateGroupBase@@XZ"
+]
+]
+}

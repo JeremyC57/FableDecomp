@@ -1,0 +1,49 @@
+rows 58633: row 55418, thin 2752, library 451, fat 12
+objects in link set 55420 (fat-row parents dropped 10); rows with no object (compile failure) 0
+census cache sha-matched rows 58159; stale/missing 474 (self from the Leaf line; their reference pairs unknown)
+link message codes: LNK2001 92209
+unique unresolved symbols 17382; unique duplicate-definition symbols reported by link 0
+binding check uses simulated first-definition order (no link.map)
+
+## unresolved (unique symbols) by class
+a_split	8729	(referencing lines 13983)
+a_split_multi_target	27	(referencing lines 98)
+b_missing_code	109	(referencing lines 2417)
+b_missing_data_data	1371	(referencing lines 7752)
+b_missing_data_rdata	270	(referencing lines 1411)
+c_crt_lib	153	(referencing lines 51743)
+c_import	309	(referencing lines 1525)
+d_anon_namespace_cross_tu	461	(referencing lines 461)
+d_c_symbol_no_table	4	(referencing lines 14)
+d_data_symbol	73	(referencing lines 97)
+d_function_no_table_from_deleting_dtor	783	(referencing lines 1348)
+d_function_no_table_from_other_tu_function	494	(referencing lines 803)
+d_function_no_table_from_static_init	50	(referencing lines 55)
+d_function_no_table_from_vftable_rtti	1222	(referencing lines 2907)
+d_other_target	2	(referencing lines 844)
+d_vslot_placeholder	3325	(referencing lines 6751)
+
+## duplicate definitions (symbol defined in >1 link object; COFF scan)
+pickany_differ	diff_addr	30
+pickany_differ	no_self_row	4781
+pickany_differ	same_addr	1911
+pickany_identical	diff_addr	45
+pickany_identical	no_self_row	29787
+pickany_identical	same_addr	5945
+strong	diff_addr	385
+strong	no_self_row	175
+strong	same_addr	2976
+link-reported duplicate symbols (LNK2005/LNK4006): 0; of them strong in COFF: 0
+
+## binding check of census references (row, symbol, retail target) whose symbol resolved in the link
+WRONG_bound_to_non_row_copy_pickany	3053
+WRONG_bound_to_non_row_copy_strong	919
+WRONG_symbol_is_self_of_another_row	54
+copy_of_target_but_differs	12284
+ok_defining_object_is_target	79850
+ok_identical_pickany_copy	25027
+target_not_a_row	15959
+unresolved_or_unmapped	46406
+unique (symbol, target) pairs: copy_differs 492, wrong_nonrow_copy_pickany 1888, wrong_nonrow_copy_strong 534, wrong_other_row_self 36
+
+## alias table: 8859 lines written to coffonly/alias.rsp; not aliasable: multi_target 22, self_not_defined 58, self_static 9, no_self_symbol 1, anon_ambiguous 105, anon_no_candidate 163

@@ -1,0 +1,100 @@
+address	new_symbol	basis	evidence	lane	status	link_class	shape	unit	pipeline
+00c2d030	??1CEventContainer@@QAE@XZ	pdb	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check BASIS,LANE	W1_caller	signature	address:00c2d030	not_in_run
+00827b00	?LowerBound@CRegionNodeMap@@QAEPAUSRegionNodeEntry@@ABJ@Z	pdb	caller spelling at the retail target (census reference, link probe W3); no proven map tier	A	hold:decisions_check BASIS,LANE,ONE_ADDRESS	W3_caller	signature	address:00827b00	not_in_run
+00c098f0	??1?$PKCAutoDelete@VCUnprovenPKObject_00c099f0@@@@QAE@XZ	pdb	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check BASIS,LANE,STANDIN	W1_caller	signature	address:00c098f0	not_in_run
+00c3c830	??1CBankFileBase_00c4f220@@QAE@XZ	pdb	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check BASIS,LANE,STANDIN	W1_caller	signature	address:00c3c830	not_in_run
+00c48740	??1SActionRequest_00c48300@@QAE@XZ	pdb	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check BASIS,LANE,STANDIN	W1_caller	token	address:00c48740	not_in_run
+00c56e60	??1CActionBase_00c5d790@@QAE@XZ	pdb	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check BASIS,LANE,STANDIN	W1_caller	signature	address:00c56e60	not_in_run
+00404940	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00404940	not_in_run
+0040f9d0	?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0040f9d0	not_in_run
+00411250	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00411250	not_in_run
+004133a0	??_GCCharString@@QAEPAXI@Z	compiler	symbol map P1: trk; link probe W2s_bound	A	hold:decisions_check LANE	W2s_bound	signature	address:004133a0	not_in_run
+0041be50	??0CEnginePrimitiveHandle@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0041be50	not_in_run
+0041c150	?UnInitialise@CGraphicFrame@@QAEXXZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0041c150	not_in_run
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	std	caller spelling at the retail target (census reference, link probe W2); no proven map tier	A	hold:decisions_check LANE	W2_caller	signature	address:004365b0	not_in_run
+00450ba0	??1CThingComponentSet@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00450ba0	not_in_run
+0049b060	?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0049b060	not_in_run
+0049b070	?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0049b070	not_in_run
+0049b0b0	?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0049b0b0	not_in_run
+0049b860	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0049b860	not_in_run
+004aa410	?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	pdb	symbol map P2: byt,vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:004aa410	not_in_run
+004cb770	?GetType@CMessageClearPrimitives@NTCMessages@@UBEKXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:004cb770	not_in_run
+004cbd30	?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	pdb	symbol map P2: byt,vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:004cbd30	not_in_run
+0052d770	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	compiler	symbol map P1: trk; link probe W1	A	hold:decisions_check LANE	W1	signature	address:0052d770	not_in_run
+00541870	??_GCDynamicList@NUISystem@@UAEPAXI@Z	compiler	symbol map P1: trk; link probe W1	A	hold:decisions_check LANE	W1	signature	address:00541870	not_in_run
+005440b0	??_GCParticleEffect@NUISystem@@UAEPAXI@Z	compiler	symbol map P1: trk; link probe W1	A	hold:decisions_check LANE	W1	signature	address:005440b0	not_in_run
+00547ab0	??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z	compiler	symbol map P1: trk; link probe W1	A	hold:decisions_check LANE	W1	signature	address:00547ab0	not_in_run
+00558b30	??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z	compiler	symbol map P1: trk; link probe W1	A	hold:decisions_check LANE	W1	signature	address:00558b30	not_in_run
+00559040	??_GCDraggableInto@NUISystem@@UAEPAXI@Z	compiler	symbol map P1: trk; link probe W1	A	hold:decisions_check LANE	W1	signature	address:00559040	not_in_run
+00566320	?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ	pdb	symbol map P1: vt,cdxr; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00566320	not_in_run
+0057f754	?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0057f754	not_in_run
+00580159	?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00580159	not_in_run
+005c0e41	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:005c0e41	not_in_run
+005c20d8	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:005c20d8	not_in_run
+005d8cb0	?GetType@CMessageOnPickup@NTCMessages@@UBEKXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:005d8cb0	not_in_run
+00614000	?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00614000	not_in_run
+00614230	?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00614230	not_in_run
+00614420	?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00614420	not_in_run
+00614430	?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00614430	not_in_run
+00614450	?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00614450	not_in_run
+006144b0	?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006144b0	not_in_run
+00615e10	?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00615e10	not_in_run
+00640010	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	pdb	symbol map P1: ref; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00640010	not_in_run
+00655164	??_G?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00655164	not_in_run
+006571f0	?Draw@CDrawAbilityButtonsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006571f0	not_in_run
+0065e17c	??_G?$CIntelligentPointer@VCThingTrackNode@@@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0065e17c	not_in_run
+00677810	??1CReactionFrequencyTraitsArray@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00677810	not_in_run
+0067a520	??1CReactionFrequencyTraitsArray@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0067a520	not_in_run
+0069e830	?OnUninit@CViewBase@NDisplayView@@UAEXXZ	pdb	symbol map P1: vt,cdxr; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0069e830	not_in_run
+006bbee0	??_G?$CConsoleCommand@VCGameTimeManager@@@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006bbee0	not_in_run
+006c9de0	?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006c9de0	not_in_run
+006d3810	?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006d3810	not_in_run
+006d4180	?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006d4180	not_in_run
+006d4aa0	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:006d4aa0	not_in_run
+0071b820	?GetType@CMessageOnMorphChanged@NTCMessages@@UBEKXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0071b820	not_in_run
+00741fd0	?IsRemoveOnDeactivate@CModeBriarRoseConcentrate@NCreatureMode@@UBE_NXZ	pdb	symbol map P1: vt,cdxr; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00741fd0	not_in_run
+00744f80	?OnLevelUnload@CTCPerceiveThing@@UAEXXZ	pdb	symbol map P1: cf,cdxr,refx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00744f80	not_in_run
+0074cd90	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0074cd90	not_in_run
+0074cda0	?TransferIn@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0074cda0	not_in_run
+0074cdd0	?TransferOut@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0074cdd0	not_in_run
+00765cc0	??0CObjectAugmentationSoundSet@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00765cc0	not_in_run
+00768fa0	??0CObjectAugmentationSoundSet@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00768fa0	not_in_run
+0077b240	?OnAppearanceClear@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEXXZ	pdb	symbol map P1: cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0077b240	not_in_run
+0077b9a0	?OnAppearanceClear@CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEXXZ	pdb	symbol map P1: cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0077b9a0	not_in_run
+0077be30	?OnAppearanceClear@CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEXXZ	pdb	symbol map P1: cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0077be30	not_in_run
+0077c350	?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	pdb	symbol map P1: cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0077c350	not_in_run
+0077c3d0	?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	pdb	symbol map P1: cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0077c3d0	not_in_run
+0077c860	??RCThingFilterBase@CWorldMap@@UBE_NABVCThing@@@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0077c860	not_in_run
+007a5440	?OnKill@CTCForcePushPower@@UAEXXZ	pdb	symbol map P1: cdx,refx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007a5440	not_in_run
+007a6160	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	pdb	symbol map P1: cdx,refx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007a6160	not_in_run
+007a6670	?GetType@CMessageOnMeshReplaced@NTCMessages@@UBEKXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007a6670	not_in_run
+007a6690	?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	pdb	symbol map P1: cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007a6690	not_in_run
+007af940	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCThingAICreature@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCThingAICreature@@@@PAV1@IABV1@ABU__false_type@0@@Z	std	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check LANE	W1_caller	signature	address:007af940	not_in_run
+007b4010	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007b4010	not_in_run
+007b41a0	?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007b41a0	not_in_run
+007b5310	?Resize@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEXJ@Z	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007b5310	not_in_run
+007e8330	?GetType@CMessageOnSetThingOwner@NTCMessages@@UBEKXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007e8330	not_in_run
+007fb230	?OnDie@CTCKraken@@UAEXXZ	pdb	symbol map P1: cdx,refx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:007fb230	not_in_run
+0084fbf0	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0084fbf0	not_in_run
+0084fd10	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	pdb	symbol map P1: vt,cdxr; link probe D1	A	hold:decisions_check LANE	D1	signature	address:0084fd10	not_in_run
+008c36a0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBE_NXZ	pdb	symbol map P1: vt,cdxr; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008c36a0	not_in_run
+008c37b0	?IsRemoveOnDeactivate@CModeBriarRoseTeleportIntangible@NCreatureMode@@UBE_NXZ	pdb	symbol map P1: vt,cdxr; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008c37b0	not_in_run
+008d69d0	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008d69d0	not_in_run
+008d69f0	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008d69f0	not_in_run
+008d6aa0	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008d6aa0	not_in_run
+008e3600	?GetHoldingAnimIndex@CModeCarryingWeaponStand@NCreatureMode@@MBEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008e3600	not_in_run
+008feb05	??_G?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:008feb05	not_in_run
+00982db0	??RCThingFilter_HasBuildingAsHome@@QBE_NABVCThingAICreature@@@Z	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00982db0	not_in_run
+009efff0	??_G?$CConsoleCommand@VCConsole@@@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:009efff0	not_in_run
+00a0d530	?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	pdb	symbol map P2: ref,trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00a0d530	not_in_run
+00a0d5f0	?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00a0d5f0	not_in_run
+00a2b610	??_GCMeshData@CPhysicsMeshInfo@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00a2b610	not_in_run
+00a2b6d0	??_GCMeshData@C3DMeshInfo@@UAEPAXI@Z	compiler	symbol map P1: vt; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00a2b6d0	not_in_run
+00aad110	??0CWaveLoader@@QAE@XZ	pdb	symbol map P1: ref; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00aad110	not_in_run
+00bca100	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	pdb	symbol map P1: vt,cdx; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00bca100	not_in_run
+00bddd90	?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ	pdb	symbol map P1: ref; link probe D1	A	hold:decisions_check LANE	D1	signature	address:00bddd90	not_in_run
+004e9f47	?resize@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QAEXIABVCMusicEntry@@@Z	std	caller spelling at the retail target (census reference, link probe W2); no proven map tier	A	hold:decisions_check LANE,ONE_ADDRESS	W2_caller	signature	address:004e9f47	not_in_run
+0065d750	??0CNearestBuildingWithProperty@@QAE@ABV0@@Z	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE,ONE_ADDRESS	D1	signature	address:0065d750	not_in_run
+006c4560	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE,ONE_ADDRESS	D1	signature	address:006c4560	not_in_run
+00c33100	??3@YAXPAX@Z	pdb	caller spelling at the retail target (census reference, link probe W1); no proven map tier	A	hold:decisions_check LANE,ONE_ADDRESS	W1_caller	signature	address:00c33100	not_in_run
+00c5d550	??0CFireEffectCreationSet@@QAE@XZ	pdb	symbol map P1: trk; link probe D1	A	hold:decisions_check LANE,ONE_ADDRESS	D1	signature	address:00c5d550	not_in_run
