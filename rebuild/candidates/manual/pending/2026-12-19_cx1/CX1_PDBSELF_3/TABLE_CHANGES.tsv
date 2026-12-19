@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Run_00643ea2@Sub@@QAEXXZ	00643ea2	004378e0	respell_batch CX1_PDBSELF_3: every binder of this spelling is respelt (004378e0)
+add	?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	00643ea2	004378e0	respell_batch CX1_PDBSELF_3: the PDB spelling, bound by 004378e0

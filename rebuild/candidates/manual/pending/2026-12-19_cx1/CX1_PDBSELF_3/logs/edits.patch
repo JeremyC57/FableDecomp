@@ -1,0 +1,97 @@
+diff --git a/rebuild/include/engine/CDrawMiniMap.h b/rebuild/include/engine/CDrawMiniMap.h
+index 0fb36d8c79..8ef997dd7f 100644
+--- a/rebuild/include/engine/CDrawMiniMap.h
++++ b/rebuild/include/engine/CDrawMiniMap.h
+@@ -88,6 +88,11 @@ public:
+     // UpdateMiniMapMarkers' tail jump through PDrawMiniMap (+0x160). Declaration only; no layout change.
+     void UpdateMarkers(bool);                                            // 0x00643E9A
+ #endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
++    // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,
++    // retail 0x00643EA2, between UpdateMarkers 0x00643E9A and CDrawAutoPickups::Update 0x00643EB1). Declaration only.
++    void ForceToBeNotCentered();                                         // 0x00643EA2
++#endif
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP13_DECLS
+     // HP13 opt-in (2026-11-29, RHP12-3 / RHP7-6): add-only declarations of non-virtual members, each spelled character for character in
+     // Ego_r.pdb and FableWin.pdb (the CPlayerGui MiniMap forwards at 0x00437830 / 0x00437840 / 0x00437860 / 0x00437880 / 0x004378D0 call
+@@ -156,6 +161,11 @@ public:
+ #endif
+     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
+     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
++    // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,
++    // retail 0x00643EA2, between UpdateMarkers 0x00643E9A and CDrawAutoPickups::Update 0x00643EB1). Declaration only.
++    void ForceToBeNotCentered();                                         // 0x00643EA2
++#endif
+ protected:
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_GETMINIMAP_PASS33
+ public:
+diff --git a/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378e0.cpp b/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378e0.cpp
+index 1f4e352979..090219272f 100644
+--- a/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378e0.cpp
++++ b/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004378e0.cpp
+@@ -1,12 +1,22 @@
+ // Forwarder to a member of the sub-object pointer at this+0x160. VC7.1 tail-calls
+ // Leaf: ?Run@T@@QAEXXZ
+ // a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
++// CX1 (link-first group 1): the callee 0x00643EA2 is Ego_r.pdb / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ, declared by
++// the shared engine/CDrawMiniMap.h (FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_CLASS, opt-in _FORCETOBENOTCENTERED); the +0x160 pointer is the
++// player GUI's mini-map drawer (the same-shape forwarder 0x004378C0 CPlayerGui::UpdateMiniMapMarkers reads it as PDrawMiniMap).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_CLASS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDrawMiniMap.h"
+ #pragma pack(push,1)
+-struct Sub { void Run_00643ea2(); };
+ struct T {
+     char pad[0x160];
+-    Sub* sub;
++    NPlayerGui::CDrawMiniMap* sub;
+     void Run();
+ };
+ #pragma pack(pop)
+-void T::Run() { this->sub->Run_00643ea2(); }
+\ No newline at end of file
++void T::Run() { this->sub->ForceToBeNotCentered(); }
+diff --git a/rebuild/src/compiled/00/64/CMeleeApprentice_Init_00643ea2.cpp b/rebuild/src/compiled/00/64/CMeleeApprentice_Init_00643ea2.cpp
+index 1d3f97b1c3..9b3e0aa2ec 100644
+--- a/rebuild/src/compiled/00/64/CMeleeApprentice_Init_00643ea2.cpp
++++ b/rebuild/src/compiled/00/64/CMeleeApprentice_Init_00643ea2.cpp
+@@ -1,2 +1,30 @@
+-struct S { char pad[0x144]; unsigned char b144; unsigned char b145; };
+-void __fastcall Init(S* self){ self->b145 = 0; self->b144 = 1; }
+\ No newline at end of file
++// Leaf: ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ
++// NPlayerGui::CDrawMiniMap::ForceToBeNotCentered() -- close the screen-position fade (the mini-map slides back to its corner).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00643EA2, 15 bytes: `mov byte [ecx+145h],0 ; mov byte [ecx+144h],1 ; ret` =
++//   ScreenPosFadeInOut (+0x138, CFadeInFadeOutBase) .Close(): Opening (+0x0D) = false, Closing (+0x0C) = true.
++// Name (CX1, link-first group 1): Ego_r.pdb 0x00686D8C + FableWin.pdb 0x020E0BB0 ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ; the
++//   retail run GetRingAlpha 0x00643E52, UpdateMarkers 0x00643E9A, this row, CDrawAutoPickups::Update 0x00643EB1, CDrawQuestInfo::DrawBox
++//   0x00643EB2 is the Ego_r run 0x00686D3C, 0x00686D84, 0x00686D8C, 0x00686D96, 0x00686D97. Defines of the same-class row 0x00643DE5.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CMINIMAPDISPLAY
++#define FABLE_RETAIL_CMINIMAPDISPLAY_HP26_DECLS
++#define FABLE_RETAIL_C2DBOXF
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP26_VIRTUALS
++#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/NPlayerGui_CDrawBase.h"
++#include "engine/CEnginePrimitiveHandle.h"
++#include "engine/CDrawMiniMap.h"
++namespace NPlayerGui {
++void CDrawMiniMap::ForceToBeNotCentered()
++{
++    ScreenPosFadeInOut.Opening = false;   // CFadeInFadeOutBase::Close(), written out (an inline call leaves an out-of-line copy in this object)
++    ScreenPosFadeInOut.Closing = true;
++}
++}

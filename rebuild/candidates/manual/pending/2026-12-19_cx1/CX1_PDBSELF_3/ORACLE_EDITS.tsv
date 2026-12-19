@@ -1,0 +1,2 @@
+address	field	old	new
+00643ea2	name	NScript::CQ_GuildTrainingScript::CMeleeApprentice::Init	NPlayerGui::CDrawMiniMap::ForceToBeNotCentered

@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00643ea2	?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ	pdb	Ego_r.pdb 0x00686D8C + FableWin.pdb 0x020E0BB0; address order: retail GetRingAlpha 0x00643E52, UpdateMarkers 0x00643E9A, this row, CDrawAutoPickups::Update 0x00643EB1 = Ego_r 0x00686D3C, 0x00686D84, 0x00686D8C, 0x00686D96; the body closes ScreenPosFadeInOut (+0x138); Codex CXD_C10_GameAndEngineOwners_1 re-checked	CODEX
