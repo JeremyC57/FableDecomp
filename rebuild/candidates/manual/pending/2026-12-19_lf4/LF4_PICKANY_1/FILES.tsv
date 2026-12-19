@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp	9920975bcf8a8d324ca44ffbcaee8b4b3a120cd4	16	stage/rebuild/src/compiled/00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp	replace	445de84257e06274f4e0868da1d7aa801da8f839
+rebuild/src/compiled/00/63/CTCRegionDisplay_IsDrawing_00639b70.cpp	dc063213372e595af675592ea881d6a60b0c40e0	21	stage/rebuild/src/compiled/00/63/CTCRegionDisplay_IsDrawing_00639b70.cpp	replace	323e5af9b56e00c721f7a3537d68888329d3168f

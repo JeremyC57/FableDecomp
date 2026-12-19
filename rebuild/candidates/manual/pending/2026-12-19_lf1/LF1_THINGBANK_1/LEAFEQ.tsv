@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+004c7a80	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
+004c7d90	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ

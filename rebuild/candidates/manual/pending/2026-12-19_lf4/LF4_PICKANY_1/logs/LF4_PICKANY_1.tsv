@@ -1,0 +1,6 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007660c0	LF4	respell	X_self	self_other	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	007660c0	
+00766050	LF4	respell	X_self	self_other	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	00766050	
+00702280	LF4	respell	X_self	self_other	?IsCore@CTCQuestCard@@QBE_NXZ	00702280	
+00639b70	LF4	respell	X_self	self_other	?IsDrawing@CTCRegionDisplay@@QBE_NXZ	00639b70	
+0048da30	LF4	respell	X_self	self_other	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	0048da30	

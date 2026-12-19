@@ -1,0 +1,474 @@
+diff --git a/rebuild/src/compiled/00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp b/rebuild/src/compiled/00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp
+index ac3a836669..e86ffa058e 100644
+--- a/rebuild/src/compiled/00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp
++++ b/rebuild/src/compiled/00/48/CFadeInFadeOutBase_IsOpen_0048da30.cpp
+@@ -1,21 +1,16 @@
+-// CFadeInFadeOutBase::IsOpen()
++// CFadeInFadeOutBase::IsOpen() const -- fully open: active and neither fading in (Opening) nor fading out (Closing)
++// Leaf: ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0048DA30, oracle length 28 bytes.
+-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+-//
+ // Retail bytes:  cmp byte ptr [ecx],0 ; je F ; mov al,[ecx+0Dh] ; test al,al ; jne F ; mov al,[ecx+0Ch] ; test al,al ; jne F ; mov eax,1 ; ret ; F: xor eax,eax ; ret
+ // engine/CFadeInFadeOutBase.h (PDB): +0x00 bool Active, +0x0C bool Closing, +0x0D bool Opening.
+-// Fully open = active and neither fading in (Opening) nor fading out (Closing). The result is
+-// materialised as a 32-bit 1/0 (`mov eax,1`), i.e. an int-sized boolean.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00496B10 + FableWin.pdb 0x01A688F0 ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ, the spelling all ten retail
++//   call sites bind at 0x0048DA30 (header note: 0x0048E81F ... 0x00788858); was the same test on a made-up derived view with a `long` result.
++// Form: the in-class body of engine/CFadeInFadeOutBase.h (FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN branch, as the landed caller 0x0082B7E0 includes
++//   it), emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES
++//   home", the r16 / 0x008C3510 form). 0x0082B7E0 emits the same copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN
+ #include "engine/CFadeInFadeOutBase.h"
+-
+-struct CFadeInFadeOutBase_Methods : CFadeInFadeOutBase {
+-    long IsOpen();
+-};
+-
+-long CFadeInFadeOutBase_Methods::IsOpen()
+-{
+-    if (this->Active && !this->Opening && !this->Closing)
+-        return 1;
+-    return 0;
+-}
+\ No newline at end of file
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CFadeInFadeOutBase::*IsOpenPtr)() const;
++IsOpenPtr AddressOfIsOpen() { return &CFadeInFadeOutBase::IsOpen; }
++}
+diff --git a/rebuild/src/compiled/00/63/CTCRegionDisplay_IsDrawing_00639b70.cpp b/rebuild/src/compiled/00/63/CTCRegionDisplay_IsDrawing_00639b70.cpp
+index 321c6b214c..14433c4de4 100644
+--- a/rebuild/src/compiled/00/63/CTCRegionDisplay_IsDrawing_00639b70.cpp
++++ b/rebuild/src/compiled/00/63/CTCRegionDisplay_IsDrawing_00639b70.cpp
+@@ -1,34 +1,21 @@
+-// CTCRegionDisplay::IsDrawing() -- TRUE while the region name is visible: alpha above zero and a non-empty current area name
++// CTCRegionDisplay::IsDrawing() const -- TRUE while the region name is visible: alpha above zero and a non-empty current area name
++// Leaf: ?IsDrawing@CTCRegionDisplay@@QBE_NXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00639B70, length 33 bytes.
+ // Callees: CWideString::operator!=(const wchar_t*) const @ 0x0099B150 (on CurrentAreaName, `add ecx,0Ch`), with the pooled
+ // empty wide literal L"" @ 0x0122D70C.
+-// Shape: `cmp`-free `test eax,eax ; jle` on the signed alpha, the string compare's bool tested with `test al,al ; je`, and a
+-// `long` (BOOL) result on two separate exits (`mov eax,1 ; ret` / `xor eax,eax ; ret`): `if (a && b) return 1; return 0;`.
+-// Layout = Ego_r.pdb CTCRegionDisplay (0x28): CurrentAreaName (CWideString) +0x0c, CurrentAreaNameExtra +0x10,
+-// FrameNameChanged +0x14, CurrentAlpha +0x18, LastAlpha +0x1c, DisplayTime +0x20, TimeOut / InfoDisplay / UpdateWhilePaused
+-// +0x24..+0x26. No engine header; modelled locally (wchar_t is the era typedef from <stddef.h>).
+-#include <stddef.h>
+-
+-class CWideString { public:
+-    void* m_pData;
+-    bool operator!=(const wchar_t* text) const;             // 0x0099B150
+-};
+-
+-class CTCRegionDisplay { public:
+-    virtual void v00();
+-    void*       ParentThing;                                // +0x04 (CTCBase)
+-    bool        ToBeRemoved;                                // +0x08
+-    bool        IsInGlobalUpdateTCs;                        // +0x09
+-    CWideString CurrentAreaName;                            // +0x0c
+-    CWideString CurrentAreaNameExtra;                       // +0x10
+-    long        FrameNameChanged;                           // +0x14
+-    long        CurrentAlpha;                               // +0x18
+-    long IsDrawing() const;
+-};
+-
+-long CTCRegionDisplay::IsDrawing() const
+-{
+-    if (CurrentAlpha > 0 && CurrentAreaName != L"")
+-        return 1;
+-    return 0;
+-}
+\ No newline at end of file
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00597370 + FableWin.pdb 0x01F70400 ?IsDrawing@CTCRegionDisplay@@QBE_NXZ (bool), the spelling
++//   the retail caller NPlayerGui::CDrawMiniMap::Draw 0x00648820 binds at 0x00639B70; was the same member with a made-up `long` result.
++// Form: the in-class body of engine/CTCRegionDisplay.h (FABLE_RETAIL_REGION_DRAW_PASS29 branch, as the landed caller GlobalDraw 0x00639E40
++//   includes it), emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a
++//   NODUPLICATES home", the r16 / 0x008C3510 form). 0x00639E40 emits the same copy (comdat_cmp IDENTICAL: bytes, L"" and operator!= relocations).
++#define FABLE_RETAIL_REGION_DRAW_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCREGIONDISPLAY
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCRegionDisplay.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCRegionDisplay::*IsDrawingPtr)() const;
++IsDrawingPtr AddressOfIsDrawing() { return &CTCRegionDisplay::IsDrawing; }
++}
+diff --git a/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_00702280.cpp b/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_00702280.cpp
+index dd3d986bfe..d7c0d07a91 100644
+--- a/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_00702280.cpp
++++ b/rebuild/src/compiled/00/70/CTCQuestCard_IsCore_00702280.cpp
+@@ -1,20 +1,41 @@
+-// Leaf: ?CTCQuestCard_IsCore@@YI_NPAVCTCQuestCard@@@Z
+-struct Inner {
+-    char pad[0x58];
+-    char flag;
+-};
+-class CTCQuestCard { public:
+-    char pad0[0xc];
+-    Inner* inner;   // +0xc
+-    char pad1[4];   // +0x10
+-    int  FeatIndex;   // +0x14
++// CTCQuestCard::IsCore() const -- a quest card is core when it is not a feat card (FeatIndex <= -1) and its card def's IsCore flag is set
++// Leaf: ?IsCore@CTCQuestCard@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00702280, length 22 bytes, thiscall `ret`.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00723DA0 + FableWin.pdb 0x025546A0 ?IsCore@CTCQuestCard@@QBE_NXZ; Ego_r order IsCore / IsExclusive /
++//   IsOptional / IsVignette = retail 0x00702280 / 0x007022A0 / 0x007022C0 / 0x007022E0 (engine/CTCQuestCard.h). The retail callers bind
++//   0x00702280 under this spelling. Was the free stand-in `CTCQuestCard_IsCore` over a local pad model.
++// Layout: CTCQuestCard (engine/CTCQuestCard.h, flattened default) PDef +0x0C, FeatIndex +0x14; the def's IsCore is retail
++//   +0x58 (Ego_r CQuestCardDef +0x5C: the RewardObjects vector ahead of it is 12 bytes in retail STLport, 16 in Ego_r).
++// Form: the in-class IsCore of the landed IsOptional row 0x007022C0 (same scoped-rename view of the shared header, same card-def view),
++//   emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES
++//   home", the r16 / 0x008C3510 form). 0x007022C0 expands IsCore and still emits that copy, comdat_cmp IDENTICAL to this row's.
++#define CTCQuestCard CTCQuestCardDonor
++#include "engine/CTCQuestCard.h"
++#undef CTCQuestCard
++
++class CQuestCardDef {                                     // retail view of the card def (no engine header)
++public:
++    unsigned char _pad_0x00[0x58];
++    bool          IsCore;                                 // +0x58
++    bool          IsVignette;                             // +0x59
++    bool          IsExclusive;                            // +0x5a
++    bool          MakeVignetteRouteAppearOnMinimap;       // +0x5b
+ };
+ 
+-bool __fastcall CTCQuestCard_IsCore(CTCQuestCard* self)
+-{
+-    if (self->FeatIndex <= -1) {
+-        if (self->inner->flag)
+-            return true;
++class CTCQuestCard : public CTCQuestCardDonor {
++public:
++    bool IsCore() const                                   // 0x00702280
++    {
++        if (FeatIndex <= -1) {
++            if (PeekDef()->IsCore)
++                return true;
++        }
++        return false;
+     }
+-    return false;
+-}
+\ No newline at end of file
++private:
++    const CQuestCardDef* PeekDef() const { return reinterpret_cast<const CQuestCardDef*>(PDef_Object); }  // CDefPointer::operator->
++};
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCQuestCard::*IsCorePtr)() const;
++IsCorePtr AddressOfIsCore() { return &CTCQuestCard::IsCore; }
++}
+diff --git a/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasAugmentationOfType_007660c0.cpp b/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasAugmentationOfType_007660c0.cpp
+index 815b539b44..6171b4288a 100644
+--- a/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasAugmentationOfType_007660c0.cpp
++++ b/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasAugmentationOfType_007660c0.cpp
+@@ -1,86 +1,37 @@
+-// CTCObjectAugmentations::HasAugmentationOfType(long type) const -- whether any attached augmentation def has exactly this Type
+-// Leaf: HasAugmentationOfType
++// CTCObjectAugmentations::HasAugmentationOfType(EObjectAugmentationType type) const -- whether any attached augmentation def has exactly this Type
++// Leaf: ?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007660C0, length 116 bytes (`ret 4`).
+ // Callees: CDefClassBase::GetSubDef<CAugmentationDef> @ 0x0042B248 (catalog <CAbilityDef> is a byte twin), the def's slot-1 release.
+ // Layout: PDB CTCObjectAugmentations: Augmentations +0x14 (vector<CDefPointer<CThingBaseDef const>>, one word each); CAugmentationDef
+ // Type +0x2C.
+ // Shape: `for (unsigned i = 0; i < size(); ++i)`, skip null defs, a zeroed CDefPointer<CAugmentationDef> per pass filled by GetSubDef
+ // and released by its inline dtor without a null test.
+-class CAugmentationDef;
+-class CDefClassBase { public:
+-    virtual void Destroy();
+-    virtual void Release();                     // slot 1
+-    long RefCount;                              // +0x04
+-    void ReleaseReference()
+-    {
+-        if (--RefCount == 0)
+-            Release();
+-    }
+-};
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer()
+-    {
+-        Object->ReleaseReference();
+-    }
+-    T* operator->() const { return Object; }
+-};
+-class CThingBaseDef : public CDefClassBase { public:
+-    bool GetSubDef(CDefPointer<CAugmentationDef>* out) const;   // 0x0042B248 (GetSubDef<CAugmentationDef>)
+-};
+-void* FindDef_CThingBaseDef_GetSubDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CThingBaseDef::GetSubDef(CDefPointer<CAugmentationDef>* out) const
+-{
+-    void* def = FindDef_CThingBaseDef_GetSubDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00775230 + FableWin.pdb 0x025ECCF0 ?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z, the spelling the retail callers bind at 0x007660C0
++//   (was the made-up `long` parameter view of the same member). Ego_r order HasCombinationOfAugmentations < HasAugmentationOfType = retail order.
++// Form: the body is the shared engine/CTCObjectAugmentations.h inline definition (FABLE_RETAIL_AUGMENTATION_PARTICLES branch, the prelude of
++//   the landed caller 0x007677E0), emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy
++//   identical to a NODUPLICATES home", the r16 / 0x008C3510 form). The landed callers emit the same pick-any copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_AUGMENTATION_PARTICLES
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#include "engine/CThing.h"
++#include "engine/CTCObjectAugmentations.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCObjectAugmentations::*HasAugmentationOfTypePtr)(EObjectAugmentationType) const;
++HasAugmentationOfTypePtr AddressOfHasAugmentationOfType() { return &CTCObjectAugmentations::HasAugmentationOfType; }
+ }
+-#pragma auto_inline(on)
+-class CAugmentationDef : public CDefClassBase { public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    unsigned long Name;                         // +0x28
+-    long  Type;                                 // +0x2c EObjectAugmentationType (bit mask)
+-    unsigned long InventoryGraphic;             // +0x30
+-    float DamageMultiplier;                     // +0x34
+-    float ExperienceMultiplier;                 // +0x38
+-};
+-struct CThingBaseDefPointer {                   // CDefPointer<CThingBaseDef const>, one word
+-    const CThingBaseDef* Object;
+-};
+-template<class T> struct CRetailVector {        // STLport vector<T> (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* begin() const { return _M_start; }
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    T& operator[](unsigned long n) const { return *(begin() + n); }
+-};
+-class CTCObjectAugmentations { public:
+-    virtual void v00();
+-    void* ParentThing;                          // +0x04 (CTCBase)
+-    unsigned char _base08[4];
+-    void* PDef;                                 // +0x0c CDefPointer<CObjectAugmentationsDef const>
+-    bool LoadedFromSaveGame;                    // +0x10
+-    CRetailVector<CThingBaseDefPointer> Augmentations;   // +0x14
+-    bool HasAugmentationOfType(long type) const;
+-};
+-
+-bool CTCObjectAugmentations::HasAugmentationOfType(long type) const
+-{
+-    for (unsigned long i = 0; i < Augmentations.size(); ++i) {
+-        const CThingBaseDef* def = Augmentations[i].Object;
+-        if (def) {
+-            CDefPointer<CAugmentationDef> augmentation;
+-            def->GetSubDef(&augmentation);
+-            if (augmentation->Type == type)
+-                return true;
+-        }
+-    }
+-    return false;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasCombinationOfAugmentations_00766050.cpp b/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasCombinationOfAugmentations_00766050.cpp
+index 41a057bdb4..bc17206afc 100644
+--- a/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasCombinationOfAugmentations_00766050.cpp
++++ b/rebuild/src/compiled/00/76/CTCObjectAugmentations_HasCombinationOfAugmentations_00766050.cpp
+@@ -1,86 +1,37 @@
+-// CTCObjectAugmentations::HasCombinationOfAugmentations(long typeMask) const -- whether the OR of the Type bits of every attached augmentation def covers all the requested bits
+-// Leaf: HasCombinationOfAugmentations
++// CTCObjectAugmentations::HasCombinationOfAugmentations(EObjectAugmentationType types) const -- whether the OR of the Type bits of every attached augmentation def covers all the requested bits
++// Leaf: ?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00766050, length 110 bytes (`ret 4`).
+ // Callees: CDefClassBase::GetSubDef<CAugmentationDef> @ 0x0042B248 (catalog <CAbilityDef> is a byte twin), the def's slot-1 release.
+ // Layout: PDB CTCObjectAugmentations: Augmentations +0x14 (vector<CDefPointer<CThingBaseDef const>>, one word each); CAugmentationDef
+ // Type +0x2C.
+ // Shape: `for (unsigned i = 0; i < size(); ++i)`, skip null defs, a zeroed CDefPointer<CAugmentationDef> per pass filled by GetSubDef
+ // and released by its inline dtor without a null test.
+-class CAugmentationDef;
+-class CDefClassBase { public:
+-    virtual void Destroy();
+-    virtual void Release();                     // slot 1
+-    long RefCount;                              // +0x04
+-    void ReleaseReference()
+-    {
+-        if (--RefCount == 0)
+-            Release();
+-    }
+-};
+-template<class T> class CDefPointer { public:
+-    T* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer()
+-    {
+-        Object->ReleaseReference();
+-    }
+-    T* operator->() const { return Object; }
+-};
+-class CThingBaseDef : public CDefClassBase { public:
+-    bool GetSubDef(CDefPointer<CAugmentationDef>* out) const;   // 0x0042B248 (GetSubDef<CAugmentationDef>)
+-};
+-void* FindDef_CThingBaseDef_GetSubDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-__declspec(noinline) bool CThingBaseDef::GetSubDef(CDefPointer<CAugmentationDef>* out) const
+-{
+-    void* def = FindDef_CThingBaseDef_GetSubDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x007751C0 + FableWin.pdb 0x025ECA10 ?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z, the spelling the retail callers bind at 0x00766050
++//   (was the made-up `long` parameter view of the same member). Ego_r order HasCombinationOfAugmentations < HasAugmentationOfType = retail order.
++// Form: the body is the shared engine/CTCObjectAugmentations.h inline definition (FABLE_RETAIL_AUGMENTATION_PARTICLES branch, the prelude of
++//   the landed caller 0x007677E0), emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy
++//   identical to a NODUPLICATES home", the r16 / 0x008C3510 form). The landed callers emit the same pick-any copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_AUGMENTATION_PARTICLES
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#include "engine/CThing.h"
++#include "engine/CTCObjectAugmentations.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCObjectAugmentations::*HasCombinationOfAugmentationsPtr)(EObjectAugmentationType) const;
++HasCombinationOfAugmentationsPtr AddressOfHasCombinationOfAugmentations() { return &CTCObjectAugmentations::HasCombinationOfAugmentations; }
+ }
+-#pragma auto_inline(on)
+-class CAugmentationDef : public CDefClassBase { public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    unsigned long Name;                         // +0x28
+-    long  Type;                                 // +0x2c EObjectAugmentationType (bit mask)
+-    unsigned long InventoryGraphic;             // +0x30
+-    float DamageMultiplier;                     // +0x34
+-    float ExperienceMultiplier;                 // +0x38
+-};
+-struct CThingBaseDefPointer {                   // CDefPointer<CThingBaseDef const>, one word
+-    const CThingBaseDef* Object;
+-};
+-template<class T> struct CRetailVector {        // STLport vector<T> (12 bytes)
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    T* begin() const { return _M_start; }
+-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
+-    T& operator[](unsigned long n) const { return *(begin() + n); }
+-};
+-class CTCObjectAugmentations { public:
+-    virtual void v00();
+-    void* ParentThing;                          // +0x04 (CTCBase)
+-    unsigned char _base08[4];
+-    void* PDef;                                 // +0x0c CDefPointer<CObjectAugmentationsDef const>
+-    bool LoadedFromSaveGame;                    // +0x10
+-    CRetailVector<CThingBaseDefPointer> Augmentations;   // +0x14
+-    bool HasCombinationOfAugmentations(long typeMask) const;
+-};
+-
+-bool CTCObjectAugmentations::HasCombinationOfAugmentations(long typeMask) const
+-{
+-    long combined = 0;
+-    for (unsigned long i = 0; i < Augmentations.size(); ++i) {
+-        const CThingBaseDef* def = Augmentations[i].Object;
+-        if (def) {
+-            CDefPointer<CAugmentationDef> augmentation;
+-            def->GetSubDef(&augmentation);
+-            combined |= augmentation->Type;
+-        }
+-    }
+-    return (combined & typeMask) == typeMask;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/70/CTCQuestCard_IsCore_00702280_test.cpp b/rebuild/tests/00/70/CTCQuestCard_IsCore_00702280_test.cpp
+index 30a9f88292..d5a5ddb59a 100644
+--- a/rebuild/tests/00/70/CTCQuestCard_IsCore_00702280_test.cpp
++++ b/rebuild/tests/00/70/CTCQuestCard_IsCore_00702280_test.cpp
+@@ -1,40 +1,37 @@
++// Behaviour test for 0x00702280 CTCQuestCard::IsCore: a feat card (FeatIndex > -1) is never core; otherwise the card def's IsCore
++// flag decides (host model of the card at its retail offsets: PDef +0x0C, FeatIndex +0x14; def IsCore +0x58).
+ #include <cstdio>
+-struct Inner {
++struct CQuestCardDef {
+     char pad[0x58];
+-    char flag;
++    bool IsCore;
+ };
+ class CTCQuestCard { public:
+     char pad0[0xc];
+-    Inner* inner;
++    const CQuestCardDef* PDef;
+     char pad1[4];
+-    int  FeatIndex;
+-};
+-
+-bool __fastcall CTCQuestCard_IsCore(CTCQuestCard* self)
+-{
+-    if (self->FeatIndex <= -1) {
+-        if (self->inner->flag)
+-            return true;
++    long FeatIndex;
++    bool IsCore() const
++    {
++        if (FeatIndex <= -1) {
++            if (PDef->IsCore)
++                return true;
++        }
++        return false;
+     }
+-    return false;
+-}
++};
+ 
+ int main()
+ {
+-    Inner innr; innr.flag = 1;
+-    Inner* pin = &innr;
+-    CTCQuestCard c; c.inner = pin;
+-    CTCQuestCard* pc = &c;
+-
+-    c.FeatIndex = 0;   if (CTCQuestCard_IsCore(pc)) { printf("FAIL1\n"); return 1; }
+-    c.FeatIndex = 5;   if (CTCQuestCard_IsCore(pc)) { printf("FAIL2\n"); return 1; }
++    CQuestCardDef def; def.IsCore = true;
++    CTCQuestCard c; c.PDef = &def;
+ 
+-    c.FeatIndex = -1;  if (!CTCQuestCard_IsCore(pc)) { printf("FAIL3\n"); return 1; }
+-    c.FeatIndex = -100;if (!CTCQuestCard_IsCore(pc)) { printf("FAIL4\n"); return 1; }
+-
+-    innr.flag = 0;
+-    c.FeatIndex = -1;  if (CTCQuestCard_IsCore(pc)) { printf("FAIL5\n"); return 1; }
++    c.FeatIndex = 0;    if (c.IsCore()) { printf("FAIL1\n"); return 1; }
++    c.FeatIndex = 5;    if (c.IsCore()) { printf("FAIL2\n"); return 1; }
++    c.FeatIndex = -1;   if (!c.IsCore()) { printf("FAIL3\n"); return 1; }
++    c.FeatIndex = -100; if (!c.IsCore()) { printf("FAIL4\n"); return 1; }
++    def.IsCore = false;
++    c.FeatIndex = -1;   if (c.IsCore()) { printf("FAIL5\n"); return 1; }
+ 
+     printf("OK_00702280\n");
+     return 0;
+-}
+\ No newline at end of file
++}

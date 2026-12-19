@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0048da30	?IsOpen@CFadeInFadeOutBase_Methods@@QAEJXZ	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ
+00639b70	?IsDrawing@CTCRegionDisplay@@QBEJXZ	?IsDrawing@CTCRegionDisplay@@QBE_NXZ
