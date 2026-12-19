@@ -1,0 +1,5 @@
+address	verdict
+00f09640	vtgate2 finds no RTTI for the CSpawnedFunc1 vftable (retail vftable not found); vtnortti (retail table from the binding table) is GATE2 OK, logs/vtnortti_00f09640.txt
+00d9d4f0	vtgate2 finds no RTTI for the CSpawnedFunc1 vftable (retail vftable not found); vtnortti (retail table from the binding table) is GATE2 OK, logs/vtnortti_00d9d4f0.txt
+00d169e0	vtgate2 finds no RTTI for the CSpawnedFunc1 vftable (retail vftable not found); vtnortti (retail table from the binding table) is GATE2 OK, logs/vtnortti_00d169e0.txt
+00e1f3e0	vtgate2 finds no RTTI for the CSpawnedFunc1 vftable (retail vftable not found); vtnortti (retail table from the binding table) is GATE2 OK, logs/vtnortti_00e1f3e0.txt

@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00f06370	CSpawnedFunc1<NScript::CQ_AmbushTradersScript,CScriptThing>	SuspendableProcess	Fire_CDispatcher_00f06370	_unattributed
+00d9d8f0	CSpawnedFunc1<NScript::CQ_HobbeToothContestScript,CScriptThing>	SuspendableProcess	Fire_CDispatcher_00d9d8f0	_unattributed

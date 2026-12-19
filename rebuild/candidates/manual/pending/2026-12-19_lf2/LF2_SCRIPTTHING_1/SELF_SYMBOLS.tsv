@@ -1,0 +1,6 @@
+00f09640	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CAT_BanditContact@CQ_AmbushTradersScript@NScript@@EAEXXZ
+00d9d4f0	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+00d169e0	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
+00e1f3e0	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
+00f06370	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ
+00d9d8f0	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEXXZ
