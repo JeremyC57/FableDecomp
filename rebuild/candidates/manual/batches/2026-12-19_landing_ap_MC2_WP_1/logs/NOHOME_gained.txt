@@ -1,0 +1,7 @@
+009a5b60	?Get@?$CCountedPointer@VCASoundManager@@@@QBEPAVCASoundManager@@XZ	listed: unbooked, unreached
+009a5b60	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+009a5b60	?Get@?$CCountedPointer@VCInputManager@@@@QBEPAVCInputManager@@XZ	listed: unbooked, unreached
+009a5b60	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ	listed: unbooked, unreached
+009a5b60	?GetGamma@CDisplayManager@@QBEMXZ	listed: unbooked, unreached
+009a5b60	?GetInputManager@CSystemManager@@QAEPAVCInputManager@@XZ	listed: unbooked, unreached
+009a5b60	?GetRetailSoundManager007C@CSystemManager@@QAEPAVCASoundManager@@XZ	listed: unbooked, unreached

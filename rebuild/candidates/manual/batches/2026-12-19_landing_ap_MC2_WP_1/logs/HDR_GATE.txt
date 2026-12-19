@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp: new local class Display (no shared header)
+NOTE	rebuild/tests/00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp: new local class Input (no shared header)
+NOTE	rebuild/tests/00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp: new local class Mgr (no shared header)
+NOTE	rebuild/tests/00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp: new local class Sound (no shared header)

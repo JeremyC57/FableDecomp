@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009a5b60   RELOCATION_MATCH PASS   WinProcedure
+
+WINS: 1
+  009a5b60 RELOCATION_MATCH CSystemManager::?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z

@@ -1,0 +1,8 @@
+# leaf ?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetGamma@CDisplayManager@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCInputManager@@@@QBEPAVCInputManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCASoundManager@@@@QBEPAVCASoundManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetInputManager@CSystemManager@@QAEPAVCInputManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRetailSoundManager007C@CSystemManager@@QAEPAVCASoundManager@@XZ

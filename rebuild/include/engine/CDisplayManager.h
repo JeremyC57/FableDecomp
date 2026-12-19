@@ -114,6 +114,11 @@ public:
  void SetGamma(float gamma, bool flag);                                 // 0x009BEAA0
 #endif
  bool SwapScreens();                                                    // 0x009BEEB0 ?SwapScreens@CDisplayManager@@QAE_NXZ
+#ifdef FABLE_RETAIL_CDISPLAYMANAGER_GETGAMMA
+ // Opt-in (row 0x009A5B60 CSystemManager::WinProcedure): FableWin.pdb ?GetGamma@CDisplayManager@@QBEMXZ, inline in retail
+ // (WinProcedure reads Gamma +0x2C4 in place: `mov edx,[ecx+2C4h]`). Body descriptive. No layout change.
+ float GetGamma() const { return Gamma; }
+#endif
 #ifdef FABLE_RETAIL_CDISPLAYMANAGER_BLITRENDERTARGETSURFACETOTEXTURE
  // NF98 opt-in (round 8, q11274, row 0x009BF350 itself): Ego_r.pdb 0x00B24330 / FableWin.pdb 0x0301CED0
  // ?BlitRenderTargetSurfaceToTexture@CDisplayManager@@QAEXAAVCTexture@@ABVCSurface@@@Z (public; `ret 8`). Declaration only.

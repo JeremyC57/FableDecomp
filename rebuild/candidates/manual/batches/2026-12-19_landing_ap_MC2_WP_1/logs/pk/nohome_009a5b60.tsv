@@ -1,0 +1,7 @@
+?Get@?$CCountedPointer@VCASoundManager@@@@QBEPAVCASoundManager@@XZ
+?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?Get@?$CCountedPointer@VCInputManager@@@@QBEPAVCInputManager@@XZ
+?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+?GetGamma@CDisplayManager@@QBEMXZ
+?GetInputManager@CSystemManager@@QAEPAVCInputManager@@XZ
+?GetRetailSoundManager007C@CSystemManager@@QAEPAVCASoundManager@@XZ

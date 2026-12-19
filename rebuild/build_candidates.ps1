@@ -415455,6 +415455,13 @@ $catalog = @(
         TestSource = '00/90/NCombatSequenceIsValidModules_IsTargetInLineOfSight_00905a20_test.cpp'
         PassPattern = '00905a20_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009a5b60'
+        Module = 'CSystemManager'
+        Source = '00/9a/CSystemManager_WinProcedure_009a5b60.cpp'
+        TestSource = '00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp'
+        PassPattern = '009a5b60_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

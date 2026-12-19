@@ -642,3 +642,4 @@ address	module	name	length	evidence
 0054d170	NUISystem::CFrontEndList	AddScrollingChildAndSetOffsets	1259	MC2_FEL_1: CFrontEndList vtable 0x01249224 slot 152 (0x01249484); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
 009056f0	NCombatSequenceIsValidModules	IsToFireRangedWeaponAtTarget	721	MC1_NCSEQ_2: the landed 0x008B08B0 module-table store points here; 721 bytes to the final ret, int3 padding / the next row after
 00905a20	NCombatSequenceIsValidModules	IsTargetInLineOfSight	516	MC1_NCSEQ_2: the landed 0x008B08B0 module-table store points here; 516 bytes to the final ret, int3 padding / the next row after
+009a5b60	CSystemManager	WinProcedure	1382	MC2_WP_1: the window class procedure InitWindow 0x009A64B0 registers (lpfnWndProc); Ego_r.pdb + FableWin.pdb; three switch tables to 0x009A60C6; manifest gap of the previous row; extent = ret + int3 padding to the next start

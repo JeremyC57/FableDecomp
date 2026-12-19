@@ -153,6 +153,18 @@ CDisplayManager* GetDisplayManager(){return PDisplayManager.Get();}
  bool IsApplicationActive();
  bool HasInputFocus();
 #endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_WINPROCEDURE
+private:
+ // Opt-in (row 0x009A5B60 CSystemManager::WinProcedure, the window class procedure InitWindow 0x009A64B0 registers):
+ // Ego_r.pdb / FableWin.pdb ?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z (private static __stdcall) and the private
+ // members it calls out of line: ?ActivateWindow@CSystemManager@@CIXPAV1@_N@Z 0x009A5A50, ?SetHasInputFocus@CSystemManager@@AAEX_N@Z
+ // 0x009A5A30, ?SetAsActive@CSystemManager@@AAEX_N@Z 0x009A5270. Declarations only; no layout change.
+ static long __stdcall WinProcedure(HWND hWnd, unsigned int msg, unsigned int wParam, long lParam);   // 0x009A5B60
+ static void __fastcall ActivateWindow(CSystemManager* manager, bool active);                          // 0x009A5A50
+ void SetHasInputFocus(bool focus);                                                                    // 0x009A5A30
+ void SetAsActive(bool active);                                                                        // 0x009A5270
+public:
+#endif
 #ifdef FABLE_RETAIL_CSYSTEMMANAGER_PROFILEMANAGER
 public:
  // Opt-in (wfA2, row 0x00435530 CDisplayEngine::DoRender): Ego_r.pdb ?GetProfileManager@CSystemManager@@QAEPAVCProfileManager@@XZ, inline in
