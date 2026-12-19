@@ -1,0 +1,8 @@
+start	length	name	evidence
+00aac6c0	11	CCountedPointer<CSoundEmitterLH::CActiveSound>::DeleteData	MC4_MISC_1: 11 bytes to the ret, then int3 padding to the next start
+00c3c4d0	8	CVtable_012b4f74::ReportNoResources	MC4_MISC_1: 8 bytes to the ret, then int3 padding to the next start
+00c574a0	4	CVtable_012b8ed4::LockChunk	MC4_MISC_1: 4 bytes to the ret, then int3 padding to the next start
+00c5ee30	32	CSalOutputNull::CreateBuffer	MC4_MISC_1: 32 bytes to the ret, then int3 padding to the next start
+00c5ca00	89	CSalSw2DVoice::MixChannel	MC4_MISC_1: 89 bytes to the ret, then int3 padding to the next start
+00c088c0	12	CParam_012b1b70::Visit	MC4_MISC_1: 12 bytes to the ret, then int3 padding to the next start
+00d0eba0	31	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::SuspendableProcess	MC4_MISC_1: 31 bytes to the ret, then int3 padding to the next start

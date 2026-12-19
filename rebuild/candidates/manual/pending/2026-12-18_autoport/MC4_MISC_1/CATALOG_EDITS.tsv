@@ -1,0 +1,4 @@
+address	field	old	new
+0067c490	Source	00/67/CCardDef_operator_0067c490.cpp	00/67/CBlurredAttitudesDef_operator_0067c490.cpp
+0067c490	TestSource	00/67/CCardDef_operator_0067c490_test.cpp	00/67/CBlurredAttitudesDef_operator_0067c490_test.cpp
+0067c490	Module	CCardDef	CBlurredAttitudesDef
