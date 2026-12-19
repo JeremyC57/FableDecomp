@@ -1,0 +1,8 @@
+?AddActionOnBack@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?AddActionOnBack@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?AddActionOnSelected@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?AddActionOnSelected@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z
+?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z

@@ -1,10 +1,7 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CSPELLCONTAINERLIST_H
 #define FABLE_ENGINE_NUISYSTEM_CSPELLCONTAINERLIST_H
-// NUISystem::CSpellContainerList (new, chunk 849, row 0x0041D21B NUISystem::CManager::CreateComponent allocates it): RTTI .?AVCSpellContainerList@NUISystem@@
-// with the single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv). Ego_r.pdb members (struct_layouts_egor.tsv) sit 0x30
-// lower in retail (on the retail CChangingStateComponent, sizeof 0x15c), minus 4 after each STLport vector; constructor 0x00544B70 (retail
-// `push 0x1a8 ; call operator new` in CreateComponent). Name set: Ego_r.pdb / FableWin.pdb ??0CSpellContainerList@NUISystem@@QAE@J@Z.
-// Only the constructor is declared (the factory row calls nothing else).
+// NUISystem::CSpellContainerList (new, chunk 849, row 0x0041D21B NUISystem::CManager::CreateComponent allocates it): RTTI .?AVCSpellContainerList@NUISystem@@ with the single direct base NUISystem::CChangingStateComponent at +0 (ghidra_out/rtti_bases.tsv).
+// Ego_r.pdb members (struct_layouts_egor.tsv) sit 0x30 lower in retail (on the retail CChangingStateComponent, sizeof 0x15c), minus 4 after each STLport vector; constructor 0x00544B70 (retail `push 0x1a8 ; call operator new` in CreateComponent). Name set: Ego_r.pdb / FableWin.pdb ??0CSpellContainerList@NUISystem@@QAE@J@Z.
 #include "engine/NUISystem_CChangingStateComponent.h"
 #include "stlport/fable_containers.h"
 #include "engine/C2DVector.h"
@@ -24,9 +21,12 @@ public:
     virtual void ShowSpellSelectionChild();                                         // slot 145 0x00544110
     virtual void HideSpellSelectionChild();                                         // slot 146 0x00544190
 #ifdef FABLE_RETAIL_CSPELLCONTAINERLIST_OFFSETS
-    // PDB AddChildAndSetOffsets / InitialiseOffsets; retail calls +0x24c / +0x250.
-    virtual void AddChildAndSetOffsets(CCountedPointer<CComponent>&);
+    virtual void AddChildAndSetOffsets(CCountedPointer<CComponent>&);       // PDB AddChildAndSetOffsets / InitialiseOffsets; retail calls +0x24c / +0x250.
     virtual void InitialiseOffsets(unsigned long);
+#ifdef FABLE_RETAIL_CSPELLCONTAINERLIST_NEXT_SETTERS   // MC3 opt-in: slots 149 / 150 of vtable 0x012475C4, FableWin.pdb names (Alpha also Ego_r.pdb); no layout change; comment lines above merged to keep __LINE__
+    virtual void SetNextSpellContainerAlpha(float alpha);                          // slot 149 0x005455A0
+    virtual void SetNextSpellContainerPosition(C2DVector& position);               // slot 150 0x005455B0
+#endif
 #endif
 #endif
 protected:

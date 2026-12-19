@@ -31385,3 +31385,11 @@ address	symbol	status	leaf_given
 00ca6320		LIBRARY_MATCH	?OnWaitStart@CBaseRenderer@@UAEXXZ
 00ca6330		LIBRARY_MATCH	?OnWaitEnd@CBaseRenderer@@UAEXXZ
 007a56b0	?FrameUpdate@CTCForcePushPower@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCForcePushPower@@UAEXXZ
+005498e0	?AddActionOnBack@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnBack@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+00549970	?AddActionOnSelected@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnSelected@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0054b240	?AddActionOnBack@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnBack@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0054b2d0	?AddActionOnSelected@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnSelected@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055bdf0	?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0055be80	?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005455a0	?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z
+005455b0	?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z	RELOCATION_MATCH	?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z

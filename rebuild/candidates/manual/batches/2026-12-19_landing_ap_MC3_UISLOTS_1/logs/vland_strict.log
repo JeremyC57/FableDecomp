@@ -1,0 +1,19 @@
+addr       parity           behav  name
+005498e0   RELOCATION_MATCH PASS   AddActionOnBack
+00549970   RELOCATION_MATCH PASS   AddActionOnSelected
+0054b240   RELOCATION_MATCH PASS   AddActionOnBack
+0054b2d0   RELOCATION_MATCH PASS   AddActionOnSelected
+0055bdf0   RELOCATION_MATCH PASS   AddActionOnHovered
+0055be80   RELOCATION_MATCH PASS   AddActionOnUnhovered
+005455a0   MATCH            PASS   SetNextSpellContainerAlpha
+005455b0   MATCH            PASS   SetNextSpellContainerPosition
+
+WINS: 8
+  005498e0 RELOCATION_MATCH NUISystem::CTextSlider::?AddActionOnBack@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00549970 RELOCATION_MATCH NUISystem::CTextSlider::?AddActionOnSelected@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0054b240 RELOCATION_MATCH NUISystem::CSlider::?AddActionOnBack@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0054b2d0 RELOCATION_MATCH NUISystem::CSlider::?AddActionOnSelected@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055bdf0 RELOCATION_MATCH NUISystem::CHoverable::?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0055be80 RELOCATION_MATCH NUISystem::CHoverable::?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  005455a0 MATCH NUISystem::CSpellContainerList::?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z
+  005455b0 MATCH NUISystem::CSpellContainerList::?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z

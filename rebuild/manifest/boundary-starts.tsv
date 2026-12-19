@@ -689,3 +689,11 @@ address	module	name	length	evidence
 00d16af0	NScript::CQ_BountyHuntScript	WatchForDeputy2Killed	184	MC3_NAMEFIX_1: registered by the landed CBH_GangDeputy2::Init 0x00D169E0; 184 bytes to the ret, then int3 padding / the next start
 00e1f520	NScript::CQR_EscortTraderScript	WatchForBanditDead	183	MC3_NAMEFIX_1: registered by the landed CAttackingBandit::Init 0x00E1F3E0; 183 bytes to the ret, then int3 padding / the next start
 007a56b0	CTCForcePushPower	FrameUpdate	1998	MC2_FP_1: the CTCBase::FrameUpdate override of CTCForcePushPower; Ego_r.pdb 0x007AA7A0 + FableWin.pdb 0x026BF090; 1998 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
+005498e0	NUISystem::CTextSlider	AddActionOnBack	136	MC3_UISLOTS_1: slot 68 of vtable 0x01248A8C; 136 bytes to the ret 4, then int3 padding / the next start
+00549970	NUISystem::CTextSlider	AddActionOnSelected	136	MC3_UISLOTS_1: slot 67 of vtable 0x01248A8C; 136 bytes to the ret 4, then int3 padding / the next start
+0054b240	NUISystem::CSlider	AddActionOnBack	136	MC3_UISLOTS_1: slot 68 of vtable 0x01248D04; 136 bytes to the ret 4, then int3 padding / the next start
+0054b2d0	NUISystem::CSlider	AddActionOnSelected	136	MC3_UISLOTS_1: slot 67 of vtable 0x01248D04; 136 bytes to the ret 4, then int3 padding / the next start
+0055bdf0	NUISystem::CHoverable	AddActionOnHovered	136	MC3_UISLOTS_1: slot 78 of vtable 0x0124BFB4 (and every CHoverable-derived vtable); 136 bytes to the ret 4, then int3 padding / the next start
+0055be80	NUISystem::CHoverable	AddActionOnUnhovered	136	MC3_UISLOTS_1: slot 79 of vtable 0x0124BFB4 (and every CHoverable-derived vtable); 136 bytes to the ret 4, then int3 padding / the next start
+005455a0	NUISystem::CSpellContainerList	SetNextSpellContainerAlpha	13	MC3_UISLOTS_1: slot 149 of vtable 0x012475C4; 13 bytes to the ret 4, then int3 padding / the next start
+005455b0	NUISystem::CSpellContainerList	SetNextSpellContainerPosition	24	MC3_UISLOTS_1: slot 150 of vtable 0x012475C4; 24 bytes to the ret 4, then int3 padding / the next start

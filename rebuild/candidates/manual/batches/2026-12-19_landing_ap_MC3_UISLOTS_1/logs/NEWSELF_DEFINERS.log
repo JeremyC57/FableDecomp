@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 826 landed candidate objects
+orphan check: symbol cache 826 hits, 0 compiled ($S/orphan_cache)
+  ?AddActionOnBack@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?AddActionOnBack@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 25 landed objects define or reference it, 25 not cleared
+  ?AddActionOnSelected@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?AddActionOnSelected@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 25 landed objects define or reference it, 25 not cleared
+  ?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

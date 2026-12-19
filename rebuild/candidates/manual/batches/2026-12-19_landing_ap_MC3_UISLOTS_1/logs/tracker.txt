@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	005455a0	-	->	agree_pdb	1	?SetNextSpellContainerAlpha@CSpellContainerList@NUISystem@@UAEXM@Z
+MOVE	005455b0	-	->	agree_pdb	1	?SetNextSpellContainerPosition@CSpellContainerList@NUISystem@@UAEXAAVC2DVector@@@Z
+MOVE	005498e0	-	->	agree_pdb	1	?AddActionOnBack@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	00549970	-	->	agree_pdb	1	?AddActionOnSelected@CTextSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	0054b240	-	->	agree_pdb	1	?AddActionOnBack@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	0054b2d0	-	->	agree_pdb	1	?AddActionOnSelected@CSlider@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	0055bdf0	-	->	agree_pdb	1	?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	0055be80	-	->	agree_pdb	1	?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

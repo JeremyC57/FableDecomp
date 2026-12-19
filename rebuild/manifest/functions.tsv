@@ -58818,3 +58818,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d16af0	NScript::CQ_BountyHuntScript::WatchForDeputy2Killed	NScript::CQ_BountyHuntScript	unknown	undefined	0		0			discovered	function_partition							
 00e1f520	NScript::CQR_EscortTraderScript::WatchForBanditDead	NScript::CQR_EscortTraderScript	unknown	undefined	0		0			discovered	function_partition							
 007a56b0	CTCForcePushPower::FrameUpdate	CTCForcePushPower	unknown	undefined	0		0			discovered	function_partition							
+005498e0	NUISystem::CTextSlider::AddActionOnBack	NUISystem::CTextSlider	unknown	undefined	0		0			discovered	function_partition							
+00549970	NUISystem::CTextSlider::AddActionOnSelected	NUISystem::CTextSlider	unknown	undefined	0		0			discovered	function_partition							
+0054b240	NUISystem::CSlider::AddActionOnBack	NUISystem::CSlider	unknown	undefined	0		0			discovered	function_partition							
+0054b2d0	NUISystem::CSlider::AddActionOnSelected	NUISystem::CSlider	unknown	undefined	0		0			discovered	function_partition							
+0055bdf0	NUISystem::CHoverable::AddActionOnHovered	NUISystem::CHoverable	unknown	undefined	0		0			discovered	function_partition							
+0055be80	NUISystem::CHoverable::AddActionOnUnhovered	NUISystem::CHoverable	unknown	undefined	0		0			discovered	function_partition							
+005455a0	NUISystem::CSpellContainerList::SetNextSpellContainerAlpha	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
+005455b0	NUISystem::CSpellContainerList::SetNextSpellContainerPosition	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							

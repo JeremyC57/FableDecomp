@@ -416028,6 +416028,62 @@ $catalog = @(
         TestSource = '00/7a/CTCForcePushPower_FrameUpdate_007a56b0_test.cpp'
         PassPattern = '007a56b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '005498e0'
+        Module = 'NUISystem::CTextSlider'
+        Source = '00/54/NUISystemCTextSlider_AddActionOnBack_005498e0.cpp'
+        TestSource = '00/54/NUISystemCTextSlider_AddActionOnBack_005498e0_test.cpp'
+        PassPattern = '005498e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00549970'
+        Module = 'NUISystem::CTextSlider'
+        Source = '00/54/NUISystemCTextSlider_AddActionOnSelected_00549970.cpp'
+        TestSource = '00/54/NUISystemCTextSlider_AddActionOnSelected_00549970_test.cpp'
+        PassPattern = '00549970_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0054b240'
+        Module = 'NUISystem::CSlider'
+        Source = '00/54/NUISystemCSlider_AddActionOnBack_0054b240.cpp'
+        TestSource = '00/54/NUISystemCSlider_AddActionOnBack_0054b240_test.cpp'
+        PassPattern = '0054b240_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0054b2d0'
+        Module = 'NUISystem::CSlider'
+        Source = '00/54/NUISystemCSlider_AddActionOnSelected_0054b2d0.cpp'
+        TestSource = '00/54/NUISystemCSlider_AddActionOnSelected_0054b2d0_test.cpp'
+        PassPattern = '0054b2d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0055bdf0'
+        Module = 'NUISystem::CHoverable'
+        Source = '00/55/NUISystemCHoverable_AddActionOnHovered_0055bdf0.cpp'
+        TestSource = '00/55/NUISystemCHoverable_AddActionOnHovered_0055bdf0_test.cpp'
+        PassPattern = '0055bdf0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0055be80'
+        Module = 'NUISystem::CHoverable'
+        Source = '00/55/NUISystemCHoverable_AddActionOnUnhovered_0055be80.cpp'
+        TestSource = '00/55/NUISystemCHoverable_AddActionOnUnhovered_0055be80_test.cpp'
+        PassPattern = '0055be80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005455a0'
+        Module = 'NUISystem::CSpellContainerList'
+        Source = '00/54/NUISystemCSpellContainerList_SetNextSpellContainerAlpha_005455a0.cpp'
+        TestSource = '00/54/NUISystemCSpellContainerList_SetNextSpellContainerAlpha_005455a0_test.cpp'
+        PassPattern = '005455a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005455b0'
+        Module = 'NUISystem::CSpellContainerList'
+        Source = '00/54/NUISystemCSpellContainerList_SetNextSpellContainerPosition_005455b0.cpp'
+        TestSource = '00/54/NUISystemCSpellContainerList_SetNextSpellContainerPosition_005455b0_test.cpp'
+        PassPattern = '005455b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
