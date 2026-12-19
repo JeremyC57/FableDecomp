@@ -1871,3 +1871,7 @@ against CODAApi.lib, or stay compiled C++?
 - Open lead: the retail OnHit vtable slot is +0x104 against +0x110 in both PDB builds, so retail's headers or inline bodies differed from
   the PDB revision. Removing the willable test (line 250) also puts the lea first, so that test's inline body is the likeliest place.
   Notes: the scratch hold file HOLD_007a4660.md (not in the repo).
+- **Resolved later the same day (MCHd, landed 96c388c7ff):** the willable test is an ordinary out-of-line call, so that lead was wrong.
+  The cause was the spelling of two inlines between the test and the setter, C3DVector::Normalise and GFFastOneOverSqrt. Written as the
+  FableWin donor's text (0x01ACDFD0 / 0x01ACE0A0) through existing C3DVector.h opt-ins, the row is RELOCATION_MATCH. Other opt-in sets
+  also match; the donor-text set was chosen because it has direct evidence (coordinator ruling in the kit README).
