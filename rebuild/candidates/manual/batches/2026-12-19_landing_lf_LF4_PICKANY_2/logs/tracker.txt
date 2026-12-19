@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	004c7930	split_fixable	->	agree_pdb	1	?IsLevelLess@CThing@@QBE_NXZ
+MOVE	00548690	split_fixable	->	agree_pdb	1	?IsCameraResetting@CUserProfileManager@@QBE_NXZ
+MOVE	006cf900	split_fixable	->	agree_pdb	1	?IsInLoveWithHero@CTCWife@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

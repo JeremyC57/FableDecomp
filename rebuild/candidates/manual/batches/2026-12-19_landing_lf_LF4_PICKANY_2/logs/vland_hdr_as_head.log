@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004c7930   MATCH            PASS   IsLevelLess
+006cf900   RELOCATION_MATCH PASS   IsInLoveWithHero
+
+WINS: 2
+  004c7930 MATCH CThing::?IsLevelLess@CThing@@QBE_NXZ
+  006cf900 RELOCATION_MATCH CTCWife::?IsInLoveWithHero@CTCWife@@QBE_NXZ

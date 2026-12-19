@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 6107 landed candidate objects
+orphan check: symbol cache 6107 hits, 0 compiled ($S/orphan_cache)
+  ?IsBlocking@CTCCombat@@QBE_NXZ: 8 landed objects define or reference it, 8 not cleared
+  ?IsCameraResetting@CUserProfileManager@@QBE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsInLoveWithHero@CTCWife@@QBE_NXZ: 5 landed objects define or reference it, 5 not cleared
+  ?IsLevelLess@CThing@@QBE_NXZ: 20 landed objects define or reference it, 20 not cleared

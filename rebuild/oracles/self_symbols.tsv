@@ -2658,7 +2658,7 @@ address	symbol	status	leaf_given
 004c7820	?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	MATCH	SendMessageW
 004c7880	?SetAsGameStatePersisted@CThing@@QAEX_N@Z	MATCH	SetAsGameStatePersisted
 004c78f0	?IsRenderedThisFrame@CThing@@QBE_NXZ	MATCH	?IsRenderedThisFrame@CThing@@QBE_NXZ
-004c7930	?CThing_IsLevelLess@@YI_NPBVCThing@@@Z	MATCH	IsLevelLess
+004c7930	?IsLevelLess@CThing@@QBE_NXZ	MATCH	?IsLevelLess@CThing@@QBE_NXZ
 004c7950	?GetPhysPos@CThing@@QBE?AVC3DVector@@XZ	MATCH	GetPhysPos
 004c7a80	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ	RELOCATION_MATCH	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
 004c7aa0	?GetWorld@CThing@@IAEAAVCWorld@@XZ	RELOCATION_MATCH	?GetWorld@CThing@@IAEAAVCWorld@@XZ
@@ -4696,7 +4696,7 @@ address	symbol	status	leaf_given
 00548630	?fn_00548630@@YIDPAD@Z	MATCH	IsCameraResetting
 00548650	?fn_00548650@@YIDPAD@Z	MATCH	IsCameraResetting
 00548670	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
-00548690	?fn_00548690@@YIDPAD@Z	MATCH	IsCameraResetting
+00548690	?IsCameraResetting@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraResetting@CUserProfileManager@@QBE_NXZ
 005486d0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PBVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
 005486f0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
 00548710	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ
@@ -8353,7 +8353,7 @@ address	symbol	status	leaf_given
 006cf480	?InitWifeAtEndOfMarriageFrescoEndFadeIn@CTCWife@@QAEXXZ	RELOCATION_MATCH	InitWifeAtEndOfMarriageFrescoEndFadeIn
 006cf810	?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	RELOCATION_MATCH	IsCourtableAndNotBlockingIt
 006cf890	?IsCourtingHero@CTCWife@@QBE_NXZ	RELOCATION_MATCH	IsCourtingHero
-006cf900	?IsInLoveWithHero@CTCWife@@QAEHXZ	RELOCATION_MATCH	IsInLoveWithHero
+006cf900	?IsInLoveWithHero@CTCWife@@QBE_NXZ	RELOCATION_MATCH	?IsInLoveWithHero@CTCWife@@QBE_NXZ
 006cf920	?HaveSex@CTCWife@@QAEXXZ	RELOCATION_MATCH	HaveSex
 006cfec0	?IsWillingToMarry@CTCWife@@QBE_NXZ	RELOCATION_MATCH	IsWillingToMarry
 006d0590	?GetGreetConfirmationText@CTCWife@@QBE_NAAVCWideString@@@Z	RELOCATION_MATCH	GetGreetConfirmationText
@@ -31550,3 +31550,4 @@ address	symbol	status	leaf_given
 009f9d50	?IsBusy@CTexture@@QBE_NXZ	RELOCATION_MATCH	?IsBusy@CTexture@@QBE_NXZ
 005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	RELOCATION_MATCH	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
 0055a3d0	?Initialise@CDraggable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CDraggable@NUISystem@@UAEXXZ
+007331e0	?IsBlocking@CTCCombat@@QBE_NXZ	RELOCATION_MATCH	?IsBlocking@CTCCombat@@QBE_NXZ

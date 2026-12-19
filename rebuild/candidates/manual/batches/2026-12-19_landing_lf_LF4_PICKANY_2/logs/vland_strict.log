@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00548690   MATCH            PASS   IsCameraResetting
+007331e0   MATCH            PASS   IsBlocking
+
+WINS: 2
+  00548690 MATCH CUserProfileManager::?IsCameraResetting@CUserProfileManager@@QBE_NXZ
+  007331e0 MATCH _global::?IsBlocking@CTCCombat@@QBE_NXZ

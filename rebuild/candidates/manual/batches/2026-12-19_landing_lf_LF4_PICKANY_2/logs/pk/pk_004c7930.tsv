@@ -1,0 +1,5 @@
+# leaf ?IsLevelLess@CThing@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCThingBaseDef@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?AddressOfIsLevelLess@?A0x677d6b5e@@YAP8CThing@@BE_NXZXZ

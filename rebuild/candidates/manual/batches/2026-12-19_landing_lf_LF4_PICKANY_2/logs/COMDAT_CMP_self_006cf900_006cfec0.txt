@@ -1,0 +1,7 @@
+selection	2	2	same
+size	29	29	same
+value	0	0	same
+bytes	6ecc57846c08f0d66145de5ebde43082ffe4901f	6ecc57846c08f0d66145de5ebde43082ffe4901f	same
+relocs	1	1	same
+  reloc	+4	type 20	?IsCourtingHero@CTCWife@@QBE_NXZ
+IDENTICAL

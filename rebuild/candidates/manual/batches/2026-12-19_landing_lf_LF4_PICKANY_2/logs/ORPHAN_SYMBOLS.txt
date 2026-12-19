@@ -1,0 +1,3 @@
+?CThing_IsLevelLess@@YI_NPBVCThing@@@Z	004c7930
+?IsInLoveWithHero@CTCWife@@QAEHXZ	006cf900
+?fn_00548690@@YIDPAD@Z	00548690

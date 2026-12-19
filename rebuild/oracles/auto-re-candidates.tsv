@@ -9398,7 +9398,7 @@ address	name	length	bytes
 00625930	CTCQuickAccessMenu::IsActive	4	8a410cc3
 00625940	CTCQuickAccessMenu::IsQuitting	4	8a411cc3
 006925a0	CCreatureActionBase::HasPerformedAction	4	8a4162c3
-007331e0	_global::GetMember_byte0x63_007331e0	4	8a4163c3
+007331e0	CTCCombat::IsBlocking	4	8a4163c3
 00744430	CTCPerceiveThing::IsAwarenessOfThingDirect	4	8a4130c3
 0074db70	CCreatureAction_RiseUp::IsToFaceTargetAtStart	7	8a8114010000c3
 0074dce0	CCreatureAction_UndeadRiseUp::IsToEvadeAllHits	7	8a8118010000c3

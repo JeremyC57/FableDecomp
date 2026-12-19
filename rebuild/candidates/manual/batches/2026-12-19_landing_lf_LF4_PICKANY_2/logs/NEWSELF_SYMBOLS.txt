@@ -1,0 +1,4 @@
+?IsBlocking@CTCCombat@@QBE_NXZ
+?IsCameraResetting@CUserProfileManager@@QBE_NXZ
+?IsInLoveWithHero@CTCWife@@QBE_NXZ
+?IsLevelLess@CThing@@QBE_NXZ
