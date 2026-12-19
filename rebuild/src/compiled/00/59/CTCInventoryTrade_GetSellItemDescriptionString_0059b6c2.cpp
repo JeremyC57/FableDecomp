@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059B6C2, 6 bytes: mov eax,0013B8B7Ch ; ret
 // Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetSellItemDescriptionString@CTCInventoryTrade@@SIABVCCharString@@XZ (public static); Ego_r places
 //   the six string getters 6 bytes apart in this order, as retail 0x0059B6BC..0x0059B6DA; the landed caller 0x0041E6D3 binds this spelling here.
-//   Was the shared stand-in ?AddChildPrimitive@@YIHXZ (31 rows, a strong duplicate).
+//   Was the shared stand-in `AddChildPrimitive` (31 rows, a strong duplicate).
 // Fidelity: the string object lives in the trade TU's anonymous namespace (staticinit row of SELL_ITEM_DESC_STRING), which this row cannot name,
 //   so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
 #define FABLE_RETAIL_CCHARSTRING
