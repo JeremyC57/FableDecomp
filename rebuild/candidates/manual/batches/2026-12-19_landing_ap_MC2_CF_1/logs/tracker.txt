@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00cf0d20	-	->	agree_pdb	1	?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+MOVE	00cf4ec0	-	->	agree_pdb	1	?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

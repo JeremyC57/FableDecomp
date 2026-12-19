@@ -31499,3 +31499,5 @@ address	symbol	status	leaf_given
 00c5daa0	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	RELOCATION_MATCH	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
 00401377		LIBRARY_MATCH	__setargv
 009a52c0	?OnPostDeviceReset@CSystemManager@@QAE_NXZ	RELOCATION_MATCH	?OnPostDeviceReset@CSystemManager@@QAE_NXZ
+00cf4ec0	?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+00cf0d20	?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ

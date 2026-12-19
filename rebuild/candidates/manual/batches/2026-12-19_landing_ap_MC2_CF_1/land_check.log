@@ -1,0 +1,83 @@
+[step 0] 05:57:54 +1s
+[step 0b] 05:58:08 +15s
+[step 0e] 05:58:15 +22s
+header snapshot: 32 staged sources / tests (4 new); HDR_AS_HEAD 0 rows
+[step 1] 05:58:15 +22s
+include_gate: 28 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 0 src/compiled include(s) checked in 34 file(s)
+placeholder_gate: 32 staged files, 0 new placeholder identifiers
+[step 1e] 05:58:35 +42s
+header policy: 32 staged sources / tests, 0 gained warnings, 60 notes (HDR_GATE.txt)
+[step 1b] 05:58:36 +43s
+catalog edits 0
+oracle edits 0
+rows: 2; owners: 15
+[step 2] 05:58:36 +43s
+catalog 2 manifest 0 oracle 2
+bounds added 2
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 3] 05:58:38 +45s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 2 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 1029, now 1029; widened or new 0
+respelt selves 2; descriptive lines left on an old spelling 0
+[step 3d] 05:58:38 +45s
+orphan check: 0 symbols lose their last address
+[step 3b] 05:58:39 +46s
+# residual binders: 0
+[step 4] 05:58:39 +46s
+regrade 17 / 17 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4b] 05:59:24 +91s
+[step 4w] 05:59:24 +91s
+datum witnesses: none
+[step 4p] 05:59:25 +92s
+einit proc anchors: none; einit thunks: none
+[step 5] 05:59:25 +92s
+00cf4ec0 no-home pick-any copies gained 12: booked and graded EQ 1, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 4)
+00cf0d20 no-home pick-any copies gained 12: booked and graded EQ 1, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 4)
+00cf0c40 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 4)
+00cf0d00 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 4)
+00cf0ce0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cf4df0 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 4)
+00cf4ea0 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 4)
+00cf4e90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00cdf120 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00d99e40 no-home debt copy changed: ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+00d99e40 no-home pick-any copies gained 6: booked and graded EQ 1, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 2)
+00d9c560 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 2)
+00d9e190 no-home debt copy changed: ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+00d9e190 no-home pick-any copies gained 6: booked and graded EQ 1, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 2)
+00d9c680 no-home pick-any copies gained 8: booked and graded EQ 1, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 2)
+00d9a160 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d9e1e0 no-home pick-any copies gained 5: booked and graded EQ 1, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 2)
+00d9c600 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00d9c660 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 2)
+pk_all EQ 277 NOADDR 156 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+no-home pick-any copies gained: 0 stopping, 83 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 06:00:10 +137s
+vtgate2: 12 objects with a vftable, 0 OK, 12 as recorded in VT_ACCEPT.tsv
+[step 6b] 06:00:35 +162s
+new-self definers (N4_TOOLS3): 11 landed objects outside the kit define 1 of the 9 new selves (orphan cache census)
+strong-definition pre-check: 17 row objects, 216 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 11 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 13 new selves (0 homes define no copy, 0 anonymous-namespace), 519 candidate objects read (311 landed compiled, 0 not compilable), 113 define the self: 113 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 06:05:41 +468s
+option S: the row link drops the parent objects 
+link: 2 row objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; definers alone: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols 0 v 0, new 0
+[step 7c] 06:05:42 +469s
+[step 7d] 06:05:43 +470s
+[step 7b] 06:05:43 +470s
+owner link: 15 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=10; LNK2005 symbols or definers gained 0
+[step 8] 06:05:44 +471s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 06:05:58 +485s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 2
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 2
+RESERVED marked 2
+[step 10] 06:05:58 +485s
+[step end] 06:05:58 +485s
+steps (s): 0=14 0b=7 0e=0 1=20 1e=1 1b=0 2=2 3=0 3d=1 3b=0 4=45 4b=0 4w=1 4p=0 5=45 6=25 6b=306 7=1 7c=1 7d=0 7b=1 8=14 9=0 10=0 total=485
+KIT_MC2_CF_1_GATES_PASS

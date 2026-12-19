@@ -1,5 +1,9 @@
 // NScript::CQ_HobbeToothContestScript::CQ_HobbeToothContestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script constructor: CScriptBase, the level-script Game / MasterScriptData pointers, the own vtable, then the WhisperCommentTimer timer registered with the script interface
 // Leaf: ??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+// Inline-budget: the wait-loop exit expands the movie destructor and calls its pointer release.
+// The poll after the loop exits the pause guard before calling the complete movie destructor.
+// One depth-zero return inside the shared class preserves this split. The labels are inferred.
+// Flags: /O2 /Oy /W3
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D99E40, 49 bytes (64 with int3 padding), thiscall `ret 8`.
@@ -11,38 +15,49 @@
 // Callees: CScriptBase::CScriptBase 0x00CB8110 (??0CScriptBase@@QAE@XZ), the script interface's RegisterTimer (slot 87, +0x15C)
 //   through the global interface pointer 0x0143E8F8 (catalog ?pDSTGame@@3PAUCGameScriptInterface@@A, reused).
 // Model: Ego_r.pdb CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} (retail +0x40 / +0x44), CTimer
-//   {long TimerIndex} with an inline constructor; local classes -- Review at landing.
-class CScriptDataBase;
-class CGameScriptInterfaceBase;
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+//   {long TimerIndex} with an inline constructor; the shared class model in engine/CQ_HobbeToothContestScript.h. (pass33 respell, 2026-12-19)
+#define FABLE_RETAIL_ORCHARD_FARMER_MAIN_PASS33
+#define FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CQ_HOBBETOOTHCONTESTSCRIPT_ORCHARD_FARMER
+#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/TRetVoid.h"
+#include "engine/EHeroAbility.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#include "engine/EScriptAIPriority.h"
+#undef FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#include "engine/fable_script_animation_defaults.h"
+#include "engine/fable_script_distance.h"
+#include <stdlib.h>
 
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
 #include "engine/CTimer.h"
-inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#include "engine/CLevelScriptBase.h"
-
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_HobbeToothContestScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    CQ_HobbeToothContestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
-    virtual ~CQ_HobbeToothContestScript();
-    unsigned char _members[0x60 - 0x48];           // POD members up to the timer
-    CTimer        WhisperCommentTimer;                            // +0x60
-};
-
-CQ_HobbeToothContestScript::CQ_HobbeToothContestScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
-    : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)
+#include "engine/CQ_HobbeToothContestScript.h"
+// Fidelity: scaffolding, not retail. Addresses of the registered quest and its actual farmer factory.
+namespace {
+typedef NScript::CQ_HobbeToothContestScript Quest;
+typedef CScriptBase* (FABLE_FASTCALL *QuestFactory)(CScriptDataBase*, CGameScriptInterfaceBase&);
+QuestFactory QuestFactoryAddress()
 {
+    return &Quest::Alloc;
+}
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *Factory)(Quest&, CScriptDataBase*, const CScriptThing&);
+Factory FarmerFactory()
+{
+    return &Quest::COrchardFarmFarmer::Alloc;
 }
 }

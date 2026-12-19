@@ -1,0 +1,6 @@
+# leaf ?Alloc@CQ_HobbeToothContestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+NEQ	NEQ	00d9e1e0	c	pickany	30	40	n	y	??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z

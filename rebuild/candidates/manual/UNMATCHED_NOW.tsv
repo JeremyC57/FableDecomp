@@ -109,8 +109,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c724f0	FUN_00c724f0	parked (in the pool)	not graded / unknown	UNMATCHED: parked (added 2026-12-01: unlanded known function missing from this list)		boundary	32			
 00c75050	CQ_GuildTrainingSkillScript_InitializePrimeHashTables	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00c755b0	CQ_GuildTrainingSkillScript_InitializeSkillSlots	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	192			
-00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2821v2755)	gapscan	2768			
-00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	parked (in the pool)	differs	UNMATCHED: parked (2026-11-22: terminal (A) by advisor ruling, owner-delegated: proven per-callee inline tie; forced oracle RELOCATION_MATCH, stock best DIFFER(6180v6164); reopens only on a FableWin read of line 887: pending/2026-11-22_auth16/00cf4ec0/TERMINAL.md)	DIFFER(6244v6164)	gapscan	6176			
 00d07e50	NScript::CQ_BanditCampBossBattleScript::CCampHostage::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2016v2068)	original	2080			
 00d21040	NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2742v2758)	gapscan	2768			
 00d24a40	NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2440v2403)	gapscan	2416			

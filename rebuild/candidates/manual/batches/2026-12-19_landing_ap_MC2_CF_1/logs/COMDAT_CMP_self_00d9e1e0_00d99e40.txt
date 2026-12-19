@@ -1,0 +1,9 @@
+selection	2	2	same
+size	51	51	same
+value	0	0	same
+bytes	ed6db3d080a2a046fbce2a418eb5948a1002103a	ed6db3d080a2a046fbce2a418eb5948a1002103a	same
+relocs	3	3	same
+  reloc	+4	type 20	??0CScriptBase@@QAE@XZ
+  reloc	+18	type 6	??_7CQ_HobbeToothContestScript@NScript@@6B@
+  reloc	+1e	type 6	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+IDENTICAL

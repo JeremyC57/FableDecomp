@@ -416798,6 +416798,20 @@ $catalog = @(
         TestSource = '00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0_test.cpp'
         PassPattern = '00c5daa0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cf4ec0'
+        Module = 'NScript::CQ_ArenaHoldingScriptScript::CFanMarker'
+        Source = '00/cf/NScriptCQArenaHoldingScriptScriptCFanMarker_Main_00cf4ec0.cpp'
+        TestSource = '00/cf/NScriptCQArenaHoldingScriptScriptCFanMarker_Main_00cf4ec0_test.cpp'
+        PassPattern = '00cf4ec0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cf0d20'
+        Module = 'NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2'
+        Source = '00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard2_Main_00cf0d20.cpp'
+        TestSource = '00/cf/NScriptCQArenaHoldingScriptScriptCEntranceGuard2_Main_00cf0d20_test.cpp'
+        PassPattern = '00cf0d20_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

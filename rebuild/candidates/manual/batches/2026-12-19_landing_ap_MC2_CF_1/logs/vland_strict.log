@@ -1,0 +1,37 @@
+addr       parity           behav  name
+00cf4ec0   RELOCATION_MATCH PASS   Main
+00cf0d20   RELOCATION_MATCH PASS   Main
+00cf0c40   RELOCATION_MATCH PASS   Alloc
+00cf0d00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cf0ce0   MATCH            PASS   GetParentScript
+00cf4df0   RELOCATION_MATCH PASS   Alloc
+00cf4ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cf4e90   MATCH            PASS   GetParentScript
+00cdf120   MATCH            PASS   operator()
+00d99e40   RELOCATION_MATCH PASS   CQ_HobbeToothContestScript
+00d9c560   RELOCATION_MATCH PASS   Alloc
+00d9e190   RELOCATION_MATCH PASS   Alloc
+00d9c680   RELOCATION_MATCH PASS   Main
+00d9a160   RELOCATION_MATCH PASS   OnPersist
+00d9e1e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9c600   MATCH            PASS   GetParentScript
+00d9c660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 17
+  00cf4ec0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+  00cf0d20 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+  00cf0c40 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cf0d00 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::??_GCEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+  00cf0ce0 MATCH NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::?GetParentScript@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+  00cf4df0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cf4ea0 RELOCATION_MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::??_GCFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+  00cf4e90 MATCH NScript::CQ_ArenaHoldingScriptScript::CFanMarker::?GetParentScript@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+  00cdf120 MATCH NScript::CIsThingAlive::??RCIsThingAlive@NScript@@UBE_NXZ
+  00d99e40 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d9c560 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d9e190 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::?Alloc@CQ_HobbeToothContestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d9c680 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+  00d9a160 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::?OnPersist@CQ_HobbeToothContestScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00d9e1e0 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9c600 MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::?GetParentScript@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d9c660 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z

@@ -1,5 +1,9 @@
 // NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Alloc(CQ_ArenaHoldingScriptScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory of the "FanMarker" binding: new CFanMarker(parent, data, me) (CEntityScriptBase(*parent.Game, me), ParentClass = &parent, PMasterData = data) handed to a fresh CCountedPointer<CEntityScriptBase>
 // Leaf: ?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+// Inline-budget: call the CScriptThing copy from the entity factories and expand
+// it at Guard +df. Use the shared scripted constructor and Orchard release.
+// Farmer's scoped cold return retains the call to the complete movie cleanup.
+// Flags: /O2 /Oy /W3
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Spellings unified: 00cdee00: ?Destroy_00cdee00@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CF4DF0, 145 bytes (+ int3 padding), static `__fastcall` (hidden result
 //   pointer ecx, parent edx, data and me on the stack), `ret 8`, returns the result pointer.
@@ -15,51 +19,69 @@
 // Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body;
 //   STLport-free counted pointer ctor: Data first, the null test on the argument, the 12-byte {1, deleter, Data} block
 //   read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
+#define FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
+#define FABLE_RETAIL_SCRIPT_RESOURCE_BASE_EXPAND_PASS31
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
 
-void __fastcall Destroy_00cdee00(void* object);        // 0x00CDEE00 (catalog name; the CEntityScriptBase deleter)
-
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BATTLE_MINION_MEMBERS
 #include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+#undef FABLE_RETAIL_BATTLE_MINION_MEMBERS
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
 #include "engine/CEntityScriptBase.h"
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#define FABLE_RETAIL_CISTHINGALIVE_BANDIT_OWNERS_PASS27
+#include "engine/CIsThingAlive.h"
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR
+#include "engine/CScriptGameResourceObjectBase.h"
+#define FABLE_RETAIL_BATTLE_MINION_MEMBERS
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#undef FABLE_RETAIL_BATTLE_MINION_MEMBERS
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_PHASE1_GUARD_PASS29
+#include "engine/EScriptAIPriority.h"
+#include "engine/EHeroAbility.h"
+#include "engine/fable_script_distance.h"
+#include "engine/TRetVoid.h"
 
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
+#include "engine/fable_script_animation_defaults.h"
+#define FABLE_RETAIL_CQ_ARENAHOLDINGSCRIPTSCRIPT_ENTRANCEGUARD2_INLINE
 
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_ArenaHoldingScriptScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CFanMarker : public CEntityScriptBase {
-    public:
-        CQ_ArenaHoldingScriptScript* ParentClass;       // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-
-        CFanMarker(CQ_ArenaHoldingScriptScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        virtual ~CFanMarker();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_ArenaHoldingScriptScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_ArenaHoldingScriptScript::CFanMarker::Alloc(CQ_ArenaHoldingScriptScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CFanMarker(parent, data, me));
-}
+#define FABLE_RETAIL_CQ_ARENAHOLDINGSCRIPTSCRIPT_FANMARKER
+#define FABLE_RETAIL_ARENA_FAN_MAIN_PASS33
+#define FABLE_RETAIL_CQ_HOBBETOOTHCONTESTSCRIPT_ORCHARD_FARMER
+#include "engine/CTimer.h"
+#include <stdlib.h>
+#define FABLE_RETAIL_ORCHARD_FARMER_MAIN_PASS33
+#include "engine/CQ_ArenaHoldingScriptScript.h"
+#include "engine/CQ_HobbeToothContestScript.h"
+// Fidelity: scaffolding, not retail. The four registered factories are group members.
+namespace {
+typedef NScript::CQ_ArenaHoldingScriptScript Arena;
+typedef NScript::CQ_HobbeToothContestScript Quest;
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *ArenaFactory)(Arena&, CScriptDataBase*, const CScriptThing&);
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *FarmerFactory)(Quest&, CScriptDataBase*, const CScriptThing&);
+typedef CScriptBase* (FABLE_FASTCALL *QuestFactory)(CScriptDataBase*, CGameScriptInterfaceBase&);
+ArenaFactory ReferenceEntranceGuard2() { return &Arena::CEntranceGuard2::Alloc; }
+ArenaFactory ReferenceFanMarker() { return &Arena::CFanMarker::Alloc; }
+QuestFactory QuestFactoryAddress() { return &Quest::Alloc; }
+FarmerFactory FarmerFactoryAddress() { return &Quest::COrchardFarmFarmer::Alloc; }
 }

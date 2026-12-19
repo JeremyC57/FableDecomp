@@ -1,0 +1,13 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: operator ??RCIsThingAlive@NScript@@UBE_NXZ: 634 class-token rows, 426 define or spell it (preprocessed text)
+orphan check: 471 landed candidate objects
+orphan check: symbol cache 471 hits, 0 compiled ($S/orphan_cache)
+  ??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCIsThingAlive@NScript@@UBE_NXZ: 212 landed objects define or reference it, 212 not cleared
+  ?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CQ_HobbeToothContestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
