@@ -1,0 +1,2 @@
+old	new	address	note
+?Reset@CCountedPointer_006174f0@@QAEXPAX@Z	?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	00618660	the self (respell_batch)

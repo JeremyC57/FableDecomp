@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00618660	?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	pdb	FableWin.pdb 0x020B48C0 ?Reset@?$CCountedPointer@V?$vector@_KV?$allocator@_K@std@@@std@@@@QAEXPAV?$vector@_KV?$allocator@_K@std@@@std@@@Z (one PDB set); retail call sites 0x006068A7, 0x00618D90 bind 0x00618660	C

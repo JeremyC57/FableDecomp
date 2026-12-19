@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+007222f0	007222f0	?Reset@CCountedPointer_007222b0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z	objeq_rename and leafeq fail: OBJEQ_RENAME FAIL (1 map lines, 3 sections, 6 symbols)

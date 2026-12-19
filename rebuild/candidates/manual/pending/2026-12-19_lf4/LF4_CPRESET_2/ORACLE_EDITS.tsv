@@ -1,0 +1,2 @@
+address	field	old	new
+007222f0	name	CCountedPointer_007222b0::Reset	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::Reset
