@@ -1,0 +1,2 @@
+start	length	name	evidence
+00ed3370	1584	NScript::CV_SingingStonesScript::CSingingStone::Main	MC2_SS_1: CSingingStone vtable 0x012F2C1C slot 1; Ego_r.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
