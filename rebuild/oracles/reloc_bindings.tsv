@@ -5079,7 +5079,6 @@ __CIpow	00bfeb40	00c40e50
 ?gResourceManager@@3PAUCResourceManager@@A	0143bb5c	00c43ec0
 ?Enqueue@CircularQueue@@QAE_NPAUCSoundBuffer@@_K@Z	00c44460	00c43f80
 ?g_ErrorState@@3UCErrorState@@A	0143bb58	00c44360
-?FreeBlock_00c3c370@@YAXPAX@Z	00c3c370	00c44550
 ??0CAIStateGroup_CreatureUseCoverBase_00c42d60@@QAE@XZ	00c42d60	00c44580
 ??_7CAIStateGroup_Derived_00c44580@@6B@	012b7b88	00c44580
 ??_7CVtable_012b7bbc@@6B@	012b7bbc	00c44da0
@@ -5216,7 +5215,6 @@ __imp__FreeLibrary@4	0143fe3c	00c56370
 ?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	00c59c60	00c59fc0
 ??_7CCriticalSectionOwner_012B8FC8@@6B@	012b8fc8	00c5d570
 ??_7CVtable_012b8fc8@@6B@	012b8fc8	00c5d5b0
-?FreeAudioBlock@@YAXPAX@Z	00c3c370	00c5d610
 __imp__waveOutClose@4	01440494	00c5d610
 __imp__waveOutReset@4	0144048c	00c5d610
 __imp__waveOutUnprepareHeader@12	01440490	00c5d610
@@ -5778,8 +5776,8 @@ __aullshr	00bfecf0	00779340
 ??_7CTCCameraPointScriptedSpline@@6B@	0126a0bc	0075dd10
 ?GetSubDef@CDefClassBase@@QAE_NAAUCHighlightItemDefPointer@@@Z	0077d080	0077cbe0
 ?sort@std@@YIXPAUTHitLocationIntersectionElement@@0UCHitLocationIntersectionLess@@@Z	00818c20	008169b0
-??2CVtable_012b4f74@@SAPAXI@Z	00c3c360	00c3c4e0
-??3CVtable_012b4f74@@SAXPAX@Z	00c3c370	00c3c4e0
+??2CVtable_012b4f74@@SAPAXI@Z	00c3c360	00c3cd00
+??3CVtable_012b4f74@@SAXPAX@Z	00c3c370	00c3cd00
 ??0CVtable_012b4f84@@QAE@XZ	00c3c660	00c3cd00
 ?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z	00c3c9b0	00c3cd00
 ?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ	00c3c9a0	00c3cd00
@@ -6731,7 +6729,7 @@ __TI1?AUCChunkedFileException@@	01369548	00aa79c0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
 ?GlobalConsolePlayCutscene@@3_NA	0143e8fc	00f01480
 ?AudioAlloc@@YAPAXK@Z	00c3c360	00c5d7f0
-?AudioFree@@YAXPAX@Z	00c3c370	00c5d7f0
+?AudioFree@@YAXPAX@Z	00c3c370	00c33170
 ?WaveOutProc@@YGXPAXIKKK@Z	00c5d720	00c5d7f0
 __imp__waveOutOpen@24	014404b8	00c5d7f0
 __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
@@ -9379,7 +9377,6 @@ _decode_packed_entry_number@8	00c96320	00c96700
 ?CreateSharedOps@@YA_NXZ	00c74360	00c74420
 ?s_refCount@CDspObject@@2JA	0143cce0	00c74360
 ?MixerAlloc@@YAPAXK@Z	00c3c360	00c775e0
-?MixerFree@@YAXPAX@Z	00c3c370	00c775e0
 ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	00c4b300	00c88780
 ??_7COggVorbisStream@@6B@	012bf1c4	00c88780
 ?ov_comment@@YIPAUvorbis_comment@@PAUOggVorbis_File@@H@Z	00c8bae0	00c88780
@@ -14047,7 +14044,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	0099a300	00a46420
 ?DestructMember_00a45d20@@YIXPAX@Z	00a45d20	00a46420
 ??1CVtable_012b5860@@UAE@XZ	00c3c5c0	00c33120
-?FreeBuffer_00c3c370@@YAXPAX@Z	00c3c370	00c3c450
 ?SetupEventNotification@CVtable_012b4f74@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	00c3c4e0	00c3c7a0
 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z	00a01b90	008c0900
 ??1CBase@NCameraModes@@UAE@XZ	0056e0e0	0056e2d0
@@ -31677,7 +31673,6 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ?Build@BufferState@@QAEXPBUConfiguration@@PAXPAK@Z	00c6a460	00c6a8b0
 ?CacheEnabled_0143cce0@@3HA	0143cce0	00c6a8b0
 ?ReallocateStateBuffers@BufferState@@QAE_NXZ	00c775e0	00c6a8b0
-?ReleaseStorage@@YAXPAX@Z	00c3c370	00c6a8b0
 ?ApplyFilter@CFloatFilter@@AAEXPBM0PAM01_NI@Z	00c74510	00c74ce0
 ??_7CFloatAllpassSection@@6B@	012bf074	00c74f60
 ??0CFloatAllpassSection@@QAE@XZ	00c74f60	00c75410
@@ -32821,7 +32816,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?g_bSaveBinarySoundSymbols@@3_NA	0138dd3b	00a01950
 ?GetStreamBlockOffset@@YIKPAVCStreamBlockReader@@K@Z	00c1e970	00c1e990
 ?GetStreamBlockTail@@YIJPAVCStreamBlockReader@@JJ@Z	00c1e990	00c1e9f0
-?ReleaseOwnedMemory@@YAXPAX@Z	00c3c370	00c44170
 ?gRegistrationContext@@3PAUCRegistrationContext@@A	0143bb70	00c44170
 ?Process@CSalIIRFilter@@QAEXPAF@Z	00c6c0f0	00c54f30
 ?Process@CSalIIRFilter@@QAEXPAFPBF@Z	00c6c530	00c54f30

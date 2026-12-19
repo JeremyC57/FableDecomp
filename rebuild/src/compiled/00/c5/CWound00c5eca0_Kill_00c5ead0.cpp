@@ -1,5 +1,5 @@
 // CWound_00c5eca0::Kill() -- stop the kernel-streaming pin (connection state PAUSE then STOP), signal and join the worker thread, close every handle and free the buffers
-// Leaf: Kill
+// Leaf: ?Kill@CWound_00c5eca0@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5EAD0, 241 bytes (+ int3 padding), plain `ret`.
 // Identity: slot 5 of the RTTI-less vtable 0x012B914C (word at 0x012B9160 = 0x00C5EAD0); the landed destructor
 //   0x00C5ECA0 (CWound_00c5eca0, "CWound" is a propagated class label) calls it first through that slot. The class is the
@@ -14,7 +14,7 @@
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);                                  // IAT 0x0143FE30
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                                      // IAT 0x0143FDE0
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long ms); // IAT 0x0143FEAC
-void __cdecl FreeAudioBlock(void* block);                                                                  // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 struct GUID {
     unsigned long  Data1;
@@ -72,15 +72,15 @@ void CWound_00c5eca0::Kill()
     if (m_pEvents != 0) {
         for (unsigned long i = 0; i < m_eventCount; ++i)
             CloseHandle(m_pEvents[i]);
-        FreeAudioBlock(m_pEvents);
+        CodaFree(m_pEvents);
         m_pEvents = 0;
     }
     if (m_pBlocks != 0) {
-        FreeAudioBlock(m_pBlocks);
+        CodaFree(m_pBlocks);
         m_pBlocks = 0;
     }
     if (m_pSamples != 0) {
-        FreeAudioBlock(m_pSamples);
+        CodaFree(m_pSamples);
         m_pSamples = 0;
     }
 }

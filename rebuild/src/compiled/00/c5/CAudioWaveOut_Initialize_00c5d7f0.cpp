@@ -1,3 +1,4 @@
+// Leaf: ?Initialize@CAudioWaveOut@@QAE_NKK@Z
 // CAudioWaveOut::Initialize(unsigned long channels, unsigned long bufferBytes) -- open a 44.1 kHz 16-bit PCM waveOut device (after a format query), allocate bufferBytes/128 zeroed 256*channels-byte buffers and their WAVEHDRs, then prepare and queue every header; any failure frees what was allocated and returns false
 //   channels in ebp); a top-tested do-while over i with the buffer offset as `i * blockSize` (VC7.1 strength-reduces it into the
 //   dead channels argument slot, initialised in the preheader), i homed in the dead bufferBytes slot.
@@ -36,7 +37,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall waveOutOpen(void** phwo
 extern "C" __declspec(dllimport) unsigned long __stdcall waveOutPrepareHeader(void* hwo, WAVEHDR_32* pwh, unsigned long cbwh);   // IAT 0x01440484
 extern "C" __declspec(dllimport) unsigned long __stdcall waveOutWrite(void* hwo, WAVEHDR_32* pwh, unsigned long cbwh);           // IAT 0x01440488
 void* __cdecl AudioAlloc(unsigned long size);   // 0x00C3C360
-void __cdecl AudioFree(void* block);            // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 void __stdcall WaveOutProc(void* hwo, unsigned int msg, unsigned long instance, unsigned long p1, unsigned long p2);   // 0x00C5D720
 
 struct CAudioWaveOut {
@@ -78,7 +79,7 @@ bool CAudioWaveOut::Initialize(unsigned long channels, unsigned long bufferBytes
     Headers = (WAVEHDR_32*)AudioAlloc(BufferCount * sizeof(WAVEHDR_32));
     if (Headers == 0) {
         WaveOut = 0;
-        AudioFree(Buffer);
+        CodaFree(Buffer);
         Buffer = 0;
         return false;
     }
@@ -95,17 +96,17 @@ bool CAudioWaveOut::Initialize(unsigned long channels, unsigned long bufferBytes
             Headers[i].reserved = 0;
             if (waveOutPrepareHeader(WaveOut, &Headers[i], sizeof(WAVEHDR_32)) != 0) {
                 WaveOut = 0;
-                AudioFree(Buffer);
+                CodaFree(Buffer);
                 Buffer = 0;
-                AudioFree(Headers);
+                CodaFree(Headers);
                 Headers = 0;
                 return false;
             }
             if (waveOutWrite(WaveOut, &Headers[i], sizeof(WAVEHDR_32)) != 0) {
                 WaveOut = 0;
-                AudioFree(Buffer);
+                CodaFree(Buffer);
                 Buffer = 0;
-                AudioFree(Headers);
+                CodaFree(Headers);
                 Headers = 0;
                 return false;
             }

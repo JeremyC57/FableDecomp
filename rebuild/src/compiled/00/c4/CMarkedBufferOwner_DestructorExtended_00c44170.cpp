@@ -1,3 +1,4 @@
+// Leaf: ?Close@CMarkedBufferOwner@@UAEXXZ
 // CMarkedBufferOwner::Close() -- close its resource, release optional registration and owned memory.
 // Retail00c44170 182bytes. Manifest Destructor_Extended is a propagated label: no vptr reset/deallocation.
 // Owner IsOpen virtualslot2 audited in retail12b5a88; shared by12b5ab0/12b7b88.
@@ -23,7 +24,7 @@ typedef void (__stdcall* PFNMARK)(CMarkedBufferOwner*,void*,void*);
 #include "engine/CEAXListener.h" // +0xe4: the GameCODA CEAXListener (D3); RemoveSource 0x00C5FF60
 struct CRegistrationContext {unsigned char ContextPrefix[0xe4];CEAXListener* Registrations;};
 extern CRegistrationContext* gRegistrationContext; //0143bb70
-void __cdecl ReleaseOwnedMemory(void*); //00c3c370 calls configured free callback
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 struct CMarkedBufferOwner {
  virtual ~CMarkedBufferOwner(); //slot0 retail00c3cfc0
  virtual bool IsAllocated(); //slot1 retail00c3cfa0
@@ -53,6 +54,6 @@ void CMarkedBufferOwner::Close(){
  }
  if(Handle&0x2000){
   if(gRegistrationContext)gRegistrationContext->Registrations->RemoveSource(RegistrationID);
-  if(OwnedMemory){ReleaseOwnedMemory(OwnedMemory);OwnedMemory=0;}
+  if(OwnedMemory){CodaFree(OwnedMemory);OwnedMemory=0;}
  }
 }

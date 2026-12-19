@@ -1,0 +1,6 @@
+?FreeAudioBlock@@YAXPAX@Z	00c3c370
+?FreeBlock_00c3c370@@YAXPAX@Z	00c3c370
+?FreeBuffer_00c3c370@@YAXPAX@Z	00c3c370
+?MixerFree@@YAXPAX@Z	00c3c370
+?ReleaseOwnedMemory@@YAXPAX@Z	00c3c370
+?ReleaseStorage@@YAXPAX@Z	00c3c370

@@ -23,7 +23,7 @@ struct CNotificationManager {
 
 extern CNotificationManager* g_pNotificationManager;       // 0x0143BB5C
 
-void __cdecl FreeBuffer_00c3c370(void* buffer);                     // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 struct CVtable_012b4f74 {
     virtual void v00();                                    // slot 0: deleting destructor 0x00C33170
@@ -42,7 +42,7 @@ void CVtable_012b4f74::Close()
         if (IsRegisteredA() && IsRegisteredB())
             g_pNotificationManager->Unregister(this);
         if ((m_state & 2) && m_pBuffer)
-            FreeBuffer_00c3c370(m_pBuffer);
+            CodaFree(m_pBuffer);
         m_state = 0;
     }
 }

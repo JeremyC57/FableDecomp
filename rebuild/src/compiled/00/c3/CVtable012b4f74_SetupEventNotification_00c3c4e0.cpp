@@ -1,10 +1,10 @@
 // CVtable_012b4f74::SetupEventNotification(const SNotificationDesc*) -- adopts a 28-byte notification descriptor, owning a freshly allocated (or reused) buffer when the caller supplies none
-// Leaf: SetupEventNotification
+// Leaf: ?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3C4E0, 166 bytes (+ int3 padding), `ret 4`. Label correction: the
 // catalog files this row under CTCHeroStats (propagated); it is slot 2 of the no-RTTI library vtable 0x012B4F74 (the
 // one the base ctor 0x00C3C3B0 stores; it zeroes this descriptor and the flags), in the 0x00C3xxxx library module, so
 // the class is named after its vtable. The member name is the catalog's; the real one is unknown.
-// Callees: the class's operator new @ 0x00C3C360 and operator delete @ 0x00C3C370 (__cdecl statics over two CRT
+// Callees: CodaMalloc @ 0x00C3C360 and CodaFree @ 0x00C3C370 (__cdecl statics over two CRT
 // imports; the same pair serves `new` of the derived 0x40-byte object in 0x00C3CD00).
 // Shape: a caller-supplied buffer releases any owned one and clears the "owned" bit (2); without one the owned buffer
 // is reused when the size matches, else freed and reallocated (-5 on failure); both owning paths share the
@@ -22,11 +22,10 @@ struct SNotificationDesc {                           // 28 bytes
     void*         Buffer;                            // +0x18
 };
 
+#include "engine/CodaMemory.h"   // CodaMalloc / CodaFree (the GameCODA SDK Memory.obj names the target rows 0x00C3C360 / 0x00C3C370 define; C linkage)
 class CVtable_012b4f74 {
 public:
     virtual void v00();
-    static void* __cdecl operator new(unsigned int size);   // 0x00C3C360
-    static void __cdecl operator delete(void* block);       // 0x00C3C370
     unsigned char     _pad_0x04[0x0C];
     SNotificationDesc m_desc;                        // +0x10
     unsigned long     m_flags;                       // +0x2C
@@ -41,15 +40,15 @@ long CVtable_012b4f74::SetupEventNotification(const SNotificationDesc* desc)
             buffer = m_desc.Buffer;
         } else {
             if (m_flags & 2)
-                operator delete(m_desc.Buffer);
-            buffer = operator new(desc->Size);
+                CodaFree(m_desc.Buffer);
+            buffer = CodaMalloc(desc->Size);
             if (buffer == 0)
                 return -5;
         }
         m_flags |= 2;
     } else {
         if (m_flags & 2)
-            operator delete(m_desc.Buffer);
+            CodaFree(m_desc.Buffer);
         m_flags &= ~2;
     }
     if (m_desc.Mode == 0x80000000)

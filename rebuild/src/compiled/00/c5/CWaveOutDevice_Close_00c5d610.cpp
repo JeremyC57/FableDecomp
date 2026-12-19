@@ -1,5 +1,5 @@
 // CWaveOutDevice::Close() -- shut the waveOut stream: reset it, unprepare every 0x20-byte WAVEHDR, close the handle and clear the handle and header count; then free the header array and the sample buffer
-// Leaf: Close
+// Leaf: ?Close@CWaveOutDevice@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C5D610, length 121 bytes (+ int3 padding). Catalogued as
 // CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures (a propagated label): it is slot 7 of the RTTI-less vtable
 // 0x012B8FC4 (an audio output device class of the no-RTTI module), so the class is named by what it does.
@@ -14,7 +14,7 @@ struct WAVEHDR { unsigned char _body[0x20]; };
 extern "C" __declspec(dllimport) unsigned int __stdcall waveOutReset(HWAVEOUT device);
 extern "C" __declspec(dllimport) unsigned int __stdcall waveOutUnprepareHeader(HWAVEOUT device, WAVEHDR* header, unsigned int size);
 extern "C" __declspec(dllimport) unsigned int __stdcall waveOutClose(HWAVEOUT device);
-void __cdecl FreeAudioBlock(void* block);          // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 struct CWaveOutDevice {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -37,11 +37,11 @@ void CWaveOutDevice::Close()
         m_headerCount = 0;
     }
     if (m_pHeaders != 0) {
-        FreeAudioBlock(m_pHeaders);
+        CodaFree(m_pHeaders);
         m_pHeaders = 0;
     }
     if (m_pSamples != 0) {
-        FreeAudioBlock(m_pSamples);
+        CodaFree(m_pSamples);
         m_pSamples = 0;
     }
 }

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c4f200   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00c4f200   RELOCATION_MATCH PASS   vfunc_0
+00c5da40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SummonerFlameSlice (engine/CCreatureAction_SummonerFlameSlice.h)
+00c5da40   WARN RELOC_NAME: ?Dtor@CCreatureAction_SummonerFlameSlice@@QAEXXZ -> 00c5d790 labelled 'CCreatureAction_SummonerFlameSlice::~CCreatureAction_SummonerFlameSlice'
+00c5da40   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 2
+  00c4f200 RELOCATION_MATCH CVtable_012b87f4::?CBankFile_scalar_deleting_destructor@@YIPAXPAVCBankFile@@HI@Z
+  00c5da40 RELOCATION_MATCH CVtable_012b8fcc::?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z

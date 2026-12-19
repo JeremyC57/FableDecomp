@@ -7,13 +7,13 @@
 //   destructor 0x00C3D0D0, the class operator delete / delete[] -- both the audio free 0x00C3C370 (inline forwarders).
 // Shape (family L127): the compiler-generated vector deleting destructor; VC7.1 emits it (rather than an alias of the
 //   scalar ??_G) only when the TU holds an array new of the class, hence the anchor below.
-void __cdecl AudioFree(void* block);                   // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 class CUnprovenObject_00c3d8b0 {                          // vtable 0x012B7B88
 public:
     CUnprovenObject_00c3d8b0();
     virtual ~CUnprovenObject_00c3d8b0();                   // 0x00C3D0D0
-    static void operator delete(void* p) { AudioFree(p); }
-    static void operator delete[](void* p) { AudioFree(p); }
+    static void operator delete(void* p) { CodaFree(p); }
+    static void operator delete[](void* p) { CodaFree(p); }
     unsigned char _body[0x1bc - 4];
 };
 CUnprovenObject_00c3d8b0::CUnprovenObject_00c3d8b0()

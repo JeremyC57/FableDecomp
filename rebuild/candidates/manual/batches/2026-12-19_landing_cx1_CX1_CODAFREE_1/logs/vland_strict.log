@@ -1,0 +1,42 @@
+addr       parity           behav  name
+00c33330   WARN RELOC_NAME: ??1CUnprovenBackendAudioSource_00C331A0@@UAE@XZ -> 00c331a0 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c33330   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c3c450   RELOCATION_MATCH PASS   Close
+00c3c4e0   RELOCATION_MATCH PASS   SetupEventNotification
+00c3d0f0   WARN RELOC_NAME: ??1CListenerState@@UAE@XZ -> 00c3cec0 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c3d0f0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c3d8b0   WARN RELOC_NAME: ??1CUnprovenObject_00c3d8b0@@UAE@XZ -> 00c3d0d0 labelled '_global::TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0d0'
+00c3d8b0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c3d910   WARN RELOC_NAME: ??1CUnprovenObject_00c3d910@@UAE@XZ -> 00c3d0e0 labelled '_global::TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0e0'
+00c3d910   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c44170   WARN RELOC_NAME: ?Shutdown@CMarkedBufferOwner@@QAEXXZ -> 00c43810 labelled 'CAudioObject::ReleaseQueue'
+00c44170   WARN RELOC_NAME: ?Cleanup@CMarkedBufferOwner@@QAEXXZ -> 00c436c0 labelled 'CAudioObject::Reset'
+00c44170   WARN STANDIN_LEAF ?Close@CMarkedBufferOwner@@UAEXXZ (catalog CExclusiveAssert::CExclusiveAssert::Destructor_Extended; names another function)
+00c44170   RELOCATION_MATCH PASS   Destructor_Extended
+00c44550   RELOCATION_MATCH PASS   Release
+00c5d610   RELOCATION_MATCH PASS   Close
+00c5d7f0   WARN RELOC_NAME: ?AudioAlloc@@YAPAXK@Z -> 00c3c360 labelled 'CodaMalloc'
+00c5d7f0   RELOCATION_MATCH PASS   Initialize
+00c5ead0   RELOCATION_MATCH PASS   Kill
+00c6a8b0   WARN RELOC_NAME: ?ReallocateStateBuffers@BufferState@@QAE_NXZ -> 00c775e0 labelled 'CMixerStream::AllocatePlanes'
+00c6a8b0   WARN RELOC_NAME: ?Build@BufferState@@QAEXPBUConfiguration@@PAXPAK@Z -> 00c6a460 labelled 'CFloatReverbDspEngine::CreateComponents'
+00c6a8b0   WARN RELOC_NAME: ?AllocateStorage@@YAPAXK@Z -> 00c3c360 labelled 'CodaMalloc'
+00c6a8b0   WARN STANDIN_LEAF ?Configure@BufferState@@QAE_NPBUConfiguration@@@Z (catalog NScript::CQ_GuildTrainingSkillScript::BeginScript; names another function)
+00c6a8b0   RELOCATION_MATCH PASS   BeginScript
+00c775e0   WARN RELOC_NAME: ?MixerAlloc@@YAPAXK@Z -> 00c3c360 labelled 'CodaMalloc'
+00c775e0   RELOCATION_MATCH PASS   AllocatePlanes
+
+WINS: 13
+  00c33330 RELOCATION_MATCH CUnprovenBackendAudioSource_00C331A0::??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z
+  00c3c450 RELOCATION_MATCH CVtable_012b4f74::?Close@CVtable_012b4f74@@UAEXXZ
+  00c3c4e0 RELOCATION_MATCH CVtable_012b4f74::?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z
+  00c3d0f0 RELOCATION_MATCH CListenerState::??_ECListenerState@@UAEPAXI@Z
+  00c3d8b0 RELOCATION_MATCH CUnprovenObject_00c3d8b0::??_ECUnprovenObject_00c3d8b0@@UAEPAXI@Z
+  00c3d910 RELOCATION_MATCH CUnprovenObject_00c3d910::??_ECUnprovenObject_00c3d910@@UAEPAXI@Z
+  00c44170 RELOCATION_MATCH CMarkedBufferOwner::?Close@CMarkedBufferOwner@@UAEXXZ
+  00c44550 RELOCATION_MATCH CircularQueue::?Release@CircularQueue@@QAEXXZ
+  00c5d610 RELOCATION_MATCH CWaveOutDevice::?Close@CWaveOutDevice@@UAEXXZ
+  00c5d7f0 RELOCATION_MATCH CAudioWaveOut::?Initialize@CAudioWaveOut@@QAE_NKK@Z
+  00c5ead0 RELOCATION_MATCH CWound_00c5eca0::?Kill@CWound_00c5eca0@@UAEXXZ
+  00c6a8b0 RELOCATION_MATCH NScript::CQ_GuildTrainingSkillScript::?Configure@BufferState@@QAE_NPBUConfiguration@@@Z
+  00c775e0 RELOCATION_MATCH CMixerStream::?AllocatePlanes@CMixerStream@@QAE_NXZ

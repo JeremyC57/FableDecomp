@@ -11,7 +11,7 @@
 //   CircularQueue::Allocate 0x00C44360 allocates it).
 // Shape: the three zero stores are immediates after the free's `add esp,4`.
 // Label correction: was the July placeholder CMarkedBuffer_00c44550::Release (m_pBlock / m_pCursor / m_pBuffer) calling ClearMarks.
-void __cdecl FreeBlock_00c3c370(void* block);      // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 class CSoundBuffer;
 
@@ -32,7 +32,7 @@ void CircularQueue::Release()
 {
     if (m_capacity) {
         Clear();
-        FreeBlock_00c3c370(m_items);
+        CodaFree(m_items);
         m_items = 0;
         m_times = 0;
         m_capacity = 0;

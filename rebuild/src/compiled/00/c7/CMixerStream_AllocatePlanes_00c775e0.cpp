@@ -1,7 +1,7 @@
 // CMixerStream::AllocatePlanes() -- (re)allocate the stream's three equal byte planes as one zeroed block of 3 * planeSize bytes; false when the allocation fails
-// Leaf: ?AllocatePlanes@CMixerStream@@
+// Leaf: ?AllocatePlanes@CMixerStream@@QAE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C775E0, length 109 bytes (+ int3 padding), plain `ret`, bool in al.
-// Callees: the libpk allocator wrappers MixerAlloc 0x00C3C360 / MixerFree 0x00C3C370 (__cdecl, `add esp,4`; both
+// Callees: the libpk allocator wrappers MixerAlloc 0x00C3C360 / CodaFree 0x00C3C370 (__cdecl, `add esp,4`; both
 // forward to hooks at 0x0139C97C / 0x0139C980). Caller: the software mixer's stream setup at 0x00C6A96F (`mov
 // ecx,esi`), which tests al and bails out on false.
 // Library: libpk software mixer (no PDB/RTTI); class and member names are descriptive. The manifest's
@@ -12,7 +12,7 @@
 #include <string.h>
 
 void* __cdecl MixerAlloc(unsigned long size);      // 0x00C3C360
-void __cdecl MixerFree(void* block);               // 0x00C3C370
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 struct CMixerStream {
     unsigned char _unk00[4];
@@ -26,7 +26,7 @@ struct CMixerStream {
 bool CMixerStream::AllocatePlanes()
 {
     if (m_pPlaneA != 0) {
-        MixerFree(m_pPlaneA);
+        CodaFree(m_pPlaneA);
         m_pPlaneA = 0;
         m_pPlaneB = 0;
         m_pPlaneC = 0;

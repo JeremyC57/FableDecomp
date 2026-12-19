@@ -1,0 +1,6 @@
+# leaf ??_ECListenerState@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??3CListenerState@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??_VCListenerState@@SAXPAX@Z
+NOADDR	NOADDR	-	-	strong	125	-	n	n	?ForceArray_00c3d0f0@@YAPAVCListenerState@@I@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L410
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?ForceArray_00c3d0f0@@YAPAVCListenerState@@I@Z

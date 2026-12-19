@@ -4,12 +4,12 @@ class CBankFile { public:
 };
 
 void __fastcall CBankFile_dtor_00c4f220(CBankFile* file);
-extern void free_engine(void* p);
+#include "engine/CodaMemory.h"   // 0x00C3C370 CodaFree (the GameCODA SDK Memory.obj name the target row defines; C linkage)
 
 void* __fastcall CBankFile_scalar_deleting_destructor(CBankFile* file, int edx_unused, unsigned int flags)
 {
     CBankFile_dtor_00c4f220(file);
     if (flags & 1)
-        free_engine(file);
+        CodaFree(file);
     return file;
 }
