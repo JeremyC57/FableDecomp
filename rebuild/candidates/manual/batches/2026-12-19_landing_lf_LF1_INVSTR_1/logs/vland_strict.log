@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00581995   MATCH            PASS   GetItemNameTableString
+0058199b   MATCH            PASS   GetItemIconString
+005819a1   MATCH            PASS   GetItemDescriptionString
+005b34bb   MATCH            PASS   GetClothingIconString
+005b34c1   MATCH            PASS   GetClothingDescriptionString
+005b34c7   MATCH            PASS   GetClothingTitleString
+005c2de1   MATCH            PASS   GetWeaponDescriptionString
+005c2de7   MATCH            PASS   GetWeaponTitleString
+
+WINS: 8
+  00581995 MATCH CTCInventory::?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
+  0058199b MATCH CTCInventory::?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
+  005819a1 MATCH CTCInventory::?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
+  005b34bb MATCH CTCInventoryClothing::?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
+  005b34c1 MATCH CTCInventoryClothing::?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
+  005b34c7 MATCH CTCInventoryClothing::?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
+  005c2de1 MATCH CTCInventoryWeapons::?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+  005c2de7 MATCH CTCInventoryWeapons::?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ

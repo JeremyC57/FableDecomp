@@ -54,6 +54,13 @@ protected:
     virtual void OnItemAdded(long, bool, bool);
 #endif
 public:
+#ifdef FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
+    // Opt-in (LF1 link-first, 2026-12-19, rows 0x005C2DE1 / 0x005C2DE7): Ego_r.pdb (0x00624F6E / 0x00624F74, 6 bytes apart, as retail) and
+    // FableWin.pdb ?GetWeapon<Description|Title>String@CTCInventoryWeapons@@SIABVCCharString@@XZ (public static), each returning one of the
+    // weapons TU's anonymous-namespace UI name strings (WEAPON_TITLE_STRING 0x013B8BB4 ..). Declarations only.
+    static const CCharString& FABLE_FASTCALL GetWeaponDescriptionString();                  // 0x005C2DE1
+    static const CCharString& FABLE_FASTCALL GetWeaponTitleString();                        // 0x005C2DE7
+#endif
 #ifdef FABLE_RETAIL_INVENTORY_SELECT_PASS33
     virtual void OnItemSelected(long itemDefIndex, bool& handled);
 #endif

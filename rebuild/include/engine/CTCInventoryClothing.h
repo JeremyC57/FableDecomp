@@ -52,6 +52,9 @@ class CCharString;
 class CWideString;
 namespace NUISystem { class CComponent; class CViewport; }
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
+class CCharString;
+#endif
 #pragma pack(push, 1)
 class CTCInventoryClothing
 #ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
@@ -62,6 +65,14 @@ class CTCInventoryClothing
 #endif
 {
 public:
+#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
+    // Opt-in (LF1 link-first, 2026-12-19, rows 0x005B34BB / 0x005B34C1 / 0x005B34C7): Ego_r.pdb (0x0055ED58 / 5E / 64, 6 bytes apart, as
+    // retail) and FableWin.pdb ?GetClothing<Icon|Description|Title>String@CTCInventoryClothing@@SIABVCCharString@@XZ (public static), each
+    // returning one of the clothing TU's anonymous-namespace UI name strings (CLOTHING_ICON_STRING 0x013B8BA0 ..). Declarations only.
+    static const CCharString& FABLE_FASTCALL GetClothingIconString();                       // 0x005B34BB
+    static const CCharString& FABLE_FASTCALL GetClothingDescriptionString();                // 0x005B34C1
+    static const CCharString& FABLE_FASTCALL GetClothingTitleString();                      // 0x005B34C7
+#endif
 #ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
     // Retail vtable 0124356C slot 11. Ego_r 005650FF and FableWin 01E1C846.
     virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);

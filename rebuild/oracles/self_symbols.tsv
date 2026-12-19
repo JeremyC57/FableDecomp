@@ -5308,9 +5308,9 @@ address	symbol	status	leaf_given
 005814c9	?CTCHeroStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00581765	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ	RELOCATION_MATCH	IsInvalidCustomTattoo
 00581928	?Get@T@@QAEHXZ	MATCH	sub_00581928
-00581995	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
-0058199b	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
-005819a1	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
+00581995	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ	MATCH	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
+0058199b	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ	MATCH	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
+005819a1	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ	MATCH	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
 005819aa	?OnItemHighlighted@CTCInventory@@UAEXJ@Z	RELOCATION_MATCH	OnItemHighlighted
 005819dd	?ConstructItemDescription@CTCInventory@@QAEXAAVCWideString@@J@Z	MATCH	ConstructItemDescription@CTCInventory
 005819f2	?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z	RELOCATION_MATCH	?GetQuickAccessIndexFromButtonIndex@CTCInventory@@QBEJJ@Z
@@ -5574,9 +5574,9 @@ address	symbol	status	leaf_given
 005b3275	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@QAEXPAV?$CDefPointer@$$CBVCThingBaseDef@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@
 005b3325	?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	RELOCATION_MATCH	?push_back@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@
 005b3440	??8CDefString@@QBE_NPBD@Z	RELOCATION_MATCH	??8CDefString@
-005b34bb	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
-005b34c1	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
-005b34c7	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
+005b34bb	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	MATCH	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005b34c1	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	MATCH	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005b34c7	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	MATCH	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
 005b369a	?OnSerialise@CTCInventoryClothing@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise@CTCInventoryClothing
 005b37f7	?InitialiseMannequin@CTCInventoryClothing@@AAEXXZ	RELOCATION_MATCH	?InitialiseMannequin@CTCInventoryClothing@@AAEXXZ
 005b3c95	?OnItemAdded@CTCInventoryClothing@@MAEXJ_N0@Z	RELOCATION_MATCH	OnItemAdded
@@ -5768,8 +5768,8 @@ address	symbol	status	leaf_given
 005c2c65	?_M_insert_overflow@CCategoryVector@@QAEXPAUCCategory@@ABU2@ABU__false_type@@K_N@Z	RELOCATION_MATCH	_M_insert_overflow
 005c2d16	?CTCInventoryBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 005c2d32	?PushBack_CElement44_005c2086_005c2d32@CRetailVector_CElement44_005c2086@@QAEXABUCElement44_005c2086@@@Z	RELOCATION_MATCH	push_back
-005c2de1	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
-005c2de7	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
+005c2de1	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ	MATCH	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+005c2de7	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ	MATCH	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ
 005c2dfd	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventoryWeapons@@UAEX_N@Z
 005c2e25	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonAHeld@CTCInventoryWeapons@@UAEXXZ
 005c2e5e	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ	RELOCATION_MATCH	?ProcessButtonBHeld@CTCInventoryWeapons@@UAEXXZ

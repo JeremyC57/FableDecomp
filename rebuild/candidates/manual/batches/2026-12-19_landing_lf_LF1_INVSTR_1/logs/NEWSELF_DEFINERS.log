@@ -1,0 +1,11 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 206 landed candidate objects
+orphan check: symbol cache 206 hits, 0 compiled ($S/orphan_cache)
+  ?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ: 1 landed objects define or reference it, 1 not cleared

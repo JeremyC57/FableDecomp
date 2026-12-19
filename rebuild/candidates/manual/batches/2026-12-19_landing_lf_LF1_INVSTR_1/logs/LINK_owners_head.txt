@@ -1,0 +1,9 @@
+rc=145 LNK2005/LNK1169 lines=8
+0058199b.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+005819a1.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+005b34bb.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+005b34c1.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+005b34c7.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+005c2de1.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+005c2de7.obj : error LNK2005: "int __fastcall AddChildPrimitive(void)" (?AddChildPrimitive@@YIHXZ) already defined in 00581995.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_lf_LF1_INVSTR_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

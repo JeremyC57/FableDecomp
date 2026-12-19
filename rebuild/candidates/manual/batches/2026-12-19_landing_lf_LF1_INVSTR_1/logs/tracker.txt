@@ -1,0 +1,11 @@
+moves 8 expected 8
+
+MOVE	00581995	split_fixable	->	agree_pdb	1	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
+MOVE	0058199b	split_fixable	->	agree_pdb	1	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
+MOVE	005819a1	split_fixable	->	agree_pdb	1	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
+MOVE	005b34bb	split_fixable	->	agree_pdb	1	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
+MOVE	005b34c1	split_fixable	->	agree_pdb	1	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
+MOVE	005b34c7	split_fixable	->	agree_pdb	1	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
+MOVE	005c2de1	split_fixable	->	agree_pdb	1	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+MOVE	005c2de7	split_fixable	->	agree_pdb	1	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

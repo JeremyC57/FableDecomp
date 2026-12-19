@@ -1,0 +1,8 @@
+?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
+?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
+?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
+?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
+?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
+?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
+?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ
