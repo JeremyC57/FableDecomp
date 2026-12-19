@@ -28,6 +28,10 @@ class CGameMap;
 // TPI 70B76 and 70B7B.
 class CInitialiseAtmosOptions {
 public:
+#ifdef FABLE_RETAIL_LHA_CINITIALISEATMOSOPTIONS_CTOR
+    // Retail opt-in (MC4, 2026-12-19): FableWin TPI declares the default constructor (out of line, 0x00C087B0: GameMap = 0).
+    CInitialiseAtmosOptions();
+#endif
     CGameMap* GameMap;
 };
 class CInitialiseMusicOptions {
@@ -56,7 +60,7 @@ public:
     virtual ~CSystem() {}
 };
 }
-FABLE_STATIC_ASSERT(sizeof(LHA::CLoadBankOptions)==16);
-FABLE_STATIC_ASSERT(sizeof(LHA::CSystem)==4);
-FABLE_STATIC_ASSERT(sizeof(LHA::CInitialiseMusicOptions)==28);
+FABLE_STATIC_ASSERT_AT(59, sizeof(LHA::CLoadBankOptions)==16);
+FABLE_STATIC_ASSERT_AT(60, sizeof(LHA::CSystem)==4);
+FABLE_STATIC_ASSERT_AT(61, sizeof(LHA::CInitialiseMusicOptions)==28);
 #endif

@@ -416115,6 +416115,146 @@ $catalog = @(
         TestSource = '00/55/NUISystemCDraggable_ChangePosition_0055a630_test.cpp'
         PassPattern = '0055a630_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a3e3a0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_Get2DEmitter_00a3e3a0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_Get2DEmitter_00a3e3a0_test.cpp'
+        PassPattern = '00a3e3a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e3b0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_GetReceiver_00a3e3b0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_GetReceiver_00a3e3b0_test.cpp'
+        PassPattern = '00a3e3b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e540'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetPlatform2DGain_00a3e540.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetPlatform2DGain_00a3e540_test.cpp'
+        PassPattern = '00a3e540_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e560'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetOutputPCMBufferCount_00a3e560.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetOutputPCMBufferCount_00a3e560_test.cpp'
+        PassPattern = '00a3e560_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e580'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetOutputPCMBufferSampleSize_00a3e580.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetOutputPCMBufferSampleSize_00a3e580_test.cpp'
+        PassPattern = '00a3e580_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e5a0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetOutputPCMPreloadBufferCount_00a3e5a0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetOutputPCMPreloadBufferCount_00a3e5a0_test.cpp'
+        PassPattern = '00a3e5a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e5c0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetDiskByteGranularity_00a3e5c0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetDiskByteGranularity_00a3e5c0_test.cpp'
+        PassPattern = '00a3e5c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e5e0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetDiskFrontBufferCount_00a3e5e0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetDiskFrontBufferCount_00a3e5e0_test.cpp'
+        PassPattern = '00a3e5e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e600'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetDiskBackBufferCount_00a3e600.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetDiskBackBufferCount_00a3e600_test.cpp'
+        PassPattern = '00a3e600_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e620'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetAtmosMapBlendTime_00a3e620.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetAtmosMapBlendTime_00a3e620_test.cpp'
+        PassPattern = '00a3e620_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e640'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetDistanceModelRolloff_00a3e640.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetDistanceModelRolloff_00a3e640_test.cpp'
+        PassPattern = '00a3e640_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e660'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetAtmosSFXDampingDistance_00a3e660.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetAtmosSFXDampingDistance_00a3e660_test.cpp'
+        PassPattern = '00a3e660_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e680'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetAtmosSFXDampingWeight_00a3e680.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetAtmosSFXDampingWeight_00a3e680_test.cpp'
+        PassPattern = '00a3e680_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e760'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetReverbLevel_00a3e760.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetReverbLevel_00a3e760_test.cpp'
+        PassPattern = '00a3e760_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e780'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetReverbTailWaitTimeMS_00a3e780.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetReverbTailWaitTimeMS_00a3e780_test.cpp'
+        PassPattern = '00a3e780_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e7a0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetReverbFadeUpTimeMS_00a3e7a0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetReverbFadeUpTimeMS_00a3e7a0_test.cpp'
+        PassPattern = '00a3e7a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e7c0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetReverbFadeDownTimeMS_00a3e7c0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetReverbFadeDownTimeMS_00a3e7c0_test.cpp'
+        PassPattern = '00a3e7c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e7e0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetHRTFHemisphereMirroring_00a3e7e0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetHRTFHemisphereMirroring_00a3e7e0_test.cpp'
+        PassPattern = '00a3e7e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e980'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetPitchFader_00a3e980.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetPitchFader_00a3e980_test.cpp'
+        PassPattern = '00a3e980_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e9d0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetGainFader_00a3e9d0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetGainFader_00a3e9d0_test.cpp'
+        PassPattern = '00a3e9d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

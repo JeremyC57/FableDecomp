@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/a3/CSoundManagerLH_Get2DEmitter_00a3e3a0_test.cpp: new local class M (no shared header)
+NOTE	rebuild/tests/00/a3/CSoundManagerLH_GetReceiver_00a3e3b0_test.cpp: new local class M (no shared header)

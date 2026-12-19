@@ -701,3 +701,23 @@ address	module	name	length	evidence
 00d109f0	NScript::CQ_BanditCampBossBattleScript	BanditKingMissionProcess	3890	MC2_BK_1: Ego_r.pdb + FableWin.pdb 0x0368D940 + Ego_d.pdb; 3890 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
 00d0ee70	NScript::CQ_BanditCampBossBattleScript	CheckForFirstAreaMassacre	1989	MC2_CE_1: Ego_r.pdb 0x00D134F0 + FableWin.pdb 0x03689A60 + Ego_d.pdb; 1989 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
 0055a630	NUISystem::CDraggable	ChangePosition	39	MC3_CHANGEPOS_1: slot 31 of vtable 0x0124BA94; 39 bytes to the ret 0Ch, then int3 padding / the next start
+00a3e3a0	CSoundManagerLH	Get2DEmitter	4	MC4_SND_1: vtable 0x0129D2C4 slot 9; 4 bytes to the ret, then int3 padding to the next start
+00a3e3b0	CSoundManagerLH	GetReceiver	4	MC4_SND_1: vtable 0x0129D2C4 slot 11; 4 bytes to the ret, then int3 padding to the next start
+00a3e540	CSoundManagerLH	SetPlatform2DGain	24	MC4_SND_1: vtable 0x0129D2C4 slot 44; 24 bytes to the ret, then int3 padding to the next start
+00a3e560	CSoundManagerLH	SetOutputPCMBufferCount	24	MC4_SND_1: vtable 0x0129D2C4 slot 19; 24 bytes to the ret, then int3 padding to the next start
+00a3e580	CSoundManagerLH	SetOutputPCMBufferSampleSize	24	MC4_SND_1: vtable 0x0129D2C4 slot 20; 24 bytes to the ret, then int3 padding to the next start
+00a3e5a0	CSoundManagerLH	SetOutputPCMPreloadBufferCount	24	MC4_SND_1: vtable 0x0129D2C4 slot 21; 24 bytes to the ret, then int3 padding to the next start
+00a3e5c0	CSoundManagerLH	SetDiskByteGranularity	24	MC4_SND_1: vtable 0x0129D2C4 slot 22; 24 bytes to the ret, then int3 padding to the next start
+00a3e5e0	CSoundManagerLH	SetDiskFrontBufferCount	24	MC4_SND_1: vtable 0x0129D2C4 slot 23; 24 bytes to the ret, then int3 padding to the next start
+00a3e600	CSoundManagerLH	SetDiskBackBufferCount	24	MC4_SND_1: vtable 0x0129D2C4 slot 24; 24 bytes to the ret, then int3 padding to the next start
+00a3e620	CSoundManagerLH	SetAtmosMapBlendTime	24	MC4_SND_1: vtable 0x0129D2C4 slot 25; 24 bytes to the ret, then int3 padding to the next start
+00a3e640	CSoundManagerLH	SetDistanceModelRolloff	24	MC4_SND_1: vtable 0x0129D2C4 slot 26; 24 bytes to the ret, then int3 padding to the next start
+00a3e660	CSoundManagerLH	SetAtmosSFXDampingDistance	24	MC4_SND_1: vtable 0x0129D2C4 slot 27; 24 bytes to the ret, then int3 padding to the next start
+00a3e680	CSoundManagerLH	SetAtmosSFXDampingWeight	24	MC4_SND_1: vtable 0x0129D2C4 slot 28; 24 bytes to the ret, then int3 padding to the next start
+00a3e760	CSoundManagerLH	SetReverbLevel	27	MC4_SND_1: vtable 0x0129D2C4 slot 30; 27 bytes to the ret, then int3 padding to the next start
+00a3e780	CSoundManagerLH	SetReverbTailWaitTimeMS	27	MC4_SND_1: vtable 0x0129D2C4 slot 31; 27 bytes to the ret, then int3 padding to the next start
+00a3e7a0	CSoundManagerLH	SetReverbFadeUpTimeMS	27	MC4_SND_1: vtable 0x0129D2C4 slot 32; 27 bytes to the ret, then int3 padding to the next start
+00a3e7c0	CSoundManagerLH	SetReverbFadeDownTimeMS	27	MC4_SND_1: vtable 0x0129D2C4 slot 33; 27 bytes to the ret, then int3 padding to the next start
+00a3e7e0	CSoundManagerLH	SetHRTFHemisphereMirroring	24	MC4_SND_1: vtable 0x0129D2C4 slot 34; 24 bytes to the ret, then int3 padding to the next start
+00a3e980	CSoundManagerLH	SetPitchFader	68	MC4_SND_1: vtable 0x0129D2C4 slot 45; 68 bytes to the ret, then int3 padding to the next start
+00a3e9d0	CSoundManagerLH	SetGainFader	72	MC4_SND_1: vtable 0x0129D2C4 slot 46; 72 bytes to the ret, then int3 padding to the next start

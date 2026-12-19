@@ -1,0 +1,23 @@
+orphan check: 20 symbols to census (--symbols)
+orphan check: 325 landed candidate objects
+orphan check: symbol cache 325 hits, 0 compiled ($S/orphan_cache)
+  ?Get2DEmitter@CSoundManagerLH@@UAEAAVCASoundEmitter@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetReceiver@CSoundManagerLH@@UAEAAVCASoundReceiver@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAtmosMapBlendTime@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAtmosSFXDampingDistance@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAtmosSFXDampingWeight@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDiskBackBufferCount@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDiskByteGranularity@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDiskFrontBufferCount@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDistanceModelRolloff@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetGainFader@CSoundManagerLH@@UAEXKMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetHRTFHemisphereMirroring@CSoundManagerLH@@UAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputPCMBufferCount@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputPCMBufferSampleSize@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOutputPCMPreloadBufferCount@CSoundManagerLH@@UAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPitchFader@CSoundManagerLH@@UAEXKM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlatform2DGain@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbFadeDownTimeMS@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbFadeUpTimeMS@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbLevel@CSoundManagerLH@@UAEXMM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbTailWaitTimeMS@CSoundManagerLH@@UAEXM@Z: 0 landed objects define or reference it, 0 not cleared

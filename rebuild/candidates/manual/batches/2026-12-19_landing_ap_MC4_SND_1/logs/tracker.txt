@@ -1,0 +1,23 @@
+moves 20 expected 20
+
+MOVE	00a3e3a0	-	->	agree_descriptive	1	?Get2DEmitter@CSoundManagerLH@@UAEAAVCASoundEmitter@@XZ
+MOVE	00a3e3b0	-	->	agree_descriptive	1	?GetReceiver@CSoundManagerLH@@UAEAAVCASoundReceiver@@XZ
+MOVE	00a3e540	-	->	agree_descriptive	1	?SetPlatform2DGain@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e560	-	->	agree_descriptive	1	?SetOutputPCMBufferCount@CSoundManagerLH@@UAEXK@Z
+MOVE	00a3e580	-	->	agree_descriptive	1	?SetOutputPCMBufferSampleSize@CSoundManagerLH@@UAEXK@Z
+MOVE	00a3e5a0	-	->	agree_descriptive	1	?SetOutputPCMPreloadBufferCount@CSoundManagerLH@@UAEXK@Z
+MOVE	00a3e5c0	-	->	agree_descriptive	1	?SetDiskByteGranularity@CSoundManagerLH@@UAEXK@Z
+MOVE	00a3e5e0	-	->	agree_descriptive	1	?SetDiskFrontBufferCount@CSoundManagerLH@@UAEXK@Z
+MOVE	00a3e600	-	->	agree_descriptive	1	?SetDiskBackBufferCount@CSoundManagerLH@@UAEXK@Z
+MOVE	00a3e620	-	->	agree_descriptive	1	?SetAtmosMapBlendTime@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e640	-	->	agree_descriptive	1	?SetDistanceModelRolloff@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e660	-	->	agree_descriptive	1	?SetAtmosSFXDampingDistance@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e680	-	->	agree_descriptive	1	?SetAtmosSFXDampingWeight@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e760	-	->	agree_descriptive	1	?SetReverbLevel@CSoundManagerLH@@UAEXMM@Z
+MOVE	00a3e780	-	->	agree_descriptive	1	?SetReverbTailWaitTimeMS@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e7a0	-	->	agree_descriptive	1	?SetReverbFadeUpTimeMS@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e7c0	-	->	agree_descriptive	1	?SetReverbFadeDownTimeMS@CSoundManagerLH@@UAEXM@Z
+MOVE	00a3e7e0	-	->	agree_descriptive	1	?SetHRTFHemisphereMirroring@CSoundManagerLH@@UAEX_N@Z
+MOVE	00a3e980	-	->	agree_descriptive	1	?SetPitchFader@CSoundManagerLH@@UAEXKM@Z
+MOVE	00a3e9d0	-	->	agree_descriptive	1	?SetGainFader@CSoundManagerLH@@UAEXKMM@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0
