@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0084fcf0   RELOCATION_MATCH PASS   CPhysicsTargetModelGoTo
+008500b0   WARN STANDIN_LEAF ??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CPhysicsTargetModelGoTo::scalardeletingdestructor; names another function)
+008500b0   RELOCATION_MATCH PASS   scalardeletingdestructor
+
+WINS: 2
+  0084fcf0 RELOCATION_MATCH NCameraModes::CPhysicsTargetModelGoTo::??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+  008500b0 RELOCATION_MATCH NCameraModes::CPhysicsTargetModelGoTo::??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z

@@ -1,0 +1,2 @@
+??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z

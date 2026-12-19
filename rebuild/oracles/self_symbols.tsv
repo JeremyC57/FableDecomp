@@ -31468,3 +31468,5 @@ address	symbol	status	leaf_given
 00f33680	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z	RELOCATION_MATCH	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAE_NJ@Z
 00f336a0	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z	RELOCATION_MATCH	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXJ_N@Z
 00f336d0	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z	RELOCATION_MATCH	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z
+0084fcf0	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	RELOCATION_MATCH	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+008500b0	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z

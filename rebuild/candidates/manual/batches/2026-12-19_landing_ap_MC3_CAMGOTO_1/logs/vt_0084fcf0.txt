@@ -1,0 +1,7 @@
+0084fcf0.obj ??_7CPhysicsTargetModelGoTo@NCameraModes@@6B@ retail 01275918 slots 4 BAD notes 0
+  2 BAD 0084fd10 ?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ want ?Get@T@@QAEHXZ
+  3 OK 008500b0 ??_ECPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (31)
+0084fcf0.obj ??_7CSubComponentBase@NCameraModes@@6B@ retail 012758f4 slots 4 BAD notes 0
+  1 BAD 0084fbf0 ?Reset@CSubComponentBase@NCameraModes@@UAEXXZ want ?Hook@T@@QAEXXZ
+  3 OK 0084fc20 ??_ECSubComponentBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

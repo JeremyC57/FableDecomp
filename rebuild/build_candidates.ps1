@@ -416613,6 +416613,20 @@ $catalog = @(
         TestSource = '00/f3/CPersistContextTransferableVectorOfSubComponentsCConversation_Transfer_00f336d0_test.cpp'
         PassPattern = '00f336d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0084fcf0'
+        Module = 'NCameraModes::CPhysicsTargetModelGoTo'
+        Source = '00/84/NCameraModesCPhysicsTargetModelGoTo_CPhysicsTargetModelGoTo_0084fcf0.cpp'
+        TestSource = '00/84/NCameraModesCPhysicsTargetModelGoTo_CPhysicsTargetModelGoTo_0084fcf0_test.cpp'
+        PassPattern = '0084fcf0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008500b0'
+        Module = 'NCameraModes::CPhysicsTargetModelGoTo'
+        Source = '00/85/NCameraModesCPhysicsTargetModelGoTo_scalardeletingdestructor_008500b0.cpp'
+        TestSource = '00/85/NCameraModesCPhysicsTargetModelGoTo_scalardeletingdestructor_008500b0_test.cpp'
+        PassPattern = '008500b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

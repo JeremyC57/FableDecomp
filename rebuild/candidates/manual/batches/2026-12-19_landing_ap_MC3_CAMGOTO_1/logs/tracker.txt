@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0084fcf0	-	->	agree_pdb	1	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+MOVE	008500b0	-	->	agree_pdb	1	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

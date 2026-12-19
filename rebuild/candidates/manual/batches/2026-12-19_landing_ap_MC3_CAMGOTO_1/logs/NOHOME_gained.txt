@@ -1,0 +1,4 @@
+0084fcf0	??0CSubComponentBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	listed: unbooked, unreached
+0084fcf0	??1CSubComponentBase@NCameraModes@@UAE@XZ	listed: unbooked, unreached
+008500b0	??0CSubComponentBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	listed: unbooked, unreached
+008500b0	??1CSubComponentBase@NCameraModes@@UAE@XZ	listed: unbooked, unreached

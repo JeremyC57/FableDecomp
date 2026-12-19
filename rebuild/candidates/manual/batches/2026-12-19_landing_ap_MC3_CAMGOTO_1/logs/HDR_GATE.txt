@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/84/NCameraModesCPhysicsTargetModelGoTo_CPhysicsTargetModelGoTo_0084fcf0_test.cpp: new local class B (no shared header)
+NOTE	rebuild/tests/00/84/NCameraModesCPhysicsTargetModelGoTo_CPhysicsTargetModelGoTo_0084fcf0_test.cpp: new local class GoTo (no shared header)
+NOTE	rebuild/tests/00/84/NCameraModesCPhysicsTargetModelGoTo_CPhysicsTargetModelGoTo_0084fcf0_test.cpp: new local class M (no shared header)
+NOTE	rebuild/tests/00/84/NCameraModesCPhysicsTargetModelGoTo_CPhysicsTargetModelGoTo_0084fcf0_test.cpp: new local class Sub (no shared header)

@@ -13,8 +13,16 @@ public:
  virtual void Reset();
  virtual NCameraModes::ESubComponentType GetType() const = 0;
  CSubComponentBase(const NCameraModes::CSubComponentBase & p0);
+#ifdef FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE
+ CSubComponentBase(NCameraModes::CBase & p0, const CGameCameraManager & p1) : Owner(p0), CameraManager(p1) {}   // inline in retail (0x0084FCF0 stores Owner / CameraManager in place)
+#else
  CSubComponentBase(NCameraModes::CBase & p0, const CGameCameraManager & p1);
+#endif
+#ifdef FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE   // MC3 opt-in (rows 0x0084FCF0 / 0x008500B0; with the inline constructor above): retail's ??_G copies (0x0084FC20, 0x008500B0) store the CSubComponentBase vptr and call no destructor: both destructors are inline and empty (Ego_r / FableWin ??1CSubComponentBase@NCameraModes@@UAE@XZ, ??1CPhysicsTargetModelGoTo@NCameraModes@@UAE@XZ)
+ virtual ~CSubComponentBase() {}
+#else
  virtual ~CSubComponentBase();
+#endif
 protected:
  const NCameraModes::CBase & GetOwner() const;
  NCameraModes::CBase & GetOwner();
@@ -32,7 +40,11 @@ public:
  virtual NCameraModes::ESubComponentType GetType() const;
  virtual void Reset() = 0;
  NCameraModes::CPhysicsState & GetPhysicsState();
+#ifdef FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE
+ virtual ~CPhysicsTargetModelGoTo() {}
+#else
  virtual ~CPhysicsTargetModelGoTo();
+#endif
 };
 template<class TTarget,class TForce,class TCoord> class CPhysicsLeaf : public TTarget {
 public:
