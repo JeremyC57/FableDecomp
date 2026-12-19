@@ -4,14 +4,14 @@
 //   a data-directory TGA (else a cache-directory TGA) is loaded unless `regenerate` is set and the .wld is newer, in which
 //   case the minimap is generated into the cache path; with neither file it is generated only when `regenerate` is set;
 //   a loaded minimap builds its texture, which is kept at +0x50, and frees its data
-// Leaf: InitialiseMiniMapFileLoading_Region
+// Leaf: ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXPBUCWorldRegion@@ABVCCharString@@_N@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00829D90, 648 bytes (`ret 0Ch`).
 // Callees: CRegionMinimap 0x0066DBB0 Initialise / 0x0066CC40 InitialiseRegionMinimapSize / 0x0066CA80 LoadRegionMinimapTGAFile /
 //   0x0066DC50 CreateRegionMinimapTGAFile (manifest "CParticleSimulation::Clear"; NF95 q11377 respell) / 0x0066C610 is-loaded (manifest
 //   "C3DMeshInfo::HasPhysicsMesh") / 0x0066CB00 InitialiseTexture / 0x0066CAF0 texture getter (manifest "CModeBlock::GetAnimFilter")
-//   / 0x0066C7A0 free data (manifest "CRenderTarget::DetachTarget"); PathExists 0x00999230 and CreateDirectory 0x009994A0
+//   / 0x0066C7A0 ReleaseSurface (manifest "CRenderTarget::DetachTarget"); PathExists 0x00999230 and CreateDirectory 0x009994A0
 //   (__fastcall, const CWideString&); the world's slot 13 GetWorldMap via the main game component 0x013B86A0 (+0x24);
 //   CCharString copy 0x0099EC30, operator+(const CCharString&, const char*) 0x0099F600 (__fastcall, manifest "AppendCString"),
 //   ToWideString 0x0099E480, ~CCharString 0x0099EAE0, operator+(CWideString, CWideString) 0x0099BE70 and (CWideString,
@@ -101,7 +101,7 @@ struct CRegionMinimap {
     bool IsValid() const;                                                   // 0x0066C610
     void InitialiseTexture();                                               // 0x0066CB00
     CTexture* GetTexture() const;                                           // 0x0066CAF0
-    void FreeData();                                                        // 0x0066C7A0
+    void ReleaseSurface();                                                  // 0x0066C7A0 (Ego_r.pdb / FableWin.pdb)
 };
 
 class CMiniMapDisplay { public:
@@ -145,7 +145,8 @@ void CMiniMapDisplay::InitialiseMiniMapFileLoading_Region(const CWorldRegion* re
     if (RegionMinimap.IsValid()) {
         RegionMinimap.InitialiseTexture();
         RegionTexture = RegionMinimap.GetTexture();
-        RegionMinimap.FreeData();
+        RegionMinimap.ReleaseSurface();
     }
 }
 // Naming (NF494, 2026-11-29): callee 0x0066C610 ?IsLoaded@CRegionMinimap@@QBE_NXZ (no PDB set) -> ?IsValid@CRegionMinimap@@QBE_NXZ (unit of 0x0066C610).
+// Naming (CX1 link-first, 2026-12-19): callee 0x0066C7A0 is ?ReleaseSurface@CRegionMinimap@@QAEXXZ (Ego_r.pdb 0x006A1800 + FableWin.pdb 0x02185FB0); the row's earlier made-up `Free`+`Data` member name is in no PDB.

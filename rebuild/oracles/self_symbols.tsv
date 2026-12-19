@@ -31520,3 +31520,4 @@ address	symbol	status	leaf_given
 00d169e0	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@EAEXXZ
 00e1f3e0	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CAttackingBandit@CQR_EscortTraderScript@NScript@@EAEXXZ
 009f1750	?GetNoPackages@CGameEventPackageSet@@QBEKXZ	RELOCATION_MATCH	?GetNoPackages@CGameEventPackageSet@@QBEKXZ
+0066c7a0	?ReleaseSurface@CRegionMinimap@@QAEXXZ	RELOCATION_MATCH	?ReleaseSurface@CRegionMinimap@@QAEXXZ

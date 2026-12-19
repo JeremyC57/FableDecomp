@@ -177,6 +177,12 @@ public:
         RegionMinimapCellList.swap(temp);
     }
     void BuildRegionMinimapTGA(const CWideString& filename);                                            // 0x0066CD50
+#ifdef FABLE_RETAIL_CREGIONMINIMAP_RELEASESURFACE
+    // CX1 link-first opt-in (2026-12-19, row 0x0066C7A0): Ego_r.pdb 0x006A1800 / FableWin.pdb 0x02185FB0
+    // ?ReleaseSurface@CRegionMinimap@@QAEXXZ (public; out of line in retail at 0x0066C7A0, called by
+    // CMiniMapDisplay::InitialiseMiniMapFileLoading_Region 0x00829D90). Declaration only; no layout change.
+    void ReleaseSurface();                                                                              // 0x0066C7A0
+#endif
 #ifdef FABLE_RETAIL_CREGIONMINIMAP_LOADTGAFILE
     // NF205 opt-in (q11862, row 0x0066CA80): Ego_r.pdb 0x006A1770 / FableWin.pdb 0x02188CF0
     // ?LoadRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWideString@@@Z (public; out of line in retail at 0x0066CA80; the landed caller

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0066c7a0   RELOCATION_MATCH PASS   ReleaseSurface
+00829d90   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+00829d90   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00829d90   WARN RELOC_NAME: ?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ -> 0066caf0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00829d90   RELOCATION_MATCH PASS   InitialiseMiniMapFileLoading_Region
+
+WINS: 2
+  0066c7a0 RELOCATION_MATCH CRenderTarget::?ReleaseSurface@CRegionMinimap@@QAEXXZ
+  00829d90 RELOCATION_MATCH CMiniMapDisplay::?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXPBUCWorldRegion@@ABVCCharString@@_N@Z

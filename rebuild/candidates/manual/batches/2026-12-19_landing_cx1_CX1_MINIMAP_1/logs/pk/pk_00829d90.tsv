@@ -1,0 +1,4 @@
+# leaf ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@QAEXPBUCWorldRegion@@ABVCCharString@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	static	22	-	n	n	?ToWide@@YA?AVCWideString@@VCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetName@CWorldRegion@@QBE?AVCCharString@@XZ

@@ -4923,7 +4923,7 @@ address	name	length	bytes
 005f93e6	CMemoryAllocator::operator_delete	16	6a006a00ff74240ce81ffaffffc20400
 005fe830	_global::Dtor_FindTeleportsForActiveRegionBase_005fe830	16	568bf1e8b8e8ffff8bce5ee990e9ffff
 00744f70	CTCPerceiveThing::OnKill	16	568bf1e838feffff8bce5ee97019f4ff
-0066c7a0	CRenderTarget::DetachTarget	16	8b412885c0740883c124e971663800c3
+0066c7a0	CRegionMinimap::ReleaseSurface	16	8b412885c0740883c124e971663800c3
 00687a70	CInputProcessGameBase::AddToInterface	16	8b44240489412489442404e930583800
 006978c0	CGameCameraManager::RecentreCamera	16	8b899800000085c974058b01ff6040c3
 006a7380	CThingFilter_IsInFOV::operator()	16	8b44240483c00c89442404e9e0feffff

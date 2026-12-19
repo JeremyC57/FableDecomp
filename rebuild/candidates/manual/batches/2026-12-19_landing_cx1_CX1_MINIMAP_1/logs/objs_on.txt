@@ -1,0 +1,1 @@
+$S/land_cx1_CX1_MINIMAP_1/lv/00/66/0066c7a0/0066c7a0.obj $S/land_cx1_CX1_MINIMAP_1/lv/00/82/00829d90/00829d90.obj

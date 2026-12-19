@@ -31163,7 +31163,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ??_7CCreatureAction_GiveMoneyToThing@@6B@	0127139c	007ed450
 ??OCDateAndTime@@QBE_NABV0@@Z	009e9be0	00829d90
 ?CreateRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWorldMap@@ABVCWideString@@@Z	0066dc50	00829d90
-?FreeData@CRegionMinimap@@QAEXXZ	0066c7a0	00829d90
 ?GetTexture@CRegionMinimap@@QBEPAVCTexture@@XZ	0066caf0	00829d90
 ?InitialiseRegionMinimapSize@CRegionMinimap@@QAEXPAVCWorldMap@@PBUCWorldRegion@@@Z	0066cc40	00829d90
 ?InitialiseTexture@CRegionMinimap@@QAEXXZ	0066cb00	00829d90
@@ -46149,3 +46148,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??0CVillageTaskCarryCrate@@QAE@AAVCThing@@_NJ@Z	0065ef94	00659c7e
 ?HasGiftType@CTCGift@@ABE_NW4EGiftType@@@Z	008fa280	008fa280
 ??_7?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@6B@	012d6bf0	00d9d4f0
+?ReleaseSurface@CRegionMinimap@@QAEXXZ	0066c7a0	0066c7a0

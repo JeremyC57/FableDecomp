@@ -1,0 +1,1 @@
+$S/land_cx1_CX1_MINIMAP_1/own_head/0066c7a0.obj $S/land_cx1_CX1_MINIMAP_1/own_head/00829d90.obj
