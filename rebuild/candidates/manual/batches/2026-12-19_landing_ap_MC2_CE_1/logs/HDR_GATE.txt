@@ -1,0 +1,3 @@
+NOTE	rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScript_CheckForFirstAreaMassacre_00d0ee70.cpp: new local class SpeechMovie (no shared header)
+NOTE	rebuild/tests/00/d0/NScriptCQBanditCampBossBattleScript_CheckForFirstAreaMassacre_00d0ee70_test.cpp: new local class ResourceProbe (no shared header)
+NOTE	rebuild/tests/00/d0/NScriptCQBanditCampBossBattleScript_CheckForFirstAreaMassacre_00d0ee70_test.cpp: new local class Vec (no shared header)

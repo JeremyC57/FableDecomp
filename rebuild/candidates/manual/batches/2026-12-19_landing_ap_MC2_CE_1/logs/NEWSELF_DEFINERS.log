@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 32 landed candidate objects
+orphan check: symbol cache 31 hits, 1 compiled ($S/orphan_cache)
+  ?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared

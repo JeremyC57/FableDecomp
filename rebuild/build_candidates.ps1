@@ -416100,6 +416100,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
         PassPattern = '00d109f0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d0ee70'
+        Module = 'NScript::CQ_BanditCampBossBattleScript'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScript_CheckForFirstAreaMassacre_00d0ee70.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScript_CheckForFirstAreaMassacre_00d0ee70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Og- /d2vol9'
+        PassPattern = '00d0ee70_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

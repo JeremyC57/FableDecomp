@@ -170,7 +170,7 @@ address	name	set	length	note
 00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	UNMATCHED	2768	Codex pass 32 (owner 2026-12-10)
 00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	UNMATCHED	6176	Codex pass 32 (owner 2026-12-10)
 00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main	UNMATCHED	2320	landed 2026-12-18 batches/2026-12-18_landing_adv_a11_cfbdf0 (was: Codex pass 32 (owner 2026-12-10))
-00d0ee70	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	UNMATCHED	2000	Codex pass 32 (owner 2026-12-10)
+00d0ee70	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	UNMATCHED	2000	landed 2026-12-19 batches/2026-12-19_landing_adv_MC2_CE_1 (was: Codex pass 32 (owner 2026-12-10))
 00d34b30	std::vector<CScriptThing>::_M_fill_insert	UNMATCHED	480	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))
 00d67890	NScript::CQ_GuildTrainingWoodsWillScript::Main	UNMATCHED	3440	landed 2026-12-11 batches/2026-12-11_landing_c32x_d67890 (was: Codex pass 32, owner 2026-12-10)
 00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main	UNMATCHED	192	landed 2026-12-14 batches/2026-12-14_landing_pass33_g02 (was: Codex pass 32 (owner 2026-12-10))

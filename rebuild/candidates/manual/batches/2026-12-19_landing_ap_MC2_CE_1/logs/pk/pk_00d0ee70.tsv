@@ -1,0 +1,11 @@
+# leaf ?CheckForFirstAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ  source_a=yes  
+EQ	EQ	006e7ab0	a,b	pickany	53	53	y	y	??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+EQ	EQ	006e7bd0	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+EQ	EQ	00450c72	a,c	pickany	15	15	y	y	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z
+EQ	EQ	007e74d0	a,b	pickany	66	66	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+EQ	EQ	007e7520	c	pickany	87	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+EQ	EQ	0045019a	a,c	pickany	14	14	y	y	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ
+EQ	EQ	008ac970	a,b	pickany	50	50	y	y	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
