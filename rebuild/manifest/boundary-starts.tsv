@@ -794,3 +794,4 @@ address	module	name	length	evidence
 00aab9e0	CSoundEmitterLH	IsPlaying	4	MC4_SND_2: vtable 0x0129E6EC slot 19; 4 bytes to the ret, then int3 padding to the next start
 00aab9f0	CSoundEmitterLH	IsActive	4	MC4_SND_2: vtable 0x0129E6EC slot 20; 4 bytes to the ret, then int3 padding to the next start
 00d4efe0	NScript::CQ_GuildTrainingScript::CWillApprentice	Main	5652	MC2_WA_1: Ego_r.pdb 0x00D62C40 (register_scripts.obj) + FableWin.pdb 0x03734DD0; entity vtable 0x012CE348 slot 1; 5652 B incl. the grade jump table; manifest gap; extent = the ret before the int3 padding at the next start
+00a5fb70	CCountedPointer<CJoystick>	DeleteData	12	LF2_INPUTDX_1: count-block delete function stored by the landed 0x00A5FC30 CCountedPointer<CJoystick>(T*) (code pointer); 12 bytes to the ret, then padding / the next start

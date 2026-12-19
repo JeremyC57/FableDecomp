@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 29373 landed candidate objects
+orphan check: symbol cache 29373 hits, 0 compiled ($S/orphan_cache)
+  ??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared

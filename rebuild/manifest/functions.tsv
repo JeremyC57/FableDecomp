@@ -58921,3 +58921,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00aab9e0	CSoundEmitterLH::IsPlaying	CSoundEmitterLH	unknown	undefined	0		0			discovered	function_partition							
 00aab9f0	CSoundEmitterLH::IsActive	CSoundEmitterLH	unknown	undefined	0		0			discovered	function_partition							
 00d4efe0	NScript::CQ_GuildTrainingScript::CWillApprentice::Main	NScript::CQ_GuildTrainingScript::CWillApprentice	unknown	undefined	0		0			discovered	function_partition							
+00a5fb70	CCountedPointer<CJoystick>::DeleteData	CCountedPointer<CJoystick>	unknown	undefined	0		0			discovered	function_partition							

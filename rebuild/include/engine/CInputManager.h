@@ -15,6 +15,16 @@
 #include "engine/CJoystick.h"
 #include "stlport/fable_containers.h"
 #endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_DEVICES
+// Opt-in (row 0x00A60050 CInputManagerDX::CInputManagerDX, kit LF2_INPUTDX_1): the device members typed (see the branch below).
+// Requires (includer): FABLE_RETAIL_SCOPED_PTR and FABLE_RETAIL_SCOPED_PTR_RESET before this header (Boost 1.30 reset, expanded).
+#include "boost/scoped_ptr.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CJoystick.h"
+#include "engine/CInputManagerInit.h"
+#include "stlport/fable_containers.h"
+class CMouse; class CKeyboard;
+#endif
 class CInputEvent; class CInputEventScanInfo;
 #ifdef FABLE_RETAIL_CINPUTMANAGER_UPDATECHECKSUM
 class CChecksum;                                                         // NF280 opt-in below
@@ -73,6 +83,19 @@ protected:
     long CurrentFilePackageIndex, TimeStamp;
     CDiskFileWin32 PackageFile;
     unsigned long NoUpdates;
+#elif defined(FABLE_RETAIL_CINPUTMANAGER_DEVICES)
+public:
+    // Ego_r.pdb / FableWin.pdb ??0CInputManager@@QAE@ABVCInputManagerInit@@_N@Z, out of line in retail (0x009F5BD0, called by the
+    // CInputManagerDX constructor 0x00A60050). Declaration only.
+    CInputManager(const CInputManagerInit& init, bool exclusive);       // 0x009F5BD0
+protected:
+    // Ego_r.pdb PMouse / PKeyboard / PJoysticks at the retail offsets (STLport vectors 0xC): the derived constructor resets the two
+    // scoped pointers (+0x24, +0x28) and pushes the DirectX joystick on the vector (+0x2C). The rest stays opaque.
+    unsigned char _pad_0x04[0x24 - 0x04];                                // +0x04 ProcessedEvents .. NoEventScansRunning (opaque)
+    boost::scoped_ptr<CMouse> PMouse;                                    // +0x24
+    boost::scoped_ptr<CKeyboard> PKeyboard;                              // +0x28
+    std::vector<CCountedPointer<CJoystick> > PJoysticks;                 // +0x2c
+    unsigned char _pad_0x38[0x80 - 0x38];                                // +0x38 Loading .. NoUpdates (opaque)
 #elif defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_CINPUTMANAGER_JOYSTICKS)
 protected:
     unsigned char _pad_0x04[0x2c-4];

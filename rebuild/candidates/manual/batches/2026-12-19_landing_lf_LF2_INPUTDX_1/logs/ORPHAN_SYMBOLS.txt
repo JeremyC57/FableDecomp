@@ -1,0 +1,2 @@
+??0CCountedPointer_00a5fc30@@QAE@PAUCObject@@@Z	00a5fc30
+?CountedDestroy_00a5fb70@@YIXPAX@Z	00a5fb70

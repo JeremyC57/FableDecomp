@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a5fb70   MATCH            PASS   DeleteData
+00a60050   RELOCATION_MATCH PASS   CInputManagerDX
+00a5fc30   RELOCATION_MATCH PASS   CCountedPointer
+00a601e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00a5fb70 MATCH CCountedPointer<CJoystick>::?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z
+  00a60050 RELOCATION_MATCH CInputManagerDX::??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z
+  00a5fc30 RELOCATION_MATCH CCountedPointer<CJoystick>::??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z
+  00a601e0 RELOCATION_MATCH CInputManagerDX::??_GCInputManagerDX@@UAEPAXI@Z

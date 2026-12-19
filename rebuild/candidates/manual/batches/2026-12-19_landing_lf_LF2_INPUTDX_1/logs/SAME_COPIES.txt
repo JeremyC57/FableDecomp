@@ -1,0 +1,5 @@
+SAME	0x00A5FB70 new self (pickany) v 0x00A5FC30 (pickany): ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A5FB70 new self (pickany) v 0x00A60050 (pickany): ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A5FB70 new self (pickany) v 0x00A601E0 (pickany): ?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00A5FC30 new self (pickany) v 0x00A60050 (pickany): ??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00A5FC30 new self (pickany) v 0x00A601E0 (pickany): ??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z [comdat_cmp IDENTICAL]

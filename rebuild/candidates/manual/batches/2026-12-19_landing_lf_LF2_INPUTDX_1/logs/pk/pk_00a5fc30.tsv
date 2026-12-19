@@ -1,0 +1,3 @@
+# leaf ??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+EQ	EQ	00a5fb70	a,b,c	pickany	12	12	y	y	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z

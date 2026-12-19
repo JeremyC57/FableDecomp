@@ -15,83 +15,49 @@
 //   CInputManagerDX::DInput +0x80 (PDB +0x90); CSystemManager::WinInstanceHandle +0x90 (PDB +0x88). CInputManagerInit is the
 //   PDB's three bools (UseMouse +0, UseJoystick +1, UseKeyboard +2). RTTI bases (ghidra_out/rtti_bases.tsv): CInputManager :
 //   CBaseClass, CJoystickDX : CJoystick (no base), CKeyboardDX : CKeyboard : CBaseClassNonCopyable, CMouseDX : CMouse :
-//   CBaseClassNonCopyable. engine/CJoystick.h, CJoystickDX.h, CKeyboard.h and CMouse.h flatten the vptr (generated, no
-//   virtuals), so the device classes are local models with a virtual destructor only; no CInputManager / CSystemManager header.
+//   CBaseClassNonCopyable. Retyped onto the shared headers (kit LF2_INPUTDX_1): engine/CJoystick.h's polymorphic class with its whole
+//   retail vtable (FABLE_RETAIL_CJOYSTICK_VIRTUALS, so the DeleteData COMDAT this TU emits calls the destructor in slot 9, as
+//   0x00A5FB70), engine/CJoystickDX.h (constructor and overrides, FABLE_RETAIL_CJOYSTICKDX_CTOR), engine/CKeyboard.h / CMouse.h /
+//   CMouseDX.h (retail opt-ins), engine/CInputManager.h (FABLE_RETAIL_CINPUTMANAGER_DEVICES: constructor and the typed device members),
+//   engine/CInputManagerInit.h and engine/CSystemManager.h (FABLE_RETAIL_CSYSTEMMANAGER_WININSTANCEHANDLE). CKeyboardDX and
+//   CInputManagerDX have no shared header and stay local. The vector's _M_insert_overflow is the declaration only
+//   (FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY): retail calls 0x00A5FEF0 and this TU emits no copy of it.
 // Shape: the joystick goes through a counted-pointer temporary (out-of-line constructor, inline STLport push_back copy and
-//   the inline release); keyboard and mouse are scoped_ptr::reset (old pointer read, new one stored, old one deleted).
+//   the inline release); keyboard and mouse are boost::scoped_ptr::reset (Boost 1.30 swap: old pointer read, new one stored, old one deleted).
 //   The instance handle is read through the PDB accessor CSystemManager::GetWinInstanceHandle() (QAEPAUHINSTANCE__@@XZ):
 //   with a direct member read VC7.1 reloads the joystick count block for operator delete into eax; through the inline
 //   accessor it uses ecx, as retail.
-#include "engine/CBaseClassNonCopyable.h"
-#include "engine/CCountedPointer.h"
-struct _GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
-typedef _GUID GUID;
-extern "C" const GUID IID_IDirectInput8W;          // 0x012ACBF4
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_SCOPED_PTR_RESET
+#define FABLE_RETAIL_CJOYSTICK
+#define FABLE_RETAIL_CJOYSTICK_VIRTUALS
+#define FABLE_RETAIL_CJOYSTICKDX
+#define FABLE_RETAIL_CJOYSTICKDX_RTTI_DECLS
+#define FABLE_RETAIL_CJOYSTICKDX_RUMBLE_DECLS
+#define FABLE_RETAIL_CJOYSTICKDX_SELFROWS_HP_DEV2P1_2
+#define FABLE_RETAIL_CJOYSTICKDX_CTOR
+#define FABLE_RETAIL_CMOUSE
+#define FABLE_RETAIL_CKEYBOARD
+#define FABLE_RETAIL_CINPUTMANAGER_DEVICES
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CSYSTEMMANAGER_WININSTANCEHANDLE
+#include "engine/CInputEvent.h"
+#include "engine/CMouseDX.h"
+#include "engine/CJoystickDX.h"
+#include "engine/CKeyboard.h"
+#include "engine/CInputManager.h"
+#include "engine/CSystemManager.h"
+extern "C" const _GUID IID_IDirectInput8W;          // 0x012ACBF4
 struct IDirectInput8W;
 struct IUnknown;
-typedef struct HINSTANCE__* HINSTANCE;
-extern "C" long __stdcall DirectInput8Create(HINSTANCE instance, unsigned long version, const GUID& iid, void** out, IUnknown* outer);   // 0x00BFEFF8
-class CSystemManager { public:
-    unsigned char _pad[0x90];
-    HINSTANCE     WinInstanceHandle;               // +0x90
-    HINSTANCE GetWinInstanceHandle() { return WinInstanceHandle; }
-};
-CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
-class CInputManagerInit { public:
-    bool UseMouse;                                 // +0
-    bool UseJoystick;                              // +1
-    bool UseKeyboard;                              // +2
-};
-inline void* operator new(unsigned int, void* where) { return where; }
-class CJoystick;
-namespace std {
-struct __false_type { __false_type() { } };
-template <class T> class allocator;
-template <class T, class A> class vector;
-template <> class vector<CCountedPointer<CJoystick>, allocator<CCountedPointer<CJoystick> > > {
+extern "C" long __stdcall DirectInput8Create(HINSTANCE__* instance, unsigned long version, const _GUID& iid, void** out, IUnknown* outer);   // 0x00BFEFF8
+class CKeyboardDX : public CKeyboard {              // no shared header; vtable 0x0129EA60
 public:
-    typedef CCountedPointer<CJoystick> T;
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-protected:
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00A5FEF0
-};
-}
-template <class T> class scoped_ptr { public:
-    T* ptr;
-    void reset(T* p)
-    {
-        T* old = ptr;
-        ptr = p;
-        delete old;
-    }
-};
-class CInputManagerDX;
-class CJoystick { public:
-    virtual ~CJoystick();
-};
-class CMouse : public CBaseClassNonCopyable { };
-class CKeyboard : public CBaseClassNonCopyable { };
-class CJoystickDX : public CJoystick { public: CJoystickDX(CInputManagerDX& manager, bool exclusive); unsigned char _body[0xd44 - 4]; };   // 0x00AB7850
-class CKeyboardDX : public CKeyboard { public: CKeyboardDX(CInputManagerDX& manager, bool exclusive); unsigned char _body[0x3614 - 4]; }; // 0x00AB64E0
-class CMouseDX : public CMouse { public: CMouseDX(CInputManagerDX& manager, bool exclusive); unsigned char _body[0x4860 - 4]; };          // 0x00AB5D00
-class CInputManager : public CBaseClass {
-public:
-    CInputManager(const CInputManagerInit& init, bool exclusive);   // 0x009F5BD0
-    unsigned char                            _pad04[0x24 - 0x04];   // ProcessedEvents, EventStore, NoStoredEvents, NoEventScansRunning
-    scoped_ptr<CMouse>                       PMouse;        // +0x24
-    scoped_ptr<CKeyboard>                    PKeyboard;     // +0x28
-    std::vector<CCountedPointer<CJoystick>, std::allocator<CCountedPointer<CJoystick> > > PJoysticks;   // +0x2c
-    unsigned char                            _pad38[0x80 - 0x38];
+    CKeyboardDX(CInputManagerDX& manager, bool exclusive);   // 0x00AB64E0
+    virtual bool Update();                          // slot 1 0x00AB69F0
+    virtual bool SetExclusiveMode(bool exclusive);  // slot 2 0x00AB6450
+    unsigned char _body[0x3614 - 0x3414];           // InputManagerDX +0x3414 .. Acquired +0x3610
 };
 class CInputManagerDX : public CInputManager {   // vtable 0x0129D620
 public:
@@ -103,7 +69,7 @@ public:
 CInputManagerDX::CInputManagerDX(const CInputManagerInit& init, bool exclusive)
     : CInputManager(init, exclusive), DInput(0)
 {
-    HINSTANCE instance = GFGetSystemManager()->GetWinInstanceHandle();
+    HINSTANCE__* instance = GFGetSystemManager()->GetWinInstanceHandle();
     DirectInput8Create(instance, 0x800, IID_IDirectInput8W, (void**)&DInput, 0);
     if (init.UseJoystick)
         PJoysticks.push_back(CCountedPointer<CJoystick>(new CJoystickDX(*this, exclusive)));

@@ -1,0 +1,11 @@
+??$_Construct@V?$CCountedPointer@VCJoystick@@@@V1@@std@@YAXPAV?$CCountedPointer@VCJoystick@@@@ABV1@@Z
+??$checked_delete@VCKeyboard@@@boost@@YAXPAVCKeyboard@@@Z
+??$checked_delete@VCMouse@@@boost@@YAXPAVCMouse@@@Z
+??0?$scoped_ptr@VCKeyboard@@@boost@@QAE@PAVCKeyboard@@@Z
+??0?$scoped_ptr@VCMouse@@@boost@@QAE@PAVCMouse@@@Z
+??1?$scoped_ptr@VCKeyboard@@@boost@@QAE@XZ
+??1?$scoped_ptr@VCMouse@@@boost@@QAE@XZ
+?reset@?$scoped_ptr@VCKeyboard@@@boost@@QAEXPAVCKeyboard@@@Z
+?reset@?$scoped_ptr@VCMouse@@@boost@@QAEXPAVCMouse@@@Z
+?swap@?$scoped_ptr@VCKeyboard@@@boost@@QAEXAAV12@@Z
+?swap@?$scoped_ptr@VCMouse@@@boost@@QAEXAAV12@@Z

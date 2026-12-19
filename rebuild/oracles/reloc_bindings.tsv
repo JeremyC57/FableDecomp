@@ -43033,7 +43033,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Copy@SubMember@@QAEXPBU1@@Z	00471832	004ebbf2
 ?Copy_004611f5@SubDef@@QAEXPBX@Z	004611f5	004611d6
 ?CountedDestroy@@YIXPAX@Z	00668610	0097df60
-?CountedDestroy_00a5fb70@@YIXPAX@Z	00a5fb70	00a5fc30
 ?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z	007fd4b0	008f5490
 ?CurrentSetting@X_00c3f110@@3IA	0139ca04	00c3f110
 ?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z	00aecca0	00aeccc0
@@ -46160,3 +46159,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@	012475c4	00544b70
 ??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@	01247598	00544b70
 ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z	005455f0	00544b70
+?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	00a5fb70	00a5fc30

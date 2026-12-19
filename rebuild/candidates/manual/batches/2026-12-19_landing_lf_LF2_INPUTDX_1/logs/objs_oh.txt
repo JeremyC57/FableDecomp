@@ -1,0 +1,1 @@
+$S/land_lf_LF2_INPUTDX_1/own_head/00a60050.obj $S/land_lf_LF2_INPUTDX_1/own_head/00a5fc30.obj

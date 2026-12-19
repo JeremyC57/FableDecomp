@@ -19071,7 +19071,7 @@ address	symbol	status	leaf_given
 00a5f9d0	?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z	RELOCATION_MATCH	GetLastModifiedTime
 00a5fa70	?AddChar@CInkeyBuffer@@QAEXGE@Z	MATCH	AddChar
 00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	MATCH	GetChar
-00a5fc30	??0CCountedPointer_00a5fc30@@QAE@PAUCObject@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@
+00a5fc30	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z
 00a5fca0	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VCJoystick@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCJoystick@@@@PAV1@00ABU__false_type@0@@Z
 00a5fda0	?Move_CountedPointer_00a5fda0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00a5fda0
 00a5fef0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCJoystick@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@
@@ -31490,3 +31490,5 @@ address	symbol	status	leaf_given
 00aab9e0	?IsPlaying@CSoundEmitterLH@@UBE_NXZ	RELOCATION_MATCH	?IsPlaying@CSoundEmitterLH@@UBE_NXZ
 00aab9f0	?IsActive@CSoundEmitterLH@@UBE_NXZ	RELOCATION_MATCH	?IsActive@CSoundEmitterLH@@UBE_NXZ
 00d4efe0	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+00a5fb70	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z
+00a60050	??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z	RELOCATION_MATCH	??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z

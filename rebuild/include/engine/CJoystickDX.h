@@ -141,6 +141,17 @@ public:
 public:
     virtual void SetAxes(class C2DVector const & v);
 #endif
+#ifdef FABLE_RETAIL_CJOYSTICKDX_CTOR
+    // Opt-in (row 0x00A60050 CInputManagerDX::CInputManagerDX, kit LF2_INPUTDX_1): the constructor it calls (Ego_r.pdb + FableWin.pdb
+    // ??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z, 0x00AB7850) and the three overrides of FABLE_RETAIL_CJOYSTICK_VIRTUALS pure slots
+    // the other opt-ins leave undeclared, in the FableWin.pdb spellings (0x0129EA7C slots 8, 17, 18), so the class is not abstract.
+    // Use with FABLE_RETAIL_CJOYSTICKDX_RTTI_DECLS, _RUMBLE_DECLS and _SELFROWS_HP_DEV2P1_2. Declarations only; no layout change.
+public:
+    CJoystickDX(CInputManagerDX& inputManager, bool exclusiveMode);                       // 0x00AB7850
+    virtual long GetJoystickDeviceNumber() const;                                          // slot 8  0x00AB7900 ?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ
+    virtual void AddRumble(long id, const CInitRumble& rumble, bool replace);              // slot 17 0x00AB7930 ?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z
+    virtual void ClearAllRumbles();                                                        // slot 18 0x00AB7940 ?ClearAllRumbles@CJoystickDX@@UAEXXZ
+#endif
 #ifdef FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT
     // Opt-in (MC2, rows 0x00AB6B10 / 0x00AB6DE0): the DirectInput device-enumeration callback. Ego_r.pdb (0x00C57100) + FableWin.pdb (0x034BA430)
     // ?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z (protected static, __stdcall, BOOL). Declaration only; no layout change.

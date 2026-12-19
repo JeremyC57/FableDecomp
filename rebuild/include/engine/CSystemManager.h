@@ -179,6 +179,13 @@ public:
  // 0x00435779). Body descriptive (the PDB keeps no source). No layout change.
  CProfileManager* GetProfileManager(){return ProfileManager.Get();}
 #endif
+#ifdef FABLE_RETAIL_CSYSTEMMANAGER_WININSTANCEHANDLE
+public:
+ // Opt-in (row 0x00A60050 CInputManagerDX::CInputManagerDX, kit LF2_INPUTDX_1): FableWin.pdb
+ // ?GetWinInstanceHandle@CSystemManager@@QAEPAUHINSTANCE__@@XZ, inline in retail (the constructor reads WinInstanceHandle +0x90 in place
+ // after GFGetSystemManager 0x009A4EC0 and passes it to DirectInput8Create). Body descriptive (the PDB keeps no source). No layout change.
+ HINSTANCE__* GetWinInstanceHandle(){return WinInstanceHandle;}
+#endif
 };
 FABLE_STATIC_ASSERT_AT(100, sizeof(CSystemManager)==0x180);
 CSystemManager* __fastcall GFGetSystemManager();

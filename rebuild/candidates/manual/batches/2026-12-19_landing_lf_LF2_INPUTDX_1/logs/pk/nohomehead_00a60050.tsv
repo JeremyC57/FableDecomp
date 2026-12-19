@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCJoystick@@@@QAE@ABV0@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCJoystick@@@@QAE@XZ
+?GetWinInstanceHandle@CSystemManager@@QAEPAUHINSTANCE__@@XZ
+?push_back@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCJoystick@@@@@Z
+?reset@?$scoped_ptr@VCKeyboard@@@@QAEXPAVCKeyboard@@@Z
+?reset@?$scoped_ptr@VCMouse@@@@QAEXPAVCMouse@@@Z

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a5fb70	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z
+MOVE	00a5fc30	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCJoystick@@@@QAE@PAVCJoystick@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

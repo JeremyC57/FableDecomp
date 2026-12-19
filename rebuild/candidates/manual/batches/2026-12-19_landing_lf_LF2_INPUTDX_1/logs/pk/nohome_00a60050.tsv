@@ -1,0 +1,17 @@
+??$_Construct@V?$CCountedPointer@VCJoystick@@@@V1@@std@@YAXPAV?$CCountedPointer@VCJoystick@@@@ABV1@@Z
+??$checked_delete@VCKeyboard@@@boost@@YAXPAVCKeyboard@@@Z
+??$checked_delete@VCMouse@@@boost@@YAXPAVCMouse@@@Z
+??0?$CCountedPointer@VCJoystick@@@@QAE@ABV0@@Z
+??0?$scoped_ptr@VCKeyboard@@@boost@@QAE@PAVCKeyboard@@@Z
+??0?$scoped_ptr@VCMouse@@@boost@@QAE@PAVCMouse@@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCJoystick@@@@QAE@XZ
+??1?$scoped_ptr@VCKeyboard@@@boost@@QAE@XZ
+??1?$scoped_ptr@VCMouse@@@boost@@QAE@XZ
+?GetWinInstanceHandle@CSystemManager@@QAEPAUHINSTANCE__@@XZ
+?push_back@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCJoystick@@@@@Z
+?reset@?$scoped_ptr@VCKeyboard@@@boost@@QAEXPAVCKeyboard@@@Z
+?reset@?$scoped_ptr@VCMouse@@@boost@@QAEXPAVCMouse@@@Z
+?swap@?$scoped_ptr@VCKeyboard@@@boost@@QAEXAAV12@@Z
+?swap@?$scoped_ptr@VCMouse@@@boost@@QAEXAAV12@@Z
