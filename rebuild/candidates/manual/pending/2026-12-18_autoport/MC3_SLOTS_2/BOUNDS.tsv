@@ -1,0 +1,11 @@
+start	length	name	evidence
+00548af0	84	NUISystem::CTextSlider::Update	MC3_SLOTS_2: slot 1 of vtable 0x01248A8C; 84 bytes to the ret / jmp, then padding or the next packed start
+00b11bd0	159	NParticleEngine::CPSCEmitterGeneric::GetUpdateParam	MC3_SLOTS_2: slot 1 of vtable 0x012A002C; 159 bytes to the ret / jmp, then padding or the next packed start
+004e0ae1	3	CTCGatherPointBase::IsComponentSerialisable	MC3_SLOTS_2: slot 23 of vtable 0x012421E4; 3 bytes to the ret / jmp, then padding or the next packed start
+004e0ae4	1	CTCGatherPointBase::Init	MC3_SLOTS_2: slot 29 of vtable 0x012421E4; 1 bytes to the ret / jmp, then padding or the next packed start
+004e0ae5	3	CTCGatherPointBase::OnSerialiseLeaf	MC3_SLOTS_2: slot 30 of vtable 0x012421E4; 3 bytes to the ret / jmp, then padding or the next packed start
+007891f7	1	CTCTrapBase::InitTrap	MC3_SLOTS_2: slot 28 of vtable 0x0126B7FC; 1 bytes to the ret / jmp, then padding or the next packed start
+004ddaa9	3	CTCTargetingAI::HasFrameUpdate	MC3_SLOTS_2: slot 8 of vtable 0x012411FC; 3 bytes to the ret / jmp, then padding or the next packed start
+004ddaac	8	CTCTargetingBase::GetPTargetedThing	MC3_SLOTS_2: slot 33 of vtable 0x01271E74 (and the AI / Spirit vtables); 8 bytes to the ret / jmp, then padding or the next packed start
+00802640	8	CTCTargetingPlayer::GetPBestThingForProjectileTargetingLock	MC3_SLOTS_2: slot 30 of vtable 0x0124280C; 8 bytes to the ret / jmp, then padding or the next packed start
+00691fd0	3	CInputProcessDebugControls::ProcessInput	MC3_SLOTS_2: slot 4 of vtable 0x01237F9C; 3 bytes to the ret / jmp, then padding or the next packed start
