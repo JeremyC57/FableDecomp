@@ -1,0 +1,2 @@
+symbol	reason
+??0CCreatureAction_KrakenHighAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	respell_batch: the text census greps `CCreatureAction_KrakenHighAttackLoop::CCreatureAction_KrakenHighAttackLoop`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00925780

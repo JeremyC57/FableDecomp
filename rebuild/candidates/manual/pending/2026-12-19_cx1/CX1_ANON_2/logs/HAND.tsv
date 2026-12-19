@@ -1,0 +1,5 @@
+owner	old	new	target
+0069ac30	?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	?IsCameraModeInterruptable@?A0xb3d85a5d@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	00697a50
+0069b650	?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	?IsCameraModeInterruptable@?A0xf3ed0a83@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	00697a50
+00924a90	??0CCreatureAction_KrakenHighAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	??0CCreatureAction_KrakenHighAttackLoop@?A0x8063851f@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	00925780
+00924a90	??1CCreatureAction_KrakenHighAttackLoop@@UAE@XZ	??1CCreatureAction_KrakenHighAttackLoop@?A0x8063851f@@UAE@XZ	

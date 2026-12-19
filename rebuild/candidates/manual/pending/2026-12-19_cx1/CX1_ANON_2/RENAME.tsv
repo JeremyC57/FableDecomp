@@ -1,0 +1,5 @@
+old	new	address	note
+?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	?IsCameraModeInterruptable@?A0xb3d85a5d@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	0069ac30	the call / reference to 0x00697A50 (respell_batch)
+?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	?IsCameraModeInterruptable@?A0xf3ed0a83@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	0069b650	the call / reference to 0x00697A50 (respell_batch)
+??0CCreatureAction_KrakenHighAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	??0CCreatureAction_KrakenHighAttackLoop@?A0x8063851f@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	00924a90	the call / reference to 0x00925780 (respell_batch)
+??1CCreatureAction_KrakenHighAttackLoop@@UAE@XZ	??1CCreatureAction_KrakenHighAttackLoop@?A0x8063851f@@UAE@XZ	00924a90	a definition inside the object with no retail target (HAND, map only) (respell_batch)

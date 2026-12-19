@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0069ac30	?UpdateObservedThingInMelee@CGameCameraManager@@AAEXXZ	?UpdateObservedThingInMelee@CGameCameraManager@@AAEXXZ	?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	?IsCameraModeInterruptable@?A0xb3d85a5d@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z
+0069b650	?UpdateObservedThingInBuilding@CGameCameraManager@@AAEXXZ	?UpdateObservedThingInBuilding@CGameCameraManager@@AAEXXZ	?IsCameraModeInterruptable@CGameCameraManager@@SG_NV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	?IsCameraModeInterruptable@?A0xf3ed0a83@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z

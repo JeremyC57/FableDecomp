@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00697a50	CX1	respell	X_binder	binder	?IsCameraModeInterruptable@?A0x78489c5b@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	0069ac30,0069b650	
+00925780	CX1	respell	X_binder	binder	??0CCreatureAction_KrakenHighAttackLoop@?A0xd40476aa@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	00924a90	

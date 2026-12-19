@@ -1,0 +1,4 @@
+address	leaf
+0069ac30	?UpdateObservedThingInMelee@CGameCameraManager@@AAEXXZ
+0069b650	?UpdateObservedThingInBuilding@CGameCameraManager@@AAEXXZ
+00924a90	?FinishAction@CCreatureAction_KrakenHighAttackInto@@UAEXXZ

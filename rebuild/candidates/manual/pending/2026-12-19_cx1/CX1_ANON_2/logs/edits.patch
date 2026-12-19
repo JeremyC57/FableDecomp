@@ -1,0 +1,84 @@
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInBuilding_0069b650.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInBuilding_0069b650.cpp
+index 2fec789c2d..a4fa3fe606 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInBuilding_0069b650.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInBuilding_0069b650.cpp
+@@ -24,6 +24,10 @@ class CBaseObjectPointer;
+ namespace NCameraModes { class CBase; }
+ #include "engine/CCountedPointer.h"
+ 
++// CX1 (link-first group 3): 0x00697A50 is the file-static Ego_r.pdb / FableWin.pdb
++//   ?IsCameraModeInterruptable@?A0x..@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z (the target row defines it in an unnamed namespace; the by-value
++//   counted pointer goes on the stack and the callee pops it, so the call bytes are unchanged).
++namespace { bool __fastcall IsCameraModeInterruptable(CCountedPointer<const NCameraModes::CBase> mode); }   // 0x00697A50
+ class CGameCameraManager { public:
+     void*         __vftable;                                // +0x00
+     unsigned char _pad04[0x94];                             // +0x04
+@@ -34,7 +38,6 @@ class CGameCameraManager { public:
+     bool          ObservedThingInBuilding;                  // +0xaa
+     unsigned char _padab[0x55];                             // +0xab
+     CIntelligentPointer<CThing> PObservedThing;                 // +0x100
+-    static bool __stdcall IsCameraModeInterruptable(CCountedPointer<NCameraModes::CBase> mode);   // 0x00697A50
+     void PushBuildingCameraMode();                          // 0x0069AD10
+     void RemoveBuildingCameraMode();                        // 0x0069B610
+     private:
+@@ -44,7 +47,7 @@ class CGameCameraManager { public:
+ 
+ void CGameCameraManager::UpdateObservedThingInBuilding()
+ {
+-    if (!IsCameraModeInterruptable(CurrentMode) && PendingMode.Data == 0)
++    if (!IsCameraModeInterruptable(reinterpret_cast<const CCountedPointer<const NCameraModes::CBase>&>(CurrentMode)) && PendingMode.Data == 0)
+         return;
+     const CThingBuilding* building;
+     if (PObservedThing.Get() && !PObservedThing.Get()->IsDead()
+diff --git a/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInMelee_0069ac30.cpp b/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInMelee_0069ac30.cpp
+index 85c209f4d0..644ee34ae8 100644
+--- a/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInMelee_0069ac30.cpp
++++ b/rebuild/src/compiled/00/69/CGameCameraManager_UpdateObservedThingInMelee_0069ac30.cpp
+@@ -77,6 +77,10 @@ struct CTools {                                     // retail CTools is 0x20 byt
+ // onwards -- retail CTools is 0x20, retail std::vector is 12 bytes and the STLport list 4 bytes -- so the header's offsets
+ // (CurrentMode +0x9c, UsingCameraManually +0x144, PDef +0x14c) do not match the bytes (+0x98, +0x12c, +0x134); the member
+ // names are the PDB's.
++// CX1 (link-first group 3): 0x00697A50 is the file-static Ego_r.pdb / FableWin.pdb
++//   ?IsCameraModeInterruptable@?A0x..@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z (the target row defines it in an unnamed namespace; the by-value
++//   counted pointer goes on the stack and the callee pops it, so the call bytes are unchanged).
++namespace { bool __fastcall IsCameraModeInterruptable(CCountedPointer<const NCameraModes::CBase> mode); }   // 0x00697A50
+ class CGameCameraManager { public:
+     void* __vftable;                                // +0x00
+     unsigned char Camera[0x38];                     // +0x04 CCamera
+@@ -94,7 +98,6 @@ class CGameCameraManager { public:
+     unsigned char _pad_0x12e[2];                    // +0x12e
+     CDefPointer PCameraManagerSet;                  // +0x130 CDefPointer<const CCameraManagerSetDef>
+     CDefPointer PDef;                               // +0x134 CDefPointer<const CCameraManagerDef>
+-    static bool __stdcall IsCameraModeInterruptable(CCountedPointer<NCameraModes::CBase> mode);   // 0x00697A50
+ private:
+     bool IsObservedThingInMelee() const;            // 0x006994F0 (Ego_r.pdb ABE: private const; NF70 q10745)
+ public:
+@@ -107,7 +110,7 @@ public:
+ 
+ void CGameCameraManager::UpdateObservedThingInMelee()
+ {
+-    if (!IsCameraModeInterruptable(CurrentMode) && PendingMode.m_pObject == 0)
++    if (!IsCameraModeInterruptable(reinterpret_cast<const CCountedPointer<const NCameraModes::CBase>&>(CurrentMode)) && PendingMode.m_pObject == 0)
+         return;
+     if (IsObservedThingInMelee()) {
+         if (!ObservedThingInMelee)
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_FinishAction_00924a90.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_FinishAction_00924a90.cpp
+index 2183081552..6d549a229a 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_FinishAction_00924a90.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackInto_FinishAction_00924a90.cpp
+@@ -46,11 +46,15 @@ class CCombatActionBase { public:                      // retail sizeof 0x114
+         return PTarget.Get() && !PTarget.Get()->IsDead();
+     }
+ };
++// CX1 (link-first group 3): the class is file-local in retail; Ego_r.pdb / FableWin.pdb spell its constructor
++//   ??0CCreatureAction_KrakenHighAttackLoop@?A0x..@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z (the target row 0x00925780 defines it so).
++namespace {
+ struct CCreatureAction_KrakenHighAttackLoop : CCombatActionBase {    // vtable 0x0129107C
+     bool Interrupt;                             // +0x114 (PDB +0x12c)
+     long LoopNum;                               // +0x118 (PDB +0x130)
+     CCreatureAction_KrakenHighAttackLoop(CThingCreatureBase& creature, CThing& target, long loopNum, bool interrupt);   // 0x00925780
+ };
++}
+ struct CCreatureAction_KrakenHighAttackOutOf : CCombatActionBase {   // vtable 0x012911DC
+     CCreatureAction_KrakenHighAttackOutOf(CThingCreatureBase& creature);   // 0x00925820
+ };
