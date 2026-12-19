@@ -416332,6 +416332,13 @@ $catalog = @(
         TestSource = '00/69/CInputProcessDebugControls_ProcessInput_00691fd0_test.cpp'
         PassPattern = '00691fd0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d4dea0'
+        Module = 'NScript::CQ_GuildTrainingScript::CBirdKiller'
+        Source = '00/d4/NScriptCQGuildTrainingScriptCBirdKiller_Main_00d4dea0.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScriptCBirdKiller_Main_00d4dea0_test.cpp'
+        PassPattern = '00d4dea0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

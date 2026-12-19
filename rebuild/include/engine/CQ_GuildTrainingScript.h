@@ -156,6 +156,28 @@ protected:
 }
 FABLE_STATIC_ASSERT_AT(150, sizeof(NScript::CQ_GuildTrainingScript::CKillBird) == 0x1c);
 #endif
+#if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_BIRDKILLER) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
+// Retail opt-in (MC2_BKL_1, row 0x00D4DEA0 CBirdKiller::Main): the bird-killer entity script (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN
+// for the nested declaration). Ego_r.pdb layout (struct_layouts_egor.tsv CBirdKiller, 40 bytes = the landed Alloc 0x00D42F40 new size):
+// ParentClass +0x14 (pointer), PMasterData +0x18, BirdMode +0x1c, HaveChatted +0x20, CurrentBirds +0x24 (the landed Init 0x00D42FF0 clears
+// the last three). Entity vtable 0x012CE310: 0 scalar deleting dtor 0x00D43020, 1 Main 0x00D4DEA0, 2 Init 0x00D42FF0, 3 GetParentScript
+// 0x00D42FE0, 5 OnPredicateFail 0x00D43010 (Ego_r.pdb ?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ: private). Declarations only.
+namespace NScript {
+class CQ_GuildTrainingScript::CBirdKiller : public CEntityScriptBase {
+private:
+    virtual void Main();                                                 // 0x00D4DEA0
+    virtual void Init();                                                 // 0x00D42FF0
+    virtual void OnPredicateFail();                                      // 0x00D43010
+protected:
+    CQ_GuildTrainingScript* ParentClass;                                 // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    long BirdMode;                                                       // +0x1c
+    bool HaveChatted;                                                    // +0x20
+    long CurrentBirds;                                                   // +0x24
+};
+}
+FABLE_STATIC_ASSERT_AT(179, sizeof(NScript::CQ_GuildTrainingScript::CBirdKiller) == 0x28);
+#endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_SPEEDTEST) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Retail opt-in (chunk 816): CApprenticeSpeedTest, Ego_r.pdb layout (struct_layouts_egor.tsv, 32 bytes: ParentClass +0x14,
 // PMasterData +0x18, RaceMode +0x1c; the landed Alloc 0x00D3E1F0 allocates 0x20). Entity vtable 0x012CDA40: 0 scalar deleting dtor

@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCBirdKiller_Main_00d4dea0_test.cpp: new local class Killer (no shared header)

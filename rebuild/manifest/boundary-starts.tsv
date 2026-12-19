@@ -732,3 +732,4 @@ address	module	name	length	evidence
 004ddaac	CTCTargetingBase	GetPTargetedThing	8	MC3_SLOTS_2: slot 33 of vtable 0x01271E74 (and the AI / Spirit vtables); 8 bytes to the ret / jmp, then padding or the next packed start
 00802640	CTCTargetingPlayer	GetPBestThingForProjectileTargetingLock	8	MC3_SLOTS_2: slot 30 of vtable 0x0124280C; 8 bytes to the ret / jmp, then padding or the next packed start
 00691fd0	CInputProcessDebugControls	ProcessInput	3	MC3_SLOTS_2: slot 4 of vtable 0x01237F9C; 3 bytes to the ret / jmp, then padding or the next packed start
+00d4dea0	NScript::CQ_GuildTrainingScript::CBirdKiller	Main	4404	MC2_BKL_1: Ego_r.pdb; entity vtable 0x012CE310 slot 1; 4404 B to the last return pad; manifest gap; extent = the ret before the int3 padding at the next start

@@ -58860,3 +58860,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ddaac	CTCTargetingBase::GetPTargetedThing	CTCTargetingBase	unknown	undefined	0		0			discovered	function_partition							
 00802640	CTCTargetingPlayer::GetPBestThingForProjectileTargetingLock	CTCTargetingPlayer	unknown	undefined	0		0			discovered	function_partition							
 00691fd0	CInputProcessDebugControls::ProcessInput	CInputProcessDebugControls	unknown	undefined	0		0			discovered	function_partition							
+00d4dea0	NScript::CQ_GuildTrainingScript::CBirdKiller::Main	NScript::CQ_GuildTrainingScript::CBirdKiller	unknown	undefined	0		0			discovered	function_partition							

@@ -31428,3 +31428,4 @@ address	symbol	status	leaf_given
 004ddaac	?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ	RELOCATION_MATCH	?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ
 00802640	?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ	RELOCATION_MATCH	?GetPBestThingForProjectileTargetingLock@CTCTargetingPlayer@@UBEPAVCThing@@XZ
 00691fd0	?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessDebugControls@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+00d4dea0	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CBirdKiller@CQ_GuildTrainingScript@NScript@@EAEXXZ
