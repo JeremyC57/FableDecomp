@@ -22,6 +22,12 @@ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_BERSERK
 long GetWeaponTrailAttack() const;                                       // 0x0078BED0
 long GetWeaponTrailKnockDown() const;                                    // 0x0078BEE0
 #endif
+#ifdef FABLE_RETAIL_CTCBERSERK_CANBERSERKBLOCK
+ // LF1 opt-in (link-first, row 0x0078BEF0): Ego_r.pdb 0x00792F50 / FableWin.pdb 0x0267ACC0 ?CanBerserkBlock@CTCBerserk@@QBE_NXZ, right after
+ // the two weapon-trail getters (`mov eax,[ecx+68h] ; mov al,[eax+180h] ; ret`: PDef->CanBlockWhileBerserked). Declaration only.
+public:
+bool CanBerserkBlock() const;                                            // 0x0078BEF0
+#endif
 #ifdef FABLE_RETAIL_CTCBERSERK_INITABILITY_PASS29
 public: void InitAbility();
 #endif

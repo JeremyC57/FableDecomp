@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	0078bef0	split_fixable	->	agree_pdb	1	?CanBerserkBlock@CTCBerserk@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

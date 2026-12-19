@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0078bef0   MATCH            PASS   CanBerserkBlock
+
+WINS: 1
+  0078bef0 MATCH CTCShotDefinitionBase::?CanBerserkBlock@CTCBerserk@@QBE_NXZ

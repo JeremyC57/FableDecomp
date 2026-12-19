@@ -1,24 +1,20 @@
-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x180 of the object at +0x68
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0078BEF0, oracle length 10 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, dword ptr [ecx + 0x68] ; mov al, byte ptr [eax + 0x180] ; ret 
-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTarget {
-    unsigned char _pad[0x180];
-    unsigned char m_value;                 // +0x180
-};
+// CTCBerserk::CanBerserkBlock -- LF1 link-first respell (group 1)
+// Leaf: ?CanBerserkBlock@CTCBerserk@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0078BEF0
+// Name (LF1 link-first, 2026-12-19): Ego_r.pdb 0x00792F50 + FableWin.pdb 0x0267ACC0 ?CanBerserkBlock@CTCBerserk@@QBE_NXZ, right after the landed GetWeaponTrailAttack / GetWeaponTrailKnockDown 0x0078BED0 / 0x0078BEE0 in both PDB orders (PDef +0x68 -> CSpecialAbilitiesBerserkDef::CanBlockWhileBerserked +0x180).
+//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCBERSERK_HIT_EFFECT
+#define FABLE_RETAIL_CTCBERSERK_CANBERSERKBLOCK
+#include "engine/CTCBerserk.h"
+#include "engine/CSpecialAbilitiesBerserkDef.h"
 
-struct CTCShotDefinitionBase {
-    unsigned char _pad[0x68];
-    CTarget* m_object;                     // +0x68
-    unsigned char CanBeHitByMeleeStrike();
-};
-
-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
+bool CTCBerserk::CanBerserkBlock() const
 {
-    return m_object->m_value;
+    return PDef->CanBlockWhileBerserked;
 }

@@ -26031,7 +26031,7 @@ address	name	length	bytes
 006e4b80	_unattributed::CClass_006e4b80	14	8b0185c0740750e8889e510059c3
 0071efb0	_unattributed::CClass_0071efb0	14	8b0185c0740750e858fa4d0059c3
 00990180	_unattributed::CClass_00990180	14	8b0185c0740750e888e8260059c3
-0078bef0	CTCShotDefinitionBase::CanBeHitByMeleeStrike	10	8b41688a8080010000c3
+0078bef0	CTCBerserk::CanBerserkBlock	10	8b41688a8080010000c3
 007befa0	CTCShotDefinitionBase::CanBeHitByMeleeStrike	10	8b41388a8081000000c3
 0084cde0	NCameraModes::CBase::IsTrackMeleeOpponentsAutoFOVChange	10	8b41408a8050010000c3
 008300a0	CThingAICreature::GetMaxHoverSpeedSlow	15	8b4424046a0850e8f43ae3ffc20400

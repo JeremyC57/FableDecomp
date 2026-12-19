@@ -10535,7 +10535,7 @@ address	symbol	status	leaf_given
 0078bd60	??0CCreatureAction_HeroLoadRangedWeapon@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_HeroLoadRangedWeapon@@QAE@ABV0@@Z
 0078be70	?GetSuperRumble@CTCBerserk_Retail@@QAEXAAM000@Z	MATCH	GetSuperRumble
 0078bec0	?IncreaseBerserkDamageToEnemyMultiplier@CTCBerserk_Retail@@QAEXXZ	MATCH	IncreaseBerserkDamageToMeMultiplier
-0078bef0	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	MATCH	CanBeHitByMeleeStrike
+0078bef0	?CanBerserkBlock@CTCBerserk@@QBE_NXZ	MATCH	?CanBerserkBlock@CTCBerserk@@QBE_NXZ
 0078bf00	?SetLevel@CTCBerserk@@AAEXXZ	RELOCATION_MATCH	?SetLevel@CTCBerserk@@AAEXXZ
 0078bfc0	?ShouldAttackDecapitate@CTCBerserk_Retail@@QAEJXZ	RELOCATION_MATCH	ShouldAttackDecapitate
 0078c4c0	?CreateStartingEffect@CTCBerserk@@QAEXXZ	RELOCATION_MATCH	CreateStartingEffect

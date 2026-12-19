@@ -1,0 +1,2 @@
+0078bef0	??C?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ	listed: unbooked, unreached
+0078bef0	?Get@?$CDefPointer@$$CBVCSpecialAbilitiesBerserkDef@@@@QBEPBVCSpecialAbilitiesBerserkDef@@XZ	listed: unbooked, unreached
