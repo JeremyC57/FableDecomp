@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 9 landed candidate objects
+orphan check: symbol cache 9 hits, 0 compiled ($S/orphan_cache)
+  ?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ: 3 landed objects define or reference it, 3 not cleared
+  ?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ: 1 landed objects define or reference it, 1 not cleared

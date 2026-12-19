@@ -1,0 +1,2 @@
+006f90b0	??D?$CCountedPointer@VCManager@NAnimationEvents@@@@QBEAAVCManager@NAnimationEvents@@XZ	listed: unbooked, unreached
+006f90c0	??D?$CCountedPointer@VCManager@NAnimationEvents@@@@QBEAAVCManager@NAnimationEvents@@XZ	listed: unbooked, unreached

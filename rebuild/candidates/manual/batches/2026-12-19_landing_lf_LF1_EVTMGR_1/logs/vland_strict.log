@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006f90b0   RELOCATION_MATCH PASS   GetGameEventManager
+006f90c0   RELOCATION_MATCH PASS   GetSoundEventManager
+
+WINS: 2
+  006f90b0 RELOCATION_MATCH _global::?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+  006f90c0 RELOCATION_MATCH _global::?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	6	6	same
+value	0	0	same
+bytes	a84f246eb814acab8074ce2b2fff3668005d5e94	a84f246eb814acab8074ce2b2fff3668005d5e94	same
+relocs	1	1	same
+  reloc	+1	type 6	?PSoundEventManager@NAnimationEvents@@3V?$CCountedPointer@VCManager@NAnimationEvents@@@@A
+IDENTICAL

@@ -1,0 +1,6 @@
+moves 3 expected 3
+
+MOVE	006f90c0	split_fixable	->	agree_pdb	1	?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+MOVE	013babb4	split_unknown	->	split_fixable	2	
+MOVE	013babbc	split_unknown	->	split_fixable	2	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

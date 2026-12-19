@@ -1,0 +1,3 @@
+# leaf ?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCManager@NAnimationEvents@@@@QBEAAVCManager@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetGameEventManager@?A0x930a7b78@@YAP6IAAVCManager@NAnimationEvents@@XZXZ

@@ -1,0 +1,2 @@
+?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
+?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
