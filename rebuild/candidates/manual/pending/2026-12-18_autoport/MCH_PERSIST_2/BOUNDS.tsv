@@ -1,0 +1,2 @@
+start	length	name	evidence
+00cdd050	22	CPersistContext_TransferableVector<bool>::TransferIn	MCH_PERSIST_2: vtable 0x012C2EDC slot 3; 22 bytes to the tail jmp 0x00403FF0, then int3 padding
