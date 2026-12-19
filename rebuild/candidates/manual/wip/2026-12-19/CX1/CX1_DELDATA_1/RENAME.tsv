@@ -1,0 +1,7 @@
+old	new	address	note
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z	004437e0	the self (respell_batch)
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z	004438b0	the self (respell_batch)
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z	00443980	the self (respell_batch)
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z	004439e0	the self (respell_batch)
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z	00443ac0	the self (respell_batch)
+?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z	00443b20	the self (respell_batch)

@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00c3c370	_CodaFree	pdb	the target row's own self is _CodaFree (C linkage; the GameCODA SDK Memory.obj body, per the row and engine/CodaMemory.h); the callers' C++ stand-ins (`AudioFree`, `free_engine`) were defined by no row	CODEX

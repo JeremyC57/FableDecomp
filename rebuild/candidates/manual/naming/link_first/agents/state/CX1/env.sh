@@ -4,3 +4,4 @@ source /tmp/claude-0/s/998039617953/scratchpad/p9_cx1.env
 export FABLE_LANE=P1 FABLE_LANE_ALSO="P2 P3 CODEX"
 export FABLE_PENDING=rebuild/candidates/manual/pending/2026-12-19_cx1
 export PROOT=$S/p9_cx1/proot
+export FABLE_PAUSE_FILES="$FABLE_PAUSE_FILES $S/p7_inflight/MCH.txt"

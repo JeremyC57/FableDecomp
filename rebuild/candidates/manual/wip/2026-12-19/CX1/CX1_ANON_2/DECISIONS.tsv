@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00697a50	?IsCameraModeInterruptable@?A0x78489c5b@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	pdb	Ego_r.pdb + FableWin.pdb ?IsCameraModeInterruptable@?A0xa59f4854@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z; the target row's own self is this spelling (hash aside); Codex proposal re-checked	CODEX
+00925780	??0CCreatureAction_KrakenHighAttackLoop@?A0xd40476aa@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	pdb	Ego_r.pdb + FableWin.pdb ??0CCreatureAction_KrakenHighAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z; the target row's own self is this spelling (hash aside), as are the same class's FinishAction 0x00924930 and Clone 0x00925E40; Codex proposal re-checked	CODEX

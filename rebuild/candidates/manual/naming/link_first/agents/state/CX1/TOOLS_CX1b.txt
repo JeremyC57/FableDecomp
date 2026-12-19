@@ -1,0 +1,3 @@
+CX1b (Opus successor to CX1), 2026-12-19: created or edited NO scripts or tools.
+Files CX1b wrote: /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/STATE_CX1.md (appended "CX1b" sections), this file.
+CX1's tools are listed in /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/TOOLS_CX1.txt (all under /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/).

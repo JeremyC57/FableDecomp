@@ -1,0 +1,6 @@
+address	leaf
+00401b80	?GFUninitialise@@YAXXZ
+00406df0	?Release@CUserProfileManager@@SIXXZ
+005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+0061b3c0	?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0072dac0	?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z

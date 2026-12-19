@@ -1,0 +1,3 @@
+address	field	old	new
+005bc4d8	name	_global::Nop_ret8_005bc4d8	NInventory::CTCInventoryBase::Draw
+00406df0	name	_global::Release_013b7d4c	CUserProfileManager::Release

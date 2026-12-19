@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00463f6a	CX1	respell	X_self	self_other	??$GFSerialiseVectorBinaryOut@W4EWeaponClass@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z	00463f6a,005665b0	
+0046cac2	CX1	respell	X_self	self_other	??$GFSerialiseVectorBinaryOut@W4EActionRegisteredType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@@Z	0046cac2	
+004e89c5	CX1	respell	X_self	self_other	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89c5	
+004e95f5	CX1	respell	X_self	self_other	??$GFSerialiseVectorBinaryOut@VCDefString@@@@YIXAAVCDataOutputStream@@ABV?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@@Z	004e95f5	

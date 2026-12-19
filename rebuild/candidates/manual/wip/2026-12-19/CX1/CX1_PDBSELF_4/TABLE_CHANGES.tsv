@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8	0061b3c0	respell_batch CX1_PDBSELF_4: every binder of this spelling is respelt (0061b3c0,0072dac0)
+delete	?FileInstallerSingletonRelease@@YIXXZ	00406df0	00401b80	respell_batch CX1_PDBSELF_4: every binder of this spelling is respelt (00401b80)
+add	?Release@CUserProfileManager@@SIXXZ	00406df0	00401b80	respell_batch CX1_PDBSELF_4: the PDB spelling, bound by 00401b80
+add	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8	005bc4d8	respell_batch CX1_PDBSELF_4: the PDB spelling, bound by 005bc4d8

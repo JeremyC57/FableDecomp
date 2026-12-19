@@ -132,3 +132,84 @@ RETAIL BUG lines: none.
 - Spelling conflicts: TPI name only after re-proving from two sources myself; respell landed callers in same kit (guarded opt-in). If class must turn
   virtual and that cannot be a guarded opt-in: report + hold (never fall back to callers' wrong spelling). Proven beats descriptive; list the line to strike.
 - 171 dtors: exact retail spelling (UAE when virtual) or hold.
+
+## RESUMED 2026-12-19 08:25 (stop lifted; work until every list item is (a) gated+reported, (b) cleared at HEAD, (c) held with reason)
+Ledger: `python3 tools/account.py` writes ACCOUNT.tsv (addr, group, state a/b/c/w/-, kit, note) from kits/*/KIT.tsv + kits/STATUS.tsv + holds.tsv.
+Keep kits/STATUS.tsv (kit, state, note) and holds.tsv (addr, state, note) current; they are the record of what was reported.
+Queue files: kits/run_q*.out (one build/gate at a time, $W is shared). Start: `bash tools/run_kits.sh KIT...`.
+
+### Kits since the resume (state in kits/STATUS.tsv)
+- reported: ANON_1, PDBSELF_1, FWD_1, CODAFREE_1, PDBSELF_3 (all committed/queued or landed by main).
+- gating / queued: ANON_2 (two anon callee respells; needs MOVES_ADD.tsv + table dedupe), PDBSELF_2 (CAFile::GetSafeSectorSize 00997b30,
+  CTexture::IsBusy 009f9d50, CThingAICreature::PeekPLoudestDetectableSound 0082fec0; 4th binder 00933ae0 added after a tracker stop),
+  CODAFREE_2 (34 parked ??_G rows, callee only; rebuild at tip, then tools/strongdef_trim.sh + post_gate.sh), PDBSELF_4 (CTCInventoryBase::Draw
+  005bc4d8 with callers 0061b3c0 0072dac0; CUserProfileManager::Release 00406df0 with caller 00401b80), DELDATA_1 (six
+  CCountedPointer<NPlayerGui::CDraw*>::DeleteData), DEFDTOR_1 (11 implicit def destructors; owner ruling: implicit destructors are outside rule 3,
+  four conditions cited per row), CPTR_1 (4 DeleteData, 2 ShareData, 2 Reset + 3 callers; header opt-in CTCSpotLight class key), GFSER_1 (four
+  GFSerialiseVectorBinaryOut<T>; row-local template body as landed 0x005665B0: tell main, may count as rule 3).
+
+### Rulings since the resume
+- Anonymous-namespace callee respells: "renamed, moved to the anon-across-TU bucket", never "cleared".
+- Flat-form (GENERATED) header opt-ins are fine when guarded, add-only and listed in the kit NOTES.
+- Parked plan5 rows are free for callee-only respell (plan6 queue line addr:LF-CX1:CODAFREE_2).
+- A COMPILE_FAIL candidate in step 3d is never waved through: report row + log to main (fixed once in cc.py, add945de8f).
+- Table adds: one spelling per target once the ?A0x hash is stripped; finish_cx1.py drops later adds (say which in NOTES).
+- Rule 3: strong -> pick-any needs a pilot slot (pilot full). NOT rule 3: explicit template instantiation from a shared header; compiler-generated
+  destructors in the implicit form (owner 2026-12-19, EXTRA_RULES 9ae962fe7f; cite PDB compgenx flag via plan4_lane/p4a/vft1/pdb/meth.py on
+  $S/tpi_chk/{Ego_r,FableWin}.tpi, no own-vftable store, RELOCATION_MATCH, PDB name + RTTI class). The ~233 vftable-slot ??_G rows stay held.
+- STRONGDEF.txt over 400 KB that is all HEAD debt: tools/strongdef_trim.sh KIT (keeps the full list in strongdef_full/, re-runs step 10).
+- 00c3c370 (group 3): after CODAFREE_2 lands report "cleared except 00c3cd00"; 00c3cd00 is a hold with its attempts listed.
+- 007aed40: dropped (already fixed at HEAD).
+
+### Gotchas learned since the resume
+- Before building a self respell, list every binder: `bash tools/binders.sh ADDR` (table lines at tip + census cache). A binder left on an old
+  spelling keeps the address split (tracker stop: split_unknown -> split_fixable).
+- Stale census cache entry for another row (text hit on an old stand-in in its comment): refresh with
+  `FABLE_ROOT=$W S=$S CENSUS_TAG=cx1 python3 $S/census/drv.py 0 1 <file with addresses>`; then respell_batch writes RESIDUAL_OK itself.
+- A caller must not gain COMDAT copies: for a template member call use an explicit specialisation declaration without a body
+  (`template <> void CCountedPointer<T>::Reset(T*);`), so the object only references the retail copy.
+- Class key: VC7.1 mangles by the first declaration's key; a nested `struct` in a shared header can be given the `class` key by an opt-in that
+  wraps the opening line (#ifdef class X { public: #else struct X { #endif), add-only.
+- A shared header included without the defines other includers use can make cl.exe spin (CTCSpotLight.h with _BASES alone): copy the define
+  block of a landed includer; always run tries under `timeout`.
+- Def-class implicit destructors: tools/gen_defdtor.py (members from the Ego_r layout; emission harness as landed 0x00458111).
+- README queue subject counts rows.txt (fixed in finish_cx1.py).
+- Header patches must be regenerated against the fetched tip (w/<H>.tip.h -> proot edit -> diff into hdr/<H>.patch) once an earlier kit touching
+  the same header has landed.
+
+## CX1b (Opus successor) took over 2026-12-19 09:42
+- Tip = 1ba99f4f9b (CODAFREE_1, PDBSELF_1, FWD_1, PDBSELF_3 landed). Orphaned CX1 background chain still running, left alone:
+  q8 = run_kits PDBSELF_2 DEFDTOR_1 CPTR_1 (pid 13808); then q9 = GFSER_1 (META finished, 005665b0 in in-flight, reserved run);
+  then q10 = PDBSELF_4 (Release half only; KIT.tsv already split to 00406df0).
+- q7 (09:32-09:39, at 1ba99f4f9b = tip): ANON_2 GATES_PASS (TABLE_DEDUP of the duplicate anon add), CODAFREE_2 GATES_PASS (STRONGDEF trimmed).
+  Both still to be checked against main's rulings and reported by CX1b.
+- Open: INVDRAW_1 (port 0061b3c0 / 0072dac0 onto engine/NInventory_CTCInventoryBase.h), DELDATA_1 (q6 CHAIN_STOP tracker, look).
+
+### CX1b stop (owner order, 2026-12-19 ~09:50). CX1b started no build, gate or background job; changed no file except this STATE and TOOLS_CX1b.txt.
+What CX1b did: read the brief/state/logs, checked tip (1ba99f4f9b, no newer commit), confirmed q7 results, inspected the ANON_2 and CODAFREE_2 output kits.
+Nothing was reported to main by CX1b before the stop (the two GATES_PASS kits below were never sent).
+
+Still running at stop (CX1's orphaned chain, NOT CX1b's; left alone per order; main decides whether to let it finish or kill it):
+- pid 13808 `run_kits.sh CX1_PDBSELF_2 CX1_DEFDTOR_1 CX1_CPTR_1` > kits/run_q8.out (PDBSELF_2 at RESERVED_OK, gating); pid 30383 is its waiting parent.
+- pid 30900 subshell: after ALL_DONE in run_q8.out runs `run_kits.sh CX1_GFSER_1` > kits/run_q9.out.
+- pid 5180 subshell: after ALL_DONE in run_q9.out runs `run_kits.sh CX1_PDBSELF_4` > kits/run_q10.out.
+  These write $W (wt_cx1) and the gate slot; if killed mid-run, $W must be reset (`git -C $W checkout --detach -f FETCH_HEAD` + clean) before reuse.
+
+Kit status and next step:
+- CX1_ANON_2: GATES_PASS at 1ba99f4f9b (= tip), q7. Output $S/codex_review/kits/CX1_ANON_2, 3 rows, 2 moves (00697a50, 00925780 split_fixable -> agree_pdb).
+  NOTES already say the duplicate anon reloc_bindings add (caller 0069b650, ?A0xf3ed0a83) was dropped and both callers still bind (anon bucket, renamed not cleared).
+  Next: report to main as KIT_CX1_ANON_2_GATES_PASS (README heading "Link items cleared (2)" contradicts its own text "not cleared": reword to "renamed").
+- CX1_CODAFREE_2: GATES_PASS at 1ba99f4f9b (= tip; CODAFREE_1 d6f5cdd727 is under it, so main's "rebuild at tip" is already met), q7. 34 rows, 0 moves.
+  STRONGDEF trimmed to 2 HEAD-debt summary lines + regenerate command; full list $S/p9_cx1/strongdef_full/CX1_CODAFREE_2.STRONGDEF.txt, noted in README.
+  Next: report; 00c3c370 = "cleared except 00c3cd00". 00c3cd00 (reaches CodaFree via `delete` on a class operator) has NO attempts yet: needs >=6 attempts or a ruling before it is a hold.
+- CX1_PDBSELF_2: in q8 (running). Next: read run_q8.out; if GATES_PASS, check build.log rows proven / LEFT.tsv header-only, report.
+- CX1_DEFDTOR_1: in q8 after PDBSELF_2. Approved by owner ruling (not rule 3). README per row must cite: compgenx flag both PDBs, no own-vftable store, RELOCATION_MATCH (gate 5, strongdef, link clean), PDB name + RTTI class. Check after gate.
+- CX1_CPTR_1: in q8 after DEFDTOR_1. Explicit CCountedPointer instantiations, not rule 3. Report if pass.
+- CX1_GFSER_1: queued as q9 (META finished by CX1 per ruling (b), 005665b0 in in-flight, reserved check done). Check 005665b0 stays RELOCATION_MATCH; else drop it from the kit.
+- CX1_PDBSELF_4: queued as q10, Release half only (KIT.tsv = 00406df0 + caller 00401b80; META Draw evidence removed). Re-gate result to report on its own.
+- CX1_INVDRAW_1: work dir has KIT.tsv, META.json, HDRS.txt, src/005bc4d8.cpp 0061b3c0.cpp 0072dac0.cpp; port of the two callers onto
+  engine/NInventory_CTCInventoryBase.h (FABLE_RETAIL_CTCINVENTORYBASE_DRAW, hport first pass, no local class / reinterpret_cast) NOT started by CX1b. Not built.
+- CX1_DELDATA_1: q6 CHAIN_STOP tracker (6 mismatches). Output dir exists but no pass. Next: read gate/CX1_DELDATA_1.log + FINDINGS.tsv, likely binders (tools/binders.sh) or census refresh, rebuild.
+- Rest of the 952 list: as in the survey above (groups 2/3, non-libpk collisions, libpk block); ~233 vftable-slot ??_G rows held "awaiting rule-3 pilot decision".
+In-flight file $S/p7_inflight/CX1.txt still lists every address of the open kits above (keep until they are reported or dropped).
+Only in CX1b's head: nothing beyond the above.

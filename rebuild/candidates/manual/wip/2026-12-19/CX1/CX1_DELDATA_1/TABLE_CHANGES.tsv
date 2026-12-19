@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z	004437e0	004437e0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 004437e0
+add	?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z	004438b0	004438b0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 004438b0
+add	?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z	00443980	00443980	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 00443980
+add	?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z	004439e0	004439e0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 004439e0
+add	?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z	00443ac0	00443ac0	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 00443ac0
+add	?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z	00443b20	00443b20	respell_batch CX1_DELDATA_1: the PDB spelling, bound by 00443b20

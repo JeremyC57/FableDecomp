@@ -1,0 +1,7 @@
+address	head_leaf	new_leaf	map_old	map_new
+004437e0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@SIXPAX@Z
+004438b0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@SIXPAX@Z
+00443980	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@SIXPAX@Z
+004439e0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@SIXPAX@Z
+00443ac0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@SIXPAX@Z
+00443b20	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	?DeleteData@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@SIXPAX@Z

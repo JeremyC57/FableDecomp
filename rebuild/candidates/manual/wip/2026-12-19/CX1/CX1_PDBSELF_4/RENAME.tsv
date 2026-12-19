@@ -1,0 +1,6 @@
+old	new	address	note
+?FileInstallerSingletonRelease@@YIXXZ	?Release@CUserProfileManager@@SIXXZ	00401b80	the call / reference to 0x00406DF0 (respell_batch)
+?Release_013b7d4c@@YAXXZ	?Release@CUserProfileManager@@SIXXZ	00406df0	the self (respell_batch)
+?Hook@T@@QAEXHH@Z	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8	the self (respell_batch)
+?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	0061b3c0	the call / reference to 0x005BC4D8 (respell_batch)
+?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	0072dac0	the call / reference to 0x005BC4D8 (respell_batch)

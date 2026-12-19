@@ -42,3 +42,10 @@
 /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/w/g2_wb.tsv	group 2 wrong bindings joined
 /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/STATE_CX1.md	state file
 (none)	no tool in the repo or in another lane's directory was changed by CX1
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/account.py	ACCOUNT.tsv ledger of the 952 items (kits/STATUS.tsv, holds.tsv)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/binders.sh	binders.sh ADDR...: table spellings at tip + census-cache rows that bind the target
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/nbrw.py	nbrw.py RETAIL FABLEWIN [n]: FableWin name neighbours and retail self neighbours (address-order proof)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/gen_defdtor.py	implicit-destructor row source for a CParentDefClassBase-derived def class
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/strongdef_trim.sh	trim an all-HEAD-debt STRONGDEF.txt run file, re-run gate step 10 (coordinator ruling)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/refs.sh /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/anonsym.sh /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/symdiff.sh /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/hdrgain.py /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/nbr.py	small helpers (unresolved refs to a target, anon hash, HEAD-vs-kit symbol diff, shared-header gain check, Ego_r neighbours)
+show.sh ADDR [n] [width]: tip source of a landed row

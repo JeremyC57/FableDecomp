@@ -1,0 +1,4 @@
+address	field	old	new
+00997b30	name	_global::ReturnConst_2048_00997b30	CAFile::GetSafeSectorSize
+009f9d50	name	_global::ReturnFalse_ret0_009f9d50	CTexture::IsBusy
+0082fec0	name	_global::ReturnZero_ret0_0082fec0	CThingAICreature::PeekPLoudestDetectableSound

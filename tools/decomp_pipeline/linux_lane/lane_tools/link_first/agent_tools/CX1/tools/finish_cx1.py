@@ -22,6 +22,20 @@ for r in rows:
     if not mt: continue
     new = mt.group(1); oname = orc.get(r[0])
     if oname is not None and oname != new: oe.append((r[0], 'name', oname, new))
+# anonymous-namespace targets: respell_batch writes one table add per caller (one path hash each); apply_table keys them without the hash and
+# stops on the second ("MISS dup add"). Keep the first add per (hash-free symbol, target).
+_tc = O + '/TABLE_CHANGES.tsv'
+if os.path.exists(_tc):
+    _L = open(_tc).read().splitlines(); _seen = set(); _out = []; _drop = []
+    for _l in _L:
+        _q = _l.split('\t')
+        if _q[0] == 'add' and '@?A0x' in _q[1]:
+            _k = (_re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', _q[1]), _q[2])
+            if _k in _seen: _drop.append(_q[1]); continue
+            _seen.add(_k)
+        _out.append(_l)
+    if _drop:
+        open(_tc, 'w').write('\n'.join(_out) + '\n'); print('TABLE_DEDUP', _drop)
 if os.environ.get('CX1_POST'):
     oe = [tuple(l.split('\t')) for l in open(O + '/ORACLE_EDITS.tsv').read().splitlines()[1:] if l]
 else:
@@ -35,6 +49,7 @@ with open(O + '/DECISIONS.tsv', 'w') as f:
     f.write('address\tnew_symbol\tbasis\tevidence\tlane\n')
     bs = m.get('basis', {})
     for r in rows: f.write('%s\t%s\t%s\t%s\tCODEX\n' % (r[0], r[5], bs.get(r[0], 'pdb') if isinstance(bs, dict) else bs, ev[r[0]] if isinstance(ev, dict) else ev))
+nrows = len([l for l in open(O + '/rows.txt').read().split() if l])   # staged rows (the kit's rows.txt), not KIT.tsv targets
 gl = m.get('gate', 'GATE_LINE')
 t = ['# %s: %s' % (kit, m['title']), '',
      'CX1 link-first hand kit (%s)' % m.get('group','group 1, collisions') + '. Built with `respell_batch.py prep / build --headers` (hand row edits; `logs/%s.tsv`, `logs/edits.patch`). Built at %s. %s' % (kit, base, gl), '',
@@ -46,7 +61,7 @@ t += ['', '**Link items cleared (%d).** %s' % (len(rows), m.get('link', 'the tar
       '**Reservation check.** `reserved.py --kit` (stock): RESERVED_OK.', '',
       '**Moves (%d).** ' % len(mv) + '; '.join('%s %s -> %s' % tuple(x[:3]) for x in mv) + '.', '', '**Left.** 0 lines (LEFT.tsv).', '',
       '## Landing',
-      '- Queue subject: `land: %s, %d rows, %d tracker moves (CX1 kit %s)`' % (m['title'], len(rows), len(mv), kit),
+      '- Queue subject: `land: %s, %d rows, %d tracker moves (CX1 kit %s)`' % (m['title'], nrows, len(mv), kit),
       '- Body: `%s Built at %s: %d moves expected (%s).`' % (m['body'], base, len(mv), ', '.join(sorted(set('%s -> %s' % tuple(x[1:3]) for x in mv))) or 'none'), '']
 open(O + '/README.md', 'w').write('\n'.join(t))
 print(open(O + '/README.md').read())

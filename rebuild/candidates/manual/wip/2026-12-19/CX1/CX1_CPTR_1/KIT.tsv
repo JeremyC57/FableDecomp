@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008119a0	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCEventBase@NEntityEvents@@@@SIXPAX@Z	008119a0	
+009a42b0	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCBankFileAsyncData@@@@SIXPAX@Z	009a42b0	
+009d6a60	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z	009d6a60	
+005c1981	CX1	respell	X_self	self_other	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z	005c1981	
+00461b5c	CX1	respell	X_self	self_other	?ShareData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@PAVCCPPointerInfo@@@Z	00461b5c	
+005c04eb	CX1	respell	X_self	self_other	?ShareData@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@PAVCCPPointerInfo@@@Z	005c04eb	
+0067fc10	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z	0067fc10,0067f810	
+007323d0	CX1	respell	X_self	self_other	?Reset@?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAEXPAVCSpotLightInfo@CTCSpotLight@@@Z	007323d0,00731e20,007320e0	

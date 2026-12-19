@@ -1,0 +1,3 @@
+0082fec0	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	MATCH	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
+00997b30	?GetSafeSectorSize@CAFile@@SIJXZ	MATCH	?GetSafeSectorSize@CAFile@@SIJXZ
+009f9d50	?IsBusy@CTexture@@QBE_NXZ	RELOCATION_MATCH	?IsBusy@CTexture@@QBE_NXZ
