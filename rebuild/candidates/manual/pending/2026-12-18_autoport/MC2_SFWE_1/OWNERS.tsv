@@ -1,0 +1,5 @@
+address	leaf
+004ab060	?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z
+00d55e90	?Main@CQ_GuildTrainingMeleeScript@NScript@@UAEXXZ
+00d3e2e0	?Main@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@EAEXXZ
+00d4a270	?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
