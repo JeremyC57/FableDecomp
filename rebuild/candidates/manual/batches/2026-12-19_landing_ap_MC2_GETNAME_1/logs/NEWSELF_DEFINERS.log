@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 8725 landed candidate objects
+orphan check: symbol cache 8723 hits, 2 compiled ($S/orphan_cache)
+  ?GetName@CScriptThing@@UBEABVCCharString@@XZ: 876 landed objects define or reference it, 876 not cleared

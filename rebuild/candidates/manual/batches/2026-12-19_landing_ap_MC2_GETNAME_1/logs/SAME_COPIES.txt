@@ -1,0 +1,6 @@
+SAME	0x004AA8B0 selection 1 -> 2 (pickany) v 0x008D0C50 (pickany): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004AA8B0 selection 1 -> 2 (pickany) v 0x008D0E00 (pickany): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004AA8B0 selection 1 -> 2 (pickany) v 0x00D93C30 (pickany): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004AA8B0 selection 1 -> 2 (pickany) v 0x00E2E520 (pickany): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004AA8B0 selection 1 -> 2 (pickany) v 0x00E39140 (pickany): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [comdat_cmp IDENTICAL]
+SAME	0x004AA8B0 selection 1 -> 2 (pickany) v 0x00F08590 (pickany): ?GetName@CScriptThing@@UBEABVCCharString@@XZ [comdat_cmp IDENTICAL]

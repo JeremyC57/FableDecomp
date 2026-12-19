@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004aa8b0   RELOCATION_MATCH PASS   GetName
+
+WINS: 1
+  004aa8b0 RELOCATION_MATCH CScriptThing::?GetName@CScriptThing@@UBEABVCCharString@@XZ
