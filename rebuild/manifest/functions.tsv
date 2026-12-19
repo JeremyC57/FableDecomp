@@ -58901,3 +58901,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f336d0	CPersistContext_TransferableVectorOfSubComponents<CConversation>::Transfer	CPersistContext_TransferableVectorOfSubComponents<CConversation>	unknown	undefined	0		0			discovered	function_partition							
 0084fcf0	NCameraModes::CPhysicsTargetModelGoTo::CPhysicsTargetModelGoTo	NCameraModes::CPhysicsTargetModelGoTo	unknown	undefined	0		0			discovered	function_partition							
 008500b0	NCameraModes::CPhysicsTargetModelGoTo::scalardeletingdestructor	NCameraModes::CPhysicsTargetModelGoTo	unknown	undefined	0		0			discovered	function_partition							
+00f21880	NScript::CQ_ArenaScript::CRoth::Main	NScript::CQ_ArenaScript::CRoth	unknown	undefined	0		0			discovered	function_partition							

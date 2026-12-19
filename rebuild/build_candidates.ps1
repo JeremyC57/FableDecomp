@@ -416627,6 +416627,13 @@ $catalog = @(
         TestSource = '00/85/NCameraModesCPhysicsTargetModelGoTo_scalardeletingdestructor_008500b0_test.cpp'
         PassPattern = '008500b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00f21880'
+        Module = 'NScript::CQ_ArenaScript::CRoth'
+        Source = '00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCRoth_Main_00f21880_test.cpp'
+        PassPattern = '00f21880_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880_test.cpp: new local class Parent (no shared header)
+NOTE	rebuild/tests/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880_test.cpp: new local class Roth (no shared header)

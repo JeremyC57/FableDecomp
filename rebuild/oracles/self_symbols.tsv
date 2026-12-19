@@ -31470,3 +31470,4 @@ address	symbol	status	leaf_given
 00f336d0	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z	RELOCATION_MATCH	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@EAEXAAVCPersistContext@@J@Z
 0084fcf0	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	RELOCATION_MATCH	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
 008500b0	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z
+00f21880	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ

@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 36 landed candidate objects
+orphan check: symbol cache 36 hits, 0 compiled ($S/orphan_cache)
+  ?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
