@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00cdd050	CPersistContext_TransferableVector<bool>	TransferIn	22	8b41048b08034c240c894c240c8d4c240ce98a6f72ff	00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050.cpp	00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050_test.cpp	00cdd050_TEST PASS			add

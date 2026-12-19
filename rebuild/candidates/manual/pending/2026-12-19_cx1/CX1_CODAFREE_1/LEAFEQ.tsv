@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c33330	??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z	??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z	?FreeBlock_00c3c370@@YAXPAX@Z	_CodaFree
+00c3d0f0	??_ECListenerState@@UAEPAXI@Z	??_ECListenerState@@UAEPAXI@Z	?FreeBlock_00c3c370@@YAXPAX@Z	_CodaFree
+00c3d8b0	??_ECUnprovenObject_00c3d8b0@@UAEPAXI@Z	??_ECUnprovenObject_00c3d8b0@@UAEPAXI@Z	?AudioFree@@YAXPAX@Z	_CodaFree
+00c3d910	??_ECUnprovenObject_00c3d910@@UAEPAXI@Z	??_ECUnprovenObject_00c3d910@@UAEPAXI@Z	?AudioFree@@YAXPAX@Z	_CodaFree

@@ -1,0 +1,16 @@
+address	leaf
+00c33330	??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z
+00c3c450	?Close@CVtable_012b4f74@@UAEXXZ
+00c3c4e0	?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z
+00c3d0f0	??_ECListenerState@@UAEPAXI@Z
+00c3d8b0	??_ECUnprovenObject_00c3d8b0@@UAEPAXI@Z
+00c3d910	??_ECUnprovenObject_00c3d910@@UAEPAXI@Z
+00c44170	?Close@CMarkedBufferOwner@@UAEXXZ
+00c44550	?Release@CircularQueue@@QAEXXZ
+00c4f200	?CBankFile_scalar_deleting_destructor@@YIPAXPAVCBankFile@@HI@Z
+00c5d610	?Close@CWaveOutDevice@@UAEXXZ
+00c5d7f0	?Initialize@CAudioWaveOut@@QAE_NKK@Z
+00c5da40	?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z
+00c5ead0	?Kill@CWound_00c5eca0@@UAEXXZ
+00c6a8b0	?Configure@BufferState@@QAE_NPBUConfiguration@@@Z
+00c775e0	?AllocatePlanes@CMixerStream@@QAE_NXZ

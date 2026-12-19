@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050.cpp	d0d35b41d5237a6cb5b3d979cf8c5a013c7531db	56	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_PERSIST_2/stage/rebuild/src/compiled/00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050.cpp	new row source	
+rebuild/tests/00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050_test.cpp	c182b396493c03e0ad76341f844135194263db40	24	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_PERSIST_2/stage/rebuild/tests/00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050_test.cpp	new row test	
