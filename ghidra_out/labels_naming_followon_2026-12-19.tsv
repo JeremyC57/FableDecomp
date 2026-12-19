@@ -40,3 +40,7 @@ address	name	evidence
 00cafcc0	CPosPassThru::`scalar deleting destructor'	MC3_STRMBASE_4: strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ??_GCPosPassThru@@UAEPAXI@Z (lib_verify --source MATCH); was _global::ScalarDeletingDtor_00cafcc0
 00cafd70	CRendererPosPassThru::`scalar deleting destructor'	MC3_STRMBASE_4: strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ??_GCRendererPosPassThru@@UAEPAXI@Z (lib_verify --source MATCH); was CLockedAudioObject00cafd90::`scalar deleting destructor'
 00cafd90	CRendererPosPassThru::~CRendererPosPassThru	MC3_STRMBASE_4: strmbase-dxsdk-sum2004 BaseClasses/ctlutil.cpp section ??1CRendererPosPassThru@@UAE@XZ (lib_verify --source MATCH); was CLockedAudioObject00cafd90::~CLockedAudioObject00cafd90
+00ca6300	CBaseRenderer::OnStartStreaming	MC3_STRMBASE_5: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ?OnStartStreaming@CBaseRenderer@@UAEJXZ (lib_verify --source MATCH)
+00ca6310	CBaseRenderer::OnStopStreaming	MC3_STRMBASE_5: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ?OnStopStreaming@CBaseRenderer@@UAEJXZ (lib_verify --source MATCH)
+00ca6320	CBaseRenderer::OnWaitStart	MC3_STRMBASE_5: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ?OnWaitStart@CBaseRenderer@@UAEXXZ (lib_verify --source MATCH)
+00ca6330	CBaseRenderer::OnWaitEnd	MC3_STRMBASE_5: vtable slot / thunk target; strmbase-dxsdk-sum2004 BaseClasses/renbase.cpp section ?OnWaitEnd@CBaseRenderer@@UAEXXZ (lib_verify --source MATCH)

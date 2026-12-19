@@ -387196,6 +387196,30 @@ $catalog = @(
         Grade = 'toolchain_library'
     }
     [pscustomobject]@{
+        Address = '00ca6300'
+        Module = 'CBaseRenderer'
+        Source = '00/ca/CBaseRenderer_OnStartStreaming_00ca6300.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca6310'
+        Module = 'CBaseRenderer'
+        Source = '00/ca/CBaseRenderer_OnStopStreaming_00ca6310.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca6320'
+        Module = 'CBaseRenderer'
+        Source = '00/ca/CBaseRenderer_OnWaitStart_00ca6320.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca6330'
+        Module = 'CBaseRenderer'
+        Source = '00/ca/CBaseRenderer_OnWaitEnd_00ca6330.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
         Address = '00ca7d60'
         Module = 'CBasePin'
         Source = '00/ca/CBasePin_NonDelegatingAddRef_00ca7d60.cpp'
