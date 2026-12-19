@@ -1,0 +1,14 @@
+--- rebuild/include/engine/CTCHeroSpecialMovement.h
++++ rebuild/include/engine/CTCHeroSpecialMovement.h
+@@ -18,6 +18,11 @@
+     // release build: inline), expanded in retail as `mov cl,[eax+0Dh] ; test cl,cl` (0x006AB507). Body only, no layout change.
+     bool IsRunning() const { return Running; }
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_SETSPRINTING
++    // Retail opt-in (LF4 link-first, row 0x007E0670): Ego_r.pdb 0x007DC1C0 + FableWin.pdb 0x02772CC0 ?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z.
++    // Declaration only: the row defines it `inline` (pick-any, as FrameUpdate 0x007E0750's identical copy). No layout change.
++    void SetSprinting(bool sprinting);
++#endif
+ private:
+     bool  Sprinting;                                                     // +0x0c
+     bool  Running;                                                       // +0x0d

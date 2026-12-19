@@ -1,0 +1,26 @@
+--- /tmp/claude-0/s/998039617953/scratchpad/wt_lf3/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h	2026-12-19 05:39:30.535161973 +0000
++++ proot/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h	2026-12-19 06:26:53.745412296 +0000
+@@ -1,5 +1,9 @@
+ #ifndef FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
+ #define FABLE_ENGINE_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_H
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
++class CEnginePrimitiveHandle;
++namespace NEnginePrimitiveManagerRepeatedZSprites { struct CAddPrimitiveDesc; }
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_TYPED_PASS26
+ // Overlay opt-in (row 0x00BAA870 RenderFromSortList): the class on its retail base CEnginePrimitiveManagerOcclusionBase (0x20 bytes;
+ // needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the members typed at the generated offsets, and CEngineBillboard (Ego_r.pdb,
+@@ -120,6 +124,13 @@
+     unsigned char _pad_0xb5[0x3];                            // +0xb5
+     float         VerticalControlPointWeightingFactor;       // +0xb8
+     float         ControlPointWeightingPower;                // +0xbc
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
++    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B32000 CEnginePrimitiveRenderer::UpdateRepeatedZSprite, its tail-jump target):
++    // Ego_r.pdb + FableWin.pdb ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++    // (public, retail 0x00BAA780). Declaration only: no layout change.
++    void UpdateRepeatedZSprite(const CEnginePrimitiveHandle& handle,
++                               const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& desc);     // 0x00BAA780
++#endif
+     C3DMeshInfo*  CurrentRenderedMesh;                       // +0xc0
+ };
+ #pragma pack(pop)

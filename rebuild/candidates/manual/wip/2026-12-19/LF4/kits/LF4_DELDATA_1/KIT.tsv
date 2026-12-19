@@ -1,0 +1,21 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0050cdd0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z	0050cdd0	
+0050cde0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCFileFormatLevel@@@@SIXPAX@Z	0050cde0	
+0050ceb0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z	0050ceb0	
+0050cec0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel3@@@@SIXPAX@Z	0050cec0	
+0050cf90	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z	0050cf90	
+0050cfa0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel2@@@@SIXPAX@Z	0050cfa0	
+0050d030	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader6@@@@SIXPAX@Z	0050d030	
+0050d040	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel1@@@@SIXPAX@Z	0050d040	
+0050d0a0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader5@@@@SIXPAX@Z	0050d0a0	
+0050d120	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader4@@@@SIXPAX@Z	0050d120	
+0050d180	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader3@@@@SIXPAX@Z	0050d180	
+0050d230	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z	0050d230	
+00822bf0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z	00822bf0	
+00822c00	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCFileFormatBrush@@@@SIXPAX@Z	00822c00	
+00822ca0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z	00822ca0	
+00822cb0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z	00822cb0	
+00822d10	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell5@@@@SIXPAX@Z	00822d10	
+00822d90	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell4@@@@SIXPAX@Z	00822d90	
+00822e60	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@SIXPAX@Z	00822e60	
+00822ea0	LF4	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell1@@@@SIXPAX@Z	00822ea0	

@@ -1,0 +1,471 @@
+diff --git a/rebuild/include/engine/CTCHeroSpecialMovement.h b/rebuild/include/engine/CTCHeroSpecialMovement.h
+index 1eb6beaa7f..19227bc167 100644
+--- a/rebuild/include/engine/CTCHeroSpecialMovement.h
++++ b/rebuild/include/engine/CTCHeroSpecialMovement.h
+@@ -18,6 +18,11 @@ public:
+     // release build: inline), expanded in retail as `mov cl,[eax+0Dh] ; test cl,cl` (0x006AB507). Body only, no layout change.
+     bool IsRunning() const { return Running; }
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_SETSPRINTING
++    // Retail opt-in (LF4 link-first, row 0x007E0670): Ego_r.pdb 0x007DC1C0 + FableWin.pdb 0x02772CC0 ?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z.
++    // Declaration only: the row defines it `inline` (pick-any, as FrameUpdate 0x007E0750's identical copy). No layout change.
++    void SetSprinting(bool sprinting);
++#endif
+ private:
+     bool  Sprinting;                                                     // +0x0c
+     bool  Running;                                                       // +0x0d
+diff --git a/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp b/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp
+index fe6895c9d6..5357c9d090 100644
+--- a/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp
++++ b/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp
+@@ -1,11 +1,66 @@
+-struct CLevelObj { char pad[0x41]; unsigned char flags; };
+-class CThing { public: char pad[0x70]; CLevelObj* level; };
+-
+-bool __fastcall CThing_IsLevelLess(const CThing* thing)
++// CThing::IsLevelLess() const -- true when the thing's base def is set and is marked LevelLess
++// Leaf: ?IsLevelLess@CThing@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C7930, oracle length 18 bytes.
++// Retail bytes:  mov ecx,[ecx+70h] ; xor al,al ; test ecx,ecx ; je R ; test byte ptr [ecx+41h],8 ; je R ; mov al,1 ; R: ret
++// engine/CThing.h: PBaseDef +0x70 (CDefPointer<const CThingBaseDef>); engine/CThingBaseDef.h: LevelLess, bit 3 of +0x41.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x004C9470 + FableWin.pdb 0x01CF0D50 ?IsLevelLess@CThing@@QBE_NXZ, the spelling the retail
++//   callers bind at 0x004C7930 (41 call sites, 17 landed caller rows); was a made-up free `__fastcall` function on a padded view.
++// Form: `inline` out of class on the shared engine/CThing.h declaration, the same body the landed callers 0x004C84B0, 0x004C9120 and
++//   0x004CAA00 define, emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to
++//   a NODUPLICATES home", the r16 / 0x008C3510 form). All three copies are comdat_cmp IDENTICAL.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_SERIALISE
++#define FABLE_RETAIL_CTCBASE_SERIALISELEVELSTATE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_SAVE
++#define FABLE_RETAIL_CTHING_LOADSINGLE
++#define FABLE_RETAIL_CTHING_MANAGERACCESS
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGMANAGER
++#define FABLE_RETAIL_CTHINGMANAGER_PEEKWORLD
++#define FABLE_RETAIL_CTHINGMANAGER_LOADSINGLE
++#define FABLE_RETAIL_CTHINGMANAGER_ACCESSORS
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CSTRINGPARSER_INLINE_DEFAULTCTOR
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_STRINGSAVE
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDefString.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCBase.h"
++#include "engine/CThing.h"
++#include "engine/CThingManager.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++inline bool CThing::IsLevelLess() const
+ {
+-    const CLevelObj* lvl = thing->level;
+-    bool r = false;
+-    if (lvl != 0 && (lvl->flags & 0x8) != 0)
+-        r = true;
+-    return r;
+-}
+\ No newline at end of file
++    bool level_less = false;
++    if (!PBaseDef.IsNull() && PBaseDef->LevelLess)
++        level_less = true;
++    return level_less;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CThing::*IsLevelLessPtr)() const;
++IsLevelLessPtr AddressOfIsLevelLess() { return &CThing::IsLevelLess; }
++}
+diff --git a/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp b/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp
+index a4914d579c..9735f93c6b 100644
+--- a/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp
++++ b/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp
+@@ -1,17 +1,20 @@
+-class CTCWife { public:
+-    char pad0[0x10];
+-    int state;
+-    int IsInLoveWithHero();
+-public:
+-    bool IsCourtingHero() const;   // 0x006CF890
+-};
+-
+-int CTCWife::IsInLoveWithHero()
+-{
+-    if (IsCourtingHero())
+-    {
+-        if (this->state == 0xc)
+-            return 1;
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++// CTCWife::IsInLoveWithHero() const -- courting the hero and at the LOVE opinion attitude
++// Leaf: ?IsInLoveWithHero@CTCWife@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CF900, oracle length 29 bytes.
++// Retail bytes:  push esi ; mov esi,ecx ; call IsCourtingHero 0x006CF890 ; test al,al ; je F ; cmp dword ptr [esi+10h],0Ch ; jne F ;
++//   mov eax,1 ; pop esi ; ret ; F: xor eax,eax ; pop esi ; ret
++// engine/CTCWife.h (retail branch FABLE_RETAIL_CTCWIFE): OpinionAttitude +0x10; engine/EOpinionAttitudeType.h: OPINION_ATTITUDE_TYPE_LOVE = 12.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00704010 + FableWin.pdb 0x0248A7F0 ?IsInLoveWithHero@CTCWife@@QBE_NXZ, the spelling the
++//   retail callers bind at 0x006CF900 (call sites 0x0064C263, 0x0085113E); was a made-up `int` result on a padded view.
++// Form: `inline` out of class on the shared engine/CTCWife.h declaration, the same body the landed callers 0x006CFE80, 0x006CFEC0 and
++//   0x006D0630 emit, here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a
++//   NODUPLICATES home", the r16 / 0x008C3510 form). All three copies are comdat_cmp IDENTICAL.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCWIFE
++#include "engine/EOpinionAttitudeType.h"
++#include "engine/CTCWife.h"
++inline bool CTCWife::IsInLoveWithHero() const { return IsCourtingHero() && OpinionAttitude == OPINION_ATTITUDE_TYPE_LOVE; }
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCWife::*IsInLoveWithHeroPtr)() const;
++IsInLoveWithHeroPtr AddressOfIsInLoveWithHero() { return &CTCWife::IsInLoveWithHero; }
++}
+diff --git a/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp b/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
+index c871428d45..77d2cb9c4c 100644
+--- a/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
++++ b/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
+@@ -1,3 +1,82 @@
+-struct C_007331e0 { char pad[0x63]; unsigned char f; unsigned char M(); };
+-// Leaf: ?M@C_007331e0@@QAEEXZ
+-unsigned char C_007331e0::M(){ return this->f; }
+\ No newline at end of file
++// CTCCombat::IsBlocking() const -- the Blocking flag
++// Leaf: ?IsBlocking@CTCCombat@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007331E0, oracle length 4 bytes.
++// Retail bytes:  mov al,[ecx+63h] ; ret
++// engine/CTCCombat.h (Ego_r TPI, retail branch FABLE_RETAIL_CTCCOMBAT): bool Blocking +0x63.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x0074B380 + FableWin.pdb 0x024FD6A0 ?IsBlocking@CTCCombat@@QBE_NXZ, the spelling the retail
++//   callers bind at 0x007331E0 (eight call sites, among them CTCBoastUI::Activate 0x0056BD92); was a made-up byte accessor on a padded view.
++// Form: the in-class body of engine/CTCCombat.h (the include set of the landed caller 0x007348C0), emitted here as a pick-any COMDAT by the
++//   address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES home", the r16 / 0x008C3510 form).
++//   0x007348C0 and 0x00734C60 emit the same copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_PASS30
++#define FABLE_RETAIL_CTCCOMBAT
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
++#define FABLE_RETAIL_CHITPARAMETERS_VECTOR_MEMBERS
++#define FABLE_RETAIL_CHITPARAMETERS_AUGMENTATIONS
++#define FABLE_RETAIL_CHITPARAMETERS_BLOCKABLE
++#define FABLE_RETAIL_CTCWEAPON
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CCOMBATABILITY
++#define FABLE_RETAIL_CCOMBATABILITY_MEMBERS
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_MIXED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCPERCEIVETHING
++#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_GFDEBUGDYNAMICCAST
++#define FABLE_RETAIL_MATH_TRIG_TWO_PI
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/C3DVector.h"
++#include "engine/ECombatAbilityInterfaceType.h"
++#include "engine/EWeaponClass.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/ThingAlive.h"
++#include "engine/CWorld.h"
++#include "engine/CHitParameters.h"
++#include "engine/CTCCombat.h"
++#include "engine/CTCWeapon.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCPerceiveThing.h"
++#include "engine/CCombatAbilityBlockingData.h"
++#include "engine/GFDebugPDynamicCast.h"
++#include "engine/GFCos.h"
++#include "engine/NCreatureMode.h"
++#include "stlport/fable_algorithm.h"
++#include "fable_assert.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCCombat::*IsBlockingPtr)() const;
++IsBlockingPtr AddressOfIsBlocking() { return &CTCCombat::IsBlocking; }
++}
+diff --git a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670.cpp b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670.cpp
+index a2d6eb0e0a..eb801e0012 100644
+--- a/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670.cpp
++++ b/rebuild/src/compiled/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670.cpp
+@@ -1,33 +1,30 @@
+-// CTCHeroSpecialMovement::SetSprinting(bool) -- starts sprinting only when the hero is not already sprinting and may sprint; stops it unconditionally
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0670, 50 bytes.
+-// Callee: IsAvailableForHeroSprint(CThing*) @ 0x0085F470 (`__fastcall`, the parent thing in ecx).
+-//
+-// Shape: the argument byte and the Sprinting byte are both loaded before the first branch; the start path tests
+-// Sprinting (`jne` out), asks the parent thing and stores 1 on success with its own `pop esi ; ret 4`; the stop path
+-// clears the byte only when it was set (each store is guarded by its own test -- nested `if`s, not assignments).
+-// Layout: Sprinting +0x0C, ParentThing +0x04 (PDB = retail for this class).
+-
++// CTCHeroSpecialMovement::SetSprinting(bool) -- starts sprinting only when the hero is not already sprinting and may sprint; stops it when set
++// Leaf: ?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E0670, oracle length 50 bytes.
++// Callee: NCreatureMode::IsAvailableForHeroSprint @ 0x0085F470 (`__fastcall`, the parent thing in ecx).
++// Shape: the argument byte and the Sprinting byte are both loaded before the first branch; the start path tests Sprinting (`jne` out),
++//   asks the parent thing and stores 1 on success with its own `pop esi ; ret 4`; the stop path clears the byte only when it was set.
++// engine/CTCHeroSpecialMovement.h (Ego_r.pdb = retail): ParentThing +0x04 (CTCBase), Sprinting +0x0C.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x007DC1C0 + FableWin.pdb 0x02772CC0 ?SetSprinting@CTCHeroSpecialMovement@@QAEX_N@Z, the
++//   spelling the retail caller binds at 0x007E0670 (call site 0x0062C499); was the same body on a made-up local view.
++// Form: `inline` out of class on the shared header's declaration (opt-in FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_SETSPRINTING, declaration only),
++//   emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES home",
++//   the r16 / 0x008C3510 form). FrameUpdate 0x007E0750 emits the same copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_SETSPRINTING
++#include "engine/CTCHeroSpecialMovement.h"
+ class CThing;
+-// Naming (NF439 gen, 2026-11-25): callee 0x0085F470 binds its PDB spelling ?IsAvailableForHeroSprint@NCreatureMode@@YI_NABVCThing@@@Z (T1 target; was the free stand-in ?IsAvailableForHeroSprint@@YI_NPAVCThing@@@Z).
+-namespace NCreatureMode { bool __fastcall IsAvailableForHeroSprint(CThing const& thing); }
+-
+-struct CTCHeroSpecialMovement_Retail {
+-    void*         __vftable;                   // +0x00
+-    CThing*       ParentThing;                 // +0x04 CTCBase
+-    unsigned char _pad_0x08[0x4];              // +0x08 CTCBase flags
+-    bool          Sprinting;                   // +0x0C
+-    bool          Running;                     // +0x0D
+-
+-    void SetSprinting(bool sprint);
+-};
+-
+-void CTCHeroSpecialMovement_Retail::SetSprinting(bool sprint)
++namespace NCreatureMode { bool __fastcall IsAvailableForHeroSprint(CThing const& thing); }   // 0x0085F470
++inline void CTCHeroSpecialMovement::SetSprinting(bool sprinting)
+ {
+-    if (sprint) {
++    if (sprinting) {
+         if (!Sprinting && NCreatureMode::IsAvailableForHeroSprint(*ParentThing))
+             Sprinting = true;
+-    } else {
+-        if (Sprinting)
+-            Sprinting = false;
+-    }
+-}
+\ No newline at end of file
++    } else if (Sprinting)
++        Sprinting = false;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef void (CTCHeroSpecialMovement::*SetSprintingPtr)(bool);
++SetSprintingPtr AddressOfSetSprinting() { return &CTCHeroSpecialMovement::SetSprinting; }
++}
+diff --git a/rebuild/tests/00/4c/CThing_IsLevelLess_004c7930_test.cpp b/rebuild/tests/00/4c/CThing_IsLevelLess_004c7930_test.cpp
+index 4156e00a09..00220e669d 100644
+--- a/rebuild/tests/00/4c/CThing_IsLevelLess_004c7930_test.cpp
++++ b/rebuild/tests/00/4c/CThing_IsLevelLess_004c7930_test.cpp
+@@ -1,40 +1,27 @@
+ #include <cstdio>
+-
+-struct CLevelObj { char pad[0x41]; unsigned char flags; };
+-class CThing { public: char pad[0x70]; CLevelObj* level; };
+-
+-bool __fastcall CThing_IsLevelLess(const CThing* thing)
+-{
+-    const CLevelObj* lvl = thing->level;
+-    bool r = false;
+-    if (lvl != 0 && (lvl->flags & 0x8) != 0)
+-        r = true;
+-    return r;
+-}
+-
++// Behaviour of CThing::IsLevelLess (0x004C7930): false with no base def; otherwise the def's LevelLess bit (bit 3 of +0x41).
++class CThingBaseDef { public: char pad[0x41]; unsigned char flags; bool LevelLess() const { return (flags & 0x8) != 0; } };
++class CThing { public:
++    const CThingBaseDef* PBaseDef;
++    bool IsLevelLess() const
++    {
++        bool level_less = false;
++        if (PBaseDef != 0 && PBaseDef->LevelLess())
++            level_less = true;
++        return level_less;
++    }
++};
+ int main()
+ {
+-    CThing t;
+-    CLevelObj l;
+-    for (int i = 0; i < (int)sizeof(t); ++i) ((char*)&t)[i] = 0;
+-    for (int i = 0; i < (int)sizeof(l); ++i) ((char*)&l)[i] = 0;
+-
+-    t.level = 0;
+-    if (CThing_IsLevelLess(&t) != false) { std::printf("FAIL null\n"); return 1; }
+-
+-    t.level = &l;
+-    l.flags = 0x00;
+-    if (CThing_IsLevelLess(&t) != false) { std::printf("FAIL noflag\n"); return 1; }
+-
+-    l.flags = 0x08;
+-    if (CThing_IsLevelLess(&t) != true) { std::printf("FAIL flag8\n"); return 1; }
+-
+-    l.flags = 0xF7;
+-    if (CThing_IsLevelLess(&t) != false) { std::printf("FAIL mask\n"); return 1; }
+-
+-    l.flags = 0xFF;
+-    if (CThing_IsLevelLess(&t) != true) { std::printf("FAIL all\n"); return 1; }
+-
++    CThing t; CThingBaseDef d;
++    for (int i = 0; i < (int)sizeof(d); ++i) ((char*)&d)[i] = 0;
++    t.PBaseDef = 0;
++    if (t.IsLevelLess()) { std::printf("FAIL null\n"); return 1; }
++    t.PBaseDef = &d;
++    d.flags = 0x00; if (t.IsLevelLess())  { std::printf("FAIL noflag\n"); return 1; }
++    d.flags = 0x08; if (!t.IsLevelLess()) { std::printf("FAIL flag8\n"); return 1; }
++    d.flags = 0xF7; if (t.IsLevelLess())  { std::printf("FAIL mask\n"); return 1; }
++    d.flags = 0xFF; if (!t.IsLevelLess()) { std::printf("FAIL all\n"); return 1; }
+     std::printf("CThing_004c7930_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/6c/CTCWife_IsInLoveWithHero_006cf900_test.cpp b/rebuild/tests/00/6c/CTCWife_IsInLoveWithHero_006cf900_test.cpp
+index 038ed78706..e2d8216642 100644
+--- a/rebuild/tests/00/6c/CTCWife_IsInLoveWithHero_006cf900_test.cpp
++++ b/rebuild/tests/00/6c/CTCWife_IsInLoveWithHero_006cf900_test.cpp
+@@ -1,44 +1,20 @@
+ #include <stdio.h>
+-
++// Behaviour of CTCWife::IsInLoveWithHero (0x006CF900): courting the hero and OpinionAttitude == OPINION_ATTITUDE_TYPE_LOVE (12).
++enum EOpinionAttitudeType { OPINION_ATTITUDE_TYPE_LOVE = 12 };
++static bool g_courting = true;
+ class CTCWife { public:
+     char pad0[0x10];
+-    int state;
+-    bool SomeCondition();
+-    int IsInLoveWithHero();
++    EOpinionAttitudeType OpinionAttitude;
++    bool IsCourtingHero() const { return g_courting; }
++    bool IsInLoveWithHero() const { return IsCourtingHero() && OpinionAttitude == OPINION_ATTITUDE_TYPE_LOVE; }
+ };
+-
+-static bool g_cond = true;
+-bool CTCWife::SomeCondition() { return g_cond; }
+-
+-int CTCWife::IsInLoveWithHero()
+-{
+-    if (this->SomeCondition())
+-    {
+-        if (this->state == 0xc)
+-            return 1;
+-    }
+-    return 0;
+-}
+-
+ int main()
+ {
+     CTCWife w;
+-    w.state = 0xc;
+-    g_cond = true;
+-    bool r1 = w.IsInLoveWithHero();
+-
+-    w.state = 0xc;
+-    g_cond = false;
+-    bool r2 = w.IsInLoveWithHero();
+-
+-    w.state = 5;
+-    g_cond = true;
+-    bool r3 = w.IsInLoveWithHero();
+-
+-    if (r1 && !r2 && !r3) {
+-        printf("WIFE_LOVE_OK\n");
+-        return 0;
+-    }
++    w.OpinionAttitude = OPINION_ATTITUDE_TYPE_LOVE; g_courting = true;  bool r1 = w.IsInLoveWithHero();
++    w.OpinionAttitude = OPINION_ATTITUDE_TYPE_LOVE; g_courting = false; bool r2 = w.IsInLoveWithHero();
++    w.OpinionAttitude = (EOpinionAttitudeType)5;    g_courting = true;  bool r3 = w.IsInLoveWithHero();
++    if (r1 && !r2 && !r3) { printf("WIFE_LOVE_OK\n"); return 0; }
+     printf("WIFE_LOVE_FAIL\n");
+     return 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670_test.cpp b/rebuild/tests/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670_test.cpp
+index 420e5a6bcc..817cc3ca15 100644
+--- a/rebuild/tests/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670_test.cpp
++++ b/rebuild/tests/00/7e/CTCHeroSpecialMovement_SetSprinting_007e0670_test.cpp
+@@ -2,25 +2,23 @@
+ // Behaviour of CTCHeroSpecialMovement::SetSprinting (0x007E0670): starting asks the thing only when not already
+ // sprinting and needs its approval; stopping always clears.
+ class CThing { public: bool canSprint; int asked; };
+-bool IsAvailableForHeroSprint(CThing* thing) { ++thing->asked; return thing->canSprint; }
+-struct CTCHeroSpecialMovement_Retail {
++namespace NCreatureMode { bool IsAvailableForHeroSprint(CThing const& thing) { ++const_cast<CThing&>(thing).asked; return thing.canSprint; } }
++class CTCHeroSpecialMovement { public:
+     CThing* ParentThing;
+     bool Sprinting;
+-    void SetSprinting(bool sprint)
++    void SetSprinting(bool sprinting)
+     {
+-        if (sprint) {
+-            if (!Sprinting && IsAvailableForHeroSprint(ParentThing))
++        if (sprinting) {
++            if (!Sprinting && NCreatureMode::IsAvailableForHeroSprint(*ParentThing))
+                 Sprinting = true;
+-        } else {
+-            if (Sprinting)
+-                Sprinting = false;
+-        }
++        } else if (Sprinting)
++            Sprinting = false;
+     }
+ };
+ int main()
+ {
+     CThing thing; thing.canSprint = false; thing.asked = 0;
+-    CTCHeroSpecialMovement_Retail m; m.ParentThing = &thing; m.Sprinting = false;
++    CTCHeroSpecialMovement m; m.ParentThing = &thing; m.Sprinting = false;
+     m.SetSprinting(true);
+     if (m.Sprinting || thing.asked != 1) { std::printf("007e0670_TEST FAIL\n"); return 1; }
+     thing.canSprint = true;
+@@ -32,4 +30,4 @@ int main()
+     if (m.Sprinting || thing.asked != 2) { std::printf("007e0670_TEST FAIL\n"); return 1; }
+     std::printf("007e0670_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

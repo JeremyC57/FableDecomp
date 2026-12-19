@@ -1,0 +1,29 @@
+LF4 tools (all under /tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools unless noted). "adapted" = copied from LF1's lane and changed for LF4; "mine" = written by LF4.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/run_kits.sh      adapted: per kit, build (mk_lf4) -> reserved.py -> finish_lf4 -> gd_gate -> post_gate, all through the gate slot.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/mk_lf4.sh        adapted: hand kit build in wt_lf4 (p5_reset, HDRS.txt header patches from p9_lf4/hdr, copy src/*.cpp + tests, respell_batch prep/build --headers).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/post_gate.sh     adapted: after GATES_PASS, scrub the gate log into logs/land_check.log and rewrite README at the gate base (FABLE_PENDING 2026-12-19_lf4).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/finish_lf4.py    adapted: LF4/group-2 README, DECISIONS, EXPECTED_MOVES, META basis; auto ORACLE_EDITS; CHANGED 07:25 to merge hand lines from kits/<KIT>/ORACLE_EDITS.in (template names).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/finish.sh        adapted: copy the scrubbed gate log + base commit into a kit's logs/.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/gate.sh          adapted: copy a built kit into wt_lf4 and run land_check directly (gate slot, nice 10).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/hdrcmt.py        adapted: prepend the LF4 comment block to every .cpp in a dir that lacks a Retail: line.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/cand.sh          adapted: candidate listing helper from LF1's lane.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/grade.sh         adapted: one.py grade of each source with ROWLEN from an INVENTORY (needs $MC; unused by LF4).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/mkkit.py         adapted: new-row kit builder (unused by LF4; respell kits only).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/slotname.py      adapted: vtable slot naming helper from LF1's lane.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/try.sh           mine: grade one source with pk_all one.py (PROOT= picks the probe root) and count differing instructions vs retail.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/clerr.py         mine: compile a source with the lane's VC7.1 flags and print the compiler errors (FABLE_ROOT= picks the root).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/xdis.py          mine: disassemble retail Fable.exe at ADDR for N bytes.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/odiff.py         mine: side-by-side disassembly of a built leaf vs retail.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/undefs.py        mine: undefined / defined-external symbol diff of two objects.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/cmpcopy.py       mine: for each wrong binding in my list, compare the bound object's copy with retail bytes at the target (feeds w/cmp.tsv).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/info.sh          mine: target spelling, self, definers (selection/size/referencedness), caller count, row file for addresses.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/mkhome.py        mine: pick-any home probe = a copy row's preprocessor prelude + the address-taking scaffolding helper.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/absref.py        mine: count 4-byte absolute references to addresses in retail Fable.exe.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/callers.py       mine: list retail rel32 call/jmp sites to addresses (.text scan).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/vtcmp.py         mine: compare an emitted ??_7's relocations slot by slot with retail's vtable.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/tools/vtlist.py        mine: list retail and debug-PDB vtable slots side by side for an RTTI type.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/hdr/CTCHeroSpecialMovement.patch   mine: header opt-in FABLE_RETAIL_CTCHEROSPECIALMOVEMENT_SETSPRINTING for LF4_SPRINT_1.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/proot/                             mine: symlink mirror of wt_lf4 for probes (rebuild with the loop in STATE "Probe root"; holds no real files).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4/k8/chain.sh                        mine: one-off chain (CPRESET_1 regate then PICKANY_2); finished.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf4.env (not mine: set up by main)          environment for every LF4 shell.
+No shared tool under wt_p2 / wt_lf4 was changed by LF4.

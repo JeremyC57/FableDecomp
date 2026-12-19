@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004af280	LF1	respell	X_self	self_other	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	004af280	
+006a73e0	LF1	respell	X_self	self_other	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	006a73e0	

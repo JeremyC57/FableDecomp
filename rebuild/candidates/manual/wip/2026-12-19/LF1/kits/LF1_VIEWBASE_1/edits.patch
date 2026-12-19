@@ -1,0 +1,427 @@
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp
+index 263de9113f..69b72e3502 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640000.cpp
+@@ -1,30 +1,29 @@
+-// CViewBase::GetDisplayEngine() -- returns the dword at +0x24 of the object the global @ 0x013B86A0 points to
+-// Naming wave 18: the global stand-in g_object_013b86a0 (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00640000, oracle length 9 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[0x13b86a0] ; mov eax,[eax+0x24] ; ret
+-// Static-style getter: reads the global object pointer at 0x013B86A0 and returns its dword member
+-// at +0x24; `this` is not used (`ret` with no arguments). Names are descriptive beyond the
+-// manifest label. One of 6 bodies of this shape.
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x24];
+-    void* m_field;                         // +0x24
+-};
++// NDisplayView::CViewBase::GetWorld() -- the protected view accessor: returns the main game component's GetWorld (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// Leaf: ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640000, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret` (`this` unused).
++// Name evidence: Ego_r.pdb 0x006793a0 + FableWin.pdb 0x0220EFE0 (debug\view_manager.obj) ?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ; the four
++//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
++//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
++// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
++//   shared CMainGameComponent inline accessor (FableWin ?GetWorld@CMainGameComponent, inline in retail).
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
++#include "engine/CMainGameComponent.h"
+ 
+-
+-struct CViewBase {
+-    void* GetDisplayEngine();
++namespace NDisplayView {
++class CViewBase {
++protected:
++    CWorld& GetWorld();
++    const CWorld& PeekWorld() const;
++    const CDisplayEngine& PeekDisplayEngine() const;
++    CDisplayEngine& GetDisplayEngine();
+ };
++}
+ 
+-void* CViewBase::GetDisplayEngine()
++CWorld& NDisplayView::CViewBase::GetWorld()
+ {
+-    return CMainGameComponent::Get()->m_field;
+-}
+\ No newline at end of file
++    return CMainGameComponent::Get()->GetWorld();
++}
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp
+index 7e4962e549..e860741628 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640010.cpp
+@@ -1,30 +1,29 @@
+-// CViewBase::GetDisplayEngine() -- returns the dword at +0x24 of the object the global @ 0x013B86A0 points to
+-// Naming wave 18: the global stand-in g_object_013b86a0 (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00640010, oracle length 9 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[0x13b86a0] ; mov eax,[eax+0x24] ; ret
+-// Static-style getter: reads the global object pointer at 0x013B86A0 and returns its dword member
+-// at +0x24; `this` is not used (`ret` with no arguments). Names are descriptive beyond the
+-// manifest label. One of 6 bodies of this shape.
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x24];
+-    void* m_field;                         // +0x24
+-};
++// NDisplayView::CViewBase::PeekWorld() -- the protected view accessor: returns the main game component's PeekWorld (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// Leaf: ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640010, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+24h] ; ret` (`this` unused).
++// Name evidence: Ego_r.pdb 0x006793b0 + FableWin.pdb 0x0220F000 (debug\view_manager.obj) ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ; the four
++//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
++//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
++// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
++//   shared CMainGameComponent inline accessor (FableWin ?PeekWorld@CMainGameComponent, inline in retail).
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
++#include "engine/CMainGameComponent.h"
+ 
+-
+-struct CViewBase {
+-    void* GetDisplayEngine();
++namespace NDisplayView {
++class CViewBase {
++protected:
++    CWorld& GetWorld();
++    const CWorld& PeekWorld() const;
++    const CDisplayEngine& PeekDisplayEngine() const;
++    CDisplayEngine& GetDisplayEngine();
+ };
++}
+ 
+-void* CViewBase::GetDisplayEngine()
++const CWorld& NDisplayView::CViewBase::PeekWorld() const
+ {
+-    return CMainGameComponent::Get()->m_field;
+-}
+\ No newline at end of file
++    return CMainGameComponent::Get()->PeekWorld();
++}
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp
+index f41a6f810a..dd01278458 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640020.cpp
+@@ -1,30 +1,29 @@
+-// CViewBase::GetDisplayEngine() -- returns the dword at +0x28 of the object the global @ 0x013B86A0 points to
+-// Naming wave 18: the global stand-in g_object_013b86a0 (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00640020, oracle length 9 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[0x13b86a0] ; mov eax,[eax+0x28] ; ret
+-// Static-style getter: reads the global object pointer at 0x013B86A0 and returns its dword member
+-// at +0x28; `this` is not used (`ret` with no arguments). Names are descriptive beyond the
+-// manifest label. One of 6 bodies of this shape.
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x28];
+-    void* m_field;                         // +0x28
+-};
++// NDisplayView::CViewBase::PeekDisplayEngine() -- the protected view accessor: returns the main game component's PeekDisplayEngine (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// Leaf: ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640020, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+28h] ; ret` (`this` unused).
++// Name evidence: Ego_r.pdb 0x006793c0 + FableWin.pdb 0x0220F020 (debug\view_manager.obj) ?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ; the four
++//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
++//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
++// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
++//   shared CMainGameComponent inline accessor (FableWin ?PeekDisplayEngine@CMainGameComponent, inline in retail).
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
++#include "engine/CMainGameComponent.h"
+ 
+-
+-struct CViewBase {
+-    void* GetDisplayEngine();
++namespace NDisplayView {
++class CViewBase {
++protected:
++    CWorld& GetWorld();
++    const CWorld& PeekWorld() const;
++    const CDisplayEngine& PeekDisplayEngine() const;
++    CDisplayEngine& GetDisplayEngine();
+ };
++}
+ 
+-void* CViewBase::GetDisplayEngine()
++const CDisplayEngine& NDisplayView::CViewBase::PeekDisplayEngine() const
+ {
+-    return CMainGameComponent::Get()->m_field;
+-}
+\ No newline at end of file
++    return CMainGameComponent::Get()->PeekDisplayEngine();
++}
+diff --git a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp
+index 30a10dd3d7..7f28f3694f 100644
+--- a/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp
++++ b/rebuild/src/compiled/00/64/CViewBase_GetDisplayEngine_00640030.cpp
+@@ -1,30 +1,29 @@
+-// CViewBase::GetDisplayEngine() -- returns the dword at +0x28 of the object the global @ 0x013B86A0 points to
+-// Naming wave 18: the global stand-in g_object_013b86a0 (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00640030, oracle length 9 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[0x13b86a0] ; mov eax,[eax+0x28] ; ret
+-// Static-style getter: reads the global object pointer at 0x013B86A0 and returns its dword member
+-// at +0x28; `this` is not used (`ret` with no arguments). Names are descriptive beyond the
+-// manifest label. One of 6 bodies of this shape.
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x28];
+-    void* m_field;                         // +0x28
+-};
++// NDisplayView::CViewBase::GetDisplayEngine() -- the protected view accessor: returns the main game component's GetDisplayEngine (CMainGameComponent::PMainGameComponent 0x013B86A0).
++// Leaf: ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00640030, 9 bytes: `mov eax,[0x13b86a0] ; mov eax,[eax+28h] ; ret` (`this` unused).
++// Name evidence: Ego_r.pdb 0x006793d0 + FableWin.pdb 0x0220F040 (debug\view_manager.obj) ?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ; the four
++//   protected CViewBase accessors sit in the same order (GetWorld, PeekWorld, PeekDisplayEngine, GetDisplayEngine) in both PDBs and in retail
++//   0x00640000..0x00640030. Was the stand-in `GetDisplayEngine` (a made-up CViewBase view).
++// Class: no shared NDisplayView::CViewBase header yet; local view with the PDB access (protected) and signatures. The body is the
++//   shared CMainGameComponent inline accessor (FableWin ?GetDisplayEngine@CMainGameComponent, inline in retail).
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PEEKDISPLAYENGINE
++#include "engine/CMainGameComponent.h"
+ 
+-
+-struct CViewBase {
+-    void* GetDisplayEngine();
++namespace NDisplayView {
++class CViewBase {
++protected:
++    CWorld& GetWorld();
++    const CWorld& PeekWorld() const;
++    const CDisplayEngine& PeekDisplayEngine() const;
++    CDisplayEngine& GetDisplayEngine();
+ };
++}
+ 
+-void* CViewBase::GetDisplayEngine()
++CDisplayEngine& NDisplayView::CViewBase::GetDisplayEngine()
+ {
+-    return CMainGameComponent::Get()->m_field;
+-}
+\ No newline at end of file
++    return CMainGameComponent::Get()->GetDisplayEngine();
++}
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
+index 8ad1c59bcb..5dd5ff3a5b 100644
+--- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0.cpp
+@@ -1,42 +1,40 @@
+-// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is whatever the display-side camera source (slot 5) returns
++// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is the world's current render camera for that interpolation info
+ // Leaf: ?GetCamera@CView3DThirdPerson@
+ // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E8F0, 29 bytes.
+ // Name: FableWin.pdb ?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z; slot 4 of
+-// the vtable 0x0125C7F8 (rtti-vtables.tsv).
+-// Callees: CViewBase::GetDisplayEngine() @ 0x00640010 (landed: returns the main component's +0x24 object as void*),
+-// that object's vtable slot 5 (`call [edx+14h]`, a CCamera by hidden pointer taking the interpolation info).
+-// Shape: the CCamera result is returned straight through the caller's hidden pointer (esi, reused as
+-// the callee's hidden pointer); `info` is reloaded after the call. The object behind GetDisplayEngine
+-// is modelled as a descriptive camera-source interface (its class is not recovered). `ret 8`.
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Up, Forward; CRightHandedSet() {} CRightHandedSet(const CRightHandedSet&); };
+-class CInterpolationInfo;
+-class CCamera { public:
+-    C3DVector WorldPosition; CRightHandedSet RHSet; bool HeightLocked, ViewVecZLocked;
+-    unsigned char _pad26[2]; unsigned long FOVFlags; float HorizontalFOV, VerticalFOV, Zoom;
+-    CCamera() {} CCamera(const CCamera&);
+-};
++// Callees: NDisplayView::CViewBase::PeekWorld() @ 0x00640010 (Ego_r ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ, the protected view
++// accessor returning the main game component's world), then CWorld vtable slot 5 (`call [edx+14h]`) GetCurrentRenderCamera(const CInterpolationInfo&)
++// const (Ego_r 0x0049DA00), a CCamera by hidden pointer.
++// Shape: the CCamera result is returned straight through the caller's hidden pointer (esi, reused as the callee's hidden pointer);
++// `info` is reloaded after the call. `ret 8`.
++// Class: no shared NDisplayView::CViewBase / CView3DThirdPerson header yet; local views with the PDB access and signatures
++// (CViewBase's accessors as in rows 0x00640000..0x00640030). CWorld / CCamera / CInterpolationInfo are the shared headers.
++#define FABLE_RETAIL_CWORLD
++#include "engine/CCamera.h"
++#include "engine/CInterpolationInfo.h"
++#include "engine/CWorld.h"
+ 
+-struct CCameraSource {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual CCamera GetCamera(const CInterpolationInfo& info);   // slot 5
+-};
++namespace NDisplayView {
+ 
+-struct CViewBase {
+-    virtual void v00();
+-    void* GetDisplayEngine();                                      // 0x00640010
++class CViewBase {
++public:
++    virtual ~CViewBase();
++protected:
++    CWorld& GetWorld();
++    const CWorld& PeekWorld() const;
++    const CDisplayEngine& PeekDisplayEngine() const;
++    CDisplayEngine& GetDisplayEngine();
+ };
+ 
+-namespace NDisplayView {
+-
+-struct CView3DThirdPerson : CViewBase {
++class CView3DThirdPerson : public CViewBase {
++public:
+     virtual CCamera GetCamera(const CInterpolationInfo& info);
+ };
+ 
+ CCamera CView3DThirdPerson::GetCamera(const CInterpolationInfo& info)
+ {
+-    return static_cast<CCameraSource*>(GetDisplayEngine())->GetCamera(info);
++    return PeekWorld().GetCurrentRenderCamera(info);
+ }
+ 
+-} // namespace NDisplayView
+\ No newline at end of file
++} // namespace NDisplayView
+diff --git a/rebuild/tests/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0_test.cpp b/rebuild/tests/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0_test.cpp
+index 77c1086664..81c91e5474 100644
+--- a/rebuild/tests/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0_test.cpp
++++ b/rebuild/tests/00/69/NDisplayViewCView3DThirdPerson_GetCamera_0069e8f0_test.cpp
+@@ -12,45 +12,46 @@
+ #endif
+ static int g_ok = 1;
+ #define CHECK(c) do { if (!(c)) { g_ok = 0; std::printf("check failed line %d\n", __LINE__); } } while (0)
+-// ---- the candidate model (copied from src/0069e8f0.cpp) ----
+-// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is whatever the display-side camera source (slot 5) returns
+-// Leaf: ?GetCamera@CView3DThirdPerson@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0069E8F0, 29 bytes.
+-// Name: FableWin.pdb ?GetCamera@CView3DThirdPerson@NDisplayView@@UAE?AVCCamera@@ABVCInterpolationInfo@@@Z; slot 4 of
+-// the vtable 0x0125C7F8 (rtti-vtables.tsv).
+-// Callees: CViewBase::GetDisplayEngine() @ 0x00640010 (landed: returns the main component's +0x24 object as void*),
+-// that object's vtable slot 5 (`call [edx+14h]`, a CCamera by hidden pointer taking the interpolation info).
+-// Shape: the CCamera result is returned straight through the caller's hidden pointer (esi, reused as
+-// the callee's hidden pointer); `info` is reloaded after the call. The object behind GetDisplayEngine
+-// is modelled as a descriptive camera-source interface (its class is not recovered). `ret 8`.
++// ---- the candidate model (local portable copy of src/0069e8f0.cpp: the shared CWorld / CCamera headers replaced by minimal stand-ins) ----
++// NDisplayView::CView3DThirdPerson::GetCamera(const CInterpolationInfo& info) -- vtable slot 4: the third-person view's camera is the
++// world's current render camera for the interpolation info (PeekWorld() @ 0x00640010, then CWorld slot 5 GetCurrentRenderCamera).
+ class C3DVector { public: float X, Y, Z; C3DVector() {} C3DVector(const C3DVector&); };
+ class CRightHandedSet { public: C3DVector Up, Forward; CRightHandedSet() {} CRightHandedSet(const CRightHandedSet&); };
+ class CInterpolationInfo;
++class CDisplayEngine;
+ class CCamera { public:
+     C3DVector WorldPosition; CRightHandedSet RHSet; bool HeightLocked, ViewVecZLocked;
+     unsigned char _pad26[2]; unsigned long FOVFlags; float HorizontalFOV, VerticalFOV, Zoom;
+     CCamera() {} CCamera(const CCamera&);
+ };
+ 
+-struct CCameraSource {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual CCamera GetCamera(const CInterpolationInfo& info);   // slot 5
+-};
+-
+-struct CViewBase {
+-    virtual void v00();
+-    void* GetDisplayEngine();                                      // 0x00640010
++class CWorld {
++public:
++    virtual ~CWorld();                                                       // slot 0
++    virtual void PostLoadInit();                                             // slot 1
++    virtual void LoadWorldFromFile();                                        // slot 2
++    virtual void GetThingManager();                                          // slot 3
++    virtual void PeekThingManager() const;                                   // slot 4
++    virtual CCamera GetCurrentRenderCamera(const CInterpolationInfo& info) const;   // slot 5
+ };
+ 
+ namespace NDisplayView {
+ 
+-struct CView3DThirdPerson : CViewBase {
+-    CCamera GetCamera(const CInterpolationInfo& info);
++class CViewBase {
++public:
++    virtual ~CViewBase();
++protected:
++    const CWorld& PeekWorld() const;                                         // 0x00640010
++};
++
++class CView3DThirdPerson : public CViewBase {
++public:
++    virtual CCamera GetCamera(const CInterpolationInfo& info);
+ };
+ 
+ CCamera CView3DThirdPerson::GetCamera(const CInterpolationInfo& info)
+ {
+-    return static_cast<CCameraSource*>(GetDisplayEngine())->GetCamera(info);
++    return PeekWorld().GetCurrentRenderCamera(info);
+ }
+ 
+ } // namespace NDisplayView
+@@ -62,11 +63,12 @@ CRightHandedSet::CRightHandedSet(const CRightHandedSet& o) : Up(o.Up), Forward(o
+ CCamera::CCamera(const CCamera& o)
+     : WorldPosition(o.WorldPosition), RHSet(o.RHSet), HeightLocked(o.HeightLocked), ViewVecZLocked(o.ViewVecZLocked),
+       FOVFlags(o.FOVFlags), HorizontalFOV(o.HorizontalFOV), VerticalFOV(o.VerticalFOV), Zoom(o.Zoom) {}
+-void CCameraSource::v00() {} void CCameraSource::v01() {} void CCameraSource::v02() {} void CCameraSource::v03() {} void CCameraSource::v04() {}
+-CCamera CCameraSource::GetCamera(const CInterpolationInfo&) { CCamera c; c.Zoom = 0.0f; return c; }
++CWorld::~CWorld() {}
++void CWorld::PostLoadInit() {} void CWorld::LoadWorldFromFile() {} void CWorld::GetThingManager() {} void CWorld::PeekThingManager() const {}
++CCamera CWorld::GetCurrentRenderCamera(const CInterpolationInfo&) const { CCamera c; c.Zoom = 0.0f; return c; }
+ static const CInterpolationInfo* g_info = 0;
+-struct STestSource : CCameraSource {
+-    virtual CCamera GetCamera(const CInterpolationInfo& info)
++struct STestWorld : CWorld {
++    virtual CCamera GetCurrentRenderCamera(const CInterpolationInfo& info) const
+     {
+         g_info = &info;
+         CCamera c;
+@@ -77,9 +79,9 @@ struct STestSource : CCameraSource {
+         return c;
+     }
+ };
+-static STestSource g_source;
+-void CViewBase::v00() {}
+-void* CViewBase::GetDisplayEngine() { return static_cast<CCameraSource*>(&g_source); }
++static STestWorld g_world;
++NDisplayView::CViewBase::~CViewBase() {}
++const CWorld& NDisplayView::CViewBase::PeekWorld() const { return g_world; }
+ 
+ static void run()
+ {
+@@ -99,4 +101,4 @@ int main()
+     if (!g_ok) { std::printf("0069e8f0_TEST FAIL\n"); return 1; }
+     std::printf("0069e8f0_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

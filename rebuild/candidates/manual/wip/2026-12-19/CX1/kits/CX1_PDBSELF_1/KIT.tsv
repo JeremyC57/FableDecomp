@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005bc4cb	CX1	respell	X_self	self_other	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	005bc4cb,00773b20	
+006bf890	CX1	respell	X_self	self_other	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890,0072f9e0	
+007eabe0	CX1	respell	X_self	self_other	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	007eabe0,0069fce0	

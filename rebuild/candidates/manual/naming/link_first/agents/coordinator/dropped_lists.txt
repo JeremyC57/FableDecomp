@@ -1,0 +1,13 @@
+./CX1/open.tsv
+./CX1/cx_lf_all.tsv
+./LF1/cand_g1.tsv
+./LF1/g1.tsv
+./LF2/g2_wb.tsv
+./LF2/g2_by.tsv
+./LF3/g1_lf3.tsv
+./LF3/open.tsv
+./LF3/dup_head.tsv
+./LF3/cur.tsv
+./LF3/binders.tsv
+./LF3/open_0548.tsv
+./LF4/g2_lf4.tsv

@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00640000	LF1	respell	X_self	self_other	?GetWorld@CViewBase@NDisplayView@@IAEAAVCWorld@@XZ	00640000	
+00640010	LF1	respell	X_self	self_other	?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	00640010,0069e8f0	
+00640020	LF1	respell	X_self	self_other	?PeekDisplayEngine@CViewBase@NDisplayView@@IBEABVCDisplayEngine@@XZ	00640020	
+00640030	LF1	respell	X_self	self_other	?GetDisplayEngine@CViewBase@NDisplayView@@IAEAAVCDisplayEngine@@XZ	00640030	

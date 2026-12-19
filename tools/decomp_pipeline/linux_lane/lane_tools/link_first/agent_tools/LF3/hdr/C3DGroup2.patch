@@ -1,0 +1,16 @@
+--- /tmp/claude-0/s/998039617953/scratchpad/wt_lf3/rebuild/include/engine/C3DGroup2.h	2026-12-19 05:39:30.496464209 +0000
++++ /tmp/claude-0/s/998039617953/scratchpad/p9_lf3/proot/rebuild/include/engine/C3DGroup2.h	2026-12-19 06:09:37.857453434 +0000
+@@ -17,6 +17,13 @@
+     C3DGroup2(const C3DMeshFileGroupChunk& chunk);           // 0x00AC4150
+ #endif
+     long GetBoneIndex() const { return BoneIndex; }
++#ifdef FABLE_RETAIL_C3DGROUP2_VERTEXBLENDS
++    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00AC4080 / 0x00AC40A0): Ego_r.pdb + FableWin.pdb ?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ
++    // and ?PeekVertexBlends@C3DGroup2@@QBEPBVC3DVertexBlend2@@XZ (public, in this order in both PDBs), out of line in retail; the landed
++    // callers 0x00AE3A60 / 0x00AE0680 bind them there. Declarations only.
++    C3DVertexBlend2* GetVertexBlends();                      // 0x00AC4080
++    const C3DVertexBlend2* PeekVertexBlends() const;         // 0x00AC40A0
++#endif
+     void SetBoneIndex(long bone_index);                      // 0x00AC4070
+ private:
+     long BoneIndex;                                          // +0x00

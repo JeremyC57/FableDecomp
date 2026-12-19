@@ -1,0 +1,15 @@
+--- w/NInventory_CTCInventoryBase.head	2026-12-19 07:49:47.431441527 +0000
++++ proot/rebuild/include/engine/NInventory_CTCInventoryBase.h	2026-12-19 07:47:42.089427886 +0000
+@@ -463,6 +463,12 @@
+  // ?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ, out of line in retail at 0x005BC4C4 (`mov eax,[ecx+0B8h]`:
+  // pBuildingThing). The landed spellings GetShopThing / GetTradingThing / GetOwner for that address are propagated (NAME_FIXES).
+  CThing* GetBuildingThing() const;                                   // 0x005BC4C4
++#ifdef FABLE_RETAIL_CTCINVENTORYBASE_SETBUILDINGTHING
++ // CX1 link-first opt-in (2026-12-19, row 0x005BC4CB): Ego_r.pdb 0x0061F351 + FableWin.pdb 0x02368B5D
++ // ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z, out of line in retail right after GetBuildingThing
++ // (`mov eax,[esp+4] ; mov [ecx+0B8h],eax ; ret 4`: pBuildingThing). Declaration only.
++ void SetBuildingThing(CThing* thing);                                // 0x005BC4CB
++#endif
+  // Also chunk 867 (0x005A8C66): ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z
+  // (0x005BF482): every owned (itemDefIndex, count) pair, the list the special-shop screens build their buy columns from.
+  void GetAllItems(std::vector<std::pair<long, long> >& items) const;

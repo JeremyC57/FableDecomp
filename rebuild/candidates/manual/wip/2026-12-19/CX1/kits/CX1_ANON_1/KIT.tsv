@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0068d5f0	CX1	respell	X_binder	binder	?PreProcessStickVector@?A0xc5e6a41b@@YIXAAVC2DVector@@@Z	0068d700	
+00802b60	CX1	respell	X_binder	binder	?GetTargetingRangeForTarget@?A0x58ed6966@@YIMABVCThing@@0PBV2@@Z	008090e0	
+008619c0	CX1	respell	X_binder	binder	?AddCombinationIdles@?A0x9eb7a2f3@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	00862ec0	
+00859040	CX1	respell	X_binder	binder	?GetThingDoingDamageFromCreatureAndEventName@?A0xad05d24c@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	00859a70	
+00787c62	CX1	respell	X_binder	binder	?GetUpdateTimeForThing@?A0xedf0dd2a@@YIMABVCThing@@ABVCWorld@@@Z	00788555	
+004bbf00	CX1	respell	X_binder	binder	?GetRenderPositionForThing@?A0xc76c19b4@@YI?AVC3DVector@@ABVCThing@@M@Z	004c11f0,004bc4f0	

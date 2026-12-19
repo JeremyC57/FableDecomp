@@ -1,0 +1,19 @@
+n	home	symbol	producer	kit	status
+1	004ab000	?IsOpenDoor@CScriptThing@@UBE_NXZ	MC2	next after MC2_ET_1	queued (MC2_ET_1)
+2	00814be0	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ	LF1	LF1_HITLOCS_1	ruled
+3	00660848	PeekTC<const CTCCrateStack> (0x008C3510 form)	LF2	LF2_CRATE_1	landed
+4	00658301	??0CVillageTaskBase (Option S thin of 0065ef94)	LF2	LF2_CRATE_1	landed
+5	00f06370	?SuspendableProcess@?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEXXZ (explicit instantiation, wave 35c form)	LF2	LF2_SCRIPTTHING_1	landed
+6	00d9d8f0	CSpawnedFunc1<CQ_HobbeToothContestScript,CScriptThing>::SuspendableProcess (same form)	LF2	LF2_SCRIPTTHING_1	landed
+7	004349e0	CDisplayEngine::IsInitialFadeActive	LF1	LF1_DISPFADE_1	granted (Codex released 07:30)
+8	0056a860	CTCBoastUI::RequestActivate (inline + scaffolding, r16 form)	LF4	LF4_BOASTUI_1	landed
+9	0056a880	CTCBoastUI::Deactivate (same)	LF4	LF4_BOASTUI_1	landed
+16	006f90b0	NAnimationEvents::CManager::GetGame (body to NAnimationEvents_CManager.h)	LF1	LF1_EVTMGR_1	granted
+17	006f90c0	NAnimationEvents::CManager::GetSoundEventManager (same)	LF1	LF1_EVTMGR_1	granted
+10	00639b70	CTCRegionDisplay::IsDrawing (inline + scaffolding)	LF4	LF4_PICKANY_1	landed
+11	0048da30	CFadeInFadeOutBase::IsOpen (inline + scaffolding)	LF4	LF4_PICKANY_1	landed
+12	007331e0	CTCCombat::IsBlocking (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
+13	004c7930	CThing::IsLevelLess (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
+14	00548690	CUserProfileManager::IsCameraResetting (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
+15	006cf900	CTCWife::IsInLoveWithHero (inline + scaffolding)	LF4	LF4_PICKANY_2	granted
+18	007e0670	CTCHeroSpecialMovement::SetSprinting (inline + scaffolding)	LF4	LF4_SPRINT_1	reserved (after stop)

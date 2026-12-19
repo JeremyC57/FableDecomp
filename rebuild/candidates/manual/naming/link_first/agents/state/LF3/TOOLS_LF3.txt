@@ -1,0 +1,41 @@
+TOOLS_LF3.txt -- every tool/script LF3 wrote or changed (2026-12-19). No repo tool under $T or /home/user/FableDecomp was edited.
+S=/tmp/claude-0/s/998039617953/scratchpad
+
+Environment
+  $S/p9_lf3.env                                  shell env for LF3 (FABLE_ROOT=$S/wt_lf3, T=$S/wt_p3, kits out $S/codex_review/kits, pause files incl. LF4/CX1/CX1_owned, FABLE_LANE_ALSO has CODEX). Main edited it too.
+
+Kit chain ($S/p9_lf3/tools/)
+  run_kits.sh KIT...        per kit: mk_lf3.sh build (via gate slot) -> reserved.py -> finish_lf3.py -> gd_gate.sh (gate slot) -> post_gate.sh; prints === KIT, GATES_PASS / CHAIN_STOP, ALL_DONE.
+  mk_lf3.sh KIT KDIR        hand-kit build (mirrors pipeline5 pl_kit.sh): p5_reset W to origin/FullDecomp, respell_batch prep/build --headers, applies KDIR/HDRS.txt patches from $S/p9_lf3/hdr, copies KDIR/src/<addr>.cpp over the landed rows. Hooks LF3 added:
+                              KDIR/RELABEL.tsv   -> appended to OUT/MANIFEST_RELABEL.tsv (address module name manifest_name_now manifest_module_now; fixes catalog_standin tracker moves)
+                              KDIR/MOVES_ADD.tsv -> appended to OUT/EXPECTED_MOVES.tsv (address from to; unpredicted tracker moves)
+                              KDIR/HAND_ADD.tsv  -> appended to KDIR/HAND.tsv (owner old new target; identity lines keep a caller-retype owner in the kit, else respell_batch leaves it out with "no kit pair is respelt")
+  finish_lf3.py KIT KDIR    writes OUT/README.md + DECISIONS.tsv from KDIR/META.json (title, header, evidence, notes, link, body).
+  post_gate.sh KIT KDIR     after GATES_PASS: scrubbed gate log -> OUT/logs/land_check.log, README rewritten at the gate base.
+  regate.sh KIT...          re-run gd_gate + post_gate on an existing OUT (after hand edits to EXPECTED_MOVES / MANIFEST_RELABEL), no rebuild.
+  queue.sh PID KIT...       wait for PID to exit, then run_kits.sh KIT... (replaces the pgrep-based waiters, which matched their own command line).
+
+Probing
+  mkproot.sh                (re)build $S/p9_lf3/proot = symlinks into W with an editable copy of rebuild/include (header patches tried there first).
+  try.sh SRC ADDR [diff]    grade one source against proot (pk_all/one.py, timeout 900 s), prints grade + NEQ/MISSING lines; work in $S/p9_lf3/try/<name>/.
+  clerr.sh / clerr.py SRC   compile a source in proot and print cl.exe errors/warnings (try.sh shows only SRC_FAIL).
+  odiff.py OBJ ADDR LEAF    side-by-side disasm of the built leaf vs retail.
+  xdis.py ADDR [N]          capstone disasm of retail Fable.exe at ADDR (needs FABLE_EXE from the env).
+
+Survey / lists
+  openlist.py               rebuild $S/p9_lf3/open.tsv (my group-1 list) from $LP census + landed Leaf lines. STALE: reads the 6147f33c8e link probe.
+  cand.sh ADDR...           candidate names for addresses (ref binder PDB names, BY_ADDRESS2).
+  dup.sh ADDR...            g1 line + coffonly/duplicates.tsv lines that mention ADDR.
+  hdrcmt.py DIR "evidence"  prepend the standard name/evidence comment block to DIR/*.cpp lacking a Retail: line.
+  lane_tools/               a read-only copy of $T/tools/decomp_pipeline/linux_lane/lane_tools (no local changes).
+
+Header patches ($S/p9_lf3/hdr/*.patch; guarded add-only opt-ins, declarations only; applied by mk_lf3.sh from KDIR/HDRS.txt; all dry-run clean on 49a5515c1c)
+  C3DMeshVolume.patch                          FABLE_RETAIL_C3DMESHVOLUME_SPHERETESTS (PeekRoughProportionOfSphereContained / IsContainingPartOfSphere)        [MESHVOL_1]
+  CContainmentVolume.patch                     FABLE_RETAIL_CCONTAINMENTVOLUME_SPHERETESTS, both branches (retail + generated)                                 [MESHVOL_1]
+  CEngineTreeFiler.patch                       FABLE_RETAIL_CENGINETREEFILER_INITIALISE (?Initialise@CEngineTreeFilerBase@@QAEXJ@Z 0x00BF3180)                  [TREEFILER_1]
+  CEnginePrimitiveRenderer.patch               FABLE_RETAIL_CENGINEPRIMITIVERENDERER_UPDATEREPEATED (two members + namespace forward decls)                     [RENDER_2]
+  CEnginePrimitiveManagerStaticMeshesBase.patch FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA                                     [RENDER_2]
+  CEnginePrimitiveManagerRepeatedStaticMeshes.patch FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_UPDATEREPEATEDSTATICMESH                          [RENDER_2]
+  CEnginePrimitiveManagerRepeatedZSprites.patch FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE                                    [RENDER_2]
+  CEngineScene.patch                           FABLE_RETAIL_CENGINESCENE_FRAMEEND (FrameEnd, ForEachUpdate, private ClearNonPersistent)                         [MISC_1]
+  CFontDataBank.patch / CStreamingFontDataBank.patch / CShaderDataBank.patch / C3DGroup2.patch   used by landed kits (DATABANK_1 etc.); FONTINFO opt-ins already at HEAD, DATABANK_2 needs no patch.

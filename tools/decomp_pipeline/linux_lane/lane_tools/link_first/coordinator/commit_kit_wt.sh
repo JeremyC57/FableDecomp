@@ -1,0 +1,20 @@
+#!/bin/bash
+# commit_kit_wt.sh KIT PENDING_DIR TAG "subject": like commit_kit.sh, but commits from wt_coord on top of origin/FullDecomp,
+# so it works while the landing queue is busy in the main clone (the runner fetches+merges a kit folder it cannot find).
+set -e
+S=/tmp/claude-0/s/998039617953/scratchpad; W=$S/wt_coord
+KIT=$1; D=$2; TAG=$3; SUBJ=$4; K=$S/codex_review/kits/$KIT
+[ -d "$K" ] || { echo "no kit $K"; exit 1; }
+big=$(find "$K" -type f -size +400k); [ -z "$big" ] || { echo "REFUSED: files over 400 KB:"; echo "$big"; exit 1; }
+kb=$(du -sk "$K" | cut -f1); [ "$kb" -le 2048 ] || { echo "REFUSED: kit is ${kb} KB"; exit 1; }
+[ -z "$(find "$K" -type d -name _work)" ] || { echo "REFUSED: _work folder in kit"; exit 1; }
+! grep -rlq "/tmp/claude" "$K/README.md" "$K/stage" 2>/dev/null || { echo "REFUSED: scratch path in README or stage"; exit 1; }
+cd $W; [ -z "$(git status --porcelain)" ] || { echo "REFUSED: wt_coord dirty"; exit 1; }
+git fetch -q origin FullDecomp; git checkout -q --detach FETCH_HEAD
+[ ! -e "$D/$KIT" ] || { echo "REFUSED: $D/$KIT already exists"; exit 1; }
+mkdir -p "$D"; cp -r "$K" "$D/"; git add "$D/$KIT"
+git commit -q -m "$SUBJ" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BuaLu9xVTMM9F5GsEcYsw2"
+for i in 1 2 3 4; do git push -q origin HEAD:FullDecomp && break; sleep $((i*5)); git fetch -q origin FullDecomp; git merge -q --no-edit FETCH_HEAD; done
+git log --oneline -1
+QK_DIR=$D QK_TAG=$TAG python3 $S/queue_kit.py "$KIT" 2>/dev/null | tail -1

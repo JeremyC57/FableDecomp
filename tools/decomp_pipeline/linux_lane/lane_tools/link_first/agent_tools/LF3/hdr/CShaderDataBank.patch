@@ -1,0 +1,15 @@
+--- /tmp/claude-0/s/998039617953/scratchpad/wt_lf3/rebuild/include/engine/CShaderDataBank.h	2026-12-19 05:39:30.575161974 +0000
++++ /tmp/claude-0/s/998039617953/scratchpad/p9_lf3/proot/rebuild/include/engine/CShaderDataBank.h	2026-12-19 05:50:03.877485667 +0000
+@@ -33,6 +33,12 @@
+ #pragma pack(push, 1)
+ class CShaderDataBank {
+ public:
++#ifdef FABLE_RETAIL_CSHADERDATABANK_SHADERS
++    // Opt-in (LF3 link-first, 2026-12-19, rows 0x00A61FA0 / 0x00A61FB0): Ego_r.pdb + FableWin.pdb public const accessors, in this order in
++    // both PDBs (GetVertexShader, then GetPixelShader), each `return Shaders[index];` (CArray<CShaderBankEntry*> at +0x110). Declarations only.
++    class CShaderBankEntry* GetVertexShader(unsigned long index) const;                   // 0x00A61FA0
++    class CShaderBankEntry* GetPixelShader(unsigned long index) const;                    // 0x00A61FB0
++#endif
+     void*             __vftable;                             // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char     _pad_0x04[0x4];                        // +0x04
+     unsigned char     _pad_0x08[0x30];                       // +0x08

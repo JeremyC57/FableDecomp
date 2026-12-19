@@ -1,0 +1,9 @@
+#!/bin/bash
+# info.sh ADDR... : target spelling, self, definers (sel/size, referenced-by-own-leaf?), retail callers count, row file
+source /tmp/claude-0/s/998039617953/scratchpad/p9_lf4.env
+for a in "$@"; do
+ s=$(awk -F'\t' -v a=$a '$1==a{print $9}' $S/p9_lf4/w/rank.tsv); self=$(awk -F'\t' -v a=$a '$1==a{print $8}' $S/p9_lf4/w/rank.tsv)
+ echo "=== $a  $s   (self $self)"
+ grep -F "	$s	" $LP/coff.tsv | awk -F'\t' -v s="$s" '$3==s && ($2=="D"||$2=="R"){print "   ",$1,$2,$5,$6,$7}' | sort -u | head -20
+ ls $W/rebuild/src/compiled/00/${a:2:2}/*_$a.cpp 2>/dev/null | sed 's/^/    /'
+done

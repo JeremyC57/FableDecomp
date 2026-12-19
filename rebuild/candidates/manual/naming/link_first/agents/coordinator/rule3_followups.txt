@@ -1,0 +1,2 @@
+2026-12-19 07:45 CX1 libpk/LHA ??_G block: up to 233 vftable-slot ??_G rows (plus unreferenced ones without non-virtual proof) held 'awaiting rule-3 pilot decision (gthin)'; include count in the owner pilot report.
+respell_batch normalize_comments/_flagstrip: '// Flags: none (size TU: ...)' is read as real flags; cut the value at '(' (rows 00651B04, 00A60D40, 005DCC00, 00B68DA0, 007BDE31) - LF4 2026-12-19

@@ -1,0 +1,6 @@
+#!/bin/bash
+# finish.sh KITNAME : copy the scrubbed gate log + base commit into the kit's logs/
+source /tmp/claude-0/s/998039617953/scratchpad/p9_lf4.env; K=$FABLE_KITS_OUT/$1; mkdir -p $K/logs
+sed "s#$S#\$S#g" $FABLE_P5_WORK/gate/$1.log > $K/logs/land_check.log; git -C $S/wt_lf4 log -1 --format=%h > $K/logs/GATED_AT.txt
+[ -s $FABLE_P5_WORK/gate/$1/NOHOME_gained.txt ] && sed "s#$S#\$S#g" $FABLE_P5_WORK/gate/$1/NOHOME_gained.txt > $K/logs/NOHOME_gained.txt
+grep -rl "/tmp/claude" $K/README.md $K/stage $K/logs 2>/dev/null; find $K -size +400k; tail -1 $K/logs/land_check.log

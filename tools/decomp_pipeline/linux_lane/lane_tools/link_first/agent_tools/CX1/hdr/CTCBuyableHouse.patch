@@ -1,0 +1,15 @@
+--- w/CTCBuyableHouse.head	2026-12-19 07:49:47.443441527 +0000
++++ proot/rebuild/include/engine/CTCBuyableHouse.h	2026-12-19 07:47:42.093428589 +0000
+@@ -39,6 +39,12 @@
+     // row; reloc_bindings binds the same symbol from 0x0082ACD0). Declaration only.
+     bool IsForSale() const;                                  // 0x006BF960
+ #endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETISINITIALLYEMPTY
++    // CX1 link-first opt-in (2026-12-19, row 0x006BF890): Ego_r.pdb 0x006F7A30 + FableWin.pdb 0x024B30A0
++    // ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ, out of line in retail at 0x006BF890 (`mov eax,[ecx+0Ch] ; mov al,[eax+26h]`:
++    // PDef->InitiallyEmpty; called twice by 0x0072F9E0). Declaration only.
++    bool GetIsInitiallyEmpty() const;                        // 0x006BF890
++#endif
+ #ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETPDEF
+     // Nested opt-in (wfE10-14, row 0x00502E90 CWorldMap::PopulateRegionWithVillagers): Ego_r.pdb / FableWin.pdb
+     // ?GetPDef@CTCBuyableHouse@@QBE?AV?$CDefPointer@$$CBVCBuyableHouseDef@@@@XZ, inline (retail 0x005033F4 copies PDef +0x0C into a

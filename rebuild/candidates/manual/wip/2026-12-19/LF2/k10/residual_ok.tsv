@@ -1,0 +1,2 @@
+symbol	reason
+?SetHasInputFocus@CInputManager@@QAEXJ@Z	the hits outside the kit (0x009A6370 row and test, 0x009A5A50 test) all declare CInputManager::SetHasInputFocus(bool), the PDB spelling the respelt self now carries; none uses the long parameter

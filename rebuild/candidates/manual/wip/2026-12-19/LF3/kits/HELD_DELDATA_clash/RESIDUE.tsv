@@ -1,0 +1,2 @@
+address	symbol	caller_unit	note
+0098ba10	?DeleteData@?$CCountedPointer@VCShaderResource@@@@SIXPAX@Z	0098b860	same T; caller models CShaderResource locally (0x3c bytes, no virtual dtor) and emits a NEQ pick-any copy (reach=y). Retype blocked: shared CShaderResource.h models 8 of 0x3c bytes and declares the ctor private (AAE, Ego_r) while landed self 0x00A5D870 and callers use public QAE.

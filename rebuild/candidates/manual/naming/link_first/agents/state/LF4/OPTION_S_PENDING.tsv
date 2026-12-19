@@ -1,0 +1,180 @@
+address	status	copies_same_as_retail	n_definers	copies(obj:sel:ref)	spelling
+00403e40	split_fixable	SAME	3	00402510:2:REF 00416832:2:REF 0042e98f:2:REF	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z
+0040ed10	split_fixable	SAME	1	00407cd0:2:REF	?GetDirection@CActionInputControl@@QBE?AW4EActionDirection@1@XZ
+00411b90	split_fixable	DIFF	2	004085f0:2:REF 00408820:2:REF	??4?$vector@VCActionInputControl@@V?$allocator@VCActionInputControl@@@std@@@std@@QAEAAV01@ABV01@@Z
+004121d0	split_fixable	SAME	1	0040b790:2:REF	?push_back@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXABW4ETutorialCategory@@@Z
+0041956c	split_fixable	DIFF	1	004174f1:2:REF	??0?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@PAVCAEnvironmentInteraction@NParticleEngine@@@Z
+0041bf60	split_fixable	SAME	1	0041afa0:2:REF	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@6@Z
+0042aeda	split_fixable	DIFF	2	0041d21b:1:REF 00530ec0:2:REF	??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z
+0042b144	split_fixable	DIFF	2	0041e6d3:2:REF 00821a80:2:REF	??$GetDef@VCDefClassBase@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+0042d131	split_fixable	DIFF	2	0041e6d3:2:REF 00577216:2:REF	??A?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAKABVCCharString@@@Z
+0043fa20	split_fixable	SAME	1	00439070:2:REF	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@AAVCTexture@@W4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+00452335	split_fixable	DIFF	1	004e89f7:1:REF	?TransferBinaryIn@?$CPersistTraits@VCDefIndex@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefIndex@@@Z
+00477964	split_fixable	DIFF	1	00477cd2:2:REF	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z
+0047cb50	split_fixable	DIFF	1	0047a9f0:2:REF	??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAEAAV?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@1@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
+0048cb50	split_fixable	DIFF	1	00488620:2:REF	??$GetPBestLeafThing@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@W4ETCInterfaceType@@@std@@@std@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchTools@@QBE_NABV?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@W4ETCInterfaceType@@@std@@@std@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z
+0048cbd0	split_fixable	DIFF	1	004886f0:2:REF	??$GetPBestLeafThing@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@W4ETCInterfaceType@@@std@@@std@@VCThingCompare_Nearest@@$$CBVCThingVillage@@@CThingSearchTools@@QBE_NABV?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@W4ETCInterfaceType@@@std@@@std@@ABVCThingCompare_Nearest@@PAPBVCThingVillage@@@Z
+0048d400	split_fixable	DIFF	4	0048d400:2:REF 00501450:2:REF 006c6040:2:REF 008a7f60:2:REF	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+00493617	split_fixable	SAME	1	00491ad2:2:REF	??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z
+004936ec	split_fixable	DIFF	1	004940ac:2:REF	??4CEmbeddedHighlight@CSubtitleRenderer@@QAEAAV01@ABV01@@Z
+004942c3	split_fixable	SAME	1	00491ad2:2:REF	?push_back@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAEXABVCEmbeddedHighlight@CSubtitleRenderer@@@Z
+0049b7f0	split_fixable	SAME	2	0049a0b0:2:REF 00b3c5d0:2:REF	?resize@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXI@Z
+0049b8d0	split_fixable	SAME	1	00f2d6e0:2:REF	??$TransferVector@VCCharString@@@CPersistContext@@QAEXPBDAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+0049c9b0	split_fixable	SAME	1	004a3740:1:REF	?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z
+004a9da0	split_fixable	DIFF	1	004a3740:2:REF	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+004a9e50	split_fixable	DIFF	1	004a3740:2:REF	??$GetPBestThing@V?$CFilter_Bind3@VCThingFilter_HasTC@@VCThingFilter_InRegion@@VCThingFilter_IsRegionEntranceActive@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind3@VCThingFilter_HasTC@@VCThingFilter_InRegion@@VCThingFilter_IsRegionEntranceActive@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+004ac2c0	split_fixable	DIFF	1	0049ffd0:2:REF	??$GetPBestThing@V?$CFilter_Bind2@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+004acd70	split_fixable	DIFF	4	004a3740:2:REF 005064c0:2:REF 006992a0:2:REF 00894ec0:1:REF	??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+004acf90	split_fixable	DIFF	1	004a3740:2:REF	??$GetAllThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+004e0a1f	split_fixable	SAME	1	004e59e1:2:REF	??1CFireEffectCreationSet@@UAE@XZ
+004eb831	split_fixable	DIFF	2	004ede2b:2:REF 004edf0a:2:REF	??4CMultiStaticMeshEntryDef@@QAEAAV0@ABV0@@Z
+004fab40	split_fixable	DIFF	2	004ff150:2:REF 006384b0:2:REF	?Overlapping@C2DBoxI@@QBE_NABV1@@Z
+005003e0	split_fixable	SAME	1	00502e90:1:REF	?AddToWorkBuildingList@@YIXPAVCThingAICreature@@AAV?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@PAVCThingBuilding@@@Z
+0050cdd0	split_fixable	SAME	1	0051c2f0:2:REF	?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z
+0050cde0	split_fixable	SAME	1	00517ef0:2:REF	?DeleteData@?$CCountedPointer@VCFileFormatLevel@@@@SIXPAX@Z
+0050ceb0	split_fixable	SAME	2	0051b940:2:REF 0051c2f0:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader8@@@@SIXPAX@Z
+0050cec0	split_fixable	SAME	1	00515e90:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel3@@@@SIXPAX@Z
+0050cf90	split_fixable	SAME	2	0051b0a0:2:REF 0051b940:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z
+0050cfa0	split_fixable	SAME	1	00514790:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel2@@@@SIXPAX@Z
+0050d030	split_fixable	SAME	1	0051a5a0:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader6@@@@SIXPAX@Z
+0050d040	split_fixable	SAME	1	00512bc0:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatLevel1@@@@SIXPAX@Z
+0050d0a0	split_fixable	SAME	1	005196e0:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader5@@@@SIXPAX@Z
+0050d120	split_fixable	SAME	1	00518040:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader4@@@@SIXPAX@Z
+0050d180	split_fixable	SAME	1	00516010:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader3@@@@SIXPAX@Z
+0050d230	split_fixable	SAME	1	00512c70:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader1@@@@SIXPAX@Z
+00514350	split_fixable	SAME	1	00502e90:2:REF	??0?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAE@ABV01@@Z
+00516830	split_fixable	DIFF	1	0050a650:2:REF	??$GetAllLeafThings@VCThingAICreature@@V?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@AAV?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z
+00518850	split_fixable	DIFF	1	0050a650:2:REF	??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+00519230	split_fixable	DIFF	1	00cbfb7d:2:REF	??A?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAJABVCCharString@@@Z
+0051be20	split_fixable	DIFF	2	00507650:2:REF 00507c30:2:REF	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z
+0051bf90	split_fixable	DIFF	2	005029a0:2:REF 00502e90:2:REF	??A?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEAAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@1@ABQAVCThingBuilding@@@Z
+00526d70	split_fixable	SAME	1	0052b150:2:REF	??$fill@PAUThingLList@@U1@@std@@YIXPAUThingLList@@0ABU1@@Z
+0052b270	split_fixable	SAME	3	0062cbb0:2:REF 00834530:2:REF 008a89d0:1:REF	??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+00543c90	split_fixable	SAME	1	00542780:2:REF	?push_back@?$vector@UCEmbeddedIcon@CIconText@NUISystem@@V?$allocator@UCEmbeddedIcon@CIconText@NUISystem@@@std@@@std@@QAEXABUCEmbeddedIcon@CIconText@NUISystem@@@Z
+0055fb80	split_fixable	SAME	1	00560d00:1:REF	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
+00569940	split_unknown	DIFF	7	0055f710:2:REF 00560d00:2:REF 00562e70:2:REF 00563480:2:REF 00569940:2:REF 00569d30:2:REF 008410d0:2:REF	??1?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
+0056c820	split_fixable	SAME	1	0056ad40:2:REF	??1?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@XZ
+0056d490	split_fixable	SAME	1	0056ad40:2:REF	??0?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+0057a3a2	split_fixable	DIFF	1	00580928:1:REF	??0CHeroMarriageInfo@@QAE@ABV0@@Z
+00580034	split_fixable	DIFF	1	00580034:2:REF	??$GetSubDef@VCHeroDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroDef@@@@@Z
+005812df	split_fixable	DIFF	1	0057dc22:2:REF	??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z
+00593666	split_fixable	DIFF	3	00582a16:2:REF 006ac390:2:REF 009041a0:1:REF	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z
+005936c2	split_fixable	DIFF	6	00584b86:2:REF 0058807d:2:REF 00590f0b:2:REF 005936c2:2:REF 005f1b10:2:REF 00652fa4:2:REF	??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z
+00594a08	split_fixable	DIFF	1	0058f9bc:2:REF	??A?$map@VCDateAndTime@@VCWideString@@U?$less@VCDateAndTime@@@std@@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@4@@std@@QAEAAVCWideString@@ABVCDateAndTime@@@Z
+005b406d	split_fixable	DIFF	1	005b413d:1:REF	?SetThingAsWearingSelectedClothes@CTCInventoryClothing@@AAEXAAVCThing@@@Z
+005bbc4e	split_fixable	DIFF	2	005b76d1:2:REF 005b8743:2:REF	??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAEAA_NABW4EClothingSuitPart@@@Z
+005bc450	split_fixable	SAME	1	005c150b:1:REF	?IsSameItemTypeAsDefIndex@CItem@NInventory@@QBE_NJ@Z
+005c0c99	split_fixable	DIFF	1	005c0121:2:REF	??$GetDef@VCInventoryCategoryDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@@Z
+005e29d0	split_unknown	DIFF	3	005dd090:2:REF 005dd670:2:REF 005deb40:2:REF	?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$allocator@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@2@@std@@IAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@2@ABU32@ABU__false_type@2@I_N@Z
+005edea3	split_fixable	SAME	2	005eeee6:1:REF 005eef84:1:REF	?GetAbilityMaximumLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+005f89f2	split_fixable	DIFF	3	005eede2:2:REF 008111f0:1:REF 00811830:1:REF	??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+005f8a57	split_fixable	DIFF	1	005ee49a:2:REF	??$GetDef@VCSpecialAbilitiesFireballSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesFireballSpellDef@@@@@Z
+005f8ab9	split_fixable	DIFF	1	005ee49a:2:REF	??$GetDef@VCSpecialAbilitiesUnholyPowerDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@@Z
+005f8b1b	split_fixable	DIFF	1	005ee49a:2:REF	??$GetDef@VCSpecialAbilitiesDivineWrathDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesDivineWrathDef@@@@@Z
+005f9f5a	split_fixable	DIFF	1	005f64dd:2:REF	??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEAAV01@ABV01@@Z
+005fa3a5	split_fixable	DIFF	2	005f4b30:2:REF 005f64dd:2:REF	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+006156e0	split_fixable	DIFF	1	005fb4b0:2:REF	??$GetPFirstLeafThing@VCThingFilter_AICreatureHasProperty@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_AICreatureHasProperty@@PAPAVCThingAICreature@@@Z
+00615750	split_fixable	DIFF	2	005fbea0:2:REF 005fbfa0:2:REF	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@PAPAVCThing@@@Z
+00617230	split_fixable	SAME	1	00606300:2:REF	?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z
+00617970	split_fixable	DIFF	1	00606300:1:REF	??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z
+00617b20	split_fixable	DIFF	1	00603000:2:REF	??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@3@@CThingSearchTools@@QBEXABV?$const_mem_fun_ref_t@_NVCThingCreatureBase@@@std@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@2@@Z
+00617bb0	split_fixable	DIFF	1	00603000:2:REF	??$GetAllThings@VCThingCreatureBase@@V?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+00617ca0	split_fixable	SAME	3	005fe840:2:REF 0064dd9a:2:REF 0082afa0:2:REF	??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+006186f0	split_fixable	DIFF	1	00603000:2:REF	??$GetAllLeafThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+00618790	split_fixable	DIFF	1	00603000:2:REF	??$GetAllLeafThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_EnemyCreature@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_EnemyCreature@@VCThingFilter_InMap@@@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+00618e60	split_fixable	SAME	3	005fe840:2:REF 0064dd9a:2:REF 0082afa0:2:REF	??$GetAllThings@VCThing@@V?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+0061a8a0	split_fixable	SAME	3	0061a9d0:1:REF 0061aa80:1:REF 0061ad60:1:REF	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXAAV?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@@Z
+00630350	split_fixable	SAME	1	00625160:2:REF	??0CUIStateDef@NUISystem@@QAE@XZ
+0064cc11	split_fixable	SAME	1	0065431d:1:REF	??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+0065d639	split_fixable	SAME	1	0065b349:2:REF	??$IS_THING_DEAD@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z
+0065e198	split_fixable	DIFF	1	0065b854:2:REF	??0?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@PAVCVillageTaskPatrol@@@Z
+0065e2e0	split_fixable	DIFF	1	00659800:2:REF	??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z
+0065f7b4	split_fixable	DIFF	3	00659c7e:1:REF 0065f7b4:2:REF 00943cf0:2:REF	??$GetSubDef@VCCrateStackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCrateStackDef@@@@@Z
+006698d0	split_fixable	DIFF	2	00666ef0:2:REF 00785620:2:REF	??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@PAPAVCThingBuilding@@@Z
+0066e5a0	split_fixable	DIFF	1	0066cf00:2:REF	??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z
+006753b0	split_fixable	SAME	1	00675b10:2:REF	??1?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAE@XZ
+00696130	split_fixable	DIFF	2	00692c30:2:REF 00696130:2:REF	??$GetSubDef@VCCreatureStatsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureStatsDef@@@@@Z
+0069ac90	split_fixable	DIFF	2	0069adc0:1:REF 0069ae80:1:REF	?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z
+006a2fa0	split_fixable	DIFF	1	006a2fa0:2:REF	??$GetSubDef@VCCarryingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryingDef@@@@@Z
+006a4df0	split_fixable	SAME	1	00854dd0:2:REF	?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z
+006af290	split_fixable	SAME	6	00919a70:2:REF 0092a3f0:2:REF 00930480:2:REF 00968460:2:REF 00968510:2:REF 0096df50:2:REF	??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z
+006b5b80	split_fixable	SAME	2	006b6990:2:REF 006b6b30:2:REF	??1CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+006b6180	split_fixable	SAME	1	006b42f0:2:REF	??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z
+006cade0	split_fixable	DIFF	3	00728830:2:REF 00beeda0:2:REF 00bef2b0:2:REF	??4?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEAAV01@ABV01@@Z
+006cd2f0	split_fixable	DIFF	4	006cd2f0:2:REF 006cdb50:2:REF 006cdb90:2:REF 00918b90:2:REF	??$GetSubDef@VCCreatureNavigationDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureNavigationDef@@@@@Z
+006d3dc0	split_fixable	DIFF	2	006d0830:2:REF 006d3dc0:2:REF	??$GetSubDef@VCWifeDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWifeDef@@@@@Z
+006f20a0	split_fixable	DIFF	1	006f4d00:2:REF	??0?$vector@VCProng@CDefendingCombatantInfo@@V?$allocator@VCProng@CDefendingCombatantInfo@@@std@@@std@@QAE@ABV01@@Z
+0070d100	split_fixable	DIFF	1	0070d580:1:REF	?GetAllCombinationAnims@CAnimateThing@@QAEXAAV?$vector@PAVCAnimSet@@V?$allocator@PAVCAnimSet@@@std@@@std@@@Z
+0071f930	split_fixable	DIFF	1	0071f930:2:REF	??$GetSubDef@VCHeroMorphDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMorphDef@@@@@Z
+00722d30	split_fixable	DIFF	2	00722740:1:REF 00722d30:2:REF	??$GetSubDef@VCSmokeGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@@Z
+00727500	split_fixable	DIFF	1	00725b70:2:REF	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
+00737f80	split_fixable	DIFF	3	007363a0:1:REF 00736640:2:REF 007366c0:1:REF	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+00737ff0	split_fixable	DIFF	1	007363a0:1:REF	??$GetDef@VCMeleeCombatAbilityDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+007461c0	split_fixable	DIFF	1	00744fb0:2:REF	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@VCThingCompare_GetMostRecentlyCreatedThing@@VCThingNoise@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_NoiseCameFromThing@@VCThingFilter_NoiseCanBeHeardFromPosition@@@@ABVCThingCompare_GetMostRecentlyCreatedThing@@PAPAVCThingNoise@@@Z
+0074d120	split_fixable	SAME	1	0074b2b0:2:REF	?at@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAVCDefIndex@@I@Z
+0074f7d0	split_fixable	DIFF	3	0074ee90:2:REF 0074f7d0:2:REF 00750110:2:REF	??$GetSubDef@VCChestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCChestDef@@@@@Z
+00751190	split_fixable	DIFF	2	00751190:2:REF 0094d780:2:REF	??$GetSubDef@VCExplosionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosionDef@@@@@Z
+00755f40	split_fixable	DIFF	1	00756d00:2:REF	?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z
+0075f660	split_fixable	SAME	1	0075d580:2:REF	?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z
+0075f6c0	split_fixable	SAME	1	00cddcb0:2:REF	??1?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+00766050	split_fixable	SAME	2	007677e0:2:REF 00839100:2:REF	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+007660c0	split_fixable	SAME	1	007677e0:2:REF	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z
+00777db0	split_fixable	SAME	2	007748e0:2:REF 0083ebd0:2:REF	?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+00777f80	split_fixable	SAME	2	007748e0:2:REF 0083ebd0:2:REF	?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+00778210	split_fixable	SAME	3	00774b40:2:REF 00774c60:2:REF 00774d20:2:REF	?push_back@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@QAEXABUGoodsPlace@CTCShop@@@Z
+0077d080	split_fixable	DIFF	2	0077c960:2:REF 0077d080:2:REF	??$GetSubDef@VCHighlightItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHighlightItemDef@@@@@Z
+00781200	split_fixable	SAME	1	007808b0:2:REF	??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z
+007813d0	split_fixable	SAME	1	007808b0:2:REF	??0CFirePoint@NFire@@QAE@ABV01@@Z
+00783090	split_fixable	DIFF	1	00783850:2:REF	??$GetPFirstThing@VCThingFilter_HasScriptName@@$$CBVCThingMarker@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPBVCThingMarker@@@Z
+00783110	split_fixable	DIFF	1	00783850:2:REF	??$GetPBestThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z
+00789238	split_fixable	DIFF	9	0078d250:2:REF 0078fd60:2:REF 00795300:2:REF 007a56b0:2:REF 007a7d20:2:REF 007c3220:2:REF 007c81f0:2:REF 00854dd0:2:REF 008dcc80:2:REF	??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z
+0078b230	split_fixable	DIFF	9	007bd2d1:2:REF 007bd527:2:REF 007c0ad0:2:REF 007c0e80:2:REF 0087f3a0:2:REF 008c64f0:2:REF 008c6860:2:REF 008f3310:2:REF 008f3630:2:REF	??$GetDef@VCThingShotDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingShotDef@@@@@Z
+007923c0	split_fixable	SAME	9	0078fd60:2:REF 00795300:2:REF 007be0f9:2:REF 00832e60:2:REF 00849140:2:REF 00936c70:2:REF 009378f0:2:REF 00958840:2:REF 0097fea0:2:REF	??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z
+007934f0	split_fixable	SAME	1	0078fd60:2:REF	??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCDivineWrath@@ABQAVCThingCreatureBase@@@Z
+00798330	split_fixable	SAME	1	00795300:2:REF	??A?$map@PAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@U?$less@PAVCThingCreatureBase@@@std@@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@5@@std@@QAEAAUPerCreatureInfo@CTCUnholyPower@@ABQAVCThingCreatureBase@@@Z
+007a3b60	split_fixable	DIFF	1	007a4140:2:REF	??$sort_heap@PAPAVCThing@@VCThingCompare_NearestToPos@@@std@@YIXPAPAVCThing@@0VCThingCompare_NearestToPos@@@Z
+007b5680	split_fixable	DIFF	2	007b5680:2:REF 007b57c0:2:REF	??$GetSubDef@VCActivateQuestDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCActivateQuestDef@@@@@Z
+007b9700	split_fixable	DIFF	2	007b90f0:1:REF 007b9700:2:REF	??$GetSubDef@VCTavernTableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernTableDef@@@@@Z
+007e1d30	split_fixable	DIFF	3	007e1d30:2:REF 007eda90:2:REF 00847be0:1:REF	??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z
+007e5820	split_fixable	DIFF	3	007e4e30:1:REF 007e5230:2:REF 007e5570:2:REF	??$GetSubDef@VCBettingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBettingDef@@@@@Z
+007ea960	split_fixable	DIFF	3	007ea960:2:REF 00802b60:2:REF 00802d10:2:REF	??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z
+007f1ee0	split_fixable	DIFF	2	007f1930:2:REF 007f1ee0:2:REF	??$GetSubDef@VCRumbleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCRumbleDef@@@@@Z
+007f9330	split_fixable	DIFF	2	007f8c20:2:REF 007f9330:2:REF	??$GetSubDef@VCAnimatingObjectDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAnimatingObjectDef@@@@@Z
+00808470	split_fixable	SAME	1	00804020:2:REF	??0?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@ABV01@@Z
+00819280	split_fixable	SAME	1	0081cd00:2:REF	??$fill@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0ABU10@@Z
+008192b0	split_fixable	SAME	1	0081ce50:2:REF	??$fill@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@U12@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0ABU10@@Z
+00822bf0	split_fixable	SAME	1	008271e0:2:REF	?DeleteData@?$CCountedPointer@VCFileFormatHeightMapCell@@@@SIXPAX@Z
+00822c00	split_fixable	SAME	1	00825590:2:REF	?DeleteData@?$CCountedPointer@VCFileFormatBrush@@@@SIXPAX@Z
+00822ca0	split_fixable	SAME	2	00826f10:2:REF 008271e0:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell6@@@@SIXPAX@Z
+00822cb0	split_fixable	SAME	2	00824c50:2:REF 00825590:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatBrush@@@@SIXPAX@Z
+00822d10	split_fixable	SAME	2	00826c90:2:REF 00826f10:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell5@@@@SIXPAX@Z
+00822d90	split_fixable	SAME	1	008265c0:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell4@@@@SIXPAX@Z
+00822e60	split_fixable	SAME	1	00825700:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell2@@@@SIXPAX@Z
+00822ea0	split_fixable	SAME	2	00824d30:2:REF 00825700:2:REF	?DeleteData@?$CCountedPointer@VCOldFileFormatHeightMapCell1@@@@SIXPAX@Z
+008266e0	split_fixable	SAME	1	00821850:2:REF	??$GetAllThings@$$CBVCThingPhysical@@V?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_BoundingBoxOverlapsMap@@VCThingFilter_HasNavigationInformation@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_BoundingBoxOverlapsMap@@VCThingFilter_HasNavigationInformation@@@@AAV?$vector@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@@Z
+0082c920	split_unknown	SAME	2	0082a500:2:REF 0082c920:2:REF	?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z
+0083cfa0	split_fixable	DIFF	1	0083c1e0:2:REF	??$GetDef@VCThingSwitchDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z
+0084b010	split_fixable	DIFF	1	009041a0:1:REF	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+00850280	split_unknown	SAME	1	00850280:2:REF	?clear@?$list@U?$pair@JU?$list@J@std@@@std@@@std@@QAEXXZ
+0085a840	split_fixable	SAME	1	00857430:2:REF	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@PAVCCombatActionBase@@@Z
+00863090	split_fixable	SAME	1	008621a0:2:REF	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z
+0086a3f0	split_fixable	SAME	1	0086cd70:2:REF	??$fill@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0ABU10@@Z
+0086a4f0	split_fixable	SAME	1	0086ceb0:2:REF	??$fill@PAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@U12@@std@@YIXPAU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@0@0ABU10@@Z
+0086d240	split_fixable	SAME	1	0086b9d0:2:REF	?GetKeyList@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+0086ef60	split_fixable	SAME	1	0086fd20:2:REF	??$fill@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@0ABU10@@Z
+008ab230	split_fixable	SAME	1	008ab960:2:REF	?Reset@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXPAVCScriptGameResourceObjectScriptedThingBase@@@Z
+008abdf0	split_fixable	DIFF	1	008930f0:2:REF	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_HasScriptName@@VCThingFilter_InMap@@@@PAPAVCThingGameObject@@@Z
+008ac5d0	split_fixable	DIFF	1	00894ec0:1:REF	??$GetAllThings@VCThingDeadCreature@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008adba0	split_fixable	DIFF	2	008a8890:1:REF 008a9c40:1:REF	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefGlobalIndex@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefGlobalIndex@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008adc30	split_fixable	DIFF	1	008a8af0:1:REF	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_InMap@@@CThingSearchTools@@QBEXABVCThingFilter_InMap@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008c33e0	split_fixable	DIFF	11	008c12d0:2:REF 008c1600:2:REF 008c2550:2:REF 008c33e0:2:REF 008d7f10:2:REF 008dcc80:2:REF 00973900:2:REF 00973dc0:2:REF 00974aa0:2:REF 009756b0:2:REF 00975bb0:2:REF	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+008c5a50	split_fixable	DIFF	3	008c5a50:2:REF 008d9b00:2:REF 0097bda0:2:REF	??$GetSubDef@VCScorpionKingBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCScorpionKingBattleDef@@@@@Z
+008c78f0	split_fixable	DIFF	6	008c64f0:2:REF 008c6ce0:1:REF 008c7280:2:REF 008c78f0:2:REF 0094dd90:2:REF 0094e7b0:2:REF	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z
+008c79b0	split_fixable	DIFF	2	008c79b0:2:REF 0094d780:2:REF	??$GetSubDef@VCAreaOfEffectAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAreaOfEffectAttackDef@@@@@Z
+008cbff0	split_fixable	DIFF	2	008cb250:2:REF 008cbff0:2:REF	??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z
+008cd0d0	split_fixable	DIFF	1	008cd0d0:2:REF	??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBalverineBattleDef@@@@@Z
+008e3240	split_fixable	DIFF	3	008dd7e0:2:REF 008e3240:2:REF 00909070:2:REF	??$GetSubDef@VCThunderBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCThunderBattleDef@@@@@Z
+008e3300	split_fixable	SAME	8	008db810:2:REF 008dc900:2:REF 008e3300:2:REF 0094fbb0:2:REF 009500e0:1:REF 00951070:2:REF 00951d60:1:REF 00952890:2:REF	??$GetSubDef@VCJackDragonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackDragonDef@@@@@Z
+008f87a0	split_fixable	DIFF	1	008f99a0:1:REF	?CreateSocket@LSocket@LHNetworkLib@@CIIABULAddress@2@W4LSOCKET_PROTOCOL@2@@Z
+008f8bb0	split_fixable	DIFF	1	008f99a0:1:REF	?ConvertSockaddr2LAddress@LSocket@LHNetworkLib@@CI_NABUsockaddr_in@@AAULAddress@2@@Z
+008fe094	split_fixable	DIFF	2	00900b81:2:REF 009028e3:2:REF	??1CAIStateGroup_MinionReactToCrime@@UAE@XZ

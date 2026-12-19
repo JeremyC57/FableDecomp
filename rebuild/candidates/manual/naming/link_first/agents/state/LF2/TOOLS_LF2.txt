@@ -1,0 +1,17 @@
+LF2 tools (all private copies under /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools unless noted; nothing changed in wt_p2 or other repo tools)
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/mkkit.py     build a land_check kit from spec.py (copied from p8_mc3, retargeted to pending/2026-12-19_lf2)
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/gate.sh      copy a kit into wt_mc1 and run the shared land_check through gate_slot (nice 10); log /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/gate/<KIT>.log
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/finish.sh    copy the scrubbed gate log + base commit into the kit's logs/
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/try.sh       grade one source with pk_all/one.py; print grade + differing instruction count
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/grade.sh     one.py over a dir of sources with ROWLEN from INVENTORY
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/clerr.py     show VC7.1 compile errors for a source (needs DIR with a w/ subdir)
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/odiff.py     side-by-side disasm of a built leaf vs retail
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/xdis.py      disassemble retail bytes at an address
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/undefs.py    diff of external/defined symbols between two objs
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/slotname.py  name a vtable-referenced retail function's slot from debug-PDB vtables
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/vtcmp.py     compare an emitted ??_7 slot by slot with retail's vtable
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/tools/vtlist.py    list retail vs debug (egor/fwin) vtable slots for an RTTI type
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k6/post.sh /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k7/post.sh /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k10/post.sh /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k11/post.sh /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k12/post.sh /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k13/post.sh /tmp/claude-0/s/998039617953/scratchpad/p9_lf2/k16/post.sh
+                      per-kit: after mkkit, append the hand-made SELF_SYMBOLS / RESIDUAL_OK / HEAD_LEAF / RENAMED lines into the built kit
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/kNN/spec.py        per-kit mkkit spec (rows, headers, owners, table changes, descriptive actions)
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf2/sbx                sandbox FABLE_ROOT (rebuild/include real copy with my opt-in header edits; rebuild/src -> wt_mc1) for one.py probes
