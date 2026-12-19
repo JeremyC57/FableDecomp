@@ -1,0 +1,5 @@
+address	field	old	new
+00bddc00	name	CLocalDetailCacheMap::CQuadTreeElement::ClearCache	CLocalDetailCacheMap::CQuadTreeElement::Clear
+00bdc4f0	name	CMemoryDataOutputStream::Clear	CEngineLandscapeMap::CloseStaticMap
+00af2910	name	CVectorMap_NamedEntry::Add	NParticleEngine::CPSCManager::RegisterPSC
+00bdf0d0	name	CBlockCacheOwner_00bdf0d0::Reset	CLocalDetailCacheMap::ClearCache

@@ -1,0 +1,9 @@
+old_symbol	target
+_CScrollBar_Initialise	005595f0
+_Forward	0055a3d0
+?Add@CVectorMap_NamedEntry@@QAEXABVCCharString@@ABUSNamedEntry@@@Z	00af2910
+?M@S@@QAEXXZ	00bdc4f0
+?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddb90
+?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddc00
+?CloseStaticMap@@YIXPAVCLocalDetailCacheMap@@@Z	00bddd50
+?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ	00bdf0d0

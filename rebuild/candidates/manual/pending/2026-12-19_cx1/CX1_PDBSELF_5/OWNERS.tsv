@@ -1,0 +1,11 @@
+address	leaf
+005595f0	?Initialise@CScrollBar@NUISystem@@UAEXXZ
+0055a3d0	?Initialise@CDraggable@NUISystem@@UAEXXZ
+00af2910	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
+00af8170	?RegisterPSCs@CPSCManager@NParticleEngine@@IAEXXZ
+00b3ef40	?CloseStaticMap@CEngineMap@@QAEXXZ
+00bdc4f0	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ
+00bddb90	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddd50	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ
+00bdf0d0	?ClearCache@CLocalDetailCacheMap@@QAEXXZ

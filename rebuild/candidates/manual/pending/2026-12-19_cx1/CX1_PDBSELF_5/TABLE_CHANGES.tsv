@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	?Add@CRegisteredPSCMap@NParticleEngine@@QAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	00af2910	00af8170	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (00af8170)
+delete	?Clear@CEngineScene_00bdc4f0@@QAEXXZ	00bdc4f0	00b3ef40	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (00b3ef40)
+delete	?ClearCache@CQuadTreeElement_Retail@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddb90	00bdf0d0	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (00bdf0d0)
+delete	?Method@SubObj@@QAEXH@Z	00bddc00	00bddd50	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (00bddd50)
+delete	?erase@CRetailVector_SBlockEntry16@@QAEPAUSBlockEntry16@@PAU2@0@Z	00515bc0	00bdf0d0	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (00bdf0d0)
+delete	_ForwardTarget_0055a3d0	0055a3d0	005595f0	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (005595f0)
+delete	_ForwardTarget_0055ac90	0055ac90	0055a3d0	respell_batch CX1_PDBSELF_5: every binder of this spelling is respelt (0055a3d0)
+add	?Initialise@CDraggable@NUISystem@@UAEXXZ	0055a3d0	005595f0	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 005595f0
+add	?Initialise@CScrollBar@NUISystem@@UAEXXZ	005595f0	005595f0	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 005595f0
+add	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z	00af2910	00af2910	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 00af2910
+add	?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ	00bdc4f0	00b3ef40	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 00b3ef40
+add	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddb90	00bddb90	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 00bddb90
+add	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bddc00	00bddc00	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 00bddc00
+add	?ClearCache@CLocalDetailCacheMap@@QAEXXZ	00bdf0d0	00bdf0d0	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 00bdf0d0
+add	?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z	00515bc0	00bdf0d0	respell_batch CX1_PDBSELF_5: the PDB spelling, bound by 00bdf0d0

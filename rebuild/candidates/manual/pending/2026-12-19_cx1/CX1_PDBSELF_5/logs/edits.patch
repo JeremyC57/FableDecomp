@@ -1,0 +1,722 @@
+diff --git a/rebuild/include/engine/CEngineLandscapeMap.h b/rebuild/include/engine/CEngineLandscapeMap.h
+index 412565080d..b0fa529943 100644
+--- a/rebuild/include/engine/CEngineLandscapeMap.h
++++ b/rebuild/include/engine/CEngineLandscapeMap.h
+@@ -150,6 +150,13 @@ public:
+ public:
+     void RenderBackground();
+ #endif
++#ifdef FABLE_RETAIL_CENGINELANDSCAPEMAP_CLOSESTATICMAP
++    // Retail opt-in (CX1c, row 0x00BDC4F0; add-only): Ego_r.pdb / FableWin.pdb ?Clear@CEngineLandscapeMap@@QAEXXZ (0x00BDC450) and
++    // ?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ (0x00BDC4F0).
++public:
++    void Clear();
++    void CloseStaticMap();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(138, offsetof(CEngineLandscapeMap, MapFileEntry) == 0x18);
+ FABLE_STATIC_ASSERT_AT(139, offsetof(CEngineLandscapeMap, MapFileHeader) == 0x24);
+diff --git a/rebuild/include/engine/CLocalDetailCacheMap.h b/rebuild/include/engine/CLocalDetailCacheMap.h
+index b83f743a60..2ace02797a 100644
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -22,6 +22,9 @@
+ class CDataInputStream;
+ class CLocalDetailObjectCollectionType;
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#include "engine/C2DBoxI.h"
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+ // Retail opt-in (FIX5, row 0x00BDE390 CLocalDetailCacheMap::CQuadTreeElement::LoadStaticContents; add-only, default off). Needs
+ // FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS. Declares the element's LoadStaticContents / UnloadStaticContents / ClearLoadRequest, the
+@@ -57,6 +60,16 @@ public:
+     class CQuadTreeElement;
+     class CObjectCacheGroupCollection;
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++    // Retail opt-in (CX1c, rows 0x00BDDD50 / 0x00BDF0D0; default layout unchanged): Ego_r.pdb (0x00A8F380 / 0x00A921E0) and FableWin.pdb (0x02E3B2E0 /
++    // 0x02E3B460) ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ and ?ClearCache@CLocalDetailCacheMap@@QAEXXZ. Needs
++    // FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS (QuadTree typed) and types AreaUpdateList as the retail vector<C2DBoxI>.
++#ifndef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#error FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE needs FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#endif
++    void CloseStaticMap();
++    void ClearCache();
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+     // The nested classes take the default packing (the enclosing pack(1) would shrink CQuadTreeElement to 73 bytes).
+ #pragma pack(push, 8)
+@@ -117,6 +130,15 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CALCBOUNDINGSPHERE
+         void CalcBoundingSphereAndFadeDistanceFromChildren();
++#endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++        // Retail opt-in (CX1c, rows 0x00BDDB90 / 0x00BDDC00; add-only): Ego_r.pdb
++        // ?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ (0x00BDDA50; expanded in both rows),
++        // ?ClearCache@..@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z (0x00BDDB90) and ?Clear@..@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
++        // (0x00BDDC00); Ego_r address order 0x00A8F1A0 / 0x00A8F1D0 / 0x00A8F240 matches the retail order and sizes.
++        void RemoveObjectCollections();
++        void ClearCache(CEngineStaticMapFileBlockManager* block_manager);
++        void Clear(CEngineStaticMapFileBlockManager* block_manager);
+ #endif
+     private:
+         CObjectCacheGroupCollection* ObjectCacheGroupCollections;
+@@ -156,7 +178,11 @@ public:
+ #else
+     unsigned char                     QuadTree[0x4c];        // +0x0c CQuadTreeElement
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++    std::vector<C2DBoxI>              AreaUpdateList;        // +0x58 vector<C2DBoxI,std::allocator<C2DBoxI>_>
++#else
+     unsigned char                     AreaUpdateList[0xc];   // +0x58 vector<C2DBoxI,std::allocator<C2DBoxI>_>
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+     CObjectTypeCollectionPalette      CollectionTypePalette; // +0x64
+ #else
+diff --git a/rebuild/src/compiled/00/55/CClickable_Initialise_0055a3d0.cpp b/rebuild/src/compiled/00/55/CClickable_Initialise_0055a3d0.cpp
+index 90f6e8c80c..c299498325 100644
+--- a/rebuild/src/compiled/00/55/CClickable_Initialise_0055a3d0.cpp
++++ b/rebuild/src/compiled/00/55/CClickable_Initialise_0055a3d0.cpp
+@@ -1,4 +1,15 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _Forward
+-extern "C" void ForwardTarget_0055ac90();
+-extern "C" void Forward() { ForwardTarget_0055ac90(); }
+\ No newline at end of file
++// NUISystem::CDraggable::Initialise() -- nothing of its own to set up: forwards to the base CClickable::Initialise (a tail jump)
++// Leaf: ?Initialise@CDraggable@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0055A3D0, `jmp` 0x0055AC90.
++// Identity: Ego_r.pdb / FableWin.pdb ?Initialise@CDraggable@NUISystem@@UAEXXZ; the derived CScrollBar::Initialise (0x005595F0) forwards
++//   here and this forwards to NUISystem::CClickable::Initialise (0x0055AC90), the class chain of engine/NUISystem_CScrollBar.h.
++#include "engine/NUISystem_CScrollBar.h"
++
++namespace NUISystem {
++
++void CDraggable::Initialise()
++{
++    CClickable::Initialise();
++}
++
++}
+diff --git a/rebuild/src/compiled/00/55/NUISystemCScrollBar_Initialise_005595f0.cpp b/rebuild/src/compiled/00/55/NUISystemCScrollBar_Initialise_005595f0.cpp
+index dcc55a17b0..dd06b7e31e 100644
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollBar_Initialise_005595f0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollBar_Initialise_005595f0.cpp
+@@ -1,3 +1,15 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-extern "C" void ForwardTarget_0055a3d0();
+-extern "C" void CScrollBar_Initialise() { ForwardTarget_0055a3d0(); }
+\ No newline at end of file
++// NUISystem::CScrollBar::Initialise() -- nothing of its own to set up: forwards to the base CDraggable::Initialise (a tail jump)
++// Leaf: ?Initialise@CScrollBar@NUISystem@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005595F0, `jmp` 0x0055A3D0.
++// Identity: Ego_r.pdb / FableWin.pdb ?Initialise@CScrollBar@NUISystem@@UAEXXZ; the callee 0x0055A3D0 is
++//   ?Initialise@CDraggable@NUISystem@@UAEXXZ (CScrollBar's base in engine/NUISystem_CScrollBar.h).
++#include "engine/NUISystem_CScrollBar.h"
++
++namespace NUISystem {
++
++void CScrollBar::Initialise()
++{
++    CDraggable::Initialise();
++}
++
++}
+diff --git a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
+index 38b92cee4e..b0743185c9 100644
+--- a/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
++++ b/rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp
+@@ -1,29 +1,42 @@
+-// CVectorMap_NamedEntry::Add(const CCharString&, const SNamedEntry&) -- CVectorMap<CCharString, {long, long, CCharString}>: appends a {name, entry} pair to the vector at +0 and marks the map dirty (+0xd)
+-// Leaf: Add
++// NParticleEngine::CPSCManager::RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info) -- add one particle-system component class to the manager's vector map (CVectorMap<CCharString, CRegisteredPSCInfo>::Insert expanded: append the {name, info} pair and mark the map dirty at +0xd)
++// Leaf: ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF2910, length 91 bytes (+5 int3 padding).
++// Identity: Ego_r.pdb (0x00AB5C10) and FableWin.pdb (0x02F10180)
++//   ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z; its one caller is
++//   CPSCManager::RegisterPSCs (0x00AF8170), ten calls with the manager as `this`. The byte-identical 0x00AF3A40 (next to the pair vector's
++//   push_back 0x00AF39C0) is the map's own Insert (FableWin ?Insert@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@...),
++//   expanded here because RegisteredPSCs sits at +0.
+ // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30, the pair vector's push_back @ 0x00AF39C0,
+-// CCharString::~CCharString @ 0x0099EAE0.
+-// Label correction: the manifest "CTCSkeletalMorph::AddSkeletalMorph" is propagated (see 0x006FCF40 for the CVectorMap
+-// family: vector at +0, empty Compare +0xc, Dirty +0xd). 0x00AF2910 and 0x00AF3A40 are byte-identical apart from the
+-// call displacement (the same instantiation emitted in two translation units, both calling 0x00AF39C0).
++//   CCharString::~CCharString @ 0x0099EAE0.
++// Layout (Ego_r.pdb): CPSCManager { CVectorMap<CCharString, CRegisteredPSCInfo> RegisteredPSCs +0 (vector +0, Compare +0xc, Dirty +0xd) };
++//   CRegisteredPSCInfo = { AllocFunc +0, EPSCType ComponentType +4, CCharString GUIName +8 } (12 bytes).
+ // Shape: the 20-byte pair temporary is built by an inline pair constructor: the out-of-line CCharString key copy, then
+-// the entry's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
+-// copy); inner scope so the two string destructors (entry first, key second) precede the Dirty store.
++//   the info's implicit copy constructor (two dwords through ecx/edx, the argument advanced by 8 for its own CCharString
++//   copy); inner scope so the two string destructors (info first, key second) precede the Dirty store.
+ class CCharString { public:
+     void* m_pData;
+     CCharString(const CCharString& other);   // 0x0099EC30
+     ~CCharString();                          // 0x0099EAE0
+ };
+ 
+-struct SNamedEntry {
+-    long        m_word0;
+-    long        m_word4;
+-    CCharString m_name;
++namespace NParticleEngine {
++
++class CPSCBase;
++typedef CPSCBase* (__fastcall *PSCAllocFunc)();
++enum EPSCType { PSC_TYPE_0, PSC_TYPE_1, PSC_TYPE_2, PSC_TYPE_3, PSC_TYPE_4 };
++
++class CRegisteredPSCInfo { public:
++    PSCAllocFunc AllocFunc;        // +0x00
++    EPSCType     ComponentType;    // +0x04
++    CCharString  GUIName;          // +0x08
+ };
+-struct SNamedEntryPair {
++
++}
++
++struct SNamedEntryPair {           // std::pair<CCharString, NParticleEngine::CRegisteredPSCInfo> (20 bytes)
+     CCharString first;
+-    SNamedEntry second;
+-    SNamedEntryPair(const CCharString& key, const SNamedEntry& value) : first(key), second(value) { }
++    NParticleEngine::CRegisteredPSCInfo second;
++    SNamedEntryPair(const CCharString& key, const NParticleEngine::CRegisteredPSCInfo& value) : first(key), second(value) { }
+ };
+ 
+ struct SNamedEntryPairVector {
+@@ -33,18 +46,23 @@ struct SNamedEntryPairVector {
+     void PushBack(const SNamedEntryPair& pair);   // 0x00AF39C0
+ };
+ 
+-struct CVectorMap_NamedEntry {
+-    SNamedEntryPairVector m_vector;               // +0x00
++namespace NParticleEngine {
++
++class CPSCManager { public:
++    SNamedEntryPairVector RegisteredPSCs;   // +0x00 CVectorMap<CCharString, CRegisteredPSCInfo>: the vector
+     unsigned char Compare;                   // +0x0c (empty CKeyPairCompareLess)
+     bool          Dirty;                     // +0x0d
+-    void Add(const CCharString& key, const SNamedEntry& value);
++protected:
++    void RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info);
+ };
+ 
+-void CVectorMap_NamedEntry::Add(const CCharString& key, const SNamedEntry& value)
++void CPSCManager::RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info)
+ {
+     {
+-        SNamedEntryPair pair(key, value);
+-        m_vector.PushBack(pair);
++        SNamedEntryPair pair(name, info);
++        RegisteredPSCs.PushBack(pair);
+     }
+     Dirty = true;
+-}
+\ No newline at end of file
++}
++
++}
+diff --git a/rebuild/src/compiled/00/af/NParticleEngineCPSCManager_RegisterPSCs_00af8170.cpp b/rebuild/src/compiled/00/af/NParticleEngineCPSCManager_RegisterPSCs_00af8170.cpp
+index 8b94ee7540..38d5f1fbaf 100644
+--- a/rebuild/src/compiled/00/af/NParticleEngineCPSCManager_RegisterPSCs_00af8170.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCPSCManager_RegisterPSCs_00af8170.cpp
+@@ -2,8 +2,8 @@
+ // Leaf: ?RegisterPSCs@CPSCManager@NParticleEngine@@IAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF8170, length 1051 bytes.
+ // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCharString::CCharString(const CCharString&)
+-// @ 0x0099EC30, CCharString::~CCharString @ 0x0099EAE0, CVectorMap<CCharString, CRegisteredPSCInfo>::Add @ 0x00AF2910
+-// (label correction: manifest says CTCSkeletalMorph::AddSkeletalMorph, propagated; see the landed 0x00AF2910 source).
++// @ 0x0099EC30, CCharString::~CCharString @ 0x0099EAE0, CPSCManager::RegisterPSC @ 0x00AF2910 (Ego_r / FableWin
++// ?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z; the manifest's CTCSkeletalMorph::AddSkeletalMorph is propagated).
+ // Alloc factories: CPSCRenderSprite 0x00AF7D10, CPSCRenderMesh 0x00AF7D80, CPSCSingleSprite 0x00AF7DF0,
+ // CPSCUpdateNormal 0x00AF7E60, CPSCEmitterGeneric 0x00AF7ED0, CPSCOrbit 0x00AF7F40, CPSCAttractor 0x00AF7FB0,
+ // CPSCLight 0x00AF8020, CPSCSpline 0x00AF8090, CPSCDecalRenderer 0x00AF8100 (manifest labels them
+@@ -55,12 +55,12 @@ struct CRegisteredPSCMap {         // CVectorMap<CCharString, CRegisteredPSCInfo
+     void* m_end;
+     unsigned char Compare;
+     bool Dirty;
+-    void Add(const CCharString& key, const CRegisteredPSCInfo& info);   // 0x00AF2910
+ };
+ 
+ class CPSCManager { public:
+     CRegisteredPSCMap RegisteredPSCs;   // +0x00
+     protected:
++    void RegisterPSC(const CCharString& name, const CRegisteredPSCInfo& info);   // 0x00AF2910
+     void RegisterPSCs();
+     public:
+ };
+@@ -71,61 +71,61 @@ void CPSCManager::RegisterPSCs()
+         CCharString guiName("Sprite Renderer");
+         CRegisteredPSCInfo info(&CPSCRenderSprite::Alloc, PSC_TYPE_1, guiName);
+         CCharString name("CPSCRenderSprite");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Mesh Renderer");
+         CRegisteredPSCInfo info(&CPSCRenderMesh::Alloc, PSC_TYPE_1, guiName);
+         CCharString name("CPSCRenderMesh");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Single Sprite");
+         CRegisteredPSCInfo info(&CPSCSingleSprite::Alloc, PSC_TYPE_2, guiName);
+         CCharString name("CPSCSingleSprite");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Generic Particle System");
+         CRegisteredPSCInfo info(&CPSCUpdateNormal::Alloc, PSC_TYPE_4, guiName);
+         CCharString name("CPSCUpdateNormal");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Generic Emitter");
+         CRegisteredPSCInfo info(&CPSCEmitterGeneric::Alloc, PSC_TYPE_3, guiName);
+         CCharString name("CPSCEmitterGeneric");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Orbit");
+         CRegisteredPSCInfo info(&CPSCOrbit::Alloc, PSC_TYPE_2, guiName);
+         CCharString name("CPSCOrbit");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Attractor");
+         CRegisteredPSCInfo info(&CPSCAttractor::Alloc, PSC_TYPE_2, guiName);
+         CCharString name("CPSCAttractor");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Light");
+         CRegisteredPSCInfo info(&CPSCLight::Alloc, PSC_TYPE_2, guiName);
+         CCharString name("CPSCLight");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Spline");
+         CRegisteredPSCInfo info(&CPSCSpline::Alloc, PSC_TYPE_2, guiName);
+         CCharString name("CPSCSpline");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+     {
+         CCharString guiName("Decal Renderer");
+         CRegisteredPSCInfo info(&CPSCDecalRenderer::Alloc, PSC_TYPE_2, guiName);
+         CCharString name("CPSCDecalRenderer");
+-        RegisteredPSCs.Add(name, info);
++        RegisterPSC(name, info);
+     }
+ }
+ 
+diff --git a/rebuild/src/compiled/00/b3/CEngineMap_CloseStaticMap_00b3ef40.cpp b/rebuild/src/compiled/00/b3/CEngineMap_CloseStaticMap_00b3ef40.cpp
+index 2ab2cd780d..217273577b 100644
+--- a/rebuild/src/compiled/00/b3/CEngineMap_CloseStaticMap_00b3ef40.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineMap_CloseStaticMap_00b3ef40.cpp
+@@ -1,11 +1,17 @@
+-// CEngineMap::CloseStaticMap() -- when a static map is open (+0x20): clear the scene at +0 and the detail cache at +4 (each when present), release the counted static-map data at +0x40, then zero +0x40, +0x3c and +0x20
++// CEngineMap::CloseStaticMap() -- when a static map is open (+0x20): close the landscape map at +0 and the detail cache at +4 (each when present), release the counted static-map data at +0x40, then zero +0x40, +0x3c and +0x20
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B3EF40, length 91 bytes.
+-// Callees: the scene's Clear @ 0x00BDC4F0 and the detail cache's CloseStaticMap @ 0x00BDDD50 (non-virtual, each behind a null test), the counted block's destroy
++// Callees: the landscape map's CloseStaticMap @ 0x00BDC4F0 and the detail cache's CloseStaticMap @ 0x00BDDD50 (non-virtual, each behind a null test), the counted block's destroy
+ // function at +4 (a pointer to member) with the item at +8 as `this`, operator delete @ 0x00BFE9BC. Shape: the counted-pointer release is the inline CCountedPointer idiom
+ // (`dec [eax] ; cmp [eax],0 ; jne ; call [eax+4] ; push eax ; call delete`), each read of the block re-loads +0x40; the three zero stores are immediates.
++#define FABLE_RETAIL_CENGINELANDSCAPEMAP_CLOSESTATICMAP
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CEngineLandscapeMap.h"            // CloseStaticMap 0x00BDC4F0 (Ego_r / FableWin)
++
+ void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ 
+-struct CEngineScene_00bdc4f0 { void Clear(); };                   // 0x00BDC4F0
+ class CLocalDetailCacheMap { public: void CloseStaticMap(); };          // 0x00BDDD50
+ 
+ struct CCountedItem_00b3ef40 { };                  // the item: destroyed through the block's member-function pointer (`mov ecx,[eax+8] ; call [eax+4]`)
+@@ -17,7 +23,7 @@ struct SCountedBlock_00b3ef40 {                    // the counted-pointer contro
+ };
+ 
+ class CEngineMap { public:
+-    CEngineScene_00bdc4f0* m_pScene;               // +0x00
++    CEngineLandscapeMap*   m_pLandscapeMap;        // +0x00
+     CLocalDetailCacheMap*  m_pDetailCache;         // +0x04
+     unsigned char          _pad08[0x18];
+     void*                  m_pStaticMap;           // +0x20
+@@ -30,8 +36,8 @@ class CEngineMap { public:
+ void CEngineMap::CloseStaticMap()
+ {
+     if (m_pStaticMap) {
+-        if (m_pScene)
+-            m_pScene->Clear();
++        if (m_pLandscapeMap)
++            m_pLandscapeMap->CloseStaticMap();
+         if (m_pDetailCache)
+             m_pDetailCache->CloseStaticMap();
+         if (m_pStaticMapBlock) {
+diff --git a/rebuild/src/compiled/00/bd/CBlockCacheOwner00bdf0d0_Reset_00bdf0d0.cpp b/rebuild/src/compiled/00/bd/CBlockCacheOwner00bdf0d0_Reset_00bdf0d0.cpp
+index 05775cc19c..ca503ea856 100644
+--- a/rebuild/src/compiled/00/bd/CBlockCacheOwner00bdf0d0_Reset_00bdf0d0.cpp
++++ b/rebuild/src/compiled/00/bd/CBlockCacheOwner00bdf0d0_Reset_00bdf0d0.cpp
+@@ -1,43 +1,30 @@
+-// CBlockCacheOwner_00bdf0d0::Reset() -- release the cached element's block through the manager
+-// and drop every entry of the 16-byte-element vector
++// CLocalDetailCacheMap::ClearCache() -- clear the quad tree's cache through the file-block manager, then empty the area-update list
++// Leaf: ?ClearCache@CLocalDetailCacheMap@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDF0D0, length 33 bytes (+ int3 padding).
+-// Callees: CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager*) @ 0x00BDDB90 on the
+-// element at +0x0c with the manager pointer at +0x04 (the manifest names the callee; this body's
+-// own label "CContainmentVolume::SaveBinary" is propagated and rejected), and the vector's
+-// erase(first, last) @ 0x00515BC0 (copies 16-byte elements down and resets `last`; the manifest's
+-// "Vector_RemoveAt" label) on the vector at +0x58 with its own begin/end -- `clear()`.
+-// Layout: +0x04 manager pointer, +0x0c the quad-tree element (0x4c bytes), +0x58 { first, last }.
+-// Shape: no vtable touched; the vector's `last` is read into edx before `first` into eax and
+-// both are pushed, the second call's `this` is the member address.
+-class CEngineStaticMapFileBlockManager;
++// Identity: Ego_r.pdb (0x00A921E0) and FableWin.pdb (0x02E3B460) ?ClearCache@CLocalDetailCacheMap@@QAEXXZ; the body works on the
++//   PDB layout (FileBlockManager +0x04, QuadTree +0x0c, AreaUpdateList +0x58) and calls the element's ClearCache, so it is the
++//   map's own ClearCache (the old "CContainmentVolume::SaveBinary" label is propagated and rejected).
++// Callees: CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager*) @ 0x00BDDB90 and
++//   vector<C2DBoxI>::erase(first, last) @ 0x00515BC0 (out of line; clear() is erase(begin(), end())).
++// Layout: engine/CLocalDetailCacheMap.h.
++// Shape: no vtable touched; the vector's last is read into edx before first into eax and both are pushed.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
++#include "stlport/fable_containers.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CLocalDetailCacheMap.h"
++#include "engine/CEngineStaticMapFileBlockManager.h"
+ 
+-struct CQuadTreeElement_Retail {               // 0x4c bytes at +0x0c
+-    unsigned char _body[0x4c];
+-    void ClearCache(CEngineStaticMapFileBlockManager* manager);   // 0x00BDDB90
+-};
++template<> C2DBoxI* std::vector<C2DBoxI, std::allocator<C2DBoxI> >::erase(C2DBoxI* first, C2DBoxI* last);   // 0x00515BC0, out of line
+ 
+-struct SBlockEntry16 {                         // 16-byte element
+-    unsigned char _body[0x10];
+-};
+-
+-struct CRetailVector_SBlockEntry16 {           // first / last (the end-of-storage word follows, unused here)
+-    SBlockEntry16* first;
+-    SBlockEntry16* last;
+-    SBlockEntry16* erase(SBlockEntry16* eraseFirst, SBlockEntry16* eraseLast);   // 0x00515BC0
+-    void clear() { erase(first, last); }
+-};
+-
+-struct CBlockCacheOwner_00bdf0d0 {
+-    virtual void v00();
+-    CEngineStaticMapFileBlockManager* m_pManager;      // +0x04
+-    unsigned char                     _pad08[4];       // +0x08
+-    CQuadTreeElement_Retail           m_element;       // +0x0c
+-    CRetailVector_SBlockEntry16       m_entries;       // +0x58
+-    void Reset();
+-};
+-
+-void CBlockCacheOwner_00bdf0d0::Reset()
++void CLocalDetailCacheMap::ClearCache()
+ {
+-    m_element.ClearCache(m_pManager);
+-    m_entries.clear();
+-}
+\ No newline at end of file
++    QuadTree.ClearCache(FileBlockManager);
++    AreaUpdateList.clear();
++}
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddb90.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddb90.cpp
+index cac9e72a46..bbae18e031 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddb90.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddb90.cpp
+@@ -1,58 +1,40 @@
+-// CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* manager) -- cancel a pending file-block load, delete the four children and the object-collection chain, then clear HasDynamicAreasFlag and StaticContentsLoaded
+-// Leaf: ClearCache
++// CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* block_manager) -- cancel a pending file-block load, delete the four children and the object-collection chain, then clear HasDynamicAreasFlag and StaticContentsLoaded
++// Leaf: ?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDB90, length 102 bytes (padded to 112), `ret 4`.
++// Identity: Ego_r.pdb / FableWin.pdb (0x02E3A530) ?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z (Ego_r 0x00A8F1D0, 0x70
++//   bytes), the PDB member just before Clear (0x00A8F240, 0x80 bytes = the fuller reset 0x00BDDC00); retail sizes and order agree.
+ // Callees: CEngineStaticMapFileBlockManager::ReleaseRequest(long) @ 0x00BE0400; the children's and collections' deleting
+-// destructors (virtual slot 0 with 1). Called by the landed CBlockCacheOwner_00bdf0d0::Reset (0x00BDF0D0), which names it.
+-// Layout: PDB CLocalDetailCacheMap::CQuadTreeElement (landed UnloadStaticContents 0x00BDE020 model).
++//   destructors (virtual slot 0 with 1). Called by 0x00BDF0D0.
++// Layout: engine/CLocalDetailCacheMap.h (Ego_r.pdb / FableWin.pdb nested class, 76 bytes).
+ // Shape: Loading is `test byte [+48h],8` / `and byte [+48h],0F7h`; the children are the counted delete-and-null loop
+-// (ebx = 4); the collection chain is the inline RemoveObjectCollections loop; the two trailing bit-field clears merge
+-// into one `and byte [+48h],0FAh`.
+-class CLocalDetailCacheMap;
+-struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
+-    virtual ~CObjectCacheGroupCollection();        // slot 0: the deleting destructor
+-    CObjectCacheGroupCollection* Next;             // +0x04
+-};
+-class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+-};
+-class C3DBoundingSphere { public:                         // centre + radius (16 bytes)
+-    float X, Y, Z, Radius;
+-    C3DBoundingSphere() : X(0.0f), Y(0.0f), Z(0.0f), Radius(0.0f) { }
+-    void Reset() { X = 0.0f; Y = 0.0f; Z = 0.0f; Radius = 0.0f; }
+-};
+-struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes), vtable 0x012A7DF0
+-    virtual ~CQuadTreeElement();                   // slot 0: the deleting destructor
+-    CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+-    CQuadTreeElement*  Children[4];                // +0x08
+-    C3DBoundingSphere  BoundingSphere;             // +0x18
+-    CLocalDetailCacheMap* Map;                     // +0x28
+-    float              MaxFadeDistance;            // +0x2c
+-    unsigned long      PrimitiveTypeMask;          // +0x30
+-    long               FileBlockPos;               // +0x34
+-    long               FileBlockSize;              // +0x38
+-    long               OffsetIntoFileBlock;        // +0x3c
+-    unsigned short     MapX;                       // +0x40
+-    unsigned short     MapY;                       // +0x42
+-    unsigned short     Width;                      // +0x44
+-    unsigned short     Height;                     // +0x46
+-    bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+-    bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+-    bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+-    bool               Loading : 1;                // +0x48 bit 3
+-    void RemoveObjectCollections()                 // out of line at 0x00BDDA50 (landed); inlined here
+-    {
+-        while (ObjectCacheGroupCollections) {
+-            CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
+-            delete ObjectCacheGroupCollections;
+-            ObjectCacheGroupCollections = next;
+-        }
++//   (ebx = 4); the collection chain is the RemoveObjectCollections loop (0x00BDDA50) expanded inline; the two trailing bit-field
++//   clears merge into one `and byte [+48h],0FAh`.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
++#include "stlport/fable_containers.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CLocalDetailCacheMap.h"
++#include "engine/CEngineStaticMapFileBlockManager.h"
++
++inline void CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections()   // out of line at 0x00BDDA50; expanded here
++{
++    while (ObjectCacheGroupCollections) {
++        CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
++        delete ObjectCacheGroupCollections;
++        ObjectCacheGroupCollections = next;
+     }
+-    void ClearCache(CEngineStaticMapFileBlockManager* manager);
+-};
+-void CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* manager)
++}
++
++void CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* block_manager)
+ {
+     if (Loading) {
+-        manager->ReleaseRequest(FileBlockPos);
++        block_manager->ReleaseRequest(FileBlockPos);
+         Loading = false;
+     }
+     for (long i = 0; i < 4; ++i) {
+@@ -62,4 +44,4 @@ void CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* manager)
+     RemoveObjectCollections();
+     HasDynamicAreasFlag = false;
+     StaticContentsLoaded = false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddc00.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddc00.cpp
+index 9ee29ed353..b00fa1c70a 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddc00.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_ClearCache_00bddc00.cpp
+@@ -1,59 +1,40 @@
+-// CLocalDetailCacheMap::CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* manager) -- the fuller reset: cancel a pending load, delete the children and the collection chain, clear three state bits and forget the file-block position, size and offset
+-// Leaf: ClearCache
++// CLocalDetailCacheMap::CQuadTreeElement::Clear(CEngineStaticMapFileBlockManager* block_manager) -- the fuller reset: cancel a pending load, delete the children and the collection chain, clear three state bits and forget the file-block position, size and offset
++// Leaf: ?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDC00, length 127 bytes, `ret 4`.
++// Identity: Ego_r.pdb / FableWin.pdb (0x02E3A600) ?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z (Ego_r 0x00A8F240, 0x80 bytes),
++//   the PDB member right after ClearCache (0x00A8F1D0, 0x70 bytes = 0x00BDDB90); the one caller is CLocalDetailCacheMap::CloseStaticMap
++//   (0x00BDDD50), on the map's QuadTree with its file-block manager.
+ // Callees: CEngineStaticMapFileBlockManager::ReleaseRequest(long) @ 0x00BE0400; the children's and collections' deleting
+-// destructors (virtual slot 0 with 1). Only caller 0x00BDDD5A (CLocalDetailCacheMap code just before Render); the
+-// catalog label ClearCache is shared with 0x00BDDB90, this body additionally clears RenderUpdateNeeded and the file-block
+-// words, so it is a separate member (named here as a ClearCache overload variant in its own TU).
+-// Layout: PDB CLocalDetailCacheMap::CQuadTreeElement (landed UnloadStaticContents 0x00BDE020 model).
++//   destructors (virtual slot 0 with 1).
++// Layout: engine/CLocalDetailCacheMap.h (Ego_r.pdb / FableWin.pdb nested class, 76 bytes).
+ // Shape: as 0x00BDDB90; the three bit-field clears (written after the zero stores) merge into one `and al,0F8h`
+-// that VC7.1 hoists above the three zero stores; written first, the byte store lands before them.
+-class CLocalDetailCacheMap;
+-struct CObjectCacheGroupCollection {               // polymorphic; the chain is singly linked through +4
+-    virtual ~CObjectCacheGroupCollection();        // slot 0: the deleting destructor
+-    CObjectCacheGroupCollection* Next;             // +0x04
+-};
+-class CEngineStaticMapFileBlockManager { public:
+-    void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
+-};
+-class C3DBoundingSphere { public:                         // centre + radius (16 bytes)
+-    float X, Y, Z, Radius;
+-    C3DBoundingSphere() : X(0.0f), Y(0.0f), Z(0.0f), Radius(0.0f) { }
+-    void Reset() { X = 0.0f; Y = 0.0f; Z = 0.0f; Radius = 0.0f; }
+-};
+-struct CQuadTreeElement {                          // CLocalDetailCacheMap::CQuadTreeElement, PDB layout (76 bytes), vtable 0x012A7DF0
+-    virtual ~CQuadTreeElement();                   // slot 0: the deleting destructor
+-    CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+-    CQuadTreeElement*  Children[4];                // +0x08
+-    C3DBoundingSphere  BoundingSphere;             // +0x18
+-    CLocalDetailCacheMap* Map;                     // +0x28
+-    float              MaxFadeDistance;            // +0x2c
+-    unsigned long      PrimitiveTypeMask;          // +0x30
+-    long               FileBlockPos;               // +0x34
+-    long               FileBlockSize;              // +0x38
+-    long               OffsetIntoFileBlock;        // +0x3c
+-    unsigned short     MapX;                       // +0x40
+-    unsigned short     MapY;                       // +0x42
+-    unsigned short     Width;                      // +0x44
+-    unsigned short     Height;                     // +0x46
+-    bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+-    bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+-    bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+-    bool               Loading : 1;                // +0x48 bit 3
+-    void RemoveObjectCollections()                 // out of line at 0x00BDDA50 (landed); inlined here
+-    {
+-        while (ObjectCacheGroupCollections) {
+-            CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
+-            delete ObjectCacheGroupCollections;
+-            ObjectCacheGroupCollections = next;
+-        }
++//   that VC7.1 hoists above the three zero stores; written first, the byte store lands before them.
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
++#include "stlport/fable_containers.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CLocalDetailCacheMap.h"
++#include "engine/CEngineStaticMapFileBlockManager.h"
++
++inline void CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections()   // out of line at 0x00BDDA50; expanded here
++{
++    while (ObjectCacheGroupCollections) {
++        CObjectCacheGroupCollection* next = ObjectCacheGroupCollections->Next;
++        delete ObjectCacheGroupCollections;
++        ObjectCacheGroupCollections = next;
+     }
+-    void ClearCache(CEngineStaticMapFileBlockManager* manager);
+-};
+-void CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* manager)
++}
++
++void CLocalDetailCacheMap::CQuadTreeElement::Clear(CEngineStaticMapFileBlockManager* block_manager)
+ {
+     if (Loading) {
+-        manager->ReleaseRequest(FileBlockPos);
++        block_manager->ReleaseRequest(FileBlockPos);
+         Loading = false;
+     }
+     for (long i = 0; i < 4; ++i) {
+@@ -67,4 +48,4 @@ void CQuadTreeElement::ClearCache(CEngineStaticMapFileBlockManager* manager)
+     HasDynamicAreasFlag = false;
+     RenderUpdateNeeded = false;
+     StaticContentsLoaded = false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_CloseStaticMap_00bddd50.cpp b/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_CloseStaticMap_00bddd50.cpp
+index 3208944a80..04130952c3 100644
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_CloseStaticMap_00bddd50.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_CloseStaticMap_00bddd50.cpp
+@@ -1,20 +1,25 @@
+-// CLocalDetailCacheMap::CloseStaticMap @ 0x00bddd50
++// CLocalDetailCacheMap::CloseStaticMap() -- reset the quad tree (Clear with the file-block manager), then forget the manager
++// Leaf: ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDD50, thiscall.
++// Identity: Ego_r.pdb (0x00A8F380) and FableWin.pdb (0x02E3B2E0) ?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ; its caller
++//   CEngineMap::CloseStaticMap (0x00B3EF40) already binds that spelling.
++// Callees: CLocalDetailCacheMap::CQuadTreeElement::Clear(CEngineStaticMapFileBlockManager*) @ 0x00BDDC00 on QuadTree (+0x0c).
++// Layout: engine/CLocalDetailCacheMap.h (FileBlockManager +0x04, QuadTree +0x0c).
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
++#include "stlport/fable_containers.h"
++#include "engine/CMemoryDataInputStream.h"
++#include "engine/CLocalDetailCacheMap.h"
++#include "engine/CEngineStaticMapFileBlockManager.h"
+ 
+-// Subobject at this+0xc; helper @0xbddc00 is its thiscall method:
+-// ecx = &sub, single stack arg = this->f4.
+-struct SubObj {
+-    void Method(int arg);   // __fastcall by default (member)
+-};
+-
+-class CLocalDetailCacheMap { public:
+-    int    f0;      // +0x00
+-    int    f4;      // +0x04
+-    int    Map;      // +0x08
+-    SubObj sub;     // +0x0c
+-};
+-
+-void __fastcall CloseStaticMap(CLocalDetailCacheMap* self)
++void CLocalDetailCacheMap::CloseStaticMap()
+ {
+-    self->sub.Method(self->f4);
+-    self->f4 = 0;
+-}
+\ No newline at end of file
++    QuadTree.Clear(FileBlockManager);
++    FileBlockManager = 0;
++}
+diff --git a/rebuild/src/compiled/00/bd/CMemoryDataOutputStream_Clear_00bdc4f0.cpp b/rebuild/src/compiled/00/bd/CMemoryDataOutputStream_Clear_00bdc4f0.cpp
+index 7a549fd519..ebaefb55f3 100644
+--- a/rebuild/src/compiled/00/bd/CMemoryDataOutputStream_Clear_00bdc4f0.cpp
++++ b/rebuild/src/compiled/00/bd/CMemoryDataOutputStream_Clear_00bdc4f0.cpp
+@@ -1,4 +1,19 @@
+-// Naming (NF485 hand): 0x00BDC450 ?Clear@CEngineLandscapeMap@@QAEXXZ (was ?cl_h_00bdc4f0@@YIXPAUS@@@Z, MEMBER: one-argument __fastcall = thiscall)
+-struct S; class CEngineLandscapeMap { public: void Clear(void); };  // NF485: PDB declaration (bodiless, r3)
+-struct S { char pad[32]; int fo; void M(); };
+-void S::M(){ reinterpret_cast<CEngineLandscapeMap*>(this)->Clear(); this->fo = 0; }
+\ No newline at end of file
++// CEngineLandscapeMap::CloseStaticMap() -- clear the landscape map, then forget its static-map file-block manager
++// Leaf: ?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDC4F0, thiscall.
++// Identity: Ego_r.pdb (0x009B5CB0) and FableWin.pdb (0x02CC7590) ?CloseStaticMap@CEngineLandscapeMap@@QAEXXZ; the one caller,
++//   CEngineMap::CloseStaticMap (0x00B3EF40), calls it on the map's landscape at +0 just before the detail cache's CloseStaticMap.
++// Callees: CEngineLandscapeMap::Clear() @ 0x00BDC450 (Ego_r / FableWin ?Clear@CEngineLandscapeMap@@QAEXXZ).
++// Layout: engine/CEngineLandscapeMap.h (FileBlockManager +0x20).
++#define FABLE_RETAIL_CENGINELANDSCAPEMAP_CLOSESTATICMAP
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
++#include "engine/CEngineLandscapeMap.h"
++
++void CEngineLandscapeMap::CloseStaticMap()
++{
++    Clear();
++    FileBlockManager = 0;
++}

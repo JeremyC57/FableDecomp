@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00af2910	?Add@CVectorMap_NamedEntry@@QAEXABVCCharString@@ABUSNamedEntry@@@Z	?RegisterPSC@CPSCManager@NParticleEngine@@IAEXABVCCharString@@ABVCRegisteredPSCInfo@2@@Z
+00bddb90	?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00	?ClearCache@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bdf0d0	?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ	?ClearCache@CLocalDetailCacheMap@@QAEXXZ	?ClearCache@CQuadTreeElement_Retail@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bdf0d0	?Reset@CBlockCacheOwner_00bdf0d0@@QAEXXZ	?ClearCache@CLocalDetailCacheMap@@QAEXXZ	?erase@CRetailVector_SBlockEntry16@@QAEPAUSBlockEntry16@@PAU2@0@Z	?erase@?$vector@VC2DBoxI@@V?$allocator@VC2DBoxI@@@std@@@std@@QAEPAVC2DBoxI@@PAV3@0@Z
