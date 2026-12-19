@@ -1,0 +1,70 @@
+diff --git a/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h b/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
+index fdbd273a27..f877a7504a 100644
+--- a/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
++++ b/rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h
+@@ -73,6 +73,12 @@ public:
+ #endif
+     bool IsAbleToBeDeflected() const;                                   // 0x007BED60
+ #endif
++#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISBLOCKABLE
++    // LF1 opt-in (link-first, row 0x007BEE20): Ego_r.pdb 0x007BDD00 / FableWin.pdb 0x026FBA40 ?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
++    // (`mov eax,[ecx+38h] ; mov al,[eax+91h] ; ret`: the CThingShotDef IsBlockable +0x91 behind PShotDef +0x38). Declaration only: no layout change.
++public:
++    bool IsBlockable() const;                                           // 0x007BEE20
++#endif
+ #ifdef FABLE_RETAIL_PREDICTIVE_SUBSHOT_PASS26
+     CThing* GetPShooter() const { return PShooter.Get(); }
+ #endif
+diff --git a/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007bee20.cpp b/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007bee20.cpp
+index c73a8172ef..61b8a8add1 100644
+--- a/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007bee20.cpp
++++ b/rebuild/src/compiled/00/7b/CTCShotDefinitionBase_CanBeHitByMeleeStrike_007bee20.cpp
+@@ -1,24 +1,25 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x91 of the object at +0x38
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007BEE20, oracle length 10 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 0x38] ; mov al, byte ptr [eax + 0x91] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x91];
+-    unsigned char m_value;                 // +0x91
+-};
++// NThingShot::CTCShotDefinitionBase::IsBlockable -- LF1 link-first respell (group 1)
++// Leaf: ?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007BEE20
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb 0x007BDD00 + FableWin.pdb 0x026FBA40 ?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ (PShotDef +0x38 -> CThingShotDef::IsBlockable +0x91; Ego_r CThingShotDef IsBlockable +0x95 with the 16-byte vector).
++//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
++#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ISBLOCKABLE
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/NThingShot_CTCShotDefinitionBase.h"
++#include "engine/CThingShotDef.h"
+ 
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x38];
+-    CTarget* m_object;                     // +0x38
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++bool NThingShot::CTCShotDefinitionBase::IsBlockable() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PShotDef->IsBlockable;
++}
