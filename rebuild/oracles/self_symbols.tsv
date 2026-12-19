@@ -11758,7 +11758,7 @@ address	symbol	status	leaf_given
 00814980	?std_list_Allocate_Node@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	std_list_Allocate_Node
 00814b90	?TransferBinaryIn@CPhysicalPrimitiveMesh@@QAEXH@Z	MATCH	TransferBinaryIn
 00814ba0	?TransferBinaryOut@CPhysicalPrimitiveMesh@@QAEXH@Z	MATCH	TransferBinaryOut
-00814be0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
+00814be0	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ	MATCH	?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ
 00814bf0	?GetPDefaultHitLocation@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@XZ	RELOCATION_MATCH	?GetPDefaultHitLocation@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@XZ
 00814c10	?TransferBinaryOut@CPhysicalPrimitiveSphere@@QAEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut
 00814d10	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z	RELOCATION_MATCH	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z

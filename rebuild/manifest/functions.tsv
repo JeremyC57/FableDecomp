@@ -24106,7 +24106,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00814ba0	TransferBinaryOut	NHitLocations::CPhysicalPrimitiveMesh	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00814bb0	IsPosInside	NHitLocations::CPhysicalPrimitiveMesh	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00814bc0	GetClosestPointToPos2D	NHitLocations::CPhysicalPrimitiveMesh	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00814be0	GetMember_dword0x18_00814be0	_global	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\global_DrawGetEnvironment_00814be0.cpp
+00814be0	GetPDefaultHitLocation	CTCHitLocations	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\global_DrawGetEnvironment_00814be0.cpp
 00814bf0	GetPDefaultHitLocation	CTCHitLocations	__thiscall	NHitLocations::CHitLocation const *	1	const CTCHitLocations *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\81\CWorld_DrawGetEnvironment_00814bf0.cpp
 00814c10	TransferBinaryOut	NHitLocations::CPhysicalPrimitiveSphere	__thiscall	void	1	CGraphicDataBank *	1	yes	accepted									
 00814c70	GetSphereBase	NHitLocations::CPhysicalPrimitiveSphere	unknown	undefined	0		0	yes	accepted									

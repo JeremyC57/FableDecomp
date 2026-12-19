@@ -12031,7 +12031,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00814be0'
-        Module = '_global'
+        Module = 'CTCHitLocations'
         Source = '00/81/global_DrawGetEnvironment_00814be0.cpp'
         TestSource = '00/81/global_DrawGetEnvironment_00814be0_test.cpp'
         PassPattern = 'AUTO_TINY_00814be0_TEST PASS'

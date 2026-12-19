@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00814be0   MATCH            PASS   GetPDefaultHitLocation
+
+WINS: 1
+  00814be0 MATCH CTCHitLocations::?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ

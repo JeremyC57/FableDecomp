@@ -1693,7 +1693,7 @@ address	name	length	bytes
 00880060	CCombatAction_StabThing::IsToCauseRecoil	3	b001c3
 0088de00	CGameScriptInterface::Error	3	c21000
 00810f40	NEntityEvents::CEventHitBase::GetHitParams	4	8b4108c3
-00814be0	_global::GetMember_dword0x18_00814be0	4	8b4118c3
+00814be0	CTCHitLocations::GetPDefaultHitLocation	4	8b4118c3
 008263e0	CCachedFile::GetPosition	4	8b4104c3
 0084a820	CCreatureAction_DropGenericBox::GetAnimExtraFlags	6	b808000000c3
 0084b390	CCreatureAction_PickUpGenericBox::GetAnimExtraFlags	6	b808000000c3
