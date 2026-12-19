@@ -14,6 +14,15 @@ table; strong duplicate definitions at different addresses 384; pick-any copies 
 `HOLDS.tsv` lists the link breakers the missing-code round found and left for this queue (caller respells, self respells that change
 a signature, retypes onto shared headers that unblock a held unit). The tables in the sections below are the 2026-12-18 snapshot.
 
+## Refresh 2026-12-19 b (link probe at c5f33c0efc, tracker at the same head)
+
+After the small missing-code round (MC3, MC4) finished: 1,593 changed rows recompiled into `link_probe2` (0 failures, 55,636 objects),
+COFF-only analysis rerun. Open addresses by group: **collision 3,518, wrong binding 1,651, unresolved no-alias 84** (groups 1-3: 5,253),
+alias-fixes 5,779, identical copies 18, cosmetic 11,254. Done-status addresses in groups 1-3: 139. Link probe: 16,957 unique unresolved
+symbols before the alias table (missing code 5, was 113 functions before the round); strong duplicates at different addresses 384;
+pick-any copies that differ at different addresses 30. `HOLDS.tsv` now has 42 lines: the 24 earlier ones plus 18 renames the
+missing-code agents handed back (kind `name_fix`, `respell`, `self_symbols`). The 0x00D4EFE0 row (MC2_WA_1) landed after this probe.
+
 ## The rule
 
 The linker does not care whether a name is right. It cares about two things:
