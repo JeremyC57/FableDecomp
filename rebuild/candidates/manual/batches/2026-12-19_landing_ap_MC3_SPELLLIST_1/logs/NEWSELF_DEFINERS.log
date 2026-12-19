@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 40 landed candidate objects
+orphan check: symbol cache 40 hits, 0 compiled ($S/orphan_cache)
+  ??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCSpellContainerList@NUISystem@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

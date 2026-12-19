@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00544c10	split_fixable	->	agree_pdb	1	??1CSpellContainerList@NUISystem@@UAE@XZ
+MOVE	005455d0	-	->	agree_pdb	1	??_GCSpellContainerList@NUISystem@@W3AEPAXI@Z
+MOVE	005455e0	-	->	agree_std	1	??_GCSpellContainerList@NUISystem@@WBI@AEPAXI@Z
+MOVE	005455f0	agree_unverified	->	agree_pdb	1	??_GCSpellContainerList@NUISystem@@UAEPAXI@Z
+MOVE	01247598	split_unknown	->	split_fixable	2	
+MOVE	012475a0	split_fixable	->	agree_pdb	1	
+MOVE	012475c4	agree_unverified	->	split_fixable	2	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

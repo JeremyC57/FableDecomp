@@ -1072,8 +1072,6 @@ __stricmp	00bfeba8	004fb880
 ??_7CParticleEffect@NUISystem@@6BIComponentB@1@@	01247330	00544010
 ?GetDataFromDef@CParticleEffect@NUISystem@@QAEXXZ	00543fa0	00544010
 ??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@	012475c4	00544b70
-??_7CSpellContainerList@NUISystem@@6BIComponentA@1@@	012475a0	00544b70
-??_7CSpellContainerList@NUISystem@@6BIComponentB@1@@	01247598	00544b70
 ?GetDataFromDef@CSpellContainerList@NUISystem@@QAEXXZ	00544480	00544b70
 ??_7CSpellContainer@NUISystem@@6BCComponentInterface@1@@	0124786c	00545720
 ??_7CSpellContainer@NUISystem@@6BCEventSinkInterface@1@@	01247840	00545720
@@ -43258,7 +43256,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CShaderRenderManager@@QAEXXZ	0098abf0	0098de90
 ?Dtor@CSmashableDef@@QAEXXZ	009fc550	0044f78b
 ?Dtor@CSoundReceiverLH@@QAEXXZ	0099a2e0	00aad0d0
-?Dtor@CSpellContainerList@@QAEXXZ	00544c10	005455f0
 ?Dtor@CSprite@@QAEXXZ	0041ab40	0041c760
 ?Dtor@CStaticMapBankFile@@QAEXXZ	009d6490	00b43320
 ?Dtor@CSurfaceCompositor@@QAEXXZ	00b2e6c0	00f39d10
@@ -46160,3 +46157,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?SuspendableProcess@?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEXXZ	00e7e1e0	00e801a0
 ??_G?$CSpawnedFunc@VCV_FishingCompetitionScript@NScript@@@@UAEPAXI@Z	00e7e1f0	00e801a0
 ?OnUnhovered@CClickable@NUISystem@@MAEXXZ	0055aef0	0055a740
+??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@	012475c4	00544b70
+??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@	01247598	00544b70
+??_ECSpellContainerList@NUISystem@@UAEPAXI@Z	005455f0	00544b70

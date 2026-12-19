@@ -1,0 +1,4 @@
+??_7CSpellContainerList@NUISystem@@6BIComponentA@1@@	012475a0
+??_7CSpellContainerList@NUISystem@@6BIComponentB@1@@	01247598
+?Dtor@CSpellContainerList@@QAEXXZ	00544c10
+?ScalarDeletingDestructor@CSpellContainerList@@QAEPAXI@Z	005455f0

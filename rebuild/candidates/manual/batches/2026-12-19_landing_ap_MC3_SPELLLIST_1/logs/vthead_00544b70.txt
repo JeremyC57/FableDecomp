@@ -1,0 +1,4 @@
+??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CSpellContainerList@NUISystem@@6BIComponentA@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CSpellContainerList@NUISystem@@6BIComponentB@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

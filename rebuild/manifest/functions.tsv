@@ -58909,3 +58909,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5ca00	CSalSw2DVoice::MixChannel	CSalSw2DVoice	unknown	undefined	0		0			discovered	function_partition							
 00c088c0	CParam_012b1b70::Visit	CParam_012b1b70	unknown	undefined	0		0			discovered	function_partition							
 00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::SuspendableProcess	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>	unknown	undefined	0		0			discovered	function_partition							
+005455d0	NUISystem::CSpellContainerList::vectordeletingdestructor	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
+005455e0	NUISystem::CSpellContainerList::vectordeletingdestructoradjustor24	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							

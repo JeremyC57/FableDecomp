@@ -782,3 +782,5 @@ address	module	name	length	evidence
 00c5ca00	CSalSw2DVoice	MixChannel	89	MC4_MISC_1: 89 bytes to the ret, then int3 padding to the next start
 00c088c0	CParam_012b1b70	Visit	12	MC4_MISC_1: 12 bytes to the ret, then int3 padding to the next start
 00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>	SuspendableProcess	31	MC4_MISC_1: 31 bytes to the ret, then int3 padding to the next start
+005455d0	NUISystem::CSpellContainerList	vectordeletingdestructor	8	MC3_SPELLLIST_1: 8 bytes `sub ecx,4h ; jmp 0x005455F0`, then int3 padding to the next start
+005455e0	NUISystem::CSpellContainerList	vectordeletingdestructoradjustor24	8	MC3_SPELLLIST_1: 8 bytes `sub ecx,18h ; jmp 0x005455F0`, then int3 padding to the next start

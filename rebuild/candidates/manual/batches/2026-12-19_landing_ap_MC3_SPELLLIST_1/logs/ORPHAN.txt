@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15673 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 40 landed candidate objects
+orphan check: symbol cache 40 hits, 0 compiled ($S/orphan_cache)
+  ??_7CSpellContainerList@NUISystem@@6BIComponentA@1@@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CSpellContainerList@NUISystem@@6BIComponentB@1@@: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CSpellContainerList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CSpellContainerList@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

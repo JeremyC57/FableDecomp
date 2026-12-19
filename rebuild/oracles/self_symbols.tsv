@@ -4652,9 +4652,9 @@ address	symbol	status	leaf_given
 00544480	?GetDataFromDef@CSpellContainerList@NUISystem@@QAEXXZ	RELOCATION_MATCH	GetDataFromDef
 00544520	?ScrollUp@CSpellContainerList@NUISystem@@MAEXXZ	RELOCATION_MATCH	ScrollUp
 00544810	?ScrollDown@CSpellContainerList@NUISystem@@MAEXXZ	RELOCATION_MATCH	ScrollDown
-00544b70	??0CSpellContainerList@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CSpellContainerList@
+00544b70	??0CSpellContainerList@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CSpellContainerList@NUISystem@@QAE@J@Z
 00544c10	??1CSpellContainerList@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CSpellContainerList@
-005455f0	?ScalarDeletingDestructor@CSpellContainerList@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+005455f0	??_GCSpellContainerList@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSpellContainerList@NUISystem@@UAEPAXI@Z
 00545670	?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ	RELOCATION_MATCH	?AcceptAssignments@CSpellContainer@NUISystem@@UAEXXZ
 00545720	??0CSpellContainer@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CSpellContainer
 00545df0	?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddChildAndSetOffsets@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
@@ -31478,3 +31478,5 @@ address	symbol	status	leaf_given
 00c5ca00	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z	RELOCATION_MATCH	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z
 00c088c0	?Visit@CParam_012b1b70@@UAEXPAX@Z	RELOCATION_MATCH	?Visit@CParam_012b1b70@@UAEXPAX@Z
 00d0eba0	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ
+005455d0	??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z
+005455e0	??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z

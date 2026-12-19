@@ -416683,6 +416683,20 @@ $catalog = @(
         TestSource = '00/d0/CSpawnedFunc2NScriptCQBanditCampBossBattleScriptfloatCCharString_SuspendableProcess_00d0eba0_test.cpp'
         PassPattern = '00d0eba0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '005455d0'
+        Module = 'NUISystem::CSpellContainerList'
+        Source = '00/54/NUISystemCSpellContainerList_vectordeletingdestructor_005455d0.cpp'
+        TestSource = '00/54/NUISystemCSpellContainerList_vectordeletingdestructor_005455d0_test.cpp'
+        PassPattern = '005455d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005455e0'
+        Module = 'NUISystem::CSpellContainerList'
+        Source = '00/54/NUISystemCSpellContainerList_vectordeletingdestructoradjustor24_005455e0.cpp'
+        TestSource = '00/54/NUISystemCSpellContainerList_vectordeletingdestructoradjustor24_005455e0_test.cpp'
+        PassPattern = '005455e0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

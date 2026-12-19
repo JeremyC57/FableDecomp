@@ -1,0 +1,16 @@
+addr       parity           behav  name
+005455d0   WARN RELOC_NAME: ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z -> 005455f0 labelled 'NUISystem::CSpellContainerList::`scalar_deleting_destructor''
+005455d0   WARN STANDIN_LEAF ??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z (catalog NUISystem::CSpellContainerList::vectordeletingdestructor; names another function)
+005455d0   RELOCATION_MATCH PASS   vectordeletingdestructor
+005455e0   WARN RELOC_NAME: ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z -> 005455f0 labelled 'NUISystem::CSpellContainerList::`scalar_deleting_destructor''
+005455e0   WARN STANDIN_LEAF ??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z (catalog NUISystem::CSpellContainerList::vectordeletingdestructoradjustor24; names another function)
+005455e0   RELOCATION_MATCH PASS   vectordeletingdestructoradjustor24
+00544b70   RELOCATION_MATCH PASS   CSpellContainerList
+005455f0   WARN STANDIN_LEAF ??_GCSpellContainerList@NUISystem@@UAEPAXI@Z (catalog NUISystem::CSpellContainerList::`scalar_deleting_destructor'; names another function)
+005455f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  005455d0 RELOCATION_MATCH NUISystem::CSpellContainerList::??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z
+  005455e0 RELOCATION_MATCH NUISystem::CSpellContainerList::??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z
+  00544b70 RELOCATION_MATCH NUISystem::CSpellContainerList::??0CSpellContainerList@NUISystem@@QAE@J@Z
+  005455f0 RELOCATION_MATCH NUISystem::CSpellContainerList::??_GCSpellContainerList@NUISystem@@UAEPAXI@Z

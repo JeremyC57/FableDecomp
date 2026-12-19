@@ -1,0 +1,3 @@
+??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z
+??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z
+??_GCSpellContainerList@NUISystem@@UAEPAXI@Z
