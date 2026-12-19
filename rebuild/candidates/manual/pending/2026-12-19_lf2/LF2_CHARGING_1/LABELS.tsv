@@ -1,0 +1,2 @@
+address	name	evidence
+0097c740	NEntityEvents::CEventCreatureCharging::scalar deleting destructor	LF2_CHARGING_1: slot 0 of NEntityEvents::CEventCreatureCharging vtable 0x012989D4; FableWin.pdb + Ego_d ??_ECEventCreatureCharging@NEntityEvents@@UAEPAXI@Z (VC7.1 body ??_G, ??_E weak alias)
