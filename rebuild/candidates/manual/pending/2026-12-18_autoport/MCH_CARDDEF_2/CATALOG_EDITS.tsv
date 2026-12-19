@@ -1,0 +1,4 @@
+address	field	old	new
+007d79c0	Source	00/7d/CRegionScriptDef_operator_007d79c0.cpp	00/7d/CCardDef_operator_007d79c0.cpp
+007d79c0	TestSource	00/7d/CRegionScriptDef_operator_007d79c0_test.cpp	00/7d/CCardDef_operator_007d79c0_test.cpp
+007d79c0	Module	CRegionScriptDef	CCardDef

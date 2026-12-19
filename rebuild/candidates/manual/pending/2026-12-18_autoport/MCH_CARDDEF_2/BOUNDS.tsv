@@ -1,0 +1,2 @@
+start	length	name	evidence
+00f29f70	45	CRegionScriptDef::operator=	MCH_CARDDEF_2: 45 bytes to the ret 4, then int3 padding to CRegionScriptDef::Alloc 0x00F29FA0

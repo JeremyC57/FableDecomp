@@ -1,0 +1,8 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/f2/CRegionScriptDef_operator_00f29f70.cpp	067e73a7c79690080616e6b0ef7fdc43ae212deb	11	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_CARDDEF_2/stage/rebuild/src/compiled/00/f2/CRegionScriptDef_operator_00f29f70.cpp	new row source	
+rebuild/tests/00/f2/CRegionScriptDef_operator_00f29f70_test.cpp	1c8f2c6c3e4752feca217d898eca95ea3d870690	16	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_CARDDEF_2/stage/rebuild/tests/00/f2/CRegionScriptDef_operator_00f29f70_test.cpp	new row test	
+rebuild/src/compiled/00/7d/CRegionScriptDef_operator_007d79c0.cpp	-	-	-	delete	52c3f95a9665e733873d3e61651e455529fc2e85
+rebuild/src/compiled/00/7d/CCardDef_operator_007d79c0.cpp	8321b80e78550218e6224a4ff4ad3e62d8309a19	35	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_CARDDEF_2/stage/rebuild/src/compiled/00/7d/CCardDef_operator_007d79c0.cpp	renamed row source	
+rebuild/tests/00/7d/CRegionScriptDef_operator_007d79c0_test.cpp	-	-	-	delete	131e8d6c466a4e8935bbc7795e57f9034abd7c40
+rebuild/tests/00/7d/CCardDef_operator_007d79c0_test.cpp	13b3bd2227818e4392a710544d11296033c62a90	50	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_CARDDEF_2/stage/rebuild/tests/00/7d/CCardDef_operator_007d79c0_test.cpp	renamed row test	
+rebuild/src/compiled/00/4f/stdvector_resize_004fa1a8.cpp	17f39d454f9e991aa700bceb5c39373f711547b5	42	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_CARDDEF_2/stage/rebuild/src/compiled/00/4f/stdvector_resize_004fa1a8.cpp	replace	0afc2db38767913ea77efb47ae4dcc438b8d4043

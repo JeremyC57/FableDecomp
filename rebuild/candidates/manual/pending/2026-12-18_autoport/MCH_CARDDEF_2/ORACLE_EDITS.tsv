@@ -1,0 +1,2 @@
+address	field	old	new
+007d79c0	name	CRegionScriptDef::operator=	CCardDef::operator=

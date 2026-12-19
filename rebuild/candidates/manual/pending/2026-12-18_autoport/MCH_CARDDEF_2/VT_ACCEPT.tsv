@@ -1,0 +1,2 @@
+address	verdict
+00f29f70	thin row of 0x00F2A250: vtgate2 finds no RTTI for ??_7CRegionScriptDef and ??_7CScriptDef (the script defs have no type descriptor); vtnortti (retail tables 0x012FB630 and 0x012FB5C8 from reloc_bindings) reads all 25 slots of each OK and is GATE2 OK, logs/vtnortti_00f29f70.txt; the landed parent 0x00F2A250 emits the same tables (MC2_SCRIPT_1 0x00D68AE0 precedent)

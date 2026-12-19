@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00f29f70	CRegionScriptDef	operator=	45	56578b7c240c578bf1e8527f50ff8b473c89463c8b4f40894e408b57448956448b47488946485f8bc65ec20400	00/f2/CRegionScriptDef_operator_00f29f70.cpp	00/f2/CRegionScriptDef_operator_00f29f70_test.cpp	00f29f70_TEST PASS			add
