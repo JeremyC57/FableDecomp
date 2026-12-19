@@ -46,3 +46,11 @@ Tools are under `tools/decomp_pipeline/linux_lane/lane_tools/link_first/`:
    - rule 3 home changes stay inside the 20-home pilot until the owner decides;
    - only naming work that blocks or breaks linking is in scope;
    - Codex is unavailable, and its reservations are released (`p5cfg.py` takes `CODEX` in `FABLE_LANE_ALSO`).
+
+## Resuming after the 2026-12-19 stop (all agents stopped, queue empty)
+
+- Coordinator scripts: `tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/`. These are `landq3.sh` (landing runner), `commit_kit_wt.sh` (queue a kit), `kitcheck.sh`, `wine_env.sh` and `handback/collect.py` (agent hand-back collector). They expect a scratch dir `$S` with linked worktrees (`wt_coord` for coordinator edits, one per agent) and the Wine VC7.1 setup from `docs/BUILDING.md`.
+- Landing queue state: `coordinator/landq/landq.txt` (queue) and `landq.done` (landed kits). Every queued kit has landed.
+- In-flight claims: `coordinator/inflight/*.txt`. `CX1.txt` still claims the addresses of CX1's 10 unfinished kits; clear or reassign it before starting a new producer.
+- Missing code: `coordinator/missing_code/FABLE_HOLDS.tsv`. Every hold is SOLVED (0x007A4660 landed `96c388c7ff`).
+- Link-first: continue from `state/CX1/STATE_CX1.md` ("CX1c wind-down") and `docs/HANDOFF.md`. Prompts for every agent run, including CX1c and MCHb-d plus the rulings sent to CX1c, are in `prompts/`.
