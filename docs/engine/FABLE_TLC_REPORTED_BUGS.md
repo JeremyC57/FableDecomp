@@ -339,6 +339,25 @@
 
 ---
 
+## Bugs Found in the Code During Reconstruction
+
+Defects seen in retail machine code while it was being rebuilt as byte-matching C++. The reconstruction keeps them as they are (byte
+purity); a fix belongs in a mod or a later patch layer, never in the matched rows. Each entry cites the retail address, the debug donor and
+the row that reproduces it.
+
+- [ ] **Guild skill test: a new best score is written to the current-score HUD counter** — `Confirmed` (code)
+  - Where: `NScript::CQ_GuildTrainingScript::CSkillApprentice::Main` (retail 0x00D4C720), the countdown loop; the store is at
+    retail 0x00D4D514 (FableWin.pdb build: 0x0372C686).
+  - What happens: the script creates two HUD counters, `HUD_ICON_MULTI_ARROW` (best score, filled with `HighestSkillScore` at the start)
+    and `HUD_ICON_ARROW` (current score). When the player beats the best score during the countdown, it updates `HighestSkillScore`
+    and then pushes it to the `HUD_ICON_ARROW` current-score counter instead of the best-score counter. Expected: the
+    `HUD_ICON_MULTI_ARROW` counter shows the new best.
+  - Evidence: the same slot in both the FableWin debug build and retail; the row only byte-matches when written this way
+    (`rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCSkillApprentice_Main_00d4c720.cpp`, kit MC2_SA_1, 2026-12-19).
+  - In-game check still to do: watch both counters while beating the best score in the Heroes' Guild skill test.
+
+---
+
 ## Recommended Initial Investigation Milestone
 
 These issues are good candidates for the first focused FableDecomp bug milestone:
