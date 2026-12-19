@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 18782 landed candidate objects
+orphan check: symbol cache 18781 hits, 1 compiled ($S/orphan_cache)
+  ?CreateBuffer@CSalOutputNull@@UAE_NII@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z: 4 landed objects define or reference it, 4 not cleared
+  ?LockChunk@CVtable_012b8ed4@@UAEPAXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Visit@CParam_012b1b70@@UAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared

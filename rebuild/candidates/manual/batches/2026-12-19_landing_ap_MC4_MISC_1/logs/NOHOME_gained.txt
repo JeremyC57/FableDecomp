@@ -1,0 +1,5 @@
+00aac6c0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00c5ca00	?GetNumObjects@CSalSwBuffer@@QBEIXZ	listed: unbooked, unreached
+00c5ca00	?GetReadBuffer@CSalSwBuffer@@QBEPBXXZ	listed: unbooked, unreached
+00c5ca00	?GetWriteBuffer@CSalSwBuffer@@QBEPAXXZ	listed: unbooked, unreached
+0067c490	??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached

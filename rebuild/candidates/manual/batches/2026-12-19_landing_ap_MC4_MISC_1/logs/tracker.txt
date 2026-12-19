@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	00aac6c0	agree_unverified	->	agree_descriptive	1	?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z
+MOVE	00c088c0	-	->	standin	1	?Visit@CParam_012b1b70@@UAEXPAX@Z
+MOVE	00c3c4d0	-	->	standin	1	?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z
+MOVE	00c574a0	-	->	standin	1	?LockChunk@CVtable_012b8ed4@@UAEPAXXZ
+MOVE	00c5ca00	-	->	agree_descriptive	1	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z
+MOVE	00c5ee30	-	->	agree_descriptive	1	?CreateBuffer@CSalOutputNull@@UAE_NII@Z
+MOVE	00d0eba0	-	->	agree_pdb	1	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

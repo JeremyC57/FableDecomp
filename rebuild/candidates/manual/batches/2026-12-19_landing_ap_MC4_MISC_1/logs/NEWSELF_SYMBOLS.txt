@@ -1,0 +1,7 @@
+?CreateBuffer@CSalOutputNull@@UAE_NII@Z
+?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z
+?LockChunk@CVtable_012b8ed4@@UAEPAXXZ
+?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z
+?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z
+?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ
+?Visit@CParam_012b1b70@@UAEXPAX@Z

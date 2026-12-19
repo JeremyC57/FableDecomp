@@ -775,3 +775,10 @@ address	module	name	length	evidence
 0084fcf0	NCameraModes::CPhysicsTargetModelGoTo	CPhysicsTargetModelGoTo	25	MC3_CAMGOTO_1: 25 bytes to the ret 8, then int3 padding to 0x0084FD10
 008500b0	NCameraModes::CPhysicsTargetModelGoTo	scalardeletingdestructor	31	MC3_CAMGOTO_1: 31 bytes to the ret 4, then int3 padding
 00f21880	NScript::CQ_ArenaScript::CRoth	Main	5364	MC2_RH_1: Ego_r.pdb 0x00CF5970 (register_scripts.obj) + FableWin.pdb 0x03655C30; entity vtable 0x012F8F98 slot 1; 5364 B incl. two jump tables; manifest gap; extent = the ret before the int3 padding at the next start
+00aac6c0	CCountedPointer<CSoundEmitterLH::CActiveSound>	DeleteData	11	MC4_MISC_1: 11 bytes to the ret, then int3 padding to the next start
+00c3c4d0	CVtable_012b4f74	ReportNoResources	8	MC4_MISC_1: 8 bytes to the ret, then int3 padding to the next start
+00c574a0	CVtable_012b8ed4	LockChunk	4	MC4_MISC_1: 4 bytes to the ret, then int3 padding to the next start
+00c5ee30	CSalOutputNull	CreateBuffer	32	MC4_MISC_1: 32 bytes to the ret, then int3 padding to the next start
+00c5ca00	CSalSw2DVoice	MixChannel	89	MC4_MISC_1: 89 bytes to the ret, then int3 padding to the next start
+00c088c0	CParam_012b1b70	Visit	12	MC4_MISC_1: 12 bytes to the ret, then int3 padding to the next start
+00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>	SuspendableProcess	31	MC4_MISC_1: 31 bytes to the ret, then int3 padding to the next start

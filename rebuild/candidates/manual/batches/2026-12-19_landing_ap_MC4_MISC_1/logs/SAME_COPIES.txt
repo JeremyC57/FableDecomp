@@ -1,0 +1,4 @@
+SAME	0x00AAC6C0 new self (pickany) v 0x00AABD50 (pickany): ?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00AAC6C0 new self (pickany) v 0x00AABF60 (pickany): ?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00AAC6C0 new self (pickany) v 0x00AAC1D0 (pickany): ?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00D0EBA0 new self (pickany) v 0x00D0D910 (pickany): ?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ [comdat_cmp IDENTICAL]

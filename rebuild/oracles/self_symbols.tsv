@@ -31471,3 +31471,10 @@ address	symbol	status	leaf_given
 0084fcf0	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	RELOCATION_MATCH	??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
 008500b0	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsTargetModelGoTo@NCameraModes@@UAEPAXI@Z
 00f21880	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CRoth@CQ_ArenaScript@NScript@@EAEXXZ
+00aac6c0	?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z
+00c3c4d0	?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z	RELOCATION_MATCH	?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z
+00c574a0	?LockChunk@CVtable_012b8ed4@@UAEPAXXZ	RELOCATION_MATCH	?LockChunk@CVtable_012b8ed4@@UAEPAXXZ
+00c5ee30	?CreateBuffer@CSalOutputNull@@UAE_NII@Z	RELOCATION_MATCH	?CreateBuffer@CSalOutputNull@@UAE_NII@Z
+00c5ca00	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z	RELOCATION_MATCH	?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z
+00c088c0	?Visit@CParam_012b1b70@@UAEXPAX@Z	RELOCATION_MATCH	?Visit@CParam_012b1b70@@UAEXPAX@Z
+00d0eba0	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ	RELOCATION_MATCH	?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ

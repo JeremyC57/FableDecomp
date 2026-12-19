@@ -192958,9 +192958,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067c490'
-        Module = 'CCardDef'
-        Source = '00/67/CCardDef_operator_0067c490.cpp'
-        TestSource = '00/67/CCardDef_operator_0067c490_test.cpp'
+        Module = 'CBlurredAttitudesDef'
+        Source = '00/67/CBlurredAttitudesDef_operator_0067c490.cpp'
+        TestSource = '00/67/CBlurredAttitudesDef_operator_0067c490_test.cpp'
         PassPattern = '0067c490_TEST PASS'
     }
     [pscustomobject]@{
@@ -416633,6 +416633,55 @@ $catalog = @(
         Source = '00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp'
         TestSource = '00/f2/NScriptCQArenaScriptCRoth_Main_00f21880_test.cpp'
         PassPattern = '00f21880_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00aac6c0'
+        Module = 'CCountedPointer<CSoundEmitterLH::CActiveSound>'
+        Source = '00/aa/CCountedPointerCSoundEmitterLHCActiveSound_DeleteData_00aac6c0.cpp'
+        TestSource = '00/aa/CCountedPointerCSoundEmitterLHCActiveSound_DeleteData_00aac6c0_test.cpp'
+        PassPattern = '00aac6c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c3c4d0'
+        Module = 'CVtable_012b4f74'
+        Source = '00/c3/CVtable012b4f74_ReportNoResources_00c3c4d0.cpp'
+        TestSource = '00/c3/CVtable012b4f74_ReportNoResources_00c3c4d0_test.cpp'
+        PassPattern = '00c3c4d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c574a0'
+        Module = 'CVtable_012b8ed4'
+        Source = '00/c5/CVtable012b8ed4_LockChunk_00c574a0.cpp'
+        TestSource = '00/c5/CVtable012b8ed4_LockChunk_00c574a0_test.cpp'
+        PassPattern = '00c574a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c5ee30'
+        Module = 'CSalOutputNull'
+        Source = '00/c5/CSalOutputNull_CreateBuffer_00c5ee30.cpp'
+        TestSource = '00/c5/CSalOutputNull_CreateBuffer_00c5ee30_test.cpp'
+        PassPattern = '00c5ee30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c5ca00'
+        Module = 'CSalSw2DVoice'
+        Source = '00/c5/CSalSw2DVoice_MixChannel_00c5ca00.cpp'
+        TestSource = '00/c5/CSalSw2DVoice_MixChannel_00c5ca00_test.cpp'
+        PassPattern = '00c5ca00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c088c0'
+        Module = 'CParam_012b1b70'
+        Source = '00/c0/CParam012b1b70_Visit_00c088c0.cpp'
+        TestSource = '00/c0/CParam012b1b70_Visit_00c088c0_test.cpp'
+        PassPattern = '00c088c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d0eba0'
+        Module = 'CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>'
+        Source = '00/d0/CSpawnedFunc2NScriptCQBanditCampBossBattleScriptfloatCCharString_SuspendableProcess_00d0eba0.cpp'
+        TestSource = '00/d0/CSpawnedFunc2NScriptCQBanditCampBossBattleScriptfloatCCharString_SuspendableProcess_00d0eba0_test.cpp'
+        PassPattern = '00d0eba0_TEST PASS'
     }
 )
 

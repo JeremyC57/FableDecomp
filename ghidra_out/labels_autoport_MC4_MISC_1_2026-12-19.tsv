@@ -1,0 +1,9 @@
+address	name	evidence
+00aac6c0	CCountedPointer<CSoundEmitterLH::CActiveSound>::DeleteData	MC4_MISC_1: count-block deleter stored by the landed ctor 0x00AAC820 (mov [eax+4],0x00AAC6C0); engine/CCountedPointer.h DeleteData SIXPAX
+00c3c4d0	CVtable_012b4f74::ReportNoResources	MC4_MISC_1: slot 3 of the libpk CODA buffer vtables 0x012B4F74 / 0x012B4F84; returns -9 = C_ERR_NORESOURCES (CodaGetErrorString 0x00C3CBD0)
+00c574a0	CVtable_012b8ed4::LockChunk	MC4_MISC_1: slot 7 of the OpenAL streaming output 0x012B8ED4 / 0x012B8E20 (the CSalOutput FrameLock slot); returns the inline frame +0x04
+00c5ee30	CSalOutputNull::CreateBuffer	MC4_MISC_1: slot 3 of the CSalOutputNull vtable 0x012B9174, the CSalOutput CreateBuffer slot; engine/CSalOutputNull.h declares it
+00c5ca00	CSalSw2DVoice::MixChannel	MC4_MISC_1: slot 26 of the 2D voice vftable 0x012B5D70; engine/CSalSw2DVoice.h SLOT_OVERRIDES declares it for retail 0x00C5CA00
+00c088c0	CParam_012b1b70::Visit	MC4_MISC_1: slot 0 of the stack visitor 0x012B1B70 the landed OnActivate 0x00C091A0 builds; sole caller of CScriptHost::PurgeUnreferencedOwners 0x00C0EC90
+00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::SuspendableProcess	MC4_MISC_1: FableWin + Ego_r ?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ; slot 4 of 0x012C9918 (slot 0 its landed ??_G 0x00D0EDB0)
+0067c490	CBlurredAttitudesDef::operator=	MC4_MISC_1: self_symbols already ??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z (NF382: its only caller 0x0067D450 is vector<CBlurredAttitudesDef>::operator= of COpinionReactionManagerDef::operator= 0x0067CE50); catalog Module, file names and the manifest_sync label still said CCardDef::operator=

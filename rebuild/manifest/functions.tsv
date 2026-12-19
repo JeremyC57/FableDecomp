@@ -58902,3 +58902,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0084fcf0	NCameraModes::CPhysicsTargetModelGoTo::CPhysicsTargetModelGoTo	NCameraModes::CPhysicsTargetModelGoTo	unknown	undefined	0		0			discovered	function_partition							
 008500b0	NCameraModes::CPhysicsTargetModelGoTo::scalardeletingdestructor	NCameraModes::CPhysicsTargetModelGoTo	unknown	undefined	0		0			discovered	function_partition							
 00f21880	NScript::CQ_ArenaScript::CRoth::Main	NScript::CQ_ArenaScript::CRoth	unknown	undefined	0		0			discovered	function_partition							
+00aac6c0	CCountedPointer<CSoundEmitterLH::CActiveSound>::DeleteData	CCountedPointer<CSoundEmitterLH::CActiveSound>	unknown	undefined	0		0			discovered	function_partition							
+00c3c4d0	CVtable_012b4f74::ReportNoResources	CVtable_012b4f74	unknown	undefined	0		0			discovered	function_partition							
+00c574a0	CVtable_012b8ed4::LockChunk	CVtable_012b8ed4	unknown	undefined	0		0			discovered	function_partition							
+00c5ee30	CSalOutputNull::CreateBuffer	CSalOutputNull	unknown	undefined	0		0			discovered	function_partition							
+00c5ca00	CSalSw2DVoice::MixChannel	CSalSw2DVoice	unknown	undefined	0		0			discovered	function_partition							
+00c088c0	CParam_012b1b70::Visit	CParam_012b1b70	unknown	undefined	0		0			discovered	function_partition							
+00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::SuspendableProcess	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00aac6c0   MATCH            PASS   DeleteData
+00c3c4d0   MATCH            PASS   ReportNoResources
+00c574a0   MATCH            PASS   LockChunk
+00c5ee30   MATCH            PASS   CreateBuffer
+00c5ca00   RELOCATION_MATCH PASS   MixChannel
+00c088c0   RELOCATION_MATCH PASS   Visit
+00d0eba0   RELOCATION_MATCH PASS   SuspendableProcess
+0067c490   RELOCATION_MATCH PASS   operator=
+
+WINS: 8
+  00aac6c0 MATCH CCountedPointer<CSoundEmitterLH::CActiveSound>::?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z
+  00c3c4d0 MATCH CVtable_012b4f74::?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z
+  00c574a0 MATCH CVtable_012b8ed4::?LockChunk@CVtable_012b8ed4@@UAEPAXXZ
+  00c5ee30 MATCH CSalOutputNull::?CreateBuffer@CSalOutputNull@@UAE_NII@Z
+  00c5ca00 RELOCATION_MATCH CSalSw2DVoice::?MixChannel@CSalSw2DVoice@@MAEXAAVCSalSwBuffer@@II@Z
+  00c088c0 RELOCATION_MATCH CParam_012b1b70::?Visit@CParam_012b1b70@@UAEXPAX@Z
+  00d0eba0 RELOCATION_MATCH CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::?SuspendableProcess@?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@UAEXXZ
+  0067c490 RELOCATION_MATCH CBlurredAttitudesDef::??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z
