@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+007331e0	?IsBlocking@CTCCombat@@QBE_NXZ	pdb	Ego_r.pdb 0x0074B380 + FableWin.pdb 0x024FD6A0	C
+004c7930	?IsLevelLess@CThing@@QBE_NXZ	pdb	Ego_r.pdb 0x004C9470 + FableWin.pdb 0x01CF0D50	C
+006cf900	?IsInLoveWithHero@CTCWife@@QBE_NXZ	pdb	Ego_r.pdb 0x00704010 + FableWin.pdb 0x0248A7F0	C
+00548690	?IsCameraResetting@CUserProfileManager@@QBE_NXZ	pdb	Ego_r.pdb 0x005C2140 + FableWin.pdb 0x02276380	C

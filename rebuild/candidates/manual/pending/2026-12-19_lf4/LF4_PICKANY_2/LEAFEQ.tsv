@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+004c7930	?CThing_IsLevelLess@@YI_NPBVCThing@@@Z	?IsLevelLess@CThing@@QBE_NXZ
+00548690	?fn_00548690@@YIDPAD@Z	?IsCameraResetting@CUserProfileManager@@QBE_NXZ
+006cf900	?IsInLoveWithHero@CTCWife@@QAEHXZ	?IsInLoveWithHero@CTCWife@@QBE_NXZ
+007331e0	?M@C_007331e0@@QAEEXZ	?IsBlocking@CTCCombat@@QBE_NXZ

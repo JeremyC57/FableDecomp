@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+007331e0	LF4	respell	X_self	self_other	?IsBlocking@CTCCombat@@QBE_NXZ	007331e0	
+004c7930	LF4	respell	X_self	self_other	?IsLevelLess@CThing@@QBE_NXZ	004c7930	
+006cf900	LF4	respell	X_self	self_other	?IsInLoveWithHero@CTCWife@@QBE_NXZ	006cf900	
+00548690	LF4	respell	X_self	self_other	?IsCameraResetting@CUserProfileManager@@QBE_NXZ	00548690	

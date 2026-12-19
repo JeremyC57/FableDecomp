@@ -1,0 +1,242 @@
+diff --git a/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp b/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp
+index fe6895c9d6..5357c9d090 100644
+--- a/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp
++++ b/rebuild/src/compiled/00/4c/CThing_IsLevelLess_004c7930.cpp
+@@ -1,11 +1,66 @@
+-struct CLevelObj { char pad[0x41]; unsigned char flags; };
+-class CThing { public: char pad[0x70]; CLevelObj* level; };
+-
+-bool __fastcall CThing_IsLevelLess(const CThing* thing)
++// CThing::IsLevelLess() const -- true when the thing's base def is set and is marked LevelLess
++// Leaf: ?IsLevelLess@CThing@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C7930, oracle length 18 bytes.
++// Retail bytes:  mov ecx,[ecx+70h] ; xor al,al ; test ecx,ecx ; je R ; test byte ptr [ecx+41h],8 ; je R ; mov al,1 ; R: ret
++// engine/CThing.h: PBaseDef +0x70 (CDefPointer<const CThingBaseDef>); engine/CThingBaseDef.h: LevelLess, bit 3 of +0x41.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x004C9470 + FableWin.pdb 0x01CF0D50 ?IsLevelLess@CThing@@QBE_NXZ, the spelling the retail
++//   callers bind at 0x004C7930 (41 call sites, 17 landed caller rows); was a made-up free `__fastcall` function on a padded view.
++// Form: `inline` out of class on the shared engine/CThing.h declaration, the same body the landed callers 0x004C84B0, 0x004C9120 and
++//   0x004CAA00 define, emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to
++//   a NODUPLICATES home", the r16 / 0x008C3510 form). All three copies are comdat_cmp IDENTICAL.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
++#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCBASE_SERIALISE
++#define FABLE_RETAIL_CTCBASE_SERIALISELEVELSTATE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_SAVE
++#define FABLE_RETAIL_CTHING_LOADSINGLE
++#define FABLE_RETAIL_CTHING_MANAGERACCESS
++#define FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CTHINGBASEDEF
++#define FABLE_RETAIL_CTHINGMANAGER
++#define FABLE_RETAIL_CTHINGMANAGER_PEEKWORLD
++#define FABLE_RETAIL_CTHINGMANAGER_LOADSINGLE
++#define FABLE_RETAIL_CTHINGMANAGER_ACCESSORS
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_CSTRINGPARSER_INLINE_DEFAULTCTOR
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
++#define FABLE_RETAIL_CPERSISTCONTEXT
++#define FABLE_RETAIL_CPERSISTCONTEXT_STRINGSAVE
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CStringParser.h"
++#include "engine/CPersistContext.h"
++#include "engine/CDefString.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CTCBase.h"
++#include "engine/CThing.h"
++#include "engine/CThingManager.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++inline bool CThing::IsLevelLess() const
+ {
+-    const CLevelObj* lvl = thing->level;
+-    bool r = false;
+-    if (lvl != 0 && (lvl->flags & 0x8) != 0)
+-        r = true;
+-    return r;
+-}
+\ No newline at end of file
++    bool level_less = false;
++    if (!PBaseDef.IsNull() && PBaseDef->LevelLess)
++        level_less = true;
++    return level_less;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CThing::*IsLevelLessPtr)() const;
++IsLevelLessPtr AddressOfIsLevelLess() { return &CThing::IsLevelLess; }
++}
+diff --git a/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548690.cpp b/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548690.cpp
+index fffba97769..70745e2eed 100644
+--- a/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548690.cpp
++++ b/rebuild/src/compiled/00/54/CUserProfileManager_IsCameraResetting_00548690.cpp
+@@ -1 +1,19 @@
+-char __fastcall fn_00548690(char* self){ if(self[0xc]) return self[0x12c]; return self[0x79]; }
+\ No newline at end of file
++// CUserProfileManager::IsCameraResetting() const -- the camera-resetting option, from the new profile values when they are in use
++// Leaf: ?IsCameraResetting@CUserProfileManager@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00548690, oracle length 18 bytes.
++// Retail bytes:  mov al,[ecx+0Ch] ; test al,al ; je O ; mov al,[ecx+12Ch] ; ret ; O: mov al,[ecx+79h] ; ret
++// engine/CUserProfileManager.h (FABLE_RETAIL_PCMOUSELOOK_PASS24 branch): UseNewProfileValues +0x0C, CameraResetting +0x79,
++//   CameraResettingNewProfile +0x12C.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x005C2140 + FableWin.pdb 0x02276380 ?IsCameraResetting@CUserProfileManager@@QBE_NXZ, the
++//   spelling the retail callers bind at 0x00548690 (call sites 0x00548972, 0x00548CF0); was a made-up free `__fastcall` function on a char view.
++// Form: the in-class body of engine/CUserProfileManager.h (the branch the landed caller 0x00873E10 includes), emitted here as a pick-any
++//   COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES home", the r16 / 0x008C3510
++//   form). 0x00873E10 emits the same copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_PCMOUSELOOK_PASS24
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CUserProfileManager.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CUserProfileManager::*IsCameraResettingPtr)() const;
++IsCameraResettingPtr AddressOfIsCameraResetting() { return &CUserProfileManager::IsCameraResetting; }
++}
+diff --git a/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp b/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp
+index a4914d579c..9735f93c6b 100644
+--- a/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp
++++ b/rebuild/src/compiled/00/6c/CTCWife_IsInLoveWithHero_006cf900.cpp
+@@ -1,17 +1,20 @@
+-class CTCWife { public:
+-    char pad0[0x10];
+-    int state;
+-    int IsInLoveWithHero();
+-public:
+-    bool IsCourtingHero() const;   // 0x006CF890
+-};
+-
+-int CTCWife::IsInLoveWithHero()
+-{
+-    if (IsCourtingHero())
+-    {
+-        if (this->state == 0xc)
+-            return 1;
+-    }
+-    return 0;
+-}
+\ No newline at end of file
++// CTCWife::IsInLoveWithHero() const -- courting the hero and at the LOVE opinion attitude
++// Leaf: ?IsInLoveWithHero@CTCWife@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CF900, oracle length 29 bytes.
++// Retail bytes:  push esi ; mov esi,ecx ; call IsCourtingHero 0x006CF890 ; test al,al ; je F ; cmp dword ptr [esi+10h],0Ch ; jne F ;
++//   mov eax,1 ; pop esi ; ret ; F: xor eax,eax ; pop esi ; ret
++// engine/CTCWife.h (retail branch FABLE_RETAIL_CTCWIFE): OpinionAttitude +0x10; engine/EOpinionAttitudeType.h: OPINION_ATTITUDE_TYPE_LOVE = 12.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00704010 + FableWin.pdb 0x0248A7F0 ?IsInLoveWithHero@CTCWife@@QBE_NXZ, the spelling the
++//   retail callers bind at 0x006CF900 (call sites 0x0064C263, 0x0085113E); was a made-up `int` result on a padded view.
++// Form: `inline` out of class on the shared engine/CTCWife.h declaration, the same body the landed callers 0x006CFE80, 0x006CFEC0 and
++//   0x006D0630 emit, here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a
++//   NODUPLICATES home", the r16 / 0x008C3510 form). All three copies are comdat_cmp IDENTICAL.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCWIFE
++#include "engine/EOpinionAttitudeType.h"
++#include "engine/CTCWife.h"
++inline bool CTCWife::IsInLoveWithHero() const { return IsCourtingHero() && OpinionAttitude == OPINION_ATTITUDE_TYPE_LOVE; }
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCWife::*IsInLoveWithHeroPtr)() const;
++IsInLoveWithHeroPtr AddressOfIsInLoveWithHero() { return &CTCWife::IsInLoveWithHero; }
++}
+diff --git a/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp b/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
+index c871428d45..77d2cb9c4c 100644
+--- a/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
++++ b/rebuild/src/compiled/00/73/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007331e0.cpp
+@@ -1,3 +1,82 @@
+-struct C_007331e0 { char pad[0x63]; unsigned char f; unsigned char M(); };
+-// Leaf: ?M@C_007331e0@@QAEEXZ
+-unsigned char C_007331e0::M(){ return this->f; }
+\ No newline at end of file
++// CTCCombat::IsBlocking() const -- the Blocking flag
++// Leaf: ?IsBlocking@CTCCombat@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007331E0, oracle length 4 bytes.
++// Retail bytes:  mov al,[ecx+63h] ; ret
++// engine/CTCCombat.h (Ego_r TPI, retail branch FABLE_RETAIL_CTCCOMBAT): bool Blocking +0x63.
++// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x0074B380 + FableWin.pdb 0x024FD6A0 ?IsBlocking@CTCCombat@@QBE_NXZ, the spelling the retail
++//   callers bind at 0x007331E0 (eight call sites, among them CTCBoastUI::Activate 0x0056BD92); was a made-up byte accessor on a padded view.
++// Form: the in-class body of engine/CTCCombat.h (the include set of the landed caller 0x007348C0), emitted here as a pick-any COMDAT by the
++//   address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a NODUPLICATES home", the r16 / 0x008C3510 form).
++//   0x007348C0 and 0x00734C60 emit the same copy (comdat_cmp IDENTICAL).
++#define FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_PASS30
++#define FABLE_RETAIL_CTCCOMBAT
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
++#define FABLE_RETAIL_CHITPARAMETERS_VECTOR_MEMBERS
++#define FABLE_RETAIL_CHITPARAMETERS_AUGMENTATIONS
++#define FABLE_RETAIL_CHITPARAMETERS_BLOCKABLE
++#define FABLE_RETAIL_CTCWEAPON
++#define FABLE_RETAIL_CTCCARRYING
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CCOMBATABILITY
++#define FABLE_RETAIL_CCOMBATABILITY_MEMBERS
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYBLOCKINGDATA
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_MIXED
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCPERCEIVETHING
++#define FABLE_RETAIL_CTCPERCEIVETHING_AWARENESS
++#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
++#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
++#define FABLE_RETAIL_GFDEBUGDYNAMICCAST
++#define FABLE_RETAIL_MATH_TRIG_TWO_PI
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/C3DVector.h"
++#include "engine/ECombatAbilityInterfaceType.h"
++#include "engine/EWeaponClass.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/ThingAlive.h"
++#include "engine/CWorld.h"
++#include "engine/CHitParameters.h"
++#include "engine/CTCCombat.h"
++#include "engine/CTCWeapon.h"
++#include "engine/CTCCarrying.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCPerceiveThing.h"
++#include "engine/CCombatAbilityBlockingData.h"
++#include "engine/GFDebugPDynamicCast.h"
++#include "engine/GFCos.h"
++#include "engine/NCreatureMode.h"
++#include "stlport/fable_algorithm.h"
++#include "fable_assert.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
++typedef bool (CTCCombat::*IsBlockingPtr)() const;
++IsBlockingPtr AddressOfIsBlocking() { return &CTCCombat::IsBlocking; }
++}

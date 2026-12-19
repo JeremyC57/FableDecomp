@@ -1,0 +1,2 @@
+address	field	old	new
+007331e0	name	_global::GetMember_byte0x63_007331e0	CTCCombat::IsBlocking
