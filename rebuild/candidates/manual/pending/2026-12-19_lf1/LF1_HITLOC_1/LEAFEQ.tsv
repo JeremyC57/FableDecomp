@@ -1,0 +1,8 @@
+address	head_leaf	new_leaf	map_old	map_new
+00815230	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ
+00815240	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
+00815270	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ
+00815280	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ
+00815290	?M@C00815290@@QAEKXZ	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+008152a0	?M@C008152a0@@QAEKXZ	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+008152b0	?M@C008152b0@@QAEKXZ	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ

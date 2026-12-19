@@ -1,0 +1,7 @@
+address	field	old	new
+00815230	name	CTCShotDefinitionBase::CanBeHitByMeleeStrike	NHitLocations::CHitLocation::IsDefendableAgainstShots
+00815240	name	CTCShotDefinitionBase::CanBeHitByMeleeStrike	NHitLocations::CHitLocation::IsDefendableAgainstMelee
+00815270	name	CTCShotDefinitionBase::CanBeHitByMeleeStrike	NHitLocations::CHitLocation::IsToPlayGetHitResponse
+00815290	name	_global::GetMember_dword0x4_deref0x48_00815290	NHitLocations::CHitLocation::GetHitResponseActionType
+008152a0	name	_global::GetMember_dword0x4_deref0x50_008152a0	NHitLocations::CHitLocation::GetHitKnockdownActionType
+008152b0	name	_global::GetMember_dword0x4_deref0x54_008152b0	NHitLocations::CHitLocation::GetHitKnockdownDeathActionType

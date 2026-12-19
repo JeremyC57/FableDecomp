@@ -1,0 +1,258 @@
+diff --git a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815230.cpp b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815230.cpp
+index 6253694f18..11bc72579a 100644
+--- a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815230.cpp
++++ b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815230.cpp
+@@ -1,24 +1,16 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x6e of the object at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815230, oracle length 7 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov al, byte ptr [eax + 0x6e] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x6e];
+-    unsigned char m_value;                 // +0x6e
+-};
+-
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x4];
+-    CTarget* m_object;                     // +0x4
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++// NHitLocations::CHitLocation::IsDefendableAgainstShots -- LF1 link-first respell (group 1)
++// Leaf: ?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815230
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++bool NHitLocations::CHitLocation::IsDefendableAgainstShots() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PDef->DefendableAgainstShots;
++}
+diff --git a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815240.cpp b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815240.cpp
+index 3f38369ddf..96f9fea30f 100644
+--- a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815240.cpp
++++ b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815240.cpp
+@@ -1,24 +1,16 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x6f of the object at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815240, oracle length 7 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov al, byte ptr [eax + 0x6f] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x6f];
+-    unsigned char m_value;                 // +0x6f
+-};
+-
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x4];
+-    CTarget* m_object;                     // +0x4
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++// NHitLocations::CHitLocation::IsDefendableAgainstMelee -- LF1 link-first respell (group 1)
++// Leaf: ?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815240
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++bool NHitLocations::CHitLocation::IsDefendableAgainstMelee() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PDef->DefendableAgainstMelee;
++}
+diff --git a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815270.cpp b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815270.cpp
+index 4691aba5b2..3f325bf3b5 100644
+--- a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815270.cpp
++++ b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815270.cpp
+@@ -1,24 +1,16 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x6c of the object at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815270, oracle length 7 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov al, byte ptr [eax + 0x6c] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x6c];
+-    unsigned char m_value;                 // +0x6c
+-};
+-
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x4];
+-    CTarget* m_object;                     // +0x4
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++// NHitLocations::CHitLocation::IsToPlayGetHitResponse -- LF1 link-first respell (group 1)
++// Leaf: ?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815270
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++bool NHitLocations::CHitLocation::IsToPlayGetHitResponse() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PDef->PlayGetHitResponse;
++}
+diff --git a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815280.cpp b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815280.cpp
+index a299c9303d..da14eccd7a 100644
+--- a/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815280.cpp
++++ b/rebuild/src/compiled/00/81/CTCShotDefinitionBase_CanBeHitByMeleeStrike_00815280.cpp
+@@ -1,24 +1,16 @@
+-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x6d of the object at +0x4
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815280, oracle length 7 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov al, byte ptr [eax + 0x6d] ; ret 
+-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
+-struct CTarget {
+-    unsigned char _pad[0x6d];
+-    unsigned char m_value;                 // +0x6d
+-};
+-
+-struct CTCShotDefinitionBase {
+-    unsigned char _pad[0x4];
+-    CTarget* m_object;                     // +0x4
+-    unsigned char CanBeHitByMeleeStrike();
+-};
+-
+-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
++// NHitLocations::CHitLocation::IsToCauseDecapitionOnHit -- LF1 link-first respell (group 1)
++// Leaf: ?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815280
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++bool NHitLocations::CHitLocation::IsToCauseDecapitionOnHit() const
+ {
+-    return m_object->m_value;
+-}
+\ No newline at end of file
++    return PDef->DecapitateOnHit;
++}
+diff --git a/rebuild/src/compiled/00/81/CountReferences_CountReferences_00815290.cpp b/rebuild/src/compiled/00/81/CountReferences_CountReferences_00815290.cpp
+index 93dc0c8def..0fb06e4200 100644
+--- a/rebuild/src/compiled/00/81/CountReferences_CountReferences_00815290.cpp
++++ b/rebuild/src/compiled/00/81/CountReferences_CountReferences_00815290.cpp
+@@ -1,4 +1,16 @@
+-struct I00815290 { char pad[0x48]; unsigned long f; };
+-// Leaf: ?M@C00815290@@QAEKXZ
+-struct C00815290 { char pad[0x4]; I00815290* p; unsigned long M(); };
+-unsigned long C00815290::M(){ return this->p->f; }
+\ No newline at end of file
++// NHitLocations::CHitLocation::GetHitResponseActionType -- LF1 link-first respell (group 1)
++// Leaf: ?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815290
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `M` (made-up C00815290 view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++EActionRegisteredType NHitLocations::CHitLocation::GetHitResponseActionType() const
++{
++    return PDef->HitResponseAction;
++}
+diff --git a/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152a0.cpp b/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152a0.cpp
+index 5fc49b8f52..d563ba3290 100644
+--- a/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152a0.cpp
++++ b/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152a0.cpp
+@@ -1,4 +1,16 @@
+-struct I008152a0 { char pad[0x50]; unsigned long f; };
+-// Leaf: ?M@C008152a0@@QAEKXZ
+-struct C008152a0 { char pad[0x4]; I008152a0* p; unsigned long M(); };
+-unsigned long C008152a0::M(){ return this->p->f; }
+\ No newline at end of file
++// NHitLocations::CHitLocation::GetHitKnockdownActionType -- LF1 link-first respell (group 1)
++// Leaf: ?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008152A0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `M` (made-up C008152a0 view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++EActionRegisteredType NHitLocations::CHitLocation::GetHitKnockdownActionType() const
++{
++    return PDef->HitKnockdownAction;
++}
+diff --git a/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152b0.cpp b/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152b0.cpp
+index f405a64d64..fe48a79aa0 100644
+--- a/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152b0.cpp
++++ b/rebuild/src/compiled/00/81/CountReferences_CountReferences_008152b0.cpp
+@@ -1,4 +1,16 @@
+-struct I008152b0 { char pad[0x54]; unsigned long f; };
+-// Leaf: ?M@C008152b0@@QAEKXZ
+-struct C008152b0 { char pad[0x4]; I008152b0* p; unsigned long M(); };
+-unsigned long C008152b0::M(){ return this->p->f; }
+\ No newline at end of file
++// NHitLocations::CHitLocation::GetHitKnockdownDeathActionType -- LF1 link-first respell (group 1)
++// Leaf: ?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008152B0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
++//   Was the stand-in `M` (made-up C008152b0 view).
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#include "engine/NHitLocations_CHitLocation.h"
++EActionRegisteredType NHitLocations::CHitLocation::GetHitKnockdownDeathActionType() const
++{
++    return PDef->HitKnockdownDeathAction;
++}
