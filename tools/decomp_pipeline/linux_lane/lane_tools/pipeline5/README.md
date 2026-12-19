@@ -222,7 +222,7 @@ field counts, empty fields, addresses, no scratch path). The script resets FABLE
   - (b) the home's HEAD object defines the symbol, and the row + home link (no `/FORCE:MULTIPLE`; fails closed when the link did not
     run) has no LNK2005 or unresolved error on the mangled symbol and gains no LNK2005 over the HEAD row. Other clashes HEAD already had
     stay; the link is not claimed clean;
-  - (c) the census reference calls the home, or the copy is comdat_cmp IDENTICAL;
+  - (c) the census reference calls the home, or the copy is comdat_cmp IDENTICAL (a rule 4 pick-any copy: IDENTICAL apart from the selection, which differs by definition; DECL.tsv says IDENTICAL_BUT_SELECTION);
   - (d) no Option S includer and no `emitter:` booking;
   - pk_all gains no NEQ.
   A `??_G` pair proves together: the home's leaf is leafeq-equal, its object is equal except the `??_G` COMDAT, that `??_G` is comdat_cmp
@@ -236,6 +236,20 @@ not a row's own retries without dropping rows. No rename, no reloc table line, n
 `$FABLE_P5_WORK/gate/KIT.log` into the kit as `logs/gate_KIT.log` before the README names it. Pilot P1_DECL_BH_1 passed in 102 s
 (step 8 `moves 0 expected 0`; step 7b owner link LNK2005 14 -> 0). Tests: `python3 naming_batch/test_decl_route.py` (the plan, parser
 and editor tests need no compiler; the object and link tests need the compiler env and skip without it).
+
+## Home change kits, owner rule 3 in-place form (`pl_decl.sh KIT DECL.tsv - - HTHIN.tsv`)
+HTHIN.tsv columns home, parent, copy, symbol, edit (inline / decl / none) [, new_leaf]. `pl_hthin.py` marks each copy's own out-of-class
+definition `inline` (decl: deletes it; none: the copy is already an in-class / inline body and stays unchanged) and makes the home an Option S
+thin row of the parent copy row (the 0x004FB310 form; new_leaf respells the home's `// Leaf:`, a W1 home that took an older spelling).
+The owner described the header-body form; this is the in-place equivalent the 20-home pilot tested. `respell_batch.py build --hthin` proves
+each home with its copy rows, all or none: each changed copy row leafeq-equal, rest of object equal except the symbol (strong -> pick-any or
+gone), no Option S includer or emitter booking, pk_all gains no NEQ; the parent emits the symbol pick-any, comdat_cmp IDENTICAL to the HEAD
+home's copy apart from the selection; the thin home (compiled at its own path, own flags) leafeq-equal under old -> new, still defines every
+other strong external of the HEAD home, inherits no strong definition from the parent TU (gate step 6b reads a parent's debt as new in the
+home), no landed row includes it; pk_all gained NEQ only as the parent's HEAD debt (then PK_DEBT.tsv + T3_ADD.tsv lines; gate step 6b
+still refuses a debt copy whose home is strong); the copy rows link without /FORCE:MULTIPLE with no LNK2005 on the symbol. A new_leaf home
+is a self respell (SELF_SYMBOLS / RENAME / LEAFEQ). Gate step 6 compares a thin home's vtgate2 verdict with the home's own HEAD verdict, so
+a parent whose vftable verdict is not GATE2 OK blocks its homes (pilot 2026-12-18: P1_HTHIN_1 3 homes, P1_HTHIN_2 3 homes incl. 2 W1).
 
 ## Limits
 - **Route R** proves token respells only. Measured 2026-12-18 on all 200 lane A token / binder decisions: binders 139, 0 proven

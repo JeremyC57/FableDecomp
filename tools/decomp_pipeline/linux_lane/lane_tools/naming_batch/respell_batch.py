@@ -43,6 +43,15 @@ emitter`. A pick-any NEQ copy the row's new object gains (step 5) is excused onl
 associative (selection 5) sections, (b) the emitter (a landed catalog row, possibly a row of this kit, compiled from its HEAD text) emits it
 comdat_cmp IDENTICAL, and (c) the row's new source carries a `// Pick-any:` note naming the symbol. Each excused copy becomes a PK_DEBT.tsv
 line (address symbol emitter; gate step 5 re-checks it) and a T3_ADD.tsv `pick-any debt (copy)` line; anything else still reverts the row.
+--hthin HTHIN.tsv (owner rule 3, 2026-12-18, the tested in-place form): columns home, parent, copy, symbol, edit [, new_leaf]. pipeline5/pl_hthin.py
+                                                     marked each copy's own definition `inline` (or deleted it: edit decl) and made the home an Option
+                                                     S thin row of the parent copy row (0x004FB310 form). Proof per home, all its rows together: each copy
+                                                     row's leaf leafeq-equal, the rest of its object equal except the symbol (strong -> pick-any or gone),
+                                                     no Option S includer or emitter booking, pk_all gains no NEQ; the parent's new object emits the symbol
+                                                     pick-any and comdat_cmp IDENTICAL (selection aside) to the home's HEAD copy; the thin home's leaf
+                                                     (compiled at the home's path with its flags) leafeq-equal to the HEAD home's, every other external the
+                                                     HEAD home defined still defined by the thin object, no landed row includes the home, pk_all gains no NEQ;
+                                                     the copy rows' new objects link (no /FORCE:MULTIPLE) with no LNK2005 or unresolved error on the symbol.
 HAND.tsv (optional): extra map lines `owner old new target` for edits whose old spelling is not the census pair's (e.g. a renamed local class).
 
 Per edited row (build):
@@ -262,6 +271,19 @@ def build(a):
         rows_, err = read_pkd(a.pk_debt)
         if err: sys.exit('--pk-debt: ' + err)
         PKD = {(r[0], r[1]): r[2] for r in rows_}
+    hth = collections.defaultdict(list); hcopy = collections.defaultdict(list); a._hthin = []; a._hcmp = {}; hfail = {}; a._hdebt = {}
+    if getattr(a, 'hthin', ''):   # owner rule 3 in-place form: the homes pl_hthin.py made thin rows of a copy row
+        hrs, err = DC.read_tsv(a.hthin, ('home', 'parent', 'copy', 'symbol', 'edit'))
+        if err: sys.exit('--hthin: ' + err)
+        sk = set()
+        if os.path.exists(a.hthin + '.skipped'):
+            for l in open(a.hthin + '.skipped').read().splitlines():
+                q = l.split('\t')
+                if len(q) >= 3: sk.add(q[0].lower()); decl_skip.append((dict(owner=q[0].lower(), target=q[1].lower(), X='-', P='-'), 'hthin: not edited: ' + q[2]))
+        for r in hrs:
+            h = r['home'].lower()
+            if h in sk: continue
+            hth[h].append(r); hcopy[r['copy'].lower()].append(r); a._hthin.append(r)
     if a.gthin:   # the ??_G thin-row pairs pl_gthin.py applied
         grows, err = DC.read_tsv(a.gthin, ('grow', 'home'))
         if err: sys.exit('--gthin: ' + err)
@@ -300,7 +322,7 @@ def build(a):
             for l in open(sk).read().splitlines():
                 q = l.split('\t')
                 if len(q) >= 3: decl_skip.append((dict(owner=q[0], target='-', X=q[1], P='-'), 'decl: not edited: ' + q[2]))
-    plan_rows = {r['copy'].lower() for r in a._decl} | {r['home'].lower() for r in a._decl} | set(gth) | set(gth_home)
+    plan_rows = {r['copy'].lower() for r in a._decl} | {r['home'].lower() for r in a._decl} | set(gth) | set(gth_home) | set(hth) | set(hcopy)
     miss = {str(x).lower() for x in hp.get('miss', [])}
     if plan_rows and plan_rows <= miss:   # an empty or wrong census cache: every check would read 'no census self'
         sys.exit('--decl / --gthin: the census cache has no entry for any planned row (FABLE_CENSUS_CACHE must name the populated cache)')
@@ -312,7 +334,7 @@ def build(a):
     other = [p for p in git('status', '--porcelain', '--', 'rebuild').splitlines() if p[3:] not in changed and p[3:] not in hdrs and not p[3:].startswith('rebuild/candidates/')]
     if other: sys.exit('build handles in-place respells of landed rows (and, with --headers, shared headers) only; other changes: %s' % ' '.join(x[3:] for x in other[:5]))
     eqd = header_includers(W, hdrs) if hdrs else set()   # tools02d: the rows a changed header reaches (their preprocessed text differs)
-    rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x not in gth_home, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first
+    rows = sorted(set(rows) | (eqd & set(ent)), key=lambda x: (x not in gth_home, x in hth, x)); a._hdrs = hdrs; hard = []   # --gthin: homes first; --hthin: homes after their copies
     tab = [l.split('\t') for l in open('rebuild/oracles/reloc_bindings.tsv').read().splitlines()[1:]]
     tgt_of = collections.defaultdict(set); wit = {}
     for q in tab:
@@ -323,6 +345,18 @@ def build(a):
     O = os.path.join(W, 'obj'); os.makedirs(O, exist_ok=True)
     left, ok, renames, leafeq, selfs = [], [], [], [], {}
     HDRC = {}; HDRT = {}; HDRS = []
+    hinc = {}; hemit = set()
+    if hth:
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'decomp_pipeline')); import naming_status as NS
+        lr_ = NS.landed_rows()
+        for c in set(hcopy) | set(hth):
+            if c in ent:
+                inc = [str(x).lower() for x in NS.includers_of(ent[c]['Source'], lr_) if str(x).lower() != c   # read on the edited tree: the kit's own thin homes aside
+                       and not (str(x).lower() in hth and hth[str(x).lower()][0]['parent'].lower() == c)]
+                if inc: hinc[c] = sorted(inc)
+        nh = 'rebuild/oracles/nohome_copies.tsv'
+        if os.path.exists(nh): hemit = set(re.findall(r'emitter:([0-9a-f]{8})', open(nh).read()))
+        a._hpar = {h: rs[0]['parent'].lower() for h, rs in hth.items()}
     if gth:
         import glob as _glob
         HDRS = sorted(_glob.glob('rebuild/include/**/*.h', recursive=True) + _glob.glob('rebuild/include/**/*.hpp', recursive=True))
@@ -407,15 +441,117 @@ def build(a):
                 if not okl: why = 'decl rule (b): ' + w2; break
                 cmp_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), x, ho, hob, '--norm-anon'])
                 open(O + '/comdat_%s_%s.txt' % (o, hm), 'a').write(cmp_.stdout); decl_cmp[(o, x)] = 'IDENTICAL' if cmp_.returncode == 0 else 'DIFFERENT'
+                # rule 4: a pick-any copy (selection 2) against a strong home (selection 1) differs in the selection by definition; rule (c)
+                # then reads comdat_cmp with the selection aside (size, value, bytes and relocations all 'same'), as the --hthin parent check does
+                selaside = (cmp_.returncode != 0 and a._dkind.get((o, x)) == 'pickany' and DC.same_but_selection(cmp_.stdout))
+                if selaside: decl_cmp[(o, x)] = 'IDENTICAL_BUT_SELECTION'
                 calls = any(s_ == x and tt == hm for s_, tt in P_.get(o, []))
                 decl_call[(o, x)] = calls
-                if not calls and cmp_.returncode != 0: why = 'decl rule (c): the census reference does not call home %s and the copy is not comdat_cmp IDENTICAL' % hm; break
+                if not calls and cmp_.returncode != 0 and not selaside: why = 'decl rule (c): the census reference does not call home %s and the copy is not comdat_cmp IDENTICAL' % hm; break
             if why: revert(why); continue
             hn, nn = neq_of(ho, o, hl), neq_of(no, o, hl)
             if hn is None or nn is None: revert('decl: pk_all failed on the %s object' % ('HEAD' if hn is None else 'new')); continue
             g = sorted(nn - hn)
             if g: revert('decl: pk_all: NEQ pick-any copy %s @ %s is new in this TU' % (g[0][1][:70], g[0][0])); continue
             ok.append(o); leafeq.append((o, hl, hl)); continue
+        if o in hcopy and o not in hth:   # --hthin: a copy row (its copy strong -> pick-any or gone; the parent emits it)
+            hl = P_.get(o + '#self') or ''
+            if not hl: revert('hthin: no census self (leaf) for the copy row'); continue
+            if o in hinc: revert('hthin: an Option S row includes this copy row (%s)' % ','.join(hinc[o][:3])); continue
+            if o in hemit: revert('hthin: nohome_copies books emitter:%s' % o); continue
+            why = ''; gone = []; chg = []
+            for r in hcopy[o]:
+                x = r['symbol']; k = r['edit'].strip().lower(); hst = DC.strength(ho, x); nst = DC.strength(no, x); par = r['parent'].lower() == o
+                if hst == 'undefined': why = 'hthin: HEAD does not define %s' % x[:70]; break
+                if k in ('inline', 'decl') and hst != 'strong': why = 'hthin: HEAD copy of %s is %s, not strong (edit %s)' % (x[:60], hst, k); break
+                if k == 'none' and hst != 'pickany': why = 'hthin: HEAD copy of %s is %s (edit none needs pick-any)' % (x[:60], hst); break
+                if k == 'decl' and nst != 'undefined': why = 'hthin: the new object still defines %s (edit decl)' % x[:60]; break
+                if nst == 'strong': why = 'hthin: the new object still defines %s strong' % x[:60]; break
+                if par and nst != 'pickany': why = 'hthin: the parent no longer emits %s (%s)' % (x[:60], nst); break
+                (gone if nst == 'undefined' else chg).append(x)
+            if why: revert(why); continue
+            okr, why = DC.rest_equal(ho, no, gone, changed=chg)
+            if not okr: revert('hthin: object differs beyond the copy: ' + why); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, hl, lf])
+            if r2.returncode != 0: revert('hthin: copy row leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            for r in hcopy[o]:   # the parent's pick-any copy against the home's HEAD copy
+                if r['parent'].lower() != o or (r.get('new_leaf') or '').strip(): continue
+                hob = head_obj(r['home'].lower(), 'hhome')
+                if not hob: why = 'hthin: home %s does not compile at HEAD' % r['home']; break
+                c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), r['symbol'], no, hob, '--norm-anon'])
+                open(O + '/comdat_h_%s_%s.txt' % (r['home'].lower(), o), 'w').write(c_.stdout)
+                same = c_.stdout.rstrip().endswith('IDENTICAL') or all(l.split('\t')[-1] == 'same' for l in c_.stdout.splitlines()
+                                                                         if l and not l.startswith(' ') and '\t' in l and not l.startswith('selection'))
+                a._hcmp[r['home'].lower()] = 'IDENTICAL' if c_.returncode == 0 else ('IDENTICAL_BUT_SELECTION' if same else 'DIFFERENT')
+                if not same: why = 'hthin: the parent copy of %s is not comdat_cmp IDENTICAL to home %s HEAD copy' % (r['symbol'][:60], r['home']); break
+            if why: revert(why); continue
+            hn, nn = neq_of(ho, o, hl), neq_of(no, o, hl)
+            if hn is None or nn is None: revert('hthin: pk_all failed on the copy row'); continue
+            if nn - hn: revert('hthin: pk_all: NEQ pick-any copy %s new in the copy row TU' % sorted(nn - hn)[0][1][:70]); continue
+            ok.append(o); leafeq.append((o, hl, hl)); continue
+        if o in hth:   # --hthin: the home, now an Option S thin row of its parent copy row
+            rs = hth[o]; par = rs[0]['parent'].lower(); hl = P_.get(o + '#self') or ''; nl = (rs[0].get('new_leaf') or '').strip() or hl
+            cobj = {}; why = ''
+            for r in rs:   # a copy row the kit leaves unchanged (every line of it edit none: an in-class / inline body) is read from its HEAD object
+                c = r['copy'].lower()
+                if c in ok: cobj[c] = O + '/%s.new.obj' % c; continue
+                if c in rows or any(x['edit'].strip().lower() != 'none' for x in hcopy[c]): why = 'hthin: copy row %s did not prove' % c; break
+                cho = head_obj(c, 'hcopy')
+                if not cho: why = 'hthin: copy row %s does not compile at HEAD' % c; break
+                if DC.strength(cho, r['symbol']) != 'pickany': why = 'hthin: copy row %s (edit none) does not emit %s pick-any' % (c, r['symbol'][:60]); break
+                if c in hinc and c != par: why = 'hthin: an Option S row includes copy row %s' % c; break
+                if c == par and not (r.get('new_leaf') or '').strip():
+                    c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), r['symbol'], cho, ho, '--norm-anon']); open(O + '/comdat_h_%s_%s.txt' % (o, c), 'w').write(c_.stdout)
+                    same = c_.stdout.rstrip().endswith('IDENTICAL') or all(l.split('\t')[-1] == 'same' for l in c_.stdout.splitlines()
+                                                                             if l and not l.startswith(' ') and '\t' in l and not l.startswith('selection'))
+                    a._hcmp[o] = 'IDENTICAL' if c_.returncode == 0 else ('IDENTICAL_BUT_SELECTION' if same else 'DIFFERENT')
+                    if not same: why = 'hthin: the parent copy is not comdat_cmp IDENTICAL to the HEAD home copy'; break
+                cobj[c] = cho
+            if why: revert(why); continue
+            if not hl: revert('hthin: no census self (leaf) for the home'); continue
+            if o in hinc: revert('hthin: a landed row includes the home (%s)' % ','.join(hinc[o][:3])); continue
+            if par in hinc: revert('hthin: the parent %s already has an Option S includer (%s)' % (par, ','.join(hinc[par][:3]))); continue
+            if par in hemit or o in hemit: revert('hthin: nohome_copies books an emitter: line on the home or parent'); continue
+            tt_ = open(sp, encoding='utf-8', errors='replace').read()
+            if [l for l in tt_.splitlines() if l.strip() and not l.startswith('//')] != ['#include "../src/compiled/%s"' % ent[par]['Source']]:
+                revert('hthin: the home source is not the thin form (comments plus the one include of the parent)'); continue
+            lm = sh(['python3', os.path.join(KT, 'lmap.py'), ho, no]).stdout; lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + lm)
+            r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), ho, no, hl, nl, lf])
+            if r2.returncode != 0: revert('hthin: thin home leafeq fails: ' + (r2.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
+            if DC.strength(no, nl) != 'pickany': revert('hthin: the thin home object defines %s as %s, not pick-any' % (nl[:60], DC.strength(no, nl))); continue
+            hs_, hy_ = DC.read(ho); ndef = {DC.N(x['name']) for x in DC.read(no)[1].values() if x['sec'] > 0 and x['cls'] == 2}
+            lost = sorted({x['name'] for x in hy_.values() if x['sec'] > 0 and x['cls'] == 2 and x['name'] != hl and DC.N(x['name']) not in ndef
+                           and DC.strength(ho, x['name']) == 'strong'})
+            if lost: revert('hthin: the thin home no longer defines %s (a strong external of the HEAD home)' % lost[0][:90]); continue
+            ps_ = P_.get(par + '#self') or ''; hstr = {DC.N(x['name']) for x in hy_.values() if x['sec'] > 0 and x['cls'] == 2 and DC.strength(ho, x['name']) == 'strong'}
+            inh = sorted({x['name'] for x in DC.read(no)[1].values() if x['sec'] > 0 and x['cls'] == 2 and x['name'] not in (ps_, nl)
+                          and DC.N(x['name']) not in hstr and '?A0x' not in x['name'] and DC.strength(no, x['name']) == 'strong'})   # an anonymous-namespace name is the TU's own
+            if inh: revert('hthin: the thin home inherits the parent TU\'s strong definition of %s (gate step 6b reads a parent debt as new in the home; fix the parent first)' % inh[0][:90]); continue
+            hn, nn = neq_of(ho, o, hl), neq_of(no, o, nl)
+            if hn is None or nn is None: revert('hthin: pk_all failed on the thin home'); continue
+            gn = nn - hn; dbt = []
+            if gn:   # (standing ruling: a thin row may book its parent TU's existing NEQ pick-any debt with PK_DEBT lines when each copy is
+                     #  comdat_cmp IDENTICAL to the emitter's own HEAD copy; a T3 line names the parent's copy to fix)
+                pho = head_obj(par, 'hparent'); pn = neq_of(pho, o, nl) if pho else None
+                if pn is None: revert('hthin: pk_all failed on the parent HEAD object'); continue
+                if gn - pn: revert('hthin: pk_all: NEQ pick-any copy %s new in the thin home TU (not the parent\'s HEAD debt)' % sorted(gn - pn)[0][1][:70]); continue
+                for ad_, s_ in sorted(gn):
+                    c_ = sh(['python3', os.path.join(KT, 'comdat_cmp.py'), s_, no, pho])
+                    open(O + '/comdat_debt_%s_%s.txt' % (o, hashlib.sha1(s_.encode()).hexdigest()[:10]), 'w').write(c_.stdout)
+                    if c_.returncode != 0: dbt = None; break
+                    dbt.append((ad_, s_))
+                if dbt is None: revert('hthin: a parent NEQ debt copy in the thin home is not comdat_cmp IDENTICAL to the parent HEAD copy'); continue
+            a._hdebt[o] = (par, dbt)
+            cobjs = sorted(set(cobj.values()))
+            txt, w2 = DC._lnk(DC.lnk_dir(O, 'h_%s' % o, nl), cobjs)
+            if txt is None: revert('hthin: the copy rows link did not run: ' + w2); continue
+            pl_ = DC.parse_link(txt); want = {DC.N(nl)} | {DC.N(r['symbol']) for r in rs}
+            if pl_['dup'] & want: revert('hthin: copy rows link: LNK2005 on %s' % sorted(pl_['dup'] & want)[0][:100]); continue
+            if pl_['unres'] & want: revert('hthin: copy rows link leaves %s unresolved' % sorted(pl_['unres'] & want)[0][:100]); continue
+            ok.append(o); leafeq.append((o, hl, nl))
+            if nl != hl: selfs[o] = (hl, nl); renames.append((hl, nl, o, o, True))
+            continue
         if o in gth_home or o in gth:   # --gthin: the ??_G pair (home first: rows are sorted so)
             hm = o if o in gth_home else gth[o]
             gl = {g: P_.get(g + '#self') or '' for g in (gth_home[hm])}
@@ -536,6 +672,24 @@ def build(a):
                 ok.remove(g); leafeq[:] = [x for x in leafeq if x[0] != g]
                 subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[g]['Source']])
                 left.append((dict(owner=g, target=hm, X='-', P='-'), 'gthin: its home %s went back (another thin row of it failed)' % hm))
+    while hth:   # --hthin: a home and its copy rows are one edit: any of them failing sends the whole group back (to a fixpoint: a copy row may serve two homes)
+        moved_ = False
+        for hm, rs in sorted(hth.items()):
+            grp = [hm] + sorted({r['copy'].lower() for r in rs if r['copy'].lower() in rows})
+            if all(g in ok for g in grp) or not any(g in ok for g in grp): continue
+            for g in grp:
+                if g in ok:
+                    ok.remove(g); leafeq[:] = [x for x in leafeq if x[0] != g]; selfs.pop(g, None); renames[:] = [x for x in renames if x[2] != g]
+                    subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[g]['Source']])
+                    left.append((dict(owner=g, target=hm, X='-', P='-'), 'hthin: another row of home %s did not prove (%s)' % (hm, ','.join(x for x in grp if x not in ok))))
+            moved_ = True
+            for c in {r['copy'].lower() for r in rs}:   # every other home this copy row serves goes back too
+                for r2 in hcopy[c]:
+                    if r2['home'].lower() != hm and r2['home'].lower() in ok:
+                        h2 = r2['home'].lower(); ok.remove(h2); leafeq[:] = [x for x in leafeq if x[0] != h2]; selfs.pop(h2, None)
+                        subprocess.run(['git', 'checkout', '-q', '--', 'rebuild/src/compiled/' + ent[h2]['Source']])
+                        left.append((dict(owner=h2, target=c, X='-', P='-'), 'hthin: copy row %s went back with home %s' % (c, hm)))
+        if not moved_: break
     if hard: sys.exit('--headers: the changed headers reach rows that do not prove (%s); fix the headers or the rows and build again'
                       % '; '.join('%s: %s' % (o, w[:100]) for o, w in hard[:5]))
     # lines of rows the agent never edited
@@ -705,6 +859,32 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
                         'OPTION_S.tsv). Each home drops its local model\'s user-declared virtual destructor (no shared header declares it): its leaf is '
                         'leafeq-equal, the rest of its object is unchanged apart from the ??_G COMDAT, and that ??_G is comdat_cmp IDENTICAL to the ??_G row\'s '
                         'HEAD copy (GTHIN.tsv); each thin row\'s ??_G leaf is leafeq-equal. The home\'s ??_G copy is booked at the ??_G row\'s address (NOHOME_BOOK.tsv) so gate step 5 grades it against retail.\n' % (len(gp), len({r['home'] for r in gp})))
+    if getattr(a, '_hthin', None):   # --hthin: the homes that proved with all their copy rows
+        oks = set(ok); hp_ = [r for r in a._hthin if r['home'].lower() in oks and (r['copy'].lower() in oks or r['edit'].strip().lower() == 'none')]
+        with open(os.path.join(out, 'HTHIN.tsv'), 'w') as f:
+            f.write('home\tparent\tcopy\tsymbol\tedit\tnew_leaf\tcomdat_cmp_parent_vs_home\n')
+            for r in hp_: f.write('\t'.join((r['home'].lower(), r['parent'].lower(), r['copy'].lower(), r['symbol'], r['edit'], r.get('new_leaf', '') or '-',
+                                             a._hcmp.get(r['home'].lower(), '-') if r['copy'].lower() == r['parent'].lower() else '-')) + '\n')
+        dl = [(h_, par_, ad_, s_) for h_, (par_, d_) in sorted(a._hdebt.items()) if h_ in oks for ad_, s_ in d_]
+        if dl:   # the parent TU's NEQ debt the thin home now carries: booked for gate step 5, a T3 line per copy to fix in the parent
+            with open(os.path.join(out, 'PK_DEBT.tsv'), 'w') as f:
+                f.write('address\tsymbol\temitter\n')
+                for h_, par_, ad_, s_ in dl: f.write('%s\t%s\t%s\n' % (h_, s_, par_))
+            with open(os.path.join(out, 'T3_ADD.tsv'), 'w') as f:
+                for h_, par_, ad_, s_ in dl:
+                    f.write('%s\t0x%s\tpick-any debt (copy)\t%s: NEQ pick-any copy (retail %s) in the TU of 0x%s, at HEAD already; the Option S thin row 0x%s books it by PK_DEBT (object-identical); fix the copy in 0x%s\n'
+                            % (kid, par_.upper(), s_, ad_, par_.upper(), h_.upper(), par_.upper()))
+        if hp_:
+            nh = len({r['home'] for r in hp_})
+            with open(rd, 'a') as f:
+                f.write('\n**Home change, owner rule 3 (2026-12-18), in-place form.** The owner described the header-body form (the body moves to the class '
+                        'header as an opt-in and the home becomes an Option S thin row); this kit uses the in-place equivalent the 20-home pilot tested: %d homes '
+                        'become Option S thin rows (the 0x004FB310 form, OPTION_S.tsv) of a copy row whose own definition is now `inline`, and %d copy rows mark '
+                        'their copy `inline` (or drop it for the class declaration). Per copy row: the leaf is leafeq-equal, the rest of the object is unchanged '
+                        'except that copy (strong to pick-any, or gone), pk_all gains no NEQ. The parent emits the symbol as a pick-any COMDAT, comdat_cmp '
+                        'IDENTICAL (selection aside) to the HEAD home\'s strong copy (HTHIN.tsv). Each thin home, compiled at its own path with its flags, has '
+                        'its leaf leafeq-equal, still defines every other external the HEAD home defined, and no landed row includes it; the copy rows link '
+                        'without /FORCE:MULTIPLE with no LNK2005 on the symbol (logs/checks).\n' % (nh, len({r['copy'] for r in hp_})))
     print('build: %d rows proven, %d renames, %d leafeq, %d self respells, %d table lines, %d predicted moves (tracker check: %s), %d lines left'
           % (len(ok), len(renames), len(leafeq), len(selfs), len(tch), len(moves_pred), chk, n_l))
 
@@ -877,7 +1057,7 @@ def verify_moves(out, tch, selfs, pred):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=('prep', 'build')); ap.add_argument('kit'); ap.add_argument('out')
     ap.add_argument('--auto', action='store_true'); ap.add_argument('--hand', default=''); ap.add_argument('--kit-id', default='')
-    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
+    ap.add_argument('--local-gate', action='store_true'); ap.add_argument('--headers', action='store_true'); ap.add_argument('--decl', default=''); ap.add_argument('--gthin', default=''); ap.add_argument('--hthin', default=''); ap.add_argument('--pickany', action='store_true'); ap.add_argument('--pk-debt', default=''); ap.add_argument('--cache', default=os.path.join(S, 'census', 'cache'))
     a = ap.parse_args()
     if os.path.realpath(ROOT) == '/home/user/FableDecomp': sys.exit('run in a worktree, not the shared checkout')
     # tools02h (V01-2): env.sh exports FABLE_ROOT=/home/user/FableDecomp; every tool this one runs (cc.py's include path, apply_table,

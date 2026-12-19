@@ -7,7 +7,7 @@ on synthetic inputs, one test (or group) per fix of decl route v3:
   T4  DECL.tsv / GTHIN.tsv reader: extra field (the DictReader None key), short row, missing column, empty field, scratch path, address
   T5  retry filter by column name (copy not first; GTHIN grow / home); T5b a row in both DECL.tsv and GTHIN.tsv is refused
   T6  applied-vs-skipped: a skipped symbol leaves the row's other symbol to prove; summary counts by (copy, symbol)
-  T7  rule 4 copy policy (pick-any copy only with the flag, selection 2 only, home strong)
+  T7  rule 4 copy policy (pick-any copy only with the flag, selection 2 only, home strong); rule (c) with the selection aside
   T8  editor: #define refusals (single-line define with trailing text, continued macro, in-class macro body), preprocessor line kept,
       in-class / inline only with --pickany (initializer list dropped), wrong overload refused, template refused
   T9  ??_G thin step: home edit (exactly one dtor line, not in a #define), thin text (FB310 form), shared-header check
@@ -159,6 +159,13 @@ class T7Policy(unittest.TestCase):
         self.assertTrue(DC.copy_policy(p2, 'pickany', True))                # pick-any vs pick-any stays
         self.assertTrue(DC.copy_policy(p5, 'strong', True))                 # only selection 2
         self.assertTrue(DC.copy_policy(None, 'strong', True))
+
+    def test_rule_c_selection_aside(self):   # rule 4: rule (c) reads comdat_cmp with the selection aside, nothing else
+        out = 'selection\t2\t1\tDIFF\nsize\t16\t16\tsame\nvalue\t0\t0\tsame\nbytes\ta\ta\tsame\nrelocs\t0\t0\tsame\nDIFFERENT\n'
+        self.assertTrue(DC.same_but_selection(out))
+        self.assertFalse(DC.same_but_selection(out.replace('bytes\ta\ta\tsame', 'bytes\ta\tb\tDIFF')))
+        self.assertFalse(DC.same_but_selection(out.replace('relocs\t0\t0\tsame', 'relocs\t0\t1\tDIFF')))
+        self.assertFalse(DC.same_but_selection('size\t16\t20\tDIFF\nDIFFERENT\n'))
 
 
 def editor():

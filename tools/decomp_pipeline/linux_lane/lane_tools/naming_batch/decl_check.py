@@ -80,6 +80,13 @@ def strength(path, sym):
     if d is None: return 'undefined'
     return 'strong' if not d['comdat'] or d['sel'] == 1 else 'pickany'
 
+def same_but_selection(cmp_out):
+    """True when comdat_cmp.py output differs only in the COMDAT selection line: every other field line reads 'same' and the selection
+    line is the only DIFF (rule 4: a pick-any copy against a strong home)"""
+    L = [l for l in cmp_out.splitlines() if l and not l.startswith(' ') and '\t' in l]
+    if not L or not any(l.startswith('selection') for l in L): return False
+    return all(l.split('\t')[-1] == 'same' for l in L if not l.startswith('selection'))
+
 def copy_policy(head_def, home_strength, pickany=False):
     """'' when the HEAD copy may become a declaration: a strong copy (rule 1), or with `pickany` (rule 4) a selection-2 copy against a strong
     home. A pick-any copy against a pick-any home stays (not a link blocker); any other selection is refused."""
@@ -285,6 +292,39 @@ def cross_check(decl_rows, gthin_rows):
         if g in homes: return 'the ??_G row %s is a DECL home (it becomes a thin row)' % g
     return ''
 
+HTHIN_COLS = ('home', 'parent', 'copy', 'symbol', 'edit')
+
+def hthin_check(hrows, decl_rows=(), gthin_rows=()):
+    """'' or the error for HTHIN.tsv (owner rule 3, in-place form): edit is inline / decl / none; every line of a home names one parent, one of
+    its own copy rows; the parent copy is not edit decl; a home is never a copy row (of itself or another home); no row of HTHIN.tsv is also a
+    DECL.tsv or GTHIN.tsv row (each source is edited by one step)"""
+    par = {}; copies = {r['copy'].lower() for r in hrows}; homes = {r['home'].lower() for r in hrows}
+    for r in hrows:
+        h, p_, c, k = r['home'].lower(), r['parent'].lower(), r['copy'].lower(), r['edit'].strip().lower()
+        if k not in ('inline', 'decl', 'none'): return 'home %s copy %s: edit %r is not inline / decl / none' % (h, c, k)
+        if par.setdefault(h, p_) != p_: return 'home %s names two parents (%s, %s)' % (h, par[h], p_)
+        if c == p_ and k == 'decl': return 'home %s: the parent %s cannot be edit decl (it must emit the symbol)' % (h, c)
+    for h, p_ in par.items():
+        if not any(r['home'].lower() == h and r['copy'].lower() == p_ for r in hrows): return 'home %s: parent %s is not one of its copy rows' % (h, p_)
+    if homes & copies: return 'row %s is both a home and a copy row' % sorted(homes & copies)[0]
+    other = {r['copy'].lower() for r in decl_rows} | {r['home'].lower() for r in decl_rows} | {r['grow'].lower() for r in gthin_rows} | {r['home'].lower() for r in gthin_rows}
+    if (homes | copies) & other: return 'row %s is in HTHIN.tsv and in DECL.tsv / GTHIN.tsv' % sorted((homes | copies) & other)[0]
+    return ''
+
+def drop_hthin(path, bad):
+    """remove every line of each home one of whose rows (home or copy) is in `bad`, and every line of each other home sharing a copy row with it"""
+    bad = {b.lower() for b in bad}; L = open(path).read().splitlines()
+    if not L: return 0
+    hdr = L[0].split('\t'); ih, ic = hdr.index('home'), hdr.index('copy'); rows = [l.split('\t') for l in L[1:] if l.strip()]
+    drop = {q[ih].lower() for q in rows if q[ih].lower() in bad or q[ic].lower() in bad}
+    while True:
+        dc = {q[ic].lower() for q in rows if q[ih].lower() in drop}; more = {q[ih].lower() for q in rows if q[ic].lower() in dc} - drop
+        if not more: break
+        drop |= more
+    keep = ['\t'.join(q) for q in rows if q[ih].lower() not in drop]
+    open(path, 'w').write('\n'.join([L[0]] + keep) + '\n')
+    return len(rows) - len(keep)
+
 if __name__ == '__main__':
     if sys.argv[1] == 'strength': print(strength(sys.argv[2], sys.argv[3]))
     elif sys.argv[1] == 'rest': print(rest_equal(sys.argv[2], sys.argv[3], sys.argv[4:]))
@@ -295,5 +335,13 @@ if __name__ == '__main__':
             e = e or cross_check(dr, gr)
         if e: sys.exit('decl_check validate: ' + e)
         print('valid')
+    elif sys.argv[1] == 'validate_hthin':
+        hr, e = read_tsv(sys.argv[2], HTHIN_COLS)
+        dr = read_tsv(sys.argv[3], ('copy', 'symbol', 'home'))[0] if not e and len(sys.argv) > 3 and sys.argv[3] else []
+        gr = read_tsv(sys.argv[4], ('grow', 'home'))[0] if not e and len(sys.argv) > 4 and sys.argv[4] else []
+        e = e or hthin_check(hr, dr, gr)
+        if e: sys.exit('decl_check validate_hthin: ' + e)
+        print('valid')
+    elif sys.argv[1] == 'drop_hthin': print('dropped %d' % drop_hthin(sys.argv[2], sys.argv[3:]))
     elif sys.argv[1] == 'drop': print('dropped %d' % drop_rows(sys.argv[2], sys.argv[4:], sys.argv[3].split(',')))
     else: sys.exit(__doc__)
