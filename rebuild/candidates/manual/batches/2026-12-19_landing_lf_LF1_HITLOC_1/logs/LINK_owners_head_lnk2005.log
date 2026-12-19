@@ -1,0 +1,3 @@
+00815240.obj : error LNK2005: "public: unsigned char __thiscall CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)" (?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ) already defined in 00815230.obj
+00815270.obj : error LNK2005: "public: unsigned char __thiscall CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)" (?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ) already defined in 00815230.obj
+00815280.obj : error LNK2005: "public: unsigned char __thiscall CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)" (?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ) already defined in 00815230.obj

@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00815230	split_fixable	->	agree_pdb	1	?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ
+MOVE	00815240	split_fixable	->	agree_pdb	1	?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
+MOVE	00815280	split_fixable	->	agree_pdb	1	?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ
+MOVE	00815290	split_fixable	->	agree_pdb	1	?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+MOVE	008152a0	split_fixable	->	agree_pdb	1	?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+MOVE	008152b0	split_fixable	->	agree_pdb	1	?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

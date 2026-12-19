@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00815230   MATCH            PASS   IsDefendableAgainstShots
+00815240   MATCH            PASS   IsDefendableAgainstMelee
+00815270   MATCH            PASS   IsToPlayGetHitResponse
+00815280   MATCH            PASS   IsToCauseDecapitionOnHit
+00815290   MATCH            PASS   GetHitResponseActionType
+008152a0   MATCH            PASS   GetHitKnockdownActionType
+008152b0   MATCH            PASS   GetHitKnockdownDeathActionType
+
+WINS: 7
+  00815230 MATCH CTCShotDefinitionBase::?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ
+  00815240 MATCH CTCShotDefinitionBase::?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
+  00815270 MATCH CTCShotDefinitionBase::?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ
+  00815280 MATCH CTCShotDefinitionBase::?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ
+  00815290 MATCH _global::?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+  008152a0 MATCH _global::?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+  008152b0 MATCH _global::?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ

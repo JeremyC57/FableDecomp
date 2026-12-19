@@ -9627,9 +9627,9 @@ address	name	length	bytes
 00690d20	CInputProcessParalysed::Init	8	c7412800000000c3
 00731aa0	CTCSpotLight::OnAppearanceClear	8	c7411400000000c3
 007aed50	CTCBoss::ResetStrikesSinceHitHero	8	c7411400000000c3
-00815290	_global::GetMember_dword0x4_deref0x48_00815290	7	8b41048b4048c3
-008152a0	_global::GetMember_dword0x4_deref0x50_008152a0	7	8b41048b4050c3
-008152b0	_global::GetMember_dword0x4_deref0x54_008152b0	7	8b41048b4054c3
+00815290	NHitLocations::CHitLocation::GetHitResponseActionType	7	8b41048b4048c3
+008152a0	NHitLocations::CHitLocation::GetHitKnockdownActionType	7	8b41048b4050c3
+008152b0	NHitLocations::CHitLocation::GetHitKnockdownDeathActionType	7	8b41048b4054c3
 008fcf80	CAIStateGroupBase::PeekPlayerManager	7	8b41048b4020c3
 008fcf90	CAIStateGroupBase::GetPlayerManager	7	8b41048b4020c3
 00922530	CAIStateGroup_Drunk::InitStateGroup	10	c7411400000000c20800
@@ -25955,8 +25955,8 @@ address	name	length	bytes
 01212828	_global::Unwind@01212828	8	8b4df0e9c0cda0ff
 012129d0	_global::Unwind@012129d0	8	8b4df0e9a8c3a0ff
 012129d8	_global::Unwind@012129d8	8	8b4df0e9c0d4a0ff
-00815230	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b41048a406ec3
-00815270	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b41048a406cc3
+00815230	NHitLocations::CHitLocation::IsDefendableAgainstShots	7	8b41048a406ec3
+00815270	NHitLocations::CHitLocation::IsToPlayGetHitResponse	7	8b41048a406cc3
 00815280	NHitLocations::CHitLocation::IsToCauseDecapitionOnHit	7	8b41048a406dc3
 00c36250	_unattributed::ForwardMember_00c36250	16	8b41048b4c240450e8f3e80000c20400
 00c36c90	_unattributed::ForwardMember_00c36c90	16	8b41048b4c240450e853f5ffffc20400
@@ -26045,7 +26045,7 @@ address	name	length	bytes
 0052f190	NUISystem::CComponent::IsIndependent	15	33c08a812c010000c1e80683e001c3
 00547970	NUISystem::CSwappingStateComponent::IsRandomSwap	15	33c08a812e010000c1e80383e001c3
 007bee20	NThingShot::CTCShotDefinitionBase::IsBlockable	10	8b41388a8091000000c3
-00815240	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b41048a406fc3
+00815240	NHitLocations::CHitLocation::IsDefendableAgainstMelee	7	8b41048a406fc3
 008f5cf0	NHitLocationCodelets::HLCAutoKill	8	6a01e8893ebdffc3
 008fa300	CTCGift::IsOffensive	8	6a02e879ffffffc3
 00985420	CAIStateGroup_OpinionReactionRoot::FollowCloseUpdate	13	6a016800000040e894feffffc3

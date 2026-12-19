@@ -1,0 +1,14 @@
+00815230	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815230	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815240	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815240	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815270	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815270	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815280	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815280	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815290	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+00815290	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+008152a0	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+008152a0	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+008152b0	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached
+008152b0	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ	listed: unbooked, unreached

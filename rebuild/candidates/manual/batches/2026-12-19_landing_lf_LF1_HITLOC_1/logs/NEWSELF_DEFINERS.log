@@ -1,0 +1,10 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 217 landed candidate objects
+orphan check: symbol cache 217 hits, 0 compiled ($S/orphan_cache)
+  ?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared

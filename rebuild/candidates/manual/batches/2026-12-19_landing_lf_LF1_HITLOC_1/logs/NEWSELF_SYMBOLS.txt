@@ -1,0 +1,7 @@
+?GetHitKnockdownActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+?GetHitKnockdownDeathActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+?GetHitResponseActionType@CHitLocation@NHitLocations@@QBE?AW4EActionRegisteredType@@XZ
+?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
+?IsDefendableAgainstShots@CHitLocation@NHitLocations@@QBE_NXZ
+?IsToCauseDecapitionOnHit@CHitLocation@NHitLocations@@QBE_NXZ
+?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ

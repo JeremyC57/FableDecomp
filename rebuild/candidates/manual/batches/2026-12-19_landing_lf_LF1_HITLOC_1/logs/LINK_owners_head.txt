@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+00815240.obj : error LNK2005: "public: unsigned char __thiscall CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)" (?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ) already defined in 00815230.obj
+00815270.obj : error LNK2005: "public: unsigned char __thiscall CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)" (?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ) already defined in 00815230.obj
+00815280.obj : error LNK2005: "public: unsigned char __thiscall CTCShotDefinitionBase::CanBeHitByMeleeStrike(void)" (?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ) already defined in 00815230.obj
+Z:\tmp\claude-0\s\998039617953\scratchpad\land_lf_LF1_HITLOC_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

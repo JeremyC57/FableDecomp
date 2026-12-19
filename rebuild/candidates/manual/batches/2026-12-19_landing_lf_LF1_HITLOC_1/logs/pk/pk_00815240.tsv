@@ -1,0 +1,3 @@
+# leaf ?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHitLocationDef@@@@QBEPBVCHitLocationDef@@XZ

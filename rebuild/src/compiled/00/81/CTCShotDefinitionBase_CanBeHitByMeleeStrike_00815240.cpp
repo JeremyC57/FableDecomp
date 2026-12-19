@@ -1,24 +1,16 @@
-// CTCShotDefinitionBase::CanBeHitByMeleeStrike() -- returns the byte at +0x6f of the object at +0x4
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815240, oracle length 7 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, dword ptr [ecx + 4] ; mov al, byte ptr [eax + 0x6f] ; ret 
-// Tiny-body shape `GetByteThrough` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct CTarget {
-    unsigned char _pad[0x6f];
-    unsigned char m_value;                 // +0x6f
-};
-
-struct CTCShotDefinitionBase {
-    unsigned char _pad[0x4];
-    CTarget* m_object;                     // +0x4
-    unsigned char CanBeHitByMeleeStrike();
-};
-
-unsigned char CTCShotDefinitionBase::CanBeHitByMeleeStrike()
+// NHitLocations::CHitLocation::IsDefendableAgainstMelee -- LF1 link-first respell (group 1)
+// Leaf: ?IsDefendableAgainstMelee@CHitLocation@NHitLocations@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00815240
+// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb NHitLocations::CHitLocation const accessor of its CHitLocationDef field; Ego_r order and spacing match retail 0x00815230..0x008152B0 (16-byte stride).
+//   Was the stand-in `CanBeHitByMeleeStrike` (made-up CTCShotDefinitionBase view).
+#define FABLE_RETAIL_HITLOCATIONS_BOUND
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#include "engine/NHitLocations_CHitLocation.h"
+bool NHitLocations::CHitLocation::IsDefendableAgainstMelee() const
 {
-    return m_object->m_value;
+    return PDef->DefendableAgainstMelee;
 }
