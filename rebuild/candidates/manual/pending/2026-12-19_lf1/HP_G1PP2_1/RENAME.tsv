@@ -1,0 +1,3 @@
+old	new	address	note
+?Hook@T@@QAEXXZ	?OnPreDeviceReset@CSystemManager@@QAEXXZ	009a52b0	the self (respell_batch)
+?fn_operator@@YI_NXZ	?OnPostDeviceReset@CSystemManager@@QAE_NXZ	009a52c0	the self (respell_batch)

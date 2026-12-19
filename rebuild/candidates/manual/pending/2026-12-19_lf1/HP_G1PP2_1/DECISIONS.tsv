@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+009a52b0	?OnPreDeviceReset@CSystemManager@@QAEXXZ	pdb	symbol map P1: ref; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C
+009a52c0	?OnPostDeviceReset@CSystemManager@@QAE_NXZ	pdb	symbol map P1: ref; self row ported onto the shared class header by autoport, leaf EQ (respell_batch)	C

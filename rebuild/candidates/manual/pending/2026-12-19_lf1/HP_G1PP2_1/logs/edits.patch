@@ -1,0 +1,56 @@
+diff --git a/rebuild/include/engine/CSystemManager.h b/rebuild/include/engine/CSystemManager.h
+index 08671c14ec..7f1dccf77a 100644
+--- a/rebuild/include/engine/CSystemManager.h
++++ b/rebuild/include/engine/CSystemManager.h
+@@ -186,6 +186,15 @@ public:
+  // after GFGetSystemManager 0x009A4EC0 and passes it to DirectInput8Create). Body descriptive (the PDB keeps no source). No layout change.
+  HINSTANCE__* GetWinInstanceHandle(){return WinInstanceHandle;}
+ #endif
++#ifdef FABLE_RETAIL_CSYSTEMMANAGER_SELFROWS_HP_G1PP2_1
++    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
++    // row 0x009A52B0: ?OnPreDeviceReset@CSystemManager@@QAEXXZ
++public:
++    void OnPreDeviceReset();
++    // row 0x009A52C0: ?OnPostDeviceReset@CSystemManager@@QAE_NXZ
++public:
++    bool OnPostDeviceReset();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(100, sizeof(CSystemManager)==0x180);
+ CSystemManager* __fastcall GFGetSystemManager();
+diff --git a/rebuild/src/compiled/00/9a/gapscan_sub009a52b0_009a52b0.cpp b/rebuild/src/compiled/00/9a/gapscan_sub009a52b0_009a52b0.cpp
+index 3674a18ac6..c250949b60 100644
+--- a/rebuild/src/compiled/00/9a/gapscan_sub009a52b0_009a52b0.cpp
++++ b/rebuild/src/compiled/00/9a/gapscan_sub009a52b0_009a52b0.cpp
+@@ -1,3 +1,9 @@
+ // Empty member hook. __fastcall this=ecx.
+-struct T { void Hook(); };
+-void T::Hook() {}
+\ No newline at end of file
++#define FABLE_RETAIL_CSYSTEMMANAGER_SELFROWS_HP_G1PP2_1
++#define FABLE_RETAIL_CSYSTEMMANAGER
++#define FABLE_RETAIL_CSYSTEMMANAGER_MOUSE
++#include "engine/CSystemManager.h"
++
++
++void CSystemManager::OnPreDeviceReset()
++{}
+diff --git a/rebuild/src/compiled/00/9a/operator_operator_009a52c0.cpp b/rebuild/src/compiled/00/9a/operator_operator_009a52c0.cpp
+index 75ce875ab2..8ae31350e8 100644
+--- a/rebuild/src/compiled/00/9a/operator_operator_009a52c0.cpp
++++ b/rebuild/src/compiled/00/9a/operator_operator_009a52c0.cpp
+@@ -1,5 +1,10 @@
+-bool __fastcall fn_operator()
+-// Leaf: ?fn_operator@@YI_NXZ
++#define FABLE_RETAIL_CSYSTEMMANAGER_SELFROWS_HP_G1PP2_1
++#define FABLE_RETAIL_CSYSTEMMANAGER
++#define FABLE_RETAIL_CSYSTEMMANAGER_MOUSE
++#include "engine/CSystemManager.h"
++
++
++bool CSystemManager::OnPostDeviceReset()
+ {
+     return true;
+-}
+\ No newline at end of file
++}

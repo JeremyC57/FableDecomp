@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9a/gapscan_sub009a52b0_009a52b0.cpp	7d8c45ddbb49e553443c8a096edcb4b6bf1f9d71	10	stage/rebuild/src/compiled/00/9a/gapscan_sub009a52b0_009a52b0.cpp	replace	c735472da41f291bb7f78b75d6ad5f2dc7c82779
+rebuild/src/compiled/00/9a/operator_operator_009a52c0.cpp	87ad612f7666ec1c8773b523e61d040012cae1bc	11	stage/rebuild/src/compiled/00/9a/operator_operator_009a52c0.cpp	replace	1d1d464759aae62a68461ccabcb663ebc1db4564
+rebuild/include/engine/CSystemManager.h	445bafccd459dbea945a2b652ef712b06d80a41b	202	stage/rebuild/include/engine/CSystemManager.h	replace	9078867444b5a2f464ce16d603d8b01a53b3c1a4

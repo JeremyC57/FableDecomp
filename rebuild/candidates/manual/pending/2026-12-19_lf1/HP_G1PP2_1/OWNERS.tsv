@@ -1,0 +1,3 @@
+address	leaf
+009a52b0	?OnPreDeviceReset@CSystemManager@@QAEXXZ
+009a52c0	?OnPostDeviceReset@CSystemManager@@QAE_NXZ
