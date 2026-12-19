@@ -1,0 +1,7 @@
+start	length	name	evidence
+00cdd040	9	CPersistContext_TransferableVector<bool>::Size	MC4_PERSIST_1: vtable 0x012C2EDC; 9 bytes to the ret, then int3 padding
+00cdd070	45	CPersistContext_TransferableVector<bool>::TransferOut	MC4_PERSIST_1: vtable 0x012C2EDC; 45 bytes to the ret, then int3 padding
+00f33660	28	CPersistContext_TransferableVectorOfSubComponents<CConversation>::Size	MC4_PERSIST_1: vtable 0x01301C2C; 28 bytes to the ret, then int3 padding
+00f33680	24	CPersistContext_TransferableVectorOfSubComponents<CConversation>::AreDefaultValsApplied	MC4_PERSIST_1: vtable 0x01301C2C; 24 bytes to the ret, then int3 padding
+00f336a0	38	CPersistContext_TransferableVectorOfSubComponents<CConversation>::SetDefaultValsApplied	MC4_PERSIST_1: vtable 0x01301C2C; 38 bytes to the ret, then int3 padding
+00f336d0	28	CPersistContext_TransferableVectorOfSubComponents<CConversation>::Transfer	MC4_PERSIST_1: vtable 0x01301C2C; 28 bytes to the ret, then int3 padding

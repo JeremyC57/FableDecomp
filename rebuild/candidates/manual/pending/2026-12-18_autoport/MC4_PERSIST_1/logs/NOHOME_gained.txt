@@ -1,0 +1,12 @@
+00cdd040	?size@?$vector@_NV?$allocator@_N@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00cdd070	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z	listed: unbooked, unreached
+00cdd070	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ	listed: unbooked, unreached
+00f33660	?size@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QBEIXZ	listed: unbooked, unreached
+00f33680	??A?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEAAVCConversation@@I@Z	listed: unbooked, unreached
+00f33680	?AreDefaultValsApplied@CDefClassBase@@QBE_NXZ	listed: unbooked, unreached
+00f33680	?begin@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@XZ	listed: unbooked, unreached
+00f336a0	??A?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEAAVCConversation@@I@Z	listed: unbooked, unreached
+00f336a0	?SetDefaultValsApplied@CDefClassBase@@QAEX_N@Z	listed: unbooked, unreached
+00f336a0	?begin@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@XZ	listed: unbooked, unreached
+00f336d0	??A?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEAAVCConversation@@I@Z	listed: unbooked, unreached
+00f336d0	?begin@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEPAVCConversation@@XZ	listed: unbooked, unreached
