@@ -1,0 +1,7 @@
+orphan check: 4 symbols to census (--symbols)
+orphan check: 367 landed candidate objects
+orphan check: symbol cache 367 hits, 0 compiled ($S/orphan_cache)
+  ?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared

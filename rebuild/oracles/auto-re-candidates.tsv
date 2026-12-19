@@ -10604,8 +10604,8 @@ address	name	length	bytes
 0043fe80	CBankFileAsyncData::FreeBuffer	46	568bf18b462085c074228b461c8b4e0c83c00450518bcee8c4f6ffff8b762085f6740956e86beb7b0083c4045ec3
 0048caf0	std::_Deque_base<C2DVector, std::allocator<C2DVector>>::~_Deque_base	46	568bf18b462085c074228b461c8b4e0c83c00450518bcee814fdffff8b762085f6740956e8fb1e770083c4045ec3
 009137c0	CBankFileAsyncData::FreeBuffer	46	568bf18b462085c074228b461c8b4e0c83c00450518bcee8b4feffff8b762085f6740956e82bb22e0083c4045ec3
-0041cd89	_global::SetMember_dword0x64_0041cd89	10	8b442404894164c20400
-0041cf40	_global::GetMember_float0xc4_0041cf40	7	d981c4000000c3
+0041cd89	NUISystem::CManager::SetDefinitionManager	10	8b442404894164c20400
+0041cf40	NUISystem::CManager::GetDescriptionScrollingOffset	7	d981c4000000c3
 0042d970	CResource::CanAbortResourceLoad	5	32c0c20400
 0042da30	CDefClassBase::AddSubDef	3	c20c00
 0042da90	CDefClassBase::Validate	3	c20800
@@ -10633,7 +10633,7 @@ address	name	length	bytes
 00b90090	CEnginePrimitiveManagerOcclusionBase::GetSilhouetteColour	5	32c0c20800
 004167c8	CMainGameComponent::GetCurrentWorldFrame	5	e9a3700800
 004194b5	CCountedPointer<CGraphicDataBank>::~CCountedPointer	5	e94efcffff
-0041cf33	_global::SetMember_dword0xc4_0041cf33	13	8b4424048981c4000000c20400
+0041cf33	NUISystem::CManager::SetDescriptionScrollingOffset	13	8b4424048981c4000000c20400
 00429c53	CCountedPointer<NUISystem::CComponent>::~CCountedPointer	5	e986f5ffff
 00429d8e	CCountedPointer<NUISystem::CList>::~CCountedPointer	5	e9f5f4ffff
 0043368d	CStartupDefinitionManager::Get	6	a160873b01c3
@@ -10932,7 +10932,7 @@ address	name	length	bytes
 0042bec0	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	20	568bf18d4e0ce85aedffff8d4e045ee951edffff
 0041c7a0	std::_List_iterator_base::_M_incr	7	8b018b108911c3
 0041c7b0	std::_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>_>::operator--	8	8b018b50048911c3
-0041cf1f	_global::SetMember_byte0xc8_0041cf1f	13	8a4424048881c8000000c20400
+0041cf1f	NUISystem::CManager::SetDescriptionScrollingToMax	13	8a4424048881c8000000c20400
 0042d930	CIVCountedPointeeBase::Delete	11	85c974068b016a01ff10c3
 00437650	CPlayerGui::SetFlourishEffect	16	8b81200200008b4c2404894840c20400
 00437920	CPlayerGui::AddRenownChange	16	8b81a80100008b4c2404894828c20400

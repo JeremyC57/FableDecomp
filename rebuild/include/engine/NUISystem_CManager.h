@@ -21,6 +21,19 @@ enum EChange { UI_CHANGE_ACCEPT=0,UI_CHANGE_REJECT=1 };
 enum EInputType { UI_INPUT_KEYBOARD=0,UI_INPUT_XBOX=1 };
 enum EUsedKeys { UI_KEY_LEFT=0,UI_KEY_RIGHT=1,UI_KEY_DOWN=2,UI_KEY_UP=3,UI_KEY_RIGHT_STICK_DOWN=4,UI_KEY_RIGHT_STICK_UP=5,UI_KEY_A=6,UI_KEY_B=7,UI_KEY_ZOOM_IN=8,UI_KEY_ZOOM_OUT=9,UI_KEY_SPELL_LEFT=10,UI_KEY_SPELL_RIGHT=11,UI_KEY_SPELL_ASSIGN=12,UI_KEY_SPELL_UNASSIGN=13,UI_KEY_SPELL_LIST_UP=14,UI_KEY_SPELL_LIST_DOWN=15 };
 public: static NUISystem::CManager * __fastcall GetInstance();
+#ifdef FABLE_RETAIL_CMANAGER_DESCRIPTIONSCROLLING
+// Opt-in (LF1 link-first, 2026-12-19, rows 0x0041CD89 / 0x0041CF1F / 0x0041CF2C / 0x0041CF33 / 0x0041CF40): Ego_r.pdb + FableWin.pdb
+// ?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z and the four DescriptionScrolling accessors (public), out of
+// line in retail in Ego_r's order and spacing (Ego_r 0x0042D7D5 / E2 / E9 / F6 = retail 0x0041CF1F / 2C / 33 / 40). The two setters are
+// also declared under FABLE_RETAIL_CMANAGER + FABLE_RETAIL_CMANAGER_ACTION; declared here only when that branch is off. Declarations only.
+public: void SetDefinitionManager(CDefinitionManager *);                      // 0x0041CD89
+public: bool GetDescriptionScrollingToMax();                                  // 0x0041CF2C
+public: float GetDescriptionScrollingOffset();                                // 0x0041CF40
+#if !(defined(FABLE_RETAIL_CMANAGER) && defined(FABLE_RETAIL_CMANAGER_ACTION))
+public: void SetDescriptionScrollingOffset(float);                            // 0x0041CF33
+public: void SetDescriptionScrollingToMax(bool);                              // 0x0041CF1F
+#endif
+#endif
 #ifdef FABLE_RETAIL_CMANAGER_SCROLLMENU
 // Opt-in (agent DEF18, row 0x0041DA2D): Ego_r.pdb / FableWin.pdb ?ScrollMenu@CManager@NUISystem@@QAEXJ@Z (public), out of line at
 // 0x0041DA2D. Declaration only, no layout change.

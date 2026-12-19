@@ -1,0 +1,4 @@
+?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ
+?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z
+?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z
+?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z

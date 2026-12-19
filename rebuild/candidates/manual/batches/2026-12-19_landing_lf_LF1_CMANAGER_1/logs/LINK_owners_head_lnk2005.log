@@ -1,0 +1,1 @@
+0041cf33.obj : error LNK2005: "public: void __thiscall T::Set(int)" (?Set@T@@QAEXH@Z) already defined in 0041cd89.obj

@@ -31501,3 +31501,7 @@ address	symbol	status	leaf_given
 009a52c0	?OnPostDeviceReset@CSystemManager@@QAE_NXZ	RELOCATION_MATCH	?OnPostDeviceReset@CSystemManager@@QAE_NXZ
 00cf4ec0	?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
 00cf0d20	?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@EAEXXZ
+0041cd89	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z	RELOCATION_MATCH	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z
+0041cf1f	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z	RELOCATION_MATCH	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z
+0041cf33	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z	RELOCATION_MATCH	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z
+0041cf40	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	RELOCATION_MATCH	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ

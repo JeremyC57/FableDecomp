@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	0041cd89	split_fixable	->	agree_pdb	1	?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z
+MOVE	0041cf1f	split_fixable	->	agree_pdb	1	?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z
+MOVE	0041cf33	split_fixable	->	agree_pdb	1	?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z
+MOVE	0041cf40	split_fixable	->	agree_pdb	1	?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

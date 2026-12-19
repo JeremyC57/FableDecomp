@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0041cd89   MATCH            PASS   SetDefinitionManager
+0041cf1f   MATCH            PASS   SetDescriptionScrollingToMax
+0041cf33   MATCH            PASS   SetDescriptionScrollingOffset
+0041cf40   MATCH            PASS   GetDescriptionScrollingOffset
+
+WINS: 4
+  0041cd89 MATCH _global::?SetDefinitionManager@CManager@NUISystem@@QAEXPAVCDefinitionManager@@@Z
+  0041cf1f MATCH _global::?SetDescriptionScrollingToMax@CManager@NUISystem@@QAEX_N@Z
+  0041cf33 MATCH _global::?SetDescriptionScrollingOffset@CManager@NUISystem@@QAEXM@Z
+  0041cf40 MATCH _global::?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ
