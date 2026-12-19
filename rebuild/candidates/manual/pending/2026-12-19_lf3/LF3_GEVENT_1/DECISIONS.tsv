@@ -1,0 +1,6 @@
+address	new_symbol	basis	evidence	lane
+009f16d0	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	pdb	Ego_r.pdb + FableWin.pdb public const; MAP P1; shared header declares it at this address (NF52); landed caller 0x00434A60 binds it here	A
+009f16e0	?GetNoEvents@CGameEventPackage@@QBEKXZ	pdb	Ego_r.pdb + FableWin.pdb public const; MAP P1; shared header declares it at this address (NF52); landed caller 0x00434A60 binds it here	A
+009f1750	?GetNoPackages@CGameEventPackageSet@@QBEKXZ	pdb	Ego_r.pdb + FableWin.pdb public const; shared header FABLE_RETAIL_CGAMEEVENTPACKAGESET_ACCESSORS (native call 0x009F1750); landed caller 0x0041726D binds it here	A
+00a0d3b0	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ	pdb	Ego_r.pdb + FableWin.pdb public; declared by the shared header; landed caller 0x00446330 binds it here	A
+00a0d3c0	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	pdb	Ego_r.pdb + FableWin.pdb public const; MAP P1; declared by the shared header; landed caller 0x00446A30 binds it here	A

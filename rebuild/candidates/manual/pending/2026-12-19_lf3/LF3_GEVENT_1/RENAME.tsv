@@ -1,0 +1,6 @@
+old	new	address	note
+?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	009f16d0	the self (respell_batch)
+?DrawGetEnvironment@@YIHPBE@Z	?GetNoEvents@CGameEventPackage@@QBEKXZ	009f16e0	the self (respell_batch)
+?Get@T@@QAEHXZ	?GetNoPackages@CGameEventPackageSet@@QBEKXZ	009f1750	the self (respell_batch)
+?DrawGetEnvironment@@YIHPBE@Z	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ	00a0d3b0	the self (respell_batch)
+?GetBlankTexture@CGraphicDataBank@@QAEPAVCTexture@@W4ETextureType@@@Z	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	00a0d3c0	the self (respell_batch)

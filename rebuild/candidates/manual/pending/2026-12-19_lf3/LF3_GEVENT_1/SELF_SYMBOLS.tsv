@@ -1,0 +1,5 @@
+009f16d0	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z	MATCH	?GetEvent@CGameEventPackage@@QBEPBVCGameEvent@@K@Z
+009f16e0	?GetNoEvents@CGameEventPackage@@QBEKXZ	MATCH	?GetNoEvents@CGameEventPackage@@QBEKXZ
+009f1750	?GetNoPackages@CGameEventPackageSet@@QBEKXZ	RELOCATION_MATCH	?GetNoPackages@CGameEventPackageSet@@QBEKXZ
+00a0d3b0	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ	MATCH	?GetPriority@CProcessedInput@@QAE?AW4EGameEventPriority@@XZ
+00a0d3c0	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	MATCH	?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z
