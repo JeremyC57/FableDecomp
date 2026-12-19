@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 1 landed candidate objects
+orphan check: symbol cache 1 hits, 0 compiled ($S/orphan_cache)
+  ?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z: 0 landed objects define or reference it, 0 not cleared

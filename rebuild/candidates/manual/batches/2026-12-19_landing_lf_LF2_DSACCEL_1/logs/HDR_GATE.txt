@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0.cpp: new local class _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA (no shared header)
+NOTE	rebuild/src/compiled/00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0.cpp: new local class _GUID (no shared header)
+NOTE	rebuild/tests/00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0_test.cpp: new local class Ctx (no shared header)
+NOTE	rebuild/tests/00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0_test.cpp: new local class Desc (no shared header)
+NOTE	rebuild/tests/00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0_test.cpp: new local class G (no shared header)
+NOTE	rebuild/tests/00/c5/CDSoundAccelerationQuery_FindDeviceInterfaceCallback_00c5daa0_test.cpp: new local class Owner (no shared header)
+NOTE	rebuild/tests/00/c5/CDSoundAccelerationQuery_FindDeviceInterface_00c5db40_test.cpp: new local class _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA (no shared header)

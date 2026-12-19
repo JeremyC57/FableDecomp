@@ -23702,7 +23702,7 @@ address	symbol	status	leaf_given
 00c5d7f0	?Initialize@CAudioWaveOut@@QAE_NKK@Z	RELOCATION_MATCH	Initialize
 00c5da70	?IsWindows9x@@YA_NXZ	RELOCATION_MATCH	?IsWindows9x@@
 00c5db30	?M@C00c5db30@@QAEPAU1@XZ	MATCH	??0CFourierAnalysis@
-00c5db40	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	RELOCATION_MATCH	?FindDeviceInterface@CDSoundAccelerationQuery@@
+00c5db40	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	RELOCATION_MATCH	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z
 00c5dc60	?OpenDeviceRegistryKey@CDSoundAccelerationQuery@@QAEPAUHKEY__@@PBD@Z	RELOCATION_MATCH	?OpenDeviceRegistryKey@CDSoundAccelerationQuery@@
 00c5e050	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	RELOCATION_MATCH	SetProperty
 00c5e130	?CloseHandle_00c5e130@CHandleOwner_00c5e130@@QAEXXZ	RELOCATION_MATCH	void CloseHandle_00c5e130
@@ -31496,3 +31496,4 @@ address	symbol	status	leaf_given
 0065700a	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
 0064fa0f	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	RELOCATION_MATCH	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z
 00401374		LIBRARY_MATCH	__matherr
+00c5daa0	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	RELOCATION_MATCH	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z

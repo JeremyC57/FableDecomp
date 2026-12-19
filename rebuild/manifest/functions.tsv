@@ -58924,3 +58924,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a5fb70	CCountedPointer<CJoystick>::DeleteData	CCountedPointer<CJoystick>	unknown	undefined	0		0			discovered	function_partition							
 00d4c720	NScript::CQ_GuildTrainingScript::CSkillApprentice::Main	NScript::CQ_GuildTrainingScript::CSkillApprentice	unknown	undefined	0		0			discovered	function_partition							
 0065700a	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>::DeleteData	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>	unknown	undefined	0		0			discovered	function_partition							
+00c5daa0	CDSoundAccelerationQuery::FindDeviceInterfaceCallback	CDSoundAccelerationQuery	unknown	undefined	0		0			discovered	function_partition							

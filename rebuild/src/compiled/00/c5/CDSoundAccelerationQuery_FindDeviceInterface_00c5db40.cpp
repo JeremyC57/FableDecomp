@@ -1,5 +1,5 @@
 // CDSoundAccelerationQuery::FindDeviceInterface(const _GUID* deviceGuid) -- load dsound.dll by hand, create the DirectSoundPrivate property set through its class factory and enumerate the render devices (DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A) so the callback copies the matching device's driver interface path into this object; any failure empties the path
-// Leaf: ?FindDeviceInterface@CDSoundAccelerationQuery@@
+// Leaf: ?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5DB40, 261 bytes, thiscall, `ret 4`; /GS frame (cookie 0x0139C8A8, check 0x00BFE9F9).
 // Caller: the DirectSound acceleration probe 0x00C5DD70 (the same object, built on the stack of 0x00C3FB4C by the empty
@@ -13,6 +13,9 @@
 // Name: descriptive (libpk / GameCODA: no PDB or RTTI); the classic DirectSoundPrivate device-description recipe.
 // Shape: the failure arms only empty the path (no early return: retail carries on with the null handles); the enumeration
 //   context {device GUID, owner} and the {callback, context} property data are frame locals.
+// Model (kit LF2_DSACCEL_1): the shared engine/CDSoundAccelerationQuery.h (FABLE_RETAIL_CDSOUNDACCELERATIONQUERY_DEVICEINTERFACE: this member,
+//   the callback and the enumeration context; was a local class model). The callback's parameter is dsound.h's tag
+//   _DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA, the spelling the landed twin dsEnumDevices 0x00C5E220 uses (was the typedef name).
 struct _GUID {
     unsigned long  Data1;
     unsigned short Data2;
@@ -54,33 +57,23 @@ typedef long (__stdcall* LPFNGETCLASSOBJECT)(const _GUID& rclsid, const _GUID& r
 
 enum { DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A = 7 };
 
-struct DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA;
-typedef int (__stdcall* LPFNDIRECTSOUNDDEVICEENUMERATECALLBACKA)(DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);
+#define FABLE_RETAIL_CDSOUNDACCELERATIONQUERY_DEVICEINTERFACE
+#include "engine/CDSoundAccelerationQuery.h"
+typedef int (__stdcall* LPFNDIRECTSOUNDDEVICEENUMERATECALLBACKA)(_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);
 struct DSPROPERTY_DIRECTSOUNDDEVICE_ENUMERATE_A_DATA {
     LPFNDIRECTSOUNDDEVICEENUMERATECALLBACKA Callback;
     void*                                   Context;
-};
-
-class CDSoundAccelerationQuery {
-public:
-    char m_interfacePath[0x104];                         // +0x000 the device's driver interface path, empty when unknown
-    struct SEnumContext {
-        _GUID                     DeviceGuid;            // the requested device (all zero: the first render device)
-        CDSoundAccelerationQuery* Owner;
-    };
-    static int __stdcall FindDeviceInterfaceCallback(DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context);   // 0x00C5DAA0
-    void FindDeviceInterface(const _GUID* deviceGuid);
 };
 
 void CDSoundAccelerationQuery::FindDeviceInterface(const _GUID* deviceGuid)
 {
     void* module = LoadLibraryA("dsound.dll");
     if (!module)
-        m_interfacePath[0] = 0;
+        m_deviceInterfacePath[0] = 0;
     LPFNGETCLASSOBJECT getClassObject = (LPFNGETCLASSOBJECT)GetProcAddress(module, "DllGetClassObject");
     if (!getClassObject) {
         FreeLibrary(module);
-        m_interfacePath[0] = 0;
+        m_deviceInterfacePath[0] = 0;
     }
     IClassFactory* factory;
     getClassObject(CLSID_DirectSoundPrivate, IID_IClassFactory, (void**)&factory);
@@ -88,7 +81,7 @@ void CDSoundAccelerationQuery::FindDeviceInterface(const _GUID* deviceGuid)
     if (factory->CreateInstance(0, IID_IKsPropertySet, (void**)&propertySet) != 0) {
         factory->Release();
         FreeLibrary(module);
-        m_interfacePath[0] = 0;
+        m_deviceInterfacePath[0] = 0;
     }
     if (!deviceGuid)
         deviceGuid = &__uuidof(0);

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c5daa0   RELOCATION_MATCH PASS   FindDeviceInterfaceCallback
+00c5db40   RELOCATION_MATCH PASS   FindDeviceInterface
+
+WINS: 2
+  00c5daa0 RELOCATION_MATCH CDSoundAccelerationQuery::?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z
+  00c5db40 RELOCATION_MATCH CDSoundAccelerationQuery::?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z
