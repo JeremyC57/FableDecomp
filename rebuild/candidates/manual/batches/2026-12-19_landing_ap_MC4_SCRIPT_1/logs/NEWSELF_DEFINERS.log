@@ -1,0 +1,14 @@
+orphan check: 11 symbols to census (--symbols)
+orphan check: 4436 landed candidate objects
+orphan check: symbol cache 4435 hits, 1 compiled ($S/orphan_cache)
+  ??_9@$B7AE: 161 landed objects define or reference it, 161 not cleared
+  ?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ: 278 landed objects define or reference it, 278 not cleared
+  ?GetEntityScriptName@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@UBEABVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetEntityScriptName@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@UBEABVCCharString@@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnInterrupted@CActiveEntityScriptBase@@UAEXXZ: 88 landed objects define or reference it, 88 not cleared
+  ?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPersist@CFlick@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPersist@CNeedle@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPersist@CRoth@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared

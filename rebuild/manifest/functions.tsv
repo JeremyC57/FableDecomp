@@ -58866,3 +58866,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055a740	NUISystem::CDraggable::OnUnhovered	NUISystem::CDraggable	unknown	undefined	0		0			discovered	function_partition							
 0055a7c0	NUISystem::CDraggable::UpdateMouseCursor	NUISystem::CDraggable	unknown	undefined	0		0			discovered	function_partition							
 0055a660	NUISystem::CDraggable::OnLeftUnclicked	NUISystem::CDraggable	unknown	undefined	0		0			discovered	function_partition							
+00cdd440	NScript::CQ_SunnyvaleMasterScript::vcall{8}	NScript::CQ_SunnyvaleMasterScript	unknown	undefined	0		0			discovered	function_partition							
+00cdf130	NScript::CIsThingAlive::Clone	NScript::CIsThingAlive	unknown	undefined	0		0			discovered	function_partition							
+00ce10a0	CActiveEntityScriptBase::OnInterrupted	CActiveEntityScriptBase	unknown	undefined	0		0			discovered	function_partition							
+00d04760	CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>::GetEntityScriptName	CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>	unknown	undefined	0		0			discovered	function_partition							
+00d2c130	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>::GetEntityScriptName	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>	unknown	undefined	0		0			discovered	function_partition							
+00f21660	NScript::CQ_ArenaScript::CRoth::OnPersist	NScript::CQ_ArenaScript::CRoth	unknown	undefined	0		0			discovered	function_partition							
+00f216c0	NScript::CQ_ArenaScript::CFlick::OnPersist	NScript::CQ_ArenaScript::CFlick	unknown	undefined	0		0			discovered	function_partition							
+00f21720	NScript::CQ_ArenaScript::CNeedle::OnPersist	NScript::CQ_ArenaScript::CNeedle	unknown	undefined	0		0			discovered	function_partition							
+00f21780	NScript::CQ_ArenaScript::CShadow::OnPersist	NScript::CQ_ArenaScript::CShadow	unknown	undefined	0		0			discovered	function_partition							
+00f217e0	NScript::CQ_ArenaScript::CArenaCellDoorGuard::OnPersist	NScript::CQ_ArenaScript::CArenaCellDoorGuard	unknown	undefined	0		0			discovered	function_partition							
+00f21830	NScript::CQ_ArenaScript::CArenaCellDoorGuard2::OnPersist	NScript::CQ_ArenaScript::CArenaCellDoorGuard2	unknown	undefined	0		0			discovered	function_partition							

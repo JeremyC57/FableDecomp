@@ -1,0 +1,3 @@
+# leaf ?OnInterrupted@CActiveEntityScriptBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCEntityScriptBase@@@@QBEPAVCEntityScriptBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCEntityScriptBase@@@@QBEPAVCEntityScriptBase@@XZ

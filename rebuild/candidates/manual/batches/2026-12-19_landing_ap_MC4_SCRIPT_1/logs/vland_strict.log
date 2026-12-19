@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00cdd440   WARN STANDIN_LEAF ??_9@$B7AE (catalog NScript::CQ_SunnyvaleMasterScript::vcall{8}; names another function)
+00cdd440   MATCH            PASS   vcall{8}
+00cdf130   RELOCATION_MATCH PASS   Clone
+00ce10a0   MATCH            PASS   OnInterrupted
+00d04760   MATCH            PASS   GetEntityScriptName
+00d2c130   MATCH            PASS   GetEntityScriptName
+00f21660   RELOCATION_MATCH PASS   OnPersist
+00f216c0   RELOCATION_MATCH PASS   OnPersist
+00f21720   RELOCATION_MATCH PASS   OnPersist
+00f21780   RELOCATION_MATCH PASS   OnPersist
+00f217e0   RELOCATION_MATCH PASS   OnPersist
+00f21830   RELOCATION_MATCH PASS   OnPersist
+
+WINS: 11
+  00cdd440 MATCH NScript::CQ_SunnyvaleMasterScript::??_9@$B7AE
+  00cdf130 RELOCATION_MATCH NScript::CIsThingAlive::?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+  00ce10a0 MATCH CActiveEntityScriptBase::?OnInterrupted@CActiveEntityScriptBase@@UAEXXZ
+  00d04760 MATCH CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>::?GetEntityScriptName@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@UBEABVCCharString@@XZ
+  00d2c130 MATCH CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>::?GetEntityScriptName@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@UBEABVCCharString@@XZ
+  00f21660 RELOCATION_MATCH NScript::CQ_ArenaScript::CRoth::?OnPersist@CRoth@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00f216c0 RELOCATION_MATCH NScript::CQ_ArenaScript::CFlick::?OnPersist@CFlick@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00f21720 RELOCATION_MATCH NScript::CQ_ArenaScript::CNeedle::?OnPersist@CNeedle@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00f21780 RELOCATION_MATCH NScript::CQ_ArenaScript::CShadow::?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00f217e0 RELOCATION_MATCH NScript::CQ_ArenaScript::CArenaCellDoorGuard::?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00f21830 RELOCATION_MATCH NScript::CQ_ArenaScript::CArenaCellDoorGuard2::?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z

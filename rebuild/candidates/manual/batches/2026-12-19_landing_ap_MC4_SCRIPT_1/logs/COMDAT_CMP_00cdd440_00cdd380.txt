@@ -1,0 +1,10 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	409e109b68ee72575dd577ee7d019455982a666a	409e109b68ee72575dd577ee7d019455982a666a	same
+relocs	4	4	same
+  reloc	+1f	type 20	??3@YAXPAX@Z
+  reloc	+38	type 20	??1CCharString@@QAE@XZ
+  reloc	+40	type 20	??1CCharString@@QAE@XZ
+  reloc	+48	type 20	??1CSuspendableProcessMicrothread@@MAE@XZ
+IDENTICAL

@@ -1,0 +1,2 @@
+00cdd440 pk debt (EXTRA_RULES 2026-11-24): ??1CSpawnedFuncBase@@UAE@XZ @ 00cdd4c0 object-identical to landed 00cdd380's copy
+00cdf130 pk debt (EXTRA_RULES 2026-11-24): ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z @ 006e7bd0 object-identical to landed 00d01630's copy

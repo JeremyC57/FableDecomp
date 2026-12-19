@@ -416374,6 +416374,83 @@ $catalog = @(
         TestSource = '00/55/NUISystemCDraggable_OnLeftUnclicked_0055a660_test.cpp'
         PassPattern = '0055a660_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cdd440'
+        Module = 'NScript::CQ_SunnyvaleMasterScript'
+        Source = '00/cd/NScriptCQSunnyvaleMasterScript_vcall8_00cdd440.cpp'
+        TestSource = '00/cd/NScriptCQSunnyvaleMasterScript_vcall8_00cdd440_test.cpp'
+        PassPattern = '00cdd440_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cdf130'
+        Module = 'NScript::CIsThingAlive'
+        Source = '00/cd/NScriptCIsThingAlive_Clone_00cdf130.cpp'
+        TestSource = '00/cd/NScriptCIsThingAlive_Clone_00cdf130_test.cpp'
+        PassPattern = '00cdf130_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ce10a0'
+        Module = 'CActiveEntityScriptBase'
+        Source = '00/ce/CActiveEntityScriptBase_OnInterrupted_00ce10a0.cpp'
+        TestSource = '00/ce/CActiveEntityScriptBase_OnInterrupted_00ce10a0_test.cpp'
+        PassPattern = '00ce10a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d04760'
+        Module = 'CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>'
+        Source = '00/d0/CEntityScriptBindingNScriptCQBanditCampBossBattleScript_GetEntityScriptName_00d04760.cpp'
+        TestSource = '00/d0/CEntityScriptBindingNScriptCQBanditCampBossBattleScript_GetEntityScriptName_00d04760_test.cpp'
+        PassPattern = '00d04760_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d2c130'
+        Module = 'CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>'
+        Source = '00/d2/CEntityScriptBindingNScriptCQEndGameFocalSitesScript_GetEntityScriptName_00d2c130.cpp'
+        TestSource = '00/d2/CEntityScriptBindingNScriptCQEndGameFocalSitesScript_GetEntityScriptName_00d2c130_test.cpp'
+        PassPattern = '00d2c130_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f21660'
+        Module = 'NScript::CQ_ArenaScript::CRoth'
+        Source = '00/f2/NScriptCQArenaScriptCRoth_OnPersist_00f21660.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCRoth_OnPersist_00f21660_test.cpp'
+        PassPattern = '00f21660_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f216c0'
+        Module = 'NScript::CQ_ArenaScript::CFlick'
+        Source = '00/f2/NScriptCQArenaScriptCFlick_OnPersist_00f216c0.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCFlick_OnPersist_00f216c0_test.cpp'
+        PassPattern = '00f216c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f21720'
+        Module = 'NScript::CQ_ArenaScript::CNeedle'
+        Source = '00/f2/NScriptCQArenaScriptCNeedle_OnPersist_00f21720.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCNeedle_OnPersist_00f21720_test.cpp'
+        PassPattern = '00f21720_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f21780'
+        Module = 'NScript::CQ_ArenaScript::CShadow'
+        Source = '00/f2/NScriptCQArenaScriptCShadow_OnPersist_00f21780.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCShadow_OnPersist_00f21780_test.cpp'
+        PassPattern = '00f21780_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f217e0'
+        Module = 'NScript::CQ_ArenaScript::CArenaCellDoorGuard'
+        Source = '00/f2/NScriptCQArenaScriptCArenaCellDoorGuard_OnPersist_00f217e0.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCArenaCellDoorGuard_OnPersist_00f217e0_test.cpp'
+        PassPattern = '00f217e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f21830'
+        Module = 'NScript::CQ_ArenaScript::CArenaCellDoorGuard2'
+        Source = '00/f2/NScriptCQArenaScriptCArenaCellDoorGuard2_OnPersist_00f21830.cpp'
+        TestSource = '00/f2/NScriptCQArenaScriptCArenaCellDoorGuard2_OnPersist_00f21830_test.cpp'
+        PassPattern = '00f21830_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

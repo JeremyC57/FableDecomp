@@ -738,3 +738,14 @@ address	module	name	length	evidence
 0055a740	NUISystem::CDraggable	OnUnhovered	125	MC3_SLOTS_3: slot 144 of vtable 0x0124BA94; 125 bytes to the ret / jmp, then padding or the next start
 0055a7c0	NUISystem::CDraggable	UpdateMouseCursor	201	MC3_SLOTS_3: slot 153 of vtable 0x0124BA94; 201 bytes to the ret / jmp, then padding or the next start
 0055a660	NUISystem::CDraggable	OnLeftUnclicked	224	MC3_SLOTS_3: slot 147 of vtable 0x0124BA94; 224 bytes to the ret / jmp, then padding or the next start
+00cdd440	NScript::CQ_SunnyvaleMasterScript	vcall{8}	5	MC4_SCRIPT_1: 5 bytes to the ret / jmp, then padding to the next start
+00cdf130	NScript::CIsThingAlive	Clone	48	MC4_SCRIPT_1: 48 bytes to the ret / jmp, then padding to the next start
+00ce10a0	CActiveEntityScriptBase	OnInterrupted	13	MC4_SCRIPT_1: 13 bytes to the ret / jmp, then padding to the next start
+00d04760	CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>	GetEntityScriptName	4	MC4_SCRIPT_1: 4 bytes to the ret / jmp, then padding to the next start
+00d2c130	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>	GetEntityScriptName	4	MC4_SCRIPT_1: 4 bytes to the ret / jmp, then padding to the next start
+00f21660	NScript::CQ_ArenaScript::CRoth	OnPersist	96	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f216c0	NScript::CQ_ArenaScript::CFlick	OnPersist	96	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f21720	NScript::CQ_ArenaScript::CNeedle	OnPersist	96	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f21780	NScript::CQ_ArenaScript::CShadow	OnPersist	96	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f217e0	NScript::CQ_ArenaScript::CArenaCellDoorGuard	OnPersist	67	MC4_SCRIPT_1: 67 bytes to the ret / jmp, then padding to the next start
+00f21830	NScript::CQ_ArenaScript::CArenaCellDoorGuard2	OnPersist	67	MC4_SCRIPT_1: 67 bytes to the ret / jmp, then padding to the next start

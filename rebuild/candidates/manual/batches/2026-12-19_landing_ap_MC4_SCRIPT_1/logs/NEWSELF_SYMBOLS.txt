@@ -1,0 +1,11 @@
+??_9@$B7AE
+?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+?GetEntityScriptName@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@UBEABVCCharString@@XZ
+?GetEntityScriptName@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@UBEABVCCharString@@XZ
+?OnInterrupted@CActiveEntityScriptBase@@UAEXXZ
+?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+?OnPersist@CFlick@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+?OnPersist@CNeedle@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+?OnPersist@CRoth@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z

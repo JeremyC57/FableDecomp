@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00cdf130	-	->	agree_pdb	1	?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ
+MOVE	00ce10a0	-	->	agree_pdb	1	?OnInterrupted@CActiveEntityScriptBase@@UAEXXZ
+MOVE	00d04760	-	->	agree_pdb	1	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@UBEABVCCharString@@XZ
+MOVE	00d2c130	-	->	agree_pdb	1	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@UBEABVCCharString@@XZ
+MOVE	00f21660	-	->	agree_pdb	1	?OnPersist@CRoth@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+MOVE	00f216c0	-	->	agree_pdb	1	?OnPersist@CFlick@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+MOVE	00f21720	-	->	agree_pdb	1	?OnPersist@CNeedle@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+MOVE	00f21780	-	->	agree_pdb	1	?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+MOVE	00f217e0	-	->	agree_pdb	1	?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+MOVE	00f21830	-	->	agree_pdb	1	?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,12 @@
+address	name	evidence
+00cdd440	NScript::CQ_SunnyvaleMasterScript::vcall{8}	MC4_SCRIPT_1: compiler vcall thunk ??_9@$B7AE (`mov eax,[ecx]; jmp [eax+8]`), member-pointer value of every CSpawnedFunc<T> registration of &T::Main (slot 2); reloc_bindings already binds it; Option S thin row of RegisterMain 0x00CDD380
+00cdf130	NScript::CIsThingAlive::Clone	MC4_SCRIPT_1: Ego_r ?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ; slot 1 of the CIsThingAlive vtable
+00ce10a0	CActiveEntityScriptBase::OnInterrupted	MC4_SCRIPT_1: Ego_r ?OnInterrupted@CActiveEntityScriptBase@@UAEXXZ; slot of the CActiveEntityScriptBase vtable 0x012C3594 after OnPredicateFail 0x00CE1090
+00d04760	CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>::GetEntityScriptName	MC4_SCRIPT_1: FableWin ?GetEntityScriptName@?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@UBEABVCCharString@@XZ (one PDB)
+00d2c130	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>::GetEntityScriptName	MC4_SCRIPT_1: FableWin ?GetEntityScriptName@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@UBEABVCCharString@@XZ (one PDB)
+00f21660	NScript::CQ_ArenaScript::CRoth::OnPersist	MC4_SCRIPT_1: FableWin ?OnPersist@CRoth@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z (one PDB)
+00f216c0	NScript::CQ_ArenaScript::CFlick::OnPersist	MC4_SCRIPT_1: FableWin ?OnPersist@CFlick@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z (one PDB)
+00f21720	NScript::CQ_ArenaScript::CNeedle::OnPersist	MC4_SCRIPT_1: FableWin ?OnPersist@CNeedle@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z (one PDB)
+00f21780	NScript::CQ_ArenaScript::CShadow::OnPersist	MC4_SCRIPT_1: FableWin ?OnPersist@CShadow@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z (one PDB)
+00f217e0	NScript::CQ_ArenaScript::CArenaCellDoorGuard::OnPersist	MC4_SCRIPT_1: FableWin ?OnPersist@CArenaCellDoorGuard@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z (one PDB)
+00f21830	NScript::CQ_ArenaScript::CArenaCellDoorGuard2::OnPersist	MC4_SCRIPT_1: FableWin ?OnPersist@CArenaCellDoorGuard2@CQ_ArenaScript@NScript@@EAEXAAVCPersistContext@@@Z (one PDB)
