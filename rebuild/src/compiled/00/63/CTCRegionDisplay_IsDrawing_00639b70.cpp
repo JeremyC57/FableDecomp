@@ -1,34 +1,21 @@
-// CTCRegionDisplay::IsDrawing() -- TRUE while the region name is visible: alpha above zero and a non-empty current area name
+// CTCRegionDisplay::IsDrawing() const -- TRUE while the region name is visible: alpha above zero and a non-empty current area name
+// Leaf: ?IsDrawing@CTCRegionDisplay@@QBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00639B70, length 33 bytes.
 // Callees: CWideString::operator!=(const wchar_t*) const @ 0x0099B150 (on CurrentAreaName, `add ecx,0Ch`), with the pooled
 // empty wide literal L"" @ 0x0122D70C.
-// Shape: `cmp`-free `test eax,eax ; jle` on the signed alpha, the string compare's bool tested with `test al,al ; je`, and a
-// `long` (BOOL) result on two separate exits (`mov eax,1 ; ret` / `xor eax,eax ; ret`): `if (a && b) return 1; return 0;`.
-// Layout = Ego_r.pdb CTCRegionDisplay (0x28): CurrentAreaName (CWideString) +0x0c, CurrentAreaNameExtra +0x10,
-// FrameNameChanged +0x14, CurrentAlpha +0x18, LastAlpha +0x1c, DisplayTime +0x20, TimeOut / InfoDisplay / UpdateWhilePaused
-// +0x24..+0x26. No engine header; modelled locally (wchar_t is the era typedef from <stddef.h>).
-#include <stddef.h>
-
-class CWideString { public:
-    void* m_pData;
-    bool operator!=(const wchar_t* text) const;             // 0x0099B150
-};
-
-class CTCRegionDisplay { public:
-    virtual void v00();
-    void*       ParentThing;                                // +0x04 (CTCBase)
-    bool        ToBeRemoved;                                // +0x08
-    bool        IsInGlobalUpdateTCs;                        // +0x09
-    CWideString CurrentAreaName;                            // +0x0c
-    CWideString CurrentAreaNameExtra;                       // +0x10
-    long        FrameNameChanged;                           // +0x14
-    long        CurrentAlpha;                               // +0x18
-    long IsDrawing() const;
-};
-
-long CTCRegionDisplay::IsDrawing() const
-{
-    if (CurrentAlpha > 0 && CurrentAreaName != L"")
-        return 1;
-    return 0;
+// Name (LF4 link-first, 2026-12-19): Ego_r.pdb 0x00597370 + FableWin.pdb 0x01F70400 ?IsDrawing@CTCRegionDisplay@@QBE_NXZ (bool), the spelling
+//   the retail caller NPlayerGui::CDrawMiniMap::Draw 0x00648820 binds at 0x00639B70; was the same member with a made-up `long` result.
+// Form: the in-class body of engine/CTCRegionDisplay.h (FABLE_RETAIL_REGION_DRAW_PASS29 branch, as the landed caller GlobalDraw 0x00639E40
+//   includes it), emitted here as a pick-any COMDAT by the address-taking scaffolding helper (EXTRA_RULES "A caller copy identical to a
+//   NODUPLICATES home", the r16 / 0x008C3510 form). 0x00639E40 emits the same copy (comdat_cmp IDENTICAL: bytes, L"" and operator!= relocations).
+#define FABLE_RETAIL_REGION_DRAW_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCREGIONDISPLAY
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCRegionDisplay.h"
+namespace {   // Fidelity: scaffolding, not retail (emits the inline member's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CTCRegionDisplay::*IsDrawingPtr)() const;
+IsDrawingPtr AddressOfIsDrawing() { return &CTCRegionDisplay::IsDrawing; }
 }

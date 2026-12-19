@@ -2043,7 +2043,7 @@ address	symbol	status	leaf_given
 0048d890	?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z
 0048d8b0	?Reset@?$CCountedPointer@VCHeroLogBook@@@@QAEXPAVCHeroLogBook@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCHeroLogBook@@@@QAEXPAVCHeroLogBook@@@Z
 0048d940	?GFFloatToLongFloor@@YIJM@Z	MATCH	GFFloatToLongFloor
-0048da30	?IsOpen@CFadeInFadeOutBase_Methods@@QAEJXZ	MATCH	IsOpen
+0048da30	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	MATCH	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ
 0048da62	?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z	RELOCATION_MATCH	GetStringWidth
 0048db08	?Get@T@@QAEDXZ	MATCH	sub_0048db08
 0048db13	?IsPerformingRegionLoad@CWorld@@QBE_NXZ	MATCH	IsPerformingRegionLoad@CWorld
@@ -6599,7 +6599,7 @@ address	symbol	status	leaf_given
 006398b0	??0CTCRegionDisplay@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCRegionDisplay
 00639930	?FinishShowingRegionName@CTCRegionDisplay@@QAEXXZ	RELOCATION_MATCH	FinishShowingRegionName
 00639a90	?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCWideString@@M_N11@Z	RELOCATION_MATCH	SetCurrentAreaName
-00639b70	?IsDrawing@CTCRegionDisplay@@QBEJXZ	RELOCATION_MATCH	IsDrawing
+00639b70	?IsDrawing@CTCRegionDisplay@@QBE_NXZ	RELOCATION_MATCH	?IsDrawing@CTCRegionDisplay@@QBE_NXZ
 00639ba0	?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z	RELOCATION_MATCH	SetCurrentAreaName
 0063a200	?GetClassTypeName@CTCRegionDisplay@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCRegionDisplay@@UBE?AVCCharString@@XZ
 0063a230	??_GCTCRegionDisplay@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCRegionDisplay

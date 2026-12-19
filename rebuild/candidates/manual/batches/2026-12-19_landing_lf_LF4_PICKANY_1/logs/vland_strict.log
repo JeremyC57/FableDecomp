@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0048da30   MATCH            PASS   IsOpen
+
+WINS: 1
+  0048da30 MATCH CFadeInFadeOutBase::?IsOpen@CFadeInFadeOutBase@@QBE_NXZ
