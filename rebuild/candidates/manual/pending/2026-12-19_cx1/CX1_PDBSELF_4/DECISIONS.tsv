@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00406df0	?Release@CUserProfileManager@@SIXXZ	pdb	Ego_r.pdb 0x00405E00 + FableWin.pdb 0x0187A860; address order: retail ClampResolution 0x00406D90, this row, CreateSaveGame 0x00406E30 = Ego_r 0x00405DA0, 0x00405E00, 0x00405E40; the body drops the class's static counted pointer 0x013B7D4C	CODEX

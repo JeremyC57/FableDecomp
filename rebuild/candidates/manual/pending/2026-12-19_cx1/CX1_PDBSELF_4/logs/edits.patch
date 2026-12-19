@@ -1,0 +1,73 @@
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+index 5e998c4751..c23644c551 100644
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -100,6 +100,12 @@ public:
+     unsigned char _pad_tut_d8[0x140-0xd8];
+ #endif
+     static CUserProfileManager& __fastcall Get();                         // 0x0040D2A0
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
++    // Opt-in (CX1, row 0x00406DF0): Ego_r.pdb 0x00405E00 / FableWin.pdb ?Release@CUserProfileManager@@SIXXZ (static __fastcall, no arguments), out
++    // of line in retail at 0x00406DF0 (drops the static counted pointer 0x013B7D4C; between ClampResolution 0x00406D90 and CreateSaveGame
++    // 0x00406E30, as in Ego_r). Declaration only.
++    static void __fastcall Release();                                     // 0x00406DF0
++#endif
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
+     // NF235 opt-in (2026-11-22, q12656; row 0x00496070 ~ the CFrontendGameComponent ctor, which expands CFrontendGameComponent::LoadProfile
+     // 0x00494410): Ego_r.pdb + FableWin.pdb ?GetDefaultProfileName@CUserProfileManager@@QBE?AVCWideString@@XZ (0x004065D0) and
+diff --git a/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp b/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp
+index bb311c86d4..93684f478b 100644
+--- a/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp
++++ b/rebuild/src/compiled/00/40/global_GFUninitialise_00401b80.cpp
+@@ -41,14 +41,15 @@ extern CGame GGame;                               // 0x013B83D0 (Ego_r / FableWi
+ extern CBankFileManager g_BankFileManager;        // 0x013CA79C
+ extern CThreadedFileManager g_ThreadedFileManager;   // 0x013BC870
+ 
+-void __fastcall FileInstallerSingletonRelease();              // 0x00406DF0
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
++#include "engine/CUserProfileManager.h"                     // CX1: 0x00406DF0 is Ego_r.pdb / FableWin.pdb ?Release@CUserProfileManager@@SIXXZ
+ CSystemManager* __fastcall GFGetSystemManager();             // 0x009A4EC0
+ void __fastcall UninitializeStreamingFontTextureCache();     // 0x009A1660
+ 
+ void __cdecl GFUninitialise()
+ {
+     GGame.Uninitialise();
+-    FileInstallerSingletonRelease();
++    CUserProfileManager::Release();
+     g_BankFileManager.Close();
+     GFGetSystemManager()->Uninitialise();
+     g_ThreadedFileManager.Uninitialise();
+diff --git a/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp b/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp
+index 85edaa87af..fe6157e273 100644
+--- a/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp
++++ b/rebuild/src/compiled/00/40/global_Release013b7d4c_00406df0.cpp
+@@ -1,4 +1,5 @@
+-// Release_013b7d4c() -- drops the static counted pointer @ 0x013B7D4C: Reset(0) inlined
++// Leaf: ?Release@CUserProfileManager@@SIXXZ
++// CUserProfileManager::Release() -- drops the static counted pointer @ 0x013B7D4C: Reset(0) inlined
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00406DF0, oracle length 57 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,7 +9,12 @@
+ // inlined Reset(0) decrements the block, destroys the object through the block's function pointer
+ // and frees the block (operator delete @ 0x00BFE9BC) on the last reference, then nulls both
+ // fields (the "adopt new object" half folds away for a null argument). One of 25 bodies.
++// Name (CX1, link-first group 1): Ego_r.pdb 0x00405E00 + FableWin.pdb 0x0187A860 ?Release@CUserProfileManager@@SIXXZ; the retail run
++//   ClampResolution 0x00406D90, this row, CreateSaveGame 0x00406E30 is the Ego_r run 0x00405DA0, 0x00405E00, 0x00405E40. Declared by the
++//   shared engine/CUserProfileManager.h (opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE); the pointer model below is the row's own.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_RELEASE
++#include "engine/CUserProfileManager.h"
+ struct SCountBlock {
+     long m_references;
+     void (__fastcall* m_pfnDestroy)(void*);
+@@ -34,7 +40,7 @@ struct CCountedPointerStatic {
+ 
+ extern CCountedPointerStatic g_pointer_013b7d4c;   // 0x013B7D4C
+ 
+-void Release_013b7d4c()
++void CUserProfileManager::Release()
+ {
+     g_pointer_013b7d4c.Reset(0);
+ }
+\ No newline at end of file
