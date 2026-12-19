@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00d3e2e0   RELOCATION_MATCH PASS   Main
+00d4a270   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00d3e2e0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest::?Main@CApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@EAEXXZ
+  00d4a270 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CCombatApprentice::?Main@CCombatApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ

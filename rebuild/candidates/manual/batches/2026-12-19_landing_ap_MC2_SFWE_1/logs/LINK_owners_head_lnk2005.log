@@ -1,0 +1,4 @@
+00d55e90.obj : error LNK2005: "public: virtual void __thiscall CScriptThing::SetFriendsWithEverythingFlag(bool)" (?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z) already defined in 004ab060.obj
+00d3e2e0.obj : error LNK2005: "public: virtual void __thiscall CScriptThing::SetFriendsWithEverythingFlag(bool)" (?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z) already defined in 004ab060.obj
+00d4a270.obj : error LNK2005: "public: virtual void __thiscall CScriptThing::SetFriendsWithEverythingFlag(bool)" (?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z) already defined in 004ab060.obj
+00d4efe0.obj : error LNK2005: "public: virtual void __thiscall CScriptThing::SetFriendsWithEverythingFlag(bool)" (?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z) already defined in 004ab060.obj

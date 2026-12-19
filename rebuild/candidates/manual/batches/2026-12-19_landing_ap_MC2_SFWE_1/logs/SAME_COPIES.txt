@@ -1,0 +1,4 @@
+SAME	0x004AB060 selection 1 -> 2 (pickany) v 0x00D3E2E0 (pickany): ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z [comdat_cmp IDENTICAL]
+SAME	0x004AB060 selection 1 -> 2 (pickany) v 0x00D4A270 (pickany): ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z [comdat_cmp IDENTICAL]
+SAME	0x004AB060 selection 1 -> 2 (pickany) v 0x00D4EFE0 (pickany): ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z [comdat_cmp IDENTICAL]
+SAME	0x004AB060 selection 1 -> 2 (pickany) v 0x00D55E90 (pickany): ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z [comdat_cmp IDENTICAL]

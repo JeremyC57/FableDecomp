@@ -58,7 +58,8 @@ template <class T> class CCountedPointer { public:
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::~CScriptThing() {}
-inline void CScriptThing::SetFriendsWithEverythingFlag(bool on) { if (PImp.Data) PImp.Data->SetFriendsWithEverythingFlag(on); }
+// S2_SUBDEF-4 one-definition respell (MC2_SFWE_1): the body in the shape of the home row 0x004AB060 (now pick-any), so this TU's copy equals it.
+inline void CScriptThing::SetFriendsWithEverythingFlag(bool on) { CScriptThing* imp = PImp.Data; if (imp) imp->SetFriendsWithEverythingFlag(on); }
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
 class CScriptGameResourceObjectBase : public CBaseObject { public:    // vtable 0x0126008C

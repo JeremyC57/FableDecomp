@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 5420 landed candidate objects
+orphan check: symbol cache 5420 hits, 0 compiled ($S/orphan_cache)
+  ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z: 843 landed objects define or reference it, 843 not cleared

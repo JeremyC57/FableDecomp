@@ -79,7 +79,8 @@ inline bool CScriptThing::MsgIsHitBy(const CCharString& attacker) const { if (!P
 inline bool CScriptThing::MsgIsHitByWithProjectileWeapon(const CCharString& attacker, float& damage) const { if (!PImp.Data) return false; return PImp->MsgIsHitByWithProjectileWeapon(attacker, damage); }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AAD20 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
 inline bool CScriptThing::MsgIsHitBySpecialAbilityFrom(EHeroAbility ability, const CCharString& attacker) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->MsgIsHitBySpecialAbilityFrom(ability, attacker); }
-inline void CScriptThing::SetFriendsWithEverythingFlag(bool on) { if (PImp.Data) PImp.Data->SetFriendsWithEverythingFlag(on); }
+// S2_SUBDEF-4 one-definition respell (MC2_SFWE_1): the body in the shape of the home row 0x004AB060 (now pick-any), so this TU's copy equals it.
+inline void CScriptThing::SetFriendsWithEverythingFlag(bool on) { CScriptThing* imp = PImp.Data; if (imp) imp->SetFriendsWithEverythingFlag(on); }
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }

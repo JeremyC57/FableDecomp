@@ -1,0 +1,15 @@
+addr       parity           behav  name
+004ab060   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004ab060   MATCH            PASS   SetFriendsWithEverythingFlag
+00d55e90   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectBase (engine/CScriptGameResourceObjectBase.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CEntityScriptBinding (engine/CEntityScriptBinding.h)
+00d55e90   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d55e90   WARN RELOC_NAME: ??1CMovieImpPointer@@QAE@XZ -> 006e7ab0 labelled 'CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer'
+00d55e90   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  004ab060 MATCH CScriptThing::?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z
+  00d55e90 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::?Main@CQ_GuildTrainingMeleeScript@NScript@@UAEXXZ
