@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00c33170   WARN RELOC_NAME: ?Dtor_00c33120@T@@QAEXXZ -> 00c33120 labelled 'CVtable_012b4f74::~CVtable_012b4f74'
+00c33170   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b4f74::vfunc_0; generic placeholder)
+00c33170   RELOCATION_MATCH PASS   vfunc_0
+00c3c600   WARN RELOC_NAME: ?Dtor_00c3c5c0@T@@QAEXXZ -> 00c3c5c0 labelled 'CVtable_012b5860::~CVtable_012b5860'
+00c3c600   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5860::vfunc_0; generic placeholder)
+00c3c600   RELOCATION_MATCH PASS   vfunc_0
+00c3cb00   WARN RELOC_NAME: ?Dtor_00c3caa0@T@@QAEXXZ -> 00c3caa0 labelled 'CNodePool::~CNodePool'
+00c3cb00   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b586c::vfunc_0; generic placeholder)
+00c3cb00   RELOCATION_MATCH PASS   vfunc_0
+00c3cbb0   WARN RELOC_NAME: ?Dtor_00c3cb30@T@@QAEXXZ -> 00c3cb30 labelled 'CVtable_012b5868::~CVtable_012b5868'
+00c3cbb0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5870::vfunc_0; generic placeholder)
+00c3cbb0   RELOCATION_MATCH PASS   vfunc_0
+00c3e380   WARN RELOC_NAME: ?Dtor_00c3e2a0@T@@QAEXXZ -> 00c3e2a0 labelled 'CAudioPlatform::~CAudioPlatform'
+00c3e380   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5b80::vfunc_0; generic placeholder)
+00c3e380   RELOCATION_MATCH PASS   vfunc_0
+00c3e3e0   WARN RELOC_NAME: ?Dtor_00c3e3c0@T@@QAEXXZ -> 00c3e3c0 labelled '_global::SetMemberConst_00c3e3c0'
+00c3e3e0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5ba0::vfunc_0; generic placeholder)
+00c3e3e0   RELOCATION_MATCH PASS   vfunc_0
+00c3f090   WARN RELOC_NAME: ?Dtor_00c3f030@T@@QAEXXZ -> 00c3f030 labelled 'CLimitedMixBuffer::~CLimitedMixBuffer'
+00c3f090   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5be0::vfunc_0; generic placeholder)
+00c3f090   RELOCATION_MATCH PASS   vfunc_0
+00c3f690   WARN RELOC_NAME: ?Dtor_00c3f680@T@@QAEXXZ -> 00c3f680 labelled '_global::TailJmp__CParticleSet_00c3f030_00c3f680'
+00c3f690   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b5d40::vfunc_0; generic placeholder)
+00c3f690   RELOCATION_MATCH PASS   vfunc_0
+00c54780   WARN RELOC_NAME: ?Dtor_00c54110@T@@QAEXXZ -> 00c54110 labelled '_unattributed::~CScriptDefinitionManager_00c54110'
+00c54780   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b89c8::vfunc_0; generic placeholder)
+00c54780   RELOCATION_MATCH PASS   vfunc_0
+00c55820   WARN RELOC_NAME: ?Dtor_00c557f0@T@@QAEXXZ -> 00c557f0 labelled '_global::SetMemberConst_00c557f0'
+00c55820   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b8b50::vfunc_0; generic placeholder)
+00c55820   RELOCATION_MATCH PASS   vfunc_0
+00c57440   WARN RELOC_NAME: ?Dtor_00c57410@T@@QAEXXZ -> 00c57410 labelled 'CVtable_012b8e20::~CVtable_012b8e20'
+00c57440   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b8e20::vfunc_0; generic placeholder)
+00c57440   RELOCATION_MATCH PASS   vfunc_0
+00c57d60   WARN RELOC_NAME: ?Dtor_00c577b0@T@@QAEXXZ -> 00c577b0 labelled 'CVtable_012b8ed4::~CVtable_012b8ed4'
+00c57d60   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b8ed4::vfunc_0; generic placeholder)
+00c57d60   RELOCATION_MATCH PASS   vfunc_0
+00c5edf0   WARN RELOC_NAME: ?Dtor_00c5eca0@T@@QAEXXZ -> 00c5eca0 labelled 'CVtable_012b5868::CVtable_012b5868'
+00c5edf0   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b914c::vfunc_0; generic placeholder)
+00c5edf0   RELOCATION_MATCH PASS   vfunc_0
+00c5ef40   WARN RELOC_NAME: ?Dtor_00c5eef0@T@@QAEXXZ -> 00c5eef0 labelled '_unattributed::~CActionParamCountedPointer_00c5eef0'
+00c5ef40   WARN STANDIN_LEAF ?VecDel@T@@QAEPAXI@Z (catalog CVtable_012b9174::vfunc_0; generic placeholder)
+00c5ef40   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 14
+  00c33170 RELOCATION_MATCH CVtable_012b4f74::?VecDel@T@@QAEPAXI@Z
+  00c3c600 RELOCATION_MATCH CVtable_012b5860::?VecDel@T@@QAEPAXI@Z
+  00c3cb00 RELOCATION_MATCH CVtable_012b586c::?VecDel@T@@QAEPAXI@Z
+  00c3cbb0 RELOCATION_MATCH CVtable_012b5870::?VecDel@T@@QAEPAXI@Z
+  00c3e380 RELOCATION_MATCH CVtable_012b5b80::?VecDel@T@@QAEPAXI@Z
+  00c3e3e0 RELOCATION_MATCH CVtable_012b5ba0::?VecDel@T@@QAEPAXI@Z
+  00c3f090 RELOCATION_MATCH CVtable_012b5be0::?VecDel@T@@QAEPAXI@Z
+  00c3f690 RELOCATION_MATCH CVtable_012b5d40::?VecDel@T@@QAEPAXI@Z
+  00c54780 RELOCATION_MATCH CVtable_012b89c8::?VecDel@T@@QAEPAXI@Z
+  00c55820 RELOCATION_MATCH CVtable_012b8b50::?VecDel@T@@QAEPAXI@Z
+  00c57440 RELOCATION_MATCH CVtable_012b8e20::?VecDel@T@@QAEPAXI@Z
+  00c57d60 RELOCATION_MATCH CVtable_012b8ed4::?VecDel@T@@QAEPAXI@Z
+  00c5edf0 RELOCATION_MATCH CVtable_012b914c::?VecDel@T@@QAEPAXI@Z
+  00c5ef40 RELOCATION_MATCH CVtable_012b9174::?VecDel@T@@QAEPAXI@Z

@@ -1,0 +1,2 @@
+HEAD	3820 pre-existing strong-v-strong pairs on ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z, listed in HEAD_DEBT.txt, HEAD_DEBT.2.txt
+HEAD	2240 pre-existing strong-v-strong pairs on ?VecDel@T@@QAEPAXI@Z, listed in HEAD_DEBT.txt, HEAD_DEBT.2.txt

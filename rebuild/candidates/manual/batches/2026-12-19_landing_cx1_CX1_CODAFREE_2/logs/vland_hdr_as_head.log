@@ -1,0 +1,83 @@
+addr       parity           behav  name
+00c3c810   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3c810   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c331a0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c331a0 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c3c810   RELOCATION_MATCH PASS   `vector_deleting_destructor'
+00c3cfc0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3cfc0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c3cf40@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c3cf40 labelled 'CAIStateGroup_CreatureUseCoverBase::~CAIStateGroup_CreatureUseCoverBase'
+00c3cfc0   RELOCATION_MATCH PASS   vfunc_0
+00c3e4f0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3e4f0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c3e510@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c3e510 labelled '_global::SetMemberConst_00c3e510'
+00c3e4f0   RELOCATION_MATCH PASS   vfunc_0
+00c3f360   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3f360   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c3f380@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c3f380 labelled 'CScriptDefinitionManager::~CScriptDefinitionManager'
+00c3f360   RELOCATION_MATCH PASS   vfunc_0
+00c3f7d0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c3f7d0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c3f7f0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c3f7f0 labelled '_global::TailJmp__CParticleSet_00c3f030_00c3f7f0'
+00c3f7d0   RELOCATION_MATCH PASS   vfunc_0
+00c449a0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c449a0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c3d0d0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c3d0d0 labelled '_global::TailJmp__CAIStateGroup_CreatureUseCoverBase_00c3d0d0'
+00c449a0   RELOCATION_MATCH PASS   `vector_deleting_destructor'
+00c554c0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c554c0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c554e0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c554e0 labelled '_global::TailJmp__CChunkedFileChunk_00c554e0'
+00c554c0   RELOCATION_MATCH PASS   vfunc_0
+00c554f0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c554f0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c55510@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c55510 labelled '_global::TailJmp__CChunkedFileChunk_00c55510'
+00c554f0   RELOCATION_MATCH PASS   vfunc_0
+00c55520   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c55520   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c55540@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c55540 labelled '_global::TailJmp__CChunkedFileChunk_00c55540'
+00c55520   RELOCATION_MATCH PASS   vfunc_0
+00c55550   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c55550   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c55570@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c55570 labelled '_global::TailJmp__CChunkedFileChunk_00c55570'
+00c55550   RELOCATION_MATCH PASS   vfunc_0
+00c55580   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c55580   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c555a0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c555a0 labelled '_global::TailJmp__CChunkedFileChunk_00c555a0'
+00c55580   RELOCATION_MATCH PASS   vfunc_0
+00c555b0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c555b0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c555d0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c555d0 labelled '_global::TailJmp__CChunkedFileChunk_00c555d0'
+00c555b0   RELOCATION_MATCH PASS   vfunc_0
+00c55660   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c55660   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c55130@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c55130 labelled 'CSalSw3DVoice::~CSalSw3DVoice'
+00c55660   RELOCATION_MATCH PASS   `vector_deleting_destructor'
+00c565d0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c565d0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c56370@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c56370 labelled 'CAudioContext::~CAudioContext'
+00c565d0   RELOCATION_MATCH PASS   vfunc_0
+00c6ac30   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c6ac30   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c6ac20@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c6ac20 labelled '_global::SetMemberConst_00c6ac20'
+00c6ac30   RELOCATION_MATCH PASS   vfunc_0
+00c6ad90   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c6ad90   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c6ac50@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c6ac50 labelled '_global::SetMemberConst_00c6ac50'
+00c6ad90   RELOCATION_MATCH PASS   vfunc_0
+00c6d350   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c6d350   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c6cac0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c6cac0 labelled 'CSalRenderPanDelay::~CSalRenderPanDelay'
+00c6d350   RELOCATION_MATCH PASS   vfunc_0
+00c6e1d0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c6e1d0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c6da30@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c6da30 labelled 'CSalRenderPan::~CSalRenderPan'
+00c6e1d0   RELOCATION_MATCH PASS   vfunc_0
+00c6ecb0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c6ecb0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c6e780@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c6e780 labelled 'CSalRenderDisable::~CSalRenderDisable'
+00c6ecb0   RELOCATION_MATCH PASS   vfunc_0
+00c71cd0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00c71cd0   WARN RELOC_NAME: ?CLandscapeBackgroundPatch_dtor_00c71cf0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> 00c71cf0 labelled 'CAudioContextEAX::~CAudioContextEAX'
+00c71cd0   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 20
+  00c3c810 RELOCATION_MATCH CLandscapeBackgroundPatch::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c3cfc0 RELOCATION_MATCH CVtable_012b5a88::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c3e4f0 RELOCATION_MATCH CVtable_012b5bb0::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c3f360 RELOCATION_MATCH CVtable_012b5bc0::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c3f7d0 RELOCATION_MATCH CVtable_012b5de0::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c449a0 RELOCATION_MATCH CLandscapeBackgroundPatch::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c554c0 RELOCATION_MATCH CVtable_012b8a64::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c554f0 RELOCATION_MATCH CVtable_012b8a78::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c55520 RELOCATION_MATCH CVtable_012b8a8c::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c55550 RELOCATION_MATCH CVtable_012b8aa0::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c55580 RELOCATION_MATCH CVtable_012b8ab4::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c555b0 RELOCATION_MATCH CVtable_012b8ac8::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c55660 RELOCATION_MATCH CLandscapeBackgroundPatch::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c565d0 RELOCATION_MATCH CVtable_012b8c18::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c6ac30 RELOCATION_MATCH CVtable_012b95a8::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c6ad90 RELOCATION_MATCH CVtable_012b95c4::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c6d350 RELOCATION_MATCH CVtable_012bed7c::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c6e1d0 RELOCATION_MATCH CVtable_012bed90::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c6ecb0 RELOCATION_MATCH CVtable_012bedb8::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  00c71cd0 RELOCATION_MATCH CVtable_012bedf4::?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z

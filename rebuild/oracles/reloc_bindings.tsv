@@ -6729,7 +6729,6 @@ __TI1?AUCChunkedFileException@@	01369548	00aa79c0
 ?Erase@CCutsceneCastMap@@QAEXPAUnode@1@@Z	00cd344a	00f01480
 ?GlobalConsolePlayCutscene@@3_NA	0143e8fc	00f01480
 ?AudioAlloc@@YAPAXK@Z	00c3c360	00c5d7f0
-?AudioFree@@YAXPAX@Z	00c3c370	00c33170
 ?WaveOutProc@@YGXPAXIKKK@Z	00c5d720	00c5d7f0
 __imp__waveOutOpen@24	014404b8	00c5d7f0
 __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
@@ -35912,7 +35911,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?Dtor@CPixelShaderData@@QAEXXZ	00c17b10	00c18a20
 ?Dtor_00c2b940@T@@QAEXXZ	00c2b940	00c2ba80
 ?Dtor_00c3ae40@T@@QAEXXZ	00c3ae40	00c3ae70
-?free_engine@@YAXPAX@Z	00c3c370	00c6ac30
 ?Dtor_00c3f030@T@@QAEXXZ	00c3f030	00c3f090
 ?GetPItem_00c42ac0@CBaseIntelligentPointer@@QAEPAXXZ	00c42ac0	00c34a40
 ?Dtor_00c62e10@T@@QAEXXZ	00c62e10	00c62f30
