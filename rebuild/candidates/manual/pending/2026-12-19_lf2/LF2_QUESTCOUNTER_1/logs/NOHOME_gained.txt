@@ -1,0 +1,5 @@
+0065700a	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+0065700a	??1CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+0064fa0f	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+0064fa0f	??1CQuestInfoElementCounter@CDrawQuestInfo@NPlayerGui@@QAE@XZ	listed: unbooked, unreached
+0064fa0f	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached

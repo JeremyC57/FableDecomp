@@ -1,0 +1,2 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0065700a	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter>	DeleteData	12	85c974076a01e879feffffc3	00/65/CCountedPointer_DeleteData_0065700a.cpp	00/65/CCountedPointer_DeleteData_0065700a_test.cpp	0065700a_TEST PASS			add
