@@ -1,0 +1,319 @@
+address	status	copies_same_as_retail	copies(obj:sel:ref)	n_landed_callers	spelling	handoff
+00406880	split_fixable	SAME	004093e0:1:unref 00409b70:1:unref 0040a7f0:1:unref 0040c790:1:unref	2	?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ	hold:identical_bytes (retail b
+0040e130	split_unknown	SAME	0040e130:1:unref	0	?Vector_FreeElements@@YGXPAPAX0@Z	hold:icf_or_shared_target (2 s
+0040e350	split_unknown	SAME	0040e350:1:unref	0	?Copy_CActionInputControl@@YIPAVCActionInputControl@@PBV1@0PAV1@ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+0040eac0	split_unknown	SAME	0040eac0:2:unref 00b8e930:2:unref	0	??$__uninitialized_fill_n@PAUSCameraTagEntry@@IU1@@std@@YIPAUSCameraTagEntry@@PAU1@IABU1@ABU__false_type@@@Z	hold:identical_bytes (retail b
+0040eb60	split_unknown	SAME	0040eb60:2:unref	0	??$__copy_backward@PAVCActionInputControl@@PAV1@H@std@@YIPAVCActionInputControl@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	best-guess
+0040f2c0	split_unknown	SAME	0040f2c0:1:unref	0	?ReleaseFirstMember_0040f2c0@CFirstMemberOwner_0040f2c0@@QAEXXZ	hold:identical_bytes (retail b
+00411980	split_fixable	SAME	0040c790:2:unref	1	?clear@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ	hold:identical_bytes (retail b
+00412970	split_unknown	SAME	00412970:1:unref	0	?push_back@CRetailVector_00412970@@QAEXABUSInputRecord_00412970@@@Z	best-guess
+00412a50	split_fixable	SAME	00412a50:2:unref	0	?resize@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEXIW4ENavigatorType@@@Z	hold:icf_or_shared_target (2 s
+00414f30	split_fixable	SAME	006bbc30:2:unref	1	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	best-guess (the name is in a P
+004159a0	split_fixable	SAME	00416e78:2:unref 004473a0:2:unref 00633bf0:2:unref 00633cb0:2:unref 0068e510:2:unref 009f1ac0:2:unref	2	??0CGameEvent@@QAE@XZ	best-guess (the name is in a P
+0041c830	split_unknown	SAME	0041c830:1:unref	0	?NotEqual@CP@@QBE_NPBU1@@Z	hold:identical_bytes (retail b
+00429a85	split_unknown	SAME	00429a85:2:unref	0	?begin@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@@2@XZ	best-guess
+00429b52	split_unknown	SAME	00429b52:1:unref	0	?LinkedList_RemoveNode@@YGXPAPAULinkedListNodeOverlay@@PAU1@@Z	hold:identical_bytes (retail b
+0042a2ec	split_unknown	SAME	0042a2ec:1:unref	0	??0CVector_0042a2ec@@QAE@USIterator@@0@Z	hold:decisions_check BASIS
+0042b2ea	split_unknown	SAME	0042b2ea:1:unref	0	??0CVector_0042b2ea@@QAE@USIterator@@0@Z	hold:decisions_check BASIS
+0042b374	split_unknown	SAME	0042b374:1:unref	0	?GetDef_0042b374@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	hold:decisions_check BASIS
+0042b52b	split_unknown	SAME	0042b52b:2:unref	0	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@UCUnprovenValue_0042b52b@@@std@@@2@ABVCCharString@@@Z	proven (flag: retail body byte
+004364c0	split_fixable	SAME	00435530:2:unref 00439070:2:unref	1	?GetScreenFadeOutAlpha@CDisplayEngine@@QBEEXZ	best-guess (the name is in a P
+0043e430	split_unknown	SAME	0043e430:1:unref	0	??RCThingFilter_IsValid@@QAEPAJXZ	best-guess
+0043f750	split_unknown	SAME	0043f750:2:unref	0	??_GCRecordWithWideStringAt10@@QAEPAXI@Z	best-guess
+00442770	split_unknown	SAME	00442770:2:unref	0	?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z	hold:icf_or_shared_target (5 s
+00447ce0	split_unknown	SAME	00447ce0:1:unref	0	?UpperBound_CVectorMap_00447ce0@CVectorMap_00447ce0@@QAEPAUSEntry@@ABJ@Z	hold:icf_or_shared_target (4 s
+004485e0	split_unknown	SAME	004485e0:2:unref	0	??$__push_heap@PAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@std@@YIXPAU?$pair@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@@@Z	hold:decisions_check BASIS,STA
+004498c0	split_fixable	SAME	004498c0:1:unref	26	?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	hold:decisions_check BASIS
+004506ed	split_unknown	SAME	004506ed:1:unref	0	?LTextTreeWalkThrough_BuildTreeArray@@YIXPAULTextTreeWalkThrough@@UNodeArg@@@Z	hold:icf_or_shared_target (3 s
+00450a3c	split_unknown	SAME	00450a3c:1:unref	0	?vec_Destroy@@YIXPAUElem@@0H@Z	hold:icf_or_shared_target (4 s
+00450ace	split_unknown	SAME	00450ace:1:unref	0	?vec__Destroy@@YIXPAUElem@@0H@Z	hold:icf_or_shared_target (3 s
+00450d90	split_unknown	SAME	00450d90:1:unref	0	?LinkedList_Initialize@@YIPAPAXPAPAXPAX1@Z	hold:icf_or_shared_target (2 s
+0046324a	split_unknown	SAME	0046324a:1:unref	0	?OnReadFinished_46324a@@YIXPAUCActiveFile_46324a@@@Z	hold:identical_bytes (retail b
+0046aade	split_fixable	SAME	0046aca8:2:unref	2	??0CSoundBankEntry@@QAE@XZ	hold:decisions_check ONE_ADDRE
+0046abc4	standin	SAME	0046abc4:1:unref	0	??0CIndexTriple_0046abc4@@QAE@XZ	hold:decisions_check ONE_ADDRE
+0046fedb	split_fixable	SAME	0045641a:2:unref	1	??1CAppearanceModifierGraphics@@QAE@XZ	hold:identical_bytes (retail b
+0047040e	split_fixable	SAME	0045647d:2:unref 004564b5:2:unref	1	??0CSoundMap@@QAE@XZ	best-guess (the name is in a P
+00476f4f	split_unknown	SAME	00476f4f:1:unref	0	?resize@CArrayPair196@@QAEXIABUPair196@@@Z	best-guess
+00478751	split_unknown	SAME	00478751:2:unref	3	??$_Destroy@PAVCAbilityTrackLevelDef@@@std@@YIXPAVCAbilityTrackLevelDef@@0@Z	hold:decisions_check BASIS
+0047b630	split_unknown	SAME	0047b630:1:unref	0	@Fill_n_0047b630@16	best-guess
+0047c140	split_unknown	SAME	0047c140:2:unref	0	?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@QAEXPAVCHeroLogBookEntry@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	best-guess
+0047c500	split_unknown	SAME	0047c500:2:unref	0	?_M_insert@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@2@0@Z	best-guess
+0047c6a0	split_unknown	SAME	0047c6a0:2:unref	0	?_M_erase@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@@Z	hold:icf_or_shared_target (3 s
+0048c740	split_fixable	SAME	00634920:2:unref 00636380:2:unref 006367c0:2:unref 00636850:2:unref 0092ee10:2:unref 00930480:2:unref 00931200:2:unref 00931390:2:unref 00932b50:2:unref 00939ed0:2:unref 00961790:2:unref	1	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingPlayerCreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	hold:icf_or_shared_target (2 s
+00493503	split_unknown	SAME	00493503:1:unref	0	?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z	best-guess
+0049b3b0	split_unknown	SAME	0049b3b0:1:unref	0	?erase@CTextureVector@@QAEPAVCTexture@@PAV2@0@Z	hold:icf_or_shared_target (2 s
+004ac030	split_unknown	SAME	004ac030:1:unref	0	?DList_InitEmpty@@YIPAPAXPAPAXPAX1@Z	best-guess
+004b02f0	split_fixable	SAME	004b1d30:1:unref 004b2280:1:unref	3	?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z	hold:icf_or_shared_target (2 s
+004b7ca0	split_unknown	SAME	004b7ca0:2:unref	0	?erase@?$list@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@U2@@Z	hold:icf_or_shared_target (2 s
+004b81d0	split_unknown	SAME	004b81d0:2:unref	0	??$__uninitialized_fill_n@PAVCActivateQuestInfo@@IV1@@std@@YIPAVCActivateQuestInfo@@PAV1@IABV1@ABU__false_type@0@@Z	best-guess
+004b8210	split_unknown	SAME	004b8210:1:unref	0	?UninitCopy_PairCharStringPersistInfo_004b8210@@YIPAU?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	best-guess
+004b8260	split_unknown	SAME	004b8260:1:unref	0	?__uninitialized_fill_n@@YIPAU?$pair@VCCharString@@U?$pair@VCCharString@@V1@@@@@PAU1@IABU1@ABU__false_type@@@Z	best-guess
+004b8c00	split_unknown	SAME	004b8c00:1:unref	0	?clear@CRetailList_StringRecord@@QAEXXZ	hold:icf_or_shared_target (4 s
+004c12d0	split_fixable	SAME	004c12d0:1:unref	20	?GetCameraFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z	hold:decisions_check BASIS
+004c5040	split_unknown	SAME	004c5040:1:unref	0	?InsertUnique_CRetailTree_004c5040@CRetailTree_004c5040@@QAE?AUSPairIB@@ABUSValue@@@Z	best-guess
+004ccc80	split_unknown	SAME	004ccc80:2:unref	0	?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@U?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@2@@Z	hold:icf_or_shared_target (2 s
+004da5bd	split_unknown	SAME	004da5bd:2:unref	1	??$__destroy_aux@PAVCShopItemDef@@@std@@YIXPAVCShopItemDef@@0ABU__false_type@0@@Z	hold:icf_or_shared_target (3 s
+004da5e2	split_unknown	SAME	004da5e2:2:unref	5	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z	hold:icf_or_shared_target (2 s
+004da5fe	split_unknown	SAME	004da5fe:2:unref	4	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z	hold:decisions_check BASIS,STA
+004da61a	split_unknown	SAME	004da61a:2:unref	1	??$__destroy_aux@PAVCCardPositionsDef@@@std@@YIXPAVCCardPositionsDef@@0ABU__false_type@0@@Z	hold:icf_or_shared_target (2 s
+004da636	split_unknown	SAME	004da636:2:unref	1	??$__destroy_aux@PAVCCardDef@@@std@@YIXPAVCCardDef@@0ABU__false_type@0@@Z	hold:icf_or_shared_target (2 s
+004dd159	split_unknown	SAME	004dd159:1:unref	0	@OnReadFinished_2@4	best-guess
+004dd3ad	split_unknown	SAME	004dd3ad:1:unref	0	?OnReadFinished_8@@YIXPAUCActiveFile@@@Z	hold:icf_or_shared_target (2 s
+004e366b	split_unknown	SAME	004e366b:1:unref	0	?Destroy_range_allocator@@YIXPAUPair@@0PAUAlloc@@@Z	best-guess
+004e6df5	split_unknown	SAME	004e6df5:1:unref	0	?OnReadFinished_3@@YIXPAUCActiveFile@@@Z	best-guess
+004e9627	split_fixable	SAME	004e2612:2:unref 004ec85a:2:unref 004ec8c2:2:unref 004ec9b5:2:unref	1	??0CObjectAugmentationParticleSet@@QAE@XZ	best-guess (the name is in a P
+004ea57f	split_unknown	SAME	004ea57f:2:unref	0	??$uninitialized_fill_n@PAUCEngineGraphic@std@@IU12@@std@@YIPAUCEngineGraphic@0@PAU10@IABU10@@Z	best-guess
+0050d600	split_unknown	SAME	0050d600:1:unref	0	?UninitCopy_SElement16_0050d600@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+0050d640	split_unknown	SAME	0050d640:1:unref	0	?UninitFillN_0050d640@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+00510da0	split_unknown	SAME	00510da0:1:unref	0	?FreeTree_CTreeOwner_00510da0@CTreeOwner_00510da0@@QAEXPAUSNode@@@Z	hold:icf_or_shared_target (2 s
+005150e0	split_unknown	SAME	005150e0:1:unref	0	?Copy_CElement72_00513bf0_005150e0@@YIPAUCElement72_00513bf0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:icf_or_shared_target (2 s
+005156d0	split_fixable	SAME	004ff150:2:unref 009b4a90:2:unref 009cd3c0:2:unref 009ceae0:2:unref 009d1260:2:unref 00abc980:2:unref 00b21a50:2:unref 00b2f8b0:2:unref 00b2f9f0:2:unref 00b905a0:2:unref 00bb3e80:2:unref 00d0f640:2:unref	1	?clear@?$vector@KV?$allocator@K@std@@@std@@QAEXXZ	hold:identical_bytes (retail b
+00517130	split_unknown	SAME	00517130:2:unref	0	??$_M_insert_dispatch@U_List_const_iterator@std@@@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXU_List_iterator@1@U_List_const_iterator@1@1ABU__false_type@1@@Z	best-guess
+00517590	split_unknown	SAME	00517590:2:unref	0	??0?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@QAE@ABU01@@Z	best-guess
+0051a2f0	split_unknown	SAME	00502e90:2:unref 0051a2f0:2:unref	0	?erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@2@@Z	hold:identical_bytes (retail b
+0051af80	split_unknown	SAME	0051af80:2:unref	0	?erase@?$_Rb_tree@JU?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBJV?$list@JV?$allocator@J@std@@@std@@@std@@@2@0@Z	best-guess
+0051cd80	split_unknown	SAME	0051cd80:1:unref	0	?__destroy_aux@std@@YIXPAUCNavigationLayerUpdate@FableDestroy_0051cd80@@0ABU__false_type@@@Z	best-guess
+00526fe0	split_unknown	SAME	00526fe0:1:unref	0	?CopyBackward_SNamedPair0C_00526fe0@@YIPAUSNamedPair0C@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:decisions_check BASIS
+00527c10	split_fixable	SAME	00527c10:2:unref	0	??$fill@PAUCEntry@CSharerParserOutputToDebugContextMapper@@U12@@std@@YIXPAUCEntry@CSharerParserOutputToDebugContextMapper@@0ABU12@@Z	hold:decisions_check BASIS
+00527c70	split_unknown	SAME	00527c70:1:unref	0	?UninitCopy_SElement8_00527c70@@YIPAUSElement8@@PAU1@00UCRetailAllocator@@@Z	best-guess
+00527cd0	split_unknown	SAME	00527cd0:1:unref	0	?UninitFillN_SPairLongLong_00527cd0@@YIPAUSPairLongLong@@PAU1@KABU1@@Z	hold:identical_bytes (retail b
+00527d80	split_unknown	SAME	00527d80:2:unref	0	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThing@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThing@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThing@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KPAVCThing@@@std@@@2@AB_K@Z	hold:icf_or_shared_target (4 s
+005288f0	split_unknown	SAME	005288f0:1:unref	0	?BuyNode@CRetailTree_005288f0@@QAEPAUSNode_005288f0@@ABUSValue_005288f0@@@Z	best-guess
+00528930	split_unknown	SAME	00528930:2:unref	0	?_M_clone_node@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@PAU32@@Z	hold:decisions_check BASIS
+0052a010	split_unknown	SAME	0052a010:1:unref	0	?equal_range@CUIDToThingTree@@QAE?AU?$pair@U_Rb_tree_iterator@@U1@@@AB_K@Z	best-guess
+0052b300	split_unknown	SAME	0052b300:2:unref	0	??$GetAllThings@VCThingAICreature@@U?$CResultVector@PAVCThingAICreature@@@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@AAU?$CResultVector@PAVCThingAICreature@@@@@Z	best-guess
+0052b5e0	split_unknown	SAME	0052b5e0:2:unref	0	??$__copy@PBUCEntityScriptInfo@NThingManager@@PAU12@H@std@@YIPAUCEntityScriptInfo@NThingManager@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z	hold:decisions_check BASIS,STA
+0053ca7b	split_unknown	SAME	0053ca7b:1:unref	0	?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z	hold:icf_or_shared_target (2 s
+0053cb02	split_unknown	SAME	0053cb02:1:unref	0	?Insert@CRetailList_0053cb02@@QAEXUSIterator_0053cb02@@PAX1@Z	best-guess
+00543810	split_unknown	SAME	00543810:1:unref	0	?__uninitialized_copy@std@@YIPAU?$pair@JUSRecord18@FableCopy_00543810@@@FableCopy_00543810@@PBU23@0PAU23@ABU__false_type@@@Z	best-guess
+00548690	split_fixable	SAME	00873e10:2:unref	2	?IsCameraResetting@CUserProfileManager@@QBE_NXZ	best-guess (the name is in a P
+00548740	split_fixable	SAME	0064bfba:2:unref	2	?GetShowTargetingStatus@CUserProfileManager@@QBE_NXZ	best-guess (the name is in a P
+005577a0	split_unknown	SAME	005577a0:2:unref	0	?find@?$_Rb_tree@UCUnprovenKey_005577a0@@UCUnprovenValue_005577a0@@UCUnprovenKeyOfValue_005577a0@@U?$less@UCUnprovenKey_005577a0@@@std@@V?$allocator@UCUnprovenValue_005577a0@@@5@@std@@QAE?AU?$_Rb_tree_iterator@UCUnprovenValue_005577a0@@U?$_Nonconst_traits@UCUnprovenValue_005577a0@@@std@@@2@ABUCUnprovenKey_005577a0@@@Z	hold:identical_bytes (retail b
+005659d0	split_unknown	SAME	005659d0:1:unref	0	?CopyBackward_SQuestPersistRecord10_005659d0@@YIPAUSQuestPersistRecord10@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:decisions_check BASIS
+005664b0	split_unknown	SAME	005664b0:2:unref	0	??$fill@PAUSQuestStringRecord@@U1@@std@@YIXPAUSQuestStringRecord@@0ABU1@@Z	hold:decisions_check BASIS
+00567120	split_unknown	SAME	00567120:2:unref	0	??$search@PBDPBDU?$_Eq_traits@Uchar_traits_char@std@@@std@@@std@@YIPBDPBD000U?$_Eq_traits@Uchar_traits_char@std@@@0@@Z	hold:icf_or_shared_target (2 s
+005671c0	split_unknown	SAME	005671c0:2:unref	0	??$__reverse@PAU?$pair@JVCWideString@@@std@@@std@@YIXPAU?$pair@JVCWideString@@@0@0ABUrandom_access_iterator_tag@0@@Z	best-guess
+00567a40	split_unknown	SAME	00567a40:1:unref	0	?FindInListRange@@YI?AUSListIterator@@U1@0ABQAVCWideString@@@Z	best-guess
+00567ea0	split_unknown	SAME	00567ea0:1:unref	0	?StdVector_Construct@@YIXPAUStdVector@@@Z	best-guess
+005697c0	split_unknown	SAME	005697c0:1:unref	0	?Resize_CRetailVector_005697c0@CRetailVector_005697c0@@QAEXKABJ@Z	hold:icf_or_shared_target (2 s
+00569e30	split_unknown	SAME	00569e30:2:unref	1	?_M_insert_overflow@?$vector@Vbasic_string@std@@V?$allocator@Vbasic_string@std@@@2@@std@@IAEXPAVbasic_string@2@ABV32@ABU__false_type@2@I_N@Z	hold:icf_or_shared_target (2 s
+0056cb40	split_unknown	SAME	0056cb40:2:unref	0	??$make_pair@KVCAnimationEntry@@@std@@YA?AU?$pair@KVCAnimationEntry@@@0@ABKABVCAnimationEntry@@@Z	best-guess
+0056cb60	split_unknown	SAME	0056cb60:1:unref	0	??0SPairLongCSecond_004b73a0@@QAE@ABU0@@Z	best-guess
+0056dab0	split_unknown	SAME	0056dab0:1:unref	0	??0SPairLongCSecond_0056d490@@QAE@ABU0@@Z	best-guess
+00578c0f	split_unknown	SAME	00578c0f:1:unref	0	?_Fill_SoundEntry@@YIXPAUSoundEntry@@0ABU1@@Z	best-guess
+005790c3	split_unknown	SAME	005790c3:1:unref	0	?__uninitialized_copy@std@@YIPAUSRecord0C@FableCopy_005790c3@@PBU23@0PAU23@ABU__false_type@@@Z	hold:identical_bytes (retail b
+00579786	split_unknown	SAME	00579786:1:unref	0	?Insert@CRetailList_00579786@@QAEXUSIterator_00579786@@PAX1@Z	best-guess
+0057988c	split_unknown	SAME	0057988c:1:unref	0	??1list_T_0057988c@std@@QAE@XZ	best-guess
+00579cfb	split_unknown	SAME	00579cfb:1:unref	0	??0SPairLongCSecond_00579c35@@QAE@ABU0@@Z	hold:identical_bytes (retail b
+00579fc1	split_unknown	SAME	00579fc1:1:unref	0	??1list_T_00579fc1@std@@QAE@XZ	best-guess
+00592495	split_unknown	SAME	00592495:2:unref	0	??$?0PBDPBD@?$pair@$$CBVCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z	best-guess
+00594e15	split_unknown	SAME	00594e15:1:unref	0	?PushBack_CElement8_00592dfb_00594e15@CRetailVector_CElement8_00592dfb@@QAEXABUCElement8_00592dfb@@@Z	best-guess
+0059aaf9	split_unknown	SAME	0059aaf9:2:unref	0	?_M_increment@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXXZ	best-guess
+0059ab7c	split_unknown	SAME	0059ab7c:2:unref	0	??0?$_Vector_base@VCUnprovenElement_0059ab7c@@V?$allocator@VCUnprovenElement_0059ab7c@@@std@@@std@@QAE@IABV?$allocator@VCUnprovenElement_0059ab7c@@@1@@Z	best-guess
+0059ac77	split_unknown	SAME	0059ac77:1:unref	0	?FreeBuffer@CPointerArrayOwner_0059ac77@@QAEXXZ	hold:icf_or_shared_target (2 s
+0059aee5	split_fixable	SAME	0059aee5:2:unref	5	?pop_back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ	hold:icf_or_shared_target (2 s
+0059b039	split_fixable	SAME	0059b039:2:unref	11	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	hold:icf_or_shared_target (3 s
+005b149f	split_unknown	SAME	005b149f:1:unref	0	?UninitFillN_IVCountedPointer_005b149f@@YIPAUSIVCountedPointer_005b149f@@PAU1@IABU1@ABU__false_type@@@Z	best-guess
+005b155a	split_unknown	SAME	005b155a:1:unref	0	?Distance_005b155a@@YAJABUSIterator@@0@Z	hold:identical_bytes (retail b
+005b1653	split_unknown	SAME	005b1653:1:unref	0	??0SPairLongCSecond_005b12f4@@QAE@ABU0@@Z	best-guess
+005ba23a	split_unknown	SAME	005ba23a:2:unref	0	??$__find_if@PAUSKeyedRecord12@@UCIsRecordKeyEqualTo@@@std@@YIPAUSKeyedRecord12@@PAU1@0UCIsRecordKeyEqualTo@@ABUrandom_access_iterator_tag@0@@Z	best-guess
+005ba2a3	split_unknown	SAME	005ba2a3:2:unref	0	??$__find_if@PAUSKeyedRecord24@@UCIsRecordKeyEqualTo@@@std@@YIPAUSKeyedRecord24@@PAU1@0UCIsRecordKeyEqualTo@@ABUrandom_access_iterator_tag@0@@Z	best-guess
+005bab9d	split_unknown	SAME	005bab9d:1:unref	0	?DoublyLinkedList_InitializeEmpty_12Bytes@@YIPAPAXPAPAXPAX1@Z	hold:identical_bytes (retail b
+005bac73	split_unknown	SAME	005bac73:1:unref	0	?RBTree_LowerBound@Tree@@QAEPAVTreeNode@@PAH@Z	hold:identical_bytes (retail b
+005c135e	split_unknown	SAME	005c135e:2:unref	0	??$__copy_backward@PAUCItem_Assignable@@PAU1@H@std@@YIPAUCItem_Assignable@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z	hold:decisions_check BASIS
+005d84b6	split_unknown	SAME	005d84b6:1:unref	0	?DoublyLinkedList_InitSentinelNode@@YIPAPAXPAPAXPAX1@Z	hold:identical_bytes (retail b
+005da7f0	split_fixable	SAME	005daa40:2:unref	2	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ	hold:icf_or_shared_target (3 s
+005e0940	split_unknown	SAME	005e0940:1:unref	0	?_Push_heap@@YIXPAUPairAnimComponent@@JJU1@UCKeyPairCompareLess@@@Z	best-guess
+005e1310	split_unknown	SAME	005e1310:2:unref	0	??$_Push_heap@PAU?$pair@KUCAnimationEntry@N005e1310@@@N005e1310@@HU12@U?$CKeyPairCompareLess@KUCAnimationEntry@N005e1310@@@2@@N005e1310@@YIXPAU?$pair@KUCAnimationEntry@N005e1310@@@0@HHU10@U?$CKeyPairCompareLess@KUCAnimationEntry@N005e1310@@@0@@Z	best-guess
+005e16f0	split_unknown	SAME	005e16f0:1:unref	0	?UninitCopy_PairULongAnimationEntry_005e16f0@@YIPAU?$pair@KVCAnimationEntry@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	hold:icf_or_shared_target (4 s
+005e1740	split_unknown	SAME	005e1740:1:unref	0	?UninitFillN_AnimationEntryPair_005e1740@@YIPAUCAnimationEntryPair@@PAU1@IABU1@ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+005e3110	split_unknown	SAME	005e3110:2:unref	0	?push_back@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXABU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z	best-guess
+005e36b0	split_unknown	SAME	005e36b0:2:unref	0	?push_back@?$vector@U?$pair@KVCAnimationEntry@@@@@@QAEXABU?$pair@KVCAnimationEntry@@@@@Z	best-guess
+005ede7f	split_fixable	SAME	005f1b10:1:unref	2	?GetAbilityGraphicIndex@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	best-guess (the name is in a P
+005ee146	split_fixable	SAME	005f6bd6:2:unref	1	?GetNumAssignedReceivedAbilities@CTCInventoryAbilities@@QBEJXZ	
+005f88ed	split_unknown	SAME	005f88ed:1:unref	0	?std_CircularList_Construct@@YIPAPAXPAPAXPAX1@Z	hold:identical_bytes (retail b
+005f8944	split_unknown	SAME	005f8944:1:unref	0	?StdList_Construct_005f8944@@YIPAPAXPAPAXPAX1@Z	hold:identical_bytes (retail b
+005f9495	split_unknown	SAME	005f9495:2:unref	1	?_M_insert_overflow@?$vector@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z	hold:icf_or_shared_target (2 s
+00612980	split_fixable	SAME	005fe840:2:unref 00603000:2:unref 00613dd0:2:unref 00613e30:2:unref 006182f0:2:unref	1	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@ABV01@@Z	best-guess (the name is in a P
+00612db0	split_unknown	SAME	00612db0:1:unref	0	?Find_00612db0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:identical_bytes (retail b
+006149b0	split_unknown	SAME	006149b0:2:unref	0	??$fill_n@PA_KI_K@std@@YIPA_KPA_KIAB_K@Z	best-guess
+00614a10	split_unknown	SAME	00614a10:2:unref	1	?_M_find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@U?$allocator@J@2@@std@@QBEPAU?$_Rb_tree_node@J@2@ABJ@Z	hold:icf_or_shared_target (2 s
+00615520	split_unknown	SAME	00615520:1:unref	0	?DoublyLinkedList_InitializeHead@@YIPAPAXPAPAXPAX1@Z	hold:identical_bytes (retail b
+00617370	split_unknown	SAME	00617370:2:unref	0	?_M_insert_overflow@?$vector@_KU?$allocator@_K@std@@@std@@QAEXPA_KAB_KABU__true_type@2@I_N@Z	hold:icf_or_shared_target (2 s
+00618100	split_unknown	SAME	00618100:2:unref	0	??$_M_insert_dispatch@U_List_const_iterator@std@@@?$list@V?$CIntelligentPointer@VCThing@@@@@std@@QAEXU_List_iterator@1@U_List_const_iterator@1@1ABU__false_type@1@@Z	best-guess
+00623110	split_unknown	SAME	00623110:2:unref	0	??$fill@PAU?$pair@MVCWideString@@@std@@U12@@std@@YIXPAU?$pair@MVCWideString@@@0@0ABU10@@Z	best-guess
+00623700	split_unknown	SAME	00623700:1:unref	0	?__uninitialized_copy@std@@YIPAUCTestQuest@FableCopy_00623700@@PBU23@0PAU23@ABU__false_type@@@Z	best-guess
+00630dd0	split_unknown	SAME	00630dd0:1:unref	0	?Destroy_00630dd0@@YIXPAUCElement@@0@Z	best-guess
+00639730	split_unknown	SAME	00639730:1:unref	0	?Resize_CRetailVector_00639730@CRetailVector_00639730@@QAEXKABJ@Z	best-guess
+0063ec80	split_fixable	SAME	0063bbc0:2:unref 0063d0a0:2:unref 0063d4a0:2:unref 00a85ff0:2:unref 00a86cd0:2:unref 00aaab10:2:unref 00b50370:2:unref	1	??0CPlane@@QAE@XZ	best-guess (the name is in a P
+00640220	split_unknown	SAME	00640220:1:unref	0	?UninitCopy_SElement16_00640220@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+00640260	split_unknown	SAME	00640260:1:unref	0	?UninitFillN_00640260@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+006426a0	split_unknown	SAME	006426a0:1:unref	0	?Resize_CRetailVector_006426a0@CRetailVector_006426a0@@QAEXKABJ@Z	best-guess
+00654b0a	split_fixable	SAME	00654b0a:2:unref	1	?ReleaseData@?$CCountedPointer@VCQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	hold:decisions_check BASIS
+00656ef2	split_unknown	SAME	00656ef2:1:unref	0	?PushBack_CElement16_00654dd4_00656ef2@CRetailVector_CElement16_00654dd4@@QAEXABUCElement16_00654dd4@@@Z	best-guess
+0065d55f	split_unknown	SAME	0065d55f:1:unref	0	@FableIsAlive_65d55f@4	hold:decisions_check BASIS
+0065e5a4	split_unknown	SAME	0065e5a4:1:unref	0	_FableUmove_0065e5a4@4	best-guess
+0065f8b2	split_unknown	SAME	0065f8b2:2:unref	0	??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@H@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@0@H@Z	best-guess
+0065f96d	split_unknown	SAME	0065f96d:2:unref	0	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@@0@U10@0VCIsHornTaskWithThisHorn@@ABUinput_iterator_tag@0@@Z	best-guess
+006600ec	split_unknown	SAME	006600ec:2:unref	0	??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@VHasBuildingAsHomeOrWork@@@std@@YGJU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@@0@0VHasBuildingAsHomeOrWork@@@Z	hold:icf_or_shared_target (2 s
+00661600	split_fixable	SAME	00745840:2:unref 0093b9f0:2:unref 0093fcd0:2:unref	1	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ	hold:icf_or_shared_target (3 s
+00661ec0	split_fixable	SAME	00662410:2:unref 00662430:2:unref	2	?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ	hold:icf_or_shared_target (3 s
+00666d10	split_fixable	SAME	00666d10:1:unref	28	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	hold:decisions_check BASIS
+00672210	split_unknown	SAME	00672210:1:unref	0	?CopyBackwardPtrs_long_00672210@@YIPAJPBJ0PAJABU__false_type@@@Z	best-guess
+00672eb0	split_unknown	SAME	00672eb0:1:unref	0	?Copy_SElement12_00672eb0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+00674ce0	split_unknown	SAME	00674ce0:1:unref	0	?UninitCopy_CVectorMap12_00674ce0@@YIPAUCVectorMap12@@PBU1@0PAU1@ABU__false_type@@@Z	hold:identical_bytes (retail b
+00675310	split_unknown	SAME	00675310:1:unref	0	?_Destroy@std@@YIXPAUCTextureMorphMap@FableDestroy_00675310@@0@Z	best-guess
+00675790	split_unknown	SAME	00675790:1:unref	0	?Copy_CElement12_006755e0_00675790@@YIPAUCElement12_006755e0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+00675820	split_unknown	SAME	00675820:1:unref	0	?UninitCopy_CElement12_00675230_00675820@@YIPAUCElement12_00675230@@PAU1@00UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+006870c0	split_unknown	SAME	006870c0:2:unref 00a6fc40:2:unref	0	?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z	hold:identical_bytes (retail b
+00698b20	split_fixable	SAME	00698b50:2:unref	1	?PlayCameraSoundThroughObservedThing@CGameCameraManager@@QBEXABVCCharString@@@Z	proven
+0073d0e0	split_unknown	SAME	0069c740:2:unref 0073d0e0:2:unref	0	?LowerBound@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QBEPAU?$pair@KVCDefString@@@@ABK@Z	hold:identical_bytes (retail b
+0069c860	split_unknown	SAME	0069c860:1:unref	0	?_Construct@N0069c860@@YIXPAUCQuake@1@ABU21@@Z	best-guess
+0069caf0	split_unknown	SAME	0069caf0:2:unref	0	??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABV?$CIntelligentPointer@$$CBVCThing@@@@ABUinput_iterator_tag@0@@Z	best-guess
+0069d300	split_unknown	SAME	0069d300:2:unref	0	?_M_insert_overflow@?$vector@VCQuake@CGameCameraManager@@@std@@IAEXPAVCQuake@CGameCameraManager@@ABV34@ABU__false_type@2@I_N@Z	best-guess
+006a3130	split_unknown	SAME	006a3130:1:unref	0	?__uninitialized_copy@std@@YIPAUCThingGraphicArgPasser@FableCopy_006a3130@@PBU23@0PAU23@ABU__false_type@@@Z	best-guess
+006a3180	split_unknown	SAME	006a3180:2:unref	0	??$__uninitialized_fill_n@PAUCThingGraphicArgPasser@FableFill_006a3180@@IU12@@std@@YIPAUCThingGraphicArgPasser@FableFill_006a3180@@PAU12@IABU12@ABU__false_type@@@Z	best-guess
+006a31d0	split_unknown	SAME	006a31d0:1:unref	0	?__uninitialized_copy@std@@YIPAU?$pair@JU?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@@FableCopy_006a31d0@@PBU23@0PAU23@ABU__false_type@@@Z	best-guess
+006a3220	split_unknown	SAME	006a3220:2:unref	0	??$__uninitialized_fill_n@PAU?$pair@JU?$CIntelligentPointer@VCThing@FableFill_006a3220@@@FableFill_006a3220@@@FableFill_006a3220@@IU12@@std@@YIPAU?$pair@JU?$CIntelligentPointer@VCThing@FableFill_006a3220@@@FableFill_006a3220@@@FableFill_006a3220@@PAU12@IABU12@ABU__false_type@@@Z	best-guess
+006a92b0	split_fixable	SAME	006ab0e0:2:unref 007a7d20:2:unref 007b0cd0:2:unref 0087ca30:2:unref	1	??0CInitRumble@CJoystick@@QAE@MMMM_N@Z	best-guess (the name is in a P
+006b6590	split_unknown	SAME	006b6590:2:unref	0	??$uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YIPAUCThemeChannel@@PAU1@IABU1@@Z	best-guess
+006b6610	split_unknown	SAME	006b6610:2:unref	0	??$__destroy_aux@PAUCThemeChannel@@@std@@YIXPAUCThemeChannel@@0ABU__false_type@@@Z	best-guess
+006b6710	split_unknown	SAME	006b6710:2:unref	0	??$__uninitialized_copy@PAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@@std@@YIPAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAV12@00ABU__false_type@@@Z	hold:identical_bytes (retail b
+006b7b70	split_unknown	SAME	006b7b70:1:unref	0	?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7b70@@PBU23@0PAU23@ABU__false_type@@@Z	hold:identical_bytes (retail b
+006b7bb0	split_unknown	SAME	006b7bb0:1:unref	0	?__uninitialized_copy@std@@YIPAUCGameMapCell@FableCopy_006b7bb0@@PBU23@0PAU23@ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+006bcc10	split_unknown	SAME	006bcc10:1:unref	0	?Find_006bcc10@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:icf_or_shared_target (2 s
+006bfb10	split_fixable	SAME	006c1250:1:unref	2	?IsHouseBeingUsed@CTCBuyableHouse@@QBE_N_N@Z	best-guess (the name is in a P
+006c3510	split_unknown	SAME	006c3510:1:unref	0	?_Destroy_StringRecord14@@YIXPAUSStringRecord14@@0@Z	best-guess
+006c6010	split_fixable	SAME	006c6e80:1:unref	1	?PlayerPutWeaponAway@CTCHeroOpinionDeedLog@@QAEXXZ	best-guess (the name is in a P
+006da040	split_unknown	SAME	006da040:2:unref	0	??E?$_Rb_tree_iterator@UCUnprovenValue_006da040@@U?$CUnprovenTraits_006da040@UCUnprovenValue_006da040@@@@@std@@QAEAAU01@XZ	hold:identical_bytes (retail b
+006da0b0	split_unknown	SAME	006da0b0:2:unref	0	??E?$_Rb_tree_iterator@UCUnprovenValue_006da0b0@@U?$CUnprovenTraits_006da0b0@UCUnprovenValue_006da0b0@@@@@std@@QAEAAU01@XZ	hold:identical_bytes (retail b
+006e1f80	split_unknown	SAME	006e1f80:1:unref	0	?__uninitialized_copy@std@@YIPAU?$pair@KU?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@@FableCopy_006e1f80@@PBU23@0PAU23@ABU__false_type@@@Z	best-guess
+006e2200	split_unknown	SAME	006e2200:2:unref	0	??$_Destroy@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z	best-guess
+006e2570	split_fixable	SAME	00af59a0:2:unref	1	??4?$CParticleUpdateParameters@KK@NParticleEngine@@QAEAAV01@ABV01@@Z	best-guess (the name is in a P
+006e49d0	split_unknown	SAME	006e49d0:2:unref	0	??$__copy_backward_ptrs@PAVCUnprovenElement_006e49d0@@PAV1@@std@@YIPAVCUnprovenElement_006e49d0@@PAV1@00ABU__false_type@0@@Z	best-guess
+006e4dd0	split_unknown	SAME	006e4dd0:1:unref	0	??1CRetailVector_poly0x10@@QAE@XZ	hold:identical_bytes (retail b
+006e65a0	split_unknown	SAME	006e65a0:1:unref	0	?__uninitialized_copy@std@@YIPAUCConversationLine@FableCopy_006e65a0@@PBU23@0PAU23@ABU__false_type@@@Z	hold:identical_bytes (retail b
+006e65f0	split_unknown	SAME	006e65f0:2:unref	0	??$__uninitialized_fill_n@PAVCConversationLine@@IV1@@std@@YIPAVCConversationLine@@PAV1@IABV1@ABU__false_type@0@@Z	best-guess
+006efdb0	split_unknown	SAME	006efdb0:1:unref	0	?UninitCopy_006efdb0@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+006efec0	split_unknown	SAME	006efec0:1:unref	0	?__uninitialized_copy@std@@YIPAU?$pair@UC3DVector@FableCopy_006efec0@@_N@FableCopy_006efec0@@PBU23@0PAU23@ABU__false_type@@@Z	best-guess
+006eff60	split_fixable	SAME	006eff60:1:unref 006f15e0:2:unref 006f4d00:2:unref	0	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	hold:decisions_check BASIS
+006f40f0	split_unknown	SAME	006f40f0:2:unref	0	??$__uninitialized_fill_n@PAVCCombatRing@CDefendingCombatantInfo@@IV12@@std@@YIPAVCCombatRing@CDefendingCombatantInfo@@PAV12@IABV12@ABU__false_type@0@@Z	best-guess
+006f4470	split_unknown	SAME	006f4470:1:unref	0	?Copy_SVectorRecord1C_006f4470@@YIPAUSVectorRecord1C@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+006fb830	split_unknown	SAME	006fb830:1:unref	0	?__copy_backward@@YIPAUPairULongEventVector@@PAU1@00ABUrandom_access_iterator_tag@@PAJ@Z	best-guess
+006fb8a0	split_unknown	SAME	006fb8a0:1:unref	0	?__destroy_aux@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0ABU__false_type@@@Z	hold:decisions_check BASIS
+006fbb30	split_unknown	SAME	006fbb30:1:unref	0	?__uninitialized_fill_n@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@PAU1@IABU1@ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+006fbc50	split_unknown	SAME	006fbc50:1:unref	0	?Copy_PairULongEventVector_006fbc50@@YIPAUSAnimEventPair@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:icf_or_shared_target (2 s
+00708a30	split_fixable	SAME	00709b10:2:unref	1	??1CEnginePrimitiveAnimatingMesh@@QAE@XZ	best-guess (the name is in a P
+00708b60	split_unknown	SAME	00708b60:2:unref	0	??$__uninitialized_copy@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@00ABU__false_type@@@Z	hold:identical_bytes (retail b
+00708ba0	split_unknown	SAME	00708ba0:2:unref	0	??$__uninitialized_fill_n@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@IV12@@std@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PAV12@IABV12@ABU__false_type@@@Z	hold:identical_bytes (retail b
+00708c20	split_unknown	SAME	00708c20:1:unref	0	?Copy_ModifierGraphic_00708c20@@YIPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+00709090	split_unknown	SAME	00709090:1:unref	0	?Copy_CElement12_00708ca0_00709090@@YIPAUCElement12_00708ca0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+007094d0	split_unknown	SAME	007094d0:1:unref	0	?_Destroy@std@@YIXPAU?$CRetailVector@K@FableDestroy_007094d0@@0@Z	best-guess
+00709840	split_unknown	SAME	00709840:2:unref	0	?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z	best-guess
+0070a860	split_unknown	SAME	0070a860:2:unref	0	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@1@ABJ@Z	hold:identical_bytes (retail b
+0070b240	split_unknown	SAME	0070b240:2:unref	0	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@@@QAEXPAVCEngineTextureDecal@@ABV2@ABU__false_type@@I_N@Z	hold:icf_or_shared_target (2 s
+0070ba00	split_unknown	SAME	0070ba00:1:unref	0	?clear@CRetailList_ListOfNavigatorQueue@@QAEXXZ	hold:decisions_check BASIS
+007108a0	split_unknown	SAME	007108a0:1:unref	0	?CopyBackward_SSortedItemPtr_007108a0@@YIPAPAUSSortedItem@@PAPAU1@00@Z	best-guess
+007119c0	split_unknown	SAME	007119c0:2:unref	2	??$_M_insert_dispatch@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@@?$list@VCAnimSet@@@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@@@@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@@@@1ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+007196d0	split_unknown	SAME	007196d0:2:unref	0	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@@I_N@Z	best-guess
+00719c30	split_fixable	SAME	007175d0:2:unref	2	??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ	hold:identical_bytes (retail b
+0071ed80	split_unknown	SAME	0071ed80:1:unref	0	?CopyBackward_SElement12_0071ed80@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+0071f180	split_unknown	SAME	0071f180:1:unref	0	?UninitCopy_0071f180@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+00738d10	split_unknown	SAME	00733f70:2:unref 007340b0:2:unref 00738d10:1:unref	0	?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z	best-guess
+007449b0	split_fixable	SAME	00744b50:2:unref 00744fb0:2:unref	5	?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	hold:icf_or_shared_target (2 s
+0074c9b0	split_unknown	SAME	0074c9b0:1:unref	0	?Find_0074c9b0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:identical_bytes (retail b
+00755d00	split_unknown	SAME	00755d00:1:unref	0	?TransferBinaryIn@?$CPersistTraits@U?$pair@JJ@@@@QAEXPAVCMemoryDataInputStream@@PAU?$pair@JJ@@@Z	hold:decisions_check BASIS,STA
+007572d0	split_unknown	SAME	007572d0:1:unref	0	?GetWoundStrength@CWound@@QBEMXZ	hold:decisions_check BASIS
+00757340	split_unknown	SAME	00757340:1:unref	0	?GetScarStrength@CWound@@QBEMXZ	hold:decisions_check BASIS
+00758220	split_unknown	SAME	00758220:1:unref	0	?fill@std@@YIXPAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@1@0ABU21@@Z	hold:identical_bytes (retail b
+0075f560	split_unknown	SAME	0075f560:1:unref	0	?DoublyLinkedList_Init@@YIPAPAXPAPAXPAX1@Z	hold:identical_bytes (retail b
+0075f580	split_unknown	SAME	0075f580:1:unref	0	?Clear@CRetailList_0075f580@@QAEXXZ	hold:icf_or_shared_target (2 s
+00762440	split_fixable	SAME	00762620:2:unref	1	??0CBasicShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	proven
+00764080	split_unknown	SAME	00764080:1:unref	0	?Find_00764080@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:identical_bytes (retail b
+00764bc0	split_unknown	SAME	00764bc0:1:unref	0	?Move_CountedPointer_00764bc0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	hold:identical_bytes (retail b
+00769fe0	split_unknown	SAME	00769fe0:2:unref	0	?find@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationSoundSet@@@std@@@2@@2@ABW4EObjectAugmentationType@@@Z	hold:identical_bytes (retail b
+0076ba70	split_unknown	SAME	0076ba70:1:unref	0	?Copy_CElement12_0076b1e0_0076ba70@@YIPAUCElement12_0076b1e0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+0076bac0	split_unknown	SAME	0076bac0:1:unref	0	?Copy_CElement12_0076b320_0076bac0@@YIPAUCElement12_0076b320@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+0076bd70	split_unknown	SAME	0076bd70:1:unref	0	?__destroy_aux@std@@YIXPAU?$CRetailVector@UParticleAndEndPoints@FableDestroy_0076bd70@@@FableDestroy_0076bd70@@0ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+0076bdd0	split_unknown	SAME	0076bdd0:1:unref	0	?__destroy_aux@std@@YIXPAU?$CRetailVector@UAttackParticleAndEndPoints@FableDestroy_0076bdd0@@@FableDestroy_0076bdd0@@0ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+0076f740	split_unknown	SAME	0076f740:2:unref	0	??$__uninitialized_fill_n@PAU?$pair@VCCharString@@V1@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@V1@@0@PAU10@IABU10@ABU__false_type@0@@Z	hold:decisions_check BASIS
+00776b60	split_unknown	SAME	00776b60:1:unref	0	?UninitCopy_KeyCameraRecord36_00776b60@@YIPAUSKeyCameraRecord36@@PBU1@0PAU1@ABU__false_type@@@Z	best-guess
+00777080	split_unknown	SAME	00777080:2:unref	0	??$random_shuffle@PAPAVCUnprovenElement_00777080@@@std@@YIXPAPAVCUnprovenElement_00777080@@0@Z	hold:identical_bytes (retail b
+007789d0	split_unknown	SAME	007789d0:1:unref	0	?Find_007789d0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:identical_bytes (retail b
+00781720	split_unknown	SAME	00781720:1:unref	0	?Copy_Record2C_00781720@@YIPAUSRecord2C@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+00782e90	split_unknown	SAME	00782e90:2:unref	0	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@U?$_Select1st@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KV?$CIntelligentPointer@VCThing@@@@@std@@@2@AB_K@Z	hold:icf_or_shared_target (3 s
+00786da0	split_unknown	SAME	00786da0:1:unref	0	?__uninitialized_copy@std@@YIPAUSNamedRecord0C@FableCopy_00786da0@@PBU23@0PAU23@ABU__false_type@@@Z	hold:identical_bytes (retail b
+00786de0	split_unknown	SAME	00786de0:1:unref	0	?__uninitialized_fill_n@@YIPAUCSkeletalMorph@@PAU1@KABU1@ABU__false_type@@@Z	best-guess
+00789515	split_unknown	SAME	00789515:1:unref	0	?PushBack_CElement12_00788d88_00789515@CRetailVector_CElement12_00788d88@@QAEXABUCElement12_00788d88@@@Z	hold:icf_or_shared_target (2 s
+00792460	split_unknown	SAME	00792460:2:unref	0	?find@?$_Rb_tree@UCUnprovenKey_00792460@@UCUnprovenValue_00792460@@UCUnprovenKeyOfValue_00792460@@U?$less@UCUnprovenKey_00792460@@@std@@V?$allocator@UCUnprovenValue_00792460@@@5@@std@@QAE?AU?$_Rb_tree_iterator@UCUnprovenValue_00792460@@U?$_Nonconst_traits@UCUnprovenValue_00792460@@@std@@@2@ABUCUnprovenKey_00792460@@@Z	hold:identical_bytes (retail b
+007978c0	split_unknown	SAME	007978c0:2:unref	0	?find@?$_Rb_tree@UCUnprovenKey_007978c0@@UCUnprovenValue_007978c0@@UCUnprovenKeyOfValue_007978c0@@U?$less@UCUnprovenKey_007978c0@@@std@@V?$allocator@UCUnprovenValue_007978c0@@@5@@std@@QAE?AU?$_Rb_tree_iterator@UCUnprovenValue_007978c0@@U?$_Nonconst_traits@UCUnprovenValue_007978c0@@@std@@@2@ABUCUnprovenKey_007978c0@@@Z	hold:identical_bytes (retail b
+007b42d0	split_unknown	SAME	007b42d0:1:unref	0	?TransferBinaryIn@?$CPersistTraits@VCCrimeWaitingForBribe@@@@QAEXPAVCMemoryDataInputStream@@PAVCCrimeWaitingForBribe@@@Z	hold:decisions_check BASIS
+007b51b0	split_unknown	SAME	007b51b0:2:unref	0	??$__copy_aux@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@0@0V10@ABU__false_type@0@@Z	best-guess
+007c2b30	split_unknown	SAME	007c2b30:2:unref	0	?find@?$_Rb_tree@UCUnprovenKey_007c2b30@@UCUnprovenValue_007c2b30@@UCUnprovenKeyOfValue_007c2b30@@U?$less@UCUnprovenKey_007c2b30@@@std@@V?$allocator@UCUnprovenValue_007c2b30@@@5@@std@@QAE?AU?$_Rb_tree_iterator@UCUnprovenValue_007c2b30@@U?$_Nonconst_traits@UCUnprovenValue_007c2b30@@@std@@@2@ABUCUnprovenKey_007c2b30@@@Z	hold:identical_bytes (retail b
+007ca090	split_unknown	SAME	007ca090:1:unref	0	?Destroy_007ca090@@YIXPAUCCountedPointer@@0J@Z	hold:identical_bytes (retail b
+007d22f0	split_unknown	SAME	007d22f0:2:unref	0	??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z	best-guess
+007dc500	split_unknown	SAME	007dc500:2:unref	0	??$__uninitialized_copy@PBV?$vector@PAVCCard@@@std@@PAV12@@std@@YIPAV?$vector@PAVCCard@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	hold:identical_bytes (retail b
+007dc580	split_unknown	SAME	007dc580:2:unref	0	??$__uninitialized_fill_n@PAV?$vector@PAVCCard@@@std@@IV12@@std@@YIPAV?$vector@PAVCCard@@@0@PAV10@IABV10@ABU__false_type@0@@Z	hold:identical_bytes (retail b
+007df380	split_fixable	SAME	007edbe0:2:unref 007efe70:2:unref	1	??1CCreatureAction_UseWallMount@@UAE@XZ	hold:identical_bytes (retail b
+007ea2d0	split_fixable	SAME	007ea580:1:unref	1	?GetNumTargetPoints@CTCTargeted@@QBEJXZ	best-guess (the name is in a P
+007f3ce0	split_unknown	SAME	007f3ce0:1:unref	0	?Move_CountedPointer_007f3ce0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	hold:identical_bytes (retail b
+007f7970	split_unknown	SAME	007f7970:1:unref	0	?Find_007f7970@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:decisions_check BASIS
+007f8760	split_unknown	SAME	007f8760:2:unref	0	??$for_each@PAV?$CIntelligentPointer@VCThing@@@@USKillThing@@@std@@YI?AUSKillThing@@PAV?$CIntelligentPointer@VCThing@@@@0U1@@Z	hold:icf_or_shared_target (2 s
+007f9f00	split_fixable	SAME	007fa320:2:unref	2	??RCThingCompare_BestForTargeting2@@QBE_NPBVCThing@@0@Z	best-guess (the name is in a P
+007fda80	split_fixable	SAME	007fda80:2:unref	0	??$_For_each@PAPAVCThingCreatureBase@@VCKeepOutOffSmearedOutLine@@@std@@YI?AVCKeepOutOffSmearedOutLine@@PAPAVCThingCreatureBase@@0V1@@Z	
+00806c00	split_unknown	SAME	00806c00:1:unref	0	?UninitCopy_CTargetPoint_00806c00@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@@@Z	best-guess
+00806e10	split_unknown	SAME	00806e10:1:unref	0	?Copy_CTargetPoint_00806e10@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+00806ea0	split_unknown	SAME	00806ea0:1:unref	0	?Copy_CTargetPoint_00806ea0@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+00807980	split_unknown	SAME	00807980:1:unref	0	?UninitCopy_CTargetPoint_00807980@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@@@Z	best-guess
+0080d9e0	split_unknown	SAME	0080d9e0:1:unref	0	?Find_0080d9e0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	hold:identical_bytes (retail b
+0080dff0	split_unknown	SAME	0080dff0:1:unref	0	?CopyBackward_PairIntelligentPointerInt_0080dff0@@YIPAUSPairIntelligentPointerInt@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+00810d40	split_unknown	SAME	00810d40:2:unref	0	?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z	best-guess
+00811e20	split_unknown	SAME	00811e20:2:unref	0	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@0@U10@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinput_iterator_tag@0@@Z	best-guess
+00812790	split_unknown	SAME	00812790:2:unref	0	?_M_find@?$_Rb_tree@_KU?$pair@$$CB_KVCGroupMemberData@@@std@@U?$_Select1st@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCGroupMemberData@@@std@@@2@AB_K@Z	hold:icf_or_shared_target (3 s
+00813280	split_unknown	SAME	00813280:1:unref	0	?MakePair_GroupMemberData_00813280@@YA?AUSGroupMemberPairMutable_00813280@@AB_KABVCGroupMemberData@@@Z	best-guess
+008132d0	split_unknown	SAME	008132d0:1:unref	0	??0SGroupMemberPair_008132d0@@QAE@ABUSGroupMemberPairMutable_008132d0@@@Z	hold:identical_bytes (retail b
+008146a0	split_unknown	SAME	008146a0:1:unref	0	?UpperBound_CVectorMap_008146a0@CVectorMap_008146a0@@QAEPAUSEntry@@ABJ@Z	best-guess
+00818180	split_unknown	SAME	00818180:2:unref	0	??$__uninitialized_copy@PAUSParticleMorphRecord@@PAU1@@std@@YIPAUSParticleMorphRecord@@PAU1@00ABU__false_type@0@@Z	best-guess
+008181e0	split_unknown	SAME	008181e0:1:unref	0	?UninitFillN_TwoPointerRecord_008181e0@@YIPAUSTwoPointerRecord_008181e0@@PAU1@IABU1@ABU__false_type@@@Z	best-guess
+0085d680	split_fixable	SAME	00819320:2:unref 0085d680:2:unref	0	??$fill@PAVCTextureManagerPoolInfo@@V1@@std@@YIXPAVCTextureManagerPoolInfo@@0ABV1@@Z	hold:decisions_check BASIS
+00819390	split_unknown	SAME	00819390:1:unref	0	?Copy_SElement24_00819390@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+00819670	split_unknown	SAME	00819670:1:unref	0	?CopyBackward_SElement24_00819670@@YIPAUSElement24@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+00819720	split_unknown	SAME	00819720:1:unref	0	?CopyBackward_SElement12_00819720@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:icf_or_shared_target (2 s
+00819a60	split_unknown	SAME	00819a60:2:unref 0081a9e0:2:unref	0	??$__unguarded_linear_insert@PAU?$pair@KVCSoundPair@@@std@@U12@V?$CKeyPairCompareLess@KVCSoundPair@@@@@std@@YIXPAU?$pair@KVCSoundPair@@@0@U10@V?$CKeyPairCompareLess@KVCSoundPair@@@@@Z	hold:icf_or_shared_target (2 s
+00819c30	split_unknown	SAME	00819c30:2:unref	0	??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@N00819c30@@HU12@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@2@@N00819c30@@YIXPAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@0@HHU10@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N00819c30@@@0@@Z	hold:identical_bytes (retail b
+0081a1b0	split_unknown	SAME	0081a1b0:1:unref	0	?UninitCopy_CMorphEntryPair_0081a1b0@@YIPAUCMorphEntryPair@@PBU1@0PAU1@ABU__false_type@@@Z	best-guess
+0081a650	split_unknown	SAME	0081a650:1:unref	0	?UninitCopy_Record20_0081a650@@YIPAUSRecord20@@PBU1@0PAU1@ABU__false_type@@@Z	hold:icf_or_shared_target (2 s
+0081bbd0	split_unknown	SAME	0081bbd0:1:unref	0	?__make_heap@std@@YIXPAU?$pair@KUCTextureMorph@@@1@0UCKeyPairCompareLess@1@0PAH@Z	best-guess
+0081c270	split_unknown	SAME	0081c270:2:unref	0	?_M_insert_overflow@?$vector@USRecord20@@@std@@IAEXPAUSRecord20@@ABU3@ABU__false_type@2@I_N@Z	best-guess
+00825440	split_unknown	SAME	00825440:1:unref	0	?SetSizeZAt@CHeightMap@@QAEXPBUSCellIndex_00825440@@M@Z	hold:decisions_check BASIS
+00828cd0	split_unknown	SAME	00828cd0:1:unref	0	?Copy_PairLongCountedPointer_00828cd0@@YIPAUSPairLongCountedPointer@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	best-guess
+0083b120	split_unknown	SAME	0083b120:2:unref	0	?find@?$_Rb_tree@UCUnprovenKey_0083b120@@UCUnprovenValue_0083b120@@UCUnprovenKeyOfValue_0083b120@@U?$less@UCUnprovenKey_0083b120@@@std@@V?$allocator@UCUnprovenValue_0083b120@@@5@@std@@QAE?AU?$_Rb_tree_iterator@UCUnprovenValue_0083b120@@U?$_Nonconst_traits@UCUnprovenValue_0083b120@@@std@@@2@ABUCUnprovenKey_0083b120@@@Z	hold:identical_bytes (retail b
+0083ebd0	split_fixable	SAME	0083ebd0:1:unref	0	?toLowerCase@LHNetworkLib@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	best-guess
+00841f60	split_fixable	SAME	0090af80:2:unref	1	??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z	hold:icf_or_shared_target (2 s
+0085d870	split_unknown	SAME	0085d870:1:unref	0	?CopyBackward_SElement20_0085d870@@YIPAUSElement20@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:decisions_check BASIS
+0085de40	split_unknown	SAME	0085de40:2:unref	0	??0?$vector@W4CUnprovenEnum4_0085de40@@V?$allocator@W4CUnprovenEnum4_0085de40@@@std@@@std@@QAE@ABV01@@Z	hold:icf_or_shared_target (2 s
+0085e410	split_unknown	SAME	0085e410:1:unref	0	?Fill_CElement12_0085dfd0_0085e410@@YIXPAUCElement12_0085dfd0@@0ABU1@@Z	hold:decisions_check BASIS
+0085e4c0	split_unknown	SAME	0085e4c0:1:unref	0	?CopyBackward_CElement12_0085dfd0_0085e4c0@@YIPAUCElement12_0085dfd0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:decisions_check BASIS
+0085e9c0	split_unknown	SAME	0085e9c0:1:unref	0	?Destroy_CRetailVector_0085e9c0@CRetailVector_0085e9c0@@QAEXXZ	hold:identical_bytes (retail b
+0086a530	split_unknown	SAME	0086a530:1:unref	0	?Copy_SElement12_0086a530@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	
+0086a5c0	split_unknown	SAME	0086a5c0:1:unref	0	?CopyBackward_SElement12_0086a5c0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+0086a770	split_unknown	SAME	0086a770:2:unref	0	??$_Push_heap@PAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@N0086a770@@HU12@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@2@@N0086a770@@YIXPAU?$pair@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@0@HHU10@U?$CKeyPairCompareLess@KUCTextureMorph@CRandomAppearanceMorph@N0086a770@@@0@@Z	hold:identical_bytes (retail b
+0086a930	split_unknown	SAME	0086a930:2:unref	0	?LowerBound@?$CVectorMap@JUSValue@@V?$CKeyPairCompareLess@JUSValue@@@@@@QAEPAU?$pair@JUSValue@@@std@@ABJ@Z	hold:icf_or_shared_target (2 s
+0086a980	split_unknown	SAME	0086a980:2:unref	0	?UpperBound@?$CVectorMap@JUSValue@@V?$CKeyPairCompareLess@JUSValue@@@@@@QAEPAU?$pair@JUSValue@@@std@@ABJ@Z	hold:icf_or_shared_target (2 s
+0086abf0	split_unknown	SAME	0086abf0:1:unref	0	?UninitCopy_PairLongRecord12_0086abf0@@YIPAUSPairLongRecord12_0086abf0@@PBU1@0PAU1@ABU__false_type@@@Z	hold:identical_bytes (retail b
+0086d5e0	split_unknown	SAME	0086d5e0:1:unref	0	?CopyBackward_SPairWithVectorMap18_0086d5e0@@YIPAUSPairWithVectorMap18@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:decisions_check BASIS
+0086d980	split_unknown	SAME	0086d980:2:unref	0	??$fill@PAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V1@@std@@YIXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@0ABV1@@Z	hold:decisions_check BASIS,STA
+0086d9d0	split_fixable	SAME	0086d9d0:2:unref	0	??$fill@PAVCBodyPartMesh@CRandomAppearanceMorph@@V12@@std@@YIXPAVCBodyPartMesh@CRandomAppearanceMorph@@0ABV12@@Z	hold:decisions_check BASIS
+0086e710	split_unknown	SAME	0086e710:1:unref	0	?UninitCopy_CElement12_00675230_0086e710@@YIPAUCElement12_00675230@@PAU1@00UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+0086e740	split_unknown	SAME	0086e740:1:unref	0	?UninitFillN_CElement12_00675230_0086e740@@YIPAUCElement12_00675230@@PAU1@KABU1@@Z	best-guess
+0086e920	split_unknown	SAME	0086e920:1:unref	0	?Fill_CElement12_006755e0_0086e920@@YIXPAUCElement12_006755e0@@0ABU1@@Z	best-guess
+0086eff0	split_unknown	SAME	0086eff0:1:unref	0	?CopyBackward_SElement12_0086eff0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:icf_or_shared_target (3 s
+0086f090	split_unknown	SAME	0086f090:2:unref	0	??$__unguarded_linear_insert@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@U12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@U10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z	hold:icf_or_shared_target (2 s
+00885d90	split_unknown	SAME	00885d90:1:unref	0	?Fill_00885d90@@YIXPAUSElement@@0ABU1@@Z	hold:decisions_check BASIS
+00885e60	split_unknown	SAME	00885e60:1:unref	0	?CopyBackward_SElement12_00885e60@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	hold:decisions_check BASIS
+00885ed0	split_unknown	SAME	00885ed0:1:unref	0	?Copy_SElement12_00885ed0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	best-guess
+0088cc20	split_unknown	SAME	0088cc20:2:unref	0	?_M_insert_overflow@?$vector@VCUnprovenElement_0088cc20@@V?$allocator@VCUnprovenElement_0088cc20@@@std@@@std@@IAEXPAVCUnprovenElement_0088cc20@@ABV3@ABU__false_type@2@I_N@Z	best-guess
+008ac180	split_unknown	SAME	008ac180:1:unref	0	?UninitFillN_CScriptThing_008ac180@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@@@Z	best-guess
+008aca50	split_unknown	SAME	008aca50:1:unref	0	??1CRetailVector_poly0xc@@QAE@XZ	hold:identical_bytes (retail b
+008b2530	split_unknown	SAME	008b2530:1:unref	0	?UninitFillN_CPairCountedRef8_008b2530@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	hold:identical_bytes (retail b
+008ee890	split_unknown	SAME	008ee890:2:unref	0	?find@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@ABJ@Z	hold:decisions_check BASIS

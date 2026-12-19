@@ -1,0 +1,44 @@
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/env.sh	env wrapper: main p9_cx1.env + FABLE_LANE=P1, FABLE_LANE_ALSO="P2 P3 CODEX", FABLE_PENDING, PROOT
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/mkproot.sh	build proot (symlinks to wt_cx1 + editable copy of rebuild/include) for header opt-in trials
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/try.sh	try.sh SRC ADDR LEN LEAF [diff]: compile one source with pk_all/one.py in proot, print grade and differing instructions
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/clerr.sh	clerr.sh SRC [n]: show the compiler errors of a source that grades SRC_FAIL
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/clerr.py	helper of clerr.sh
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/cand.sh	cand.sh ADDR...: open.tsv line, PDB membership, header, bindings, row source
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/xdis.py	xdis.py ADDR [n]: disassemble retail bytes
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/nbr.py	nbr.py RETAIL EGOR [n]: Ego_r names around an Ego_r address next to tracker names around the retail address (address-order proof)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/mk_cx1.sh	mk_cx1.sh KIT KDIR: hand kit build (respell_batch prep/build --headers, header patches, row sources, HAND.in)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/finish_cx1.py	write README / DECISIONS / ORACLE_EDITS of a built kit from META.json (lane CODEX)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/post_gate.sh	after GATES_PASS: scrubbed gate log into the kit, README restamped
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/run_kits.sh	run_kits.sh KIT...: build, reserved.py --kit, finish, gate, post_gate
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/regate.sh	gate an already built kit again
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/gate.sh	gate one kit through the shared slot
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/finish.sh	older wrapper around finish_cx1.py
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/odiff.py	instruction diff of a built object against retail (used by try.sh)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/callers.py	retail callers of an address
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/undefs.py	undefined symbols of an object
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/cmpcopy.py	compare pick-any copies between two objects
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/absref.py	absolute references (vftable slots, data) to an address
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/dup.sh	definers of a spelling in the link probe
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/info.sh	target spelling and definers per address (needs w/rank.tsv, which no longer exists)
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/openlist.py	rebuild open.tsv (the list at head) from the list, tracker, symbol map and Codex proposals
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/tools/hdrcmt.py	header comment helper
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CAFile.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CDisplayEngine.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CDrawMiniMap.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CGameScriptInterface.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CPlayerGui.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CRegionMinimap.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CTCActionUseBase.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CTCBuyableHouse.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CTexture.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CThingAICreature.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/CThingPhysical.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/hdr/NInventory_CTCInventoryBase.patch	guarded add-only header opt-in patch (diff HEAD header vs proot header), applied by mk_cx1.sh via HDRS.txt
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/open.tsv	survey: the list at head
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/w/survey.tsv	survey data
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/w/join.tsv	survey join
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/w/evid.tsv	vftable and binder spellings per address
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/w/triples.tsv	dtor / ??_G families: first call target, vslot refs
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/w/g2_wb.tsv	group 2 wrong bindings joined
+/tmp/claude-0/s/998039617953/scratchpad/p9_cx1/STATE_CX1.md	state file
+(none)	no tool in the repo or in another lane's directory was changed by CX1

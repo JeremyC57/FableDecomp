@@ -1,0 +1,14 @@
+--- rebuild/include/engine/CTexture.h	2026-12-19 07:24:49.427387954 +0000
++++ rebuild/include/engine/CTexture.h	2026-12-19 07:53:55.943404523 +0000
+@@ -126,6 +126,11 @@
+     // Opt-in (row 0x00B8B780): Ego_r.pdb / FableWin.pdb ?GetNoLevels@CTexture@@QBEJXZ (out of line, 0x009F9DF0). Declaration only.
+     long GetNoLevels() const;                                            // 0x009F9DF0
+ #endif
++#ifdef FABLE_RETAIL_CTEXTURE_ISBUSY
++    // Opt-in (CX1, row 0x009F9D50): Ego_r.pdb 0x00B69DA0 / FableWin.pdb ?IsBusy@CTexture@@QBE_NXZ (out of line, retail 0x009F9D50
++    // `xor al,al ; ret`, between the copy constructor 0x009F9D00 and GetRefCount 0x009F9D60). Declaration only.
++    bool IsBusy() const;                                                 // 0x009F9D50
++#endif
+ #ifdef FABLE_RETAIL_CTEXTURE_GETLEVELBYTELENGTH
+     // Opt-in (egod e07, row 0x00B2BD80): Ego_r.pdb ?GetLevelByteLength@CTexture@@QBEJJ@Z (Ego_r 0x00B6A2C0 = retail 0x009F9E80, after
+     // GetSurfaceLevel 0x009F9E00), out of line in retail (`push level ; call`). Declaration only.

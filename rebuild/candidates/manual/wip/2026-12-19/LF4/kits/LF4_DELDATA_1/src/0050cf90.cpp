@@ -1,0 +1,13 @@
+// CCountedPointer<COldFileFormatMapHeader7>::DeleteData(void* data) -- the count block's per-type deleter: deletes the trivially destructible record
+// Leaf: ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0050CF90, oracle length 8 bytes, static __fastcall (pointer in ecx).
+// Retail bytes:  push ecx ; call operator delete 0x00BFE9BC ; pop ecx ; ret
+// Name (LF4 link-first, 2026-12-19): FableWin.pdb 0x01CC6ED0 (one PDB set) ?DeleteData@?$CCountedPointer@VCOldFileFormatMapHeader7@@@@SIXPAX@Z;
+//   the count blocks built for this T store 0x0050CF90 under it (link probe wrong binding: they bound the pick-any copies in 0x0051B0A0 and 0x0051B940).
+//   Was a free operator-delete thunk stand-in.
+// Form: an explicit instantiation of the shared engine/CCountedPointer.h DeleteData (the in-class `delete static_cast<T*>(data)` body, as
+//   the landed copy rows emit it), pick-any like every other instance of the template; the copies in 0x0051B0A0 and 0x0051B940 are comdat_cmp IDENTICAL.
+//   T has no shared header (no record layout recovered); a trivially destructible empty class is enough, as the body only frees the block.
+#include "engine/CCountedPointer.h"
+class COldFileFormatMapHeader7 { };
+template void CCountedPointer<COldFileFormatMapHeader7>::DeleteData(void* data);

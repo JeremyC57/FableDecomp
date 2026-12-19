@@ -1,0 +1,16 @@
+--- w/CTCActionUseBase.head	2026-12-19 07:49:47.455611939 +0000
++++ proot/rebuild/include/engine/CTCActionUseBase.h	2026-12-19 07:47:42.108440381 +0000
+@@ -52,6 +52,13 @@
+     // PActionUseDef, `add esi,0Ch ; push esi`). Declaration only: no layout change.
+     virtual void OnCreate();                                             // slot 4 0x007EAC10
+ #endif
++#ifdef FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT
++    // CX1 link-first opt-in (2026-12-19, row 0x007EABE0): Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030
++    // ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ, out of line in retail at 0x007EABE0 (`mov eax,[ecx+0Ch] ; mov al,[eax+2Ch]`:
++    // PActionUseDef->SnapToActionPoint; called by 0x0069FCE0). Declaration only.
++public:
++    bool SnapsToActionPoint() const;                                     // 0x007EABE0
++#endif
+ private:
+     CDefPointer<const CActionUseDef> PActionUseDef;                      // +0x0c
+     bool Usable;                                                         // +0x10

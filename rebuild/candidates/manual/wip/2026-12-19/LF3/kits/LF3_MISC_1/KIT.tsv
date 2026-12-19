@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+009fd0f0	LF3	respell	X_self	self_other	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z	009fd0f0	
+00b94a30	LF3	respell	X_self	self_other	?FrameEnd@CEngineScene@@QAEXXZ	00b94a30	
+00b948e0	LF3	respell	X_caller	caller	?ForEachUpdate@CEngineScene@@QAEXXZ	00b94a30	
+00b91980	LF3	respell	X_caller	caller	?ClearNonPersistent@CEngineScene@@AAEXXZ	00b94a30	

@@ -1,0 +1,15 @@
+--- rebuild/include/engine/CThingAICreature.h	2026-12-19 07:24:49.427387954 +0000
++++ rebuild/include/engine/CThingAICreature.h	2026-12-19 07:53:55.943952764 +0000
+@@ -79,6 +79,12 @@
+ #endif
+ 
+ public:
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++    // Opt-in (CX1, row 0x0082FEC0): Ego_r.pdb 0x00536CA0 / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
++    // (out of line, retail 0x0082FEC0 `xor eax,eax ; ret`, between DrawIsDisplayingInformation 0x0082FE90 and GetMaxRunningSpeed 0x0082FED0).
++    // Declaration only.
++    const CThingGameObject* PeekPLoudestDetectableSound() const;         // 0x0082FEC0
++#endif
+ #ifdef FABLE_RETAIL_KID_MOTHER_REFERENCE_PASS23
+     // Both original public const PeekMotherCreature declarations; native+180 intelligent pointer.
+     const CThingAICreature* PeekMotherCreature()const{return MotherCreature.Get();}

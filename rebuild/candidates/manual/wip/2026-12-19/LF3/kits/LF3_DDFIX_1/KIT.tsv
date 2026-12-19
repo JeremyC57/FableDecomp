@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00a110d0	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VCContainmentVolume@@@@SIXPAX@Z	00a110d0,00a2e9a0	
+00acf440	LF3	respell	X_self	self_other	?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acf440,00acd5a0	

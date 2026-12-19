@@ -1,0 +1,83 @@
+# Tools and scripts written or changed by MC2 / MC2b (full path, one-line purpose). Written 2026-12-19 at the owner stop order.
+
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/ann.py	annotate a retail listing [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/ann2.py	annotate, second form [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/cond.py	condense a retail listing [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/emit_cmp.py	compile each landed row ADDR and comdat_cmp one SYMBOL against my object
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/fulld.py	full diff of built v retail [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/fw.py	dump a FableWin Debug donor function by address [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/fwann.py	annotate a donor dump with symbols and vtable slot names [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/fwcond.py	condense an annotated donor dump to calls, branches and constants [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/fwcond2.py	second condenser (MC2b): member-offset annotation, shorter call names
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/gate.sh	reset W to origin/FullDecomp, copy the kit in and run land_check.sh through the gate slot; results in gate_<KIT>/
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/gen1.py	source generator, first form [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/gen2.py	source generator, second form [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/gentest.py	emit a row behaviour-test source
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/jt.py	read a jump table from the exe [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/met.py	size and metrics of a candidate object [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mk.py	common kit builder helpers [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_bk1.py	kit builder for MC2_BK_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_bkl1.py	kit builder for MC2_BKL_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_boast.py	kit builder for MC2_BOAST (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_ce1.py	kit builder for MC2_CE_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_cf1.py	kit builder for MC2_CF_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_em1.py	kit builder for MC2_EM_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_et1.py	kit builder for MC2_ET_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_fel1.py	kit builder for MC2_FEL_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_fo1.py	kit builder for MC2_FO_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_fp1.py	kit builder for MC2_FP_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_gr1.py	kit builder for MC2_GR_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_hc1.py	kit builder for MC2_HC_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_hh1.py	kit builder for MC2_HH_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_ip1.py	kit builder for MC2_IP_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_joy1.py	kit builder for MC2_JOY_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_mm.py	kit builder for MC2_MM (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_ny1.py	kit builder for MC2_NY_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_rh1.py	kit builder for MC2_RH_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_s1.py	kit builder for MC2_S_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_sa1.py	kit builder for MC2_SA_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_sfwe1.py	kit builder for MC2_SFWE_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_ss1.py	kit builder for MC2_SS_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_tsl1.py	kit builder for MC2_TSL_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_ui1.py	kit builder for MC2_UI_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_vorb1.py	kit builder for MC2_VORB_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_wa1.py	kit builder for MC2_WA_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_whis1.py	kit builder for MC2_WHIS_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_wl1.py	kit builder for MC2_WL_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/mkkit_wp1.py	kit builder for MC2_WP_1 (stages row, test, headers, owners, bookings, README into missing_code/kits)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/nd.py	operand-normalized diff count/blocks from a q2 output (-s masks jumps and stack offsets)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/opd.py	mnemonic-aligned diff blocks from a q2 output (retail v built)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/pkscan.py	list pick-any copies a row object emits with their pk grade [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/prune.sh	try dropping each #define of a row source; keep the drop when q2 still grades RELOCATION_MATCH
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/prune2.sh	prune.sh with a 150 s compile timeout and a skip pattern
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/q2.py	compile one row source (optional FABLE_HDR_OVERLAY) and grade the leaf against the retail bytes; prints the diff
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/q2d.py	q2 variant that keeps the disassembly of both sides
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/qcmp.sh	q2d + normalized diff into q/ADDR/nd.txt
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/rt.py	dump and annotate a retail function [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/rts.py	retail dump with slot names [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/rv.sh	apply a python replacement to src3/007a56b0.cpp, write var_NAME.cpp and report
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/rv2.sh	same for src3/007a4660.cpp into we/var_NAME.cpp
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/sbs.py	side-by-side, block form [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/scen.py	scenario table for a behaviour test
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/sdiff.py	side-by-side normalized diff [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/side.py	side-by-side listing [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/skel.py	mnemonic-only diff from a q2 output
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/slotmap.py	stack-slot pairing between retail and built from a q2 output (raw pairs with delta)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/spk.py	speech-pattern helper for script Mains [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/spk.sh	print SPEAK GetScriptThing temp slots and metric for built variants
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/summ.py	summarize q2 results over a directory [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/var.sh	prepend or remove #defines on a source and report the q2 diff count
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/wpcmp.sh	q2d then normalized diff with targets masked
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/tools/xd.py	hex/disassembly dump of an object section [MC2 tool with no head comment: purpose read from its name and use, not checked line by line]
+
+# Outside tools/
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/pkq.sh	quick pk check of one row object: bash pkq.sh ADDR LEAF
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/et/owners.py	ET_1: builds the 15 owner sources from the registration-unit text (HEAD evidence blocks kept, reworded lines tagged)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/et/owners_pre_fold.py	ET_1: owners.py before the SCRIPTTHING_1 fold (backup)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/et/mkkit_et1_pre_fold.py	ET_1: kit builder before the fold (backup)
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/ny/try.sh	Nymph: q2 + nd on one source with the ny/hdro overlay
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/ny/try_src3.sh	Nymph: same for src3/00d93c30.cpp
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2/wa2/try.sh	WhisperAlly 0x00F22D80: q2 + nd on one source
+/tmp/claude-0/s/998039617953/scratchpad/p8_mc2.env	MC2 lane environment (FABLE_ROOT, work dir, kit prefix, gate slot, pause files); main changed FABLE_LANE_ALSO
+
+# Header overlays (inputs, not tools): p8_mc2/hdr_st, p8_mc2/ny/hdro, p8_mc2/hdr_weo, p8_mc2/hdr_we

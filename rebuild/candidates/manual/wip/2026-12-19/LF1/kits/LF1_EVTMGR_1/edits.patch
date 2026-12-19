@@ -1,0 +1,101 @@
+diff --git a/rebuild/include/engine/NAnimationEvents_CManager.h b/rebuild/include/engine/NAnimationEvents_CManager.h
+index 861d60b1fc..891db0d027 100644
+--- a/rebuild/include/engine/NAnimationEvents_CManager.h
++++ b/rebuild/include/engine/NAnimationEvents_CManager.h
+@@ -16,6 +16,9 @@
+ #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+ #include "engine/CVectorMap.h"
+ #endif
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++#include "engine/CCountedPointer.h"
++#endif
+ class CMeshDataBank;
+ namespace NAnimationEvents {
+ class CManager {
+@@ -60,9 +63,20 @@ private:
+     void SaveBinary(const CWideString&);
+ #endif
+ };
++#ifdef FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++// LF1 opt-in (link-first, rule 3 pilot homes 16 / 17 of 20, homes 0x006F90B0 / 0x006F90C0): Ego_r.pdb 0x0071E730 / 0x0071E740 + FableWin.pdb
++// 0x023FAC20 / 0x023FAC40 ?Get{Game,Sound}EventManager@NAnimationEvents@@YIAAVCManager@1@XZ, inline in retail (SaveAnimationEvents
++// 0x006F9EE0 and 0x006FABF0 read the counted pointers' object words in place) with one out-of-line copy each, which the homes emit as
++// pick-any COMDATs. The counted-pointer globals keep the landed descriptive names (Ego_d carves PGameEventManager / PSoundEventManager).
++extern CCountedPointer<CManager> GameEventManager;                       // 0x013BABB4
++extern CCountedPointer<CManager> SoundEventManager;                      // 0x013BABBC
++inline CManager& FABLE_FASTCALL GetGameEventManager() { return *GameEventManager; }     // 0x006F90B0
++inline CManager& FABLE_FASTCALL GetSoundEventManager() { return *SoundEventManager; }   // 0x006F90C0
++#else
+ #ifdef FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
+ CManager& FABLE_FASTCALL GetGameEventManager();
+ #endif
+ CManager& FABLE_FASTCALL GetSoundEventManager();                         // 0x006F90C0
++#endif
+ }
+ #endif // FABLE_ENGINE_NANIMATIONEVENTS_CMANAGER_H
+diff --git a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp
+index b10c61dbce..1af37043ca 100644
+--- a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp
++++ b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90b0.cpp
+@@ -1,4 +1,23 @@
+-// Global getter: `mov eax,[g]; ret`. Free function, no `this`.
+-// Leaf: _GetGlobal
+-extern int g_value_013babb4;
+-extern "C" int GetGlobal() { return g_value_013babb4; }
+\ No newline at end of file
++// NAnimationEvents::GetGameEventManager() -- the game animation-event manager (the counted pointer's object).
++// Leaf: ?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F90B0.
++// Name evidence: Ego_r.pdb 0x0071E730 + FableWin.pdb 0x023FAC20 ?GetGameEventManager@NAnimationEvents@@YIAAVCManager@1@XZ (Ego_r / FableWin order Game, Sound = retail).
++//   Was a stand-in global getter.
++// TU (rule 3 pilot home 16 of 20, coordinator ruling 2026-12-19): the accessor is the inline body of
++//   engine/NAnimationEvents_CManager.h (FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE), which retail expands in 0x006F9EE0 / 0x006FABF0
++//   (their landed rows emit identical pick-any copies); this row emits the same pick-any copy, so the copies meet a pick-any home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
++
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the header's inline accessor (the leaf only), so this object emits it as a
++// pick-any COMDAT. The helper is internal to this TU (?A0x... namespace) and unreferenced.
++typedef NAnimationEvents::CManager& (FABLE_FASTCALL *GetGameEventManagerFunction)();
++GetGameEventManagerFunction ReferenceGetGameEventManager()
++{
++    return &NAnimationEvents::GetGameEventManager;
++}
++}
+diff --git a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp
+index ce1170b45b..8c98f1da13 100644
+--- a/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp
++++ b/rebuild/src/compiled/00/6f/global_GFGetPreMainMemoryUsed_006f90c0.cpp
+@@ -1,4 +1,23 @@
+-// Global getter: `mov eax,[g]; ret`. Free function, no `this`.
+-// Leaf: _GetGlobal
+-extern int g_value_013babbc;
+-extern "C" int GetGlobal() { return g_value_013babbc; }
+\ No newline at end of file
++// NAnimationEvents::GetSoundEventManager() -- the sound animation-event manager (the counted pointer's object).
++// Leaf: ?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F90C0.
++// Name evidence: Ego_r.pdb 0x0071E740 + FableWin.pdb 0x023FAC40 ?GetSoundEventManager@NAnimationEvents@@YIAAVCManager@1@XZ (Ego_r / FableWin order Game, Sound = retail).
++//   Was a stand-in global getter.
++// TU (rule 3 pilot home 17 of 20, coordinator ruling 2026-12-19): the accessor is the inline body of
++//   engine/NAnimationEvents_CManager.h (FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE), which retail expands in 0x006F9EE0 / 0x006FABF0
++//   (their landed rows emit identical pick-any copies); this row emits the same pick-any copy, so the copies meet a pick-any home.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_NANIMATIONEVENTS_EVENTMANAGERS_INLINE
++#include "fable_string.h"
++#include "engine/NAnimationEvents_CManager.h"
++
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the header's inline accessor (the leaf only), so this object emits it as a
++// pick-any COMDAT. The helper is internal to this TU (?A0x... namespace) and unreferenced.
++typedef NAnimationEvents::CManager& (FABLE_FASTCALL *GetSoundEventManagerFunction)();
++GetSoundEventManagerFunction ReferenceGetSoundEventManager()
++{
++    return &NAnimationEvents::GetSoundEventManager;
++}
++}

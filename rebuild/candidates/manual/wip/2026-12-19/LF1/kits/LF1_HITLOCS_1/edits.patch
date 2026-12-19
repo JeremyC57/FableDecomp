@@ -1,0 +1,115 @@
+diff --git a/rebuild/src/compiled/00/81/global_DrawGetEnvironment_00814be0.cpp b/rebuild/src/compiled/00/81/global_DrawGetEnvironment_00814be0.cpp
+index c641b9682a..73b3f91164 100644
+--- a/rebuild/src/compiled/00/81/global_DrawGetEnvironment_00814be0.cpp
++++ b/rebuild/src/compiled/00/81/global_DrawGetEnvironment_00814be0.cpp
+@@ -1,5 +1,46 @@
+-int __fastcall DrawGetEnvironment(const unsigned char* self)
+-// Leaf: DrawGetEnvironment
++// CTCHitLocations::GetPDefaultHitLocation() -- the non-const accessor: returns PDefaultHitLocation (+0x18).
++// Leaf: ?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00814BE0, 4 bytes, thiscall: `mov eax,[ecx+18h] ; ret`.
++// Name evidence: Ego_r.pdb 0x0080D5E0 + FableWin.pdb 0x024E67C0 ?GetPDefaultHitLocation@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@XZ,
++//   just before the const overload (landed 0x00814BF0), as here. Retail calls it out of line only from CThingGameObject::OnHit 0x00839940.
++//   Was the stand-in `DrawGetEnvironment` (a made-up global view).
++// TU (rule 3 pilot home 2 of 20, coordinator ruling 2026-12-19): the accessor is the in-class inline body of engine/CTCHitLocations.h
++//   (FABLE_RETAIL_HITLOCATIONS_ACTIVATE_PASS30), which retail expands in CHitLocation::SetEnabled 0x00816390 and
++//   CTCHitLocations::OnInitialActivate 0x00816AC0; VC7.1 emits its out-of-line copy as a pick-any COMDAT in a TU that uses it. This row
++//   emits that same pick-any copy, so the two landed includers' identical copies meet a pick-any home (no LNK2005).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_HITLOCATIONS_ACTIVATE_PASS30
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "rebuild_abi.h"
++#include "engine/CThing.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CHitLocationsDef.h"
++#include "engine/CArmourDef.h"
++#include "engine/CTCHitLocations.h"
++
++namespace {
++// Fidelity: scaffolding, not retail: takes the address of the header's inline non-const accessor (the leaf only), so this object emits
++// it as a pick-any COMDAT. The helper is internal to this TU (?A0x... namespace) and unreferenced.
++typedef NHitLocations::CHitLocation* (CTCHitLocations::*GetPDefaultHitLocationMember)();
++GetPDefaultHitLocationMember ReferenceGetPDefaultHitLocation()
+ {
+-    return *reinterpret_cast<const int*>(self + 24);
+-}
+\ No newline at end of file
++    return &CTCHitLocations::GetPDefaultHitLocation;
++}
++}
+diff --git a/rebuild/tests/00/81/global_DrawGetEnvironment_00814be0_test.cpp b/rebuild/tests/00/81/global_DrawGetEnvironment_00814be0_test.cpp
+index 8f384bfbab..b1846dc7a7 100644
+--- a/rebuild/tests/00/81/global_DrawGetEnvironment_00814be0_test.cpp
++++ b/rebuild/tests/00/81/global_DrawGetEnvironment_00814be0_test.cpp
+@@ -1,13 +1,43 @@
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_HITLOCATIONS_BOUND
++#define FABLE_RETAIL_HITLOCATIONS_ACTIVATE_PASS30
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
++#include "rebuild_abi.h"
++#include "engine/CThing.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CHitLocationsDef.h"
++#include "engine/CArmourDef.h"
++#include "engine/CTCHitLocations.h"
+ #include <cstdio>
+-int __fastcall DrawGetEnvironment(const unsigned char* self)
+-{
+-    return *reinterpret_cast<const int*>(self + 24);
+-}
++#include <cstring>
++
+ int main()
+ {
+-    unsigned char object[28] = {0};
+-    *reinterpret_cast<int*>(object + 24) = 0x12345678;
+-    if (DrawGetEnvironment(object) == 0x12345678) { std::printf("AUTO_TINY_00814be0_TEST PASS\n"); return 0; }
+-    std::printf("AUTO_TINY_00814be0_TEST FAIL\n");
+-    return 1;
+-}
+\ No newline at end of file
++    union { unsigned long alignment; unsigned char bytes[sizeof(CTCHitLocations)]; } storage;
++    unsigned long locations[32];
++    for (unsigned i = 0; i <= 32; ++i) {
++        std::memset(storage.bytes, 0xa5, sizeof(storage.bytes));
++        NHitLocations::CHitLocation* expected = i == 32 ? 0 : reinterpret_cast<NHitLocations::CHitLocation*>(&locations[i]);
++        std::memcpy(storage.bytes + 0x18, &expected, sizeof(expected));
++        CTCHitLocations* component = reinterpret_cast<CTCHitLocations*>(storage.bytes);
++        if (component->GetPDefaultHitLocation() != expected) { std::puts("AUTO_TINY_00814be0_TEST FAIL"); return 1; }
++    }
++    std::puts("AUTO_TINY_00814be0_TEST PASS");
++    return 0;
++}

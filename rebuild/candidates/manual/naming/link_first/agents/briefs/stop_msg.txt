@@ -1,0 +1,14 @@
+STOP: owner order (2026-12-19 08:00): stop work and hand everything back so main can push it all to the repo.
+1. Start no new kit. If a gate of yours is running and will finish within about 10 minutes, let it finish. Otherwise stop it (only processes you started) and treat that kit as in-progress.
+2. Write your state file in your work dir:
+   - STATE_<AGENT>.md: one section per kit (gated / in-progress / planned), each with path, rows, status, the next step, and blockers;
+   - holds, with attempts;
+   - pilot slots you hold;
+   - NAME_FIXES;
+   - anything that is only in your head.
+3. List every tool or script you wrote or changed, by its full path: private tool copies, mk_*.sh, wrappers, patches to repo tools, plus a one-line purpose for each. Put the list in TOOLS_<AGENT>.txt next to the STATE file.
+4. Clear your in-flight file (p7_inflight/<AGENT>.txt), or leave only the in-progress kit's addresses in it.
+5. Do not commit or push. main does that.
+Then finish with a final report giving:
+- the state file path, the tools file path, and the path of every kit dir (say which ones are GATES_PASS);
+- your spawn prompt and any brief you were given, if you know their paths.

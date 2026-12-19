@@ -1,0 +1,183 @@
+2	0	??0CFireEffectCreationSet@@QAE@XZ	004e0a05,00c5d550	split_fixable
+3	0	??0CIndexBuffer@@QAE@XZ	0046fece,004ea2ae,00ac1ec0	split_pdb_multi split_pdb_multi
+2	0	??0CNavigationLayer@@QAE@XZ	004e78d4,004e793c	split_fixable split_fixable
+2	0	??0CNearestBuildingWithProperty@@QAE@ABV0@@Z	00471c9a,0065d750	split_fixable
+2	0	??0CUIMiniMapMarker@@QAE@XZ	005fa530,00613510	standin standin
+2	0	??1CDualArrayRecord@@QAE@XZ	007f3de0,0090ba20	standin standin
+2	0	??1CRetailTree_erase0047c6a0@@QAE@XZ	0048d6e0,0048d770	standin standin
+3	0	??1CRetailTree_erase004aa650@@QAE@XZ	004ac4e0,004ad1d0,004ad960	standin standin standin
+2	0	??1CRetailTree_erase004ad690@@QAE@XZ	004adff0,004ae200	agree_unverified split_unknown
+3	0	??1CRetailTree_erase004ae490@@QAE@XZ	004ae6c0,004ae710,004ae760	standin standin standin
+2	0	??1CRetailTree_erase004c2950@@QAE@XZ	004c3f10,004c4310	standin standin
+2	0	??1CRetailTree_erase004c4490@@QAE@XZ	004c53b0,004c5840	standin standin
+3	0	??1CRetailTree_erase004cf810@@QAE@XZ	004d0740,004d0e20,00ae7150	standin standin standin
+2	0	??1CRetailTree_erase00510da0@@QAE@XZ	00514620,005159e0	standin standin
+2	0	??1CRetailTree_erase00527860@@QAE@XZ	00528ca0,00529d20	standin standin
+2	0	??1CRetailTree_erase00527910@@QAE@XZ	00528e00,00529e50	standin standin
+2	0	??1CRetailTree_erase00527950@@QAE@XZ	00528e90,00529ee0	standin standin
+2	0	??1CRetailTree_erase005286d0@@QAE@XZ	00529fb0,0052af40	standin standin
+2	0	??1CRetailTree_erase00534c60@@QAE@XZ	00535650,00535790	standin standin
+2	0	??1CRetailTree_erase00553690@@QAE@XZ	00553c00,00553f20	standin standin
+2	1	??1CRetailTree_erase00566110@@QAE@XZ	00567740,00567ef0	standin standin
+2	1	??1CRetailTree_erase00567980@@QAE@XZ	005689c0,00569260	standin standin
+2	0	??1CRetailTree_erase00569a80@@QAE@XZ	0056a320,0056a5c0	standin standin
+2	0	??1CRetailTree_erase0056d440@@QAE@XZ	0056dd20,0056de00	standin standin
+2	0	??1CRetailTree_erase0056de50@@QAE@XZ	0056e450,0056e4e0	agree_unverified split_fixable
+2	0	??1CRetailTree_erase005e1f30@@QAE@XZ	005e2980,005e30c0	standin standin
+2	0	??1CRetailTree_erase005e8c00@@QAE@XZ	005e9030,005e9360	standin standin
+2	0	??1CRetailTree_erase00613ae0@@QAE@XZ	00616970,00617180	standin standin
+2	0	??1CRetailTree_erase006196d0@@QAE@XZ	00619d00,00619e70	standin standin
+2	0	??1CRetailTree_erase00623560@@QAE@XZ	006241a0,00624560	standin standin
+2	0	??1CRetailTree_erase00630a10@@QAE@XZ	00630d00,00630f90	standin standin
+2	0	??1CRetailTree_erase00630d90@@QAE@XZ	006311d0,00631420	standin standin
+2	1	??1CRetailTree_erase0067a7c0@@QAE@XZ	0067b630,0067bd70	standin standin
+2	0	??1CRetailTree_erase0067a800@@QAE@XZ	0067b6c0,0067be00	standin standin
+2	0	??1CRetailTree_erase0067a840@@QAE@XZ	0067b750,0067be90	standin standin
+2	0	??1CRetailTree_erase00696970@@QAE@XZ	00696d60,00696eb0	standin standin
+2	0	??1CRetailTree_erase0069d3d0@@QAE@XZ	0069da60,0069db60	standin standin
+2	0	??1CRetailTree_erase006efc30@@QAE@XZ	006f19a0,006f2350	standin standin
+2	0	??1CRetailTree_erase006efc70@@QAE@XZ	006f1a90,006f23e0	standin standin
+2	0	??1CRetailTree_erase006f4c20@@QAE@XZ	006f4df0,006f5040	standin standin
+2	0	??1CRetailTree_erase0070adb0@@QAE@XZ	0070af90,0070b0e0	standin standin
+2	0	??1CRetailTree_erase0071f8f0@@QAE@XZ	007208e0,00720e80	standin standin
+2	0	??1CRetailTree_erase00738eb0@@QAE@XZ	00739910,00739ab0	standin standin
+2	0	??1CRetailTree_erase00769650@@QAE@XZ	0076a6b0,0076ad30	standin standin
+2	0	??1CRetailTree_erase00776aa0@@QAE@XZ	00777560,00777a40	standin standin
+2	0	??1CRetailTree_erase00792300@@QAE@XZ	00792880,00792b70	standin standin
+2	0	??1CRetailTree_erase00797840@@QAE@XZ	00797c20,00797e70	standin standin
+2	0	??1CRetailTree_erase0079eec0@@QAE@XZ	0079f2e0,0079f450	standin standin
+2	1	??1CRetailTree_erase007e8fe0@@QAE@XZ	007e99a0,007e9d00	standin standin
+2	0	??1CRetailTree_erase00817280@@QAE@XZ	00817af0,00817fb0	standin standin
+2	0	??1CRetailTree_erase00824830@@QAE@XZ	00825830,00825f20	standin standin
+2	1	??1CRetailTree_erase00824870@@QAE@XZ	00825880,00825f70	standin standin
+2	1	??1CRetailTree_erase00869bb0@@QAE@XZ	00869e70,00869f00	standin standin
+2	0	??1CRetailTree_erase00882bc0@@QAE@XZ	00883d60,00884220	standin standin
+2	0	??1CRetailTree_erase008b1d40@@QAE@XZ	008b27d0,008b2c60	standin standin
+2	0	??1CRetailTree_erase008b1d80@@QAE@XZ	008b2860,008b2cf0	standin standin
+2	0	??1CRetailTree_erase008b1dc0@@QAE@XZ	008b28f0,008b2d80	standin standin
+17	0	??4CIntelligentPointer@@QAEPAV0@PAV0@@Z	00668c70,0066c110,006892c0,0069c480,006a6ad0,006b2550,00718890,00861800,00918fb0,00936770,0093e830,0093ed60,0093fa50,00940550,009407a0,00943a60,00945d80	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+2	0	??4CTavernTableDef@@QAEAAV0@ABV0@@Z	00485125,004853bd	split_fixable split_fixable
+2	0	??8CDefString@@QBE_NABVCCharString@@@Z	004b7980,006aeb10	split_fixable split_fixable
+2	0	??RCThingFilter_AICreatureHasProperty@@QBE_NABVCThingAICreature@@@Z	006a75d0,006c4560	split_fixable
+2	0	??RCThingFilter_NoiseCameFromThing@@QBE_NPAVCThing@@@Z	006a81f0,00809210	split_fixable split_fixable
+2	0	?Add@T@@QAEXH@Z	0042d437,0042d44a	split_fixable split_fixable
+2	1	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00533b50,00533cc0	split_fixable split_pdb_multi
+31	0	?AddChildPrimitive@T@@QAEDXZ	004852fb,004853d8,004853e9,0049373e,0049374f,00493760,004d79c6,004d79d7,004d79e8,00578ce6,00578d41,00578d52,0057f0d7,0057f0e8,00592875,00592886,00592897,0059aa32,0059aae8,0059ab1f,0059ab30,005f7d41,005f7d52,005f7d63,005f7d74,005f7dc3,005f7e12,00654f34,00654f46,00654f57,0065d966	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+3	0	?AddUBYTE@CGameEvent@@QAEPAV1@XZ	00494168,0059b310,00656d0b	split_unknown split_unknown split_unknown
+19	1	?Adopt@CIVCP@@QAEXPAUObj@@@Z	0041bcd0,0041bd20,0043eec0,005d9ff0,005e8ad0,0069c5c0,006ef4c0,00779b10,009b1ed0,009c9ee0,009c9f40,00a29ae0,00a29b80,00a3c990,00a433f0,00abfa70,00af19f0,00b91480,00ba7cc0	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+7	0	?Advance@T@@QAEPADXZ	004a8430,00578e1c,005b1255,00685310,00800080,008aecb0,00a200b0	standin standin standin standin standin standin standin
+13	0	?Assign@AutoTinyCountedHandle@@QAEXPAU1@@Z	005b19d9,005b1a08,005ba957,005f8121,005f834a,005f8379,005f83a8,0065e689,0065e7f6,0065e825,007be70b,007be73a,007be769	standin standin standin standin standin standin standin standin standin standin standin standin standin
+12	0	?Assign@CIVCP@@QAEXPBU1@@Z	0042a6c3,0042a6f2,0042a721,0042a750,0042a7a1,0042a7d0,0042fe4e,0042fe7d,0045098c,005cc010,0065e5b7,007be798	standin standin standin standin standin standin standin standin standin standin standin standin
+4	1	?Assign@T@@QAEAAU1@H@Z	004a78f0,00592424,00685150,007443e0	standin standin standin standin
+3	0	?BinarySearchTree_FindByIntKey@@YIPAUNode@@PAUTree@@PAXPAH@Z	0042ae0e,00593375,005b1dd9	split_unknown split_unknown split_unknown
+5	0	?CActiveFile__OnReadFinished@@YIXPAUCActiveFile@@@Z	004ac250,004ba4c0,006c2d20,006c7dc0,0070b910	standin standin split_unknown standin standin
+2	0	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	004c7a80,004c7d90	split_fixable split_fixable
+2	0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	00548670,005486f0	split_fixable split_fixable
+27	2	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0043dd10,004aa690,004b7600,005658a0,0073d770,007692d0,0098cbb0,009a99b0,009c61b0,009e60c0,00a37850,00a3f700,00aec6a0,00ba81b0,00bd9a40,00bd9a70,00cb6200,00cd4a30,00d732c0,00d7c6d0,00d87ab0,00e00660,00e5fcb0,00e5fce0,00e5fd10,00e64f80,00eae8e0	standin standin standin standin standin standin standin standin standin standin standin standin standin rtti_identified rtti_identified rtti_identified standin standin standin standin standin standin standin standin standin standin standin
+12	0	?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z	004d2640,004ebace,006a3f80,006fd3e0,00722070,007442d0,0076c180,0076c380,00a84590,00a845e0,00a857d0,00bef810	standin split_fixable standin standin standin standin standin standin standin standin standin standin
+3	0	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	00655164,0065e17c,008feb05	standin standin standin
+2	0	?CMemoryAllocator_RemoveEntry@MapEraseState@@QAEXK@Z	005cc0cb,005d8417	split_unknown split_unknown
+4	0	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z	0042a0ce,0057f564,005ba723,005d81b9	standin standin standin standin
+2	0	?CSmallVector_operator_index@@YIPAPAVCANavQuadTreeNode@@PAUCSmallVector_Nav@@PAXH@Z	0040f110,0040f220	split_fixable split_fixable
+14	0	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	00412020,00419764,0045460a,00455e59,0045704a,004570b7,0045775a,00457b72,00457e77,0045855a,004588e2,0045a133,004de60a,007d9ef0	split_unknown split_fixable split_unknown split_fixable split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown
+4	0	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	0044c160,0044f6a0,00676ad0,00a7bf70	standin standin standin standin
+52	0	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	0047b330,00565870,00565bb0,007692a0,007811d0,00ce0ec0,00ce1250,00cef9a0,00d2d900,00d7c440,00d7fc10,00d82370,00d84600,00d84b20,00d896e0,00d8aae0,00d91710,00d9dac0,00da0130,00da84b0,00db8680,00dc02d0,00dc2540,00dc8860,00dcf8f0,00dd9460,00ddc950,00ddf060,00dec730,00def380,00def730,00df36b0,00df4bb0,00dfa080,00dfc260,00e05300,00e0e7b0,00e5de50,00ea86c0,00eb62b0,00eb62e0,00ee1be0,00efa390,00efaf00,00efbb40,00efc100,00efdc10,00eff740,00f012d0,00f01e80,00f09ca0,00f1ccb0	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+8	2	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	00554fa0,00555040,00557660,00557740,00558a80,00558ae0,0055c2e0,0055c390	standin standin standin standin standin standin standin standin
+6	0	?Clear@T@@QAEXXZ	0077b240,0077b9a0,0077be30,0077c350,007a6690,00e95740	standin standin standin standin standin standin
+2	0	?Cons_val@@YIXPAUAlloc@@PAUPair@@PAD@Z	00810f60,00810f70	split_unknown split_fixable
+2	0	?Cons_val@@YIXPAUPair@@0@Z	005e0f40,00a48650	standin standin
+2	1	?Cons_val_pair@@YIXPAUPairT@@0@Z	00518b60,009aa570	standin standin
+2	0	?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ	004df84e,009bf5e0	split_fixable split_fixable
+4	0	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	00453554,004df8cb,004df956,004e76df	split_fixable split_unknown split_fixable split_unknown
+2	0	?Count@List@@QBEHXZ	0042b636,0042b677	split_fixable split_fixable
+2	0	?DList_Init_0xc@@YIPAPAXPAPAXPAX1@Z	005128f0,00514300	standin standin
+3	0	?Dest_val@@YIXPAUCIVCountedPointer@@@Z	0044c180,0044f6e0,0057ed0b	standin standin standin
+4	1	?Dest_val@@YIXPAUCIVCountedPointer@@PAX@Z	0040d8b0,0041cc70,0044eb34,0044f700	standin standin standin standin
+2	0	?Dest_val@@YIXPAUCountedPtr@@@Z	0040fbd0,0044c1a0	standin standin
+2	0	?Dest_val@@YIXPAUHost@@@Z	00403510,004404b0	standin standin
+38	1	?Dest_val@@YIXPAUPair@@@Z	00447e00,00448410,00454b4c,004abe10,004ad310,00513ff0,005175e0,005531c0,00553570,00565d90,005670e0,00695d90,00696710,0069cc70,0069ccb0,0069d240,006f5260,00737e20,00737e60,00738b70,008248b0,00825050,00a29ef0,00a2b180,00a7df20,00a7fd50,00ad2010,00ad2df0,00ad3370,00ad4090,00ae94e0,00ae9930,00b8f070,00b8f2f0,00b96470,00b970a0,00bce3a0,00bce470	standin standin split_fixable standin standin standin standin standin standin standin standin split_fixable standin standin standin standin split_fixable standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+2	0	?Dest_val@@YIXPAUT@@@Z	005bcf51,008fa2e0	split_fixable split_fixable
+3	0	?Dest_val@@YIXPAX@Z	005fe830,00744f80,007fb230	standin standin standin
+2	0	?FID_conflict_max_size@@YIKPAUFID_conflict_max_size_Overlay@@PAXK@Z	0042cd3e,0042cd61	split_fixable split_fixable
+2	0	?Fill@@YIXPAVCHeroMarriageInfo@@0ABV1@@Z	0040e9a0,00b8e880	split_unknown split_unknown
+5	0	?Fill_n_unsigned_long@@YIXPAKIAAK@Z	0046420b,00465a57,004699c9,0046ccfc,004e887d	split_unknown split_unknown split_unknown split_unknown split_unknown
+2	0	?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z	0052e0a0,00535320	standin standin
+2	0	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	0076d6f0,0076d850	standin standin
+2	1	?FinishAction@CCreatureAction_Die@@UAEXXZ	0087e840,008ed830	rtti_conflict
+23	0	?Fixup@T@@QAEPAU1@XZ	004293db,004293f2,00429403,004295fa,00429cfb,00429db7,00578dda,00578e22,00578e39,0057f1f6,0057f425,005b167f,005b16e8,005b172e,005ba1cc,005ba3e4,005c0822,005cbf2e,005d80f3,005d82bd,005f7aa6,00cd2247,00cd2290	standin standin standin standin split_unknown standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+2	0	?GFSerialiseVectorBinaryOut_C2DVector@@YIXPAUGFSerialiser@@PAX@Z	00468ee2,00475dc7	split_fixable split_fixable
+2	0	?Get@T@@QAEMXZ	0041cf40,00c445b0	split_fixable standin
+4	0	?Get@T@@QAE_NH@Z	0077c860,00a0bd20,00c26610,00c37ab0	standin standin standin standin
+42	2	?Get@T@@QAE_NXZ	0043e170,004dac5e,004dacaa,004dadca,004dae1d,004de65d,004de6b3,0050ed10,0055a370,0056c7a0,005df4b0,00680440,00680450,00741fd0,0077c7d0,007a6160,008c36a0,008c37b0,00925390,009253a0,00925420,009254a0,00925540,009255c0,00925660,009256e0,00925760,00925800,00925880,00925900,00925990,00925a10,00970310,009703b0,009703c0,00970410,00a0bd30,00ad0900,00c3cfa0,00c3d990,00c54100,00c6ac10	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+41	0	?GetAddr@T@@QAEPAUSub@@XZ	00543ac0,00543ad0,00555110,0056a810,009cb880,00c147f0,00c14800,00c14810,00c1f690,00c1f6a0,00c1f6b0,00c1f770,00c1f780,00c1f790,00c1f830,00c1f840,00c1f850,00c1f8f0,00c1f900,00c1f910,00c1f9b0,00c1f9c0,00c1f9d0,00c1fa70,00c1fa80,00c1fa90,00c1fb50,00c1fb60,00c1fb70,00c1fc30,00c1fc40,00c1fc50,00c1fd40,00c1fde0,00c1fe80,00c202b0,00c26740,00c2c730,00c38320,00c38400,00c5eea0	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+2	1	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	007fdb10,008e60d0	split_unknown split_unknown
+5	0	?GetCellBoundingBox@@YADKK@Z	00580133,005b1975,005baeac,005cbfc1,005d847a	standin standin standin standin standin
+2	0	?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	00453210,005813a0	agree_unverified split_unknown
+2	0	?GetMapwhoPosition@CTCPhysicsBase_Methods@@QAE?AVC3DVector@@XZ	004cb6e0,006afcb0	standin split_fixable
+2	0	?GetPointType_CTCCameraPointFixedPoint_@@YI_NPAVCTCCameraPointDefinitionBase@@PAXPAPAV1@@Z	0072a430,0085a680	standin standin
+19	1	?Hook@T@@QAEXH@Z	00410090,0044b880,004a9090,00554140,005819a7,0072a610,0077c3d0,007eff70,007f02f0,00a0b980,00a3bce0,00a8dee0,00c18a60,00c18a70,00c307d0,00c32150,00c3e320,00c540e0,00c540f0	standin standin standin standin split_unknown standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+33	1	?Hook@T@@QAEXXZ	004036a0,00415e84,00436170,0043d0c0,00440020,0049ac60,004c75a0,004cc3b0,0061a160,00685300,0069e830,006e4650,007a5440,007da0a0,0084fbf0,009a52b0,009f76b0,009f76e0,009f7740,009f77a0,00a3bcf0,00c3c5b0,00c55800,00c55810,00c59240,00c6ac00,00c71740,00c77590,00caa3b0,00e1e850,00e95660,00e95ca0,00ee0030	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin split_fixable standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+10	0	?Init@T@@QAEPAU1@H@Z	00430004,0047b970,004c3830,004db70f,00685240,00720070,00750b30,008ac5a0,008ebe80,00cd2d28	split_unknown standin standin standin standin standin standin split_unknown standin split_unknown
+4	0	?Initialise@CRetailList_node0xc@@QAEXXZ	006f2bb0,00bdae60,00bdae80,00bdaea0	split_unknown standin standin standin
+3	0	?IsNull@T@@QAE_NXZ	0049ac80,00685230,0084e900	standin standin standin
+2	1	?IsToDie@@YIHPAUCTCShotDefinitionBase@@@Z	007bed10,00923cb0	standin standin
+2	0	?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z	0059326d,00593288	split_unknown split_unknown
+3	0	?OnActivate@CModeDragonRearUp@@QAEXXZ	008d69d0,008d69f0,008d6aa0	standin standin standin
+7	0	?OnDie@CTCInventoryItem@@QAEXXZ	00458504,00529cc0,00529f30,009d3b70,00a5e650,00aa71f0,00aa7210	split_unknown standin standin standin standin standin standin
+130	9	?Release@CIVCP@@QAEXXZ	004044d0,0040d850,0040e090,0040f230,0040f290,00415830,00419047,0041906e,00419518,00419554,0041ba70,0041baa0,0041bae0,0041bd00,0041bd60,0041cc50,00428b1f,00428b37,00428bd2,00428bea,00428c02,00428c1a,00428c8f,00428ca7,004299f0,00429a10,00429caf,00429cc7,00429d3c,00429d59,00429d71,00429d93,00429dce,00429de6,00429dfe,0042dbb0,0042f86f,0042fb80,0042fc4e,00437300,0043cc20,0043e550,0043eea0,0043f050,0043f160,004a9810,004a9850,004a9940,004a99b0,004c15f0,004c16d0,004c2450,0056c100,0056c920,0057f38c,0057f3e3,0057f454,00592099,005929ae,005929f0,005b121d,005b16be,005b9d8c,005ba54a,005c03f7,005cbd65,005cbf0a,005d9ef0,005f7efa,0063f010,00654871,0065d1ce,0065d278,0065d2c7,006684e0,00668560,006685b0,006853b0,006855e0,00695980,0069bb30,006adef0,006c47c0,006c4e40,006d33a0,006d36a0,006d3710,007082c0,007085c0,007090f0,0070f740,0070f7d0,0072e600,00737650,00750b40,007799f0,00788b55,00788cba,0078df90,0078e3c0,007984b0,007b55f0,007b82f0,007be66a,007cd8c0,007ce340,007d1160,007e4ce0,007ebd40,007f9250,00801290,00801460,0083e040,008c57c0,008e2c70,009c98c0,009c98f0,009ca3b0,009ffc50,00a001e0,00a00350,00a43190,00a93b30,00a93b90,00a9cfb0,00abf010,00af18d0,00b82b30,00b83110,00b91430	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+165	6	?Reset@AutoTinyCountedHandle@@QAEXXZ	0040d8d0,004a7f20,004a7f40,004a7f60,004a7fc0,004a8020,004a97f0,004c2340,004c32f0,0057ed41,0057ed9f,0057edc2,0057f43c,005920c9,005920ff,00592132,0059294a,005b11ad,005c0796,005cbd4d,005cbef2,005d9ed0,005da020,005da040,005f7681,005f7699,005f76b1,005f7eca,005f7ee2,0063ed70,00655300,0065e0e0,0065e242,0065e323,00668590,00668b40,00668cf0,00668d50,00668d70,00685330,00685350,00685390,006855c0,00685680,006856a0,00694f20,0069c500,0069d070,006adbd0,006adbf0,006aded0,006b8b50,006b8d50,006d33d0,006d33f0,006d3410,006d36d0,006d36f0,00708a90,0070f7b0,0070fee0,0070ffc0,0070ffe0,007107b0,0072e630,00736e10,00736e30,00736e50,00736e70,00736e90,00736eb0,00736ed0,00737590,007375b0,007375d0,007375f0,00737610,00737630,007388b0,0073d290,0073d2b0,0073d2d0,0073d2f0,0073da80,0073daa0,0073dac0,0073dae0,007499f0,00749aa0,00751030,00771060,00771080,00778880,007788e0,00779af0,0077d000,0077d060,00784e50,00784f90,00787a60,00787ac0,00798bb0,007b5620,007b73d0,007b7e30,007b95e0,007bb8a0,007bb900,007be63a,007be652,007be6c3,007be6db,007be6f3,007ca070,007cd850,007cec30,007d0f60,007e11b0,007e1210,007e1380,007e13e0,007e1cb0,007e1d10,007e4d10,007e70c0,007e7170,007ebd70,007f91e0,0083b8f0,0083b950,0083d5b0,0083d610,0083e070,008698c0,008698e0,00869a70,0087c330,0087c470,008c2d80,008c2da0,008c32f0,008c3310,008c58d0,008e2c50,008e2ed0,008e2ef0,009c9ec0,009c9f20,009ca390,009ca8c0,009ca8e0,00a42960,00a433d0,00a43940,00a6b4d0,00a94ea0,00a94f50,00a96580,00a9cb30,00abfa50,00af19d0,00af1a20,00af1d50,00b83500,00b9c4e0	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+5	0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	0049b860,006c9de0,006d4aa0,007b5310,00f349b0	standin standin standin standin standin
+2	0	?ScalarDeletingDestructor@CConsoleCommand@@QAEPAXI@Z	006bbee0,009efff0	standin standin
+3	0	?Self@T@@QAEPAU1@H@Z	00428ef4,004a8490,004d744a	standin standin standin
+3	0	?Self@T@@QAEPAU1@XZ	00436140,00564bb0,00aad110	standin standin standin
+3	0	?Set@T@@QAEXD@Z	0041cf1f,0055a360,009fd130	split_fixable standin standin
+2	0	?SetData@T@@QAEXPAUObj@@@Z	004193a0,0041940c	split_unknown split_unknown
+2	0	?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	005ba222,00cd2410	agree_unverified split_unknown
+2	0	?SetMiniMapRegionExitTextOffsetX@CRegion@@QAEPAV1@XZ	0059ab5f,005b1546	standin standin
+4	0	?Size@T@@QAEHXZ	0049b060,00566320,006144b0,0074cd90	standin standin standin standin
+5	0	?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z	004c3530,004c3e10,0052d5a0,0052d620,0053c9a1	standin standin standin standin standin
+2	0	?SwapKeyedRecord@@YIXAAUSKeyedRecord@@0@Z	0086a690,0086af10	standin standin
+2	0	?Transfer@S@@QAEXPAVCPersistContext@@@Z	004de772,004e39a2	rtti_identified rtti_identified
+2	0	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	00466c8e,0046ba4b	split_unknown split_unknown
+2	0	?TransferBinaryIn@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCMemoryDataInputStream@@PAVCMusicEntry@@@Z	0046b545,004e9e0b	agree_unverified split_unknown
+2	0	?TransferBinaryOut@?$CPersistTraits@VCMusicEntry@@@@QAEXPAVCDataOutputStream@@PBVCMusicEntry@@@Z	0046b46e,004e9d34	agree_unverified split_unknown
+8	0	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	00411250,0049b070,00580159,005c20d8,00614430,00615e10,006d4180,0074cda0	standin standin standin standin standin standin standin standin
+3	0	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	00463334,00475026,0047550f	split_unknown split_fixable split_fixable
+2	0	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	004aa410,004cbd30	standin standin
+9	1	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	0040f9d0,0049b0b0,0057f754,005c0e41,00614000,00614230,00614450,006d3810,0074cdd0	standin standin standin standin standin standin standin standin standin
+3	0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	007b41a0,00cdcc00,00cdcf60	standin standin standin
+2	0	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	004110b0,005d8c6a	split_fixable split_unknown
+2	1	?UnloadBoneConfigs@CSkeletalMorphResourceManager@@QAEXXZ	006c35e0,00b93df0	split_fixable
+46	1	?VecDel@Slot@@QAEPAXI@Z	00436a20,00440340,00448080,004b8350,00534ce0,00535080,0056d230,0062e110,00668ef0,0067fd60,00695ee0,006c28f0,006f05f0,00718c50,0073d5e0,0073dda0,007645c0,007647a0,007a32d0,008b26d0,0098c940,009aa250,009c6460,009d7490,009f6530,00a2aa30,00a45ff0,00a7e6b0,00a8d660,00a8d6b0,00a95ed0,00a95f50,00aa8eb0,00aac960,00ab1550,00ab15a0,00ad1d30,00ad1d80,00aec4e0,00af0ad0,00b2e590,00b38540,00b82d50,00b830a0,00b95fd0,00cb9bd0	standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin standin
+2	0	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	004cbed0,004d04f0	split_unknown split_unknown
+4	0	?_Cons_val@@YIXPAUWPair@@0@Z	004b82d0,006f0560,0086aaf0,00a3fb90	standin standin standin standin
+6	1	?_Dest_val@DestPair@@QAEXXZ	004c34a0,004c4110,005e0160,005e0c00,009b20b0,009b3550	standin standin standin standin standin standin
+2	0	?_Dest_val_helper@Owner@@QAEXPAX0@Z	006334f0,00633510	split_fixable split_fixable
+2	0	?_Destroy_range_CFlash@@YIXPAUCFlash@@0PAUAlloc@@@Z	005b26e9,005f939f	split_unknown split_unknown
+2	0	?_Fill_n_v12@@YIPAUV12@@PAU1@IPBU1@@Z	00466f54,00467445	split_unknown split_unknown
+2	0	?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z	0041c7e0,00ad01f0	split_unknown
+2	0	?__pop_heap@@YIXPAUSKeyedLong@@00U1@UCKeyPairCompareLess@@PAJ@Z	005f8d4d,005f8d82	split_unknown split_unknown
+2	0	?__uninitialized_copy@@YIPAUCLevelFiles@@PAU1@00ABU__false_type@@@Z	00513500,006c2aa0	split_unknown split_unknown
+10	0	?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	00513a00,00543870,00720310,0076f7d0,00776bc0,0077e2e0,0088ac20,009e62e0,009f6c90,00b28f60	split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown
+6	0	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	00428d80,00535e5a,00578bde,00592260,005b9ef3,00788b96	agree_unverified split_unknown split_unknown split_unknown split_unknown split_unknown
+5	1	?f@@YIPAHPAXHH@Z	00618f80,00a98600,00b840a0,00b84200,00b982b0	standin standin split_fixable standin standin
+2	0	?fn_00594de2@@YGHHH@Z	004e77b6,00594de2	split_unknown split_unknown
+2	0	?fn_operator@@YI_NPAXHH@Z	004af280,006a73e0	split_fixable split_fixable
+3	0	?make_heap_004711f5@@YIXPAUCThingHeapElem@@0PAX@Z	00594c33,005fa03b,005fa07f	split_unknown split_unknown split_unknown
+2	0	?operator_delete@@YGXPAX@Z	005f93c1,005f93e6	split_fixable split_fixable
+2	0	?pair_long_long_____Cons_val@@YIXPAUMyPair@@0@Z	004b8330,00755c60	standin standin
+5	0	?resize@CArrayElem@@QAEXIABUElem@@@Z	00472b9d,00476123,00478be4,004ed07d,004f9d32	split_unknown split_unknown split_unknown split_unknown split_unknown
+9	0	?resize@CArrayPair@@QAEXIABUPair@@@Z	00469e00,0046b144,0046bf98,0046c430,00470a28,00475e92,00656d20,00656f6d,00656fab	split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown split_unknown
+2	0	?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	0046acce,005c2a13	split_unknown split_unknown
+2	0	?std_list_Allocate_Node@@YIPAPAXPAPAXPAX1@Z	00814860,00814980	standin standin
+2	0	?std_list_InitEmpty@@YIPAPAXPAPAXPAX1@Z	007e6da0,007e6f50	standin standin
+4	1	?std_list_ctor@@YIPAPAXPAPAXPAX1@Z	006fe640,006fe6e0,00710040,00711f00	standin standin standin standin
+9	0	?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	0065d655,0065d691,0065d6b6,0065d6db,0065d700,006a28a0,00737310,0074cb00,007c2880	split_fixable split_fixable split_fixable split_fixable split_fixable standin standin standin standin
+2	0	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	00614420,007b4010	standin standin
+3	0	@CCountedPtr_assign@12	0069c380,00764400,00b8ebc0	split_fixable split_fixable split_fixable
+3	0	@Fill_n_0047a6e7@12	00476505,00479875,0047a6e7	split_unknown split_unknown split_unknown
+2	0	@Is_94b330@8	0084a950,0094b330	agree_unverified standin
+3	0	@fill_C3DClothQuad@12	0046b81d,004ea0e3,004eb5bb	split_unknown split_unknown split_unknown
+4	1	_Advance	004a8aa0,005b1424,006d9e70,0071f0c0	standin standin standin standin
+3	0	_Clear@8	0057a253,00619f30,0072dd10	standin standin standin
+1	0	??RCThingCompare_BestForTargeting2@@QBE_NABVCTargetPoint@NPlayerTargeting@@0@Z	008098b0	split_fixable

@@ -1,0 +1,1 @@
+2026-12-19 data names (LF1): 013ca7ea ?LeftAlignText@CXMVPlayer@@0_NA, 013ca7eb ?NoHangulWordWrap@CXMVPlayer@@0_NA (Ego_d one-PDB) - later data kit

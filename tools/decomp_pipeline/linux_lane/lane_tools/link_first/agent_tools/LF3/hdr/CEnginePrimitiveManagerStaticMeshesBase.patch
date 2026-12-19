@@ -1,0 +1,15 @@
+--- /tmp/claude-0/s/998039617953/scratchpad/wt_lf3/rebuild/include/engine/CEnginePrimitiveManagerStaticMeshesBase.h	2026-12-19 05:39:30.535161973 +0000
++++ proot/rebuild/include/engine/CEnginePrimitiveManagerStaticMeshesBase.h	2026-12-19 06:24:52.249606436 +0000
+@@ -27,6 +27,12 @@
+ public:
+     virtual ~CEnginePrimitiveManagerStaticMeshesBase();
+ public:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERSTATICMESHESBASE_UPDATESTATICMESHALPHA
++    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B31FF0 CEnginePrimitiveRenderer::UpdateStaticMeshAlpha): Ego_r.pdb + FableWin.pdb
++    // ?UpdateStaticMeshAlpha@CEnginePrimitiveManagerStaticMeshesBase@@QAEXABVCEnginePrimitiveHandle@@J@Z (public; retail 0x00B9D650, its
++    // tail-jump target). Declaration only: no layout change.
++    void UpdateStaticMeshAlpha(const class CEnginePrimitiveHandle& handle, long alpha);   // 0x00B9D650
++#endif
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+     CEnginePrimitiveHandle AddStaticMesh(const C3DMeshInfo*,const C3DMeshInfo*,const CMatrix3x4&,float,const CEngineFadeDistance&,long,const CRGBColour&,long,float,bool,unsigned long);
+ #endif

@@ -1,0 +1,23 @@
+LF1 tools (2026-12-19 handback). None are committed. All are private to /tmp/claude-0/s/998039617953/scratchpad/p9_lf1 unless noted.
+
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/mk_lf1.sh        hand-kit build. Runs p5_reset, respell_batch prep, applies hdr/<H>.patch per KIT HDRS.txt, copies src/<addr>.cpp and _test.cpp over the landed files, then respell_batch build --hand HAND.tsv --headers. Mirrors pipeline5 pl_kit.sh.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/run_kits.sh      driver. For each kit: mk_lf1 under the gate slot, optional kits/<KIT>/POST_BUILD.sh <out>, reserved.py --kit, finish_lf1.py, gd_gate.sh, post_gate.sh. Prints ALL_DONE at the end. Run it detached (setsid nohup): run_in_background kills it at 30 min.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/finish_lf1.py    writes README.md (ending in ## Landing, with Queue subject and Body), DECISIONS.tsv and ORACLE_EDITS from kits/<KIT>/META.json (title, header, evidence, notes, body, gate).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/post_gate.sh     after a gate: checks the gate log for KIT_<NAME>_GATES_PASS and that the README base equals the gate base; prints the pass line or "no pass in <log>".
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/try.sh           probe. Grades one source against proot (the private include copy) with pk_all/one.py: try.sh SRC ADDR [diff]. Timeout raised to 900 s under load.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/clerr.sh + clerr.py   shows the VC7.1 compile errors of a probe source (verify_and_land.vc71 wrapper).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/odiff.py         side-by-side disassembly of a probe .obj against the retail function (used by try.sh diff).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/xdis.py          capstone disassembly of retail bytes at an address in Fable.exe.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/hdrcmt.py        prepends the LF1 comment block (Leaf / Retail / Name evidence) to probe sources.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/hdrpol.py        NEW. Pre-gate check: the verifier's shared_header_redefinitions on each kit src and test against the HEAD file. It catches the respell_batch "header policy: gains SHARED_HEADER_AVAILABLE" revert before gating (the test files count too). Usage: cd $FABLE_ROOT; python3 hdrpol.py KIT...
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/cand.sh          lists candidate names per address (ref_binder_pdb / BY_ADDRESS2).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/tools/lane_tools/      private copy of the repo lane_tools. Differs from the repo in pipeline5/p5cfg.py and autoport/reserved.py (the coordinator patched these for CODEX in FABLE_LANE_ALSO) and in pipeline5/hport/hport.py (older HP_ kit runs; diff it against the repo before reuse).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/hdr/*.patch            header patches applied by mk_lf1.sh (target rebuild/include/engine/<H>.h, given explicitly, so the paths inside the patch do not matter):
+   CUserProfileManager.patch (PROFVID_1, VIDEOGETTERS opt-in), CQuestManager.patch (QFAIL_1, ISQUESTFAILED opt-in), CDisplayEngine.patch (DISPFADE_1),
+   CThingCreatureBase.patch + CThingGameObject.patch (DMGFX_1), CTCInventoryMap.patch (INVMAP_1), NThingShot_CTCShotDefinitionBase.patch (SHOTDEF_2),
+   NAnimationEvents_CManager.patch (EVTMGR_1). The others belong to kits that are already committed (CTCBerserk, CTCBoss, CTCGift, CTCHitLocations, CTCInventory*, NUISystem_CManager).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/kits/LF1_VIEWBASE_1/POST_BUILD.sh   adds the RESIDUAL_OK line and the table delete for ?GetDisplayEngine@CViewBase@@QAEPAXXZ (coordinator ruling (c)) and drops the residual LEFT lines.
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/kits/LF1_HITLOCS_1/POST_BUILD.sh    adds the RESIDUAL_OK line for the generic stand-in ?DrawGetEnvironment@@YIHPBE@Z (D-only in the census, no U/R anywhere).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/kits/LF1_EVTMGR_1/POST_BUILD.sh     adds the RESIDUAL_OK line for the generic stand-in _GetGlobal (D-only, no U/R; substring hits from GetGlobalTargetingDistanceOffset).
+/tmp/claude-0/s/998039617953/scratchpad/p9_lf1/proot/                 private include tree (a copy of $T plus the header edits above, for probes only).
+No repo tool files were changed.

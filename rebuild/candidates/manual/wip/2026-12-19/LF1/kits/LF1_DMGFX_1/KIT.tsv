@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00661ee0	LF1	respell	X_self	self_other	?GetDamageEffect@CThingCreatureBase@@QBEKXZ	00661ee0,008444a0	
+00838a30	LF1	respell	X_self	self_other	?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30,008444a0	

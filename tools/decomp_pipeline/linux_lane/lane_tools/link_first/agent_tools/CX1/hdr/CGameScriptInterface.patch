@@ -1,0 +1,29 @@
+--- rebuild/include/engine/CGameScriptInterface.h	2026-12-19 07:24:49.383387952 +0000
++++ /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/proot/rebuild/include/engine/CGameScriptInterface.h	2026-12-19 08:00:12.261550937 +0000
+@@ -986,6 +986,12 @@
+     void EndFadeScreen();                                                                                // 0x006E7270
+     void Rest(float) const;                                                                              // 0x006E71F0
+ #endif
++#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX
++    // Opt-in (CX1, row 0x006E7280): Ego_r.pdb 0x007104A0 / FableWin.pdb ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z (protected, non-virtual),
++    // out of line in retail at 0x006E7280 (mov ecx,[ecx+0Ch] ; jmp CDisplayEngine::StartLetterBoxMode; between EndFadeScreen 0x006E7270 and
++    // EndLetterBox 0x006E7290, as in Ego_r). Declaration only.
++    void StartLetterBox(float fade_in_time, float fade_out_time, float ratio);                           // 0x006E7280
++#endif
+ public:
+     // Wave 6. 0x006E77F0 never touches `this`: it takes the PLAYER_GUI_PC definition (0x00438570, the lazily cached
+     // CPlayerGuiDef* at 0x013B878C), finds the CCharString key in the map at def+0x934 and returns the node's long (+0x14)
+@@ -1055,6 +1061,13 @@
+     unsigned char           ScriptTimers[0xc];               // +0x3c map<long,long,std::less<long>,std::allocator<std::pair<long_const_,long>_>_>
+     long                    CameraResetToViewBehindHeroCount; // +0x48
+     long                    CreateCreatureDelayFrames;       // +0x4c
++#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX
++    // Opt-in (CX1, row 0x0089B110 StartMovieSequence, a row on this flat form): the declaration of the FABLE_RETAIL_NSCRIPT form above
++    // (Ego_r.pdb / FableWin.pdb ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z, retail 0x006E7280). Declaration only.
++protected:
++    void StartLetterBox(float fade_in_time, float fade_out_time, float ratio);                           // 0x006E7280
++public:
++#endif
+ };
+ #pragma pack(pop)
+ 

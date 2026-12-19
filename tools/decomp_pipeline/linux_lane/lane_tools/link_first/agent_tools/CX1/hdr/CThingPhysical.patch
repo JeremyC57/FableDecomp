@@ -1,0 +1,15 @@
+--- rebuild/include/engine/CThingPhysical.h	2026-12-19 07:24:49.432172747 +0000
++++ /tmp/claude-0/s/998039617953/scratchpad/p9_cx1/proot/rebuild/include/engine/CThingPhysical.h	2026-12-19 07:58:26.253404228 +0000
+@@ -104,6 +104,12 @@
+     // Ego_r 0x00683E20 and FableWin 0x01F20B00, native 0x006A4DD0.
+     float GetMapSizeZBelowAt(const C3DVector&) const;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
++    // Opt-in (CX1, row 0x006A4DC0): Ego_r.pdb 0x00683E10 / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z, out of line in
++    // retail at 0x006A4DC0 (mov ecx,[ecx+60h] ; jmp CTCPhysicsBase::ApplyAcceleration; between CanBlockNavigatingCreature 0x006A4D90 and
++    // GetMapSizeZBelowAt 0x006A4DD0, as in Ego_r). Declaration only.
++    void ApplyAcceleration(const C3DVector& acceleration);               // 0x006A4DC0
++#endif
+ #ifdef FABLE_RETAIL_CTHINGPHYSICAL_SAVE_CALLED
+ protected:
+     // Ego_r and FableWin give the protected virtual Save. Native 0x00837586 calls 0x006A4BA0.
