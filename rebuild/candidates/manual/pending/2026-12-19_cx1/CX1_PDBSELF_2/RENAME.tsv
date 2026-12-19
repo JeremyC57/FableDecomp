@@ -1,0 +1,10 @@
+old	new	address	note
+?GetDefaultBankBlockSize@@YAKXZ	?GetSafeSectorSize@CAFile@@SIJXZ	00502170	the call / reference to 0x00997B30 (respell_batch)
+?AddChildPrimitive@@YIHXZ	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	0082fec0	the self (respell_batch)
+?GetPGuardTarget@CThingGuard@@QAEPAVCThing@@XZ	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	00911630	the call / reference to 0x0082FEC0 (respell_batch)
+?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	00933aa0	the call / reference to 0x0082FEC0 (respell_batch)
+?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	00933ae0	the call / reference to 0x0082FEC0 (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetSafeSectorSize@CAFile@@SIJXZ	00997b30	the self (respell_batch)
+?fn_operator@@YI_NXZ	?IsBusy@CTexture@@QBE_NXZ	009f9d50	the self (respell_batch)
+?CheckBusy@CTextureResource@@QAE_NXZ	?IsBusy@CTexture@@QBE_NXZ	00a69810	the call / reference to 0x009F9D50 (respell_batch)
+?IsStillLoading@CLoadRequest@@QAE_NXZ	?IsBusy@CTexture@@QBE_NXZ	00a69830	the call / reference to 0x009F9D50 (respell_batch)

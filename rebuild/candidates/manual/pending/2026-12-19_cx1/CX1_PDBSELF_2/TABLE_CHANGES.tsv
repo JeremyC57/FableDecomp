@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	?CheckBusy@CTextureResource@@QAE_NXZ	009f9d50	00a69810	respell_batch CX1_PDBSELF_2: every binder of this spelling is respelt (00a69810)
+delete	?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	0082fec0	00933aa0	respell_batch CX1_PDBSELF_2: every binder of this spelling is respelt (00933aa0,00933ae0)
+delete	?GetDefaultBankBlockSize@@YAKXZ	00997b30	00502170	respell_batch CX1_PDBSELF_2: every binder of this spelling is respelt (00502170)
+delete	?GetPGuardTarget@CThingGuard@@QAEPAVCThing@@XZ	0082fec0	00911630	respell_batch CX1_PDBSELF_2: every binder of this spelling is respelt (00911630)
+delete	?IsStillLoading@CLoadRequest@@QAE_NXZ	009f9d50	00a69830	respell_batch CX1_PDBSELF_2: every binder of this spelling is respelt (00a69830)
+add	?GetSafeSectorSize@CAFile@@SIJXZ	00997b30	00502170	respell_batch CX1_PDBSELF_2: the PDB spelling, bound by 00502170
+add	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	0082fec0	0082fec0	respell_batch CX1_PDBSELF_2: the PDB spelling, bound by 0082fec0
+add	?IsBusy@CTexture@@QBE_NXZ	009f9d50	009f9d50	respell_batch CX1_PDBSELF_2: the PDB spelling, bound by 009f9d50

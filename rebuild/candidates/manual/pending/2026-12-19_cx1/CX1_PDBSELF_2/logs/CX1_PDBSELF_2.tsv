@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00997b30	CX1	respell	X_self	self_other	?GetSafeSectorSize@CAFile@@SIJXZ	00997b30,00502170	
+009f9d50	CX1	respell	X_self	self_other	?IsBusy@CTexture@@QBE_NXZ	009f9d50,00a69810,00a69830	
+0082fec0	CX1	respell	X_self	self_other	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ	0082fec0,00911630,00933aa0,00933ae0	

@@ -1,0 +1,10 @@
+address	leaf
+00502170	?CreateWorldLevelWad@CWorldMap@@QAEXABVCWideString@@0@Z
+0082fec0	?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
+00911630	?Update@CAIStateGroup_Guard@@UAEXXZ
+00933aa0	?FindNewCuriosityPos@CAIStateGroup_MinionCuriosity@@AAE_NXZ
+00933ae0	?IsRunnable@CAIStateGroup_MinionCuriosity@@UAE_NXZ
+00997b30	?GetSafeSectorSize@CAFile@@SIJXZ
+009f9d50	?IsBusy@CTexture@@QBE_NXZ
+00a69810	?IsBusy@CManagedTextureData@@QAE_NXZ
+00a69830	?Allocate@CPreallocTexturePool@@QAEPAVCManagedTextureData@@XZ

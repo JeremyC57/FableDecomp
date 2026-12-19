@@ -1,0 +1,375 @@
+diff --git a/rebuild/include/engine/CAFile.h b/rebuild/include/engine/CAFile.h
+index 9efeb9696b..652d497e9b 100644
+--- a/rebuild/include/engine/CAFile.h
++++ b/rebuild/include/engine/CAFile.h
+@@ -80,6 +80,11 @@ public:
+     static void __fastcall SplitPath(const CCharString&,CCharString*,CCharString*,CCharString*,CCharString*);
+     static bool __fastcall PathExists(const CWideString&);
+     static bool __fastcall IsPathFile(const CWideString&);
++#ifdef FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
++    // Opt-in (CX1, row 0x00997B30): Ego_r.pdb 0x00AFF5D0 / FableWin.pdb ?GetSafeSectorSize@CAFile@@SIJXZ (static __fastcall, no arguments;
++    // retail 0x00997B30 `mov eax,800h ; ret`, between ConvertDirectoryAndFilenameToPath 0x009979E0 and NFile::GetItemFromPath). Declaration only.
++    static long __fastcall GetSafeSectorSize();                       // 0x00997B30
++#endif
+ #ifdef FABLE_RETAIL_CAFILE_CONVERTDIRECTORYANDFILENAMETOPATH
+     // Retail opt-in (wfE7, row 0x00B3CB30): Ego_r.pdb / FableWin.pdb ?ConvertDirectoryAndFilenameToPath@CAFile@@SI?AVCWideString@@ABV2@0@Z
+     // (retail 0x009979E0, landed; static __fastcall, hidden result). Declaration only.
+diff --git a/rebuild/include/engine/CTexture.h b/rebuild/include/engine/CTexture.h
+index 87d25e4b4d..f28192deb0 100644
+--- a/rebuild/include/engine/CTexture.h
++++ b/rebuild/include/engine/CTexture.h
+@@ -126,6 +126,11 @@ public:
+     // Opt-in (row 0x00B8B780): Ego_r.pdb / FableWin.pdb ?GetNoLevels@CTexture@@QBEJXZ (out of line, 0x009F9DF0). Declaration only.
+     long GetNoLevels() const;                                            // 0x009F9DF0
+ #endif
++#ifdef FABLE_RETAIL_CTEXTURE_ISBUSY
++    // Opt-in (CX1, row 0x009F9D50): Ego_r.pdb 0x00B69DA0 / FableWin.pdb ?IsBusy@CTexture@@QBE_NXZ (out of line, retail 0x009F9D50
++    // `xor al,al ; ret`, between the copy constructor 0x009F9D00 and GetRefCount 0x009F9D60). Declaration only.
++    bool IsBusy() const;                                                 // 0x009F9D50
++#endif
+ #ifdef FABLE_RETAIL_CTEXTURE_GETLEVELBYTELENGTH
+     // Opt-in (egod e07, row 0x00B2BD80): Ego_r.pdb ?GetLevelByteLength@CTexture@@QBEJJ@Z (Ego_r 0x00B6A2C0 = retail 0x009F9E80, after
+     // GetSurfaceLevel 0x009F9E00), out of line in retail (`push level ; call`). Declaration only.
+diff --git a/rebuild/include/engine/CThingAICreature.h b/rebuild/include/engine/CThingAICreature.h
+index a38da4e588..602cbfbc1e 100644
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -79,6 +79,12 @@ public:
+ #endif
+ 
+ public:
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++    // Opt-in (CX1, row 0x0082FEC0): Ego_r.pdb 0x00536CA0 / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
++    // (out of line, retail 0x0082FEC0 `xor eax,eax ; ret`, between DrawIsDisplayingInformation 0x0082FE90 and GetMaxRunningSpeed 0x0082FED0).
++    // Declaration only.
++    const CThingGameObject* PeekPLoudestDetectableSound() const;         // 0x0082FEC0
++#endif
+ #ifdef FABLE_RETAIL_KID_MOTHER_REFERENCE_PASS23
+     // Both original public const PeekMotherCreature declarations; native+180 intelligent pointer.
+     const CThingAICreature* PeekMotherCreature()const{return MotherCreature.Get();}
+@@ -565,6 +571,11 @@ public:
+     unsigned char       CanBeMarried[0x1];                   // +0x1c9 bitfield group: bool:1
+     unsigned char       _pad_0x1ca[0x2];                     // +0x1ca
+     unsigned char       Suspenders[0xc];                     // +0x1cc set<void_*,std::less<void_*>,std::allocator<void_*>_>
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++    // Opt-in (CX1, rows 0x00911630 / 0x00933AA0 on this flat form): the declaration of the FABLE_RETAIL_CTHINGAICREATURE form above (Ego_r.pdb /
++    // FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ, retail 0x0082FEC0). Declaration only.
++    const class CThingGameObject* PeekPLoudestDetectableSound() const;   // 0x0082FEC0
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp b/rebuild/src/compiled/00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp
+index f8ff7383dd..48f1d09d4f 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_CreateWorldLevelWad_00502170.cpp
+@@ -18,18 +18,14 @@
+ //   virtual Ego_r.pdb / FableWin.pdb ?Close@CBankFileAsync@@UAEXXZ (was QAEXXZ); the call on the local CWADBank stays direct.
+ //   The defined-symbol set is unchanged (objdump -t); the row's pick-any ??_7CWADBank@@6B@ COMDAT gains the Close slot.
+ extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString(const CWideString& other);              // 0x0099B720
+-    ~CWideString();                                     // 0x0099B510
+-};
++// CX1: CCharString / CWideString from the shared fable_string.h and CAFile from engine/CAFile.h (opt-in FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE:
++//   Ego_r.pdb / FableWin.pdb ?GetSafeSectorSize@CAFile@@SIJXZ, 0x00997B30); the row-local string models are gone.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
++#include "fable_string.h"
++#include "engine/CAFile.h"
+ namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b); }   // 0x009E9F40
+-unsigned long GetDefaultBankBlockSize();                // 0x00997B30
+ extern bool GAllowDataGeneration;                          // 0x01375459 (Ego_r / FableWin / Ego_d publics; NF236: was g_WADBuildEnabled)
+ extern bool g_WADBuildLevels;                           // 0x0137545A
+ template <class T> struct vector {                      // STLport vector (12 bytes)
+@@ -88,7 +84,7 @@ void CWorldMap::CreateWorldLevelWad(const CWideString& worldFile, const CWideStr
+     GetLevelFilesFromWorldFile(worldFile, levelFiles);
+     NProgressDisplay::DisplayProgress("Opening WAD bank", -1.0f, false, false);
+     CWADBank bank;
+-    bank.OpenFileReadWrite(wadFile, 0, GetDefaultBankBlockSize());
++    bank.OpenFileReadWrite(wadFile, 0, CAFile::GetSafeSectorSize());
+     reinterpret_cast<CBankFile*>(&(bank))->BeginUpdateEntries();
+     unsigned long count = levelFiles.size();
+     for (unsigned long i = 1; i < count; ++i) {
+diff --git a/rebuild/src/compiled/00/82/global_AddChildPrimitive_0082fec0.cpp b/rebuild/src/compiled/00/82/global_AddChildPrimitive_0082fec0.cpp
+index 8afb576c7e..c4d12ed446 100644
+--- a/rebuild/src/compiled/00/82/global_AddChildPrimitive_0082fec0.cpp
++++ b/rebuild/src/compiled/00/82/global_AddChildPrimitive_0082fec0.cpp
+@@ -1,5 +1,32 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// Leaf: ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ
++// CThingAICreature::PeekPLoudestDetectableSound() const -- the loudest sound source the creature can detect: none in retail (always null).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0082FEC0, 3 bytes: `xor eax,eax ; ret`.
++// Name (CX1, link-first group 1): Ego_r.pdb 0x00536CA0 + FableWin.pdb 0x01D759A0
++//   ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ; the retail run DrawIsDisplayingInformation 0x0082FE90, this row,
++//   GetMaxRunningSpeed 0x0082FED0, GetMaxSprintingSpeed 0x0082FF60 is the Ego_r run 0x00536C70 .. 0x00536D50 (two members between them in
++//   Ego_r are inline in retail). Callers: the guard state group 0x00911630 and the minion curiosity state group 0x00933AA0, both through
++//   the brain's creature.
++#define FABLE_RETAIL_CTHINGAICREATURE_VSLOTS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_MESSAGERANGE
++#define FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CMessageEventFilter_CanBeHeard.h"
++
++const CThingGameObject* CThingAICreature::PeekPLoudestDetectableSound() const
+ {
+     return 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp b/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
+index f77b119f37..b2b559afb6 100644
+--- a/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
++++ b/rebuild/src/compiled/00/91/CAIStateGroupGuard_Update_00911630.cpp
+@@ -144,9 +144,9 @@ enum EAIActionRepeat { AI_ACTION_REPEAT_NONE, AI_ACTION_REPEAT_ONCE };
+ enum EAIActionReturn { AI_ACTION_RETURN_NONE, AI_ACTION_RETURN_1, AI_ACTION_RETURN_SUCCEEDED };
+ enum EMovementType { MOVEMENT_TYPE_0, MOVEMENT_TYPE_1, MOVEMENT_TYPE_2, MOVEMENT_TYPE_WALK };
+ 
+-struct CThingGuard {
+-    CThing* GetPGuardTarget();                  // 0x0082FEC0
+-};
++// CX1: Ego_r.pdb / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ (0x0082FEC0), declared by the shared header
++#define FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++#include "engine/CThingAICreature.h"
+ 
+ struct CAIStateGroupBaseA : CAIStateGroupBase {
+     EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointerConstThing target, long frames, float speed);   // 0x0097D6F0
+@@ -160,7 +160,7 @@ struct CAIStateGroup_Guard : CAIStateGroupBaseA {
+ 
+ void CAIStateGroup_Guard::Update()
+ {
+-    CIntelligentPointerTarget target(((CThingGuard*)PBrain->PCreature)->GetPGuardTarget());
++    CIntelligentPointerTarget target((CThing*)((const CThingAICreature*)PBrain->PCreature)->PeekPLoudestDetectableSound());
+     if (((CThing*)target.GetPItem())) {
+         if (AIAction_LookAtThing(AI_ACTION_REPEAT_ONCE, target, 0x11, 0.0027777f) == AI_ACTION_RETURN_SUCCEEDED) {
+             bool arrived = false;
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_FindNewCuriosityPos_00933aa0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_FindNewCuriosityPos_00933aa0.cpp
+index 1ceabf7d22..b1dd1d6583 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_FindNewCuriosityPos_00933aa0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_FindNewCuriosityPos_00933aa0.cpp
+@@ -3,10 +3,10 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // currently curious about (if any, and if it is not dead) as the new curiosity position.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00933AA0, length 61 bytes (+ int3 padding).
+-// Callees: the creature's curiosity-target query @ 0x0082FEC0 (no arguments, returns a CThing* -- the manifest
++// Callees: CThingAICreature::PeekPLoudestDetectableSound @ 0x0082FEC0 (no arguments, returns a CThing* -- the manifest
+ // "CEngineInternalPrimitiveBase::AddChildPrimitive" is a propagated label on a `xor eax,eax ; ret` stub body),
+ // CThing::GetPosition @ 0x006A4D00 (const C3DVector&; manifest "CVertexBufferWin32::DoSizeof" is propagated).
+-// Shape: `t = creature->GetCuriosityThing(); if (t && !(t->flags91 & 1)) { CuriosityPos = t->GetPosition();
++// Shape: `t = creature->PeekPLoudestDetectableSound(); if (t && !(t->flags91 & 1)) { CuriosityPos = t->GetPosition();
+ // return true; } return false;` -- the dead flag is bit 0 of the byte at +0x91 tested as a branch; the
+ // C3DVector assignment at +0x14 is the IMPLICIT operator= of a class with a user copy constructor (three
+ // dword moves through `add esi,14h`); bool result as `mov al,1` / shared `xor al,al`. No engine header for
+@@ -21,13 +21,13 @@ class CThing : public CThingPhysical { public:
+     unsigned char m_flags91;                // +0x91 bit 0: dead
+ };
+ 
+-class CThingCreatureBase { public:
+-    CThing* GetCuriosityThing();            // 0x0082FEC0
+-};
++// CX1: Ego_r.pdb / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ (0x0082FEC0), declared by the shared header
++#define FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++#include "engine/CThingAICreature.h"
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+-    CThingCreatureBase* Creature;           // +0x18
++    const CThingAICreature* Creature;         // +0x18
+ };
+ 
+ class CAIStateGroupBase { public:
+@@ -45,7 +45,7 @@ struct CAIStateGroup_MinionCuriosity : CAIStateGroupBase {
+ 
+ bool CAIStateGroup_MinionCuriosity::FindNewCuriosityPos()
+ {
+-    CThing* thing = PBrain->Creature->GetCuriosityThing();
++    CThing* thing = (CThing*)PBrain->Creature->PeekPLoudestDetectableSound();
+     if (thing && !(thing->m_flags91 & 1)) {
+         CuriosityPos = thing->PeekPos();
+         return true;
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_IsRunnable_00933ae0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_IsRunnable_00933ae0.cpp
+index 8169633448..a904c33191 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_IsRunnable_00933ae0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMinionCuriosity_IsRunnable_00933ae0.cpp
+@@ -2,7 +2,7 @@
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // 0x34) and FindNewCuriosityPos() (inlined) finds a live curiosity thing.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00933AE0, length 70 bytes (+ int3 padding).
+-// Callees: the creature's curiosity-target query @ 0x0082FEC0 (CThing*), CThing::GetPosition @ 0x006A4D00.
++// Callees: CThingAICreature::PeekPLoudestDetectableSound @ 0x0082FEC0 (returns a thing), CThing::GetPosition @ 0x006A4D00.
+ // Shape: the interface presence test is the inline bitset test alone (type 0x34 = bit 20 of the dword at
+ // +0x24, tested on the creature already in ecx as a BRANCH on the raw masked dword), then the FindNewCuriosityPos body inlined from the same
+ // translation unit: `if (t && !(t->flags91 & 1)) { CuriosityPos = t->GetPosition(); return true; } return
+@@ -23,8 +23,11 @@ class CThingCreatureBase { public:
+     unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
+     // raw masked value, not a bool: the caller branches on it (a bool result comes out as `shr ; test dl,1`)
+     unsigned long HasInterface(long interfaceType) { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+-    CThing* GetCuriosityThing();            // 0x0082FEC0
+ };
++// CX1: 0x0082FEC0 is Ego_r.pdb / FableWin.pdb ?PeekPLoudestDetectableSound@CThingAICreature@@QBEPBVCThingGameObject@@XZ, declared by the shared header
++//   (the row-local creature model above keeps its layout; the call goes through a cast).
++#define FABLE_RETAIL_CTHINGAICREATURE_PEEKPLOUDESTDETECTABLESOUND
++#include "engine/CThingAICreature.h"
+ 
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+@@ -45,7 +48,7 @@ struct CAIStateGroup_MinionCuriosity : CAIStateGroupBase {
+ 
+ bool CAIStateGroup_MinionCuriosity::FindNewCuriosityPos()
+ {
+-    CThing* thing = PBrain->Creature->GetCuriosityThing();
++    CThing* thing = (CThing*)reinterpret_cast<const CThingAICreature*>(PBrain->Creature)->PeekPLoudestDetectableSound();
+     if (thing && !(thing->m_flags91 & 1)) {
+         CuriosityPos = thing->PeekPos();
+         return true;
+diff --git a/rebuild/src/compiled/00/99/global_AddChildPrimitive_00997b30.cpp b/rebuild/src/compiled/00/99/global_AddChildPrimitive_00997b30.cpp
+index d45091d6f5..311ad4ea31 100644
+--- a/rebuild/src/compiled/00/99/global_AddChildPrimitive_00997b30.cpp
++++ b/rebuild/src/compiled/00/99/global_AddChildPrimitive_00997b30.cpp
+@@ -1,5 +1,15 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// Leaf: ?GetSafeSectorSize@CAFile@@SIJXZ
++// CAFile::GetSafeSectorSize() -- the sector size a bank file aligns its blocks to: a constant 2048.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00997B30, 6 bytes: `mov eax,800h ; ret`.
++// Name (CX1, link-first group 1): Ego_r.pdb 0x00AFF5D0 + FableWin.pdb 0x02FEF780 ?GetSafeSectorSize@CAFile@@SIJXZ; the retail run
++//   ConvertDirectoryAndFilenameToPath 0x009979E0, this row, the NFile::GetItemFromPath overload, GetCopyFilename 0x00997BB0 is the Ego_r
++//   run 0x00AFF480, 0x00AFF5D0, 0x00AFF5E0, 0x00AFF630. The one caller, CWorldMap's WAD builder 0x00502170, passes the result to
++//   CWADBank::OpenFileReadWrite as the block size.
++#define FABLE_RETAIL_CAFILE_GETSAFESECTORSIZE
++#include "fable_string.h"
++#include "engine/CAFile.h"
++
++long CAFile::GetSafeSectorSize()
+ {
+     return 2048;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/9f/CThingFilterIsUnconscious_operator_009f9d50.cpp b/rebuild/src/compiled/00/9f/CThingFilterIsUnconscious_operator_009f9d50.cpp
+index f3046e3bc7..b53109e16a 100644
+--- a/rebuild/src/compiled/00/9f/CThingFilterIsUnconscious_operator_009f9d50.cpp
++++ b/rebuild/src/compiled/00/9f/CThingFilterIsUnconscious_operator_009f9d50.cpp
+@@ -1,5 +1,15 @@
+-bool __fastcall fn_operator()
+-// Leaf: ?fn_operator@@YI_NXZ
++// Leaf: ?IsBusy@CTexture@@QBE_NXZ
++// CTexture::IsBusy() const -- always false on PC (no deferred texture upload to wait for).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F9D50, 3 bytes: `xor al,al ; ret`.
++// Name (CX1, link-first group 1): Ego_r.pdb 0x00B69DA0 + FableWin.pdb 0x030D9FC0 ?IsBusy@CTexture@@QBE_NXZ; the retail run copy constructor
++//   0x009F9D00, this row, GetRefCount 0x009F9D60 is the Ego_r run 0x00B69D60, 0x00B69DA0, 0x00B69DB0.
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_ISBUSY
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CTexture.h"
++
++bool CTexture::IsBusy() const
+ {
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CManagedTextureData_IsBusy_00a69810.cpp b/rebuild/src/compiled/00/a6/CManagedTextureData_IsBusy_00a69810.cpp
+index f6cef0fbb1..5c199b4522 100644
+--- a/rebuild/src/compiled/00/a6/CManagedTextureData_IsBusy_00a69810.cpp
++++ b/rebuild/src/compiled/00/a6/CManagedTextureData_IsBusy_00a69810.cpp
+@@ -2,18 +2,21 @@
+ // __fastcall bool IsBusy(CManagedTextureData* this)
+ //
+ // Reads a "busy" flag at +0x4a; if set, re-queries the underlying
+-// resource object at +0x20 (a __fastcall query at 0x9f9d50) and
++// resource object at +0x20 (CTexture::IsBusy at 0x9f9d50) and
+ // caches the result back into +0x4a; returns the flag.
+ 
+-struct CTextureResource
+-{
+-    bool CheckBusy();   // __fastcall @ 0x9f9d50
+-};
++// CX1 (link-first group 1): the +0x20 object is a CTexture and the query is Ego_r.pdb / FableWin.pdb ?IsBusy@CTexture@@QBE_NXZ
++// (shared engine/CTexture.h, opt-in FABLE_RETAIL_CTEXTURE_ISBUSY).
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_ISBUSY
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CTexture.h"
+ 
+ class CManagedTextureData
+ { public:
+     char pad00[0x20];
+-    CTextureResource* resource;   // +0x20
++    CTexture* resource;           // +0x20
+     char pad24[0x4a - 0x24];
+     bool busy;                    // +0x4a
+ 
+@@ -24,7 +27,7 @@ bool CManagedTextureData::IsBusy()
+ {
+     if (this->busy)
+     {
+-        this->busy = this->resource->CheckBusy();
++        this->busy = this->resource->IsBusy();
+     }
+     return this->busy;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp b/rebuild/src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp
+index 49faf726ed..7747fe9586 100644
+--- a/rebuild/src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp
++++ b/rebuild/src/compiled/00/a6/CPreallocTexturePool_Allocate_00a69830.cpp
+@@ -12,9 +12,13 @@ struct CResourceNode {                                      // intrusive list no
+     CResourceNode* m_pNext;                                 // +0x10
+ };
+ 
+-struct CLoadRequest {
+-    bool IsStillLoading();                                      // 0x009F9D50
+-};
++// CX1 (link-first group 1): the +0x20 object is a CTexture; its busy test 0x009F9D50 is Ego_r.pdb / FableWin.pdb ?IsBusy@CTexture@@QBE_NXZ
++// (shared engine/CTexture.h, opt-in FABLE_RETAIL_CTEXTURE_ISBUSY).
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_CTEXTURE_ISBUSY
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CTexture.h"
+ 
+ struct CTextureOwner {
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+@@ -24,7 +28,7 @@ struct CTextureOwner {
+ 
+ class CManagedTextureData : public CResourceNode { public:
+     unsigned char  _pad14[0x20 - 0x14];
+-    CLoadRequest*  m_pLoadRequest;                          // +0x20
++    CTexture*      m_pLoadRequest;                          // +0x20
+     unsigned char  _pad24[0x30 - 0x24];
+     CTextureOwner* m_pOwner;                                // +0x30
+     unsigned char  _pad34[0x48 - 0x34];
+@@ -54,7 +58,7 @@ CManagedTextureData* CPreallocTexturePool::Allocate()
+         if (tex != &m_Head && tex) {
+             tex->SetAsMRU();
+             if (tex->m_bLoadPending) {
+-                tex->m_bLoadPending = tex->m_pLoadRequest->IsStillLoading();
++                tex->m_bLoadPending = tex->m_pLoadRequest->IsBusy();
+                 if (tex->m_bLoadPending && !CTextureManager::GetReuseBusyTextures())
+                     continue;
+             }
