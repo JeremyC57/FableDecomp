@@ -1,0 +1,2 @@
+00c5e330	?Enter@CSalMutex@@QAEXXZ	listed: unbooked, unreached
+00c5e330	?Leave@CSalMutex@@QAEXXZ	listed: unbooked, unreached

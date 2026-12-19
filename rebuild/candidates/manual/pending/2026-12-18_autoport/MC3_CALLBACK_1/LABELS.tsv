@@ -1,0 +1,6 @@
+address	name	evidence
+00c089e0	_global::NullAssertHook	MC3_CALLBACK_1: code pointer passed by the landed 0x00C094A0 CSoundSystem::CSoundSystem (stored in g_pfnAssertHook); ?NullAssertHook@@YIXPBD@Z (descriptive)
+00c271b0	_global::FullRange	MC3_CALLBACK_1: code pointer passed by the landed 0x00C271F0 CPhysicalPlayer::Play (CODA_SetSourceRangeCallback); ?FullRange@@YGMJJJJ@Z (descriptive)
+00c5d720	_global::WaveOutProc	MC3_CALLBACK_1: code pointer passed by the landed 0x00C5D7F0 CAudioWaveOut::Initialize (waveOutOpen CALLBACK_FUNCTION); ?WaveOutProc@@YGXPAXIKKK@Z (descriptive)
+00c5e330	CSalOutputKS::NotifyProc	MC3_CALLBACK_1: code pointer passed by the landed 0x00C5E650 CSalOutputKS::CreateBuffer (notify thread); ?NotifyProc@CSalOutputKS@@CGKPAX@Z (GameCODA SDK symbol)
+00ca6f80	_global::EndOfStreamTimer	MC3_CALLBACK_1: code pointer passed by the landed 0x00CA6F90 CBaseRenderer::SendEndOfStream (timeSetEvent); ?EndOfStreamTimer@@YGXIIKKK@Z (DirectShow BaseClasses renbase.cpp; tracked agree_std)

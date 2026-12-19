@@ -1,0 +1,6 @@
+start	length	name	evidence
+00c089e0	1	_global::NullAssertHook	MC3_CALLBACK_1: code pointer passed by the landed 0x00C094A0 CSoundSystem::CSoundSystem (stored in g_pfnAssertHook); 1 bytes to the ret, then int3 padding / the next start
+00c271b0	9	_global::FullRange	MC3_CALLBACK_1: code pointer passed by the landed 0x00C271F0 CPhysicalPlayer::Play (CODA_SetSourceRangeCallback); 9 bytes to the ret, then int3 padding / the next start
+00c5d720	45	_global::WaveOutProc	MC3_CALLBACK_1: code pointer passed by the landed 0x00C5D7F0 CAudioWaveOut::Initialize (waveOutOpen CALLBACK_FUNCTION); 45 bytes to the ret, then int3 padding / the next start
+00c5e330	96	CSalOutputKS::NotifyProc	MC3_CALLBACK_1: code pointer passed by the landed 0x00C5E650 CSalOutputKS::CreateBuffer (notify thread); 96 bytes to the ret, then int3 padding / the next start
+00ca6f80	12	_global::EndOfStreamTimer	MC3_CALLBACK_1: code pointer passed by the landed 0x00CA6F90 CBaseRenderer::SendEndOfStream (timeSetEvent); 12 bytes to the ret, then int3 padding / the next start

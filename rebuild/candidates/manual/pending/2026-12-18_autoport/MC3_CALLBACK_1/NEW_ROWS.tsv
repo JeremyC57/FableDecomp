@@ -1,0 +1,6 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+00c089e0	_global	NullAssertHook	1	c3	00/c0/global_NullAssertHook_00c089e0.cpp	00/c0/global_NullAssertHook_00c089e0_test.cpp	00c089e0_TEST PASS			add
+00c271b0	_global	FullRange	9	d905d8de2201c21000	00/c2/global_FullRange_00c271b0.cpp	00/c2/global_FullRange_00c271b0_test.cpp	00c271b0_TEST PASS			add
+00c5d720	_global	WaveOutProc	45	817c2408bd0300007520568b742410578d7e2057ff150cfe43018b4e144957894e14ff1510fe43015f5ec21400	00/c5/global_WaveOutProc_00c5d720.cpp	00/c5/global_WaveOutProc_00c5d720_test.cpp	00c5d720_TEST PASS			add
+00c5e330	CSalOutputKS	NotifyProc	96	538b1dc8fe4301568b74240c8b46188b4e206aff6a00504151ffd33b46207439558b2d0cfe4301578b462485c074148d7e4457ffd58b4e244957894e24ff1510fe43018b56188b46206aff6a00524050ffd33b462075d15f5d5e33c05bc20400	00/c5/CSalOutputKS_NotifyProc_00c5e330.cpp	00/c5/CSalOutputKS_NotifyProc_00c5e330_test.cpp	00c5e330_TEST PASS			add
+00ca6f80	_global	EndOfStreamTimer	12	8b4c240ce8d7dcffffc21400	00/ca/global_EndOfStreamTimer_00ca6f80.cpp	00/ca/global_EndOfStreamTimer_00ca6f80_test.cpp	00ca6f80_TEST PASS			add
