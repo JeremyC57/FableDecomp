@@ -387080,6 +387080,114 @@ $catalog = @(
         Grade = 'toolchain_library'
     }
     [pscustomobject]@{
+        Address = '00a3bd10'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_AddRef_00a3bd10.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd20'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_Release_00a3bd20.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd30'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_QueryInterfaceadjustor4_00a3bd30.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd40'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_AddRefadjustor4_00a3bd40.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd50'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_Releaseadjustor4_00a3bd50.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca62e0'
+        Module = 'CBaseFilter'
+        Source = '00/ca/CBaseFilter_AddRef_00ca62e0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca62f0'
+        Module = 'CBaseFilter'
+        Source = '00/ca/CBaseFilter_Release_00ca62f0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca6340'
+        Module = 'CBaseFilter'
+        Source = '00/ca/CBaseFilter_QueryInterfaceadjustor4_00ca6340.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca6350'
+        Module = 'CBaseFilter'
+        Source = '00/ca/CBaseFilter_AddRefadjustor4_00ca6350.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca6360'
+        Module = 'CBaseFilter'
+        Source = '00/ca/CBaseFilter_Releaseadjustor4_00ca6360.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00caa480'
+        Module = 'CBaseAllocator'
+        Source = '00/ca/CBaseAllocator_AddRef_00caa480.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00caa490'
+        Module = 'CBaseAllocator'
+        Source = '00/ca/CBaseAllocator_Release_00caa490.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00caf440'
+        Module = 'CDeferredCommand'
+        Source = '00/ca/CDeferredCommand_AddRef_00caf440.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00caf450'
+        Module = 'CDeferredCommand'
+        Source = '00/ca/CDeferredCommand_Release_00caf450.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00caf460'
+        Module = 'CDeferredCommand'
+        Source = '00/ca/CDeferredCommand_scalardeletingdestructor_00caf460.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafc80'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_QueryInterfaceadjustor4_00cafc80.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafc90'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_AddRefadjustor4_00cafc90.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafca0'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_Releaseadjustor4_00cafca0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
         Address = '00ca7d60'
         Module = 'CBasePin'
         Source = '00/ca/CBasePin_NonDelegatingAddRef_00ca7d60.cpp'
