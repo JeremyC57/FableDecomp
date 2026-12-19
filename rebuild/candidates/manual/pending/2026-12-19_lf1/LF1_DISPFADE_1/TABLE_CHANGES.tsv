@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?IsLoading@CLoaderCalls@@QAE_NXZ	004349e0	00488a80	respell_batch LF1_DISPFADE_1: every binder of this spelling is respelt (00488a80,00488ab0)
+add	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	004349e0	004349e0	respell_batch LF1_DISPFADE_1: the PDB spelling, bound by 004349e0

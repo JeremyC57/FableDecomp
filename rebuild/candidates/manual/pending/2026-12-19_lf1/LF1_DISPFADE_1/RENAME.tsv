@@ -1,0 +1,4 @@
+old	new	address	note
+?Get@T@@QAEDXZ	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	004349e0	the self (respell_batch)
+?IsLoading@CLoaderCalls@@QAE_NXZ	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	00488a80	the call / reference to 0x004349E0 (respell_batch)
+?IsLoading@CLoaderCalls@@QAE_NXZ	?IsInitialFadeActive@CDisplayEngine@@QBE_NXZ	00488ab0	the call / reference to 0x004349E0 (respell_batch)
