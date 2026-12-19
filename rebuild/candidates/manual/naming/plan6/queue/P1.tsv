@@ -82,3 +82,4 @@ order	unit	route	addresses_or_count	est_moves	depends_on	notes
 81	closed:P1:HELD:E3	HELD	49	0		no kits: a T3_PORT_QUEUE line marks the address held (T3 unit `held`, or a reason that says held / object mode): leave it
 82	closed:P1:S:D6	S	8	0		no kits: parked D6 shared stand-in names riding in this producer's class units: wait for the D6 pilot
 83	closed:P1:X:R0	X	3	0		no kits: R0 / U0: coordinator
+84	addr:LF-CX1:CODAFREE_2	D	00c33170 00c3c600 00c3c810 00c3cb00 00c3cbb0 00c3cfc0 00c3e380 00c3e3e0 00c3e4f0 00c3f090 00c3f360 00c3f690 00c3f7d0 00c449a0 00c54780 00c554c0 00c554f0 00c55520 00c55550 00c55580 00c555b0 00c55660 00c55820 00c565d0 00c57440 00c57d60 00c5edf0 00c5ef40 00c6ac30 00c6ad90 00c6d350 00c6e1d0 00c6ecb0 00c71cd0	34		coordinator 2026-12-19: link-first CX1 may edit these 34 parked D4 GameCODA scalar deleting destructor rows (callee respell to CodaFree only; their own selfs stay parked for the rule 3 decision)
