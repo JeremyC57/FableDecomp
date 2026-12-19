@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005bc4d8	CX1	respell	X_self	self_other	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8,0061b3c0,0072dac0	
+005bc6d6	CX1	respell	X_self	self_other	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	005bc6d6,0055d5d0,0056f090,00581ebd,0059c7c7,005faf50,0061b3c0	

@@ -1,0 +1,11 @@
+old	new	address	note
+?RenderUIBackdropQuad@CTCInventory@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	0055d5d0	the call / reference to 0x005BC6D6 (respell_batch)
+?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	0056f090	the call / reference to 0x005BC6D6 (respell_batch)
+?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	00581ebd	the call / reference to 0x005BC6D6 (respell_batch)
+?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	0059c7c7	the call / reference to 0x005BC6D6 (respell_batch)
+?Hook@T@@QAEXHH@Z	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	005bc4d8	the self (respell_batch)
+?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	005bc6d6	the self (respell_batch)
+?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	005faf50	the call / reference to 0x005BC6D6 (respell_batch)
+?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	0061b3c0	the call / reference to 0x005BC4D8 (respell_batch)
+?RenderUIBackdropQuad@CTCInventoryBase@@QAEXM@Z	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z	0061b3c0	the call / reference to 0x005BC6D6 (respell_batch)
+?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z	0072dac0	the call / reference to 0x005BC4D8 (respell_batch)

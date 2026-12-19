@@ -1,0 +1,703 @@
+diff --git a/rebuild/include/engine/CTCInventoryExperience.h b/rebuild/include/engine/CTCInventoryExperience.h
+index c5d3aad771..7243c4e37c 100644
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -275,6 +275,13 @@ public:
+     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+     virtual bool IsInventoryScreen() const;
+ #endif // FABLE_RETAIL_CTCINVENTORYEXPERIENCE_HISCREEN
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_DRAWPREPAREPRIMITIVES
++// CX1 link-first opt-in (2026-12-19, row 0x0056F090): Ego_r.pdb 0x005E49C0 + FableWin.pdb 0x023AFEED
++// ?DrawPreparePrimitivesForRendering@CTCInventoryExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot-11 override
++// (public virtual, out of line at 0x0056F090). Declaration only (no layout change; the vtable exists).
++public:
++    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 11 0x0056F090
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(183, sizeof(CTCInventoryExperience) == 0x270);
+ #endif
+diff --git a/rebuild/include/engine/CTCInventoryMap.h b/rebuild/include/engine/CTCInventoryMap.h
+index 56888ff3e7..9015d58cc0 100644
+--- a/rebuild/include/engine/CTCInventoryMap.h
++++ b/rebuild/include/engine/CTCInventoryMap.h
+@@ -313,6 +313,13 @@ public:
+     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+     virtual bool IsInventoryScreen() const;
+ #endif // FABLE_RETAIL_CTCINVENTORYMAP_HISCREEN
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_DRAWPREPAREPRIMITIVES
++// CX1 link-first opt-in (2026-12-19, row 0x005FAF50): Ego_r.pdb 0x0064B980 + FableWin.pdb 0x0208E5E0
++// ?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the CTCBase slot-11 override
++// (public virtual, out of line at 0x005FAF50). Declaration only (no layout change; the vtable exists).
++public:
++    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 11 0x005FAF50
++#endif // FABLE_RETAIL_CTCINVENTORYMAP_DRAWPREPAREPRIMITIVES
+ #ifdef FABLE_RETAIL_CTCINVENTORYMAP_CLOSEINVENTORY
+ // NF62 opt-in (2026-11-17, row 0x005FCE60): Ego_r.pdb / FableWin.pdb ?CloseInventory@CTCInventoryMap@@UAEXXZ (CTCInventoryMap vtable slot 31,
+ // 0x01257B18 = 0x005FCE60; the override of NInventory::CTCInventoryBase::CloseInventory) and Ego_r.pdb ?ResetPrimitiveHandles@CTCInventoryMap@@QAEXXZ
+diff --git a/rebuild/include/engine/CTCInventoryQuests.h b/rebuild/include/engine/CTCInventoryQuests.h
+index 8721f5c591..8d6065a398 100644
+--- a/rebuild/include/engine/CTCInventoryQuests.h
++++ b/rebuild/include/engine/CTCInventoryQuests.h
+@@ -61,6 +61,12 @@ public:
+     virtual void ProcessButtonBReleased();                                                         // 59 0x0061B5F0
+     void DeactivateSelectedTestQuest();                                                            // 0x0061AC60
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_DRAWPREPAREPRIMITIVES
++    // CX1 link-first opt-in (2026-12-19, kit INVDRAW_1, row 0x0061B3C0): Ego_r.pdb + FableWin.pdb
++    // ?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z, the override of CTCBase slot 11
++    // (vtable 0x012585B4 +0x2C = 0x0061B3C0). Declaration only, no layout change.
++    virtual void DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);       // 11 0x0061B3C0
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
+     // Retail opt-in (chunk 1023, row 0x0061A6A0): the slot-4 override ?OnCreate@CTCInventoryQuests@@UAEXXZ (vtable 0x012585B4) and the
+     // first members after the NHeroInformationScreens::CBase subobject (+0x130), Ego_r.pdb names and order at the retail offsets the
+diff --git a/rebuild/include/engine/NInventory_CTCInventoryBase.h b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+index df5016d46a..377966e88e 100644
+--- a/rebuild/include/engine/NInventory_CTCInventoryBase.h
++++ b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+@@ -477,6 +477,12 @@ public:
+  // propagated CItem name): whether the hero's inventory component can take one more of the item.
+  bool IsSpaceInInventoryForItem(long itemDefIndex) const;              // 0x005BF2ED
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYBASE_DRAW
++ // CX1 link-first opt-in (2026-12-19, row 0x005BC4D8): Ego_r.pdb 0x0061F360 + FableWin.pdb 0x02369195
++ // ?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z, out of line in retail right after SetBuildingThing (an empty
++ // body, `ret 8`; GetCanItemBeUsed 0x005BC4DB and SetCanItemBeUsed 0x005BC4DF follow, as in Ego_r). Declaration only.
++ void Draw(const class CEnginePrimitivePrepareInfo& info, bool is_information_screen);   // 0x005BC4D8
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYBASE_CONTAINABLE
+  // Retail opt-in (chunk 1009b, rows 0x005A3E47 / 0x005A79E6 CTCInventoryTrade::ConstructBuyActionsList(PC)): Ego_r.pdb + FableWin.pdb
+  // ?GetAmountOfItemsContainable@CTCInventoryBase@NInventory@@QBEJJ@Z, out of line in retail at 0x005BF30D (0x20 after
+diff --git a/rebuild/src/compiled/00/55/CTCPhotojournalCapture_DrawPreparePrimitivesForRendering_0055d5d0.cpp b/rebuild/src/compiled/00/55/CTCPhotojournalCapture_DrawPreparePrimitivesForRendering_0055d5d0.cpp
+index c0cde8a207..7539dccfe5 100644
+--- a/rebuild/src/compiled/00/55/CTCPhotojournalCapture_DrawPreparePrimitivesForRendering_0055d5d0.cpp
++++ b/rebuild/src/compiled/00/55/CTCPhotojournalCapture_DrawPreparePrimitivesForRendering_0055d5d0.cpp
+@@ -124,9 +124,6 @@ private: public:
+     unsigned char   _pad00[0x28];
+     CDisplayEngine* PDisplayEngine;                     // +0x28 scoped_ptr
+ };
+-class CTCInventory { public:                                   // interface 0x11 (NInventory::CTCInventoryBase)
+-    void RenderUIBackdropQuad(float alpha);             // 0x005BC6D6
+-};
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #define FABLE_RETAIL_CWIDESTRING
+ #include "engine/CThing.h"
+@@ -139,6 +136,13 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ // Ego_r / FableWin U spelling of the self).
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"
++// CX1 (2026-12-19): the interface-0x11 component is the shared NInventory::CTCInventoryBase (engine/NInventory_CTCInventoryBase.h), so the
++//   backdrop call binds its PDB spelling ?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z instead of a local CTCInventory stand-in.
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDefPointer.h"
++#include "engine/NInventory_CTCInventoryBase.h"
+ 
+ class CTCPhotojournalCapture : public CTCBase  { public:
+     CWideString   Description;                          // +0x0c
+@@ -166,7 +170,7 @@ void CTCPhotojournalCapture::DrawPreparePrimitivesForRendering(const CEnginePrim
+         if (++FrameCounter == 2)
+             CMainGameComponent::Get()->PDisplayEngine->Engine3D->SetEngineFlag76(false);
+         if (FrameCounter >= 2) {
+-            CTCInventory* inventory;
++            NInventory::CTCInventoryBase* inventory;
+             if (ParentThing->GetTC(TCI_INVENTORY, &inventory))
+                 inventory->RenderUIBackdropQuad(1.0f);
+         }
+diff --git a/rebuild/src/compiled/00/56/CTCInventoryExperience_DrawPreparePrimitivesForRendering_0056f090.cpp b/rebuild/src/compiled/00/56/CTCInventoryExperience_DrawPreparePrimitivesForRendering_0056f090.cpp
+index 945534897e..54af6b5294 100644
+--- a/rebuild/src/compiled/00/56/CTCInventoryExperience_DrawPreparePrimitivesForRendering_0056f090.cpp
++++ b/rebuild/src/compiled/00/56/CTCInventoryExperience_DrawPreparePrimitivesForRendering_0056f090.cpp
+@@ -3,36 +3,17 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0056F090, 231 bytes, thiscall, `ret 4`, ebp frame.
+ // Identity (proven): slot 11 of vtable 0x0124F11C (RTTI .?AVCTCInventoryExperience@@); Ego_r.pdb ?DrawPreparePrimitivesForRendering@CTCInventoryExperience@@...;
+ //   AccumFadeTime (Ego_r.pdb +0x2B8) is the float at retail +0x254. The manifest's CTCInventory label is propagated.
+-// Callees: GFGetTime() 0x009E1BC0 (`__fastcall`, double) twice, component slots 1 Update(float) / 2 Render(viewport, 0, 0, 0, 0),
++// Callees: GFGetTime() 0x009E1BC0 (`__fastcall`, double) twice, component slots 1 Update(float) / 2 Draw(engine, 0, 0, 0, 0),
+ //   NUISystem::CManager::GetInstance 0x0041E5F2 and its slot 42 (+0xA8, the reference-counted fade settings by hidden
+ //   pointer; FadeTime +0x234), CTCInventoryBase::RenderUIBackdropQuad(float) 0x005BC6D6.
+ // Shape (family M139, representative 0x0056F090): the landed CTCInventoryQuests 0x0061B3C0 body without the information-screen
+ //   branch, `optimize("y", off)` + `optimize("s", on)`; the fade settings temporary is homed in the dead deltaTime word and released through its
+ //   inline `DecRef(); if (GetRefCount() == 0) Destroy();` (no clearing store: a temporary); the fraction lives in the dead info slot.
+-// Header debt: CTCInventoryBase / the inventory TC modelled locally (the landed sibling's layout; AccumFadeTime by retail offset).
++// Layout: engine/CTCInventoryExperience.h (NInventory::CTCInventoryBase at +0, AccumFadeTime +0x254); the component draw is
++//   NUISystem::CUIInterface slot 2 Draw(engine, 0, 0, 0, 0) on the prepare info's Engine (+0x34), engine/NUISystem_CComponent.h.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ double __fastcall GFGetTime();                               // 0x009E1BC0
+-struct CViewport;
+-class CEnginePrimitivePrepareInfo { public:
+-    unsigned char _pad00[0x34];
+-    CViewport* PViewport;                                    // +0x34
+-};
+-namespace NUISystem {
+-class CComponent { public:
+-    virtual void v00();
+-    virtual void Update(float deltaTime);                    // slot 1 (+4)
+-    virtual void Render(CViewport* viewport, long a, long b, long c, long d);   // slot 2 (+8)
+-};
+-}
+-struct CComponentVector {                                    // STLport vector<NUISystem::CComponent*>
+-    NUISystem::CComponent** _M_start;
+-    NUISystem::CComponent** _M_finish;
+-    NUISystem::CComponent** _M_end_of_storage;
+-    NUISystem::CComponent** begin() const { return _M_start; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
+-};
+ struct CRefCount {
+     long RefCount;
+     void DecRef() { --RefCount; }
+@@ -109,23 +90,19 @@ class CManager { public:
+     virtual CFadeSettingsPtr GetFadeSettings();             // slot 42 (+0xA8)
+ };
+ }
+-struct CTCBase_Draw {
+-    virtual void v00();
+-    unsigned char _pad04[0x08];
+-};
+-struct CTCInventoryBase : CTCBase_Draw {
+-    CComponentVector Components;                             // +0x0c
+-    bool             FirstRenderFrame;                       // +0x18
+-    unsigned char    _pad19[0x50 - 0x19];
+-    double           LastRenderTime;                         // +0x50
+-    bool             InventoryOpen;                          // +0x58 (the base pads to 0x60: double alignment)
+-    void RenderUIBackdropQuad(float alpha);                  // 0x005BC6D6
+-};
+-class CTCInventoryExperience : public CTCInventoryBase { public:
+-    unsigned char    _pad60[0x254 - 0x60];
+-    float AccumFadeTime;                                     // +0x254
+-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_DRAWPREPAREPRIMITIVES
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefPointer.h"
++#include "engine/CEnginePrimitivePrepareInfo.h"
++#include "engine/CTCInventoryExperience.h"
++
+ void CTCInventoryExperience::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+     if (InventoryOpen) {
+@@ -136,7 +113,7 @@ void CTCInventoryExperience::DrawPreparePrimitivesForRendering(const CEnginePrim
+             if (FirstRenderFrame)
+                 FirstRenderFrame = false;
+             else
+-                Components[i]->Render(info.PViewport, 0, 0, 0, 0);
++                Components[i]->Draw(*info.Engine, 0, 0, 0, 0);
+         }
+         AccumFadeTime += deltaTime;
+         float alpha = AccumFadeTime / NUISystem::CManager::GetInstance()->GetFadeSettings()->FadeTime;
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_DrawPreparePrimitivesForRendering_00581ebd.cpp b/rebuild/src/compiled/00/58/CTCInventory_DrawPreparePrimitivesForRendering_00581ebd.cpp
+index fffb30da7f..92b0c658c4 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_DrawPreparePrimitivesForRendering_00581ebd.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_DrawPreparePrimitivesForRendering_00581ebd.cpp
+@@ -9,7 +9,7 @@
+ // Shape (family M139, representative 0x0056F090): the landed CTCInventoryQuests 0x0061B3C0 body without the information-screen
+ //   branch, `optimize("y", off)` + `optimize("s", on)`; the fade settings temporary is homed in the dead deltaTime word and released through its
+ //   inline `DecRef(); if (GetRefCount() == 0) Destroy();` (no clearing store: a temporary); the fraction lives in the dead info slot.
+-// Header debt: CTCInventoryBase / the inventory TC modelled locally (the landed sibling's layout; AccumFadeTime by retail offset).
++// Layout: engine/CTCInventory.h (NInventory::CTCInventoryBase at +0, AccumFadeTime +0x220).
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ double __fastcall GFGetTime();                               // 0x009E1BC0
+@@ -25,14 +25,6 @@ class CComponent { public:
+     virtual void Render(CViewport* viewport, long a, long b, long c, long d);   // slot 2 (+8)
+ };
+ }
+-struct CComponentVector {                                    // STLport vector<NUISystem::CComponent*>
+-    NUISystem::CComponent** _M_start;
+-    NUISystem::CComponent** _M_finish;
+-    NUISystem::CComponent** _M_end_of_storage;
+-    NUISystem::CComponent** begin() const { return _M_start; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
+-};
+ struct CRefCount {
+     long RefCount;
+     void DecRef() { --RefCount; }
+@@ -109,23 +101,17 @@ class CManager { public:
+     virtual CFadeSettingsPtr GetFadeSettings();             // slot 42 (+0xA8)
+ };
+ }
+-struct CTCBase_Draw {
+-    virtual void v00();
+-    unsigned char _pad04[0x08];
+-};
+-struct CTCInventoryBase : CTCBase_Draw {
+-    CComponentVector Components;                             // +0x0c
+-    bool             FirstRenderFrame;                       // +0x18
+-    unsigned char    _pad19[0x50 - 0x19];
+-    double           LastRenderTime;                         // +0x50
+-    bool             InventoryOpen;                          // +0x58 (the base pads to 0x60: double alignment)
+-    void RenderUIBackdropQuad(float alpha);                  // 0x005BC6D6
+-};
+-class CTCInventory : public CTCInventoryBase { public:
+-    unsigned char    _pad60[0x220 - 0x60];
+-    float AccumFadeTime;                                     // +0x220
+-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefPointer.h"
++#include "engine/CTCInventory.h"
++
+ void CTCInventory::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+     if (InventoryOpen) {
+diff --git a/rebuild/src/compiled/00/59/CTCInventoryTrade_DrawPreparePrimitivesForRendering_0059c7c7.cpp b/rebuild/src/compiled/00/59/CTCInventoryTrade_DrawPreparePrimitivesForRendering_0059c7c7.cpp
+index 2c505babe5..429bb3e8af 100644
+--- a/rebuild/src/compiled/00/59/CTCInventoryTrade_DrawPreparePrimitivesForRendering_0059c7c7.cpp
++++ b/rebuild/src/compiled/00/59/CTCInventoryTrade_DrawPreparePrimitivesForRendering_0059c7c7.cpp
+@@ -9,7 +9,7 @@
+ // Shape (family M139, representative 0x0056F090): the landed CTCInventoryQuests 0x0061B3C0 body without the information-screen
+ //   branch, `optimize("y", off)` + `optimize("s", on)`; the fade settings temporary is homed in the dead deltaTime word and released through its
+ //   inline `DecRef(); if (GetRefCount() == 0) Destroy();` (no clearing store: a temporary); the fraction lives in the dead info slot.
+-// Header debt: CTCInventoryBase / the inventory TC modelled locally (the landed sibling's layout; AccumFadeTime by retail offset).
++// Layout: engine/CTCInventoryTrade.h (NInventory::CTCInventoryBase at +0, AccumFadeTime +0x228).
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ double __fastcall GFGetTime();                               // 0x009E1BC0
+@@ -25,14 +25,6 @@ class CComponent { public:
+     virtual void Render(CViewport* viewport, long a, long b, long c, long d);   // slot 2 (+8)
+ };
+ }
+-struct CComponentVector {                                    // STLport vector<NUISystem::CComponent*>
+-    NUISystem::CComponent** _M_start;
+-    NUISystem::CComponent** _M_finish;
+-    NUISystem::CComponent** _M_end_of_storage;
+-    NUISystem::CComponent** begin() const { return _M_start; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
+-};
+ struct CRefCount {
+     long RefCount;
+     void DecRef() { --RefCount; }
+@@ -109,23 +101,16 @@ class CManager { public:
+     virtual CFadeSettingsPtr GetFadeSettings();             // slot 42 (+0xA8)
+ };
+ }
+-struct CTCBase_Draw {
+-    virtual void v00();
+-    unsigned char _pad04[0x08];
+-};
+-struct CTCInventoryBase : CTCBase_Draw {
+-    CComponentVector Components;                             // +0x0c
+-    bool             FirstRenderFrame;                       // +0x18
+-    unsigned char    _pad19[0x50 - 0x19];
+-    double           LastRenderTime;                         // +0x50
+-    bool             InventoryOpen;                          // +0x58 (the base pads to 0x60: double alignment)
+-    void RenderUIBackdropQuad(float alpha);                  // 0x005BC6D6
+-};
+-class CTCInventoryTrade : public CTCInventoryBase { public:
+-    unsigned char    _pad60[0x228 - 0x60];
+-    float AccumFadeTime;                                     // +0x228
+-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCINVENTORYTRADE
++#define FABLE_RETAIL_TRADE_DESTRUCTOR_PASS33
++#include "engine/CDefPointer.h"
++#include "engine/CTCInventoryTrade.h"
++
+ void CTCInventoryTrade::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+     if (InventoryOpen) {
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6.cpp
+index f48e2d0b9d..15c1c60946 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6.cpp
+@@ -1,28 +1,28 @@
+-// Retry 10b: the alpha widened into a DOUBLE local and narrowed back at the call gives retail's FPU re-push (`fld [esp+4] ; push ecx ; fstp [esp]`); passing the float straight through is a plain `mov eax ; push eax`.
+-// CUIBackgroundOwner_005bc6d6::RenderBackground(float alpha) -- render the user-profile manager's UI background at `alpha` (0x004075C0 on the singleton from 0x0040D2A0)
++// NInventory::CTCInventoryBase::RenderUIBackdropQuad(float alpha) -- render the user-profile manager's UI background at `alpha` (CUserProfileManager::RenderUIBackground 0x004075C0 on the singleton from 0x0040D2A0)
++// Leaf: ?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC6D6, length 23 bytes.
+-// Leaf: RenderBackground
+-// The chunk label (CSpellContainerList::AddChild, a CCountedPointer argument) is propagated garbage: the body
+-// takes one float and never reads `this`; named by address.
++// Identity (CX1 link-first, 2026-12-19): Ego_r.pdb 0x0061F54A + FableWin.pdb 0x0236EA46 ?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z
++//   (public, one float, `this` unused); every caller is a CTCInventoryBase-derived DrawPreparePrimitivesForRendering (0x0056F090 Experience,
++//   0x00581EBD CTCInventory, 0x0059C7C7 Trade, 0x005FAF50 Map, 0x0061B3C0 Quests, 0x0055D5D0) calling it with the clamped fade fraction.
++//   Was the descriptive CUIBackgroundOwner_005bc6d6::RenderBackground (the chunk label CSpellContainerList::AddChild is propagated garbage).
+ // Callees: 0x0040D2A0 (CTBaseSingleton<CUserProfileManager>::Get, no arguments, the manager in eax),
+ // 0x004075C0 (CUserProfileManager::RenderUIBackground(float), thiscall).
+ // Shape: the float argument re-pushed through the FPU (a double local narrowed at the call) (`fld [esp+4] ; push ecx ; fstp [esp]`) BEFORE the
+ // singleton call (VC evaluates the argument first), `mov ecx,eax`, a plain call (no tail jump: the float is
+ // copied into a new slot) and `ret 4`: a thiscall member whose `this` is unused.
+-class CUserProfileManager {
+-public:
+-    void RenderUIBackground(float alpha);       // 0x004075C0
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
++// Retry 10b: the alpha widened into a DOUBLE local and narrowed back at the call gives retail's FPU re-push; passing the float straight
++// through is a plain `mov eax ; push eax`.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_UIBACKGROUND
++#include "engine/CDefPointer.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/CUserProfileManager.h"
+ 
+-
+-struct CUIBackgroundOwner_005bc6d6 {
+-    void RenderBackground(float alpha);
+-};
+-
+-void CUIBackgroundOwner_005bc6d6::RenderBackground(float alpha)
++void NInventory::CTCInventoryBase::RenderUIBackdropQuad(float alpha)
+ {
+     double a = alpha;
+     CUserProfileManager::Get().RenderUIBackground((float)a);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/5b/global_E2_005bc4d8.cpp b/rebuild/src/compiled/00/5b/global_E2_005bc4d8.cpp
+index e3b644f509..219adb9f7e 100644
+--- a/rebuild/src/compiled/00/5b/global_E2_005bc4d8.cpp
++++ b/rebuild/src/compiled/00/5b/global_E2_005bc4d8.cpp
+@@ -1,4 +1,21 @@
+-// Empty member hook. __fastcall this=ecx.
+-// Leaf: ?Hook@T@@QAEXHH@Z
+-struct T { void Hook(int a0, int a1); };
+-void T::Hook(int a0, int a1) {}
+\ No newline at end of file
++// Leaf: ?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
++// NInventory::CTCInventoryBase::Draw(const CEnginePrimitivePrepareInfo&, bool) -- empty in retail.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC4D8, 3 bytes: `ret 8`.
++// Name (CX1, link-first group 1): Ego_r.pdb 0x0061F360 + FableWin.pdb 0x02369195; the retail run GetBuildingThing 0x005BC4C4, SetBuildingThing
++//   0x005BC4CB, this row, (GetCanItemBeUsed 0x005BC4DB,) SetCanItemBeUsed 0x005BC4DF is the Ego_r run 0x0061F34A .. 0x0061F367 (two empty
++//   sound members between them in Ego_r have no retail body). The one caller, CTCInventoryQuests::DrawPreparePrimitivesForRendering
++//   0x0061B3C0, passes its prepare info and the information-screen flag.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
++#define FABLE_RETAIL_CTCINVENTORYBASE_DRAW
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++
++void NInventory::CTCInventoryBase::Draw(const CEnginePrimitivePrepareInfo& info, bool is_information_screen)
++{
++}
+diff --git a/rebuild/src/compiled/00/5f/CTCInventoryMap_DrawPreparePrimitivesForRendering_005faf50.cpp b/rebuild/src/compiled/00/5f/CTCInventoryMap_DrawPreparePrimitivesForRendering_005faf50.cpp
+index b347a65bd7..f0c8264cc0 100644
+--- a/rebuild/src/compiled/00/5f/CTCInventoryMap_DrawPreparePrimitivesForRendering_005faf50.cpp
++++ b/rebuild/src/compiled/00/5f/CTCInventoryMap_DrawPreparePrimitivesForRendering_005faf50.cpp
+@@ -14,7 +14,7 @@
+ //   CMainGameComponent::AddGameEvent @ 0x0041649C, and the else arm's callees exactly as the landed sibling
+ //   CTCInventoryQuests::DrawPreparePrimitivesForRendering 0x0061B3C0 (GFGetTime 0x009E1BC0, component slots 1/2,
+ //   CManager::GetInstance 0x0041E5F2 + slot 42, RenderUIBackdropQuad 0x005BC6D6).
+-// Shape: the quests sibling's body as an `else if (InventoryOpen && !IsActive())`; the event is the inline CGameEvent(type) ctor
++// Shape: the quests sibling's body as an `else if (InventoryOpen && !IsInventoryScreen())`; the event is the inline CGameEvent(type) ctor
+ //   (as 0x005BC527) plus an inline AddUBYTE whose by-value byte VC homes in the dead `info` argument slot.
+ // Layout: retail CTCInventoryBase as the landed siblings (Components +0x0C, FirstRenderFrame +0x18, LastRenderTime +0x50,
+ //   InventoryOpen +0x58), NHeroInformationScreens::CBase at +0x130; CTCInventoryMap AccumFadeTime +0x140 and QuestToBeDropped
+@@ -35,14 +35,6 @@ class CComponent { public:
+     virtual void Render(CViewport* viewport, long a, long b, long c, long d);   // slot 2 (+8)
+ };
+ }
+-struct CComponentVector {                                      // STLport vector<NUISystem::CComponent*>
+-    NUISystem::CComponent** _M_start;
+-    NUISystem::CComponent** _M_finish;
+-    NUISystem::CComponent** _M_end_of_storage;
+-    NUISystem::CComponent** begin() const { return _M_start; }
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    NUISystem::CComponent*& operator[](unsigned long n) { return *(begin() + n); }
+-};
+ 
+ struct CRefCount {
+     long RefCount;
+@@ -91,24 +83,7 @@ public: public:
+ };
+ }
+ 
+-struct CTCBase_Draw {                                          // the polymorphic root (vptr +0x00, ParentThing +0x04, flags +0x08)
+-    virtual void v00();
+-    unsigned char    _pad04[0x08];
+-};
+-struct CTCInventoryBase : CTCBase_Draw {
+-    CComponentVector Components;                               // +0x0c
+-    bool             FirstRenderFrame;                         // +0x18
+-    unsigned char    _pad19[0x50 - 0x19];
+-    double           LastRenderTime;                           // +0x50
+-    bool             InventoryOpen;                            // +0x58
+-    unsigned char    _pad59[0x130 - 0x59];
+-    void RenderUIBackdropQuad(float alpha);                    // 0x005BC6D6
+-};
+ namespace NHeroInformationScreens {
+-class CBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual bool IsActive();                                   // slot 3 (+0x0C)
+-};
+ class CManager { public:
+     void Close();                                              // 0x0066E73D (name unconfirmed)
+ };
+@@ -157,13 +132,16 @@ private: public:
+     void AddGameEvent(const CGameEvent& event);                // 0x0041649C
+ };
+ 
+-class CTCInventoryMap : public CTCInventoryBase, public NHeroInformationScreens::CBase { public:
+-    unsigned char    _pad134[0x140 - 0x134];                   // VisitedRegions (12-byte STLport vector)
+-    float            AccumFadeTime;                            // +0x140
+-    unsigned char    _pad144[0x1a4 - 0x144];
+-    long             QuestToBeDropped;                         // +0x1A4
+-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+-};
++
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYMAP_DRAWPREPAREPRIMITIVES
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CDefPointer.h"
++#include "engine/CTCInventoryMap.h"
+ 
+ void CTCInventoryMap::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+@@ -174,7 +152,7 @@ void CTCInventoryMap::DrawPreparePrimitivesForRendering(const CEnginePrimitivePr
+         CGameEvent event(9);
+         event.AddUBYTE(0);
+         CMainGameComponent::Get()->AddGameEvent(event);
+-    } else if (InventoryOpen && !IsActive()) {
++    } else if (InventoryOpen && !IsInventoryScreen()) {
+         float deltaTime = (float)(GFGetTime() - LastRenderTime);
+         LastRenderTime = GFGetTime();
+         for (unsigned long i = 0; i < Components.size(); ++i) {
+diff --git a/rebuild/src/compiled/00/61/CTCInventoryQuests_DrawPreparePrimitivesForRendering_0061b3c0.cpp b/rebuild/src/compiled/00/61/CTCInventoryQuests_DrawPreparePrimitivesForRendering_0061b3c0.cpp
+index 5e6f79658c..828d5c67be 100644
+--- a/rebuild/src/compiled/00/61/CTCInventoryQuests_DrawPreparePrimitivesForRendering_0061b3c0.cpp
++++ b/rebuild/src/compiled/00/61/CTCInventoryQuests_DrawPreparePrimitivesForRendering_0061b3c0.cpp
+@@ -97,38 +97,21 @@ class CEnginePrimitiveHandle { public:
+ // spelling of 0x0043F360 every other landed caller binds) instead of the local mem_fun_ref_t model and _For_each stand-in.
+ #include "stlport/fable_algorithm.h"
+ 
+-struct CTCBase_Draw {                                          // the polymorphic root (vptr +0x00, ParentThing +0x04, flags +0x08)
+-    virtual void v00();
+-    unsigned char    _pad04[0x08];
+-};
+-struct CTCInventoryBase : CTCBase_Draw {
+-    CComponentVector Components;                               // +0x0c
+-    bool             FirstRenderFrame;                         // +0x18
+-    unsigned char    _pad19[0x50 - 0x19];
+-    double           LastRenderTime;                           // +0x50
+-    bool             InventoryOpen;                            // +0x58
+-    unsigned char    _pad59[0x130 - 0x59];
+-    void RenderUIBackdropQuad(float alpha);                    // 0x005BC6D6
+-    void DrawInventoryFrame(const CEnginePrimitivePrepareInfo& info, bool informationScreen);   // 0x005BC4D8
+-};
+-namespace NHeroInformationScreens {
+-class CBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual bool IsActive();                                   // slot 3 (+0x0C)
+-};
+-}
+-class CTCInventoryQuests : public CTCInventoryBase, public NHeroInformationScreens::CBase { public:
+-    std::vector<CEnginePrimitiveHandle> InventoryQuestCardSelectPrimitiveHandles;   // +0x134
+-    unsigned char    _pad140[0x184 - 0x140];
+-    float            AccumFadeTime;                            // +0x184
+-    void DrawActiveTestQuests(const CEnginePrimitivePrepareInfo& info);   // 0x0061AD60
+-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+-};
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
++#define FABLE_RETAIL_CTCINVENTORYQUESTS_OPENPC
++#define FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUESTS
++#define FABLE_RETAIL_CTCINVENTORYQUESTS_DRAWPREPAREPRIMITIVES
++#include "engine/CDefPointer.h"
++#include "engine/CTCInventoryQuests.h"
+ 
+ void CTCInventoryQuests::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+     if (InventoryOpen) {
+-        if (!IsActive()) {
++        if (!IsInventoryScreen()) {
+             float deltaTime = (float)(GFGetTime() - LastRenderTime);
+             LastRenderTime = GFGetTime();
+             for (unsigned long i = 0; i < Components.size(); ++i) {
+@@ -147,7 +130,7 @@ void CTCInventoryQuests::DrawPreparePrimitivesForRendering(const CEnginePrimitiv
+             std::for_each(InventoryQuestCardSelectPrimitiveHandles.begin(), InventoryQuestCardSelectPrimitiveHandles.end(),
+                           std::mem_fun_ref(&CEnginePrimitiveHandle::Clear));
+             InventoryQuestCardSelectPrimitiveHandles.clear();
+-            DrawInventoryFrame(info, IsActive());
++            Draw(info, IsInventoryScreen());
+             DrawActiveTestQuests(info);
+         }
+     }
+diff --git a/rebuild/src/compiled/00/72/CTCInventoryMagic_DrawPreparePrimitivesForRendering_0072dac0.cpp b/rebuild/src/compiled/00/72/CTCInventoryMagic_DrawPreparePrimitivesForRendering_0072dac0.cpp
+index 039ded59ae..ea060c278b 100644
+--- a/rebuild/src/compiled/00/72/CTCInventoryMagic_DrawPreparePrimitivesForRendering_0072dac0.cpp
++++ b/rebuild/src/compiled/00/72/CTCInventoryMagic_DrawPreparePrimitivesForRendering_0072dac0.cpp
+@@ -3,46 +3,30 @@
+ // Retail 0x0072DAC0, 42 bytes, ret 4 (CTCInventoryMagic vtable 0x012668EC slot 11; the catalog name is
+ // trusted -- it is the class's own slot).
+ // Shape: only when InventoryOpen (CTCInventoryBase, retail +0x58: `mov al ; test al,al`) is set: the
+-// NHeroInformationScreens::CBase second base (+0x130) is asked for a value through its vtable slot 3
++// NHeroInformationScreens::CBase second base (+0x130) is asked IsInventoryScreen() through its vtable slot 3
+ // (`lea ecx,[esi+130h] ; call [eax+0Ch]`), then the CTCInventoryBase helper 0x005BC4D8 (thiscall,
+ // two arguments) gets (viewport, value) -- VC evaluates the right argument (the call) first.
+ // Retail offsets: CTCInventoryBase is 0x130 bytes in retail (Ego_r.pdb 0x148, 12-byte containers);
+-// InventoryOpen sits at +0x58 (PDB +0x60). Local model as the landed CTCInventoryStats constructor.
++// InventoryOpen sits at +0x58 (PDB +0x60). The class, both bases and the callee come from the shared headers (CX1 port).
+ // P4A_R11B2: the self is the virtual override of CTCBase slot 11 at vftable 0x012668EC (Ego_r + FableWin
+ //   ?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z; anchor 0x006868C0
+-//   ?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z). The helper 0x005BC4D8 is called through its other
+-//   landed binding, ?DrawInventoryFrame@CTCInventoryBase@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z (witness 0x0061B3C0; no PDB name found, the PDB's
+-//   CTCInventoryBase declares only Draw / Draw2DText / DrawInventory*Text), whose parameter types are this override's: the stand-in
+-//   ?DrawPreparePrimitives@CTCInventoryBase@@QAEXPAUCViewport@@J@Z leaves reloc_bindings.
+-
+-class CThing;
+-class CEnginePrimitivePrepareInfo;
+-
+-struct CTCInventoryBase {
+-    virtual void v00();
+-    unsigned char _base_04[0x54];
+-    bool InventoryOpen;                            // +0x58
+-    unsigned char _base_59[0xD7];                  // .. +0x130
+-    void DrawInventoryFrame(const CEnginePrimitivePrepareInfo& info, bool value);    // 0x005BC4D8
+-};
+-
+-namespace NHeroInformationScreens {
+-class CBase { public:                                     // vtable 0x0123A3E0
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual bool GetValue();                       // slot 3 (+0x0C)
+-};
+-}
+-
+-class CTCInventoryMagic : public CTCInventoryBase, public NHeroInformationScreens::CBase { public:
+-    void* InventoryMagicPrimitiveHandles[3];       // +0x134
+-    virtual void v00();
+-    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+-};
++//   ?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z). The helper 0x005BC4D8 is the empty
++//   NInventory::CTCInventoryBase::Draw (CX1: Ego_r.pdb 0x0061F360 + FableWin.pdb 0x02369195
++//   ?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z, in the address run after SetBuildingThing 0x005BC4CB), whose
++//   parameter types are this override's.
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ISOPEN
++#define FABLE_RETAIL_CTCINVENTORYBASE_DRAW
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22
++#define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22_DTOR
++#include "engine/CTCInventoryMagic.h"
+ 
+ void CTCInventoryMagic::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
+ {
+-    if (InventoryOpen)
+-        DrawInventoryFrame(info, GetValue());
+-}
+\ No newline at end of file
++    if (IsInventoryOpen())
++        Draw(info, IsInventoryScreen());
++}
+diff --git a/rebuild/tests/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6_test.cpp b/rebuild/tests/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6_test.cpp
+index 752c388250..12960291a3 100644
+--- a/rebuild/tests/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6_test.cpp
++++ b/rebuild/tests/00/5b/NInventoryCTCInventoryBase_RenderUIBackdropQuad_005bc6d6_test.cpp
+@@ -1,51 +1,32 @@
+-// Behaviour test for 005bc6d6: src/005bc6d6.cpp copied verbatim, the profile manager singleton stubbed so the
+-// forwarded alpha and the target object are observable.
++// Behaviour test for 005bc6d6 NInventory::CTCInventoryBase::RenderUIBackdropQuad(float): linked with the row object, the profile manager
++// singleton stubbed so the forwarded alpha and the target object are observable. The member never reads `this`, so it is called on
++// untyped storage of the class's size (the class has no default constructor).
+ #include <cstdio>
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_UIBACKGROUND
++#include "engine/CDefPointer.h"
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/CUserProfileManager.h"
+ static int fails = 0;
+ #define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+-// ---- source (verbatim) ----
+-// Retry 10b: the alpha widened into a DOUBLE local and narrowed back at the call gives retail's FPU re-push (`fld [esp+4] ; push ecx ; fstp [esp]`); passing the float straight through is a plain `mov eax ; push eax`.
+-// CUIBackgroundOwner_005bc6d6::RenderBackground(float alpha) -- render the user-profile manager's UI background at `alpha` (0x004075C0 on the singleton from 0x0040D2A0)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC6D6, length 23 bytes.
+-// Leaf: RenderBackground
+-// The chunk label (CSpellContainerList::AddChild, a CCountedPointer argument) is propagated garbage: the body
+-// takes one float and never reads `this`; named by address.
+-// Callees: 0x0040D2A0 (CTBaseSingleton<CUserProfileManager>::Get, no arguments, the manager in eax),
+-// 0x004075C0 (CUserProfileManager::RenderUIBackground(float), thiscall).
+-// Shape: the float argument re-pushed through the FPU (a double local narrowed at the call) (`fld [esp+4] ; push ecx ; fstp [esp]`) BEFORE the
+-// singleton call (VC evaluates the argument first), `mov ecx,eax`, a plain call (no tail jump: the float is
+-// copied into a new slot) and `ret 4`: a thiscall member whose `this` is unused.
+-class CUserProfileManager {
+-public:
+-    void RenderUIBackground(float alpha);       // 0x004075C0
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
+-
+-
+-struct CUIBackgroundOwner_005bc6d6 {
+-    void RenderBackground(float alpha);
+-};
+-
+-void CUIBackgroundOwner_005bc6d6::RenderBackground(float alpha)
+-{
+-    double a = alpha;
+-    CUserProfileManager::Get().RenderUIBackground((float)a);
+-}
+-// ---- end source ----
+-static CUserProfileManager g_mgr;
++static char g_mgr_storage[sizeof(CUserProfileManager)];
+ static int g_calls = 0; static float g_alpha = -1.0f; static CUserProfileManager* g_target = 0;
+-CUserProfileManager& CUserProfileManager::Get() { return g_mgr; }
++CUserProfileManager& __fastcall CUserProfileManager::Get() { return *static_cast<CUserProfileManager*>(static_cast<void*>(g_mgr_storage)); }
+ void CUserProfileManager::RenderUIBackground(float alpha) { ++g_calls; g_alpha = alpha; g_target = this; }
++static double g_base_storage[sizeof(NInventory::CTCInventoryBase) / sizeof(double) + 1];
+ int main()
+ {
+-    CUIBackgroundOwner_005bc6d6 owner;
+-    owner.RenderBackground(0.75f);
+-    CHECK(g_calls == 1 && g_alpha == 0.75f && g_target == &g_mgr);
+-    owner.RenderBackground(0.123456789f);
++    NInventory::CTCInventoryBase* owner = static_cast<NInventory::CTCInventoryBase*>(static_cast<void*>(g_base_storage));
++    CUserProfileManager* mgr = &CUserProfileManager::Get();
++    owner->RenderUIBackdropQuad(0.75f);
++    CHECK(g_calls == 1 && g_alpha == 0.75f && g_target == mgr);
++    owner->RenderUIBackdropQuad(0.123456789f);
+     CHECK(g_calls == 2 && g_alpha == 0.123456789f);
+-    owner.RenderBackground(0.0f);
++    owner->RenderUIBackdropQuad(0.0f);
+     CHECK(g_calls == 3 && g_alpha == 0.0f);
+     if (fails == 0) printf("005bc6d6_TEST PASS\n"); else printf("005bc6d6_TEST FAIL\n");
+     return fails;
+-}
+\ No newline at end of file
++}

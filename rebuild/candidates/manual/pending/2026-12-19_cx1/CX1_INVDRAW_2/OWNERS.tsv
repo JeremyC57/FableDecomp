@@ -1,0 +1,10 @@
+address	leaf
+0055d5d0	?DrawPreparePrimitivesForRendering@CTCPhotojournalCapture@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0056f090	?DrawPreparePrimitivesForRendering@CTCInventoryExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+00581ebd	?DrawPreparePrimitivesForRendering@CTCInventory@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0059c7c7	?DrawPreparePrimitivesForRendering@CTCInventoryTrade@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+005bc4d8	?Draw@CTCInventoryBase@NInventory@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+005bc6d6	?RenderUIBackdropQuad@CTCInventoryBase@NInventory@@QAEXM@Z
+005faf50	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0061b3c0	?DrawPreparePrimitivesForRendering@CTCInventoryQuests@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0072dac0	?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
