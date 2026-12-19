@@ -1,0 +1,3 @@
+start	length	name	evidence
+00cf4ec0	6164	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	MC2_CF_1: Ego_r.pdb + FableWin.pdb; entity vtable 0x012C657C slot 1; 6164 B incl. the chat switch tables; Codex pass 33 rows/00cf4ec0; manifest gap; extent = the ret before the int3 padding at the next start
+00cf0d20	2755	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	MC2_CF_1: Ego_r.pdb + FableWin.pdb; entity vtable 0x012C6174 slot 1; 2755 B; Codex pass 33 rows/00cf0d20; manifest gap; extent = the ret before the int3 padding at the next start

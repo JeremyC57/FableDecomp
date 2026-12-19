@@ -1,0 +1,20 @@
+??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2eec
+00d99e40.obj ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ retail 012c2eec slots 5 BAD notes 0
+  0 OK 00cdd250 ??_E?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd270 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CEntityScriptBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c3224
+00d99e40.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012d6b64
+00d99e40.obj ??_7COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@6B@ retail 012d6b64 slots 7 OK notes 0
+  0 OK 00d9c660 ??_ECOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CQ_HobbeToothContestScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012d65cc
+00d99e40.obj ??_7CQ_HobbeToothContestScript@NScript@@6B@ retail 012d65cc slots 5 OK notes 0
+  0 OK 00d9e1e0 ??_ECQ_HobbeToothContestScript@NScript@@UAEPAXI@Z ??_G bytes EQ (40)
+00d99e40.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 2 OK notes 0
+  0 OK 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00d99e40.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 2 OK notes 0
+  0 OK 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z ??_G bytes EQ (87)
+00d99e40.obj ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ retail 0127094c slots 30 OK notes 0
+  0 OK 007e7520 ??_ECScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z ??_G bytes EQ (87)
+GATE2 BAD

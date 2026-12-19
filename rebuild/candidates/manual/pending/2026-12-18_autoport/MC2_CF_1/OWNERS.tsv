@@ -1,0 +1,16 @@
+address	leaf
+00cf0c40	?Alloc@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00cf0d00	??_GCEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+00cf0ce0	?GetParentScript@CEntranceGuard2@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+00cf4df0	?Alloc@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00cf4ea0	??_GCFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UAEPAXI@Z
+00cf4e90	?GetParentScript@CFanMarker@CQ_ArenaHoldingScriptScript@NScript@@UBEPAVCScriptBase@@XZ
+00cdf120	??RCIsThingAlive@NScript@@UBE_NXZ
+00d99e40	??0CQ_HobbeToothContestScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d9c560	?Alloc@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d9e190	?Alloc@CQ_HobbeToothContestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d9c680	?Main@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@EAEXXZ
+00d9a160	?OnPersist@CQ_HobbeToothContestScript@NScript@@UAEXAAVCPersistContext@@@Z
+00d9e1e0	??_GCQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+00d9c600	?GetParentScript@COrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UBEPAVCScriptBase@@XZ
+00d9c660	??_GCOrchardFarmFarmer@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
