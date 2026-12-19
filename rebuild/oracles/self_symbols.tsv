@@ -31543,3 +31543,4 @@ address	symbol	status	leaf_given
 00437910	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
 006a4dc0	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
 006e7280	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	RELOCATION_MATCH	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z
+00cdd050	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z

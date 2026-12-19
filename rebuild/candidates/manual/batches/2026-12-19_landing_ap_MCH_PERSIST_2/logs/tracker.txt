@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00cdd050	-	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

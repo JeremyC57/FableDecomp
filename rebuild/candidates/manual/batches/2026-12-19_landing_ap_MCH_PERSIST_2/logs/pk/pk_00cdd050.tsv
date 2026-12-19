@@ -1,0 +1,9 @@
+# leaf ?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+EQ	EQ	00403ff0	a,b,c	pickany	521	521	y	y	?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z

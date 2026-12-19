@@ -1,0 +1,6 @@
+00cdd050	??0?$CPersistTraits@_N@@QAE@XZ	listed: unbooked, unreached
+00cdd050	??1?$CPersistTraits@_N@@QAE@XZ	listed: unbooked, unreached
+00cdd050	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z	listed: unbooked, unreached
+00cdd050	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z	listed: unbooked, unreached
+00cdd050	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00cdd050	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ	listed: unbooked, unreached

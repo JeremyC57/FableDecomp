@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cdd050   RELOCATION_MATCH PASS   TransferIn
+
+WINS: 1
+  00cdd050 RELOCATION_MATCH CPersistContext_TransferableVector<bool>::?TransferIn@?$CPersistContext_TransferableVector@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z

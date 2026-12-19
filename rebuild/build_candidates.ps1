@@ -416854,6 +416854,13 @@ $catalog = @(
         TestSource = '00/db/NScriptCQNewOakValeIntroScript_WatchBarrels_00dbe890_test.cpp'
         PassPattern = '00dbe890_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cdd050'
+        Module = 'CPersistContext_TransferableVector<bool>'
+        Source = '00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050.cpp'
+        TestSource = '00/cd/CPersistContextTransferableVectorbool_TransferIn_00cdd050_test.cpp'
+        PassPattern = '00cdd050_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
