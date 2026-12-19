@@ -18,6 +18,12 @@ private:
  unsigned long Seed;
  std::vector<NGraphicAppearance::CPrimitive*> PrimHandles;
  CTCSkeletalMorph* PTCSkeletalMorph;
+#ifdef FABLE_RETAIL_CTCRANDOMAPPEARANCEMORPH_SELFROWS_HP_G1PP2_2
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x007283F0: ?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ
+public:
+    void UpdateDecapitationStatus();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(17, sizeof(CTCRandomAppearanceMorph)==0x2c);
 #endif

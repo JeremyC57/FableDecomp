@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006a4cf0   WARN RELOC_NAME: _ForwardTarget_004c7d50 -> 004c7d50 labelled 'CThing::OnDie'
+006a4cf0   WARN STANDIN_LEAF ?OnDie@CThingPhysical@@MAEXXZ (catalog CThingPhysical::Kill; names another function)
+006a4cf0   RELOCATION_MATCH PASS   Kill
+007283f0   WARN RELOC_NAME: _ForwardTarget_007280c0 -> 007280c0 labelled 'CTCRandomAppearanceMorph::UpdateMorphSet'
+007283f0   WARN STANDIN_LEAF ?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ (catalog CTCRandomAppearanceMorph::UpdateMorphSet; names another function)
+007283f0   RELOCATION_MATCH PASS   UpdateMorphSet
+
+WINS: 2
+  006a4cf0 RELOCATION_MATCH CThingPhysical::?OnDie@CThingPhysical@@MAEXXZ
+  007283f0 RELOCATION_MATCH CTCRandomAppearanceMorph::?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ

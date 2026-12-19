@@ -7920,7 +7920,7 @@ address	symbol	status	leaf_given
 006a4ab0	?push_back@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?push_back@
 006a4b80	?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z	RELOCATION_MATCH	?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z
 006a4ba0	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
-006a4cf0	_Forward	RELOCATION_MATCH	_Forward
+006a4cf0	?OnDie@CThingPhysical@@MAEXXZ	RELOCATION_MATCH	?OnDie@CThingPhysical@@MAEXXZ
 006a4d10	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	MATCH	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ
 006a4d20	?OnCreate@CThingPhysical@@MAE_NXZ	RELOCATION_MATCH	OnCreate
 006a4d90	?CanBlockNavigatingCreature@CThingPhysical@@UBE_NXZ	MATCH	?CanBlockNavigatingCreature@CThingPhysical@@UBE_NXZ
@@ -9331,7 +9331,7 @@ address	symbol	status	leaf_given
 007276d0	?CTCSimpleAppearanceMorph_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00727c20	?GetMeshesUsed@CTCRandomAppearanceMorph@@UBEXAAU?$vector@VCMeshInfo@NGraphicAppearance@@@@@Z	RELOCATION_MATCH	GetMeshesUsed
 00728000	??0CTCRandomAppearanceMorph@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCRandomAppearanceMorph
-007283f0	_Forward	RELOCATION_MATCH	UpdateMorphSet
+007283f0	?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ	RELOCATION_MATCH	?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ
 00728400	?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z	RELOCATION_MATCH	?Copy@CTCRandomAppearanceMorph@@UAEXABVCTCBase@@@Z
 00728460	?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z	RELOCATION_MATCH	?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z
 00728470	?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCRandomAppearanceMorph@@UAEXXZ

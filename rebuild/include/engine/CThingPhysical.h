@@ -277,6 +277,12 @@ private:
     void InternalModifyHealth(float amount, bool from_hit);                          // 0x006A62E0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_SELFROWS_HP_G1PP2_2
+    // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+    // row 0x006A4CF0: ?OnDie@CThingPhysical@@MAEXXZ
+protected:
+    virtual void OnDie();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(152, sizeof(CThingPhysical)==0xc0);
 #else

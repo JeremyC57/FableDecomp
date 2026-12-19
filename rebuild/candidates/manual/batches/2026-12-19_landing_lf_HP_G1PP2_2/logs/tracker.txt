@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	006a4cf0	split_fixable	->	agree_pdb	1	?OnDie@CThingPhysical@@MAEXXZ
+MOVE	007283f0	split_fixable	->	agree_pdb	1	?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

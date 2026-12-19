@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 7340 landed candidate objects
+orphan check: symbol cache 7340 hits, 0 compiled ($S/orphan_cache)
+  ?OnDie@CThingPhysical@@MAEXXZ: 9 landed objects define or reference it, 9 not cleared
+  ?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
