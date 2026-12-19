@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0.cpp	122e4f79087b9365d7eb96d225aa4d592a3f55ae	80	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_IP_1/stage/rebuild/src/compiled/00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0.cpp	new row source	
+rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0_test.cpp	1a2bbd92d86d5bb8db12d3b8af5b57b1b96afdf7	44	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_IP_1/stage/rebuild/tests/00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0_test.cpp	new row test	
+rebuild/include/engine/NParticleEngine_ParticleInterpolation.h	2746a828c3c4cba492e1fe50d24f2376719f0a3e	64	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_IP_1/stage/rebuild/include/engine/NParticleEngine_ParticleInterpolation.h	replace	40707e57fcb27fb41a638e11ea9676d54b1285d3

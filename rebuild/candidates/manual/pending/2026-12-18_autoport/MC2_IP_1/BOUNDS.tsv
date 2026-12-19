@@ -1,0 +1,2 @@
+start	length	name	evidence
+00b122c0	3114	NParticleEngine::CPSCEmitterGeneric::InterpolateTo	MC2_IP_1: the CPSCBase::InterpolateTo slot of the CPSCEmitterGeneric vtable (ptr 0x012A0064); FableWin.pdb + Ego_r.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
