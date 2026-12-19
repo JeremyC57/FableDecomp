@@ -1,0 +1,3 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/4c/global_SetCurrentThingManager_004c74f0.cpp	eb769e37a3667d83d7cca821cbe7cf96b80d93a3	15	stage/rebuild/src/compiled/00/4c/global_SetCurrentThingManager_004c74f0.cpp	replace	236322b3d4881a4fd7d57ee829bb3ec026168d62
+rebuild/src/compiled/00/66/CThingCreatureBase_GetSex_00661ff0.cpp	30cf208a69192b0c2b4a79df3f6afa3b5035fdd6	25	stage/rebuild/src/compiled/00/66/CThingCreatureBase_GetSex_00661ff0.cpp	replace	5983020767badf053e888deab1fe7f511c95ed05

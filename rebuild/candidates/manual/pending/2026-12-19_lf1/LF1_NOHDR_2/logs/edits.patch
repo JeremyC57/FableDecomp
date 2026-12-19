@@ -1,0 +1,64 @@
+diff --git a/rebuild/src/compiled/00/4c/global_SetCurrentThingManager_004c74f0.cpp b/rebuild/src/compiled/00/4c/global_SetCurrentThingManager_004c74f0.cpp
+index d45a5f6958..935774e85e 100644
+--- a/rebuild/src/compiled/00/4c/global_SetCurrentThingManager_004c74f0.cpp
++++ b/rebuild/src/compiled/00/4c/global_SetCurrentThingManager_004c74f0.cpp
+@@ -1,9 +1,15 @@
+-// SetCurrentThingManager @ 0x004c74f0
+-// Retail: mov [g_CurrentThingManager], ecx ; ret
+-// ecx-passed single pointer -> stored into a global. __fastcall single arg lands in ecx.
+-extern void *g_CurrentThingManager_013b8a1c;
++// CThing::SetCurrentThingManager -- LF1 link-first respell (group 1)
++// Leaf: ?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C74F0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb 0x004C90F0 public static ?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z (`mov [013B8A1Ch],ecx ; ret`); engine/CThing.h (FABLE_RETAIL_CTHING_SETCURRENTTHINGMANAGER) declares it here; the landed caller 0x00417747 binds it.
++//   Was the stand-in `SetCurrentThingManager`.
++// Fidelity: the store now names the established static ?PCurrentThingManager@CThing@@0PAVCThingManager@@A (65 landed rows) instead of the row-local data stand-in.
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_MANAGERACCESS
++#define FABLE_RETAIL_CTHING_SETCURRENTTHINGMANAGER
++#include "engine/CThing.h"
+ 
+-void __fastcall SetCurrentThingManager(void *pManager)
++void __fastcall CThing::SetCurrentThingManager(CThingManager& thing_manager)
+ {
+-    g_CurrentThingManager_013b8a1c = pManager;
+-}
+\ No newline at end of file
++    PCurrentThingManager = &thing_manager;
++}
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_GetSex_00661ff0.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_GetSex_00661ff0.cpp
+index 36e7fd0290..0dff47daef 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_GetSex_00661ff0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_GetSex_00661ff0.cpp
+@@ -1,6 +1,25 @@
+-struct Inner { char pad[0xC0]; int refs; };
+-struct Outer { char pad[0xE0]; Inner* inner; };
+-int __fastcall CountReferences(Outer* creature)
++// CThingCreatureBase::GetSex -- LF1 link-first respell (group 1)
++// Leaf: ?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00661FF0
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb 0x0053CE40 + FableWin.pdb 0x01D9A430 ?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ (`mov eax,[ecx+0E0h] ; mov eax,[eax+0C0h]`: PDef->Sex); engine/CThingCreatureBase.h (FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX) declares it here and landed callers bind it.
++//   Was the stand-in `CountReferences`.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
++#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "rebuild_abi.h"
++#include "fable_string.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
++ESex CThingCreatureBase::GetSex() const
+ {
+-    return creature->inner->refs;
+-}
+\ No newline at end of file
++    return PDef->Sex;
++}

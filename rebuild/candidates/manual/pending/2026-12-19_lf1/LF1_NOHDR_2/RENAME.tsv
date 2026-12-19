@@ -1,0 +1,4 @@
+old	new	address	note
+?SetCurrentThingManager@@YIXPAX@Z	?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z	004c74f0	the self (respell_batch)
+?g_CurrentThingManager_013b8a1c@@3PAXA	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	004c74f0	the call / reference to 0x013B8A1C (respell_batch)
+?CountReferences@@YIHPAUOuter@@@Z	?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ	00661ff0	the self (respell_batch)
