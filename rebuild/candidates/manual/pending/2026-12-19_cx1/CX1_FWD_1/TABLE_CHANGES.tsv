@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z	00437910	008a8440	respell_batch CX1_FWD_1: every binder of this spelling is respelt (008a8440)
+delete	?Run_00434ba0@Sub@@QAEXXZ	00434ba0	006e7280	respell_batch CX1_FWD_1: every binder of this spelling is respelt (006e7280)
+delete	?Run_0064d3a5@Sub@@QAEXXZ	0064d3a5	00437910	respell_batch CX1_FWD_1: every binder of this spelling is respelt (00437910)
+delete	?Run_006b0210@Sub@@QAEXXZ	006b0210	006a4dc0	respell_batch CX1_FWD_1: every binder of this spelling is respelt (006a4dc0)
+delete	?SetSpin_006a4dc0@CThing@@QAEXPBVC3DVector@@@Z	006a4dc0	007038d0	respell_batch CX1_FWD_1: every binder of this spelling is respelt (007038d0)
+delete	?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	006a4dc0	00846410	respell_batch CX1_FWD_1: every binder of this spelling is respelt (00846410)
+delete	?StartLetterBox@CGameScriptInterfaceMethods@@QAEXMMM@Z	006e7280	0089b110	respell_batch CX1_FWD_1: every binder of this spelling is respelt (0089b110)
+add	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	00437910	00437910	respell_batch CX1_FWD_1: the PDB spelling, bound by 00437910
+add	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0064d3a5	00437910	respell_batch CX1_FWD_1: the PDB spelling, bound by 00437910
+add	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	006a4dc0	006a4dc0	respell_batch CX1_FWD_1: the PDB spelling, bound by 006a4dc0
+add	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280	006e7280	respell_batch CX1_FWD_1: the PDB spelling, bound by 006e7280

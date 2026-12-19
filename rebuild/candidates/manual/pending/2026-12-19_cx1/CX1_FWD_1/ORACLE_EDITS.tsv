@@ -1,0 +1,5 @@
+address	field	old	new
+00437910	name	_global::Forward_GetPerceivedThings_via0x1b8_00437910	CPlayerGui::GetPerceivedThings
+006a4dc0	name	_global::Forward_ApplyAcceleration_via0x60_006a4dc0	CThingPhysical::ApplyAcceleration
+006e7280	name	CGameScriptInterface::StartLetterBoxMode	CGameScriptInterface::StartLetterBox
+00434ba0	name	CDisplayEngine_Methods::StartLetterBoxMode	CDisplayEngine::StartLetterBoxMode

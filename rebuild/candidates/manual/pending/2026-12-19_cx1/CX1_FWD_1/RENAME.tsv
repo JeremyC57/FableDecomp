@@ -1,0 +1,12 @@
+old	new	address	note
+?StartLetterBoxMode@CDisplayEngine_Methods@@QAEXMMM@Z	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z	00434ba0	the self (respell_batch)
+?Run@T@@QAEXXZ	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	00437910	the self (respell_batch)
+?Run_0064d3a5@Sub@@QAEXXZ	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	00437910	the call / reference to 0x0064D3A5 (respell_batch)
+?Run@T@@QAEXXZ	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	006a4dc0	the self (respell_batch)
+?Run_006b0210@Sub@@QAEXXZ	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006a4dc0	the call / reference to 0x006B0210 (respell_batch)
+?Run@T@@QAEXXZ	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280	the self (respell_batch)
+?Run_00434ba0@Sub@@QAEXXZ	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z	006e7280	the call / reference to 0x00434BA0 (respell_batch)
+?SetSpin_006a4dc0@CThing@@QAEXPBVC3DVector@@@Z	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	007038d0	the call / reference to 0x006A4DC0 (respell_batch)
+?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	00846410	the call / reference to 0x006A4DC0 (respell_batch)
+?StartLetterBox@CGameScriptInterfaceMethods@@QAEXMMM@Z	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	0089b110	the call / reference to 0x006E7280 (respell_batch)
+?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	008a8440	the call / reference to 0x00437910 (respell_batch)

@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00437910	CX1	respell	X_self	self_other	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	00437910,008a8440	
+006a4dc0	CX1	respell	X_self	self_other	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	006a4dc0,007038d0,00846410	
+006e7280	CX1	respell	X_self	self_other	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	006e7280,0089b110	
+00434ba0	CX1	respell	X_self	self_other	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z	00434ba0	

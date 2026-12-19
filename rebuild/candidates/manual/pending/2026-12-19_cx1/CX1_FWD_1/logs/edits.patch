@@ -1,0 +1,375 @@
+diff --git a/rebuild/include/engine/CDisplayEngine.h b/rebuild/include/engine/CDisplayEngine.h
+index 9ab96e922d..ca2a91cfc8 100644
+--- a/rebuild/include/engine/CDisplayEngine.h
++++ b/rebuild/include/engine/CDisplayEngine.h
+@@ -74,6 +74,11 @@ public:
+     // out of line in retail at 0x004349D0 (the row's tail jump with DisplayEngine in ecx). Declaration only, no layout change.
+     void EndLetterBoxMode();                                            // 0x004349D0
+ #endif
++#ifdef FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE
++    // Opt-in (CX1, row 0x006E7280 CGameScriptInterface::StartLetterBox): Ego_r.pdb / FableWin.pdb ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z,
++    // out of line in retail at 0x00434BA0 (the row's tail jump with DisplayEngine in ecx). Declaration only, no layout change.
++    void StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio);   // 0x00434BA0
++#endif
+ #ifdef FABLE_RETAIL_CDISPLAYENGINE_ISLETTERBOXMODE
+     // Retail opt-in (wf5, row 0x0064C869 NPlayerGui::CDrawSpiritTargetingCursor::Draw): FableWin.pdb ?IsLetterBoxMode@CDisplayEngine@@QBE_NXZ,
+     // inline in retail (the row tests the first byte of LetterBox +0x70 in place: `cmp byte ptr [eax+70h],0`, 0x0064C94F). No layout change.
+diff --git a/rebuild/include/engine/CGameScriptInterface.h b/rebuild/include/engine/CGameScriptInterface.h
+index 347d036036..f0b2d62427 100644
+--- a/rebuild/include/engine/CGameScriptInterface.h
++++ b/rebuild/include/engine/CGameScriptInterface.h
+@@ -986,6 +986,12 @@ protected:
+     void EndFadeScreen();                                                                                // 0x006E7270
+     void Rest(float) const;                                                                              // 0x006E71F0
+ #endif
++#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX
++    // Opt-in (CX1, row 0x006E7280): Ego_r.pdb 0x007104A0 / FableWin.pdb ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z (protected, non-virtual),
++    // out of line in retail at 0x006E7280 (mov ecx,[ecx+0Ch] ; jmp CDisplayEngine::StartLetterBoxMode; between EndFadeScreen 0x006E7270 and
++    // EndLetterBox 0x006E7290, as in Ego_r). Declaration only.
++    void StartLetterBox(float fade_in_time, float fade_out_time, float ratio);                           // 0x006E7280
++#endif
+ public:
+     // Wave 6. 0x006E77F0 never touches `this`: it takes the PLAYER_GUI_PC definition (0x00438570, the lazily cached
+     // CPlayerGuiDef* at 0x013B878C), finds the CCharString key in the map at def+0x934 and returns the node's long (+0x14)
+@@ -1055,6 +1061,13 @@ public:
+     unsigned char           ScriptTimers[0xc];               // +0x3c map<long,long,std::less<long>,std::allocator<std::pair<long_const_,long>_>_>
+     long                    CameraResetToViewBehindHeroCount; // +0x48
+     long                    CreateCreatureDelayFrames;       // +0x4c
++#ifdef FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX
++    // Opt-in (CX1, row 0x0089B110 StartMovieSequence, a row on this flat form): the declaration of the FABLE_RETAIL_NSCRIPT form above
++    // (Ego_r.pdb / FableWin.pdb ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z, retail 0x006E7280). Declaration only.
++protected:
++    void StartLetterBox(float fade_in_time, float fade_out_time, float ratio);                           // 0x006E7280
++public:
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CPlayerGui.h b/rebuild/include/engine/CPlayerGui.h
+index 59fc81e501..5a98ab9f83 100644
+--- a/rebuild/include/engine/CPlayerGui.h
++++ b/rebuild/include/engine/CPlayerGui.h
+@@ -315,6 +315,12 @@ public: void AddHitByMelee(CThing&,CThing&,const C3DVector&);
+     // = retail 0x004378F0 / 0x00437900). Declarations only.
+     void AddPerceivingThing(CThing& thing);                              // 0x004378F0
+     void RemovePerceivingThing(CThing& thing);                           // 0x00437900
++#endif
++#ifdef FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
++    // Opt-in (CX1, row 0x00437910): Ego_r.pdb 0x0044A5B0 / FableWin.pdb
++    // ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z, out of line in retail at 0x00437910
++    // (mov ecx,[ecx+1B8h] ; jmp: the forwarder to PDrawPerceivers after AddPerceivingThing / RemovePerceivingThing, as in Ego_r). Declaration only.
++    void GetPerceivedThings(std::vector<const CThing*>& things);        // 0x00437910
+ #endif
+     // Chunk 734 (row 0x004A5A40 CWorld::UpdateFrame): Ego_r.pdb / FableWin.pdb ?Update@CPlayerGui@@QAEX_N@Z (retail 0x0043A080,
+     // landed) and ?UpdateMiniMapMarkers@CPlayerGui@@QAEX_N@Z (0x004378C0, the forward to PDrawMiniMap +0x160), both on Get().
+@@ -728,6 +734,12 @@ public:
+     CManager*                         PHeroInfoScreensManager_ptr; // +0x32c scoped_ptr<NHeroInformationScreens::CManager>::ptr
+     bool                              DisplayBottomHalfGUI;  // +0x330
+     unsigned char                     _pad_0x331[0x7];       // +0x331
++#ifdef FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
++    // Opt-in (CX1, row 0x008A8440 on this flat form): the declaration of the FABLE_RETAIL_CPLAYERGUI form above (Ego_r.pdb / FableWin.pdb
++    // ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z, retail 0x00437910). Declaration only; the
++    // includer brings std::vector.
++    void GetPerceivedThings(std::vector<const class CThing*>& things);  // 0x00437910
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/include/engine/CThingPhysical.h b/rebuild/include/engine/CThingPhysical.h
+index 21449056c6..1d4d768d89 100644
+--- a/rebuild/include/engine/CThingPhysical.h
++++ b/rebuild/include/engine/CThingPhysical.h
+@@ -104,6 +104,12 @@ public:
+     // Ego_r 0x00683E20 and FableWin 0x01F20B00, native 0x006A4DD0.
+     float GetMapSizeZBelowAt(const C3DVector&) const;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
++    // Opt-in (CX1, row 0x006A4DC0): Ego_r.pdb 0x00683E10 / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z, out of line in
++    // retail at 0x006A4DC0 (mov ecx,[ecx+60h] ; jmp CTCPhysicsBase::ApplyAcceleration; between CanBlockNavigatingCreature 0x006A4D90 and
++    // GetMapSizeZBelowAt 0x006A4DD0, as in Ego_r). Declaration only.
++    void ApplyAcceleration(const C3DVector& acceleration);               // 0x006A4DC0
++#endif
+ #ifdef FABLE_RETAIL_CTHINGPHYSICAL_SAVE_CALLED
+ protected:
+     // Ego_r and FableWin give the protected virtual Save. Native 0x00837586 calls 0x006A4BA0.
+@@ -332,6 +338,11 @@ public:
+     float         Health;                                    // +0xb4
+     long          CanComeBetweenCameraAndObservedThing;      // +0xb8
+     unsigned char AbleToBeEngagedInCombat[0x4];              // +0xbc bitfield group: uchar:1
++#ifdef FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
++    // Opt-in (CX1, row 0x00846410 on this flat form): the declaration of the FABLE_RETAIL_CTHINGPHYSICAL form above (Ego_r.pdb / FableWin.pdb
++    // ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z, retail 0x006A4DC0). Declaration only.
++    void ApplyAcceleration(const class C3DVector& acceleration);         // 0x006A4DC0
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff --git a/rebuild/src/compiled/00/43/CDisplayEngine_StartLetterBoxMode_00434ba0.cpp b/rebuild/src/compiled/00/43/CDisplayEngine_StartLetterBoxMode_00434ba0.cpp
+index 0e72f07a20..9922b1b391 100644
+--- a/rebuild/src/compiled/00/43/CDisplayEngine_StartLetterBoxMode_00434ba0.cpp
++++ b/rebuild/src/compiled/00/43/CDisplayEngine_StartLetterBoxMode_00434ba0.cpp
+@@ -1,5 +1,5 @@
+ // CDisplayEngine::StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio) -- open the letter-box fade towards opaque black and set the bar ratio
+-// Leaf: ?StartLetterBoxMode@CDisplayEngine_Methods@@QAEXMMM@Z
++// Leaf: ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
+ // Retail: Fable.exe @ 0x00434BA0, 83 bytes, `ret 0Ch`; callers 0x00416349, 0x00434FEC, 0x007797DF, 0x006E7283 (tail jmp);
+ // Ego_r.pdb ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z.
+ // Body: LetterBox (+0x70, CLetterBoxModeInfo: a CFadeInFadeOutBase then float Ratio) .Open(fade_in_time, fade_out_time,
+@@ -11,6 +11,7 @@
+ // Shape: /O2 (16-aligned entry); Open defined in the class so VC7.1 inlines it as retail does. Inside Open the two times
+ // come first, then Active / Closing / Opening / OpenTimer / CloseTimer / ToColour: other orders keep the fade-out time in a
+ // register (esi) instead of re-reading the argument for CloseTimer.
++#define FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE
+ #include "engine/CDisplayEngine.h"
+ class CRGBColour { public:
+     unsigned char B, G, R, A;
+@@ -41,12 +42,9 @@ struct CFadeInFadeOutBase_Open {                         // CFadeInFadeOutBase w
+ struct CLetterBoxModeInfo : CFadeInFadeOutBase_Open {
+     float Ratio;                                         // +0x1c
+ };
+-struct CDisplayEngine_Methods : CDisplayEngine {
+-    CLetterBoxModeInfo& GetLetterBox() { return *reinterpret_cast<CLetterBoxModeInfo*>(LetterBox); }
+-    void StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio);
+-};
+-void CDisplayEngine_Methods::StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio)
++// CX1: the member is declared by the shared header (opt-in FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE), so the row defines the Ego_r.pdb name.
++void CDisplayEngine::StartLetterBoxMode(float fade_in_time, float fade_out_time, float ratio)
+ {
+-    GetLetterBox().Open(fade_in_time, fade_out_time, CRGBColour(0, 0, 0, 255));
+-    GetLetterBox().Ratio = ratio;
++    reinterpret_cast<CLetterBoxModeInfo*>(LetterBox)->Open(fade_in_time, fade_out_time, CRGBColour(0, 0, 0, 255));
++    reinterpret_cast<CLetterBoxModeInfo*>(LetterBox)->Ratio = ratio;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437910.cpp b/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437910.cpp
+index 094b9f1f93..fc00d30f87 100644
+--- a/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437910.cpp
++++ b/rebuild/src/compiled/00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00437910.cpp
+@@ -1,12 +1,33 @@
+-// Forwarder to a member of the sub-object pointer at this+0x1b8. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_0064d3a5(); };
+-struct T {
+-    char pad[0x1b8];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_0064d3a5(); }
+\ No newline at end of file
++// CPlayerGui::GetPerceivedThings(vector<const CThing*>&) -- forward to the perceivers drawer through the counted pointer PDrawPerceivers (+0x1B8)
++// Leaf: ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00437910, 11 bytes: `mov ecx,[ecx+1B8h] ; jmp 0x0064D3A5` (the reference passes through).
++// CX1 (link-first group 1): moved off its pad forwarder stand-in onto the shared engine/CPlayerGui.h (the defines of the same-shape
++//   neighbour 0x004378F0 AddPerceivingThing; opt-in FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS) and engine/NPlayerGui_CDrawPerceivers.h.
++//   Name: Ego_r.pdb 0x0044A5B0 + FableWin.pdb 0x01A800B0; the retail run AddPerceivingThing 0x004378F0, RemovePerceivingThing 0x00437900,
++//   this row, AddRenownChange 0x00437920 is the Ego_r run 0x0044A590, 0x0044A5A0, 0x0044A5B0, 0x0044A5C0. The callee 0x0064D3A5 is
++//   Ego_r.pdb / FableWin.pdb NPlayerGui::CDrawPerceivers::GetPerceivedThings (same parameter).
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CPLAYERGUI
++#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
++#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CTEXTURE
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CPLAYERGUI_PERCEIVERS
++#define FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
++#define FABLE_RETAIL_TRAP_PERCEIVED_THINGS_PASS32
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CPlayerGui.h"
++
++#include "engine/NPlayerGui_CDrawPerceivers.h"
++
++void CPlayerGui::GetPerceivedThings(std::vector<const CThing*>& things)
++{
++    PDrawPerceivers->GetPerceivedThings(things);
++}
+diff --git a/rebuild/src/compiled/00/6a/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006a4dc0.cpp b/rebuild/src/compiled/00/6a/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006a4dc0.cpp
+index e30f164885..44c03ba065 100644
+--- a/rebuild/src/compiled/00/6a/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006a4dc0.cpp
++++ b/rebuild/src/compiled/00/6a/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006a4dc0.cpp
+@@ -1,12 +1,27 @@
+-// Forwarder to a member of the sub-object pointer at this+0x60. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_006b0210(); };
+-struct T {
+-    char pad[0x60];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_006b0210(); }
+\ No newline at end of file
++// CThingPhysical::ApplyAcceleration(const C3DVector&) -- forward to the thing's physics component (PhysicsTC, +0x60)
++// Leaf: ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A4DC0, 8 bytes: `mov ecx,[ecx+60h] ; jmp 0x006B0210` (the reference passes through).
++// CX1 (link-first group 1): moved off its pad forwarder stand-in onto the shared engine/CThingPhysical.h (the defines of the next row
++//   0x006A4DD0 GetMapSizeZBelowAt; opt-in FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION) and engine/CTCPhysicsBase.h.
++//   Name: Ego_r.pdb 0x00683E10 + FableWin.pdb 0x01F20AD0; the retail run ValidateInitialisation 0x006A4D60, CanBlockNavigatingCreature
++//   0x006A4D90, this row, GetMapSizeZBelowAt 0x006A4DD0 is the Ego_r run 0x00683DA0, 0x00683DE0, 0x00683E10, 0x00683E20. The callee
++//   0x006B0210 is Ego_r.pdb / FableWin.pdb CTCPhysicsBase::ApplyAcceleration (same parameter).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_MOREACCESS
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
++#define FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE_APPLYACCELERATION
++#include "fable_string.h"
++#include "engine/CThingPhysical.h"
++#include "engine/CTCPhysicsBase.h"
++
++void CThingPhysical::ApplyAcceleration(const C3DVector& acceleration)
++{
++    GetPhysicsTC()->ApplyAcceleration(acceleration);
++}
+diff --git a/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7280.cpp b/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7280.cpp
+index 8b0380a66a..8655946ef0 100644
+--- a/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7280.cpp
++++ b/rebuild/src/compiled/00/6e/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006e7280.cpp
+@@ -1,12 +1,18 @@
+-// Forwarder to a member of the sub-object pointer at this+0xc. VC7.1 tail-calls
+-// Leaf: ?Run@T@@QAEXXZ
+-// a void member->void member forward, so retail is `mov ecx,[ecx+d]; jmp rel32`.
+-#pragma pack(push,1)
+-struct Sub { void Run_00434ba0(); };
+-struct T {
+-    char pad[0xc];
+-    Sub* sub;
+-    void Run();
+-};
+-#pragma pack(pop)
+-void T::Run() { this->sub->Run_00434ba0(); }
+\ No newline at end of file
++// CGameScriptInterface::StartLetterBox(float, float, float) -- forward to the display engine (DisplayEngine, +0x0C)
++// Leaf: ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E7280, 8 bytes: `mov ecx,[ecx+0Ch] ; jmp 0x00434BA0` (the three floats pass through).
++// CX1 (link-first group 1): moved off its pad forwarder stand-in onto the shared engine/CGameScriptInterface.h (the form of the next row
++//   0x006E7290 EndLetterBox; opt-ins FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX and FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE).
++//   Name: Ego_r.pdb 0x007104A0 + FableWin.pdb 0x02467450; the retail run Rest 0x006E71F0, EndFadeScreen 0x006E7270, this row, EndLetterBox
++//   0x006E7290, Validate 0x006E72A0 is the Ego_r run 0x00710400, 0x00710490, 0x007104A0, 0x007104D0, 0x007104E0. The callee 0x00434BA0 is
++//   Ego_r.pdb CDisplayEngine::StartLetterBoxMode (same parameters).
++#define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX
++#define FABLE_RETAIL_CDISPLAYENGINE_STARTLETTERBOXMODE
++#include "engine/CGameScriptInterface.h"
++#include "engine/CDisplayEngine.h"
++
++void CGameScriptInterface::StartLetterBox(float fade_in_time, float fade_out_time, float ratio)
++{
++    DisplayEngine->StartLetterBoxMode(fade_in_time, fade_out_time, ratio);
++}
+diff --git a/rebuild/src/compiled/00/70/CThingObject_OnDie_007038d0.cpp b/rebuild/src/compiled/00/70/CThingObject_OnDie_007038d0.cpp
+index 3db4d638c9..437f7b575e 100644
+--- a/rebuild/src/compiled/00/70/CThingObject_OnDie_007038d0.cpp
++++ b/rebuild/src/compiled/00/70/CThingObject_OnDie_007038d0.cpp
+@@ -38,12 +38,11 @@ protected:
+     // NF155 (q4259): Ego_r.pdb / FableWin.pdb ?GetPWorldSeed@CThing@@IBEPAKXZ (protected const, out of line at 0x004C7AE0, engine/CThing.h);
+     // was the stand-in GetRandomSeed_004c7ae0.
+     unsigned long* GetPWorldSeed() const;       // 0x004C7AE0
+-public:
+-    void SetSpin_006a4dc0(const C3DVector* spin);   // 0x006A4DC0
+ };
+ 
+ class CThingPhysical : public CThing {
+ public:
++    void ApplyAcceleration(const C3DVector& acceleration);   // 0x006A4DC0 (CX1: Ego_r.pdb / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z)
+     const C3DVector& PeekPos() const;    // 0x006A4D00
+ protected:
+     virtual void OnDie();                       // 0x006A4CF0 (slot 11): ?OnDie@CThingPhysical@@MAEXXZ (both PDBs)
+@@ -70,7 +69,7 @@ void CThingObject::OnDie()
+         spin.Z = GFFloatRandom(0.3f, GetPWorldSeed()) + 0.2f;
+         CThingObject* created = Create(def->OnDeathObject, PeekPos(), -1, 0, 0, "");
+         if (created)
+-            created->SetSpin_006a4dc0(&spin);
++            created->ApplyAcceleration(spin);
+     }
+     CThingPhysical::OnDie();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionUndress_PerformAction_00846410.cpp b/rebuild/src/compiled/00/84/CCreatureActionUndress_PerformAction_00846410.cpp
+index 81c03a875a..f5573865fc 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionUndress_PerformAction_00846410.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionUndress_PerformAction_00846410.cpp
+@@ -98,8 +98,9 @@ class CPlayer { public:
+     unsigned char _pad00[0x28];
+     long          ID;                                        // +0x28
+ };
++#define FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION   // CX1: Ego_r.pdb / FableWin.pdb ?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z (0x006A4DC0), the shared header
++#include "engine/CThingPhysical.h"
+ class CThingObject { public:
+-    void SetVelocity(const C3DVector& velocity);             // 0x006A4DC0
+     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player, const CRightHandedSet* orientation,
+                                            unsigned long flags, const CCharString& name);   // 0x00703210 (Ego_r/FableWin ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
+ };
+@@ -217,7 +218,7 @@ void CCreatureAction_Undress::PerformAction()
+             thing = CThingObject::Create(item, position, player, 0, 0, name);
+         }
+         if (thing)
+-            thing->SetVelocity(velocity);
++            reinterpret_cast<CThingPhysical*>(thing)->ApplyAcceleration(velocity);
+         worn.pop_back();
+     }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
+index 95414d6e0c..465a3cd497 100644
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp
+@@ -4,6 +4,7 @@
+ // Leaf: ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CGAMESCRIPTINTERFACE_STARTLETTERBOX   // CX1: Ego_r.pdb / FableWin.pdb ?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z (0x006E7280), declared by the shared header
+ #include "engine/CGameScriptInterface.h"
+ #include "engine/CPlayerManager.h"
+ #define CPlayer CPlayerPdb
+@@ -43,7 +44,6 @@ struct CGameScriptInterfaceMethods:CGameScriptInterface{
+  typedef void(CGameScriptInterfaceMethods::*ConstVoidMethod)()const;
+  void NewScriptFrame()const{(this->*static_cast<ConstVoidMethod*>(__vftable)[7])();} //006E7410
+  void CancelAbilitiesForCutscene()const{(this->*static_cast<ConstVoidMethod*>(__vftable)[396])();} //0089D690
+- void StartLetterBox(float,float,float); //006E7280 forwards to DisplayEngine00434BA0
+  void StartMovieSequence(const CCharString&,CScriptGameResourceObjectMovieBase&);
+ };
+ FABLE_STATIC_ASSERT(sizeof(CGameScriptInterfaceMethods::ConstVoidMethod)==4);
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
+index 52b3aef872..4534a608ef 100644
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetPerceivingHeroEntityList_008a8440.cpp
+@@ -33,15 +33,19 @@ struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComp
+ class CThingPlayerCreature : public CThingNative { };
+ class CPlayer : public CPlayerPdb { public: CThingPlayerCreature* GetPControlledCreature() const; }; //00487DC0
+ struct ThingVector{CThingNative **Start,**Finish,**Capacity;ThingVector():Start(0),Finish(0),Capacity(0){}~ThingVector(){if(Start)free(Start);}};
+-struct HeroPerceptionManager{void GetPerceivingThings(ThingVector&)const;}; //00437910 ->0064D3A5 via manager+1B8
+-extern HeroPerceptionManager* g_HeroPerceptionManager; //013B8790
++// CX1: 0x00437910 is Ego_r.pdb / FableWin.pdb ?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z (the forwarder to
++//   PDrawPerceivers +0x1B8); declared by the shared header (opt-in). The row keeps its three-pointer view of the output vector.
++#define FABLE_RETAIL_CPLAYERGUI_GETPERCEIVEDTHINGS
++#include "engine/CPlayerGui.h" //00437910 ->0064D3A5 via gui+1B8
++struct HeroPerceptionManager;
++extern HeroPerceptionManager* g_HeroPerceptionManager; //013B8790 (the player GUI; the global keeps its landed spelling)
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004C7E50 ?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ (was ?GetScriptThing@CThingNative@@QAE?AVCScriptThing@@XZ)
+ class CThing { public: CScriptThing GetScriptThing() const; };
+ bool CGameScriptInterface::GetPerceivingHeroEntityList(std::vector<CScriptThing>& output)const{
+  bool found=false;output.erase(output.begin(),output.end());CThingPlayerCreature* hero=PlayerManager->GetMainPlayer().GetPControlledCreature();if(hero&&!(hero->DeletedFlags&1)){
+- ThingVector things;g_HeroPerceptionManager->GetPerceivingThings(things);for(CThingNative** it=things.Start;it!=things.Finish;++it){CThingNative* thing=*it;if(thing&&!(thing->DeletedFlags&1)&&(thing->UsingComponents[1]&0x100000)){
++ ThingVector things;reinterpret_cast<CPlayerGui*>(g_HeroPerceptionManager)->GetPerceivedThings(reinterpret_cast<std::vector<const CThing*>&>(things));for(CThingNative** it=things.Start;it!=things.Finish;++it){CThingNative* thing=*it;if(thing&&!(thing->DeletedFlags&1)&&(thing->UsingComponents[1]&0x100000)){
+  const ComponentMap* map=&thing->Components;const ComponentEntry* entry=map->LowerBound((ETCInterfaceType)52);const ComponentEntry* end=map->Finish;const CTCPerceiveThing* perceive=static_cast<CTCPerceiveThing*>(((void*)(entry==end||entry->first>52?end:entry)->second));if(perceive->LineOfSight||perceive->AwarenessTimer!=0.0f||perceive->ExtendedLineOfSight){output.push_back(reinterpret_cast<const CThing*>(thing)->GetScriptThing());found=true;}
+  }}
+  }return found;

@@ -1,0 +1,4 @@
+owner	old	new	target
+00437910	?Run_0064d3a5@Sub@@QAEXXZ	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	0064d3a5
+006a4dc0	?Run_006b0210@Sub@@QAEXXZ	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006b0210
+006e7280	?Run_00434ba0@Sub@@QAEXXZ	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z	00434ba0

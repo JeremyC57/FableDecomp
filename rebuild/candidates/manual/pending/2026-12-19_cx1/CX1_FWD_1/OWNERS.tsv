@@ -1,0 +1,9 @@
+address	leaf
+00434ba0	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
+00437910	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+006a4dc0	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
+006e7280	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z
+007038d0	?OnDie@CThingObject@@MAEXXZ
+00846410	?PerformAction@CCreatureAction_Undress@@UAEXXZ
+0089b110	?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z
+008a8440	?GetPerceivingHeroEntityList@CGameScriptInterface@@UBE_NAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z

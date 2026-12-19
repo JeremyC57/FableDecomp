@@ -1,0 +1,4 @@
+00434ba0	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z	RELOCATION_MATCH	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
+00437910	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+006a4dc0	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z
+006e7280	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	RELOCATION_MATCH	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z

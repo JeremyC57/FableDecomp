@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00434ba0	?StartLetterBoxMode@CDisplayEngine_Methods@@QAEXMMM@Z	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
+00437910	?Run@T@@QAEXXZ	?GetPerceivedThings@CPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	?Run_0064d3a5@Sub@@QAEXXZ	?GetPerceivedThings@CDrawPerceivers@NPlayerGui@@QAEXAAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+006a4dc0	?Run@T@@QAEXXZ	?ApplyAcceleration@CThingPhysical@@QAEXABVC3DVector@@@Z	?Run_006b0210@Sub@@QAEXXZ	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+006e7280	?Run@T@@QAEXXZ	?StartLetterBox@CGameScriptInterface@@IAEXMMM@Z	?Run_00434ba0@Sub@@QAEXXZ	?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z
