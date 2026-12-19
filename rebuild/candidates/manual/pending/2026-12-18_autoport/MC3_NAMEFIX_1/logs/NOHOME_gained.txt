@@ -1,0 +1,4 @@
+00d16af0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00d16af0	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00e1f520	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00e1f520	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
