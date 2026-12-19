@@ -24,7 +24,8 @@ PLAN5_LANE = PRODUCERS[LANE]
 # producer's PLAN7 queue; work in flight in the other producer travels through FABLE_PAUSE_FILES (its inflight file) and the pending scan.
 ALSO = [{'A': 'P1', 'C': 'P2', 'B': 'P3'}.get(x, x) for x in (E('FABLE_LANE_ALSO') or '').upper().replace(',', ' ').split()]
 for _x in ALSO:
-    if _x not in ('P1', 'P2', 'P3') or LANE == 'CODEX': raise SystemExit('p5cfg: FABLE_LANE_ALSO %r: only P1 P2 P3, and not for CODEX' % _x)
+    # owner 2026-12-19: Codex is unavailable, so a Claude producer may name CODEX here and take Codex's records and RESERVED lines as its own
+    if _x not in ('P1', 'P2', 'P3', 'CODEX') or LANE == 'CODEX': raise SystemExit('p5cfg: FABLE_LANE_ALSO %r: only P1 P2 P3 CODEX, and not for CODEX' % _x)
 MINE = [LANE] + [x for x in ALSO if x != LANE]
 MINE5 = {PRODUCERS[x] for x in MINE}
 ROOT = os.path.abspath(E('FABLE_ROOT') or TOOLS_REPO)                # the worktree the tools read, edit and reset
