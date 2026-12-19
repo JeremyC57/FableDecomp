@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00a3e6a0	-	->	agree_descriptive	1	?SetReverbParameters@CSoundManagerLH@@UAEXABVCReverbParameters@@@Z
+MOVE	00a3e850	-	->	agree_descriptive	1	?InitAtmos@CSoundManagerLH@@UAEXPAVCAtmosMap@CASoundManager@@MMJ@Z
+MOVE	00a3e920	-	->	agree_descriptive	1	?StopAllAtmos@CSoundManagerLH@@UAEXXZ
+MOVE	00a3ea20	-	->	agree_descriptive	1	?GetGainFader@CSoundManagerLH@@UAEMK@Z
+MOVE	00a3ea80	-	->	agree_descriptive	1	?GetInstantGainFader@CSoundManagerLH@@UAEMK@Z
+MOVE	00a3eae0	-	->	agree_descriptive	1	?SendLibCommand@CSoundManagerLH@@UAEXABVCCharString@@@Z
+MOVE	00aab9d0	-	->	agree_descriptive	1	?Is3D@CSoundEmitterLH@@UBE_NXZ
+MOVE	00aab9e0	-	->	agree_descriptive	1	?IsPlaying@CSoundEmitterLH@@UBE_NXZ
+MOVE	00aab9f0	-	->	agree_descriptive	1	?IsActive@CSoundEmitterLH@@UBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

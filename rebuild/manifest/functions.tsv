@@ -58911,3 +58911,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>::SuspendableProcess	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>	unknown	undefined	0		0			discovered	function_partition							
 005455d0	NUISystem::CSpellContainerList::vectordeletingdestructor	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
 005455e0	NUISystem::CSpellContainerList::vectordeletingdestructoradjustor24	NUISystem::CSpellContainerList	unknown	undefined	0		0			discovered	function_partition							
+00a3ea20	CSoundManagerLH::GetGainFader	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00a3ea80	CSoundManagerLH::GetInstantGainFader	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00a3eae0	CSoundManagerLH::SendLibCommand	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00a3e920	CSoundManagerLH::StopAllAtmos	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00a3e850	CSoundManagerLH::InitAtmos	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00a3e6a0	CSoundManagerLH::SetReverbParameters	CSoundManagerLH	unknown	undefined	0		0			discovered	function_partition							
+00aab9d0	CSoundEmitterLH::Is3D	CSoundEmitterLH	unknown	undefined	0		0			discovered	function_partition							
+00aab9e0	CSoundEmitterLH::IsPlaying	CSoundEmitterLH	unknown	undefined	0		0			discovered	function_partition							
+00aab9f0	CSoundEmitterLH::IsActive	CSoundEmitterLH	unknown	undefined	0		0			discovered	function_partition							

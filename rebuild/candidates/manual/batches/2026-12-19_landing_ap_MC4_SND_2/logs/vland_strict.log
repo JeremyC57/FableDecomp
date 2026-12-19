@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00a3ea20   RELOCATION_MATCH PASS   GetGainFader
+00a3ea80   RELOCATION_MATCH PASS   GetInstantGainFader
+00a3eae0   RELOCATION_MATCH PASS   SendLibCommand
+00a3e920   WARN RELOC_NAME: ??0CInitialiseAtmosOptions@LHA@@QAE@XZ -> 00c087b0 labelled 'NHeroInformationScreens::CBase::CBase'
+00a3e920   RELOCATION_MATCH PASS   StopAllAtmos
+00a3e850   WARN RELOC_NAME: ??0CInitialiseAtmosOptions@LHA@@QAE@XZ -> 00c087b0 labelled 'NHeroInformationScreens::CBase::CBase'
+00a3e850   RELOCATION_MATCH PASS   InitAtmos
+00a3e6a0   MATCH            PASS   SetReverbParameters
+00aab9d0   MATCH            PASS   Is3D
+00aab9e0   MATCH            PASS   IsPlaying
+00aab9f0   MATCH            PASS   IsActive
+
+WINS: 9
+  00a3ea20 RELOCATION_MATCH CSoundManagerLH::?GetGainFader@CSoundManagerLH@@UAEMK@Z
+  00a3ea80 RELOCATION_MATCH CSoundManagerLH::?GetInstantGainFader@CSoundManagerLH@@UAEMK@Z
+  00a3eae0 RELOCATION_MATCH CSoundManagerLH::?SendLibCommand@CSoundManagerLH@@UAEXABVCCharString@@@Z
+  00a3e920 RELOCATION_MATCH CSoundManagerLH::?StopAllAtmos@CSoundManagerLH@@UAEXXZ
+  00a3e850 RELOCATION_MATCH CSoundManagerLH::?InitAtmos@CSoundManagerLH@@UAEXPAVCAtmosMap@CASoundManager@@MMJ@Z
+  00a3e6a0 MATCH CSoundManagerLH::?SetReverbParameters@CSoundManagerLH@@UAEXABVCReverbParameters@@@Z
+  00aab9d0 MATCH CSoundEmitterLH::?Is3D@CSoundEmitterLH@@UBE_NXZ
+  00aab9e0 MATCH CSoundEmitterLH::?IsPlaying@CSoundEmitterLH@@UBE_NXZ
+  00aab9f0 MATCH CSoundEmitterLH::?IsActive@CSoundEmitterLH@@UBE_NXZ

@@ -1,0 +1,4 @@
+NOTE	rebuild/tests/00/a3/CSoundManagerLH_SetReverbParameters_00a3e6a0_test.cpp: new local class R (no shared header)
+NOTE	rebuild/tests/00/aa/CSoundEmitterLH_Is3D_00aab9d0_test.cpp: new local class E (no shared header)
+NOTE	rebuild/tests/00/aa/CSoundEmitterLH_IsPlaying_00aab9e0_test.cpp: new local class E (no shared header)
+NOTE	rebuild/tests/00/aa/CSoundEmitterLH_IsActive_00aab9f0_test.cpp: new local class E (no shared header)

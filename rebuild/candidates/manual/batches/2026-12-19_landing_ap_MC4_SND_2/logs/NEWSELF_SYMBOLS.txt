@@ -1,0 +1,9 @@
+?GetGainFader@CSoundManagerLH@@UAEMK@Z
+?GetInstantGainFader@CSoundManagerLH@@UAEMK@Z
+?InitAtmos@CSoundManagerLH@@UAEXPAVCAtmosMap@CASoundManager@@MMJ@Z
+?Is3D@CSoundEmitterLH@@UBE_NXZ
+?IsActive@CSoundEmitterLH@@UBE_NXZ
+?IsPlaying@CSoundEmitterLH@@UBE_NXZ
+?SendLibCommand@CSoundManagerLH@@UAEXABVCCharString@@@Z
+?SetReverbParameters@CSoundManagerLH@@UAEXABVCReverbParameters@@@Z
+?StopAllAtmos@CSoundManagerLH@@UAEXXZ

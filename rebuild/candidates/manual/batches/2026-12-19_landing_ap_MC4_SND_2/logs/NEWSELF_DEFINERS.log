@@ -1,0 +1,12 @@
+orphan check: 9 symbols to census (--symbols)
+orphan check: 435 landed candidate objects
+orphan check: symbol cache 434 hits, 1 compiled ($S/orphan_cache)
+  ?GetGainFader@CSoundManagerLH@@UAEMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInstantGainFader@CSoundManagerLH@@UAEMK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitAtmos@CSoundManagerLH@@UAEXPAVCAtmosMap@CASoundManager@@MMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Is3D@CSoundEmitterLH@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsActive@CSoundEmitterLH@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsPlaying@CSoundEmitterLH@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SendLibCommand@CSoundManagerLH@@UAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetReverbParameters@CSoundManagerLH@@UAEXABVCReverbParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StopAllAtmos@CSoundManagerLH@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

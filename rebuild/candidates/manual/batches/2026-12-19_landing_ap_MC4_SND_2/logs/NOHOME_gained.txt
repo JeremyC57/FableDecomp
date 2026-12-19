@@ -1,0 +1,5 @@
+00a3eae0	?PeekData@?$CBasicString@D@@QBEPBDXZ	listed: unbooked, unreached
+00a3e920	??0CGameMap@LHA@@QAE@XZ	listed: unbooked, unreached
+00a3e920	??0CGameMapInterface@@QAE@PAVCAtmosMap@CASoundManager@@@Z	listed: unbooked, unreached
+00a3e850	??0CGameMap@LHA@@QAE@XZ	listed: unbooked, unreached
+00a3e850	??0CGameMapInterface@@QAE@PAVCAtmosMap@CASoundManager@@@Z	listed: unbooked, unreached

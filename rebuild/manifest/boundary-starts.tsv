@@ -784,3 +784,12 @@ address	module	name	length	evidence
 00d0eba0	CSpawnedFunc2<NScript::CQ_BanditCampBossBattleScript,float,CCharString>	SuspendableProcess	31	MC4_MISC_1: 31 bytes to the ret, then int3 padding to the next start
 005455d0	NUISystem::CSpellContainerList	vectordeletingdestructor	8	MC3_SPELLLIST_1: 8 bytes `sub ecx,4h ; jmp 0x005455F0`, then int3 padding to the next start
 005455e0	NUISystem::CSpellContainerList	vectordeletingdestructoradjustor24	8	MC3_SPELLLIST_1: 8 bytes `sub ecx,18h ; jmp 0x005455F0`, then int3 padding to the next start
+00a3ea20	CSoundManagerLH	GetGainFader	90	MC4_SND_2: vtable 0x0129D2C4 slot 47; 90 bytes to the ret, then int3 padding to the next start
+00a3ea80	CSoundManagerLH	GetInstantGainFader	90	MC4_SND_2: vtable 0x0129D2C4 slot 48; 90 bytes to the ret, then int3 padding to the next start
+00a3eae0	CSoundManagerLH	SendLibCommand	50	MC4_SND_2: vtable 0x0129D2C4 slot 43; 50 bytes to the ret, then int3 padding to the next start
+00a3e920	CSoundManagerLH	StopAllAtmos	91	MC4_SND_2: vtable 0x0129D2C4 slot 42; 91 bytes to the ret, then int3 padding to the next start
+00a3e850	CSoundManagerLH	InitAtmos	201	MC4_SND_2: vtable 0x0129D2C4 slot 36; 201 bytes to the ret, then int3 padding to the next start
+00a3e6a0	CSoundManagerLH	SetReverbParameters	191	MC4_SND_2: vtable 0x0129D2C4 slot 29; 191 bytes to the ret, then int3 padding to the next start
+00aab9d0	CSoundEmitterLH	Is3D	4	MC4_SND_2: vtable 0x0129E6EC slot 18; 4 bytes to the ret, then int3 padding to the next start
+00aab9e0	CSoundEmitterLH	IsPlaying	4	MC4_SND_2: vtable 0x0129E6EC slot 19; 4 bytes to the ret, then int3 padding to the next start
+00aab9f0	CSoundEmitterLH	IsActive	4	MC4_SND_2: vtable 0x0129E6EC slot 20; 4 bytes to the ret, then int3 padding to the next start

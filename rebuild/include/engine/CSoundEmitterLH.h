@@ -31,8 +31,14 @@ public:
     bool                                       Active;        // +0x1A
     long                                       EmitterID;     // +0x1C
     virtual unsigned long PlayAtmos(const CCharString& name);
+#ifdef FABLE_RETAIL_CSOUNDEMITTERLH_FLAG_GETTERS
+    // Retail opt-in (MC4, 2026-12-19): the three flag getters, CASoundEmitter slots 18..20 (engine/CASoundEmitter.h names).
+    virtual bool Is3D() const;                                // slot 18 0x00AAB9D0 (+0x18)
+    virtual bool IsPlaying() const;                           // slot 19 0x00AAB9E0 (+0x19)
+    virtual bool IsActive() const;                            // slot 20 0x00AAB9F0 (+0x1A)
+#endif
 };
 
-FABLE_STATIC_ASSERT(sizeof(CSoundEmitterLH::CActiveSound) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CSoundEmitterLH::CActiveSound, PAtmos) == 0x20);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CSoundEmitterLH::CActiveSound) == 0x24);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CSoundEmitterLH::CActiveSound, PAtmos) == 0x20);
 #endif

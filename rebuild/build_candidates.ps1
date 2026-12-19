@@ -416697,6 +416697,69 @@ $catalog = @(
         TestSource = '00/54/NUISystemCSpellContainerList_vectordeletingdestructoradjustor24_005455e0_test.cpp'
         PassPattern = '005455e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a3ea20'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_GetGainFader_00a3ea20.cpp'
+        TestSource = '00/a3/CSoundManagerLH_GetGainFader_00a3ea20_test.cpp'
+        PassPattern = '00a3ea20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3ea80'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_GetInstantGainFader_00a3ea80.cpp'
+        TestSource = '00/a3/CSoundManagerLH_GetInstantGainFader_00a3ea80_test.cpp'
+        PassPattern = '00a3ea80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3eae0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SendLibCommand_00a3eae0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SendLibCommand_00a3eae0_test.cpp'
+        PassPattern = '00a3eae0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e920'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_StopAllAtmos_00a3e920.cpp'
+        TestSource = '00/a3/CSoundManagerLH_StopAllAtmos_00a3e920_test.cpp'
+        PassPattern = '00a3e920_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e850'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_InitAtmos_00a3e850.cpp'
+        TestSource = '00/a3/CSoundManagerLH_InitAtmos_00a3e850_test.cpp'
+        PassPattern = '00a3e850_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a3e6a0'
+        Module = 'CSoundManagerLH'
+        Source = '00/a3/CSoundManagerLH_SetReverbParameters_00a3e6a0.cpp'
+        TestSource = '00/a3/CSoundManagerLH_SetReverbParameters_00a3e6a0_test.cpp'
+        PassPattern = '00a3e6a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00aab9d0'
+        Module = 'CSoundEmitterLH'
+        Source = '00/aa/CSoundEmitterLH_Is3D_00aab9d0.cpp'
+        TestSource = '00/aa/CSoundEmitterLH_Is3D_00aab9d0_test.cpp'
+        PassPattern = '00aab9d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00aab9e0'
+        Module = 'CSoundEmitterLH'
+        Source = '00/aa/CSoundEmitterLH_IsPlaying_00aab9e0.cpp'
+        TestSource = '00/aa/CSoundEmitterLH_IsPlaying_00aab9e0_test.cpp'
+        PassPattern = '00aab9e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00aab9f0'
+        Module = 'CSoundEmitterLH'
+        Source = '00/aa/CSoundEmitterLH_IsActive_00aab9f0.cpp'
+        TestSource = '00/aa/CSoundEmitterLH_IsActive_00aab9f0_test.cpp'
+        PassPattern = '00aab9f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
