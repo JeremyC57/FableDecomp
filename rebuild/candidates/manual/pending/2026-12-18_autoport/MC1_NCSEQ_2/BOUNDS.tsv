@@ -1,0 +1,3 @@
+start	length	name	evidence
+009056f0	721	NCombatSequenceIsValidModules::IsToFireRangedWeaponAtTarget	MC1_NCSEQ_2: the landed 0x008B08B0 module-table store points here; 721 bytes to the final ret, int3 padding / the next row after
+00905a20	516	NCombatSequenceIsValidModules::IsTargetInLineOfSight	MC1_NCSEQ_2: the landed 0x008B08B0 module-table store points here; 516 bytes to the final ret, int3 padding / the next row after
