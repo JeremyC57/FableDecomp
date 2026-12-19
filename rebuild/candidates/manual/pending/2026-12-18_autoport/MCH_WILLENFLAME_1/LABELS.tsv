@@ -1,0 +1,2 @@
+address	name	evidence
+007a4660	CTCWillEnflame::FrameUpdate	MCH_WILLENFLAME_1: Ego_r.pdb 0x007A97D0 + FableWin.pdb 0x026BC6E0 ?FrameUpdate@CTCWillEnflame@@UAEXXZ; the CTCBase::FrameUpdate override of CTCWillEnflame

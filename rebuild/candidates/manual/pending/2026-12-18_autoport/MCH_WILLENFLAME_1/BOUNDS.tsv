@@ -1,0 +1,2 @@
+start	length	name	evidence
+007a4660	2284	CTCWillEnflame::FrameUpdate	MCH_WILLENFLAME_1: the CTCBase::FrameUpdate override of CTCWillEnflame; Ego_r.pdb 0x007A97D0 + FableWin.pdb 0x026BC6E0; 2284 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start

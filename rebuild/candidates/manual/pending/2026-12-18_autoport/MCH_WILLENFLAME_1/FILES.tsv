@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/7a/CTCWillEnflame_FrameUpdate_007a4660.cpp	f7f64d404171e581e4809749a21a9369b57157bb	234	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_WILLENFLAME_1/stage/rebuild/src/compiled/00/7a/CTCWillEnflame_FrameUpdate_007a4660.cpp	new row source	
+rebuild/tests/00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp	13f271d6a10b883d065c14aa8595b7a12b84b492	105	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_WILLENFLAME_1/stage/rebuild/tests/00/7a/CTCWillEnflame_FrameUpdate_007a4660_test.cpp	new row test	
+rebuild/include/engine/CTCBurntEffect.h	074cc6a808198b812b8e20b92ead704db542e5d2	37	rebuild/candidates/manual/pending/2026-12-19_mch/MCH_WILLENFLAME_1/stage/rebuild/include/engine/CTCBurntEffect.h	replace	562051d8f5209c4c9b67c83499bad2c4026cec45
