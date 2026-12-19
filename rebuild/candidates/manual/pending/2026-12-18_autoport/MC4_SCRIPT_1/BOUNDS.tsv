@@ -1,0 +1,12 @@
+start	length	name	evidence
+00cdd440	5	NScript::CQ_SunnyvaleMasterScript::vcall{8}	MC4_SCRIPT_1: 5 bytes to the ret / jmp, then padding to the next start
+00cdf130	48	NScript::CIsThingAlive::Clone	MC4_SCRIPT_1: 48 bytes to the ret / jmp, then padding to the next start
+00ce10a0	13	CActiveEntityScriptBase::OnInterrupted	MC4_SCRIPT_1: 13 bytes to the ret / jmp, then padding to the next start
+00d04760	4	CEntityScriptBinding<NScript::CQ_BanditCampBossBattleScript>::GetEntityScriptName	MC4_SCRIPT_1: 4 bytes to the ret / jmp, then padding to the next start
+00d2c130	4	CEntityScriptBinding<NScript::CQ_EndGameFocalSitesScript>::GetEntityScriptName	MC4_SCRIPT_1: 4 bytes to the ret / jmp, then padding to the next start
+00f21660	96	NScript::CQ_ArenaScript::CRoth::OnPersist	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f216c0	96	NScript::CQ_ArenaScript::CFlick::OnPersist	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f21720	96	NScript::CQ_ArenaScript::CNeedle::OnPersist	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f21780	96	NScript::CQ_ArenaScript::CShadow::OnPersist	MC4_SCRIPT_1: 96 bytes to the ret / jmp, then padding to the next start
+00f217e0	67	NScript::CQ_ArenaScript::CArenaCellDoorGuard::OnPersist	MC4_SCRIPT_1: 67 bytes to the ret / jmp, then padding to the next start
+00f21830	67	NScript::CQ_ArenaScript::CArenaCellDoorGuard2::OnPersist	MC4_SCRIPT_1: 67 bytes to the ret / jmp, then padding to the next start
