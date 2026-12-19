@@ -1,0 +1,269 @@
+diff --git a/rebuild/include/engine/CTCInventoryClothing.h b/rebuild/include/engine/CTCInventoryClothing.h
+index 0971250913..edf859a7d6 100644
+--- a/rebuild/include/engine/CTCInventoryClothing.h
++++ b/rebuild/include/engine/CTCInventoryClothing.h
+@@ -52,6 +52,9 @@ class CCharString;
+ class CWideString;
+ namespace NUISystem { class CComponent; class CViewport; }
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
++class CCharString;
++#endif
+ #pragma pack(push, 1)
+ class CTCInventoryClothing
+ #ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
+@@ -62,6 +65,14 @@ class CTCInventoryClothing
+ #endif
+ {
+ public:
++#ifdef FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
++    // Opt-in (LF1 link-first, 2026-12-19, rows 0x005B34BB / 0x005B34C1 / 0x005B34C7): Ego_r.pdb (0x0055ED58 / 5E / 64, 6 bytes apart, as
++    // retail) and FableWin.pdb ?GetClothing<Icon|Description|Title>String@CTCInventoryClothing@@SIABVCCharString@@XZ (public static), each
++    // returning one of the clothing TU's anonymous-namespace UI name strings (CLOTHING_ICON_STRING 0x013B8BA0 ..). Declarations only.
++    static const CCharString& FABLE_FASTCALL GetClothingIconString();                       // 0x005B34BB
++    static const CCharString& FABLE_FASTCALL GetClothingDescriptionString();                // 0x005B34C1
++    static const CCharString& FABLE_FASTCALL GetClothingTitleString();                      // 0x005B34C7
++#endif
+ #ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
+     // Retail vtable 0124356C slot 11. Ego_r 005650FF and FableWin 01E1C846.
+     virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);
+diff --git a/rebuild/include/engine/CTCInventoryWeapons.h b/rebuild/include/engine/CTCInventoryWeapons.h
+index b5d882d68c..093df2255e 100644
+--- a/rebuild/include/engine/CTCInventoryWeapons.h
++++ b/rebuild/include/engine/CTCInventoryWeapons.h
+@@ -54,6 +54,13 @@ protected:
+     virtual void OnItemAdded(long, bool, bool);
+ #endif
+ public:
++#ifdef FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
++    // Opt-in (LF1 link-first, 2026-12-19, rows 0x005C2DE1 / 0x005C2DE7): Ego_r.pdb (0x00624F6E / 0x00624F74, 6 bytes apart, as retail) and
++    // FableWin.pdb ?GetWeapon<Description|Title>String@CTCInventoryWeapons@@SIABVCCharString@@XZ (public static), each returning one of the
++    // weapons TU's anonymous-namespace UI name strings (WEAPON_TITLE_STRING 0x013B8BB4 ..). Declarations only.
++    static const CCharString& FABLE_FASTCALL GetWeaponDescriptionString();                  // 0x005C2DE1
++    static const CCharString& FABLE_FASTCALL GetWeaponTitleString();                        // 0x005C2DE7
++#endif
+ #ifdef FABLE_RETAIL_INVENTORY_SELECT_PASS33
+     virtual void OnItemSelected(long itemDefIndex, bool& handled);
+ #endif
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp
+index 5234cea1b9..d51b89746f 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetItemDescriptionString_005819a1.cpp
+@@ -1,5 +1,22 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventory::GetItemDescriptionString -- LF1 link-first respell (group 1)
++// Leaf: ?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005819A1
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventory.h"
++const CCharString& __fastcall CTCInventory::GetItemDescriptionString()
+ {
+-    return 20679504;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B50);
++}
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp
+index d797ba5b93..5a0ef9b0a0 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetItemIconString_0058199b.cpp
+@@ -1,5 +1,22 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventory::GetItemIconString -- LF1 link-first respell (group 1)
++// Leaf: ?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0058199B
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventory.h"
++const CCharString& __fastcall CTCInventory::GetItemIconString()
+ {
+-    return 20679512;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B58);
++}
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp b/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp
+index 89f2351676..d597639a47 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_GetItemNameTableString_00581995.cpp
+@@ -1,5 +1,22 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventory::GetItemNameTableString -- LF1 link-first respell (group 1)
++// Leaf: ?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00581995
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventory getter (GetItemNameTableString / GetItemIconString / GetItemDescriptionString); Ego_r places the three 6 bytes apart in retail order 0x00581995..0x005819A1.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the inventory TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#include "engine/ETCInterfaceType.h"
++#include "engine/CTCInventory.h"
++const CCharString& __fastcall CTCInventory::GetItemNameTableString()
+ {
+-    return 20679508;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B54);
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp
+index 73931af261..9df6d8ac65 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingDescriptionString_005b34c1.cpp
+@@ -1,5 +1,12 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryClothing::GetClothingDescriptionString -- LF1 link-first respell (group 1)
++// Leaf: ?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B34C1
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter (GetClothingIconString / DescriptionString / TitleString); Ego_r places the three 6 bytes apart in retail order 0x005B34BB..0x005B34C7.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the clothing TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
++#include "engine/CTCInventoryClothing.h"
++const CCharString& __fastcall CTCInventoryClothing::GetClothingDescriptionString()
+ {
+-    return 20679580;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B9C);
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp
+index d309a36599..ce004d6d6f 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingIconString_005b34bb.cpp
+@@ -1,5 +1,12 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryClothing::GetClothingIconString -- LF1 link-first respell (group 1)
++// Leaf: ?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B34BB
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter (GetClothingIconString / DescriptionString / TitleString); Ego_r places the three 6 bytes apart in retail order 0x005B34BB..0x005B34C7.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the clothing TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
++#include "engine/CTCInventoryClothing.h"
++const CCharString& __fastcall CTCInventoryClothing::GetClothingIconString()
+ {
+-    return 20679584;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8BA0);
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp
+index 8f92fa40a5..01aaca5fb5 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_GetClothingTitleString_005b34c7.cpp
+@@ -1,5 +1,12 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryClothing::GetClothingTitleString -- LF1 link-first respell (group 1)
++// Leaf: ?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005B34C7
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter (GetClothingIconString / DescriptionString / TitleString); Ego_r places the three 6 bytes apart in retail order 0x005B34BB..0x005B34C7.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the clothing TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CTCINVENTORYCLOTHING_STRINGS
++#include "engine/CTCInventoryClothing.h"
++const CCharString& __fastcall CTCInventoryClothing::GetClothingTitleString()
+ {
+-    return 20679576;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8B98);
++}
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp
+index d45b0bce09..86ee1fe24c 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponDescriptionString_005c2de1.cpp
+@@ -1,5 +1,20 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryWeapons::GetWeaponDescriptionString -- LF1 link-first respell (group 1)
++// Leaf: ?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2DE1
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter (GetWeaponDescriptionString / GetWeaponTitleString); Ego_r places the two 6 bytes apart in retail order 0x005C2DE1..0x005C2DE7.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the weapons TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
++#include "engine/CTCInventoryWeapons.h"
++const CCharString& __fastcall CTCInventoryWeapons::GetWeaponDescriptionString()
+ {
+-    return 20679596;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8BAC);
++}
+diff --git a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp
+index e7e9c418d2..a2369108e7 100644
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_GetWeaponTitleString_005c2de7.cpp
+@@ -1,5 +1,20 @@
+-int __fastcall AddChildPrimitive()
+-// Leaf: AddChildPrimitive
++// CTCInventoryWeapons::GetWeaponTitleString -- LF1 link-first respell (group 1)
++// Leaf: ?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2DE7
++// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter (GetWeaponDescriptionString / GetWeaponTitleString); Ego_r places the two 6 bytes apart in retail order 0x005C2DE1..0x005C2DE7.
++//   Was the stand-in `AddChildPrimitive`.
++// Fidelity: the string object is an anonymous-namespace global of the weapons TU, so the reference keeps HEAD's typed-in address (baked_address, unchanged from HEAD).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CTCINVENTORYWEAPONS_STRINGS
++#include "engine/CTCInventoryWeapons.h"
++const CCharString& __fastcall CTCInventoryWeapons::GetWeaponTitleString()
+ {
+-    return 20679604;
+-}
+\ No newline at end of file
++    return *reinterpret_cast<const CCharString*>(0x013B8BB4);
++}

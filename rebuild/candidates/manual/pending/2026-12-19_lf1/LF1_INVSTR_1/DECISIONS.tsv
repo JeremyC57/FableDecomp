@@ -1,0 +1,9 @@
+address	new_symbol	basis	evidence	lane
+00581995	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventory getter; Ego_r order and 6-byte spacing match retail 0x00581995..0x005819A1	A
+0058199b	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventory getter; Ego_r order and 6-byte spacing match retail 0x00581995..0x005819A1	A
+005819a1	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventory getter; Ego_r order and 6-byte spacing match retail 0x00581995..0x005819A1	A
+005b34bb	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter; Ego_r order and 6-byte spacing match retail 0x005B34BB..0x005B34C7	A
+005b34c1	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter; Ego_r order and 6-byte spacing match retail 0x005B34BB..0x005B34C7	A
+005b34c7	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventoryClothing getter; Ego_r order and 6-byte spacing match retail 0x005B34BB..0x005B34C7	A
+005c2de1	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter; Ego_r order and 6-byte spacing match retail 0x005C2DE1 / 0x005C2DE7	A
+005c2de7	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ	pdb	Ego_r.pdb + FableWin.pdb public static CTCInventoryWeapons getter; Ego_r order and 6-byte spacing match retail 0x005C2DE1 / 0x005C2DE7	A

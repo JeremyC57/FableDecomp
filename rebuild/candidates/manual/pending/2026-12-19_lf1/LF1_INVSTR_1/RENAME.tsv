@@ -1,0 +1,9 @@
+old	new	address	note
+?AddChildPrimitive@@YIHXZ	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ	00581995	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ	0058199b	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ	005819a1	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	005b34bb	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	005b34c1	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	005b34c7	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ	005c2de1	the self (respell_batch)
+?AddChildPrimitive@@YIHXZ	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ	005c2de7	the self (respell_batch)

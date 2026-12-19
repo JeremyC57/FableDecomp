@@ -1,0 +1,9 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00581995	LF1	respell	X_self	self_other	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ	00581995	
+0058199b	LF1	respell	X_self	self_other	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ	0058199b	
+005819a1	LF1	respell	X_self	self_other	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ	005819a1	
+005b34bb	LF1	respell	X_self	self_other	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ	005b34bb	
+005b34c1	LF1	respell	X_self	self_other	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ	005b34c1	
+005b34c7	LF1	respell	X_self	self_other	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ	005b34c7	
+005c2de1	LF1	respell	X_self	self_other	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ	005c2de1	
+005c2de7	LF1	respell	X_self	self_other	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ	005c2de7	

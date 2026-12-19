@@ -1,0 +1,9 @@
+address	leaf
+00581995	?GetItemNameTableString@CTCInventory@@SIABVCCharString@@XZ
+0058199b	?GetItemIconString@CTCInventory@@SIABVCCharString@@XZ
+005819a1	?GetItemDescriptionString@CTCInventory@@SIABVCCharString@@XZ
+005b34bb	?GetClothingIconString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005b34c1	?GetClothingDescriptionString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005b34c7	?GetClothingTitleString@CTCInventoryClothing@@SIABVCCharString@@XZ
+005c2de1	?GetWeaponDescriptionString@CTCInventoryWeapons@@SIABVCCharString@@XZ
+005c2de7	?GetWeaponTitleString@CTCInventoryWeapons@@SIABVCCharString@@XZ
