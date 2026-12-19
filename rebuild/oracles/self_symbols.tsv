@@ -31492,3 +31492,4 @@ address	symbol	status	leaf_given
 00d4efe0	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CWillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
 00a5fb70	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCJoystick@@@@SIXPAX@Z
 00a60050	??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z	RELOCATION_MATCH	??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z
+00d4c720	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ

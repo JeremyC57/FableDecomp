@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00d4c720	-	->	agree_pdb	1	?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

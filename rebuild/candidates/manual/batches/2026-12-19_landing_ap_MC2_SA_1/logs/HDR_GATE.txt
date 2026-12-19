@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/d4/NScriptCQGuildTrainingScriptCSkillApprentice_Main_00d4c720_test.cpp: new local class Apprentice (no shared header)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d4c720   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d4c720 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSkillApprentice::?Main@CSkillApprentice@CQ_GuildTrainingScript@NScript@@EAEXXZ
