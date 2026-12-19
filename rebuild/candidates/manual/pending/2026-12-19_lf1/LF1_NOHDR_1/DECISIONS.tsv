@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+00446110	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	pdb	Ego_r.pdb 0x00443090 + FableWin.pdb 0x01A9B590; declared so on engine/CGamePlayerInterface.h; called by 0x00687CE0 (this kit)	A
+005bc4b6	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	pdb	Ego_r.pdb 0x0061F33C + FableWin.pdb 0x023683C7; next to the landed getter 0x005BC4B2; declared on the shared header	A
+00661cc0	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	pdb	Ego_r.pdb 0x0053CA80 + FableWin.pdb 0x01D9A840; declared on the shared header; landed callers 0x006A05A0 / 0x006A0614	A
+00687c70	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	pdb	Ego_r.pdb 0x006B2D80 + FableWin.pdb 0x021D3FF0; declared on the shared header; landed caller 0x00690030	A
+00687ce0	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	pdb	Ego_r.pdb 0x006B2DF0 + FableWin.pdb 0x021D40D0; declared on the shared header	A
+00746810	?Clear@CTCBed@@QAEXXZ	pdb	Ego_r.pdb 0x00758FF0 + FableWin.pdb 0x02590FD0; declared on the shared header	A

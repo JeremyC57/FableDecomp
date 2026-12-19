@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?Run_00445e30@Sub@@QAEXXZ	00445e30	00687c70	respell_batch LF1_NOHDR_1: every binder of this spelling is respelt (00687c70)
+delete	?Run_00446110@Sub@@QAEXXZ	00446110	00687ce0	respell_batch LF1_NOHDR_1: every binder of this spelling is respelt (00687ce0)
+add	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00446110	00446110	respell_batch LF1_NOHDR_1: the PDB spelling, bound by 00446110
+add	?IsEventAssignableSpecialMoveButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@@Z	00445e30	00687c70	respell_batch LF1_NOHDR_1: the PDB spelling, bound by 00687c70

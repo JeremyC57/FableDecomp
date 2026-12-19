@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00446110	LF1	respell	X_self	self_other	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00446110	
+005bc4b6	LF1	respell	X_self	self_other	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	005bc4b6	
+00661cc0	LF1	respell	X_self	self_other	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	00661cc0	
+00687c70	LF1	respell	X_self	self_other	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687c70	
+00687ce0	LF1	respell	X_self	self_other	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	00687ce0	
+00746810	LF1	respell	X_self	self_other	?Clear@CTCBed@@QAEXXZ	00746810	

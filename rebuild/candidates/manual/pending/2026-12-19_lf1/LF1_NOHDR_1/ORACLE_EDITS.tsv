@@ -1,0 +1,5 @@
+address	field	old	new
+005bc4b6	name	_global::SetMember_dword0x70_005bc4b6	NInventory::CTCInventoryBase::SetSelectedCategoryIndex
+00687c70	name	_global::Forward_IsEventAssignableSpecialMoveButton_via0x24_00687c70	CInputProcessGameBase::IsEventAssignableSpecialMoveButton
+00687ce0	name	_global::Forward_IsEventContextSensitiveItemButton_via0x24_00687ce0	CInputProcessGameBase::IsEventContextSensitiveItemButton
+00746810	name	NScript::CQ_GuildTrainingScript::CMeleeApprentice::Init	CTCBed::Clear

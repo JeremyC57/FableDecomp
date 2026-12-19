@@ -1,0 +1,6 @@
+00446110	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	MATCH	?IsEventContextSensitiveItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+005bc4b6	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	RELOCATION_MATCH	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z
+00661cc0	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ	RELOCATION_MATCH	?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ
+00687c70	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	RELOCATION_MATCH	?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z
+00687ce0	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	RELOCATION_MATCH	?IsEventContextSensitiveItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+00746810	?Clear@CTCBed@@QAEXXZ	MATCH	?Clear@CTCBed@@QAEXXZ
