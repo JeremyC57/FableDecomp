@@ -1,0 +1,2 @@
+start	length	name	evidence
+009a5b60	1382	CSystemManager::WinProcedure	MC2_WP_1: the window class procedure InitWindow 0x009A64B0 registers (lpfnWndProc); Ego_r.pdb + FableWin.pdb; three switch tables to 0x009A60C6; manifest gap of the previous row; extent = ret + int3 padding to the next start

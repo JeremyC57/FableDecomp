@@ -1,0 +1,4 @@
+address	landed_spelling	proven_spelling	binder	note
+009a5b60	?SystemManagerWndProc@@YGJPAXIIJ@Z	?WinProcedure@CSystemManager@@CGJPAUHWND__@@IIJ@Z	009a64b0	CSystemManager::InitWindow 0x009A64B0 stores its stand-in free-function spelling into WinClass.lpfnWndProc (reloc_bindings); Ego_r.pdb + FableWin.pdb name the private static member
+009a5a30	?CSystemManager_SetHasInputFocus@@YIXPAVCSystemManager@@H_N@Z	?SetHasInputFocus@CSystemManager@@AAEX_N@Z	009a5a30	the landed self row is a free __fastcall stand-in (dummy edx); Ego_d.pdb / FableWin.pdb ?SetHasInputFocus@CSystemManager@@AAEX_N@Z (thiscall, `ret 4`); this kit binds the PDB spelling
+00a5fa70	?AddChar@CInkeyBuffer@@QAEXGE@Z	?AddChar@CInkeyBuffer@@QAEXG_N@Z	00a5fa70	the landed self row spells (unsigned short, unsigned char); FableWin.pdb ?AddChar@CInkeyBuffer@@QAEX_W_N@Z is (wchar_t, bool), which the lane (no /Zc:wchar_t) mangles G_N (same wchar_t case as descriptive_names 00540320); this kit binds G_N

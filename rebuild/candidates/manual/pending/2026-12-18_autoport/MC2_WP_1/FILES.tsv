@@ -1,0 +1,6 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/9a/CSystemManager_WinProcedure_009a5b60.cpp	3d81bb67b1eae6c8fbef70533f642e85a3dd19b7	161	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WP_1/stage/rebuild/src/compiled/00/9a/CSystemManager_WinProcedure_009a5b60.cpp	new row source	
+rebuild/tests/00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp	4c3948de5404833ccdbcad2bbd07d9e294b97c63	99	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WP_1/stage/rebuild/tests/00/9a/CSystemManager_WinProcedure_009a5b60_test.cpp	new row test	
+rebuild/include/engine/CSystemManager.h	12a48460391e6ba0f1c2e7cef10087e338fd5c6a	179	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WP_1/stage/rebuild/include/engine/CSystemManager.h	replace	b53a3edbc21529617456414aa363055c5fa0a748
+rebuild/include/engine/CInkeyBuffer.h	f27b272bdd772f08855ffdd7be6571bb8640e3a6	18	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WP_1/stage/rebuild/include/engine/CInkeyBuffer.h	replace	0905be1a19e6de5f7c687bf58e709a5d99e9ae3d
+rebuild/include/engine/CDisplayManager.h	d07f37d5eae06f39a96e7551b2c8b36cd794a170	262	rebuild/candidates/manual/pending/2026-12-18_autoport/MC2_WP_1/stage/rebuild/include/engine/CDisplayManager.h	replace	b463989e46559c53f1a5cfbacef9991c2b2b5b75
