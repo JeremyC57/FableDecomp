@@ -1,0 +1,44 @@
+tier	code	data
+P3	939	717
+P2	13515	1735
+P1	22012	12786
+LIB	1087	0
+STD	4668	317
+DESC	2117	754
+CAND	2525	3190
+CONFLICT	287	24
+OPEN	12529	706
+
+source	kind	addresses_named_tier	candidate	conflict	open
+byt	code	1636	160	58	0
+byt	data	0	0	0	0
+ref	code	3752	0	56	0
+ref	data	1897	0	24	0
+vt	code	9814	0	50	0
+vt	data	12409	0	0	0
+cf	code	1099	0	124	0
+cf	data	0	0	0	0
+fwe	code	28	98	21	0
+fwe	data	0	0	0	0
+cdx	code	9822	0	24	0
+cdx	data	0	0	0	0
+lib	code	1151	0	3	0
+lib	data	0	0	0	0
+rtti	code	8182	0	9	0
+rtti	data	0	0	0	0
+libm	code	39	73	0	0
+libm	data	0	0	0	0
+ref2	code	1523	423	7	0
+ref2	data	247	554	0	0
+fw	code	58	158	0	0
+fw	data	0	4	0	0
+ref1	code	4477	993	107	0
+ref1	data	1182	2514	0	0
+cdxr	code	6947	519	53	0
+cdxr	data	0	0	0	0
+prop	code	22	57	0	0
+prop	data	0	0	0	0
+libx	code	2	54	0	0
+libx	data	0	0	0	0
+refx	code	3056	544	22	0
+refx	data	63	119	0	0

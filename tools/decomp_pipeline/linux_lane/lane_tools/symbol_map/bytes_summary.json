@@ -1,0 +1,14 @@
+{
+ "tiers": {
+  "B1": 1272,
+  "B2": 98,
+  "R1": 1235,
+  "R2": 281,
+  "RX": 4,
+  "RD": 2
+ },
+ "donor_functions": 43373,
+ "retail_starts": 105387,
+ "seconds": 326,
+ "conflicts": 4
+}

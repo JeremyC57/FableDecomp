@@ -1,0 +1,12 @@
+rule	rows	tracker_agree	tracker_disagree	precision
+rt0	2483	0	0	
+rt2	2483	0	0	
+rt3	2483	0	0	
+rt4	2480	0	0	
+rt7	2480	2290	0	1.0000
+vp2	2877	887	1512	0.3697
+vpW	14	3	6	0.3333
+vpX	151	2	131	0.0150
+vs2	9815	8354	0	1.0000
+vsW	49	26	0	1.0000
+vsX	7	3	0	1.0000

@@ -1,0 +1,14 @@
+vsW	49	26	0	1.0000
+vsX	7	3	0	1.0000
+
+voted 18730 seconds 1
+round 0 voted 648 new anchors 95 t 3
+{'too_few_named_refs': 2323, 'ambiguous_or_untestable': 138, 'cfW': 56, 'cf2': 756, 'cfE': 363, 'cf0': 180} rule	agree	disagree	precision
+voted 19334 seconds 1
+round 0 voted 535 new anchors 73 t 2
+{'too_few_named_refs': 2337, 'ambiguous_or_untestable': 142, 'cfE': 22, 'cf0': 191, 'cf2': 43, 'cfW': 8} rule	agree	disagree	precision
+voted 19387 seconds 1
+round 0 voted 523 new anchors 71 t 2
+{'too_few_named_refs': 2336, 'ambiguous_or_untestable': 142, 'cf0': 191, 'cf2': 2, 'cfE': 1} rule	agree	disagree	precision
+{"OPEN": 13646, "LIB": 1087, "P2": 15158, "P1": 34698, "CAND": 5760, "P3": 1648, "DESC": 2619, "STD": 4904, "CONFLICT": 305, "P1a": 80, "P2a": 1, "CANDa": 8} conflicts 305 new 4111
+Counter({'2 best-guess name, 1 proven-tier source gives a PDB name': 121, '5 std / compiler name v a source': 119, '4 settled PDB name, 1 source gives another (often a retail fold / alias)': 39, '9 wchar_t spelling only (G v _W)': 18, '6 sources disagree with each other (no settled name)': 5, '1 best-guess name, 2+ evidence families give one PDB name': 3})

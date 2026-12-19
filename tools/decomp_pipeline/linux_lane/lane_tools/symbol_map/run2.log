@@ -1,0 +1,4 @@
+features donor 43373 retail 102127 t 20
+seeds {'F1': 1332, 'F2': 20}
+after propagation {'F1': 1332, 'F2': 20, 'P1': 261, 'V2': 207, 'P2': 1} rounds 3 t 21
+{'F1': 1332, 'F2': 20, 'P1': 261, 'V2': 211, 'P2': 1, 'V1': 663, 'W': 160, 'D1': 970, 'D2': 124, 'VD': 15, 'VX': 2} seconds 21

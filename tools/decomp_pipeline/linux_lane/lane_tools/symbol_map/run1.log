@@ -1,0 +1,22 @@
+donor publics 116172 addresses 97043
+donor functions 43373
+retail candidate starts 105387 t 0
+retail index [29265, 50207, 74104, 92654] t 95
+ donor 0 t 95
+ donor 0 t 95
+ donor 5000 t 131
+ donor 10000 t 164
+ donor 10000 t 164
+ donor 15000 t 183
+ donor 20000 t 211
+ donor 20000 t 211
+ donor 25000 t 226
+ donor 30000 t 254
+ donor 30000 t 254
+ donor 35000 t 278
+ donor 40000 t 306
+ donor 40000 t 306
+donor masked 43061 with retail candidates 7953 retail starts hit 30544
+B1 1272
+B2 98 votes on 1731 t 326
+{'B1': 1272, 'B2': 98, 'R1': 1235, 'R2': 281, 'RX': 4, 'RD': 2} seconds 326
