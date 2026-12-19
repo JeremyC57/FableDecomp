@@ -386978,6 +386978,108 @@ $catalog = @(
         Grade = 'toolchain_library'
     }
     [pscustomobject]@{
+        Address = '00a3bd60'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_QueryInterfaceadjustor212_00a3bd60.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd70'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_AddRefadjustor212_00a3bd70.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd80'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_Releaseadjustor212_00a3bd80.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bd90'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_QueryInterfaceadjustor216_00a3bd90.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bda0'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_AddRefadjustor216_00a3bda0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00a3bdb0'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/a3/CBaseVideoRenderer_Releaseadjustor216_00a3bdb0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca5210'
+        Module = 'CRendererInputPin'
+        Source = '00/ca/CRendererInputPin_Active_00ca5210.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca5220'
+        Module = 'CRendererInputPin'
+        Source = '00/ca/CRendererInputPin_Inactive_00ca5220.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca5230'
+        Module = 'CRendererInputPin'
+        Source = '00/ca/CRendererInputPin_SetMediaType_00ca5230.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca5260'
+        Module = 'CBasePin'
+        Source = '00/ca/CBasePin_QueryInternalConnections_00ca5260.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca5690'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/ca/CBaseVideoRenderer_SetSink_00ca5690.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca56a0'
+        Module = 'CBaseVideoRenderer'
+        Source = '00/ca/CBaseVideoRenderer_Notify_00ca56a0.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca7d80'
+        Module = 'CBasePin'
+        Source = '00/ca/CBasePin_NonDelegatingRelease_00ca7d80.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00ca9750'
+        Module = 'CDynamicOutputPin'
+        Source = '00/ca/CDynamicOutputPin_NonDelegatingQueryInterface_00ca9750.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafc50'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_AddRef_00cafc50.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafc60'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_Release_00cafc60.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
+        Address = '00cafc70'
+        Module = 'CPosPassThru'
+        Source = '00/ca/CPosPassThru_GetMediaTime_00cafc70.cpp'
+        Grade = 'toolchain_library'
+    }
+    [pscustomobject]@{
         Address = '00ca7d60'
         Module = 'CBasePin'
         Source = '00/ca/CBasePin_NonDelegatingAddRef_00ca7d60.cpp'

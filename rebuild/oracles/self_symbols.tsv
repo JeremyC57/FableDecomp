@@ -31341,3 +31341,20 @@ address	symbol	status	leaf_given
 009a5260	?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z	RELOCATION_MATCH	?DefaultErrorFunc@CSystemManager@@CI_NW4ESystemCode@@@Z
 00d16af0	?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?WatchForDeputy2Killed@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
 00e1f520	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z
+00ca5260		LIBRARY_MATCH	?QueryInternalConnections@CBasePin@@UAGJPAPAUIPin@@PAK@Z
+00cafc70		LIBRARY_MATCH	?GetMediaTime@CPosPassThru@@UAEJPA_J0@Z
+00ca5210		LIBRARY_MATCH	?Active@CRendererInputPin@@UAEJXZ
+00a3bd60		LIBRARY_MATCH	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z
+00a3bd70		LIBRARY_MATCH	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00a3bd80		LIBRARY_MATCH	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00a3bd90		LIBRARY_MATCH	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z
+00a3bda0		LIBRARY_MATCH	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00a3bdb0		LIBRARY_MATCH	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca5220		LIBRARY_MATCH	?Inactive@CRendererInputPin@@UAEJXZ
+00ca5690		LIBRARY_MATCH	?SetSink@CBaseVideoRenderer@@UAGJPAUIQualityControl@@@Z
+00cafc50		LIBRARY_MATCH	?AddRef@CPosPassThru@@UAGKXZ
+00cafc60		LIBRARY_MATCH	?Release@CPosPassThru@@UAGKXZ
+00ca7d80		LIBRARY_MATCH	?NonDelegatingRelease@CBasePin@@UAGKXZ
+00ca5230		LIBRARY_MATCH	?SetMediaType@CRendererInputPin@@UAEJPBVCMediaType@@@Z
+00ca56a0		LIBRARY_MATCH	?Notify@CBaseVideoRenderer@@UAGJPAUIBaseFilter@@UtagQuality@@@Z
+00ca9750		LIBRARY_MATCH	?NonDelegatingQueryInterface@CDynamicOutputPin@@UAGJABU_GUID@@PAPAX@Z
