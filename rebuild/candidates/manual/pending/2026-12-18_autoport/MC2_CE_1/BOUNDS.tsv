@@ -1,0 +1,2 @@
+start	length	name	evidence
+00d0ee70	1989	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre	MC2_CE_1: Ego_r.pdb 0x00D134F0 + FableWin.pdb 0x03689A60 + Ego_d.pdb; 1989 B to the ret; manifest gap; extent = the ret before the int3 padding at the next start
