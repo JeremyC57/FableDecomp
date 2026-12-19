@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 5 landed candidate objects
+orphan check: symbol cache 5 hits, 0 compiled ($S/orphan_cache)
+  ?SetLeftAlignText@CXMVPlayer@@SIX_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z: 1 landed objects define or reference it, 1 not cleared

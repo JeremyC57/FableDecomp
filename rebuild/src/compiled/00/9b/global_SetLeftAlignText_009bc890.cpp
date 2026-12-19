@@ -1,14 +1,12 @@
-// SetLeftAlignText(bool) -- stores the argument into the global byte @ 0x013CA7EA (fastcall)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BC890, oracle length 7 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov byte ptr [0x13ca7ea], cl ; ret 
-// Tiny-body shape `SetGlobalByte`: a `__fastcall` setter of one global byte flag (the global's
-// address is a relocation). The manifest label is propagated; the name is descriptive.
+// CXMVPlayer::SetLeftAlignText -- LF1 link-first respell (group 1)
+// Leaf: ?SetLeftAlignText@CXMVPlayer@@SIX_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BC890
+// Name (LF1 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb public static CXMVPlayer setter (SetLeftAlignText / SetNoHangulWordWrap); it writes the static member LeftAlignText / NoHangulWordWrap (Ego_d carved ?LeftAlignText@CXMVPlayer@@0_NA / ?NoHangulWordWrap@CXMVPlayer@@0_NA), which stays the landed data stand-in g_flag_013ca7ea / g_flag_013ca7eb here.
+//   Was the stand-in `SetLeftAlignText`.
+#define FABLE_RETAIL_CXMVPLAYER_TEXTLAYOUT_SETTERS
+#include "engine/CXMVPlayer.h"
 extern bool g_flag_013ca7ea;                        // 0x013CA7EA
-
-void __fastcall SetLeftAlignText(bool value)
+void __fastcall CXMVPlayer::SetLeftAlignText(bool value)
 {
     g_flag_013ca7ea = value;
 }

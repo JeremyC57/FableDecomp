@@ -1,0 +1,1 @@
+009bc8a0.obj : error LNK2005: "void __fastcall SetLeftAlignText(bool)" (?SetLeftAlignText@@YIX_N@Z) already defined in 009bc890.obj

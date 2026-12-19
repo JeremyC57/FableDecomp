@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	009bc890	split_fixable	->	agree_pdb	1	?SetLeftAlignText@CXMVPlayer@@SIX_N@Z
+MOVE	009bc8a0	split_fixable	->	agree_pdb	1	?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

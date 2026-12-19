@@ -25991,7 +25991,7 @@ address	name	length	bytes
 00aba360	C3DMeshFileVerticesChunk::GetCount	10	8b41142b4110c1f805c3
 00ac4f20	CMirroredTextureHighlightsChunk::GetCount	10	8b41142b4110c1f802c3
 009a0ef0	CStreamingFontBank::SetUseFixedFunction	7	880d7c5a3c01c3
-009bc890	_global::SetLeftAlignText	7	880deaa73c01c3
+009bc890	CXMVPlayer::SetLeftAlignText	7	880deaa73c01c3
 00aeaa80	NParticleEngine::SetGraphicBank	7	890d082e3d01c3
 00aeaa90	NParticleEngine::SetMeshBank	7	890d0c2e3d01c3
 00c1beb0	_global::SetCurrentThingManager	7	890d38bb4301c3
@@ -26050,7 +26050,7 @@ address	name	length	bytes
 008fa300	CTCGift::IsOffensive	8	6a02e879ffffffc3
 00985420	CAIStateGroup_OpinionReactionRoot::FollowCloseUpdate	13	6a016800000040e894feffffc3
 00985430	CAIStateGroup_OpinionReactionRoot::FollowFarUpdate	13	6a00680000e040e884feffffc3
-009bc8a0	_global::SetLeftAlignText	7	880deba73c01c3
+009bc8a0	CXMVPlayer::SetNoHangulWordWrap	7	880deba73c01c3
 00cbe0c0	SetDSTGame	7	890df8e84301c3
 006a9c50	CThingPlayerCreature::GetMaxHoverSpeedFast	15	8b81e0000000d980ac000000c20400
 006c5080	CPersistContext_TransferableVector<std::pair<long,COpinionDeed *> >::Size	12	8b49048b41042b01c1f803c3

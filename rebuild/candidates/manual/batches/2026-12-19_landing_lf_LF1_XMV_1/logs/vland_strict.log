@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009bc890   RELOCATION_MATCH PASS   SetLeftAlignText
+009bc8a0   RELOCATION_MATCH PASS   SetNoHangulWordWrap
+
+WINS: 2
+  009bc890 RELOCATION_MATCH _global::?SetLeftAlignText@CXMVPlayer@@SIX_N@Z
+  009bc8a0 RELOCATION_MATCH _global::?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z

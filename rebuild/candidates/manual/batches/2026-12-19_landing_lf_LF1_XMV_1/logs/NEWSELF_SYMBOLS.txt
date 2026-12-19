@@ -1,0 +1,2 @@
+?SetLeftAlignText@CXMVPlayer@@SIX_N@Z
+?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z

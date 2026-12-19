@@ -17450,8 +17450,8 @@ address	symbol	status	leaf_given
 009bae50	??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z	MATCH	??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z
 009bae70	?ReadSection@CPersistContext@@QAE_NAAVCPersistContextReadSection@@ABVCCharString@@@Z	RELOCATION_MATCH	ReadSection
 009bba40	?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z	RELOCATION_MATCH	?TransferObjectLoadText@CPersistContext@
-009bc890	?SetLeftAlignText@@YIX_N@Z	RELOCATION_MATCH	SetLeftAlignText
-009bc8a0	?SetLeftAlignText@@YIX_N@Z	RELOCATION_MATCH	SetLeftAlignText
+009bc890	?SetLeftAlignText@CXMVPlayer@@SIX_N@Z	RELOCATION_MATCH	?SetLeftAlignText@CXMVPlayer@@SIX_N@Z
+009bc8a0	?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z	RELOCATION_MATCH	?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z
 009bc900	?WordWrapText@@YI?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV1@@Z	RELOCATION_MATCH	WordWrapText
 009bdb00	??0CXMVPlayer@@QAE@_NK@Z	RELOCATION_MATCH	??0CXMVPlayer
 009bdba0	??0CMovieSubtitles@@QAE@XZ	RELOCATION_MATCH	??0CMovieSubtitles
