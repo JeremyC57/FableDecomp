@@ -2649,7 +2649,7 @@ address	symbol	status	leaf_given
 004c73b0	??3CThing@@KIXPAX@Z	RELOCATION_MATCH	??3CThing@@KIXPAX@Z
 004c7470	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z	MATCH	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z
 004c74b0	?DrawGetEditDrawInfo@CThing@@QAE_NPAUCEditContext@@PAUSEditDrawInfo@@@Z	RELOCATION_MATCH	DrawGetEditDrawInfo
-004c74f0	?SetCurrentThingManager@@YIXPAX@Z	RELOCATION_MATCH	SetCurrentThingManager
+004c74f0	?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z	RELOCATION_MATCH	?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z
 004c7500	?IsFreeForDeletion@CThing@@QBE_NXZ	MATCH	?IsFreeForDeletion@CThing@@QBE_NXZ
 004c7540	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
 004c75a0	?Hook@T@@QAEXXZ	MATCH	sub_004c75a0
@@ -7066,7 +7066,7 @@ address	symbol	status	leaf_given
 00661ef0	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z	MATCH	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
 00661f20	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ	MATCH	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ
 00661f90	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	GetCombatRadius
-00661ff0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	GetSex
+00661ff0	?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ	MATCH	?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ
 00662020	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z	MATCH	Getter_FieldE0_FC
 00662030	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ	MATCH	?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ
 00662040	?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetStunnedTimeSeconds@CThingCreatureBase@@QBEMXZ

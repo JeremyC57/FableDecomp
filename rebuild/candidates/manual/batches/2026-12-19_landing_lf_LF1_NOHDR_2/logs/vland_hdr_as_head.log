@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00661ff0   MATCH            PASS   GetSex
+
+WINS: 1
+  00661ff0 MATCH CThingCreatureBase::?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004c74f0   RELOCATION_MATCH PASS   SetCurrentThingManager
+
+WINS: 1
+  004c74f0 RELOCATION_MATCH _global::?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z

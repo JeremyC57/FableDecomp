@@ -1,0 +1,2 @@
+00661ff0	??C?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ	listed: unbooked, unreached
+00661ff0	?Get@?$CDefPointer@$$CBVCThingCreatureDef@@@@QBEPBVCThingCreatureDef@@XZ	listed: unbooked, unreached

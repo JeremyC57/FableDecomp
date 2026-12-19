@@ -1,0 +1,2 @@
+?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ
+?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z

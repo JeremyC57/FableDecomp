@@ -44285,7 +44285,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?g_AutoTinyThunkObject_0143bc00@@3UAutoTinyThunkTarget@@A	0143bc00	0122ae10
 ?g_AutoTinyThunkObject_0143bdb0@@3UAutoTinyThunkTarget@@A	0143bdb0	0122ae30
 ?g_CVillageTaskBase_vftable@@3QAXA	0125a830	006582df
-?g_CurrentThingManager_013b8a1c@@3PAXA	013b8a1c	004c74f0
 ?g_EmptyCharString@@3QBDB	0129aaf4	005dc020
 ?g_FloatOne@@3MA	0122ded8	008ca950
 ?g_FramesPerSecond@@3JA	01375550	006d8580

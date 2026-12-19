@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 6001 landed candidate objects
+orphan check: symbol cache 6000 hits, 1 compiled ($S/orphan_cache)
+  ?GetSex@CThingCreatureBase@@QBE?AW4ESex@@XZ: 8 landed objects define or reference it, 8 not cleared
+  ?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z: 2 landed objects define or reference it, 2 not cleared
