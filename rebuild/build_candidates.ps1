@@ -415419,6 +415419,13 @@ $catalog = @(
         TestSource = '00/54/NUISystemCTextSlider_ChangeState_00548f40_test.cpp'
         PassPattern = '00548f40_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d9d650'
+        Module = 'NScript::CQ_HobbeToothContestScript'
+        Source = '00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650.cpp'
+        TestSource = '00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp'
+        PassPattern = '00d9d650_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

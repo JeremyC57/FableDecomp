@@ -1,0 +1,3 @@
+00d9d650	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached
+00d9d650	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00d9d650	?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	listed: unbooked, unreached

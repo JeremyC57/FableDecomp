@@ -637,3 +637,4 @@ address	module	name	length	evidence
 00905690	NCombatSequenceIsValidModules	IsToLoadRangedWeapon	93	MC1_NCSEQ_1: the landed 0x008B08B0 module-table store points here; 93 bytes to the final ret, int3 padding / the next row after
 00905c30	NCombatSequenceOnStartModules	OnStartContinueAiming	81	MC1_NCSEQ_1: the landed 0x008B08B0 module-table store points here; 81 bytes to the final ret, int3 padding / the next row after
 00548f40	NUISystem::CTextSlider	ChangeState	599	MC2_TSL_1: CTextSlider vtable 0x01248A8C slot 48 (0x01248B4C, CComponent::ChangeState(unsigned long)); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start
+00d9d650	NScript::CQ_HobbeToothContestScript	CheckToSeeIfWhisperHit	667	MC2_WHIS_1: spawned by CQ_HobbeToothWhisper::Init 0x00D9D4F0 (CSpawnedFunc1); Ego_r.pdb + FableWin.pdb; manifest gap of the previous row; extent = ret + int3 padding to the next start

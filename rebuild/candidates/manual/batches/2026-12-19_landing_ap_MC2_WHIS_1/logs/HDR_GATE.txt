@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp: gains SHARED_HEADER_AVAILABLE CGame (engine/CGame.h)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp: gains SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp: new local class CImp (no shared header)
+NOTE	rebuild/tests/00/d9/NScriptCQHobbeToothContestScript_CheckToSeeIfWhisperHit_00d9d650_test.cpp: new local class CScript (no shared header)

@@ -31289,3 +31289,4 @@ address	symbol	status	leaf_given
 00905690	?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?IsToLoadRangedWeapon@NCombatSequenceIsValidModules@@YI_NABVCThingCreatureBase@@0@Z
 00905c30	?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?OnStartContinueAiming@NCombatSequenceOnStartModules@@YIXAAVCThingCreatureBase@@0@Z
 00548f40	?ChangeState@CTextSlider@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CTextSlider@NUISystem@@UAEXK@Z
+00d9d650	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z

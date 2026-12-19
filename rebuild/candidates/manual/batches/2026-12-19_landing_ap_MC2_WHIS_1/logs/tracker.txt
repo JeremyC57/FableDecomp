@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00d9d650	agree_unverified	->	split_fixable	2	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

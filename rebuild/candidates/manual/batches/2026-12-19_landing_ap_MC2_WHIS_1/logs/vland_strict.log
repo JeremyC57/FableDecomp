@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d9d650   RELOCATION_MATCH PASS   CheckToSeeIfWhisperHit
+
+WINS: 1
+  00d9d650 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXVCScriptThing@@@Z
