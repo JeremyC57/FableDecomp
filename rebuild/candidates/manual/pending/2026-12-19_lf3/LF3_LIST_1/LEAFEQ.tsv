@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+0090b7d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ
+00936910	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ
+009c6730	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
+009c67d0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+00a16cb0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ

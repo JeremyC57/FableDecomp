@@ -1,0 +1,6 @@
+old	new	address	note
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@PAUDatagrammPacket@LHNetworkLib@@V?$allocator@PAUDatagrammPacket@LHNetworkLib@@@std@@@std@@QAE@XZ	0090b7d0	the self (respell_batch)
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@QAE@XZ	00936910	the self (respell_batch)
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ	009c6730	the self (respell_batch)
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ	009c67d0	the self (respell_batch)
+?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	??1?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ	00a16cb0	the self (respell_batch)
