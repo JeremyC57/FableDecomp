@@ -1,0 +1,3 @@
+?CanBeUsedFromDummy@CTCActionUse@@QBE_NXZ	007eabe0
+?IsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890
+?SetCurrentShop@CTCShoppingComponent@@QAEXPAVCThing@@@Z	005bc4cb

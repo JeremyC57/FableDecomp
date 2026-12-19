@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/77/CTCShop_OpenShoppingInterface_00773b20.cpp: new local class CTCInventoryBase (no shared header)

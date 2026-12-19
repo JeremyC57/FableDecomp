@@ -1,0 +1,6 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 839 landed candidate objects
+orphan check: symbol cache 839 hits, 0 compiled ($S/orphan_cache)
+  ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared

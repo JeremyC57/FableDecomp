@@ -1,0 +1,1 @@
+$S/land_cx1_CX1_PDBSELF_1/own_head/005bc4cb.obj $S/land_cx1_CX1_PDBSELF_1/own_head/0069fce0.obj $S/land_cx1_CX1_PDBSELF_1/own_head/006bf890.obj $S/land_cx1_CX1_PDBSELF_1/own_head/0072f9e0.obj $S/land_cx1_CX1_PDBSELF_1/own_head/00773b20.obj $S/land_cx1_CX1_PDBSELF_1/own_head/007eabe0.obj $S/land_cx1_CX1_PDBSELF_1/own_head/007eb110.obj

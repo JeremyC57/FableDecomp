@@ -1,3 +1,4 @@
+// Leaf: ?OpenShoppingInterface@CTCShop@@QAEXXZ
 // CTCShop::OpenShoppingInterface() -- tell the hero's shopping component which shop it is in, then queue game event 0x1a (open the shopping interface, payload 0xc) for the main player
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -6,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00773B20, 210 bytes (plain `ret`, /GS cookie 0x0139C8A8).
 // Callees: CTCBase::PeekComponent @ 0x00686D60 (CMainGameComponent +0x1c PPlayerManager, Ego_r.pdb), CPlayerManager::GetMainPlayer
 // const @ 0x00449960, CPlayer::GetPControlledCreature @ 0x00487DC0, the const-less interface LowerBound @ 0x0040F020, the interface 0x17
-// component's shop setter @ 0x005BC4CB (`mov [ecx+0B8h],arg ; ret 4`, named SetCurrentShop -- the manifest's
+// component's shop setter @ 0x005BC4CB (`mov [ecx+0B8h],arg ; ret 4`, earlier given a made-up shop-setter name -- the manifest's
 // CObservable::AddExclusiveObserver is propagated), CMemoryBuffer::Copy @ 0x009F1760, CTCBase::PeekPlayerManager const
 // @ 0x00686D50, CPlayerManager::GetMainPlayerNumber @ 0x00449700, CMainGameComponent::AddGameEvent @ 0x0041649C on
 // CMainGameComponent::Get() 0x013B86A0, __security_check_cookie @ 0x00BFE9F9.
@@ -41,9 +42,9 @@ class CThing { public:
     }
 };
 class CThingPlayerCreature : public CThing { };
-struct CTCShoppingComponent {                           // the hero's interface 0x17 component (an inventory TC)
-    void SetCurrentShop(CThing* shop);                  // 0x005BC4CB (+0xb8)
-};
+namespace NInventory { struct CTCInventoryBase {        // the hero's interface 0x17 component (an inventory TC)
+    void SetBuildingThing(CThing* thing);               // 0x005BC4CB (+0xb8)
+}; }
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;                             // 0x00487DC0
 };
@@ -91,11 +92,12 @@ class CTCShop : public CTCBase { public:
 void CTCShop::OpenShoppingInterface()
 {
     CThing* hero = PeekComponent().PPlayerManager->GetMainPlayer().GetPControlledCreature();
-    CTCShoppingComponent* shopping;
+    NInventory::CTCInventoryBase* shopping;
     if (hero && !(hero->m_flags91 & 1) && hero->GetInterface(0x17, (CTCBase**)&shopping))
-        shopping->SetCurrentShop(ParentThing);
+        shopping->SetBuildingThing(ParentThing);
     CGameEvent event(0x1a);
     event.AddULONG(0xc);
     event.Player = (signed char)PeekPlayerManager().GetMainPlayerNumber();
     CMainGameComponent::Get()->AddGameEvent(event);
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x005BC4CB is ?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z (Ego_r.pdb 0x0061F351 + FableWin.pdb 0x02368B5D; writes pBuildingThing +0xB8); the row's earlier made-up component class and setter names are in no PDB.

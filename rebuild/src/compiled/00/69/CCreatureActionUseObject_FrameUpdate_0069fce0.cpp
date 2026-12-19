@@ -1,4 +1,4 @@
-// CCreatureAction_UseObject::FrameUpdate() -- finish at once when the used thing is gone; while using the dummy point: keep the base FrameUpdate running until the creature has stopped moving/turning to it, then (with no proximity left and a usable CTCActionUse on the thing) snap the creature's physics to the dummy facing and position; finally the per-frame slot-4 and slot-3 virtuals
+// CCreatureAction_UseObject::FrameUpdate() -- finish at once when the used thing is gone; while using the dummy point: keep the base FrameUpdate running until the creature has stopped moving/turning to it, then (with no proximity left and a usable CTCActionUseBase on the thing) snap the creature's physics to the dummy facing and position; finally the per-frame slot-4 and slot-3 virtuals
 // Leaf: ?FrameUpdate@CCreatureAction_UseObject@@UAEXXZ
 // NF70 (round 7, land1117fu q10804): CCreatureActionBase::FrameUpdate is the protected virtual of Ego_r.pdb 0x0051A410 / FableWin.pdb
 //   0x01DB65E0 (?FrameUpdate@CCreatureActionBase@@MAEXXZ, base vtable 0x01259D24 slot 56 = 0x00694020); declared so in the row's local base
@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069FCE0, length 369 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PUsedThing +0xa8, PCreature +8), this object's virtual slots 4 (+0x10) and
 // 3 (+0x0c), CCreatureActionBase::FrameUpdate @ 0x00694020 (direct base call), CVectorMap::LowerBound (const instantiation) @ 0x004365B0
-// (inlined const GetTC 0xD = CTCActionUse, bit 13 of +0x20), CTCActionUse::CanBeUsedFromDummy @ 0x007EABE0 (manifest
+// (inlined const GetTC 0xD = CTCActionUseBase, bit 13 of +0x20), CTCActionUseBase::SnapsToActionPoint @ 0x007EABE0 (manifest
 // "CTCShotDefinitionBase::CanBeHitByMeleeStrike" is propagated), _CIfmod @ 0x00BFEB28, the physics component's virtual slots 66
 // (+0x108: facing fraction) and 30 (+0x78: position).
 // Globals: 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 1/(2pi) 0x01237F08, the double 1.0 0x01237F00.
@@ -15,7 +15,7 @@
 // +0xc0), DummyPos +0xcc, Proximity +0xd8, UsingDummy +0xdc, MovingToDummy +0xdd, TurningToDummy +0xde.
 // Shape: IS_THING_ALIVE on PUsedThing; UsingDummy is read as the member in both `if`s (one CSE'd load in al, two tests: VC7.1 does not thread the second);
 // `Proximity == 0.0f` is `fucompp ; test ah,44h ; jp`; the facing fraction is the DuckAndCover 0x008B6EE0 atan2/fmod wrap.
-// The CTCActionUse test reads the used thing ONCE (one GetPItem for both the presence bit and the lookup): a forceinline
+// The CTCActionUseBase test reads the used thing ONCE (one GetPItem for both the presence bit and the lookup): a forceinline
 // CanUseFromDummy(const CThing*) helper. The final SetPosition goes through a named creature local, so the physics
 // pointer loads straight into ecx. Both fix the this/&PUsedThing esi/edi assignment. The physics vtable has
 // SetFacingAngle at slot 66 (+0x108); the previous model declared one dummy slot too many.
@@ -38,12 +38,11 @@ class CTCPhysicsBase { public:
     virtual void SetFacingAngle(float fraction);   // slot 66 (+0x108)
 };
 
-struct CTCActionUse {                           // interface type 0xD
-    bool CanBeUsedFromDummy() const;            // 0x007EABE0
-};
+#define FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT
+#include "engine/CTCActionUseBase.h"                // interface type 0xD; bool SnapsToActionPoint() const 0x007EABE0 (the shared header, opt-in)
 FABLE_FORCEINLINE bool CanUseFromDummy(const CThing* thing)
 {
-    return thing->HasTC(TCI_ON_ACTION_USE) && ((const CTCActionUse*)&thing->GetTC(TCI_ON_ACTION_USE))->CanBeUsedFromDummy();
+    return thing->HasTC(TCI_ON_ACTION_USE) && ((const CTCActionUseBase*)&thing->GetTC(TCI_ON_ACTION_USE))->SnapsToActionPoint();
 }
 class CBaseObject;
 class CBaseObjectPointer;
@@ -113,3 +112,4 @@ void CCreatureAction_UseObject::FrameUpdate()
     FinishAction();
     UpdateMovement();
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x007EABE0 is ?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ (Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030: returns CActionUseDef::SnapToActionPoint); the interface 0xD component is modelled as its PDB base class, which declares the member. The row's earlier made-up names are in no PDB.

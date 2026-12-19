@@ -1,0 +1,3 @@
+# leaf ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCBuyableHouseDef@@@@QBEPBVCBuyableHouseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCBuyableHouseDef@@@@QBEPBVCBuyableHouseDef@@XZ

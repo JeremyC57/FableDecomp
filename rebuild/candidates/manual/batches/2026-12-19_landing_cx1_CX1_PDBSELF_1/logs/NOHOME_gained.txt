@@ -1,0 +1,4 @@
+006bf890	??C?$CDefPointer@$$CBVCBuyableHouseDef@@@@QBEPBVCBuyableHouseDef@@XZ	listed: unbooked, unreached
+006bf890	?Get@?$CDefPointer@$$CBVCBuyableHouseDef@@@@QBEPBVCBuyableHouseDef@@XZ	listed: unbooked, unreached
+007eabe0	??C?$CDefPointer@$$CBVCActionUseDef@@@@QBEPBVCActionUseDef@@XZ	listed: unbooked, unreached
+007eabe0	?Get@?$CDefPointer@$$CBVCActionUseDef@@@@QBEPBVCActionUseDef@@XZ	listed: unbooked, unreached

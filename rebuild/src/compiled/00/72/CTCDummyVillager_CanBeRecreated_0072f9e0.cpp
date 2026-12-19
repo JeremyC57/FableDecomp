@@ -1,10 +1,10 @@
 // CTCDummyVillager::CanBeRecreated() -- a dummy can be brought back only when respawnable, its village (if a village member) is not flagged, and neither its home nor its work building is a buyable house that the player owns or that starts empty (unless rented); a blocked house pushes the recreation day to at least today
-// Leaf: CanBeRecreated
+// Leaf: ?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072F9E0, 400 bytes (`ret`). Ego_r.pdb `?CanBeRecreated@CTCDummyVillager@@QAE_NXZ`.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (interfaces 0x23 village member, 0xd5 buyable house),
 // CTCVillageMember::GetPVillage @ 0x007EE540, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThingBuilding::
-// GetIsAvailableForResidency @ 0x0082E0E0, CTCBuyableHouse::IsInitiallyEmpty @ 0x006BF890 (byte twin label
+// GetIsAvailableForResidency @ 0x0082E0E0, CTCBuyableHouse::GetIsInitiallyEmpty @ 0x006BF890 (byte twin label
 // CTCShotDefinitionBase::CanBeHitByMeleeStrike: PDef->InitiallyEmpty), CTCBase::GetWorld @ 0x00686A70.
 // Layout: Ego_r.pdb CTCDummyVillager: HomeBuilding +0x10, WorkBuilding +0x20, DayToBeRecreated +0x40, Respawnable +0x48;
 // CTCBuyableHouse OwnedByPlayer +0x11, Rented +0x12; the village's flag byte +0xb3 (retail offset; PDB name not pinned).
@@ -31,7 +31,7 @@ class CTCBuyableHouse { public:                        // interface 0xd5
     unsigned char _pad00[0x11];
     bool          OwnedByPlayer;                // +0x11
     bool          Rented;                       // +0x12
-    bool IsInitiallyEmpty() const;              // 0x006BF890
+    bool GetIsInitiallyEmpty() const;              // 0x006BF890
 };
 class CBaseObject;
 struct CBaseIntelligentPointer {
@@ -90,7 +90,7 @@ bool CTCDummyVillager::CanBeRecreated()
             CTCBuyableHouse* house = ((CTCBuyableHouse*)&home->GetTC(TCI_BUYABLE_HOUSE));
             if (!HomeBuilding.GetPItem()->GetIsAvailableForResidency())
                 return false;
-            if ((house->OwnedByPlayer || house->IsInitiallyEmpty()) && !house->Rented) {
+            if ((house->OwnedByPlayer || house->GetIsInitiallyEmpty()) && !house->Rented) {
                 long today = GetWorld().Clock->Day;
                 DayToBeRecreated = Max(DayToBeRecreated, today);
                 return false;
@@ -101,7 +101,7 @@ bool CTCDummyVillager::CanBeRecreated()
         CThingBuilding* work = WorkBuilding.GetPItem();
         if (work->HasTC(TCI_BUYABLE_HOUSE)) {
             CTCBuyableHouse* house = ((CTCBuyableHouse*)&work->GetTC(TCI_BUYABLE_HOUSE));
-            if ((house->OwnedByPlayer || house->IsInitiallyEmpty()) && !house->Rented) {
+            if ((house->OwnedByPlayer || house->GetIsInitiallyEmpty()) && !house->Rented) {
                 long today = GetWorld().Clock->Day;
                 DayToBeRecreated = Max(DayToBeRecreated, today);
                 return false;
@@ -110,3 +110,4 @@ bool CTCDummyVillager::CanBeRecreated()
     }
     return true;
 }
+// Naming (CX1 link-first, 2026-12-19): callee 0x006BF890 is ?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ (Ego_r.pdb 0x006F7A30 + FableWin.pdb 0x024B30A0); the row's earlier member name without `Get` is in no PDB.

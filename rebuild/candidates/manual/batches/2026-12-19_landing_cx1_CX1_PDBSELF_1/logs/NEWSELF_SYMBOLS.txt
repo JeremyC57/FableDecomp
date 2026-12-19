@@ -1,0 +1,3 @@
+?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
+?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
+?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ

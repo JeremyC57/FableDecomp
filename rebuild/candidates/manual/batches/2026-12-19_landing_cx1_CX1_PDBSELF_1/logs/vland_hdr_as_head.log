@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0069fce0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0069fce0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0069fce0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069fce0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0069fce0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UseObject (engine/CCreatureAction_UseObject.h)
+0069fce0   RELOCATION_MATCH PASS   FrameUpdate
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0072f9e0   WARN SHARED_HEADER_AVAILABLE CTCDummyVillager (engine/CTCDummyVillager.h)
+0072f9e0   RELOCATION_MATCH PASS   CanBeRecreated
+00773b20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00773b20   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00773b20   WARN RELOC_NAME: ?Copy@CMemoryBuffer@@QAEXKPBX@Z -> 009f1760 labelled 'CGameEvent::AddData'
+00773b20   RELOCATION_MATCH PASS   OpenShoppingInterface
+
+WINS: 3
+  0069fce0 RELOCATION_MATCH CCreatureAction_UseObject::?FrameUpdate@CCreatureAction_UseObject@@UAEXXZ
+  0072f9e0 RELOCATION_MATCH CTCDummyVillager::?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
+  00773b20 RELOCATION_MATCH CTCShop::?OpenShoppingInterface@CTCShop@@QAEXXZ

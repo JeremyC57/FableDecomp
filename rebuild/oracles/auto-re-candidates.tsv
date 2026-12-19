@@ -4672,7 +4672,7 @@ address	name	length	bytes
 006620e0	CThingCreatureBase::GetDefHoverSlowSpeed	13	8b81e0000000d980a4000000c3
 00633be0	CPlayer::GetCurrentMode	13	8b81100200008b48048b4108c3
 00643be2	NPlayerGui::GFToScreen	13	8bc18b0a89088b4a04894804c3
-005bc4cb	_global::SetMember_dword0xb8_005bc4cb	13	8b4424048981b8000000c20400
+005bc4cb	NInventory::CTCInventoryBase::SetBuildingThing	13	8b4424048981b8000000c20400
 0066e799	NHeroInformationScreens::CManager::SelectScreenOfType	10	8b442404894128c20400
 006d64a0	CTCHeroExperience::GetExperienceSpentOnStat	13	8b41448b4c24048b0488c20400
 006d6510	CTCHeroExperience::GetStatExperience	13	8b41188b4c24048b0488c20400
@@ -6127,7 +6127,7 @@ address	name	length	bytes
 006d6830	CTCHeroExperience::ForceTrainableStatExperienceTo	23	8b44240885c08b5424048b49187d0233c0890491c20800
 006fedb0	CReactionFrequencyTraits_PeriodicFrequency::LogReaction	23	8a44240884c0568bf17408e8b0ead9ff89461c5ec20800
 007a4120	CCountedPointer<CTCWillLightning::CLightningBeam>::DeleteData	23	568bf185f6740ee844c6ffff56e88aa8450083c4045ec3
-007eabe0	_global::GetMember_dword0xc_derefbyte0x2c_007eabe0	7	8b410c8a402cc3
+007eabe0	CTCActionUseBase::SnapsToActionPoint	7	8b410c8a402cc3
 007f0890	CTCKrakenTentacle::OnDie	23	568bf1e808ffffff8bcee871ffffff8bce5ee93960e9ff
 007f3f00	CCountedPointer<CTCLightningNode::CLightningBranch>::DeleteData	23	568bf185f6740ee854e4ffff56e8aaaa400083c4045ec3
 007fc800	CTCKraken::EndAttackBeam	23	568bf1c7466403000000e861f0ffff8bce5ee9a9e9ffff
@@ -21127,7 +21127,7 @@ address	name	length	bytes
 0054ff80	NUISystem::CText::MakeUnavailableDynamically	8	c6818901000001c3
 00b0a130	NParticleEngine::CPSCSingleSprite::EnterTimelineEnd	8	c6819700000001c3
 006afe50	CTCPhysicsBase::IsPushableByHero	7	8b41388a4040c3
-006bf890	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b410c8a4026c3
+006bf890	CTCBuyableHouse::GetIsInitiallyEmpty	7	8b410c8a4026c3
 007022e0	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b410c8a4059c3
 00810ef0	NEntityEvents::CEventHitBase::IsFlourish	7	8b41088a401dc3
 00810f00	CTCShotDefinitionBase::CanBeHitByMeleeStrike	7	8b41088a401ac3

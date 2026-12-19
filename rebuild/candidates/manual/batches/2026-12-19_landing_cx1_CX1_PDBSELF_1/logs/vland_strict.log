@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005bc4cb   MATCH            PASS   SetBuildingThing
+006bf890   MATCH            PASS   GetIsInitiallyEmpty
+007eabe0   MATCH            PASS   SnapsToActionPoint
+007eb110   RELOCATION_MATCH PASS   OnActionUse
+
+WINS: 4
+  005bc4cb MATCH _global::?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
+  006bf890 MATCH CTCShotDefinitionBase::?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
+  007eabe0 MATCH _global::?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ
+  007eb110 RELOCATION_MATCH CTCActionUsePickUp::?OnActionUse@CTCActionUsePickUp@@UAEXAAVCThing@@@Z

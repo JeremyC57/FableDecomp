@@ -5651,7 +5651,7 @@ address	symbol	status	leaf_given
 005bc450	?IsSameItemTypeAsDefIndex@CItem_Methods@@QAE_NJ@Z	MATCH	IsSameItemTypeAsDefIndex
 005bc499	?RemoveItemFromInventory@CTCInventoryBase@NInventory@@IAEXAAVCThing@@@Z	MATCH	RemoveItemFromInventory@CTCInventoryBase
 005bc4c0	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z	MATCH	?OnItemHighlighted@CTCInventoryBase@NInventory@@UAEXJ@Z
-005bc4cb	?AddExclusiveObserver@@YIXPAUS@@PAX1@Z	MATCH	AddExclusiveObserver
+005bc4cb	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	MATCH	?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z
 005bc4df	?SetCanItemBeUsed@CTCInventoryBase_Retail@@QAEXJ@Z	RELOCATION_MATCH	SetCanItemBeUsed
 005bc501	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	MATCH	GetCanItemBeQuickAssigned
 005bc505	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z	RELOCATION_MATCH	?SetCanItemBeQuickAssigned@CTCInventoryBase@NInventory@@IAEXJ@Z
@@ -8194,7 +8194,7 @@ address	symbol	status	leaf_given
 006bf7b0	?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ	RELOCATION_MATCH	?ForceCheckIfWeNeedToCreateAnything@CTCBuyableHouse@@AAEXXZ
 006bf810	?GetRentsDue@CTCBuyableHouse@@QBEJXZ	RELOCATION_MATCH	GetRentsDue
 006bf860	?MovedInNotification@CTCBuyableHouse@@QAEXJ@Z	MATCH	MovedInNotification
-006bf890	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	MATCH	CanBeHitByMeleeStrike
+006bf890	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	MATCH	?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ
 006bf920	?GetPriceForNextDressLevel@CTCBuyableHouse@@QBEJXZ	MATCH	GetPriceForNextDressLevel
 006bf9e0	?OnCreate@CTCBuyableHouse@@UAEXXZ	RELOCATION_MATCH	OnCreate
 006bfb10	?IsHouseBeingUsed@CTCBuyableHouse_Model@@QBE_N_N@Z	RELOCATION_MATCH	IsHouseBeingUsed
@@ -11353,7 +11353,7 @@ address	symbol	status	leaf_given
 007ea2d0	?CTCTargeted_GetNumTargetPoints@@YIJPAVCTCTargeted@@@Z	RELOCATION_MATCH	GetNumTargetPoints
 007ea490	?GetTargetPoint@CTCTargeted@@QBE?AVC3DVector@@JM@Z	RELOCATION_MATCH	GetTargetPoint
 007ea510	?OnCreate@CTCTargeted@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCTargeted@@UAEXXZ
-007eabe0	?CanBeHitByMeleeStrike@@YI_NPAUCTCShotDefinitionBase@@@Z	MATCH	CanBeHitByMeleeStrike
+007eabe0	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	MATCH	?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ
 007eacb0	?IsThisTheft@CTCActionUseBase@@QBE_NXZ	RELOCATION_MATCH	IsThisTheft
 007eaf00	?DestroyMembers@CCreatureAction_007eaf00@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 007eaf20	?OnCreate@CTCActionUseTorch@@UAEXXZ	RELOCATION_MATCH	OnCreate

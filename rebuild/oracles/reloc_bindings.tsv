@@ -6313,7 +6313,6 @@ __imp__UpdateWindow@4	01440384	009a64b0
 ?GetAllMorphsOfType@CTextureMorphs@@QBE_NW4EHeroMorphType@@PAUCTextureMorphEntryVector@@@Z	0081b0a0	0071dbd0
 ?_M_insert_overflow@CTextureLayerMap@@QAEXPAUCTextureLayerPair@@ABU2@ABU__false_type@@K_N@Z	00721060	0071dbd0
 ?GetIsAvailableForResidency@CThingBuilding@@QAE_NXZ	0082e0e0	0072f9e0
-?IsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890	0072f9e0
 ?UpdateParticleExperience@CTCHeroCentreDoorMarker@@QAEXXZ	0077f970	0077fb00
 ?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5920	007849c0
 ??0CDiceRuleSet@@QAE@J@Z	00c194f0	00c14e40
@@ -12748,7 +12747,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DrawPreparePrimitivesForRendering@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	004be4e0	00771230
 ?GetPFaction@CFactionManager@@QBEPAVCFaction@@ABVCCharString@@@Z	006b93d0	00771540
 ?IsAlliedWithFaction@CTCEnemy@@QBE_NPBVCFaction@@@Z	0076c7f0	00771540
-?SetCurrentShop@CTCShoppingComponent@@QAEXPAVCThing@@@Z	005bc4cb	00773b20
 ?RemoveShopper@CTCShop@@QAEXPAVCThingCreatureBase@@@Z	00772120	00773dc0
 ?HandleMoveHeroToRegionGameEvent@CWorld@@QAEXABVCGameEvent@@@Z	0049eaf0	00779080
 ?GetDisplayName@CTCDRegionExit@@QBEABVCCharString@@XZ	00779260	007796b0
@@ -30209,7 +30207,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?GetActionAnimSetList@@YIXPAUCAnimSetVector@@PAVCThingCreatureBase@@J@Z	00693140	00693250
 ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	0069ce80	0069a8b0
 ?SetCameraManagerDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerDef@@@@@Z	0069a850	0069a8b0
-?CanBeUsedFromDummy@CTCActionUse@@QBE_NXZ	007eabe0	0069fce0
 ?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60	0072dd60
 ?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z	0073a8e0	0073ae10
 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC3DVector@@2_N333@Z	00789238	007e2600
@@ -46150,3 +46147,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetTargetingRangeForTarget@?A0x988dcc5c@@YIMABVCThing@@0PBV2@@Z	00802b60	008090e0
 ?GetThingDoingDamageFromCreatureAndEventName@?A0x5be7a080@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	00859040	00859a70
 ?AddCombinationIdles@?A0x43d6e4f1@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	008619c0	00862ec0
+?SetBuildingThing@CTCInventoryBase@NInventory@@QAEXPAVCThing@@@Z	005bc4cb	005bc4cb
+?SnapsToActionPoint@CTCActionUseBase@@QBE_NXZ	007eabe0	0069fce0
+?GetIsInitiallyEmpty@CTCBuyableHouse@@QBE_NXZ	006bf890	006bf890
