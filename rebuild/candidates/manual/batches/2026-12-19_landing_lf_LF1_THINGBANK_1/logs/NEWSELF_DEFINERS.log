@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 6907 landed candidate objects
+orphan check: symbol cache 6907 hits, 0 compiled ($S/orphan_cache)
+  ?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ: 11 landed objects define or reference it, 11 not cleared
+  ?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ: 1 landed objects define or reference it, 1 not cleared

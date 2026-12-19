@@ -1,16 +1,26 @@
-class CMeshDataBank;
-// Leaf: GetMeshBank
-// Naming wave 18: the global stand-in g_animRoot (0x013B8A1C) is the private static CThing::PCurrentThingManager, read through the inline
-//   static accessor GetPCurrentThingManager() as retail code outside CThing does (name-only: the bytes are unchanged).
-struct SubObj { char pad0[0x10]; CMeshDataBank* bank; };
-class CThingManager { public: char pad0[0x1c]; SubObj* sub; };
-class CThingManager;
+// CThing::GetSampleBank() const -- the main game component's sample bank, through the current thing manager.
+// Leaf: ?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004C7A80, 12 bytes: `mov eax,[0x13b8a1c] ; mov ecx,[eax+1Ch] ; mov eax,[ecx+10h] ; ret`
+//   (PCurrentThingManager->Component.PSampleBank; `this` unused). CThingManager::PeekComponent and CMainGameComponent::GetSampleBank are
+//   the shared headers' inline accessors (FableWin.pdb / Ego_r.pdb, inline in retail).
+// Name evidence: Ego_r.pdb + FableWin.pdb ?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ; engine/CThing.h declares it (FABLE_RETAIL_CTHING_MOREACCESS)
+//   and 8 landed callers bind it. Was the stand-in `CAnimateThing_GetMeshBank` (a made-up global view).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHINGMANAGER_THINGTYPEFLAGS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CThing.h"
-class CAnimateThing;
-CMeshDataBank* __fastcall CAnimateThing_GetMeshBank(CAnimateThing* self)
+#include "engine/CThingManager.h"
+#include "engine/CMainGameComponent.h"
+CASoundBank& CThing::GetSampleBank() const
 {
-    (void)self;
-    return CThing::GetPCurrentThingManager()->sub->bank;
+    return PCurrentThingManager->PeekComponent().GetSampleBank();
 }

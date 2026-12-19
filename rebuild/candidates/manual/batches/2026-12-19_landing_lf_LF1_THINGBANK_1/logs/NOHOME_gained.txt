@@ -1,0 +1,5 @@
+004c7a80	?GetSampleBank@CMainGameComponent@@QBEAAVCASoundBank@@XZ	listed: unbooked, unreached
+004c7a80	?PeekComponent@CThingManager@@QBEABVCMainGameComponent@@XZ	listed: unbooked, unreached
+004c7d90	??D?$CCountedPointer@VCGraphicDataBank@@@@QBEAAVCGraphicDataBank@@XZ	listed: unbooked, unreached
+004c7d90	?PeekComponent@CThingManager@@QBEABVCMainGameComponent@@XZ	listed: unbooked, unreached
+004c7d90	?PeekEngineGraphics@CMainGameComponent@@QBEABVCGraphicDataBank@@XZ	listed: unbooked, unreached

@@ -1,0 +1,1 @@
+004c7d90.obj : error LNK2005: "class CMeshDataBank * __fastcall CAnimateThing_GetMeshBank(class CAnimateThing *)" (?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z) already defined in 004c7a80.obj

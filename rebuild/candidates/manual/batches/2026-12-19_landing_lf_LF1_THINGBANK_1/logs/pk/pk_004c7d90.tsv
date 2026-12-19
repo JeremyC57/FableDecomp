@@ -1,0 +1,4 @@
+# leaf ?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekComponent@CThingManager@@QBEABVCMainGameComponent@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCGraphicDataBank@@@@QBEAAVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekEngineGraphics@CMainGameComponent@@QBEABVCGraphicDataBank@@XZ

@@ -1,0 +1,2 @@
+?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
+?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ

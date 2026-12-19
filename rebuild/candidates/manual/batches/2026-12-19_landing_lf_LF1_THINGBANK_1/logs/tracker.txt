@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	004c7a80	split_fixable	->	agree_pdb	1	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
+MOVE	004c7d90	split_fixable	->	agree_pdb	1	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

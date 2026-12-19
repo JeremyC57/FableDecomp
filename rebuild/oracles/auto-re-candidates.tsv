@@ -162,7 +162,7 @@ address	name	length	bytes
 008fcff0	CAIStateGroupBase::PeekWorldMap	14	8b41048b481c8b49248b11ff6234
 0050e690	NBalverineCombat::SetLungedThisFrame	15	568bf1e87e046f0099f7fe5e8bc2c3
 004c79a0	CAnimateThing::GetMeshBank	15	a11c8a3b018b48208b81d0000000c3
-004c7d90	CAnimateThing::GetMeshBank	15	a11c8a3b018b481c8b81c8610100c3
+004c7d90	CThing::PeekGraphicBank	15	a11c8a3b018b481c8b81c8610100c3
 00cb13a0	CBaseList::GetI	17	8b44240485c07503c204008b4008c20400
 004c7930	CThing::IsLevelLess	18	8b497032c085c97408f64141087402b001c3
 0057a89d	CTCHeroStats::GetMaxDrunkenness	18	e82ec110008b80dc000000d980a4000000c3

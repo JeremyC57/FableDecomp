@@ -1,0 +1,3 @@
+# leaf ?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekComponent@CThingManager@@QBEABVCMainGameComponent@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSampleBank@CMainGameComponent@@QBEAAVCASoundBank@@XZ

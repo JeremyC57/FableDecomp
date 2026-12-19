@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004c7a80   RELOCATION_MATCH PASS   GetSampleBank
+004c7d90   RELOCATION_MATCH PASS   PeekGraphicBank
+
+WINS: 2
+  004c7a80 RELOCATION_MATCH CThing::?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
+  004c7d90 RELOCATION_MATCH CAnimateThing::?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ

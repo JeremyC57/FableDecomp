@@ -2660,7 +2660,7 @@ address	symbol	status	leaf_given
 004c78f0	?IsRenderedThisFrame@CThing@@QBE_NXZ	MATCH	?IsRenderedThisFrame@CThing@@QBE_NXZ
 004c7930	?CThing_IsLevelLess@@YI_NPBVCThing@@@Z	MATCH	IsLevelLess
 004c7950	?GetPhysPos@CThing@@QBE?AVC3DVector@@XZ	MATCH	GetPhysPos
-004c7a80	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	RELOCATION_MATCH	GetMeshBank
+004c7a80	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ	RELOCATION_MATCH	?GetSampleBank@CThing@@QBEAAVCASoundBank@@XZ
 004c7aa0	?GetWorld@CThing@@IAEAAVCWorld@@XZ	RELOCATION_MATCH	?GetWorld@CThing@@IAEAAVCWorld@@XZ
 004c7ac0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	?AddToRenderList@CThing@@QAEXXZ
 004c7bd0	?IsForceNoSerialise@CThing@@QBE_NXZ	MATCH	?IsForceNoSerialise@CThing@@QBE_NXZ
@@ -31514,3 +31514,4 @@ address	symbol	status	leaf_given
 0065d2df	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@SIXPAX@Z
 00658301	??0CVillageTaskBase@@QAE@XZ	RELOCATION_MATCH	??0CVillageTaskBase@@QAE@XZ
 0056a860	?RequestActivate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?RequestActivate@CTCBoastUI@@QAEXXZ
+004c7d90	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ	RELOCATION_MATCH	?PeekGraphicBank@CThing@@QBEPBVCGraphicDataBank@@XZ
