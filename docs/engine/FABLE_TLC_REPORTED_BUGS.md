@@ -356,6 +356,15 @@ the row that reproduces it.
     (`rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCSkillApprentice_Main_00d4c720.cpp`, kit MC2_SA_1, 2026-12-19).
   - In-game check still to do: watch both counters while beating the best score in the Heroes' Guild skill test.
 
+- [ ] **Arena final battle: Whisper's FIGHTING_HERO line can never play** — `Confirmed` (code)
+  - Where: `NScript::CQ_ArenaScript::CWhisperAlly::Main` (retail 0x00F22D80), the final-battle dialogue choice at retail 0x00F24958.
+  - What happens: the FIGHTING_HERO line sits in the `else` of a `GetTime() <= 5` test, and then tests `GetTime() <= 0` itself. Any time that
+    reaches that branch is above 5, so the second test is always false and the line is never said. Expected: Whisper says the line when the
+    timer has run out and she was neither hit nor hitting.
+  - Evidence: the FableWin debug donor has the same shape, and the row only byte-matches when written this way
+    (`rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp`, kit MC2_WHAL_1, 2026-12-19).
+  - In-game check still to do: let the final arena battle timer run out without Whisper hitting or being hit and listen for the line.
+
 ---
 
 ## Recommended Initial Investigation Milestone
