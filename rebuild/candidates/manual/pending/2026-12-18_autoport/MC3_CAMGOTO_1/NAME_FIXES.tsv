@@ -1,0 +1,3 @@
+address	landed_spelling	proven_spelling	binder	note
+0084fd10	?Get@T@@QAEHXZ	?GetType@CPhysicsTargetModelGoTo@NCameraModes@@UBE?AW4ESubComponentType@2@XZ	0084fcf0 (vftable 0x01275918 slot 2)	FableWin; slot 2 of the CPhysicsTargetModelGoTo and both CPhysicsLeaf vftables
+0084fbf0	?Hook@T@@QAEXXZ	?Reset@CSubComponentBase@NCameraModes@@UAEXXZ	0084fcf0 (vftable 0x012758F4 slot 1)	FableWin; slot 1 of the CSubComponentBase vftable

@@ -1,0 +1,3 @@
+start	length	name	evidence
+0084fcf0	25	NCameraModes::CPhysicsTargetModelGoTo::CPhysicsTargetModelGoTo	MC3_CAMGOTO_1: 25 bytes to the ret 8, then int3 padding to 0x0084FD10
+008500b0	31	NCameraModes::CPhysicsTargetModelGoTo::scalardeletingdestructor	MC3_CAMGOTO_1: 31 bytes to the ret 4, then int3 padding
