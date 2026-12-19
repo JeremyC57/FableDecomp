@@ -1,0 +1,6 @@
+?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z

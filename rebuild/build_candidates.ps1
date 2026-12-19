@@ -415630,6 +415630,48 @@ $catalog = @(
         TestSource = '00/b1/NParticleEngineCPSCEmitterGeneric_InterpolateTo_00b122c0_test.cpp'
         PassPattern = '00b122c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0065d263'
+        Module = 'CCountedPointer<CVillageTaskPickCrops>'
+        Source = '00/65/CCountedPointer_DeleteData_0065d263.cpp'
+        TestSource = '00/65/CCountedPointer_DeleteData_0065d263_test.cpp'
+        PassPattern = '0065d263_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0065d290'
+        Module = 'CCountedPointer<CVillageTaskTorch>'
+        Source = '00/65/CCountedPointer_DeleteData_0065d290.cpp'
+        TestSource = '00/65/CCountedPointer_DeleteData_0065d290_test.cpp'
+        PassPattern = '0065d290_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0065d29b'
+        Module = 'CCountedPointer<CVillageTaskHorn>'
+        Source = '00/65/CCountedPointer_DeleteData_0065d29b.cpp'
+        TestSource = '00/65/CCountedPointer_DeleteData_0065d29b_test.cpp'
+        PassPattern = '0065d29b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00736df0'
+        Module = 'CCountedPointer<CCombatAbilityData>'
+        Source = '00/73/CCountedPointer_DeleteData_00736df0.cpp'
+        TestSource = '00/73/CCountedPointer_DeleteData_00736df0_test.cpp'
+        PassPattern = '00736df0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b2de90'
+        Module = 'CCountedPointer<CGraphicBankStateBlock>'
+        Source = '00/b2/CCountedPointer_DeleteData_00b2de90.cpp'
+        TestSource = '00/b2/CCountedPointer_DeleteData_00b2de90_test.cpp'
+        PassPattern = '00b2de90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ba7990'
+        Module = 'CCountedPointer<CEngineSimulationBase>'
+        Source = '00/ba/CCountedPointer_DeleteData_00ba7990.cpp'
+        TestSource = '00/ba/CCountedPointer_DeleteData_00ba7990_test.cpp'
+        PassPattern = '00ba7990_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

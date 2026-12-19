@@ -1570,9 +1570,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Release58@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	006610a3	0065be32
 ?Release5c@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	006610b5	0065be32
 ?RemoveCrimeIfApologisable@CTCVillage@@QAEXJ@Z	0065c1fc	0065ce56
-?Destroy_0065d263@@YIXPAX@Z	0065d263	0065e1db
-?Destroy_0065d290@@YIXPAX@Z	0065d290	0065e25a
-?Destroy_0065d29b@@YIXPAX@Z	0065d29b	0065e29d
 ?FableUmove_construct_0065e5a4@@YGXPAUFableUmoveElem_0065e5a4@@PAD@Z	0065d9ee	0065e5a4
 ??0CVillageTask@@QAE@XZ	0099a380	0065ee66
 ??_7CIntelligentPointerConstThing@@6B@	01237f1c	0065ee66
@@ -2008,7 +2005,6 @@ __CIfmod	00bfeb28	006f99b0
 ?GetCombatAbilityData@CTCCombat@@AAE_NAAUCCombatAbilityIterator@@W4ECombatAbilityInterfaceType@@@Z	00733620	00733750
 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	0073aba0	007338a0
 ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	00734320
-?Destroy_00736df0@@YIXPAX@Z	00736df0	007374f0
 ??0CRetailSet_EWeaponClass@@QAE@ABU0@@Z	00738dc0	00739760
 ??_7CCombatAbilityBlockingData_Retail@@6B@	01232dec	00739760
 ?Erase@CRetailTree_erase00738eb0@@QAEXPAUnode@1@@Z	00738eb0	00739910
@@ -4145,7 +4141,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?FrameEnd@CGraphicDataBank@@QAEXXZ	009fd660	00b2b820
 ?FrameEnd@CResourceBank@@QAEXXZ	009fc430	00b2b820
 ?FrameEnd@CTextureManager@@QAEXXZ	00a698b0	00b2b820
-?Destroy_00b2de90@@YIXPAX@Z	00b2de90	00b2e340
 ??0CRetailVector_00b2ef70@@QAE@ABU0@@Z	005bb346	00b2ef70
 ?Erase@CRetailTree_erase00b2ef20@@QAEXPAUnode@1@@Z	00b2ef20	00b2f1f0
 ?h_b2fac0@@YGXPAUOF@@@Z	00b2f8e0	00b2fac0
@@ -43046,7 +43041,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Copy_004611f5@SubDef@@QAEXPBX@Z	004611f5	004611d6
 ?CountedDestroy@@YIXPAX@Z	00668610	0097df60
 ?CountedDestroy_00a5fb70@@YIXPAX@Z	00a5fb70	00a5fc30
-?CountedDestroy_00ba7990@@YIXPAX@Z	00ba7990	00ba7cf0
 ?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z	007fd4b0	008f5490
 ?CurrentSetting@X_00c3f110@@3IA	0139ca04	00c3f110
 ?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z	00aecca0	00aeccc0
@@ -46160,3 +46154,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7CLostTraderBrother@CV_LostTraderScript@NScript@@6B@	012ee034	00ea4ff0
 ??_7CTalkingTrader2@CV_SickChildScript@NScript@@6B@	012f2348	00ecc960
 ??_7CManWithDoorName@CV_SingingStonesScript@NScript@@6B@	012f2c98	00ed16e0
+?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z	0065d263	0065e1db
+?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z	0065d290	0065e25a
+?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z	0065d29b	0065e29d
+?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z	00736df0	007374f0
+?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z	00b2de90	00b2e340
+?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z	00ba7990	00ba7cf0

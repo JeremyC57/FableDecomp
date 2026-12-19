@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/65/CCountedPointer_DeleteData_0065d263_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/65/CCountedPointer_DeleteData_0065d290_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/65/CCountedPointer_DeleteData_0065d29b_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/73/CCountedPointer_DeleteData_00736df0_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/b2/CCountedPointer_DeleteData_00b2de90_test.cpp: new local class T (no shared header)
+NOTE	rebuild/tests/00/ba/CCountedPointer_DeleteData_00ba7990_test.cpp: new local class T (no shared header)

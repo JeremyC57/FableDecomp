@@ -1,0 +1,32 @@
+addr       parity           behav  name
+0065d263   MATCH            PASS   DeleteData
+0065d290   MATCH            PASS   DeleteData
+0065d29b   MATCH            PASS   DeleteData
+00736df0   MATCH            PASS   DeleteData
+00b2de90   MATCH            PASS   DeleteData
+00ba7990   MATCH            PASS   DeleteData
+0065e1db   WARN STANDIN_LEAF ??0CCountedPointer_0065d263@@QAE@PAX@Z (catalog CCountedPointer<class CVillageTaskPickCrops>::CCountedPointer; address-only name)
+0065e1db   RELOCATION_MATCH PASS   CCountedPointer
+0065e25a   WARN STANDIN_LEAF ??0CCountedPointer_0065d290@@QAE@PAX@Z (catalog CCountedPointer<CVillageTaskTorch>::CCountedPointer; address-only name)
+0065e25a   RELOCATION_MATCH PASS   CCountedPointer
+0065e29d   WARN STANDIN_LEAF ??0CCountedPointer_0065d29b@@QAE@PAX@Z (catalog CCountedPointer<CVillageTaskHorn>::CCountedPointer; address-only name)
+0065e29d   RELOCATION_MATCH PASS   CCountedPointer
+007374f0   WARN STANDIN_LEAF ??0CCountedPointer_00736df0@@QAE@PAX@Z (catalog CCountedPointer<CCombatAbilityData>::CCountedPointer; address-only name)
+007374f0   RELOCATION_MATCH PASS   CCountedPointer
+00b2e340   RELOCATION_MATCH PASS   CCountedPointer_00b2de90
+00ba7cf0   WARN STANDIN_LEAF ??0CCountedPointer_00ba7cf0@@QAE@PAUCObject@@@Z (catalog _unattributed::CCountedPointer_00ba7cf0; address-only name)
+00ba7cf0   RELOCATION_MATCH PASS   CCountedPointer_00ba7cf0
+
+WINS: 12
+  0065d263 MATCH CCountedPointer<CVillageTaskPickCrops>::?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z
+  0065d290 MATCH CCountedPointer<CVillageTaskTorch>::?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z
+  0065d29b MATCH CCountedPointer<CVillageTaskHorn>::?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z
+  00736df0 MATCH CCountedPointer<CCombatAbilityData>::?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z
+  00b2de90 MATCH CCountedPointer<CGraphicBankStateBlock>::?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z
+  00ba7990 MATCH CCountedPointer<CEngineSimulationBase>::?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z
+  0065e1db RELOCATION_MATCH CCountedPointer_0065d263::??0CCountedPointer_0065d263@@QAE@PAX@Z
+  0065e25a RELOCATION_MATCH CCountedPointer<CVillageTaskTorch>::??0CCountedPointer_0065d290@@QAE@PAX@Z
+  0065e29d RELOCATION_MATCH CCountedPointer<CVillageTaskHorn>::??0CCountedPointer_0065d29b@@QAE@PAX@Z
+  007374f0 RELOCATION_MATCH CCountedPointer<CCombatAbilityData>::??0CCountedPointer_00736df0@@QAE@PAX@Z
+  00b2e340 RELOCATION_MATCH CCountedPointer_00b2de90::??0CCountedPointer_00b2de90@@QAE@PAX@Z
+  00ba7cf0 RELOCATION_MATCH _unattributed::??0CCountedPointer_00ba7cf0@@QAE@PAUCObject@@@Z

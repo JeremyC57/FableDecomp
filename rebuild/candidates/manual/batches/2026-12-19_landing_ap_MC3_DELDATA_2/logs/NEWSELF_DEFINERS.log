@@ -1,0 +1,9 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 18671 landed candidate objects
+orphan check: symbol cache 18670 hits, 1 compiled ($S/orphan_cache)
+  ?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z: 0 landed objects define or reference it, 0 not cleared

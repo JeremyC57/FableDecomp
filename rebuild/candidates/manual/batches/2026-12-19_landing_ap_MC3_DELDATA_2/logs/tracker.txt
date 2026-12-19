@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	0065d263	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z
+MOVE	0065d290	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCVillageTaskTorch@@@@SIXPAX@Z
+MOVE	0065d29b	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z
+MOVE	00736df0	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z
+MOVE	00b2de90	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z
+MOVE	00ba7990	standin	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

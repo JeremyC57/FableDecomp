@@ -58796,3 +58796,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ed39a0	NScript::CV_SingingStonesScript::Alloc	NScript::CV_SingingStonesScript	unknown	undefined	0		0			discovered	function_partition							
 00b11c70	NParticleEngine::CPSCEmitterGeneric::Update	NParticleEngine::CPSCEmitterGeneric	unknown	undefined	0		0			discovered	function_partition							
 00b122c0	NParticleEngine::CPSCEmitterGeneric::InterpolateTo	NParticleEngine::CPSCEmitterGeneric	unknown	undefined	0		0			discovered	function_partition							
+0065d263	CCountedPointer<CVillageTaskPickCrops>::DeleteData	CCountedPointer<CVillageTaskPickCrops>	unknown	undefined	0		0			discovered	function_partition							
+0065d290	CCountedPointer<CVillageTaskTorch>::DeleteData	CCountedPointer<CVillageTaskTorch>	unknown	undefined	0		0			discovered	function_partition							
+0065d29b	CCountedPointer<CVillageTaskHorn>::DeleteData	CCountedPointer<CVillageTaskHorn>	unknown	undefined	0		0			discovered	function_partition							
+00736df0	CCountedPointer<CCombatAbilityData>::DeleteData	CCountedPointer<CCombatAbilityData>	unknown	undefined	0		0			discovered	function_partition							
+00b2de90	CCountedPointer<CGraphicBankStateBlock>::DeleteData	CCountedPointer<CGraphicBankStateBlock>	unknown	undefined	0		0			discovered	function_partition							
+00ba7990	CCountedPointer<CEngineSimulationBase>::DeleteData	CCountedPointer<CEngineSimulationBase>	unknown	undefined	0		0			discovered	function_partition							

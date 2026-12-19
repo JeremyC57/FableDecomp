@@ -1,3 +1,4 @@
+// Leaf: ??0CCountedPointer_00ba7cf0@@QAE@PAUCObject@@@Z
 // CCountedPointer_00ba7cf0::CCountedPointer_00ba7cf0(T*) -- store the object; when non-null allocate the 12-byte count block (count 1, destroy routine @ 0x00BA7990, the object re-read from the member), else null the block
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA7CF0, oracle length 78 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -19,10 +20,15 @@ struct SCountBlock {
     SCountBlock(void* object);
 };
 
-void __fastcall CountedDestroy_00ba7990(void* object);   // 0x00BA7990
+// Naming (MC3_DELDATA_2): the count block's deleter 0x00BA7990 binds its PDB spelling ?DeleteData@?$CCountedPointer@VCEngineSimulationBase@@@@SIXPAX@Z (now a landed row),
+//   declared by the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY (only its address is stored here, T is only
+//   declared); was the free stand-in ?CountedDestroy_00ba7990@@YIXPAX@Z. Same pattern as the landed 0x0065E198. Object otherwise unchanged.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
+class CEngineSimulationBase;
 
 inline SCountBlock::SCountBlock(void* object)
-    : m_references(1), m_pfnDestroy(CountedDestroy_00ba7990), m_pObject(object)
+    : m_references(1), m_pfnDestroy(&CCountedPointer<CEngineSimulationBase>::DeleteData), m_pObject(object)
 {
 }
 

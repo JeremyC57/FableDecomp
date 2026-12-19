@@ -1,0 +1,4 @@
+SAME	0x0065D263 new self (pickany) v 0x0065B854 (pickany): ?DeleteData@?$CCountedPointer@VCVillageTaskPickCrops@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x0065D29B new self (pickany) v 0x0065BE6C (pickany): ?DeleteData@?$CCountedPointer@VCVillageTaskHorn@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00736DF0 new self (pickany) v 0x007355F0 (pickany): ?DeleteData@?$CCountedPointer@VCCombatAbilityData@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
+SAME	0x00B2DE90 new self (pickany) v 0x00B2D330 (pickany): ?DeleteData@?$CCountedPointer@VCGraphicBankStateBlock@@@@SIXPAX@Z [comdat_cmp IDENTICAL]
