@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0087e840   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 1
+  0087e840 RELOCATION_MATCH CCreatureAction_StabbedToDeath::?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ

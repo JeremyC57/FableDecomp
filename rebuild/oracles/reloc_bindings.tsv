@@ -43224,7 +43224,7 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?FindMaxThemeZInCell@CWorldMap@@IBEMPBVC3DVector@@@Z	0063b7f0	0063db30
 ?FindThemeCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z	0063d4a0	0063db30
 ?FindThingInListImpl_0076d760@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@ABUCIteratorTag@@@Z	0076d760	0076d850
-?FinishAction@Base@@UAEXXZ	00694430	0087e840
+?FinishAction@Base@@UAEXXZ	00694430	008ed830
 ?ForceAbilityLevelTo@CTCInventoryAbilities_Retail@@QAEXJJ@Z	005eef84	005f3eca
 ?FrameUpdate@CCard@@QAEXABVC3DVector@@ABVCRightHandedSet@@@Z	008f06f0	008f1d40
 ?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670
@@ -46332,3 +46332,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@VCCharString@@U?$pair@JVCDateAndTime@@@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@QAE@XZ	00720e80	00720e80
 ?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	00466c8e	00466beb
 ?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046ba4b	0046b9b0
+?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	0087e840	0087e840

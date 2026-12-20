@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 6 landed candidate objects
+orphan check: symbol cache 6 hits, 0 compiled ($S/orphan_cache)
+  ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared

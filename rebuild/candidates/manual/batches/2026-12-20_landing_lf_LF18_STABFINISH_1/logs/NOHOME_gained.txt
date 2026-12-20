@@ -1,0 +1,2 @@
+0087e840	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
+0087e840	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	listed: unbooked, unreached
