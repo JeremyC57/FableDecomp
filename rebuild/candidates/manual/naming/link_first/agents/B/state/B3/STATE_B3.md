@@ -82,3 +82,32 @@ Re-check at HEAD 0da6dfa284: 85 rows -> 4 agree_pdb (done earlier), 29 already i
   descriptive names). 0098ccc0 (binder 0098b420 AllocateLights: local CLight/CLightVector/C4DVectorVector models with strong same-TU ctor + __copy
   0x0098C2F0 stand-ins; needs CShaderRenderManager header port + real vector<CLightInfo>, callees 0098CF70 / 0098D360 too). Both are multi-row units.
 - B3c stopping (context). W clean at 4133d56178 (gate reset).
+
+## B3d (from ~18:20Z)
+- Held checks at 130061d2f2 / 45f5555801: B_WAITMSG_2 not in SHIPPED.tsv; TRACKROUGH headers not on the tip (k13, k10, 0x00978250 still held).
+- 0x0098CCC0 family (binder 0x0098B420 AllocateLights) BLOCKED: 0x0098C2F0 is in CX1_owned.txt (pause); porting the binder changes that
+  row's binding. Take when CX1 releases it.
+- k15 B_BANKFILLINSERT_1 PASS (gated 45f5555801, stale 0), handed back REVIEW. NOTE: 0x009D3A20 is NOT vector<pair<ulong,CSoundPair>>: its
+  only caller is the proven vector<CBankFile::CRuntimeData>::resize 0x009D4010, so the whole family is CRuntimeData (fill 0x009D1BB0 respelt
+  off the FableWin CSoundPair name). 4 rows, 6 moves. INFLIGHT holds 009d3a20 009d1bb0 009d1d40 009d2450 009d23f0.
+- k16 B_SUBDEFSORT_1 PASS (gated 98e7f8020a, stale 0), handed back REVIEW; 4 moves: 0x009B6AD0 __partial_sort binder port (was calling a made-up __sort_heap -> clears 0x009B5AF0 split_fixable),
+  0x009B3C00 __make_heap respelt to the STLport <Iter,Compare,T,Distance> order (all other landed __make_heap rows), 0x009B7DD0
+  __introsort_loop ported off FableSort_009b7dd0 (binds 0x009B3800 / 0x009B6AD0). All RELOCATION_MATCH, shared COMDATs identical.
+  0x009B7DD0 stays split (its caller sort 0x009B84C0 has 5 binders with stand-ins: next family step if wanted).
+- 0x009B4D80 reserve (split_fixable): binder 0x009B79B0 CArray<pair<ulong,CSubDefInfo>>::DeallocateUnusedMemory spells V?$pair (local
+  class pair); full port needed (CArray.h + fable_containers; self respell V->U, PDB-proven U spelling Ego_r 0x00B0D700); its caller
+  0x009AE5F0 binds CArray<SSubDefEntry> (local CDefinitionManager model) -> 0x009B79B0 stays split unless 0x009AE5F0 ported too.
+- k17 (scouting only, NOT in INFLIGHT, no kit): 0x009B79B0 CArray<pair<ulong,CSubDefInfo>>::DeallocateUnusedMemory port for 0x009B4D80.
+  k17/e8.cpp = rebuild_abi.h + STLP_VECTOR, UNINIT_COPY_FALSE_FASTCALL_PASS26, VECTOR_C, VECTOR_SWAP, VECTOR_RESERVE (+ALLOCATE_AND_COPY,
+  ALLOCATE_COPY_DECL, RESERVE_CONST_SOURCE_PASS33), VECTOR_RANGE_INSERT, CArray ORIGINAL_COMPLETE_DECLARATIONS/INDEX_BASE_PASS22, a row-local
+  out-of-class noinline _M_allocate_and_copy body (needs a header opt-in: guarded out-of-line body after ALLOCATE_COPY_DECL), row-local
+  noinline DeallocateMemory + DeallocateUnusedMemory bodies: RELOCATION_MATCH, reserve / _M_allocate_and_copy copies equal retail
+  (0x009B4D80 / 0x009B2780), ONLY NEQ = the _M_range_insert pick-any copy vs 0x009B5310: header body leaves distance/advance out of line
+  and calls cdecl __copy_backward_ptrs / __copy, retail inlines distance and calls fastcall 0x009B18E0 / 0x009B1620 (both descriptive
+  stand-ins, split_unknown). Also the self 0x009B5310 spells PBU (const iterators) while the port instantiates PAU. Needs: copy/copy_backward
+  fastcall noinline opt-ins in the range insert, the iterator constness decided, and 0x009B5310 / 0x009B18E0 / 0x009B1620 / 0x009B2550 / 0x009B5F30
+  respelt in the same kit; 0x009B79B0 then still split (caller 0x009AE5F0 = local CDefinitionManager model binding CArray<SSubDefEntry>).
+- 0x00BEEB80 (split_fixable): binder 0x00BECBA0 InitialiseCompositeSurfaces is a 211-line local model (CVectorMap<long,CCompositeSurfaceInfo>,
+  CCountedPointer, same-TU strong reserve body): full binder port needed. Not started.
+- B3d stopping (context). W clean. INFLIGHT (cleaned: committed k12/k14 addrs removed) holds held k10 + k13 addrs + k15 (009d3a20 009d1bb0 009d1d40 009d2450 009d23f0)
+  + k16 (009b6ad0 009b3c00 009b5af0 009b3800 009b7dd0).
