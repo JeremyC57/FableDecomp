@@ -35181,7 +35181,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b94a30'
-        Module = '_global'
+        Module = 'CEngineScene'
         Source = '00/b9/Destval_CRegisteredMusicEntry_00b94a30.cpp'
         TestSource = '00/b9/Destval_CRegisteredMusicEntry_00b94a30_test.cpp'
         PassPattern = '00b94a30_TEST PASS'

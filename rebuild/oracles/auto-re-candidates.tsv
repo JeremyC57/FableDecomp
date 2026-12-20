@@ -4970,7 +4970,7 @@ address	name	length	bytes
 00a635c0	CFontDataBank::Close	16	568bf1e8d8fdffff8bce5ee990adf6ff
 00ab78d0	CJoystickDX::Update	16	568bf1e8d8c8f2ff8bce5ee960f5ffff
 00af5890	_global::Dtor_DeleteAllDecalsBase_00af5890	16	568bf1e848feffff8bce5ee9d0feffff
-00b94a30	_global::Dtor_ClearNonPersistentBase_00b94a30	16	568bf1e8a8feffff8bce5ee940cfffff
+00b94a30	CEngineScene::FrameEnd	16	568bf1e8a8feffff8bce5ee940cfffff
 00a61fa0	CShaderDataBank::GetVertexShader	16	8b81100100008b4c24048b0488c20400
 00a61fb0	CShaderRenderManager::LookupShaderData	16	8b81100100008b4c24048b0488c20400
 00a635d0	CTCInventoryAbilities::GetAbilityLevel	16	8b81200100008b4c24048b0488c20400

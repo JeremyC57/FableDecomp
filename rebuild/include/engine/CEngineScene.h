@@ -25,6 +25,16 @@ class CEngineScene : public CBaseClassNonCopyable {
 public:
     void RenderEntireScene(EEngineRenderLayer layer);
     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
+#ifdef FABLE_RETAIL_CENGINESCENE_FRAMEEND
+    // Opt-in (LF3 link-first, 2026-12-19, row 0x00B94A30): Ego_r.pdb + FableWin.pdb ?FrameEnd@CEngineScene@@QAEXXZ (public) and the private
+    // ?ClearNonPersistent@CEngineScene@@AAEXXZ (retail 0x00B91980) it tail-calls; the per-frame update it calls first (retail 0x00B948E0) is
+    // declared with its landed self spelling ?ForEachUpdate@CEngineScene@@QAEXXZ (no PDB name found). Declarations only: no layout change.
+    void FrameEnd();                                                         // 0x00B94A30
+    void ForEachUpdate();                                                    // 0x00B948E0 (landed spelling)
+private:
+    void ClearNonPersistent();                                               // 0x00B91980
+public:
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_RENDERSCENE
     // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): Ego_r.pdb / FableWin.pdb publics
     // ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z (Ego_r 0x00A46EA0 / FableWin 0x02E1DB90; retail 0x00B93F40),

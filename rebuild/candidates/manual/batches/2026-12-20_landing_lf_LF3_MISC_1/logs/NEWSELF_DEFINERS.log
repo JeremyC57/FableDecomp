@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 499 landed candidate objects
+orphan check: symbol cache 499 hits, 0 compiled ($S/orphan_cache)
+  ?FrameEnd@CEngineScene@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z: 2 landed objects define or reference it, 2 not cleared

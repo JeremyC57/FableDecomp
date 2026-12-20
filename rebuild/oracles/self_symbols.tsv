@@ -18118,7 +18118,7 @@ address	symbol	status	leaf_given
 009fd020	?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	MATCH	?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
 009fd0b0	?GetDataFormatVersion@CGraphicDataBank@@MAEKXZ	MATCH	?GetDataFormatVersion@CGraphicDataBank@@MAEKXZ
 009fd0c0	?ChangeScene@CGraphicDataBank@@QAEXXZ	RELOCATION_MATCH	ChangeScene
-009fd0f0	?AddExclusiveObserver@@YIXPAUS@@PAX1@Z	MATCH	AddExclusiveObserver
+009fd0f0	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z	MATCH	?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z
 009fd130	?Set@T@@QAEXD@Z	MATCH	sub_009fd130
 009fd1e0	?Save@CGraphicHeader@@QAEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	Save
 009fd2b0	?GetTextureType@CGraphicDataBank@@ABE?AW4ETextureType@1@ABVCGraphicHeader@1@_N@Z	RELOCATION_MATCH	?GetTextureType@CGraphicDataBank@@ABE?AW4ETextureType@1@ABVCGraphicHeader@1@_N@Z
@@ -31555,3 +31555,4 @@ address	symbol	status	leaf_given
 004af280	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsQuestFailed@CQuestManager@@QBE_NABVCCharString@@@Z
 006a73e0	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z
 005c077f	??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CCountedPointer@VCPerItemData@NInventory@@@@QAEAAV0@ABV0@@Z
+00b94a30	?FrameEnd@CEngineScene@@QAEXXZ	RELOCATION_MATCH	?FrameEnd@CEngineScene@@QAEXXZ

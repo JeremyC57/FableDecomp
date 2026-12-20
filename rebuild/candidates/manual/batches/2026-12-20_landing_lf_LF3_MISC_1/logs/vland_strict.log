@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009fd0f0   MATCH            PASS   SetUnloadFrameDelay
+00b94a30   RELOCATION_MATCH PASS   FrameEnd
+
+WINS: 2
+  009fd0f0 MATCH _global::?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z
+  00b94a30 RELOCATION_MATCH CEngineScene::?FrameEnd@CEngineScene@@QAEXXZ

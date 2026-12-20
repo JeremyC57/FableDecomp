@@ -42257,7 +42257,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b947e0	Update	CEngineSceneMap	__thiscall	void	1	CEngineSceneMap *	1	yes	accepted									
 00b948e0	ForEachUpdate	CEngineScene	unknown	undefined	0		0	yes	accepted									
 00b949a0	Initialise	CEngineSceneMap	__thiscall	undefined	4	CEngineSceneMap *,CEngineScene *,ulong,C2DBoxF *	0	yes	accepted									
-00b94a30	Dtor_ClearNonPersistentBase_00b94a30	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b9\Destval_CRegisteredMusicEntry_00b94a30.cpp
+00b94a30	FrameEnd	CEngineScene	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b9\Destval_CRegisteredMusicEntry_00b94a30.cpp
 00b94a40	CEngineSceneMap	CEngineSceneMap	__thiscall	undefined	4	CColourConverter *,CPixelFormat *,CPixelFormat *,bool	0	yes	accepted									
 00b94a80	CEngineScene	CEngineScene	unknown	undefined	0		0	yes	accepted									
 00b94b50	~CEngineScene	CEngineScene	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									

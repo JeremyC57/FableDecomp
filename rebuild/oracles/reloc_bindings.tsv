@@ -44237,10 +44237,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?guivar_bool_helper_006bf6a0@@YIXPAX0_N@Z	006bf6a0	006bf700
 ?h1@@YIXPAUCJoystickDX@@@Z	009e41b0	00ab78d0
 ?h1@@YIXPAUS@@@Z	00af56e0	00af5890
-?h1_00b948e0@@YIXPAUS@@@Z	00b948e0	00b94a30
 ?h2@@YIXPAUCJoystickDX@@@Z	00ab6e40	00ab78d0
 ?h2@@YIXPAUS@@@Z	00af5770	00af5890
-?h2_00b91980@@YIXPAUS@@@Z	00b91980	00b94a30
 ?h_00594de2_00594c77@@YGHHHH@Z	00594c77	00594de2
 ?healthHigh@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B	0143e958	00e99470
 ?healthLow@?7??ShowEnemyHealth@CV_HeroDuelScript@NScript@@QAEXXZ@4VCRGBColour@@B	0143e950	00e99470
@@ -46133,3 +46131,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?Reset@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXPAVCBankFileAsyncData@@@Z	009a4490	009a4490
 ?DeleteData@?$CCountedPointer@VCBankFileAsyncEntry@@@@SIXPAX@Z	009d6a60	009d6a60
 ?Reset@?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEXPAVCBankFileAsyncEntry@@@Z	00b433c0	00b433c0
+?ForEachUpdate@CEngineScene@@QAEXXZ	00b948e0	00b94a30
+?ClearNonPersistent@CEngineScene@@AAEXXZ	00b91980	00b94a30

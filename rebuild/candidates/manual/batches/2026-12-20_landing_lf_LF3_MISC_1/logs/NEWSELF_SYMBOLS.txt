@@ -1,0 +1,2 @@
+?FrameEnd@CEngineScene@@QAEXXZ
+?SetUnloadFrameDelay@CGraphicDataBank@@QAEXK@Z
