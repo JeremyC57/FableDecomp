@@ -1,0 +1,3 @@
+symbol	reason
+?GetAbilityLevel@S@@QAEJH@Z	respell_batch: the text census greps `S::GetAbilityLevel`, which also matches 1 other landed rows and 7 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A5F0A0
+?GetAbilityLevel@S@@QAEJH@Z	respell_batch: the text census greps `S::GetAbilityLevel`, which also matches 1 other landed rows and 7 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00A635D0

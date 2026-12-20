@@ -1,0 +1,114 @@
+diff --git a/rebuild/src/compiled/00/9e/CFontManager_ReleaseFont_009e2b40.cpp b/rebuild/src/compiled/00/9e/CFontManager_ReleaseFont_009e2b40.cpp
+index 0b66fb4417..1a74ac4e78 100644
+--- a/rebuild/src/compiled/00/9e/CFontManager_ReleaseFont_009e2b40.cpp
++++ b/rebuild/src/compiled/00/9e/CFontManager_ReleaseFont_009e2b40.cpp
+@@ -1,19 +1,21 @@
+-// CFontManager::ReleaseFont(long key) -- find the font entry for `key` in the static bank (symbol map pointer at +0x14, bank at +4) or else the streaming bank (map pointer at +0x1c, bank at +0xc); when the entry says it can be released (virtual slot 2) release it (virtual slot 3)
++// CFontManager::ReleaseFont(long key) -- find the font entry for `key` in the static bank (symbol map pointer at +0x14, bank at +4) or else the streaming bank (map pointer at +0x1c, bank at +0xc); when the entry says it can be unloaded (CanUnload, virtual slot 2) unload it (Unload, virtual slot 3)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E2B40, length 96 bytes.
+ // Callees: CSymbolMap::FindSymbol @ 0x009E51C0 (a bool in al) and Lookup @ 0x009E5120 on the two maps, the banks' entry accessors @ 0x00A635D0 / 0x00A5F0A0
+ // (`[bank+120h][index]`; labelled "CTCInventoryAbilities::GetAbilityLevel", propagated), virtual slots 2 (+8, a bool) and 3 (+0xc) of the entry. Shape: the two maps are POINTER members (re-read for each call), the key
+ // kept in edi and its push hoisted above the branch (both arms call with it first), the entry pointer in esi, `ret 4`.
+-struct CFontEntry_009e2b40 {
+-    virtual void v00(); virtual void v01();
+-    virtual bool CanRelease();                     // slot 2 (+0x08)
+-    virtual void Release();                        // slot 3 (+0x0c)
+-};
+-struct CFontBank_009e2b40 {
+-    CFontEntry_009e2b40* GetEntry(long index);     // 0x00A635D0
+-};
+-struct CFontBankB_009e2b40 {
+-    CFontEntry_009e2b40* GetEntry(long index);     // 0x00A5F0A0
+-};
++// Name (LF3 link-first, 2026-12-19, kit LF3_DATABANK_2): the bank accessors are ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z (0x00A635D0)
++//   and ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z (0x00A5F0A0), Ego_r.pdb + FableWin.pdb (was local
++//   CFontBank_009e2b40 / CFontBankB_009e2b40::GetEntry views). The entries' slots 2/3 are CanUnload/Unload from the shared entry headers (VIRTUAL_MODEL opt-ins, PDB names).
++//   The two entry classes share no base with these slots (RTTI: CBaseClassNonCopyable only), so each arm makes its own two virtual calls;
++//   VC7.1 merges the identical tails into the one `entry in esi` sequence above.
++#define FABLE_RETAIL_CFONTDATABANKENTRY_VIRTUAL_MODEL
++#define FABLE_RETAIL_CSTREAMINGFONTDATABANKENTRY_VIRTUAL_MODEL
++#define FABLE_RETAIL_CFONTDATABANK_FONTINFO
++#define FABLE_RETAIL_CSTREAMINGFONTDATABANK_FONTINFO
++#include "engine/CFontDataBankEntry.h"
++#include "engine/CStreamingFontDataBankEntry.h"
++#include "engine/CFontDataBank.h"
++#include "engine/CStreamingFontDataBank.h"
+ class CCharString;
+ class CSymbolMap { public:
+     unsigned char _body[0x8];
+@@ -23,9 +25,9 @@ class CSymbolMap { public:
+ 
+ class CFontManager { public:
+     long                 m_0;
+-    CFontBank_009e2b40*  m_pStaticBank;            // +0x04
++    CFontDataBank*       m_pStaticBank;            // +0x04
+     long                 m_8;
+-    CFontBankB_009e2b40* m_pStreamingBank;         // +0x0c
++    CStreamingFontDataBank* m_pStreamingBank;      // +0x0c
+     long                 m_10;
+     CSymbolMap*          m_pStaticMap;             // +0x14
+     long                 m_18;
+@@ -35,13 +37,13 @@ class CFontManager { public:
+ 
+ void CFontManager::ReleaseFont(const CCharString& key)
+ {
+-    CFontEntry_009e2b40* entry;
+-    if (m_pStaticMap->SymbolExists(key))
+-        entry = m_pStaticBank->GetEntry(m_pStaticMap->GetSymbolSLONG(key));
+-    else if (m_pStreamingMap->SymbolExists(key))
+-        entry = m_pStreamingBank->GetEntry(m_pStreamingMap->GetSymbolSLONG(key));
+-    else
+-        return;
+-    if (entry->CanRelease())
+-        entry->Release();
++    if (m_pStaticMap->SymbolExists(key)) {
++        CFontDataBankEntry* entry = m_pStaticBank->GetFontInfo(m_pStaticMap->GetSymbolSLONG(key));
++        if (entry->CanUnload())
++            entry->Unload();
++    } else if (m_pStreamingMap->SymbolExists(key)) {
++        CStreamingFontDataBankEntry* entry = m_pStreamingBank->GetFontInfo(m_pStreamingMap->GetSymbolSLONG(key));
++        if (entry->CanUnload())
++            entry->Unload();
++    }
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f0a0.cpp b/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f0a0.cpp
+index 6dc6e7702d..c0a391e579 100644
+--- a/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f0a0.cpp
++++ b/rebuild/src/compiled/00/a5/CTCInventoryAbilities_GetAbilityLevel_00a5f0a0.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[376]; int* arr; long GetAbilityLevel(int ab); };
+-long S::GetAbilityLevel(int ab){ return this->arr[ab]; }
+\ No newline at end of file
++// CStreamingFontDataBank::GetFontInfo(unsigned long index) const -- the bank's entry `index`: `return Fonts[index];` (CArray<CStreamingFontDataBankEntry*> at +0x178)
++// Leaf: ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5F0A0, 14 bytes: mov eax,[ecx+178h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*4] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z (public const). Both PDBs place GetFontInfo directly after PeekFontInfo (Ego_r 0x00BFF5F0 / 0x00BFF600), as retail 0x00A5F090 / 0x00A5F0A0; MAP P1 (reference evidence) names this address.
++//   Was the shared stand-in ?GetAbilityLevel@S@@QAEJH@Z (six byte-identical bank getters 0x00A5F090..0x00A635E0, a strong duplicate).
++#define FABLE_RETAIL_CSTREAMINGFONTDATABANK_FONTINFO
++#include "engine/CStreamingFontDataBank.h"
++
++CStreamingFontDataBankEntry* CStreamingFontDataBank::GetFontInfo(unsigned long index) const
++{
++    return (*reinterpret_cast<CStreamingFontDataBankEntry* const* const*>(Fonts))[index];
++}
+diff --git a/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635d0.cpp b/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635d0.cpp
+index 109d41930b..e5d8b8033b 100644
+--- a/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635d0.cpp
++++ b/rebuild/src/compiled/00/a6/CTCInventoryAbilities_GetAbilityLevel_00a635d0.cpp
+@@ -1,2 +1,12 @@
+-struct S { char pad[288]; int* arr; long GetAbilityLevel(int ab); };
+-long S::GetAbilityLevel(int ab){ return this->arr[ab]; }
+\ No newline at end of file
++// CFontDataBank::GetFontInfo(unsigned long index) const -- the bank's entry `index`: `return Fonts[index];` (CArray<CFontDataBankEntry*> at +0x120)
++// Leaf: ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A635D0, 14 bytes: mov eax,[ecx+120h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*4] ; ret 4
++// Name (LF3 link-first, 2026-12-19): Ego_r.pdb + FableWin.pdb ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z (public const). Both PDBs place GetFontInfo directly before PeekFontInfo (Ego_r 0x00C05360 / 0x00C05370), as retail 0x00A635D0 / 0x00A635E0; MAP P1 (reference evidence) names this address.
++//   Was the shared stand-in ?GetAbilityLevel@S@@QAEJH@Z (six byte-identical bank getters 0x00A5F090..0x00A635E0, a strong duplicate).
++#define FABLE_RETAIL_CFONTDATABANK_FONTINFO
++#include "engine/CFontDataBank.h"
++
++CFontDataBankEntry* CFontDataBank::GetFontInfo(unsigned long index) const
++{
++    return (*reinterpret_cast<CFontDataBankEntry* const* const*>(Fonts))[index];
++}
