@@ -1,0 +1,4 @@
+address	field	old	new
+00bee5d0	name	_global::Resize_CRetailVector_00bee5d0	std::vector<const CTexture*>::resize
+009b70d0	name	_global::Resize_CRetailVector_009b70d0	std::vector<CDefinitionManager::CInstantiatedDefInfo*>::resize
+00ad0a30	name	std::_Rb_tree_iterator<CUnprovenValue_00ad0a30,CUnprovenTraits_00ad0a30<CUnprovenValue_00ad0a30> >::operator++	std::_Rb_tree_iterator<unsigned long,std::_Const_traits<unsigned long> >::operator++
