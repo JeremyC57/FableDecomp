@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Erase@CRetailTree_erase00a60a00@@QAEXPAUnode@1@@Z	00a60a00	00a61460	respell_batch B_RTREEDTOR_18: every binder of this spelling is respelt (00a61460,00a61770)
+add	??1?$_Rb_tree@VCWideString@@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@U?$_Select1st@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@U?$less@VCWideString@@@3@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@3@@std@@QAE@XZ	00a61460	00a61460	respell_batch B_RTREEDTOR_18: the PDB spelling, bound by 00a61460
+add	??1?$map@VCWideString@@UCEntry@CChecksumCacheFile@@U?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@UCEntry@CChecksumCacheFile@@@std@@@5@@std@@QAE@XZ	00a61770	00a61770	respell_batch B_RTREEDTOR_18: the PDB spelling, bound by 00a61770
