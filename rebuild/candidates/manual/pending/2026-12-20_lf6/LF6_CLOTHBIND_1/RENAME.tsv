@@ -1,0 +1,2 @@
+old	new	address	note
+?GetUsedBones@C3DClothPrimitive@@QAEXAAUCBoolArray@@@Z	?GetUsedBones@C3DClothPrimitive@@QBEXAAV?$CArray@_N@@@Z	00a8fcf0	the call / reference to 0x00AC3AE0 (respell_batch)

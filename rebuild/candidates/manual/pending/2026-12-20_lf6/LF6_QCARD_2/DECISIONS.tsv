@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+007022a0	?IsExclusive@CTCQuestCard@@QBE_NXZ	pdb	Ego_r.pdb 0x00723DC0 + FableWin.pdb 0x02554800 ?IsExclusive@CTCQuestCard@@QBE_NXZ; Ego_r order IsCore / IsExclusive / IsOptional / IsVignette = retail 0x00702280 / 0x007022A0 / 0x007022C0 / 0x007022E0; the body reads CQuestCardDef::IsExclusive (+0x5A in engine/CQuestCardDef.h)	C
