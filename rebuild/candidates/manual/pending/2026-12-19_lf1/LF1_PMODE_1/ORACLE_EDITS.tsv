@@ -1,0 +1,3 @@
+address	field	old	new
+006334f0	name	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	CPlayer::UninitModeClickPastText
+00633510	name	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	CPlayer::UninitModeCutScene

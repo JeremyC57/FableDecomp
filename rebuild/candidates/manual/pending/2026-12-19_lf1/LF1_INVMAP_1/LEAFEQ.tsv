@@ -1,0 +1,2 @@
+address	head_leaf	new_leaf	map_old	map_new
+00584fe3	?ClosePCMapMenu@CTCInventory@@QAEXXZ	?ClosePCMapMenu@CTCInventory@@QAEXXZ	?Close@CTCMapMenu@@QAEXXZ	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ

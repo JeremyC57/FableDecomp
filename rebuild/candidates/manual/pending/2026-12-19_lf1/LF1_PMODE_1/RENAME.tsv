@@ -1,0 +1,3 @@
+old	new	address	note
+?_Dest_val_helper@Owner@@QAEXPAX0@Z	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	006334f0	the self (respell_batch)
+?_Dest_val_helper@Owner@@QAEXPAX0@Z	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	00633510	the self (respell_batch)

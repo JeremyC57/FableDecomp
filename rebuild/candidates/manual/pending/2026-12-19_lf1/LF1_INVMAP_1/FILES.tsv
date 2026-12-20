@@ -1,0 +1,4 @@
+staged_path	sha1	lines	scratch_location	kind	head_sha1
+rebuild/src/compiled/00/58/CTCInventory_ClosePCMapMenu_00584fe3.cpp	60c0ee84dbbd091786808f1651e77d6791767997	48	stage/rebuild/src/compiled/00/58/CTCInventory_ClosePCMapMenu_00584fe3.cpp	replace	bc0c478f472c9c6ae12f17ea94f44ba8117cee29
+rebuild/src/compiled/00/5f/CWADFile_Close_005fad30.cpp	dfb9cf51f60d205baf415b4288e3921ecaec392f	133	stage/rebuild/src/compiled/00/5f/CWADFile_Close_005fad30.cpp	replace	ba81082f6c07ecfbb796c1312d57db53d0fc3bae
+rebuild/include/engine/CTCInventoryMap.h	cf37facaef00f2774c6535ebd46dedb90df39296	364	stage/rebuild/include/engine/CTCInventoryMap.h	replace	054de4ac22a09352f955ff1a89199f6394c08ed9

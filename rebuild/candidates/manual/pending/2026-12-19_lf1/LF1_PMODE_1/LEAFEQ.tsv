@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+006334f0	?_Dest_val_helper@Owner@@QAEXPAX0@Z	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+00633510	?_Dest_val_helper@Owner@@QAEXPAX0@Z	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

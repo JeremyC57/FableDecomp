@@ -1,0 +1,294 @@
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+index c23644c551..3ffcaad546 100644
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -436,6 +436,26 @@ public:
+     float GammaNewProfile;                                               // +0xdc
+     float HUDAlphaNewProfile;                                            // +0xe0
+ #endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS
++    // LF1 opt-in (2026-12-19, rows 0x00548670 / 0x005486F0 themselves): FableWin.pdb ?GetAntialiasing@CUserProfileManager@@QBEKXZ (0x02276340)
++    // and ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ (0x02276450), out of line in retail (`mov al,[ecx+0Ch] ; test al,al ; je ;
++    // mov eax,[ecx+0F4h] / [ecx+128h] ; ret ; mov eax,[ecx+38h] / [ecx+74h] ; ret`), the UseNewProfileValues select of the GAMMA / VOLUME
++    // blocks. Retail offsets: Antialiasing +0x38 (Ego_r.pdb, before the first vector); ScreenAspectRatio +0x74 (Ego_r +0x7C, behind two
++    // 4-byte-smaller STLport vectors); AntialiasingNewProfile +0xF4 / ScreenAspectRatioNewProfile +0x128 (Ego_r +0xF8 / +0x12C, the -4 rule).
++    // Layout-only block: not combinable with the other layout opt-ins (own pads).
++    unsigned long GetAntialiasing() const;                               // 0x00548670
++    unsigned long GetScreenAspectRatio() const;                          // 0x005486F0
++    unsigned char _pad_vg_0x00[0xc];                                     // vptr, CBaseClass, ProfileName
++    bool UseNewProfileValues;                                            // +0x0c
++    unsigned char _pad_vg_0x0d[0x38 - 0xd];                              // SubtitlingEnabled .. DisplayDialogOnOptionsChanged
++    unsigned long Antialiasing;                                          // +0x38
++    unsigned char _pad_vg_0x3c[0x74 - 0x3c];                             // TextureDetail .. EffectsDetail
++    unsigned long ScreenAspectRatio;                                     // +0x74
++    unsigned char _pad_vg_0x78[0xf4 - 0x78];                             // NewProfileToUseWASD .. ShowingBuddyNamesNewProfile
++    unsigned long AntialiasingNewProfile;                                // +0xf4
++    unsigned char _pad_vg_0xf8[0x128 - 0xf8];                            // TextureDetailNewProfile .. EffectsDetailNewProfile
++    unsigned long ScreenAspectRatioNewProfile;                           // +0x128
++#endif
+ };
+ #if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING) && defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50)
+ // (same park50 opt-in) Fidelity: scaffolding, not retail. Callers still see the body, and VC7.1 emits the inline as a pick-any COMDAT
+diff --git a/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670.cpp b/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670.cpp
+index 3cf1790e14..c74ac1b09a 100644
+--- a/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670.cpp
++++ b/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670.cpp
+@@ -1,32 +1,17 @@
+-// CEditControlCentre::PeekConnectedToTrackNode @ 0x00548670
+-// Retail: 8a410c 84c0 7407 8b81f4000000 c3 8b4138 c3
+-//   mov  al, byte ptr [ecx+0x0c]
+-//   test al, al
+-//   je   .else
+-//   mov  eax, [ecx+0xf4]   ; connected node
+-//   ret
+-// .else:
+-//   mov  eax, [ecx+0x38]   ; default track node
+-//   ret
+-//
+-// Modeled as __fastcall so the object pointer arrives in ecx (byte-identical
+-// to __fastcall for a this-only accessor). VC7.1 / MSVC 2003, no C++11.
++// CUserProfileManager::GetAntialiasing() -- the profile's Antialiasing setting, or the pending new-profile copy while the options screen edits one
++// Leaf: ?GetAntialiasing@CUserProfileManager@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00548670: `mov al,[ecx+0Ch] ; test al,al ; je L ; mov eax,[ecx+f4h] ; ret ; L: mov eax,[ecx+38h] ; ret`.
++// Name evidence: FableWin.pdb 0x02276340 ?GetAntialiasing@CUserProfileManager@@QBEKXZ (one PDB). The field pair agrees with Ego_r.pdb
++//   struct_layouts (UseNewProfileValues +0x0C, Antialiasing / AntialiasingNewProfile, retail offsets per the header block). Its landed callers
++//   0x00548790 / 0x00548B50 (NUISystem::CTextSlider) already bind this spelling. Was the stand-in CEditControlCentre_PeekConnectedToTrackNode
++//   (a made-up name from a byte-identical manifest label).
++// Class: engine/CUserProfileManager.h opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS.
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS
++#include "engine/CUserProfileManager.h"
+ 
+-class CThingTrackNode;
+-
+-// Layout: a byte flag at +0x0c selects which pointer field to return.
+-class CEditControlCentre { public:
+-    char _pad0[0x0c];               // 0x00 .. 0x0b
+-    unsigned char use_connected;    // 0x0c  selector flag
+-    char _pad1[0x38 - 0x0d];        // 0x0d .. 0x37
+-    CThingTrackNode* default_node;  // 0x38
+-    char _pad2[0xf4 - 0x3c];        // 0x3c .. 0xf3
+-    CThingTrackNode* connected_node;// 0xf4
+-};
+-
+-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
++unsigned long CUserProfileManager::GetAntialiasing() const
+ {
+-    if (self->use_connected)
+-        return self->connected_node;
+-    return self->default_node;
+-}
+\ No newline at end of file
++    if (UseNewProfileValues)
++        return AntialiasingNewProfile;
++    return Antialiasing;
++}
+diff --git a/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0.cpp b/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0.cpp
+index a4075e1e0b..a55785ac10 100644
+--- a/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0.cpp
++++ b/rebuild/src/compiled/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0.cpp
+@@ -1,17 +1,17 @@
+-class CThingTrackNode;
++// CUserProfileManager::GetScreenAspectRatio() -- the profile's ScreenAspectRatio setting, or the pending new-profile copy while the options screen edits one
++// Leaf: ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005486F0: `mov al,[ecx+0Ch] ; test al,al ; je L ; mov eax,[ecx+128h] ; ret ; L: mov eax,[ecx+74h] ; ret`.
++// Name evidence: FableWin.pdb 0x02276450 ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ (one PDB). The field pair agrees with Ego_r.pdb
++//   struct_layouts (UseNewProfileValues +0x0C, ScreenAspectRatio / ScreenAspectRatioNewProfile, retail offsets per the header block). Its landed callers
++//   0x00548790 / 0x00548B50 (NUISystem::CTextSlider) already bind this spelling. Was the stand-in CEditControlCentre_PeekConnectedToTrackNode
++//   (a made-up name from a byte-identical manifest label).
++// Class: engine/CUserProfileManager.h opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS.
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS
++#include "engine/CUserProfileManager.h"
+ 
+-class CEditControlCentre { public:
+-    char pad0[0xc];
+-    char flag;         /* +0xc */
+-    char pad1[0x74 - 0xd];
+-    CThingTrackNode* nodeA;  /* +0x74 */
+-    char pad2[0x128 - 0x78];
+-    CThingTrackNode* nodeB;  /* +0x128 */
+-};
+-
+-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
++unsigned long CUserProfileManager::GetScreenAspectRatio() const
+ {
+-    if (self->flag)
+-        return self->nodeB;
+-    return self->nodeA;
+-}
+\ No newline at end of file
++    if (UseNewProfileValues)
++        return ScreenAspectRatioNewProfile;
++    return ScreenAspectRatio;
++}
+diff --git a/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670_test.cpp b/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670_test.cpp
+index 4ae3e6066c..4a25d13f99 100644
+--- a/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670_test.cpp
++++ b/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670_test.cpp
+@@ -1,53 +1,47 @@
+-// Standalone behaviour test for CEditControlCentre::PeekConnectedToTrackNode
++// Standalone behaviour test for CUserProfileManager::GetAntialiasing (0x00548670): portable copy of the row's model, class renamed CUserProfileManagerModel (the shared header's
++// FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS layout block, retail offsets).
+ #include <cstdio>
+-
+-class CThingTrackNode;
+-
+-class CEditControlCentre { public:
+-    char _pad0[0x0c];
+-    unsigned char use_connected;    // 0x0c
+-    char _pad1[0x38 - 0x0d];
+-    CThingTrackNode* default_node;  // 0x38
+-    char _pad2[0xf4 - 0x3c];
+-    CThingTrackNode* connected_node;// 0xf4
++#include <cstddef>
++
++class CUserProfileManagerModel { public:
++    unsigned long GetAntialiasing() const;
++    unsigned char _pad_vg_0x00[0xc];
++    bool UseNewProfileValues;                // +0x0c
++    unsigned char _pad_vg_0x0d[0x38 - 0xd];
++    unsigned long Antialiasing;              // +0x38
++    unsigned char _pad_vg_0x3c[0x74 - 0x3c];
++    unsigned long ScreenAspectRatio;         // +0x74
++    unsigned char _pad_vg_0x78[0xf4 - 0x78];
++    unsigned long AntialiasingNewProfile;    // +0xf4
++    unsigned char _pad_vg_0xf8[0x128 - 0xf8];
++    unsigned long ScreenAspectRatioNewProfile; // +0x128
+ };
+ 
+-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
++unsigned long CUserProfileManagerModel::GetAntialiasing() const
+ {
+-    if (self->use_connected)
+-        return self->connected_node;
+-    return self->default_node;
++    if (UseNewProfileValues)
++        return AntialiasingNewProfile;
++    return Antialiasing;
+ }
+ 
+ int main()
+ {
+-    // Offset sanity
+-    typedef char _ck_off_flag[(0x0c == (int)((char*)&((CEditControlCentre*)0)->use_connected  - (char*)0)) ? 1 : -1];
+-    typedef char _ck_off_def [(0x38 == (int)((char*)&((CEditControlCentre*)0)->default_node   - (char*)0)) ? 1 : -1];
+-    typedef char _ck_off_con [(0xf4 == (int)((char*)&((CEditControlCentre*)0)->connected_node - (char*)0)) ? 1 : -1];
+-    (void)sizeof(_ck_off_flag); (void)sizeof(_ck_off_def); (void)sizeof(_ck_off_con);
+-
+-    CThingTrackNode* A = (CThingTrackNode*)0x11110000; // default
+-    CThingTrackNode* B = (CThingTrackNode*)0x22220000; // connected
+-
+-    CEditControlCentre obj;
+-    obj.default_node   = A;
+-    obj.connected_node = B;
+-
+-    obj.use_connected = 0;
+-    CThingTrackNode* r0 = CEditControlCentre_PeekConnectedToTrackNode(&obj);
+-
+-    obj.use_connected = 1;
+-    CThingTrackNode* r1 = CEditControlCentre_PeekConnectedToTrackNode(&obj);
+-
+-    // nonzero-but-not-1 flag must still select connected
+-    obj.use_connected = 0x7f;
+-    CThingTrackNode* r2 = CEditControlCentre_PeekConnectedToTrackNode(&obj);
+-
+-    if (r0 == A && r1 == B && r2 == B) {
++    typedef char ck_flag[offsetof(CUserProfileManagerModel, UseNewProfileValues) == 0x0c ? 1 : -1];
++    typedef char ck_cur[offsetof(CUserProfileManagerModel, Antialiasing) == 0x38 ? 1 : -1];
++    typedef char ck_new[offsetof(CUserProfileManagerModel, AntialiasingNewProfile) == 0xf4 ? 1 : -1];
++    (void)sizeof(ck_flag); (void)sizeof(ck_cur); (void)sizeof(ck_new);
++
++    CUserProfileManagerModel p;
++    p.Antialiasing = 2;
++    p.AntialiasingNewProfile = 5;
++    p.UseNewProfileValues = false;
++    unsigned long r0 = p.GetAntialiasing();
++    p.UseNewProfileValues = true;
++    unsigned long r1 = p.GetAntialiasing();
++    if (r0 == 2 && r1 == 5) {
+         printf("CEDITCONTROLCENTRE_00548670_TEST PASS\n");
+         return 0;
+     }
+-    printf("FAIL r0=%p r1=%p r2=%p\n", (void*)r0, (void*)r1, (void*)r2);
++    printf("FAIL r0=%lu r1=%lu\n", r0, r1);
+     return 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0_test.cpp b/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0_test.cpp
+index b54601dd9d..334ee5607a 100644
+--- a/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0_test.cpp
++++ b/rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0_test.cpp
+@@ -1,34 +1,47 @@
++// Standalone behaviour test for CUserProfileManager::GetScreenAspectRatio (0x005486f0): portable copy of the row's model, class renamed CUserProfileManagerModel (the shared header's
++// FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS layout block, retail offsets).
+ #include <cstdio>
++#include <cstddef>
+ 
+-class CThingTrackNode;
+-
+-class CEditControlCentre { public:
+-    char pad0[0xc];
+-    char flag;
+-    char pad1[0x74 - 0xd];
+-    CThingTrackNode* nodeA;
+-    char pad2[0x128 - 0x78];
+-    CThingTrackNode* nodeB;
++class CUserProfileManagerModel { public:
++    unsigned long GetScreenAspectRatio() const;
++    unsigned char _pad_vg_0x00[0xc];
++    bool UseNewProfileValues;                // +0x0c
++    unsigned char _pad_vg_0x0d[0x38 - 0xd];
++    unsigned long Antialiasing;              // +0x38
++    unsigned char _pad_vg_0x3c[0x74 - 0x3c];
++    unsigned long ScreenAspectRatio;         // +0x74
++    unsigned char _pad_vg_0x78[0xf4 - 0x78];
++    unsigned long AntialiasingNewProfile;    // +0xf4
++    unsigned char _pad_vg_0xf8[0x128 - 0xf8];
++    unsigned long ScreenAspectRatioNewProfile; // +0x128
+ };
+ 
+-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
++unsigned long CUserProfileManagerModel::GetScreenAspectRatio() const
+ {
+-    if (self->flag)
+-        return self->nodeB;
+-    return self->nodeA;
++    if (UseNewProfileValues)
++        return ScreenAspectRatioNewProfile;
++    return ScreenAspectRatio;
+ }
+ 
+ int main()
+ {
+-    CEditControlCentre e;
+-    CThingTrackNode* a = (CThingTrackNode*)0x1111;
+-    CThingTrackNode* b = (CThingTrackNode*)0x2222;
+-    e.nodeA = a;
+-    e.nodeB = b;
+-    e.flag = 0;
+-    if (CEditControlCentre_PeekConnectedToTrackNode(&e) != a) { std::printf("FAIL flag0\n"); return 1; }
+-    e.flag = 1;
+-    if (CEditControlCentre_PeekConnectedToTrackNode(&e) != b) { std::printf("FAIL flag1\n"); return 1; }
+-    std::printf("CEditControlCentre_005486f0_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    typedef char ck_flag[offsetof(CUserProfileManagerModel, UseNewProfileValues) == 0x0c ? 1 : -1];
++    typedef char ck_cur[offsetof(CUserProfileManagerModel, ScreenAspectRatio) == 0x74 ? 1 : -1];
++    typedef char ck_new[offsetof(CUserProfileManagerModel, ScreenAspectRatioNewProfile) == 0x128 ? 1 : -1];
++    (void)sizeof(ck_flag); (void)sizeof(ck_cur); (void)sizeof(ck_new);
++
++    CUserProfileManagerModel p;
++    p.ScreenAspectRatio = 2;
++    p.ScreenAspectRatioNewProfile = 5;
++    p.UseNewProfileValues = false;
++    unsigned long r0 = p.GetScreenAspectRatio();
++    p.UseNewProfileValues = true;
++    unsigned long r1 = p.GetScreenAspectRatio();
++    if (r0 == 2 && r1 == 5) {
++        printf("CEditControlCentre_005486f0_TEST PASS\n");
++        return 0;
++    }
++    printf("FAIL r0=%lu r1=%lu\n", r0, r1);
++    return 1;
++}

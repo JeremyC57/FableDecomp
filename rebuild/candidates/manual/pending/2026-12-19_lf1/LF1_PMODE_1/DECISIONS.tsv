@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+006334f0	?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	pdb	Ego_r.pdb 0x00553AA0 + FableWin.pdb 0x01F5CD10 ?UninitModeClickPastText@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	A
+00633510	?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	pdb	Ego_r.pdb 0x00553AC0 + FableWin.pdb 0x01F5CE40 ?UninitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	A

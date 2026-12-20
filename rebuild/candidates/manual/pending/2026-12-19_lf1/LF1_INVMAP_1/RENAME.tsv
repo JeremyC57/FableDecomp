@@ -1,0 +1,3 @@
+old	new	address	note
+?Close@CTCMapMenu@@QAEXXZ	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	00584fe3	the call / reference to 0x005FAD30 (respell_batch)
+?Close@@YIXPAUS@@@Z	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	005fad30	the self (respell_batch)

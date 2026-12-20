@@ -1,0 +1,211 @@
+diff --git a/rebuild/include/engine/CTCInventoryMap.h b/rebuild/include/engine/CTCInventoryMap.h
+index 9015d58cc0..2823529c68 100644
+--- a/rebuild/include/engine/CTCInventoryMap.h
++++ b/rebuild/include/engine/CTCInventoryMap.h
+@@ -74,6 +74,12 @@ public:
+  // inline in retail (byte stores to InventoryScreen / OpenedViaGuildSeal, retail +0x240 / +0x241, 0x007B58C8 / 0x007B5A64). No layout change.
+  void SetAsInventoryScreen(bool value) { InventoryScreen = value; }
+  void SetAsOpenedViaGuildSeal(bool value) { OpenedViaGuildSeal = value; }
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FAKECLOSINGSCREENPC
++ // LF1 opt-in (link-first, row 0x005FAD30): Ego_r.pdb 0x0064B7B0 + FableWin.pdb 0x020AF330 ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ,
++ // out of line in retail at 0x005FAD30 (clears MapList +0x214 and pmap_real +0x188); called by CTCInventory::ClosePCMapMenu 0x00584FE3.
++ // Declaration only, no layout change.
++ void FakeClosingScreenPC();                                          // 0x005FAD30
+ #endif
+  void AddLogBookSaveInfo(const CWideString&,const CWideString&,const CWideString&,CHeroLogBook::CHeroLogBookEntry::ECategory);
+  class CUIMiniMapMarker {
+diff --git a/rebuild/src/compiled/00/58/CTCInventory_ClosePCMapMenu_00584fe3.cpp b/rebuild/src/compiled/00/58/CTCInventory_ClosePCMapMenu_00584fe3.cpp
+index f98df06789..40148f096f 100644
+--- a/rebuild/src/compiled/00/58/CTCInventory_ClosePCMapMenu_00584fe3.cpp
++++ b/rebuild/src/compiled/00/58/CTCInventory_ClosePCMapMenu_00584fe3.cpp
+@@ -7,16 +7,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00584FE3, length 74 bytes; size-optimised TU with a frame pointer
+ // (`optimize("y",off)` + `("s",on)`, `leave`).
+ // Callees: std::bitset::test 0x00410DE0 on the thing's interface-presence bits (+0x20), CVectorMap::LowerBound
+-//          0x0040F020 on its sorted {type, component} map (+0x44), then the component's close routine 0x005FAD30
+-//          (non-virtual: clears its words +0x214 and +0x188; manifest label "CWADFile::Close" is propagated;
+-//          this is its only caller).
++//          0x0040F020 on its sorted {type, component} map (+0x44), then CTCInventoryMap::FakeClosingScreenPC 0x005FAD30
++//          (non-virtual: clears its words +0x214 and +0x188; this is its only caller).
+ // Ego_r PDB: ?ClosePCMapMenu@CTCInventory@@QAEXXZ.
+ // The lookup is the thing's inlined GetInterface template (the landed out-of-line copies, e.g. 0x007BEA08, have
+ // the same bitset-then-lower-bound shape with a by-address key in the frame slot).
+ // Retail layout: CTCBase ParentThing at +0x04 (the PDB header layout of CTCInventory is wider), so `this` is
+-// modelled locally; the map-menu class and its close routine are named by use.
++// modelled locally; the map-menu component is the shared CTCInventoryMap header class.
+ // Shape: an absent interface skips to the epilogue; a present one is null-tested (`test eax,eax`) before the
+ // call. A size TU only inlines the lookup when it is `__forceinline`.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CTCBASE
++#include "fable_string.h"
+ class CTCBase;
+ 
+ #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+@@ -26,9 +28,11 @@ class CTCBase;
+ #include "engine/CThing.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-struct CTCMapMenu {
+-    void Close();                                    // 0x005FAD30
+-};
++// LF1 (link-first, 2026-12-19): the map-menu component is CTCInventoryMap (TCI_INVENTORY_MAP) and 0x005FAD30 is Ego_r.pdb / FableWin.pdb
++//   ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ (engine/CTCInventoryMap.h declaration).
++class CPersistContext;
++#define FABLE_RETAIL_CTCINVENTORYMAP_FAKECLOSINGSCREENPC
++#include "engine/CTCInventoryMap.h"
+ 
+ class CTCInventory { public:
+     virtual void v00();
+@@ -38,7 +42,7 @@ class CTCInventory { public:
+ 
+ void CTCInventory::ClosePCMapMenu()
+ {
+-    CTCMapMenu* mapMenu;
++    CTCInventoryMap* mapMenu;
+     if (ParentThing->GetTC(TCI_INVENTORY_MAP, &mapMenu) && mapMenu)
+-        mapMenu->Close();
++        mapMenu->FakeClosingScreenPC();
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/5f/CWADFile_Close_005fad30.cpp b/rebuild/src/compiled/00/5f/CWADFile_Close_005fad30.cpp
+index e795eebe70..4bc1b9f416 100644
+--- a/rebuild/src/compiled/00/5f/CWADFile_Close_005fad30.cpp
++++ b/rebuild/src/compiled/00/5f/CWADFile_Close_005fad30.cpp
+@@ -1,2 +1,133 @@
+-struct S { char pad[0x188]; int f188; char pad2[0x88]; int f214; };
+-void __fastcall Close(S* self){ self->f214 = 0; self->f188 = 0; }
+\ No newline at end of file
++// CTCInventoryMap::FakeClosingScreenPC() -- forgets the PC map screen's components: MapList and pmap_real are cleared.
++// Leaf: ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005FAD30, 15 bytes: `xor eax,eax ; mov [ecx+214h],eax ; mov [ecx+188h],eax ; ret`.
++// Name evidence: Ego_r.pdb 0x0064B7B0 + FableWin.pdb 0x020AF330 (debug\tc_inventory_map.obj) ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ;
++//   pmap_real +0x188 / MapList +0x214 are the Ego_r.pdb members (FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS). engine/CTCInventoryMap.h declares it
++//   (FABLE_RETAIL_CTCINVENTORYMAP_FAKECLOSINGSCREENPC). Was the stand-in `Close` (a made-up global view).
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#define FABLE_RETAIL_CWORLDMAP
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
++#define FABLE_RETAIL_CDATABANK
++#define FABLE_RETAIL_CREGION
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
++#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_TREE_CONSTFIND
++#define FABLE_RETAIL_CTEXT
++#define FABLE_RETAIL_CSPRITE
++#define FABLE_RETAIL_CCOMPONENTCONTAINER
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
++#define FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS
++#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
++#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
++#define FABLE_RETAIL_CACTION_INLINE_CTOR
++#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
++#define FABLE_RETAIL_CTCQUESTCARD
++#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
++#define FABLE_RETAIL_CQUESTMANAGER
++#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
++#define FABLE_RETAIL_CTCINVENTORYMAP_QUESTMARKERS
++#define FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM
++#define FABLE_RETAIL_STLP_LIST_CONSTRUCT_HELPER
++#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
++#define FABLE_RETAIL_CTCINVENTORYMAP_PCMAPLIST
++#define FABLE_RETAIL_CTCINVENTORYMAP_MAPMEMBERS
++#define FABLE_RETAIL_CTCINVENTORYMAP_TELEPORT
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION
++#define FABLE_RETAIL_CTCINVENTORYMAP_REGIONDESCRIPTION_ALL
++#define FABLE_RETAIL_CTCINVENTORYMAP_GUILDSEALRECALLREGION
++#define FABLE_RETAIL_CWORLDMAP_REGIONCOUNT
++#define FABLE_RETAIL_CTCQUESTCARD_TELEPORTERREGIONNAME
++#define FABLE_RETAIL_CREGION_LOADBINARY
++#define FABLE_RETAIL_CREGION_ASSIGN
++#define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
++#define FABLE_RETAIL_CUISTATE_IMPLICIT_COPY
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
++#define FABLE_RETAIL_CTCQUESTCARD_ISVIGNETTE
++#define FABLE_RETAIL_CREGION_WORLDMAPNAMEGRAPHIC
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CTCINVENTORYMAP
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
++#define FABLE_RETAIL_CTCINVENTORYMAP_FAKECLOSINGSCREENPC
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "fable_string.h"
++#include "fable_game_text_bank.h"
++#include "engine/C2DVector.h"
++#include "engine/CRGBColour.h"
++#include "engine/CRegion.h"
++#include "engine/CWorldMap.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CDefPointer.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++#include "engine/NUISystem_CUIScreenUnitConverter.h"
++#include "engine/NUISystem_CComponent.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CDeletion.h"
++#include "engine/NUISystem_CUIStateDef.h"
++#include "engine/NUISystem_CUIState.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/NUISystem_CList.h"
++#include "engine/NUISystem_CViewport.h"
++#include "engine/NUISystem_CZoomingComponent.h"
++#include "engine/NUISystem_CComponentContainer.h"
++#include "engine/NUISystem_CSprite.h"
++#include "engine/CText.h"
++#include "engine/CQuestCardDef.h"
++#include "engine/CTCQuestCard.h"
++#include "engine/CQuestManager.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCInventoryMap.h"
++void CTCInventoryMap::FakeClosingScreenPC()
++{
++    MapList = 0;
++    pmap_real = 0;
++}
