@@ -1,29 +1,21 @@
-// CTransferableLong_009e2560::vfunc_0(CPersistContext*, long) -- copies the target dword into a local and hands it to the __fastcall helper 0x009E2560
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B41A0, oracle length 30 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ecx ; mov eax,[ecx+0x4] ; mov ecx,[eax] ; lea edx,[esp] ; mov [esp],ecx ; mov ecx,[esp+8] ; push edx ; mov edx,[esp+10h] ; call TransferOut ; pop ecx ; ret 8
-// Persist write hook of a four-byte transferable component: the dword behind the target
-// pointer at +0x4 is copied into a stack local whose address goes to the __fastcall helper
-// @ 0x009E2560 (context in ecx, the dword second parameter in edx, &local on the stack).
-// The manifest label (`CPersistContext_TransferableComponent::vfunc_0`) is propagated; the
-// class is named by the helper. One of 15 bodies of this shape.
-class CPersistContext;
-// Naming (DEF76): 0x009E2560 ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z (Ego_r.pdb + FableWin.pdb; static __fastcall: context ecx, out edx,
-//   the value pushed by reference). Was the free stand-in `TransferOut_009e2560`; bytes unchanged.
+// void CPersistContext_TransferableComponent<enum ECrimeSeverity>::TransferOut(class CPersistContext &, class CCharString &) -- writes the component as a whole number through the long writer CPersistTraitsSLONG::TransferOut 0x009E2560
+// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007B41A0, slot 0 of the vftable of CPersistContext_TransferableComponent<ECrimeSeverity>.
+// Name evidence: FableWin.pdb 0x019AC021 ?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
+//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of
+//   engine/CPersistContext_TransferableComponent.h, template member definition + explicit instantiation (as the landed 0x004AA340).
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext_TransferableComponent.h"
+enum ECrimeSeverity { };   // global enum (FableWin.pdb W4ECrimeSeverity@@), as the landed 0x007B4180; enumerators not needed here
 #define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
 #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
 #include "engine/CPersistTraits.h"
-
-struct CTransferableLong_009e2560 {
-    virtual void v00();
-    long* m_pValue;                        // +0x4
-    virtual void TransferOut(CPersistContext* context, long name);
-};
-
-void CTransferableLong_009e2560::TransferOut(CPersistContext* context, long name)
+template <class T>
+void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
-    long value = *m_pValue;
-    CPersistTraitsSLONG::TransferOut(*context, *(CCharString*)name, value);
+    long value = *Object;
+    CPersistTraitsSLONG::TransferOut(context, out, value);
 }
+template void CPersistContext_TransferableComponent<ECrimeSeverity>::TransferOut(CPersistContext& context, CCharString& out);

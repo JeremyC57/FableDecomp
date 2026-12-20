@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0049b060   MATCH            PASS   vfunc_0
+00566320   MATCH            PASS   vfunc_0
+006144b0   MATCH            PASS   vfunc_0
+0074cd90   MATCH            PASS   vfunc_0
+007b41a0   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 5
+  0049b060 MATCH CPersistContext_TransferableVector<CCharString>::?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ
+  00566320 MATCH CPersistContext_TransferableVector<int>::?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ
+  006144b0 MATCH CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ
+  0074cd90 MATCH CPersistContext_TransferableVector<CDefIndex>::?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ
+  007b41a0 RELOCATION_MATCH CPersistContext_TransferableComponent<ECrimeSeverity>::?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z

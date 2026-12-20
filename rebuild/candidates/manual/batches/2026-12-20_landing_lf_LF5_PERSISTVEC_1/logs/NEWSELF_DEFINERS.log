@@ -1,0 +1,20 @@
+orphan check: 17 symbols to census (--symbols)
+orphan check: 810 landed candidate objects
+orphan check: symbol cache 810 hits, 0 compiled ($S/orphan_cache)
+  ?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared

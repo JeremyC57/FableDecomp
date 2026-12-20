@@ -66,6 +66,13 @@ public:
     // long, 0x005CC6C0 for long); body below the class.
     void TransferOut(CPersistContext& context,CCharString& out,const T& value);
 #endif
+#if defined(FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT_NONCONST) && !defined(FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT)
+    // LF5 opt-in (link-first, row 0x0040F9D0 CPersistContext_TransferableVector<CActionInputControl>::TransferOut): the text writer with a
+    // non-const reference, as Ego_r.pdb 0x0040C7F0 + FableWin.pdb 0x0189A0C0 spell it for T = CActionInputControl
+    // (?TransferOut@?$CPersistTraits@VCActionInputControl@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCActionInputControl@@@Z, out of line at
+    // 0x0040FA20). Declaration only, no layout change.
+    void TransferOut(CPersistContext& context,CCharString& out,T& value);
+#endif
 };
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_ENGINE_GRAPHIC_PASS33
 #include "engine/CEngineGraphic.h"

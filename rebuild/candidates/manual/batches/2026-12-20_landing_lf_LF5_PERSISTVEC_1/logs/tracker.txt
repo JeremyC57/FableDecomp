@@ -1,0 +1,22 @@
+moves 19 expected 19
+
+MOVE	0040f9d0	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	00411250	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	0049b060	standin	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@VCCharString@@@@EAEJXZ
+MOVE	0049b070	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	0049b0b0	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	004aa410	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+MOVE	004cbd30	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+MOVE	00566320	standin	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ
+MOVE	00614230	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	00614290	split_fixable	->	agree_pdb	1	?TransferOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIRegionInfo@CTCInventoryMap@@@Z
+MOVE	00614420	standin	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ
+MOVE	00614430	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	00614450	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+MOVE	006144b0	standin	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEJXZ
+MOVE	00615e10	standin	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+MOVE	00615e70	split_fixable	->	agree_pdb	1	?TransferIn@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCUIRegionInfo@CTCInventoryMap@@@Z
+MOVE	0074cd90	standin	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEJXZ
+MOVE	007b4010	standin	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ
+MOVE	007b41a0	standin	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

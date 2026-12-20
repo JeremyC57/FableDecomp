@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0040f9d0   RELOCATION_MATCH PASS   TransferOut
+00411250   RELOCATION_MATCH PASS   TransferIn
+0049b070   RELOCATION_MATCH PASS   TransferIn
+0049b0b0   RELOCATION_MATCH PASS   TransferOut
+004aa410   RELOCATION_MATCH PASS   TransferOut
+004cbd30   RELOCATION_MATCH PASS   TransferOut
+00614230   RELOCATION_MATCH PASS   TransferOut
+00614420   MATCH            PASS   vfunc_0
+00614430   RELOCATION_MATCH PASS   TransferIn
+00614450   RELOCATION_MATCH PASS   TransferOut
+00615e10   RELOCATION_MATCH PASS   TransferIn
+007b4010   MATCH            PASS   vfunc_0
+
+WINS: 12
+  0040f9d0 RELOCATION_MATCH CPersistContext_TransferableVector<CActionInputControl>::?TransferOut@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00411250 RELOCATION_MATCH CPersistContext_TransferableVector<CActionInputControl>::?TransferIn@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  0049b070 RELOCATION_MATCH CPersistContext_TransferableVector::?TransferIn@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  0049b0b0 RELOCATION_MATCH CPersistContext_TransferableVector<CCharString>::?TransferOut@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  004aa410 RELOCATION_MATCH CPersistContext_TransferableComponent<double>::?TransferOut@?$CPersistContext_TransferableComponent@N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  004cbd30 RELOCATION_MATCH CPersistContext_TransferableComponent<short>::?TransferOut@?$CPersistContext_TransferableComponent@F@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  00614230 RELOCATION_MATCH CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>::?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00614420 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVector@_K@@EAEJXZ
+  00614430 RELOCATION_MATCH CPersistContext_TransferableVector::?TransferIn@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  00614450 RELOCATION_MATCH CPersistContext_TransferableVector<unsigned __int64>::?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  00615e10 RELOCATION_MATCH CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>::?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  007b4010 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVector@VCCrimeWaitingForBribe@@@@EAEJXZ

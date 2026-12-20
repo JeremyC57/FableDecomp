@@ -1,0 +1,4 @@
+# leaf ?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEPAVCUIRegionInfo@CTCInventoryMap@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCUIRegionInfo@CTCInventoryMap@@V?$allocator@VCUIRegionInfo@CTCInventoryMap@@@std@@@std@@QAEAAVCUIRegionInfo@CTCInventoryMap@@I@Z

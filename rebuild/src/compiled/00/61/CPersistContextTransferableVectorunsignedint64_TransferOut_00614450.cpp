@@ -1,45 +1,14 @@
-// CPersistContext_TransferableVector<unsigned __int64>::TransferOut(CPersistContext*, CCharString*, long) -- formats element `index` of the unsigned 64-bit vector ("%I64u") and appends it to the output string
-// Leaf: TransferOut
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614450, 49 bytes.
-// Callees: 0x0099F930 GFUHUGEToCharString(unsigned __int64), 0x0099F0A0
-// CCharString::operator+=(const CCharString&), 0x0099EAE0 CCharString::~CCharString.
-//
-// Persist WRITE hook (vtable slot 2) of CPersistContext_TransferableVector<unsigned __int64>. Same
-// body as the component writer 0x0044B800, but the CCharString temporary is built in the index's
-// dead argument slot (`lea ecx,[esp+14h]` after the two halves are pushed, destroyed through
-// `lea ecx,[esp+0Ch]`), so the function has no frame.
-// The vector's first pointer is a named local: through the member chain VC loads it into ecx and
-// the index into eax, where retail loads the index into ecx and keeps `first` in eax.
-class CPersistContext;
-class CStringParser;
-
-class CCharString { public:
-    struct SBlock* m_pBlock;
-    ~CCharString();                                              // 0x0099EAE0
-    const CCharString& operator+=(const CCharString& other);           // 0x0099F0A0
-};
-// Naming (NF183, 2026-11-20, q4628): 0x0099F930 is the free __fastcall GFUHUGEToCharString (Ego_r.pdb + FableWin.pdb
-//   ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z, the spelling the landed 0x004FB990 / 0x004B5EE0 / 0x008304A0 bind), was a stand-in
-//   CCharString(unsigned __int64) constructor (same registers: hidden result in ecx, the value on the stack).
-CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T& operator[](long index) { return m_pFirst[index]; }
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<unsigned __int64>* TransVector;   // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
+// void CPersistContext_TransferableVector<unsigned __int64>::TransferOut(CPersistContext&, CCharString&, long) -- appends element `index` as decimal text (GFUHUGEToCharString 0x0099F930)
+// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00614450, slot 2 of the vftable of CPersistContext_TransferableVector<unsigned __int64>.
+// Name evidence: Ego_r.pdb 0x00665660 + FableWin.pdb 0x020C8BE0 ?TransferOut@?$CPersistContext_TransferableVector@_K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z; retail symbol map tier P1 (vt,cdx: the retail vftable slot = the donor vftable slot).
+//   Was a shared stand-in spelling (group-1 collision). Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h,
+//   explicit specialization for unsigned __int64 (the CPersistTraits<unsigned __int64> writer inline, as the landed component writer 0x0044B800).
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CPersistContext_TransferableVector.h"
+CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930 ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z (no shared header declares it)
+template <> void CPersistContext_TransferableVector<unsigned __int64>::TransferOut(CPersistContext& context, CCharString& out, long index)
 {
-    unsigned __int64* first = TransVector->m_pFirst;
-    *out += GFUHUGEToCharString(first[index]);
+    out += GFUHUGEToCharString((*TransVector)[index]);
 }
