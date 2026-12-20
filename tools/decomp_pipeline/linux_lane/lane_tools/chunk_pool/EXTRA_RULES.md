@@ -1450,3 +1450,16 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   (0x00C3E320, 0x00C3E330, 0x00C3E340..70) are rule-3 pick-any homes and kit rows, 6b identical. Slot 0 prefers the landed inline-dtor form
   and drops the CLandscapeBackgroundPatch label; LEFT only within the cap. Main reads the README before shipping (Option S slot-body form).
   The CListenerState -> CCodaEnvironment rename is a NAME_FIXES / follow-up item, not widened into CODALIST_1.
+- **CODASALVT_1 scope (advisor, CX1i counts) and the list ctor/dtor precursor.** Slot 2 takes (b): a LEFT line under the exact SDK-mangled
+  ?AllocateHw2DVoice@CSalContext@@QAEH... naming CODAALLOC_1. SALVT_1 (about 19 rows: ctor/dtor 0x00C4D000 / 0x00C3E2A0 / 0x00C3E520,
+  ??_G 0x00C3E380 / 0x00C3F360 as Option S include rows of the unit that emits each table in the same retail run (the dtor units), the six
+  inline slot homes, both Release rows, CSalPlatform's four Create*Voice, 0x00C3F380 + funclet 0x012151C0) is approved, with two blocking checks:
+  every row whose relocation targets 0x012B5B80 / 0x012B5BC0 under any spelling joins (one table, one name); and the COMDAT selection of both
+  dtors, slots 1 and 4-7 and both ??_G is read from the SDK objects (pick-any = rule-3 header home, else a strong row; the README cites it).
+  Access letters M (Release@CSalContext) / U (Release@CSalPlatform) are copied from SDK symbols. A fork port that fails is reported to main
+  before it goes LEFT. Net count is recounted at the HEAD holding CODAVOICE_1. 0x00C4D520 / 0x00C4D5F0 (SDK AllocateSw2D/Sw3DVoice, the last
+  rows spelled on CAudioPlatform) go into CODAALLOC_1 or a CODAALLOC_2, not an open follow-up. Main reads the README before shipping.
+  CX1_CODALISTCD_1 (coordinator, following leaf-first and the precursor rule) goes before SALVT_1: 0x00C3C8A0 / 0x00C3CAA0 become
+  ??0 / ??1CCodaObjectList, with ??_G 0x00C3CB00 as an include row if 6b reads identical; the CSalContext ctor/dtor and their funclets are
+  retyped as binders only (selves stay for SALVT_1); binders that need an unidentified GameCODA class model go LEFT with no new name.
+  Slice order: CODALIST, CODAVOICE, CODALISTCD, CODASALVT, CODAALLOC, CODASNP, CODAREL.
