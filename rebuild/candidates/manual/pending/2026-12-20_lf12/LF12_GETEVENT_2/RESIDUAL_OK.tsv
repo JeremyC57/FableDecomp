@@ -1,3 +1,0 @@
-symbol	reason
-?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind2@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@@@@Z	respell_batch: the text census greps `CTCEntityEventsNative::GetEvent`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008D47A0
-?GetEvent@CTCEntityEventsNative@@QBE_NPAPAUCEventHitBy@@ABV?$CFilter_Bind3@UCIsEventCreatedAfter@@UCIsEventCreatedBeforeOrOn@@UCIsHitEventHitByThingWithScriptName@@@@@Z	respell_batch: the text census greps `CTCEntityEventsNative::GetEvent`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x008D4840
