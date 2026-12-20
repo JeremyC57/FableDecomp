@@ -1,0 +1,8 @@
+slot 0 retail 00de8340 OK (??_E = the row's own ??_G self) ??_E?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z
+slot 1 retail 00a44880 OK ?RunSuspendableProcess@CSuspendableProcessMicrothread@@UAEXXZ
+slot 2 retail 00a44840 OK (census self) ?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ
+slot 3 retail 00a447d0 OK (census self) ?Restart@CSuspendableProcessMicrothread@@UAEXXZ
+slot 4 retail 00de8300 OK ?SuspendableProcess@?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEXXZ
+slot 5 retail 00cdd410 OK ?OnPredicateFail@CSpawnedFuncBase@@UAEXXZ
+slot 6 retail 00cdd420 OK ?OnInterrupted@CSpawnedFuncBase@@UAEXXZ
+VTSLOTS OK 7 slots

@@ -1,0 +1,3 @@
+symbol	object_a	object_b	verdict	note
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	home 0x00DE8340 (kit object)	0x00DE6C20 copy (kit object)	DIFFERENT	40 v 30 bytes; the copy calls the out-of-line ??1?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAE@XZ (no retail home: retail expands it in ??_G) and operator delete; pre-existing
+??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	0x00DE6C20 HEAD object	0x00DE6C20 kit object	IDENTICAL	the kit does not change the copy (selection 2, 30 bytes, same relocations)

@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+add	??_G?$CSpawnedFunc1@VCQ_HobbeCaveScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00d973a0	00d973a0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00d973a0
+add	??_G?$CSpawnedFunc1@VCQ_HobbeToothContestScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00d9da90	00d9da90	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00d9da90
+add	?Main@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ	00da0ef0	00da0ef0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00da0ef0
+add	??_G?$CSpawnedFunc1@VCQ_MinionCampScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00da29f0	00da29f0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00da29f0
+add	??_G?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00dca6a0	00dca6a0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00dca6a0
+add	?Main@CVictim@CQ_RansomVictimScript@NScript@@EAEXXZ	00de6c20	00de6c20	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00de6c20
+add	??_G?$CSpawnedFunc1@VCV_AssassinAttacksScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00e39510	00e39510	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00e39510
+add	?Main@CLostTraderBrother@CV_LostTraderScript@NScript@@EAEXXZ	00ea59e0	00ea59e0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00ea59e0
+add	??_G?$CSpawnedFunc1@VCV_LostTraderScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00ea7650	00ea7650	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00ea7650
+add	??_G?$CSpawnedFunc1@VCV_RockTrollFirstEncounterScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00ec5330	00ec5330	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00ec5330
+add	??_G?$CSpawnedFunc1@VCV_TalentlessBardScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00ed99a0	00ed99a0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00ed99a0
+add	??_G?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00ef8d00	00ef8d00	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00ef8d00
+add	?Main@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f063b0	00f063b0	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00f063b0
+add	??_G?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@UAEPAXI@Z	00f09c70	00f09c70	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00f09c70
+add	?Main@CAT_ConvoySpy@CQ_AmbushTradersScript@NScript@@EAEXXZ	00f0d630	00f0d630	respell_batch LF14_SPAWNCOPY_1: the PDB spelling, bound by 00f0d630

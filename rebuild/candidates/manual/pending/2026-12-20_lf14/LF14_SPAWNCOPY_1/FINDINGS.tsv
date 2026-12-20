@@ -1,0 +1,2 @@
+address	source	move	note
+00de6c20	LF14_SPAWNCOPY_1 hand record	-	0x00DE6C20 (RansomVictim Main) emits a pre-existing differing pick-any ??_G?$CSpawnedFunc1@VCQ_RansomVictimScript@NScript@@VCScriptThing@@@@UAEPAXI@Z (30 bytes, calls the out-of-line ??1?$CSpawnedFunc1<CQ_RansomVictimScript,CScriptThing> that has no retail home) v home 0x00DE8340 (40 bytes); cause: the row inline_depth(0) around its CSpawnedFunc1 ctor specialization; fix kit next (LF15)
