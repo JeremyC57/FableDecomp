@@ -1,0 +1,168 @@
+diff --git a/rebuild/src/compiled/00/9b/CPersistContext_CPersistContext_009badd0.cpp b/rebuild/src/compiled/00/9b/CPersistContext_CPersistContext_009badd0.cpp
+index 852401799b..2907f7bda5 100644
+--- a/rebuild/src/compiled/00/9b/CPersistContext_CPersistContext_009badd0.cpp
++++ b/rebuild/src/compiled/00/9b/CPersistContext_CPersistContext_009badd0.cpp
+@@ -2,58 +2,45 @@
+ // CPersistContext::CPersistContext(CStringParser*, ErrorCallback, bool useDefaults, CDefinitionManager*, CSymbolMap*, CCharString* stringToClean) -- text-load context: Mode 0 with the parser, error callback, managers and the string to clean; the flags cleared
+ // Fix (2026-10-24): `Mode = 0` written first keeps eax/ecx as the zero register so every pointer copy goes through edx (the 0x009BA9D0 form).
+ // Grade (parked, before the fix): DIFFER(ours v retail) -- 58v58/60v60 same instructions; retail copies each pointer argument through ONE register (edx: load, store, load, store), the lane interleaves two (eax/edx or ecx/edx) and schedules the zero register after the +0x10 store
+-// Leaf: ??0CPersistContext
++// Leaf: ??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z
+ // Flags: /O2 /Oy /W3
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BADD0, length 60 bytes (+ int3 padding).
+ // Callees: none -- the out-of-line Init (same six arguments) @ 0x009BA9D0 is inlined.
+ // Shape: `mov eax,ecx` (returns this), the five pointer members stored in layout order through edx, then one zero
+ // register (ecx) for Mode, the useDefaults byte, and the bytes +0x15, +0x17, +0x16 (Finished before SingleTransfer);
+ // `ret 18h`.
+-// Layout: CPersistContext from the PDB (Ego_r.pdb, 0x2c bytes); no engine header exists, so a local model is used.
+-class CDefinitionManager;
+-class CSymbolMap;
+-class CStringParser;
+-class CCharString;
+-class CMemoryDataInputStream;
+-class CDataOutputStream;
++// Layout: CPersistContext from the PDB (Ego_r.pdb, 0x2c bytes), engine/CPersistContext.h.
++// Name (B_PERSISTCTX_1, link-first group 2): Ego_r.pdb / FableWin.pdb ??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z
++//   (parser by reference, a __fastcall error callback taking const CCharString&, const managers), the spelling its caller 0x009AE150 already binds;
++//   the row was a local model with pointer / __cdecl parameters (its own self spelling). Moved onto the shared header, which declares this constructor.
++#include <new>
++#include "engine/CPersistContext.h"
+ 
+-// CPersistContext (0x2c bytes, PDB layout Ego_r.pdb; no engine header, HAND_OWNED in engine/INDEX.tsv)
+-class CPersistContext { public:
+-    CDefinitionManager*     PDefinitionManager;           // +0x00
+-    CSymbolMap*             PSymbolMap;                   // +0x04
+-    CStringParser*          PParser;                      // +0x08
+-    void (__cdecl*          ErrorCallback)(CCharString*); // +0x0c
+-    CCharString*            PStringToClean;               // +0x10
+-    bool                    UseDefaults;                  // +0x14
+-    bool                    UseCRCCheck;                  // +0x15
+-    bool                    SingleTransfer;               // +0x16
+-    bool                    Finished;                     // +0x17
+-    long                    Mode;                         // +0x18 EMode: 0 text load, 1 text save, 2 binary load, 3 binary save
+-    bool                    Binary;                       // +0x1c
+-    CCharString*            PStringToSaveTo;              // +0x20
+-    CMemoryDataInputStream* PLoadStream;                  // +0x24
+-    CDataOutputStream*      PSaveStream;                  // +0x28
+-
+-    void Init(CStringParser* parser, void (__cdecl* errorCallback)(CCharString*), bool useDefaults,
+-              CDefinitionManager* definitionManager, CSymbolMap* symbolMap, CCharString* stringToClean)
+-    {
+-        Mode = 0;
+-        PDefinitionManager = definitionManager;
+-        PSymbolMap = symbolMap;
+-        PParser = parser;
+-        ErrorCallback = errorCallback;
+-        PStringToClean = stringToClean;
+-        UseDefaults = useDefaults;
+-        UseCRCCheck = false;
+-        Finished = false;
+-        SingleTransfer = false;
+-    }
+-    CPersistContext(CStringParser* parser, void (__cdecl* errorCallback)(CCharString*), bool useDefaults,
+-                    CDefinitionManager* definitionManager, CSymbolMap* symbolMap, CCharString* stringToClean);
+-};
+-
+-CPersistContext::CPersistContext(CStringParser* parser, void (__cdecl* errorCallback)(CCharString*), bool useDefaults,
+-                                 CDefinitionManager* definitionManager, CSymbolMap* symbolMap, CCharString* stringToClean)
++// The out-of-line Init (0x009BA9D0, same six arguments) is inlined here: its stores, in its order.
++// Home form (a) (rule 3, B_PERSISTCTX_1): retail's CPersistContext.cpp expands this constructor in place in TransferSubComponentLoadText
++//   0x009BBCC0 and TransferVectorOfSubComponentsLoadText 0x009BC120 (same-TU bodies there, which also emit a pick-any copy), so the home is
++//   an inline body emitted as this row's pick-any COMDAT by the helper below (comdat_cmp IDENTICAL to those copies).
++inline CPersistContext::CPersistContext(CStringParser& parser, void (__fastcall* errorCallback)(const CCharString&), bool useDefaults,
++                                 const CDefinitionManager* definitionManager, const CSymbolMap* symbolMap, CCharString* stringToClean)
+ {
+-    Init(parser, errorCallback, useDefaults, definitionManager, symbolMap, stringToClean);
+-}
+\ No newline at end of file
++    Mode = MODE_LOAD_TEXT;
++    PDefinitionManager = definitionManager;
++    PSymbolMap = symbolMap;
++    PParser = &parser;
++    ErrorCallback = errorCallback;
++    PStringToClean = stringToClean;
++    UseDefaults = useDefaults;
++    UseCRCCheck = false;
++    Finished = false;
++    SingleTransfer = false;
++}
++namespace {   // Fidelity: scaffolding, not retail (emits the inline constructor as this row's COMDAT)
++#pragma inline_depth(0)
++template<int N> struct CEmitPersistContextParserCtor {
++    static void Construct(void* p, CStringParser& parser, void (__fastcall* errorCallback)(const CCharString&), bool useDefaults,
++                          const CDefinitionManager* definitionManager, const CSymbolMap* symbolMap, CCharString* stringToClean)
++    { ::new(p) CPersistContext(parser, errorCallback, useDefaults, definitionManager, symbolMap, stringToClean); }
++};
++template struct CEmitPersistContextParserCtor<0>;
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp b/rebuild/src/compiled/00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp
+index 1e197d2e9a..8a9fa16fb9 100644
+--- a/rebuild/src/compiled/00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp
++++ b/rebuild/src/compiled/00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp
+@@ -32,7 +32,7 @@ public:
+     virtual bool AreDefaultValsApplied()=0;
+     virtual void SetDefaulValsApplied(bool)=0;
+ };
+-CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
++inline CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
+ {
+     Mode=MODE_LOAD_TEXT;
+     PDefinitionManager=pdef_manager;
+diff --git a/rebuild/src/compiled/00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120.cpp b/rebuild/src/compiled/00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120.cpp
+index 39c9c6f1f8..3d8202bb68 100644
+--- a/rebuild/src/compiled/00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120.cpp
++++ b/rebuild/src/compiled/00/9b/CPersistContext_TransferVectorOfSubComponentsLoadText_009bc120.cpp
+@@ -35,7 +35,7 @@ template<class T> inline long __fastcall CBasicString<T>::Compare(const T* a,con
+ template<class T> inline bool CBasicString<T>::operator==(const T* text) const
+ { return Compare(PData,text)==0; }
+ CCharString __fastcall operator+(const char*,const CCharString&);
+-CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
++inline CPersistContext::CPersistContext(CStringParser& parser,void (__fastcall *error_handler)(const CCharString&),bool use_defaults,const CDefinitionManager* pdef_manager,const CSymbolMap* psymbols,CCharString* pstring_to_clear)
+ {
+     Mode=MODE_LOAD_TEXT;
+     PDefinitionManager=pdef_manager;
+diff --git a/rebuild/tests/00/9b/CPersistContext_CPersistContext_009badd0_test.cpp b/rebuild/tests/00/9b/CPersistContext_CPersistContext_009badd0_test.cpp
+index 62fcc34f45..6b8af54876 100644
+--- a/rebuild/tests/00/9b/CPersistContext_CPersistContext_009badd0_test.cpp
++++ b/rebuild/tests/00/9b/CPersistContext_CPersistContext_009badd0_test.cpp
+@@ -1,26 +1,20 @@
+ #include <cstdio>
+ #include <cstring>
+ #include <new>
+-class CDefinitionManager; class CSymbolMap; class CStringParser; class CCharString; class CMemoryDataInputStream; class CDataOutputStream;
+-class CPersistContext { public:
+-    CDefinitionManager* PDefinitionManager; CSymbolMap* PSymbolMap; CStringParser* PParser; void (__cdecl* ErrorCallback)(CCharString*); CCharString* PStringToClean;
+-    bool UseDefaults; bool UseCRCCheck; bool SingleTransfer; bool Finished; long Mode; bool Binary; CCharString* PStringToSaveTo; CMemoryDataInputStream* PLoadStream; CDataOutputStream* PSaveStream;
+-    CPersistContext(CStringParser* parser, void (__cdecl* errorCallback)(CCharString*), bool useDefaults, CDefinitionManager* definitionManager, CSymbolMap* symbolMap, CCharString* stringToClean) { Init(parser, errorCallback, useDefaults, definitionManager, symbolMap, stringToClean); }
+-    void Init(CStringParser* parser, void (__cdecl* errorCallback)(CCharString*), bool useDefaults, CDefinitionManager* definitionManager, CSymbolMap* symbolMap, CCharString* stringToClean);
+-};
+-void CPersistContext::Init(CStringParser* parser, void (__cdecl* errorCallback)(CCharString*), bool useDefaults, CDefinitionManager* definitionManager, CSymbolMap* symbolMap, CCharString* stringToClean)
+-{
+-    Mode = 0;
+-    PDefinitionManager = definitionManager; PSymbolMap = symbolMap; PParser = parser; ErrorCallback = errorCallback; PStringToClean = stringToClean;
+-    UseDefaults = useDefaults; UseCRCCheck = false; Finished = false; SingleTransfer = false;
+-}
+-static void __cdecl OnError(CCharString*) { }
++#include "engine/CPersistContext.h"
++// Calls the row's constructor (engine/CPersistContext.h spelling, B_PERSISTCTX_1); the members are protected there, so the test reads the
++// Ego_r layout (0x2c bytes) through offsets: PDefinitionManager +0, PSymbolMap +4, PParser +8, ErrorCallback +0xc, PStringToClean +0x10,
++// UseDefaults +0x14, UseCRCCheck +0x15, SingleTransfer +0x16, Finished +0x17, Mode +0x18, PSaveStream +0x28.
++static void __fastcall OnError(const CCharString&) { }
++template<class T> static T At(const unsigned char* p, int off) { T v; std::memcpy(&v, p + off, sizeof(T)); return v; }
+ int main()
+ {
+     unsigned char raw[sizeof(CPersistContext)]; std::memset(raw, 0xAA, sizeof(raw));
+-    CPersistContext& c = *new (raw) CPersistContext((CStringParser*)1, OnError, true, (CDefinitionManager*)2, (CSymbolMap*)3, (CCharString*)4);
+-    bool ok = c.PParser == (CStringParser*)1 && c.ErrorCallback == OnError && c.UseDefaults && c.PDefinitionManager == (CDefinitionManager*)2 && c.PSymbolMap == (CSymbolMap*)3
+-           && c.PStringToClean == (CCharString*)4 && c.Mode == 0 && !c.UseCRCCheck && !c.Finished && !c.SingleTransfer && c.PSaveStream == (CDataOutputStream*)0xAAAAAAAA;
++    new (raw) CPersistContext(*(CStringParser*)1, OnError, true, (const CDefinitionManager*)2, (const CSymbolMap*)3, (CCharString*)4);
++    typedef void (__fastcall *Callback)(const CCharString&);
++    bool ok = At<unsigned long>(raw, 0) == 2 && At<unsigned long>(raw, 4) == 3 && At<unsigned long>(raw, 8) == 1 && At<Callback>(raw, 0xc) == OnError
++           && At<unsigned long>(raw, 0x10) == 4 && raw[0x14] == 1 && raw[0x15] == 0 && raw[0x16] == 0 && raw[0x17] == 0
++           && At<long>(raw, 0x18) == 0 && At<unsigned long>(raw, 0x28) == 0xAAAAAAAAu;
+     std::printf(ok ? "009badd0_TEST PASS\n" : "009badd0_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
