@@ -1,0 +1,7 @@
+owner	old	new	target
+00c43ec0	?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0
+00c44170	?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0
+00c44270	?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0
+00c443d0	?Release@CReferenceLease@@QAEXXZ	?DecRefCount@CCodaRefCounter@@QAEXXZ	00c3c5f0
+00c44460	?AddRef@CSoundBuffer@@QAE_NXZ	?IncRefCount@CCodaRefCounter@@QAE_NXZ	00c3c5d0
+00c3c5d0	?g_errSink@@3UErrSink@@A	?CODA@@3VCCodaContext@@A	0143bb58
