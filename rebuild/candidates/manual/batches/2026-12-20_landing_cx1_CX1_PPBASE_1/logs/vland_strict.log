@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0067f560   RELOCATION_MATCH PASS   ~CPhysicalPrimitiveBase
+
+WINS: 1
+  0067f560 RELOCATION_MATCH _gapscan::??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ

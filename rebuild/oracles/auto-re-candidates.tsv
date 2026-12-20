@@ -17767,7 +17767,7 @@ address	name	length	bytes
 0057f504	sub_0057f504	11	8bc18b4c24088908c20800
 00581928	sub_00581928	4	6a2758c3
 005dfc70	sub_005dfc70	11	8bc18b4c24088908c20800
-0067f560	sub_0067f560	7	c7017cb92501c3
+0067f560	NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase	7	c7017cb92501c3
 008ee900	sub_008ee900	7	c70130822801c3
 0040fb60	CPersistContext_TransferableVector<ETutorialCategory>::Size	12	8b49048b41042b01c1f802c3
 0045a113	NUISystem::CUILocaleGraphicsDef::GetSizeofClass	4	6a5858c3

@@ -7409,7 +7409,7 @@ address	symbol	status	leaf_given
 0067f150	??$__partial_sort@PAVCDegradableInfo@@V1@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@000VCIsHealth1GTHealth2@CDegradableDef@@@Z	RELOCATION_MATCH	??$__partial_sort@PAVCDegradableInfo@@
 0067f220	?resize@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXIABVCDegradableInfo@@@Z	RELOCATION_MATCH	?resize@?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAEXIABVCDegradableInfo@@@Z
 0067f430	??$GFSerialiseVectorBinaryIn@VCDegradableInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryIn@VCDegradableInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@@Z
-0067f560	??1T@@QAE@XZ	RELOCATION_MATCH	sub_0067f560
+0067f560	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ	RELOCATION_MATCH	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ
 0067f5b0	?GetTypeAsString@CPhysicalPrimitiveMesh_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetTypeAsString
 0067f650	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
 0067f6e0	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetToken@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AVCCharString@@XZ

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0067f560	standin	->	agree_pdb	1	??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ
+MOVE	0125b97c	split_unknown	->	split_fixable	2	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

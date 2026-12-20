@@ -1,0 +1,1 @@
+0067f560	??_GCPhysicalPrimitiveBase@NHitLocations@@UAEPAXI@Z	booked addr EQ (0067f570, reached)

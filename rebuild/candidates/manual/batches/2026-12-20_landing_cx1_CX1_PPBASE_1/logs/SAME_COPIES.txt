@@ -1,0 +1,4 @@
+SAME	0x0067F560 new self (pickany) v 0x0067F790 (pickany): ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0067F560 new self (pickany) v 0x0067F9B0 (pickany): ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0067F560 new self (pickany) v 0x0067FDB0 (pickany): ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x0067F560 new self (pickany) v 0x0067FDD0 (pickany): ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ [comdat_cmp IDENTICAL]

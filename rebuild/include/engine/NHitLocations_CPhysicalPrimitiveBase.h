@@ -24,4 +24,11 @@ public:
  NHitLocations::CPhysicalPrimitiveBase & operator=(const NHitLocations::CPhysicalPrimitiveBase & p0);
 };}
 FABLE_STATIC_ASSERT(sizeof(NHitLocations::CPhysicalPrimitiveBase)==4);
+#ifdef FABLE_RETAIL_NHITLOCATIONS_CPHYSICALPRIMITIVEBASE_INLINE_DTOR
+// Opt-in (CX1 CX1_PPBASE_1, 2026-12-20, row 0x0067F560): the empty virtual destructor defined inline, as retail's header most likely did: retail's
+// deleting destructors 0x0067F570 (this class) and 0x0067F770 (CPhysicalPrimitiveCylinder) expand it (the vftable store) instead of calling
+// 0x0067F560, and the landed 0x0067FDD0 already emits it as a pick-any copy. 0x0067F560 is that pick-any COMDAT (FableWin.pdb
+// ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ). Off by default; placed after the class so no default-path line moves; no layout change.
+inline NHitLocations::CPhysicalPrimitiveBase::~CPhysicalPrimitiveBase() {}
+#endif
 #endif

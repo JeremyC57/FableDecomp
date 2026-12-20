@@ -1,0 +1,4 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: 18353 landed candidate objects
+orphan check: symbol cache 18353 hits, 0 compiled ($S/orphan_cache)
+  ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ: 4 landed objects define or reference it, 4 not cleared
