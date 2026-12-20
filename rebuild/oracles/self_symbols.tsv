@@ -19282,13 +19282,13 @@ address	symbol	status	leaf_given
 00a6c900	?Sizeof@CPhysicsMesh@@QBEJXZ	MATCH	Sizeof
 00a6d090	?GetAllDummyObjectNames@CPhysicsMesh@@QBEXAAUCCharStringVector@@@Z	RELOCATION_MATCH	GetAllDummyObjectNames
 00a6da40	??0CPhysicsMesh@@QAE@ABVC3DMeshFile@@PAVCMovableResourceMemoryPool@@@Z	RELOCATION_MATCH	??0CPhysicsMesh
-00a6dd80	@CallIfSet@4	MATCH	sub_00a6dd80
+00a6dd80	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z
 00a6e470	??$_M_allocate_and_copy@PBVC3DTriangle2@@@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEPAVC3DTriangle2@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
 00a6e570	??_GCCharString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 00a6e5e0	??$swap@V?$pair@VCCharString@@VC3DHelperPoint@@@std@@@std@@YIXAAV?$pair@VCCharString@@VC3DHelperPoint@@@0@0@Z	RELOCATION_MATCH	??$swap@
 00a6e670	??$swap@USDummyObjectEntry@@@@YIXAAUSDummyObjectEntry@@0@Z	RELOCATION_MATCH	swap
 00a6e7c0	?CopyBackward_PairCharStringValue10_00a6e7c0@@YIPAUPairCharStringValue10@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	CopyBackward_PairCharStringValue10_00a6e7c0
-00a6e9a0	?Reset@CCountedPointer_00a6dd80@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00a6e9a0	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z
 00a6ece0	??$for_each@PAVC3DVector@@V?$CAddElements@VC3DVector@@@@@std@@YI?AV?$CAddElements@VC3DVector@@@@PAVC3DVector@@0V1@@Z	MATCH	??$for_each@
 00a6ed60	?Cons_val_CEntry___@@YIXPAUMyPair@@0@Z	RELOCATION_MATCH	CEntry>_>
 00a6ed80	??$__uninitialized_copy@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAU?$pair@VCCharString@@VC3DHelperPoint@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VC3DHelperPoint@@@0@PAU10@00ABU__false_type@0@@Z

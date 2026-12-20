@@ -1,0 +1,1 @@
+00a6da40 (owner) same verdict as its HEAD object

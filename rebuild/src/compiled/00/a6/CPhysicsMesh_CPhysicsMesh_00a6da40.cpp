@@ -57,6 +57,9 @@ class CIPhysicsFacesSegmentBase {
 public:
     static const CIPhysicsFacesSegmentBase* __fastcall Create(const CArray<C3DTriangle2>& faces, const CArray<C3DVector>& points);   // 0x00A86CD0
 };
+// Ruling R4b, one hop (link-first group 2, LF6): retail stores the deleter home 0x00A6DD80 (Ego_r ?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z)
+// from Reset 0x00A6E9A0, which this row calls; this TU only declares the deleter, so it emits no differing copy of it.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 
 class CIVCountedBase {                                  // intrusive counted base: vptr + the +4 word

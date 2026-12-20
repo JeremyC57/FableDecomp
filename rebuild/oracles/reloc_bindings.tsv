@@ -3831,7 +3831,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?GetUnusedFrames@CManagedTextureData_Calls@@QBEKXZ	009fbf70	00a69ed0
 ?LinearInsert_00a6b820@@YIXPAUSElement8@@0U1@USCompare@@@Z	00a6b820	00a6b950
 ?ForEach_AddDummyObjectName@@YI?AUCAddName@@PBUSDummyObject@@0U1@@Z	00a72f40	00a6d090
-?Destroy_00a6dd80@@YIXPAX@Z	00a6dd80	00a6e9a0
 ?__adjust_heap@@YIXPAUSHelperPair@@JJU1@UCCompareString@@@Z	00a6fa20	00a701d0
 ?__adjust_heap@@YIXPAUSDummyPair@@JJU1@UCCompareString@@@Z	00a6fb40	00a70280
 ?_M_insert_overflow@CSkeletalMorphEntryVector@@QAEXPAUSSkeletalMorphEntry@@ABU2@ABU__false_type@@K_N@Z	00a71fc0	00a72690
@@ -46271,3 +46270,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1CBaseInputPin@@UAE@XZ	00ca8940	00ca8940
 ?RemoveHeadI@CBaseList@@IAEPAXXZ	00cb1900	00cb1030
 ?RemoveI@CBaseList@@IAEPAXPAU__POSITION@@@Z	00cb13f0	00cb13f0
+?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z	00a6dd80	00a6dd80

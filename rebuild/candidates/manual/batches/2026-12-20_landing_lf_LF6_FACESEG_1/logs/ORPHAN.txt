@@ -1,0 +1,7 @@
+orphan check: 3 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15662 live self addresses added)
+orphan check: 3 symbols lose their last address
+orphan check: 0 landed candidate objects
+orphan check: symbol cache 0 hits, 0 compiled ($S/orphan_cache)
+  ?Destroy_00a6dd80@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CCountedPointer_00a6dd80@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  @CallIfSet@4: 0 landed objects define or reference it, 0 not cleared

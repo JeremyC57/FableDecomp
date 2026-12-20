@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a6dd80	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z
+MOVE	00a6e9a0	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

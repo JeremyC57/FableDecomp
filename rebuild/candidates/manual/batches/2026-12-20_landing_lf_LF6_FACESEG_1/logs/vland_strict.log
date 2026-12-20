@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a6dd80   MATCH            PASS   DeleteData
+00a6e9a0   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00a6dd80 MATCH _gapscan::?DeleteData@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@SIXPAX@Z
+  00a6e9a0 RELOCATION_MATCH CCountedPointer_00a6dd80::?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z
