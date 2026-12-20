@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00c3c8c0   RELOCATION_MATCH PASS   CreateStatic
+00c3c9a0   MATCH            PASS   GetFree
+00c3c9b0   RELOCATION_MATCH PASS   Add
+00c3c9e0   RELOCATION_MATCH PASS   Remove
+00c3ca00   RELOCATION_MATCH PASS   AddFree
+00c3ca30   RELOCATION_MATCH PASS   RemoveFree
+00c3ca50   RELOCATION_MATCH PASS   RemoveFreeObject
+00c3d610   RELOCATION_MATCH PASS   DiscardEvent
+00c3dde0   WARN RELOC_NAME: ?Init@CListenerState@@QAEJXZ -> 00c40750 labelled 'CEffectOwner_00c40750::Reset'
+00c3dde0   WARN RELOC_NAME: ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z -> 00c3d6a0 labelled 'CAudioEventManager_00c3d6a0::DiscardScreenEvent'
+00c3dde0   RELOCATION_MATCH PASS   CreateListenerState
+00c3eb00   MATCH            PASS   DecPlayingVoices
+00c4ced0   MATCH            PASS   Insert
+00c4cef0   MATCH            PASS   Remove
+00c4d070   RELOCATION_MATCH PASS   ReleaseVoice
+00c33100   RELOCATION_MATCH PASS   operator delete
+01215040   RELOCATION_MATCH PASS   Unwind@01215040
+
+WINS: 15
+  00c3c8c0 RELOCATION_MATCH CNodePool::?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z
+  00c3c9a0 MATCH CNodePool::?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+  00c3c9b0 RELOCATION_MATCH CNodePool::?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+  00c3c9e0 RELOCATION_MATCH CNodePool::?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+  00c3ca00 RELOCATION_MATCH CNodePool::?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+  00c3ca30 RELOCATION_MATCH CNodePool::?RemoveFree@CCodaObjectList@@QAEXXZ
+  00c3ca50 RELOCATION_MATCH CNodePool::?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+  00c3d610 RELOCATION_MATCH CAudioSystem::?DiscardEvent@CAudioSystem@@QAEXPAUCAudioEvent@@@Z
+  00c3dde0 RELOCATION_MATCH CAudioSystem::?CreateListenerState@CAudioSystem@@QAEPAVCListenerState@@XZ
+  00c3eb00 MATCH CThingStateCounter_00c3eb00::?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+  00c4ced0 MATCH CPooledNode::?Insert@CCodaObject@@QAEXPAV1@0@Z
+  00c4cef0 MATCH CPooledNode::?Remove@CCodaObject@@QAEXXZ
+  00c4d070 RELOCATION_MATCH CAudioPlatform::?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+  00c33100 RELOCATION_MATCH CCodaObjectBase::??3CCodaObjectBase@@SAXPAX@Z
+  01215040 RELOCATION_MATCH _global::Unwind@01215040

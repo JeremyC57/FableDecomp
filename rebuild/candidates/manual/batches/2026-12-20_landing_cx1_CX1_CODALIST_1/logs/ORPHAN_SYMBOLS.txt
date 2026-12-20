@@ -1,0 +1,7 @@
+?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ	00c3c9a0
+?Link@CPooledNode@@QAEXPAU1@0@Z	00c4ced0
+?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z	00c3c9b0
+?PushFree@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3ca00
+?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3c9e0
+?Uncount@CThingStateCounter_00c3eb00@@QAEXPAUCThing_Retail@@@Z	00c3eb00
+?Unlink@CPooledNode@@QAEXXZ	00c4cef0

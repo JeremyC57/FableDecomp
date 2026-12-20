@@ -64,6 +64,11 @@ class CCodaObjectList : public CCodaObjectBase { public: // SDK 2.10 CodeView, 2
     void AddFree(CCodaObject*);
     void RemoveFreeObject(CCodaObject*);
 #endif
+#ifdef FABLE_RETAIL_CCODAOBJECTLIST_EQ
+    // Retail opt-in (CX1_CODAVOICE_1): the SDK 2.10 inline ??8CCodaObjectList@@QBE_NABV0@@Z (SalContext.obj pick-any COMDAT, 33 bytes):
+    // the same two chains. CSalContext::ReleaseVoice 0x00C4D070 expands it.
+    bool operator==(const CCodaObjectList& o) const { return m_pObjects == o.m_pObjects && m_pFree == o.m_pFree; }
+#endif
     int GetNumFree() const { return m_nFree; }
 private:
     CCodaObject* m_pObjects;                             // +0x04

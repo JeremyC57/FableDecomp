@@ -1,0 +1,11 @@
+?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z
+?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+?Insert@CCodaObject@@QAEXPAV1@0@Z
+?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z
+?Remove@CCodaObject@@QAEXXZ
+?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+?RemoveFree@CCodaObjectList@@QAEXXZ
+?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z

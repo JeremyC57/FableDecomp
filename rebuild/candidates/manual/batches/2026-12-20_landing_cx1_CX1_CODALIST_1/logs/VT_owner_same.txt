@@ -1,0 +1,1 @@
+00c3dde0 (owner) same verdict as its HEAD object

@@ -1,0 +1,7 @@
+00c3c9e0	?GetNext@CCodaObject@@QBEPAV1@XZ	listed: unbooked, unreached
+00c3ca30	?GetNext@CCodaObject@@QBEPAV1@XZ	listed: unbooked, unreached
+00c3ca50	?GetNext@CCodaObject@@QBEPAV1@XZ	listed: unbooked, unreached
+00c3d610	?GetNumFree@CCodaObjectList@@QBEHXZ	listed: unbooked, unreached
+00c4d070	??4CCodaObjectBase@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00c4d070	??4CCodaObjectList@@QAEAAV0@ABV0@@Z	listed: unbooked, unreached
+00c4d070	??8CCodaObjectList@@QBE_NABV0@@Z	listed: unbooked, unreached

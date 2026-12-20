@@ -4964,7 +4964,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ?g_pMaster_0143bc2c@@3PAUCMaster_0143bc2c@@A	0143bc2c	00c3c720
 ??_7SVtableRecord_00c3c8a0@@6B@	012b586c	00c3c8a0
 ?Link@CPooledCombatAction@@QAEXPAU1@0@Z	00c4ced0	00c3c9b0
-?Unlink@CPooledNode@@QAEXXZ	00c4cef0	00c3ca30
 ??_7CSlotBase_00c3cb30@@6B@	012b5868	00c3caa0
 ??_7CSlot_00c3cb30@@6B@	012b586c	00c3caa0
 ?Clear@CSlot_00c3cb30@@QAEXXZ	00c3c930	00c3d160
@@ -4984,8 +4983,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CMorphAction_00c3dde0@@6B@	012b5a84	00c3dde0
 ?DiscardListenerState@CAudioSystem@@QAEXPAVCListenerState@@@Z	00c3d6a0	00c3dde0
 ?Init@CListenerState@@QAEJXZ	00c40750	00c3dde0
-?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z	00c3c9b0	00c3dde0
-?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ	00c3c9a0	00c3dde0
 ??0CIndexBuffer_00c3df10@@QAE@_N@Z	00c4e2a0	00c3df10
 ??2CIndexBuffer_00c3df10@@SAPAXI@Z	00c3c360	00c3df10
 ?HasPhysicsMesh@CMesh_00c3df10@@QAE_NXZ	00c3eba0	00c3df10
@@ -17254,8 +17251,6 @@ _timeSetEvent@20	00cb0c10	00ca6f90
 ?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c20b00	00c21a50
 ?ReturnToIdle@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c21560	00c21a50
 ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z	00c213c0	00c21a50
-?PushFree@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3ca00	00c4d070
-?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3c9e0	00c4d070
 @ov_halfrate_p@4	00c8a920	00c8c580
 @vorbis_info_blocksize@8	00c8df60	00c8c580
 @vorbis_synthesis_lapout@8	00c90950	00c8c580
@@ -35862,7 +35857,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ??0CMember8@N_00c35170@@QAE@XZ	00c35170	00c20230
 ?Reset@CReaderBase_00c4b300@@QAEXXZ	00c3a9c0	00c3a9e0
 ??1CItem@N_00c3b960@@QAE@XZ	00c3b960	00c30640
-?Link@CPooledNode@@QAEXPAU1@0@Z	00c4ced0	00c3c9b0
 ??1CDspGain@@UAE@XZ	00c69680	00c6a340
 _vorbis_ftoi@8	00c89be0	00c8bb20
 ?CDiskFileWin32_vftable@@3PBXB	0122d06c	004016b0
@@ -46293,3 +46287,10 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAE@XZ	00b97170	00b97170
 ??1?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE@XZ	00ad6810	00ad6810
 ??1?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@XZ	00ad7300	00ad7300
+?Insert@CCodaObject@@QAEXPAV1@0@Z	00c4ced0	00c3c8c0
+?Remove@CCodaObject@@QAEXXZ	00c4cef0	00c3c9e0
+?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3c9e0	00c3c9e0
+?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3ca00	00c3ca00
+?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	00c3ca50	00c3ca50
+?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	00c3eb00	00c3eb00
+?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	00c4d070	00c4d070

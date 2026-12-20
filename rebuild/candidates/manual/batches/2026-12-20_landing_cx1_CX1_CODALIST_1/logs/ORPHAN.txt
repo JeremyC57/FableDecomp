@@ -1,0 +1,11 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15650 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 7 landed candidate objects
+orphan check: symbol cache 7 hits, 0 compiled ($S/orphan_cache)
+  ?GetFree@CNodePool@@QAEPAVCPooledNode@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Link@CPooledNode@@QAEXPAU1@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushActive@CNodePool@@QAEXPAVCPooledNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushFree@CNodePool@@QAEXPAUCPooledNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Uncount@CThingStateCounter_00c3eb00@@QAEXPAUCThing_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Unlink@CPooledNode@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

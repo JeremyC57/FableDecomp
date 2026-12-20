@@ -23315,7 +23315,7 @@ address	symbol	status	leaf_given
 00c3ea60	?GetData@CGuiControlListBox@@QAEHXZ	MATCH	GetCurrentSelectedEntryData
 00c3ea80	?AddChildPrimitive@@YIHXZ	MATCH	AddChildPrimitive
 00c3eaa0	?Count@CThingStateCounter_00c3eaa0@@QAEXPAUCThing_Retail@@@Z	MATCH	Count
-00c3eb00	?Uncount@CThingStateCounter_00c3eb00@@QAEXPAUCThing_Retail@@@Z	MATCH	Uncount
+00c3eb00	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	MATCH	?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
 00c3eba0	?HasPhysicsMesh@@YI_NPAUS@@@Z	MATCH	HasPhysicsMesh
 00c3ebb0	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ	RELOCATION_MATCH	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ
 00c3ec30	?InitializeWithDefaults@CAnimationEnvironment@@QAE_NJJ@Z	RELOCATION_MATCH	InitializeWithDefaults
@@ -31690,3 +31690,13 @@ address	symbol	status	leaf_given
 00b3ff70	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	RELOCATION_MATCH	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z
 00c3c5d0	?IncRefCount@CCodaRefCounter@@QAE_NXZ	RELOCATION_MATCH	?IncRefCount@CCodaRefCounter@@QAE_NXZ
 009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	RELOCATION_MATCH	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+00c3c8c0	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z	RELOCATION_MATCH	?CreateStatic@CCodaObjectList@@QAEXPAVCCodaObject@@II@Z
+00c3c9a0	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ	RELOCATION_MATCH	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+00c3c9b0	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	RELOCATION_MATCH	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3c9e0	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	RELOCATION_MATCH	?Remove@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3ca00	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	RELOCATION_MATCH	?AddFree@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3ca30	?RemoveFree@CCodaObjectList@@QAEXXZ	RELOCATION_MATCH	?RemoveFree@CCodaObjectList@@QAEXXZ
+00c3ca50	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z	RELOCATION_MATCH	?RemoveFreeObject@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c4ced0	?Insert@CCodaObject@@QAEXPAV1@0@Z	RELOCATION_MATCH	?Insert@CCodaObject@@QAEXPAV1@0@Z
+00c4cef0	?Remove@CCodaObject@@QAEXXZ	RELOCATION_MATCH	?Remove@CCodaObject@@QAEXXZ
+00c4d070	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z	RELOCATION_MATCH	?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z

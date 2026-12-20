@@ -13,7 +13,14 @@ extern "C" int FABLE_STDCALL QueryPerformanceCounter(_LARGE_INTEGER*);
 #ifdef FABLE_RETAIL_PASS22_CCODA3D_CREATE
 class CCodaSource;class CSalVoice;
 #endif
+#ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
+class CCodaSource;class CSalVoice;
+#endif
 class CSalContext:public CCodaObjectBase {
+#ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
+// Retail opt-in (CX1_CODAVOICE_1): SDK 2.10 ?ReleaseVoice@CSalContext@@QAEXPAVCSalVoice@@@Z (SalContext.obj; native fork 0x00C4D070).
+public: void ReleaseVoice(CSalVoice* pVoice);
+#endif
 #ifdef FABLE_RETAIL_PASS22_CCODA3D_CREATE
 public: int AllocateSw3DVoice(const CCodaSource*,CSalVoice**);
 #endif
@@ -38,6 +45,10 @@ class CSalMixer;class CSalSw2DVoice;class CSalSw3DVoice;class CSalBaseReverb;cla
 // Layout: original complete SDK472-byte platform; native timerStart400 exactly.
 class CSalPlatform:public CSalContext {
 public:
+#ifdef FABLE_RETAIL_CSALCONTEXT_VOICES
+ // Retail opt-in (CX1_CODAVOICE_1): SDK 2.10 ?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z (SalPlatform.obj; 0x00C3EB00).
+ void DecPlayingVoices(const CSalVoice* pVoice);
+#endif
 #ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
  int SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
 #endif

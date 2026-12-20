@@ -31,14 +31,10 @@ public:
     long          m_7c;                             // +0x7c
 };
 
-class CPooledNode;                                  // the pool's landed parameter spelling (0x00C3C9A0 / 0x00C3C9B0), kept: not in this run's cut
-class CNodePool {                                   // 0x14 bytes (vtable 0x012B586C)
-public:
-    CPooledNode* GetFree();                         // 0x00C3C9A0
-    void PushActive(CPooledNode* node);             // 0x00C3C9B0
-    void PopFree();                                 // 0x00C3CA30
-    unsigned char m_body[0x14];
-};
+// CX1_CODALIST_1: the pools are the shared engine/CCodaContext.h CCodaObjectList (opt-in FABLE_RETAIL_CCODAOBJECTLIST_API): the pool calls take their GameCODA SDK names
+//   (byte-identical ObjectList.obj members), so this row binds them without casts.
+#define FABLE_RETAIL_CCODAOBJECTLIST_API
+#include "engine/CCodaContext.h"
 
 typedef void (__stdcall* TAudioErrorCallback)(long code);
 extern long g_lastError_0143bb48;                   // 0x0143BB48: the first error, latched
@@ -46,7 +42,7 @@ extern long g_lastError_0143bb48;                   // 0x0143BB48: the first err
 class CAudioSystem {                                // the audio system singleton @ 0x0143BB58
 public:
     unsigned char       _pad00[0x58];
-    CNodePool           m_listenerPool;             // +0x58
+    CCodaObjectList     m_listenerPool;             // +0x58
     unsigned char       _pad6c[0x78 - 0x6c];
     long                m_listenerBudget;           // +0x78 (>0: pooled, -1: allocate on demand)
     TAudioErrorCallback m_pfnErrorCallback;         // +0x7c (0x0143BBD4)
@@ -67,7 +63,7 @@ CListenerState* CAudioSystem::CreateListenerState()
 {
     CListenerState* state = 0;
     if (m_listenerBudget > 0) {
-        state = (CListenerState*)m_listenerPool.GetFree();
+        state = static_cast<CListenerState*>(m_listenerPool.GetFree());   // the free chain holds CListenerState objects (downcast, as HEAD)
     } else if (m_listenerBudget == -1) {
         state = new CListenerState;
     } else {
@@ -82,7 +78,7 @@ CListenerState* CAudioSystem::CreateListenerState()
         state = 0;
     }
     if (m_listenerBudget > 0)
-        m_listenerPool.PopFree();
-    m_listenerPool.PushActive((CPooledNode*)state);
+        m_listenerPool.RemoveFree();
+    m_listenerPool.Add(state);
     return state;
 }

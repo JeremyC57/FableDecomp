@@ -1,25 +1,27 @@
-// CThingStateCounter_00c3eb00::Uncount(CThing* thing) -- lower one of three counters by the thing's state: +0x1d0 when virtual slot 4 says it is not conscious, else +0x1cc when slot 5 holds, else +0x1c8
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3EB00, length 96 bytes.
-// The chunk label "CIsThingConscious::operator()" is propagated onto both the increment and the decrement body; named by effect. Shape: the thing in edi, `this` in esi, three `dec eax` tails, `ret 4`.
-struct CThing_Retail {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
-    virtual bool IsConscious();                    // slot 4 (+0x10)
-    virtual bool IsAlert();                        // slot 5 (+0x14)
-};
-struct CThingStateCounter_00c3eb00 {
-    unsigned char _pad[0x1c8];
-    long m_other;                                  // +0x1c8
-    long m_alert;                                  // +0x1cc
-    long m_unconscious;                            // +0x1d0
-    void Uncount(CThing_Retail* thing);
-};
+// CSalPlatform::DecPlayingVoices(const CSalVoice* pVoice) -- one voice stopped playing: lower the hardware count (+0x1D0) for a hardware
+//   voice, else the software 3D count (+0x1CC) for a 3D voice, else the software 2D count (+0x1C8)
+// Leaf: ?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3EB00, 84 bytes (+ int3 padding to 96), thiscall `ret 4`.
+// Name: GameCODA SDK 2.10 CODAApi.lib SalPlatform.obj ?DecPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z (84 bytes): the same body;
+//   the only differences are the two virtual slots (IsSoftware +0x10 / Is3D +0x14 in the retail CSalVoice slot order, +0x34 / +0x38 in
+//   the SDK's). One source (the PDBs hold no GameCODA name), descriptive line. Its increment counterpart IncPlayingVoices is 0x00C3EAA0.
+//   Was the made-up ?Uncount@CThingStateCounter_00c3eb00@@QAEXPAUCThing_Retail@@@Z (chunk label "CIsThingConscious::operator()").
+// Model: engine/CSalPlatform.h CSalPlatform (playing-voice counters m_nSw2DVoicesPlaying +0x1C8, m_nSw3DVoicesPlaying +0x1CC,
+//   m_nHwVoicesPlaying +0x1D0), engine/CSalVoice.h (retail slot order).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALVOICE_PURE_SLOTS
+#define FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER
+#define FABLE_RETAIL_CSALCONTEXT_VOICES
+#include "engine/CCodaObject.h"
+#include "engine/CSalVoice.h"
+#include "engine/CSalPlatform.h"
 
-void CThingStateCounter_00c3eb00::Uncount(CThing_Retail* thing)
+void CSalPlatform::DecPlayingVoices(const CSalVoice* pVoice)
 {
-    if (!thing->IsConscious())
-        --m_unconscious;
-    else if (thing->IsAlert())
-        --m_alert;
+    if (!pVoice->IsSoftware())
+        m_nHwVoicesPlaying--;
+    else if (pVoice->Is3D())
+        m_nSw3DVoicesPlaying--;
     else
-        --m_other;
+        m_nSw2DVoicesPlaying--;
 }

@@ -20,31 +20,15 @@
 //   CPooledCombatAction, WordWrap, CLinkedItem) are propagated labels (FINDINGS chunk 438). Users: the audio system
 //   singleton 0x0143BB58's event pools at +0x1c / +0x30 / +0x44 and the global pool 0x0143BC00. Descriptive names (no
 //   PDB covers libpk).
-struct CPooledNode {                            // intrusive doubly-linked node; pooled libpk events derive from it
-    virtual ~CPooledNode();                     // slot 0 (a discarded node is deleted through it)
-    CPooledNode* m_pPrev;                       // +0x04
-    CPooledNode* m_pNext;                       // +0x08
-    void Link(CPooledNode* prev, CPooledNode* next);   // 0x00C4CED0
-    void Unlink();                              // 0x00C4CEF0
-};
+// CX1_CODALIST_1: the pools are the shared engine/CCodaContext.h CCodaObjectList (opt-in FABLE_RETAIL_CCODAOBJECTLIST_API) over
+//   engine/CCodaObject.h nodes (FABLE_RETAIL_CCODAOBJECT_CTOR: the destructor slot only): the pool calls take their GameCODA SDK names
+//   (byte-identical ObjectList.obj members), so this row binds them without casts.
+#define FABLE_RETAIL_CCODAOBJECT_CTOR
+#define FABLE_RETAIL_CCODAOBJECTLIST_API
+#include "engine/CCodaObject.h"
+#include "engine/CCodaContext.h"
 
-struct CNodePool {                              // 20 bytes: an active chain and a free chain
-    void*        m_pOwner;                      // +0x00
-    CPooledNode* m_pActiveHead;                 // +0x04
-    CPooledNode* m_pFreeHead;                   // +0x08
-    long         m_freeCount;                   // +0x0c (negative: recycling disabled)
-    long         m_activeCount;                 // +0x10
-    void Init(void* block, long stride, long count);   // 0x00C3C8C0
-    void Clear();                               // 0x00C3C930
-    CPooledNode* GetFree();                     // 0x00C3C9A0
-    void PushActive(CPooledNode* node);         // 0x00C3C9B0
-    void RemoveActive(CPooledNode* node);       // 0x00C3C9E0
-    void PushFree(CPooledNode* node);           // 0x00C3CA00
-    void PopFree();                             // 0x00C3CA30
-    void RemoveFree(CPooledNode* node);         // 0x00C3CA50
-};
-
-struct CAudioEvent : CPooledNode {              // a pooled libpk / GameCODA event
+struct CAudioEvent : CCodaObject {              // a pooled libpk / GameCODA event
     virtual bool UsesSecondaryPool();           // slot 1 (+4): selects the +0x30 pool
     virtual void v02();
     virtual void v03();
@@ -53,22 +37,22 @@ struct CAudioEvent : CPooledNode {              // a pooled libpk / GameCODA eve
 
 struct CAudioSystem {                           // the libpk audio system singleton (0x0143BB58)
     unsigned char _pad00[0x1c];
-    CNodePool m_primaryPool;                    // +0x1c
-    CNodePool m_secondaryPool;                  // +0x30
+    CCodaObjectList m_primaryPool;                    // +0x1c
+    CCodaObjectList m_secondaryPool;                  // +0x30
     void DiscardEvent(CAudioEvent* event);
 };
 
 void CAudioSystem::DiscardEvent(CAudioEvent* event)
 {
     event->OnDiscard();
-    CNodePool* pool;
+    CCodaObjectList* pool;
     if (event->UsesSecondaryPool())
         pool = &m_secondaryPool;
     else
         pool = &m_primaryPool;
-    pool->RemoveActive(event);
-    if (pool->m_freeCount >= 0)
-        pool->PushFree(event);
+    pool->Remove(event);
+    if (pool->GetNumFree() >= 0)
+        pool->AddFree(event);
     else
         delete event;
 }
