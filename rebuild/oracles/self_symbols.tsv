@@ -5721,7 +5721,7 @@ address	symbol	status	leaf_given
 005c0932	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z
 005c0c99	?GetDef_005c0c99@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CInventoryCategoryDef>
 005c0d9d	??$GetPFirstLeafThing@VCThingFilter_HasTC@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_HasTC@@PAPAVCThingBuilding@@@Z	RELOCATION_MATCH	GetPFirstLeafThing
-005c0e41	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	RELOCATION_MATCH	TransferOut
+005c0e41	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 005c1140	_FableUmove_005c1140@4	RELOCATION_MATCH	_Umove<EWeaponClass*>
 005c1153	??$__find_if@PBUCItem@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@std@@@std@@YIPBUCItem@@PBU1@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find_if@
 005c11fa	??$__find_if@PAUCItem@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@std@@@std@@YIPAUCItem@@PAU1@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NUCItem@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find_if@
@@ -5752,7 +5752,7 @@ address	symbol	status	leaf_given
 005c1f42	??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z
 005c2013	?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z
 005c2086	??0CCategory@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CCategory@
-005c20d8	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
+005c20d8	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 005c281c	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z
 005c2831	?_M_fill_insert@CItemVector@@QAEXPAVCItem@NInventory@@IABV23@@Z	RELOCATION_MATCH	?_M_fill_insert@
 005c2929	?UninitCopy_CElement44_005c2086_005c2929@@YIPAUCElement44_005c2086@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement44_005c2086_005c2929
@@ -6259,7 +6259,7 @@ address	symbol	status	leaf_given
 00613dd0	??$__uninitialized_copy@PBVCUIMiniMapMarker@CTCInventoryMap@@PAV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PBV12@0PAV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@
 00613e30	??$__uninitialized_fill_n@PAVCUIMiniMapMarker@CTCInventoryMap@@IV12@@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@IABV12@ABU__false_type@@@Z	RELOCATION_MATCH	__uninitialized_fill_n
 00613f00	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
-00614000	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	RELOCATION_MATCH	TransferOut
+00614000	?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 00614080	?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@
 00614210	?Size@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@
 00614230	?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
@@ -31648,3 +31648,5 @@ address	symbol	status	leaf_given
 00c55570	??1CSalRenderPanDelayMMX@@UAE@XZ	RELOCATION_MATCH	??1CSalRenderPanDelayMMX@@UAE@XZ
 00c555a0	??1CSalRenderPanMMX@@UAE@XZ	RELOCATION_MATCH	??1CSalRenderPanMMX@@UAE@XZ
 00c555d0	??1CSalRenderDisableMMX@@UAE@XZ	RELOCATION_MATCH	??1CSalRenderDisableMMX@@UAE@XZ
+0049b860	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z
+006d4aa0	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	RELOCATION_MATCH	?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z

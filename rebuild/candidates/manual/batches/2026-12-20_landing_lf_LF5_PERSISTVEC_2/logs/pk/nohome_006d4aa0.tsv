@@ -1,0 +1,8 @@
+??0?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+??0?$pair@VCCharString@@J@std@@QAE@ABVCCharString@@ABJ@Z
+??1?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+??1?$pair@VCCharString@@J@std@@QAE@XZ
+?begin@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEPAU?$pair@VCCharString@@J@2@XZ
+?end@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEPAU?$pair@VCCharString@@J@2@XZ
+?resize@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXIABU?$pair@VCCharString@@J@2@@Z
+?size@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ

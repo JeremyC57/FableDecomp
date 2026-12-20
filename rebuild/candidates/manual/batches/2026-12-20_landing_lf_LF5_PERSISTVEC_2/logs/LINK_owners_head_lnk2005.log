@@ -1,0 +1,2 @@
+00614000.obj : error LNK2005: "public: virtual void __thiscall CPersistContext_TransferableVector::TransferOut(class CPersistContext *,class CCharString *,long)" (?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z) already defined in 005c0e41.obj
+006d4aa0.obj : error LNK2005: "public: virtual void __thiscall CPersistContext_TransferableVector::Resize(unsigned long)" (?Resize@CPersistContext_TransferableVector@@UAEXK@Z) already defined in 0049b860.obj

@@ -12285,7 +12285,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindAllMessages@CMessageEventManager@@QAEJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_OccuredBetween@@@@PAU?$list@PAVCMessageEvent@@@@@Z	006178f0	005fc0c0
 ?TeleportHeroToTeleporter@CTCInventoryMap@@QAEXPAVCThing@@@Z	005fbd20	005fc840
 ?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU__false_type@@K_N@Z	00618550	005fd0f0
-?TransferOut@?$CPersistTraits@UCUIMiniMapMarker@@@@QAEXPAVCPersistContext@@PAVCCharString@@PAUCUIMiniMapMarker@@@Z	00614080	00614000
 ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	005fa610	00614700
 ??RCThingFilter_InMap@@QBE_NABVCThing@@@Z	006a7930	00617bb0
 ?_M_insert_overflow@?$vector@PAVCThingAICreature@@@std@@QAEXPAPAVCThingAICreature@@ABQAV3@ABU__true_type@@K_N@Z	00515cc0	006186f0
@@ -46270,3 +46269,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1CSalRenderDisableMMX@@UAE@XZ	00c555d0	00c555d0
 ?Draw@CDrawAbilityButtonsPC@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	006571f0	006571f0
 ?Draw@CDrawAbilityButtons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	00651b04	006571f0
+?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z	0049b860	0049b860
+?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	005c0e41	005c0e41
+?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	005c20d8	005c20d8
+?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	00614000	00614000
+?TransferOut@?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCUIMiniMapMarker@CTCInventoryMap@@@Z	00614080	00614000
+?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z	006d4aa0	006d4aa0

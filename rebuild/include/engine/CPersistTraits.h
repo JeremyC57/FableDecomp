@@ -582,6 +582,23 @@ public:
     }
 };
 #endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
+// LF5 opt-in (link-first, rows 0x006D3810 / 0x006D4180 / 0x006D4AA0 CPersistContext_TransferableVector<std::pair<CCharString,long> >
+// TransferOut / TransferIn / Resize): the traits of a (CCharString, long) pair. FableWin.pdb ??0?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAE@XZ
+// (0x02490DE0), inline in retail: DefaultVal("", 0), the "" conversion temporary (CCharString(const char*) 0x0099EBF0 with "" 0x0122D70E)
+// copied into first (0x0099EC30) and destroyed right after second = 0. The text reader / writer Ego_r.pdb 0x00708E10 / 0x00708AB0 +
+// FableWin.pdb ?TransferIn@...@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@VCCharString@@J@std@@@Z (0x006D41F0) and
+// ?TransferOut@...@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@VCCharString@@J@std@@@Z (0x006D3880, non-const reference) are out
+// of line: declaration only. Do not combine with FABLE_RETAIL_CPERSISTTRAITS_PAIR's TransferIn for this pair in the same TU.
+#include "stlport/fable_containers.h"
+template<> class CPersistTraits<std::pair<CCharString,long> > {
+public:
+    std::pair<CCharString,long> DefaultVal;
+    CPersistTraits() : DefaultVal("", 0) { }
+    void TransferIn(CPersistContext& context,CStringParser& parser,std::pair<CCharString,long>& value);    // 0x006D41F0
+    void TransferOut(CPersistContext& context,CCharString& out,std::pair<CCharString,long>& value);        // 0x006D3880
+};
+#endif
 #ifdef FABLE_RETAIL_GFSERIALISEMAPBINARYIN
 // Retail opt-in (chunk 1018): the shared body of the global template ??$GFSerialiseMapBinaryIn@<V><K><C>@@YIXAAVCMemoryDataInputStream@@AAV?$map@...@std@@@Z
 // (Ego_r.pdb / FableWin.pdb, __fastcall: stream in ecx, map in edx, plain `ret`): the key and value traits, clear(), the count

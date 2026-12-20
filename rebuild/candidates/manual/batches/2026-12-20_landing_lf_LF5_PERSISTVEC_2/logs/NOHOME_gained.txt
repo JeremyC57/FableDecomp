@@ -1,0 +1,13 @@
+0049b860	??0?$CPersistTraits@VCCharString@@@@QAE@XZ	listed: unbooked, unreached
+0049b860	??1?$CPersistTraits@VCCharString@@@@QAE@XZ	listed: unbooked, unreached
+005c0e41	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z	listed: unbooked, unreached
+005c0e41	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ	listed: unbooked, unreached
+005c20d8	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z	listed: unbooked, unreached
+005c20d8	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ	listed: unbooked, unreached
+00614000	??0?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAE@XZ	listed: unbooked, unreached
+00614000	??0C2DVector@@QAE@MM@Z	listed: unbooked, unreached
+00614000	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ	listed: unbooked, unreached
+00614000	??1?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAE@XZ	listed: unbooked, unreached
+00614000	??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ	listed: unbooked, unreached
+00614000	??A?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEAAVCUIMiniMapMarker@CTCInventoryMap@@I@Z	listed: unbooked, unreached
+00614000	?begin@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEPAVCUIMiniMapMarker@CTCInventoryMap@@XZ	listed: unbooked, unreached

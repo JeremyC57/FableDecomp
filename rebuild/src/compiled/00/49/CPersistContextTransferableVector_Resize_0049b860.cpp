@@ -1,34 +1,30 @@
-// CPersistContext_TransferableVector::Resize(unsigned long count) -- resize the transferred vector<CCharString> to `count` (STLport resize(n, CCharString()) inlined: erase the tail when shrinking, fill-insert default strings when growing)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B860, length 99 bytes (+ int3 padding).
-// Leaf: ?Resize@CPersistContext_TransferableVector@@UAEXK@Z
-// Catalogued as CPersistContext_TransferableVector::vfunc_1 (slot 1 of the transferable-vector vtable: the count getter is
-// slot 0, resize slot 1, as the landed CPersistContext_TransferableVector::Resize 0x00F349B0).
-// Callees: CCharString::CCharString() @ 0x0099E4B0, vector<CCharString>::erase(first, last) @ 0x0043336A,
-// vector<CCharString>::_M_fill_insert(pos, n, x) @ 0x004333B3, CCharString::~CCharString @ 0x0099EAE0.
-// Shape: the default string is a named local built BEFORE TransVector is read (so the vector stays in ecx for the calls;
-// `TransVector->resize(count)` with the one-argument resize reads the member first and keeps it in esi); it lives in the
-// `push ecx` frame word; the size is `(finish - start) >> 2`; the
-// shrink arm passes `start + n` and the cached finish, the grow arm reloads finish and passes (finish, n - size, &x);
-// both arms destroy the temporary and return separately (`ret 4`).
-// NF48 (round 7): TransVector points at an STLport 4.6.2 std::vector<CCharString> from the shared stlport/fable_containers.h (a
-// local CCharStringVector stand-in before): the header's inline resize(n, x) calls the out-of-line erase(iterator, iterator)
-// 0x0043336A (FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE) and the declaration-only _M_fill_insert 0x004333B3.
+// void CPersistContext_TransferableVector<class CCharString>::Resize(long) -- resizes the transferred vector to `size`, new elements copied from the traits default (an empty CCharString)
+// Leaf: ?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0049B860, 99 bytes, slot 1 of the vftable of CPersistContext_TransferableVector<CCharString>.
+// Name evidence: Ego_r.pdb 0x0043D824 + FableWin.pdb 0x018B9150; retail symbol map P1 (vt,cdx). Was the shared stand-in ?Resize@CPersistContext_TransferableVector@@UAEXK@Z
+//   (group-1 collision). Form: the private Resize override of engine/CPersistContext_TransferableVector.h, template member definition +
+//   explicit instantiation. STLport resize(n, x) inline on the traits default: erase(first, last) 0x0043336A out of line
+//   (FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE), _M_fill_insert 0x004333B3 declaration only.
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
-#include "stlport/fable_containers.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                 // 0x0099E4B0
-    ~CCharString();                                // 0x0099EAE0
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();                       // slot 0
-    virtual void Resize(unsigned long count);      // slot 1
-    std::vector<CCharString>* TransVector;         // +0x4
-};
-
-void CPersistContext_TransferableVector::Resize(unsigned long count)
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
+template <class T>
+void CPersistContext_TransferableVector<T>::Resize(long size)
 {
-    CCharString defaultValue;
-    TransVector->resize(count, defaultValue);
+    CPersistTraits<T> traits;
+    TransVector->resize(size, traits.DefaultVal);
 }
+template void CPersistContext_TransferableVector<CCharString>::Resize(long);

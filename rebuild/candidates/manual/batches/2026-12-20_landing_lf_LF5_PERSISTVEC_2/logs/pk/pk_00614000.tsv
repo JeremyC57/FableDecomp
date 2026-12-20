@@ -1,0 +1,8 @@
+# leaf ?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CUIMiniMapMarker@CTCInventoryMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEPAVCUIMiniMapMarker@CTCInventoryMap@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$CPersistTraits@VCUIMiniMapMarker@CTCInventoryMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEAAVCUIMiniMapMarker@CTCInventoryMap@@I@Z

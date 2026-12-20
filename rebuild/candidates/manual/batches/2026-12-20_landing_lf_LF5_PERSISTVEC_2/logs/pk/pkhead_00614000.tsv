@@ -1,0 +1,8 @@
+# leaf ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0C2DVector@@QAE@XZ
+EQ_AMBIG	EQ	005fa530	c	pickany	43	43	n	n	??0CUIMiniMapMarker@@QAE@XZ
+EQ_AMBIG	EQ	00613510	c	pickany	43	43	n	n	??0CUIMiniMapMarker@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CUIMiniMapMarker@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@UCUIMiniMapMarker@@@@QAEAAUCUIMiniMapMarker@@J@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0?$CPersistTraits@UCUIMiniMapMarker@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$CPersistTraits@UCUIMiniMapMarker@@@@QAE@XZ

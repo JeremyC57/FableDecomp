@@ -1,66 +1,32 @@
-// CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext* context, CCharString* out, long index) -- writes mini-map marker `index` as text through a default CPersistTraits<CUIMiniMapMarker>
-// Leaf: TransferOut
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00614000, 120 bytes (+8 int3 padding), `ret 0Ch`.
-// Callees: 0x0099EBF0 CCharString::CCharString(const char*, long) with "" @ 0x0122D70E; 0x00614080
-// CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext*, CCharString*, CUIMiniMapMarker*)
-// (thiscall, `ret 0Ch`); 0x0099EAE0 CCharString::~CCharString.
-// Persist WRITE hook (vtable 0x01257164 slot 2; slot 3 is TransferIn 0x00615920, slot 1 Resize 0x006193B0, slot 0 the
-// count 0x00613FE0) of CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>. The manifest's
-// `std::pair<CCharString,...>` is propagated: the 28-byte stride (`imul ecx,ecx,1Ch`) and the traits callee name the
-// type (Ego_r.pdb CUIMiniMapMarker 0x1c bytes: Region, CCharString UIDefName, C2DVector Position, DefNameLength,
-// GraphicIndex, float Angle). The record's inline default constructor stores Region = 0, builds UIDefName("") in
-// place (`lea ecx,[esp+10h]` = traits+4) and then zeroes Position..Angle with immediates; `this` is parked in esi
-// across the string constructor. The implicit traits destructor destroys only the string (traits+4).
-// The module is built without C++ exceptions (no EH frame around the string).
-class CPersistContext;
-class CStringParser;
-
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-
-class C2DVector {
-public:
-    float X;
-    float Y;
-    C2DVector() : X(0.0f), Y(0.0f) { }
-};
-
-struct CUIMiniMapMarker {                          // CTCInventoryMap::CUIMiniMapMarker, 0x1c bytes
-    long        Region;                            // +0x00
-    CCharString UIDefName;                         // +0x04
-    C2DVector   Position;                          // +0x08
-    long        DefNameLength;                     // +0x10
-    long        GraphicIndex;                      // +0x14
-    float       Angle;                             // +0x18
-    CUIMiniMapMarker() : Region(0), UIDefName(""), Position(), DefNameLength(0), GraphicIndex(0), Angle(0.0f) { }
-};
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    T& operator[](long index) { return *(m_pFirst + index); }
-};
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, T* value);       // 0x00614080 for CUIMiniMapMarker
-    void TransferIn(CPersistContext* context, CStringParser* parser, T* value);   // 0x006159A0 for CUIMiniMapMarker
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<CUIMiniMapMarker>* TransVector;      // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferOut(CPersistContext* context, CCharString* out, long index)
+// void CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext&, CCharString&, long) -- writes element `index` of the vector through a CPersistTraits<CTCInventoryMap::CUIMiniMapMarker> (0x00614080)
+// Leaf: ?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00614000, 120 bytes, slot 2 of the vftable of CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>.
+// Name evidence: Ego_r.pdb 0x00665400 + FableWin.pdb 0x020C65E0; retail symbol map P1 (vt,cdx). Was the shared stand-in
+//   ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z (group-1 collision).
+//   Form: the private TransferOut override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation
+//   (as 0x00615E10 / 0x00614230). Callee CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut 0x00614080, declared as an explicit specialization.
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
+#include "engine/CStringParser.h"
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
+#include "engine/CTCInventoryMap.h"
+template <> void CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext& context, CCharString& out, const CTCInventoryMap::CUIMiniMapMarker& value);   // 0x00614080
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferOut(CPersistContext& context, CCharString& out, long index)
 {
-    CPersistTraits<CUIMiniMapMarker> traits;
-    traits.TransferOut(context, out, &(*TransVector)[index]);
+    CPersistTraits<T> traits;
+    traits.TransferOut(context, out, (*TransVector)[index]);
 }
+template void CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::TransferOut(CPersistContext&, CCharString&, long);

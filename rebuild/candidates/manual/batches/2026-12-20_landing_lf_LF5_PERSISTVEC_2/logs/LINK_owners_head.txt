@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00614000.obj : error LNK2005: "public: virtual void __thiscall CPersistContext_TransferableVector::TransferOut(class CPersistContext *,class CCharString *,long)" (?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z) already defined in 005c0e41.obj
+006d4aa0.obj : error LNK2005: "public: virtual void __thiscall CPersistContext_TransferableVector::Resize(unsigned long)" (?Resize@CPersistContext_TransferableVector@@UAEXK@Z) already defined in 0049b860.obj
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\land_lf_LF5_PERSISTVEC_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -27,6 +27,12 @@ class CPerItemData;
 class CItem {
 public:
     CItem(const CItem&);
+#ifdef FABLE_RETAIL_NINVENTORY_CITEM_DEFAULT_CTOR
+    // LF5 opt-in (link-first, rows 0x005C0E41 / 0x005C20D8 CPersistContext_TransferableVector<NInventory::CItem>::TransferOut / TransferIn):
+    // FableWin.pdb ??0CItem@NInventory@@QAE@XZ (0x02372DD5), inline in retail: the CPersistTraits<NInventory::CItem> local's DefaultVal is zeroed
+    // through one register in member order (ItemType, NumberOfItems, the counted pointer's Data / Info, AverageBoughtPrice). No layout change.
+    CItem() : ItemType(0), NumberOfItems(0), PPerItemData(), AverageBoughtPrice(0) { }
+#endif
 #ifdef FABLE_RETAIL_ITEM_DESCRIPTION_PASS33
     CWideString GetItemDescription() const;
 #endif

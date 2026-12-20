@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0049b860   RELOCATION_MATCH PASS   Resize
+005c0e41   RELOCATION_MATCH PASS   TransferOut
+005c20d8   RELOCATION_MATCH PASS   TransferIn
+00614000   RELOCATION_MATCH PASS   TransferOut
+006d4aa0   WARN RELOC_NAME: ?_M_fill_insert@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@J@2@IABU32@@Z -> 006d4850 labelled 'std::vector::std::vector::_Insert_range_fill_8byte'
+006d4aa0   RELOCATION_MATCH PASS   Resize
+
+WINS: 5
+  0049b860 RELOCATION_MATCH CPersistContext_TransferableVector::?Resize@?$CPersistContext_TransferableVector@VCCharString@@@@EAEXJ@Z
+  005c0e41 RELOCATION_MATCH CPersistContext_TransferableVector<NInventory::CItem>::?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  005c20d8 RELOCATION_MATCH CPersistContext_TransferableVector<NInventory::CItem>::?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  00614000 RELOCATION_MATCH CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>::?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  006d4aa0 RELOCATION_MATCH CPersistContext_TransferableVector<std::pair<CCharString,long> >::?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z
