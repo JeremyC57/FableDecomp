@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00857250, 312 bytes (+2 int3), `ret 4`, bool in al.
 // Callees: CInterfaceMap::LowerBound const @ 0x004365B0 (TC 0x4d twice, TC 0x77), CTCSolidToThing::IsSolidToThing(const
 //   CThing*) const @ 0x00770DE0, CTCPhysicsBase::GetCollidesWithThings (slot 57, +0xe4) / GetInteractsWithThings (slot 60,
-//   +0xf0), the type-0x77 component's CanBeHitByMeleeStrike @ 0x007BEFA0 (manifest class CTCShotDefinitionBase).
+//   +0xf0), NThingShot::CTCShotDefinitionBase::CanBeHitByMeleeStrike @ 0x007BEFA0 (interface type 0x77).
 // Layout: Ego_r.pdb CThingFilter_CombatCanCollideOrInteractWithThing (8 bytes): TCPhysics +0, ExcludeCreatures +4,
 //   ExcludeDeadCreatures +5; CTCBase ParentThing +4; retail CThing interface bitset +0x20 (TC 0x4d = word +0x28 bit 13,
 //   TC 0x77 = word +0x2c bit 23), map +0x44, PhysicsTC +0x60, ThingTypeFlags +0x6c (bit 3 creature, bit 7 dead).
@@ -39,9 +39,10 @@ class CTCPhysicsBase { public:
 class CTCSolidToThing { public:
     bool IsSolidToThing(const CThing* thing) const;     // 0x00770DE0
 };
-struct CTCMeleeHittable {                       // interface type 0x77 (class name not pinned)
-    bool CanBeHitByMeleeStrike() const;         // 0x007BEFA0
-};
+// LF1 (link-first, 2026-12-19): interface type 0x77 is NThingShot::CTCShotDefinitionBase and 0x007BEFA0 is its Ego_r.pdb / FableWin.pdb
+//   ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ (engine/NThingShot_CTCShotDefinitionBase.h declaration).
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_CANBEHITBYMELEESTRIKE
+#include "engine/NThingShot_CTCShotDefinitionBase.h"
 
 class CThing {
 public:
@@ -99,7 +100,7 @@ bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(const CThing& 
     }
     if (thing.ThingTypeFlags & 0x80)
         return true;
-    if (thing.HasTC(0x77) && thing.GetTC<CTCMeleeHittable>(0x77)->CanBeHitByMeleeStrike())
+    if (thing.HasTC(0x77) && thing.GetTC<NThingShot::CTCShotDefinitionBase>(0x77)->CanBeHitByMeleeStrike())
         return true;
     return false;
 }

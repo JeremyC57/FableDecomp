@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00857250   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00857250   WARN SHARED_HEADER_AVAILABLE CTCSolidToThing (engine/CTCSolidToThing.h)
+00857250   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00857250   WARN STANDIN_LEAF ??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0x36b3940e@@QBE_NABVCThing@@@Z (catalog CThingFilter_CombatCanCollideOrInteractWithThing::operator; names another function)
+00857250   RELOCATION_MATCH PASS   operator
+
+WINS: 1
+  00857250 RELOCATION_MATCH CThingFilter_CombatCanCollideOrInteractWithThing::??RCThingFilter_CombatCanCollideOrInteractWithThing@?A0xad05d24c@@QBE_NABVCThing@@@Z

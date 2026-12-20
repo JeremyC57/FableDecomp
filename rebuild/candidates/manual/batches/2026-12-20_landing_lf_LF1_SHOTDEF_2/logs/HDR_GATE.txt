@@ -1,0 +1,1 @@
+NOTE	rebuild/tests/00/85/CThingFilterCombatCanCollideOrInteractWithThing_operator_00857250_test.cpp: new local class CMeleeHittableStub (no shared header)

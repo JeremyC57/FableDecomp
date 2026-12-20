@@ -79,6 +79,13 @@ public:
 public:
     bool IsBlockable() const;                                           // 0x007BEE20
 #endif
+#ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_CANBEHITBYMELEESTRIKE
+    // LF1 opt-in (link-first, row 0x007BEFA0): Ego_r.pdb 0x007BDE80 / FableWin.pdb 0x02703400
+    // ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ (`mov ecx,[ecx+38h] ; mov al,[ecx+81h] ; ret`: the CThingShotDef
+    // IsHittableByMelee +0x81 behind PShotDef +0x38); called out of line by 0x00857250. Declaration only: no layout change.
+public:
+    bool CanBeHitByMeleeStrike() const;                                 // 0x007BEFA0
+#endif
 #ifdef FABLE_RETAIL_PREDICTIVE_SUBSHOT_PASS26
     CThing* GetPShooter() const { return PShooter.Get(); }
 #endif

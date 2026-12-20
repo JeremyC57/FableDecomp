@@ -32,7 +32,7 @@ class CTCPhysicsBase { public:
 class CTCSolidToThing { public:
     bool IsSolidToThing(const CThing* thing) const;     // 0x00770DE0
 };
-struct CTCMeleeHittable {                       // interface type 0x77 (class name not pinned)
+struct CMeleeHittableStub {                       // interface type 0x77 (class name not pinned)
     bool CanBeHitByMeleeStrike() const;         // 0x007BEFA0
 };
 
@@ -90,7 +90,7 @@ bool CThingFilter_CombatCanCollideOrInteractWithThing::operator()(CThing* thing)
     }
     if (thing->ThingTypeFlags & 0x80)
         return true;
-    if (thing->HasTC(0x77) && thing->GetTC<CTCMeleeHittable>(0x77)->CanBeHitByMeleeStrike())
+    if (thing->HasTC(0x77) && thing->GetTC<CMeleeHittableStub>(0x77)->CanBeHitByMeleeStrike())
         return true;
     return false;
 }// ---- test doubles ----
@@ -116,14 +116,14 @@ static int g_solidCalls = 0; static const CThing* g_solidArg = 0; static bool g_
 static CTCSolidToThing g_solids[2];
 bool CTCSolidToThing::IsSolidToThing(const CThing* t) const { ++g_solidCalls; g_solidArg = t; return this == &g_solids[0] ? g_mySolid : g_otherSolid; }
 static bool g_meleeHit = false;
-bool CTCMeleeHittable::CanBeHitByMeleeStrike() const { return g_meleeHit; }
+bool CMeleeHittableStub::CanBeHitByMeleeStrike() const { return g_meleeHit; }
 int main()
 {
     CThing me, other; std::memset(&me, 0, sizeof(me)); std::memset(&other, 0, sizeof(other));
     CTestPhysics myPhys, otherPhys; myPhys.ParentThing = &me; otherPhys.ParentThing = &other;
     myPhys.collides = myPhys.interacts = false; otherPhys.collides = true; otherPhys.interacts = false;
     me.PhysicsTC = &myPhys; other.PhysicsTC = &otherPhys;
-    CTCMeleeHittable hittable;
+    CMeleeHittableStub hittable;
     CInterfaceMap::SEntry e1[2] = { { 0x10, (CTCBase*)0 }, { 0x4d, (CTCBase*)&g_solids[0] } };
     CInterfaceMap::SEntry e2[3] = { { 0x10, (CTCBase*)0 }, { 0x4d, (CTCBase*)&g_solids[1] }, { 0x77, (CTCBase*)&hittable } };
     me.Components.first = e1; me.Components.last = e1 + 2; other.Components.first = e2; other.Components.last = e2 + 3;

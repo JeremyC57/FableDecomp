@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007befa0   MATCH            PASS   CanBeHitByMeleeStrike
+
+WINS: 1
+  007befa0 MATCH CTCShotDefinitionBase::?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ

@@ -1,0 +1,2 @@
+?CanBeHitByMeleeStrike@CTCMeleeHittable@@QBE_NXZ	007befa0
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	007befa0

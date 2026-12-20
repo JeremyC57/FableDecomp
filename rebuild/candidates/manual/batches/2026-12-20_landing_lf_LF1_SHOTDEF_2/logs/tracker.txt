@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	007befa0	split_unknown	->	agree_pdb	1	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,1 @@
+$S/land_lf_LF1_SHOTDEF_2/lv/00/7b/007befa0/007befa0.obj $S/land_lf_LF1_SHOTDEF_2/lv/00/85/00857250/00857250.obj

@@ -10946,7 +10946,7 @@ address	symbol	status	leaf_given
 007bedf0	?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z	RELOCATION_MATCH	?GetCreatureFireAtPos@NThingShot@@YI?AVC3DVector@@ABVCThing@@@Z
 007bee10	?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@QAEMXZ	MATCH	?GetShotDamage@CTCShotDefinitionThrow@NThingShot@@
 007bee20	?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ	MATCH	?IsBlockable@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
-007befa0	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAEEXZ	MATCH	CanBeHitByMeleeStrike
+007befa0	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ	MATCH	?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
 007befb0	?GetInitialVelocity@CTCShotDefinitionBase@NThingShot@@IBEMXZ	RELOCATION_MATCH	?GetInitialVelocity@CTCShotDefinitionBase@NThingShot@@IBEMXZ
 007bf3d0	?HasPassedTarget@CTCShotDefinitionBase@@QBE_NXZ	RELOCATION_MATCH	HasPassedTarget
 007bf460	??0CTCShotDefinitionBase@NThingShot@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCShotDefinitionBase

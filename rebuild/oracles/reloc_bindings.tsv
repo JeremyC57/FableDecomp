@@ -6118,7 +6118,6 @@ _wcsrchr	00bfedb2	009a5340
 ?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ	00664680	00833a70
 ?InitialiseFromDef@CThingAICreature@@IAEXXZ	008338d0	00833a70
 ?OnCreate@CThingCreatureBase@@MAE_NXZ	00666310	00833a70
-?CanBeHitByMeleeStrike@CTCMeleeHittable@@QBE_NXZ	007befa0	00857250
 ??_7?$CSpawnedFunc0@UCTestTheInventoryScript@@@@6B@	012f59ac	00eeed20
 ?TestForLampOn@CTestTheInventoryScript@@QAEXXZ	00eeec00	00eeed20
 ??0CCamera@@QAE@ABV0@@Z	0049d380	0049daa0
@@ -46132,3 +46131,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30	00838a30
 ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	005fad30	00584fe3
 ?PeekWorld@CViewBase@NDisplayView@@IBEABVCWorld@@XZ	00640010	00640010
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@NThingShot@@QBE_NXZ	007befa0	007befa0

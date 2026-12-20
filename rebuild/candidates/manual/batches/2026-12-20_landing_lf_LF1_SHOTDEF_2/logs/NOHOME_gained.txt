@@ -1,0 +1,3 @@
+007befa0	??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	listed: unbooked, unreached
+007befa0	?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ	listed: unbooked, unreached
+00857250	??$GetTC@VCTCShotDefinitionBase@NThingShot@@@CThing@@QBEPAVCTCShotDefinitionBase@NThingShot@@J@Z	listed: unbooked, unreached
