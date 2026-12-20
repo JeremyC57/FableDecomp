@@ -1,0 +1,7 @@
+address	new_symbol	basis	evidence	lane
+0069e830	?OnUninit@CViewBase@NDisplayView@@UAEXXZ	pdb	FableWin.pdb 0x0220F2E0 (one PDB); retail symbol map P1 (vt, cdx) ?OnUninit@CViewBase@NDisplayView@@UAEXXZ	A
+007a5440	?OnKill@CTCForcePushPower@@UAEXXZ	pdb	Ego_r.pdb 0x007AA500 + FableWin.pdb 0x026BF050; retail symbol map P1 (vt, cdx) ?OnKill@CTCForcePushPower@@UAEXXZ	A
+007a6160	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	pdb	FableWin.pdb 0x026BEF80 (one PDB); retail symbol map P1 (vt, cdx) ?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	A
+00404940	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	pdb	Ego_r.pdb 0x00403FC0 + FableWin.pdb 0x018BC640; retail symbol map P1 (vt, cdx) ?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	A
+007898f0	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ	pdb	Ego_r.pdb 0x00790920 + FableWin.pdb 0x026726A0; retail symbol map P2 ?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ	A
+00bca100	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	pdb	FableWin.pdb 0x02EC64B0 (one PDB); retail symbol map P1 (vt, cdx) ?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	A

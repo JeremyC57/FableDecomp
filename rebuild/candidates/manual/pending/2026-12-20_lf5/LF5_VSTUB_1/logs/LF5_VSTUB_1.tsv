@@ -1,0 +1,7 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0069e830	LF5	respell	X_self	self_other	?OnUninit@CViewBase@NDisplayView@@UAEXXZ	0069e830	
+007a5440	LF5	respell	X_self	self_other	?OnKill@CTCForcePushPower@@UAEXXZ	007a5440	
+007a6160	LF5	respell	X_self	self_other	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	007a6160	
+00404940	LF5	respell	X_self	self_other	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	00404940	
+007898f0	LF5	respell	X_self	self_other	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ	007898f0	
+00bca100	LF5	respell	X_self	self_other	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	00bca100	

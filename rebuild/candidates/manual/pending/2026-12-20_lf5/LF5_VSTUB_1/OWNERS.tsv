@@ -1,0 +1,7 @@
+address	leaf
+00404940	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z
+0069e830	?OnUninit@CViewBase@NDisplayView@@UAEXXZ
+007898f0	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ
+007a5440	?OnKill@CTCForcePushPower@@UAEXXZ
+007a6160	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ
+00bca100	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ

@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	00404940	00404940	respell_batch LF5_VSTUB_1: the PDB spelling, bound by 00404940
+add	?OnUninit@CViewBase@NDisplayView@@UAEXXZ	0069e830	0069e830	respell_batch LF5_VSTUB_1: the PDB spelling, bound by 0069e830
+add	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ	007898f0	007898f0	respell_batch LF5_VSTUB_1: the PDB spelling, bound by 007898f0
+add	?OnKill@CTCForcePushPower@@UAEXXZ	007a5440	007a5440	respell_batch LF5_VSTUB_1: the PDB spelling, bound by 007a5440
+add	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	007a6160	007a6160	respell_batch LF5_VSTUB_1: the PDB spelling, bound by 007a6160
+add	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	00bca100	00bca100	respell_batch LF5_VSTUB_1: the PDB spelling, bound by 00bca100
