@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??$Transfer@UCDefIndexArray@@@CPersistContext@@QAEXPBDAAUCDefIndexArray@@@Z	0074de50	0074b900	respell_batch CX1_GFSER_2: every binder of this spelling is respelt (0074b900)
+delete	?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCDefIndex@@@@@Z	004e89f7	0074de50	respell_batch CX1_GFSER_2: every binder of this spelling is respelt (0074de50)
+delete	?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCDefIndex@@@@@Z	004e89c5	0074de50	respell_batch CX1_GFSER_2: every binder of this spelling is respelt (0074de50)
+delete	?clear@?$vector@VCDefIndex@@@@QAEXXZ	0074d5d0	0074de50	respell_batch CX1_GFSER_2: every binder of this spelling is respelt (0074de50)
+add	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074de50	0074b900	respell_batch CX1_GFSER_2: the PDB spelling, bound by 0074b900
+add	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	004e89f7	0074de50	respell_batch CX1_GFSER_2: the PDB spelling, bound by 0074de50
+add	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ	0074d5d0	0074de50	respell_batch CX1_GFSER_2: the PDB spelling, bound by 0074de50

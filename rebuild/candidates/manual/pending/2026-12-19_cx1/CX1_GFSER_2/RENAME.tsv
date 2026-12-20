@@ -1,0 +1,7 @@
+old	new	address	note
+??$Transfer@UCDefIndexArray@@@CPersistContext@@QAEXPBDAAUCDefIndexArray@@@Z	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074b900	the call / reference to 0x0074DE50 (respell_batch)
+??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAU?$vector@VCDefIndex@@@@@Z	??$TransferVector@VCDefIndex@@@CPersistContext@@QAEXPBDAAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074de50	the self (respell_batch)
+?GFSerialiseVectorBinaryOut@@YIXPAVCDataOutputStream@@AAU?$vector@VCDefIndex@@@@@Z	??$GFSerialiseVectorBinaryOut@VCDefIndex@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074de50	the call / reference to 0x004E89C5 (respell_batch)
+?GFSerialiseVectorBinaryIn@@YIXPAVCMemoryDataInputStream@@AAU?$vector@VCDefIndex@@@@@Z	??$GFSerialiseVectorBinaryIn@VCDefIndex@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074de50	the call / reference to 0x004E89F7 (respell_batch)
+?clear@?$vector@VCDefIndex@@@@QAEXXZ	?clear@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXXZ	0074de50	the call / reference to 0x0074D5D0 (respell_batch)
+??0?$CPersistContext_TransferableVector@VCDefIndex@@@@QAE@AAU?$vector@VCDefIndex@@@@@Z	??0?$CPersistContext_TransferableVector@VCDefIndex@@@@QAE@AAV?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@@Z	0074de50	a definition inside the object with no retail target (HAND, map only) (respell_batch)
