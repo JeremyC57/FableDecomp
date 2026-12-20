@@ -1,0 +1,3134 @@
+diff --git a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp
+index 70c8f123f3..d36aa01fcb 100644
+--- a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp
++++ b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00415d10.cpp
+@@ -16,7 +16,11 @@ struct CAEnvironmentInteraction {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAEnvironmentInteraction;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp
+index 90eb05a384..b2c9ee8a8f 100644
+--- a/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp
++++ b/rebuild/src/compiled/00/41/CAEnvironmentInteraction_ScalarDeletingDestructor_00419300.cpp
+@@ -16,7 +16,11 @@ struct CAEnvironmentInteraction {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAEnvironmentInteraction;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp b/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
+index adc2bffa5c..dd9e342da3 100644
+--- a/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
++++ b/rebuild/src/compiled/00/41/CAnimFilterBase_ScalarDeletingDestructor_0041cce4.cpp
+@@ -17,7 +17,11 @@ class CAnimFilterBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAnimFilterBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/unattributed_Override004298f3_0042983f.cpp b/rebuild/src/compiled/00/42/unattributed_Override004298f3_0042983f.cpp
+index 4acba4ecd8..9a692c5b33 100644
+--- a/rebuild/src/compiled/00/42/unattributed_Override004298f3_0042983f.cpp
++++ b/rebuild/src/compiled/00/42/unattributed_Override004298f3_0042983f.cpp
+@@ -30,7 +30,11 @@ void CMulti_004298f3::Override_004298f3()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_004298f3;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/unattributed_Override004298f3_00429847.cpp b/rebuild/src/compiled/00/42/unattributed_Override004298f3_00429847.cpp
+index a02ea9aa81..f785429ab0 100644
+--- a/rebuild/src/compiled/00/42/unattributed_Override004298f3_00429847.cpp
++++ b/rebuild/src/compiled/00/42/unattributed_Override004298f3_00429847.cpp
+@@ -31,7 +31,11 @@ void CMulti_004298f3::Override_004298f3()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_004298f3;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/unattributed_Override0042990f_0042984f.cpp b/rebuild/src/compiled/00/42/unattributed_Override0042990f_0042984f.cpp
+index b4cffcafb7..3ce21a1e4b 100644
+--- a/rebuild/src/compiled/00/42/unattributed_Override0042990f_0042984f.cpp
++++ b/rebuild/src/compiled/00/42/unattributed_Override0042990f_0042984f.cpp
+@@ -30,7 +30,11 @@ void CMulti_0042990f::Override_0042990f()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_0042990f;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/unattributed_Override0042990f_00429857.cpp b/rebuild/src/compiled/00/42/unattributed_Override0042990f_00429857.cpp
+index 20e708db09..7a0cb365ac 100644
+--- a/rebuild/src/compiled/00/42/unattributed_Override0042990f_00429857.cpp
++++ b/rebuild/src/compiled/00/42/unattributed_Override0042990f_00429857.cpp
+@@ -31,7 +31,11 @@ void CMulti_0042990f::Override_0042990f()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_0042990f;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/unattributed_Override0042992b_0042982f.cpp b/rebuild/src/compiled/00/42/unattributed_Override0042992b_0042982f.cpp
+index 4fb26acb31..339d58e296 100644
+--- a/rebuild/src/compiled/00/42/unattributed_Override0042992b_0042982f.cpp
++++ b/rebuild/src/compiled/00/42/unattributed_Override0042992b_0042982f.cpp
+@@ -30,7 +30,11 @@ void CMulti_0042992b::Override_0042992b()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_0042992b;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/42/unattributed_Override0042992b_00429837.cpp b/rebuild/src/compiled/00/42/unattributed_Override0042992b_00429837.cpp
+index 54c35ac62c..28e172d14d 100644
+--- a/rebuild/src/compiled/00/42/unattributed_Override0042992b_00429837.cpp
++++ b/rebuild/src/compiled/00/42/unattributed_Override0042992b_00429837.cpp
+@@ -31,7 +31,11 @@ void CMulti_0042992b::Override_0042992b()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_0042992b;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp b/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp
+index c26994189f..15b0ae0ba5 100644
+--- a/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp
++++ b/rebuild/src/compiled/00/43/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_0043cb60.cpp
+@@ -14,7 +14,11 @@ class CPlayerGui;
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingletonNoDefaultAlloc<CPlayerGui>;
+ }
++}
+diff --git a/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp b/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp
+index 8e1488a29b..487cd0aab4 100644
+--- a/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp
++++ b/rebuild/src/compiled/00/43/CTBaseSingleton_ScalarDeletingDestructor_004360f0.cpp
+@@ -16,7 +16,11 @@ struct CTBaseSingleton {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingleton;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044c45e.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044c45e.cpp
+index c644820045..d0477abd8c 100644
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044c45e.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044c45e.cpp
+@@ -17,7 +17,11 @@ class CCombatAbilityData { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCombatAbilityData;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc80.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc80.cpp
+index 11c316c990..bd92761539 100644
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc80.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc80.cpp
+@@ -17,7 +17,11 @@ class CCombatAbilityData { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCombatAbilityData;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc9d.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc9d.cpp
+index 872b33105c..874426600a 100644
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc9d.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fc9d.cpp
+@@ -17,7 +17,11 @@ class CCombatAbilityData { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCombatAbilityData;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fcba.cpp b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fcba.cpp
+index 4417093410..1da671ddfb 100644
+--- a/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fcba.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityData_ScalarDeletingDestructor_0044fcba.cpp
+@@ -17,7 +17,11 @@ class CCombatAbilityData { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCombatAbilityData;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp
+index 0ee03f5cd2..34d2c85a58 100644
+--- a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp
++++ b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_004455d0.cpp
+@@ -16,7 +16,11 @@ class CInputTypeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CInputTypeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp
+index 2740b02afc..b984595c7e 100644
+--- a/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp
++++ b/rebuild/src/compiled/00/44/CInputTypeBase_ScalarDeletingDestructor_00447ab0.cpp
+@@ -16,7 +16,11 @@ class CInputTypeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CInputTypeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CAppearanceDef_scalardeletingdestructor_0046cdfc.cpp b/rebuild/src/compiled/00/46/CAppearanceDef_scalardeletingdestructor_0046cdfc.cpp
+index 7bf36a1c0d..17fdd2b7e3 100644
+--- a/rebuild/src/compiled/00/46/CAppearanceDef_scalardeletingdestructor_0046cdfc.cpp
++++ b/rebuild/src/compiled/00/46/CAppearanceDef_scalardeletingdestructor_0046cdfc.cpp
+@@ -108,10 +108,14 @@ public:
+     float            FadeOutGraphicNearRenderFadeDistance;   // +0x70
+     float            FadeOutGraphicNearRenderClipDistance;   // +0x74
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAppearanceDef;
+ }
++}
+ void KillDefBase(CDefClassBase* p) { p->CDefClassBase::~CDefClassBase(); }
+ void KillSubDef(CSubDefClassBase* p) { p->CSubDefClassBase::~CSubDefClassBase(); }
+ void KillOne(CAppearanceDef* p) { p->~CAppearanceDef(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp b/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
+index 3bede478b2..1b84e08bfe 100644
+--- a/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
++++ b/rebuild/src/compiled/00/46/CIVCountedPointeeBase_ScalarDeletingDestructor_004664e0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp b/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp
+index 261c6bd929..06daad5b96 100644
+--- a/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp
++++ b/rebuild/src/compiled/00/48/CInputProcessJumpingAndRolling_scalardeletingdestructor_0048d390.cpp
+@@ -58,7 +58,11 @@ public:
+     bool StickPulled;                                               // +0x4c
+     long WFLastRoll;                                                // +0x50
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CInputProcessJumpingAndRolling;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp b/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp
+index 21ad8d344c..b5c8d8f009 100644
+--- a/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp
++++ b/rebuild/src/compiled/00/49/CAProgressDisplay_ScalarDeletingDestructor_00497870.cpp
+@@ -15,7 +15,11 @@ class CAProgressDisplay { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAProgressDisplay;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/49/CGameJoystickManager_ScalarDeletingDestructor_0049bc70.cpp b/rebuild/src/compiled/00/49/CGameJoystickManager_ScalarDeletingDestructor_0049bc70.cpp
+index 2a0bbabf9d..c4b87a9e6c 100644
+--- a/rebuild/src/compiled/00/49/CGameJoystickManager_ScalarDeletingDestructor_0049bc70.cpp
++++ b/rebuild/src/compiled/00/49/CGameJoystickManager_ScalarDeletingDestructor_0049bc70.cpp
+@@ -21,7 +21,11 @@ class CGameJoystickManager : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CGameJoystickManager;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp b/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp
+index 8b8183f576..7c5aad683d 100644
+--- a/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp
++++ b/rebuild/src/compiled/00/49/CIDrawWorld_ScalarDeletingDestructor_0049c920.cpp
+@@ -15,7 +15,11 @@ class CIDrawWorld { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIDrawWorld;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp b/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp
+index 1e254e7309..73e20e252e 100644
+--- a/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp
++++ b/rebuild/src/compiled/00/49/CNavigatorManagerExternalInterface_ScalarDeletingDestructor_0049cdd0.cpp
+@@ -16,7 +16,11 @@ class CNavigatorManagerExternalInterface { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CNavigatorManagerExternalInterface;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp b/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp
+index 788c04d280..75e07560eb 100644
+--- a/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp
++++ b/rebuild/src/compiled/00/4a/CTBaseSingleton_ScalarDeletingDestructor_004a7d00.cpp
+@@ -16,7 +16,11 @@ struct CTBaseSingleton {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingleton;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4b/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_004b6aa0.cpp b/rebuild/src/compiled/00/4b/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_004b6aa0.cpp
+index 2e6db48c06..f731615c51 100644
+--- a/rebuild/src/compiled/00/4b/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_004b6aa0.cpp
++++ b/rebuild/src/compiled/00/4b/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_004b6aa0.cpp
+@@ -14,7 +14,11 @@ class CQuestManager;
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingletonNoDefaultAlloc<CQuestManager>;
+ }
++}
+diff --git a/rebuild/src/compiled/00/4c/C3DMeshObject_ScalarDeletingDestructor_004c3250.cpp b/rebuild/src/compiled/00/4c/C3DMeshObject_ScalarDeletingDestructor_004c3250.cpp
+index 5634b1cbac..f2efdc2636 100644
+--- a/rebuild/src/compiled/00/4c/C3DMeshObject_ScalarDeletingDestructor_004c3250.cpp
++++ b/rebuild/src/compiled/00/4c/C3DMeshObject_ScalarDeletingDestructor_004c3250.cpp
+@@ -56,7 +56,11 @@ C3DMeshObject::~C3DMeshObject()
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new C3DMeshObject;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4d/CChestDef_scalardeletingdestructor_004d8072.cpp b/rebuild/src/compiled/00/4d/CChestDef_scalardeletingdestructor_004d8072.cpp
+index 57bfbff5a2..5b9ba8a9e2 100644
+--- a/rebuild/src/compiled/00/4d/CChestDef_scalardeletingdestructor_004d8072.cpp
++++ b/rebuild/src/compiled/00/4d/CChestDef_scalardeletingdestructor_004d8072.cpp
+@@ -65,10 +65,14 @@ public:
+     long        OpenerObject;                            // +0x34
+     long        OpenersRequired;                         // +0x38
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CChestDef;
+ }
++}
+ void KillDefBase(CDefClassBase* p) { p->CDefClassBase::~CDefClassBase(); }
+ void KillSubDef(CSubDefClassBase* p) { p->CSubDefClassBase::~CSubDefClassBase(); }
+ void KillOne(CChestDef* p) { p->~CChestDef(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp b/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
+index 7abefaf0e7..9e8aa36767 100644
+--- a/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
++++ b/rebuild/src/compiled/00/4d/CNavigatorExternalInterface_ScalarDeletingDestructor_004df532.cpp
+@@ -16,7 +16,11 @@ class CNavigatorExternalInterface { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CNavigatorExternalInterface;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/CFlammableDef_scalardeletingdestructor_004e2869.cpp b/rebuild/src/compiled/00/4e/CFlammableDef_scalardeletingdestructor_004e2869.cpp
+index 2202bd6305..9efba8a4b1 100644
+--- a/rebuild/src/compiled/00/4e/CFlammableDef_scalardeletingdestructor_004e2869.cpp
++++ b/rebuild/src/compiled/00/4e/CFlammableDef_scalardeletingdestructor_004e2869.cpp
+@@ -96,10 +96,14 @@ public:
+     float FireDamagePeriod;                              // +0x34
+     CFireEffectCreationSet EffectCreationSet;            // +0x38
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CFlammableDef;
+ }
++}
+ void KillDefBase(CDefClassBase* p) { p->CDefClassBase::~CDefClassBase(); }
+ void KillSubDef(CSubDefClassBase* p) { p->CSubDefClassBase::~CSubDefClassBase(); }
+ void KillOne(CFlammableDef* p) { p->~CFlammableDef(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e32c2.cpp b/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e32c2.cpp
+index 8e024d5ba8..943fb3f391 100644
+--- a/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e32c2.cpp
++++ b/rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e32c2.cpp
+@@ -68,4 +68,8 @@ public:
+     std::map<EQuakeStrength, float> QuakeIntensities;   // +0x28 (~map 0x004DD5AD)
+     std::map<EQuakeLength, float> QuakeDurations;       // +0x34 (~map 0x004DD5EE)
+ };
+-void* MakeOne() { return new CRumbleDef; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CRumbleDef; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e2de7.cpp b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e2de7.cpp
+index 9599b1399f..d6360e14ab 100644
+--- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e2de7.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e2de7.cpp
+@@ -87,4 +87,8 @@ public:
+     std::vector<CCardPositionsDef> CardOrders;           // +0x6c (~vector 0x004DFA12)
+     std::vector<CCardDef> CardPack;                      // +0x78 (~vector 0x004DFA35)
+ };
+-void* MakeOne() { return new CTavernGameCardBaseDef; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CTavernGameCardBaseDef; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp b/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp
+index 015ff98e4d..d83bad23a4 100644
+--- a/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp
++++ b/rebuild/src/compiled/00/4f/CIDrawWorldMap_ScalarDeletingDestructor_004fa550.cpp
+@@ -15,7 +15,11 @@ class CIDrawWorldMap { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIDrawWorldMap;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/52/CUIInterface_ScalarDeletingDestructor_0052e360.cpp b/rebuild/src/compiled/00/52/CUIInterface_ScalarDeletingDestructor_0052e360.cpp
+index 50772af597..abfd9a6f7d 100644
+--- a/rebuild/src/compiled/00/52/CUIInterface_ScalarDeletingDestructor_0052e360.cpp
++++ b/rebuild/src/compiled/00/52/CUIInterface_ScalarDeletingDestructor_0052e360.cpp
+@@ -15,7 +15,11 @@ struct CUIInterface {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CUIInterface;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_00550820.cpp b/rebuild/src/compiled/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_00550820.cpp
+index 66b0304270..b8177b7eb9 100644
+--- a/rebuild/src/compiled/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_00550820.cpp
++++ b/rebuild/src/compiled/00/55/CIVCountedPointeeBase_ScalarDeletingDestructor_00550820.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/57/CEventBase_ScalarDeletingDestructor_0057a502.cpp b/rebuild/src/compiled/00/57/CEventBase_ScalarDeletingDestructor_0057a502.cpp
+index d123b1004a..2a77d30005 100644
+--- a/rebuild/src/compiled/00/57/CEventBase_ScalarDeletingDestructor_0057a502.cpp
++++ b/rebuild/src/compiled/00/57/CEventBase_ScalarDeletingDestructor_0057a502.cpp
+@@ -19,7 +19,11 @@
+ // CEventBase is abstract (retail slot 1 is _purecall), so the helper builds a derived event of the same header: its deleting destructor
+ // expands the inline empty destructors, whose CEventBase vptr store needs ??_7CEventBase and so this body (as before the respell, where
+ // the helper built a stand-in CEventBase).
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NEntityEvents::CEventCreatureCharging;
+ }
++}
+diff --git a/rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005df5d0.cpp b/rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005df5d0.cpp
+index a87a8653f1..f9c33e4d92 100644
+--- a/rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005df5d0.cpp
++++ b/rebuild/src/compiled/00/5d/CIVCountedPointeeBase_ScalarDeletingDestructor_005df5d0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp b/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp
+index 22bc2192ac..db5e5310c9 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskCarryCrate_CVillageTaskCarryCrate_0065eff4.cpp
+@@ -34,4 +34,8 @@ public:
+     bool Pickup;                                         // +0x18
+     long Priority;                                       // +0x1c
+ };
+-void* MakeOne() { return new CVillageTaskCarryCrate; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CVillageTaskCarryCrate; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp b/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp
+index 44c2a00c04..72d4ba169c 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskHorn_CVillageTaskHorn_0065ee0c.cpp
+@@ -32,4 +32,8 @@ public:
+     CIntelligentPointer<CThing> PHorn;                  // +0x08
+     CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+ };
+-void* MakeOne() { return new CVillageTaskHorn; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CVillageTaskHorn; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp
+index 9ec8afdf50..842aa35def 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPatrol_CVillageTaskPatrol_0065eebc.cpp
+@@ -33,4 +33,8 @@ public:
+     CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+     bool TaskLocked;                                     // +0x18
+ };
+-void* MakeOne() { return new CVillageTaskPatrol; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CVillageTaskPatrol; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp
+index c083890f32..4fe5ea0f39 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskPickCrops_CVillageTaskPickCrops_0065ef51.cpp
+@@ -32,4 +32,8 @@ public:
+     CIntelligentPointer<CThingObject> Crop;             // +0x08
+     CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+ };
+-void* MakeOne() { return new CVillageTaskPickCrops; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CVillageTaskPickCrops; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp b/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp
+index 830730f1ec..956ff8a3f4 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskSecuritySweep_scalardeletingdestructor_0065dd4a.cpp
+@@ -36,8 +36,12 @@ public:
+     float     AngleToLookTowards;                        // +0x2C
+     bool      HasBecomeInvalid;                          // +0x30
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVillageTaskSecuritySweep;
+ }
++}
+ void KillOne(CVillageTaskSecuritySweep* p) { p->~CVillageTaskSecuritySweep(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp
+index 757805aae2..02c7ad253e 100644
+--- a/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp
++++ b/rebuild/src/compiled/00/65/CVillageTaskTorch_CVillageTaskTorch_0065ed59.cpp
+@@ -32,4 +32,8 @@ public:
+     CIntelligentPointer<CThing> Torch;                  // +0x08
+     CIntelligentPointer<const CThing> CreatureAssignedToTask;   // +0x10
+ };
+-void* MakeOne() { return new CVillageTaskTorch; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CVillageTaskTorch; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp
+index ca54045aa2..d57759e7e0 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f570.cpp
+@@ -16,7 +16,11 @@ struct CPhysicalPrimitiveBase {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CPhysicalPrimitiveBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp
+index ba9f76deaa..c440652a6c 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f710.cpp
+@@ -16,7 +16,11 @@ struct CPhysicalPrimitiveBase {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CPhysicalPrimitiveBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp
+index 86eddc8d58..a663db2be8 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f770.cpp
+@@ -16,7 +16,11 @@ struct CPhysicalPrimitiveBase {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CPhysicalPrimitiveBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp
+index f29e4de50c..39dcce0d74 100644
+--- a/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp
++++ b/rebuild/src/compiled/00/67/CPhysicalPrimitiveBase_ScalarDeletingDestructor_0067f7b0.cpp
+@@ -16,7 +16,11 @@ struct CPhysicalPrimitiveBase {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CPhysicalPrimitiveBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp
+index 6c762a11a2..3135d2c37e 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_00677520.cpp
+@@ -16,7 +16,11 @@ class CReactionMatch { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CReactionMatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a450.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a450.cpp
+index 9891b6fa4d..2539f7d859 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a450.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a450.cpp
+@@ -16,7 +16,11 @@ class CReactionMatch { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CReactionMatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a470.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a470.cpp
+index 691354ccfa..93fe077d2f 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a470.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a470.cpp
+@@ -16,7 +16,11 @@ class CReactionMatch { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CReactionMatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a490.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a490.cpp
+index 28584b37ed..5afe964622 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a490.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a490.cpp
+@@ -16,7 +16,11 @@ class CReactionMatch { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CReactionMatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4b0.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4b0.cpp
+index 553e018f83..9c4d32f93b 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4b0.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4b0.cpp
+@@ -16,7 +16,11 @@ class CReactionMatch { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CReactionMatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4d0.cpp b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4d0.cpp
+index b343761e88..35eac763e7 100644
+--- a/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4d0.cpp
++++ b/rebuild/src/compiled/00/67/CReactionMatch_ScalarDeletingDestructor_0067a4d0.cpp
+@@ -16,7 +16,11 @@ class CReactionMatch { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CReactionMatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/68/CTCBase_ScalarDeletingDestructor_00687050.cpp b/rebuild/src/compiled/00/68/CTCBase_ScalarDeletingDestructor_00687050.cpp
+index ffae8c7d65..8aacba31dd 100644
+--- a/rebuild/src/compiled/00/68/CTCBase_ScalarDeletingDestructor_00687050.cpp
++++ b/rebuild/src/compiled/00/68/CTCBase_ScalarDeletingDestructor_00687050.cpp
+@@ -21,7 +21,11 @@ class CTCBase : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTCBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp b/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
+index acf8f5b6bb..dbb2f8fd44 100644
+--- a/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
++++ b/rebuild/src/compiled/00/69/CAIGameCameraBase_ScalarDeletingDestructor_006971a0.cpp
+@@ -15,7 +15,11 @@ class CAIGameCameraBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAIGameCameraBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp b/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp
+index b52fc5bb54..5459b62925 100644
+--- a/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp
++++ b/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp
+@@ -24,7 +24,11 @@ struct CStringAndCageBase : CBase {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NCameraModes::CStringAndCageBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069e6b0.cpp b/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069e6b0.cpp
+index fc501ced42..25b8674750 100644
+--- a/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069e6b0.cpp
++++ b/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069e6b0.cpp
+@@ -21,7 +21,11 @@ struct CStringAndCageBase : CBase_0056e0e0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CStringAndCageBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6b/CGameMap_ScalarDeletingDestructor_006b81a0.cpp b/rebuild/src/compiled/00/6b/CGameMap_ScalarDeletingDestructor_006b81a0.cpp
+index da11ef228c..74bad2b3a5 100644
+--- a/rebuild/src/compiled/00/6b/CGameMap_ScalarDeletingDestructor_006b81a0.cpp
++++ b/rebuild/src/compiled/00/6b/CGameMap_ScalarDeletingDestructor_006b81a0.cpp
+@@ -29,7 +29,11 @@ class CGameMap : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CGameMap;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_scalardeletingdestructor_006df8c0.cpp b/rebuild/src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_scalardeletingdestructor_006df8c0.cpp
+index fc6f898047..30d6fcb03f 100644
+--- a/rebuild/src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_scalardeletingdestructor_006df8c0.cpp
++++ b/rebuild/src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_scalardeletingdestructor_006df8c0.cpp
+@@ -35,9 +35,13 @@ public:
+ };
+ class CCreatureAction_ShowToSheatheTrophy : public CCreatureAction_ShowTrophy {
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCreatureAction_ShowToSheatheTrophy;
+ }
++}
+ void KillTrophy(CCreatureAction_ShowTrophy* p) { p->CCreatureAction_ShowTrophy::~CCreatureAction_ShowTrophy(); }
+ void KillOne(CCreatureAction_ShowToSheatheTrophy* p) { p->CCreatureAction_ShowToSheatheTrophy::~CCreatureAction_ShowToSheatheTrophy(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/CGameScriptInterface_scalardeletingdestructor_006e7d50.cpp b/rebuild/src/compiled/00/6e/CGameScriptInterface_scalardeletingdestructor_006e7d50.cpp
+index b0dc2352a7..74f27c5a52 100644
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_scalardeletingdestructor_006e7d50.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_scalardeletingdestructor_006e7d50.cpp
+@@ -54,7 +54,11 @@ public:
+     long CameraResetToViewBehindHeroCount;        // +0x48
+     long CreateCreatureDelayFrames;               // +0x4c
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CGameScriptInterface;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_scalardeletingdestructor_006e4690.cpp b/rebuild/src/compiled/00/6e/CTCTalk_scalardeletingdestructor_006e4690.cpp
+index 72d7c9e166..4449c44505 100644
+--- a/rebuild/src/compiled/00/6e/CTCTalk_scalardeletingdestructor_006e4690.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_scalardeletingdestructor_006e4690.cpp
+@@ -46,7 +46,11 @@ public:
+     bool UseLipSynching;                          // +0x36
+     CCharString DialogueVoice;                    // +0x38
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTCTalk;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/70/CTCAnimationComplex_ScalarDeletingDestructor_0070bb80.cpp b/rebuild/src/compiled/00/70/CTCAnimationComplex_ScalarDeletingDestructor_0070bb80.cpp
+index e785dc8134..dae8dc5824 100644
+--- a/rebuild/src/compiled/00/70/CTCAnimationComplex_ScalarDeletingDestructor_0070bb80.cpp
++++ b/rebuild/src/compiled/00/70/CTCAnimationComplex_ScalarDeletingDestructor_0070bb80.cpp
+@@ -34,7 +34,11 @@ class CTCAnimationComplex : public CTCBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTCAnimationComplex;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_scalardeletingdestructor_0073ea40.cpp b/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_scalardeletingdestructor_0073ea40.cpp
+index bc4092de84..d15ebcb30c 100644
+--- a/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_scalardeletingdestructor_0073ea40.cpp
++++ b/rebuild/src/compiled/00/73/CAnimFilterOf2Groups_scalardeletingdestructor_0073ea40.cpp
+@@ -35,7 +35,11 @@ public:
+     unsigned long Group1CRC;                                // +0x0C
+     unsigned long Group2CRC;                                // +0x10
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAnimFilterOf2Groups;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp b/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
+index 133e22da35..84cdc95d65 100644
+--- a/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
++++ b/rebuild/src/compiled/00/81/CIDrawMap_ScalarDeletingDestructor_0081e250.cpp
+@@ -15,7 +15,11 @@ class CIDrawMap { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIDrawMap;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/83/CAnimFilterBase_ScalarDeletingDestructor_00834cd0.cpp b/rebuild/src/compiled/00/83/CAnimFilterBase_ScalarDeletingDestructor_00834cd0.cpp
+index 3630d2de71..d1aacf8b71 100644
+--- a/rebuild/src/compiled/00/83/CAnimFilterBase_ScalarDeletingDestructor_00834cd0.cpp
++++ b/rebuild/src/compiled/00/83/CAnimFilterBase_ScalarDeletingDestructor_00834cd0.cpp
+@@ -16,7 +16,11 @@ class CAnimFilterBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAnimFilterBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/CSubComponentBase_ScalarDeletingDestructor_0084fc20.cpp b/rebuild/src/compiled/00/84/CSubComponentBase_ScalarDeletingDestructor_0084fc20.cpp
+index 2ff562fd45..e2d12cf85b 100644
+--- a/rebuild/src/compiled/00/84/CSubComponentBase_ScalarDeletingDestructor_0084fc20.cpp
++++ b/rebuild/src/compiled/00/84/CSubComponentBase_ScalarDeletingDestructor_0084fc20.cpp
+@@ -20,7 +20,11 @@ struct CSubComponentBase {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NCameraModes::CSubComponentBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_scalardeletingdestructor_00855100.cpp b/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_scalardeletingdestructor_00855100.cpp
+index 046f89f4b3..8acc4f18df 100644
+--- a/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_scalardeletingdestructor_00855100.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionSpiritAttack_scalardeletingdestructor_00855100.cpp
+@@ -33,7 +33,11 @@ public:
+     CIntelligentPointer<CThing> PTarget;          // +0xa8
+     CIntelligentPointer<CThing> PParticleEmitter; // +0xb0
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CCreatureAction_SpiritAttack;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/CStringAndCageBase_ScalarDeletingDestructor_008734c0.cpp b/rebuild/src/compiled/00/87/CStringAndCageBase_ScalarDeletingDestructor_008734c0.cpp
+index 6233521c05..0394c8e726 100644
+--- a/rebuild/src/compiled/00/87/CStringAndCageBase_ScalarDeletingDestructor_008734c0.cpp
++++ b/rebuild/src/compiled/00/87/CStringAndCageBase_ScalarDeletingDestructor_008734c0.cpp
+@@ -21,7 +21,11 @@ struct CStringAndCageBase : CBase_0056e0e0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CStringAndCageBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportIntangible_scalardeletingdestructor_008c37c0.cpp b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportIntangible_scalardeletingdestructor_008c37c0.cpp
+index 225d7f01cb..680889e95f 100644
+--- a/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportIntangible_scalardeletingdestructor_008c37c0.cpp
++++ b/rebuild/src/compiled/00/8c/NCreatureModeCModeBriarRoseTeleportIntangible_scalardeletingdestructor_008c37c0.cpp
+@@ -40,7 +40,11 @@ public:
+     CIntelligentPointer<CThingCreatureBase> PTarget;   // +0x78
+ };
+ }
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NCreatureMode::CModeBriarRoseTeleportIntangible;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8e/Mass_ScalarDeletingDestructor_008ee910.cpp b/rebuild/src/compiled/00/8e/Mass_ScalarDeletingDestructor_008ee910.cpp
+index 46c3cca112..78d0e680fa 100644
+--- a/rebuild/src/compiled/00/8e/Mass_ScalarDeletingDestructor_008ee910.cpp
++++ b/rebuild/src/compiled/00/8e/Mass_ScalarDeletingDestructor_008ee910.cpp
+@@ -15,7 +15,11 @@ class Mass { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new Mass;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_00903383.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_00903383.cpp
+index 2fee4da84c..75f4919a12 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_00903383.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverHornetQueen_CAIStateGroupHoverHornetQueen_00903383.cpp
+@@ -79,4 +79,8 @@ public:
+     bool      TimingCritical;                            // +0x60
+     eWaspDirection RouteDirection;                       // +0x64
+ };
+-void* MakeOne() { return new CAIStateGroup_HoverHornetQueen; }
+\ No newline at end of file
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
++void* MakeOne() { return new CAIStateGroup_HoverHornetQueen; }
++}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_scalardeletingdestructor_0090292e.cpp b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_scalardeletingdestructor_0090292e.cpp
+index ee40ec23b6..76e90f20ad 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_scalardeletingdestructor_0090292e.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupHoverWanderAroundThing_scalardeletingdestructor_0090292e.cpp
+@@ -52,8 +52,12 @@ class CAIStateGroup_HoverWanderAroundThing : public CAIStateGroup_HoverMovementB
+ public:
+     CIntelligentPointer<const CThingGameObject> PThing;  // +0x1C
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAIStateGroup_HoverWanderAroundThing;
+ }
++}
+ void KillOne(CAIStateGroup_HoverWanderAroundThing* p) { p->~CAIStateGroup_HoverWanderAroundThing(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp b/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
+index c3716be230..3b4e17e5ba 100644
+--- a/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
++++ b/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
+@@ -15,7 +15,11 @@ class CShaderBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CShaderBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/99/CBaseClass_ScalarDeletingDestructor_0099a470.cpp b/rebuild/src/compiled/00/99/CBaseClass_ScalarDeletingDestructor_0099a470.cpp
+index 713c131536..00a4d9258b 100644
+--- a/rebuild/src/compiled/00/99/CBaseClass_ScalarDeletingDestructor_0099a470.cpp
++++ b/rebuild/src/compiled/00/99/CBaseClass_ScalarDeletingDestructor_0099a470.cpp
+@@ -15,7 +15,11 @@ class CBaseClass { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBaseClass;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9a/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_009a6b70.cpp b/rebuild/src/compiled/00/9a/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_009a6b70.cpp
+index 206170bdf6..e3e9abd794 100644
+--- a/rebuild/src/compiled/00/9a/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_009a6b70.cpp
++++ b/rebuild/src/compiled/00/9a/CTBaseSingletonNoDefaultAlloc_ScalarDeletingDestructor_009a6b70.cpp
+@@ -14,7 +14,11 @@ class CDriveManager;
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation unit that constructs the object; this
+ // helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingletonNoDefaultAlloc<CDriveManager>;
+ }
++}
+diff --git a/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp b/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
+index 5476de7d85..76967517d4 100644
+--- a/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
++++ b/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
+@@ -22,5 +22,9 @@ public:
+     bool                       CompressionOn;                 // +0x0c
+     std::vector<unsigned char> OwnWorkspace;                  // +0x10
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne() { return new CACompressor; }
++}
+ void KillOne(CACompressor* p) { p->CACompressor::~CACompressor(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_ScalarDeletingDestructor_009d6fa0.cpp b/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_ScalarDeletingDestructor_009d6fa0.cpp
+index ade41bd3c5..901b70c705 100644
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_ScalarDeletingDestructor_009d6fa0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncEntry_ScalarDeletingDestructor_009d6fa0.cpp
+@@ -21,7 +21,11 @@ class CBankFileAsyncEntry : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankFileAsyncEntry;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9d/CFailedAllocationHandler_ScalarDeletingDestructor_009d5140.cpp b/rebuild/src/compiled/00/9d/CFailedAllocationHandler_ScalarDeletingDestructor_009d5140.cpp
+index b1845543ea..4151145c6f 100644
+--- a/rebuild/src/compiled/00/9d/CFailedAllocationHandler_ScalarDeletingDestructor_009d5140.cpp
++++ b/rebuild/src/compiled/00/9d/CFailedAllocationHandler_ScalarDeletingDestructor_009d5140.cpp
+@@ -15,7 +15,11 @@ class CFailedAllocationHandler { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CFailedAllocationHandler;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9d/CMovableResource_ScalarDeletingDestructor_009d5110.cpp b/rebuild/src/compiled/00/9d/CMovableResource_ScalarDeletingDestructor_009d5110.cpp
+index 9e225d1aba..6bec3c5137 100644
+--- a/rebuild/src/compiled/00/9d/CMovableResource_ScalarDeletingDestructor_009d5110.cpp
++++ b/rebuild/src/compiled/00/9d/CMovableResource_ScalarDeletingDestructor_009d5110.cpp
+@@ -16,7 +16,11 @@ class CMovableResource { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMovableResource;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9d/unattributed_Override009d8180_009d80a0.cpp b/rebuild/src/compiled/00/9d/unattributed_Override009d8180_009d80a0.cpp
+index 8376a5f238..eba0d10871 100644
+--- a/rebuild/src/compiled/00/9d/unattributed_Override009d8180_009d80a0.cpp
++++ b/rebuild/src/compiled/00/9d/unattributed_Override009d8180_009d80a0.cpp
+@@ -30,7 +30,11 @@ void CMulti_009d8180::Override_009d8180()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_009d8180;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp b/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp
+index a29dbd404e..f1c373e746 100644
+--- a/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp
++++ b/rebuild/src/compiled/00/9e/CTBaseSingleton_ScalarDeletingDestructor_009edb70.cpp
+@@ -16,7 +16,11 @@ struct CTBaseSingleton {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingleton;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp b/rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp
+index bc641a9621..f5b117ded2 100644
+--- a/rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp
++++ b/rebuild/src/compiled/00/9f/CBankStateBlock_ScalarDeletingDestructor_009fcca0.cpp
+@@ -16,7 +16,11 @@ class CBankStateBlock { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankStateBlock;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp b/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp
+index 79f386266c..c806c2b00f 100644
+--- a/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp
++++ b/rebuild/src/compiled/00/9f/CTBaseSingleton_ScalarDeletingDestructor_009f0710.cpp
+@@ -16,7 +16,11 @@ struct CTBaseSingleton {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CTBaseSingleton;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a0/CAInputProcess_ScalarDeletingDestructor_00a0d410.cpp b/rebuild/src/compiled/00/a0/CAInputProcess_ScalarDeletingDestructor_00a0d410.cpp
+index 5d10245db8..54cad99cd3 100644
+--- a/rebuild/src/compiled/00/a0/CAInputProcess_ScalarDeletingDestructor_00a0d410.cpp
++++ b/rebuild/src/compiled/00/a0/CAInputProcess_ScalarDeletingDestructor_00a0d410.cpp
+@@ -52,7 +52,11 @@ class CAInputProcess : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAInputProcess;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp b/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp
+index 5d168d25c1..2bd9d1ac0d 100644
+--- a/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp
++++ b/rebuild/src/compiled/00/a0/CBankStateBlock_ScalarDeletingDestructor_00a00920.cpp
+@@ -16,7 +16,11 @@ class CBankStateBlock { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankStateBlock;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp b/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp
+index 895efb12a8..f8152a57e2 100644
+--- a/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp
++++ b/rebuild/src/compiled/00/a1/CANavQuadTreeNode_ScalarDeletingDestructor_00a19c00.cpp
+@@ -21,7 +21,11 @@ class CANavQuadTreeNode : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CANavQuadTreeNode;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp b/rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp
+index 02238f0458..aee2ccc92d 100644
+--- a/rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp
++++ b/rebuild/src/compiled/00/a1/CAsyncLoadingMemoryPool_ScalarDeletingDestructor_00a14b40.cpp
+@@ -20,7 +20,11 @@ struct CAsyncLoadingMemoryPool : CBase_00a02db0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAsyncLoadingMemoryPool;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp b/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
+index 22368baee1..e8c93faa06 100644
+--- a/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorManager_scalardeletingdestructor_00a175a0.cpp
+@@ -47,7 +47,11 @@ public:
+     CNavigatorManagerExternalInterface* PInterface;   // +0x28
+     CNavigatorQueueManager QueueManager;          // +0x2c
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CNavigatorManager;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a1/CSB_ScalarDeletingDestructor_00a19d00.cpp b/rebuild/src/compiled/00/a1/CSB_ScalarDeletingDestructor_00a19d00.cpp
+index 5675b9e3bf..d3a589c6d1 100644
+--- a/rebuild/src/compiled/00/a1/CSB_ScalarDeletingDestructor_00a19d00.cpp
++++ b/rebuild/src/compiled/00/a1/CSB_ScalarDeletingDestructor_00a19d00.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20870.cpp b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20870.cpp
+index be8bd7545b..35a06175ee 100644
+--- a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20870.cpp
++++ b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20870.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208a0.cpp b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208a0.cpp
+index 1e5ef17a77..0ecd78564e 100644
+--- a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208a0.cpp
++++ b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208a0.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208d0.cpp b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208d0.cpp
+index 4284e848e0..56bebe8160 100644
+--- a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208d0.cpp
++++ b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a208d0.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20920.cpp b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20920.cpp
+index faf467ae59..be21a4ce04 100644
+--- a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20920.cpp
++++ b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a20920.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a211e0.cpp b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a211e0.cpp
+index 791016b144..14b038010a 100644
+--- a/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a211e0.cpp
++++ b/rebuild/src/compiled/00/a2/CSB_ScalarDeletingDestructor_00a211e0.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp
+index b8130fdd13..032a5f0bf9 100644
+--- a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp
++++ b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3e290.cpp
+@@ -16,7 +16,11 @@ struct CAllocator {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAllocator;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
+index 2ee8bdc78e..c8d843ae46 100644
+--- a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
++++ b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
+@@ -16,7 +16,11 @@ struct CAllocator {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAllocator;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
+index 0e1b2c53ef..ec2e99be7e 100644
+--- a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
++++ b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
+@@ -16,7 +16,11 @@ struct CAllocator {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CAllocator;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp b/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp
+index 8fcfe91872..25a095b7ce 100644
+--- a/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp
++++ b/rebuild/src/compiled/00/a5/CBankStateBlock_ScalarDeletingDestructor_00a5ee70.cpp
+@@ -16,7 +16,11 @@ class CBankStateBlock { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankStateBlock;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/CVertexStreamFormat_scalardeletingdestructor_00a5e670.cpp b/rebuild/src/compiled/00/a5/CVertexStreamFormat_scalardeletingdestructor_00a5e670.cpp
+index 231b9aaaec..9a833c093a 100644
+--- a/rebuild/src/compiled/00/a5/CVertexStreamFormat_scalardeletingdestructor_00a5e670.cpp
++++ b/rebuild/src/compiled/00/a5/CVertexStreamFormat_scalardeletingdestructor_00a5e670.cpp
+@@ -25,5 +25,9 @@ public:
+     };
+     CArray<CDataElement> DataElements;                        // +0x04
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne() { return new CVertexStreamFormat; }
++}
+ void KillOne(CVertexStreamFormat* p) { p->CVertexStreamFormat::~CVertexStreamFormat(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a5/unattributed_Override00a555c0_00a55400.cpp b/rebuild/src/compiled/00/a5/unattributed_Override00a555c0_00a55400.cpp
+index cc134b66bb..619f7b6143 100644
+--- a/rebuild/src/compiled/00/a5/unattributed_Override00a555c0_00a55400.cpp
++++ b/rebuild/src/compiled/00/a5/unattributed_Override00a555c0_00a55400.cpp
+@@ -31,7 +31,11 @@ void CMulti_00a555c0::Override_00a555c0()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_00a555c0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp
+index 987c307610..f7fc67f523 100644
+--- a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp
++++ b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a61f70.cpp
+@@ -16,7 +16,11 @@ class CBankStateBlock { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankStateBlock;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp
+index f3f944018f..835ecea09d 100644
+--- a/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp
++++ b/rebuild/src/compiled/00/a6/CBankStateBlock_ScalarDeletingDestructor_00a63320.cpp
+@@ -16,7 +16,11 @@ class CBankStateBlock { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankStateBlock;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_ScalarDeletingDestructor_00a85f90.cpp b/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_ScalarDeletingDestructor_00a85f90.cpp
+index 9a3000ae0b..204582f576 100644
+--- a/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_ScalarDeletingDestructor_00a85f90.cpp
++++ b/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_ScalarDeletingDestructor_00a85f90.cpp
+@@ -15,7 +15,11 @@ class CIPhysicsFacesSegmentBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIPhysicsFacesSegmentBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a8/CSB_ScalarDeletingDestructor_00a88920.cpp b/rebuild/src/compiled/00/a8/CSB_ScalarDeletingDestructor_00a88920.cpp
+index 6c999e396d..f2e31fc8d5 100644
+--- a/rebuild/src/compiled/00/a8/CSB_ScalarDeletingDestructor_00a88920.cpp
++++ b/rebuild/src/compiled/00/a8/CSB_ScalarDeletingDestructor_00a88920.cpp
+@@ -16,7 +16,11 @@ class CSB { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CSB;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_scalardeletingdestructor_00aa49f0.cpp b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_scalardeletingdestructor_00aa49f0.cpp
+index 57540a0c0e..6b021c8eea 100644
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_scalardeletingdestructor_00aa49f0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_scalardeletingdestructor_00aa49f0.cpp
+@@ -33,5 +33,9 @@ class C3DAnimFileXSequenceChunk : public CChunkedFileChunk {   // 0x1c bytes
+ public:
+     CArray<unsigned char> CompressedData;                     // +0x10
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne() { return new C3DAnimFileXSequenceChunk; }
++}
+ void KillOne(C3DAnimFileXSequenceChunk* p) { p->C3DAnimFileXSequenceChunk::~C3DAnimFileXSequenceChunk(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXTriangleStripChunk_scalardeletingdestructor_00aa72a0.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXTriangleStripChunk_scalardeletingdestructor_00aa72a0.cpp
+index efa9dad571..c35303a9a7 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXTriangleStripChunk_scalardeletingdestructor_00aa72a0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXTriangleStripChunk_scalardeletingdestructor_00aa72a0.cpp
+@@ -33,5 +33,9 @@ class C3DMeshFileXTriangleStripChunk : public CChunkedFileChunk {   // 0x1c byte
+ public:
+     CArray<unsigned short> StripVertices;                     // +0x10
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne() { return new C3DMeshFileXTriangleStripChunk; }
++}
+ void KillOne(C3DMeshFileXTriangleStripChunk* p) { p->C3DMeshFileXTriangleStripChunk::~C3DMeshFileXTriangleStripChunk(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileXVertexDataChunk_scalardeletingdestructor_00aa7250.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileXVertexDataChunk_scalardeletingdestructor_00aa7250.cpp
+index 4c4979f9c0..9a10fa60bc 100644
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileXVertexDataChunk_scalardeletingdestructor_00aa7250.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileXVertexDataChunk_scalardeletingdestructor_00aa7250.cpp
+@@ -43,5 +43,9 @@ public:
+     CVertexCompressionParams VBCParams;                       // +0x20
+     CArray<char>             VertexData;                      // +0x40
+ };
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne() { return new C3DMeshFileXVertexDataChunk; }
++}
+ void KillOne(C3DMeshFileXVertexDataChunk* p) { p->C3DMeshFileXVertexDataChunk::~C3DMeshFileXVertexDataChunk(); }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50.cpp b/rebuild/src/compiled/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50.cpp
+index 0dd62e71ea..fa7571e572 100644
+--- a/rebuild/src/compiled/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50.cpp
+@@ -21,7 +21,11 @@ class CChunkedFileChunk : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CChunkedFileChunk;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/CChunkedFileLoader_ScalarDeletingDestructor_00aa8d10.cpp b/rebuild/src/compiled/00/aa/CChunkedFileLoader_ScalarDeletingDestructor_00aa8d10.cpp
+index 84554b0a50..3807459c0c 100644
+--- a/rebuild/src/compiled/00/aa/CChunkedFileLoader_ScalarDeletingDestructor_00aa8d10.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileLoader_ScalarDeletingDestructor_00aa8d10.cpp
+@@ -15,7 +15,11 @@ class CChunkedFileLoader { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CChunkedFileLoader;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/aa/CChunkedFileSaver_ScalarDeletingDestructor_00aa8d30.cpp b/rebuild/src/compiled/00/aa/CChunkedFileSaver_ScalarDeletingDestructor_00aa8d30.cpp
+index eaacc2aedf..bf36401cbb 100644
+--- a/rebuild/src/compiled/00/aa/CChunkedFileSaver_ScalarDeletingDestructor_00aa8d30.cpp
++++ b/rebuild/src/compiled/00/aa/CChunkedFileSaver_ScalarDeletingDestructor_00aa8d30.cpp
+@@ -15,7 +15,11 @@ class CChunkedFileSaver { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CChunkedFileSaver;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ab/C3DMeshFileUniqueVerticesChunk_ScalarDeletingDestructor_00abecf0.cpp b/rebuild/src/compiled/00/ab/C3DMeshFileUniqueVerticesChunk_ScalarDeletingDestructor_00abecf0.cpp
+index d469178040..6be95a0001 100644
+--- a/rebuild/src/compiled/00/ab/C3DMeshFileUniqueVerticesChunk_ScalarDeletingDestructor_00abecf0.cpp
++++ b/rebuild/src/compiled/00/ab/C3DMeshFileUniqueVerticesChunk_ScalarDeletingDestructor_00abecf0.cpp
+@@ -34,7 +34,11 @@ class C3DMeshFileUniqueVerticesChunk : public CChunkedFileChunk { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new C3DMeshFileUniqueVerticesChunk;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0.cpp b/rebuild/src/compiled/00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0.cpp
+index ab9184264a..3af88e650d 100644
+--- a/rebuild/src/compiled/00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DOptimisedMeshBase_ScalarDeletingDestructor_00ac6ae0.cpp
+@@ -21,7 +21,11 @@ class C3DOptimisedMeshBase : public CBaseClassNonCopyable { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new C3DOptimisedMeshBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp b/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
+index 7318899189..7b3b0b3ce2 100644
+--- a/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
++++ b/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
+@@ -15,7 +15,11 @@ struct CFile {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CFile;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp
+index 0248251d5a..ef8ac61dc0 100644
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_CParticleSimulation_00ae0630.cpp
+@@ -46,7 +46,11 @@ CParticleSimulation::~CParticleSimulation()
+ }
+ 
+ // VC7.1 emits the class's vtable and scalar deleting destructor in a translation unit that constructs it; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CParticleSimulation;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp b/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
+index a195f7d358..b1e2649f23 100644
+--- a/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
++++ b/rebuild/src/compiled/00/ae/CParticleSimulation_ScalarDeletingDestructor_00ae6070.cpp
+@@ -47,7 +47,11 @@ CParticleSimulation::~CParticleSimulation()
+ }
+ 
+ // VC7.1 emits the class's vtable and scalar deleting destructor in a translation unit that constructs it; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CParticleSimulation;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b3/unattributed_Override00b38d10_00b38cc0.cpp b/rebuild/src/compiled/00/b3/unattributed_Override00b38d10_00b38cc0.cpp
+index 0fab4c663e..5f0dbb37b2 100644
+--- a/rebuild/src/compiled/00/b3/unattributed_Override00b38d10_00b38cc0.cpp
++++ b/rebuild/src/compiled/00/b3/unattributed_Override00b38d10_00b38cc0.cpp
+@@ -31,7 +31,11 @@ void CMulti_00b38d10::Override_00b38d10()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_00b38d10;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp b/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp
+index 87f3428f20..ecaebb006b 100644
+--- a/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp
++++ b/rebuild/src/compiled/00/b4/CBankStateBlock_ScalarDeletingDestructor_00b43b30.cpp
+@@ -16,7 +16,11 @@ class CBankStateBlock { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBankStateBlock;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49ad0.cpp b/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49ad0.cpp
+index 1ee02a8f7c..c78454585f 100644
+--- a/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49ad0.cpp
++++ b/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49ad0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49af0.cpp b/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49af0.cpp
+index d553888514..d9de834cd5 100644
+--- a/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49af0.cpp
++++ b/rebuild/src/compiled/00/b4/CIVCountedPointeeBase_ScalarDeletingDestructor_00b49af0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp b/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp
+index f9d85eae79..26034c330f 100644
+--- a/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp
++++ b/rebuild/src/compiled/00/b4/unattributed_Override00b4a4a0_00b4a480.cpp
+@@ -31,7 +31,11 @@ void CMulti_00b4a4a0::Override_00b4a4a0()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_00b4a4a0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b5/CEngineComponent_scalardeletingdestructor_00b59780.cpp b/rebuild/src/compiled/00/b5/CEngineComponent_scalardeletingdestructor_00b59780.cpp
+index a389f93900..7fb386acba 100644
+--- a/rebuild/src/compiled/00/b5/CEngineComponent_scalardeletingdestructor_00b59780.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineComponent_scalardeletingdestructor_00b59780.cpp
+@@ -18,7 +18,11 @@ class CEngineComponent { public:                          // vtable 0x012A2544
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CEngineComponent;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b5/CEngineWeatherSettings_ScalarDeletingDestructor_00b50be0.cpp b/rebuild/src/compiled/00/b5/CEngineWeatherSettings_ScalarDeletingDestructor_00b50be0.cpp
+index 45dc578593..b033773878 100644
+--- a/rebuild/src/compiled/00/b5/CEngineWeatherSettings_ScalarDeletingDestructor_00b50be0.cpp
++++ b/rebuild/src/compiled/00/b5/CEngineWeatherSettings_ScalarDeletingDestructor_00b50be0.cpp
+@@ -21,7 +21,11 @@ struct CEngineWeatherSettings : CBaseClassNonCopyable {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CEngineWeatherSettings;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b8/CIVCountedPointeeBase_ScalarDeletingDestructor_00b8ffe0.cpp b/rebuild/src/compiled/00/b8/CIVCountedPointeeBase_ScalarDeletingDestructor_00b8ffe0.cpp
+index 35b6560d0f..b1f0f5f03c 100644
+--- a/rebuild/src/compiled/00/b8/CIVCountedPointeeBase_ScalarDeletingDestructor_00b8ffe0.cpp
++++ b/rebuild/src/compiled/00/b8/CIVCountedPointeeBase_ScalarDeletingDestructor_00b8ffe0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b8/unattributed_Override00b866a0_00b86510.cpp b/rebuild/src/compiled/00/b8/unattributed_Override00b866a0_00b86510.cpp
+index a3c8f2e063..3ddf63c34a 100644
+--- a/rebuild/src/compiled/00/b8/unattributed_Override00b866a0_00b86510.cpp
++++ b/rebuild/src/compiled/00/b8/unattributed_Override00b866a0_00b86510.cpp
+@@ -30,7 +30,11 @@ void CMulti_00b866a0::Override_00b866a0()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_00b866a0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/b9/CIVCountedPointeeBase_ScalarDeletingDestructor_00b90000.cpp b/rebuild/src/compiled/00/b9/CIVCountedPointeeBase_ScalarDeletingDestructor_00b90000.cpp
+index ef0885d602..a13b92e388 100644
+--- a/rebuild/src/compiled/00/b9/CIVCountedPointeeBase_ScalarDeletingDestructor_00b90000.cpp
++++ b/rebuild/src/compiled/00/b9/CIVCountedPointeeBase_ScalarDeletingDestructor_00b90000.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp
+index 7cd0af354f..82e6e5995a 100644
+--- a/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp
++++ b/rebuild/src/compiled/00/ba/CEngineInternalPrimitiveOcclusionGroup_ScalarDeletingDestructor_00bacd50.cpp
+@@ -20,7 +20,11 @@ class CEngineInternalPrimitiveOcclusionGroup : public CEngineInternalPrimitiveOc
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CEngineInternalPrimitiveOcclusionGroup;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1850.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1850.cpp
+index 2c79b672c0..3fab455e1b 100644
+--- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1850.cpp
++++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1850.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1870.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1870.cpp
+index a33e396b11..8db0b02a36 100644
+--- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1870.cpp
++++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1870.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1890.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1890.cpp
+index 2a9c73475f..c42575e4b6 100644
+--- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1890.cpp
++++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb1890.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
+index d6aaed5a85..e2d524132b 100644
+--- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
++++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bb6ca0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp
+index 37df001ff2..f93ac282bb 100644
+--- a/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp
++++ b/rebuild/src/compiled/00/bb/CIVCountedPointeeBase_ScalarDeletingDestructor_00bbbb80.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc3b20.cpp b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc3b20.cpp
+index ba811c4b58..334e6764eb 100644
+--- a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc3b20.cpp
++++ b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc3b20.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp
+index 2fb42bb3db..bad192615a 100644
+--- a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp
++++ b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bc99c0.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
+index ba6d6b2437..cc236ef58d 100644
+--- a/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
++++ b/rebuild/src/compiled/00/bc/CIVCountedPointeeBase_ScalarDeletingDestructor_00bce340.cpp
+@@ -16,7 +16,11 @@ class CIVCountedPointeeBase { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CIVCountedPointeeBase;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp b/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
+index 9da2869821..8d82cd37f1 100644
+--- a/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
++++ b/rebuild/src/compiled/00/bd/CMovableResource_ScalarDeletingDestructor_00bdf720.cpp
+@@ -16,7 +16,11 @@ class CMovableResource { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMovableResource;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp b/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp
+index a00304d591..eb8e2d0e77 100644
+--- a/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp
++++ b/rebuild/src/compiled/00/bd/unattributed_Override00bdaf60_00bdaec0.cpp
+@@ -30,7 +30,11 @@ void CMulti_00bdaf60::Override_00bdaf60()
+ // The vtables (and with them the adjustor thunk) are emitted in a translation unit that
+ // constructs the object; this helper is that construction, nothing more. The lander grades the
+ // largest symbol carrying the method name: the 8-byte thunk, not the 1-byte empty override.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMulti_00bdaf60;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/be/CMovableResource_ScalarDeletingDestructor_00be8d90.cpp b/rebuild/src/compiled/00/be/CMovableResource_ScalarDeletingDestructor_00be8d90.cpp
+index 9f60d42dde..ae324ee6a6 100644
+--- a/rebuild/src/compiled/00/be/CMovableResource_ScalarDeletingDestructor_00be8d90.cpp
++++ b/rebuild/src/compiled/00/be/CMovableResource_ScalarDeletingDestructor_00be8d90.cpp
+@@ -16,7 +16,11 @@ class CMovableResource { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMovableResource;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp
+index 5d16ca1bb0..ed75283966 100644
+--- a/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp
++++ b/rebuild/src/compiled/00/bf/CEngineLandscapePatch_scalardeletingdestructor_00bf5d30.cpp
+@@ -57,7 +57,11 @@ class CEngineLandscapePatch : public CMovableResource { public:  // vtable 0x012
+ };
+ 
+ // VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CEngineLandscapePatch;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/bf/CMovableResource_ScalarDeletingDestructor_00bf8c60.cpp b/rebuild/src/compiled/00/bf/CMovableResource_ScalarDeletingDestructor_00bf8c60.cpp
+index 986e014cd2..a9cc93548e 100644
+--- a/rebuild/src/compiled/00/bf/CMovableResource_ScalarDeletingDestructor_00bf8c60.cpp
++++ b/rebuild/src/compiled/00/bf/CMovableResource_ScalarDeletingDestructor_00bf8c60.cpp
+@@ -16,7 +16,11 @@ class CMovableResource { public:
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CMovableResource;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b1a64_ScalarDeletingDestructor_00c09780.cpp b/rebuild/src/compiled/00/c0/CVtable012b1a64_ScalarDeletingDestructor_00c09780.cpp
+index 71c9478fe1..0427c4b8bd 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b1a64_ScalarDeletingDestructor_00c09780.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b1a64_ScalarDeletingDestructor_00c09780.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b1a64 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b1a64;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860.cpp b/rebuild/src/compiled/00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860.cpp
+index 49a59e98c6..9c1ce05899 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b1aa0_ScalarDeletingDestructor_00c09860.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b1aa0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b1aa0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b1aa8_ScalarDeletingDestructor_00c09b40.cpp b/rebuild/src/compiled/00/c0/CVtable012b1aa8_ScalarDeletingDestructor_00c09b40.cpp
+index 3a02469b22..fa954b8697 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b1aa8_ScalarDeletingDestructor_00c09b40.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b1aa8_ScalarDeletingDestructor_00c09b40.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b1aa8 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b1aa8;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b1ab0_ScalarDeletingDestructor_00c09890.cpp b/rebuild/src/compiled/00/c0/CVtable012b1ab0_ScalarDeletingDestructor_00c09890.cpp
+index 0a40d38959..03725a31df 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b1ab0_ScalarDeletingDestructor_00c09890.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b1ab0_ScalarDeletingDestructor_00c09890.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b1ab0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b1ab0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b1c90_ScalarDeletingDestructor_00c0a100.cpp b/rebuild/src/compiled/00/c0/CVtable012b1c90_ScalarDeletingDestructor_00c0a100.cpp
+index 7e3f1e9a04..e8c1aa58c6 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b1c90_ScalarDeletingDestructor_00c0a100.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b1c90_ScalarDeletingDestructor_00c0a100.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b1c90 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b1c90;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b221c_ScalarDeletingDestructor_00c0e590.cpp b/rebuild/src/compiled/00/c0/CVtable012b221c_ScalarDeletingDestructor_00c0e590.cpp
+index c6c141d33e..3f300b4620 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b221c_ScalarDeletingDestructor_00c0e590.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b221c_ScalarDeletingDestructor_00c0e590.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b221c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b221c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010.cpp b/rebuild/src/compiled/00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010.cpp
+index bf933ddb9a..58d7836391 100644
+--- a/rebuild/src/compiled/00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010.cpp
++++ b/rebuild/src/compiled/00/c0/CVtable012b2238_ScalarDeletingDestructor_00c0f010.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b2238 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b2238;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b260c_ScalarDeletingDestructor_00c10740.cpp b/rebuild/src/compiled/00/c1/CVtable012b260c_ScalarDeletingDestructor_00c10740.cpp
+index 4706290656..2a17bacc88 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b260c_ScalarDeletingDestructor_00c10740.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b260c_ScalarDeletingDestructor_00c10740.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b260c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b260c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b27e0_ScalarDeletingDestructor_00c14780.cpp b/rebuild/src/compiled/00/c1/CVtable012b27e0_ScalarDeletingDestructor_00c14780.cpp
+index 4a62748af4..d42c6a5424 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b27e0_ScalarDeletingDestructor_00c14780.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b27e0_ScalarDeletingDestructor_00c14780.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b27e0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b27e0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2828_ScalarDeletingDestructor_00c147b0.cpp b/rebuild/src/compiled/00/c1/CVtable012b2828_ScalarDeletingDestructor_00c147b0.cpp
+index 95ab0dfbd5..d705d6ed0e 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2828_ScalarDeletingDestructor_00c147b0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2828_ScalarDeletingDestructor_00c147b0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b2828 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b2828;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2834_ScalarDeletingDestructor_00c15130.cpp b/rebuild/src/compiled/00/c1/CVtable012b2834_ScalarDeletingDestructor_00c15130.cpp
+index 53975bfbbc..22e8d583d9 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2834_ScalarDeletingDestructor_00c15130.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2834_ScalarDeletingDestructor_00c15130.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b2834 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b2834;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2a40_ScalarDeletingDestructor_00c15a50.cpp b/rebuild/src/compiled/00/c1/CVtable012b2a40_ScalarDeletingDestructor_00c15a50.cpp
+index 7f68cd4313..cdff6b044e 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2a40_ScalarDeletingDestructor_00c15a50.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2a40_ScalarDeletingDestructor_00c15a50.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b2a40 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b2a40;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0.cpp b/rebuild/src/compiled/00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0.cpp
+index 5d568a273a..9053ef70bb 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2db0_ScalarDeletingDestructor_00c17af0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b2db0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b2db0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b2fb8_ScalarDeletingDestructor_00c19f70.cpp b/rebuild/src/compiled/00/c1/CVtable012b2fb8_ScalarDeletingDestructor_00c19f70.cpp
+index 3048403f8e..9fbec08bcb 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b2fb8_ScalarDeletingDestructor_00c19f70.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b2fb8_ScalarDeletingDestructor_00c19f70.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b2fb8 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b2fb8;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp b/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp
+index 0c3ff969aa..73e3b61e5a 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3420_ScalarDeletingDestructor_00c1ed90.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b3420 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b3420;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp b/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp
+index c85369179f..1e74ef7ed9 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3444_ScalarDeletingDestructor_00c1ede0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b3444 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b3444;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b37fc_ScalarDeletingDestructor_00c21dc0.cpp b/rebuild/src/compiled/00/c2/CVtable012b37fc_ScalarDeletingDestructor_00c21dc0.cpp
+index 48b8c31189..26da5883b6 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b37fc_ScalarDeletingDestructor_00c21dc0.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b37fc_ScalarDeletingDestructor_00c21dc0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b37fc {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b37fc;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b3804_ScalarDeletingDestructor_00c22e00.cpp b/rebuild/src/compiled/00/c2/CVtable012b3804_ScalarDeletingDestructor_00c22e00.cpp
+index 32e714c0a8..ff9cb506bb 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b3804_ScalarDeletingDestructor_00c22e00.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b3804_ScalarDeletingDestructor_00c22e00.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b3804 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b3804;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b380c_ScalarDeletingDestructor_00c22e60.cpp b/rebuild/src/compiled/00/c2/CVtable012b380c_ScalarDeletingDestructor_00c22e60.cpp
+index bed9c8f8ba..4332c1dba1 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b380c_ScalarDeletingDestructor_00c22e60.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b380c_ScalarDeletingDestructor_00c22e60.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b380c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b380c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4150_ScalarDeletingDestructor_00c2ab70.cpp b/rebuild/src/compiled/00/c2/CVtable012b4150_ScalarDeletingDestructor_00c2ab70.cpp
+index 6fb08724df..3eea1c53f5 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4150_ScalarDeletingDestructor_00c2ab70.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4150_ScalarDeletingDestructor_00c2ab70.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4150 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4150;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4158_ScalarDeletingDestructor_00c2ac00.cpp b/rebuild/src/compiled/00/c2/CVtable012b4158_ScalarDeletingDestructor_00c2ac00.cpp
+index 6a76371a91..21cb9f9cc0 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4158_ScalarDeletingDestructor_00c2ac00.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4158_ScalarDeletingDestructor_00c2ac00.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4158 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4158;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4160_ScalarDeletingDestructor_00c2ac50.cpp b/rebuild/src/compiled/00/c2/CVtable012b4160_ScalarDeletingDestructor_00c2ac50.cpp
+index 91f029aefe..94ee8ad273 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4160_ScalarDeletingDestructor_00c2ac50.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4160_ScalarDeletingDestructor_00c2ac50.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4160 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4160;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp b/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp
+index 5831c74523..5a04071b8f 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b44a8_ScalarDeletingDestructor_00c2bf10.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b44a8 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b44a8;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710.cpp b/rebuild/src/compiled/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710.cpp
+index 447aa6d4ad..0535ec522d 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b463c_ScalarDeletingDestructor_00c2c710.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b463c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b463c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b465c_ScalarDeletingDestructor_00c2cd70.cpp b/rebuild/src/compiled/00/c2/CVtable012b465c_ScalarDeletingDestructor_00c2cd70.cpp
+index e302b48359..4497567c3d 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b465c_ScalarDeletingDestructor_00c2cd70.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b465c_ScalarDeletingDestructor_00c2cd70.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b465c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b465c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440.cpp b/rebuild/src/compiled/00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440.cpp
+index e2c640917b..208ad14b15 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4964_ScalarDeletingDestructor_00c2f440.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4964 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4964;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460.cpp b/rebuild/src/compiled/00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460.cpp
+index cf7ecd7db3..fabee64ecb 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b496c_ScalarDeletingDestructor_00c2f460.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b496c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b496c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480.cpp b/rebuild/src/compiled/00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480.cpp
+index 49a49427bd..e8ab199d20 100644
+--- a/rebuild/src/compiled/00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480.cpp
++++ b/rebuild/src/compiled/00/c2/CVtable012b4974_ScalarDeletingDestructor_00c2f480.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4974 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4974;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4c20_ScalarDeletingDestructor_00c30a70.cpp b/rebuild/src/compiled/00/c3/CVtable012b4c20_ScalarDeletingDestructor_00c30a70.cpp
+index 66fa30e592..e98cf6cdb7 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b4c20_ScalarDeletingDestructor_00c30a70.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4c20_ScalarDeletingDestructor_00c30a70.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4c20 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4c20;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp b/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp
+index e1d58dfa94..e067c4d652 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4e00_ScalarDeletingDestructor_00c31e90.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4e00 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4e00;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp
+index e39ce2dee2..c572077f75 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f38_ScalarDeletingDestructor_00c33000.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b4f38 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4f38;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b4f9c_ScalarDeletingDestructor_00c34710.cpp b/rebuild/src/compiled/00/c3/CVtable012b4f9c_ScalarDeletingDestructor_00c34710.cpp
+index 88a91ddc9b..a3049f17d4 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b4f9c_ScalarDeletingDestructor_00c34710.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b4f9c_ScalarDeletingDestructor_00c34710.cpp
+@@ -20,7 +20,11 @@ struct CVtable_012b4f9c : CBase_00c426e0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b4f9c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp b/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp
+index 2aacebcab3..93e1982c21 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b50c4_ScalarDeletingDestructor_00c36700.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b50c4 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b50c4;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp b/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp
+index 14d0f8cebf..a248c52bfb 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b527c_ScalarDeletingDestructor_00c37ef0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b527c {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b527c;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b53a0_ScalarDeletingDestructor_00c383b0.cpp b/rebuild/src/compiled/00/c3/CVtable012b53a0_ScalarDeletingDestructor_00c383b0.cpp
+index 1316e0cf9f..4d4737d2fc 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b53a0_ScalarDeletingDestructor_00c383b0.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b53a0_ScalarDeletingDestructor_00c383b0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b53a0 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b53a0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7bac_ScalarDeletingDestructor_00c450d0.cpp b/rebuild/src/compiled/00/c4/CVtable012b7bac_ScalarDeletingDestructor_00c450d0.cpp
+index ef34520b51..6b72b1ad4a 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7bac_ScalarDeletingDestructor_00c450d0.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7bac_ScalarDeletingDestructor_00c450d0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b7bac {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b7bac;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7d50_ScalarDeletingDestructor_00c46520.cpp b/rebuild/src/compiled/00/c4/CVtable012b7d50_ScalarDeletingDestructor_00c46520.cpp
+index c7d7a9c734..ebeb3c67b9 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7d50_ScalarDeletingDestructor_00c46520.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7d50_ScalarDeletingDestructor_00c46520.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b7d50 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b7d50;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7e40_ScalarDeletingDestructor_00c47540.cpp b/rebuild/src/compiled/00/c4/CVtable012b7e40_ScalarDeletingDestructor_00c47540.cpp
+index 821b8237c0..84ccbcc91a 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7e40_ScalarDeletingDestructor_00c47540.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7e40_ScalarDeletingDestructor_00c47540.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b7e40 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b7e40;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7e48_ScalarDeletingDestructor_00c47590.cpp b/rebuild/src/compiled/00/c4/CVtable012b7e48_ScalarDeletingDestructor_00c47590.cpp
+index 9cfee6d488..6ac3051833 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7e48_ScalarDeletingDestructor_00c47590.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7e48_ScalarDeletingDestructor_00c47590.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b7e48 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b7e48;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0.cpp b/rebuild/src/compiled/00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0.cpp
+index 8c8ce64711..097accf132 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b80ac_ScalarDeletingDestructor_00c493f0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b80ac {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b80ac;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CVtable012b89c4_ScalarDeletingDestructor_00c53ae0.cpp b/rebuild/src/compiled/00/c5/CVtable012b89c4_ScalarDeletingDestructor_00c53ae0.cpp
+index 6f0f68c09b..fdd3b030b3 100644
+--- a/rebuild/src/compiled/00/c5/CVtable012b89c4_ScalarDeletingDestructor_00c53ae0.cpp
++++ b/rebuild/src/compiled/00/c5/CVtable012b89c4_ScalarDeletingDestructor_00c53ae0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b89c4 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b89c4;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0.cpp b/rebuild/src/compiled/00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0.cpp
+index 52ec6588c1..d753753acb 100644
+--- a/rebuild/src/compiled/00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0.cpp
++++ b/rebuild/src/compiled/00/c5/CVtable012b8f64_ScalarDeletingDestructor_00c595a0.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012b8f64 {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012b8f64;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c7/CVtable012beffc_ScalarDeletingDestructor_00c73e70.cpp b/rebuild/src/compiled/00/c7/CVtable012beffc_ScalarDeletingDestructor_00c73e70.cpp
+index 211724dbee..e491830d6b 100644
+--- a/rebuild/src/compiled/00/c7/CVtable012beffc_ScalarDeletingDestructor_00c73e70.cpp
++++ b/rebuild/src/compiled/00/c7/CVtable012beffc_ScalarDeletingDestructor_00c73e70.cpp
+@@ -15,7 +15,11 @@ struct CVtable_012beffc {
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CVtable_012beffc;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp b/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
+index cd4464256c..93cf844581 100644
+--- a/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
++++ b/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
+@@ -21,7 +21,11 @@ struct CBufferedReader_00cab6d0 {                  // vtable 0x012BF6E0
+ 
+ // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+ // unit that constructs the object; this helper is that construction, nothing more.
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new CBufferedReader_00cab6d0;
++}
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/cd/NScriptCQSunnyvaleMasterData_scalardeletingdestructor_00cdbd70.cpp b/rebuild/src/compiled/00/cd/NScriptCQSunnyvaleMasterData_scalardeletingdestructor_00cdbd70.cpp
+index c4e820aa4e..c1fe9d7957 100644
+--- a/rebuild/src/compiled/00/cd/NScriptCQSunnyvaleMasterData_scalardeletingdestructor_00cdbd70.cpp
++++ b/rebuild/src/compiled/00/cd/NScriptCQSunnyvaleMasterData_scalardeletingdestructor_00cdbd70.cpp
+@@ -13,7 +13,11 @@
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "engine/CQ_SunnyvaleMasterData.h"
+ 
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NScript::CQ_SunnyvaleMasterData;
+ }
++}
+diff --git a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp
+index b1e03f9447..88ab38d306 100644
+--- a/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp
++++ b/rebuild/src/compiled/00/ed/NScriptCVTalentlessBardScriptCTBBard_scalardeletingdestructor_00ed7db0.cpp
+@@ -22,7 +22,11 @@ public:
+ };
+ }
+ 
++// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
++//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++namespace {
+ void* MakeOne()
+ {
+     return new NScript::CV_TalentlessBardScript::CTB_Bard;
+ }
++}
