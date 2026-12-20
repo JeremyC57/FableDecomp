@@ -22,7 +22,14 @@ $2
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: ${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session link}
 EOM
-git fetch -q origin FullDecomp-B && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict"
+# FullDecomp-B is merged only when every path it changed since the merge base is inside account B's allowlist (owner hand-off 2026-12-20,
+# agents/B/README.md; same rule as link_first/coordinator/merge_b.sh). Otherwise the merge is skipped and the refusal logged, never forced.
+BALLOW='^(rebuild/candidates/manual/naming/link_first/agents/B/|rebuild/candidates/manual/COORDINATION_CLAIMS\.tsv$|docs/journal/2026-11/COORDINATION_LOG\.md$)'
+if git fetch -q origin FullDecomp-B; then
+  BBASE=$(git merge-base HEAD FETCH_HEAD); BBAD=$(git diff --name-only $BBASE FETCH_HEAD | grep -Ev "$BALLOW" | head -20)
+  if [ -n "$BBAD" ]; then echo "B_MERGE_REFUSED: FullDecomp-B changed paths outside the allowlist:"; echo "$BBAD"; echo "$(date -u +%FT%T) $(git rev-parse --short FETCH_HEAD) $BBAD" >> ${S:?}/b_merge_refused.txt
+  else git merge --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict"; fi
+fi
 # a push rejected because an agent pushed a kit commit meanwhile: merge origin/FullDecomp (a merge commit, never a rebase) and retry
 for i in 1 2 3 4; do git push -q -u origin FullDecomp && break; sleep $((i*5)); git fetch -q origin FullDecomp && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 $C/mergefix.py || stop "merge conflict with origin/FullDecomp"; done
 git push -q -u origin FullDecomp 2>/dev/null   # the last merge in the loop is otherwise never pushed
