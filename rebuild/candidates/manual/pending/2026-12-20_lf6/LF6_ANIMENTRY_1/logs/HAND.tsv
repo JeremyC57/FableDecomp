@@ -1,0 +1,3 @@
+owner	old	new	target
+0073d180	?Destroy_0073cc90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	0073cc90
+00863090	?Destroy_0073cc90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	0073cc90

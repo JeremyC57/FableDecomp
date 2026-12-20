@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+0073d180	??0CCountedPointer_0073cc90@@QAE@PAX@Z	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	?Destroy_0073cc90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z
+00863090	?Reset@CCountedPointer_0073cc90@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z	?Destroy_0073cc90@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z

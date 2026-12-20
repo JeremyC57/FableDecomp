@@ -1,0 +1,4 @@
+address	new_symbol	basis	evidence	lane
+0073cc90	?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	pdb	FableWin.pdb 0x024C52F0 (one PDB set)	C
+0073d180	??0?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAE@PAVCAnimEntryLite@NAnimationEntryBodge@@@Z	pdb	Ego_r.pdb 0x00752FF0 + FableWin.pdb 0x024C3DD0	C
+00863090	?Reset@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@QAEXPAVCAnimEntryLite@NAnimationEntryBodge@@@Z	pdb	FableWin.pdb 0x028411F0 (one PDB set)	C
