@@ -1,0 +1,2 @@
+symbol	reason
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	respell_batch: the text census greps `CTCShotDefinitionBase::CanBeHitByMeleeStrike`, which also matches 11 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007022E0

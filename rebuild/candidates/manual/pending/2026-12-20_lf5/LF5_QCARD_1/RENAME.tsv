@@ -1,0 +1,2 @@
+old	new	address	note
+?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@UAEEXZ	?IsVignette@CTCQuestCard@@QBE_NXZ	007022e0	the self (respell_batch)
