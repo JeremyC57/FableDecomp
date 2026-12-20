@@ -26,6 +26,16 @@ public:
 #elif defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
  CCodaObject* GetNext()const{return m_pNext;}
 #endif
+#ifdef FABLE_RETAIL_CCODAOBJECT_LINKS
+ // Retail opt-in (CX1_CODALIST_1; add-only, default off): the SDK 2.10 list-link members ?Insert@CCodaObject@@QAEXPAV1@0@Z
+ // (0x00C4CED0) and ?Remove@CCodaObject@@QAEXXZ (0x00C4CEF0), byte-identical to CODAApi.lib Object.obj, and the public inline
+ // GetNext (CodeView ?GetNext@CCodaObject@@QBEPAV1@XZ) that CCodaObjectList's members read.
+ void Insert(CCodaObject* pPrev, CCodaObject* pNext);
+ void Remove();
+#if !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS) && !defined(FABLE_RETAIL_CCODA3DSOURCE_COMMIT)
+ CCodaObject* GetNext()const{return m_pNext;}
+#endif
+#endif
 #if defined(FABLE_RETAIL_CCODA3DSOURCE_COMMIT) && !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS)
  // Retail opt-in (hand3c, row 0x00C41FB0 CCoda3DSource::Commit): SDK 2.10 CodeView ?GetNext@CCodaObject@@QBEPAV1@XZ (Dbg COMDAT:
  // return m_pNext); the same body as the PROCESS branch above.
