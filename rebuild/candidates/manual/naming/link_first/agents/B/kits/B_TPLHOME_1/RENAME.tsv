@@ -1,0 +1,7 @@
+old	new	address	note
+??1?$deque@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ	??1?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAE@XZ	00913cc0	the self (respell_batch)
+??$__destroy_aux@U?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@0@0ABU__false_type@0@@Z	??$__destroy_aux@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0ABU__false_type@0@@Z	00913cc0	the call / reference to 0x00913930 (respell_batch)
+?_M_destroy_nodes@?$_Deque_base@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00913cc0@@0@Z	?_M_destroy_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXPAPAVCBezierCurve@@0@Z	00913cc0	the call / reference to 0x00913690 (respell_batch)
+??0?$CSTLportVector@USPair@@@@QAE@K@Z	??0?$vector@VCBankFileDataTypeCount@@V?$allocator@VCBankFileDataTypeCount@@@std@@@std@@QAE@I@Z	009d2af0	the self (respell_batch)
+?Fill_SElement44_009fff90@@YIXPAUSElement44@@0ABU1@@Z	??$fill@PAVCGraphicInfo@@V1@@std@@YIXPAVCGraphicInfo@@0ABV1@@Z	009fff90	the self (respell_batch)
+?fill@std@@YIXPAVC3DGeneratorObject@@0ABV2@@Z	??$fill@PAVC3DGeneratorObject@@V1@@std@@YIXPAVC3DGeneratorObject@@0ABV1@@Z	00a32100	the self (respell_batch)

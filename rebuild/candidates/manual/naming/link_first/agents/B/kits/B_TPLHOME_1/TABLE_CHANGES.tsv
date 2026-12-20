@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??$__destroy_aux@U?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCUnprovenElement_00913cc0@@U?$_Nonconst_traits@VCUnprovenElement_00913cc0@@@std@@@0@0ABU__false_type@0@@Z	00913930	00913cc0	respell_batch B_TPLHOME_1: every binder of this spelling is respelt (00913cc0)
+delete	?_M_destroy_nodes@?$_Deque_base@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00913cc0@@0@Z	00913690	00913cc0	respell_batch B_TPLHOME_1: every binder of this spelling is respelt (00913cc0)
+add	??$__destroy_aux@U?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCBezierCurve@@U?$_Nonconst_traits@VCBezierCurve@@@std@@@0@0ABU__false_type@0@@Z	00913930	00913cc0	respell_batch B_TPLHOME_1: the PDB spelling, bound by 00913cc0
+add	?_M_destroy_nodes@?$_Deque_base@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@IAEXPAPAVCBezierCurve@@0@Z	00913690	00913cc0	respell_batch B_TPLHOME_1: the PDB spelling, bound by 00913cc0
