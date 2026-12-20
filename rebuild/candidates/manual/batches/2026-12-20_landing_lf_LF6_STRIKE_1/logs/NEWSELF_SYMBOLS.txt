@@ -1,0 +1,2 @@
+??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z
+?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z

@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	0085b090	split_unknown	->	agree_pdb	1	?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z
+MOVE	0085b250	split_fixable	->	agree_pdb	1	??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

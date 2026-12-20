@@ -110,6 +110,9 @@ void __fastcall GetHelperPointNamesFromStrikeEventName(const CCharString& eventN
                                                        bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00858E00
 }
 
+// Ruling R4b (link-first group 2): retail stores the deleter home 0x0085B090 (Ego_r ?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z)
+// from the counted-pointer constructor; this TU only declares it, so it emits no differing local-model copy.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #include "engine/CCountedPointer.h"
 void operator delete(void* p);                         // 0x00BFE9BC
 

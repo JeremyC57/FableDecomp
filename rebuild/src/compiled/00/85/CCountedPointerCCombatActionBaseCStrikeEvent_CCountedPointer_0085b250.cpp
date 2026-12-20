@@ -1,33 +1,35 @@
-// CCountedPointer_0085b090::CCountedPointer_0085b090(T*) -- adopt the object: null-checked count block with the per-type destroy function
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085B250, oracle length 78 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[esp+4] ; test eax,eax ; push esi ; mov esi,ecx ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; mov eax,esi ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; mov eax,esi ; pop esi ; ret 4 ; Z: mov dword ptr [esi+4],0 ; mov eax,esi ; pop esi ; ret 4
-// Constructor of the intrusive-count smart pointer {object, count block}: stores the object,
-// then for a non-null object allocates the 12-byte block {1, destroy fn 0x0085B090, object}
-// (operator new @ 0x00BFEA1A, null-checked), else leaves the block pointer null. Named like the
-// Reset family (unique manifest label, else the destroy function). One of 21 bodies.
-void __fastcall Destroy_0085b090(void* object);   // 0x0085B090: the per-type deleter stored in the block
-
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_0085b090), m_pObject(object) { }
-};
-
-struct CCountedPointer_0085b090 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer_0085b090(void* object);
-};
-
-CCountedPointer_0085b090::CCountedPointer_0085b090(void* object)
-    : m_pObject(object)
-{
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-    else
-        m_pCount = 0;
-}
+// CCountedPointer<CCombatActionBase::CStrikeEvent>::CCountedPointer(CCombatActionBase::CStrikeEvent* data) -- adopt data: a fresh count block (count 1, the per-type deleter, the object) when data is set
+// Leaf: ??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0085B250, oracle length 78 bytes, thiscall `ret 4`.
+// Name (LF6 link-first, 2026-12-19): Ego_r.pdb 0x0083B5B0 (one PDB set) ??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z; the retail callers bind
+//   0x0085B250 under it (link probe wrong binding: they bound the pick-any copy in 0x00859A70). Was a local {object, count block} stand-in constructor.
+// Form: the in-class (T*) constructor of the shared engine/CCountedPointer.h, explicitly instantiated (pick-any like every other instance of the
+//   template), as LF2_CPTRCTOR_1. FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the stored deleter DeleteData (0x0085B090, this kit) an external.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHING_VIRTUALS
+#define FABLE_RETAIL_CTHINGPHYSICAL_VIRTUALS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_GETPACTIVESTRIKEEVENT_INLINE
+#include "engine/CThingGameObject.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCombatActionBase_STLHelpers.h"
+#include "engine/CCountedPointer.h"
+template CCountedPointer<CCombatActionBase::CStrikeEvent>::CCountedPointer(CCombatActionBase::CStrikeEvent* data);

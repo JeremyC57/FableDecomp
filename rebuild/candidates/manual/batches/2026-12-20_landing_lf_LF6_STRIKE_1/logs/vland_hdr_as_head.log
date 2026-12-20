@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00859a70   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00859a70   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00859a70   WARN RELOC_NAME: ?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ -> 006f90b0 labelled 'NAnimationEvents::GetGameEventManager'
+00859a70   WARN RELOC_NAME: ?ParseStrikeEventName@@YI_NABVCCharString@@AA_N111@Z -> 00856780 labelled '`anonymous namespace'::IsValidStrikeEventName'
+00859a70   RELOCATION_MATCH PASS   SetupCombatStrikeEvents
+
+WINS: 1
+  00859a70 RELOCATION_MATCH CCombatActionBase::?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ

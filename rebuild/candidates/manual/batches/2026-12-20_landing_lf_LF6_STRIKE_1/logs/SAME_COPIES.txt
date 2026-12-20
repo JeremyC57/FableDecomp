@@ -1,0 +1,1 @@
+SAME	0x0085B250 new self (pickany) v 0x00859A70 (pickany): ??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z [comdat_cmp IDENTICAL]

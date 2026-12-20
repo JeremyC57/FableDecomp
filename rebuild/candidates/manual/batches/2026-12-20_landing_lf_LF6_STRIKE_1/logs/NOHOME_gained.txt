@@ -1,0 +1,13 @@
+0085b090	??$_Destroy@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0@Z	listed: unbooked, unreached
+0085b090	??$__destroy@PAPAVCThingGameObject@@PAV1@@std@@YAXPAPAVCThingGameObject@@00@Z	listed: unbooked, unreached
+0085b090	??$__destroy_aux@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0ABU__true_type@0@@Z	listed: unbooked, unreached
+0085b090	??0__true_type@std@@QAE@XZ	listed: unbooked, unreached
+0085b090	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	listed: unbooked, unreached
+0085b090	??1?$_STLP_alloc_proxy@PAPAVCThingGameObject@@PAV1@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0085b090	??1?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0085b090	??1?$allocator@PAVCThingGameObject@@@std@@QAE@XZ	listed: unbooked, unreached
+0085b090	??1?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+0085b090	??1CStrikeEvent@CCombatActionBase@@QAE@XZ	listed: unbooked, unreached
+0085b090	??_GCStrikeEvent@CCombatActionBase@@QAEPAXI@Z	listed: unbooked, unreached
+0085b090	?deallocate@?$allocator@PAVCThingGameObject@@@std@@QAEXPAPAVCThingGameObject@@I@Z	listed: unbooked, unreached
+0085b250	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached

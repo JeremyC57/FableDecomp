@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0085b090   RELOCATION_MATCH PASS   DeleteData
+0085b250   RELOCATION_MATCH PASS   CCountedPointer
+
+WINS: 2
+  0085b090 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z
+  0085b250 RELOCATION_MATCH CCountedPointer<CCombatActionBase::CStrikeEvent>::??0?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@PAVCStrikeEvent@CCombatActionBase@@@Z

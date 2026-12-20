@@ -2500,7 +2500,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CConstIntelligentPointer@@6B@	01237f1c	00857e40
 ?InitialiseStrikeState@CCombatActionBase@@QAEXXZ	008561c0	00857e40
 ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	0085adb0
-?Destroy_0085b090@@YIXPAX@Z	0085b090	0085b250
 ??_7CCreatureActionHeroRunningStop@@6B@	012767ec	0085bd20
 ??_7CCombatAction_ControlledStrafeJump@@6B@	01276974	0085c360
 ??_7CPhysicsLeaf_0085ca40@@6B@	01276aec	0085ca40
@@ -46271,3 +46270,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1CPhysicalPrimitiveBase@NHitLocations@@UAE@XZ	0067f560	0067f560
 ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	0125b97c	0067f560
 ??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885
+?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	0085b090	0085b090
