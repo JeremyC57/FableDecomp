@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a2cc20	standin	->	agree_descriptive	1	??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE@XZ
+MOVE	00a2d290	standin	->	agree_descriptive	1	??1?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

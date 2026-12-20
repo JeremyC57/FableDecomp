@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a2cc20   WARN STANDIN_LEAF ??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE@XZ (catalog CRetailTree_erase00a2b9d0::~CRetailTree_erase00a2b9d0; names another function)
+00a2cc20   RELOCATION_MATCH PASS   ~CRetailTree_erase00a2b9d0
+00a2d290   WARN STANDIN_LEAF ??1?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase00a2b9d0::~CRetailTree_erase00a2b9d0; names another function)
+00a2d290   RELOCATION_MATCH PASS   ~CRetailTree_erase00a2b9d0
+
+WINS: 2
+  00a2cc20 RELOCATION_MATCH CRetailTree_erase00a2b9d0::??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE@XZ
+  00a2d290 RELOCATION_MATCH CRetailTree_erase00a2b9d0::??1?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ

@@ -3663,7 +3663,6 @@ _iswdigit	00bfede2	00a0ce90
 ??_7C3DAnimationInfo@@6B@	0129cd64	00a2a4f0
 ??_7CMeshData@CPhysicsMeshInfo@@6B@	0129cd78	00a2aa80
 ??4C3DAnimationInfo@@QAEAAV0@ABV0@@Z	00a2b4e0	00a2bc70
-?Erase@CRetailTree_erase00a2b9d0@@QAEXPAUnode@1@@Z	00a2b9d0	00a2cc20
 ??4CResourceRef_00a2d6c0@@QAEAAU0@ABU0@@Z	00a2cf50	00a2d6c0
 ??4CTextRecord_00a2d6c0@@QAEAAU0@ABU0@@Z	006b9e00	00a2d6c0
 ??1CLODStateBlock@@QAE@XZ	00a2cfe0	00a2d710
@@ -46288,3 +46287,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ	00ad39a0	00ad39a0
 ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@QAE@XZ	009eff10	009eff10
 ??1?$map@VCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@4@@std@@QAE@XZ	009effa0	009effa0
+??1?$_Rb_tree@KU?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@2@@std@@QAE@XZ	00a2cc20	00a2cc20
+??1?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ	00a2d290	00a2d290
