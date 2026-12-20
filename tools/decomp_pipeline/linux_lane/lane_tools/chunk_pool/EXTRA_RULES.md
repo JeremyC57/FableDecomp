@@ -1342,4 +1342,12 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - It counts as first of its form for the first-3 review.
 - **GSTMGR_1 four-row form (advisor, record only).** The DROPDEF pilot may cover four rows (adding 0x008D4720). Prefer porting
   0x008CFF60's real body onto engine/CGameScriptThing.h, so one unit emits the ctor, ??_G and ??1, over a scaffold in the include-only row.
-  vtgate2 must read OK on the new object (HEAD reading BAD is not a pass), and any NEQ_AMBIG copy gained stops it.
+  vtgate2 must read OK on the new object (HEAD reading BAD is not a pass), and any NEQ_AMBIG copy gained stops it.- **Event ctor units emit the derived deleting destructors (advisor, LF12_EVTCTOR_1).** 0x00811EC0 / 0x00811EF0 take ??_GCEventKilledCreature /
+  ??_GCEventPerformedSpecialAbility (mis-named-??_G ruling); their ctor rows 0x00811190 / 0x008111F0 move onto the shared headers. Same
+  form as EVTGDEL / EVTBASE. Conditions:
+  - The GetType slot selves equal the new declarations' spelling, or are retyped in the kit.
+  - No row still binds the global ??_GCEventBase@@UAEPAXI@Z once its last two definers leave.
+  - The MakeOne scaffold sits in an anonymous namespace (no strong ?MakeOne@@YAPAXXZ).
+  - The new header opt-in is mutually exclusive with PASS31 by #if order.
+  - Differing copies outside the kit fall under the differing-definer rule.
+  - Event-header kits are built one at a time.
