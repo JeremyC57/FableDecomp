@@ -1581,3 +1581,10 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - 56 change. All 56 now sit at exactly the "funclet block offset" their own source states; the old pick did for 19.
   - 0 are ambiguous.
   - The byte grade is unchanged (all RELOCATION_MATCH). Only the slice's relocation pairs change, so the census re-reads those 56 rows.
+
+## 2026-12-20 coordinator tool fix: HEAD grade for the R-B2-1 / R1c grade guard (CX1_CODASNP_1)
+- Steps 7d's data-addend (R-B2-1) and alignment (R1c) accepts need the row's step-4 grade to equal HEAD's.
+- HEAD's grade was read only from rebuild/oracles/reloc_audit.tsv, last regenerated 2026-12-09. A row landed since then has no line there, so the guard stopped with "HEAD none" (0x00C436C0, 0x00C43E20).
+- Fallback: the census cache entry for HEAD's exact source file, `cache/<addr>.<sha1 of HEAD's file>.tsv`, first-line grade.
+- If HEAD has no file at that path, or the census has not read that exact source, the guard still stops.
+- The guard is unchanged otherwise: no fresh compile, no table lookup.
