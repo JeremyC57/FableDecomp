@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00404940   MATCH            PASS   vfunc_0
+0069e830   MATCH            PASS   vfunc_0
+007898f0   MATCH            PASS   ReturnConst_50_007898f0
+007a5440   MATCH            PASS   vfunc_14
+007a6160   MATCH            PASS   vfunc_8
+00bca100   MATCH            PASS   vfunc_0
+
+WINS: 6
+  00404940 MATCH _gapscan::?SetHeight@CIMEFont@NUISystem@@UAEXI@Z
+  0069e830 MATCH _gapscan::?OnUninit@CViewBase@NDisplayView@@UAEXXZ
+  007898f0 MATCH _global::?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ
+  007a5440 MATCH _gapscan::?OnKill@CTCForcePushPower@@UAEXXZ
+  007a6160 MATCH _gapscan::?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ
+  00bca100 MATCH _gapscan::?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ

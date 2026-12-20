@@ -1,0 +1,6 @@
+?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ
+?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ
+?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ
+?OnKill@CTCForcePushPower@@UAEXXZ
+?OnUninit@CViewBase@NDisplayView@@UAEXXZ
+?SetHeight@CIMEFont@NUISystem@@UAEXI@Z

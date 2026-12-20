@@ -46142,3 +46142,9 @@ __real@40c90fdb	0128f608	00b4ac10
 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	007a6690	007a6690
 ??1CChunkedFileSaver@@UAE@XZ	00aa7580	00a9a2c0
 ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ	00bddd90	00bddd90
+?SetHeight@CIMEFont@NUISystem@@UAEXI@Z	00404940	00404940
+?OnUninit@CViewBase@NDisplayView@@UAEXXZ	0069e830	0069e830
+?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ	007898f0	007898f0
+?OnKill@CTCForcePushPower@@UAEXXZ	007a5440	007a5440
+?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ	007a6160	007a6160
+?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ	00bca100	00bca100

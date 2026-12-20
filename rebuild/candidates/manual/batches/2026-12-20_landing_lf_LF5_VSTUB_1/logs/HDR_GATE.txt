@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/40/gapscan_sub00404940_00404940.cpp: new local class CIMEFont (no shared header)
+NOTE	rebuild/src/compiled/00/40/gapscan_sub00404940_00404940.cpp: new local class CImeUiFont_Base (no shared header)
+NOTE	rebuild/src/compiled/00/69/gapscan_sub0069e830_0069e830.cpp: new local class CViewBase (no shared header)
+NOTE	rebuild/src/compiled/00/78/global_AddChildPrimitive_007898f0.cpp: new local class CTCMoneyReceiver (no shared header)
+NOTE	rebuild/src/compiled/00/7a/gapscan_sub007a5440_007a5440.cpp: new local class CTCForcePushPower (no shared header)
+NOTE	rebuild/src/compiled/00/7a/gapscan_sub007a6160_007a6160.cpp: new local class CTCForcePushPower (no shared header)

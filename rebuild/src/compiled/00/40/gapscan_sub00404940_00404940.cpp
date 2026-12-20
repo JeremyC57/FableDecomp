@@ -1,17 +1,28 @@
-// T::Set(int value) -- store one stack argument into the member at +0x10
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00404940, 10 bytes. Callees: none.
-//
-// A plain setter: one dword argument written to the member at +0x10, then `ret 4`. Listed in the symbol
-// tables as NUISystem::CIMEFont slot 0, which fits the IME font object's small virtual setter; the body
-// is the same for any class with a dword at that offset.
-//
-// Matching: `this` in ecx, the value read from [esp+4] and stored, `ret 4`; packed so the field sits
-// exactly at +0x10.
-#pragma pack(push,1)
-struct T {
-    char pad[0x10];
-    int field;                 // the value being set
-    void Set(int value);
+// NUISystem::CIMEFont::SetHeight(unsigned int) -- stores the IME font height
+// Leaf: ?SetHeight@CIMEFont@NUISystem@@UAEXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00404940: `mov eax,[esp+4] ; mov [ecx+10h],eax ; ret 4` (slot 0 of the RTTI vftable of
+//   NUISystem::CIMEFont 0x0122DCBC; RTTI base CImeUiFont_Base, whose slot 0 this override fills).
+// Name evidence: Ego_r.pdb 0x00403FC0 + FableWin.pdb 0x018BC640 ?SetHeight@CIMEFont@NUISystem@@UAEXI@Z; retail symbol map tier P1 (vt, cdx).
+//   Was the shared made-up stand-in `?Set@T@@QAEXH@Z` (13 definers: group-1 collision).
+// Layout: Ego_r.pdb CIMEFont (0x14): vptr, Colour +0x04 (CRGBColour), Position +0x08 (C2DVector), Height +0x10 (unsigned long).
+// Class: no shared header models NUISystem::CIMEFont or CImeUiFont_Base; local declarations (the base's one virtual this row overrides),
+//   with the two leading members kept opaque at their PDB offsets.
+class CImeUiFont_Base {
+public:
+    virtual void SetHeight(unsigned int height) = 0;
 };
-#pragma pack(pop)
-void T::Set(int value) { this->field = value; }
+
+namespace NUISystem {
+class CIMEFont : public CImeUiFont_Base {
+public:
+    virtual void SetHeight(unsigned int height);
+    unsigned char Colour[0x4];                     // +0x04 CRGBColour
+    unsigned char Position[0x8];                   // +0x08 C2DVector
+    unsigned long Height;                          // +0x10
+};
+}
+
+void NUISystem::CIMEFont::SetHeight(unsigned int height)
+{
+    Height = height;
+}

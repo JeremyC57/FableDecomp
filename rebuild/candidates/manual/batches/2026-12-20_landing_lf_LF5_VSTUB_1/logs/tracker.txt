@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	00404940	standin	->	agree_pdb	1	?SetHeight@CIMEFont@NUISystem@@UAEXI@Z
+MOVE	0069e830	standin	->	agree_pdb	1	?OnUninit@CViewBase@NDisplayView@@UAEXXZ
+MOVE	007898f0	split_unknown	->	split_fixable	3	?GetDefaultAmountOfMoneyWanted@CTCMoneyReceiver@@SIJXZ
+MOVE	007a5440	standin	->	agree_pdb	1	?OnKill@CTCForcePushPower@@UAEXXZ
+MOVE	007a6160	standin	->	agree_pdb	1	?HasFrameUpdate@CTCForcePushPower@@UBE_NXZ
+MOVE	00bca100	standin	->	agree_pdb	1	?GetTotalBytesAllocated@?$CEngineDynamic3DResourceManager@V?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@@@UBEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
