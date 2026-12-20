@@ -1,0 +1,2 @@
+old	new	address	note
+?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXABUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z	?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	00baba70	the call / reference to 0x00BAA780 (respell_batch)

@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp
+index 939ac937ba..4764b254e2 100644
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp
+@@ -1,6 +1,11 @@
+ // CEnginePrimitiveManagerRepeatedZSprites::CreatePrimitive -- allocate repeated Z sprite, adopt into temporary handle, update/register, return counted handle copy; retail00baba70 224bytes. Calls new00bfea1a,base00b8ff00,handlebase0099a2d0/dtor0099a2e0,update00baa780,register00bacdd0. Native polymorphic views complement actual flat shared headers; native primitive size94, count+4,Type+8,OcclusionInfo+48,bounds+64.
+ #include "fable_compiler.h"
+ #ifdef _MSC_VER
++// Link-first (LF6, 2026-12-20, lead from LF3_RENDER_2): the UpdateRepeatedZSprite callee 0x00BAA780 is the header's Ego_r.pdb + FableWin.pdb
++//   public member ?UpdateRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAEXABVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++//   (guarded opt-in, the row 0x00BAA780 defines it); this row bound the made-up Methods-view spelling. The native handle / description views
++//   pass by reference unchanged.
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
+ #include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
+ #else
+ class C3DMeshInfo;
+@@ -82,7 +87,6 @@ struct CEnginePrimitiveHandleNative:CBaseClass {
+ };
+ struct CRepeatedSpriteDescription;
+ struct CEnginePrimitiveManagerRepeatedZSpritesMethods:CEnginePrimitiveManagerRepeatedZSprites {
+- void UpdateRepeatedZSprite(const CEnginePrimitiveHandleNative&,const CRepeatedSpriteDescription&); //00baa780
+  void RegisterPrimitive(CEngineInternalPrimitiveNative*,bool); //00bacdd0
+  CEnginePrimitiveHandleNative CreatePrimitive(const CRepeatedSpriteDescription&);
+ };
+@@ -90,7 +94,8 @@ CEnginePrimitiveHandleNative CEnginePrimitiveManagerRepeatedZSpritesMethods::Cre
+ {
+  CEngineInternalRepeatedZSpriteNative* primitive=new CEngineInternalRepeatedZSpriteNative;
+  CEnginePrimitiveHandleNative handle(primitive);
+- UpdateRepeatedZSprite(handle,description);
++ UpdateRepeatedZSprite(reinterpret_cast<const CEnginePrimitiveHandle&>(handle),
++                       reinterpret_cast<const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc&>(description));   // 0x00BAA780
+  RegisterPrimitive(primitive,true);
+  return handle;
+ }
