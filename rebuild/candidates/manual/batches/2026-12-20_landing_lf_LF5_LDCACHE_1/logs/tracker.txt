@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00bddd90	standin	->	agree_pdb	1	?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

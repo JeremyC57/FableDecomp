@@ -16109,7 +16109,7 @@ address	name	length	bytes
 00bca100	CEngineDynamic3DResourceManager::vfunc_0	4	8b410cc3
 00bca110	CEngineDynamic3DResourceManager<class CEngineDynamic3DResource<class CVertexBufferWin32,3>>::GetTotalBytesFree	4	8b4108c3
 00bca120	CEngineDynamic3DResourceManager<class CEngineDynamic3DResource<class CVertexBufferWin32,3>>::FreeMemory	1	c3
-00bddd90	sub_00bddd90	3	33c0c3
+00bddd90	CLocalDetailCacheMap::GetCachedObjectCount	3	33c0c3
 00bdf6d0	CLocalDetailPrimitiveBase::RenderUpdate	3	c21400
 00bdf6e0	CLocalDetailPrimitiveBase::NeedsRenderUpdate	3	32c0c3
 00bdf6f0	CLocalDetailPrimitiveBase::OnPostRelocation	1	c3

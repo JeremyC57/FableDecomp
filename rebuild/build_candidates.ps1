@@ -106401,7 +106401,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bddd90'
-        Module = '_gapscan'
+        Module = 'CLocalDetailCacheMap'
         Source = '00/bd/gapscan_sub00bddd90_00bddd90.cpp'
         TestSource = '00/bd/gapscan_sub00bddd90_00bddd90_test.cpp'
         PassPattern = 'PASS_00bddd90'

@@ -21688,7 +21688,7 @@ address	symbol	status	leaf_given
 00bddd10	?CanRelocateData@CQuadTreeElement@@QBE_NJ@Z	MATCH	CanRelocateData
 00bddd50	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ	RELOCATION_MATCH	?CloseStaticMap@CLocalDetailCacheMap@@QAEXXZ
 00bddd70	?Render@CLocalDetailCacheMap_Methods@@QAEXPAVCEngineCamera@@M@Z	RELOCATION_MATCH	Render
-00bddd90	?Get@T@@QAEHXZ	MATCH	sub_00bddd90
+00bddd90	?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ	MATCH	?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ
 00bddda0	??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	RELOCATION_MATCH	??1CObjectTypeCollection
 00bddde0	?RelocateData@CObjectTypeCollection@@QAEXJPAX0J@Z	MATCH	RelocateData
 00bdde80	??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ	RELOCATION_MATCH	??1CObjectCacheGroupCollection

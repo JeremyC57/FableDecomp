@@ -46141,3 +46141,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c3d0	0077c3d0
 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	007a6690	007a6690
 ??1CChunkedFileSaver@@UAE@XZ	00aa7580	00a9a2c0
+?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ	00bddd90	00bddd90

@@ -43038,7 +43038,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bddd10	CanRelocateData	CLocalDetailCacheMap::CQuadTreeElement	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00bddd50	CloseStaticMap	CLocalDetailCacheMap	__thiscall	void	1	CLocalDetailCacheMap *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\bd\CLocalDetailCacheMap_CloseStaticMap_00bddd50.cpp
 00bddd70	Render	CLocalDetailCacheMap	__thiscall	void	3	CLocalDetailCacheMap *,CEngineCamera *,float	1	yes	accepted									
-00bddd90	sub_00bddd90	_global	unknown	undefined	0		0			discovered	gapscan							
+00bddd90	GetCachedObjectCount	CLocalDetailCacheMap	unknown	undefined	0		0			discovered	gapscan							
 00bddda0	~CObjectTypeCollection	CLocalDetailCacheMap::CObjectTypeCollection	__thiscall	void	1	CObjectTypeCollection *	1	yes	accepted									
 00bddde0	RelocateData	CLocalDetailCacheMap::CObjectTypeCollection	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00bdde80	~CObjectCacheGroupCollection	CLocalDetailCacheMap::CObjectCacheGroupCollection	__thiscall	void	1	CObjectCacheGroupCollection *	1	yes	accepted									

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00bddd90   MATCH            PASS   GetCachedObjectCount
+
+WINS: 1
+  00bddd90 MATCH CLocalDetailCacheMap::?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ

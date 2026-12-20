@@ -56,6 +56,12 @@ public:
     // Declaration only; no layout change.
     void OpenStaticMap(CEngineStaticMapFileBlockManager* block_manager, class CDataInputStream& stream);   // 0x00BDF010
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_GETCACHEDOBJECTCOUNT
+    // LF5 opt-in (link-first, row 0x00BDDD90): Ego_r.pdb 0x00A8F3A0 + FableWin.pdb 0x02E3B4A0 ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ
+    // (out of line at 0x00BDDD90, `xor eax,eax ; ret` in retail; called by CEngineLocalDetailGenerator::GetCachedObjectCount 0x00B59B00).
+    // Declaration only; no layout change.
+    long GetCachedObjectCount();                                         // 0x00BDDD90
+#endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
     class CQuadTreeElement;
     class CObjectCacheGroupCollection;
