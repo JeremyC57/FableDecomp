@@ -1,0 +1,3 @@
+symbol	reason
+??0CBase@N_00bf2880@@QAE@XZ	respell_batch: the text census greps `CBase::CBase`, which also matches 57 other landed rows and 26 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BF2880
+?Init@T@@QAEPAU1@XZ	respell_batch: the text census greps `T::Init`, which also matches 37 other landed rows and 12 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BF2880

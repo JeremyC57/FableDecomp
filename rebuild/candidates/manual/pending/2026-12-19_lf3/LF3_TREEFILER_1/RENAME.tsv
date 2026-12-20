@@ -1,0 +1,6 @@
+old	new	address	note
+??0CEngineTreeFilerBase@@QAE@XZ	??0CEngineTreeFilerBase@@QAE@XZ	00bca0d0	the call / reference to 0x00BF2880 (respell_batch)
+??0CEngineTreeFilerBase@@QAE@XZ	??0CEngineTreeFilerBase@@QAE@XZ	00bca4d0	the call / reference to 0x00BF2880 (respell_batch)
+??0CBase@N_00bf2880@@QAE@XZ	??0CEngineTreeFilerBase@@QAE@XZ	00bca770	the call / reference to 0x00BF2880 (respell_batch)
+??0CBase@N_00bf2880@@QAE@XZ	??0CEngineTreeFilerBase@@QAE@XZ	00bcc5f0	the call / reference to 0x00BF2880 (respell_batch)
+?Init@T@@QAEPAU1@XZ	??0CEngineTreeFilerBase@@QAE@XZ	00bf2880	the self (respell_batch)

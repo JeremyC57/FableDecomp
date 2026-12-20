@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00bca770	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerSpriteTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CBase@N_00bf2880@@QAE@XZ	??0CEngineTreeFilerBase@@QAE@XZ
+00bcc5f0	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerWeaponTrails@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CBase@N_00bf2880@@QAE@XZ	??0CEngineTreeFilerBase@@QAE@XZ
