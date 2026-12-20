@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00afe220   MATCH            PASS   CEnginePrimitiveParticleLine
+00afe2a0   MATCH            PASS   CEnginePrimitiveParticleSprite
+
+WINS: 2
+  00afe220 MATCH CEnginePrimitiveParticleLine::??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z
+  00afe2a0 MATCH CEnginePrimitiveParticleSprite::??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z

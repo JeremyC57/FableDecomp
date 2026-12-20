@@ -1,0 +1,1 @@
+$S/land_b_B_PARTPRIM_1/own_head/00afcc30.obj $S/land_b_B_PARTPRIM_1/own_head/00afe220.obj $S/land_b_B_PARTPRIM_1/own_head/00afe2a0.obj

@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/af/CEnginePrimitiveParticleLine_CEnginePrimitiveParticleLine_00afe220.cpp: new local class CEmitCEnginePrimitiveParticleLineCtor (no shared header)
+NOTE	rebuild/src/compiled/00/af/CEnginePrimitiveParticleSprite_CEnginePrimitiveParticleSprite_00afe2a0.cpp: new local class CEmitCEnginePrimitiveParticleSpriteCtor (no shared header)

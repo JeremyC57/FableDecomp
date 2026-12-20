@@ -1,0 +1,9 @@
+# leaf ??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Construct@?$CEmitCEnginePrimitiveParticleSpriteCtor@$0A@@?A0xad30bbb5@@SAXPAX_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z

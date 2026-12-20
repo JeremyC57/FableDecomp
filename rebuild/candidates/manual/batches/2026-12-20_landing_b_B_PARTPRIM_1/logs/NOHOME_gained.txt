@@ -1,0 +1,6 @@
+00afe220	??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+00afe220	?Construct@?$CEmitCEnginePrimitiveParticleLineCtor@$0A@@?A0x5e9c3409@@SAXPAX_KABVC3DVector@@2ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+00afe220	?Initialise@CRGBColour@@QAEXEEEE@Z	listed: unbooked, unreached
+00afe2a0	??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@_KW4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+00afe2a0	?Construct@?$CEmitCEnginePrimitiveParticleSpriteCtor@$0A@@?A0xad30bbb5@@SAXPAX_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z	listed: unbooked, unreached
+00afe2a0	?Initialise@CRGBColour@@QAEXEEEE@Z	listed: unbooked, unreached

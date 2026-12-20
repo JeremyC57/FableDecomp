@@ -60,17 +60,18 @@ inline unsigned long CGraphicInfoFrame::GetHeight()const{return GraphicInfo->Hea
 CRGBColour GFGetInterpolatedColour(CRGBColour,CRGBColour,unsigned long);
 // Original donor02F2A890 reads all input fields and initializes the complete sprite.
 // Native AFD992/AFD9DD/AFDB75/AFDBBA call this real constructor.
+// B_PARTPRIM_1: inline (pick-any, comdat_cmp IDENTICAL to the home 0x00AFE2A0 / 0x00AFE220 copies); the home rows emit them.
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-CEnginePrimitiveParticleSprite::CEnginePrimitiveParticleSprite(unsigned __int64 uid,unsigned long frame,
+inline CEnginePrimitiveParticleSprite::CEnginePrimitiveParticleSprite(unsigned __int64 uid,unsigned long frame,
     const C3DVector& world_pos,const C2DVector& size,float angle,const CRGBColour& colour,EEngineInterpolationSet interp_set)
     :CEnginePrimitive((EEnginePrimitiveType)0x16,uid,interp_set),Frame(frame),WorldPos(world_pos),Size(size),Angle(angle),Colour(colour){}
 // Original donor02F2A810; native AFDF34/AFDF75 calls00AFE220.
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-CEnginePrimitiveParticleLine::CEnginePrimitiveParticleLine(unsigned __int64 uid,const C3DVector& start,
+inline CEnginePrimitiveParticleLine::CEnginePrimitiveParticleLine(unsigned __int64 uid,const C3DVector& start,
     const C3DVector& end,const CRGBColour& colour,float width,EEngineInterpolationSet interp_set)
     :CEnginePrimitive((EEnginePrimitiveType)0x15,uid,interp_set),Start(start),End(end),Colour(colour),Width(width){}
 namespace NParticleEngine {

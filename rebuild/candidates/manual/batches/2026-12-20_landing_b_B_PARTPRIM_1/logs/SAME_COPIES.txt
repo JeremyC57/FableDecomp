@@ -1,0 +1,6 @@
+SAME	0x00AFE220 new self (pickany) v 0x00AFCC30 (pickany): ??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AFE220 new self (pickany) v 0x00B03CA0 (pickany): ??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AFE2A0 new self (pickany) v 0x00AFCC30 (pickany): ??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSe [comdat_cmp IDENTICAL]
+SAME	0x00AFCC30 selection 1 -> 2 (pickany) v 0x00AFE220 (pickany): ??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AFCC30 selection 1 -> 2 (pickany) v 0x00B03CA0 (pickany): ??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00AFCC30 selection 1 -> 2 (pickany) v 0x00AFE2A0 (pickany): ??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSe [comdat_cmp IDENTICAL]

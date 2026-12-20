@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00afcc30   RELOCATION_MATCH PASS   PreparePrimitives
+
+WINS: 1
+  00afcc30 RELOCATION_MATCH NParticleEngine::CPSCRenderSprite::?PreparePrimitives@CPSCRenderSprite@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z

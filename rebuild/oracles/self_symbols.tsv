@@ -20495,8 +20495,8 @@ address	symbol	status	leaf_given
 00af9620	?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteBinary@CPSCRenderSprite@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
 00afbbd0	??1CPSCRenderSprite@NParticleEngine@@UAE@XZ	RELOCATION_MATCH	??1CPSCRenderSprite
 00afcc30	?PreparePrimitives@CPSCRenderSprite@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z	RELOCATION_MATCH	?PreparePrimitives@CPSCRenderSprite@NParticleEngine@@UAEXMABVCEnginePrimitivePrepareInfo@@AAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
-00afe220	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MJ@Z	MATCH	??0CEnginePrimitiveParticleLine
-00afe2a0	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@J@Z	MATCH	??0CEnginePrimitiveParticleSprite@
+00afe220	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z	MATCH	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z
+00afe2a0	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z	MATCH	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z
 00afe320	?GetInterpolated@CPackedVectorInterpolator_00afe320@@QAE?AVC3DVector@@M@Z	MATCH	GetInterpolated
 00afe440	?GetClassTypeName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CPSCRenderSprite@NParticleEngine@@UBE?AVCCharString@@XZ
 00afe480	?GetName_SpriteRenderer@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_SpriteRenderer

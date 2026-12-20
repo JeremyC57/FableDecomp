@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00afe220	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z
+MOVE	00afe2a0	split_fixable	->	agree_pdb	1	??0CEnginePrimitiveParticleSprite@@QAE@_KKABVC3DVector@@ABVC2DVector@@MABVCRGBColour@@W4EEngineInterpolationSet@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

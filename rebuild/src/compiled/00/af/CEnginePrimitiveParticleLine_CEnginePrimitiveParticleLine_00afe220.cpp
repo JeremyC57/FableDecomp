@@ -6,47 +6,33 @@
 // End +0x18, Colour +0x24, Width +0x28 (the ShadowedSpotLight is 0x38 bytes with three floats after the colour).
 // The 64-bit primitive handle is not stored. Shape: base inline constructor (interpolation set argument, type
 // immediate, zero channel bytes), vectors copied memberwise, the colour through the inline Set(r, g, b, a) copy.
-// Leaf: ??0CEnginePrimitiveParticleLine
+// Leaf: ??0CEnginePrimitiveParticleLine@@QAE@_KABVC3DVector@@1ABVCRGBColour@@MW4EEngineInterpolationSet@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Name (B_PARTPRIM_1, link-first group 2): moved onto engine/CEnginePrimitiveParticleLine.h, whose constructor carries the PDB signature
+//   (EEngineInterpolationSet last, as its caller 0x00AFCC30 binds); the row was a local model with a `long` last parameter.
+#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+#include <new>
+#define FABLE_RETAIL_CRGBCOLOUR
+#include "engine/CEnginePrimitiveEnums.h"
+#include "engine/CEnginePrimitiveParticleLine.h"
 
-#include "engine/C3DVector.h"
-class C2DVector { public:
-    float X, Y;
-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
-};
-class CRGBColour { public:                                      // the union's channel view: D3DCOLOR byte order
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
-
-class CEnginePrimitiveThemeChannelDesc { public:                // 4 bytes (PDB)
-    unsigned char ChannelIndex0, ChannelIndex1, ChannelBlendFactor, Pad;
-    CEnginePrimitiveThemeChannelDesc() : ChannelIndex0(0), ChannelIndex1(0), ChannelBlendFactor(0) { }
-};
-class CEnginePrimitive { public:                                // 12 bytes (PDB)
-    long                             Type;               // +0x00 EEnginePrimitiveType
-    long                             InterpolationSet;   // +0x04 EEngineInterpolationSet
-    CEnginePrimitiveThemeChannelDesc ThemeChannelDesc;   // +0x08
-    CEnginePrimitive(long type, long interpolationSet = 0) : Type(type), InterpolationSet(interpolationSet) { }
-};
-
-struct CEnginePrimitiveParticleLine : CEnginePrimitive {
-    C3DVector  Start;                                    // +0x0c
-    C3DVector  End;                                      // +0x18
-    CRGBColour Colour;                                   // +0x24
-    float      Width;                                    // +0x28   sizeof == 0x2c
-    CEnginePrimitiveParticleLine(unsigned __int64 handle, const C3DVector& start, const C3DVector& end,
-                                 const CRGBColour& colour, float width, long interpolationSet);
-};
-
-CEnginePrimitiveParticleLine::CEnginePrimitiveParticleLine(unsigned __int64 handle, const C3DVector& start,
-                                                           const C3DVector& end, const CRGBColour& colour,
-                                                           float width, long interpolationSet)
-    : CEnginePrimitive(0x15, interpolationSet)           // ENGINE_PRIMITIVE_PARTICLE_LINE
+// Home form (a) (rule 3, B_PARTPRIM_1): PreparePrimitives 0x00AFCC30 (and 0x00B03CA0 for the line) define this constructor in their
+//   TUs too (noinline, pick-any there), so the home is an inline body emitted as this row's pick-any COMDAT by the helper below.
+inline CEnginePrimitiveParticleLine::CEnginePrimitiveParticleLine(unsigned __int64 id, const C3DVector& start, const C3DVector& end,
+                                                           const CRGBColour& colour, float width,
+                                                           EEngineInterpolationSet interpolation_set)
+    : CEnginePrimitive(ENGINE_PRIMITIVE_PARTICLE_LINE, id, interpolation_set)
     , Start(start)
     , End(end)
     , Colour(colour)
     , Width(width)
 {
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline constructor as this row's COMDAT)
+#pragma inline_depth(0)
+template<int N> struct CEmitCEnginePrimitiveParticleLineCtor {
+    static void Construct(void* p, unsigned __int64 id, const C3DVector& start, const C3DVector& end, const CRGBColour& colour, float width, EEngineInterpolationSet interpolation_set) { ::new(p) CEnginePrimitiveParticleLine(id, start, end, colour, width, interpolation_set); }
+};
+template struct CEmitCEnginePrimitiveParticleLineCtor<0>;
+#pragma inline_depth()
 }
