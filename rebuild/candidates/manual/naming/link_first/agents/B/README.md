@@ -62,7 +62,9 @@ B needs, besides a clone of `FullDecomp` merged into `FullDecomp-B`:
 - **Fable.exe** (retail, for grading), the three PDBs and the retail symbol map: not in the repo and not in A's zip; the owner provides
   them. Never commit them.
 - **A's cache zip** (`fable_lane_cache_<commit>.zip`, from the owner). It holds the census cache, the orphan cache, the census scripts,
-  the link-probe snapshot and BY_ADDRESS2. Unzip it into B's scratch folder. Its `STAMP.txt` names the commit the census cache was built
+  the link-probe snapshot and BY_ADDRESS2. Unzip it into B's scratch folder, with its supplement
+  (`fable_lane_cache_031369_supplement.zip`: gate_slot.sh, an example agent env, empty pause lists) and the symbol map zip
+  (`fable_symbol_map_7eefa5473e.zip`, which unzips under `codex_review/` to `codex_review/symbol_map/out_7eefa5473e`; PDB-derived, never commit). Its `STAMP.txt` names the commit the census cache was built
   at. Then, before any gate:
   1. Create the symlink `/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad` -> B's scratch folder.
      A's scripts hard-code that path, and the symlink makes them work unchanged.
