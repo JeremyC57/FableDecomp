@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b50c80   MATCH            PASS   AddWeatherMask
+00bb6b50   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 2
+  00b50c80 MATCH CEngineWeatherRenderer::?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+  00bb6b50 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z

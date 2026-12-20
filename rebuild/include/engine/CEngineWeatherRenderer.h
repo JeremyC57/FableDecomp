@@ -44,6 +44,11 @@ class CEngineWeatherRenderer : public CEngineComponent {
 public:
     CEngineWeatherRenderer();                  // 0x00B52250 ??0CEngineWeatherRenderer@@QAE@XZ
     virtual unsigned long PeekSceneFilterFlags() const;
+#ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_ADDWEATHERMASK
+    // Opt-in (rows 0x00B50C80 / 0x00BB6B50, kit LF2_WEATHERMASK_1): Ego_r.pdb + FableWin.pdb
+    // ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z (public; out of line at 0x00B50C80). Declaration only; no layout change.
+    void AddWeatherMask(const class CWeatherMask& mask, unsigned long flags);   // 0x00B50C80
+#endif
 #ifdef FABLE_RETAIL_CENGINEWEATHERRENDERER_RENDER
     virtual void Render(const CEngineComponentRenderParams& params); // 0x00B555A0 ?Render@CEngineWeatherRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
 private:

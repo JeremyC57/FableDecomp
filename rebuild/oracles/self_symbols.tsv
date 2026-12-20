@@ -20963,7 +20963,7 @@ address	symbol	status	leaf_given
 00b50b50	?GetConsoleEnableFunctionName@CEngineShadowRenderer@@UAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetConsoleEnableFunctionName@CEngineShadowRenderer@@UAE?AVCCharString@@XZ
 00b50b70	?PeekSceneFilterFlags@CEngineShadowRenderer@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineShadowRenderer@@UBEKXZ
 00b50be0	??_GCEngineWeatherSettings@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@J@Z	MATCH	AddWeatherMask
+00b50c80	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z	MATCH	?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
 00b513b0	??1CEngineWeatherRenderer@@UAE@XZ	RELOCATION_MATCH	??1CEngineWeatherRenderer
 00b51ea0	?StartRaining@CEngineWeatherRenderer@@QAEXM@Z	RELOCATION_MATCH	StartRaining
 00b51f00	?StartSnowing@CEngineWeatherRenderer@@QAEXM@Z	RELOCATION_MATCH	StartSnowing

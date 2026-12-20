@@ -13,6 +13,13 @@ public:
     C3DBoundingBox    BBox;                                              // +0x10
     CMatrix3x4        InvTransform;                                      // +0x28
     float             Scale;                                             // +0x58
+#ifdef FABLE_RETAIL_CWEATHERMASK_CTOR
+    // Opt-in (row 0x00BB6B50 CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive, kit LF2_WEATHERMASK_1): Ego_r.pdb
+    // ??0CWeatherMask@@QAE@ABVC3DBoundingSphere@@ABVC3DBoundingBox@@ABVCMatrix3x4@@M@Z, the member-initialising constructor (no out-of-line
+    // copy in Fable.exe: the caller builds the mask in place). No layout change.
+    CWeatherMask(const C3DBoundingSphere& bSphere, const C3DBoundingBox& bBox, const CMatrix3x4& invTransform, float scale)
+        : BSphere(bSphere), BBox(bBox), InvTransform(invTransform), Scale(scale) { }
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CWeatherMask) == 0x5c);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CWeatherMask) == 0x5c);   // pinned at its old line (LF2_WEATHERMASK_1)
 #endif

@@ -6,6 +6,9 @@
 //   AddWeatherMask stand-in body is HEAD's, unchanged (the 0x00B50C80 unit is header-lane work, NF540-4). Was
 //   ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@J@Z.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Link fix (LF2_WEATHERMASK_1): the row-local stand-in body of AddWeatherMask (a strong copy of ?AddWeatherMask@CEngineWeatherRenderer@@QAEXABVCWeatherMask@@K@Z
+//   that this object bound instead of the row at 0x00B50C80) is removed; the call now resolves to that row. The mask is passed as a
+//   temporary built in the call (retail's shape: the temporary's stores schedule with the loads, RELOCATION_MATCH), not a named local.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BB6B50, length 136 bytes (+ int3 padding).
 // Signature from the catalog (mangled): ?RenderSubPrimitive@CEnginePrimitiveManagerWeatherMask@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
 // (`ret 8`; `this` and the pass type are unused).
@@ -18,54 +21,38 @@
 // (C3DVector has a user copy constructor: one register per dword, ecx/edx alternating), the 0x30-byte matrix is a
 // POD block (`rep movsd`), the scale a dword move; the flags argument is loaded before the matrix copy ends.
 
+// Ported (LF2_WEATHERMASK_1) off its local C3DBoundingSphere / C3DBoundingBox / CMatrix3x4 / CWeatherMask / CEngineSubPrimitiveBase /
+//   CEngineWeatherRenderer models onto the shared headers (CWeatherMask's member-initialising constructor and AddWeatherMask through guarded
+//   opt-ins). CEngineInternalPrimitiveWeatherMask has no engine header: it stays a row-local class over the shared
+//   CEngineInternalPrimitiveBase (0x48 bytes), with the mask data at its PDB offsets.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_PARENTBASE
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINEWEATHERRENDERER
+#define FABLE_RETAIL_CENGINEWEATHERRENDERER_ADDWEATHERMASK
+#define FABLE_RETAIL_CWEATHERMASK_CTOR
+#define FABLE_RETAIL_C3DVECTOR
 #include "engine/C3DVector.h"
 #include "engine/CEngineRenderEnums.h"
-class C3DBoundingSphere { public: C3DVector Center; float Radius; };
-class C3DBoundingBox { public: C3DVector Min; C3DVector Max; };
-class CMatrix3x4 { public: float m[12]; };                      // XAxis, YAxis, ZAxis, Position: a POD block
+#include "engine/C3DBoundingSphere.h"
+#include "engine/C3DBoundingBox.h"
+#include "engine/CMatrix3x4.h"
+#include "engine/CWeatherMask.h"
+#include "engine/CEngineInternalPrimitiveBase.h"
+#include "engine/CEngineSubPrimitiveBase.h"
+#include "engine/CEngineWeatherRenderer.h"
 
-class CWeatherMask { public:                                    // 0x5c bytes (PDB)
-    C3DBoundingSphere BSphere;                           // +0x00
-    C3DBoundingBox    BBox;                              // +0x10
-    CMatrix3x4        InvTransform;                      // +0x28
-    float             Scale;                             // +0x58
-    CWeatherMask(const C3DBoundingSphere& bSphere, const C3DBoundingBox& bBox, const CMatrix3x4& invTransform, const float& scale)
-        : BSphere(bSphere), BBox(bBox), InvTransform(invTransform), Scale(scale) { }
-};
-
-class CEngineInternalPrimitiveWeatherMask { public:             // CEngineInternalPrimitiveBase (0x48) + the mask data
-    unsigned char     _base[0x48];
+class CEngineInternalPrimitiveWeatherMask : public CEngineInternalPrimitiveBase { public:   // PDB: the mask data after the 0x48-byte base
     C3DBoundingSphere BSphere;                           // +0x48
     C3DBoundingBox    BBox;                              // +0x58
     CMatrix3x4        InvTransform;                      // +0x70
     float             Scale;                             // +0xa0
     unsigned long     Flags;                             // +0xa4
 };
-class CEngineSubPrimitiveBase { public:                         // PDB, 0x18 bytes
-    void*                                vptr;           // +0x00
-    unsigned long                        RenderFlags;    // +0x04
-    unsigned char                        Alpha;          // +0x08
-    CEngineInternalPrimitiveWeatherMask* Parent;         // +0x0c
-    CEngineSubPrimitiveBase*             NextSubPrimitive; // +0x10
-    void*                                Manager;        // +0x14
-};
 
-class CEngineWeatherRenderer { public:
-    void AddWeatherMask(const CWeatherMask& mask, unsigned long flags);   // 0x00B50C80
-};
-void* FindRef_CEngineWeatherRenderer_AddWeatherMask_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
-// VC7.1 knows the caller's address-taken local does not escape the call.
-#pragma auto_inline(off)
-__declspec(noinline) void CEngineWeatherRenderer::AddWeatherMask(const CWeatherMask& mask, unsigned long flags)
-{
-    void* p = FindRef_CEngineWeatherRenderer_AddWeatherMask_0();
-    if (!p)
-        return;
-    if (*(void**)&mask != p)
-        return;
-}
-#pragma auto_inline(on)
 extern CEngineWeatherRenderer* g_pEngineWeatherRenderer;  // 0x01436E44
 
 class CEnginePrimitiveManagerWeatherMask { public:
@@ -74,7 +61,6 @@ class CEnginePrimitiveManagerWeatherMask { public:
 
 void CEnginePrimitiveManagerWeatherMask::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType passType)
 {
-    CEngineInternalPrimitiveWeatherMask* primitive = subPrimitive.Parent;
-    CWeatherMask mask(primitive->BSphere, primitive->BBox, primitive->InvTransform, primitive->Scale);
-    g_pEngineWeatherRenderer->AddWeatherMask(mask, primitive->Flags);
+    CEngineInternalPrimitiveWeatherMask* primitive = static_cast<CEngineInternalPrimitiveWeatherMask*>(subPrimitive.GetParentBase());
+    g_pEngineWeatherRenderer->AddWeatherMask(CWeatherMask(primitive->BSphere, primitive->BBox, primitive->InvTransform, primitive->Scale), primitive->Flags);
 }
