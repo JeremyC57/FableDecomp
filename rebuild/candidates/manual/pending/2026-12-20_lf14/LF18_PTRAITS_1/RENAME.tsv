@@ -1,0 +1,5 @@
+old	new	address	note
+?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAUCMemoryDataInputStreamReader@@PAVCBrainUpdateZone@@@Z	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	00466beb	the call / reference to 0x00466C8E (respell_batch)
+?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z	00466c8e	the self (respell_batch)
+?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCMusicSetEntry@@@Z	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046b9b0	the call / reference to 0x0046BA4B (respell_batch)
+?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z	0046ba4b	the self (respell_batch)

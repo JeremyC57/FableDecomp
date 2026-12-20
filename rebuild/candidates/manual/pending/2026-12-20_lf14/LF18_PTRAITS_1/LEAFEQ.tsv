@@ -1,0 +1,3 @@
+address	head_leaf	new_leaf	map_old	map_new
+00466c8e	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainUpdateZone@@@Z
+0046ba4b	?TransferBinaryIn@?$CPersistTraits@VCBrainUpdateZone@@@@QAEXPAVCMemoryDataInputStream@@PAVCBrainUpdateZone@@@Z	?TransferBinaryIn@?$CPersistTraits@VCMusicSetEntry@@@@QAEXAAVCMemoryDataInputStream@@AAVCMusicSetEntry@@@Z
