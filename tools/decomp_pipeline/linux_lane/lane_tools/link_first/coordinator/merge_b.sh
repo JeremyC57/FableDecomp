@@ -1,0 +1,32 @@
+#!/bin/bash
+# merge_b.sh : account A's side of the account B hand-off (owner, 2026-12-20; agents/B/README.md).
+# Run in A's commit worktree (a clean checkout of FullDecomp). It
+#   1. fetches origin/FullDecomp-B and lists the paths B changed since the merge base;
+#   2. refuses the merge if B touched anything outside the allowlist (B produces kits only; A's queue lands them);
+#   3. merges B (merge commit; the two append-only coordination files use the union driver from .gitattributes);
+#   4. lists the kit folders under agents/B/kits that SHIPPED.tsv does not record yet, ready for ship.sh.
+# It never pushes and never lands anything. Usage: merge_b.sh [--dry]
+set -e
+DRY=${1:-}
+git diff --quiet && git diff --cached --quiet || { echo "REFUSED: worktree not clean"; exit 2; }
+git fetch -q origin FullDecomp-B
+B=FETCH_HEAD
+BASE=$(git merge-base HEAD $B)
+CHANGED=$(git diff --name-only $BASE $B)
+ALLOW='^(rebuild/candidates/manual/naming/link_first/agents/B/|rebuild/candidates/manual/COORDINATION_CLAIMS\.tsv$|docs/journal/2026-11/COORDINATION_LOG\.md$)'
+BAD=$(echo "$CHANGED" | grep -v '^$' | grep -Ev "$ALLOW" || true)
+if [ -n "$BAD" ]; then
+  echo "REFUSED: FullDecomp-B changed paths outside the allowlist (agents/B/README.md):"; echo "$BAD" | head -50
+  echo "Do not merge. Write an A->B line in docs/journal/2026-11/COORDINATION_LOG.md naming them."; exit 3
+fi
+echo "FullDecomp-B changes since $(git rev-parse --short $BASE): $(echo "$CHANGED" | grep -c . || true) paths, all inside the allowlist"
+[ "$DRY" = "--dry" ] && exit 0
+git merge --no-edit $B
+K=rebuild/candidates/manual/naming/link_first/agents/B
+for d in $K/kits/*/; do
+  [ -d "$d" ] || continue; n=$(basename $d)
+  grep -q "^$n	" $K/SHIPPED.tsv 2>/dev/null && continue
+  grep -q "_GATES_PASS" $d/logs/land_check.log 2>/dev/null && echo "NEW KIT $n (GATES_PASS on B)" || echo "NEW KIT $n (no GATES_PASS line: send back)"
+done
+echo "Next, per kit: copy $K/kits/<KIT> to \$S/codex_review/kits/<KIT>, run ship.sh (its freshness and ship checks apply as to A's kits),"
+echo "record the queue commit in $K/SHIPPED.tsv, and after the batch lands run a census refresh and post the grade counts in the log."

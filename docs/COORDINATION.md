@@ -14,6 +14,15 @@ of the same account. **The repo is the channel.** Everything in this file is how
 > account A may work them under the normal gates. B's headers are treated as ordinary shared headers (changes still proven by ppid). The rules
 > below describe the two-account period and stay as history. A still merges `origin/FullDecomp-B` after each piece of work in case it moves.
 
+> **Account B restarted for link-blocking naming (owner, 2026-12-20):** "Hand to B but make sure you find a way to merge conflicts correctly"
+> and "basically the merge should end up still matching retail to confirm it was done right". B works the link-first groups 1-3 addresses in
+> 0x00900000-0x00BFFFFF (`rebuild/candidates/manual/naming/link_first/agents/B/B_LIST.tsv`, 832 addresses; A's agents pause them). B is **not a
+> lander**: on `FullDecomp-B` it commits only kit folders under `agents/B/kits/`, plus its claims and log lines. A runs
+> `tools/decomp_pipeline/linux_lane/lane_tools/link_first/coordinator/merge_b.sh`, which refuses the merge (exit 3) if B changed any other path,
+> then ships each new kit through A's normal gates, which re-gate it against retail at A's HEAD; a census refresh after each batch confirms no
+> grade dropped and DIFFER stays 1. COORDINATION_CLAIMS.tsv and COORDINATION_LOG.md merge with `merge=union` (`.gitattributes`). Full brief:
+> `agents/B/README.md`.
+
 Owner order (2026-11-19): "save their authoring work for the second account. so we can do naming queue work on this account while the other account does
 authoring". Only the owner merges into `main`.
 

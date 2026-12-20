@@ -2513,3 +2513,4 @@ date	account	item	kind	status	note
 2026-12-16	A	engine/CTCBurntEffect.h	header	done	P4A_R11B4H landed 60f5e1dbf9 (guarded OnRemove opt-in, F1-H2)
 2026-12-16	A	engine/CTCCreatureTintEffect.h	header	done	P4A_R11B4H landed 60f5e1dbf9 (guarded OnRemove opt-in, F1-H2)
 2026-12-17	A	stlport/fable_map.h	header	done	P4B_R7FIX landed a714e50abc (bounds return _Link_type), P4B_R7FIX2 landed 20945c24eb
+2026-12-20	A	link-first groups 1-3, 0x00900000-0x00BFFFFF (agents/B/B_LIST.tsv, 832 addresses)	naming	claimed	handed to account B by the owner; B produces kits on FullDecomp-B, A re-gates and lands them (agents/B/README.md)
