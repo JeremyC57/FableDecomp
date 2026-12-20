@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00811100   WARN STANDIN_LEAF ??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z (catalog CIsHitEventHitByThingWithScriptName::operator; names another function)
+00811100   RELOCATION_MATCH PASS   operator
+
+WINS: 1
+  00811100 RELOCATION_MATCH CIsHitEventHitByThingWithScriptName::??RCIsHitEventHitByThingWithScriptName@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z

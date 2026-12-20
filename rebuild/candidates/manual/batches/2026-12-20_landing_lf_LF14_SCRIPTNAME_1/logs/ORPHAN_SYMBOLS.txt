@@ -1,0 +1,2 @@
+??RCIsHitEventHitByThingWithScriptName@@QBE_NABUCHitEvent@@@Z	00811100
+?CompareStrings@@YIJPBD0@Z	00411570
