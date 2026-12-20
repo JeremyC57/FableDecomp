@@ -1009,8 +1009,6 @@ __stricmp	00bfeba8	004fb880
 ?Destroy_0052bd70@NThingManager@@YIXPAUCEntityScriptInfo@1@0ABUSAllocatorTag_005236f0@@@Z	0052bd70	005236f0
 ?Move_0052bd10@NThingManager@@YIPAUCEntityScriptInfo@1@PAU21@00ABUSMoveTag_005236f0@@_N@Z	0052bd10	005236f0
 ?_Erase@CRetailDeadEntityMap@NThingManager@@QAEXPAUSDeadEntityNode@2@@Z	00527860	005236f0
-?FreeTree_CTreeOwner_00527860@CTreeOwner_00527860@@QAEXPAUSNode@@@Z	00527860	00527860
-?Erase@CRetailTree_erase00527860@@QAEXPAUnode@1@@Z	00527860	00528ca0
 ?Erase@CRetailTree_erase00527950@@QAEXPAUnode@1@@Z	00527950	00528e90
 ??_7CThingPhysical@@6B@	01244e84	005296b0
 ?DeleteHelper@CThingBuilding@@QAEXXZ	004c73b0	005299a0
@@ -46331,3 +46329,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??1?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAE@XZ	0067a520	0067b820
 ??1?$_Rb_tree@MU?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@U?$_Select1st@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE@XZ	00ad5f00	00ad5f00
 ??1?$multimap@MV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@3@@std@@QAE@XZ	00ad6650	00ad6650
+?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z	00527860	00527860
+??1?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAE@XZ	00528ca0	00528ca0
+??1?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAE@XZ	00529d20	00529d20

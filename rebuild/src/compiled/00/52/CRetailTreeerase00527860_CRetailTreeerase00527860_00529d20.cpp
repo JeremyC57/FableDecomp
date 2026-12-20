@@ -1,33 +1,20 @@
-// CRetailTree_erase00527860::~CRetailTree_erase00527860() -- std::map/set destructor: erase all nodes through 0x00527860, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00529D20, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00527860 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// std::map<unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>::~map() -- STLport 4.6 container destructor: the member tree's
+//   ~_Rb_tree inline (clear(): _M_erase 0x00527860 on the root when the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
+// Leaf: ??1?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00529D20, 66-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+// Identity (LF17, R-B1-2 form): map<unsigned __int64, CPersistedDeadEntity> (Ego_r CEntityRuntimePersistence::PersistedDeadEntities), whose tree's _M_erase is
+//   0x00527860; the spelling is in FableWin.pdb (one PDB name set). Twin of 0x00528CA0 (the tree destructor). Order: this body directly follows map::map()
+//   0x00529CE0 (agree_pdb).
+// Form: STLport's map has no user-declared destructor; the header's existing opt-in declares it and this row supplies the same empty body (the
+//   member tree's destructor does the work), explicitly instantiated so VC7.1 emits the out-of-line copy retail keeps.
+// Was the stand-in ??1CRetailTree_erase00527860@@QAE@XZ over a local node model, shared with 0x00528CA0 (group-1 collision).
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/NThingManager_CEntityRuntimePersistence.h"
 
-struct CRetailTree_erase00527860 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00527860
-    ~CRetailTree_erase00527860();
-};
-
-CRetailTree_erase00527860::~CRetailTree_erase00527860()
+template <class K, class V, class Compare, class A>
+std::map<K, V, Compare, A>::~map()
 {
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
 }
+
+template std::map<unsigned __int64, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>::~map();

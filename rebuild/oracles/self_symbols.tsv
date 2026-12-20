@@ -4339,7 +4339,7 @@ address	symbol	status	leaf_given
 005271c0	??0SFilterRecord_Retail@@QAE@_NABVCCharString@@JJ01@Z	RELOCATION_MATCH	func_005271c0
 00527200	?ReplaceAll@CCharString@@QAEXABV1@0@Z	RELOCATION_MATCH	?ReplaceAll@CCharString@@
 00527320	?Alloc@CThingObject@@SIPAVCClass@@XZ	RELOCATION_MATCH	?Alloc@CThingObject
-00527860	?FreeTree_CTreeOwner_00527860@CTreeOwner_00527860@@QAEXPAUSNode@@@Z	RELOCATION_MATCH	FreeTree_CTreeOwner_00527860
+00527860	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@Z
 00527c10	??$fill@PAUCEntry@CSharerParserOutputToDebugContextMapper@@U12@@std@@YIXPAUCEntry@CSharerParserOutputToDebugContextMapper@@0ABU12@@Z	RELOCATION_MATCH	??$fill@PAUCEntry@CSharerParserOutputToDebugContextMapper@@
 00527c70	?UninitCopy_SElement8_00527c70@@YIPAUSElement8@@PAU1@00UCRetailAllocator@@@Z	MATCH	UninitCopy_SElement8_00527c70
 00527cd0	?UninitFillN_SPairLongLong_00527cd0@@YIPAUSPairLongLong@@PAU1@KABU1@@Z	MATCH	UninitFillN_SPairLongLong_00527cd0
@@ -4367,7 +4367,7 @@ address	symbol	status	leaf_given
 00528b00	?Remove_00528b00@CRemovalTable_00528b00@@QAEXPAX@Z	RELOCATION_MATCH	Remove_00528b00
 00528b40	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00528c20	??0list_T_0x8_00528c20@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00528c20@std@@
-00528ca0	??1CRetailTree_erase00527860@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00527860@
+00528ca0	??1?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAE@XZ
 00528e00	??1?$_Rb_tree@W4EGameAction@@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@W4EGameAction@@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAE@XZ
 00528e90	??1CRetailTree_erase00527950@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00527950@
 00528fb0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
@@ -4391,7 +4391,7 @@ address	symbol	status	leaf_given
 00529c30	?ScalarDeletingDestructor@CThingMarker@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00529ca0	?CThingPhysicalSwitch_scalar_deleting_destructor@@YIPAXPAVCThingPhysicalSwitch@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00529cc0	?OnDie@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
-00529d20	??1CRetailTree_erase00527860@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00527860@
+00529d20	??1?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAE@XZ
 00529e50	??1?$map@W4EGameAction@@U?$pair@VC3DVector@@J@std@@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@W4EGameAction@@U?$pair@VC3DVector@@J@std@@U?$less@W4EGameAction@@@3@V?$allocator@U?$pair@$$CBW4EGameAction@@U?$pair@VC3DVector@@J@std@@@std@@@3@@std@@QAE@XZ
 00529ee0	??1CRetailTree_erase00527950@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00527950@
 00529f30	?OnDie@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
