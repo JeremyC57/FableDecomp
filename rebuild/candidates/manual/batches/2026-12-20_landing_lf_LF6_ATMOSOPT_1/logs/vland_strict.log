@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c087b0   MATCH            PASS   CInitialiseAtmosOptions
+
+WINS: 1
+  00c087b0 MATCH CBase::??0CInitialiseAtmosOptions@LHA@@QAE@XZ

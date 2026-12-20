@@ -22074,7 +22074,7 @@ address	symbol	status	leaf_given
 00c069d0		LIBRARY_MATCH	_lzo1x_decompress_asm_fast
 00c08720	??0CVtable_012b1a54@@QAE@PAX0@Z	RELOCATION_MATCH	??0CVtable_012b1a54@
 00c08750	??0CVtable_012b1a54@@QAE@PAXJJ@Z	RELOCATION_MATCH	??0CVtable_012b1a54
-00c087b0	?Init@T@@QAEPAU1@XZ	MATCH	??0CBase@
+00c087b0	??0CInitialiseAtmosOptions@LHA@@QAE@XZ	MATCH	??0CInitialiseAtmosOptions@LHA@@QAE@XZ
 00c088d0	?ReleaseDevice@CInputManagerDX_00c088d0@@QAEXXZ	RELOCATION_MATCH	ReleaseDevice_00c088d0
 00c08940	?Process@CEventQueue_00c08940@@QAEXPAUCEvent_00c08940@@@Z	RELOCATION_MATCH	CTCHero_OnBlockParrySuccess
 00c08a00	?ProcessAll@CEventQueue_00c08a00@@QAEXXZ	RELOCATION_MATCH	EventQueue_ProcessBlockParrySuccesses

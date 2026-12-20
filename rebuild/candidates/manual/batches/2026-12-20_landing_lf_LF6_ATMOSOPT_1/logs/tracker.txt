@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00c087b0	standin	->	agree_descriptive	1	??0CInitialiseAtmosOptions@LHA@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

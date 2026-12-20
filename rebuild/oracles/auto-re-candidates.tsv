@@ -13690,7 +13690,7 @@ address	name	length	bytes
 00b4b890	CEngineShadowRenderer::XBoxDeallocateShadowBuffer	3	32c0c3
 00bf2880	CEngineTreeFilerBase::CEngineTreeFilerBase	9	8bc1c70000000000c3
 00c08780	_global::SetMemberConst_00c08780	7	c701541a2b01c3
-00c087b0	NHeroInformationScreens::CBase::CBase	9	8bc1c70000000000c3
+00c087b0	LHA::CInitialiseAtmosOptions::CInitialiseAtmosOptions	9	8bc1c70000000000c3
 00c09770	_global::SetMemberConst_00c09770	7	c701641a2b01c3
 00c098b0	PKCTRList<CListItem>::~PKCTRList	7	c701b01a2b01c3
 00c098c0	_global::SetMemberConst_00c098c0	7	c701b01a2b01c3
