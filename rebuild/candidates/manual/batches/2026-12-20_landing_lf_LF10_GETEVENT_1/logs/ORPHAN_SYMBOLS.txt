@@ -1,0 +1,6 @@
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEventsMethods@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@Z	008d4ed0
+??$GetEvent@VCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	008d4d90
+??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEventsMethods@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	008d4cd0
+?GetEvent@EntityEventsMethods@@QBE_NPAPBUHitByEvent@@ABUBind3@@@Z	008d4ed0
+?GetEvent_008d4cd0@EntityEventsMethods@@QBE_NPAPAUHitByEvent@@ABUBind4@@@Z	008d4cd0
+?GetFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind2@@@Z	008d4d90

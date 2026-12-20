@@ -1,0 +1,12 @@
+addr       parity           behav  name
+008d4cd0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+008d4cd0   RELOCATION_MATCH PASS   GetEvent
+008d4d90   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+008d4d90   RELOCATION_MATCH PASS   GetEvent
+008d4ed0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+008d4ed0   RELOCATION_MATCH PASS   GetEvent
+
+WINS: 3
+  008d4cd0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z
+  008d4d90 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@VCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z
+  008d4ed0 RELOCATION_MATCH CTCEntityEvents::??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@Z

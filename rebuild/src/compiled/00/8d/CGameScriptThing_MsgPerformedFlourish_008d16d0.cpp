@@ -3,6 +3,7 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
 #include "engine/CTCEntityEvents.h"
 #include "engine/CQuestManager.h"
 #include "engine/CSpawnedFuncBase.h"
@@ -33,13 +34,15 @@ struct QuestManagerNative{unsigned char State[0x88];ActiveQuest* PQuestCurrently
 // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
 FABLE_FORCEINLINE long LastFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->LastScriptFrame:0;}
 FABLE_FORCEINLINE long CurrentFrame(ActiveQuest* q){return q&&q->Script?q->Script->PActiveThread->CurrentScriptFrame:0;}
-struct CreatedBeforeOrOn{long Frame;CreatedBeforeOrOn(long f):Frame(f){}};
-struct CreatedAfter{long Frame;CreatedAfter(long f):Frame(f){}};
-struct HitWithFlourish{};
-struct Bind2{const CreatedBeforeOrOn*First;const CreatedAfter*Second;Bind2(const CreatedBeforeOrOn&a,const CreatedAfter&b):First(&a),Second(&b){}};
-struct Bind3{const HitWithFlourish*First;const CreatedBeforeOrOn*Second;const CreatedAfter*Third;Bind3(const HitWithFlourish&a,const CreatedBeforeOrOn&b,const CreatedAfter&c):First(&a),Second(&b),Third(&c){}};
-struct EventBase;
-struct EntityEventsMethods:CTCEntityEvents{bool GetFlourishEvent(EventBase**,const Bind2&);bool GetSuccessfulFlourishEvent(EventBase**,const Bind3&);}; //008D4D90/008D4E30
+// Caller retype (kit LF10_GETEVENT_1): the event query calls the PDB member template CTCEntityEvents::GetEvent<
+//   CEventAttackedWithFlourishWithoutHittingAnything, CFilter_Bind2<CIsEventCreatedBeforeOrOn, CIsEventCreatedAfter> > (0x008D4D90;
+//   Ego_r.pdb 0x0090BA90 / FableWin.pdb 0x02B07C50) through the header's GETEVENT_DECL opt-in, with the PDB filter classes (NEntityEvents)
+//   and the shared engine/CFilter_Bind2.h and engine/NEntityEvents_EventFilters.h (its FRAME_FILTERS opt-in), in place of the made-up EntityEventsMethods::GetFlourishEvent and its local Bind2 / filter names.
+#include "engine/CFilter_Bind2.h"
+#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+#include "engine/NEntityEvents_EventFilters.h"
+namespace NEntityEvents { class CEventAttackedWithFlourishWithoutHittingAnything; }
+typedef CFilter_Bind2<NEntityEvents::CIsEventCreatedBeforeOrOn, NEntityEvents::CIsEventCreatedAfter> CInFramesFilter;
 // HP11 (RHP10-2): the stand-in CGameScriptThing (flat CGameScriptThing) replaced by engine/CGameScriptThing.h's retail branch with the override list.
 #define FABLE_RETAIL_CGAMESCRIPTTHING
 #define FABLE_RETAIL_CGAMESCRIPTTHING_VIRTUALS
@@ -53,5 +56,5 @@ struct EntityEventsMethods:CTCEntityEvents{bool GetFlourishEvent(EventBase**,con
 bool CGameScriptThing::MsgPerformedFlourish()const{
  const PointerView* p=reinterpret_cast<const PointerView*>(&PThing);if(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())&&!(((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem())->LifeFlags&1)){
  long last=LastFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
- CThingNative* thing=((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem());if(thing->UsingComponents[2]&4){EntityEventsMethods* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(EntityEventsMethods*)(it==end||it->first>66?end:it)->second;}EventBase* event;if(events->GetFlourishEvent(&event,Bind2(CreatedBeforeOrOn(current),CreatedAfter(last))))return true;}}return false;
+ CThingNative* thing=((CThingNative*)((CBaseIntelligentPointer*)p)->GetPItem());if(thing->UsingComponents[2]&4){const CTCEntityEvents* events;{ETCInterfaceType key=(ETCInterfaceType)66;const ComponentMap* map=&thing->Components;const ComponentMap::value_type* it=map->LowerBound(key);const ComponentMap::value_type* end=map->end();events=(const CTCEntityEvents*)(it==end||it->first>66?end:it)->second;}NEntityEvents::CEventAttackedWithFlourishWithoutHittingAnything* event;if(events->GetEvent(&event,CInFramesFilter(NEntityEvents::CIsEventCreatedBeforeOrOn(current),NEntityEvents::CIsEventCreatedAfter(last))))return true;}}return false;
 }

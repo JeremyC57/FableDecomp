@@ -1,0 +1,1 @@
+$S/land_lf_LF10_GETEVENT_1/lv/00/8d/008d15b0/008d15b0.obj $S/land_lf_LF10_GETEVENT_1/lv/00/8d/008d16d0/008d16d0.obj $S/land_lf_LF10_GETEVENT_1/lv/00/8d/008d1890/008d1890.obj $S/land_lf_LF10_GETEVENT_1/lv/00/8d/008d4cd0/008d4cd0.obj $S/land_lf_LF10_GETEVENT_1/lv/00/8d/008d4d90/008d4d90.obj $S/land_lf_LF10_GETEVENT_1/lv/00/8d/008d4ed0/008d4ed0.obj

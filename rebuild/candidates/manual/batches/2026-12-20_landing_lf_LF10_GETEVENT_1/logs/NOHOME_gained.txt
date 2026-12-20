@@ -1,0 +1,17 @@
+008d15b0	??0?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@QAE@ABVCIsHitEventHitByShot@NEntityEvents@@ABVCIsHitEventHitByThingWithScriptName@2@ABVCIsEventCreatedBeforeOrOn@2@ABVCIsEventCreatedAfter@2@@Z	listed: unbooked, unreached
+008d15b0	??0CIsEventCreatedAfter@NEntityEvents@@QAE@J@Z	listed: unbooked, unreached
+008d15b0	??0CIsEventCreatedBeforeOrOn@NEntityEvents@@QAE@J@Z	listed: unbooked, unreached
+008d15b0	??0CIsHitEventHitByShot@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+008d15b0	??0CIsHitEventHitByThingWithScriptName@NEntityEvents@@QAE@ABVCCharString@@@Z	listed: unbooked, unreached
+008d15b0	??1CIsHitEventHitByThingWithScriptName@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+008d15b0	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	listed: unbooked, unreached
+008d15b0	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	listed: unbooked, unreached
+008d16d0	??0?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@QAE@ABVCIsEventCreatedBeforeOrOn@NEntityEvents@@ABVCIsEventCreatedAfter@2@@Z	listed: unbooked, unreached
+008d16d0	??0CIsEventCreatedAfter@NEntityEvents@@QAE@J@Z	listed: unbooked, unreached
+008d16d0	??0CIsEventCreatedBeforeOrOn@NEntityEvents@@QAE@J@Z	listed: unbooked, unreached
+008d1890	??0?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@QAE@ABVCIsHitEventHasHitByThing@NEntityEvents@@ABVCIsEventCreatedAfter@2@ABVCIsEventCreatedBeforeOrOn@2@@Z	listed: unbooked, unreached
+008d1890	??0CIsEventCreatedAfter@NEntityEvents@@QAE@J@Z	listed: unbooked, unreached
+008d1890	??0CIsEventCreatedBeforeOrOn@NEntityEvents@@QAE@J@Z	listed: unbooked, unreached
+008d1890	??0CIsHitEventHasHitByThing@NEntityEvents@@QAE@XZ	listed: unbooked, unreached
+008d1890	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	listed: unbooked, unreached
+008d1890	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	listed: unbooked, unreached

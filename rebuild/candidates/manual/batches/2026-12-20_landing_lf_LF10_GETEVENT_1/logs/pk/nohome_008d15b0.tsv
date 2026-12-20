@@ -1,0 +1,13 @@
+??0?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@QAE@ABVCIsHitEventHitByShot@NEntityEvents@@ABVCIsHitEventHitByThingWithScriptName@2@ABVCIsEventCreatedBeforeOrOn@2@ABVCIsEventCreatedAfter@2@@Z
+??0CIsEventCreatedAfter@NEntityEvents@@QAE@J@Z
+??0CIsEventCreatedBeforeOrOn@NEntityEvents@@QAE@J@Z
+??0CIsHitEventHitByShot@NEntityEvents@@QAE@XZ
+??0CIsHitEventHitByThingWithScriptName@NEntityEvents@@QAE@ABVCCharString@@@Z
+??1CIsHitEventHitByThingWithScriptName@NEntityEvents@@QAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?CurrentFrame@@YAJPAUActiveQuest@@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?Get@PointerView@@QBEPAUCThingNative@@XZ
+?LastFrame@@YAJPAUActiveQuest@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

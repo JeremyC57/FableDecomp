@@ -1,5 +1,5 @@
 // CGameScriptThing::MsgWhoHitMe -- query entity events within current script frame interval
-// Leaf: MsgWhoHitMe@CGameScriptThingMethods
+// Leaf: ?MsgWhoHitMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
@@ -10,6 +10,7 @@
 struct ScriptMethods;
 #include "engine/C3DVector.h"
 #include "engine/CGameScriptThing.h"
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
 #include "engine/CTCEntityEvents.h"
 #include "engine/CQuestManager.h"
 #include "engine/CSpawnedFuncBase.h"
@@ -17,15 +18,14 @@ struct ScriptMethods;
 #include "engine/_quarantine/CThing.h"
 #undef CThing
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish,*Capacity;const ComponentEntry* LowerBound(const ETCInterfaceType& key) const;};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //004365B0
+// The component map is the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > of engine/CVectorMap.h (0x10 bytes, as the
+//   landed 0x008D16D0), in place of a local std::pair / CVectorMap stand-in that clashed with STLport (kit LF10_GETEVENT_1: the shared
+//   NEntityEvents_EventFilters.h pulls stlport/fable_containers.h); the call still binds 0x004365B0.
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap;
 // Quarantined CThing donor has Components+48, retail has+44; lifecycle+91 confirmed by native.
-struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x41];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
+struct CThingNative{void* VTable;unsigned char Base[0x1c];unsigned int UsingComponents[9];ComponentMap Components;unsigned char Metadata[0x3D];unsigned char LifeFlags; ScriptMethods GetScriptThing()const;}; //004C7E50 const per PDB004C9A10
 namespace std {template<class T>class allocator;template<class T,class A>class vector;}
 typedef long EAIStateGroupTypeABI;typedef long EScriptAIPriorityABI;typedef long EHeroAbilityABI; // enum ABI declarations only
 struct CBaseClassNative{CBaseClassNative();virtual ~CBaseClassNative();}; //0099A2D0 ctor,0099A2E0 dtor,VT01231710
@@ -151,11 +151,14 @@ namespace NEntityEvents { class CEventHitBase { public: CThing * GetPHitBy(void)
 struct HitEventBase:EventBase {HitEventBase(const CHitParameters&);virtual ~HitEventBase();virtual long GetLifeTime()const;virtual bool IsFlourish()const;CHitParameters* HitParams;void*HitParamsInfo;CThingNative* GetPHitBy()const;float GetBuildupTime()const;}; // PDB008078C0 ctor,00807010 virtual IsFlourish; native00810F30 GetBuildupTime
 struct HitByEvent:HitEventBase {HitByEvent(const CHitParameters&);virtual ~HitByEvent();virtual NEntityEvents::EEventType GetType()const;}; // PDB00815E20 genuine const-reference ctor
 
-struct HasHitByThing {HasHitByThing(){}};
-struct CreatedAfter {long Frame;CreatedAfter(long f):Frame(f){}};
-struct CreatedBeforeOrOn {long Frame;CreatedBeforeOrOn(long f):Frame(f){}};
-struct Bind3 {const HasHitByThing* First;const CreatedAfter* Second;const CreatedBeforeOrOn* Third;Bind3(const HasHitByThing&a,const CreatedAfter&b,const CreatedBeforeOrOn&c):First(&a),Second(&b),Third(&c){}};
-struct EntityEventsMethods:CTCEntityEvents { bool GetEvent(const HitByEvent**,const Bind3&)const; }; //008D4ED0, PDB0090BBE0
+// Caller retype (kit LF10_GETEVENT_1): the event query calls the PDB member template CTCEntityEvents::GetEvent<const CEventHitBy,
+//   CFilter_Bind3<CIsHitEventHasHitByThing, CIsEventCreatedAfter, CIsEventCreatedBeforeOrOn> > (0x008D4ED0; Ego_r.pdb 0x0090BBE0 /
+//   FableWin.pdb 0x02B08010) through the header's GETEVENT_DECL opt-in, with the PDB filter classes (NEntityEvents) and the shared
+//   engine/CFilter_Bind3.h / NEntityEvents_EventFilters.h (its FRAME_FILTERS opt-in), in place of the made-up EntityEventsMethods::GetEvent and its local Bind3 / filter names.
+#include "engine/CFilter_Bind3.h"
+#define FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+#include "engine/NEntityEvents_EventFilters.h"
+typedef CFilter_Bind3<NEntityEvents::CIsHitEventHasHitByThing, NEntityEvents::CIsEventCreatedAfter, NEntityEvents::CIsEventCreatedBeforeOrOn> CHasHitByInFramesFilter;
 struct CGameScriptThingMethods:CGameScriptThing{ScriptMethods MsgWhoHitMe()const;};
 ScriptMethods CGameScriptThingMethods::MsgWhoHitMe()const {
  const PointerView* p=reinterpret_cast<const PointerView*>(PThing);
@@ -164,10 +167,10 @@ ScriptMethods CGameScriptThingMethods::MsgWhoHitMe()const {
  long current=CurrentFrame(reinterpret_cast<QuestManagerNative*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->PQuestCurrentlyRunning);
  CThingNative* thing=p->Get();
  if(thing->UsingComponents[2]&4) {
- EntityEventsMethods* events;
- {ETCInterfaceType key = (ETCInterfaceType)(66);ComponentMap* map=&thing->Components;const ComponentEntry*it=map->LowerBound(key);const ComponentEntry*end=map->Finish;events=static_cast<EntityEventsMethods*>(((void*)(it==end||it->first>66?end:it)->second));}
- const HitByEvent* event;
- if(events->GetEvent(&event,Bind3(HasHitByThing(),CreatedAfter(last),CreatedBeforeOrOn(current))))return reinterpret_cast<CThingNative *>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(event)->GetPHitBy())->GetScriptThing();
+ const CTCEntityEvents* events;
+ {ETCInterfaceType key = (ETCInterfaceType)(66);const ComponentMap* map=&thing->Components;const ComponentMap::value_type*it=map->LowerBound(key);const ComponentMap::value_type*end=map->end();events=static_cast<const CTCEntityEvents*>(((void*)(it==end||it->first>66?end:it)->second));}
+ const NEntityEvents::CEventHitBy* event;
+ if(events->GetEvent(&event,CHasHitByInFramesFilter(NEntityEvents::CIsHitEventHasHitByThing(),NEntityEvents::CIsEventCreatedAfter(last),NEntityEvents::CIsEventCreatedBeforeOrOn(current))))return reinterpret_cast<CThingNative *>(reinterpret_cast<const NEntityEvents::CEventHitBase*>(event)->GetPHitBy())->GetScriptThing();
 
  }
  }

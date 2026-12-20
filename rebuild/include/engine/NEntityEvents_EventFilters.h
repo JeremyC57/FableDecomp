@@ -26,6 +26,26 @@ private:long WorldFrame;
 };
 class CIsHitEventHitByShot {public:CIsHitEventHitByShot(){} bool operator()(const CEventHitBase*)const;};
 class CIsHitEventHitByMelee {public:CIsHitEventHitByMelee(){} bool operator()(const CEventHitBase*)const;};
+#ifdef FABLE_RETAIL_NENTITYEVENTS_FRAME_FILTERS
+// LF12 opt-in (link-first, kit LF10_GETEVENT_1; callers 0x008D15B0 / 0x008D16D0 / 0x008D1890 of the CTCEntityEvents::GetEvent instances
+// 0x008D4CD0 / 0x008D4D90 / 0x008D4ED0): the other frame / hit filters those instances take, Ego_r.pdb / FableWin.pdb class names (both record
+// `class`): NEntityEvents::CIsEventCreatedBeforeOrOn (a long frame, as CIsEventCreatedAfter above) and CIsHitEventHasHitByThing (empty).
+// Constructors and call-operator declarations only; no layout change to anything above.
+class CIsEventCreatedBeforeOrOn {
+public:explicit CIsEventCreatedBeforeOrOn(long frame):WorldFrame(frame){} bool operator()(const CEventBase*)const;
+private:long WorldFrame;
+};
+class CIsHitEventHasHitByThing {public:CIsHitEventHasHitByThing(){} bool operator()(const CEventHitBase*)const;};
+#ifdef FABLE_RETAIL_NENTITYEVENTS_SCRIPTNAME_FILTER
+// Nested opt-in (same kit, caller 0x008D15B0): NEntityEvents::CIsHitEventHitByThingWithScriptName (Ego_r.pdb / FableWin.pdb: CCharString
+// ScriptName +0; the call operator is 0x00811100). The includer supplies a complete CCharString before this header (fable_string.h or the
+// row's own model); this header does not include one.
+class CIsHitEventHitByThingWithScriptName {
+public:explicit CIsHitEventHitByThingWithScriptName(const CCharString& name):ScriptName(name){} bool operator()(const CEventHitBase*)const;
+private:CCharString ScriptName;
+};
+#endif
+#endif
 #ifdef FABLE_RETAIL_NENTITYEVENTS_CISHITEVENTHITBYEXPLOSION
 // LF5 opt-in (link-first, row 0x00810F60): Ego_r.pdb 0x00807080 + FableWin.pdb 0x025A7730
 // ??RCIsHitEventHitByExplosion@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z, out of line in retail at 0x00810F60, 0x10 before the

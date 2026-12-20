@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008d15b0   WARN RELOC_NAME: ?GetBuildupTime@HitEventBase@@QBEMXZ -> 00810f30 labelled '_unattributed::GetFloatThrough_0x08_0x2c_00810f30'
+008d15b0   RELOCATION_MATCH PASS   MsgIsHitByWithProjectileWeapon
+008d16d0   RELOCATION_MATCH PASS   MsgPerformedFlourish
+008d1890   RELOCATION_MATCH PASS   MsgWhoHitMe
+
+WINS: 3
+  008d15b0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithProjectileWeapon@CGameScriptThing@@UBE_NABVCCharString@@AAM@Z
+  008d16d0 RELOCATION_MATCH CGameScriptThing::?MsgPerformedFlourish@CGameScriptThing@@UBE_NXZ
+  008d1890 RELOCATION_MATCH CGameScriptThing::?MsgWhoHitMe@CGameScriptThingMethods@@QBE?AUScriptMethods@@XZ

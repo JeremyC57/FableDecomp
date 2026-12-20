@@ -22495,10 +22495,7 @@ _IID_IMediaEvent	012aa084	00a3b9d0
 ?SetQuestCardObjective@QuestManagerMethods@@QAE_NABVCCharString@@000@Z	004b0d30	00896a30
 ?GetEvent@EntityEventsMethods@@QBE_NPAPAUHitByEvent@@ABUBind4@@@Z	008d4a90	008d1330
 ?GetBuildupTime@HitEventBase@@QBEMXZ	00810f30	008d15b0
-?GetEvent_008d4cd0@EntityEventsMethods@@QBE_NPAPAUHitByEvent@@ABUBind4@@@Z	008d4cd0	008d15b0
-?GetFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind2@@@Z	008d4d90	008d16d0
 ?GetSuccessfulFlourishEvent@EntityEventsMethods@@QAE_NPAPAUEventBase@@ABUBind3@@@Z	008d4e30	008d17b0
-?GetEvent@EntityEventsMethods@@QBE_NPAPBUHitByEvent@@ABUBind3@@@Z	008d4ed0	008d1890
 ?GetNullScriptThing@GameScriptThingManager@@QAE?AUScriptMethods@@XZ	00704730	008d1890
 ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	009d49b0	008d1ca0
 ?HasEvent@EntityEventsMethods@@QAE_NABUBind3@@@Z	008d4f80	008d3cf0
@@ -46269,3 +46266,6 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_GCEventAttackedWithBareHandsWithoutHittingAnything@NEntityEvents@@UAEPAXI@Z	0085a7d0	0085a7d0
 ??_GCEventKicked@NEntityEvents@@UAEPAXI@Z	0087fea0	0087fea0
 ?_M_insert_overflow@?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@IAEXPAUGoodsPlace@CTCShop@@ABU34@ABU__false_type@2@I_N@Z	00777fe0	00778210
+??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@@Z	008d4cd0	008d15b0
+??$GetEvent@VCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedBeforeOrOn@NEntityEvents@@VCIsEventCreatedAfter@2@@@@Z	008d4d90	008d16d0
+??$GetEvent@$$CBVCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsHitEventHasHitByThing@NEntityEvents@@VCIsEventCreatedAfter@2@VCIsEventCreatedBeforeOrOn@2@@@@Z	008d4ed0	008d1890
