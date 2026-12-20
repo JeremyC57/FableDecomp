@@ -1,0 +1,16 @@
+{
+ "title": "Callee 0x00A2DC20 (STLport _M_erase of the map<CCharString, CArray<CMeshDataBank::CLipSyncEntry> > tree) takes the full five-argument STLport spelling (rebuild of the withdrawn B_RTREEDTOR_19 without its destructor pair and clear)",
+ "header": "none",
+ "basis": "std",
+ "evidence": {
+  "00a2dc20": "callee self respelt: the landed self was a two-argument local _Rb_tree<K, V> (V?$pair) over a row-local model; now the explicit instantiation of stlport/fable_map.h _M_erase, the five-argument STLport spelling (U?$pair) that binder 0x00A27350 and descriptive_names.tsv line 454 already carry"
+ },
+ "notes": [
+  "**Rebuild of B_RTREEDTOR_19 (withdrawn, main's R-B1c-3 answer).** The withdrawn kit's destructor pair 0x00A2E1B0 / 0x00A2E240 has no positive witness: in retail function order the unrowed 0x00A2E190 sits between the twin and insert_unique 0x00A2DEF0, and 0x00A2DEF0 is split_unknown (EXTRA_RULES: not a member-run witness); see B_RTREEDTOR_19/WITHDRAWN.md. The clear 0x00A2DEB0 is left out too: its neighbours 0x00A2DE90 (vector<CCountedPointer<CMeshDataBankEntry> >::resize, another container) and 0x00A2DEF0 (split_unknown) fail the ruling-(1) witness test. All three stay stand-ins and keep binding 0x00A2DC20 under their own stand-in spellings (?Erase@CRetailTree_erase00a2dc20 / ?Detach_00a2dc20@CTCCarryable), which this kit does not touch.",
+  "**Row.** 0x00A2DC20's landed self was a two-argument local _Rb_tree<K, V> (V?) over a row-local model, not STLport's spelling. It now explicitly instantiates stlport/fable_map.h's _M_erase for the tree (shared header, no row-local class model): the five-argument STLport spelling (U?) that its binder 0x00A27350 already binds at 0x00A2DC20. RELOCATION_MATCH. Exact-binder rule (A 1562c422d7): the HEAD spelling's only binder is 0x00A2DC20 itself (its recursive call), carried as the row.",
+  "**Home changes:** none. **Out of band:** none. **Header changes:** none.",
+  "**Ownership.** Account B link-first (B_LIST group 1), producer B1b; rebuilt by B1c."
+ ],
+ "link": "wrong self respelt: 0x00A2DC20 stops defining the two-argument V? _M_erase spelling (bound only by itself) and defines the U? STLport spelling its caller 0x00A27350 binds (split_unknown -> agree_std expected).",
+ "body": "Callee 0x00A2DC20 takes the five-argument STLport _M_erase spelling its caller 0x00A27350 already binds, on stlport/fable_map.h; rebuilt from the withdrawn B_RTREEDTOR_19 without the unwitnessed destructor pair and clear."
+}
