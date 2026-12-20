@@ -4,7 +4,14 @@
 #include "engine/CCodaSource.h"
 #include "engine/Coda2DSourceTypes.h"
 class CCoda2DSource:public CCodaSource {
+#ifndef FABLE_RETAIL_CCODA2DSOURCE_IMPLICIT_DTOR
 public:CCoda2DSource();virtual ~CCoda2DSource();
+#else
+public:CCoda2DSource();
+// Retail opt-in (CX1_CODADTOR_1, row 0x00C3D0D0): the destructor is compiler-generated. Retail 0x00C3D0D0 is a bare `jmp` to the
+// CCodaSource destructor with no vptr store, the shape VC7.1 gives only an implicit destructor of a class with nothing of its own to
+// destroy (a user-declared empty destructor stores ??_7CCoda2DSource first); GameCODA 2.10 CODAApi.lib emits it as a pick-any COMDAT.
+#endif
 #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE2D
 // Retail opt-in (Codex pass22): original SDK CodeView plus native00C3DA60 virtual Create.
 virtual bool Create(unsigned int);

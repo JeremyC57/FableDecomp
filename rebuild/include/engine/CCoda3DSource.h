@@ -26,7 +26,13 @@ public:
 #if defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE) && !defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D)
  virtual bool Create(unsigned int);
 #endif
+#ifndef FABLE_RETAIL_CCODA3DSOURCE_IMPLICIT_DTOR
  virtual ~CCoda3DSource();
+#else
+ // Retail opt-in (CX1_CODADTOR_1, row 0x00C3D0E0): the destructor is compiler-generated. Retail 0x00C3D0E0 is a bare `jmp` to the
+ // CCodaSource destructor with no vptr store, the shape VC7.1 gives only an implicit destructor of a class with nothing of its own to
+ // destroy (a user-declared empty destructor stores ??_7CCoda3DSource first); GameCODA 2.10 CODAApi.lib emits it as a pick-any COMDAT.
+#endif
  virtual bool Is3D()const;
 #ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
  void SetPosition(const CCodaVector&);

@@ -23284,8 +23284,8 @@ address	symbol	status	leaf_given
 00c3cec0	??1CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CScriptDefinitionManager@
 00c3cfa0	?Get@T@@QAE_NXZ	MATCH	sub_00c3cfa0
 00c3cfb0	?HasIndex_00c3cfb0@CClass_00c3cfb0@@QAEEXZ	MATCH	HasIndex_00c3cfb0
-00c3d0d0	_Forward	RELOCATION_MATCH	_Forward
-00c3d0e0	_Forward	RELOCATION_MATCH	_Forward
+00c3d0d0	??1CCoda2DSource@@UAE@XZ	RELOCATION_MATCH	??1CCoda2DSource@@UAE@XZ
+00c3d0e0	??1CCoda3DSource@@UAE@XZ	RELOCATION_MATCH	??1CCoda3DSource@@UAE@XZ
 00c3d160	?Cleanup@CVtable_012B5870@@QAEXXZ	RELOCATION_MATCH	Cleanup
 00c3d290	?GetElapsedTicks@CTimedOwner_00c3d290@@QAE_JXZ	RELOCATION_MATCH	GetElapsedTicks
 00c3d2d0	?GetPair80@CVtable_012B5870@@QBEXPAJ0@Z	MATCH	GetPair80

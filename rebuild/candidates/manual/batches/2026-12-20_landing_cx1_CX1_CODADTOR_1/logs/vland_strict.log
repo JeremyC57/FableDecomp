@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c3d0d0   WARN RELOC_NAME: ??1CCodaSource@@UAE@XZ -> 00c3cf40 labelled 'CAIStateGroup_CreatureUseCoverBase::~CAIStateGroup_CreatureUseCoverBase'
+00c3d0d0   RELOCATION_MATCH PASS   ~CCoda2DSource
+00c3d0e0   WARN RELOC_NAME: ??1CCodaSource@@UAE@XZ -> 00c3cf40 labelled 'CAIStateGroup_CreatureUseCoverBase::~CAIStateGroup_CreatureUseCoverBase'
+00c3d0e0   RELOCATION_MATCH PASS   ~CCoda3DSource
+
+WINS: 2
+  00c3d0d0 RELOCATION_MATCH _global::??1CCoda2DSource@@UAE@XZ
+  00c3d0e0 RELOCATION_MATCH _global::??1CCoda3DSource@@UAE@XZ

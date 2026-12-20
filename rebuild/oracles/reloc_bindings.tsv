@@ -44272,7 +44272,6 @@ _ForwardTarget_00c2a2d0	00c2a2d0	00c26aa0
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
 _ForwardTarget_00c363e0	00c363e0	00c36490
 _ForwardTarget_00c3aa40	00c3aa40	00c2da10
-_ForwardTarget_00c3cf40	00c3cf40	00c3d0d0
 _ForwardTarget_00c3f030	00c3f030	00c3f680
 _ForwardTarget_00c46dc0	00c46dc0	00c466b0
 _ForwardTarget_00c4aa30	00c4aa30	00c3aa30
@@ -46271,3 +46270,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??_7CPhysicalPrimitiveBase@NHitLocations@@6B@	0125b97c	0067f560
 ??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	0064a450	0064f885
 ?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z	0085b090	0085b090
+??1CCodaSource@@UAE@XZ	00c3cf40	00c3d0d0
