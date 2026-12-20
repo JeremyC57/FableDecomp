@@ -1235,3 +1235,11 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   - **Check before the hierarchy pass.** Report which vftable 0x00C15150 and 0x00C2CD90 each store, and which ctor stores the same table. Look the spelling up in the PDB name sets and the symbol map.
     - If 0x00C2CD90 stores a distinct table that has a ctor, the derived class is proven from evidence. The CEvent kit then lands with 0x00C2CD90, its funclet and the CEventScript ctor respelt in the same kit.
   - **Sweep.** Every landed `??1?$PKCTRList@` row whose name rests only on a funclet (PKLIST_1/3/4/5 and the trimmed PKLIST_2) gets the same hold and contested mark, unless a vftable slot backs it.
+- **gthin pilot result (advisor, CX1_GTHIN_1).** The five-home pilot failed on homes the route was never built for: their grow selves are stand-ins and their ctor models declare no `virtual ~C()`.
+  - Four fail leafeq. Each home's ??_G calls ??1CParentDefClassBase where retail calls ~C, because the HEAD ctor rows model their vectors as local structs with no destructor.
+  - 0045728b gains a differing copy of ??0CDefString.
+  - **The five stay held**, with that reason on their hold lines.
+  - **No new route for an amended form, and no excuse for a differing home-debt copy.** A second object may not gain a differing copy of a proven spelling (the CPTR_2 ruling).
+  - **Before any ruling on the 230 slot-??_G holds:** count how many meet both preconditions of the unmodified `--gthin` route (the census self is already ??_G, and the home object equals HEAD except for its ??_G COMDAT). If enough do, re-pilot five of those. If few do, the family stays held, and the count is the reason.
+  - **The real finding is an ordinary model-port kit.** Four landed ctor rows model their vectors as destructor-less local structs. Fixing that goes through the normal gate, with a shared header first where one is missing (004570d3).
+  - A reached no-home ??_G copy is not solved by a thin row outside this ruling.
