@@ -1,0 +1,5 @@
+address	field	old	new
+00c436c0	name	CAudioObject::Reset	CCodaSource::SetNotPlaying
+00c43e20	name	CAudioObject::SetBuffer	CCodaSource::SetBuffer
+00c43d30	name	CAudioObject::CanUseBuffer	CCodaSource::CanPlayBuffer
+00c43530	name	CAudioObject::CanUseHardwareVoice	CCodaSource::CanPlayRemote

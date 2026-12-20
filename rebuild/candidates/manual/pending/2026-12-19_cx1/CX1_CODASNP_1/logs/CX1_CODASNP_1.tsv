@@ -1,0 +1,5 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c436c0	CX1	respell	X_self	self_other	?SetNotPlaying@CCodaSource@@AAEXXZ	00c436c0,00c437c0,00c43810,00c43e20,00c43ec0	
+00c43e20	CX1	respell	X_self	self_other	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	00c43e20	
+00c43d30	CX1	respell	X_self	self_other	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	00c43d30,00c43e20,00c43f80	
+00c43530	CX1	respell	X_self	self_other	?CanPlayRemote@CCodaSource@@AAE_NXZ	00c43530	

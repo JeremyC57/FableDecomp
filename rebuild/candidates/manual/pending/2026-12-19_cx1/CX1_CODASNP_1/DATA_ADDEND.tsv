@@ -1,0 +1,3 @@
+old	new
+?g_pVoiceManager@@3PAVCVoiceManager@@A	?CODA@@3VCCodaContext@@A
+?gResourceManager@@3PAUCResourceManager@@A	?CODA@@3VCCodaContext@@A

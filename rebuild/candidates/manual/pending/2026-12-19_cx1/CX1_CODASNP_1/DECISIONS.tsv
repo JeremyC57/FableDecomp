@@ -1,0 +1,5 @@
+address	new_symbol	basis	evidence	lane
+00c436c0	?SetNotPlaying@CCodaSource@@AAEXXZ	descriptive	CODAApi.lib CodaSource.obj ?SetNotPlaying@CCodaSource@@AAEXXZ (nodup, 160 bytes, private, 0 non-relocation differences); was ?Reset@CAudioObject@@QAEXXZ. Replace owner (HANDOWN): CODA+4 data addend.	CODEX
+00c43e20	?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z	descriptive	CODAApi.lib CodaSource.obj ?SetBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@@Z (nodup, 170 bytes; native fork 153 bytes); was ?SetBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z. Replace owner (HANDOWN): CODA+4 data addend.	CODEX
+00c43d30	?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z	descriptive	CODAApi.lib CodaSource.obj ?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z (nodup, 176 bytes, two vtable slot offsets differ); was ?CanUseBuffer@CAudioObject@@QAE_NPAUCSoundBuffer@@@Z.	CODEX
+00c43530	?CanPlayRemote@CCodaSource@@AAE_NXZ	descriptive	CODAApi.lib CodaSource.obj ?CanPlayRemote@CCodaSource@@AAE_NXZ (nodup, 61 bytes, two vtable slot offsets differ; main ruling (a)); was ?CanUseHardwareVoice@CAudioObject@@QAE_NXZ. Option S include row of 0x00C43D30's unit.	CODEX
