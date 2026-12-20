@@ -23,4 +23,19 @@ virtual ~CChunkedFile();
 #endif
 private:CCountedPointer<CChunkedFileSuperChunk> RootChunk;unsigned long Version;CCharString FileComment;};
 FABLE_STATIC_ASSERT_AT(14, sizeof(CChunkedFile)==0x14);
+#ifdef FABLE_RETAIL_CCHUNKEDFILESAVER
+// Retail opt-in (CX1 kit CX1_CHUNKSAVE_1, rows 0x00AA7580 ~CChunkedFileSaver, 0x00A9A2C0 / 0x00A9CE00 the derived savers' deleting destructors;
+// add-only): the saver base class of Ego_r.pdb (12 bytes: vptr +0, SupportedFileType char[5] +4) with its PDB members
+// ??0CChunkedFileSaver@@QAE@PBD@Z, ??1CChunkedFileSaver@@UAE@XZ (virtual: its vftable 0x0129E46C holds only the deleting destructor) and
+// ?SaveChunkedFile@CChunkedFileSaver@@IAEKAAVCChunkedFile@@AAVCDataOutputStream@@@Z.
+class CChunkedFileSaver {
+public:
+    CChunkedFileSaver(const char* supportedFileType);
+    virtual ~CChunkedFileSaver();
+protected:
+    unsigned long SaveChunkedFile(CChunkedFile& file, CDataOutputStream& stream);
+    char SupportedFileType[5];                               // +0x04
+};
+FABLE_STATIC_ASSERT_AT(15, sizeof(CChunkedFileSaver)==0xc);
+#endif
 #endif

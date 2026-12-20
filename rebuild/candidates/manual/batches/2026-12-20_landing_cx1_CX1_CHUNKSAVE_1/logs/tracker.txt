@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00aa7580	split_unknown	->	agree_pdb	1	??1CChunkedFileSaver@@UAE@XZ
+MOVE	0129e46c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

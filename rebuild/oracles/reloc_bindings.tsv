@@ -42496,10 +42496,8 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?BuildTreeArray_004e35d4@T@@QAEXPAX@Z	004e35d4	004e4108
 ?BuildTreeArray_0057fefb@T@@QAEXPAX@Z	0057fefb	0058060d
 ?BuildTreeArray_00593795@T@@QAEXPAX@Z	00593795	00593b99
-?C3DAnimFileSaver_dtor@@YIXPAUC3DAnimFileSaver@@@Z	00aa7580	00a9a2c0
 ?C3DAnimationManager_dtor@@YIXPAVC3DAnimationManager@@@Z	00aa4170	00aa4150
 ?C3DMeshFileEngineMaterialChunk_dtor@@YIXPAVC3DMeshFileEngineMaterialChunk@@@Z	00a9d270	00ac6290
-?C3DMeshFileSaver_dtor@@YIXPAUC3DMeshFileSaver@@@Z	00aa7580	00a9ce00
 ?C3DMeshFileXLoader_dtor@@YIXPAVC3DMeshFileXLoader@@@Z	00a9a900	00aa7440
 ?C3DSkeletalMorph_dtor@@YIXPAVC3DSkeletalMorph@@@Z	00a44eb0	00a47020
 ?CAIBrain_dtor@@YIXPAVCAIBrain@@@Z	0088bbe0	0088cf00
@@ -44417,7 +44415,6 @@ _sub	004292c0	005925ca
 ??_7T@@6B@	0125b97c	0067f560
 ??_7T@@6B@	01288230	008ee900
 ??_7T@@6B@	0129d264	00c16620
-??_7T@@6B@	0129e46c	00aa7580
 ??_7T@@6B@	012b1a54	00c08780
 ??_7T@@6B@	012b1a64	00c09770
 ??_7T@@6B@	012b1aa0	00c09ad0
@@ -46143,3 +46140,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?OnAppearanceClear@CTCGraphicAppearanceSprite@NGraphicAppearance@@UAEXXZ	0077c350	0077c350
 ?GetMeshesUsed@CTCGraphicAppearanceSprite@NGraphicAppearance@@UBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z	0077c3d0	0077c3d0
 ?OnAppearanceClear@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ	007a6690	007a6690
+??1CChunkedFileSaver@@UAE@XZ	00aa7580	00a9a2c0

@@ -1,0 +1,2 @@
+?C3DAnimFileSaver_dtor@@YIXPAUC3DAnimFileSaver@@@Z	00aa7580
+?C3DMeshFileSaver_dtor@@YIXPAUC3DMeshFileSaver@@@Z	00aa7580

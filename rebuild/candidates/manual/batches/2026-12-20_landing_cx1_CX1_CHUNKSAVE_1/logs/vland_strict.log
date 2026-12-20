@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a9a2c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a9ce00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00aa7580   RELOCATION_MATCH PASS   ~CChunkedFileSaver
+
+WINS: 3
+  00a9a2c0 RELOCATION_MATCH C3DAnimFileSaver::?C3DAnimFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DAnimFileSaver@@HI@Z
+  00a9ce00 RELOCATION_MATCH C3DMeshFileSaver::?C3DMeshFileSaver_scalar_deleting_destructor@@YIPAXPAUC3DMeshFileSaver@@HI@Z
+  00aa7580 RELOCATION_MATCH _global::??1CChunkedFileSaver@@UAE@XZ

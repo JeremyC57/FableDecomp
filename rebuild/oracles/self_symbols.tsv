@@ -31564,3 +31564,4 @@ address	symbol	status	leaf_given
 00a3f900	?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z	RELOCATION_MATCH	?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z
 004378e0	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ForceMiniMapToBeNotCentered@CPlayerGui@@QAEXXZ
 00437ff0	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearTargetingHighlight@CPlayerGui@@QAEXXZ
+00aa7580	??1CChunkedFileSaver@@UAE@XZ	RELOCATION_MATCH	??1CChunkedFileSaver@@UAE@XZ
