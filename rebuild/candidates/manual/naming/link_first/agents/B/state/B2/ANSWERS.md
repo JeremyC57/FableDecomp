@@ -58,3 +58,13 @@ evidence (which bytes differ without it; does 0x00B84470's TU carry /Oa; precede
 README plus a CATALOG_EDITS CompilerFlags line as in B_PICKHOME_2.
 
 ## A naming rule (log 2643): container names in a PDB set take no descriptive line; see p9_b1/ANSWERS.md last section. Applies to you if you name STL container members.
+
+## A rule (log 2657): a kit that respells a self must carry EVERY binder of that exact HEAD spelling (EXTRA_RULES, A 1562c422d7); LEFT only for binders on a different, already-unresolved spelling.
+
+## B_DEQUEAUX_1 review (main, 2026-12-20 ~14:45Z): NOT committed -- add a descriptive line, resend as B_DEQUEAUX_2
+Your REVIEW question: yes, a std spelling in no PDB name set takes a descriptive line. ?_M_push_back_aux_v@?$deque@VCBezierCurve@@...
+(0x00913D60) is in none of egor / fablewin / egod_carved; its evidence is the callers' binding (and STLport's _deque.c), which is one
+source. Precedent: 0x00593235 ?clear@?$_Rb_tree@... carries `one-source:caller-binding`; B_RTREECLEAR_2 went back for the same thing.
+Add DESCRIPTIVE.tsv (basis `one-source:caller-binding`, note naming the binders and STLport 4.6 _deque.c) and set EXPECTED_MOVES to
+whatever the tracker then computes (agree_descriptive, as in B_RTREECLEAR_2). Everything else stands (the two copy rows' _Construct
+opt-in, PK_DEBT.tsv). Same rule for the template members of B_TPLHOME-style kits whenever the spelling is not in a PDB set.

@@ -53,3 +53,25 @@ addr	status	kit_or_reason
 009c6d60	kit	B_PICKHOME_2 (flag follow-up)
 00a23f30	defer	header inline IsLoading (both branches) emits mov eax,1 / xor eax,eax: DIFFER(23v20) v retail mov al,1; needs a header body change that touches every expansion
 0099b9a0	defer	fable_string.h CWideStringData::Append inline (FILL_PASS32) fails to compile (char_traits<unsigned short>::assign); kept out of B_PROTACCESS_2
+00913cc0	kit	B_TPLHOME_1
+009fff90	kit	B_TPLHOME_1
+00a32100	kit	B_TPLHOME_1
+009d2af0	kit	B_TPLHOME_1
+00919040	kit	B_TPLHOME_2
+00a7faf0	kit	B_TPLHOME_2
+009d1e70	kit	B_TPLHOME_2
+009b4a20	defer	CArray<G>::push_back on engine/CArray.h MATCH + IDENTICAL to both callers' copies, but the object still emits vector<G>::push_back pick-any, so respell_batch finds no rename (X still present); needs a hand route (src k31/final/009b4a20.cpp)
+0091ad70	defer	header list::remove (fable_containers.h REMOVE_NOINLINE) RELOCATION_MATCH, but binder 0x0091B010's same-TU local remove stand-in body differs (comdat_cmp DIFFERENT): needs binder port onto fable_containers.h
+0093e800	defer	header CONVERT_MUTABLE ctor RELOCATION_MATCH + IDENTICAL to binder 0x0093EA90, but the instantiation pulls vtable + ??_G pick-any whose pk_all NEQ (0x008FEA5D) the row would gain (the binder has the same NEQ)
+00ae83d0	defer	CArray<C3DGroup2>::push_back on CArray.h PUSHBACK_NOINLINE: DIFFER(69v187), identical to binder 0x00AE3920's (also non-retail) copy
+00ad5ce0	defer	CArray<COptimisedEdge>::push_back on QuadricOptimiserTypes.h RELOCATION_MATCH + IDENTICAL to binder 0x00AC8AE0, but gains the NEQ _M_insert_overflow copy (0x00AD4D10, same issue as that row)
+00987700	skip	ICF-folded trivial ctor (mov eax,ecx; ret), map tier OPEN: one address many names
+00a6b000	skip	ICF-folded fill (CLocalDetailPlacementGrid v CManagedTextureData instances at one address)
+00ad6420	defer	map::operator[] row and binders are same-TU noinline IPA recipes (local models); needs a QuadricOptimiser map port
+009b4b80	defer	binder 0x009B6EB0 local CArray/vector model spells CInstantiatedDefInfo unnested; IPA same-TU recipe; needs binder port
+009b4f30	defer	same as 009b4b80
+00b2ec80	defer	vector<CGraphicFrame>(n) on fable_containers.h + CGraphicFrame.h RELOCATION_MATCH, but binder 0x00B2D330's copy (its opt-ins) differs and is itself DIFFER(115v93) v retail; needs the binder's CGraphicFrame opt-in fixed
+00bbbdb0	defer	self PDB-correct (PAV); binders 0x00BBBF70 / 0x00BE0CD0 spell AAV on local models: binder ports
+00af6690	defer	CComponentInstance::operator= on engine/CComponentInstance.h (address-of helper) RELOCATION_MATCH, but emits an unreferenced NEQ ReleaseData<CPSCBase> copy (0x00AF5E10): needs the PK_DEBT route (src k31/src/c2.cpp)
+00ae5d80	skip	self already defines the vector copy ctor pick-any IDENTICAL; the remaining binders spell CArray<C3DVertexBlend2> copy ctor (ICF fold, one address two names)
+00913d60	kit	B_DEQUEAUX_1 (split_unknown)
