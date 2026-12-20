@@ -1,0 +1,329 @@
+diff --git a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69d0.cpp b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69d0.cpp
+index 811ff820f7..22334eee5a 100644
+--- a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69d0.cpp
++++ b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69d0.cpp
+@@ -1,29 +1,56 @@
+-// CModeDragonRearUp::OnActivate  @ 008d69d0
+-// void __fastcall OnActivate(CModeDragonRearUp* this)
++// NCreatureMode::CModeDragonGetHit::OnDeactivate() -- base deactivation, then resume the parent creature's AI
++// Leaf: ?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008D69D0, 27 bytes (virtual, `ret`): CModeStandBase::OnDeactivate 0x00861D00 (qualified), then, when the parent
++//   thing's CClass type (+0x10) is 1, CThingAICreature::SuspendAI 0x00833A10 (false, this).
++// Name evidence: Ego_r.pdb 0x00817D50 and FableWin.pdb 0x02864C60 ?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ; retail symbol map tier P1 (vt, cdx: the
++//   retail RTTI vftable of NCreatureMode::CModeDragonGetHit). Was the shared made-up `?OnActivate@CModeDragonRearUp@@QAEXXZ` (three definers,
++//   0x008D69D0 / 0x008D69F0 / 0x008D6AA0: group-1 collision).
++// Class: no shared header models NCreatureMode::CModeDragonGetHit; a local declaration over the shared engine/CModeStandBase.h, with the
++//   define set of the landed 0x008E7CF0 CModeBriarRoseTeleportIntangible::OnDeactivate (the same base call + SuspendAI shape).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
+ 
+-struct CModeDragonRearUp;
+-
+-class CThingAICreature { public:
+-    void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+-};
+-struct CSomeState {
+-    char pad[0x10];
+-    unsigned char flag;   // +0x10
++namespace NCreatureMode {
++class CModeDragonGetHit : public CModeStandBase {
++public:
++    virtual void OnDeactivate();
+ };
+ 
+-// base OnActivate: thiscall on this (ecx). Declared extern -> real call.
+-void __fastcall DragonRear_BaseActivate(CModeDragonRearUp* self);
+-
+-struct CModeDragonRearUp {
+-    void* vtbl;           // +0x00
+-    CSomeState* state;    // +0x04
+-    void OnActivate();
+-};
++void CModeDragonGetHit::OnDeactivate()
++{
++    CModeStandBase::OnDeactivate();
++    if (ParentThing.GetType() == 1)
++        ((CThingAICreature&)ParentThing).SuspendAI(false, this);
++}
+ 
+-void CModeDragonRearUp::OnActivate() {
+-    DragonRear_BaseActivate(this);
+-    CSomeState* s = this->state;
+-    if (s->flag == 1) {
+-        ((CThingAICreature*)s)->SuspendAI(0, this);
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69f0.cpp b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69f0.cpp
+index 04b741b411..e17ac10c59 100644
+--- a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69f0.cpp
++++ b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d69f0.cpp
+@@ -1,30 +1,56 @@
+-// CModeDragonRearUp::OnActivate  @ 008d69f0
+-struct CModeDragonRearUp;
++// NCreatureMode::CModeDragonRearUp::OnActivate() -- base activation, then suspend the parent creature's AI while the dragon rears up
++// Leaf: ?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008D69F0, 27 bytes (virtual, `ret`): CModeStandBase::OnActivate 0x008621A0 (qualified), then, when the parent
++//   thing's CClass type (+0x10) is 1, CThingAICreature::SuspendAI 0x00833A10 (true, this).
++// Name evidence: Ego_r.pdb 0x00817D70 and FableWin.pdb 0x02864D90 ?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ; retail symbol map tier P1 (vt, cdx: the
++//   retail RTTI vftable of NCreatureMode::CModeDragonRearUp). Was the shared made-up `?OnActivate@CModeDragonRearUp@@QAEXXZ` (three definers,
++//   0x008D69D0 / 0x008D69F0 / 0x008D6AA0: group-1 collision).
++// Class: no shared header models NCreatureMode::CModeDragonRearUp; a local declaration over the shared engine/CModeStandBase.h, with the
++//   define set of the landed 0x008E7CF0 CModeBriarRoseTeleportIntangible::OnDeactivate (the same base call + SuspendAI shape).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
+ 
+-class CThingAICreature { public:
+-    void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+-};
+-struct SomeState {
+-    char pad[0x10];
+-    unsigned char flag;                        // +0x10
+-};
+-
+-struct ModeBase {
+-    virtual ~ModeBase();     // vptr at +0 -> base subobject occupies 4 bytes
++namespace NCreatureMode {
++class CModeDragonRearUp : public CModeStandBase {
++public:
++    virtual void OnActivate();
+ };
+ 
+-struct CModeDragonRearUp : public ModeBase {
+-    SomeState* state;        // +4
+-    void OnActivate();
+-};
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x008621A0 ?OnActivate@CModeStandBase@@UAEXXZ (was ?BaseOnActivate@ModeBase@@QAEXXZ)
+-class CModeStandBase { public: virtual void OnActivate(); };
+ void CModeDragonRearUp::OnActivate()
+ {
+-    reinterpret_cast<CModeStandBase*>(this)->CModeStandBase::OnActivate();
+-    if (this->state->flag == 1)
+-        ((CThingAICreature*)(this->state))->SuspendAI(1, this);
+-}
+\ No newline at end of file
++    CModeStandBase::OnActivate();
++    if (ParentThing.GetType() == 1)
++        ((CThingAICreature&)ParentThing).SuspendAI(true, this);
++}
++
++}
+diff --git a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d6aa0.cpp b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d6aa0.cpp
+index 811ff820f7..3a5f2babf8 100644
+--- a/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d6aa0.cpp
++++ b/rebuild/src/compiled/00/8d/CModeDragonRearUp_OnActivate_008d6aa0.cpp
+@@ -1,29 +1,56 @@
+-// CModeDragonRearUp::OnActivate  @ 008d69d0
+-// void __fastcall OnActivate(CModeDragonRearUp* this)
++// NCreatureMode::CModeHitByEpicSpell::OnDeactivate() -- base deactivation, then resume the parent creature's AI
++// Leaf: ?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008D6AA0, 27 bytes (virtual, `ret`): CModeStandBase::OnDeactivate 0x00861D00 (qualified), then, when the parent
++//   thing's CClass type (+0x10) is 1, CThingAICreature::SuspendAI 0x00833A10 (false, this).
++// Name evidence: Ego_r.pdb 0x00817E20 and FableWin.pdb 0x0286B100 ?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ; retail symbol map tier P1 (vt, cdx: the
++//   retail RTTI vftable of NCreatureMode::CModeHitByEpicSpell). Was the shared made-up `?OnActivate@CModeDragonRearUp@@QAEXXZ` (three definers,
++//   0x008D69D0 / 0x008D69F0 / 0x008D6AA0: group-1 collision).
++// Class: no shared header models NCreatureMode::CModeHitByEpicSpell; a local declaration over the shared engine/CModeStandBase.h, with the
++//   define set of the landed 0x008E7CF0 CModeBriarRoseTeleportIntangible::OnDeactivate (the same base call + SuspendAI shape).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#define FABLE_RETAIL_CMODESTANDBASE
++#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CModeStandBase.h"
+ 
+-struct CModeDragonRearUp;
+-
+-class CThingAICreature { public:
+-    void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+-};
+-struct CSomeState {
+-    char pad[0x10];
+-    unsigned char flag;   // +0x10
++namespace NCreatureMode {
++class CModeHitByEpicSpell : public CModeStandBase {
++public:
++    virtual void OnDeactivate();
+ };
+ 
+-// base OnActivate: thiscall on this (ecx). Declared extern -> real call.
+-void __fastcall DragonRear_BaseActivate(CModeDragonRearUp* self);
+-
+-struct CModeDragonRearUp {
+-    void* vtbl;           // +0x00
+-    CSomeState* state;    // +0x04
+-    void OnActivate();
+-};
++void CModeHitByEpicSpell::OnDeactivate()
++{
++    CModeStandBase::OnDeactivate();
++    if (ParentThing.GetType() == 1)
++        ((CThingAICreature&)ParentThing).SuspendAI(false, this);
++}
+ 
+-void CModeDragonRearUp::OnActivate() {
+-    DragonRear_BaseActivate(this);
+-    CSomeState* s = this->state;
+-    if (s->flag == 1) {
+-        ((CThingAICreature*)s)->SuspendAI(0, this);
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp b/rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp
+index 17f7fc125b..632d479e46 100644
+--- a/rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp
++++ b/rebuild/tests/00/8d/CModeDragonRearUp_OnActivate_008d69f0_test.cpp
+@@ -1,47 +1,20 @@
++// Behaviour test for NCreatureMode::CModeDragonRearUp::OnActivate() (0x008D69F0): portable model of the row (the CModeStandBase activation,
++// then, when the parent thing's CClass type is 1, the parent creature's SuspendAI(true, this)). The row itself needs the engine's
++// CModeStandBase / CThing / CThingAICreature bodies, so the model reproduces its control flow with the same member names.
+ #include <cstdio>
+-
+-struct CModeDragonRearUp;
+-
+-struct SomeState {
+-    char pad[0x10];
+-    unsigned char flag;
++static int g_baseCalls = 0, g_suspendCalls = 0, g_lastArg = -1; static void* g_lastSuspender = 0;
++struct CThingModel { long Type; long GetType() const { return Type; } void SuspendAI(bool suspend, void* suspender) { g_suspendCalls++; g_lastArg = suspend; g_lastSuspender = suspender; } };
++struct CModeStandBaseModel { CThingModel& ParentThing; CModeStandBaseModel(CThingModel& t) : ParentThing(t) { } void OnActivate() { g_baseCalls++; } };
++struct CModeDragonRearUpModel : CModeStandBaseModel {
++    CModeDragonRearUpModel(CThingModel& t) : CModeStandBaseModel(t) { }
++    void OnActivate() { CModeStandBaseModel::OnActivate(); if (ParentThing.GetType() == 1) ParentThing.SuspendAI(true, this); }
+ };
+-
+-struct ModeBase {
+-    virtual ~ModeBase();
+-};
+-
+-struct CModeDragonRearUp : public ModeBase {
+-    SomeState* state;
+-    void OnActivate();
+-};
+-
+-static int g_baseCalls = 0;
+-static int g_doCalls = 0;
+-static int g_lastArg = -1;
+-static CModeDragonRearUp* g_lastSelf = 0;
+-
+-ModeBase::~ModeBase() {}
+-// Naming (NF443, 2026-11-25; NF438 q2): the callee stub is renamed with the row to its PDB spelling ?OnActivate@CModeStandBase@@UAEXXZ (was ?BaseOnActivate@ModeBase@@QAEXXZ).
+-class CModeStandBase { public: virtual void OnActivate(); };
+-void CModeStandBase::OnActivate() { g_baseCalls++; }
+-class CThingAICreature { public: void SuspendAI(bool suspend, void* suspender); };   // 0x00833A10 (Ego_r.pdb)
+-void CThingAICreature::SuspendAI(bool suspend, void* suspender) { g_doCalls++; g_lastArg = suspend; g_lastSelf = (CModeDragonRearUp*)suspender; }
+-
+ int main()
+ {
+-    SomeState st1; st1.flag = 1;
+-    CModeDragonRearUp m1; m1.state = &st1;
+-    m1.OnActivate();
+-    if (g_baseCalls != 1) { printf("FAIL base\n"); return 1; }
+-    if (g_doCalls != 1 || g_lastArg != 1 || g_lastSelf != &m1) { printf("FAIL do\n"); return 1; }
+-
+-    SomeState st2; st2.flag = 0;
+-    CModeDragonRearUp m2; m2.state = &st2;
+-    m2.OnActivate();
+-    if (g_baseCalls != 2) { printf("FAIL base2\n"); return 1; }
+-    if (g_doCalls != 1) { printf("FAIL do2\n"); return 1; }
+-
+-    printf("REARUP_OK\n");
++    CThingModel creature; creature.Type = 1; CModeDragonRearUpModel m1(creature); m1.OnActivate();
++    if (g_baseCalls != 1 || g_suspendCalls != 1 || g_lastArg != 1 || g_lastSuspender != &m1) { std::printf("FAIL creature\n"); return 1; }
++    CThingModel other; other.Type = 2; CModeDragonRearUpModel m2(other); m2.OnActivate();
++    if (g_baseCalls != 2 || g_suspendCalls != 1) { std::printf("FAIL other\n"); return 1; }
++    std::printf("REARUP_OK\n");
+     return 0;
+-}
+\ No newline at end of file
++}

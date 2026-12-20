@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+008d69d0	?OnActivate@CModeDragonRearUp@@QAEXXZ	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ
+008d69f0	?OnActivate@CModeDragonRearUp@@QAEXXZ	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+008d6aa0	?OnActivate@CModeDragonRearUp@@QAEXXZ	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ

@@ -1,0 +1,3 @@
+owner	old	new	target
+008d69d0	?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ	00861d00
+008d6aa0	?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ	00861d00

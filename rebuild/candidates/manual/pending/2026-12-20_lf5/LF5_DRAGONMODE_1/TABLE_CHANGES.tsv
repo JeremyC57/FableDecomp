@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	00861d00	008d69d0	respell_batch LF5_DRAGONMODE_1: every binder of this spelling is respelt (008d69d0,008d6aa0)
+add	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	008d69d0	008d69d0	respell_batch LF5_DRAGONMODE_1: the PDB spelling, bound by 008d69d0
+add	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d69f0	008d69f0	respell_batch LF5_DRAGONMODE_1: the PDB spelling, bound by 008d69f0
+add	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6aa0	008d6aa0	respell_batch LF5_DRAGONMODE_1: the PDB spelling, bound by 008d6aa0

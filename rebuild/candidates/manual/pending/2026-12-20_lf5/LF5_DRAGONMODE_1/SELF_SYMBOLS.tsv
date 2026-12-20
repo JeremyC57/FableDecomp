@@ -1,0 +1,3 @@
+008d69d0	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+008d69f0	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+008d6aa0	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ

@@ -1,0 +1,4 @@
+address	leaf
+008d69d0	?OnDeactivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ
+008d69f0	?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+008d6aa0	?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
