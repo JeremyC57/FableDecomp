@@ -1,0 +1,8 @@
+# leaf ?push_back@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCAnimSet@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?allocate@?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAEPAU?$_List_node@VCAnimSet@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCAnimSet@@V1@@std@@YAXPAVCAnimSet@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAE?AU?$_List_iterator@VCAnimSet@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	?_M_create_node@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAEPAU?$_List_node@VCAnimSet@@@2@ABVCAnimSet@@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?insert@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAE?AU?$_List_iterator@VCAnimSet@@@2@U32@ABVCAnimSet@@@Z

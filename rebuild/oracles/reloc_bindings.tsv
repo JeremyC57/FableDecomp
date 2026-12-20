@@ -8044,7 +8044,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?uninitialized_fill_n@std@@YIPAW4EHeroAbility@@PAW42@IABW42@@Z	005f8220	005f9633
 ??$__copy_backward@PAU?$pair@JW4EHeroAbility@@@std@@PAU12@H@std@@YIPAU?$pair@JW4EHeroAbility@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	005f7e23	005f9a98
 ??$__copy_backward@PAU?$pair@JJ@std@@PAU12@H@std@@YIPAU?$pair@JJ@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	005f7e52	005f9adb
-?_M_insert_overflow@?$vector@_K@std@@QAEXPA_KAB_KABU__true_type@2@I_N@Z	00617370	006181a0
 ?TransferBinaryIn@?$CPersistTraits@_K@@QBEXAAUCMemoryDataInputStreamReader@@PA_K@Z	0044b890	00619130
 ?resize@?$CRetailVector@_K@@QAEXIAB_K@Z	00618ef0	00619130
 ?resize@?$CRetailVector@J@@QAEXIABJ@Z	00619000	00619620

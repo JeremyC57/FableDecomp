@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004ba550   RELOCATION_MATCH PASS   push_back
+00711a10   RELOCATION_MATCH PASS   push_back
+
+WINS: 2
+  004ba550 RELOCATION_MATCH std::list::?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z
+  00711a10 RELOCATION_MATCH std::list::?push_back@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z

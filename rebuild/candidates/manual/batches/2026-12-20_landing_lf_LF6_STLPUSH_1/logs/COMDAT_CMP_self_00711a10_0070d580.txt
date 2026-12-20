@@ -1,0 +1,8 @@
+selection	2	2	same
+size	51	51	same
+value	0	0	same
+bytes	188f95a16dcdbcfc21840af2625a1bc67da9812d	188f95a16dcdbcfc21840af2625a1bc67da9812d	same
+relocs	2	2	same
+  reloc	+7	type 20	_malloc
+  reloc	+1d	type 20	??0CAnimSet@@QAE@ABV0@@Z
+IDENTICAL

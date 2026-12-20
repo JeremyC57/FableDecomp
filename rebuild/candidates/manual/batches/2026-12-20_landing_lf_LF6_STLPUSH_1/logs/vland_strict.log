@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004cc820   RELOCATION_MATCH PASS   push_back
+00617230   RELOCATION_MATCH PASS   push_back
+006181a0   RELOCATION_MATCH PASS   push_back
+0067bcc0   RELOCATION_MATCH PASS   push_back
+0075f660   RELOCATION_MATCH PASS   push_back
+
+WINS: 5
+  004cc820 RELOCATION_MATCH std::list<CTCBase*>::?push_back@?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXABQAVCTCBase@@@Z
+  00617230 RELOCATION_MATCH std::list<pair<const CRegion*, const CRegion*> >::?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z
+  006181a0 RELOCATION_MATCH std::vector<unsigned __int64>::?push_back@?$vector@_KV?$allocator@_K@std@@@std@@QAEXAB_K@Z
+  0067bcc0 RELOCATION_MATCH std::list<CReactionMatch*>::?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z
+  0075f660 RELOCATION_MATCH std::list<CCharString>::?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z

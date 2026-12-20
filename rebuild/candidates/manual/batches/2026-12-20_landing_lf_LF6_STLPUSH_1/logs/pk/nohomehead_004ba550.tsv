@@ -1,0 +1,6 @@
+??$_Construct@VCBoast@CQuestManager@@V12@@std@@YAXPAVCBoast@CQuestManager@@ABV12@@Z
+??0?$_List_iterator@VCBoast@CQuestManager@@@std@@QAE@PAU_List_node_base@1@@Z
+?_M_create_node@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEPAU?$_List_node@VCBoast@CQuestManager@@@2@ABVCBoast@CQuestManager@@@Z
+?allocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z
+?end@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@@2@XZ
+?insert@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@@2@U32@ABVCBoast@CQuestManager@@@Z

@@ -1,0 +1,6 @@
+??$_Construct@PAVCTCBase@@PAV1@@std@@YAXPAPAVCTCBase@@ABQAV1@@Z
+??0?$_List_iterator@PAVCTCBase@@@std@@QAE@PAU_List_node_base@1@@Z
+?_M_create_node@?$list@PAVCTCBase@@@std@@QAEPAU?$_List_node@PAVCTCBase@@@2@ABQAVCTCBase@@@Z
+?allocate@?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAEPAU?$_List_node@PAVCTCBase@@@2@I@Z
+?end@?$list@PAVCTCBase@@@std@@QAE?AU?$_List_iterator@PAVCTCBase@@@2@XZ
+?insert@?$list@PAVCTCBase@@@std@@QAE?AU?$_List_iterator@PAVCTCBase@@@2@U32@ABQAVCTCBase@@@Z

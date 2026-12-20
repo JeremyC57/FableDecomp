@@ -1,0 +1,8 @@
+# leaf ?push_back@?$list@PAVCTCBase@@@std@@QAEXABQAVCTCBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCTCBase@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?allocate@?$allocator@U?$_List_node@PAVCTCBase@@@std@@@std@@QAEPAU?$_List_node@PAVCTCBase@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCTCBase@@PAV1@@std@@YAXPAPAVCTCBase@@ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCTCBase@@@std@@QAE?AU?$_List_iterator@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@PAVCTCBase@@@std@@QAEPAU?$_List_node@PAVCTCBase@@@2@ABQAVCTCBase@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$list@PAVCTCBase@@@std@@QAE?AU?$_List_iterator@PAVCTCBase@@@2@U32@ABQAVCTCBase@@@Z

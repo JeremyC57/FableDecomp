@@ -1,0 +1,5 @@
+??0?$_List_iterator@U?$pair@PBVCRegion@@PBV1@@std@@U?$_Nonconst_traits@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+?_M_create_node@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@PBVCRegion@@PBV1@@std@@@2@ABU?$pair@PBVCRegion@@PBV1@@2@@Z
+?allocate@?$allocator@U?$_List_node@U?$pair@PBVCRegion@@PBV1@@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@PBVCRegion@@PBV1@@std@@@2@IPBX@Z
+?end@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@PBVCRegion@@PBV1@@std@@U?$_Nonconst_traits@U?$pair@PBVCRegion@@PBV1@@std@@@2@@2@XZ
+?insert@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@PBVCRegion@@PBV1@@std@@U?$_Nonconst_traits@U?$pair@PBVCRegion@@PBV1@@std@@@2@@2@U32@ABU?$pair@PBVCRegion@@PBV1@@2@@Z

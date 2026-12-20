@@ -1,0 +1,5 @@
+??0?$_List_iterator@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$pair@PBVCRegion@@PBV1@@std@@QAE@ABU01@@Z
+?_M_create_node@?$list@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAEPAU?$_List_node@U?$pair@PBVCRegion@@PBV1@@std@@@2@ABU?$pair@PBVCRegion@@PBV1@@2@@Z
+?end@?$list@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAE?AU?$_List_iterator@U?$pair@PBVCRegion@@PBV1@@std@@@2@XZ
+?insert@?$list@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAE?AU?$_List_iterator@U?$pair@PBVCRegion@@PBV1@@std@@@2@U32@ABU?$pair@PBVCRegion@@PBV1@@2@@Z
