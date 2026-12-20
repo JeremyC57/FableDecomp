@@ -1,0 +1,8 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+006a07a0	LF12	respell	X_self	self_other	??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z	006a07a0	
+00811d10	LF12	respell	X_self	self_other	??_GCEventHitThing@NEntityEvents@@UAEPAXI@Z	00811d10	
+0083cf70	LF12	respell	X_self	self_other	??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z	0083cf70	
+0084ae50	LF12	respell	X_self	self_other	??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z	0084ae50	
+0084afe0	LF12	respell	X_self	self_other	??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z	0084afe0	
+0084b0d0	LF12	respell	X_self	self_other	??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z	0084b0d0	
+0087ff30	LF12	respell	X_self	self_other	??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z	0087ff30	

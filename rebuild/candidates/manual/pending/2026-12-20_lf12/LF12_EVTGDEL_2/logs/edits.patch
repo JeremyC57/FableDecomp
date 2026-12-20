@@ -1,0 +1,566 @@
+diff --git a/rebuild/include/engine/NEntityEvents_CEventHitThing.h b/rebuild/include/engine/NEntityEvents_CEventHitThing.h
+index b07c94b26c..b64e34d97f 100644
+--- a/rebuild/include/engine/NEntityEvents_CEventHitThing.h
++++ b/rebuild/include/engine/NEntityEvents_CEventHitThing.h
+@@ -1,7 +1,21 @@
+ #ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTHITTHING_H
+ #define FABLE_ENGINE_NENTITYEVENTS_CEVENTHITTHING_H
+ #include "engine/NEntityEvents_EEventType.h"
++#ifdef FABLE_RETAIL_CEVENTHITTHING_CANONICAL_BASE
++// LF12 opt-in (link-first, kit LF12_EVTGDEL_2, row 0x00811D10): NEntityEvents::CEventBase from the canonical event header (retail vtable
++// 0x0124F2C4: five slots, the inline empty destructor; FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR, set here only while CEventBase is still
++// undefined), as Kicked.h's FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE, in place of NEntityEvents_CEventHitBase.h's base: retail's ~CEventHitThing
++// destructor is implicit (its deleting destructor destroys the intelligent pointer member, then stores only the CEventBase vtable).
++#ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
++#ifndef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#endif
++#endif
++#include "engine/NEntityEvents_CEventCreatureCharging.h"
++class CThing;
++#else
+ #include "engine/NEntityEvents_CEventHitBase.h"
++#endif
+ #include "engine/CIntelligentPointer.h"
+ namespace NEntityEvents {
+ // Original complete own-field set; native heap24bytes and both PDBs.
+diff --git a/rebuild/include/engine/NEntityEvents_CEventKillLocked.h b/rebuild/include/engine/NEntityEvents_CEventKillLocked.h
+index 584ec6c3a3..663bfd0650 100644
+--- a/rebuild/include/engine/NEntityEvents_CEventKillLocked.h
++++ b/rebuild/include/engine/NEntityEvents_CEventKillLocked.h
+@@ -1,6 +1,20 @@
+ #ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTKILLLOCKED_H
+ #define FABLE_ENGINE_NENTITYEVENTS_CEVENTKILLLOCKED_H
++#ifdef FABLE_RETAIL_CEVENTKILLLOCKED_CANONICAL_BASE
++// LF12 opt-in (link-first, kit LF12_EVTGDEL_2, row 0x0087FF30): NEntityEvents::CEventBase from the canonical event header (retail vtable
++// 0x0124F2C4: five slots, the inline empty destructor; FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR, set here only while CEventBase is still
++// undefined), as Kicked.h's FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE, in place of NEntityEvents_CEventHitBase.h's base: retail's ~CEventKillLocked
++// destructor is implicit (its deleting destructor destroys the intelligent pointer member, then stores only the CEventBase vtable).
++#ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
++#ifndef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#endif
++#endif
++#include "engine/NEntityEvents_CEventCreatureCharging.h"
++class CThing;
++#else
+ #include "engine/NEntityEvents_CEventHitBase.h"
++#endif
+ #include "engine/CIntelligentPointer.h"
+ namespace NEntityEvents {
+ class CEventKillLocked : public CEventBase {
+diff --git a/rebuild/include/engine/NEntityEvents_CEventTriggered.h b/rebuild/include/engine/NEntityEvents_CEventTriggered.h
+index 234397a11a..8ee5a4e364 100644
+--- a/rebuild/include/engine/NEntityEvents_CEventTriggered.h
++++ b/rebuild/include/engine/NEntityEvents_CEventTriggered.h
+@@ -6,14 +6,32 @@
+ // `push 10h ; call operator new`, 0x0083DE0A). Constructor: Ego_r.pdb / FableWin.pdb ??0CEventTriggered@NEntityEvents@@QAE@AAVCThing@@@Z
+ // (retail 0x0083CF20, out of line). Needs FABLE_RETAIL_CINTELLIGENTPOINTER.
+ #include "rebuild_abi.h"
++#ifdef FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
++// LF12 opt-in (link-first, kit LF12_EVTGDEL_2, rows 0x0083CF70 / 0x006A07A0): NEntityEvents::CEventBase from the canonical event header (retail
++// vtable 0x0124F2C4: five slots, the inline empty destructor; FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR, set here only while CEventBase is
++// still undefined), as Kicked.h's FABLE_RETAIL_CEVENTKICKED_CANONICAL_BASE. Retail's ~CEventTriggered / ~CEventItemUsed are implicit (each
++// deleting destructor destroys the intelligent pointer member, then stores only the CEventBase vtable), so no destructor is declared, and
++// CEventItemUsed (FableWin.pdb ??0CEventItemUsed@NEntityEvents@@QAE@AAVCThing@@@Z, 0x006A0750; GetType 0x006A0790) is defined too.
++#ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
++#ifndef FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#define FABLE_RETAIL_CEVENTCREATURECHARGING_INLINE_DTOR
++#endif
++#endif
++#include "engine/NEntityEvents_CEventCreatureCharging.h"
++#else
+ #include "engine/NEntityEvents_CEventHitBase.h"
++#endif
+ #include "engine/CIntelligentPointer.h"
+ class CThing;
+ namespace NEntityEvents {
+ class CEventTriggered : public CEventBase {
+ public:
+     CEventTriggered(CThing& triggered_by);                   // 0x0083CF20
++#ifdef FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
++    virtual EEventType GetType() const;                      // slot 1, 0x0083CF60
++#else
+     virtual ~CEventTriggered();
++#endif
+ #ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
+ // agentFAM05 (2026-11-11): the retail override of CEventBase slot 1 (TLC vtable 0x01273014; agentFAM03 proof, re-verified by agentFAM05), declaration
+ // only (needs FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3 for EEventType and the base declaration; no layout change).
+@@ -26,18 +44,22 @@ public:
+ #endif
+     CIntelligentPointer<CThing> TriggeredBy;                 // +0x08
+ };
+-#ifdef FABLE_RETAIL_EVENT_ORIGINATORS_PASS33
++#if defined(FABLE_RETAIL_EVENT_ORIGINATORS_PASS33) || defined(FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE)
+ // Ego_r CEventItemUsed is 16 bytes. Both PDBs give the CThing&
+ // constructor. FableWin identifies GetPUsedBy and the virtual GetType.
+ class CEventItemUsed : public CEventBase {
+ public:
+     CEventItemUsed(CThing&);
++#ifndef FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
+     virtual ~CEventItemUsed();
++#endif
+     virtual EEventType GetType() const;
++#ifndef FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE
+     CThing* GetPUsedBy() const { return UsedBy.Get(); }
++#endif
+     CIntelligentPointer<CThing> UsedBy;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEventItemUsed) == 0x10);
++FABLE_STATIC_ASSERT_AT(40, sizeof(CEventItemUsed) == 0x10);   // pinned at its HEAD line (kit LF12_EVTGDEL_2)
+ #endif
+ } // namespace NEntityEvents
+ FABLE_STATIC_ASSERT_AT(25, sizeof(NEntityEvents::CEventTriggered) == 0x10);
+diff --git a/rebuild/src/compiled/00/6a/unattributed_ScalarDeletingDestructorCEventBaseDerived006a07a_006a07a0.cpp b/rebuild/src/compiled/00/6a/unattributed_ScalarDeletingDestructorCEventBaseDerived006a07a_006a07a0.cpp
+index 4bd95546c8..389819cdb3 100644
+--- a/rebuild/src/compiled/00/6a/unattributed_ScalarDeletingDestructorCEventBaseDerived006a07a_006a07a0.cpp
++++ b/rebuild/src/compiled/00/6a/unattributed_ScalarDeletingDestructorCEventBaseDerived006a07a_006a07a0.cpp
+@@ -1,37 +1,26 @@
+-// CEventBase_Derived_006a07a0::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A07A0, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventItemUsed::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventItemUsed destroys the UsedBy member (CIntelligentPointer<CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x006A07A0, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventItemUsed vftable 0x0125C820 (RTTI .?AVCEventItemUsed@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x006A0790). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_GCEventItemUsed@NEntityEvents@@UAEPAXI@Z (0x02213E90, debug\creature_action_use.obj) + Ego_d ??_E (egod_carved_names.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#define FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE   // the canonical five-slot CEventBase with its inline empty destructor (kit LF12_EVTGDEL_2)
++#include "engine/NEntityEvents_CEventTriggered.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_006a07a0 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_006a07a0* Create_CEventBase_Derived_006a07a0()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventItemUsed& event)
+ {
+-    return new CEventBase_Derived_006a07a0;
++    return new NEntityEvents::CEventItemUsed(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_006a07a0(CEventBase_Derived_006a07a0* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/81/unattributed_ScalarDeletingDestructorCEventBaseDerived00811d1_00811d10.cpp b/rebuild/src/compiled/00/81/unattributed_ScalarDeletingDestructorCEventBaseDerived00811d1_00811d10.cpp
+index 3fa36c96e2..fba3e05a48 100644
+--- a/rebuild/src/compiled/00/81/unattributed_ScalarDeletingDestructorCEventBaseDerived00811d1_00811d10.cpp
++++ b/rebuild/src/compiled/00/81/unattributed_ScalarDeletingDestructorCEventBaseDerived00811d1_00811d10.cpp
+@@ -1,37 +1,26 @@
+-// CEventBase_Derived_00811d10::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811D10, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventHitThing@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventHitThing::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventHitThing destroys the PThingHit member (CIntelligentPointer<CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811D10, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventHitThing vftable 0x01272390 (RTTI .?AVCEventHitThing@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x00811D00). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_ECEventHitThing@NEntityEvents@@UAEPAXI@Z (0x025A9660, debug\tc_entity_events.obj) + Ego_d ??_G (egod_carved_names.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#define FABLE_RETAIL_CEVENTHITTHING_CANONICAL_BASE   // the canonical five-slot CEventBase with its inline empty destructor (kit LF12_EVTGDEL_2)
++#include "engine/NEntityEvents_CEventHitThing.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_00811d10 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_00811d10* Create_CEventBase_Derived_00811d10()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventHitThing& event)
+ {
+-    return new CEventBase_Derived_00811d10;
++    return new NEntityEvents::CEventHitThing(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_00811d10(CEventBase_Derived_00811d10* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/83/unattributed_ScalarDeletingDestructorCEventBaseDerived0083cf7_0083cf70.cpp b/rebuild/src/compiled/00/83/unattributed_ScalarDeletingDestructorCEventBaseDerived0083cf7_0083cf70.cpp
+index 8cb4f050c0..898434d2af 100644
+--- a/rebuild/src/compiled/00/83/unattributed_ScalarDeletingDestructorCEventBaseDerived0083cf7_0083cf70.cpp
++++ b/rebuild/src/compiled/00/83/unattributed_ScalarDeletingDestructorCEventBaseDerived0083cf7_0083cf70.cpp
+@@ -1,37 +1,27 @@
+-// CEventBase_Derived_0083cf70::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083CF70, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventTriggered::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventTriggered destroys the TriggeredBy member (CIntelligentPointer<CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083CF70, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventTriggered vftable 0x01273014 (RTTI .?AVCEventTriggered@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x0083CF60). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_GCEventTriggered@NEntityEvents@@UAEPAXI@Z (0x027FA920, debug\thing_switch.obj; ??_E in fablewin_pdb_names); Ego_r.pdb records the name only at
++//   0x00526070, an identical-code-folded 39-byte body whose S_GPROC32 records name ten event classes (egor_obj_functions.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#define FABLE_RETAIL_CEVENTTRIGGERED_CANONICAL_BASE   // the canonical five-slot CEventBase with its inline empty destructor (kit LF12_EVTGDEL_2)
++#include "engine/NEntityEvents_CEventTriggered.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_0083cf70 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_0083cf70* Create_CEventBase_Derived_0083cf70()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventTriggered& event)
+ {
+-    return new CEventBase_Derived_0083cf70;
++    return new NEntityEvents::CEventTriggered(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_0083cf70(CEventBase_Derived_0083cf70* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084ae5_0084ae50.cpp b/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084ae5_0084ae50.cpp
+index a29bbf5fb9..a659c80043 100644
+--- a/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084ae5_0084ae50.cpp
++++ b/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084ae5_0084ae50.cpp
+@@ -1,37 +1,25 @@
+-// CEventBase_Derived_0084ae50::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AE50, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventReceivedMoney::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventReceivedMoney destroys the ThingGivingItem member (CIntelligentPointer<CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AE50, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventReceivedMoney vftable 0x01274210 (RTTI .?AVCEventReceivedMoney@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x0084AE40). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_GCEventReceivedMoney@NEntityEvents@@UAEPAXI@Z (0x01DC6F60, debug\creature_action.obj) + Ego_d ??_E (egod_carved_names.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#include "engine/NEntityEvents_CEventReceivedMoney.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_0084ae50 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_0084ae50* Create_CEventBase_Derived_0084ae50()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventReceivedMoney& event)
+ {
+-    return new CEventBase_Derived_0084ae50;
++    return new NEntityEvents::CEventReceivedMoney(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_0084ae50(CEventBase_Derived_0084ae50* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084afe_0084afe0.cpp b/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084afe_0084afe0.cpp
+index 710b9140e2..afb0fc52ee 100644
+--- a/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084afe_0084afe0.cpp
++++ b/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084afe_0084afe0.cpp
+@@ -1,37 +1,25 @@
+-// CEventBase_Derived_0084afe0::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AFE0, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventTalkedTo::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventTalkedTo destroys the TalkedToBy member (CIntelligentPointer<CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AFE0, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventTalkedTo vftable 0x01274228 (RTTI .?AVCEventTalkedTo@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x0084AFD0). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_GCEventTalkedTo@NEntityEvents@@UAEPAXI@Z (0x01DC8B70, debug\creature_action.obj) + Ego_d ??_E (egod_carved_names.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#include "engine/NEntityEvents_CEventTalkedTo.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_0084afe0 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_0084afe0* Create_CEventBase_Derived_0084afe0()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventTalkedTo& event)
+ {
+-    return new CEventBase_Derived_0084afe0;
++    return new NEntityEvents::CEventTalkedTo(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_0084afe0(CEventBase_Derived_0084afe0* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084b0d_0084b0d0.cpp b/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084b0d_0084b0d0.cpp
+index f4cbdec460..4148802711 100644
+--- a/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084b0d_0084b0d0.cpp
++++ b/rebuild/src/compiled/00/84/unattributed_ScalarDeletingDestructorCEventBaseDerived0084b0d_0084b0d0.cpp
+@@ -1,37 +1,25 @@
+-// CEventBase_Derived_0084b0d0::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B0D0, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventOpenedChest::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventOpenedChest destroys the PChest member (CIntelligentPointer<CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B0D0, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventOpenedChest vftable 0x01274258 (RTTI .?AVCEventOpenedChest@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x0084B0C0). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_GCEventOpenedChest@NEntityEvents@@UAEPAXI@Z (0x01DC5A00, debug\creature_action.obj) + Ego_d ??_E (egod_carved_names.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#include "engine/NEntityEvents_CEventOpenedChest.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_0084b0d0 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_0084b0d0* Create_CEventBase_Derived_0084b0d0()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventOpenedChest& event)
+ {
+-    return new CEventBase_Derived_0084b0d0;
++    return new NEntityEvents::CEventOpenedChest(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_0084b0d0(CEventBase_Derived_0084b0d0* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/87/unattributed_ScalarDeletingDestructorCEventBaseDerived0087ff3_0087ff30.cpp b/rebuild/src/compiled/00/87/unattributed_ScalarDeletingDestructorCEventBaseDerived0087ff3_0087ff30.cpp
+index 245ec8f684..21cee0f79e 100644
+--- a/rebuild/src/compiled/00/87/unattributed_ScalarDeletingDestructorCEventBaseDerived0087ff3_0087ff30.cpp
++++ b/rebuild/src/compiled/00/87/unattributed_ScalarDeletingDestructorCEventBaseDerived0087ff3_0087ff30.cpp
+@@ -1,37 +1,26 @@
+-// CEventBase_Derived_0087ff30::`scalar deleting destructor'(unsigned int) -- the list member at +0x8 cleared out of line (@ 0x00A01C10), the CEventBase vtable stored by the inlined base destructor, flag-tested delete
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087FF30, oracle length 39 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call Clear ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// Scalar deleting destructor of a CEventBase-derived class that adds one list member: the member's
+-// out-of-line destructor @ 0x00A01C10 runs, the inlined base destructor stores the base vtable
+-// (0x0124F2C4, rtti-vtables.tsv), and bit 0 of the flag argument selects the flag-tested operator
+-// delete @ 0x00BFE9BC. The manifest label is propagated across the family; the derived class
+-// is named by its base. One of 14 bodies of this shape.
+-class CBaseObject;
+-class CBaseObjectPointer;
++// Leaf: ??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z
++// NEntityEvents::CEventKillLocked::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor: the implicit
++//   ~CEventKillLocked destroys the PKiller member (CIntelligentPointer<const CThing>: ~CBaseIntelligentPointer, out of line @ 0x00A01C10), the inline empty
++//   ~CEventBase stores the CEventBase vtable (0x0124F2C4), then operator delete when bit 0 of the flags is set; returns this
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087FF30, 39 bytes (speed form).
++// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; call ~CBaseIntelligentPointer ; test byte ptr [esp+8],1 ; mov dword ptr [esi],offset CEventBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Identity (LF12_EVTGDEL_2): slot 0 of the CEventKillLocked vftable 0x01277CA8 (RTTI .?AVCEventKillLocked@NEntityEvents@@,
++//   rebuild/manifest/rtti-vtables-full.tsv; slot 1 GetType 0x0087FF10). Was the global CEventBase stand-in and its made-up derived model (row-local
++//   structs, which also defined global copies of the stand-in's vtable, destructor and deleting destructor, and strong made-up create / destroy
++//   scaffolding functions); only 0x0057A502 is the CEventBase deleting destructor itself.
++// Name: FableWin.pdb ??_GCEventKillLocked@NEntityEvents@@UAEPAXI@Z (0x028794F0, debug\combat_action_stealth.obj) + Ego_d ??_G (egod_carved_names.tsv);
++//   VC7.1 emits the body as ??_G with ??_E a weak alias (no array new in the unit), so the leaf is the defined ??_G (as 0x0057A502).
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE   // the intelligent pointer's copy constructor is out of line in retail (header opt-in)
++#define FABLE_RETAIL_CEVENTKILLLOCKED_CANONICAL_BASE   // the canonical five-slot CEventBase with its inline empty destructor (kit LF12_EVTGDEL_2)
++#include "engine/NEntityEvents_CEventKillLocked.h"
+ 
+-struct CEventBase {
+-    virtual ~CEventBase() { }
+-    unsigned char _body[0x4];
+-};
+-
+-struct CEventBase_Derived_0087ff30 : CEventBase {
+-    CBaseIntelligentPointer m_08;        // +0x8
+-};
+-
+-// Constructing the class emits its vtable (and with it the scalar deleting destructor); the
+-// delete-expression then calls it through the vtable.
+-CEventBase_Derived_0087ff30* Create_CEventBase_Derived_0087ff30()
++// VC7.1 emits a class's vtable (and the deleting destructor it names) in every unit that constructs the class; this helper is that use, nothing
++//   more. It copies through the implicit (compiler-generated, inline) copy constructor, because the class's one declared constructor is out of
++//   line (its own row). File-local: the landed scaffolding defined its made-up create / destroy functions strongly.
++namespace {
++void* MakeOne(const NEntityEvents::CEventKillLocked& event)
+ {
+-    return new CEventBase_Derived_0087ff30;
++    return new NEntityEvents::CEventKillLocked(event);
++}
+ }
+-
+-void Destroy_CEventBase_Derived_0087ff30(CEventBase_Derived_0087ff30* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
