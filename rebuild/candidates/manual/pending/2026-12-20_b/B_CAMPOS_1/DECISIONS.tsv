@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+00988320	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z	pdb	Ego_r.pdb + FableWin.pdb ?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z; body stores CameraPos (+0x380, 3 floats) and UPDATE_FLAG_CAMERA_POS (8) (engine/CShaderRenderManager.h); caller CEngineCamera::RefreshD3DTransforms 0x00B2FC50 passes the camera's WorldPosition	B

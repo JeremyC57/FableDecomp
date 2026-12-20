@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SetFogColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z	00988320	00b2fc50	respell_batch B_CAMPOS_1: every binder of this spelling is respelt (00b2fc50)
+add	?SetCameraPos@CShaderRenderManager@@QAEXABVC3DVector@@@Z	00988320	00988320	respell_batch B_CAMPOS_1: the PDB spelling, bound by 00988320
