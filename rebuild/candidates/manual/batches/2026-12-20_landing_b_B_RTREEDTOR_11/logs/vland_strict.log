@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00b96b60   WARN STANDIN_LEAF ??1?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@QAE@XZ (catalog CRetailTree_erase00b95ee0::~CRetailTree_erase00b95ee0; names another function)
+00b96b60   RELOCATION_MATCH PASS   ~CRetailTree_erase00b95ee0
+00b97170   WARN STANDIN_LEAF ??1?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAE@XZ (catalog CRetailTree_erase00b95ee0::~CRetailTree_erase00b95ee0; names another function)
+00b97170   RELOCATION_MATCH PASS   ~CRetailTree_erase00b95ee0
+
+WINS: 2
+  00b96b60 RELOCATION_MATCH CRetailTree_erase00b95ee0::??1?$_Rb_tree@W4EEngineRenderLayer@@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@U?$_Select1st@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@U?$less@W4EEngineRenderLayer@@@3@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@3@@std@@QAE@XZ
+  00b97170 RELOCATION_MATCH CRetailTree_erase00b95ee0::??1?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAE@XZ
