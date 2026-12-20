@@ -821,3 +821,115 @@ Trial: 0x00C098C0 as `template PKCTRKeyedList<CListItem, unsigned long, &CListIt
   (+0x00C4D520/0x00C4D5F0 AllocateSw2D/Sw3DVoice + g_audioConfig HAND retirement), CODASNP_1 (with 0x00C43EC0 retype + DATA_ADDEND),
   CODAREL_1. Every self respell ships with every exact-spelling binder (EXTRA_RULES 1562c422d7): run tools/curbind_rev.py first.
 - Tools added: tools/cursym.py, tools/curbind_rev.py, w/coda/sdksel.py (COMDAT selection), sdkdis.py SDKOBJ= filter.
+
+## CX1j (Opus, tenth producer) took over 2026-12-20 ~15:15 (container restart; census final_refresh25 running)
+- wt_cx1 cleaned, synced to 0da6dfa284; gate dir CX1_CODALISTCD_1 removed; regate started 15:18 (kits/codalistcd_g3.out).
+- CODALISTCD exact-binder check (curbind at 0da6dfa284, clean tree): all exact-HEAD-spelling binders are kit rows. Exe-based xrefs
+  (new tools/xrefs.py: rel32 calls + abs32 refs mapped to row starts, cache-independent) agree; 0xC33395's call is in an unlanded gap
+  function (0x00C33390). head_pairs miss ∩ kit = empty; hpcheck (new tools/hpcheck.py ADDR...: current-sha entry + '#' line) all ok.
+- SALVT survey: hpcheck MISS 00c3f970 00c3ebb0 (asked main for priority census pass, + 00c3cd00). ??1CScriptDefinitionManager@@QAE@XZ is
+  the self of 00c331a0, 00c3cec0, 00c3f380 (3 addresses) -> respelling 00c3f380 is a collision clear.
+- SDK (CODAApi Release): ~CSalPlatform has NO COMDAT (inlined into ??_GCSalPlatform 43 any); ??1CSalContext any (SalContext 115 /
+  SalPlatform 54); slots 1,4-7 @CSalContext any; ??0CSalContext IAE nodup; Release@CSalContext MAE nodup; Release@CSalPlatform UAE nodup;
+  CSalPlatform Create*Voice MAE nodup; ??0CSalPlatform QAE nodup. CSalHw CodeView slots: ~, Create, Release, SetCaps, Create2DVoice,
+  Create3DVoice, CreateReverb, SetHeadroom, EAXSet, EAXGet, ProcessStart, ProcessEnd. CSalOutputConfig (8 bytes): no header anywhere ->
+  asked main (new header vs opt-in). Plan: header-only precursor CX1_CODASALVTHDR_1 (CSalPlatform.h + CSalOpenAL.h opt-ins).
+- 15:5x main committed engine/CSalOutputConfig.h (ed973e9b1e; from hdr/CSalOutputConfig.h). Census full refresh STOPPED by main (restart after
+  B's last kit); priority passes on request (done: 00c3f970 00c3ebb0 00c3cd00 01215260 01215120).
+- CX1_CODASALVTHDR_1 assembled (codex_review/kits/CX1_CODASALVTHDR_1, copied from CODALISTCDHDR_1 skeleton; stage = proot_sv headers;
+  tools/hdrkit_files.sh KIT REV regenerates FILES.tsv + logs/edits.patch). Opt-ins: CSalPlatform.h FABLE_RETAIL_CSALCONTEXT_VTABLE,
+  CSalOpenAL.h FABLE_RETAIL_CSALHW_VIRTUALS (needs CSALOPENAL_CREATE_VOICE too). NOT gated yet (wt_cx1 busy with CODALISTCD regate).
+  Gate by hand: echo <tip> > kitwork/CX1_CODASALVTHDR_1/BASE; clean+sync wt_cx1; gate_slot gd_gate.sh; scrub log -> logs/land_check.log; fix
+  "Gated at BASE" in README.
+- CX1_CODASALVT_1 spec drafted (kits/CX1_CODASALVT_1: src 18 files, KIT 30 lines incl. funclet X_self lines, HAND.in 38, CATALOG_EDITS.in
+  (/EHsc for include rows + 00c3e520), OPTION_S.in 8, DESCRIPTIVE_ADD 18, LEFT_ADD 2 (00c4d340, 00c3e330->AllocateHw2DVoice)). Probes
+  (tools/cc.sh against proot_sv, odiff): every leaf reloc-only; tools/comdatx.py: copies identical across 4 vtable units once 00c3e520
+  has /EHsc. Build needs: CODALISTCD_1 landed, HDR landed, census entries at that HEAD (ask main). VT_ACCEPT + logs/vt_*.expected after
+  the first build (no RTTI). Expect funclet table-line handling like CODALISTCD (TABLE_ADD / LEFT_DROP / RESIDUAL_OK). Remove the
+  CODALISTCD NOHOME booking ??_GCAudioPlatform addr:00c3e380 if the gate complains (copy no longer emitted).
+- Gotchas: CSalPlatform.h includers need FABLE_RETAIL_CCODAOBJECTLIST_API (or PASS22 / SETERROR) else CCodaObject is defined twice
+  (CCodaContext.h vs CodaEnvironment.h). CSalMixer.h needs FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23, which needs CodaPlatformDesc.h
+  first. Do NOT use PASS22_CCODACONTEXT_CREATE in 00c3e580 (adds CCodaObjectBase operator delete[]; retail's empty-array path calls
+  ::operator delete 0x00BFE9BC). VC7.1 vtables reference ??_E as a weak alias of ??_G: harmless.
+- CODASNP_1 survey (exe xrefs): 0x00C436C0 (HEAD self ?Reset@CAudioObject@@QAEXXZ) is called by 00c437c0 FlushQueue / 00c43810 ReleaseQueue
+  (already CCodaSource rows; call Reset through a reinterpret_cast local CAudioObject -> become plain SetNotPlaying() calls), 00c43e20
+  (CAudioObject::SetBuffer, row-local model, binds the EXACT spelling -> must join under the exact-binder rule: needs a SetBuffer port
+  onto CCodaSource or a ruling), 00c43ec0 (CreateQueue; ?Cleanup@CMarkedBufferOwner) and 00c44170 (Release; CODAREL). Census passes
+  done by main for 00c437c0 00c43810 00c43e20 00c43ec0 00c44170 00c359e0 00c3cf40 00c41060 00c3dfd0.
+- CODAALLOC_1 survey: 00c4d240 (self ?CreatePooledEvent@CRenderLayerWin32..) <- 00c4d440 / 00c4d4b0 (selves ?ApplySlotA/B@CRenderLayerWin32@@QAEJJJ@Z,
+  bind it as ?UpdateSlot@CRenderLayerWin32..); 00c4d440 <- 00c3e330 (after SALVT: AllocateHw2DVoice), 00c43b30; 00c4d4b0 <- 00c43b30;
+  00c4d520 <- 00c43b30, 00c449c0; 00c4d5f0 <- 00c41060 (binds the exact SDK ?AllocateSw3DVoice: cleared by the respell), 00c43b30.
+- 0x007ADD50: LF15_RTREEDTOR_5 not landed yet (only _2/_3 in the log) -> wait.
+- CODAALLOC_1 drafted (kits/CX1_CODAALLOC_1/src: 00c4d240 AllocateVoice, 00c4d440 Hw2D, 00c4d4b0 Hw3D, 00c4d520 Sw2D, 00c4d5f0 Sw3D), all
+  relocation-only vs retail on proot_sv (HDR now also carries FABLE_RETAIL_CSALCONTEXT_ALLOCATE: SAL_VOICETYPE + allocator declarations).
+  Sw rows need a local `CCodaObjectList& voices = m_Sw2DVoices;` (retail computes the list address first). Spec files not written yet.
+- CODAALLOC_1 spec written (KIT 5, HAND.in 19, DATA_ADDEND.tsv 3 (g_slotStateA/B, g_sharedSlotState -> g_SalCaps), DESCRIPTIVE_ADD 5,
+  LEFT_ADD 5 (00c43b30 x4, 00c449c0: CVoiceManager spellings, CAudioObject-model LEFT (b))); row headers written.
+- CODASNP_1 started: src/00c436c0.cpp matches (reloc-only) on proot_sv with a NEW CCodaSource.h opt-in FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING
+  (private SetNotPlaying decl + SDK inline accessors IsMixing / IsVoiceOwned = `(bool)(m_ffStatus & 0x200 / 0x20000)`, the CODAApiDbg COMDAT
+  shape; the `!= 0` form gives `test ch,2` and fails). Edited only in proot_sv's CCodaSource.h (not in the HDR kit): CODASNP carries
+  it itself (no include rows) unless 4b says otherwise. Scope: 00c436c0 + exact binders 00c437c0, 00c43810, 00c43e20 (SetBuffer port
+  onto CCodaSource: the exact-binder rule supersedes the old LEFT (b) for it), + 00c43ec0 retype (DATA_ADDEND CODA.m_pSal) per plan.
+- 17:18 CX1_CODASALVTHDR_1 GATES_PASS at ad98352e96 (gated in a temporary second worktree $S/wt_cx1b by main's grant via tools/gate_b.sh;
+  worktree removed after). 4b 104 includers, 0 differ. Reported. Includes the ALLOCATE opt-in for CODAALLOC_1.
+- CODALISTCD_1 regate STOPPED on main's request (census refresh final_refresh26 running; re-gate after main posts FINAL_OK:
+  `bash tools/regate.sh CX1_CODALISTCD_1`, wt_cx1 cleaned, gate dir removed). Exact-binder check clean at 0da6dfa284.
+- Ruling asked: CODASNP_1 scope (a) = 00c436c0 + 00c437c0 + 00c43810 + 00c43e20 SetBuffer port + 00c43d30 CanPlayBuffer + 00c43ec0 retype.
+- CODASNP_1 APPROVED at 7 rows (main): 00c436c0, 00c437c0, 00c43810, 00c43e20 SetBuffer, 00c43d30 ?CanPlayBuffer@CCodaSource@@AAE_NPAVCSalBuffer@@@Z
+  (SDK name only), 00c43f80 QueueBuffer binder-only retype (plain CanPlayBuffer, no cast), 00c43ec0 retype + DATA_ADDEND (evidence:
+  SDK symbol + landed ?CODA binding 0x0143BB58). Conditions: no casts; CODAREF_1 LEFT(b) lines on 00c43e20 (?Release@/?AddRef@CSoundBuffer)
+  must retire; descriptive lines basis sdk + SDK diff counts for SetBuffer / CanPlayBuffer; header-only precursor if a funclet/thin row
+  includes an edited parent. LEFT: 00c35990 (?SetSource@CAudioObject), 00c35d50 (?SetTarget@CMarkedBufferOwner_00c43810; it binds
+  00c43810 as ?ReleaseQueue@CCodaSource = unchanged self, so no pull-in).
+- CODASNP_1 probe notes (kits/CX1_CODASNP_1/src/00c436c0.cpp done; proot_sv CCodaSource.h carries the draft opt-in
+  FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING: add `bool SetBuffer(CSalBuffer*)`? (check: SetBuffer is NOT declared in CCodaSource.h yet) and
+  private `bool CanPlayBuffer(CSalBuffer*)` to it). SetBuffer 0x00C43E20 vs SDK (170 bytes): same through CanPlayBuffer; retail passes the
+  bare buffer to IncRefCount / DecRefCount (CODAREF opt-in FABLE_RETAIL_CCODAREFCOUNTER_OBJECT + FABLE_RETAIL_CSALSW_UPDATE_PASS30 in
+  CSalBuffer.h; Use() needs FABLE_RETAIL_CSALBUFFER_USE_PORT30), and on a voice SetBuffer failure (voice slot 3) retail calls
+  CODA.GetSal().ReleaseVoice(m_pVoice); m_pVoice = 0 (SDK: DecRefCount + SetError). Body sketch = HEAD 00c43e20 text on CCodaSource members
+  (m_Queue.IsCreated() for [esi+5C], m_pBuffer +0x78, m_pVoice +0x50). CanPlayBuffer 0x00C43D30 vs SDK (176 bytes): only vtable-slot
+  diffs (voice slot 4 +0x10 IsSoftware-ish, source slot 1 Is3D +4); SDK inlines CanPlayRemote (voice IsHardware/IsSoftware test, then
+  g_SalCaps.HW3DVoice/HW2DVoice.ffCaps vs m_ffCaps) and IsFilter (= IsStereoFilter() || ptr +0x24 || ptr +0x28 in release layout);
+  GetDesc call = ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ at 0x00C3C4A0 (self there is the stand-in ?M@C_00c3c4a0: stays
+  unresolved, net 0 vs ?GetDesc@CSoundBuffer). SetError(-14) on CODA (C_ERR_BUFFERTYPE). Data: g_audioSystem / g_voiceCaps -> CODA /
+  g_SalCaps (same addresses 0x0143BB58 / 0x0139C988: HAND lines, not DATA_ADDEND, unless the field offset changes the addend).
+- 18:28 CX1_CODALISTCD_1 GATES_PASS at 4294e9d769 (regate after the census refill; 6b 264 s), reported. 8 rows, 1 move, net -2. Not yet
+  landed: when main says so, prune its 20 addresses from CX1.txt except 00c4d000 00c3e2a0 00c4d1f0 + funclets (SALVT re-owns them).
+- NEXT (CX1j or successor): when CODALISTCD_1 + CODASALVTHDR_1 have landed: copy kits/CX1_CODASALVT_1 spec (src 18, KIT, HAND.in,
+  CATALOG_EDITS.in, OPTION_S.in, DESCRIPTIVE_ADD, LEFT_ADD) -> clean+sync wt_cx1 -> `setsid nohup bash tools/bg.sh CX1_CODASALVT_1 >
+  kits/codasalvt_b1.out &`. bg.sh will stop at NOT_GATED on unruled LEFT lines; read OUT/LEFT.tsv, then add VT_ACCEPT.tsv (+ logs/vt_<a>.expected
+  copied from the gate's vt_<a>.txt, CODALISTCD form) for every object with a vftable, TABLE_ADD/LEFT_DROP/RESIDUAL_OK for funclet table
+  lines (CODALISTCD form), README notes (META.json: title/group/header/evidence/notes/renamed/cleared_n/body/link; copy CODALISTCD META
+  shape), then regate. hpcheck all kit rows + binders first (tools/hpcheck.py). Then CODAALLOC_1 (same flow), then CODASNP_1 (7 rows,
+  approved; header opt-in in the kit unless a funclet/thin row includes an edited parent -> precursor), then CODAREL_1.
+- CODASNP_1: src/00c43e20.cpp (SetBuffer) MATCHES reloc-only on proot_sv (opt-in now also declares public SetBuffer(CSalBuffer*) and private
+  CanPlayBuffer(CSalBuffer*)); it binds ?IncRefCount / ?DecRefCount@CCodaRefCounter (exact selves of 00c3c5d0 / 00c3c5f0), so CODAREF_1's
+  two LEFT (b) lines on 00c43e20 retire. CanPlayBuffer 0x00C43D30 still to write: needs SDK inline ?IsRemote@CSalBufferBase@@QBE_NXZ
+  (`(bool)(m_ffStatus & 4)`, CODAApiDbg COMDAT; release m_ffStatus at +0x2C) -> a CSalBuffer.h opt-in too; IsFilter (SDK: IsStereoFilter()
+  || two pointers at release +0x24 / +0x28; check what the header's m_LPFilter / m_EQFilter are at those offsets); voice IsSoftware slot 4.
+  Still to write: 00c437c0 / 00c43810 (replace the cast call with SetNotPlaying()), 00c43f80 retype (CanPlayBuffer), 00c43ec0 retype.
+  The proot_sv CCodaSource.h draft opt-in is the source for the kit's header edit (diff proot_sv vs tip).
+
+## CX1j resume point (2026-12-20 ~19:55, context nearly full; hand-back)
+- Landed this session: CX1_CODASALVTHDR_1 (a18802f287), CX1_CODALISTCD_1 (b5f19df312); main committed engine/CSalOutputConfig.h (ed973e9b1e).
+  CX1.txt pruned of CODALISTCD's own addresses; it holds the SALVT(+ALLOC) rows + funclets (35 lines).
+- CX1_CODASALVT_1 = SALVT + ALLOC merged (main ruling (A), 23 rows; CODAALLOC_1 name retired; kits/CX1_CODASALVT_1 is the merged spec,
+  kits/CX1_CODASALVT_1.18rows the old 18-row spec, kits/CX1_CODAALLOC_1.merged_into_SALVT the old ALLOC spec). Why merged: the 18-row kit's
+  regrade stopped 29/30 on 0x00C3E330 strict leaf (reloc_identity RELOC_NAME: ?AllocateHw2DVoice -> 00c4d440 labelled ApplySlotA).
+- BLOCKER (merged build 19:44 at 5b3d3816b8): 21 of 23 rows proven; 0x00C4D440 / 0x00C4D4B0 fail in respell_batch ("objeq_rename and leafeq
+  fail") because their data relocations change spelling AND addend (?g_slotStateA@@3JA 0x0139C98C / ?g_slotStateB@@3JA 0x0139C9A4 /
+  ?g_sharedSlotState@@3JA 0x0139CA10 -> ?g_SalCaps@@3U_CCAPS@@A 0x0139C988 +4 / +0x1C / +0x88). respell_batch has no DATA_ADDEND support; only
+  gate step 7d (leafeq --data-addend) has. Options for main: (i) a private respell_batch copy honouring DATA_ADDEND.tsv in its objeq/leafeq
+  check (patch back to main); (ii) stage the two rows like OWNERS_ADD (replace owners) with hand SELF/TABLE lines and let 7d prove them;
+  (iii) anything else main rules. Without them, 0x00C3E330 fails strict again. Sources are proven reloc-only (kits/CX1_CODASALVT_1/src).
+- After the blocker: copy DATA_ADDEND.tsv into OUT (mk_cx1 does not), write VT_ACCEPT.tsv + logs/vt_<a>.expected from a first gate's vt_*.txt
+  (no RTTI on 0x012B5B80 / 0x012B5BC0), fix META.json evidence keys (finish_cx1 KeyError on every row without an evidence key: add
+  00c4d240 00c4d440 00c4d4b0 00c4d520 00c4d5f0), fill META renamed / cleared_n / link + the ALLOC README sections (main's list: SDK COMDAT
+  selections, slot table, slot-2 made-up name + descriptive line, DATA_ADDEND evidence = SDK symbol + ?CODA binding, ?g_audioConfig
+  retirement, LEFT (b) 0x00C43B30 / 0x00C449C0) and the net-unresolved number (must fall), hpcheck all rows + binders, then gate.
+  The funclet 0x012151C0 handling (TABLE_ADD delete / LEFT_DROP / RESIDUAL_OK) is in the spec.
+- Then CODASNP_1 (7 rows approved; 00c436c0 + 00c43e20 done on proot_sv; notes above), then CODAREL_1.
+- Tools added by CX1j: tools/hpcheck.py, tools/xrefs.py (exe call/abs32 xrefs -> row), tools/comdatx.py (COMDAT copies across objects),
+  tools/cc.sh (quick VC7.1 compile against proot_sv), tools/hdrkit_files.sh / hdrkit_files2.sh (header-only kit FILES + patch),
+  tools/gate_b.sh (gate in a second worktree; only with main's grant), jenv.sh (env + cd). proot_sv = tip + draft header opt-ins
+  (CSalPlatform.h / CSalOpenAL.h as landed, CCodaSource.h draft FABLE_RETAIL_CCODASOURCE_SETNOTPLAYING for CODASNP).
