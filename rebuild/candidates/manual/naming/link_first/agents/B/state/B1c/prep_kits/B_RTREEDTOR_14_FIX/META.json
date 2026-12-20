@@ -1,0 +1,26 @@
+{
+ "title": "The tree pair over callee 0x00A54240 belongs to multimap<CCharString, float> (C3DAnimationStats::TimingEvents), not map: its constructor 0x00A54E10 and destructor 0x00A54E50 take the FableWin multimap names, and the ~_Rb_tree twin 0x00A54950's basis says elimination (A batch-3 ruling (2) same-tree-container fix)",
+ "header": "none (uses the existing default-off FABLE_RETAIL_STLP_MULTIMAP_DTOR_DECL_ONLY of stlport/fable_map.h, B_RTREEDTOR_15)",
+ "basis": {
+  "00a54950": "best-evidence",
+  "00a54e10": "pdb",
+  "00a54e50": "pdb"
+ },
+ "evidence": {
+  "00a54950": "~_Rb_tree twin, self unchanged; placed by elimination (kept landed per ruling (2)); comment and descriptive basis reworded, container corrected to the multimap",
+  "00a54e10": "FableWin.pdb ??0?$multimap<CCharString,float> (one PDB set); Ego_r layout C3DAnimationStats::TimingEvents is multimap<CCharString,float>; no map<CCharString,float> in any PDB set or layout; was an auto-RE map label",
+  "00a54e50": "FableWin.pdb ??1?$multimap<CCharString,float> (one PDB set); directly follows the multimap ctor 0x00A54E10; the landed ~map spelling is in no PDB set"
+ },
+ "notes": [
+  "**Same-tree-container hit (A batch-3 ruling (2)).** B_RTREEDTOR_14 placed its pair 0x00A54950 (~_Rb_tree) / 0x00A54E50 (~map<CCharString, float>) by elimination, taking the container to be a map because 0x00A54E10 carried `??0?$map<CCharString, float>`. That spelling is an auto-RE label (auto-re-candidates.tsv; the row comment's 'proven' rests on the _M_erase seed only), not a PDB name. Every PDB source names a multimap over this tree and no map: fablewin_pdb_names has ??0 / ??1 / ??4 ?$multimap@VCCharString@@M... and multimap::insert; the Ego_r layout types C3DAnimationStats::TimingEvents as multimap<CCharString,float>; no PDB set or layout holds map<CCharString,float>. The tree's census members fit a multimap (insert_equal 0x00A54B50, _M_insert 0x00A546D0, _M_copy 0x00A547C0, ??4 0x00A54A90; no insert_unique or map::operator[]). Details: SAMECONTAINER.md (B1c).",
+  "**Rows.** 0x00A54E10: explicit instantiation of the shared stlport/fable_map.h multimap default constructor (was a row-local STLport copy instantiating map::map; the row leaves its local model for the shared header). 0x00A54E50: the multimap destructor through the existing default-off opt-in FABLE_RETAIL_STLP_MULTIMAP_DTOR_DECL_ONLY with the row's empty body, explicitly instantiated (the B_RTREEDTOR_15 form for 0x00AD6650). Map and multimap constructors / destructors are byte-identical, so the rows' bytes do not change; the names follow the PDB evidence. 0x00A54950: self unchanged (kit owner through a HAND identity line); row comment reworded.",
+  "**Names.** Both multimap spellings are in fablewin_pdb_names (grep -F exact): one PDB set, used as proven, no descriptive line (A log 2643); 0x00A54E50's descriptive line (for the old ~map spelling) is deleted. The placement doubt stays on the twin 0x00A54950's descriptive line, whose basis now names both addresses, the neighbours and the elimination (no positive witness; the multimap is the only container). None of the three PDB name sets holds a ??1?$_Rb_tree@ name.",
+  "**Binders.** Neither old spelling (??0?$map / ??1?$map <CCharString, float>) has a binder besides its own row (reloc_bindings; all three addresses are unreferenced in Fable.exe: no E8/E9, no dword), so the exact-binder rule (A 1562c422d7) adds no rows.",
+  "**Why two addresses (ICF, A log 2621; ICF_ADDENDUM.md).** Fable.exe was linked without identical-COMDAT folding (/DEBUG link, VC7.1 default /OPT:NOREF,NOICF); 0x00A54950 and 0x00A54E50 are byte-identical including both absolute call targets.",
+  "**Home changes:** none. **Out of band:** none. **Header changes:** none (existing opt-in only).",
+  "**Ownership.** Account B link-first (B_LIST group 1 neighbours; 0x00A54E10 in band, not on B_LIST, carried as part of the same container fix), producer B1c."
+ ],
+ "link_n": 2,
+ "link": "names corrected (wrong spelling, not a link break): 0x00A54E10 ??0?$map -> ??0?$multimap and 0x00A54E50 ??1?$map -> ??1?$multimap <CCharString, float> (FableWin); tracker moves to agree_pdb.",
+ "body": "0x00A54E10 and 0x00A54E50 become multimap<CCharString, float>'s constructor and destructor (FableWin names; Ego_r C3DAnimationStats::TimingEvents), replacing the auto-RE map spellings B_RTREEDTOR_14 relied on; the ~_Rb_tree twin 0x00A54950 keeps its name with an elimination basis, per A batch-3 ruling (2)."
+}
