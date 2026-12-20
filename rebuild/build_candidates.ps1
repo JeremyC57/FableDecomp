@@ -104104,7 +104104,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007ffd40'
-        Module = '_gapscan'
+        Module = 'CTCGatherPointBuilding'
         Source = '00/7f/gapscan_sub007ffd40_007ffd40.cpp'
         TestSource = '00/7f/gapscan_sub007ffd40_007ffd40_test.cpp'
         PassPattern = 'PASS_007ffd40'

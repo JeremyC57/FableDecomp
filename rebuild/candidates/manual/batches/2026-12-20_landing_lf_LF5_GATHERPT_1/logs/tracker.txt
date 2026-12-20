@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	007ffd40	standin	->	agree_pdb	1	?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z
+MOVE	0082d000	split_fixable	->	agree_pdb	1	?IsPointInside@CThingBuilding@@QBE_NABVC3DVector@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

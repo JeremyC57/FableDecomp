@@ -1,0 +1,1 @@
+NOTE	rebuild/src/compiled/00/7f/gapscan_sub007ffd40_007ffd40.cpp: new local class CTCGatherPointBuilding (no shared header)

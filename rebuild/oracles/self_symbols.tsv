@@ -11548,7 +11548,7 @@ address	symbol	status	leaf_given
 007fede0	?GetFreeActionPoint@CTCUserActionPointBase@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z	RELOCATION_MATCH	GetFreeActionPoint
 007fefa0	?CTCUserActionPointBase_scalar_deleting_destructor@@YIPAXPAUCTCUserActionPointBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007ff0c0	?IsActionPointIndexBlocked@CTCNamedUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z	RELOCATION_MATCH	IsActionPointIndexBlocked
-007ffd40	?Run@T@@QAEXXZ	RELOCATION_MATCH	vfunc_28
+007ffd40	?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z	RELOCATION_MATCH	?IsPointInside@CTCGatherPointBuilding@@MBE_NABVC3DVector@@@Z
 007ffd50	?vfunc_29@CTCGatherPointBuilding@@QAEXXZ	MATCH	vfunc_29
 007ffe80	?vfunc_1@CTCGatherPointRadialArea@@UAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	vfunc_1
 007ffeb0	?AddAsUser@CTCGatherPointBase@@QAE_NABVCThing@@@Z	RELOCATION_MATCH	AddAsUser

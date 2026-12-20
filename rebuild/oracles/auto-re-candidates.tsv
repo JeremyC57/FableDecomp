@@ -15784,7 +15784,7 @@ address	name	length	bytes
 007f75b0	CTCActivationReceptorCreatureGenerator::vfunc_29	5	e94b010000
 007f90a0	CTCAnimatingObject::OnInitialActivate	5	e98bfeffff
 007ffd30	CTCGatherPointBase::FrameUpdate	1	c3
-007ffd40	CTCGatherPointBuilding::vfunc_28	8	8b491ce9b8d20200
+007ffd40	CTCGatherPointBuilding::IsPointInside	8	8b491ce9b8d20200
 00810e60	NEntityEvents::CEventBase::GetLifeTime	6	a150553701c3
 00811ce0	NEntityEvents::CEventReceivedItem::GetType	6	b80a000000c3
 00811cf0	NEntityEvents::CEventSoldItem::GetType	6	b80c000000c3
