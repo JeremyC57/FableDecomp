@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+008d04e0	?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+008d0730	?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z
+008d29c0	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z	?Compare_00411570@@YIJPBD0@Z	?Compare@?$CBasicString@D@@KIJPBD0@Z

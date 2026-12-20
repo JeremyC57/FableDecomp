@@ -1,0 +1,4 @@
+address	leaf
+008d04e0	?MsgIsKilledBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d0730	?IsBeingCarriedBy@CGameScriptThing@@UBE_NABVCCharString@@@Z
+008d29c0	?MsgIsHitBySpecialAbilityFrom@CGameScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z
