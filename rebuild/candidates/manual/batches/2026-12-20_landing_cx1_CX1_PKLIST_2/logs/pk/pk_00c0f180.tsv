@@ -1,0 +1,5 @@
+# leaf ??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+NOHOME_EQ	NOHOME_EQ	00c09890	nohome	pickany	31	31	n	n	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+EQ	EQ	00c0f270	b,c	pickany	30	30	n	y	??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00c0f1c0   MATCH            PASS   Find
+00c0f1e0   MATCH            PASS   Remove
+00c152d0   MATCH            PASS   Find
+00c152f0   MATCH            PASS   Remove
+00c15380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c30b00   MATCH            PASS   Find
+00c30b20   MATCH            PASS   Remove
+00c30bb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00c0f1c0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@PBU2@@Z
+  00c0f1e0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z
+  00c152d0 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z
+  00c152f0 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  00c15380 RELOCATION_MATCH CVtable_012b2888::??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z
+  00c30b00 MATCH CTCCreatureNavigation::?Find@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@PBU2@@Z
+  00c30b20 MATCH CTCCreatureNavigation::?Remove@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z
+  00c30bb0 RELOCATION_MATCH CVtable_012b4c30::??_G?$PKCTRList@UCLoadMessage@@@@UAEPAXI@Z

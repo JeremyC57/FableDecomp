@@ -1,0 +1,27 @@
+orphan check: 24 symbols to census (--symbols)
+orphan check: 741 landed candidate objects
+orphan check: symbol cache 741 hits, 0 compiled ($S/orphan_cache)
+  ??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCTRList@VCEventScript@@@@QAE@PAVPKCContainer_00c17b70@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@UCDriver@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@UCLoadMessage@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCTRList@VCEventScript@@@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@UCLoadMessage@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@UCDriver@@@@UAEPAUCDriver@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@UCLoadMessage@@@@UAEPAUCLoadMessage@@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find@?$PKCTRList@VCEventScript@@@@UAEPAVCEventScript@@PBV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@UCDriver@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@UCLoadMessage@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@UCDriver@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@UCLoadMessage@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -5945,10 +5945,10 @@ address	name	length	bytes
 00c09be0	PKCTRList<CListItem>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c09c00	PKCTRList<CListItem>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
 00c09e80	CVtable_012b1c00::vfunc_8	21	568b7424088bc18b48048b115650ff52185ec20400
-00c0f1c0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
+00c0f1c0	PKCTRList<CDriver>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c0f2f0	CVtable_012b22c8::vfunc_8	21	568b7424088bc18b48048b115650ff52185ec20400
 00c0f3e0	CVtable_012b2308::vfunc_7	21	568b7424088bc18b48048b115650ff521c5ec20400
-00c152f0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
+00c152f0	PKCTRList<CEventScript>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
 00c16690	StoreSoundAllocator_00c16690	21	85c9890d60c93901750ac70560c9390134bb4301c3
 00c166b0	StoreSoundPhysicalAllocator_00c166b0	21	85c9890d64c93901750ac70564c9390134bb4301c3
 00c166d0	StoreSoundTempAllocator_00c166d0	21	85c9890d68c93901750ac70568c9390134bb4301c3
@@ -7805,7 +7805,7 @@ address	name	length	bytes
 00c13600	_global::ScalarDeletingDtor_00c13600	30	568bf1e8482f0100f644240801740956e8a7b3feff83c4048bc65ec20400
 00c14720	_global::ScalarDeletingDtor_00c14720	30	568bf1e8d8fffffff644240801740956e887a2feff83c4048bc65ec20400
 00c15090	_global::ScalarDeletingDtor_00c15090	30	568bf1e8786d0100f644240801740956e81799feff83c4048bc65ec20400
-00c15380	CVtable_012b2888::`scalar deleting destructor'	30	568bf1e8d8fdfffff644240801740956e82796feff83c4048bc65ec20400
+00c15380	PKCTRList<CEventScript>::`scalar deleting destructor'	30	568bf1e8d8fdfffff644240801740956e82796feff83c4048bc65ec20400
 00c15420	CVtable_012b2888::Slot17_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e88795feff83c4048bc65ec20400
 00c154d0	CVtable_012b2888::Slot19_ScalarDeletingDestructor	30	568bf1e8c8fffffff644240801740956e8d794feff83c4048bc65ec20400
 00c158e0	CVtable_012b2968::`scalar deleting destructor'	30	568bf1e888f8fffff644240801740956e8c790feff83c4048bc65ec20400
@@ -7888,7 +7888,7 @@ address	name	length	bytes
 00c303c0	CVtable_012b4b90::`scalar deleting destructor'	30	568bf1e838fffffff644240801740956e8e7e5fcff83c4048bc65ec20400
 00c303e0	CVtable_012b4bd8::`scalar deleting destructor'	30	568bf1e868fffffff644240801740956e8c7e5fcff83c4048bc65ec20400
 00c30a90	_global::ScalarDeletingDtor_00c30a90	30	568bf1e848fffffff644240801740956e817dffcff83c4048bc65ec20400
-00c30bb0	CVtable_012b4c30::`scalar deleting destructor'	30	568bf1e8f8fefffff644240801740956e8f7ddfcff83c4048bc65ec20400
+00c30bb0	PKCTRList<CLoadMessage>::`scalar deleting destructor'	30	568bf1e8f8fefffff644240801740956e8f7ddfcff83c4048bc65ec20400
 00c30db0	CVtable_012b4c78::`scalar deleting destructor'	30	568bf1e818fefffff644240801740956e8f7dbfcff83c4048bc65ec20400
 00c30e70	CVtable_012b4cc0::`scalar deleting destructor'	30	568bf1e8a8fffffff644240801740956e837dbfcff83c4048bc65ec20400
 00c32040	CLandscapeBackgroundPatch::`scalar_deleting_destructor'	30	568bf1e8b8fefffff644240801740956e867c9fcff83c4048bc65ec20400
@@ -11622,7 +11622,7 @@ address	name	length	bytes
 00c0a530	CVtable_012b1de0::`scalar deleting destructor'	30	568bf1e878f8fffff644240801740956e87744ffff83c4048bc65ec20400
 00c0ef10	_global::ScalarDeletingDtor_00c0ef10	30	568bf1e838f90000f644240801740956e897fafeff83c4048bc65ec20400
 00c0f160	PKCTRList<CBufferedSample>::`scalar deleting destructor'	30	568bf1e8c8fefffff644240801740956e847f8feff83c4048bc65ec20400
-00c0f270	CVtable_012b2288::`scalar deleting destructor'	30	568bf1e808fdfffff644240801740956e837f7feff83c4048bc65ec20400
+00c0f270	PKCTRList<CDriver>::`scalar deleting destructor'	30	568bf1e808fdfffff644240801740956e837f7feff83c4048bc65ec20400
 00c0f380	CVtable_012b22c8::`scalar deleting destructor'	30	568bf1e808fcfffff644240801740956e827f6feff83c4048bc65ec20400
 00c0fbc0	CVtable_012b23f0::`scalar deleting destructor'	30	568bf1e8b8fdfffff644240801740956e8e7edfeff83c4048bc65ec20400
 00c0fd10	CVtable_012b2440::`scalar deleting destructor'	30	568bf1e8b8f7fffff644240801740956e897ecfeff83c4048bc65ec20400
@@ -13290,7 +13290,7 @@ address	name	length	bytes
 00c0f0b0	PKCTRList<CBufferedSample>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c0f2d0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c151c0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
-00c152d0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
+00c152d0	PKCTRList<CEventScript>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c23570	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c23680	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c23790	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
@@ -13298,7 +13298,7 @@ address	name	length	bytes
 00c2ae50	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c2bff0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c2f700	PKCTRList<CEventRecord>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
-00c30b00	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
+00c30b00	PKCTRList<CLoadMessage>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c367e0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c46a10	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff521c5ec20400
 00c47750	PKCTRList<CAmbientChannel>::Find	21	568b7424088bc18b48048b115650ff521c5ec20400
@@ -13412,12 +13412,12 @@ address	name	length	bytes
 0066f600	CInputTypeMouseWheelMovementDownEvent::IsEventOfThisTypeInQueue	5	32c0c20c00
 00890040	CGameScriptInterface::SetEnvironmentThemeWeightAllInternals	67	8b4424045557508be9e862c6bbff8bc8e8bbd311008bf885ff7e23538b5c241456be010000008b4d048b491853576a0156e88a35e2ff4683fe047eea5e5b5f5dc20800
 00c0f0d0	PKCTRList<CBufferedSample>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
-00c0f1e0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
+00c0f1e0	PKCTRList<CDriver>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
 00c0f400	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
 00c151e0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
 00c236a0	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
 00c2f500	PKCTRList<SSampleHeader>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
-00c30b20	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
+00c30b20	PKCTRList<CLoadMessage>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
 00c3ad30	PKCTRList<SDriverIndexNode>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
 00c46a30	CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation	21	568b7424088bc18b48048b115650ff52185ec20400
 00c47660	PKCTRList<CAmbientTrigger>::Remove	21	568b7424088bc18b48048b115650ff52185ec20400
@@ -13597,7 +13597,7 @@ address	name	length	bytes
 00c09ea0	CVtable_012b1c00::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
 00c09ff0	CVtable_012b1c40::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c0f0f0	PKCTRList<CBufferedSample>::Add	21	568b7424088bc18b48048b115650ff52145ec20400
-00c0f200	CVtable_012b2288::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
+00c0f200	PKCTRList<CDriver>::Add	21	568b7424088bc18b48048b115650ff52145ec20400
 00c0f310	CVtable_012b22c8::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
 00c0f420	CVtable_012b2308::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
 00c0f640	CVtable_012b2350::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
@@ -13605,7 +13605,7 @@ address	name	length	bytes
 00c0fa40	CVtable_012b23f0::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c0fc70	CVtable_012b2440::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c15200	CVtable_012b2848::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
-00c15310	CVtable_012b2888::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
+00c15310	PKCTRList<CEventScript>::Add	21	568b7424088bc18b48048b115650ff52145ec20400
 00c155b0	CVtable_012b28d8::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c22fa0	PKCTRList<class_CUnprovenListItem_012b3a38>::Add	21	568b7424088bc18b48048b115650ff52145ec20400
 00c23080	CVtable_012b3860::FindByKey	21	568b7424088bc18b48048b115650ff52205ec20400
@@ -13639,7 +13639,7 @@ address	name	length	bytes
 00c2ff50	CVtable_012b4a70::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c300a0	CVtable_012b4ab8::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c301f0	CVtable_012b4b00::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
-00c30b40	CVtable_012b4c30::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
+00c30b40	PKCTRList<CLoadMessage>::Add	21	568b7424088bc18b48048b115650ff52145ec20400
 00c30d10	CVtable_012b4c78::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
 00c36820	CVtable_012b50f0::vfunc_9	21	568b7424088bc18b48048b115650ff52145ec20400
 00c369f0	CVtable_012b5138::vfunc_17	21	568b7424088bc18b48048b115650ff52205ec20400
@@ -13702,7 +13702,7 @@ address	name	length	bytes
 00c0a0f0	_global::SetMemberConst_00c0a0f0	7	c701901c2b01c3
 00c0a400	_global::SetMemberConst_00c0a400	7	c701901c2b01c3
 00c0e580	_global::SetMemberConst_00c0e580	7	c7011c222b01c3
-00c0ef80	_global::SetMemberConst_00c0ef80	7	c701b01a2b01c3
+00c0ef80	PKCTRList<CDriver>::~PKCTRList	7	c701b01a2b01c3
 00c0ef90	_global::SetMemberConst_00c0ef90	7	c701b01a2b01c3
 00c0efa0	_global::SetMemberConst_00c0efa0	7	c701b01a2b01c3
 00c0f000	_global::SetMemberConst_00c0f000	7	c70138222b01c3
@@ -13724,7 +13724,7 @@ address	name	length	bytes
 00c147d0	CFlagOverride::~CFlagOverride	7	c70128282b01c3
 00c15100	_global::SetMemberConst_00c15100	7	c70134282b01c3
 00c15150	_global::SetMemberConst_00c15150	7	c701b01a2b01c3
-00c15160	_global::SetMemberConst_00c15160	7	c701b01a2b01c3
+00c15160	PKCTRList<CEventScript>::~PKCTRList	7	c701b01a2b01c3
 00c15170	_global::SetMemberConst_00c15170	7	c701b01a2b01c3
 00c153f0	_global::SetMemberConst_00c153f0	7	c701901c2b01c3
 00c15440	_global::SetMemberConst_00c15440	7	c701b01a2b01c3
@@ -13815,7 +13815,7 @@ address	name	length	bytes
 00c2fe10	_global::SetMemberConst_00c2fe10	7	c701b01a2b01c3
 00c2fe70	_global::SetMemberConst_00c2fe70	7	c701901c2b01c3
 00c30a40	_global::SetMemberConst_00c30a40	7	c701204c2b01c3
-00c30ab0	_global::SetMemberConst_00c30ab0	7	c701b01a2b01c3
+00c30ab0	PKCTRList<CLoadMessage>::~PKCTRList	7	c701b01a2b01c3
 00c30bd0	_global::SetMemberConst_00c30bd0	7	c701b01a2b01c3
 00c30c30	_global::SetMemberConst_00c30c30	7	c701901c2b01c3
 00c31d80	PKCAutoFile::PKCAutoFile	11	8bc18b4c24048908c20400
@@ -17466,8 +17466,8 @@ address	name	length	bytes
 00c0a410	sub_00c0a410	17	8b5424048b49048b128b0189542404ff20
 00c0f090	PKCTRList<CBufferedSample>::MorphToArray	12	8bc18b48048b1150ff5208c3
 00c0f0a0	PKCTRList<CBufferedSample>::MorphToTree	12	8bc18b48048b1150ff520cc3
-00c0f1a0	sub_00c0f1a0	12	8bc18b48048b1150ff5208c3
-00c0f1b0	sub_00c0f1b0	12	8bc18b48048b1150ff520cc3
+00c0f1a0	PKCTRList<CDriver>::MorphToArray	12	8bc18b48048b1150ff5208c3
+00c0f1b0	PKCTRList<CDriver>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c0f2b0	sub_00c0f2b0	12	8bc18b48048b1150ff5208c3
 00c0f2c0	sub_00c0f2c0	12	8bc18b48048b1150ff520cc3
 00c0f3c0	sub_00c0f3c0	12	8bc18b48048b1150ff5208c3
@@ -17483,8 +17483,8 @@ address	name	length	bytes
 00c0fc90	sub_00c0fc90	22	8b4424048b40288b4c24082b4128f7d81bc040c20800
 00c151a0	sub_00c151a0	12	8bc18b48048b1150ff5208c3
 00c151b0	sub_00c151b0	12	8bc18b48048b1150ff520cc3
-00c152b0	sub_00c152b0	12	8bc18b48048b1150ff5208c3
-00c152c0	sub_00c152c0	12	8bc18b48048b1150ff520cc3
+00c152b0	PKCTRList<CEventScript>::MorphToArray	12	8bc18b48048b1150ff5208c3
+00c152c0	PKCTRList<CEventScript>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c15400	sub_00c15400	17	8b5424048b49048b128b0189542404ff20
 00c154b0	sub_00c154b0	17	8b5424048b49048b128b0189542404ff20
 00c155d0	sub_00c155d0	18	8b4c24048b54240833c03bca0f94c0c20800
@@ -17546,8 +17546,8 @@ address	name	length	bytes
 00c2ffb0	sub_00c2ffb0	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c300c0	sub_00c300c0	20	8b4424048b008b4c24082b01f7d81bc040c20800
 00c30100	sub_00c30100	20	8b4424048b008b4c24082b01f7d81bc040c20800
-00c30ae0	sub_00c30ae0	12	8bc18b48048b1150ff5208c3
-00c30af0	sub_00c30af0	12	8bc18b48048b1150ff520cc3
+00c30ae0	PKCTRList<CLoadMessage>::MorphToArray	12	8bc18b48048b1150ff5208c3
+00c30af0	PKCTRList<CLoadMessage>::MorphToTree	12	8bc18b48048b1150ff520cc3
 00c30c40	sub_00c30c40	17	8b5424048b49048b128b0189542404ff20
 00c30d30	sub_00c30d30	18	8b4c24048b54240833c03bca0f94c0c20800
 00c35440	CVirtualPlayer::Release	8	c7410800000000c3
@@ -58907,3 +58907,6 @@ address	name	length	bytes
 00c2f5b0	PKCTRList<SDriverRecord>::PKCTRList	18	8bc18b4c2404c700d8492b01894804c20400
 00c2f6c0	PKCTRList<CEventRecord>::PKCTRList	18	8bc18b4c2404c700184a2b01894804c20400
 00c0f070	PKCTRList<CBufferedSample>::PKCTRList	18	8bc18b4c2404c70048222b01894804c20400
+00c0f180	PKCTRList<CDriver>::PKCTRList	18	8bc18b4c2404c70088222b01894804c20400
+00c15290	PKCTRList<CEventScript>::PKCTRList	18	8bc18b4c2404c70088282b01894804c20400
+00c30ac0	PKCTRList<CLoadMessage>::PKCTRList	18	8bc18b4c2404c700304c2b01894804c20400

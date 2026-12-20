@@ -1,15 +1,12 @@
-class CLandscapeBackgroundPatch { public:
-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-    void* vftable;
-};
+// PKCTRList<CEventScript>::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of libpk's typed list front over CEventScript (vtable 0x012B2888 slot 4): runs ~PKCTRList<CEventScript> (0x00C15160) and frees the object when bit 0 of the flags is set
+// Leaf: ??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C15380, 30 bytes. Default flags (no /EHsc).
+// It is the deleting destructor VC7.1 generates for the shared libpk/PKCTRList.h template instance (the explicit instantiation emits the
+// class's vtable and with it this function; the destructor is declared out of line (overlay FABLE_RETAIL_PKCTRLIST_DTOR), as retail calls it),
+// as the landed PKCTRList<CListItem> row 0x00C09E00.
+#define FABLE_RETAIL_PKCTRLIST_DTOR
+#include "libpk/PKCTRList.h"
 
-void __fastcall CLandscapeBackgroundPatch_dtor_00c15160(CLandscapeBackgroundPatch* self);
-void operator delete(void*);
+class CEventScript;              // the item type of this list instance (as the landed PKCTRList<CEventScript>::GetFirst 0x00C15330)
 
-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
-{
-    CLandscapeBackgroundPatch_dtor_00c15160(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
-}
+template class PKCTRList<CEventScript>;

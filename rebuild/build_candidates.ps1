@@ -416945,6 +416945,27 @@ $catalog = @(
         TestSource = '00/c0/PKCTRListCBufferedSample_PKCTRList_00c0f070_test.cpp'
         PassPattern = '00c0f070_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c0f180'
+        Module = 'PKCTRList<CDriver>'
+        Source = '00/c0/PKCTRListCDriver_PKCTRList_00c0f180.cpp'
+        TestSource = '00/c0/PKCTRListCDriver_PKCTRList_00c0f180_test.cpp'
+        PassPattern = '00c0f180_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c15290'
+        Module = 'PKCTRList<CEventScript>'
+        Source = '00/c1/PKCTRListCEventScript_PKCTRList_00c15290.cpp'
+        TestSource = '00/c1/PKCTRListCEventScript_PKCTRList_00c15290_test.cpp'
+        PassPattern = '00c15290_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c30ac0'
+        Module = 'PKCTRList<CLoadMessage>'
+        Source = '00/c3/PKCTRListCLoadMessage_PKCTRList_00c30ac0.cpp'
+        TestSource = '00/c3/PKCTRListCLoadMessage_PKCTRList_00c30ac0_test.cpp'
+        PassPattern = '00c30ac0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

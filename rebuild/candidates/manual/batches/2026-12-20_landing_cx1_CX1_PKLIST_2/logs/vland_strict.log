@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00c0f180   RELOCATION_MATCH PASS   PKCTRList
+00c15290   RELOCATION_MATCH PASS   PKCTRList
+00c30ac0   RELOCATION_MATCH PASS   PKCTRList
+00c0ef80   RELOCATION_MATCH PASS   ~PKCTRList
+00c0f1a0   MATCH            PASS   MorphToArray
+00c0f1b0   MATCH            PASS   MorphToTree
+00c0f200   MATCH            PASS   Add
+00c0f270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c15160   RELOCATION_MATCH PASS   ~PKCTRList
+00c152b0   MATCH            PASS   MorphToArray
+00c152c0   MATCH            PASS   MorphToTree
+00c15310   MATCH            PASS   Add
+00c30ab0   RELOCATION_MATCH PASS   ~PKCTRList
+00c30ae0   MATCH            PASS   MorphToArray
+00c30af0   MATCH            PASS   MorphToTree
+00c30b40   MATCH            PASS   Add
+
+WINS: 16
+  00c0f180 RELOCATION_MATCH PKCTRList<CDriver>::??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c15290 RELOCATION_MATCH PKCTRList<CEventScript>::??0?$PKCTRList@VCEventScript@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c30ac0 RELOCATION_MATCH PKCTRList<CLoadMessage>::??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+  00c0ef80 RELOCATION_MATCH _global::??1?$PKCTRList@UCDriver@@@@UAE@XZ
+  00c0f1a0 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCDriver@@@@UAEXXZ
+  00c0f1b0 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCDriver@@@@UAEXXZ
+  00c0f200 MATCH CVtable_012b2288::?Add@?$PKCTRList@UCDriver@@@@UAEXPAUCDriver@@@Z
+  00c0f270 RELOCATION_MATCH CVtable_012b2288::??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z
+  00c15160 RELOCATION_MATCH _global::??1?$PKCTRList@VCEventScript@@@@UAE@XZ
+  00c152b0 MATCH _gapscan::?MorphToArray@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  00c152c0 MATCH _gapscan::?MorphToTree@?$PKCTRList@VCEventScript@@@@UAEXXZ
+  00c15310 MATCH CVtable_012b2888::?Add@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+  00c30ab0 RELOCATION_MATCH _global::??1?$PKCTRList@UCLoadMessage@@@@UAE@XZ
+  00c30ae0 MATCH _gapscan::?MorphToArray@?$PKCTRList@UCLoadMessage@@@@UAEXXZ
+  00c30af0 MATCH _gapscan::?MorphToTree@?$PKCTRList@UCLoadMessage@@@@UAEXXZ
+  00c30b40 MATCH CVtable_012b4c30::?Add@?$PKCTRList@UCLoadMessage@@@@UAEXPAUCLoadMessage@@@Z

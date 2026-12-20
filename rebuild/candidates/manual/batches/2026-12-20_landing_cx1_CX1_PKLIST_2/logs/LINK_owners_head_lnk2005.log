@@ -1,0 +1,14 @@
+00c0f1b0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f1a0.obj
+00c0f1e0.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c0f1c0.obj
+00c15160.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0ef80.obj
+00c152b0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f1a0.obj
+00c152c0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f1a0.obj
+00c152f0.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c0f1c0.obj
+00c15310.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c0f200.obj
+00c30ab0.obj : error LNK2005: "public: __thiscall T::~T(void)" (??1T@@QAE@XZ) already defined in 00c0ef80.obj
+00c30ae0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f1a0.obj
+00c30af0.obj : error LNK2005: "public: void __thiscall T::Run(void)" (?Run@T@@QAEXXZ) already defined in 00c0f1a0.obj
+00c30b00.obj : error LNK2005: "public: bool __thiscall T::IsNewDestinationGoingToResetNavigation(void *)" (?IsNewDestinationGoingToResetNavigation@T@@QAE_NPAX@Z) already defined in 00c152d0.obj
+00c30b20.obj : error LNK2005: "public: bool __thiscall CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(class C3DVector *)" (?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z) already defined in 00c0f1c0.obj
+00c30b40.obj : error LNK2005: "public: void __thiscall T::Run(int)" (?Run@T@@QAEXH@Z) already defined in 00c0f200.obj
+00c30bb0.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(class CLandscapeBackgroundPatch *,int,unsigned int)" (?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z) already defined in 00c15380.obj

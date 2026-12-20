@@ -1,23 +1,16 @@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-#include "engine/C3DVector.h"
+// PKCTRList<CEventScript>::Remove -- the list forwards to its container implementation (+4): container slot 6 (+0x18), the list itself first
+// Leaf: ?Remove@?$PKCTRList@VCEventScript@@@@UAEXPAVCEventScript@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C152F0.
+// Identity (descriptive; libpk has no PDB or RTTI): slot 8 of PKCTRList<CEventScript>'s abstract vtable 0x012B2888 (stored by its
+//   constructor 0x00C15290; slot 4 its deleting destructor 0x00C15380, slot 11 the landed GetFirst 0x00C15330). The member is the libpk/PKCTRList.h slot-8 forwarder (slot map
+//   there); body as the landed PKCTRList<CListItem> instance of the same member. Was a shared stand-in.
+#include "libpk/PKCTRList.h"
 
-struct INavTarget {
-    virtual bool slot0();
-    virtual bool slot1();
-    virtual bool slot2();
-    virtual bool slot3();
-    virtual bool slot4();
-    virtual bool slot5();
-    virtual bool Query(void* self, C3DVector* v); // slot6 -> [edx+0x18]
-};
+class CEventScript;              // the item type of this list instance (as the landed PKCTRList<CEventScript>::GetFirst 0x00C15330)
 
-class CTCCreatureNavigation { public:
-    void* field_0;
-    INavTarget* ParentThing;
-    bool IsNewDestinationGoingToResetNavigation(C3DVector* dest);
-};
-
-bool CTCCreatureNavigation::IsNewDestinationGoingToResetNavigation(C3DVector* dest)
+template<class T> void PKCTRList<T>::Remove(T* item)
 {
-    return ParentThing->Query(this, dest);
+    m_pImpl->Remove(this, item);
 }
+
+template void PKCTRList<CEventScript>::Remove(CEventScript* item);

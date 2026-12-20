@@ -1,0 +1,6 @@
+SAME	0x00C0F270 new self (pickany) v 0x00C0F180 (pickany): ??_G?$PKCTRList@UCDriver@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C15380 new self (pickany) v 0x00C15290 (pickany): ??_G?$PKCTRList@VCEventScript@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C30BB0 new self (pickany) v 0x00C30AC0 (pickany): ??_G?$PKCTRList@UCLoadMessage@@@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00C0F180 new self (pickany) v 0x00C0F270 (pickany): ??0?$PKCTRList@UCDriver@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00C15290 new self (pickany) v 0x00C15380 (pickany): ??0?$PKCTRList@VCEventScript@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00C30AC0 new self (pickany) v 0x00C30BB0 (pickany): ??0?$PKCTRList@UCLoadMessage@@@@QAE@PAVPKCContainer_00c17b70@@@Z [comdat_cmp IDENTICAL]

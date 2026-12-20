@@ -1,0 +1,24 @@
+00c0f180	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c0f180	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c0f180	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c15290	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c15290	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c15290	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c30ac0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c30ac0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c30ac0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c0ef80	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c0ef80	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c0f270	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c0f270	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c0f270	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c15160	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c15160	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c15380	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c15380	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c15380	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)
+00c30ab0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c30ab0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, reached)
+00c30bb0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c30bb0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c30bb0	??_GCTypedListBase@@UAEPAXI@Z	booked addr EQ (00c09890, unreached)

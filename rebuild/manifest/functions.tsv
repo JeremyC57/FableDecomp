@@ -58943,3 +58943,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2f5b0	PKCTRList<SDriverRecord>::PKCTRList	PKCTRList<SDriverRecord>	unknown	undefined	0		0			discovered	function_partition							
 00c2f6c0	PKCTRList<CEventRecord>::PKCTRList	PKCTRList<CEventRecord>	unknown	undefined	0		0			discovered	function_partition							
 00c0f070	PKCTRList<CBufferedSample>::PKCTRList	PKCTRList<CBufferedSample>	unknown	undefined	0		0			discovered	function_partition							
+00c0f180	PKCTRList<CDriver>::PKCTRList	PKCTRList<CDriver>	unknown	undefined	0		0			discovered	function_partition							
+00c15290	PKCTRList<CEventScript>::PKCTRList	PKCTRList<CEventScript>	unknown	undefined	0		0			discovered	function_partition							
+00c30ac0	PKCTRList<CLoadMessage>::PKCTRList	PKCTRList<CLoadMessage>	unknown	undefined	0		0			discovered	function_partition							
