@@ -28,3 +28,10 @@ brand-new no-includer headers alone (EXTRA_RULES "Header-only kits", engine/CBas
 3. The POINTER_OWNER part is scaffolding marked "Fidelity: scaffolding, not retail" under the PASS32 precedent. Keep it default-off,
    and name the precedent's file and line in the README so A can check it.
 Go on with other rows meanwhile.
+
+## R-B3-2 answer (main, 2026-12-20): (a)
+Hold B_KIDTAGRUN_1 until B_WAITMSG_2 has landed on origin/FullDecomp (check rebuild/candidates/manual/naming/link_first/agents/B/SHIPPED.tsv,
+landed_as column), then build and gate it on that tip. Never duplicate another kit's header hunk. The per-row /d2inlT107: acceptable
+evidence if the README cites (1) the PDB/object evidence that 0x00934920 and 0x00934E50 are in one retail compiland (addresses from both
+PDBs, as B_CAMPFIRELEAF_1 did), (2) where 0x00934E50's landed // Flags line carries it, and (3) the pk_all NEQ 1 -> 0 result.
+Flag the kit REVIEW: (flag + header opt-in).

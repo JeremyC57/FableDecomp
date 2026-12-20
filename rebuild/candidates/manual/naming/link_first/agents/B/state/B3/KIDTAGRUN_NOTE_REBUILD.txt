@@ -1,0 +1,11 @@
+B_KIDTAGRUN_1 (binder 0x00934920 for selves 0x00935040 / 0x0090E090; also rebinds 0x00934E50's template spelling).
+Waits for B_WAITMSG_2 on origin/FullDecomp (needs its CMessageEventFilters.h opt-in FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL).
+Rebuild: sync W, git apply full.patch (row 0x00934920 + CTCCreatureGroup.h STATGETINTERFACETYPE_INLINE opt-in), KIT.tsv/HAND.tsv here,
+rb.sh; then fix.py adds CATALOG_EDITS (0x00934920 CompilerFlags - -> /d2inlT107; source already has // Flags: /d2inlT107). README to write.
+Proof so far (a17 = final): RELOCATION_MATCH at /d2inlT107, pk_all NEQ 0 (HEAD 4); pa: 00935040 / 00934f20 / 00934e50 (its /d2inlT107) / 0090e090
+all selves' copies IDENTICAL (unreferenced Bind3<IsOfType,IsOriginatedByThing,..>::operator() copy differs from 0x0090E090's obj; not a self).
+HAND lines: old stand-in spellings -> template spellings for targets 00935040, 0090e090, 00934e50.
+Main R-B3-2 answer: (a). Trigger: SHIPPED.tsv (agents/B/SHIPPED.tsv, landed_as column) shows B_WAITMSG_2 landed on origin/FullDecomp.
+README must cite: (1) same compiland both PDBs: IsRunnable Ego_r 0x009580D0 / FableWin 0x02B674D0, FindMostRecentMessage<IsNot..> Ego_r 0x00958540 /
+FableWin 0x02B69940 (+ comparator 0x00958620/0x02B69C60, GetPBestThing 0x00958790/0x02B69710); (2) 0x00934E50's landed `// Flags: /d2inlT107`
+(rebuild/src/compiled/00/93/CMessageEventManager_FindMostRecentMessageCFilterBind3CMessageEventFi_00934e50.cpp line 4); (3) pk_all NEQ 1 -> 0. Flag REVIEW:.

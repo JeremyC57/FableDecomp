@@ -10,3 +10,11 @@ $S/p9_b3/k10/newheaders/ (no includers at HEAD; default-off parts guarded), then
 0x0093CDB0's local filter declaration -> the header; CThingCompare_Nearest.h gains OUTOFLINE_BODY; patch in k10/src/full.patch);
 (b) I fold both classes into existing headers as opt-ins (CThingFilter_HasTrackName into engine/CThingTrackNode.h, the state group into
 ...? no fitting header). Recommendation: (a). The kit is held until then; I go on with other rows.
+
+## R-B3-2 (B3c, 2026-12-20): B_KIDTAGRUN_1 (binder 0x00934920 of 0x00935040 / 0x0090E090) needs B_WAITMSG_2's CMessageEventFilters.h opt-in
+Case: the ported binder must not emit a pick-any copy of the IsOriginatedByThing ctor (strong home 0x006AF2B0, gate 6b), which needs
+FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINATED_CTOR_DECL, added by B_WAITMSG_2 (committed on B, not yet on origin/FullDecomp). Options: (a) hold
+B_KIDTAGRUN_1 until A lands B_WAITMSG_2, then build and gate (source ready: $S/p9_b3/k13, NOTE_REBUILD.txt); (b) carry the same opt-in text in
+this kit too (a duplicate hunk that conflicts at A's landing). Recommendation: (a). I go on with other rows and check the tip between units.
+The kit also adds one guarded default-off opt-in to engine/CTCCreatureGroup.h (inline StatGetInterfaceType) and a per-row /d2inlT107
+(CATALOG_EDITS; evidence: same retail object as 0x00934E50, which carries it; pk_all NEQ 1 -> 0 only with it).
