@@ -1,0 +1,4 @@
+?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z
+?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z
+?Reset@?$CCountedPointer@VC3DAnimationSequence@@@@QAEXPAVC3DAnimationSequence@@@Z
+?Reset@?$CCountedPointer@VC3DAnimationSequenceData@@@@QAEXPAVC3DAnimationSequenceData@@@Z

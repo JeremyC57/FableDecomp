@@ -3758,8 +3758,6 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ??0CSimpleMemoryPool@@QAE@KK@Z	00a5c570	00a4ee10
 ??_7C3DAnimation2@@6BC3DAnimationStats@@@	0129d548	00a4ee10
 ??_7C3DAnimation2@@6BCMovableResource@@@	0129d534	00a4ee10
-?Destroy_00a51190@@YIXPAX@Z	00a51190	00a52ce0
-?Destroy_00a511a0@@YIXPAX@Z	00a511a0	00a52d90
 ?Erase@CRetailTree_erase00a54240@@QAEXPAUnode@1@@Z	00a54240	00a54950
 ?Override_00a555c0@CMulti_00a555c0@@UAEXXZ	00a555c0	00a55400
 ?InsertionSort_00a5a860@@YIXPAUSElement4@@0USCompare@@@Z	00a5a860	00a5aba0
@@ -46238,3 +46236,5 @@ __real@40c90fdb	0128f608	00b4ac10
 ?OnActivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008d69f0	008d69f0
 ?OnDeactivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ	008d6aa0	008d6aa0
 ?DeleteData@?$CCountedPointer@VCAnimEntryLite@NAnimationEntryBodge@@@@SIXPAX@Z	0073cc90	0073cc90
+?DeleteData@?$CCountedPointer@VC3DAnimationSequence@@@@SIXPAX@Z	00a51190	00a51190
+?DeleteData@?$CCountedPointer@VC3DAnimationSequenceData@@@@SIXPAX@Z	00a511a0	00a511a0

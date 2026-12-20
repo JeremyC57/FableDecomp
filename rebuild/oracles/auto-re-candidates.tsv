@@ -26078,7 +26078,7 @@ address	name	length	bytes
 006409a0	_unattributed::FreeSelf_006409a0	8	51e816e05b0059c3
 0073cc90	CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>::DeleteData	8	51e8261d4c0059c3
 00834970	_unattributed::FreeSelf_00834970	8	51e846a03c0059c3
-00a511a0	_unattributed::FreeSelf_00a511a0	8	51e816d81a0059c3
+00a511a0	CCountedPointer<C3DAnimationSequenceData>::DeleteData	8	51e816d81a0059c3
 00a8cb70	CCountedPointer<C3DBone2>::DeleteData	8	51e8461e170059c3
 00658e90	CTCVillage::GetBestPatrolTaskForThing	16	8d415450ff742408e8b9690000c20400
 006590c4	CTCVillage::GetBestTorchTaskForThing	16	8d414c50ff742408e8636f0000c20400
@@ -26099,7 +26099,7 @@ address	name	length	bytes
 006400a0	_unattributed::FreeSelf_006400a0	8	51e816e95b0059c3
 00732330	CCountedPointer<CTCSpotLight::CSpotLightInfo>::DeleteData	8	51e886c64c0059c3
 009a6b90	_unattributed::FreeSelf_009a6b90	8	51e8267e250059c3
-00a51190	_unattributed::FreeSelf_00a51190	8	51e826d81a0059c3
+00a51190	CCountedPointer<C3DAnimationSequence>::DeleteData	8	51e826d81a0059c3
 009f2dc0	CSurface::Unlock	10	8b41048b0850ff5138c3
 00a63120	CVertexBufferWin32::DoUnlock	10	8b41048b0850ff5130c3
 00a67410	CVolume::Unlock	10	8b41048b0850ff5128c3

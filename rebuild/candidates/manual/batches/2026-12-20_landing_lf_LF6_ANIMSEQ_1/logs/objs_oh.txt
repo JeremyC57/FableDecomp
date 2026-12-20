@@ -1,0 +1,1 @@
+$S/land_lf_LF6_ANIMSEQ_1/own_head/00a51190.obj $S/land_lf_LF6_ANIMSEQ_1/own_head/00a511a0.obj $S/land_lf_LF6_ANIMSEQ_1/own_head/00a52ce0.obj $S/land_lf_LF6_ANIMSEQ_1/own_head/00a52d90.obj

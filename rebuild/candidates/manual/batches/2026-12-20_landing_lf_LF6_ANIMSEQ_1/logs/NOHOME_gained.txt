@@ -1,0 +1,4 @@
+00a52ce0	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00a52ce0	?ReleaseData@?$CCountedPointer@VC3DAnimationSequence@@@@QAEXXZ	listed: unbooked, unreached
+00a52d90	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z	listed: unbooked, unreached
+00a52d90	?ReleaseData@?$CCountedPointer@VC3DAnimationSequenceData@@@@QAEXXZ	listed: unbooked, unreached
