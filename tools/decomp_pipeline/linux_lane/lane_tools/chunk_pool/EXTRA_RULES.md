@@ -1203,3 +1203,27 @@ Conditions, per caller (all must hold, else the row stays held):
 Tools: a private respell_batch copy may accept a no-pair caller edit, only for rows in an explicit kit list (caller, symbol, home); its patch goes
 back to main. land_check.sh stays unmodified. The home is never made a strong specialization only to satisfy --decl. Pilot: LF6's six rows
 (0x0065E1DB, 0x0065E29D, 0x0041956C, 0x0065E198, 0x0065E2E0, 0x0056C880); scale after the pilot lands.
+
+## 2026-12-20 rulings during the link-first resume (coordinator and advisor)
+- **Alignment debt, ruling A (coordinator, LF4_DELDATA_1).** leafeq.py --retail-addr (R1c) cannot accept HEAD align 1 -> new align 16
+  (every address is a multiple of 1). A row that only carries an inherited `#pragma optimize("s")` keeps it, with an Inline-budget line
+  "kept from HEAD (alignment debt, R1c cannot prove 1->16)", and the kit README lists it as alignment debt. Follow-up (a gate change, advisor
+  review first): accept 1 -> 16 only with evidence of the row's own alignment (retail start 16-aligned and >=1 byte of 0xCC padding before it).
+  Trailing 0xCC after the function proves only the next function's alignment.
+- **R4b amendment (coordinator, LF6_CPCALL_1).** Condition 3 reads "only the copy, plus pick-any COMDATs that nothing but the copy referenced,
+  leave". Each departed helper is listed (caller, symbol, size), must be selection 2, and gate 6b must still show every remaining definer of the
+  helper spellings IDENTICAL to their homes. A strong helper, or one referenced elsewhere in the object, stops the kit.
+- **R4b via (advisor, LF6_STRIKE_1).** Condition 1 may be met through one intermediate copy. The caller's census names the home H1. The
+  caller's copy of H1 is comdat_cmp IDENTICAL to H1, relocation names included. H1's own census pair for the target spelling names the home H2.
+  The copy of H2 may then become a declaration under R4b conditions 2-5. One hop only. The same rule covers copies reached only through another
+  copy (0x008DB030 pilot, low priority).
+- **Identical-copy edits (advisor, LF6_ISALIVE_1).** A caller opt-in that makes its pick-any copies identical to the home (leaf unchanged) is an
+  ordinary edit. The proof is the unmodified gate's step 6b reading IDENTICAL against the landed home object; reloc-masked equality or a byte
+  check against Fable.exe is supporting evidence only.
+- **Fitted text pilot (advisor, CX1_CPTR_2, 0x0067FC10).** A speed-form CCountedPointer<T>::Reset whose ReleaseData home is size-form
+  (0x0044F3B2): an explicit instantiation emits a differing 53-byte ReleaseData copy that the leaf does not use. Accepting that copy is
+  rejected, because a link-first kit must not add a differing definer of a proven spelling. Allowed as a one-row pilot: a guarded, default-off
+  opt-in that writes the release inline in Reset (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_OWN_RELEASE). The comment and README say the text is
+  fitted and that retail most likely wrote the plain call. No other includer's object may change. Before a second use, the count of Resets with
+  this shape goes to main. A same-TU form with ReleaseData in size mode and Reset at speed is tried first; if both grade EQ it replaces the
+  fitted text.

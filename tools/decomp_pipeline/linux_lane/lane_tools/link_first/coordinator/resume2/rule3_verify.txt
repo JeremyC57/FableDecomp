@@ -1,0 +1,4 @@
+LF4_PICKANY_2 12-15 pickany-inline-scaffolding gated 7b698819c3
+LF1_HITLOCS_1 2 pickany-inline-scaffolding (2 copies identical) gated aa0e429534
+LF1_DISPFADE_1 7 pickany-inline-scaffolding (1 copy identical) gated aa0e429534
+LF1_EVTMGR_1 16-17 pickany-inline-scaffolding on header opt-in (4 copies identical) gated 1c7b4db096
