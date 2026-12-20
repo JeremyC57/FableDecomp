@@ -1,0 +1,24 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3e2a0	??1CAudioPlatform@@UAE@XZ	??1CSalContext@@UAE@XZ	?Shutdown@CAudioPlatform@@UAEXXZ	?Release@CSalContext@@MAEXXZ
+00c3e2a0	??1CAudioPlatform@@UAE@XZ	??1CSalContext@@UAE@XZ	??_7CAudioPlatform@@6B@	??_7CSalContext@@6B@
+00c3e2a0	??1CAudioPlatform@@UAE@XZ	??1CSalContext@@UAE@XZ	__ehhandler$??1CAudioPlatform@@UAE@XZ	__ehhandler$??1CSalContext@@UAE@XZ
+00c3e320	?Hook@T@@QAEXH@Z	?ReleaseBufferStream@CSalContext@@UAEXPAVCSalBuffer@@@Z
+00c3e330	_Forward	?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	_ForwardTarget_00c4d440	?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z
+00c3e340	?Get@T@@QAEHXZ	?CreateHw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+00c3e350	?Get@T@@QAEHXZ	?CreateHw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+00c3e360	?Get@T@@QAEHXZ	?CreateSw2DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+00c3e370	?Get@T@@QAEHXZ	?CreateSw3DVoice@CSalContext@@MAEPAVCSalVoice@@XZ
+00c3e380	?VecDel@T@@QAEPAXI@Z	??_GCSalContext@@UAEPAXI@Z	?Dtor_00c3e2a0@T@@QAEXXZ	??1CSalContext@@UAE@XZ
+00c3e520	??0CTeleportState_00c3e520@@QAE@XZ	??0CSalPlatform@@QAE@XZ	??0CAudioPlatform@@QAE@XZ	??0CSalContext@@IAE@XZ
+00c3e520	??0CTeleportState_00c3e520@@QAE@XZ	??0CSalPlatform@@QAE@XZ	??_7CTeleportState_00c3e520@@6B@	??_7CSalPlatform@@6B@
+00c3ebb0	?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ	?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ	__ehhandler$?Create_CObject_00c3ebb0_00c3ebb0@@YAPAUCObject_00c3ebb0_00c3ebb0@@XZ	__ehhandler$?CreateSw3DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+00c3f360	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalPlatform@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c3f380@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CSalPlatform@@UAE@XZ
+00c3f380	??1CScriptDefinitionManager@@QAE@XZ	??1CSalPlatform@@UAE@XZ	??1CScriptDefinitionManagerBase@N_00c3e2a0@@QAE@XZ	??1CSalContext@@UAE@XZ
+00c3f380	??1CScriptDefinitionManager@@QAE@XZ	??1CSalPlatform@@UAE@XZ	?Shutdown@CScriptDefinitionManager@@QAEXXZ	?Release@CSalPlatform@@UAEXXZ
+00c3f380	??1CScriptDefinitionManager@@QAE@XZ	??1CSalPlatform@@UAE@XZ	??_7CScriptDefinitionManager@@6B@	??_7CSalPlatform@@6B@
+00c3f380	??1CScriptDefinitionManager@@QAE@XZ	??1CSalPlatform@@UAE@XZ	__ehhandler$??1CScriptDefinitionManager@@QAE@XZ	__ehhandler$??1CSalPlatform@@UAE@XZ
+00c3f970	?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ	?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ	__ehhandler$?Create_CAIStateGroupBase_00c3f970@@YAPAUCAIStateGroupBase_00c3f970@@XZ	__ehhandler$?CreateSw2DVoice@CSalPlatform@@MAEPAVCSalVoice@@XZ
+00c4d000	??0CAudioPlatform@@QAE@XZ	??0CSalContext@@IAE@XZ	??_7CAudioPlatform@@6B@	??_7CSalContext@@6B@
+00c4d000	??0CAudioPlatform@@QAE@XZ	??0CSalContext@@IAE@XZ	__ehhandler$??0CAudioPlatform@@QAE@XZ	__ehhandler$??0CSalContext@@IAE@XZ
+00c4d440	?ApplySlotA@CRenderLayerWin32@@QAEJJJ@Z	?AllocateHw2DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	?UpdateSlot@CRenderLayerWin32@@QAEJJPAUSStateSlot@@PAJ1JJ@Z	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z
+00c4d4b0	?ApplySlotB@CRenderLayerWin32@@QAEJJJ@Z	?AllocateHw3DVoice@CSalContext@@QAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z	?UpdateSlot@CRenderLayerWin32@@QAEJJPAUSStateSlot@@PAJ1JJ@Z	?AllocateVoice@CSalContext@@AAEHPBVCCodaSource@@AAVCCodaObjectList@@AAH2W4SAL_VOICETYPE@@PAPAVCSalVoice@@@Z
