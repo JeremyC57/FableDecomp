@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00aedca0	?GetNoParticles@CParticleEmitter@@QAEJXZ	?GetNoParticles@CParticleEmitter@@QAEJXZ	?GetNoActiveParticles@CParticleSystem@@QAEJXZ	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+00aedcd0	?GetNoDecals@CParticleEmitter@@QAEJXZ	?GetNoDecals@CParticleEmitter@@QAEJXZ	?GetNoActiveDecals@CParticleSystem@@QAEJXZ	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ
+00af3f30	?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ
+00af3f70	?CParticleSystem_GetNoActiveDecals@@YIJPAUCParticleSystem@@@Z	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ

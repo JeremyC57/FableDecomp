@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00af3f30	B2	respell	X_self	self_other	?GetNoActiveParticles@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f30,00aedca0	
+00af3f70	B2	respell	X_self	self_other	?GetNoActiveDecals@CParticleSystem@NParticleEngine@@QBEJXZ	00af3f70,00aedcd0	
