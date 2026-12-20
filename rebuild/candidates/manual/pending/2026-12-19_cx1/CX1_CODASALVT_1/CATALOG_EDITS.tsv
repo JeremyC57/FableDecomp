@@ -1,0 +1,10 @@
+address	field	old	new
+00c3e320	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e330	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e340	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e350	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e360	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e370	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e380	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3f360	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c3e520	CompilerFlags	-	/O2 /Oy /W3 /EHsc
