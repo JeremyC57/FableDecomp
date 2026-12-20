@@ -1551,3 +1551,16 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
 - **plan5 RESERVED "CODEX C10_unknown_unverified" rows (coordinator, LF17 RTREECALLEE_2).** A row held only by that stale catalog bucket, and
   in no active list (cx1_list.tsv, CX1_owned.txt, any in-flight file but the producer's own), is released to link_first like the
   plan5/assign/parked rows; the README cites this line and the reserved.py hit.
+- **Template-instance twins split by their element run (advisor, LF18 PTRAITS_1).** A byte-identical CPersistTraits<T> (or similar) twin may
+  take another instance's spelling when two PDB sets name that instance and the twin sits in that element type's run. Since equal layouts make
+  the bytes prove nothing, the producer first: runs label_trust.py on both addresses and lists every byte-identical retail body (a third body,
+  or no run of its own for the kept twin, goes to main); gives the statuses of the run neighbours and walks the caller chain to a member Ego_r
+  types with that element; finds or generates the element header (gen_class_headers.py, sizeof, mangling test; main commits it alone). Linkage
+  follows the line-record source file, within the landed family's form (family-wide divergence logged). No descriptive line for a PDB name. Each
+  further family of the form gets its own note. Parallel adjacency to another tree's members is not a witness. File statics needing internal
+  linkage (@ilog@4) hold with the anonymous-namespace six unless a landed file-static precedent is shown.
+- **B batch 3 rulings (advisor).** (1) The positive-witness rule covers tree clear() pairs: an order taken from one bound pair whose bodies
+  sit in different units is not a witness; member-run-decided pairs land with the neighbours in the basis, others hold. (2) Landed tree-dtor
+  kits placed by elimination are not reverted; their ~_Rb_tree basis is reworded, and a same-tree-container hit gets a fix kit. (3) CX1_owned
+  addresses inside B's band that CX1 has not in flight (0x00B95F60, 0x0098C2F0) may be carried by B. (4) Kits that edit widely included headers
+  land last as one batch, followed by one census refresh; A-side kits stay ahead of B's.

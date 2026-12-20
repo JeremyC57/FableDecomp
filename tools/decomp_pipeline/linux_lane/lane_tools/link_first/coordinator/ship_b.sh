@@ -5,6 +5,7 @@ B=$W/rebuild/candidates/manual/naming/link_first/agents/B; KD=$B/kits/$K
 cd $W; git fetch -q origin FullDecomp; git merge-base --is-ancestor HEAD FETCH_HEAD && git checkout -q --detach FETCH_HEAD
 [ -d "$KD" ] || { echo "no B kit $KD"; exit 1; }
 G=tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit
+[ -e $KD/WITHDRAWN.md ] && { echo "REFUSED: $K is withdrawn by B (WITHDRAWN.md)"; exit 1; }
 cmp -s $KD/land_check.sh $G/land_check.stub.sh || cmp -s $KD/land_check.sh $G/land_check.sh || { echo "REFUSED: $K land_check.sh is not A's stub"; exit 1; }
 grep -q "_GATES_PASS" $KD/logs/land_check.log 2>/dev/null || { echo "REFUSED: no GATES_PASS in $K's log"; exit 1; }
 rows=$(cut -f1 $KD/FILES.tsv | grep -oiE '_[0-9a-f]{8}\.cpp$' | tr 'A-F' 'a-f' | sed 's/^_//; s/\.cpp$//' | sort -u); [ -n "$rows" ] || { echo "REFUSED: no rows parsed from $K's FILES.tsv"; exit 1; }
