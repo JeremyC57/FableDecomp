@@ -1,0 +1,4 @@
+address	field	old	new
+00919040	name	_global::IsThingAlive_00919040	IS_THING_ALIVE<CIntelligentPointer<CThingMarker> >
+009d1e70	name	_unattributed::CNamedHandle_009d1e70	CBankFileException::CBankFileException
+00a7faf0	name	SCountedRecord_00a7faf0::operator=	std::pair<long,CCountedPointer<CNavConnectorNode> >::operator=
