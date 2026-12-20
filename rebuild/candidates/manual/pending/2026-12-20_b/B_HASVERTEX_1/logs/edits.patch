@@ -1,0 +1,222 @@
+diff --git a/rebuild/include/engine/QuadricOptimiserTypes.h b/rebuild/include/engine/QuadricOptimiserTypes.h
+index adf42cbbe5..870e72b367 100644
+--- a/rebuild/include/engine/QuadricOptimiserTypes.h
++++ b/rebuild/include/engine/QuadricOptimiserTypes.h
+@@ -139,6 +139,13 @@ class CVertexPairContraction {public:
+  // (right after CleanUp 0x00C61090; retail 0x00AC8360 calls CleanUp 0x00AC7B00 first). Out of line in retail; declaration only.
+  bool IsIllegal();                                                                                  // 0x00AC8360
+ #endif
++#ifdef FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_HASVERTEX
++ // Opt-in (B3, rows 0x00AC7990 / 0x00AC7A90): Ego_r.pdb / FableWin.pdb ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z
++ // (0x00AC7990: is the index either end of a sub-contraction) and ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z
++ // (0x00AC7A90, its caller). Declarations only: both bodies are in the unit of row 0x00AC7990 (one retail compiland, Option S).
++ bool HasVertex(unsigned long index);                                                               // 0x00AC7990
++ bool ContainsAllVertices(const CIndexList& vertices);                                              // 0x00AC7A90
++#endif
+ };
+ class CContractionReference {public:
+  CCountedPointer<CVertexPairContraction> Contraction;unsigned long SubIndex;
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_ContainsAllVertices_00ac7a90.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_ContainsAllVertices_00ac7a90.cpp
+index 95ffcdfc4b..b598a6dcd1 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_ContainsAllVertices_00ac7a90.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_ContainsAllVertices_00ac7a90.cpp
+@@ -1,103 +1,10 @@
+-// QuadricOptimiserInternals::CVertexPairContraction::ContainsAllVertices(const CIndexList& vertices) -- true when every index in the list is one of this contraction's sub-contraction vertices
++// QuadricOptimiserInternals::CVertexPairContraction::ContainsAllVertices(const CIndexList& vertices) -- true when every index in the list
++//   is one of this contraction's sub-contraction vertices
+ // Leaf: ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC7A90, 104 bytes (`ret 4`, +8 int3 padding).
+-// Identity: FableWin.pdb ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z;
+-//          the callee 0x00AC7990 is ?HasVertex@CVertexPairContraction@...@@QAE_NK@Z (its body scans the 8-byte
+-//          CSubContraction {Index1, Index2} array at +4 for either index). The manifest labels ("NUISystem::
+-//          CList_SetDefaultChildTreeWalk", callee "CList::SetDefaultChild") are forge autonames; the neighbours
+-//          0x00AC7940 RemapIndex / 0x00AC7B00 CleanUp are the same class.
+-// Layout: CVertexPairContraction {Exists +0, Unsplit +1, SubContractions (CArray<CSubContraction>: Data +4, End +8)};
+-//          CIndexList {Indices: STLport set<unsigned long>, header-node pointer at +0}; tree node {colour +0, parent +4,
+-//          left +8, right +0xC, value +0x10}.
+-// Shape: STLport const-iterator walk from header->left to the header (cached in edi), the increment a static
+-//          `_M_increment(node)` returning the next node (an in-place member walk swaps eax/esi); the first
+-//          failed HasVertex returns false. Retail calls HasVertex with ecx never reloaded -- an LTCG convention (the callee
+-//          only reads ecx). The real HasVertex body sits above under `#pragma auto_inline(off)` so VC7.1 sees it keep ecx
+-//          (the accepted same-TU stand-in route, GOTCHAS wave 25 chunks 205-206).
+-struct CSubContraction {
+-    unsigned long Index1;                          // +0x00
+-    unsigned long Index2;                          // +0x04
+-};
+-template<class T> class CArray { public:
+-    T* m_pFirst;                                   // +0x00
+-    T* m_pLast;                                    // +0x04
+-    T* m_pEnd;                                     // +0x08
+-    unsigned long Size() const { return m_pLast - m_pFirst; }
+-    const T& operator[](unsigned long i) const { return m_pFirst[i]; }
+-};
+-struct SIndexNode {
+-    long          _M_color;                        // +0x00
+-    SIndexNode*   _M_parent;                       // +0x04
+-    SIndexNode*   _M_left;                         // +0x08
+-    SIndexNode*   _M_right;                        // +0x0C
+-    unsigned long _M_value_field;                  // +0x10
+-};
+-struct CIndexConstIterator {
+-    SIndexNode* _M_node;
+-    CIndexConstIterator(SIndexNode* node) : _M_node(node) { }
+-    const unsigned long& operator*() const { return _M_node->_M_value_field; }
+-    bool operator!=(const CIndexConstIterator& other) const { return _M_node != other._M_node; }
+-    static SIndexNode* _M_increment(SIndexNode* x)
+-    {
+-        if (x->_M_right != 0) {
+-            x = x->_M_right;
+-            while (x->_M_left != 0)
+-                x = x->_M_left;
+-        } else {
+-            SIndexNode* y = x->_M_parent;
+-            while (x == y->_M_right) {
+-                x = y;
+-                y = y->_M_parent;
+-            }
+-            if (x->_M_right != y)
+-                x = y;
+-        }
+-        return x;
+-    }
+-    CIndexConstIterator& operator++() { _M_node = _M_increment(_M_node); return *this; }
+-};
+-struct CIndexSet {                                 // STLport set<unsigned long>
+-    SIndexNode*   _M_header;                       // +0x00
+-    unsigned long _M_node_count;                   // +0x04
+-    CIndexConstIterator begin() const { return CIndexConstIterator(_M_header->_M_left); }
+-    CIndexConstIterator end() const { return CIndexConstIterator(_M_header); }
+-};
+-
+-namespace QuadricOptimiserInternals {
+-class CIndexList {
+-public:
+-    CIndexSet Indices;                             // +0x00
+-    CIndexConstIterator Begin() const { return Indices.begin(); }
+-    CIndexConstIterator End() const { return Indices.end(); }
+-};
+-
+-class CVertexPairContraction {
+-public:
+-    bool                     Exists;               // +0x00
+-    bool                     Unsplit;              // +0x01
+-    CArray<CSubContraction>  SubContractions;      // +0x04
+-    bool HasVertex(unsigned long index);           // 0x00AC7990
+-    bool ContainsAllVertices(const CIndexList& vertices);
+-};
+-
+-#pragma auto_inline(off)
+-// Same-TU body of HasVertex 0x00AC7990 (reconstructed from its bytes) so the caller can rely on its register use.
+-bool CVertexPairContraction::HasVertex(unsigned long index)
+-{
+-    for (unsigned long i = 0; i < SubContractions.Size(); ++i) {
+-        if (SubContractions[i].Index1 == index || SubContractions[i].Index2 == index)
+-            return true;
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+-
+-bool CVertexPairContraction::ContainsAllVertices(const CIndexList& vertices)
+-{
+-    for (CIndexConstIterator it = vertices.Begin(); it != vertices.End(); ++it) {
+-        if (!HasVertex(*it))
+-            return false;
+-    }
+-    return true;
+-}
+-}
+\ No newline at end of file
++// Identity: Ego_r.pdb / FableWin.pdb ?ContainsAllVertices@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NABVCIndexList@2@@Z; its
++//   callee 0x00AC7990 is ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z. The manifest labels are forge autonames.
++// TU: Option S, one retail compiland with HasVertex 0x00AC7990 (both PDBs list the two in one object; retail calls HasVertex with ecx
++//   never reloaded, which VC7.1 does only against a same-TU non-inline body). The body is in the owner row below; this row adds no code.
++//   Was a local model (CArray / set node / iterator stand-ins) that defined HasVertex strongly under `#pragma auto_inline(off)`.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp"
+diff --git a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp
+index 2eaa0a3f83..290dcb03de 100644
+--- a/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp
++++ b/rebuild/src/compiled/00/ac/QuadricOptimiserInternalsCVertexPairContraction_HasVertex_00ac7990.cpp
+@@ -1,29 +1,58 @@
+-// CPairList_00ac7990::Contains(void* item) -- true when any 8-byte pair of the vector at +4 holds the item in either slot
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC7990, length 72 bytes.
+-// Leaf: Contains
+-// The chunk label (CList::SetDefaultChild) is propagated. Shape: the index in edx compared unsigned against `size()` (re-read each iteration), the pair pointer stepped by 8 in eax, the item in esi, `ret 4`.
+-struct SPair_00ac7990 {                            // 8 bytes
+-    void* m_first;
+-    void* m_second;
+-};
+-struct CRetailVector_00ac7990 {
+-    SPair_00ac7990* m_first;
+-    SPair_00ac7990* m_last;
+-    SPair_00ac7990* m_end;
+-    unsigned long size() const { return m_last - m_first; }
+-};
++// QuadricOptimiserInternals::CVertexPairContraction::HasVertex(unsigned long index) -- true when the index is either end (Index1 / Index2)
++//   of any sub-contraction in SubContractions (the CArray<CSubContraction> at +4)
++// Leaf: ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC7990, length 72 bytes, thiscall `ret 4`. Shape: the index in edx compared unsigned
++//   against size() (re-read each iteration), the pair pointer stepped by 8 in eax, the item in esi.
++// Names: Ego_r.pdb / FableWin.pdb ?HasVertex@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NK@Z (the manifest label
++//   CList::SetDefaultChild is a propagated forge autoname).
++// Unit (Option S, one retail compiland): both PDBs list the QuadricOptimiser members in one object in this order (Ego_r 0x00C603D0
++//   RemapIndex, 0x00C60420 HasVertex, ..., 0x00C609F0 ContainsAllVertices; FableWin 0x034C1E80 / 0x034C1F10 / 0x034C1F90 / 0x034C2450
++//   CleanUp). Retail ContainsAllVertices 0x00AC7A90 calls HasVertex with ecx never reloaded: VC7.1 relies on the register use of a
++//   same-TU NON-inline body (a pick-any inline body, even compiled first, gives the ecx reload). So this file holds both bodies in retail
++//   order, HasVertex strong as in retail, and row 0x00AC7A90 is a thin row that includes it.
++// B3 (group 2 wrong binding): was ?Contains@CPairList_00ac7990@@QAE_NPAX@Z over a local model while 0x00AC7A90 defined the PDB spelling
++//   strongly in its own TU.
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27   // the _Rb_global<bool>::_M_increment copy as the size-built 0x004292C0
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
++#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
++#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
++#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_HASVERTEX
++#include <new>
++#include "stlport/fable_map.h"
++#include "engine/CArray.h"
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/QuadricOptimiserTypes.h"
+ 
+-struct CPairList_00ac7990 {
+-    long                   m_0;
+-    CRetailVector_00ac7990 m_pairs;                // +0x04
+-    bool Contains(void* item);
+-};
++namespace QuadricOptimiserInternals {
+ 
+-bool CPairList_00ac7990::Contains(void* item)
++// 0x00AC7990
++bool CVertexPairContraction::HasVertex(unsigned long index)
+ {
+-    for (unsigned long i = 0; i < m_pairs.size(); ++i) {
+-        if (m_pairs.m_first[i].m_first == item || m_pairs.m_first[i].m_second == item)
++    for (unsigned long i = 0; i < SubContractions.size(); ++i) {
++        if (SubContractions[i].Index1 == index || SubContractions[i].Index2 == index)
+             return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
++
++// 0x00AC7A90 (thin row QuadricOptimiserInternalsCVertexPairContraction_ContainsAllVertices_00ac7a90.cpp): the STLport set walk from
++//   Begin() to End(), the first index HasVertex rejects returns false.
++bool CVertexPairContraction::ContainsAllVertices(const CIndexList& vertices)
++{
++    for (std::set<unsigned long>::iterator it = vertices.Begin(); it != vertices.End(); ++it) {
++        if (!HasVertex(*it))
++            return false;
++    }
++    return true;
++}
++
++}
