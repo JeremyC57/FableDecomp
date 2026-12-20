@@ -1428,3 +1428,14 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
     reinterpret port), provided the CListenerState -> CCodaObject base is already evidenced in the header (SDK text or PDB); if the kit adds it,
     the README cites the SDK text.
   - Slice order: CODAREF, CODALISTHDR, CODALIST, CODAVOICE, CODAALLOC, CODASNP, CODAREL.
+- **CSalContext slot 2 name (advisor, CX1i CODAALLOC_1 evidence).** Slot 2 of 0x012B5B80 (0x00C3E330, pure forward to AllocateHw2DVoice,
+  called only from the fork branch of CCodaSource::AllocateVoice 0x00C43B30 for remote streaming buffers) takes the made-up name
+  `?AllocateHw2DStreamVoice@CSalContext@@UAEHPBVCCodaSource@@PAPAVCSalVoice@@@Z` (SDK Allocate<Kind>Voice style; Hw2D = forward target,
+  Stream = the IsStreaming test). Before building, the producer finishes the made-up-name search (retail strings near the fork branch, the FSE
+  manifest, any GameCODA SDK header text) and counts the definers / binders of the wrong vtable spellings ??_7CAudioPlatform@@6B@ and
+  ??_7CTeleportState_00c3e520@@6B@ (rows outside the kit -> last-definer rule, precursor first). 0x00C4D440 / 0x00C4D4B0 = AllocateHw2DVoice /
+  AllocateHw3DVoice and slot 1 = ReleaseBufferStream (SDK name + byte identity, descriptive lines basis sdk). Access letters copy the SDK's
+  mangled names (Release is M); slot 2 is U (called from outside the class). Slot 2's descriptive line states the call-site condition, no Win32
+  override and the tail-jump; format 0x40 is named from the SDK enum. Table identity rests on constructor vtable stores via VT_ACCEPT (no RTTI).
+  0x00C3E320 / 0x00C3E330 are pick-any homes; 6b must read every copy identical. 0x00C43B30 joins only if the net-unresolved cap needs it,
+  else a LEFT line names its kit.
