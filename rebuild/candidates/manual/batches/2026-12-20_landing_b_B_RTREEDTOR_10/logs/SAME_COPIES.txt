@@ -1,0 +1,8 @@
+SAME	0x00B2F1F0 new self (pickany) v 0x00B2CB40 (pickany): ??1?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU [comdat_cmp IDENTICAL]
+SAME	0x00B2F1F0 new self (pickany) v 0x00B2D1B0 (pickany): ??1?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU [comdat_cmp IDENTICAL]
+SAME	0x00B2F1F0 new self (pickany) v 0x00B2F4E0 (pickany): ??1?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU [comdat_cmp IDENTICAL]
+SAME	0x00B2F1F0 new self (pickany) v 0x00B2F520 (pickany): ??1?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU [comdat_cmp IDENTICAL]
+SAME	0x00B2F1F0 new self (pickany) v 0x00B2F5D0 (pickany): ??1?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU [comdat_cmp IDENTICAL]
+SAME	0x00B2F520 new self (pickany) v 0x00B2CB40 (pickany): ??1?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@ [comdat_cmp IDENTICAL]
+SAME	0x00B2F520 new self (pickany) v 0x00B2D1B0 (pickany): ??1?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@ [comdat_cmp IDENTICAL]
+SAME	0x00B2F520 new self (pickany) v 0x00B2F5D0 (pickany): ??1?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@ [comdat_cmp IDENTICAL]
