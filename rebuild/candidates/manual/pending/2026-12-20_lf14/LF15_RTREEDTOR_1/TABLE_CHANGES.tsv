@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?Erase@CRetailTree_erase005e8c00@@QAEXPAUnode@1@@Z	005e8c00	005e9030	respell_batch LF15_RTREEDTOR_1: every binder of this spelling is respelt (005e9030,005e9360)
+delete	?Erase@CRetailTree_erase00776aa0@@QAEXPAUnode@1@@Z	00776aa0	00777560	respell_batch LF15_RTREEDTOR_1: every binder of this spelling is respelt (00777560,00777a40)
+add	??1?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ	005e9030	005e9030	respell_batch LF15_RTREEDTOR_1: the PDB spelling, bound by 005e9030
+add	??1?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ	005e9360	005e9360	respell_batch LF15_RTREEDTOR_1: the PDB spelling, bound by 005e9360
+add	??1?$_Rb_tree@JU?$pair@$$CBJVCShopItem@@@std@@U?$_Select1st@U?$pair@$$CBJVCShopItem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@2@@std@@QAE@XZ	00777560	00777560	respell_batch LF15_RTREEDTOR_1: the PDB spelling, bound by 00777560
+add	??1?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAE@XZ	00777a40	00777a40	respell_batch LF15_RTREEDTOR_1: the PDB spelling, bound by 00777a40
