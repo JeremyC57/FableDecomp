@@ -436,6 +436,26 @@ public:
     float GammaNewProfile;                                               // +0xdc
     float HUDAlphaNewProfile;                                            // +0xe0
 #endif
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS
+    // LF1 opt-in (2026-12-19, rows 0x00548670 / 0x005486F0 themselves): FableWin.pdb ?GetAntialiasing@CUserProfileManager@@QBEKXZ (0x02276340)
+    // and ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ (0x02276450), out of line in retail (`mov al,[ecx+0Ch] ; test al,al ; je ;
+    // mov eax,[ecx+0F4h] / [ecx+128h] ; ret ; mov eax,[ecx+38h] / [ecx+74h] ; ret`), the UseNewProfileValues select of the GAMMA / VOLUME
+    // blocks. Retail offsets: Antialiasing +0x38 (Ego_r.pdb, before the first vector); ScreenAspectRatio +0x74 (Ego_r +0x7C, behind two
+    // 4-byte-smaller STLport vectors); AntialiasingNewProfile +0xF4 / ScreenAspectRatioNewProfile +0x128 (Ego_r +0xF8 / +0x12C, the -4 rule).
+    // Layout-only block: not combinable with the other layout opt-ins (own pads).
+    unsigned long GetAntialiasing() const;                               // 0x00548670
+    unsigned long GetScreenAspectRatio() const;                          // 0x005486F0
+    unsigned char _pad_vg_0x00[0xc];                                     // vptr, CBaseClass, ProfileName
+    bool UseNewProfileValues;                                            // +0x0c
+    unsigned char _pad_vg_0x0d[0x38 - 0xd];                              // SubtitlingEnabled .. DisplayDialogOnOptionsChanged
+    unsigned long Antialiasing;                                          // +0x38
+    unsigned char _pad_vg_0x3c[0x74 - 0x3c];                             // TextureDetail .. EffectsDetail
+    unsigned long ScreenAspectRatio;                                     // +0x74
+    unsigned char _pad_vg_0x78[0xf4 - 0x78];                             // NewProfileToUseWASD .. ShowingBuddyNamesNewProfile
+    unsigned long AntialiasingNewProfile;                                // +0xf4
+    unsigned char _pad_vg_0xf8[0x128 - 0xf8];                            // TextureDetailNewProfile .. EffectsDetailNewProfile
+    unsigned long ScreenAspectRatioNewProfile;                           // +0x128
+#endif
 };
 #if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING) && defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50)
 // (same park50 opt-in) Fidelity: scaffolding, not retail. Callers still see the body, and VC7.1 emits the inline as a pick-any COMDAT

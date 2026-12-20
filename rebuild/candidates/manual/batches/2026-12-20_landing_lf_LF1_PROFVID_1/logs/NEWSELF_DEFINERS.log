@@ -1,0 +1,5 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 124 landed candidate objects
+orphan check: symbol cache 124 hits, 0 compiled ($S/orphan_cache)
+  ?GetAntialiasing@CUserProfileManager@@QBEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ: 2 landed objects define or reference it, 2 not cleared

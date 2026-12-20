@@ -104,7 +104,7 @@ address	name	length	bytes
 004c7990	CThing::PeekDefinitionManager	9	a11c8a3b018b4020c3
 004c79d0	CThing::GetWorldMap	9	a11c8a3b018b4028c3
 008cff10	CGameScriptThing::GetAngleXY	4	d94140c3
-00548670	CEditControlCentre::PeekConnectedToTrackNode	18	8a410c84c074078b81f4000000c38b4138c3
+00548670	CUserProfileManager::GetAntialiasing	18	8a410c84c074078b81f4000000c38b4138c3
 007443f0	CTCPerceiveThing::IsUpdatingThisFrame	30	568bf1e87894d5ff250300008079054883c8fc402b4638f7d81bc0405ec3
 00b23360	CIEngine::GetPrimitiveDrawDistanceFactor	7	d905d8de2201c3
 00b23470	CIEngine::GetStaticMapUpdatePassCount	3	33c0c3
@@ -169,7 +169,7 @@ address	name	length	bytes
 006ceae0	CTCCreatureOpinionOfHero::ResetLastOpinionReactionFrame	18	568bf1e8887ffbffe883eddcff89460c5ec3
 00c38af0	CInstance::Stop	18	518d04245081c1d8000000e8f00e000059c3
 005486d0	CEditControlCentre::PeekConnectedToTrackNode	18	8a410c84c074078b8108010000c38b414cc3
-005486f0	CEditControlCentre::PeekConnectedToTrackNode	18	8a410c84c074078b8128010000c38b4174c3
+005486f0	CUserProfileManager::GetScreenAspectRatio	18	8a410c84c074078b8128010000c38b4174c3
 009acca0	CDefinitionManager::GetDefClassIndexFromGlobalIndex	19	8b81a40000008b4c24048b14888b4208c20400
 007331a0	CTCCombat::IsAbleToBeKnockedDown	20	8b4924e8683bf3ff8a889c00000084c90f95c0c3
 0049c780	CThingSearchTools::PeekTypeList	20	0fb64424048b49088b51048d04808d0482c20400

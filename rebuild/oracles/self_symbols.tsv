@@ -4695,10 +4695,10 @@ address	symbol	status	leaf_given
 00548610	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ
 00548630	?fn_00548630@@YIDPAD@Z	MATCH	IsCameraResetting
 00548650	?fn_00548650@@YIDPAD@Z	MATCH	IsCameraResetting
-00548670	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
+00548670	?GetAntialiasing@CUserProfileManager@@QBEKXZ	MATCH	?GetAntialiasing@CUserProfileManager@@QBEKXZ
 00548690	?IsCameraResetting@CUserProfileManager@@QBE_NXZ	MATCH	?IsCameraResetting@CUserProfileManager@@QBE_NXZ
 005486d0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PBVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
-005486f0	?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z	MATCH	PeekConnectedToTrackNode
+005486f0	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ	MATCH	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ
 00548710	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ	MATCH	?IsVerticalSyncEnabled@CUserProfileManager@@QBE_NXZ
 00548740	?IsShowingTargetingStatus@CUserProfileManager_Retail@@QAE_NXZ	MATCH	IsCameraResetting
 00548790	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GetValueFromProfile@CTextSlider@NUISystem@@MAEXXZ

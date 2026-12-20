@@ -1,0 +1,1 @@
+005486f0.obj : error LNK2005: "class CThingTrackNode * __fastcall CEditControlCentre_PeekConnectedToTrackNode(class CEditControlCentre *)" (?CEditControlCentre_PeekConnectedToTrackNode@@YIPAVCThingTrackNode@@PAVCEditControlCentre@@@Z) already defined in 00548670.obj

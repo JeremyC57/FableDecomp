@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_00548670_test.cpp: new local class CUserProfileManagerModel (no shared header)
+NOTE	rebuild/tests/00/54/CEditControlCentre_PeekConnectedToTrackNode_005486f0_test.cpp: new local class CUserProfileManagerModel (no shared header)

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00548670   MATCH            PASS   GetAntialiasing
+005486f0   MATCH            PASS   GetScreenAspectRatio
+
+WINS: 2
+  00548670 MATCH CEditControlCentre::?GetAntialiasing@CUserProfileManager@@QBEKXZ
+  005486f0 MATCH CEditControlCentre::?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ

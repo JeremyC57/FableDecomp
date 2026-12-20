@@ -1,32 +1,17 @@
-// CEditControlCentre::PeekConnectedToTrackNode @ 0x00548670
-// Retail: 8a410c 84c0 7407 8b81f4000000 c3 8b4138 c3
-//   mov  al, byte ptr [ecx+0x0c]
-//   test al, al
-//   je   .else
-//   mov  eax, [ecx+0xf4]   ; connected node
-//   ret
-// .else:
-//   mov  eax, [ecx+0x38]   ; default track node
-//   ret
-//
-// Modeled as __fastcall so the object pointer arrives in ecx (byte-identical
-// to __fastcall for a this-only accessor). VC7.1 / MSVC 2003, no C++11.
+// CUserProfileManager::GetAntialiasing() -- the profile's Antialiasing setting, or the pending new-profile copy while the options screen edits one
+// Leaf: ?GetAntialiasing@CUserProfileManager@@QBEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00548670: `mov al,[ecx+0Ch] ; test al,al ; je L ; mov eax,[ecx+f4h] ; ret ; L: mov eax,[ecx+38h] ; ret`.
+// Name evidence: FableWin.pdb 0x02276340 ?GetAntialiasing@CUserProfileManager@@QBEKXZ (one PDB). The field pair agrees with Ego_r.pdb
+//   struct_layouts (UseNewProfileValues +0x0C, Antialiasing / AntialiasingNewProfile, retail offsets per the header block). Its landed callers
+//   0x00548790 / 0x00548B50 (NUISystem::CTextSlider) already bind this spelling. Was the stand-in CEditControlCentre_PeekConnectedToTrackNode
+//   (a made-up name from a byte-identical manifest label).
+// Class: engine/CUserProfileManager.h opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS.
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEOGETTERS
+#include "engine/CUserProfileManager.h"
 
-class CThingTrackNode;
-
-// Layout: a byte flag at +0x0c selects which pointer field to return.
-class CEditControlCentre { public:
-    char _pad0[0x0c];               // 0x00 .. 0x0b
-    unsigned char use_connected;    // 0x0c  selector flag
-    char _pad1[0x38 - 0x0d];        // 0x0d .. 0x37
-    CThingTrackNode* default_node;  // 0x38
-    char _pad2[0xf4 - 0x3c];        // 0x3c .. 0xf3
-    CThingTrackNode* connected_node;// 0xf4
-};
-
-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
+unsigned long CUserProfileManager::GetAntialiasing() const
 {
-    if (self->use_connected)
-        return self->connected_node;
-    return self->default_node;
+    if (UseNewProfileValues)
+        return AntialiasingNewProfile;
+    return Antialiasing;
 }

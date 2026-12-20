@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00548670	split_fixable	->	agree_pdb	1	?GetAntialiasing@CUserProfileManager@@QBEKXZ
+MOVE	005486f0	split_fixable	->	agree_pdb	1	?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

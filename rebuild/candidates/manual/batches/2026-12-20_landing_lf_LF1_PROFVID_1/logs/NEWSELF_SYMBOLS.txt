@@ -1,0 +1,2 @@
+?GetAntialiasing@CUserProfileManager@@QBEKXZ
+?GetScreenAspectRatio@CUserProfileManager@@QBEKXZ
