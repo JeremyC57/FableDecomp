@@ -1,0 +1,9 @@
+old	new	address	note
+?push_back@?$list@VCBoast@CQuestManager@@U?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z	?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z	004ba550	the self (respell_batch)
+?push_back@?$list@PAVCTCBase@@@std@@QAEXABQAVCTCBase@@@Z	?push_back@?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXABQAVCTCBase@@@Z	004cc820	the self (respell_batch)
+?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z	?push_back@?$list@U?$pair@PBVCRegion@@PBV1@@std@@V?$allocator@U?$pair@PBVCRegion@@PBV1@@std@@@2@@std@@QAEXABU?$pair@PBVCRegion@@PBV1@@2@@Z	00617230	the self (respell_batch)
+?push_back@?$vector@_K@std@@QAEXAB_K@Z	?push_back@?$vector@_KV?$allocator@_K@std@@@std@@QAEXAB_K@Z	006181a0	the self (respell_batch)
+?_M_insert_overflow@?$vector@_K@std@@QAEXPA_KAB_KABU__true_type@2@I_N@Z	?_M_insert_overflow@?$vector@_KV?$allocator@_K@std@@@std@@IAEXPA_KAB_KABU__true_type@2@I_N@Z	006181a0	the call / reference to 0x00617370 (respell_batch)
+?push_back@?$list@PAVCReactionMatch@@@std@@QAEXABQAVCReactionMatch@@@Z	?push_back@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXABQAVCReactionMatch@@@Z	0067bcc0	the self (respell_batch)
+?push_back@?$list@VCAnimSet@@U?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z	?push_back@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXABVCAnimSet@@@Z	00711a10	the self (respell_batch)
+?push_back@?$list@VCCharString@@@std@@QAEXABVCCharString@@@Z	?push_back@?$list@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXABVCCharString@@@Z	0075f660	the self (respell_batch)
