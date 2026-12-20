@@ -12095,9 +12095,9 @@ address	symbol	status	leaf_given
 00833ba0	?OnLevelUnload@CThingAICreature@@UAEXXZ	RELOCATION_MATCH	?OnLevelUnload@CThingAICreature@@UAEXXZ
 00834530	?CombatStressTestDebug@?A0xb996a8a5@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	RELOCATION_MATCH	?CombatStressTestDebug@?A0x
 00834760	?WorldUpdate@CThingAICreature@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingAICreature@@UAE_NXZ
-00834970	?FreeSelf_00834970@CClass_00834970@@QAEXXZ	RELOCATION_MATCH	FreeSelf_00834970
+00834970	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z
 00834cd0	??_GCAnimFilterBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00834d30	?Reset@CCountedPointer_00834970@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00834d30	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z
 00835010	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 00835100	??0list_T_0x8_00835100@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00835100@std@@
 00835120	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00834970   RELOCATION_MATCH PASS   DeleteData
+00834d30   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00834970 RELOCATION_MATCH _unattributed::?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z
+  00834d30 RELOCATION_MATCH CCountedPointer<CThingAICreature::CRelationshipsInit>::?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z

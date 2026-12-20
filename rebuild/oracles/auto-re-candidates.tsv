@@ -26077,7 +26077,7 @@ address	name	length	bytes
 012115a8	_global::Unwind@012115a8	8	8d4dece930ea9fff
 006409a0	_unattributed::FreeSelf_006409a0	8	51e816e05b0059c3
 0073cc90	CCountedPointer<NAnimationEntryBodge::CAnimEntryLite>::DeleteData	8	51e8261d4c0059c3
-00834970	_unattributed::FreeSelf_00834970	8	51e846a03c0059c3
+00834970	CCountedPointer<CThingAICreature::CRelationshipsInit>::DeleteData	8	51e846a03c0059c3
 00a511a0	CCountedPointer<C3DAnimationSequenceData>::DeleteData	8	51e816d81a0059c3
 00a8cb70	CCountedPointer<C3DBone2>::DeleteData	8	51e8461e170059c3
 00658e90	CTCVillage::GetBestPatrolTaskForThing	16	8d415450ff742408e8b9690000c20400
