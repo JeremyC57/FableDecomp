@@ -1,0 +1,6 @@
+old	new	address	note
+??_GCBankStateBlock@@UAEPAXI@Z	??_GCGraphicBankStateBlock@@UAEPAXI@Z	00a00920	the self (respell_batch)
+??_GCBankStateBlock@@UAEPAXI@Z	??_GCShaderBankStateBlock@@UAEPAXI@Z	00a61f70	the self (respell_batch)
+?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	?UpdateDiskCacheTexture@CEngineSurfaceCompositionManager@@AAE_NAAVCCompositeSurfaceCache@@K_N@Z	00b2d330	the self (respell_batch)
+?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	?CreateNewBankMap@CEngineWorldMap@@AAEKABVCCharString@@@Z	00b3ff70	the self (respell_batch)
+??_GCBankStateBlock@@UAEPAXI@Z	??_GCStaticMapBankStateBlock@@UAEPAXI@Z	00b43b30	the self (respell_batch)
