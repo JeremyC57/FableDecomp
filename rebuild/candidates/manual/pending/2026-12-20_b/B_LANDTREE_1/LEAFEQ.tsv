@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00bf6130	?GetPatch@CLandscapeBackgroundTreeNode_Retail@@QAEPAUCLandscapeBackgroundSubNodeVirtuals@@XZ	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ
+00bf6160	?GetSplitBranch@CLandscapeBackgroundTreeNode_Retail@@QAEPAUCLandscapeBackgroundSubNodeVirtuals@@XZ	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ
+00bf7370	?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode_Retail@@QAEX_N@Z	?SetVisibilityFlagAndUpdateParentChain@CLandscapeBackgroundTreeNode@@QAEX_N@Z

@@ -1,0 +1,3 @@
+symbol	reason
+?Sizeof@CFrameData@@QAEJXZ	respell_batch: the text census greps `CFrameData::Sizeof`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FDBE0
+?StopLoading@CFrameData@@QAE_NXZ	respell_batch: the text census greps `CFrameData::StopLoading`, which also matches 1 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x009FDC20

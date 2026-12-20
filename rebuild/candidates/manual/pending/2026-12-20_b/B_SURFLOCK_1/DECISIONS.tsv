@@ -1,0 +1,2 @@
+address	new_symbol	basis	evidence	lane
+009f3520	?CopyToMemoryAutoUnswizzle@CSurface@@QAEXPAXJ@Z	pdb	Ego_r.pdb + FableWin.pdb (fablewin_obj_functions); the body copies the locked surface into the buffer; declared by the opt-in FABLE_RETAIL_CSURFACE_AUTOUNSWIZZLE on engine/CSurface.h, RELOCATION_MATCH; self respell of the landed row from the CSurface_Methods stand-in	C

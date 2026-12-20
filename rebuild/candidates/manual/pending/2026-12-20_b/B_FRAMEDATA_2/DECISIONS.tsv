@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+009fdbe0	?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ	pdb	Ego_r.pdb + FableWin.pdb ?Sizeof@CFrameData@CGraphicInfoFrame@@QBEKXZ; retail symbol map tier P1; the body is the header inline Sizeof (sizeof 0x44 + CGraphicFrame::Sizeof + LoadingManagedTexture +0x28), RELOCATION_MATCH; binder 0x009FE460 already calls this spelling; self respell of the landed row	B
+009fdc20	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	pdb	Ego_r.pdb + FableWin.pdb ?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ; retail symbol map 0x009FDC20 (score 0.85); FileData +0x30 / LoadingManagedTexture +0x28 on engine/CGraphicInfoFrame.h, RELOCATION_MATCH; self respell of the landed row rebuilt on the shared header	CODEX

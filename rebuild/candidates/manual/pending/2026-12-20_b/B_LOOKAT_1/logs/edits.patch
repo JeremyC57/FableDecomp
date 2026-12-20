@@ -1,0 +1,217 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearby2_AttackEnemy_0093dde0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearby2_AttackEnemy_0093dde0.cpp
+index c247dd65ed..b046d2a2e3 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearby2_AttackEnemy_0093dde0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupMeleeCombatNearby2_AttackEnemy_0093dde0.cpp
+@@ -16,20 +16,22 @@
+ // header flattens the base), PEnemy +0x14.
+ // Name fix (agentNF26, 2026-11-12): CThingCreatureBase::IsInMeleeAsAttacker 0x00662410 is ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
+ //   (Ego_r.pdb + FableWin.pdb; body GetCombatManager().IsAttacker(*this)); was IsRegisteredCombatant (in neither PDB).
++// Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
++//   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
++//   Its local intelligent pointer is the template CIntelligentPointer<const CThing> (the vtable spelling the table binds at 0x01237F1C), so the
++//   pick-any copy equals the home's; no placeholder v00 slots, so the virtual destructor is vftable slot 0 as in retail.
+ #include "fable_compiler.h"
+ class CThing;
+ 
+ class CBaseObject;
+ struct CBaseIntelligentPointer {                // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+     CThing* m_pItem;                            // +0x04
+     CBaseIntelligentPointer();                  // 0x00A01B10
+     virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+     void SetPItem(CBaseObject*a0);          // 0x00A01B90
+     CBaseObject* GetPItem() const;                   // 0x00A01B50
+ };
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-    virtual void v00();
++template<class T> struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     CIntelligentPointer() : CBaseIntelligentPointer() { }
+ };
+ 
+@@ -83,7 +85,7 @@ class CBrainOutput { public:
+     CCountedPointer_CCreatureActionBase PAction;          // +0x20
+     C3DVector                           MoveToPos;        // +0x28
+     C3DVector                           LookAtPos;        // +0x34
+-    CIntelligentPointer                 LookAtThing;      // +0x40
++    CIntelligentPointer<const CThing>   LookAtThing;      // +0x40
+     CBrainOutput()
+         : NavigationInput(), PAction(), LookAtThing()
+     {
+@@ -92,12 +94,12 @@ class CBrainOutput { public:
+         PAction.Reset(0);
+     }
+     ~CBrainOutput();                            // 0x006D60C0 (body below, this TU)
+-    void SetAsLookAtThing(const CThing* thing, long lookFlags)
++    void SetAsLookAtThing(const CThing& thing, long lookFlags)
+     {
+         Types |= 4;
+         {
+-            CIntelligentPointer pointer;
+-            pointer.SetPItem((CBaseObject*)thing);
++            CIntelligentPointer<const CThing> pointer;
++            pointer.SetPItem((CBaseObject*)&thing);
+             LookAtThing.SetPItem((CBaseObject*)(((CThing*)pointer.GetPItem())));
+         }
+         LookFlags = lookFlags;
+@@ -178,7 +180,7 @@ void CAIStateGroup_MeleeCombatNearby2::AttackEnemy()
+             return;
+         CBrainOutput output;
+         output.Types |= 0x20;
+-        output.SetAsLookAtThing(((CThing*)PEnemy.GetPItem()), 0x11);
++        output.SetAsLookAtThing(*((CThing*)PEnemy.GetPItem()), 0x11);
+         PBrain->SetOutput(output);
+         PBrain->SuspendSuspendableProcess();
+         if (IsStopping()) {
+diff --git a/rebuild/src/compiled/00/93/CBrainOutput_SetAsLookAtThing_0093e760.cpp b/rebuild/src/compiled/00/93/CBrainOutput_SetAsLookAtThing_0093e760.cpp
+index b72e90b6ac..64b78746b8 100644
+--- a/rebuild/src/compiled/00/93/CBrainOutput_SetAsLookAtThing_0093e760.cpp
++++ b/rebuild/src/compiled/00/93/CBrainOutput_SetAsLookAtThing_0093e760.cpp
+@@ -1,52 +1,26 @@
+-// CBrainOutput::SetAsLookAtThing(const CThing* thing, long lookFlags) -- add the look-at type, point LookAtThing at the thing through a temporary intelligent pointer, record the flags
++// Leaf: ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z
++// CBrainOutput::SetAsLookAtThing(const CThing& thing, long lookFlags) -- add the look-at type, point LookAtThing at the thing through a
++//   temporary intelligent pointer, record the flags.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0093E760, length 85 bytes.
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::SetPItem @ 0x00A01B90
+-// (x2), ::GetPItem @ 0x00A01B50, ::~CBaseIntelligentPointer @ 0x00A01C10 -- all on the 8-byte
+-// temporary in the frame (`sub esp,8`) and on LookAtThing (+0x40).
+-// Layout from Ego_r.pdb: Types +0 (bit 2 = look-at-thing), LookFlags +4, LookAtThing +0x40.
+-// Shape: `Types |= 4` is read/or/write; the temporary CIntelligentPointer is constructed (base
+-// call, then the derived vtable 0x01237F1C stored inline), set to the thing, and its item is
+-// copied into the member with SetPItem(GetPItem()); the temporary's destructor is the base
+-// destructor out of line (the derived class adds no store of its own) and runs BEFORE the
+-// LookFlags store: the temporary lives in a nested scope (a function-scope local would be
+-// destroyed after the store).
+-class CThing;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01237F1C
+-public:
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-
+-class CBrainOutput { public:
+-    unsigned long       Types;                  // +0x00
+-    long                LookFlags;              // +0x04
+-    unsigned char       _pad[0x38];             // +0x08..+0x3f
+-    CIntelligentPointer<const CThing> LookAtThing;            // +0x40
+-    void SetAsLookAtThing(const CThing* thing, long lookFlags);
+-};
+-
+-void CBrainOutput::SetAsLookAtThing(const CThing* thing, long lookFlags)
+-{
+-    Types |= 4;
+-    {
+-        CIntelligentPointer<const CThing> pointer;
+-        pointer.SetPItem(thing);
+-        LookAtThing.SetPItem(pointer.GetPItem());
+-    }
+-    LookFlags = lookFlags;
+-}
+\ No newline at end of file
++// Names: ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb ai_state_group_actions.obj + Ego_r.pdb; retail symbol map);
++//   the thing is a const reference. Was the local stand-in spelling ?SetAsLookAtThing@CBrainOutput@@QAEXPBVCThing@@J@Z (pointer), so the
++//   six callers that spell the PDB name (0x00955620, 0x00963A50, 0x0097D6F0, 0x0097E380, 0x0097E890, 0x0097EC00) resolved to 0x00972CC0's
++//   pick-any copy (link-first group 2).
++// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, ::SetPItem @ 0x00A01B90 (x2), ::GetPItem @ 0x00A01B50,
++//   ::~CBaseIntelligentPointer @ 0x00A01C10 -- all on the 8-byte temporary in the frame and on LookAtThing (+0x40).
++// Shape: the body is engine/campfire_types.h's inline (FABLE_RETAIL_CBRAINOUTPUT_INLINE; `Types |= 4`, the temporary
++//   CIntelligentPointer<const CThing> in a nested scope so its destructor runs before the LookFlags store). Other objects (0x00972CC0,
++//   0x0093DDE0) emit this as a pick-any COMDAT, so this row is its home in rule-3 form (b): the header's inline body, emitted here through
++//   an address-of helper (pick-any, comdat_cmp IDENTICAL to 0x00972CC0's copy). A strong definition here would collide (LNK2005).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
++#define FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
++#define FABLE_RETAIL_CBRAINOUTPUT_INLINE
++#include "engine/campfire_types.h"
++namespace {
++// Fidelity: scaffolding, not retail: the address of the header's inline SetAsLookAtThing, so this TU emits its pick-any COMDAT (the
++// home). Internal to this TU.
++typedef void (CBrainOutput::*SetAsLookAtThingPtr)(const CThing&, long);
++template<SetAsLookAtThingPtr F> struct CAddressOfSetAsLookAtThing { static SetAsLookAtThingPtr Get() { return F; } };
++template struct CAddressOfSetAsLookAtThing<&CBrainOutput::SetAsLookAtThing>;
++}
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp
+index f006fc01b5..f382c973cc 100644
+--- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFaceAndWait_0097dcb0.cpp
+@@ -16,6 +16,8 @@
+ // NF83 (round 7, q11020 binder): the stand-in CCountedPointer_CCreatureActionBase / SCountBlock (and its CountedDestroy declaration of
+ //   0x00668610) replaced by the shared engine/CCountedPointer.h CCountedPointer<CCreatureActionBase>: SetAsPerformAction calls the
+ //   out-of-line Reset(T*) 0x00668D90 (was a stand-in operator=(T*) at that address), the inline ctor release is the header ReleaseData.
++// Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
++//   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ class CThing { public:
+@@ -72,10 +74,10 @@ class CBrainOutput { public:
+     C3DVector                           MoveToPos;        // +0x28
+     C3DVector                           LookAtPos;        // +0x34
+     CIntelligentPointer<const CThing>   LookAtThing;      // +0x40
+-    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing* thing, long lookFlags)
++    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing& thing, long lookFlags)
+     {
+         Types |= 4;
+-        LookAtThing = CIntelligentPointer<const CThing>(thing);
++        LookAtThing = CIntelligentPointer<const CThing>(&thing);
+         LookFlags = lookFlags;
+     }
+     FABLE_FORCEINLINE void SetAsPerformAction(const CCreatureActionBase* action)
+@@ -123,7 +125,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFaceAndWait(const
+     while (PBrain->Creature->IsPerformingAnyAction() && !IsStopping() && IS_THING_ALIVE(target)
+            && (!stopWhenReplaced || id == PBrain->Creature->CurrentAction->GetActionID())) {
+         CBrainOutput look;
+-        look.SetAsLookAtThing(((CThing*)target.GetPItem()), 0x11);
++        look.SetAsLookAtThing(*((CThing*)target.GetPItem()), 0x11);
+         PBrain->SetOutput(look);
+         PBrain->SuspendSuspendableProcess();
+     }
+diff --git a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp
+index d14ee6eb44..538e11877e 100644
+--- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp
++++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionPerformActionTargetFace_0097df60.cpp
+@@ -14,6 +14,8 @@
+ //          SCountBlock for a non-null clone).
+ // Layout: the base follows engine/CAIStateGroupBase.h (PBrain +4), modelled locally so the member functions can be declared;
+ //          CBrainOutput per Ego_r.pdb / the landed 0x00835620 (Types +0, LookFlags +4, PAction +0x20, LookAtThing +0x40).
++// Name fix (B2 kit B_LOOKAT_1, 2026-12-20): the local CBrainOutput::SetAsLookAtThing takes `const CThing&`, the PDB spelling
++//   ?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z (FableWin.pdb + Ego_r.pdb) its home 0x0093E760 now defines; was the pointer stand-in.
+ #include "fable_compiler.h"
+ #include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+@@ -99,10 +101,10 @@ class CBrainOutput { public:
+     C3DVector                           MoveToPos;        // +0x28
+     C3DVector                           LookAtPos;        // +0x34
+     CIntelligentPointerConstThing       LookAtThing;      // +0x40
+-    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing* thing, long lookFlags)
++    FABLE_FORCEINLINE void SetAsLookAtThing(const CThing& thing, long lookFlags)
+     {
+         Types |= 4;
+-        LookAtThing = CIntelligentPointerConstThing(thing);
++        LookAtThing = CIntelligentPointerConstThing(&thing);
+         LookFlags = lookFlags;
+     }
+     FABLE_FORCEINLINE void SetAsPerformAction(const CCreatureActionBase* action)
+@@ -141,7 +143,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFace(const CCreat
+         return AI_ACTION_DONE;
+     {
+         CBrainOutput output;
+-        output.SetAsLookAtThing(((CThing*)target.GetPItem()), 0x23);
++        output.SetAsLookAtThing(*((CThing*)target.GetPItem()), 0x23);
+         output.SetAsPerformAction(&action);
+         PBrain->SetOutput(output);
+     }

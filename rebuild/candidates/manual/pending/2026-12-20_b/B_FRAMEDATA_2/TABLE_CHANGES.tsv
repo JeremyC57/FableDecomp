@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?StopLoading@CFrameData@CGraphicInfoFrame@@QAE_NXZ	009fdc20	009fdc20	respell_batch B_FRAMEDATA_2: the PDB spelling, bound by 009fdc20
