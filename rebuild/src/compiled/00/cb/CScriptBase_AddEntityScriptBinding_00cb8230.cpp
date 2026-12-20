@@ -1,5 +1,5 @@
 // CScriptBase::AddEntityScriptBinding(CEntityScriptBindingBase* binding) -- take ownership of an entity-script binding through a counted pointer and file it under its name in EntityScriptBindings
-// Leaf: AddEntityScriptBinding
+// Leaf: ?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB8230, length 189 bytes (`ret 4`).
 // PDB: ?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z.
 // Callees: the binding's virtual slot 0 (its name, by reference), operator new @ 0x00BFEA1A (the 12-byte count block),
@@ -15,8 +15,13 @@
 // destroyed with the re-read `--count; if (count == 0)` release and both words cleared) and Dirty = true -- as in the
 // landed C3DAnimFile::AddNamedChunk (Add must be __forceinline, else VC emits it out of line); the local counted
 // pointer's release keeps the block in esi.
+// Port (LF11 link-first, 2026-12-20): the local SCountBlock / CCountedPointer model (its deleter a made-up member
+//   ?DeleteData@CEntityScriptBindingBase@@QAEXXZ) retires onto engine/CCountedPointer.h; the count block now stores
+//   DeleteData<CEntityScriptBindingBase> under its PDB spelling (the landed row 0x00CB8D30). The vector push_back 0x00CBD310
+//   keeps its local spelling: that address is one body shared by several element types (C3DAnimFile::AddNamedChunk binds it too).
 #include "fable_compiler.h"
 #include <stddef.h>
+#include "engine/CCountedPointer.h"
 void* __cdecl operator new(size_t size);            // 0x00BFEA1A
 void __cdecl operator delete(void* block);          // 0x00BFE9BC
 
@@ -29,35 +34,6 @@ class CCharString { public:
 class CEntityScriptBindingBase {
 public:
     virtual const CCharString& GetName() const;     // slot 0
-    void DeleteData();                              // 0x00CB8D30 (CCountedPointer<CEntityScriptBindingBase>::DeleteData)
-};
-
-template <class T> struct SCountBlock {
-    long m_references;                              // +0x00
-    void (T::*m_pfnDestroy)();                      // +0x04
-    T*   m_pItem;                                   // +0x08
-    SCountBlock(T* item) : m_references(1), m_pfnDestroy(&T::DeleteData), m_pItem(item) { }
-};
-template <class T> class CCountedPointer { public:
-    T* Data;                                        // +0x00
-    SCountBlock<T>* Info;                           // +0x04
-    CCountedPointer(T* item) : Data(item), Info(new SCountBlock<T>(item)) { }
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info) ++Info->m_references;
-    }
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->m_references;
-            if (Info->m_references == 0) {
-                (Info->m_pItem->*Info->m_pfnDestroy)();
-                operator delete(Info);
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
 };
 
 struct SBindingEntry {                              // pair<CCharString, CCountedPointer<CEntityScriptBindingBase>>

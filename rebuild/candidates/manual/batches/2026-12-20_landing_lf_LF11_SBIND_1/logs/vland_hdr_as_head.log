@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00cb8230   WARN SHARED_HEADER_AVAILABLE CEntityScriptBindingBase (engine/CEntityScriptBindingBase.h)
+00cb8230   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00cb8230   RELOCATION_MATCH PASS   AddEntityScriptBinding
+
+WINS: 1
+  00cb8230 RELOCATION_MATCH CScriptBase::?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z

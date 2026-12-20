@@ -5680,7 +5680,6 @@ __wcsupr	00f3fb8a	00557a10
 ?CreateEffect@CManager_00c3e730@@QAEJPAPAX@Z	00c3e640	00c40750
 ?RemovePredicate@CSpawnedFuncBase@@QAEXXZ	00f35a30	00cb7950
 ?TestPredicate@CSpawnedFuncBase@@QBE_NXZ	00f35a00	00cb7950
-?DeleteData@CEntityScriptBindingBase@@QAEXXZ	00cb8d30	00cb8230
 ?push_back@CBindingVector@@QAEXABUSBindingEntry@@@Z	00cbd310	00cb8230
 ??_7CSpecialAbilitiesPhysicalShieldDef@@6B@	0123439c	00457776
 ?GetSubString@CWideString@@QBE?AV1@KK@Z	0099bdb0	0048de8a
@@ -46267,3 +46266,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?QueueBuffer@CCodaSource@@QAE_NPAVCSalBuffer@@_J@Z	00c43f80	00c35a10
 ?ReleaseQueue@CCodaSource@@QAEXXZ	00c43810	00c35d50
 ?FlushQueue@CCodaSource@@QAEXXZ	00c437c0	00c437c0
+?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z	00cb8d30	00cb8230

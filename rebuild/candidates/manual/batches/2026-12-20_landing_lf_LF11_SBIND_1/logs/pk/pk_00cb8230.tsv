@@ -1,0 +1,9 @@
+# leaf ?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@XZ
+EQ	EQ	00cb8d30	a,b	pickany	8	8	y	y	?DeleteData@?$CCountedPointer@VCEntityScriptBindingBase@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0SBindingEntry@@QAE@ABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1SBindingEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	78	-	n	n	??0?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@PAVCEntityScriptBindingBase@@@Z
+NOADDR	NOADDR	-	-	pickany	129	-	n	n	?Add@CBindingMap@@QAEXABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z
