@@ -75,6 +75,12 @@ public:
  void SetAsInventoryScreen(bool value) { InventoryScreen = value; }
  void SetAsOpenedViaGuildSeal(bool value) { OpenedViaGuildSeal = value; }
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FAKECLOSINGSCREENPC
+ // LF1 opt-in (link-first, row 0x005FAD30): Ego_r.pdb 0x0064B7B0 + FableWin.pdb 0x020AF330 ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ,
+ // out of line in retail at 0x005FAD30 (clears MapList +0x214 and pmap_real +0x188); called by CTCInventory::ClosePCMapMenu 0x00584FE3.
+ // Declaration only, no layout change.
+ void FakeClosingScreenPC();                                          // 0x005FAD30
+#endif
  void AddLogBookSaveInfo(const CWideString&,const CWideString&,const CWideString&,CHeroLogBook::CHeroLogBookEntry::ECategory);
  class CUIMiniMapMarker {
  public: long Region;CCharString UIDefName;C2DVector Position;long DefNameLength,GraphicIndex;float Angle;

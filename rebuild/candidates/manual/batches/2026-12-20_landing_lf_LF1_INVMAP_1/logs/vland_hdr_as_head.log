@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00584fe3   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00584fe3   RELOCATION_MATCH PASS   ClosePCMapMenu
+005fad30   MATCH            PASS   FakeClosingScreenPC
+
+WINS: 2
+  00584fe3 RELOCATION_MATCH CTCInventory::?ClosePCMapMenu@CTCInventory@@QAEXXZ
+  005fad30 MATCH CWADFile::?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ

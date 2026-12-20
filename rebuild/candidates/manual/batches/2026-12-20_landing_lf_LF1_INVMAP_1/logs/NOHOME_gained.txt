@@ -1,0 +1,1 @@
+00584fe3	??$GetTC@VCTCInventoryMap@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInventoryMap@@@Z	listed: unbooked, unreached

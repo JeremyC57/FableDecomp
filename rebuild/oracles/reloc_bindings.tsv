@@ -1257,7 +1257,6 @@ _helper@16	005810da	00581266
 ?GetContextSensitiveType@CTCInventoryItem@@SI?AW4EContextSensitiveType@@J@Z	005d9b90	00581d8e
 ?ContextSensitivePreferredItems@CTCInventory@@2UCPreferredItemVector@@A	013b8b40	005829cd
 ?erase@CPreferredItemVector@@QAEPAUCPreferredItem@@PAU2@@Z	0059310d	005829cd
-?Close@CTCMapMenu@@QAEXXZ	005fad30	00584fe3
 ?SetHighlightedItemAsQuickAccessItem@CTCInventory@@QAEXJ@Z	005850df	00587749
 ?DeleteMenuComponents@CTCInventory@@QAEXXZ	00587a41	00587b93
 ?ShowScoreboard@CTCHeroOnlineScoreboard@@QAEXXZ	00563130	00587b93
@@ -46132,3 +46131,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ?GetDescriptionScrollingToMax@CManager@NUISystem@@QAE_NXZ	0041cf2c	0041cf2c
 ?GetDamageEffect@CThingCreatureBase@@QBEKXZ	00661ee0	00661ee0
 ?IsVulnerableToMelee@CThingGameObject@@QBE_NXZ	00838a30	00838a30
+?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	005fad30	00584fe3

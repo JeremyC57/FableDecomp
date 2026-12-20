@@ -7,16 +7,18 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00584FE3, length 74 bytes; size-optimised TU with a frame pointer
 // (`optimize("y",off)` + `("s",on)`, `leave`).
 // Callees: std::bitset::test 0x00410DE0 on the thing's interface-presence bits (+0x20), CVectorMap::LowerBound
-//          0x0040F020 on its sorted {type, component} map (+0x44), then the component's close routine 0x005FAD30
-//          (non-virtual: clears its words +0x214 and +0x188; manifest label "CWADFile::Close" is propagated;
-//          this is its only caller).
+//          0x0040F020 on its sorted {type, component} map (+0x44), then CTCInventoryMap::FakeClosingScreenPC 0x005FAD30
+//          (non-virtual: clears its words +0x214 and +0x188; this is its only caller).
 // Ego_r PDB: ?ClosePCMapMenu@CTCInventory@@QAEXXZ.
 // The lookup is the thing's inlined GetInterface template (the landed out-of-line copies, e.g. 0x007BEA08, have
 // the same bitset-then-lower-bound shape with a by-address key in the frame slot).
 // Retail layout: CTCBase ParentThing at +0x04 (the PDB header layout of CTCInventory is wider), so `this` is
-// modelled locally; the map-menu class and its close routine are named by use.
+// modelled locally; the map-menu component is the shared CTCInventoryMap header class.
 // Shape: an absent interface skips to the epilogue; a present one is null-tested (`test eax,eax`) before the
 // call. A size TU only inlines the lookup when it is `__forceinline`.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#include "fable_string.h"
 class CTCBase;
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
@@ -26,9 +28,11 @@ class CTCBase;
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CTCMapMenu {
-    void Close();                                    // 0x005FAD30
-};
+// LF1 (link-first, 2026-12-19): the map-menu component is CTCInventoryMap (TCI_INVENTORY_MAP) and 0x005FAD30 is Ego_r.pdb / FableWin.pdb
+//   ?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ (engine/CTCInventoryMap.h declaration).
+class CPersistContext;
+#define FABLE_RETAIL_CTCINVENTORYMAP_FAKECLOSINGSCREENPC
+#include "engine/CTCInventoryMap.h"
 
 class CTCInventory { public:
     virtual void v00();
@@ -38,7 +42,7 @@ class CTCInventory { public:
 
 void CTCInventory::ClosePCMapMenu()
 {
-    CTCMapMenu* mapMenu;
+    CTCInventoryMap* mapMenu;
     if (ParentThing->GetTC(TCI_INVENTORY_MAP, &mapMenu) && mapMenu)
-        mapMenu->Close();
+        mapMenu->FakeClosingScreenPC();
 }

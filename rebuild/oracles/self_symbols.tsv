@@ -6231,7 +6231,7 @@ address	symbol	status	leaf_given
 005fa740	??9CDefString@@QBE_NPBD@Z	RELOCATION_MATCH	??9CDefString@
 005faa30	?ResetWorldMapDisplay@CTCInventoryMap@@QAEXXZ	RELOCATION_MATCH	ResetWorldMapDisplay
 005faa60	?IsTeleportValid@CTCInventoryMap@@QBE_NXZ	RELOCATION_MATCH	?IsTeleportValid@CTCInventoryMap@@QBE_NXZ
-005fad30	?Close@@YIXPAUS@@@Z	MATCH	Close
+005fad30	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ	MATCH	?FakeClosingScreenPC@CTCInventoryMap@@QAEXXZ
 005fad40	?TeleportHeroToGuildSealRecallLocation@CTCInventoryMap@@QBEXXZ	RELOCATION_MATCH	TeleportHeroToGuildSealRecallLocation
 005faf10	?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ	RELOCATION_MATCH	?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ
 005faf50	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCInventoryMap@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
