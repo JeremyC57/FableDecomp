@@ -1,0 +1,71 @@
+diff --git a/rebuild/src/compiled/00/9e/CPixelFormat_GetByteColourDepth_009e3800.cpp b/rebuild/src/compiled/00/9e/CPixelFormat_GetByteColourDepth_009e3800.cpp
+index 8ab2ca1398..d79be53444 100644
+--- a/rebuild/src/compiled/00/9e/CPixelFormat_GetByteColourDepth_009e3800.cpp
++++ b/rebuild/src/compiled/00/9e/CPixelFormat_GetByteColourDepth_009e3800.cpp
+@@ -1,9 +1,17 @@
+-// Leaf: ?CPixelFormat_GetByteColourDepth@@YIKPAVCPixelFormat@@@Z
+-#include "engine/CPixelFormat.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct PixFmtEntry { int bits; int pad[8]; };
+-extern PixFmtEntry g_pixFmtTable[];
+-unsigned long __fastcall CPixelFormat_GetByteColourDepth(CPixelFormat* format)
+-{
+-    int bits = g_pixFmtTable[format->FormatIndex].bits;
+-    return (unsigned long)(bits / 8);
++// 009e3800 CPixelFormat::GetByteColourDepth
++// Leaf: ?GetByteColourDepth@CPixelFormat@@QBEKXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E3800; FableWin.pdb ?GetByteColourDepth@CPixelFormat@@QBEKXZ (debug body in the
++// 0x0308EFF0..0x0308F120 run; engine/CPixelFormat.h). The bit depth of the format's GD3DFormats record (stride 36) divided by 8.
++// The body is the header's inline GetByteColourDepth (FABLE_RETAIL_CPIXELFORMAT_CONVERT), which the converter rows emit as pick-any copies;
++// the callers that keep it out of line (0x00B67294 and the CTexture rows 0x009F31C0 ...) reach retail's one copy here, emitted through the
++// scaffolding helper (rule-3 home change form (b)).
++// Data: GD3DFormats 0x0129BA40 (Ego_r.pdb / FableWin.pdb / Ego_d.pdb ?GD3DFormats@@3QBVCD3DFormatInfo@@B), BitDepth +8: retail reads 0x0129BA48 + 36 * FormatIndex
++//   (the landed row named that byte g_pixFmtTable; B2 kit B_PIXDEPTH_1, DATA_ADDEND.tsv).
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_CONVERT
++#include "engine/CPixelFormat.h"
++namespace {   // Fidelity: scaffolding, not retail (emits the inline member as this row's COMDAT; the address-of form of the rule-3 home change)
++typedef unsigned long (CPixelFormat::*GetByteColourDepthPtr)() const;
++template<GetByteColourDepthPtr F> struct CAddressOfGetByteColourDepth { static GetByteColourDepthPtr Get() { return F; } };
++template struct CAddressOfGetByteColourDepth<&CPixelFormat::GetByteColourDepth>;
+ }
+\ No newline at end of file
+diff --git a/rebuild/tests/00/9e/CPixelFormat_GetByteColourDepth_009e3800_test.cpp b/rebuild/tests/00/9e/CPixelFormat_GetByteColourDepth_009e3800_test.cpp
+index bd4b60bc5b..903ed46d6f 100644
+--- a/rebuild/tests/00/9e/CPixelFormat_GetByteColourDepth_009e3800_test.cpp
++++ b/rebuild/tests/00/9e/CPixelFormat_GetByteColourDepth_009e3800_test.cpp
+@@ -1,17 +1,21 @@
++// Behaviour test for 0x009E3800 CPixelFormat::GetByteColourDepth (the header inline under FABLE_RETAIL_CPIXELFORMAT_CONVERT): the
++// format's GD3DFormats BitDepth divided by 8. FormatIndex (+0x00) is protected, so the test sets it through the object's bytes.
++#define FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT_CONVERT
+ #include "engine/CPixelFormat.h"
+ #include <cstdio>
+-struct PixFmtEntry { int bits; int pad[8]; };
+-PixFmtEntry g_pixFmtTable[4] = { {8}, {16}, {24}, {32} };
+-unsigned long model(CPixelFormat* format)
++#include <cstring>
++
++const CD3DFormatInfo GD3DFormats[4] = {
++    { (_D3DFORMAT)0, PF_TYPE_RGBA, 8 }, { (_D3DFORMAT)0, PF_TYPE_RGBA, 16 },
++    { (_D3DFORMAT)0, PF_TYPE_RGBA, 24 }, { (_D3DFORMAT)0, PF_TYPE_RGBA, 32 } };
++
++int main()
+ {
+-    int bits = g_pixFmtTable[format->FormatIndex].bits;
+-    return (unsigned long)(bits / 8);
+-}
+-int main(){
+-    CPixelFormat a; a.FormatIndex=0; if(model(&a)!=1) return 1;
+-    CPixelFormat b; b.FormatIndex=1; if(model(&b)!=2) return 2;
+-    CPixelFormat c; c.FormatIndex=2; if(model(&c)!=3) return 3;
+-    CPixelFormat d; d.FormatIndex=3; if(model(&d)!=4) return 4;
+-    printf("OK_009e3800\n");
++    for (long i = 0; i < 4; ++i) {
++        CPixelFormat format; std::memcpy(&format, &i, 4);
++        if (format.GetByteColourDepth() != (unsigned long)(i + 1)) { std::printf("FAIL %ld\n", i); return 1; }
++    }
++    std::printf("OK_009e3800\n");
+     return 0;
+-}
+\ No newline at end of file
++}
