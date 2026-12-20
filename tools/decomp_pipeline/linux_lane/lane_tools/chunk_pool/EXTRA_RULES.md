@@ -1497,3 +1497,12 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
   attempts, the row's grade kept; on failure, evidence to main, FINDINGS_LOG, coord_followups). The kept-definer input is preferred over a
   callee-line swap; main reads the table and the row diff at ship. Case: 0x00DE6C20's ??_G?$CSpawnedFunc1<CQ_RansomVictimScript,CScriptThing>
   (30 bytes, calls an out-of-line ~CSpawnedFunc1 because its inline_depth(0) scaffolding covers the ctor specialization) vs home 0x00DE8340.
+- **Tree-dtor twin placed by the tree's own member run (advisor, LF15 RTREEDTOR_5 proposal).** Where the container dtor follows its container
+  ctor but the ~_Rb_tree twin does not follow the tree ctor, the twin may still be placed when a positive witness holds: at least one adjacent
+  neighbour is a non-stand-in name (not a stand-in or descriptive guess) of the same _Rb_tree instantiation as the callee (_M_copy, _M_insert,
+  insert_unique, equal_range...), listed by address and tracker status; and the PDB sets plus the census show no other container over the same
+  tree arguments (a ~multimap / ~set over that tree, or a class whose only member is the map, would inline the same body; a hit goes to main).
+  "Elimination" (same body, ~map side decided, no PDB ~_Rb_tree name) is not a basis by itself; such pairs stay held (0x004AD690 pair). The
+  basis token is the same as kits 1-4; the note names both addresses, the neighbour addresses and the same-body fact. A landed real-STLport
+  caller that binds the twin's ~_Rb_tree spelling (0x00CBFB7D -> 0x007ADB50) is a strong second witness; count it as a cleared link item.
+  Main reads the README of the first two kits of this form. Applies to account B's pairs too.
