@@ -9,3 +9,7 @@ address	from	to
 00b2f020	standin	agree_descriptive
 00b44250	standin	agree_descriptive
 00bce510	standin	agree_descriptive
+009c1dc0	split_unknown	agree_std
+00a54240	split_unknown	agree_std
+00ad3300	split_unknown	agree_std
+00b2ef20	split_unknown	agree_std
