@@ -1,0 +1,12 @@
+old_symbol	target
+?Init@CNodePool@@QAEXPAXJJ@Z	00c3c8c0
+?GetFree@CNodePool@@QAEPAUCPooledNode@@XZ	00c3c9a0
+?PushActive@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3c9b0
+?RemoveActive@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3c9e0
+?PushFree@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3ca00
+?PopFree@CNodePool@@QAEXXZ	00c3ca30
+?RemoveFree@CNodePool@@QAEXPAUCPooledNode@@@Z	00c3ca50
+?Uncount@CThingStateCounter_00c3eb00@@QAEXPAUCThing_Retail@@@Z	00c3eb00
+?Link@CPooledNode@@QAEXPAU1@0@Z	00c4ced0
+?Unlink@CPooledNode@@QAEXXZ	00c4cef0
+?ReleaseVoice@CAudioPlatform@@QAEXPAVCCodaVoice@@@Z	00c4d070
