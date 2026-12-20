@@ -1,0 +1,3 @@
+old	new	address	note
+?CopyBackwardPtrs_Element32_00a95a70@@YIPAUSElement32@@PAU1@00ABU__false_type@@@Z	??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z	00a95a70	the self (respell_batch)
+??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z	??$__copy_backward_ptrs@PAVC3DVertex2@@PAV1@@std@@YIPAVC3DVertex2@@PAV1@00ABU__false_type@0@@Z	00a97040	a definition inside the object with no retail target (HAND, map only) (respell_batch)
