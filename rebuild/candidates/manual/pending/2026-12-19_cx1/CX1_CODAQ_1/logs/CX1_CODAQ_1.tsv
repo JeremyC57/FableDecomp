@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c3cf30	CX1	respell	X_self	self_other	??1CCodaBufferQueue@@QAE@XZ	00c3cf30,00c3cf40,01214f88,01214f80	
+00c442c0	CX1	respell	X_self	self_other	?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z	00c442c0,00c72c40	
+00c442d0	CX1	respell	X_self	self_other	?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z	00c442d0,00c72c40	
+00c44430	CX1	respell	X_self	self_other	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	00c44430,00c72c40	
+00c442f0	CX1	respell	X_self	self_other	?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z	00c442f0,00c432f0,00c437c0,00c43810	
+00c44360	CX1	respell	X_self	self_other	?Create@CCodaBufferQueue@@AAE_NI@Z	00c44360,00c43ec0	
+00c443d0	CX1	respell	X_self	self_other	?Flush@CCodaBufferQueue@@AAEXXZ	00c443d0,00c437c0,00c43810,00c44550	
+00c44460	CX1	respell	X_self	self_other	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	00c44460,00c43f80	
+00c44550	CX1	respell	X_self	self_other	?Release@CCodaBufferQueue@@AAEXXZ	00c44550,00c3cf30,00c3cf40,00c43810,00c43ec0,01214f88,01214f80	

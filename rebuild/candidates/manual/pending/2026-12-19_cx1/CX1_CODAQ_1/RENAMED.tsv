@@ -1,0 +1,10 @@
+old_symbol	target
+??1CircularQueue@@QAE@XZ	00c3cf30
+?GetItem@CircularQueue@@QAEPAUCItem@@K@Z	00c442c0
+?GetTime@CircularQueue@@QAE_JK@Z	00c442d0
+?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z	00c442f0
+?Allocate@CircularQueue@@QAE_NJ@Z	00c44360
+?ClearMarkedItems@CMarkedItemTable_00c443d0@@QAEXXZ	00c443d0
+?GetItemAtIndex@CircularQueue@@QAE_NK@Z	00c44430
+?Enqueue@CircularQueue@@QAE_NPAUCSoundBuffer@@_K@Z	00c44460
+?Release@CircularQueue@@QAEXXZ	00c44550

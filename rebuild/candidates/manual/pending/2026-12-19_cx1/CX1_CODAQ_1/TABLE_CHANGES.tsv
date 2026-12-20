@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	?Allocate@CircularQueue@@QAE_NJ@Z	00c44360	00c43ec0	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c43ec0,00c44360)
+delete	?Clear@CircularQueue@@QAEXXZ	00c443d0	00c437c0	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c437c0,00c43810,00c44550)
+delete	?Enqueue@CircularQueue@@QAE_NPAUCSoundBuffer@@_K@Z	00c44460	00c43f80	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c43f80,00c44460)
+delete	?GetInfo@CircularQueue@@QAEAAUSQueueInfo@@AAU2@@Z	00c442f0	00c437c0	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c432f0,00c437c0,00c43810,00c442f0)
+delete	?GetItem@CircularQueue@@QAEPAUCItem@@K@Z	00c442c0	00c72c40	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c442c0,00c72c40)
+delete	?GetItemAtIndex@CircularQueue@@QAE_NK@Z	00c44430	00c72c40	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c44430,00c72c40)
+delete	?GetTime@CircularQueue@@QAE_JK@Z	00c442d0	00c72c40	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c442d0,00c72c40)
+delete	?Release@CircularQueue@@QAEXXZ	00c44550	00c43810	respell_batch CX1_CODAQ_1: every binder of this spelling is respelt (00c3cf30,00c3cf40,00c43810,00c43ec0,00c44550)
+add	??1CCodaBufferQueue@@QAE@XZ	00c3cf30	00c3cf30	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c3cf30
+add	?Release@CCodaBufferQueue@@AAEXXZ	00c44550	00c3cf30	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c3cf30
+add	?GetDesc@CCodaBufferQueue@@QAEXPAU_CQUEUEDESC@@@Z	00c442f0	00c432f0	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c432f0
+add	?Flush@CCodaBufferQueue@@AAEXXZ	00c443d0	00c437c0	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c437c0
+add	?Create@CCodaBufferQueue@@AAE_NI@Z	00c44360	00c43ec0	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c43ec0
+add	?AddBuffer@CCodaBufferQueue@@AAE_NPAVCSalBuffer@@_J@Z	00c44460	00c43f80	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c43f80
+add	?GetBuffer@CCodaBufferQueue@@QBEAAVCSalBuffer@@I@Z	00c442c0	00c442c0	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c442c0
+add	?GetBufferTime@CCodaBufferQueue@@QBE_JI@Z	00c442d0	00c442d0	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c442d0
+add	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z	00c44430	00c44430	respell_batch CX1_CODAQ_1: the PDB spelling, bound by 00c44430
+delete	??1CircularQueue@@QAE@XZ	00c3cf30	01214f88	CX1_CODAQ_1 (hand): the last witness 0x01214F88 is an EH unwind funclet row with no text of its own; it includes 0x00C3CF40's source (a kit owner), whose new object calls ??1CCodaBufferQueue@@QAE@XZ at 0x00C3CF30 from that funclet (the copy is comdat_cmp IDENTICAL to the home); the funclet's own object binds the new spelling, added above

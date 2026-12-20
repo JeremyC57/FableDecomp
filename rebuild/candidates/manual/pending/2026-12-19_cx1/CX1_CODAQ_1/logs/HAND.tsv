@@ -1,0 +1,6 @@
+owner	old	new	target
+00c437c0	?Clear@CircularQueue@@QAEXXZ	?Flush@CCodaBufferQueue@@AAEXXZ	00c443d0
+00c43810	?Clear@CircularQueue@@QAEXXZ	?Flush@CCodaBufferQueue@@AAEXXZ	00c443d0
+00c44550	?Clear@CircularQueue@@QAEXXZ	?Flush@CCodaBufferQueue@@AAEXXZ	00c443d0
+00c3cf40	$T345	$T504	-
+00c3cf40	$T348	$T507	-

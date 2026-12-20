@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c3cf30	??1CircularQueue@@QAE@XZ	??1CCodaBufferQueue@@QAE@XZ	?Release@CircularQueue@@QAEXXZ	?Release@CCodaBufferQueue@@AAEXXZ
+00c3cf40	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	?Release@CircularQueue@@QAEXXZ	?Release@CCodaBufferQueue@@AAEXXZ
+00c3cf40	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	$T345	$T504
+00c3cf40	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ	$T348	$T507
+00c44430	?GetItemAtIndex@CircularQueue@@QAE_NK@Z	?IsBufferValid@CCodaBufferQueue@@QBE_NI@Z
