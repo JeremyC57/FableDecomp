@@ -1,5 +1,8 @@
-// CGameMapInterface::GetFlagsAt(float, float) -- with no map attached return 0; otherwise truncate the position to whole map coordinates and return the map's slot-0 value there
-// Leaf: ?GetFlagsAt@CGameMapInterface@@UAEJMM@Z
+// CGameMapInterface::GetAtmosphereIndexAt(float, float) -- with no map attached return 0; otherwise truncate the position to whole map coordinates and return the map's slot-0 value there
+// Leaf: ?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z
+// Respell (LF2_GAMEMAP_1): slot 1 overrides LHA::CGameMap::GetAtmosphereIndexAt(float, float), unsigned int (FableWin TPI class LHA::CGameMap,
+//   engine/LHA_CGameMap.h; engine/CSoundManagerLH.h declares this override at 0x00A3F900). Was the descriptive ?GetFlagsAt@CGameMapInterface@@UAEJMM@Z,
+//   which left the RTTI vftable's slot-1 reference ?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z unresolved. Same bytes.
 // Retail: Fable.exe @ 0x00A3F900, 67 bytes, `ret 8`. Slot 1 of the CGameMapInterface vtable 0x0129D288 (RTTI name);
 // slot 0 is the landed twin CGameMapInterface::GetHeightAt 0x00A3F8B0 (float result from the map's slot 1). No PDB name
 // covers the class: GetFlagsAt follows the landed twin's naming of the map's slot 0 (descriptive).
@@ -20,11 +23,11 @@ struct CGameMap_00a3f8b0 {
 
 struct CGameMapInterface {
     virtual float GetHeightAt(float x, float y);        // slot 0 0x00A3F8B0
-    virtual long  GetFlagsAt(float x, float y);         // slot 1
+    virtual unsigned int GetAtmosphereIndexAt(float x, float y);   // slot 1 (LHA::CGameMap)
     CGameMap_00a3f8b0* m_pMap;                          // +0x04
 };
 
-long CGameMapInterface::GetFlagsAt(float x, float y)
+unsigned int CGameMapInterface::GetAtmosphereIndexAt(float x, float y)
 {
     if (!m_pMap)
         return 0;

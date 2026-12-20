@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00a3f900   WARN STANDIN_LEAF ?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z (catalog CGameMapInterface::GetFlagsAt; names another function)
+00a3f900   RELOCATION_MATCH PASS   GetFlagsAt
+
+WINS: 1
+  00a3f900 RELOCATION_MATCH CGameMapInterface::?GetAtmosphereIndexAt@CGameMapInterface@@UAEIMM@Z

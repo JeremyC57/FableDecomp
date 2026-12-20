@@ -1,0 +1,1 @@
+$S/land_lf_LF2_GAMEMAP_1/own_head/00a3f900.obj
