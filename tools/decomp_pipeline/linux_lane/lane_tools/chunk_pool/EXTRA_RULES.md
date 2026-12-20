@@ -1384,3 +1384,9 @@ back to main. land_check.sh stays unmodified. The home is never made a strong sp
     - HitBase.h CANONICAL_BASE, exclusive with PASS26 by #if order.
     - EventFilters.h FRAME_FILTERS_INLINE, valid only if no landed object defines those operator() out of line (symbol map and census cache).
     4b shows 0 includers differ, including the four GETEVENT_BODY users in B's band.
+- **Inline-dtor header opt-in + DEFDTOR harness home: confirmed (coordinator, after kit 3 of 3).** PPBASE_1, CODAQ_1 and CODASRC_1 each
+  passed with the five review items (retail evidence the destructor is inline, 6b all identical, comdat_cmp of every copy, 4b kit rows only,
+  Homes line). Later kits of this form still carry the five items in their README but no longer need main's first-3 review.
+- **Option S include rows for an abstract class's in-class slot bodies (first of its form, CX1_CODASRC_1).** Slot bodies and the ??_G
+  of an abstract class may be include rows of the unit that emits its vtable. The rows have no code of their own, take that unit's flags
+  through CATALOG_EDITS, and every copy is identical in 6b. The next two kits of this form get main's review.
