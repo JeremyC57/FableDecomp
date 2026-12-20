@@ -57,7 +57,27 @@ Worktree $W clean at origin/FullDecomp. Parked: 009c6d60 (B_DESTROYAUX_1 hand ki
 - Next: B_PEMITTER_1 once B_PSYSNOACTIVE_2 lands; then the ~70 unexamined split_fixable group-2 rows (awk over B_LIST minus progress.tsv),
   then split_unknown (~240). Many split_fixable rows are W_nonrow_copy_* binders with same-TU stand-in bodies (need header body ports).
 
-## Handover B2b -> B2c (main, 2026-12-20 ~14:00Z)
-B2b stopped (context full) with every kit collected: B_C4DVEC_1, B_PERSISTCTX_1, B_PARTPRIM_1, B_PSYSNOACTIVE_2, B_PICKHOME_2,
-B_PIXDEPTH_1, B_SORTDIST_1, B_PROTACCESS_2 (B_PSYSNOACTIVE_1, B_PICKHOME_1 and B_PROTACCESS_1 superseded). Build trees and the sparse
-tree `x` were deleted. $INFLIGHT now holds only 0x00AEDCA0 / 0x00AEDCD0, reserved for B_PEMITTER_1 (after A lands B_PSYSNOACTIVE_2).
+## Successor B2c (from 2026-12-20 ~13:50Z)
+- Handed back (HANDBACK.log): B_TPLHOME_1 (k30; 4 STL template selves, pick-any homes, no helper), B_TPLHOME_2 (k31; 3 selves, ORACLE_EDITS
+  for catalog stand-in names, REVIEW helpers), B_DEQUEAUX_1 (k32; split_unknown 00913d60 + 2 copy rows given the fastcall _Construct opt-in).
+- Pattern that works: self row on the shared header (stlport/fable_containers.h / fable_deque.h, engine/*) as an explicit instantiation
+  (template => pick-any, no helper) or a form (a)/(b) helper; copy the caller's opt-ins; check with tools/pa.sh SELF.obj CALLER.obj
+  (every shared pick-any COMDAT comdat_cmp IDENTICAL). tools/look.sh ADDR lists binders and how each defines the spelling.
+- Gotchas: a row whose catalog name (rebuild/oracles/auto-re-candidates.tsv) matches CAT_STANDIN (_<8hex>, Unproven, ...) moves to
+  catalog_standin unless the kit carries ORACLE_EDITS.tsv (address field old new; gate step 1c) -- respell_batch does not write it; kNN/fix.py
+  copies it. A self whose new object still defines the old spelling (X) cannot go through respell_batch (009b4a20).
+- Waiting: B_PEMITTER_1 after B_PSYSNOACTIVE_2 lands (not landed at 14:20Z; SHIPPED landed_as '-').
+- Next: remaining split_fixable rows are mostly binder-side spellings on local models (binder ports) or ICF folds; split_unknown (243) has
+  the same W_nonrow_copy_pickany shape as TPLHOME (std spellings => agree_std); start from unk.addrs / unk_bind2.tsv.
+
+## Stop point (B2c, ~14:35Z, context nearly full)
+- B_TPLHOME_1 / _2 committed by main (INFLIGHT cleared, k30 deleted; k31/src + k31/final kept: sources for deferred 009b4a20, 00af6690 (c2.cpp)).
+- B_DEQUEAUX_1 PASS at 9e75244aea (k32 kept until collected; INFLIGHT holds 00913d60 00912840 00912ba0). Also still in INFLIGHT: 00aedca0 00aedcd0 (PEMITTER/PSYSNOACTIVE).
+- A rule 2657 (carry every binder of the self's exact HEAD spelling) checked for all three kits: old self spellings had no binders.
+- Next: B_PEMITTER_1 once B_PSYSNOACTIVE_2 lands (still '-' at 14:20Z); then split_unknown rows of the TPLHOME / DEQUEAUX shape (unk_bind2.tsv),
+  preferring rows whose callers include a shared-header binder that already matches retail.
+
+## Handover B2c -> B2d (main, 2026-12-20 ~14:55Z)
+B2c stopped (context full). Collected and committed by main: B_TPLHOME_1, B_TPLHOME_2. NOT committed: B_DEQUEAUX_1 -- main sent it
+back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 from k32 (kept). k31 kept (sources for 009b4a20,
+00af6690). `gate` and `x` deleted. INFLIGHT: 00aedca0 00aedcd0 (PEMITTER), 00913d60 00912840 00912ba0 (DEQUEAUX).
