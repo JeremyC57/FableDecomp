@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0041e10d   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+0041e10d   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+0041e10d   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0041e10d   WARN STANDIN_LEAF ?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z (catalog NUISystem::CManager::IsKeyHeld; names another function)
+0041e10d   RELOCATION_MATCH PASS   IsKeyHeld
+
+WINS: 1
+  0041e10d RELOCATION_MATCH NUISystem::CManager::?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z

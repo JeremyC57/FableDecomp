@@ -274,7 +274,7 @@ address	symbol	status	leaf_given
 0041d8e7	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	GetMiscThingsDef
 0041da2d	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z	RELOCATION_MATCH	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z
 0041df10	?SetInput@CManager@NUISystem@@QAEXW4EInputType@12@@Z	RELOCATION_MATCH	SetInput
-0041e10d	?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	RELOCATION_MATCH	IsKeyHeld
+0041e10d	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	RELOCATION_MATCH	?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z
 0041e61b	?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z	RELOCATION_MATCH	AddChild
 0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
 00427dc9	?CreateLevelSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBColour@@@Z	RELOCATION_MATCH	?CreateLevelSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBColour@@@Z

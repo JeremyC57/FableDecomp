@@ -46331,3 +46331,4 @@ __real@40c90fdb	0128f608	00b4ac10
 ??$fill@PAV?$CCountedPointer@VC3DGroup2@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DGroup2@@@@0ABV1@@Z	00a95b00	00a97f70
 ??$__copy_backward@PAV?$CCountedPointer@VC3DGroup2@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VC3DGroup2@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a95e10	00a97f70
 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DGroup2@@@@V?$allocator@V?$CCountedPointer@VC3DGroup2@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DGroup2@@@@ABV3@ABU__false_type@2@I_N@Z	00a97ce0	00a97f70
+?IsKeyPressed@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	0041e10d	0041e10d
