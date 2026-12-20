@@ -1,0 +1,3 @@
+address	leaf
+0067f810	?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z
+0067fc10	?Reset@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXPAVCPhysicalPrimitiveBase@NHitLocations@@@Z
