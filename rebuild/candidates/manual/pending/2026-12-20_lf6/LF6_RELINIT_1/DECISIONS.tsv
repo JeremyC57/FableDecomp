@@ -1,0 +1,3 @@
+address	new_symbol	basis	evidence	lane
+00834970	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	pdb	FableWin.pdb 0x01D79D80 (one PDB set)	C
+00834d30	?Reset@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@QAEXPAVCRelationshipsInit@CThingAICreature@@@Z	pdb	FableWin.pdb 0x01D787A0 (one PDB set)	C

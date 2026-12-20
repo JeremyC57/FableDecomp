@@ -1,0 +1,2 @@
+owner	old	new	target
+00834d30	?Destroy_00834970@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCRelationshipsInit@CThingAICreature@@@@SIXPAX@Z	00834970

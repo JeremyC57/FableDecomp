@@ -1,0 +1,2 @@
+address	field	old	new
+00834970	name	_unattributed::FreeSelf_00834970	CCountedPointer<CThingAICreature::CRelationshipsInit>::DeleteData
