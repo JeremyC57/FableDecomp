@@ -126,6 +126,15 @@ public:
  bool CreateQueue(unsigned int nBuffers, void (FABLE_STDCALL *pfnCallback)(void*, const _CQUEUEDESC*, unsigned int), unsigned int nData);
  bool QueueBuffer(CSalBuffer* pBuffer, CREFTIME rtPlay);
 #endif
+#ifdef FABLE_RETAIL_CCODASOURCE_FILTERS
+ // Retail opt-in (CX1_CODAFILT_1, rows 0x00C43420 / 0x00C434A0): the GameCODA SDK 2.10 CodaSource.obj protected helpers
+ // ?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z and ?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z
+ // (set or clear an optional filter record, marking it dirty in m_Params.ffUpdate); SetLPFilter / SetEQFilter (FABLE_RETAIL_CCODASOURCE_EAX)
+ // and the 2D source's stereo setters call them. Add-only.
+protected:
+ void UpdateLPFilter(_CLPFILTER** ppCurrent, _CLPFILTER* pStorage, const _CLPFILTER* pFilter);
+ void UpdateEQFilter(_CEQFILTER** ppCurrent, _CEQFILTER* pStorage, const _CEQFILTER* pFilter);
+#endif
 protected:
  unsigned int m_ffCaps;
  unsigned int m_ffStatus;

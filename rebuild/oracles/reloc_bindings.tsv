@@ -9189,8 +9189,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?Release@CVoiceManager@@QAEXPAVCVoice@@@Z	00c4d070	00c43570
 ?Uncount@CVoiceManager@@QAEXPAVCVoice@@@Z	00c3eb00	00c43570
 ?g_pVoiceManager@@3PAVCVoiceManager@@A	0143bb5c	00c43570
-?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	00c43420	00c43780
-?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	00c434a0	00c437a0
 ?CanAcquireVoice@CAudioObject@@QAE_NPAUCSoundBuffer@@KPBUSVoiceCaps@@1@Z	00c43390	00c43910
 ?g_audioFlags@@3KA	0139c9fc	00c43910
 ?SetState@CAudioObject@@QAEXK@Z	00c43570	00c43980
@@ -16292,8 +16290,6 @@ __setdefaultprecision	0040135c	00401067
 ?RandomValue@?$CUnprovenPointerArray12_00C42A60@X@@QAEPAXXZ	00c42a70	00c34e40
 ?KeyAtOffset4@CUnprovenComparisonRecord_00C3AB20@@QAEABKXZ	00c3ab20	00c3af40
 ?KeyAtOffset4@CUnprovenComparisonRecord_00C3B0B0@@QAEABKXZ	00c3b0b0	00c3b4d0
-?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z	00c43780	00c41880
-?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z	00c437a0	00c418a0
 ?AttachConfiguredBackend@CAudioObject@@QAEHPAVCUnprovenAudioSource@@IPBUCUnprovenAudioConfiguration24@@1PAPAVCUnprovenAudioBackend@@@Z	00c43b30	00c418c0
 ?g_UnprovenAudioConfig_0139C9A0@@3UCUnprovenAudioConfiguration24@@A	0139c9a0	00c418c0
 ?g_UnprovenAudioConfig_0139C9D0@@3UCUnprovenAudioConfiguration24@@A	0139c9d0	00c418c0
@@ -46277,3 +46273,13 @@ __real@40c90fdb	0128f608	00b4ac10
 ??0CCodaBufferQueue@@QAE@XZ	00c44250	00c42d60
 ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind2@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@@@@Z	008d47a0	008d0fb0
 ??$GetEvent@VCEventHitBy@NEntityEvents@@V?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@CTCEntityEvents@@QBE_NPAPAVCEventHitBy@NEntityEvents@@ABV?$CFilter_Bind3@VCIsEventCreatedAfter@NEntityEvents@@VCIsEventCreatedBeforeOrOn@2@VCIsHitEventHitByThingWithScriptName@2@@@@Z	008d4840	008d0fb0
+?SetLPFilter@CCodaSource@@UAEXPBU_CLPFILTER@@@Z	00c43780	00c41880
+?SetLPFilter@CCoda3DSource@@UAEXPBU_CLPFILTER@@@Z	00c41880	00c41880
+?SetEQFilter@CCodaSource@@UAEXPBU_CEQFILTER@@@Z	00c437a0	00c418a0
+?SetEQFilter@CCoda3DSource@@UAEXPBU_CEQFILTER@@@Z	00c418a0	00c418a0
+?UpdateLPFilter@CCodaSource@@IAEXPAPAU_CLPFILTER@@PAU2@PBU2@@Z	00c43420	00c43420
+?UpdateEQFilter@CCodaSource@@IAEXPAPAU_CEQFILTER@@PAU2@PBU2@@Z	00c434a0	00c434a0
+?SetLPFilter@CCoda2DSource@@UAEXPBU_CLPFILTER@@@Z	00c44720	00c44720
+?SetEQFilter@CCoda2DSource@@UAEXPBU_CEQFILTER@@@Z	00c44760	00c44760
+?SetStereoLPFilter@CCoda2DSource@@QAEXPBU_CLPFILTER@@0@Z	00c447a0	00c447a0
+?SetStereoEQFilter@CCoda2DSource@@QAEXPBU_CEQFILTER@@0@Z	00c44800	00c44800

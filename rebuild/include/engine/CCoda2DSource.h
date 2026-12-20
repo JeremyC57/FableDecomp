@@ -19,6 +19,16 @@ virtual bool Create(unsigned int);
 #ifdef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
  const CODA2DSOURCE& Get2DParams() const { return m_2D; }
 #endif
+#ifdef FABLE_RETAIL_CCODA2DSOURCE_FILTERS
+// Retail opt-in (CX1_CODAFILT_1, rows 0x00C44720 / 0x00C44760 / 0x00C447A0 / 0x00C44800): the GameCODA SDK 2.10 Coda2DSource.obj overrides
+// of the CCodaSource filter slots (6 and 7 of the 2D source vftable 0x012B7B88) and the public stereo filter setters; needs
+// FABLE_RETAIL_CCODASOURCE_EAX and FABLE_RETAIL_CCODASOURCE_FILTERS. Add-only.
+public:
+ virtual void SetLPFilter(const _CLPFILTER* pFilter);
+ virtual void SetEQFilter(const _CEQFILTER* pFilter);
+ void SetStereoLPFilter(const _CLPFILTER* pLeft, const _CLPFILTER* pRight);
+ void SetStereoEQFilter(const _CEQFILTER* pLeft, const _CEQFILTER* pRight);
+#endif
 private:
  CODA2DSOURCE m_2D;
  _CSPEAKERGAINS m_SpeakerGains;

@@ -1,0 +1,8 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 15655 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 2 landed candidate objects
+orphan check: symbol cache 2 hits, 0 compiled ($S/orphan_cache)
+  ?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z: 0 landed objects define or reference it, 0 not cleared

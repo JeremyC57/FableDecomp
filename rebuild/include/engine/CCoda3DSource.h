@@ -34,6 +34,12 @@ public:
  // destroy (a user-declared empty destructor stores ??_7CCoda3DSource first); GameCODA 2.10 CODAApi.lib emits it as a pick-any COMDAT.
 #endif
  virtual bool Is3D()const;
+#ifdef FABLE_RETAIL_CCODA3DSOURCE_FILTERS
+ // Retail opt-in (CX1_CODAFILT_1, rows 0x00C41880 / 0x00C418A0): the GameCODA SDK 2.10 Coda3DSource.obj overrides of the CCodaSource filter
+ // slots (6 and 7 of the 3D source vftable 0x012B5AB0); needs FABLE_RETAIL_CCODASOURCE_EAX for the base declarations. Add-only.
+ virtual void SetLPFilter(const _CLPFILTER* pFilter);
+ virtual void SetEQFilter(const _CEQFILTER* pFilter);
+#endif
 #ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
  void SetPosition(const CCodaVector&);
  void SetVelocity(const CCodaVector&);

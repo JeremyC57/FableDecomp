@@ -1,0 +1,4 @@
+?SetPair@CAudioObject@@UAEXPBUCUnprovenAudioPair@@@Z	00c43780
+?SetTriple@CAudioObject@@UAEXPBUCUnprovenAudioTriple@@@Z	00c437a0
+?UpdateLoopPoints@CAudioObject@@QAEXPAPAUSLoopPoints@@PAU2@PBU2@@Z	00c43420
+?UpdateVolumeParams@CAudioObject@@QAEXPAPAUSVolumeParams@@PAU2@PBU2@@Z	00c434a0
