@@ -10,7 +10,7 @@ cd $W && $FABLE_GATE_SLOT nice -n 10 bash $LT/coordinator/kit/land_check.sh $P/$
 rc=$?; echo "rc=$rc base=$BASE"; tail -3 $G/$K.log
 if tail -1 $G/$K.log | grep -q "KIT_${K}_GATES_PASS"; then
   mkdir -p $FABLE_KITS_OUT/$K/logs
-  sed "s#$S#\$S#g; s#$S#\$S#g" $G/$K.log > $FABLE_KITS_OUT/$K/logs/land_check.log
+  sed "s#$S/... s#$S#\$S#g" $G/$K.log > $FABLE_KITS_OUT/$K/logs/land_check.log
   echo $BASE > $FABLE_KITS_OUT/$K/logs/GATED_AT.txt
   sed -i "s/Gated at __GATED__/Gated at $BASE/; s/__GATED__/$BASE/g" $FABLE_KITS_OUT/$K/README.md
   python3 $S/p9_b2/tools/fresh.py $FABLE_KITS_OUT/$K

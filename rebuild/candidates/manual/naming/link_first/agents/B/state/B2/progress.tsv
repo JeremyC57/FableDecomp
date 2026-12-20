@@ -75,3 +75,24 @@ addr	status	kit_or_reason
 00af6690	defer	CComponentInstance::operator= on engine/CComponentInstance.h (address-of helper) RELOCATION_MATCH, but emits an unreferenced NEQ ReleaseData<CPSCBase> copy (0x00AF5E10): needs the PK_DEBT route (src k31/src/c2.cpp)
 00ae5d80	skip	self already defines the vector copy ctor pick-any IDENTICAL; the remaining binders spell CArray<C3DVertexBlend2> copy ctor (ICF fold, one address two names)
 00913d60	kit	B_DEQUEAUX_1 (split_unknown)
+00913d60	kit	B_DEQUEAUX_2 (replaces _1; descriptive line)
+00913d60	kit	B_DEQUEAUX_2 (replaces _1; descriptive line)
+0091f680	kit	B_STDFIND_1
+0091ffe0	kit	B_STDFIND_1
+00a7d0e0	kit	B_STDFIND_1
+00b389d0	kit	B_STDFIND_1
+00990430	defer	erase(iterator) needs CThreadedFileManager::CFileObject (private nested) named in an explicit instantiation: VC7.1 C2248; needs a header access opt-in; R-B2-3
+00a038c0	defer	push_back calls _M_insert_overflow 0x00A03780 whose self is still CUnprovenElement: do both together (callee pair)
+00be0bf0	defer	insert_unique over private nested CEngineStaticMapFileBlockManager::CFileBlock: C2248 in explicit instantiation; R-B2-3
+00bee5d0	kit	B_STDTPL_1
+009b70d0	kit	B_STDTPL_1
+00bd9110	kit	B_STDTPL_1
+00ad0a30	kit	B_STDTPL_1
+009e47e0	kit	B_STDTPL_1
+00ad1700	defer	__uninitialized_fill_n<COptimisedBone*> needs /Gr (binder TU /Gr; header path emits YA without it): flag route
+00ad75f0	defer	same /Gr shape as 00ad1700
+00be0bf0	defer	R-B2-3 opt-in works, but caller 0x00BE06B0 own insert_unique copy is 194 v 180 retail (NEQ at HEAD): needs caller-side recipe
+00990430	kit	B_TREEERASE_1 (R-B2-3 opt-in)
+00a7dcc0	kit	B_VMAPBOUND_1
+00a7df60	skip	binder 0x00A78800 spells CVectorMap<_K,bool>::LowerBound, self <_K,CANavQuadTreeNode*>: ICF fold
+00ad1700	defer	/Gr

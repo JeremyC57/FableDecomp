@@ -81,3 +81,28 @@ Worktree $W clean at origin/FullDecomp. Parked: 009c6d60 (B_DESTROYAUX_1 hand ki
 B2c stopped (context full). Collected and committed by main: B_TPLHOME_1, B_TPLHOME_2. NOT committed: B_DEQUEAUX_1 -- main sent it
 back for a descriptive line (ANSWERS.md, last section): resend as B_DEQUEAUX_2 from k32 (kept). k31 kept (sources for 009b4a20,
 00af6690). `gate` and `x` deleted. INFLIGHT: 00aedca0 00aedcd0 (PEMITTER), 00913d60 00912840 00912ba0 (DEQUEAUX).
+
+## B2d (from ~14:35Z)
+- B_DEQUEAUX_2 PASS at 4d13a915bc (k32 kept until collected; README_v1.md = _1's README). INFLIGHT unchanged.
+- unk_todo.tsv = unk_bind2.tsv minus progress.tsv addresses (351 lines / 239 addrs); pause.a = union of pause files.
+- ~14:40Z: B_DEQUEAUX_1 superseded by B_DEQUEAUX_2 (DESCRIPTIVE one-source:caller-binding, agree_descriptive), PASS at 4d13a915bc; k32 kept until collected.
+  Rule from main: any std/template spelling not in a PDB name set needs a DESCRIPTIVE line (also for TPLHOME-style kits).
+- B_DEQUEAUX_2 committed by main (8f889cbe23, B2c's build); k32 deleted; INFLIGHT DEQUEAUX addrs cleared.
+- B_STDFIND_1 PASS at c1ff877167 (k40; 4 selves 0091f680 0091ffe0 00a7d0e0 00b389d0, descriptive + ORACLE_EDITS).
+- B_STDTPL_1 PASS at c1ff877167 (k41; +PK_DEBT for the CArray<C3DVector> copy ctor).
+- Method: tools/cand.sh SRC SELF (grade + pa vs binders with their Flags). Candidates: unk_shared.tsv (binders on shared headers).
+  rb.sh OVERWRITES kNN/edits.patch with the current W diff and the build REVERTS failed rows: keep a copy (kNN/src/full.patch) and
+  re-apply before re-running. Failed leafeq usually = a callee renamed: add HAND.tsv `owner old new target` (bind.tsv for target).
+- Held: 00990430, 00be0bf0 (R-B2-3, private nested element), 00a038c0 (needs 00a03780 callee self too).
+- B_TREEERASE_1 PASS at 0da6dfa284 (k42; 00990430, R-B2-3 header opt-in). 00be0bf0 held (caller copy NEQ). Next tried: 00a7dcc0 CVectorMap::UpperBound MATCH on engine/CVectorMap.h (k42/src/ub.cpp).
+
+## Stop point (B2d, ~15:35Z)
+- Handed back: B_STDFIND_1 (k40), B_STDTPL_1 (k41), B_TREEERASE_1 (k42, REVIEW header opt-in), B_VMAPBOUND_1 (k43, PASS at 0da6dfa284).
+  Build trees k40-k43 kept until collected. INFLIGHT holds their addresses + 00aedca0 00aedcd0 (PEMITTER).
+- Held/deferred this session (progress.tsv): 00be0bf0 (caller 0x00BE06B0 insert_unique copy NEQ 194v180), 00a038c0 (needs callee
+  00a03780 self respell too), 00ad1700 / 00ad75f0 (fastcall templates need /Gr: flag route), 009b2230 (binders local models; nested
+  CDefClassInfo access), 00a7df60 (binder spells CVectorMap<_K,bool>: ICF fold, one address two names).
+- Next: B_PEMITTER_1 once B_PSYSNOACTIVE_2 lands; then more unk_shared.tsv / unk_single.tsv std rows (method: copy the binder's opt-ins,
+  explicit instantiation, tools/cand.sh SRC SELF; descriptive one-source:caller-binding; ORACLE_EDITS for stand-in catalog names;
+  HAND.tsv callee pairs when leafeq fails; PK_DEBT for an NEQ debt copy identical to the caller's). Rows whose binders are local std
+  models (stdvector_* binders with `namespace std`) need binder ports first.

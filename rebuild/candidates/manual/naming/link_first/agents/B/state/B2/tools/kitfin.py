@@ -25,6 +25,6 @@ for d, _, fs in os.walk(out):
         if os.path.getsize(p) > 400 * 1024: bad.append('BIG ' + p)
         try:
             t = open(p, errors='replace').read()
-            if '/tmp/claude' in t: bad.append('SCRATCH ' + p)
+            if '$S/...' in t: bad.append('SCRATCH ' + p)
         except Exception: pass
 print('kit', out, 'base', base); print('\n'.join(bad) if bad else 'checks OK')
