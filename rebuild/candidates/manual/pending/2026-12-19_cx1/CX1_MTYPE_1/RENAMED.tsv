@@ -1,0 +1,8 @@
+old_symbol	target
+?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z	00ca8370
+?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	00cac4a0
+?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1bd0
+??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	00cb1d60
+?Set@CMediaType@@QAEJABU1@@Z	00cb1e50
+?CreateMediaType@@YGPAUAM_MEDIA_TYPE@@PBU1@@Z	00cb1f70
+_Forward	00cb2020

@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	00cb2020	?Set@CMediaType@@QAEJABV1@@Z	sdk:DirectShow Summer 2004 BaseClasses mtype.cpp (CMediaType::Set(const CMediaType&) forwards to Set(const AM_MEDIA_TYPE&); retail jmp to 0x00cb1e50)	DirectShow SDK name, one source (no PDB name set has the BaseClasses; no vendor signature line for this 5-byte thunk); CBasePin::SetMediaType 0x00ca80a0 already binds this spelling (its vendor-proof relocation +9)

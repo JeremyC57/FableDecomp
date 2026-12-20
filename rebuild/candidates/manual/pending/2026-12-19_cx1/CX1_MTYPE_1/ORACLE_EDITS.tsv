@@ -1,0 +1,5 @@
+address	field	old	new
+00cb1bd0	name	_global::CopyMediaType	CopyMediaType
+00cb1f70	name	_global::CreateMediaType	CreateMediaType
+00cb2020	name	CTCObstacle::OnKill	CMediaType::Set
+00cac4a0	name	CEngineScreenEffectRenderer::CEngineScreenEffectRenderer::OnRenderEffect	CDynamicOutputPin::ChangeOutputFormat

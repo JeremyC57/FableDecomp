@@ -1,0 +1,6 @@
+owner	old	new	target
+00cb2020	_ForwardTarget_00cb1e50	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	00cb1e50
+00ca8370	__ehhandler$?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z	__ehhandler$?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	-
+00cac4a0	__ehhandler$?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	__ehhandler$?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	-
+012170e0	__ehhandler$?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	__ehhandler$?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	-
+01216c60	__ehhandler$?ConnectionMediaType@CBasePin@@UAGJPAUAM_MEDIA_TYPE@@@Z	__ehhandler$?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	-

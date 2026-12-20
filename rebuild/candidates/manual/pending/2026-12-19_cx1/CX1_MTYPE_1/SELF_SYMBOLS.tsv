@@ -1,0 +1,7 @@
+00ca8370	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z	RELOCATION_MATCH	?ConnectionMediaType@CBasePin@@UAGJPAU_AMMediaType@@@Z
+00cac4a0	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	RELOCATION_MATCH	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
+00cb1bd0	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z	RELOCATION_MATCH	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
+00cb1d60	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z	RELOCATION_MATCH	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
+00cb1e50	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	RELOCATION_MATCH	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
+00cb1f70	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z	RELOCATION_MATCH	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
+00cb2020	?Set@CMediaType@@QAEJABV1@@Z	RELOCATION_MATCH	?Set@CMediaType@@QAEJABV1@@Z

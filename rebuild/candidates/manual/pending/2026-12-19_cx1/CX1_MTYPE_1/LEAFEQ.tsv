@@ -1,0 +1,5 @@
+address	head_leaf	new_leaf	map_old	map_new
+00cac4a0	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	??0CMediaType@@QAE@ABUAM_MEDIA_TYPE@@PAJ@Z	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
+00cac4a0	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	?SetMediaType@CEngineScreenEffectRenderer@@QAEJPAUCMediaType@@@Z	?ChangeMediaType@CDynamicOutputPin@@QAEJPBVCMediaType@@@Z
+00cac4a0	?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z	__ehhandler$?OnRenderEffect@CEngineScreenEffectRenderer@@QAEJPBUAM_MEDIA_TYPE@@JJJJN@Z	__ehhandler$?ChangeOutputFormat@CDynamicOutputPin@@QAEJPBU_AMMediaType@@_J1N@Z
+00cb1e50	?Set@CMediaType@@QAEJABU1@@Z	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	?CopyMediaType@@YGJPAUAM_MEDIA_TYPE@@PBU1@@Z	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
